@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the rollback was successful. After a successful rollback, the restored configuration is saved as a new version.
     shared_ptr<bool> success_ {};
   };
 

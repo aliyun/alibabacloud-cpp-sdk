@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(DisplayName, displayName_);
       DARABONBA_PTR_TO_JSON(ExpertSuites, expertSuitesShrink_);
+      DARABONBA_PTR_TO_JSON(InitialConfigOptions, initialConfigOptionsShrink_);
       DARABONBA_PTR_TO_JSON(Metadata, metadataShrink_);
       DARABONBA_PTR_TO_JSON(Model, modelShrink_);
       DARABONBA_PTR_TO_JSON(Name, name_);
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(DisplayName, displayName_);
       DARABONBA_PTR_FROM_JSON(ExpertSuites, expertSuitesShrink_);
+      DARABONBA_PTR_FROM_JSON(InitialConfigOptions, initialConfigOptionsShrink_);
       DARABONBA_PTR_FROM_JSON(Metadata, metadataShrink_);
       DARABONBA_PTR_FROM_JSON(Model, modelShrink_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
@@ -54,9 +56,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->callableAgentsShrink_ == nullptr
-        && this->description_ == nullptr && this->displayName_ == nullptr && this->expertSuitesShrink_ == nullptr && this->metadataShrink_ == nullptr && this->modelShrink_ == nullptr
-        && this->name_ == nullptr && this->publishImmediately_ == nullptr && this->skillsShrink_ == nullptr && this->systemPrompt_ == nullptr && this->toolsShrink_ == nullptr
-        && this->visibility_ == nullptr && this->visibilityScopeShrink_ == nullptr; };
+        && this->description_ == nullptr && this->displayName_ == nullptr && this->expertSuitesShrink_ == nullptr && this->initialConfigOptionsShrink_ == nullptr && this->metadataShrink_ == nullptr
+        && this->modelShrink_ == nullptr && this->name_ == nullptr && this->publishImmediately_ == nullptr && this->skillsShrink_ == nullptr && this->systemPrompt_ == nullptr
+        && this->toolsShrink_ == nullptr && this->visibility_ == nullptr && this->visibilityScopeShrink_ == nullptr; };
     // callableAgentsShrink Field Functions 
     bool hasCallableAgentsShrink() const { return this->callableAgentsShrink_ != nullptr;};
     void deleteCallableAgentsShrink() { this->callableAgentsShrink_ = nullptr;};
@@ -83,6 +85,13 @@ namespace Models
     void deleteExpertSuitesShrink() { this->expertSuitesShrink_ = nullptr;};
     inline string getExpertSuitesShrink() const { DARABONBA_PTR_GET_DEFAULT(expertSuitesShrink_, "") };
     inline CreateAgentShrinkRequest& setExpertSuitesShrink(string expertSuitesShrink) { DARABONBA_PTR_SET_VALUE(expertSuitesShrink_, expertSuitesShrink) };
+
+
+    // initialConfigOptionsShrink Field Functions 
+    bool hasInitialConfigOptionsShrink() const { return this->initialConfigOptionsShrink_ != nullptr;};
+    void deleteInitialConfigOptionsShrink() { this->initialConfigOptionsShrink_ = nullptr;};
+    inline string getInitialConfigOptionsShrink() const { DARABONBA_PTR_GET_DEFAULT(initialConfigOptionsShrink_, "") };
+    inline CreateAgentShrinkRequest& setInitialConfigOptionsShrink(string initialConfigOptionsShrink) { DARABONBA_PTR_SET_VALUE(initialConfigOptionsShrink_, initialConfigOptionsShrink) };
 
 
     // metadataShrink Field Functions 
@@ -149,14 +158,16 @@ namespace Models
 
 
   protected:
-    // The list of sub-agents that can be called by this agent.
+    // The list of sub-agents that this agent can call.
     shared_ptr<string> callableAgentsShrink_ {};
     // The description of the agent.
     shared_ptr<string> description_ {};
     // The display name of the agent.
     shared_ptr<string> displayName_ {};
-    // The published expert suites bound to the agent. For personal or enterprise suites, use SuiteId, and optionally specify a fixed Version or VersionSelector. For official suites, you must explicitly specify Source=OFFICIAL and the SuiteId from the official catalog, and do not specify Version or VersionSelector. If not specified, an empty list is created, and all official suites are not loaded by default.
+    // The list of expert suite references.
     shared_ptr<string> expertSuitesShrink_ {};
+    // Saves the default model, execution mode, and reasoning effort for the agent. Each field is independently optional. When passed together with the legacy Model, the fields filled in this object override the corresponding legacy values.
+    shared_ptr<string> initialConfigOptionsShrink_ {};
     // The extended metadata in key-value pairs.
     shared_ptr<string> metadataShrink_ {};
     // The model configuration.
@@ -165,20 +176,23 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // Specifies whether to publish the agent immediately after creation. A value of true publishes the created version. A value of false or omitting this parameter maintains the original behavior of creating a draft only. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Before retrying, query the agent first to avoid duplicate creation.
+    // Specifies whether to publish immediately after creation. Valid values:
+    // - true: Saves the draft and then requests publication.
+    // - false or omitted: Only saves the draft.
+    // Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back before retrying.
     shared_ptr<bool> publishImmediately_ {};
-    // The list of skills.
+    // The list of skill references. Official references only include Source=OFFICIAL and SkillId. Custom references use Name, and can explicitly specify an existing integer Version. Official references do not carry version selection fields.
     shared_ptr<string> skillsShrink_ {};
     // The system prompt.
     shared_ptr<string> systemPrompt_ {};
-    // The list of tools.
+    // The list of tool references. Uses the same tool type configuration as UpdateAgent. Each item must specify Kind and the corresponding configuration, and cannot only specify Name. The MCP service and tool names in the examples should be replaced with real values available to the current identity.
     shared_ptr<string> toolsShrink_ {};
-    // The visibility level. Valid values:<br>
+    // The visibility level.<br>
     // `TENANT`: Visible within the account.<br>
     // `PROJECT`: Visible to specified projects.<br>
     // `USER`: Visible to specified users.
     shared_ptr<string> visibility_ {};
-    // The visibility scope. Specify the corresponding fields based on the Visibility value.
+    // The visibility scope. The corresponding fields are used based on Visibility.
     shared_ptr<string> visibilityScopeShrink_ {};
   };
 

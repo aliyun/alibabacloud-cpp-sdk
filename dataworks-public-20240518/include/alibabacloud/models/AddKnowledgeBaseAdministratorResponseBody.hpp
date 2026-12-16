@@ -95,7 +95,7 @@ namespace Models
     protected:
       // The creation time of the record, represented as a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The display name of the user. This parameter is optional and is not used as an identity basis.
+      // The display name of the user. This field is optional and is not used to identify the user.
       shared_ptr<string> displayName_ {};
       // The stable ID of the associated knowledge base.
       shared_ptr<string> knowledgeBaseId_ {};

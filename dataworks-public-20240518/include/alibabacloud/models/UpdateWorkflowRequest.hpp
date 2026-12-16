@@ -112,13 +112,13 @@ namespace Models
     protected:
       // The cron expression. This parameter takes effect only when Type is set to Scheduler.
       shared_ptr<string> cron_ {};
-      // The time when the scheduled trigger stops taking effect. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+      // The end time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
       shared_ptr<string> endTime_ {};
-      // The time when the scheduled trigger takes effect. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+      // The start time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
       shared_ptr<string> startTime_ {};
-      // The trigger type.
-      // - Scheduler: Triggered by a scheduling cycle.
-      // - Manual: Triggered manually.
+      // The trigger type. Valid values:
+      // - Scheduler: triggered by a scheduling cycle
+      // - Manual: manually triggered
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
@@ -219,16 +219,16 @@ namespace Models
 
 
       protected:
-        // The running mode when the task is triggered. This parameter takes effect only when type is set to Scheduler. Valid values:
-        // - Pause: Paused.
-        // - Skip: Dry run.
-        // - Normal: Normal execution.
+        // The running mode upon triggering. This parameter takes effect only when type is set to Scheduler. Valid values:
+        // - Pause: The task is paused.
+        // - Skip: The task performs a dry run.
+        // - Normal: The task runs normally.
         // 
         // This parameter is required.
         shared_ptr<string> recurrence_ {};
-        // The trigger type.
-        // - Scheduler: Triggered by a scheduling cycle.
-        // - Manual: Triggered manually.
+        // The trigger type. Valid values:
+        // - Scheduler: triggered by a scheduling cycle
+        // - Manual: manually triggered
         shared_ptr<string> type_ {};
       };
 
@@ -369,7 +369,7 @@ namespace Models
 
 
       protected:
-        // The number of compute units (CUs) consumed by the task execution configuration.
+        // The number of compute units (CUs) consumed during task execution.
         shared_ptr<string> cu_ {};
         // The ID of the image configured for task execution.
         shared_ptr<string> image_ {};
@@ -449,11 +449,11 @@ namespace Models
         protected:
           // The name of the variable.
           shared_ptr<string> name_ {};
-          // The type. Valid values:
-          // - Constant: Constant.
-          // - PassThrough: Parameter node output.
-          // - System: Variable.
-          // - NodeOutput: Script output.
+          // The variable type. Valid values:
+          // - Constant: constant
+          // - PassThrough: parameter node output
+          // - System: variable
+          // - NodeOutput: script output
           // 
           // This parameter is required.
           shared_ptr<string> type_ {};
@@ -588,11 +588,11 @@ namespace Models
         protected:
           // The name of the variable.
           shared_ptr<string> name_ {};
-          // The type. Valid values:
-          // - Constant: Constant.
-          // - PassThrough: Parameter node output.
-          // - System: Variable.
-          // - NodeOutput: Script output.
+          // The variable type. Valid values:
+          // - Constant: constant
+          // - PassThrough: parameter node output
+          // - System: variable
+          // - NodeOutput: script output
           // 
           // This parameter is required.
           shared_ptr<string> type_ {};
@@ -662,17 +662,17 @@ namespace Models
 
 
       protected:
-        // The dependency type.
-        // - CrossCycleDependsOnChildren: Cross-cycle dependency on first-level child nodes.
-        // - CrossCycleDependsOnSelf: Cross-cycle dependency on the node itself.
-        // - CrossCycleDependsOnOtherNode: Cross-cycle dependency on other nodes.
-        // - Normal: Same-cycle dependency.
+        // The dependency type. Valid values:
+        // - CrossCycleDependsOnChildren: cross-cycle dependency on child nodes of the first level
+        // - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself
+        // - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
+        // - Normal: same-cycle dependency
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
-        // The output identifier of the upstream task. This field is returned for same-cycle dependencies with an input configured.
+        // The output identifier of the upstream node. This field is returned when the dependency type is `Normal` and the input content is specified.
         shared_ptr<string> upstreamOutput_ {};
-        // The ID of the upstream task. This field is returned for a cross-cycle dependency on another node or a same-cycle dependency with no input configured.
+        // The ID of the upstream node. This field is returned when the dependency type is `CrossCycleDependsOnOtherNode` or `Normal` and the input content is not specified. This field is not returned in other cases.
         shared_ptr<int64_t> upstreamTaskId_ {};
       };
 
@@ -872,7 +872,7 @@ namespace Models
     protected:
       // The baseline ID.
       shared_ptr<int64_t> baseLineId_ {};
-      // The client unique code of the task, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating a task, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
+      // The client unique code of the task, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a task, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
       shared_ptr<string> clientUniqueCode_ {};
       // The associated data source information.
       shared_ptr<Tasks::DataSource> dataSource_ {};
@@ -880,9 +880,9 @@ namespace Models
       shared_ptr<vector<Tasks::Dependencies>> dependencies_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // The project environment.
-      // - Prod: Production.
-      // - Dev: Development.
+      // The project environment. Valid values:
+      // - Prod: production
+      // - Dev: development
       shared_ptr<string> envType_ {};
       // The task ID. If you specify this field, a full update is performed on the corresponding task. If you leave this field empty, a new task is created.
       shared_ptr<int64_t> id_ {};
@@ -903,13 +903,13 @@ namespace Models
       // Specifies whether the task can be rerun. Valid values:
       // - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
       // - FailureAllowed: The task can be rerun only if it fails.
-      // - AllAllowed: The task can be rerun whether it succeeds or fails.
+      // - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
       // 
       // This parameter is required.
       shared_ptr<string> rerunMode_ {};
       // The number of retries. This parameter takes effect only when the task is configured to be rerunnable.
       shared_ptr<int32_t> rerunTimes_ {};
-      // The runtime environment configurations, such as the resource group information.
+      // The runtime environment configuration, such as the resource group information.
       // 
       // This parameter is required.
       shared_ptr<Tasks::RuntimeResource> runtimeResource_ {};
@@ -919,7 +919,7 @@ namespace Models
       shared_ptr<vector<Tasks::Tags>> tags_ {};
       // The timeout period for task execution, in seconds.
       shared_ptr<int32_t> timeout_ {};
-      // The trigger mode of the task.
+      // The trigger method of the task.
       // 
       // This parameter is required.
       shared_ptr<Tasks::Trigger> trigger_ {};
@@ -1088,17 +1088,17 @@ namespace Models
 
 
     protected:
-      // The dependency type.
-      // - CrossCycleDependsOnChildren: Cross-cycle dependency on first-level child nodes.
-      // - CrossCycleDependsOnSelf: Cross-cycle dependency on the node itself.
-      // - CrossCycleDependsOnOtherNode: Cross-cycle dependency on other nodes.
-      // - Normal: Same-cycle dependency.
+      // The dependency type. Valid values:
+      // - CrossCycleDependsOnChildren: cross-cycle dependency on child nodes of the first level
+      // - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself
+      // - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
+      // - Normal: same-cycle dependency
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
-      // The output identifier of the upstream task. This field is returned for same-cycle dependencies with an input configured.
+      // The output identifier of the upstream node. This field is returned when the dependency type is `Normal` and the input content is specified.
       shared_ptr<string> upstreamOutput_ {};
-      // The ID of the upstream task. This field is returned for a cross-cycle dependency on another node or a same-cycle dependency with no input configured.
+      // The ID of the upstream node. This field is returned when the dependency type is `CrossCycleDependsOnOtherNode` or `Normal` and the input content is not specified. This field is not returned in other cases.
       shared_ptr<int64_t> upstreamTaskId_ {};
     };
 
@@ -1208,23 +1208,23 @@ namespace Models
 
 
   protected:
-    // The client unique code of the workflow, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
+    // The client unique code of the workflow, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
     shared_ptr<string> clientUniqueCode_ {};
     // The dependency information.
     shared_ptr<vector<UpdateWorkflowRequest::Dependencies>> dependencies_ {};
     // The description.
     shared_ptr<string> description_ {};
-    // The project environment.
-    // - Prod: Production.
-    // - Dev: Development.
+    // The project environment. Valid values:
+    // - Prod: production
+    // - Dev: development
     shared_ptr<string> envType_ {};
     // The workflow ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
     // The instance generation mode. Valid values:
-    // - T+1: Generates the instance on the next day.
-    // - Immediately: Generates the instance immediately. Note: Periodic instances are generated normally only if the scheduled time of the workflow is at least 10 minutes after the workflow publish time. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish workflows during this period, but instances are not regenerated after submission.
+    // - T+1: Generated on the next day.
+    // - Immediately: Generated immediately. Note: Periodic instances are generated normally only if the scheduled time of the workflow is at least 10 minutes after the workflow is published. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish workflows during this period, but instances are not regenerated after submission.
     shared_ptr<string> instanceMode_ {};
     // The name.
     // 

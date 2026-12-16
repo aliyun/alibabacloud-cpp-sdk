@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeBaseId_ {};
-    // The source ID.
+    // The ID of the source.
     // 
     // This parameter is required.
     shared_ptr<string> sourceId_ {};

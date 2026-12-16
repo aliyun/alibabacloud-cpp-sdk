@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The file ID after successful creation.
+    // The ID of the created file.
     shared_ptr<int64_t> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
@@ -92,13 +92,11 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The unique ID for this request. Use this ID for troubleshooting if an error occurs.
+    // The unique ID of the request. You can use this ID to troubleshoot issues if an error occurs.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request succeeded.
-    // 
-    // - true
-    // 
-    // - false
+    // Indicates whether the call was successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

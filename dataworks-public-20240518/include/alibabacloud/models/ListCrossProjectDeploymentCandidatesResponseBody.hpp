@@ -239,7 +239,7 @@ namespace Models
 
 
   protected:
-    // The response data.
+    // The business response.
     shared_ptr<ListCrossProjectDeploymentCandidatesResponseBody::Data> data_ {};
     // The request ID, which is used to locate and troubleshoot the API call.
     shared_ptr<string> requestId_ {};

@@ -63,7 +63,7 @@ namespace Models
     shared_ptr<string> knowledgeBaseId_ {};
     // The number of entries per page. Default value: 20. Valid values: 1 to 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The cursor returned from the previous page. Do not specify this parameter for the first request.
+    // The pagination token returned from the previous page. Do not specify this parameter for the first request.
     shared_ptr<string> nextToken_ {};
   };
 

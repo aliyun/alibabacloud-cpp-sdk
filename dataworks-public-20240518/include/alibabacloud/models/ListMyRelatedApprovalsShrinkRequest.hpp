@@ -121,55 +121,55 @@ namespace Models
 
 
   protected:
-    // Filters by the requested permissions.
+    // Filters by requested permissions.
     // 
-    // Note: The types of permissions that can be requested vary based on the resource level and are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
+    // Note: The types of permissions that can be requested for resources at different levels vary and are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
     // 
-    // Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+    // Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
     shared_ptr<string> accessTypesShrink_ {};
     // Filters by resource type.
     // 
-    // Note: The resource types supported for application are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+    // Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
     // 
-    // Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+    // Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
     // 
     // This parameter is required.
     shared_ptr<string> defSchema_ {};
-    // The end time of the application. The value is a UNIX timestamp in milliseconds.
+    // The end of the application submission time range. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endTime_ {};
     // Filters by authorization principal. 
     // 
     // Note: The authorization principal types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).authPrincipal.
     // 
-    // Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+    // Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
     shared_ptr<string> granteeShrink_ {};
-    // The pagination cursor.
+    // The pagination token.
     shared_ptr<string> nextToken_ {};
     // The number of entries per page. Default value: 10. Maximum value: 200.
     shared_ptr<int32_t> pageSize_ {};
     // Performs exact or generalized filtering based on resources. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
     // 
-    // Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+    // Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
     shared_ptr<string> resourceShrink_ {};
     // Filters by least privilege resource type.
     // 
     // Note: The least privilege resource types are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources[*].isValidLeaf being true.
     // 
-    // Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+    // Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
     // 
     // This parameter is required.
     shared_ptr<string> resourceTypeShrink_ {};
-    // The start time of the application. The value is a UNIX timestamp in milliseconds.
+    // The start of the application submission time range. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
     // Filters by approval status. Valid values:
     // 
-    // - WaitApproval: Pending approval.
-    // - Confirmed: Pending authorization.
-    // - RejectApproval: Rejected.
-    // - AuthorizeSucceed: Authorized.
-    // - AuthorizeFailed: Authorization failed.
-    // - Deleted: Deleted.
-    // - Canceled: Withdrawn.
+    // - WaitApproval: pending approval
+    // - Confirmed: pending authorization
+    // - RejectApproval: rejected
+    // - AuthorizeSucceed: authorized
+    // - AuthorizeFailed: authorization failed
+    // - Deleted: deleted
+    // - Canceled: withdrawn
     shared_ptr<string> statusesShrink_ {};
   };
 

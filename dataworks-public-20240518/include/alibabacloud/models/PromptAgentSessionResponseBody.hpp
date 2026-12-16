@@ -135,9 +135,9 @@ namespace Models
         shared_ptr<string> eventId_ {};
         // The event type.
         shared_ptr<string> eventType_ {};
-        // The prompt execution ID.
+        // The prompt execution identifier.
         shared_ptr<string> promptId_ {};
-        // The session ID.
+        // The session identifier.
         shared_ptr<string> sessionId_ {};
       };
 
@@ -231,21 +231,21 @@ namespace Models
 
 
   protected:
-    // The error message in the SSE frame. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
+    // The error message of the SSE frame. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
     Darabonba::Json error_ {};
-    // The ID passed by the requester, which is echoed back as is.
+    // The ID passed by the requester. This value is echoed back as is.
     shared_ptr<string> id_ {};
     // The JSON-RPC version. Fixed to 2.0.
     shared_ptr<string> jsonrpc_ {};
     // The event continuation metadata.
     shared_ptr<PromptAgentSessionResponseBody::Meta> meta_ {};
-    // The SSE method. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
+    // The SSE method. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
     shared_ptr<string> method_ {};
-    // The SSE parameters. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
+    // The SSE params. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
     Darabonba::Json params_ {};
-    // The request ID of this API invocation, which is used to troubleshoot invocation issues.
+    // The request ID of this OpenAPI call. Use it to troubleshoot call failures.
     shared_ptr<string> requestId_ {};
-    // The result set of the SSE frame. The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
+    // The result set of the SSE frame. The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com/protocol/prompt-turn.
     Darabonba::Json result_ {};
     // The timestamp.
     shared_ptr<int64_t> timestamp_ {};

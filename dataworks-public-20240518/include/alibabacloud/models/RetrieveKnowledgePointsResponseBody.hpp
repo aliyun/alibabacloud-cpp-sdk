@@ -103,13 +103,16 @@ namespace Models
       protected:
         // The truncation or degradation warning code. For example, CONTENT_TRUNCATED indicates that the content is truncated, and SOURCE_UNAVAILABLE indicates that the original file download is temporarily unavailable.
         shared_ptr<string> code_ {};
-        // The sanitized readable description of the current warning. Use Code for programmatic judgment instead of relying on the text.
+        // A sanitized, human-readable explanation of the warning. Use `Code` for programmatic checks.
         shared_ptr<string> message_ {};
       };
 
       class Results : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Results& obj) { 
+          DARABONBA_PTR_TO_JSON(Definition, definition_);
+          DARABONBA_PTR_TO_JSON(Expression, expression_);
+          DARABONBA_PTR_TO_JSON(ExpressionDialect, expressionDialect_);
           DARABONBA_PTR_TO_JSON(Id, id_);
           DARABONBA_PTR_TO_JSON(KnowledgeBaseId, knowledgeBaseId_);
           DARABONBA_PTR_TO_JSON(Sources, sources_);
@@ -118,6 +121,9 @@ namespace Models
           DARABONBA_PTR_TO_JSON(Type, type_);
         };
         friend void from_json(const Darabonba::Json& j, Results& obj) { 
+          DARABONBA_PTR_FROM_JSON(Definition, definition_);
+          DARABONBA_PTR_FROM_JSON(Expression, expression_);
+          DARABONBA_PTR_FROM_JSON(ExpressionDialect, expressionDialect_);
           DARABONBA_PTR_FROM_JSON(Id, id_);
           DARABONBA_PTR_FROM_JSON(KnowledgeBaseId, knowledgeBaseId_);
           DARABONBA_PTR_FROM_JSON(Sources, sources_);
@@ -183,16 +189,38 @@ namespace Models
 
 
         protected:
-          // The temporary HTTPS download URL of the original file. The URL is valid for 2 hours. This parameter is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward the URL publicly or store it for a long time.
+          // The temporary HTTPS download URL of the original file, valid for 2 hours. This URL is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for long-term use.
           shared_ptr<string> downloadUrl_ {};
-          // The expiration time of the download URL. The value is a UNIX timestamp in milliseconds.
+          // The expiration time of the download URL, as a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> expirationTime_ {};
-          // The full file name of the original document used for building. This is not the name of the current knowledge point segment.
+          // The full file name of the original document used to build the knowledge base. This field does not give the name of the current knowledge point snippet.
           shared_ptr<string> fileName_ {};
         };
 
-        virtual bool empty() const override { return this->id_ == nullptr
-        && this->knowledgeBaseId_ == nullptr && this->sources_ == nullptr && this->summary_ == nullptr && this->title_ == nullptr && this->type_ == nullptr; };
+        virtual bool empty() const override { return this->definition_ == nullptr
+        && this->expression_ == nullptr && this->expressionDialect_ == nullptr && this->id_ == nullptr && this->knowledgeBaseId_ == nullptr && this->sources_ == nullptr
+        && this->summary_ == nullptr && this->title_ == nullptr && this->type_ == nullptr; };
+        // definition Field Functions 
+        bool hasDefinition() const { return this->definition_ != nullptr;};
+        void deleteDefinition() { this->definition_ = nullptr;};
+        inline string getDefinition() const { DARABONBA_PTR_GET_DEFAULT(definition_, "") };
+        inline Results& setDefinition(string definition) { DARABONBA_PTR_SET_VALUE(definition_, definition) };
+
+
+        // expression Field Functions 
+        bool hasExpression() const { return this->expression_ != nullptr;};
+        void deleteExpression() { this->expression_ = nullptr;};
+        inline string getExpression() const { DARABONBA_PTR_GET_DEFAULT(expression_, "") };
+        inline Results& setExpression(string expression) { DARABONBA_PTR_SET_VALUE(expression_, expression) };
+
+
+        // expressionDialect Field Functions 
+        bool hasExpressionDialect() const { return this->expressionDialect_ != nullptr;};
+        void deleteExpressionDialect() { this->expressionDialect_ = nullptr;};
+        inline string getExpressionDialect() const { DARABONBA_PTR_GET_DEFAULT(expressionDialect_, "") };
+        inline Results& setExpressionDialect(string expressionDialect) { DARABONBA_PTR_SET_VALUE(expressionDialect_, expressionDialect) };
+
+
         // id Field Functions 
         bool hasId() const { return this->id_ != nullptr;};
         void deleteId() { this->id_ = nullptr;};
@@ -238,11 +266,17 @@ namespace Models
 
 
       protected:
-        // The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+        // The published business definition of the metric. This parameter is omitted if no reliable definition is available.
+        shared_ptr<string> definition_ {};
+        // The published and verifiable complete calculation expression of the metric. This parameter is omitted if no reliable formula is available.
+        shared_ptr<string> expression_ {};
+        // The explicitly annotated expression dialect of the published definition. This parameter is omitted if no dialect is annotated.
+        shared_ptr<string> expressionDialect_ {};
+        // The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated `KnowledgeBaseId` and `Type`. Do not parse or convert it.
         shared_ptr<string> id_ {};
-        // The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+        // The ID of the knowledge base that contains the knowledge point. Use it with `Type` and `Id` to locate the knowledge point.
         shared_ptr<string> knowledgeBaseId_ {};
-        // The download information of the uploaded original documents explicitly associated with the current content. This parameter is omitted if no reliable source is available or if the caller lacks read permissions for the original files. The ability to retrieve knowledge points does not imply the permission to download the complete original files.
+        // The download information of the uploaded original documents explicitly associated with the current content. This parameter is omitted if no reliable source is available or if the caller lacks read permissions for the original files. The ability to retrieve a knowledge point does not imply the permission to download the complete original file.
         shared_ptr<vector<Results::Sources>> sources_ {};
         // The readable summary of the knowledge point. The summary is not guaranteed to contain the complete content. To obtain details, call GetKnowledgePoint.
         shared_ptr<string> summary_ {};
@@ -329,13 +363,13 @@ namespace Models
 
 
         protected:
-          // The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+          // The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated `KnowledgeBaseId` and `Type`. Do not parse or convert it.
           shared_ptr<string> id_ {};
-          // The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+          // The ID of the knowledge base that contains the knowledge point. Use it with `Type` and `Id` to locate the knowledge point.
           shared_ptr<string> knowledgeBaseId_ {};
           // The display title of the current knowledge point.
           shared_ptr<string> title_ {};
-          // The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
+          // The category used to read the knowledge point. Use `GRAPH` for current focus objects and graph nodes.
           shared_ptr<string> type_ {};
         };
 
@@ -386,11 +420,11 @@ namespace Models
 
 
         protected:
-          // The Id of the start node in the Nodes array of the same path.
+          // The `Id` of the start node in `Nodes` for this path.
           shared_ptr<string> fromId_ {};
-          // The public relationship type directed from the start node to the end node. For example, CALCULATED_FROM indicates that the start node is calculated based on the end node. You cannot infer the complete formula based solely on the relationship type.
+          // The public relationship type directed from the source node to the destination node. For example, CALCULATED_FROM indicates that the source node is calculated based on the destination node. You cannot infer the complete formula solely based on the relationship type.
           shared_ptr<string> relationType_ {};
-          // The Id of the end node in the Nodes array of the same path.
+          // The `Id` of the end node in `Nodes` for this path.
           shared_ptr<string> toId_ {};
         };
 
@@ -417,7 +451,7 @@ namespace Models
       protected:
         // The directed relationships that connect the nodes in the Nodes array of the current path.
         shared_ptr<vector<Paths::Edges>> edges_ {};
-        // The graph nodes in the relationship path. You can read the details of each node by using its KnowledgeBaseId, Type, and Id.
+        // The graph nodes in the current relationship path. You can retrieve the details of each node by using its KnowledgeBaseId, Type, and Id.
         shared_ptr<vector<Paths::Nodes>> nodes_ {};
       };
 
@@ -498,13 +532,13 @@ namespace Models
 
 
         protected:
-          // The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+          // The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated `KnowledgeBaseId` and `Type`. Do not parse or convert it.
           shared_ptr<string> id_ {};
-          // The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+          // The ID of the knowledge base that contains the knowledge point. Use it with `Type` and `Id` to locate the knowledge point.
           shared_ptr<string> knowledgeBaseId_ {};
           // The display title of the current knowledge point.
           shared_ptr<string> title_ {};
-          // The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
+          // The category used to read the knowledge point. Use `GRAPH` for current focus objects and graph nodes.
           shared_ptr<string> type_ {};
         };
 
@@ -527,9 +561,9 @@ namespace Models
 
 
       protected:
-        // The candidate graph nodes when ambiguity exists. Each candidate carries the KnowledgeBaseId, Type, and Id for reading details, which does not indicate that the user has confirmed the selection.
+        // Candidate graph nodes for an ambiguous match. For each candidate, use its `KnowledgeBaseId`, `Type`, and `Id` to read its details. The presence of a candidate does not indicate that the user selected it.
         shared_ptr<vector<Ambiguities::Candidates>> candidates_ {};
-        // The name or description of the object whose referent is not yet determined in the query.
+        // The name or description in the query whose referenced object has yet to be identified.
         shared_ptr<string> mention_ {};
       };
 
@@ -574,11 +608,11 @@ namespace Models
     protected:
       // The ambiguity descriptions and candidate objects returned when the target is not yet confirmed.
       shared_ptr<vector<Data::Ambiguities>> ambiguities_ {};
-      // The relationship paths matched by the search. Path indexes do not correspond to indexes in the Results array. The paths may cover only a subset of relationships.
+      // The relationship paths between objects matched by this search. Path indexes do not correspond to indexes in `Results`. The search may return only some of the relationships.
       shared_ptr<vector<Data::Paths>> paths_ {};
-      // Knowledge point summaries ranked by relevance across all knowledge bases. The total number of results does not exceed MaxResults. Results can include GRAPH, WIKI, and KNOWLEDGE_CONTENT.
+      // Knowledge point summaries ranked by relevance across all knowledge bases. The total number of results does not exceed `MaxResults`. Results can include `GRAPH`, `WIKI`, and `KNOWLEDGE_CONTENT`.
       shared_ptr<vector<Data::Results>> results_ {};
-      // The truncation, scope limitation, or degradation warnings for the current call. Use Code for programmatic judgment. Message is for reading purposes only.
+      // Warnings about truncation, scope restrictions, or degraded operation for this request. Use `Code` for programmatic checks. `Message` provides a human-readable explanation.
       shared_ptr<vector<Data::Warnings>> warnings_ {};
     };
 
@@ -622,13 +656,13 @@ namespace Models
 
 
   protected:
-    // The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.
+    // The business error code. This field may be omitted on success. Failures follow the standard error response format.
     shared_ptr<string> code_ {};
-    // The knowledge point summaries, relationship paths, ambiguity candidates, and warnings for the current search.
+    // The knowledge point summaries, relationship paths, candidates for ambiguous matches, and warnings for this search.
     shared_ptr<RetrieveKnowledgePointsResponseBody::Data> data_ {};
-    // A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.
+    // The human-readable description of the business error. This field may be omitted on success. Include `RequestId` when troubleshooting a failure.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request. You can use this ID to troubleshoot issues.
+    // The unique identifier of the request, which can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

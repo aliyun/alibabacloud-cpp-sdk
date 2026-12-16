@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The ID of the owner.
     shared_ptr<string> owner_ {};
-    // The project ID.
+    // The ID of the DataWorks workspace.
     shared_ptr<int64_t> projectId_ {};
-    // The Spec code for the detailed configuration of the rule template. For more information, see [Data quality Spec configuration](https://help.aliyun.com/document_detail/2963394.html).
+    // The detailed configuration spec code of the rule template. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
     shared_ptr<string> spec_ {};
   };
 

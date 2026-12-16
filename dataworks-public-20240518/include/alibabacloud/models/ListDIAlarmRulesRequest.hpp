@@ -66,13 +66,15 @@ namespace Models
 
 
   protected:
-    // The ID of the alert rule. If you leave this parameter empty, all alert rules of the task are queried.
+    // The ID of the specific alert rule to query. If you leave this parameter empty, all alert rules for the specified task are queried.
     shared_ptr<int64_t> DIAlarmRuleId_ {};
-    // The ID of the task for which alert rules are configured.
+    // The ID of the data integration task for which you want to query alert rules. This parameter is required. You can call the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation to query the target workspace and obtain the `Id` of the target task from `PagingInfo.DIJobs[]`.
+    // 
+    // If `DI.Job.NotFound` is returned, use the same caller identity and region to call [GetDIJob](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDIJob) with this task ID to query the details, and verify the workspace and access permissions of the target task. Both querying task details and querying alert rules by task ID verify the task version, source and destination channels, and synchronization type.
     shared_ptr<int64_t> jobId_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Default value: 10. Maximum value: 100.
+    // The number of entries to return on each page. Default value: 10. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
   };
 

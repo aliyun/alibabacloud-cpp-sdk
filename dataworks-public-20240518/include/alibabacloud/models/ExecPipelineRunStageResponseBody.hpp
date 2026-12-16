@@ -50,10 +50,10 @@ namespace Models
   protected:
     // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
+    // Specifies whether the call was successful. Valid values:
     // - true: The call was successful.
     // - false: The call failed.
-    // >Notice: This value only indicates whether the stage execution was successfully triggered, not the execution result of the deployment stage.
+    // >Notice: This only indicates whether the stage execution is successfully triggered, not the execution result of the deployment stage.
     shared_ptr<bool> success_ {};
   };
 

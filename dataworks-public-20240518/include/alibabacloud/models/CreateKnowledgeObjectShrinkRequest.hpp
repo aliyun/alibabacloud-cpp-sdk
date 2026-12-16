@@ -94,17 +94,17 @@ namespace Models
 
 
   protected:
-    // The idempotency token for the creation request. Keep the original request unchanged when retrying.
+    // The client token for idempotent creation. Send the same request when retrying.
     shared_ptr<string> clientToken_ {};
     // Only Content.Document is supported. It includes Text and ContentFormat (MARKDOWN or TEXT).
     shared_ptr<string> contentShrink_ {};
-    // The document description.
+    // The description of the document.
     shared_ptr<string> description_ {};
     // The ID of the target knowledge base.
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeBaseId_ {};
-    // The document name. Existing objects are not overwritten based on the name.
+    // The name of the document. Existing objects are not overwritten based on the name.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
@@ -112,7 +112,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};
-    // The ID of the completed PUT upload session for this knowledge base. This parameter is mutually exclusive with Content.
+    // The ID of the completed PUT upload session for the current knowledge base. This parameter is mutually exclusive with Content.
     shared_ptr<string> uploadId_ {};
   };
 

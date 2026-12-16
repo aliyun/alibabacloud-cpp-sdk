@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DisplayName, displayName_);
       DARABONBA_PTR_TO_JSON(ExpectedVersion, expectedVersion_);
       DARABONBA_PTR_TO_JSON(ExpertSuites, expertSuites_);
+      DARABONBA_PTR_TO_JSON(InitialConfigOptions, initialConfigOptions_);
       DARABONBA_ANY_TO_JSON(Metadata, metadata_);
       DARABONBA_ANY_TO_JSON(Model, model_);
       DARABONBA_PTR_TO_JSON(Name, name_);
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DisplayName, displayName_);
       DARABONBA_PTR_FROM_JSON(ExpectedVersion, expectedVersion_);
       DARABONBA_PTR_FROM_JSON(ExpertSuites, expertSuites_);
+      DARABONBA_PTR_FROM_JSON(InitialConfigOptions, initialConfigOptions_);
       DARABONBA_ANY_FROM_JSON(Metadata, metadata_);
       DARABONBA_ANY_FROM_JSON(Model, model_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
@@ -98,9 +100,9 @@ namespace Models
 
 
     protected:
-      // The list of visible project IDs. This parameter takes effect when Visibility is set to PROJECT.
+      // The list of visible project IDs. This parameter takes effect only when Visibility is set to `PROJECT`.
       shared_ptr<vector<string>> projectIds_ {};
-      // The list of visible user IDs. This parameter is used when Visibility is set to USER.
+      // The list of visible user IDs. This parameter takes effect only when Visibility is set to USER.
       shared_ptr<vector<string>> userIds_ {};
     };
 
@@ -173,13 +175,13 @@ namespace Models
     protected:
       // The name of the built-in toolset. This parameter is required when Kind is set to BUILTIN_TOOLSET. Use a name supported by the target server. Omit this parameter when Kind is set to MCP_TOOLSET.
       shared_ptr<string> builtinName_ {};
-      // The tool type. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For BUILTIN_TOOLSET, BuiltinName must also be specified. For MCP_TOOLSET, McpServerName must also be specified. The target server validates the reference based on the tool type.
+      // The type of the tool. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For BUILTIN_TOOLSET, BuiltinName must also be specified. For MCP_TOOLSET, McpServerName must also be specified. The target server validates the reference based on the tool type.
       shared_ptr<string> kind_ {};
-      // The list of selected MCP tool names. If this parameter is omitted or an empty array is provided, no filtering by tool name is performed. Each item must be an actual tool name in the target service.
+      // The list of selected MCP tool names. If this parameter is omitted or an empty array is passed, no filtering by tool name is performed. Each item must be the name of a tool that actually exists in the target service.
       shared_ptr<vector<string>> mcpItems_ {};
-      // The MCP service name. This parameter is required when Kind is set to MCP_TOOLSET. The service must be one that the current invoker has permissions to reference and that has an active published version.
+      // The MCP service name. This parameter is required when Kind is set to MCP_TOOLSET. The service must be one that the current invoker has permissions to reference and has an active published version.
       shared_ptr<string> mcpServerName_ {};
-      // A field retained from the legacy model. Specifying only Name does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.
+      // A reserved field for the legacy model. Specifying only Name does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.
       shared_ptr<string> name_ {};
     };
 
@@ -256,8 +258,63 @@ namespace Models
       shared_ptr<string> source_ {};
       // The published integer version number of the custom skill, used to explicitly select an existing version. Do not pass this field when Source is set to OFFICIAL. This parameter is mutually exclusive with VersionSelector.
       shared_ptr<int32_t> version_ {};
-      // The semantic version selection expression of the custom skill, such as ^1.2.3. Use this parameter only when the target server has deployed the custom resource version selection capability. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.
+      // The semantic version selection expression of the custom skill, such as ^1.2.3. Use this parameter only when the custom resource version selection capability is deployed on the target server. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.
       shared_ptr<string> versionSelector_ {};
+    };
+
+    class InitialConfigOptions : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const InitialConfigOptions& obj) { 
+        DARABONBA_PTR_TO_JSON(Mode, mode_);
+        DARABONBA_PTR_TO_JSON(Model, model_);
+        DARABONBA_PTR_TO_JSON(ReasoningEffort, reasoningEffort_);
+      };
+      friend void from_json(const Darabonba::Json& j, InitialConfigOptions& obj) { 
+        DARABONBA_PTR_FROM_JSON(Mode, mode_);
+        DARABONBA_PTR_FROM_JSON(Model, model_);
+        DARABONBA_PTR_FROM_JSON(ReasoningEffort, reasoningEffort_);
+      };
+      InitialConfigOptions() = default ;
+      InitialConfigOptions(const InitialConfigOptions &) = default ;
+      InitialConfigOptions(InitialConfigOptions &&) = default ;
+      InitialConfigOptions(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~InitialConfigOptions() = default ;
+      InitialConfigOptions& operator=(const InitialConfigOptions &) = default ;
+      InitialConfigOptions& operator=(InitialConfigOptions &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->mode_ == nullptr
+        && this->model_ == nullptr && this->reasoningEffort_ == nullptr; };
+      // mode Field Functions 
+      bool hasMode() const { return this->mode_ != nullptr;};
+      void deleteMode() { this->mode_ = nullptr;};
+      inline string getMode() const { DARABONBA_PTR_GET_DEFAULT(mode_, "") };
+      inline InitialConfigOptions& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
+
+
+      // model Field Functions 
+      bool hasModel() const { return this->model_ != nullptr;};
+      void deleteModel() { this->model_ = nullptr;};
+      inline string getModel() const { DARABONBA_PTR_GET_DEFAULT(model_, "") };
+      inline InitialConfigOptions& setModel(string model) { DARABONBA_PTR_SET_VALUE(model_, model) };
+
+
+      // reasoningEffort Field Functions 
+      bool hasReasoningEffort() const { return this->reasoningEffort_ != nullptr;};
+      void deleteReasoningEffort() { this->reasoningEffort_ = nullptr;};
+      inline string getReasoningEffort() const { DARABONBA_PTR_GET_DEFAULT(reasoningEffort_, "") };
+      inline InitialConfigOptions& setReasoningEffort(string reasoningEffort) { DARABONBA_PTR_SET_VALUE(reasoningEffort_, reasoningEffort) };
+
+
+    protected:
+      // The default execution mode. Valid values: plan, default, auto-edit, auto, and yolo.
+      shared_ptr<string> mode_ {};
+      // The identifier of the model used by default by the agent. The actual model selection is based on the available models in the catalog at execution time.
+      shared_ptr<string> model_ {};
+      // The default reasoning effort. Valid values: none, default, low, medium, high, xhigh, and max.
+      shared_ptr<string> reasoningEffort_ {};
     };
 
     class ExpertSuites : public Darabonba::Model {
@@ -316,13 +373,13 @@ namespace Models
 
 
     protected:
-      // The source of the expert suite. OFFICIAL: official suite. DB or omitted: custom suite. Both types of references use SuiteId, and the version fields apply only to custom resources.
+      // The source of the expert suite. OFFICIAL: official suite. DB or omitted: custom suite. Both types of references use SuiteId, and version fields apply only to custom resources.
       shared_ptr<string> source_ {};
       // The ID of the target expert suite. The suite must be one that the current caller has permissions to reference.
       shared_ptr<string> suiteId_ {};
       // The published integer version number of the custom expert suite, used to explicitly select an existing version. Do not pass this field when Source is set to OFFICIAL. This parameter is mutually exclusive with VersionSelector. To obtain explicit and reproducible references, do not rely on the default selection when the version is omitted.
       shared_ptr<int32_t> version_ {};
-      // The semantic version selection expression of the custom expert suite, such as ^1.2.3. Use this parameter only when the target server has deployed the custom resource version selection capability. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.
+      // The semantic version selection expression of the custom expert suite, such as ^1.2.3. Use this parameter only when the custom resource version selection capability is deployed on the target server. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.
       shared_ptr<string> versionSelector_ {};
     };
 
@@ -359,9 +416,9 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->callableAgents_ == nullptr
-        && this->description_ == nullptr && this->displayName_ == nullptr && this->expectedVersion_ == nullptr && this->expertSuites_ == nullptr && this->metadata_ == nullptr
-        && this->model_ == nullptr && this->name_ == nullptr && this->publishImmediately_ == nullptr && this->skills_ == nullptr && this->systemPrompt_ == nullptr
-        && this->tools_ == nullptr && this->visibility_ == nullptr && this->visibilityScope_ == nullptr; };
+        && this->description_ == nullptr && this->displayName_ == nullptr && this->expectedVersion_ == nullptr && this->expertSuites_ == nullptr && this->initialConfigOptions_ == nullptr
+        && this->metadata_ == nullptr && this->model_ == nullptr && this->name_ == nullptr && this->publishImmediately_ == nullptr && this->skills_ == nullptr
+        && this->systemPrompt_ == nullptr && this->tools_ == nullptr && this->visibility_ == nullptr && this->visibilityScope_ == nullptr; };
     // callableAgents Field Functions 
     bool hasCallableAgents() const { return this->callableAgents_ != nullptr;};
     void deleteCallableAgents() { this->callableAgents_ = nullptr;};
@@ -399,6 +456,15 @@ namespace Models
     inline vector<UpdateAgentRequest::ExpertSuites> getExpertSuites() { DARABONBA_PTR_GET(expertSuites_, vector<UpdateAgentRequest::ExpertSuites>) };
     inline UpdateAgentRequest& setExpertSuites(const vector<UpdateAgentRequest::ExpertSuites> & expertSuites) { DARABONBA_PTR_SET_VALUE(expertSuites_, expertSuites) };
     inline UpdateAgentRequest& setExpertSuites(vector<UpdateAgentRequest::ExpertSuites> && expertSuites) { DARABONBA_PTR_SET_RVALUE(expertSuites_, expertSuites) };
+
+
+    // initialConfigOptions Field Functions 
+    bool hasInitialConfigOptions() const { return this->initialConfigOptions_ != nullptr;};
+    void deleteInitialConfigOptions() { this->initialConfigOptions_ = nullptr;};
+    inline const UpdateAgentRequest::InitialConfigOptions & getInitialConfigOptions() const { DARABONBA_PTR_GET_CONST(initialConfigOptions_, UpdateAgentRequest::InitialConfigOptions) };
+    inline UpdateAgentRequest::InitialConfigOptions getInitialConfigOptions() { DARABONBA_PTR_GET(initialConfigOptions_, UpdateAgentRequest::InitialConfigOptions) };
+    inline UpdateAgentRequest& setInitialConfigOptions(const UpdateAgentRequest::InitialConfigOptions & initialConfigOptions) { DARABONBA_PTR_SET_VALUE(initialConfigOptions_, initialConfigOptions) };
+    inline UpdateAgentRequest& setInitialConfigOptions(UpdateAgentRequest::InitialConfigOptions && initialConfigOptions) { DARABONBA_PTR_SET_RVALUE(initialConfigOptions_, initialConfigOptions) };
 
 
     // metadata Field Functions 
@@ -475,17 +541,19 @@ namespace Models
 
 
   protected:
-    // The list of callable sub-agent references. For non-empty references, the referenced sub-agents must be visible. The agent cannot reference itself or form a call loop. Omit this parameter if no modification is required. Do not use an empty array to express general retention or clearing semantics.
+    // The list of callable sub-agent references. Non-empty references must be visible, and cannot reference themselves or form call loops. Omit this parameter if no modification is needed. Do not use an empty array to express general retention or clearing semantics.
     shared_ptr<vector<UpdateAgentRequest::CallableAgents>> callableAgents_ {};
     // The description of the agent.
     shared_ptr<string> description_ {};
     // The display name of the agent.
     shared_ptr<string> displayName_ {};
-    // The agent definition version used for concurrency control. We recommend explicitly specifying the AgentVersion you just obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
+    // The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
     shared_ptr<int32_t> expectedVersion_ {};
-    // The list of expert suite references. If omitted, the existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
+    // The list of expert suite references. If omitted, existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
     shared_ptr<vector<UpdateAgentRequest::ExpertSuites>> expertSuites_ {};
-    // The extended metadata. If omitted, the existing metadata is retained. If provided, the business metadata is updated, and the server retains the protected system metadata.
+    // Updates the default configurations of the agent by field. Omitted fields retain their original values. If this object is passed together with the legacy Model parameter, the specified fields in this object override the corresponding legacy values.
+    shared_ptr<UpdateAgentRequest::InitialConfigOptions> initialConfigOptions_ {};
+    // The extended metadata. If omitted, the existing metadata is retained. If passed, the business metadata is updated, and the server retains the protected system metadata.
     Darabonba::Json metadata_ {};
     // The model configuration.
     Darabonba::Json model_ {};
@@ -493,17 +561,20 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // Specifies whether to publish the agent immediately after the update. If this parameter is set to true, the operation saves a new draft version before requesting publication. If this parameter is set to false or omitted, it saves only the definition. Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying to avoid blindly repeating the update.
+    // Specifies whether to publish the agent immediately after the update. Valid values:
+    // - true: Saves a new draft version and then requests publication.
+    // - false or omitted: Saves only the definition.
+    // Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying, instead of blindly repeating the update.
     shared_ptr<bool> publishImmediately_ {};
-    // The list of skill references. Omit this parameter if no modification is required. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.
+    // The list of skill references. Omit this parameter if no modification is needed. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.
     shared_ptr<vector<UpdateAgentRequest::Skills>> skills_ {};
     // The system prompt.
     shared_ptr<string> systemPrompt_ {};
-    // The list of tool references. Omit this parameter if no modification is required. The current new backend retains existing tools even for an empty array. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot include only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.
+    // The list of tool references. Omit this parameter if no modification is needed. The new backend retains existing tools even if an empty array is passed. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot contain only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.
     shared_ptr<vector<UpdateAgentRequest::Tools>> tools_ {};
-    // The visibility level.<br>TENANT: visible within the account.<br>PROJECT: visible to specified projects.<br>USER: visible to specified users.
+    // The visibility level.<br>Valid values:<br>- `TENANT`: Visible within the account.<br>- `PROJECT`: Visible to specified projects.<br>- `USER`: Visible to specified users.
     shared_ptr<string> visibility_ {};
-    // The visibility scope. The corresponding field is used based on the Visibility value.
+    // The visibility scope. The applicable fields depend on the Visibility value.
     shared_ptr<UpdateAgentRequest::VisibilityScope> visibilityScope_ {};
   };
 

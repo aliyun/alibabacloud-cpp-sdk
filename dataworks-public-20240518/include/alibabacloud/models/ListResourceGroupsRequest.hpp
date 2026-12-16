@@ -191,7 +191,7 @@ namespace Models
     shared_ptr<int64_t> projectId_ {};
     // The types of the resource groups to query. **If this parameter is left empty, general-purpose resource groups are queried by default.**
     shared_ptr<vector<string>> resourceGroupTypes_ {};
-    // The fields by which to sort the results. You can sort the results by fields such as scheduled time and start time. The format is \\"Sort field+Sort order (Desc/Asc)\\". Asc can be omitted. Valid values for the sort field:
+    // The fields by which to sort the results. You can sort the results by fields such as scheduled time and start time. The format is \"Sort field+Sort order (Desc/Asc)\". Asc can be omitted. Valid values for the sort field:
     // 
     // - Id (Desc/Asc): The ID of the resource group.
     // - Name (Desc/Asc): The name of the resource group.

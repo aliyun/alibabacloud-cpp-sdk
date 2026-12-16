@@ -84,20 +84,20 @@ namespace Models
 
 
   protected:
-    // The name of the scheduling calendar. Partial match is supported.
+    // The name of the scheduling calendar. Substring match is supported.
     shared_ptr<string> name_ {};
     // The account ID of the owner. Exact match is supported.
     shared_ptr<string> owner_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of items per page. Default value: 10. Valid values: 1 to 100.
+    // The number of entries per page. Default value: 10. Valid values: 1 to 100.
     shared_ptr<int32_t> pageSize_ {};
-    // The workspace ID. Queries the calendars applicable to this workspace, including those applicable to all workspaces. If this parameter is not specified, the calendars of the current tenant are queried.
+    // The workspace ID. Queries the calendars applicable to the workspace, including calendars applicable to all workspaces. If this parameter is not specified, the calendars of the current tenant are queried.
     shared_ptr<int64_t> projectId_ {};
     // The sorting rule. The format is "Field Direction", separated by a space.
     // 
     // - Field: ModifyTime, Name, or Id.
-    // - Direction: Asc for ascending order, or Desc for descending order. If this parameter is not specified, Asc is used.
+    // - Direction: Asc (ascending order) or Desc (descending order). If not specified, the default value is Asc.
     // 
     // Default value: ModifyTime Desc.
     shared_ptr<string> sortBy_ {};

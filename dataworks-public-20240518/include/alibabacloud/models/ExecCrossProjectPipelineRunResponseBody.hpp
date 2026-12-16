@@ -91,11 +91,11 @@ namespace Models
 
 
   protected:
-    // The business response.
+    // The service response.
     shared_ptr<ExecCrossProjectPipelineRunResponseBody::Data> data_ {};
-    // The request ID, which is used to locate and troubleshoot this API call.
+    // The request ID used to locate and troubleshoot the API call.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

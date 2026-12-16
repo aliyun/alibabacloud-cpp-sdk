@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The user identity credential object.
+    // Required when creating an identity credential. You must specify `UserId` (the DataWorks user ID of the target user), `UserType`, and `DataSource`. In `DataSource`, `Type`, `Role`, `UserName`, `Password`, and `InstanceId` are required.
     shared_ptr<string> identifyCredentialShrink_ {};
   };
 

@@ -127,15 +127,14 @@ namespace Models
     shared_ptr<string> categoryUuid_ {};
     // The list of unique IDs of the data assets.
     shared_ptr<string> dataAssetIdsShrink_ {};
-    // The asset type of the data asset.
+    // The data asset type.
     // 
-    // - DataWorks table (ACS::DataWorks::Table)
-    // 
-    // - DataWorks scheduled task (ACS::DataWorks::Task)
+    // - DataWorks table (`ACS::DataWorks::Table`)
+    // - DataWorks scheduled task (`ACS::DataWorks::Task`)
     shared_ptr<string> dataAssetType_ {};
     // The workspace environment to which the data asset belongs. Valid values:
-    // - Dev: development environment
-    // - Prod: production environment
+    // - Dev: Development environment.
+    // - Prod: Production environment.
     shared_ptr<string> envType_ {};
     // The name of the asset. Fuzzy search by name is supported.
     shared_ptr<string> name_ {};
@@ -146,7 +145,7 @@ namespace Models
     // The ID of the workspace.
     shared_ptr<int64_t> projectId_ {};
     // The list of tags associated with the data assets. This parameter is used to filter query results based on tags:
-    // - Multiple values are evaluated with an OR logical operator. For example, if you specify `["key1:v1", "key2:v1", "key3:v1"]`, the system queries data assets that contain at least one of the specified tags.
+    // - Multiple values are evaluated with an OR logical operator. For example, if you specify `["key1:v1", "key2:v1", "key3:v1"]`, the system queries data assets that contain any of the specified tags.
     // - If this parameter is not specified or is left empty, no tag-based filtering is performed.
     shared_ptr<string> tagsShrink_ {};
   };

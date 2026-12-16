@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the custom rule.
+    // The ID of the created alert rule. You can pass this ID to [GetAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule) to query the rule details.
     shared_ptr<int64_t> id_ {};
-    // The request ID, which is used to locate logs and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

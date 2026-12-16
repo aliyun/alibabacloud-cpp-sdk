@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The operation ID, which is used to query the result of the asynchronous node update. You can obtain this ID from the `UpdateTaskAsync` operation.
+    // The ID of the asynchronous update operation. Pass this ID to the `OperationId` parameter of [GetUpdateTaskResult](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetUpdateTaskResult) to query the update result.
     shared_ptr<string> operationId_ {};
-    // The unique ID of the request. If an error occurs, you can use this ID to troubleshoot the issue.
+    // The unique ID of the request. You can use this ID to troubleshoot issues if an error occurs.
     shared_ptr<string> requestId_ {};
   };
 

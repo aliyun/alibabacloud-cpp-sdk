@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The namespace (project space projectId or personal space baseId).
+    // The namespace (project workspace ID).
     // 
     // This parameter is required.
     shared_ptr<string> namespace_ {};

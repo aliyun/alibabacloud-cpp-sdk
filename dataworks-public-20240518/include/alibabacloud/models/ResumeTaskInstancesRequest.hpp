@@ -53,7 +53,7 @@ namespace Models
   protected:
     // The comment.
     shared_ptr<string> comment_ {};
-    // The list of node instance IDs.
+    // The list of IDs of the task instances to resume. You can specify up to 100 IDs at a time. You can obtain the IDs from the `PagingInfo.TaskInstances[].Id` parameter in the response of the [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) operation.
     shared_ptr<vector<int64_t>> ids_ {};
   };
 

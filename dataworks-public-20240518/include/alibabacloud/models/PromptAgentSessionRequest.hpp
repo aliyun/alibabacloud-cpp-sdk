@@ -120,7 +120,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether to hide the prompt from the user. For example, if a user asks a question in the chat dialog box, such as "Sales amount in the last 7 days", and the calling system retrieves business domain knowledge through RAG before calling the API operation to supplement the agent context without displaying it to the user, set this parameter to true.
+          // Specifies whether to hide the prompt from the user. For example, if a user asks a question in the chat dialog box, such as "Sales in the last 7 days", and the calling system retrieves some business domain knowledge through RAG before calling the API operation, this knowledge needs to be added to the agent context but not displayed to the user. In this case, you can set this value to true.
           shared_ptr<bool> hide_ {};
         };
 
@@ -195,7 +195,7 @@ namespace Models
       protected:
         // The file description.
         shared_ptr<string> description_ {};
-        // The DataWorks extended prompt metadata.
+        // The prompt metadata extended by DataWorks.
         shared_ptr<Prompt::Meta> meta_ {};
         // The MIME type of the file.
         shared_ptr<string> mimeType_ {};
@@ -203,13 +203,13 @@ namespace Models
         shared_ptr<string> name_ {};
         // The size of the file, in bytes.
         // 
-        // Valid only when Type is set to `resource_link`.
+        // Takes effect only when Type is set to `resource_link`.
         shared_ptr<int64_t> size_ {};
-        // **Text content**
+        // **The text content.**
         shared_ptr<string> text_ {};
         // The file title.
         shared_ptr<string> title_ {};
-        // **Content block type**
+        // **The content block type.**
         shared_ptr<string> type_ {};
         // The URI of the file.
         shared_ptr<string> uri_ {};
@@ -219,9 +219,13 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const Meta& obj) { 
           DARABONBA_ANY_TO_JSON(Context, context_);
+          DARABONBA_PTR_TO_JSON(EnableFollowupSuggestions, enableFollowupSuggestions_);
+          DARABONBA_PTR_TO_JSON(InitialConfigOptions, initialConfigOptions_);
         };
         friend void from_json(const Darabonba::Json& j, Meta& obj) { 
           DARABONBA_ANY_FROM_JSON(Context, context_);
+          DARABONBA_PTR_FROM_JSON(EnableFollowupSuggestions, enableFollowupSuggestions_);
+          DARABONBA_PTR_FROM_JSON(InitialConfigOptions, initialConfigOptions_);
         };
         Meta() = default ;
         Meta(const Meta &) = default ;
@@ -234,7 +238,63 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->context_ == nullptr; };
+        class InitialConfigOptions : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const InitialConfigOptions& obj) { 
+            DARABONBA_PTR_TO_JSON(Mode, mode_);
+            DARABONBA_PTR_TO_JSON(Model, model_);
+            DARABONBA_PTR_TO_JSON(ReasoningEffort, reasoningEffort_);
+          };
+          friend void from_json(const Darabonba::Json& j, InitialConfigOptions& obj) { 
+            DARABONBA_PTR_FROM_JSON(Mode, mode_);
+            DARABONBA_PTR_FROM_JSON(Model, model_);
+            DARABONBA_PTR_FROM_JSON(ReasoningEffort, reasoningEffort_);
+          };
+          InitialConfigOptions() = default ;
+          InitialConfigOptions(const InitialConfigOptions &) = default ;
+          InitialConfigOptions(InitialConfigOptions &&) = default ;
+          InitialConfigOptions(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~InitialConfigOptions() = default ;
+          InitialConfigOptions& operator=(const InitialConfigOptions &) = default ;
+          InitialConfigOptions& operator=(InitialConfigOptions &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->mode_ == nullptr
+        && this->model_ == nullptr && this->reasoningEffort_ == nullptr; };
+          // mode Field Functions 
+          bool hasMode() const { return this->mode_ != nullptr;};
+          void deleteMode() { this->mode_ = nullptr;};
+          inline string getMode() const { DARABONBA_PTR_GET_DEFAULT(mode_, "") };
+          inline InitialConfigOptions& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
+
+
+          // model Field Functions 
+          bool hasModel() const { return this->model_ != nullptr;};
+          void deleteModel() { this->model_ = nullptr;};
+          inline string getModel() const { DARABONBA_PTR_GET_DEFAULT(model_, "") };
+          inline InitialConfigOptions& setModel(string model) { DARABONBA_PTR_SET_VALUE(model_, model) };
+
+
+          // reasoningEffort Field Functions 
+          bool hasReasoningEffort() const { return this->reasoningEffort_ != nullptr;};
+          void deleteReasoningEffort() { this->reasoningEffort_ = nullptr;};
+          inline string getReasoningEffort() const { DARABONBA_PTR_GET_DEFAULT(reasoningEffort_, "") };
+          inline InitialConfigOptions& setReasoningEffort(string reasoningEffort) { DARABONBA_PTR_SET_VALUE(reasoningEffort_, reasoningEffort) };
+
+
+        protected:
+          // Supports plan, default, auto-edit, auto, and yolo. The permission mode is not changed due to model downgrade.
+          shared_ptr<string> mode_ {};
+          // Specifies the model identifier to use for the current turn. If the model is offline, the runtime attempts to use the currently available default model.
+          shared_ptr<string> model_ {};
+          // Supports none, default, low, medium, high, xhigh, and max. If the selected model does not support the specified reasoning effort, the default value of the model is used.
+          shared_ptr<string> reasoningEffort_ {};
+        };
+
+        virtual bool empty() const override { return this->context_ == nullptr
+        && this->enableFollowupSuggestions_ == nullptr && this->initialConfigOptions_ == nullptr; };
         // context Field Functions 
         bool hasContext() const { return this->context_ != nullptr;};
         void deleteContext() { this->context_ = nullptr;};
@@ -244,9 +304,29 @@ namespace Models
         inline Meta& setContext(Darabonba::Json && context) { DARABONBA_SET_RVALUE(context_, context) };
 
 
+        // enableFollowupSuggestions Field Functions 
+        bool hasEnableFollowupSuggestions() const { return this->enableFollowupSuggestions_ != nullptr;};
+        void deleteEnableFollowupSuggestions() { this->enableFollowupSuggestions_ = nullptr;};
+        inline bool getEnableFollowupSuggestions() const { DARABONBA_PTR_GET_DEFAULT(enableFollowupSuggestions_, false) };
+        inline Meta& setEnableFollowupSuggestions(bool enableFollowupSuggestions) { DARABONBA_PTR_SET_VALUE(enableFollowupSuggestions_, enableFollowupSuggestions) };
+
+
+        // initialConfigOptions Field Functions 
+        bool hasInitialConfigOptions() const { return this->initialConfigOptions_ != nullptr;};
+        void deleteInitialConfigOptions() { this->initialConfigOptions_ = nullptr;};
+        inline const Meta::InitialConfigOptions & getInitialConfigOptions() const { DARABONBA_PTR_GET_CONST(initialConfigOptions_, Meta::InitialConfigOptions) };
+        inline Meta::InitialConfigOptions getInitialConfigOptions() { DARABONBA_PTR_GET(initialConfigOptions_, Meta::InitialConfigOptions) };
+        inline Meta& setInitialConfigOptions(const Meta::InitialConfigOptions & initialConfigOptions) { DARABONBA_PTR_SET_VALUE(initialConfigOptions_, initialConfigOptions) };
+        inline Meta& setInitialConfigOptions(Meta::InitialConfigOptions && initialConfigOptions) { DARABONBA_PTR_SET_RVALUE(initialConfigOptions_, initialConfigOptions) };
+
+
       protected:
-        // A map. In custom agent scenarios, you can use this value to replace specific placeholder parameters.
+        // The map type. In custom agent scenarios, some placeholder parameters can be replaced by using this value.
         Darabonba::Json context_ {};
+        // Applies only to Data Agent runtimes that support turn-level configuration. A value of true requests up to three suggestions, false disables suggestions for the current turn, and omitting or passing null inherits the runtime settings. This value applies only to the current turn and is not saved as a session configuration. Subscribe to followup_suggestion through GetAgentSessionEvents, and display the suggestions for the current turn after receiving the successful final state of the Prompt. The absence of suggestions does not affect the completion of the response.
+        shared_ptr<bool> enableFollowupSuggestions_ {};
+        // Model, Mode, and ReasoningEffort can be specified independently to overwrite the session and agent default configurations by field. These values participate only in the configuration parse for the current turn and are not saved as default values for the session or agent.
+        shared_ptr<Meta::InitialConfigOptions> initialConfigOptions_ {};
       };
 
       virtual bool empty() const override { return this->meta_ == nullptr
@@ -278,7 +358,7 @@ namespace Models
 
     protected:
       // The extended metadata.
-      // >Notice: If the agent name bound to the specified session is dataworks_ai_assistant_agent (AI Assistant Service), you must provide the instance ID of the AI Assistant Service in the Context.agent.instanceId field of the extended metadata.</notice>
+      // >Notice: If the name of the agent bound to the specified session is dataworks_ai_assistant_agent (AI Assistant Service), you must provide the instance ID of the AI Assistant Service in the Context.agent.instanceId field of the extended metadata.</notice>
       shared_ptr<Params::Meta> meta_ {};
       // The array of user message content blocks. For more information, see https://agentclientprotocol.com/protocol/content.
       shared_ptr<vector<Params::Prompt>> prompt_ {};
@@ -312,7 +392,7 @@ namespace Models
 
 
   protected:
-    // The ID passed by the requester, which is echoed back as is.
+    // The ID passed by the requester. This value is echoed back as is.
     shared_ptr<string> id_ {};
     // The JSON-RPC version. Fixed to 2.0.
     shared_ptr<string> jsonrpc_ {};

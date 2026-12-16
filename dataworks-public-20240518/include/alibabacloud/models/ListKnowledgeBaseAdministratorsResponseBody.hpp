@@ -117,9 +117,9 @@ namespace Models
 
 
       protected:
-        // The creation time of the record, represented as a UNIX timestamp in milliseconds.
+        // The time when the record was created, represented as a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
-        // The display name of the user. This field is optional and is not used to verify the user’s identity.
+        // The display name of the user. This parameter is optional and is not used to identify the user.
         shared_ptr<string> displayName_ {};
         // The ID of the knowledge base.
         shared_ptr<string> knowledgeBaseId_ {};
@@ -155,9 +155,9 @@ namespace Models
     protected:
       // The administrators on the current page, excluding the owner.
       shared_ptr<vector<Data::KnowledgeBaseAdministrators>> knowledgeBaseAdministrators_ {};
-      // The maximum number of entries per page used for the current request. If the input parameter is omitted, the value is 20. This is not the actual number of entries returned on the current page.
+      // The maximum number of entries per page used for this request. If the input parameter is omitted, the value is 20. This is not the actual number of entries returned on the current page.
       shared_ptr<int32_t> maxResults_ {};
-      // The cursor for the next page. If no subsequent pages exist, null is returned.
+      // The pagination token for the next page. If no subsequent pages exist, null is returned.
       shared_ptr<string> nextToken_ {};
     };
 

@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The updated version number.
+    // The updated version number. The version number increments by 1 after each successful update. You can call the [ListCalendarVersions](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCalendarVersions) operation to query the version history.
     shared_ptr<int32_t> version_ {};
   };
 

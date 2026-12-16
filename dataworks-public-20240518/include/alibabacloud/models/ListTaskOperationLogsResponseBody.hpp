@@ -141,23 +141,21 @@ namespace Models
 
 
       protected:
-        // The time when the operation logs are generated.
-        // 
-        // The format is a 13-digit number, such as `1710239005403`.
+        // The time when the operation was performed. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
         // The object type. Valid values:
-        // - Task: task.
-        // - TaskInstance: task instance.
+        // - Task: task
+        // - TaskInstance: task instance
         shared_ptr<string> objectType_ {};
-        // The operation content.
+        // The content of the operation.
         shared_ptr<string> operationContent_ {};
-        // The operation sequence number.
+        // The serial number of the operation.
         shared_ptr<int64_t> operationSeq_ {};
-        // The ID of the operated task.
+        // The ID of the task on which the operation was performed.
         shared_ptr<int64_t> taskId_ {};
-        // The ID of the operated task instance.
+        // The ID of the task instance on which the operation was performed.
         shared_ptr<int64_t> taskInstanceId_ {};
-        // The account ID of the operator.
+        // The ID of the account that performed the operation.
         shared_ptr<string> user_ {};
       };
 
@@ -200,7 +198,7 @@ namespace Models
       shared_ptr<int32_t> pageNumber_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries.
+      // The total number of operation logs for the scheduled task on the specified date.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -225,7 +223,7 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<ListTaskOperationLogsResponseBody::PagingInfo> pagingInfo_ {};
-    // The request ID, which is used to locate logs and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

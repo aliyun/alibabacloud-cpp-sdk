@@ -71,11 +71,11 @@ namespace Models
 
 
     protected:
-      // The change record ID.
+      // The ID of the change record.
       shared_ptr<int64_t> changeRecordId_ {};
-      // Indicates whether the operation succeeded. Valid values:
-      // - success: The update succeeded.
-      // - fail: The update failed.
+      // Indicates whether the operation is successful. Valid values:
+      // - success: The update is successful.
+      // - fail: The update fails.
       shared_ptr<string> status_ {};
     };
 
@@ -109,7 +109,7 @@ namespace Models
     shared_ptr<UpdateComputeResourceAuthUserMappingsResponseBody::Data> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

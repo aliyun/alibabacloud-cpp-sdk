@@ -225,33 +225,33 @@ namespace Models
 
 
       protected:
-        // The default value for the Basic edition.
+        // The default value for Basic Edition.
         Darabonba::Json basicEditionDefaultValue_ {};
-        // The value range for the Basic edition, specified as `[min, max]`.
+        // The valid value interval [min, max] for Basic Edition.
         shared_ptr<vector<int32_t>> basicEditionIntervalValue_ {};
-        // The controller identifier. For valid values, see the list of controllers for each schema.
+        // The control item identifier. For valid values, see the control item list for each schema.
         shared_ptr<string> controller_ {};
-        // The data type of the controller\\"s value. Valid values: `Boolean`, `Integer`, `Long`, and `String`.
+        // The controller value type (Boolean, Integer, Long, or String).
         shared_ptr<string> controllerValueType_ {};
         // The display name.
         shared_ptr<string> displayName_ {};
         // The English display name.
         shared_ptr<string> displayNameEn_ {};
-        // Indicates whether the controller is enabled.
+        // Specifies whether to enable the control item.
         shared_ptr<bool> enable_ {};
-        // The default value for the Enterprise edition.
+        // The default value for Enterprise Edition.
         Darabonba::Json enterpriseEditionDefaultValue_ {};
-        // The value range for the Enterprise edition, specified as `[min, max]`.
+        // The valid value interval [min, max] for Enterprise Edition.
         shared_ptr<vector<int32_t>> enterpriseEditionIntervalValue_ {};
-        // The default value for the Professional edition.
+        // The default value for Professional Edition.
         Darabonba::Json professionalEditionDefaultValue_ {};
-        // The value range for the Professional edition, specified as `[min, max]`.
+        // The valid value interval [min, max] for Professional Edition.
         shared_ptr<vector<int32_t>> professionalEditionIntervalValue_ {};
-        // The default value for the Standard edition.
+        // The default value for Standard Edition.
         Darabonba::Json standardEditionDefaultValue_ {};
-        // The value range for the Standard edition, specified as `[min, max]`.
+        // The valid value interval [min, max] for Standard Edition.
         shared_ptr<vector<int32_t>> standardEditionIntervalValue_ {};
-        // The user-configured value. The type of this value is determined by the `ControllerValueType` parameter.
+        // The user-configured value. The data type depends on ControllerValueType.
         Darabonba::Json userConfigValue_ {};
       };
 
@@ -266,9 +266,9 @@ namespace Models
 
 
     protected:
-      // A list of controllers.
+      // The list of control items.
       // 
-      // Note: The valid controllers depend on the selected schema. For more information, see the controller definition and the list of controllers for each schema.
+      // Note: Valid control items depend on the selected schema. Refer to the controller definition and the control item list for each schema.
       // 
       // This parameter is required.
       shared_ptr<vector<Content::Controllers>> controllers_ {};
@@ -323,9 +323,9 @@ namespace Models
 
 
   protected:
-    // A client token to ensure request idempotence.
+    // The idempotence parameter. Used to prevent duplicate operations caused by multiple calls.
     shared_ptr<string> clientToken_ {};
-    // The policy content, which is constrained by the `SecurityStrategySchema`.
+    // The policy content. The content is constrained by SecurityStrategySchema.
     // 
     // This parameter is required.
     shared_ptr<UpdateSecurityStrategyRequest::Content> content_ {};
@@ -337,7 +337,7 @@ namespace Models
     shared_ptr<int64_t> id_ {};
     // **The policy name.**
     shared_ptr<string> name_ {};
-    // **A list of associated workspace IDs.**
+    // **The list of associated workspace IDs.**
     shared_ptr<vector<int64_t>> workspaces_ {};
   };
 

@@ -96,7 +96,7 @@ namespace Models
 
 
     protected:
-      // The expiration time of the UploadUrl, represented as a UNIX timestamp in milliseconds. The maximum validity period is 30 minutes, subject to the upper limit of the OSS signature configuration and the remaining time of the session. This field prevails.
+      // The expiration time of the upload URL, represented as a UNIX timestamp in milliseconds. The maximum validity period is 30 minutes, subject to the upper limit of the OSS signature configuration and the remaining session time. Use the value of this field as the actual expiration time.
       shared_ptr<int64_t> expiresAt_ {};
       // The HTTP headers that must be included in the direct upload request. The key is the actual header name, and the value is the header value.
       shared_ptr<map<string, string>> requiredHeaders_ {};
@@ -146,13 +146,13 @@ namespace Models
 
 
   protected:
-    // The business error code, which is used to determine the error type when the request fails.
+    // The business error code. You can use this code to determine the error type when the request fails.
     shared_ptr<string> code_ {};
     // The business data returned when the request is successful.
     shared_ptr<CreateKnowledgeObjectUploadResponseBody::Data> data_ {};
     // The error message returned when the request fails.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request, which can be used to troubleshoot issues.
+    // The unique identifier of the request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

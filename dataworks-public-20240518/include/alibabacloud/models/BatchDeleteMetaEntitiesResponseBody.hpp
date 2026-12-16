@@ -61,11 +61,11 @@ namespace Models
 
 
   protected:
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of entity deletion results, which returns the success status and failure reason for each entity.
+    // The list of entity deletion results. This parameter returns the success status and failure reason for each entity.
     shared_ptr<vector<MetaEntityWriteResult>> results_ {};
-    // Indicates whether the request is successful. When some entities fail, this field still returns true. Check Results[].Success and Results[].ErrorMessage for individual results.
+    // Indicates whether the request was successful. If some entities fail to be deleted, this parameter still returns true. For the result of each entity, see the Success and ErrorMessage parameters in the Results array.
     shared_ptr<bool> success_ {};
   };
 

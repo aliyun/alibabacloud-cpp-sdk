@@ -142,18 +142,18 @@ namespace Models
       protected:
         // The cron expression. This parameter takes effect only when Type is set to Scheduler.
         shared_ptr<string> cron_ {};
-        // The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+        // The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
         shared_ptr<string> endTime_ {};
-        // The run mode when the task is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
-        // - Pause: Paused.
-        // - Skip: Dry run.
-        // - Normal: Normal execution.
+        // The execution mode when triggered. This parameter takes effect only when type is set to Scheduler. Valid values:
+        // - Pause: Pauses the task.
+        // - Skip: Performs a dry run.
+        // - Normal: Runs the task normally.
         shared_ptr<string> recurrence_ {};
-        // The start time for periodic triggers. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+        // The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
         shared_ptr<string> startTime_ {};
         // The trigger type. Valid values:
-        // - Scheduler: Triggered by a scheduling cycle.
-        // - Manual: Manually triggered.
+        // - `Scheduler`: triggered by a scheduling cycle
+        // - `Manual`: triggered manually
         shared_ptr<string> type_ {};
       };
 
@@ -250,11 +250,11 @@ namespace Models
 
 
       protected:
-        // The number of compute units (CUs) consumed by the task run configuration.
+        // The CU consumption configured for node execution.
         shared_ptr<string> cu_ {};
-        // The ID of the image configured for task execution.
+        // The ID of the image configured for node execution.
         shared_ptr<string> image_ {};
-        // The identifier of the scheduling resource group configured for task execution.
+        // The identifier of the scheduling resource group configured for node execution.
         shared_ptr<string> resourceGroupId_ {};
       };
 
@@ -396,36 +396,37 @@ namespace Models
     protected:
       // The associated data source information.
       shared_ptr<Tasks::DataSource> dataSource_ {};
-      // The description of the task.
+      // The description.
       shared_ptr<string> description_ {};
-      // The project environment. Valid values:
-      // - Prod: Production.
-      // - Dev: Development.
+      // The workspace environment. Valid values:
+      // 
+      // - `Prod`: production
+      // - `Dev`: development
       shared_ptr<string> envType_ {};
-      // The ID of the task.
+      // The ID of the node to update. You can obtain the ID from the `PagingInfo.Tasks[].Id` parameter returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
       // 
       // This parameter is required.
       shared_ptr<int64_t> id_ {};
-      // The name of the task.
+      // The name.
       shared_ptr<string> name_ {};
-      // The account ID of the task owner.
+      // The account ID of the node owner.
       shared_ptr<string> owner_ {};
-      // The retry time interval, in seconds.
+      // The retry interval, in seconds.
       shared_ptr<int32_t> rerunInterval_ {};
-      // Specifies whether the task can be rerun. Valid values:
-      // - AllDenied: The task cannot be rerun after either success or failure.
-      // - FailureAllowed: The task can be rerun only after failure.
-      // - AllAllowed: The task can be rerun after either success or failure.
+      // The configuration that specifies whether a node can be rerun. Valid values:
+      // - AllDenied: The node cannot be rerun regardless of success or failure.
+      // - FailureAllowed: The node can be rerun only if it fails.
+      // - AllAllowed: The node can be rerun regardless of success or failure.
       shared_ptr<string> rerunMode_ {};
-      // The number of retries. This parameter takes effect only when the task is configured to allow reruns.
+      // The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
       shared_ptr<int32_t> rerunTimes_ {};
-      // The runtime environment configurations, such as the resource group information.
+      // The runtime environment configuration, such as the resource group information.
       shared_ptr<Tasks::RuntimeResource> runtimeResource_ {};
-      // The list of task tags.
+      // The list of node tags.
       shared_ptr<vector<Tasks::Tags>> tags_ {};
-      // The timeout period for task execution, in seconds. The value must be greater than 3600.
+      // The timeout period for node execution, in seconds. The scheduling system uses this configuration in whole hours. The specified number of seconds is rounded down to the nearest hour.
       shared_ptr<int32_t> timeout_ {};
-      // The task trigger type.
+      // The trigger mode of the node.
       shared_ptr<Tasks::Trigger> trigger_ {};
     };
 
@@ -448,9 +449,9 @@ namespace Models
 
 
   protected:
-    // The remarks.
+    // The comment.
     shared_ptr<string> comment_ {};
-    // The list of tasks.
+    // The list of nodes to update. You can specify up to 50 nodes at a time. For each node, specify the node ID and the fields to be updated.
     shared_ptr<vector<BatchUpdateTasksRequest::Tasks>> tasks_ {};
   };
 

@@ -187,16 +187,17 @@ namespace Models
           // The end time of the trigger validity period. The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. This example does not include a time zone identifier.
           shared_ptr<string> endTime_ {};
           // The trigger ID.
-          // >Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+          // 
+          // >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.** The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
           shared_ptr<string> id_ {};
           // The start time of the trigger validity period. The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. This example does not include a time zone identifier.
           shared_ptr<string> startTime_ {};
           // The time zone.
           shared_ptr<string> timezone_ {};
           // The trigger type. Valid values:
-          // - Scheduler: periodic scheduling.
-          // - Manual: manual trigger.
-          // - Steaming: streaming task.
+          // - Scheduler: Periodic scheduling.
+          // - Manual: Manual trigger.
+          // - Steaming: Streaming task.
           shared_ptr<string> type_ {};
         };
 
@@ -309,20 +310,20 @@ namespace Models
 
 
         protected:
-          // The mode for generating instances. Valid values:
+          // The mode in which instances are generated.
           // - T+1
           // - Immediately
           shared_ptr<string> instanceMode_ {};
-          // The retry time interval, in milliseconds.
+          // The retry time interval. Unit: milliseconds.
           shared_ptr<int32_t> rerunInterval_ {};
-          // The rerun mode. Valid values:
+          // The rerun mode.
           // - Allowed
           // - Denied
           // - FailureAllowed
           shared_ptr<string> rerunMode_ {};
           // The number of retries.
           shared_ptr<int32_t> rerunTimes_ {};
-          // The timeout period.
+          // The timeout period. Unit: seconds.
           shared_ptr<int32_t> timeout_ {};
         };
 
@@ -377,7 +378,7 @@ namespace Models
 
 
           protected:
-            // The command used to distinguish node types.
+            // The command, which is used to distinguish node types.
             shared_ptr<string> command_ {};
           };
 
@@ -408,7 +409,8 @@ namespace Models
 
         protected:
           // The script ID.
-          // >Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+          // 
+          // >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.** The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
           shared_ptr<string> id_ {};
           // The script path.
           shared_ptr<string> path_ {};
@@ -542,7 +544,7 @@ namespace Models
 
 
             protected:
-              // The node output.
+              // The output of the node.
               shared_ptr<string> output_ {};
             };
 
@@ -605,19 +607,19 @@ namespace Models
             shared_ptr<string> artifactType_ {};
             // The ID of the variable.
             // 
-            // >Notice: This field is of the Long type in SDK versions earlier than 8.0.0, and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+            // >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
             shared_ptr<string> id_ {};
             // The name of the variable.
             shared_ptr<string> name_ {};
             // The node to which the variable belongs.
             shared_ptr<Variables::Node> node_ {};
-            // The scope of the variable. Valid values:
+            // The scope of the variable.
             // - NodeParameter
             // - NodeContext
             // - Workflow
             // - Workspace
             shared_ptr<string> scope_ {};
-            // The type of the variable. Valid values:
+            // The type of the variable.
             // - NoKvVariableExpression
             // - Constant
             // - PassThrough
@@ -698,7 +700,7 @@ namespace Models
 
 
           protected:
-            // The node output.
+            // The output of the node.
             shared_ptr<string> data_ {};
             // The name of the destination data table generated by the node. This field provides a semantic name that is easy to understand and helps users quickly identify the output content. It is used only for display and remarks, and has no actual logical constraints.
             shared_ptr<string> refTableName_ {};
@@ -824,7 +826,7 @@ namespace Models
 
 
             protected:
-              // The node output.
+              // The output of the node.
               shared_ptr<string> output_ {};
             };
 
@@ -887,7 +889,7 @@ namespace Models
             shared_ptr<string> artifactType_ {};
             // The ID of the variable.
             // 
-            // >Notice: This field is of the Long type in SDK versions earlier than 8.0.0, and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+            // >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
             shared_ptr<string> id_ {};
             // The name of the variable.
             shared_ptr<string> name_ {};
@@ -980,7 +982,7 @@ namespace Models
 
 
           protected:
-            // The node output.
+            // The output of the node.
             shared_ptr<string> data_ {};
             // The name of the destination data table generated by the node. This field provides a semantic name that is easy to understand and helps users quickly identify the output content. It is used only for display and remarks, and has no actual logical constraints.
             shared_ptr<string> refTableName_ {};
@@ -1216,19 +1218,20 @@ namespace Models
         // The description of the node.
         shared_ptr<string> description_ {};
         // The unique identifier of the data development node.
-        // >Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+        // 
+        // >Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.** The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
         shared_ptr<string> id_ {};
-        // The node input.
+        // The node inputs.
         shared_ptr<Nodes::Inputs> inputs_ {};
         // The timestamp when the data development node was last modified.
         shared_ptr<int64_t> modifyTime_ {};
         // The name of the node.
         shared_ptr<string> name_ {};
-        // The node output.
+        // The output of the node.
         shared_ptr<Nodes::Outputs> outputs_ {};
         // The owner of the data development node.
         shared_ptr<string> owner_ {};
-        // The ID of the DataWorks workspace. You can logon to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace storage management page to view the ID.
+        // The ID of the DataWorks workspace. You can logon to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the storage management page to view the ID.
         shared_ptr<int64_t> projectId_ {};
         // The scheduling type. Valid values:
         // - Normal: The node runs normally.
@@ -1241,7 +1244,7 @@ namespace Models
         shared_ptr<Nodes::Script> script_ {};
         // The scheduling policy.
         shared_ptr<Nodes::Strategy> strategy_ {};
-        // The tag information. This field is currently not used.
+        // The tag information. This field is not used.
         shared_ptr<vector<Nodes::Tags>> tags_ {};
         // The ID of the scheduling task.
         shared_ptr<int64_t> taskId_ {};
@@ -1286,9 +1289,9 @@ namespace Models
       shared_ptr<vector<PagingInfo::Nodes>> nodes_ {};
       // The page number of the requested data.
       shared_ptr<string> pageNumber_ {};
-      // The number of entries displayed per page.
+      // The number of entries returned per page.
       shared_ptr<string> pageSize_ {};
-      // The total number of entries that meet the conditions.
+      // The total number of entries that meet the specified conditions.
       shared_ptr<string> totalCount_ {};
     };
 

@@ -95,19 +95,19 @@ namespace Models
     protected:
       // The resource type.
       // 
-      // Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+      // Note: The resource types supported by the system for applications are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
       // 
-      // For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+      // Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
       shared_ptr<string> defSchema_ {};
       // The resource parsing version is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).version.
       // 
-      // [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+      // [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
       shared_ptr<string> defVersion_ {};
       // The resource metadata.
       // 
       // Note: The metadata is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources. A valid resource declaration must include the full-path metadata declaration from level 0 to the validLeaf level.
       // 
-      // For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+      // Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
       Darabonba::Json metaData_ {};
     };
 
@@ -179,13 +179,13 @@ namespace Models
   protected:
     // Filters by resource type.
     // 
-    // Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+    // Note: The resource types supported by the system for applications are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
     // 
-    // For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+    // Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
     // 
     // This parameter is required.
     shared_ptr<string> defSchema_ {};
-    // The end of the request submission time range, as a timestamp in milliseconds.
+    // The end of the application submission time range, as a timestamp in milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
@@ -193,31 +193,31 @@ namespace Models
     shared_ptr<string> nextToken_ {};
     // The number of entries per page. Default value: 10. Maximum value: 200.
     shared_ptr<int32_t> pageSize_ {};
-    // Filters by exact or generalized resource. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
+    // Performs exact or generalized filtering based on resources. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
     // 
-    // For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+    // Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
     shared_ptr<ListMyApplicationsRequest::Resource> resource_ {};
-    // Filters by least privilege resource type.
+    // Filters by the least privilege resource type.
     // 
     // Note: The least privilege resource types are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources[*].isValidLeaf being true.
     // 
-    // For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+    // Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
     // 
     // This parameter is required.
     shared_ptr<vector<string>> resourceType_ {};
-    // The start of the request submission time range, as a timestamp in milliseconds.
+    // The start of the application submission time range, as a timestamp in milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};
     // Filters by approval status. Valid values:
     // 
-    // - WaitApproval: pending approval
-    // - Confirmed: pending authorization
-    // - RejectApproval: approval rejected
-    // - AuthorizeSucceed: authorization succeeded
-    // - AuthorizeFailed: authorization failed
-    // - Deleted: deleted
-    // - Canceled: withdrawn
+    // - WaitApproval: Pending approval.
+    // - Confirmed: Pending authorization.
+    // - RejectApproval: Approval rejected.
+    // - AuthorizeSucceed: Authorization succeeded.
+    // - AuthorizeFailed: Authorization failed.
+    // - Deleted: Deleted.
+    // - Canceled: Withdrawn.
     shared_ptr<vector<string>> statuses_ {};
   };
 

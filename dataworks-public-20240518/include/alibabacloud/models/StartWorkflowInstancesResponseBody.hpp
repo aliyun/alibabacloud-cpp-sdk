@@ -52,9 +52,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request. You can use this ID to locate logs and troubleshoot issues.
+    // The request ID. You can use this ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The results of the batch operation. The data structure is a map where the key is the workflow instance ID and the value is the result information.
+    // The results of the batch start operation, where each key is a workflow instance ID. For each item, the `Success` field indicates whether the operation on the instance succeeded, and the `Message` field provides the result description.
     shared_ptr<map<string, SuccessInfoValue>> successInfo_ {};
   };
 

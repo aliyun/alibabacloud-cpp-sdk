@@ -187,7 +187,7 @@ namespace Models
       shared_ptr<string> status_ {};
       // The number of tables that are successfully transferred.
       shared_ptr<int32_t> successCount_ {};
-      // The total number of tables in the batch.
+      // The total number of tables in the current batch.
       shared_ptr<int32_t> totalCount_ {};
     };
 

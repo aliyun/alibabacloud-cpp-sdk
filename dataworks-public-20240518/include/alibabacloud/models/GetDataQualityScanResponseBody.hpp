@@ -119,15 +119,12 @@ namespace Models
 
 
       protected:
-        // If the trigger mode is set to BySchedule, the scheduling task ID must be specified.
+        // The IDs of the scheduled nodes that trigger the data quality scan when the trigger method is set to BySchedule.
         shared_ptr<vector<int64_t>> taskIds_ {};
-        // The trigger mode of the monitoring task.
+        // The trigger method of the data quality scan. Valid values:
         // 
-        // Valid values:
-        // 
-        // - ByManual: Manual trigger. This is the default setting.
-        // 
-        // - BySchedule: Triggered by a scheduled task instance.
+        // - ByManual: manually triggered, which is the default value.
+        // - BySchedule: triggered by a scheduled node instance.
         shared_ptr<string> type_ {};
       };
 
@@ -178,11 +175,11 @@ namespace Models
 
 
       protected:
-        // Reserved compute units (CU) for the resource group.
+        // The reserved compute units (CUs) of the resource group.
         shared_ptr<float> cu_ {};
-        // The resource group ID.
+        // The ID of the resource group.
         shared_ptr<string> id_ {};
-        // The image ID used in the runtime configuration.
+        // The ID of the image used for the runtime configuration.
         shared_ptr<string> image_ {};
       };
 
@@ -224,9 +221,9 @@ namespace Models
 
 
       protected:
-        // The parameter value.
+        // The name of the parameter.
         shared_ptr<string> name_ {};
-        // The parameter name.
+        // The value of the parameter.
         shared_ptr<string> value_ {};
       };
 
@@ -268,15 +265,13 @@ namespace Models
 
 
       protected:
-        // The Hook trigger condition. The hook will run if the condition is met. Currently, only one type of expression syntax is supported:
+        // The trigger condition of the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:
         // 
-        // - You can specify multiple combinations of rule severity levels and validation statuses using an expression such as `results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }`. This expression means the condition is met if any executed rule has a result of Fail with severity Normal, Error with severity High, or Warn with severity High. In the condition expression, the values of severity and status are predefined enums. The values of severity must match those defined in the Spec, and the values of status must match those in DataQualityResult.
+        // - Specify multiple groups of rule severity levels and rule check statuses. For example, `results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }` indicates that when you execute the rules, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The enumerations of severity in the conditional expression are consistent with those in the spec, and the enumerations of status are consistent with those in DataQualityResult.
         shared_ptr<string> condition_ {};
-        // The type of the Hook.
+        // The type of the hook. Valid values:
         // 
-        // Valid values:
-        // 
-        // - BlockTaskInstance: BlockTaskInstance: Blocks the scheduling of the task instance.
+        // - BlockTaskInstance: blocks the scheduling of the node instance.
         shared_ptr<string> type_ {};
       };
 
@@ -354,19 +349,15 @@ namespace Models
 
 
         protected:
-          // The type of the compute engine. Only EMR compute engines support these settings.
-          // 
-          // Valid values:
+          // The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:
           // 
           // - Hive: Hive SQL
-          // 
           // - Spark: Spark SQL
-          // 
           // - Kyuubi
           shared_ptr<string> engine_ {};
-          // Additional Hive engine parameters. Currently, only the mapreduce.job.queuename parameter is supported.
+          // The additional parameter settings when the Hive engine is used. Currently, only the queue can be configured by using mapreduce.job.queuename.
           Darabonba::Json hiveConf_ {};
-          // Additional Spark engine parameters. Currently, only the spark.yarn.queue parameter is supported.
+          // The additional parameter settings when the Spark engine is used. Currently, only the queue can be configured by using spark.yarn.queue.
           Darabonba::Json sparkConf_ {};
         };
 
@@ -396,17 +387,14 @@ namespace Models
 
 
       protected:
-        // The workspace environment to which the compute engine belongs.
+        // The workspace environment to which the compute engine belongs. Valid values:
         // 
-        // Valid values:
-        // 
-        // - Prod: production environment .
-        // 
-        // - Dev: development environment.
+        // - Prod: production environment
+        // - Dev: development environment
         shared_ptr<string> envType_ {};
-        // The name of the compute engine, which is a unique identifier.
+        // The name of the compute engine, which serves as a unique identifier.
         shared_ptr<string> name_ {};
-        // More settings for data quality monitor at runtime.
+        // The additional settings for the data quality scan at runtime.
         shared_ptr<ComputeResource::Runtime> runtime_ {};
       };
 
@@ -530,35 +518,35 @@ namespace Models
 
 
     protected:
-      // The compute engine used at runtime. Optional. If not specified, the data source defined in the Spec is used.
+      // The compute engine used when the data quality scan runs. This parameter can be left empty. If it is not specified, the data source connection specified in the spec is used.
       shared_ptr<DataQualityScan::ComputeResource> computeResource_ {};
-      // The creation time of the data quality monitor.
+      // The time when the data quality scan was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The ID of the user who creates the data quality monitor.
+      // The ID of the user who created the data quality scan.
       shared_ptr<string> createUser_ {};
-      // The data quality monitor description.
+      // The description of the data quality scan.
       shared_ptr<string> description_ {};
-      // The Hook configurations after the data quality monitoring run ends.
+      // The hook configuration after the data quality scan finishes running.
       shared_ptr<vector<DataQualityScan::Hooks>> hooks_ {};
-      // The data quality monitoring ID.
+      // The ID of the data quality scan.
       shared_ptr<int64_t> id_ {};
-      // Last modified time of the data quality monitor.
+      // The time when the data quality scan was last modified. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> modifyTime_ {};
-      // The ID of the user who last modifies the data quality monitor.
+      // The ID of the user who last modified the data quality scan.
       shared_ptr<string> modifyUser_ {};
-      // The data quality monitor name.
+      // The name of the data quality scan.
       shared_ptr<string> name_ {};
-      // The ID of the user who owns the data quality monitor.
+      // The ID of the owner of the data quality scan.
       shared_ptr<string> owner_ {};
-      // The definition of execution parameters for the data quality monitor.
+      // The execution parameters defined for the data quality scan.
       shared_ptr<vector<DataQualityScan::Parameters>> parameters_ {};
-      // The workspace ID where the data quality monitor resides. You can obtain the workspace ID by calling the [ListProjects](https://help.aliyun.com/document_detail/2780068.html) operation.
+      // The ID of the DataWorks workspace to which the data quality scan belongs. You can obtain the workspace ID by calling the [ListProjects](https://help.aliyun.com/document_detail/2780068.html) operation.
       shared_ptr<int64_t> projectId_ {};
-      // The resource group used during the running of the data quality monitor.
+      // The resource group used when the data quality scan runs.
       shared_ptr<DataQualityScan::RuntimeResource> runtimeResource_ {};
-      // Spec code for the content of the data quality monitoring. For more information, see [Data quality Spec configuration description](https://help.aliyun.com/document_detail/2963394.html).
+      // The spec code of the data quality scan. For more information, see [Data quality spec configuration](https://help.aliyun.com/document_detail/2963394.html).
       shared_ptr<string> spec_ {};
-      // The trigger configurations of the data quality monitoring task.
+      // The trigger configuration of the data quality scan.
       shared_ptr<DataQualityScan::Trigger> trigger_ {};
     };
 
@@ -581,9 +569,9 @@ namespace Models
 
 
   protected:
-    // Data quality monitoring details.
+    // The details of the data quality scan.
     shared_ptr<GetDataQualityScanResponseBody::DataQualityScan> dataQualityScan_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

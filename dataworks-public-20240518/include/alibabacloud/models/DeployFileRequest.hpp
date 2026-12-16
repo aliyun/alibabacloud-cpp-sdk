@@ -77,19 +77,13 @@ namespace Models
   protected:
     // The description of the deployment.
     shared_ptr<string> comment_ {};
-    // The ID of the file. You can call [ListFiles](https://help.aliyun.com/document_detail/173942.html) to query the file ID. You need to specify only one of this parameter and the NodeId parameter settings.
+    // The ID of the file. You can invoke the [ListFiles](https://help.aliyun.com/document_detail/173942.html) operation to query the file ID. You only need to specify the parameter settings for either this parameter or NodeId.
     shared_ptr<int64_t> fileId_ {};
-    // The ID of the node in the scheduling system that corresponds to the file to be published.
-    // 
-    // You need to specify only one of this parameter and the FileId parameter settings.
+    // The ID of the node that corresponds to the file to be published in the scheduling system. You only need to specify the parameter settings for either this parameter or FileId.
     shared_ptr<int64_t> nodeId_ {};
-    // The ID of the DataWorks workspace.
-    // 
-    // You can log on to the DataWorks console and go to the workspace configuration page to obtain the workspace ID. You must specify either this parameter or ProjectIdentifier to determine the DataWorks workspace for this API call.
+    // The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace ID. You must specify either this parameter or ProjectIdentifier to determine the DataWorks workspace for this API operation.
     shared_ptr<int64_t> projectId_ {};
-    // The name of the DataWorks workspace.
-    // 
-    // You can log on to the DataWorks console and go to the workspace configuration page to obtain the workspace name. You must specify either this parameter or ProjectId to determine the DataWorks workspace for this API call.
+    // The name of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace name. You must specify either this parameter or ProjectId to determine the DataWorks workspace for this API operation.
     shared_ptr<string> projectIdentifier_ {};
   };
 

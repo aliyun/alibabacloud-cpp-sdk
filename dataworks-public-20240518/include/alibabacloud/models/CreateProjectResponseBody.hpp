@@ -57,12 +57,11 @@ namespace Models
 
 
   protected:
-    // The ID of the DataWorks workspace created by this operation.
+    // The ID of the newly created workspace. After this operation returns, pass this value as the `Id` to [GetProject](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetProject) and check `Project.Status` for the initialization result.
     shared_ptr<int64_t> id_ {};
-    // The ID of the DataWorks workspace created by this operation.
-    // Note: This field is deprecated. Use the Id field instead.
+    // **[Deprecated]** The ID of the DataWorks workspace created in this request. Note: This field is deprecated. Use the Id field instead.
     shared_ptr<int64_t> projectId_ {};
-    // The request ID. Used for locating logs and troubleshooting issues.
+    // The request ID. You can use this ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

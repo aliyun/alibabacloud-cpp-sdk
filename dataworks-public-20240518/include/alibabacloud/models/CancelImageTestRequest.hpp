@@ -48,7 +48,10 @@ namespace Models
 
 
   protected:
-    // The image ID.
+    // The ID of the image for which you want to cancel the test.
+    // 
+    // - If you omit `ProcessId`, the current test of the image is canceled. You can call the [ListImages](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImages) operation to find the target image and confirm that `PagingInfo.ImageList[].PublishStage` is `Testing`.
+    // - If you specify `ProcessId`, the specified test execution is canceled. Use the `Data.ProcessId` value returned when you call the [RunImageTest](https://api.aliyun.com/document/dataworks-public/2024-05-18/RunImageTest) operation for the same image.
     // 
     // This parameter is required.
     shared_ptr<string> id_ {};

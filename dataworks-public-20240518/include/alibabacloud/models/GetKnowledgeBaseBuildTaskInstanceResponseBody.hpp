@@ -227,7 +227,7 @@ namespace Models
         protected:
           // The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The values are non-empty and deduplicated.
           shared_ptr<vector<SelectedInput::Entities>> entities_ {};
-          // The knowledge object IDs required when building from document objects in the current knowledge base. The values must be non-empty and deduplicated. Each item is a KnowledgeObjectId with Type=DOCUMENT in the current knowledge base. Do not mix these IDs with the SourceIds used for external connector synchronization scopes.
+          // The knowledge object IDs required for builds from document objects in the current knowledge base. The values must be non-empty and deduplicated. Each item is a KnowledgeObjectId with Type=DOCUMENT in the current knowledge base. Do not mix these IDs with SourceIds for external connector synchronization scopes.
           shared_ptr<vector<string>> knowledgeObjectIds_ {};
           // The DataWorks workspace IDs selected for workspace-scoped builds. The values are non-empty and deduplicated.
           shared_ptr<vector<int64_t>> projectIds_ {};
@@ -325,11 +325,11 @@ namespace Models
 
 
       protected:
-        // The number of external document sources selected for the current run. This field is not returned when it is not applicable.
+        // The number of external document sources selected for the current execution. This field is not returned when it is not applicable.
         shared_ptr<int64_t> documentSourceCount_ {};
-        // The relative file paths within the knowledge base processed for the current page upload build. These paths are from the frozen upload list of the instance. OSS addresses or verification information is not returned, and the current task or file list is not re-read.
+        // The relative file paths within the knowledge base processed for the current page upload build. These paths are from the frozen upload list of the instance. OSS addresses or verification information are not returned, and the current task or file list is not re-read.
         shared_ptr<vector<string>> filePaths_ {};
-        // The actual Data Map entities resolved from the project, database, or schema scope for the current run. This field is not returned when it is not applicable.
+        // The actual Data Map entities resolved from the project, database, or schema scope for the current execution. This field is not returned when it is not applicable.
         shared_ptr<vector<InputSnapshot::ResolvedEntities>> resolvedEntities_ {};
         // The total number of resolved entities. An accurate count is returned even if the array is not returned due to its size.
         shared_ptr<int64_t> resolvedEntityCount_ {};
@@ -375,9 +375,9 @@ namespace Models
 
 
       protected:
-        // The stable model ID in the semantic layer, which can be used as a KnowledgeObjectId.
+        // The stable model ID of the semantic layer, which can be used as a KnowledgeObjectId.
         shared_ptr<string> modelId_ {};
-        // The materialization version for the current run. The same version can be edited later and does not represent an immutable file snapshot.
+        // The materialization version for the current execution. The same version can be edited later and does not represent an immutable file snapshot.
         shared_ptr<int64_t> versionNo_ {};
       };
 
@@ -419,9 +419,9 @@ namespace Models
 
 
       protected:
-        // The business error code. You can use this code to determine the error type when a request fails.
+        // The business error code, which is used to determine the error type when the request fails.
         shared_ptr<string> code_ {};
-        // The secure error message returned when the request fails.
+        // The secure error message when the request fails.
         shared_ptr<string> message_ {};
       };
 
@@ -488,9 +488,9 @@ namespace Models
 
 
         protected:
-          // The Builder compute specifications. Valid values: 4 to 16. If this field is omitted during creation, the valid value is 4. The read operation returns the valid value.
+          // The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
           shared_ptr<int32_t> cu_ {};
-          // The DataWorks resource group ID used by the actual Builder nodes. The server verifies that this resource group is available in the workspace corresponding to the top-level ProjectId of the task.
+          // The DataWorks resource group ID used by the actual Builder nodes. The server validates that this resource group is available in the workspace corresponding to the top-level ProjectId of the task.
           shared_ptr<string> resourceGroupId_ {};
         };
 
@@ -527,13 +527,13 @@ namespace Models
 
 
       protected:
-        // The content language used for the current run.
+        // The content language used for the current execution.
         shared_ptr<string> contentLocale_ {};
-        // The specific model ID actually used and frozen for the current run. The value AUTO is not returned. This field can be empty for tasks that do not call models, such as pure synchronization tasks.
+        // The specific model ID actually used and frozen for the current execution. The value AUTO is not returned. This field can be empty for tasks that do not call models, such as pure synchronization tasks.
         shared_ptr<string> llmModel_ {};
         // The DataWorks workspace ID used for the current run. This ID is frozen from the task definition when the instance is created.
         shared_ptr<int64_t> projectId_ {};
-        // The resource group and Builder compute units (CUs) actually used for the current run.
+        // The resource group and Builder CUs actually used for the current execution.
         shared_ptr<ConfigSnapshot::RuntimeResource> runtimeResource_ {};
       };
 
@@ -641,31 +641,31 @@ namespace Models
 
 
     protected:
-      // The snapshot of the model, content language, and runtime resources for the current run. This snapshot does not change when the task is updated.
+      // The snapshot of the model, content language, and runtime resources for the current execution. This snapshot does not change when the task is updated.
       shared_ptr<Data::ConfigSnapshot> configSnapshot_ {};
-      // The time when the instance was created.
+      // The time when the instance was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
       // The current business stage. This field is returned when reliable records are available. For common build stages and semantic model import stages, refer to the domain model. This field does not replace the overall status.
       shared_ptr<string> currentStage_ {};
-      // The error code and secure error message returned when the request fails.
+      // The error code and secure error message when the request fails.
       shared_ptr<Data::Error> error_ {};
-      // The time when the execution finished. This field is optional.
+      // The time when the execution ended. The value is a UNIX timestamp in milliseconds. This field is optional.
       shared_ptr<int64_t> finishedTime_ {};
       // The confirmed materialization results of the semantic model import instance. For the structures of ModelId and VersionNo, refer to the YAML import results section.
       shared_ptr<vector<Data::GeneratedModels>> generatedModels_ {};
-      // The non-sensitive input snapshot after selection and parsing for the current run. This snapshot does not change when the task is updated.
+      // The non-sensitive input snapshot after selection and parsing for the current execution. This snapshot does not change when the task is updated.
       shared_ptr<Data::InputSnapshot> inputSnapshot_ {};
       // The ID of the associated knowledge base, which facilitates scope validation and queries.
       shared_ptr<string> knowledgeBaseId_ {};
-      // The time when the execution started. This field is optional.
+      // The time when the execution started. The value is a UNIX timestamp in milliseconds. This field is optional.
       shared_ptr<int64_t> startedTime_ {};
       // The overall status. Valid values: PENDING, RUNNING, SUCCEEDED, FAILED, and STOPPED. The STOPPED status includes instances that are manually stopped or terminated because they are replaced by subsequent builds. The system no longer waits for these instances to succeed.
       shared_ptr<string> status_ {};
       // The ID of the source task.
       shared_ptr<string> taskId_ {};
-      // The execution ID.
+      // The ID of the current execution.
       shared_ptr<string> taskInstanceId_ {};
-      // The trigger type of the current run, such as manual, periodic, or a supported event.
+      // The trigger type of the current execution, which can be manual, periodic, or a supported event.
       shared_ptr<string> triggerType_ {};
     };
 
@@ -709,13 +709,13 @@ namespace Models
 
 
   protected:
-    // The business error code. You can use this code to determine the error type when a request fails.
+    // The business error code, which is used to determine the error type when the request fails.
     shared_ptr<string> code_ {};
     // The business data returned when the request is successful.
     shared_ptr<GetKnowledgeBaseBuildTaskInstanceResponseBody::Data> data_ {};
-    // The secure error message returned when the request fails.
+    // The secure error message when the request fails.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request. You can use this ID to troubleshoot issues.
+    // The unique identifier of the request, which can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

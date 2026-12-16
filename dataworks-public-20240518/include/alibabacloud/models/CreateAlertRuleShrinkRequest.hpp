@@ -89,7 +89,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> owner_ {};
-    // The condition that triggers the alert.
+    // The conditions that trigger the alert.
     // 
     // This parameter is required.
     shared_ptr<string> triggerConditionShrink_ {};

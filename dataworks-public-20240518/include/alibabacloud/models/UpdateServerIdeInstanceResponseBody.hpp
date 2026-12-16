@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The personal development environment instance ID.
+    // The ID of the personal development environment instance.
     shared_ptr<string> instanceId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

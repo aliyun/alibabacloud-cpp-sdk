@@ -61,11 +61,11 @@ namespace Models
 
 
   protected:
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of entity creation results. Each entry indicates whether the creation is successful and the failure reason.
+    // The list of entity write results. The result of each entity indicates whether the creation is successful and the cause of failure.
     shared_ptr<vector<MetaEntityWriteResult>> results_ {};
-    // Indicates whether the request is successful. If some entities fail, the value is still true. Check Results[].Success and Results[].ErrorMessage for individual results.
+    // Indicates whether the request is successful. If some entities fail to be created, the value is still true. For the result of each entity, see Results[].Success and Results[].ErrorMessage.
     shared_ptr<bool> success_ {};
   };
 

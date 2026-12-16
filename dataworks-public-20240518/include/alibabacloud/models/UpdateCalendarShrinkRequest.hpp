@@ -140,7 +140,9 @@ namespace Models
 
 
   protected:
-    // Specifies whether the calendar applies to all workspaces. Default value: false. Valid values:
+    // Specifies whether the calendar applies to all workspaces. Default value: false.
+    // 
+    // Valid values:
     // - true: All workspaces.
     // - false: The workspaces specified by ProjectIds.
     shared_ptr<bool> allProjects_ {};
@@ -148,23 +150,29 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> description_ {};
-    // The end date of the calendar validity period, in the `yyyy-mm-dd` format. Required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.
+    // The end date of the calendar validity period, in the yyyy-MM-dd format. Required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.
     shared_ptr<string> endDate_ {};
-    // The expiration reminder. Required when Type is set to StrongConstraint. Valid values:
+    // The expiration reminder. Required when Type is set to StrongConstraint.
+    // 
+    // Valid values:
     // - OneMonthBefore: One month in advance.
     // - OneWeekBefore: One week in advance.
     // - ThreeDaysBefore: Three days in advance.
     shared_ptr<string> expirationReminder_ {};
-    // The default scheduling policy for dates that are not configured. Required when Type is set to WeakConstraint. Valid values:
+    // The default scheduling policy for unspecified dates. Required when Type is set to WeakConstraint.
+    // 
+    // Valid values:
     // - Normal: Normal scheduling.
     // - Pause: Pause scheduling.
     // - Skip: Dry run.
     shared_ptr<string> fallbackPolicy_ {};
-    // The ID of the scheduling calendar.
+    // The ID of the scheduling calendar to be updated. You can obtain the ID from the PagingInfo.Calendars[].Id field returned by the [ListCalendars](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCalendars) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
-    // The scheduling policy after the calendar expires. Required when Type is set to StrongConstraint. Valid values:
+    // The scheduling policy after the calendar expires. Required when Type is set to StrongConstraint.
+    // 
+    // Valid values:
     // - Normal: Normal scheduling.
     // - Pause: Pause scheduling.
     // - Skip: Dry run.
@@ -174,6 +182,7 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> owner_ {};
     // The list of applicable workspace IDs.
+    // 
     // - Required and cannot be empty when AllProjects is set to false or left unspecified.
     // - Leave empty or pass an empty array when AllProjects is set to true.
     shared_ptr<string> projectIdsShrink_ {};
@@ -181,9 +190,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> schedulePolicyShrink_ {};
-    // The start date of the calendar validity period, in the `yyyy-mm-dd` format. Required when Type is set to StrongConstraint.
+    // The start date of the calendar validity period, in the yyyy-MM-dd format. Required when Type is set to StrongConstraint.
     shared_ptr<string> startDate_ {};
-    // The calendar type. Valid values:
+    // The calendar type.
+    // 
+    // Valid values:
     // - StrongConstraint: Strong constraint calendar.
     // - WeakConstraint: Weak constraint calendar.
     // 

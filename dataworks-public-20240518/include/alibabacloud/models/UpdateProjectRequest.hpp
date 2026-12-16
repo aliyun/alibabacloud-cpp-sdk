@@ -94,43 +94,25 @@ namespace Models
 
 
   protected:
-    // An optional description of the workspace.
+    // The description of the workspace.
     shared_ptr<string> description_ {};
-    // Specifies whether to enable the development environment. Valid values:
-    // 
-    // - `true`: Enables the development environment for the workspace and isolates it from the production environment.
-    // 
-    // - `false`: Uses only the production environment.
-    // 
-    // **Important**: You cannot disable the development environment after you enable it.
+    // Specifies whether to enable an independent development environment. Set this parameter to true to upgrade a workspace in basic mode to standard mode and enable an independent development environment. The development environment of a workspace in standard mode cannot be disabled.
     shared_ptr<bool> devEnvironmentEnabled_ {};
-    // Specifies whether to disable the development role, which grants permissions for workflow and code editing. Valid values:
-    // 
-    // - `false`: Enables the development role. This is the default value.
-    // 
-    // - `true`: Disables the development role.
-    // 
-    // **Important**: After you enable the development role (by setting this parameter to `false`), you cannot disable it.
+    // Specifies whether to disable the development role. Set this parameter to false to enable the development role, which allows users to edit workflows and code. After the development role is enabled, it cannot be disabled.
     shared_ptr<bool> devRoleDisabled_ {};
     // The display name of the workspace.
     shared_ptr<string> displayName_ {};
-    // The ID of the DataWorks workspace. To find the workspace ID, log in to the [DataWorks console](https://dataworks.console.aliyun.com/workspace/list) and go to the Workspace Management page.
-    // 
-    // This parameter specifies the DataWorks workspace to use for the API call.
+    // The ID of the DataWorks workspace to update. You can obtain the ID from the PagingInfo.Projects[].Id field in the response of the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
-    // Specifies whether to enable task scheduling for Machine Learning Platform for AI (PAI). Valid values:
-    // 
-    // - `true`: You can create PAI nodes in the DataWorks workspace and run them on a schedule.
-    // 
-    // - `false`: Disables task scheduling for PAI.
+    // Specifies whether to enable Platform for AI (PAI) task scheduling. A value of true indicates that PAI task scheduling is enabled. A value of false indicates that PAI task scheduling is disabled. Before you enable this feature for the first time, PAI must be activated for the current DataWorks tenant.
     shared_ptr<bool> paiTaskEnabled_ {};
-    // Specifies whether to enable or disable the workspace. Valid values:
+    // Disables or enables the workspace. Valid values:
     // 
-    // - `Available`: Enables the workspace.
+    // - Available: enables the workspace.
     // 
-    // - `Forbidden`: Disables the workspace.
+    // - Forbidden: disables the workspace.
     shared_ptr<string> status_ {};
   };
 

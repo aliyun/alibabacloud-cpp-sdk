@@ -183,13 +183,13 @@ namespace Models
     protected:
       // The advanced runtime settings returned by the executor.
       Darabonba::Json advanceSettings_ {};
-      // The code parameter information returned by the executor. Used to troubleshoot the runtime configuration of this run.
+      // The code parameter information returned by the executor. You can use this information to troubleshoot the runtime configuration of the current run.
       shared_ptr<string> codeParameters_ {};
-      // The index of the SQL fragment currently being processed by the executor.
+      // The index of the SQL snippet currently processed by the executor.
       shared_ptr<int32_t> currentSqlIndex_ {};
       // The customer identifier of the executor job.
       shared_ptr<string> customerName_ {};
-      // The data source identifier used by the executor job.
+      // The identifier of the data source used by the executor job.
       shared_ptr<string> datasource_ {};
       // The runtime environment identifier returned by the executor.
       shared_ptr<string> env_ {};
@@ -197,15 +197,15 @@ namespace Models
       shared_ptr<vector<int32_t>> execTypes_ {};
       // The executor job ID.
       shared_ptr<string> executorJobId_ {};
-      // The node type code of the executor. Semantic jobs use Shell node code 6.
+      // The code of the executor node type. Semantic jobs use the Shell node code 6.
       shared_ptr<int32_t> fileType_ {};
-      // The DataWorks workspace ID associated with the executor job.
+      // The ID of the DataWorks workspace associated with the executor job.
       shared_ptr<int64_t> projectId_ {};
-      // The ID of the resource group that actually executed the job.
+      // The identifier of the resource group that actually executes the job.
       shared_ptr<string> resourceGroupId_ {};
       // The list of resource URLs associated with the executor job.
       shared_ptr<vector<Darabonba::Json>> resourceUrls_ {};
-      // The list of status codes returned by the executor. Used to determine the current or final status of the job.
+      // The list of status codes returned by the executor. You can use this list to determine the current or final status of the job.
       shared_ptr<vector<int32_t>> statuses_ {};
     };
 
@@ -235,11 +235,11 @@ namespace Models
 
 
   protected:
-    // The job details returned by the executor. Used to determine the run status and view the actual runtime configuration.
+    // The job details returned by the executor. You can use these details to determine the run status and view the effective runtime configuration.
     shared_ptr<GetSemanticJobDetailResponseBody::Data> data_ {};
-    // The request ID. Used for locating logs and troubleshooting issues.
+    // The request ID. You can use this ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

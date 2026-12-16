@@ -94,11 +94,11 @@ namespace Models
 
 
   protected:
-    // The complete configuration for Type=DATA_SOURCE.
+    // The full configuration for Type=DATA_SOURCE.
     shared_ptr<string> dataSourceShrink_ {};
     // The new description.
     shared_ptr<string> description_ {};
-    // The complete configuration for Type=DOCUMENT. Credentials are not returned after they are written.
+    // The full configuration for Type=DOCUMENT. Credentials are not returned in the response after being saved.
     shared_ptr<string> documentShrink_ {};
     // The ID of the knowledge base to which the source belongs.
     // 
@@ -106,9 +106,9 @@ namespace Models
     shared_ptr<string> knowledgeBaseId_ {};
     // The new name.
     shared_ptr<string> name_ {};
-    // The complete configuration for Type=PROJECT.
+    // The full configuration for Type=PROJECT.
     shared_ptr<string> projectShrink_ {};
-    // The source ID.
+    // The ID of the source.
     // 
     // This parameter is required.
     shared_ptr<string> sourceId_ {};

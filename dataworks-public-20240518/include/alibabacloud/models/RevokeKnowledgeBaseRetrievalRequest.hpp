@@ -61,11 +61,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeBaseId_ {};
-    // The DataWorks user ID of the target user. This is neither the RAM UID nor the caller identity.
+    // The DataWorks user ID of the target user. This is not the RAM UID or the identity of the caller.
     // 
     // This parameter is required.
     shared_ptr<string> principalId_ {};
-    // The type of the principal that receives the share. This parameter is optional. If omitted, the default value is USER. Only USER is supported in the initial phase.
+    // The type of principal receiving the share. This field is optional and defaults to `USER`, the only supported value in the initial release.
     shared_ptr<string> principalType_ {};
   };
 

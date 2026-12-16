@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DisplayName, displayName_);
       DARABONBA_PTR_TO_JSON(ExpectedVersion, expectedVersion_);
       DARABONBA_PTR_TO_JSON(ExpertSuites, expertSuitesShrink_);
+      DARABONBA_PTR_TO_JSON(InitialConfigOptions, initialConfigOptionsShrink_);
       DARABONBA_PTR_TO_JSON(Metadata, metadataShrink_);
       DARABONBA_PTR_TO_JSON(Model, modelShrink_);
       DARABONBA_PTR_TO_JSON(Name, name_);
@@ -34,6 +35,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DisplayName, displayName_);
       DARABONBA_PTR_FROM_JSON(ExpectedVersion, expectedVersion_);
       DARABONBA_PTR_FROM_JSON(ExpertSuites, expertSuitesShrink_);
+      DARABONBA_PTR_FROM_JSON(InitialConfigOptions, initialConfigOptionsShrink_);
       DARABONBA_PTR_FROM_JSON(Metadata, metadataShrink_);
       DARABONBA_PTR_FROM_JSON(Model, modelShrink_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
@@ -56,9 +58,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->callableAgentsShrink_ == nullptr
-        && this->description_ == nullptr && this->displayName_ == nullptr && this->expectedVersion_ == nullptr && this->expertSuitesShrink_ == nullptr && this->metadataShrink_ == nullptr
-        && this->modelShrink_ == nullptr && this->name_ == nullptr && this->publishImmediately_ == nullptr && this->skillsShrink_ == nullptr && this->systemPrompt_ == nullptr
-        && this->toolsShrink_ == nullptr && this->visibility_ == nullptr && this->visibilityScopeShrink_ == nullptr; };
+        && this->description_ == nullptr && this->displayName_ == nullptr && this->expectedVersion_ == nullptr && this->expertSuitesShrink_ == nullptr && this->initialConfigOptionsShrink_ == nullptr
+        && this->metadataShrink_ == nullptr && this->modelShrink_ == nullptr && this->name_ == nullptr && this->publishImmediately_ == nullptr && this->skillsShrink_ == nullptr
+        && this->systemPrompt_ == nullptr && this->toolsShrink_ == nullptr && this->visibility_ == nullptr && this->visibilityScopeShrink_ == nullptr; };
     // callableAgentsShrink Field Functions 
     bool hasCallableAgentsShrink() const { return this->callableAgentsShrink_ != nullptr;};
     void deleteCallableAgentsShrink() { this->callableAgentsShrink_ = nullptr;};
@@ -92,6 +94,13 @@ namespace Models
     void deleteExpertSuitesShrink() { this->expertSuitesShrink_ = nullptr;};
     inline string getExpertSuitesShrink() const { DARABONBA_PTR_GET_DEFAULT(expertSuitesShrink_, "") };
     inline UpdateAgentShrinkRequest& setExpertSuitesShrink(string expertSuitesShrink) { DARABONBA_PTR_SET_VALUE(expertSuitesShrink_, expertSuitesShrink) };
+
+
+    // initialConfigOptionsShrink Field Functions 
+    bool hasInitialConfigOptionsShrink() const { return this->initialConfigOptionsShrink_ != nullptr;};
+    void deleteInitialConfigOptionsShrink() { this->initialConfigOptionsShrink_ = nullptr;};
+    inline string getInitialConfigOptionsShrink() const { DARABONBA_PTR_GET_DEFAULT(initialConfigOptionsShrink_, "") };
+    inline UpdateAgentShrinkRequest& setInitialConfigOptionsShrink(string initialConfigOptionsShrink) { DARABONBA_PTR_SET_VALUE(initialConfigOptionsShrink_, initialConfigOptionsShrink) };
 
 
     // metadataShrink Field Functions 
@@ -158,17 +167,19 @@ namespace Models
 
 
   protected:
-    // The list of callable sub-agent references. For non-empty references, the referenced sub-agents must be visible. The agent cannot reference itself or form a call loop. Omit this parameter if no modification is required. Do not use an empty array to express general retention or clearing semantics.
+    // The list of callable sub-agent references. Non-empty references must be visible, and cannot reference themselves or form call loops. Omit this parameter if no modification is needed. Do not use an empty array to express general retention or clearing semantics.
     shared_ptr<string> callableAgentsShrink_ {};
     // The description of the agent.
     shared_ptr<string> description_ {};
     // The display name of the agent.
     shared_ptr<string> displayName_ {};
-    // The agent definition version used for concurrency control. We recommend explicitly specifying the AgentVersion you just obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
+    // The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
     shared_ptr<int32_t> expectedVersion_ {};
-    // The list of expert suite references. If omitted, the existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
+    // The list of expert suite references. If omitted, existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
     shared_ptr<string> expertSuitesShrink_ {};
-    // The extended metadata. If omitted, the existing metadata is retained. If provided, the business metadata is updated, and the server retains the protected system metadata.
+    // Updates the default configurations of the agent by field. Omitted fields retain their original values. If this object is passed together with the legacy Model parameter, the specified fields in this object override the corresponding legacy values.
+    shared_ptr<string> initialConfigOptionsShrink_ {};
+    // The extended metadata. If omitted, the existing metadata is retained. If passed, the business metadata is updated, and the server retains the protected system metadata.
     shared_ptr<string> metadataShrink_ {};
     // The model configuration.
     shared_ptr<string> modelShrink_ {};
@@ -176,17 +187,20 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // Specifies whether to publish the agent immediately after the update. If this parameter is set to true, the operation saves a new draft version before requesting publication. If this parameter is set to false or omitted, it saves only the definition. Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying to avoid blindly repeating the update.
+    // Specifies whether to publish the agent immediately after the update. Valid values:
+    // - true: Saves a new draft version and then requests publication.
+    // - false or omitted: Saves only the definition.
+    // Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying, instead of blindly repeating the update.
     shared_ptr<bool> publishImmediately_ {};
-    // The list of skill references. Omit this parameter if no modification is required. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.
+    // The list of skill references. Omit this parameter if no modification is needed. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.
     shared_ptr<string> skillsShrink_ {};
     // The system prompt.
     shared_ptr<string> systemPrompt_ {};
-    // The list of tool references. Omit this parameter if no modification is required. The current new backend retains existing tools even for an empty array. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot include only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.
+    // The list of tool references. Omit this parameter if no modification is needed. The new backend retains existing tools even if an empty array is passed. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot contain only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.
     shared_ptr<string> toolsShrink_ {};
-    // The visibility level.<br>TENANT: visible within the account.<br>PROJECT: visible to specified projects.<br>USER: visible to specified users.
+    // The visibility level.<br>Valid values:<br>- `TENANT`: Visible within the account.<br>- `PROJECT`: Visible to specified projects.<br>- `USER`: Visible to specified users.
     shared_ptr<string> visibility_ {};
-    // The visibility scope. The corresponding field is used based on the Visibility value.
+    // The visibility scope. The applicable fields depend on the Visibility value.
     shared_ptr<string> visibilityScopeShrink_ {};
   };
 

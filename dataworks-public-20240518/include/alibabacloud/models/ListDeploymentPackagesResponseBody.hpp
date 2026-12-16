@@ -154,21 +154,21 @@ namespace Models
         shared_ptr<int64_t> createTime_ {};
         // The Alibaba Cloud user ID of the deployment package creator.
         shared_ptr<string> creator_ {};
-        // The error message recorded when the deployment package fails to be executed.
+        // The error message that is recorded when the deployment package fails to be executed.
         shared_ptr<string> errorMessage_ {};
         // The timestamp when the deployment package was executed.
         shared_ptr<int64_t> executeTime_ {};
         // The Alibaba Cloud user ID of the deployment package executor.
         shared_ptr<string> executor_ {};
-        // The ID of the deployment package. You can use this ID to call the [GetDeployment](https://help.aliyun.com/document_detail/173950.html) operation to obtain the details of the deployment package.
+        // The ID of the deployment package. You can call the [GetDeployment](https://help.aliyun.com/document_detail/173950.html) operation based on this ID to obtain the details of the deployment package.
         shared_ptr<int64_t> id_ {};
         // The name of the deployment package.
         shared_ptr<string> name_ {};
         // The current status of the deployment package. Valid values:
         // 
         // - 0: The deployment package is ready.
-        // - 1: The deployment package is published.
-        // - 2: The deployment package failed to be published.
+        // - 1: The deployment package is deployed.
+        // - 2: The deployment package failed to be deployed.
         // - 6: The deployment package is rejected.
         shared_ptr<int32_t> status_ {};
       };
@@ -206,7 +206,7 @@ namespace Models
 
 
     protected:
-      // The list of deployment packages.
+      // The list of returned deployment packages.
       shared_ptr<vector<Data::Deployments>> deployments_ {};
       // The page number.
       shared_ptr<int64_t> pageNumber_ {};
@@ -237,7 +237,7 @@ namespace Models
   protected:
     // The list of deployment packages that meet the query conditions.
     shared_ptr<ListDeploymentPackagesResponseBody::Data> data_ {};
-    // The unique ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -84,25 +84,25 @@ namespace Models
 
 
   protected:
-    // The workflow ID.
+    // The ID of the business flow.
     // 
-    // You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to query the ID.
+    // You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to obtain the ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> businessId_ {};
-    // The name of the workflow.
+    // The name of the business flow.
     // 
-    // You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to query the name.
+    // You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to obtain the name.
     shared_ptr<string> businessName_ {};
-    // The description of the workflow.
+    // The description of the business flow.
     shared_ptr<string> description_ {};
-    // The owner of the workflow.
+    // The owner of the business flow.
     // 
-    // You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to query the owner.
+    // You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to obtain the owner.
     shared_ptr<string> owner_ {};
-    // The DataWorks workspace ID. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/workspace/list) and go to the Workspace page to obtain the workspace ID. You must configure either this parameter or the `ProjectIdentifier` parameter to determine the DataWorks workspace to which the operation is applied.
+    // The ID of the DataWorks workspace. You can [log on to the DataWorks console](https://dataworks.console.aliyun.com/workspace/list) and go to the workspace configuration page to obtain the workspace ID. You must specify either this parameter or the `ProjectIdentifier` parameter to determine the DataWorks workspace for this API call.
     shared_ptr<int64_t> projectId_ {};
-    // The name of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/workspace/list) and go to the Workspace page to obtain the name. You must configure either this parameter or the `ProjectId` parameter to determine the DataWorks workspace to which the operation is applied.
+    // The name of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/workspace/list) and go to the workspace configuration page to obtain the workspace name. You must specify either this parameter or the `ProjectId` parameter to determine the DataWorks workspace for this API call.
     shared_ptr<string> projectIdentifier_ {};
   };
 

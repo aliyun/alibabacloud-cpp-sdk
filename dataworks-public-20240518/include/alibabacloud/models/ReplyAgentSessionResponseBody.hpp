@@ -86,7 +86,7 @@ namespace Models
 
 
       protected:
-        // Indicates whether the daemon accepts the current reply. A value of true indicates that the reply is accepted. A value of false indicates that the reply is not accepted, which may be because the request is unknown, already processed, expired, or the session does not exist. The specific cause cannot be distinguished based on this value.
+        // Indicates whether the daemon accepts the current reply. A value of true indicates that the reply is accepted. A value of false indicates that the reply is not accepted, which may be because the request is unknown, already processed, expired, or the session does not exist. You cannot determine the specific cause based on this value.
         shared_ptr<bool> accepted_ {};
       };
 
@@ -202,11 +202,11 @@ namespace Models
     protected:
       // The JSON-RPC fault message. For example, DAEMON_PERMISSION_UNAVAILABLE is returned when the daemon reply feature is not enabled.
       shared_ptr<JsonRpcResponse::Error> error_ {};
-      // The JSON-RPC correlation ID for the current reply request.
+      // The JSON-RPC correlation ID for this reply request.
       shared_ptr<string> id_ {};
       // The JSON-RPC protocol version.
       shared_ptr<string> jsonrpc_ {};
-      // The reply processing result. It only indicates whether the current reply is accepted, and does not indicate that the original task execution is completed.
+      // The reply processing result. It only indicates whether the current reply is accepted and does not indicate that the original task execution is completed.
       shared_ptr<JsonRpcResponse::Result> result_ {};
       // The response time. It is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> timestamp_ {};
@@ -233,7 +233,7 @@ namespace Models
   protected:
     // The JSON-RPC response. Returns Result on success and Error on protocol errors.
     shared_ptr<ReplyAgentSessionResponseBody::JsonRpcResponse> jsonRpcResponse_ {};
-    // The request ID for the current call, which can be used for troubleshooting.
+    // The request ID for this call, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

@@ -139,14 +139,14 @@ namespace Models
 
     protected:
       // The accelerator type. Valid values:
-      // - CPU: uses only CPU.
-      // - GPU: uses GPU acceleration.
+      // - CPU: Uses only CPUs.
+      // - GPU: Uses GPU acceleration.
       shared_ptr<string> acceleratorType_ {};
       // The number of CPU cores.
       shared_ptr<int64_t> cpu_ {};
-      // The number of compute units (CUs) consumed by this instance type.
+      // The number of compute units (CUs) occupied by the instance type.
       shared_ptr<float> cu_ {};
-      // The number of GPU cards.
+      // The number of GPUs.
       shared_ptr<int64_t> gpu_ {};
       // The GPU memory size.
       shared_ptr<float> gpuMemorySize_ {};
@@ -154,7 +154,7 @@ namespace Models
       shared_ptr<string> gpuType_ {};
       // The ECS instance type.
       shared_ptr<string> instanceType_ {};
-      // Indicates whether the instance type is available.
+      // Indicates whether the current instance type is available.
       shared_ptr<bool> isAvailable_ {};
       // The memory size, in GB.
       shared_ptr<float> memory_ {};
@@ -195,7 +195,7 @@ namespace Models
   protected:
     // The list of available ECS instance types for personal development environments.
     shared_ptr<vector<ListServerIdeEcsSpecsResponseBody::EcsSpecs>> ecsSpecs_ {};
-    // The maximum number of records returned in this response.
+    // The maximum number of records returned in the response.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page. An empty value indicates that no more results are available.
     shared_ptr<string> nextToken_ {};

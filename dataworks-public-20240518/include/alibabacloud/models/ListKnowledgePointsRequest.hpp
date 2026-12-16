@@ -66,19 +66,15 @@ namespace Models
 
 
   protected:
-    // The stable ID of the target knowledge base. You can obtain the ID by calling the ListKnowledgeBases operation.
+    // The stable ID of the target knowledge base. You can obtain this ID by calling ListKnowledgeBases.
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeBaseId_ {};
     // The maximum number of knowledge points to return per page. Valid values: 1 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination cursor. Do not specify this parameter for the first page. For subsequent pages, pass the NextToken value returned in the previous response as is, and keep the knowledge base, type, and page size unchanged. An empty cursor indicates that no more data is available. If the current page is empty but the cursor is not empty, continue querying.
+    // The pagination cursor. Do not specify this parameter for the first page. For subsequent pages, pass the NextToken value from the previous response as is, and keep the knowledge base, type, and page size unchanged. An empty cursor indicates the end of the list. If the current page is empty but the cursor is not empty, continue querying.
     shared_ptr<string> nextToken_ {};
-    // The type of the knowledge point. Valid values:
-    // - GRAPH: local graph entry.
-    // - WIKI: Wiki page.
-    // - KNOWLEDGE_CONTENT: knowledge content.
-    // If you do not specify this parameter, knowledge points of all types are listed.
+    // The type of the knowledge point. GRAPH indicates a local graph entry, WIKI indicates a Wiki page, and KNOWLEDGE_CONTENT indicates knowledge content. If this parameter is omitted, all types are listed.
     shared_ptr<string> type_ {};
   };
 

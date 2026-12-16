@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // A client-provided ID that is echoed in the response.
+    // The ID provided by the requester. This value is returned as-is.
     shared_ptr<string> id_ {};
-    // The JSON-RPC version. The value is `2.0`.
+    // The JSON-RPC version. Fixed at 2.0.
     shared_ptr<string> jsonrpc_ {};
-    // The container for business parameters.
+    // The business parameters.
     shared_ptr<string> paramsShrink_ {};
   };
 

@@ -106,7 +106,8 @@ namespace Models
 
 
       protected:
-        // The code of the workspace role. Built-in workspace roles in DataWorks:
+        // The code of the workspace role. The following built-in workspace roles are provided in DataWorks:
+        // 
         // - role_project_admin: workspace administrator
         // - role_project_dev: developer
         // - role_project_dg_admin: data governance administrator
@@ -121,7 +122,8 @@ namespace Models
         // The name of the workspace role.
         shared_ptr<string> name_ {};
         // The type of the workspace role. Valid values:
-        // - UserCustom: custom role
+        // 
+        // - UserCustom: user-defined role
         // - System: system role
         shared_ptr<string> type_ {};
       };
@@ -168,13 +170,15 @@ namespace Models
     protected:
       // The ID of the workspace.
       shared_ptr<int64_t> projectId_ {};
-      // The list of workspace roles assigned to the workspace member.
+      // The list of workspace roles granted to the workspace member.
       shared_ptr<vector<ProjectMember::Roles>> roles_ {};
       // The status of the workspace member. Valid values:
+      // 
       // - Normal: The member is normal.
+      // 
       // - Forbidden: The member is disabled.
       shared_ptr<string> status_ {};
-      // The ID of the DataWorks account.
+      // The DataWorks account ID.
       shared_ptr<string> userId_ {};
       // The cloud account name of the member.
       shared_ptr<string> userName_ {};

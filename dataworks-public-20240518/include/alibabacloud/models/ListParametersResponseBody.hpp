@@ -139,8 +139,8 @@ namespace Models
 
         protected:
           // The project environment. Valid values:
-          // - Prod: production environment.
-          // - Dev: development environment.
+          // - Prod: production
+          // - Dev: development
           shared_ptr<string> envType_ {};
           // The parameter value.
           shared_ptr<string> value_ {};
@@ -244,9 +244,7 @@ namespace Models
 
 
       protected:
-        // The creation time.
-        // 
-        // The value is a 13-digit number, such as `1640000000000`.
+        // The creation time of the parameter. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
         // The user who created the parameter.
         shared_ptr<string> createUser_ {};
@@ -254,9 +252,7 @@ namespace Models
         shared_ptr<string> description_ {};
         // The parameter ID.
         shared_ptr<int64_t> id_ {};
-        // The modification time.
-        // 
-        // The value is a 13-digit number, such as `1640000000000`.
+        // The modification time of the parameter settings for this version. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> modifyTime_ {};
         // The user who last modified the parameter.
         shared_ptr<string> modifyUser_ {};
@@ -270,10 +266,10 @@ namespace Models
         shared_ptr<vector<Parameters::Properties>> properties_ {};
         // The scope of the parameter.
         shared_ptr<string> scope_ {};
-        // The parameter type. Valid values:
-        // - PlainConstant: plaintext constant.
-        // - SecretConstant: ciphertext constant.
-        // - Variable: variable.
+        // The type of the parameter. Valid values:
+        // - PlainConstant: plaintext constant
+        // - SecretConstant: ciphertext constant
+        // - Variable: variable
         shared_ptr<string> type_ {};
         // The version number.
         shared_ptr<int32_t> version_ {};
@@ -316,9 +312,9 @@ namespace Models
       shared_ptr<int32_t> pageNumber_ {};
       // The number of entries returned per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The list of parameters.
+      // The parameter list.
       shared_ptr<vector<PagingInfo::Parameters>> parameters_ {};
-      // The total number of entries.
+      // The total number of parameters that meet the query conditions.
       shared_ptr<int32_t> totalCount_ {};
     };
 

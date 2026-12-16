@@ -158,7 +158,7 @@ namespace Models
 
 
   protected:
-    // The business date. Typically, this is 00:00:00 on the day before the scheduled time of the periodic instance, formatted as a millisecond timestamp, such as 1743350400000.
+    // The business date. Typically, this is 00:00:00 of the day before the scheduled time of the periodic instance, in the format of a millisecond-level timestamp, such as 1743350400000.
     // 
     // This parameter is required.
     shared_ptr<int64_t> bizDate_ {};
@@ -166,7 +166,7 @@ namespace Models
     // - Prod: Production.
     // - Dev: Development.
     shared_ptr<string> envType_ {};
-    // The filter. The value is in JSON format. Multiple filter conditions are connected by the logical AND operator. Supported fields: `status` and `executionDate`.
+    // The filter conditions, passed as a JSON string. Multiple conditions must be met simultaneously. Use `status` to filter by instance running status, and `executionDate` to filter by instance creation date. For `executionDate`, enter a 13-digit millisecond-level UNIX timestamp string.
     shared_ptr<string> filter_ {};
     // The list of workflow instance IDs. You can use this parameter to query multiple workflow instances in batches by their IDs.
     shared_ptr<string> idsShrink_ {};
@@ -178,11 +178,11 @@ namespace Models
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The project ID.
+    // The ID of the DataWorks workspace.
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
-    // The list of sort fields. Fields such as the scheduled time and start time are supported. The format is "Sort field + Sort order (Desc/Asc)", where Asc can be omitted. Valid values for sort fields:
+    // The list of sort fields. Fields such as scheduled time and start time are supported. The format is "SortField+SortOrder(Desc/Asc)". Asc can be omitted. Valid values for sort fields:
     // - TriggerTime (Desc/Asc)
     // - StartedTime (Desc/Asc)
     // - FinishedTime (Desc/Asc)
@@ -196,14 +196,14 @@ namespace Models
     // The type of the workflow instance. Valid values:
     // - Normal: Periodic scheduling.
     // - Manual: Manual task.
-    // - SmokeTest: Smoke test.
+    // - SmokeTest: Test.
     // - SupplementData: Data backfill.
     // - ManualWorkflow: Manual workflow.
     // - TriggerWorkflow: Triggered workflow.
     shared_ptr<string> type_ {};
-    // The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.
+    // The unified workflow instance ID. This field has the same value for all workflow instances within a specific business date under a single trigger.
     shared_ptr<int64_t> unifiedWorkflowInstanceId_ {};
-    // The ID of the workflow to which the instance belongs.
+    // The ID of the associated workflow.
     shared_ptr<int64_t> workflowId_ {};
   };
 

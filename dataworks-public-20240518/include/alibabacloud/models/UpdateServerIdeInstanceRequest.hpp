@@ -175,21 +175,21 @@ namespace Models
 
 
       protected:
-        // The list of access types.
+        // The access types.
         shared_ptr<vector<string>> accessType_ {};
-        // The name of the target container.
+        // The name of the destination container.
         shared_ptr<string> containerName_ {};
-        // The instance ID of the public EIP.
+        // The ID of the elastic IP address (EIP).
         shared_ptr<string> eipAllocationId_ {};
         // Specifies whether to enable the port forwarding configuration.
         shared_ptr<bool> enable_ {};
         // The mapped public port.
         shared_ptr<string> externalPort_ {};
-        // The target port in the instance container.
+        // The destination port in the instance container.
         shared_ptr<string> forwardPort_ {};
         // The name of the port forwarding configuration.
         shared_ptr<string> name_ {};
-        // The NAT gateway ID.
+        // The ID of the NAT gateway.
         shared_ptr<string> natGatewayId_ {};
         // The public key used for SSH access.
         shared_ptr<string> SSHPublicKey_ {};
@@ -228,13 +228,13 @@ namespace Models
 
 
     protected:
-      // The list of port forwarding configurations.
+      // The port forwarding configurations.
       shared_ptr<vector<UserVpc::ForwardInfos>> forwardInfos_ {};
-      // The security group ID.
+      // The ID of the security group.
       shared_ptr<string> securityGroupId_ {};
-      // The vSwitch ID.
+      // The ID of the vSwitch.
       shared_ptr<string> vSwitchId_ {};
-      // The VPC ID.
+      // The ID of the VPC.
       shared_ptr<string> vpcId_ {};
     };
 
@@ -312,17 +312,17 @@ namespace Models
 
 
     protected:
-      // The custom mount properties of the dataset. The content is passed as mount options.
+      // The custom mount attributes of the dataset. The content is passed as mount options.
       shared_ptr<string> extOptions_ {};
-      // The dataset identifier.
+      // The identifier of the dataset.
       shared_ptr<string> identifier_ {};
       // The mount path of the dataset in the instance.
       shared_ptr<string> mountPath_ {};
       // Specifies whether to mount the dataset in read-only mode.
       shared_ptr<bool> readOnly_ {};
-      // The storage service directory URI for direct mounting.
+      // The URI of the storage service directory used for direct mounting.
       shared_ptr<string> uri_ {};
-      // The dataset version number.
+      // The version number of the dataset.
       shared_ptr<int32_t> version_ {};
     };
 
@@ -437,12 +437,9 @@ namespace Models
 
 
           protected:
-            // The account ID of the delegated user.
+            // The account ID of the proxied user.
             shared_ptr<string> id_ {};
-            // The user type. Valid values:
-            // - customer: Alibaba Cloud account.
-            // - sub: RAM user.
-            // - AssumedRoleUser: RAM role.
+            // The user type. Valid values: customer, sub, and AssumedRoleUser. A value of customer indicates an Alibaba Cloud account, a value of sub indicates a RAM user, and a value of AssumedRoleUser indicates a RAM role.
             shared_ptr<string> type_ {};
           };
 
@@ -486,17 +483,15 @@ namespace Models
 
 
         protected:
-          // The Alibaba Cloud account ID of the principal that owns the role to be assumed.
+          // The Alibaba Cloud account ID of the principal to which the assumed role belongs.
           shared_ptr<string> assumeRoleFor_ {};
-          // The policy used to further restrict the role permissions.
+          // The policy used to further restrict the permissions of the role.
           shared_ptr<string> policy_ {};
           // The ARN of the RAM role.
           shared_ptr<string> roleArn_ {};
-          // The role assumption type. Valid values:
-          // - service: assumed by a service.
-          // - user: assumed by a user.
+          // The role assumption type. Valid values: service and user. A value of service indicates that the role is assumed by a service, and a value of user indicates that the role is assumed by a user.
           shared_ptr<string> roleType_ {};
-          // The information of the delegated user.
+          // The information about the proxied user.
           shared_ptr<Roles::UserInfo> userInfo_ {};
         };
 
@@ -528,11 +523,9 @@ namespace Models
       protected:
         // The identifier key of the credential configuration.
         shared_ptr<string> key_ {};
-        // The list of roles in the credential configuration.
+        // The roles in the credential configuration.
         shared_ptr<vector<Configs::Roles>> roles_ {};
-        // The credential configuration type. Valid values:
-        // - Role: single role assumption.
-        // - RoleChain: role chain assumption.
+        // The type of the credential configuration. Valid values: Role and RoleChain. A value of Role indicates single role assumption, and a value of RoleChain indicates role chain assumption.
         shared_ptr<string> type_ {};
       };
 
@@ -562,9 +555,9 @@ namespace Models
 
 
     protected:
-      // The environment variable role key.
+      // The key of the environment variable role.
       shared_ptr<string> aliyunEnvRoleKey_ {};
-      // The list of credential configurations.
+      // The credential configurations.
       shared_ptr<vector<CredentialConfig::Configs>> configs_ {};
       // Specifies whether to enable credential injection.
       shared_ptr<bool> enable_ {};
@@ -643,23 +636,23 @@ namespace Models
 
 
   protected:
-    // The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
+    // The credential injection configuration of the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
     shared_ptr<UpdateServerIdeInstanceRequest::CredentialConfig> credentialConfig_ {};
     // The number of CUs used by the instance.
     shared_ptr<int32_t> cu_ {};
-    // The list of datasets mounted to the instance.
+    // The datasets mounted to the instance.
     shared_ptr<vector<UpdateServerIdeInstanceRequest::Datasets>> datasets_ {};
-    // The image ID. You can call ListServerIdeImages to obtain the ID.
+    // The ID of the image. You can call the ListServerIdeImages operation to obtain the image ID.
     shared_ptr<string> imageId_ {};
-    // The image URL. This parameter is required when you use a non-DataWorks official image.
+    // The URL of the image. This parameter is required when you use a non-DataWorks official image.
     shared_ptr<string> imageUrl_ {};
-    // The personal development environment instance ID. You can call ListServerIdeInstances to obtain the ID.
+    // The ID of the personal development environment instance. You can call the ListServerIdeInstances operation to obtain the instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
     // The name of the personal development environment instance.
     shared_ptr<string> instanceName_ {};
-    // The DataWorks workspace ID.
+    // The ID of the DataWorks workspace.
     shared_ptr<int64_t> projectId_ {};
     // The VPC configuration used by the instance.
     shared_ptr<UpdateServerIdeInstanceRequest::UserVpc> userVpc_ {};

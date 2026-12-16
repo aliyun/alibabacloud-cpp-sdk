@@ -137,11 +137,11 @@ namespace Models
 
 
         protected:
-          // The custom headers.
+          // The custom request headers.
           Darabonba::Json customHeaders_ {};
           // The transport protocol.
           shared_ptr<string> transport_ {};
-          // The service address of the MCP Server.
+          // The service URL of the MCP server.
           shared_ptr<string> url_ {};
         };
 
@@ -200,23 +200,23 @@ namespace Models
 
 
       protected:
-        // The connection configuration of the MCP Server.
+        // The connection configuration of the MCP server.
         shared_ptr<McpServers::Config> config_ {};
-        // The creator ID.
+        // The ID of the creator.
         shared_ptr<string> creatorId_ {};
-        // The creation time, as a millisecond timestamp.****
+        // **The creation time (UNIX timestamp in milliseconds).**
         // 
         // Use the UTC time format: yyyy-MM-ddTHH:mmZ
         shared_ptr<string> gmtCreateTime_ {};
-        // The last modified time, as a millisecond timestamp.****
+        // **The last modification time (UNIX timestamp in milliseconds).**
         // 
         // Use the UTC time format: yyyy-MM-ddTHH:mmZ
         shared_ptr<string> gmtModifiedTime_ {};
-        // The ID of the user who last modified the server.
+        // The ID of the last modifier.
         shared_ptr<string> modifierId_ {};
-        // The name of the MCP Server.
+        // The name of the MCP server.
         shared_ptr<string> name_ {};
-        // The visibility level.****
+        // **The visibility level.**
         shared_ptr<string> visibility_ {};
       };
 
@@ -253,13 +253,13 @@ namespace Models
 
 
     protected:
-      // The maximum number of results returned on the current page.****
+      // **The maximum number of entries returned in this response.**
       shared_ptr<int32_t> maxResults_ {};
-      // A list of MCP Server objects.
+      // The list of MCP servers.
       shared_ptr<vector<PagingInfo::McpServers>> mcpServers_ {};
-      // The token for the next page of results. A null value indicates that all results have been returned.****
+      // **The token for the next page. An empty value indicates that the last page has been reached.**
       shared_ptr<string> nextToken_ {};
-      // The total count of entries that match the filter criteria.
+      // The total number of entries that meet the filter conditions.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -282,7 +282,7 @@ namespace Models
 
 
   protected:
-    // The paging information.
+    // The pagination information.
     shared_ptr<ListMcpServersResponseBody::PagingInfo> pagingInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

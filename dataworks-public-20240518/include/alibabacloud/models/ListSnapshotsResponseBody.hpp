@@ -152,7 +152,7 @@ namespace Models
       protected:
         // The snapshot comment.
         shared_ptr<string> comment_ {};
-        // The snapshot creation time, in millisecond UNIX timestamp.
+        // The time when the snapshot was generated. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
         // The employee ID of the submitter.
         shared_ptr<string> creator_ {};
@@ -230,7 +230,7 @@ namespace Models
 
 
   protected:
-    // The pagination information.
+    // The paging information.
     shared_ptr<ListSnapshotsResponseBody::PagingInfo> pagingInfo_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

@@ -125,9 +125,9 @@ namespace Models
 
 
       protected:
-        // The key of a tag.
+        // The tag key.
         shared_ptr<string> key_ {};
-        // The value of a tag.
+        // The tag value.
         shared_ptr<string> value_ {};
       };
 
@@ -272,71 +272,53 @@ namespace Models
 
 
     protected:
-      // The business date.
+      // The business date. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> bizDate_ {};
-      // The creation time.
+      // The time when the workflow instance was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The account ID of the creator.
+      // The account ID of the user who created the workflow instance.
       shared_ptr<string> createUser_ {};
-      // The environment of the workspace. Valid values:
-      // 
-      // 
-      // 
-      // 
-      // - Prod: production environment
-      // - Dev: development environment
+      // The project environment. Valid values:
+      // - Prod: Production.
+      // - Dev: Development.
       shared_ptr<string> envType_ {};
-      // The time when the instance finished running.
+      // The time when the workflow instance finished running. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> finishedTime_ {};
-      // The ID of the workflow instance.
+      // The unique identifier of the workflow instance.
       shared_ptr<int64_t> id_ {};
-      // The modification time.
+      // The time when the workflow instance was last modified. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> modifyTime_ {};
-      // The account ID of the modifier.
+      // The account ID of the user who last modified the workflow instance.
       shared_ptr<string> modifyUser_ {};
-      // The name of the workflow instance.
+      // The name.
       shared_ptr<string> name_ {};
       // The account ID of the workflow owner.
       shared_ptr<string> owner_ {};
-      // The workspace ID.
+      // The ID of the DataWorks workspace.
       shared_ptr<int64_t> projectId_ {};
-      // The time when the instance started to run.
+      // The time when the workflow instance started running. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startedTime_ {};
-      // The status of the workflow instance. Valid values:
-      // 
-      // - NotRun: The instance is not run.
-      // 
-      // - Running: The instance is running.
-      // 
-      // - WaitTime: The instance is waiting for the scheduling time to arrive.
-      // 
-      // - CheckingCondition: Branch conditions are being checked for the instance.
-      // 
-      // - WaitResource: The instance is waiting for resources.
-      // 
-      // - Failure: The instance fails to be run.
-      // 
-      // - Success: The instance is successfully run.
-      // 
-      // - Checking: Data quality is being checked for the instance.
+      // The running status of the workflow instance. Valid values:
+      // - NotRun: Not run.
+      // - Running: Running.
+      // - WaitTime: Waiting for the trigger time.
+      // - CheckingCondition: Checking branch conditions.
+      // - WaitResource: Waiting for resources.
+      // - Failure: Failed.
+      // - Success: Successful.
+      // - Checking: Submitted for data quality check.
       shared_ptr<string> status_ {};
-      // The task tag.
+      // The task tags.
       shared_ptr<vector<WorkflowInstance::Tags>> tags_ {};
       // The type of the workflow instance. Valid values:
-      // 
-      // - Normal: Scheduled execution
-      // 
-      // - Manual: Manually triggered node
-      // 
-      // - SmokeTest: Testing
-      // 
-      // - SupplementData: Data backfill
-      // 
-      // - ManualWorkflow: Manually triggered workflow
-      // 
-      // - TriggerWorkflow: Triggered Workflow
+      // - Normal: Periodic scheduling.
+      // - Manual: Manual task.
+      // - SmokeTest: Smoke test.
+      // - SupplementData: Data backfill.
+      // - ManualWorkflow: Manual workflow.
+      // - TriggerWorkflow: Triggered workflow.
       shared_ptr<string> type_ {};
-      // The unified workflow instance ID. This field has the same value for all workflow instances for the same business date within a single trigger.
+      // The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.
       shared_ptr<int64_t> unifiedWorkflowInstanceId_ {};
       // The ID of the workflow to which the instance belongs.
       shared_ptr<int64_t> workflowId_ {};
@@ -365,9 +347,9 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The information about the workflow instance.
+    // The details of the workflow instance.
     shared_ptr<GetWorkflowInstanceResponseBody::WorkflowInstance> workflowInstance_ {};
   };
 

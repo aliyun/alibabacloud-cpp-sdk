@@ -170,13 +170,13 @@ namespace Models
     protected:
       // The JSON-RPC fault message. This field is not returned upon success.
       shared_ptr<JsonRpcResponse::Error> error_ {};
-      // The JSON-RPC correlation identifier for the current request. It is passed by the caller and returned as-is.
+      // The JSON-RPC correlation identifier for the current request, which is passed by the caller and returned as-is.
       shared_ptr<string> id_ {};
       // The JSON-RPC protocol version.
       shared_ptr<string> jsonrpc_ {};
       // An empty object is returned upon successful deletion. If the deletion fails, check the sibling Error field.
       Darabonba::Json result_ {};
-      // The response time. It is a UNIX timestamp in milliseconds.
+      // The response time, which is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> timestamp_ {};
     };
 
@@ -199,7 +199,7 @@ namespace Models
 
 
   protected:
-    // The JSON-RPC response. It returns Result upon success and Error upon protocol errors.
+    // The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.
     shared_ptr<DeleteAgentSessionResponseBody::JsonRpcResponse> jsonRpcResponse_ {};
     // The OpenAPI request ID, which can be used to troubleshoot call failures.
     shared_ptr<string> requestId_ {};

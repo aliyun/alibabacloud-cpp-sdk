@@ -96,7 +96,7 @@ namespace Models
 
 
       protected:
-        // The ID of the agent session whose title is modified. It corresponds to the SessionId in the request.
+        // The ID of the agent session whose title is modified. This corresponds to the SessionId in the request.
         shared_ptr<string> sessionId_ {};
         // The saved session title after modification. Leading and trailing whitespace characters are removed.
         shared_ptr<string> title_ {};
@@ -212,9 +212,9 @@ namespace Models
 
 
     protected:
-      // The JSON-RPC error message. This field is not returned upon success.
+      // The JSON-RPC fault message. This field is not returned on success.
       shared_ptr<JsonRpcResponse::Error> error_ {};
-      // The JSON-RPC correlation ID for the current request. It is passed by the caller and returned as is.
+      // The JSON-RPC correlation ID for the current request. This ID is passed by the caller and returned as is.
       shared_ptr<string> id_ {};
       // The JSON-RPC protocol version.
       shared_ptr<string> jsonrpc_ {};
@@ -243,9 +243,9 @@ namespace Models
 
 
   protected:
-    // The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.
+    // The JSON-RPC response. It returns Result on success and Error on protocol errors.
     shared_ptr<UpdateAgentSessionTitleResponseBody::JsonRpcResponse> jsonRpcResponse_ {};
-    // The unique ID of the current OpenAPI request. You can use it to troubleshoot request issues.
+    // The unique ID of the current OpenAPI request. You can use this ID to troubleshoot request issues.
     shared_ptr<string> requestId_ {};
   };
 

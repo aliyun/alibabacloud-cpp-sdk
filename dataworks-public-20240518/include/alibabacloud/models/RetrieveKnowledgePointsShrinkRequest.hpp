@@ -15,12 +15,14 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const RetrieveKnowledgePointsShrinkRequest& obj) { 
       DARABONBA_PTR_TO_JSON(FocusObjects, focusObjectsShrink_);
       DARABONBA_PTR_TO_JSON(KnowledgeBaseIds, knowledgeBaseIdsShrink_);
+      DARABONBA_PTR_TO_JSON(KnowledgePointTypes, knowledgePointTypesShrink_);
       DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(Query, query_);
     };
     friend void from_json(const Darabonba::Json& j, RetrieveKnowledgePointsShrinkRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(FocusObjects, focusObjectsShrink_);
       DARABONBA_PTR_FROM_JSON(KnowledgeBaseIds, knowledgeBaseIdsShrink_);
+      DARABONBA_PTR_FROM_JSON(KnowledgePointTypes, knowledgePointTypesShrink_);
       DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(Query, query_);
     };
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->focusObjectsShrink_ == nullptr
-        && this->knowledgeBaseIdsShrink_ == nullptr && this->maxResults_ == nullptr && this->query_ == nullptr; };
+        && this->knowledgeBaseIdsShrink_ == nullptr && this->knowledgePointTypesShrink_ == nullptr && this->maxResults_ == nullptr && this->query_ == nullptr; };
     // focusObjectsShrink Field Functions 
     bool hasFocusObjectsShrink() const { return this->focusObjectsShrink_ != nullptr;};
     void deleteFocusObjectsShrink() { this->focusObjectsShrink_ = nullptr;};
@@ -49,6 +51,13 @@ namespace Models
     void deleteKnowledgeBaseIdsShrink() { this->knowledgeBaseIdsShrink_ = nullptr;};
     inline string getKnowledgeBaseIdsShrink() const { DARABONBA_PTR_GET_DEFAULT(knowledgeBaseIdsShrink_, "") };
     inline RetrieveKnowledgePointsShrinkRequest& setKnowledgeBaseIdsShrink(string knowledgeBaseIdsShrink) { DARABONBA_PTR_SET_VALUE(knowledgeBaseIdsShrink_, knowledgeBaseIdsShrink) };
+
+
+    // knowledgePointTypesShrink Field Functions 
+    bool hasKnowledgePointTypesShrink() const { return this->knowledgePointTypesShrink_ != nullptr;};
+    void deleteKnowledgePointTypesShrink() { this->knowledgePointTypesShrink_ = nullptr;};
+    inline string getKnowledgePointTypesShrink() const { DARABONBA_PTR_GET_DEFAULT(knowledgePointTypesShrink_, "") };
+    inline RetrieveKnowledgePointsShrinkRequest& setKnowledgePointTypesShrink(string knowledgePointTypesShrink) { DARABONBA_PTR_SET_VALUE(knowledgePointTypesShrink_, knowledgePointTypesShrink) };
 
 
     // maxResults Field Functions 
@@ -68,11 +77,13 @@ namespace Models
   protected:
     // The graph objects to focus the search on. You can specify up to 2 unique objects. The objects must be within the current authorized search scope and do not expand permissions.
     shared_ptr<string> focusObjectsShrink_ {};
-    // A list of 1 to 50 unique knowledge base IDs that restricts the search. If you omit this parameter, the operation discovers knowledge bases within the caller’s authorized scope. If you provide IDs, the operation checks access to each knowledge base and the entire request fails if the caller lacks access to any of them.
+    // The list of knowledge base IDs to search. Specify 1 to 50 unique IDs. If omitted, the service discovers knowledge bases that the caller is authorized to access. If specified, the service checks access to each knowledge base. The entire request fails if the caller lacks access to any of them.
     shared_ptr<string> knowledgeBaseIdsShrink_ {};
-    // The maximum number of hits across all knowledge bases. Default value: 10. Valid values: 1 to 50. This parameter does not specify the quota for each knowledge base or the page size.
+    // The types of knowledge points to include in the search. Specify 1 to 3 distinct types: `GRAPH` (knowledge graph), `WIKI` (wiki page), or `KNOWLEDGE_CONTENT` (knowledge content). If omitted, no type filter is applied. If you specify `FocusObjects`, the list must include `GRAPH`. The service returns results for a selected type only if it finds relevant matches of that type.
+    shared_ptr<string> knowledgePointTypesShrink_ {};
+    // The maximum number of hits across all knowledge bases combined. Default value: 10. Valid values: 1 to 50. This is not a quota per knowledge base, nor is it a page size.
     shared_ptr<int32_t> maxResults_ {};
-    // The natural language question. The length cannot exceed 256 Unicode code points after leading and trailing whitespaces are removed.
+    // The natural language question. After trimming leading and trailing whitespace, the question must be non-empty and contain no more than 256 Unicode code points.
     // 
     // This parameter is required.
     shared_ptr<string> query_ {};

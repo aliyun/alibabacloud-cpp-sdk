@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The personal development environment instance ID. You can call ListServerIdeInstances to obtain the ID.
+    // The ID of the personal development environment instance. You can call the ListServerIdeInstances operation to obtain the ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};

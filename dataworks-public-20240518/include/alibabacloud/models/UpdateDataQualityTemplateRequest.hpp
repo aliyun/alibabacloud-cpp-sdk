@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The ID of the custom rule template.
+    // The ID of the custom rule template. You can obtain the ID from the `PageInfo.DataQualityTemplates[].Id` parameter in the response of the [ListDataQualityTemplates](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityTemplates) operation.
     shared_ptr<string> id_ {};
     // The account ID of the owner.
     shared_ptr<string> owner_ {};
     // The project ID.
     shared_ptr<int64_t> projectId_ {};
-    // Detailed configuration Spec code of the rule template. For more information, see [Data quality Spec configuration description](~2963394~).
+    // The rule template configuration, passed as a string in YAML format. For more information about the configuration items, see [Data quality spec configuration](https://help.aliyun.com/document_detail/2963394.html).
     shared_ptr<string> spec_ {};
   };
 

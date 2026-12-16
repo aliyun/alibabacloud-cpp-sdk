@@ -115,7 +115,7 @@ namespace Models
 
 
       protected:
-        // The node script content.
+        // The script content of the node.
         shared_ptr<string> content_ {};
         // FlowSpec JSON
         shared_ptr<string> spec_ {};
@@ -201,11 +201,11 @@ namespace Models
     protected:
       // The submission comment.
       shared_ptr<string> comment_ {};
-      // The structured snapshot content. This parameter is mutually exclusive with ContentUrl.
+      // The structured content of the snapshot. This parameter is mutually exclusive with ContentUrl.
       shared_ptr<Snapshot::Content> content_ {};
-      // The pre-signed OSS download URL. This parameter is mutually exclusive with Content.
+      // The pre-signed OSS URL for downloading the snapshot. This parameter is mutually exclusive with Content.
       shared_ptr<string> contentUrl_ {};
-      // The timestamp when the snapshot was generated, in milliseconds.
+      // The time when the snapshot was generated, represented as a millisecond timestamp.
       shared_ptr<int64_t> createTime_ {};
       // The employee ID of the submitter.
       shared_ptr<string> creator_ {};
@@ -213,7 +213,7 @@ namespace Models
       shared_ptr<string> id_ {};
       // The namespace.
       shared_ptr<string> namespace_ {};
-      // The unique ID of the parent object.
+      // The unique ID of the object to which the snapshot belongs.
       shared_ptr<string> objectId_ {};
       // The snapshot type.
       shared_ptr<string> type_ {};

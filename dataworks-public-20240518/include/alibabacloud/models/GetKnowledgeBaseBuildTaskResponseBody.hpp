@@ -128,11 +128,11 @@ namespace Models
 
 
       protected:
-        // The DataWorks scheduling cron expression. This parameter is provided only when the mode is PERIODIC.
+        // Provided only when the mode is PERIODIC. The DataWorks scheduling cron expression.
         shared_ptr<string> cron_ {};
-        // Specifies whether periodic automatic triggering is enabled. This parameter is provided only when the mode is PERIODIC and does not indicate the instance status.
+        // Provided only when the mode is PERIODIC. Controls whether periodic automatic triggering is enabled or disabled. This does not indicate the instance status.
         shared_ptr<bool> enabled_ {};
-        // The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.
+        // The trigger mode. Valid values: `MANUAL` and `PERIODIC`. Manual tasks do not create instances automatically.
         shared_ptr<string> mode_ {};
       };
 
@@ -174,9 +174,9 @@ namespace Models
 
 
       protected:
-        // The Builder compute specifications. Valid values: 4 to 16. If this parameter is omitted during creation, the default value is 4. The read operation returns the effective value.
+        // The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
         shared_ptr<int32_t> cu_ {};
-        // The ID of the DataWorks resource group used by the actual Builder nodes. The server validates that it is available in the workspace corresponding to the top-level ProjectId of the task.
+        // The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that it is available in the workspace corresponding to the top-level ProjectId of the task.
         shared_ptr<string> resourceGroupId_ {};
       };
 
@@ -245,9 +245,9 @@ namespace Models
 
 
         protected:
-          // The metadata entity ID returned by Data Map. The client passes this ID as is and does not concatenate database, schema, or table identifiers.
+          // The metadata entity ID returned by Data Map. The client must pass this ID as is and must not concatenate database, schema, or table identifiers.
           shared_ptr<string> entityId_ {};
-          // The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.
+          // The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this based on Data Map identities. The presence of an enum value does not guarantee that all engines support it.
           shared_ptr<string> entityType_ {};
         };
 
@@ -297,15 +297,15 @@ namespace Models
 
 
       protected:
-        // The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The values must be non-empty and deduplicated.
+        // The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The list must be non-empty and deduplicated.
         shared_ptr<vector<Input::Entities>> entities_ {};
-        // Required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix this with SourceIds for external connector synchronization scopes.
+        // Required, non-empty, and deduplicated when building from document objects in the current knowledge base. Each item is a KnowledgeObjectId whose Type is DOCUMENT in the current knowledge base. Do not mix this field with SourceIds used for external connector synchronization scopes.
         shared_ptr<vector<string>> knowledgeObjectIds_ {};
-        // The IDs of the DataWorks workspaces selected for workspace-scoped builds. The values must be non-empty and deduplicated.
+        // The IDs of the DataWorks workspaces selected for workspace-scoped builds. The list must be non-empty and deduplicated.
         shared_ptr<vector<int64_t>> projectIds_ {};
-        // The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this parameter is required and the allowed source types depend on the task input scenario. For more information, see the following table.
+        // The IDs of the registered sources in the current knowledge base. The list must be deduplicated. Whether this field is required and the allowed source types depend on the task input scenario. Refer to the following table.
         shared_ptr<vector<string>> sourceIds_ {};
-        // The YAML upload session ID in the knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.
+        // The YAML upload session ID in the current knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.
         shared_ptr<string> yamlUploadId_ {};
       };
 
@@ -411,19 +411,19 @@ namespace Models
 
 
     protected:
-      // The content language of the task. This field is optional and is specified explicitly when the task is created.
+      // The content language selected when the task was created. This field is optional.
       shared_ptr<string> contentLocale_ {};
-      // The creation time.
+      // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The task description. This parameter is optional.
+      // The task description. This field is optional.
       shared_ptr<string> description_ {};
-      // The typed input scope selected for the task. System-managed upload build tasks do not have fixed inputs, and this field is omitted when reading.
+      // The typed input scope selected for the task. System-managed upload build tasks do not have fixed inputs, so this field is omitted in the response.
       shared_ptr<Data::Input> input_ {};
       // The ID of the associated knowledge base.
       shared_ptr<string> knowledgeBaseId_ {};
-      // The large language model (LLM) configured for tasks that require a model. You can specify a model ID or set this parameter to AUTO. If this parameter is omitted during creation, the default value is AUTO. Do not configure this parameter for tasks that do not call a model.
+      // The large language model (LLM) configuration. For tasks that require a model, you can specify a model ID or set this field to AUTO. If this field is omitted during creation, the value defaults to AUTO. Do not configure this field for tasks that do not invoke a model.
       shared_ptr<string> llmModel_ {};
-      // The time when the definition was last modified.
+      // The time when the definition was last modified. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> modifyTime_ {};
       // The task name.
       shared_ptr<string> name_ {};
@@ -479,11 +479,11 @@ namespace Models
 
 
   protected:
-    // The business error code, which is used to determine the error type when the request fails.
+    // The business error code. You can use this code to determine the error type when a request fails.
     shared_ptr<string> code_ {};
     // The business data returned when the request is successful.
     shared_ptr<GetKnowledgeBaseBuildTaskResponseBody::Data> data_ {};
-    // The security error message returned when the request fails.
+    // The error message returned when the request fails.
     shared_ptr<string> message_ {};
     // The unique identifier of the request, which can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};

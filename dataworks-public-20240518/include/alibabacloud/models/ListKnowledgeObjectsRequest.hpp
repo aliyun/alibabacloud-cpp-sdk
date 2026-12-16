@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The target knowledge base.
+    // The ID of the target knowledge base.
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeBaseId_ {};
     // The maximum number of entries per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination cursor.
+    // The pagination token.
     shared_ptr<string> nextToken_ {};
     // The type of the knowledge object. Valid values: SEMANTIC_MODEL and DOCUMENT.
     shared_ptr<string> type_ {};

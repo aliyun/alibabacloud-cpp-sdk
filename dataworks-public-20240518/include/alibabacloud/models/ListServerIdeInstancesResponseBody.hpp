@@ -249,7 +249,7 @@ namespace Models
             shared_ptr<string> containerName_ {};
             // The instance ID of the elastic IP address (EIP).
             shared_ptr<string> eipAllocationId_ {};
-            // Specifies whether the port forwarding configuration is enabled.
+            // Specifies whether to enable the port forwarding configuration.
             shared_ptr<bool> enable_ {};
             // The mapped public port.
             shared_ptr<string> externalPort_ {};
@@ -257,7 +257,7 @@ namespace Models
             shared_ptr<string> forwardPort_ {};
             // The name of the port forwarding configuration.
             shared_ptr<string> name_ {};
-            // The ID of the NAT gateway.
+            // The NAT gateway ID.
             shared_ptr<string> natGatewayId_ {};
             // The public key used for SSH access.
             shared_ptr<string> SSHPublicKey_ {};
@@ -298,11 +298,11 @@ namespace Models
         protected:
           // The list of port forwarding configurations.
           shared_ptr<vector<UserVpc::ForwardInfos>> forwardInfos_ {};
-          // The ID of the security group.
+          // The security group ID.
           shared_ptr<string> securityGroupId_ {};
-          // The ID of the vSwitch.
+          // The vSwitch ID.
           shared_ptr<string> vSwitchId_ {};
-          // The ID of the VPC.
+          // The VPC ID.
           shared_ptr<string> vpcId_ {};
         };
 
@@ -380,17 +380,17 @@ namespace Models
 
 
         protected:
-          // The custom mount properties of the dataset. The content is passed as mount options.
+          // The custom mount attributes of the dataset. The content is passed as mount options.
           shared_ptr<string> extOptions_ {};
-          // The identifier of the dataset.
+          // The dataset identifier.
           shared_ptr<string> identifier_ {};
           // The mount path of the dataset in the instance.
           shared_ptr<string> mountPath_ {};
-          // Specifies whether the dataset is mounted in read-only mode.
+          // Specifies whether to mount the dataset in read-only mode.
           shared_ptr<bool> readOnly_ {};
           // The URI of the storage service directory used for direct mounting.
           shared_ptr<string> uri_ {};
-          // The version number of the dataset.
+          // The dataset version number.
           shared_ptr<int32_t> version_ {};
         };
 
@@ -523,7 +523,7 @@ namespace Models
 
 
               protected:
-                // The temporary access key ID used for credential injection.
+                // The temporary AccessKey ID used for credential injection.
                 shared_ptr<string> accessKeyId_ {};
                 // The account ID of the proxied user.
                 shared_ptr<string> id_ {};
@@ -620,7 +620,7 @@ namespace Models
             shared_ptr<string> key_ {};
             // The list of roles in the credential configuration.
             shared_ptr<vector<Configs::Roles>> roles_ {};
-            // The type of the credential configuration. Valid values:
+            // The credential configuration type. Valid values:
             // - Role: single role assumption
             // - RoleChain: role chain assumption
             shared_ptr<string> type_ {};
@@ -652,11 +652,11 @@ namespace Models
 
 
         protected:
-          // The environment variable key for the role.
+          // The key of the environment variable role.
           shared_ptr<string> aliyunEnvRoleKey_ {};
           // The list of credential configurations.
           shared_ptr<vector<CredentialConfig::Configs>> configs_ {};
-          // Specifies whether credential injection is enabled.
+          // Specifies whether to enable credential injection.
           shared_ptr<bool> enable_ {};
         };
 
@@ -820,7 +820,7 @@ namespace Models
         shared_ptr<string> instanceName_ {};
         // The account ID of the user who owns the instance.
         shared_ptr<string> ownerId_ {};
-        // The ID of the DataWorks workspace.
+        // The DataWorks workspace ID.
         shared_ptr<int64_t> projectId_ {};
         // The name of the DataWorks workspace.
         shared_ptr<string> projectName_ {};
@@ -873,9 +873,9 @@ namespace Models
       shared_ptr<vector<PagingInfo::Instances>> instances_ {};
       // The current page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries returned per page.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries that meet the query conditions.
+      // The total number of entries that meet the conditions.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -912,13 +912,13 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries used for this response.
+    // The maximum number of entries returned in the current response.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page. An empty value indicates that no more results are available.
     shared_ptr<string> nextToken_ {};
     // The pagination information.
     shared_ptr<ListServerIdeInstancesResponseBody::PagingInfo> pagingInfo_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

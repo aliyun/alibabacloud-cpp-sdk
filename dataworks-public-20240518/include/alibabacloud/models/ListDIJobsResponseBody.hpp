@@ -168,19 +168,19 @@ namespace Models
         // The name of the task.
         shared_ptr<string> jobName_ {};
         // The synchronization status. Valid values:
-        // - Finished: finished successfully
-        // - Initialized: initialized
-        // - Stopped: stopped
-        // - Failed: failed
-        // - Running: running
-        // - Stopping: stopping
+        // - Finished: The task completed successfully.
+        // - Initialized: The task initialization is complete.
+        // - Stopped: The task is stopped.
+        // - Failed: The task failed.
+        // - Running: The task is running.
+        // - Stopping: The task is being stopped.
         shared_ptr<string> jobStatus_ {};
         // The synchronization type. Valid values:
-        // - FullAndRealtimeIncremental: full and real-time incremental synchronization
-        // - RealtimeIncremental: real-time incremental synchronization
-        // - Full: full synchronization
-        // - OfflineIncremental: batch incremental synchronization
-        // - FullAndOfflineIncremental: full and batch incremental synchronization
+        // - FullAndRealtimeIncremental: full and real-time incremental synchronization.
+        // - RealtimeIncremental: real-time incremental synchronization.
+        // - Full: full synchronization.
+        // - OfflineIncremental: batch incremental synchronization.
+        // - FullAndOfflineIncremental: full and batch incremental synchronization.
         shared_ptr<string> migrationType_ {};
         // The owner of the task.
         shared_ptr<string> owner_ {};
@@ -227,7 +227,7 @@ namespace Models
       shared_ptr<vector<PagingInfo::DIJobs>> DIJobs_ {};
       // The page number of the returned data.
       shared_ptr<int64_t> pageNumber_ {};
-      // The number of entries returned on each page.
+      // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
       // The total number of entries that meet the conditions.
       shared_ptr<int64_t> totalCount_ {};

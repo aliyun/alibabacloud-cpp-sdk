@@ -149,45 +149,44 @@ namespace Models
 
 
   protected:
-    // The class name where the function is defined, corresponding to the class name field in the Create Function form.
+    // The name of the class where the function is defined. This parameter corresponds to the Class Name field in the Create Function dialog box.
     // 
     // This parameter is required.
     shared_ptr<string> className_ {};
-    // The command format for invoking the function, corresponding to the command format field in the Create Function form.
+    // The command format for calling the function. This corresponds to the Command Format field in the Create Function form.
     shared_ptr<string> cmdDescription_ {};
-    // Specifies whether to automatically create the directory if the specified path (FileFolderPath) does not exist. Valid values:
+    // Specifies whether to create the folder specified by `FileFolderPath` if it does not exist. Valid values:
     // 
-    // - true: Automatically creates the directory if it does not exist.
-    // 
-    // - false: The call fails if the directory does not exist.
+    // - `true`: Create the folder if it does not exist.
+    // - `false`: The request fails if the folder does not exist.
     shared_ptr<bool> createFolderIfNotExists_ {};
-    // An example demonstrating how to call the function, corresponding to the example field in the Create Function form.
+    // An example of calling the function. This corresponds to the Example field in the Create Function form.
     shared_ptr<string> example_ {};
-    // The path to the folder containing the function file.
+    // The path of the folder where the function file resides.
     // 
     // This parameter is required.
     shared_ptr<string> fileFolderPath_ {};
-    // The function name.
+    // The name of the function.
     // 
     // This parameter is required.
     shared_ptr<string> fileName_ {};
-    // The function category, corresponding to the function type field in the Create Function form. Valid values: MATH (mathematical functions), AGGREGATE (aggregate functions), STRING (string processing functions), DATE (date processing functions), ANALYTIC (window functions), and OTHER (other functions).
+    // The category of the function. This parameter corresponds to the Function Type field in the Create Function dialog box. Valid values: MATH (mathematical operation functions), AGGREGATE (aggregate functions), STRING (string processing functions), DATE (date processing functions), ANALYTIC (window functions), and OTHER (other functions).
     // 
     // This parameter is required.
     shared_ptr<string> functionType_ {};
-    // The function parameter description, corresponding to the parameter description field in the Create Function form.
+    // The description of the function\"s input parameters. This corresponds to the parameter description in the function creation form.
     shared_ptr<string> parameterDescription_ {};
-    // The DataWorks workspace ID. To find this, click the wrench icon in the upper-right corner and navigate to the workspace management page.
+    // The DataWorks workspace ID. To find it, click the wrench icon in the upper-right corner of the page and open the workspace management page. Specify at least one of `ProjectId` and `ProjectIdentifier` to identify the workspace for this operation.
     shared_ptr<int64_t> projectId_ {};
-    // The unique identifier of the DataWorks workspace, which is the English identifier at the top of the Data Studio page where you switch workspaces.
+    // The unique identifier of the DataWorks workspace. This is the English identifier displayed when you switch workspaces at the top of the DataStudio page. You must specify at least one of the ProjectId and ProjectIdentifier parameters to determine the workspace for this operation.
     shared_ptr<string> projectIdentifier_ {};
-    // A comma-separated list of resource names referenced by the function, corresponding to the resource list field in the Create Function form.
+    // The list of resources referenced by the function. This parameter corresponds to the Resources field in the Create Function dialog box. Separate multiple resource names with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> resources_ {};
-    // The return value description, corresponding to the return value field in the Create Function form.
+    // The description of the return value of the function. This parameter corresponds to the Return Value field in the Create Function dialog box.
     shared_ptr<string> returnValue_ {};
-    // The function purpose description, corresponding to the description field in the Create Function form.
+    // The description of the function purpose. This parameter corresponds to the Description field in the Create Function dialog box.
     shared_ptr<string> udfDescription_ {};
   };
 

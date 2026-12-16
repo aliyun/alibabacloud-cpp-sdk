@@ -148,7 +148,7 @@ namespace Models
         protected:
           // The list of normal scheduling dates.
           shared_ptr<vector<string>> normalDates_ {};
-          // The list of non-scheduling dates. Tasks perform dry runs on these dates.
+          // The list of non-scheduling dates. Nodes perform dry runs on these dates.
           shared_ptr<vector<string>> skipDates_ {};
         };
 
@@ -270,16 +270,18 @@ namespace Models
         shared_ptr<bool> allProjects_ {};
         // The description of the scheduling calendar.
         shared_ptr<string> description_ {};
-        // The end date of the calendar validity period. Format: `yyyy-mm-dd`. This parameter is returned only for strongly constrained calendars.
+        // The end date of the calendar validity period. Format: `yyyy-MM-dd`. This parameter is returned only for strongly constrained calendars.
         shared_ptr<string> endDate_ {};
-        // The expiration reminder. This parameter is returned only for strongly constrained calendars. Valid values:
+        // The expiration reminder. This parameter is returned only for strongly constrained calendars.
         // 
+        // Valid values:
         // - OneMonthBefore: One month in advance.
         // - OneWeekBefore: One week in advance.
         // - ThreeDaysBefore: Three days in advance.
         shared_ptr<string> expirationReminder_ {};
-        // The default scheduling policy for dates that are not configured. This parameter is returned only for weakly constrained calendars. Valid values:
+        // The default scheduling policy for dates that are not specified. This parameter is returned only for weakly constrained calendars.
         // 
+        // Valid values:
         // - Normal: Normal scheduling.
         // - Pause: Pause scheduling.
         // - Skip: Dry run.
@@ -290,8 +292,9 @@ namespace Models
         shared_ptr<int64_t> modifyTime_ {};
         // The name of the scheduling calendar.
         shared_ptr<string> name_ {};
-        // The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars. Valid values:
+        // The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars.
         // 
+        // Valid values:
         // - Normal: Normal scheduling.
         // - Pause: Pause scheduling.
         // - Skip: Dry run.
@@ -302,10 +305,11 @@ namespace Models
         shared_ptr<vector<int64_t>> projectIds_ {};
         // The date scheduling policy.
         shared_ptr<Calendars::SchedulePolicy> schedulePolicy_ {};
-        // The start date of the calendar validity period. Format: `yyyy-mm-dd`. This parameter is returned only for strongly constrained calendars.
+        // The start date of the calendar validity period. Format: `yyyy-MM-dd`. This parameter is returned only for strongly constrained calendars.
         shared_ptr<string> startDate_ {};
-        // The calendar type. Valid values:
+        // The calendar type.
         // 
+        // Valid values:
         // - StrongConstraint: Strongly constrained calendar.
         // - WeakConstraint: Weakly constrained calendar.
         shared_ptr<string> type_ {};
@@ -350,9 +354,9 @@ namespace Models
       shared_ptr<vector<PagingInfo::Calendars>> calendars_ {};
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of items per page.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of items.
+      // The total number of scheduling calendars that meet the query conditions.
       shared_ptr<int32_t> totalCount_ {};
     };
 

@@ -121,13 +121,13 @@ namespace Models
 
 
   protected:
-    // The business error code, which is used to determine the error type when the request fails.
+    // The business error code, which can be used to determine the error type when the request fails.
     shared_ptr<string> code_ {};
     // The business data returned when the request is successful.
     shared_ptr<DeleteKnowledgeSourceResponseBody::Data> data_ {};
-    // The error message returned when the request fails.
+    // The security error message returned when the request fails.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request, which can be used to troubleshoot issues.
+    // The unique ID of the request, which can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

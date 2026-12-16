@@ -297,41 +297,31 @@ namespace Models
 
 
       protected:
-        // The business date.
-        // 
-        // The value is a 13-digit number, such as `1710239005403`.
+        // The business date. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> bizDate_ {};
-        // The creation time.
-        // 
-        // The value is a 13-digit number, such as `1710239005403`.
+        // The creation time of the workflow instance. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
         // The account ID of the user who created the workflow instance.
         shared_ptr<string> createUser_ {};
         // The project environment. Valid values:
-        // - Prod (Production)
-        // - Dev (Development)
+        // - Prod: Production.
+        // - Dev: Development.
         shared_ptr<string> envType_ {};
-        // The completion time.
-        // 
-        // The value is a 13-digit number, such as `1710239005403`.
+        // The time when the workflow instance finished running. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> finishedTime_ {};
         // The unique identifier of the workflow instance.
         shared_ptr<int64_t> id_ {};
-        // The update time.
-        // 
-        // The value is a 13-digit number, such as `1710239005403`.
+        // The last modification time of the workflow instance. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> modifyTime_ {};
-        // The account ID of the user who updated the workflow instance.
+        // The account ID of the user who last modified the workflow instance.
         shared_ptr<string> modifyUser_ {};
         // The name.
         shared_ptr<string> name_ {};
         // The account ID of the workflow owner.
         shared_ptr<string> owner_ {};
-        // The project ID.
+        // The ID of the DataWorks workspace.
         shared_ptr<int64_t> projectId_ {};
-        // The start time.
-        // 
-        // The value is a 13-digit number, such as `1710239005403`.
+        // The time when the workflow instance started running. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> startedTime_ {};
         // The running status of the workflow instance. Valid values:
         // - NotRun: Not run.
@@ -348,18 +338,18 @@ namespace Models
         // The type of the workflow instance. Valid values:
         // - Normal: Periodic scheduling.
         // - Manual: Manual task.
-        // - SmokeTest: Smoke test.
+        // - SmokeTest: Test.
         // - SupplementData: Data backfill.
         // - ManualWorkflow: Manual workflow.
         // - TriggerWorkflow: Triggered workflow.
         shared_ptr<string> type_ {};
-        // The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.
+        // The unified workflow instance ID. This field has the same value for all workflow instances within a specific business date under a single trigger.
         shared_ptr<int64_t> unifiedWorkflowInstanceId_ {};
-        // The ID of the workflow to which the instance belongs.
+        // The ID of the associated workflow.
         shared_ptr<int64_t> workflowId_ {};
         // The workflow parameters.
         shared_ptr<string> workflowParameters_ {};
-        // The ID of the task instance corresponding to the workflow instance.
+        // The task instance ID corresponding to the workflow instance.
         shared_ptr<int64_t> workflowTaskInstanceId_ {};
       };
 
@@ -400,7 +390,7 @@ namespace Models
       shared_ptr<int32_t> pageNumber_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries.
+      // The total number of workflow instances that meet the query conditions.
       shared_ptr<int32_t> totalCount_ {};
       // The list of workflow instances.
       shared_ptr<vector<PagingInfo::WorkflowInstances>> workflowInstances_ {};

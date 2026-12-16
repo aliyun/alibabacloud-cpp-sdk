@@ -93,7 +93,7 @@ namespace Models
 
 
       protected:
-        // The Alibaba Cloud user ID.
+        // The Alibaba Cloud UID.
         shared_ptr<string> userId_ {};
         // The username in the destination system, such as an LDAP account.
         shared_ptr<string> username_ {};

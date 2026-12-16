@@ -106,19 +106,17 @@ namespace Models
     // The type of the destination data source. If you do not specify this parameter, no limit is applied. Valid values: Hologres, OSS-HDFS, OSS, MaxCompute, LogHub, StarRocks, DataHub, AnalyticDB_For_MySQL, Kafka, and Hive.
     shared_ptr<string> destinationDataSourceType_ {};
     // The synchronization type. Valid values:
-    // - FullAndRealtimeIncremental: full and real-time incremental synchronization
-    // - RealtimeIncremental: real-time incremental synchronization
-    // - Full: full synchronization
-    // - OfflineIncremental: batch incremental synchronization
-    // - FullAndOfflineIncremental: full and batch incremental synchronization
+    // - FullAndRealtimeIncremental: full and real-time incremental synchronization.
+    // - RealtimeIncremental: real-time incremental synchronization.
+    // - Full: full synchronization.
+    // - OfflineIncremental: batch incremental synchronization.
+    // - FullAndOfflineIncremental: full and batch incremental synchronization.
     shared_ptr<string> migrationType_ {};
-    // The name of the export task.
-    // 
-    // The name must be unique within the current DataWorks workspace. Duplicate names are not allowed.
+    // Filters tasks by synchronization task name. Partial name matching is supported.
     shared_ptr<string> name_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries to return on each page. Default value: 10. Maximum value: 100.
+    // The number of entries per page. Default value: 10. Maximum value: 100.
     shared_ptr<int64_t> pageSize_ {};
     // The ID of the workspace.
     // 
@@ -126,7 +124,11 @@ namespace Models
     shared_ptr<int64_t> projectId_ {};
     // The type of the source data source. If you do not specify this parameter, no limit is applied. Valid values: PolarDB, MySQL, Kafka, LogHub, Hologres, Oracle, OceanBase, MongoDB, RedShift, Hive, SQLServer, Doris, and ClickHouse.
     shared_ptr<string> sourceDataSourceType_ {};
-    // The task configuration specification type. Valid values: FILESPEC, CLASSIC, and ALL. FILESPEC: new-version tasks based on structured filespec. CLASSIC: tasks in the traditional configuration mode.
+    // The task configuration specification type. Default value: `FILESPEC`.
+    // 
+    // - `FILESPEC`: queries only new-version tasks that use FileSpec configurations.
+    // - `CLASSIC`: queries only tasks that use legacy configurations.
+    // - `ALL`: queries both types of tasks.
     shared_ptr<string> specType_ {};
   };
 

@@ -149,23 +149,23 @@ namespace Models
 
 
   protected:
-    // The client unique code of the workflow, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
+    // The client unique code of the workflow, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
     shared_ptr<string> clientUniqueCode_ {};
     // The dependency information.
     shared_ptr<string> dependenciesShrink_ {};
     // The description.
     shared_ptr<string> description_ {};
-    // The project environment.
-    // - Prod: Production.
-    // - Dev: Development.
+    // The project environment. Valid values:
+    // - Prod: production
+    // - Dev: development
     shared_ptr<string> envType_ {};
     // The workflow ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
     // The instance generation mode. Valid values:
-    // - T+1: Generates the instance on the next day.
-    // - Immediately: Generates the instance immediately. Note: Periodic instances are generated normally only if the scheduled time of the workflow is at least 10 minutes after the workflow publish time. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish workflows during this period, but instances are not regenerated after submission.
+    // - T+1: Generated on the next day.
+    // - Immediately: Generated immediately. Note: Periodic instances are generated normally only if the scheduled time of the workflow is at least 10 minutes after the workflow is published. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish workflows during this period, but instances are not regenerated after submission.
     shared_ptr<string> instanceMode_ {};
     // The name.
     // 

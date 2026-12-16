@@ -43,6 +43,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ExpertSuites, expertSuites_);
         DARABONBA_PTR_TO_JSON(GmtCreateTime, gmtCreateTime_);
         DARABONBA_PTR_TO_JSON(GmtModifiedTime, gmtModifiedTime_);
+        DARABONBA_PTR_TO_JSON(InitialConfigOptions, initialConfigOptions_);
         DARABONBA_ANY_TO_JSON(Metadata, metadata_);
         DARABONBA_PTR_TO_JSON(Model, model_);
         DARABONBA_PTR_TO_JSON(ModifierId, modifierId_);
@@ -63,6 +64,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ExpertSuites, expertSuites_);
         DARABONBA_PTR_FROM_JSON(GmtCreateTime, gmtCreateTime_);
         DARABONBA_PTR_FROM_JSON(GmtModifiedTime, gmtModifiedTime_);
+        DARABONBA_PTR_FROM_JSON(InitialConfigOptions, initialConfigOptions_);
         DARABONBA_ANY_FROM_JSON(Metadata, metadata_);
         DARABONBA_PTR_FROM_JSON(Model, model_);
         DARABONBA_PTR_FROM_JSON(ModifierId, modifierId_);
@@ -191,13 +193,13 @@ namespace Models
 
 
       protected:
-        // **The name of the built-in tool. Valid when Kind is builtin.**
+        // **The built-in tool name. Valid only when Kind is `builtin`.**
         shared_ptr<string> builtinName_ {};
         // **The tool type.**
         shared_ptr<string> kind_ {};
-        // **The selected MCP tool items. Valid when Kind is mcp.**
+        // **The selected MCP tool items. Valid only when Kind is `mcp`.**
         shared_ptr<vector<string>> mcpItems_ {};
-        // **The name of the associated MCP server. Valid when Kind is mcp.**
+        // **The name of the associated MCP server. Valid only when Kind is `mcp`.**
         shared_ptr<string> mcpServerName_ {};
       };
 
@@ -275,17 +277,17 @@ namespace Models
 
 
       protected:
-        // The name of the skill.
+        // The skill name.
         shared_ptr<string> name_ {};
-        // Returns the fixed official artifact version when querying a published snapshot with a specified AgentVersion. Not returned when querying a draft or a custom skill.
+        // Returns the fixed official artifact version when querying a published snapshot by specifying AgentVersion. Not returned when querying a draft or a custom skill.
         shared_ptr<string> packageVersion_ {};
-        // The ID of the official skill.
+        // The official skill ID.
         shared_ptr<string> skillId_ {};
-        // OFFICIAL indicates an official catalog resource. Omitted or DB indicates an original personal or enterprise resource.
+        // OFFICIAL indicates an official catalog resource. Omitted or DB indicates an existing personal or enterprise resource.
         shared_ptr<string> source_ {};
-        // The version number of the skill.
+        // The skill version number.
         shared_ptr<int32_t> version_ {};
-        // Returned only for personal or enterprise resources to indicate the saved version selection policy, which is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. Not returned for official resources.
+        // Returned only for personal or enterprise resources to indicate the saved version selection policy. This parameter is mutually exclusive with the fixed integer Version and does not represent the specific revision actually loaded in a session. Not returned for official resources.
         shared_ptr<string> versionSelector_ {};
       };
 
@@ -365,11 +367,11 @@ namespace Models
 
 
       protected:
-        // The additional configuration of the model.
+        // The additional configuration for the model.
         Darabonba::Json config_ {};
         // The maximum number of output tokens per request.
         shared_ptr<int32_t> maxTokens_ {};
-        // The name of the model.
+        // The model name.
         shared_ptr<string> modelName_ {};
         // Specifies whether to use streaming output.
         shared_ptr<bool> stream_ {};
@@ -377,6 +379,61 @@ namespace Models
         shared_ptr<double> temperature_ {};
         // The top-P value for nucleus sampling.
         shared_ptr<double> topP_ {};
+      };
+
+      class InitialConfigOptions : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const InitialConfigOptions& obj) { 
+          DARABONBA_PTR_TO_JSON(Mode, mode_);
+          DARABONBA_PTR_TO_JSON(Model, model_);
+          DARABONBA_PTR_TO_JSON(ReasoningEffort, reasoningEffort_);
+        };
+        friend void from_json(const Darabonba::Json& j, InitialConfigOptions& obj) { 
+          DARABONBA_PTR_FROM_JSON(Mode, mode_);
+          DARABONBA_PTR_FROM_JSON(Model, model_);
+          DARABONBA_PTR_FROM_JSON(ReasoningEffort, reasoningEffort_);
+        };
+        InitialConfigOptions() = default ;
+        InitialConfigOptions(const InitialConfigOptions &) = default ;
+        InitialConfigOptions(InitialConfigOptions &&) = default ;
+        InitialConfigOptions(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~InitialConfigOptions() = default ;
+        InitialConfigOptions& operator=(const InitialConfigOptions &) = default ;
+        InitialConfigOptions& operator=(InitialConfigOptions &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->mode_ == nullptr
+        && this->model_ == nullptr && this->reasoningEffort_ == nullptr; };
+        // mode Field Functions 
+        bool hasMode() const { return this->mode_ != nullptr;};
+        void deleteMode() { this->mode_ = nullptr;};
+        inline string getMode() const { DARABONBA_PTR_GET_DEFAULT(mode_, "") };
+        inline InitialConfigOptions& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
+
+
+        // model Field Functions 
+        bool hasModel() const { return this->model_ != nullptr;};
+        void deleteModel() { this->model_ = nullptr;};
+        inline string getModel() const { DARABONBA_PTR_GET_DEFAULT(model_, "") };
+        inline InitialConfigOptions& setModel(string model) { DARABONBA_PTR_SET_VALUE(model_, model) };
+
+
+        // reasoningEffort Field Functions 
+        bool hasReasoningEffort() const { return this->reasoningEffort_ != nullptr;};
+        void deleteReasoningEffort() { this->reasoningEffort_ = nullptr;};
+        inline string getReasoningEffort() const { DARABONBA_PTR_GET_DEFAULT(reasoningEffort_, "") };
+        inline InitialConfigOptions& setReasoningEffort(string reasoningEffort) { DARABONBA_PTR_SET_VALUE(reasoningEffort_, reasoningEffort) };
+
+
+      protected:
+        // The default execution mode.
+        shared_ptr<string> mode_ {};
+        // The default model identifier.
+        shared_ptr<string> model_ {};
+        // The default reasoning effort.
+        shared_ptr<string> reasoningEffort_ {};
       };
 
       class ExpertSuites : public Darabonba::Model {
@@ -489,15 +546,15 @@ namespace Models
         shared_ptr<string> name_ {};
         // Returns the fixed official artifact version when explicitly querying a published version of the agent. Not returned when querying a draft or a custom suite.
         shared_ptr<string> packageVersion_ {};
-        // An optional suite summary field that is not returned by current new DataAgent applications. A missing value does not indicate version 0. This field cannot be used as the Version for UpdateAgent and must be omitted when writing back references. For the fixed version of official artifacts, read PackageVersion.
+        // An optional suite summary field. Not returned by current new Data Agent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.
         shared_ptr<string> semanticVersion_ {};
         // OFFICIAL indicates an official catalog resource. Omitted or DB indicates a personal or enterprise resource.
         shared_ptr<string> source_ {};
-        // The ID of the expert suite.
+        // The expert suite ID.
         shared_ptr<string> suiteId_ {};
-        // Returned only when a personal or enterprise suite explicitly specifies a fixed integer version in the reference. Not returned for official suites. A missing value is not 0. If the SDK initializes a missing integer to 0, it must be omitted when writing back. For official items, only Source and SuiteId are written back, and Version, VersionSelector, SemanticVersion, or PackageVersion are not passed.
+        // Returned only for personal or enterprise suites when a fixed integer version is explicitly specified. Not returned for official suites. An unreturned value does not mean 0. If the SDK initializes the default integer to 0, it must be omitted during write-back. For official items, only Source and SuiteId are written back. Do not pass Version, VersionSelector, SemanticVersion, or PackageVersion.
         shared_ptr<int32_t> version_ {};
-        // Returned only for personal or enterprise resources to indicate the saved version selection policy, which is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. Not returned for official resources.
+        // Returned only for personal or enterprise resources to indicate the saved version selection policy. This parameter is mutually exclusive with the fixed integer Version and does not represent the specific revision actually loaded in a session. Not returned for official resources.
         shared_ptr<string> versionSelector_ {};
       };
 
@@ -557,21 +614,21 @@ namespace Models
 
 
       protected:
-        // The display name of the sub-agent.
+        // The sub-agent display name.
         shared_ptr<string> displayName_ {};
-        // The name of the sub-agent.
+        // The sub-agent name.
         shared_ptr<string> name_ {};
-        // The source of the sub-agent.
+        // The sub-agent source.
         shared_ptr<string> source_ {};
-        // The version number of the sub-agent.
+        // The sub-agent version number.
         shared_ptr<int32_t> version_ {};
       };
 
       virtual bool empty() const override { return this->agentVersion_ == nullptr
         && this->callableAgents_ == nullptr && this->creatorId_ == nullptr && this->description_ == nullptr && this->displayName_ == nullptr && this->expertSuites_ == nullptr
-        && this->gmtCreateTime_ == nullptr && this->gmtModifiedTime_ == nullptr && this->metadata_ == nullptr && this->model_ == nullptr && this->modifierId_ == nullptr
-        && this->name_ == nullptr && this->requiredRuntime_ == nullptr && this->skills_ == nullptr && this->systemPrompt_ == nullptr && this->tools_ == nullptr
-        && this->visibility_ == nullptr && this->visibilityScope_ == nullptr; };
+        && this->gmtCreateTime_ == nullptr && this->gmtModifiedTime_ == nullptr && this->initialConfigOptions_ == nullptr && this->metadata_ == nullptr && this->model_ == nullptr
+        && this->modifierId_ == nullptr && this->name_ == nullptr && this->requiredRuntime_ == nullptr && this->skills_ == nullptr && this->systemPrompt_ == nullptr
+        && this->tools_ == nullptr && this->visibility_ == nullptr && this->visibilityScope_ == nullptr; };
       // agentVersion Field Functions 
       bool hasAgentVersion() const { return this->agentVersion_ != nullptr;};
       void deleteAgentVersion() { this->agentVersion_ = nullptr;};
@@ -630,6 +687,15 @@ namespace Models
       void deleteGmtModifiedTime() { this->gmtModifiedTime_ = nullptr;};
       inline int64_t getGmtModifiedTime() const { DARABONBA_PTR_GET_DEFAULT(gmtModifiedTime_, 0L) };
       inline Agent& setGmtModifiedTime(int64_t gmtModifiedTime) { DARABONBA_PTR_SET_VALUE(gmtModifiedTime_, gmtModifiedTime) };
+
+
+      // initialConfigOptions Field Functions 
+      bool hasInitialConfigOptions() const { return this->initialConfigOptions_ != nullptr;};
+      void deleteInitialConfigOptions() { this->initialConfigOptions_ = nullptr;};
+      inline const Agent::InitialConfigOptions & getInitialConfigOptions() const { DARABONBA_PTR_GET_CONST(initialConfigOptions_, Agent::InitialConfigOptions) };
+      inline Agent::InitialConfigOptions getInitialConfigOptions() { DARABONBA_PTR_GET(initialConfigOptions_, Agent::InitialConfigOptions) };
+      inline Agent& setInitialConfigOptions(const Agent::InitialConfigOptions & initialConfigOptions) { DARABONBA_PTR_SET_VALUE(initialConfigOptions_, initialConfigOptions) };
+      inline Agent& setInitialConfigOptions(Agent::InitialConfigOptions && initialConfigOptions) { DARABONBA_PTR_SET_RVALUE(initialConfigOptions_, initialConfigOptions) };
 
 
       // metadata Field Functions 
@@ -715,7 +781,7 @@ namespace Models
 
 
     protected:
-      // The definition version read in this request. When updating the current definition, use this value as the ExpectedVersion for UpdateAgent to prevent overwriting new versions submitted by other callers. The version read from a historical snapshot does not represent the current version.
+      // The definition version read in this request. When updating the current definition, use this value as the ExpectedVersion parameter of UpdateAgent to prevent overwriting new versions submitted by other callers. The version read from a historical snapshot does not represent the current version.
       shared_ptr<int32_t> agentVersion_ {};
       // The list of callable sub-agents.
       shared_ptr<vector<Agent::CallableAgents>> callableAgents_ {};
@@ -725,12 +791,14 @@ namespace Models
       shared_ptr<string> description_ {};
       // **The display name.**
       shared_ptr<string> displayName_ {};
-      // The expert suites bound to the agent definition, including a fixed integer revision number or a version selection policy. Official resources continue to use PackageVersion to indicate the artifact version.
+      // The expert suites associated with the agent definition, including fixed integer revision numbers or version selection policies. Official resources continue to use PackageVersion to indicate the artifact version.
       shared_ptr<vector<Agent::ExpertSuites>> expertSuites_ {};
-      // The creation time, expressed as a timestamp in milliseconds.
+      // The creation time (millisecond timestamp).
       shared_ptr<int64_t> gmtCreateTime_ {};
-      // The last modified time, expressed as a timestamp in milliseconds.
+      // The last modified time (millisecond timestamp).
       shared_ptr<int64_t> gmtModifiedTime_ {};
+      // The normalized default values for the agent. Sessions and single-turn prompts can override these values by field.
+      shared_ptr<Agent::InitialConfigOptions> initialConfigOptions_ {};
       // **The extended metadata.**
       Darabonba::Json metadata_ {};
       // **The model configuration.**
@@ -772,7 +840,7 @@ namespace Models
 
 
   protected:
-    // The details of the created agent.
+    // The details of the agent.
     shared_ptr<GetAgentResponseBody::Agent> agent_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

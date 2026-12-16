@@ -97,7 +97,7 @@ namespace Models
 
     protected:
       // The sub-module of the image. Valid values:
-      // - Scheduler: Data Studio.
+      // - Scheduler: DataStudio.
       shared_ptr<string> module_ {};
       // The list of task types supported by the image.
       shared_ptr<vector<string>> taskTypes_ {};
@@ -162,9 +162,9 @@ namespace Models
 
 
       protected:
-        // The content of the script. If the content is a list of installation package names, separate the names with commas (,).
+        // The content of the script. When you specify package names, separate multiple package names with commas (,). To find the supported package names for a specific type, log on to the DataWorks console in the target region, go to the Image Management page, and view the package drop-down list when you create a custom image. For more information, see [Custom image](https://www.alibabacloud.com/help/en/dataworks/user-guide/custom-image/). If an unsupported package name is specified, error code 100701 (Not supported package name) is returned.
         shared_ptr<string> content_ {};
-        // The type of the script.
+        // The script type. Specify the value with the exact capitalization as the enumerated value. When you construct a request based on the response of an image query operation, use the corresponding enumerated value. For example, write PYTHON3 as Python3.
         shared_ptr<string> type_ {};
       };
 
@@ -189,7 +189,7 @@ namespace Models
     protected:
       // The build type.
       shared_ptr<string> buildType_ {};
-      // The list of pre-installation execution scripts.
+      // The list of pre-installation scripts. This parameter is required and must be a non-empty array when BuildType is set to PackageInstallation.
       shared_ptr<vector<BuildConfig::PackageInstallationScripts>> packageInstallationScripts_ {};
     };
 
@@ -308,9 +308,9 @@ namespace Models
     shared_ptr<string> acrAssociatedVpcId_ {};
     // The ACR instance ID. This parameter is required if you reference an ACR image.
     shared_ptr<string> acrInstanceId_ {};
-    // The build configuration of the image.
+    // The build configuration of the image. This parameter is required when ProviderType is set to DataWorks. If this parameter is missing, the operation returns error code 100701.
     shared_ptr<CreateImageRequest::BuildConfig> buildConfig_ {};
-    // The client token that is used to ensure idempotence.
+    // The client token for idempotence.
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
@@ -328,10 +328,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> namespace_ {};
-    // The ID of the image provided by the image provider. This parameter is required if you reference a DataWorks official image.
+    // The image ID provided by the image provider. This parameter is required if you reference a DataWorks official image.
     shared_ptr<string> providerImageId_ {};
-    // The reference data type of the image. Valid values:
-    // 
+    // The reference type of the image. Valid values:
     // - ACR: ACR image repository.
     // - DataWorks: DataWorks official image.
     // 

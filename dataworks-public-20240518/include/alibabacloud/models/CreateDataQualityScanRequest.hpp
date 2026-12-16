@@ -92,9 +92,9 @@ namespace Models
     protected:
       // The IDs of the scheduled tasks that trigger the data quality monitor when the trigger method is set to BySchedule.
       shared_ptr<vector<int64_t>> taskIds_ {};
-      // The trigger method of the data quality monitor. Valid values:
-      // - ByManual: manual trigger. This is the default value.
-      // - BySchedule: scheduled task instance trigger.
+      // The trigger method for the data quality monitor. Valid values:
+      // - ByManual: Manual trigger. This is the default value.
+      // - BySchedule: Triggered by a scheduled task instance.
       shared_ptr<string> type_ {};
     };
 
@@ -145,11 +145,11 @@ namespace Models
 
 
     protected:
-      // The compute unit (CU) consumption of the runtime configuration.
+      // The number of compute units (CUs) consumed by the runtime configuration.
       shared_ptr<float> cu_ {};
       // The ID of the resource group.
       shared_ptr<string> id_ {};
-      // The image ID of the runtime configuration.
+      // The ID of the image used in the runtime configuration.
       shared_ptr<string> image_ {};
     };
 
@@ -235,12 +235,12 @@ namespace Models
 
 
     protected:
-      // The condition that triggers the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:
+      // The trigger condition for the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:
       // 
-      // Specify multiple groups of rule severity levels and rule check statuses. For example, `results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }` indicates that among the executed rules, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The enumerations of severity in the conditional expression are consistent with those in the spec, and the enumerations of status are consistent with those in DataQualityResult.
+      // Specify multiple groups of rule severity levels and rule check statuses. For example, `results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }` indicates that the condition is met if any of the executed rules has a severity of Normal and a check result of Fail, a severity of High and a check result of Error, or a severity of High and a check result of Warn. The enumerations for severity in the conditional expression are the same as those in the spec, and the enumerations for status are the same as those in DataQualityResult.
       shared_ptr<string> condition_ {};
       // The type of the hook. Valid values:
-      // - BlockTaskInstance: blocks task instance scheduling.
+      // - BlockTaskInstance: Blocks the scheduling of task instances.
       shared_ptr<string> type_ {};
     };
 
@@ -318,14 +318,14 @@ namespace Models
 
 
       protected:
-        // The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:
+        // The type of the engine. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:
         // - Hive: Hive SQL
         // - Spark: Spark SQL
         // - Kyuubi
         shared_ptr<string> engine_ {};
-        // The additional parameter settings when the Hive engine is used. Currently, only the queue can be set by using mapreduce.job.queuename.
+        // The advanced parameter settings for the Hive engine. Currently, you can only use mapreduce.job.queuename to specify a queue.
         Darabonba::Json hiveConf_ {};
-        // The additional parameter settings when the Spark engine is used. Currently, only the queue can be set by using spark.yarn.queue.
+        // The advanced parameter settings for the Spark engine. Currently, you can only use spark.yarn.queue to specify a queue.
         Darabonba::Json sparkConf_ {};
       };
 
@@ -361,7 +361,7 @@ namespace Models
       shared_ptr<string> envType_ {};
       // The name of the compute engine, which serves as a unique identifier.
       shared_ptr<string> name_ {};
-      // The additional settings for the data quality monitor at runtime.
+      // The advanced settings for the data quality monitor at runtime.
       shared_ptr<ComputeResource::Runtime> runtime_ {};
     };
 
@@ -460,25 +460,25 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
-    // The compute engine used when the data quality monitor runs. This parameter is optional. If it is not specified, the data source connection specified in the Spec is used.
+    // The compute engine used when the data quality monitor runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.
     shared_ptr<CreateDataQualityScanRequest::ComputeResource> computeResource_ {};
     // The description of the data quality monitor.
     shared_ptr<string> description_ {};
-    // The configuration for hooks that run after the data quality monitor finishes.
+    // The hook configurations after the data quality monitor finishes running.
     shared_ptr<vector<CreateDataQualityScanRequest::Hooks>> hooks_ {};
     // The name of the data quality monitor.
     shared_ptr<string> name_ {};
     // The user ID of the owner of the data quality monitor.
     shared_ptr<string> owner_ {};
-    // The execution parameter definitions of the data quality monitor.
+    // The execution parameters for the data quality monitor.
     shared_ptr<vector<CreateDataQualityScanRequest::Parameters>> parameters_ {};
-    // The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/overview) and go to the Workspace Management page to obtain the workspace ID. This parameter specifies the DataWorks workspace for the API call.
+    // The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/overview) and go to the Workspace Configuration page to obtain the workspace ID. This parameter is used to specify the DataWorks workspace for the API operation.
     shared_ptr<int64_t> projectId_ {};
     // The resource group used when the data quality monitor runs.
     shared_ptr<CreateDataQualityScanRequest::RuntimeResource> runtimeResource_ {};
-    // The Spec code that defines the data quality monitor. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
+    // The spec code for the data quality monitor. For more information, see [Data quality spec configuration](https://help.aliyun.com/document_detail/2963394.html).
     shared_ptr<string> spec_ {};
-    // The trigger settings of the data quality monitor.
+    // The trigger settings for the data quality monitor.
     shared_ptr<CreateDataQualityScanRequest::Trigger> trigger_ {};
   };
 

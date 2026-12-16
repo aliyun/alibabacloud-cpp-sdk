@@ -49,8 +49,8 @@ namespace Models
 
   protected:
     // The project environment. Valid values:
-    // - Prod: production.
-    // - Dev: development.
+    // - Prod: production
+    // - Dev: development
     shared_ptr<string> envType_ {};
     // The unique identifier of the workflow.
     // 

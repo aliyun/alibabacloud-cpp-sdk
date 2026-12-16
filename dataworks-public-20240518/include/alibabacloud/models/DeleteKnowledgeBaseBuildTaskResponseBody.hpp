@@ -75,9 +75,9 @@ namespace Models
 
 
     protected:
-      // The ID of the knowledge base.
+      // The ID of the knowledge base to which the task belongs.
       shared_ptr<string> knowledgeBaseId_ {};
-      // The ID of the source task.
+      // The source task ID.
       shared_ptr<string> taskId_ {};
     };
 
@@ -121,13 +121,13 @@ namespace Models
 
 
   protected:
-    // The business error code, which is used to determine the error type when the request fails.
+    // The business error code. This code is used to determine the error type when the request fails.
     shared_ptr<string> code_ {};
     // The business data returned when the request is successful.
     shared_ptr<DeleteKnowledgeBaseBuildTaskResponseBody::Data> data_ {};
     // The security error message returned when the request fails.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request, which can be used to troubleshoot issues.
+    // The unique identifier of the request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

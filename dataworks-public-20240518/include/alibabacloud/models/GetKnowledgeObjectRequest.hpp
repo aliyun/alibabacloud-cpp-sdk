@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The ID of the knowledge base.
+    // The knowledge base ID.
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeBaseId_ {};
@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeObjectId_ {};
-    // Applies only to semantic models. Specifies the version to read. If omitted, the operation returns the published version if available, or the latest version otherwise.
+    // The version to retrieve. This field is supported only for semantic models. If omitted, the service returns the published version if one exists, or the latest version otherwise.
     shared_ptr<int64_t> versionNo_ {};
   };
 

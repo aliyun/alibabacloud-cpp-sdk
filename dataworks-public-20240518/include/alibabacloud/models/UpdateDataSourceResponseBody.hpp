@@ -48,11 +48,13 @@ namespace Models
 
 
   protected:
-    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
+    // The request ID. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the data source was updated. Valid values:
-    // - true: yes.
-    // - false: no.
+    // Indicates whether the data source is updated. Valid values:
+    // 
+    // - true: Yes.
+    // 
+    // - false: No.
     shared_ptr<bool> success_ {};
   };
 

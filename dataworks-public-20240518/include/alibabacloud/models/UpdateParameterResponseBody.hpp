@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The new version number.
+    // The version number of the parameter generated after the update. You can query this version by calling the [ListParameterVersions](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameterVersions) operation.
     shared_ptr<int32_t> version_ {};
   };
 

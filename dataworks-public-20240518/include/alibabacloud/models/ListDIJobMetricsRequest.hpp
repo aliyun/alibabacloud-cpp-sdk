@@ -69,17 +69,17 @@ namespace Models
 
 
   protected:
-    // The instance ID.
+    // The ID of the synchronization task. You can obtain the ID from the DIJobs[].Id parameter returned by calling the ListDIJobs operation with the ProjectId parameter specified. This parameter is actually required. If you do not specify this parameter, the error code 406100 (Missing required parameter \"dIJobId\") is returned.
     shared_ptr<int64_t> DIJobId_ {};
-    // The end of the time range to query.
+    // The end time of the metric query. The value is a UNIX timestamp in seconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
-    // The metrics that you want to query.
+    // The list of metrics to query.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> metricName_ {};
-    // The beginning of the time range to query.
+    // The start time of the metric query. The value is a UNIX timestamp in seconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};

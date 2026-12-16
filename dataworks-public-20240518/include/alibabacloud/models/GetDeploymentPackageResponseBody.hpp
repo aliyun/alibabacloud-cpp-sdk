@@ -172,44 +172,27 @@ namespace Models
 
 
       protected:
-        // The check status of the nodes involved in the deployment package. When the target environment is the development environment (toEnvironment=1), you can deploy the file to the production environment only when the Status of the deployment package is 1 and CheckingStatus is empty.
-        // 
-        // 
-        // 
-        // 
-        // - 7: The check failed.
-        // - 8: The check is in progress.
+        // The check status of the nodes involved in the current deployment package. If the target environment of the deployment package is the development environment (ToEnvironment is 1), you can continue to deploy the files to the production environment only when the Status of the deployment package is 1 and the CheckingStatus is empty. Valid values:
+        // - 7: Check failed.
+        // - 8: Checking.
         shared_ptr<int32_t> checkingStatus_ {};
-        // The timestamp when the deployment package was generated, in milliseconds.
+        // The timestamp in milliseconds when the deployment package was generated.
         shared_ptr<int64_t> createTime_ {};
         // The Alibaba Cloud user ID of the user who created the deployment package.
         shared_ptr<string> creatorId_ {};
-        // The error message recorded when the deployment package fails to run (status is 2).
+        // The specific error message recorded when the execution of the deployment package fails (the Status parameter is set to 2).
         shared_ptr<string> errorMessage_ {};
-        // The timestamp when the deployment package started to run, in milliseconds.
+        // The timestamp in milliseconds when the execution of the deployment package started.
         shared_ptr<int64_t> executeTime_ {};
-        // The environment from which the deployment is initiated. Valid values:
-        // 
-        // - 0: local
-        // - 1: development environment
+        // The environment where the current deployment is executed. Valid values: 0 (Local) and 1 (Development).
         shared_ptr<int32_t> fromEnvironment_ {};
         // The Alibaba Cloud user ID of the user who executed the deployment package.
         shared_ptr<string> handlerId_ {};
-        // The name of the deployment package, which is displayed on the Task Publish > Deployment Package List page.
+        // The name of the deployment package, which is displayed on the Task Deployment > Deployment Package List page.
         shared_ptr<string> name_ {};
-        // The current status of the deployment package. Valid values:
-        // 
-        // - 0: ready
-        // - 1: successful
-        // - 2: failed
+        // The current status of the deployment package. Valid values: 0 (Ready), 1 (Successful), and 2 (Failed).
         shared_ptr<int32_t> status_ {};
-        // The target environment to which the file information is deployed. Valid values:
-        // 
-        // 
-        // 
-        // 
-        // - 1: development environment
-        // - 2: production environment
+        // The target environment for publishing the file information. Valid values: 1 (Development environment) and 2 (Production environment).
         shared_ptr<int32_t> toEnvironment_ {};
       };
 
@@ -265,17 +248,13 @@ namespace Models
         // The version of the file.
         shared_ptr<int64_t> fileVersion_ {};
         // The status of the deployed item. Valid values:
-        // 
-        // 
-        // 
-        // 
-        // - UNPUBLISHED(0): not deployed
-        // - SUCCESS(1): deployed successfully
-        // - ERROR(2): deployment failed
-        // - CLONED(3): cloned successfully
-        // - DEPLOY_ERROR(4): deployment failed
-        // - CLONING(5): cloning in progress
-        // - REJECT(6): deployment rejected
+        // * UNPUBLISHED(0): Unpublished.
+        // * SUCCESS(1): Deployed successfully.
+        // * ERROR(2): Deployment failed.
+        // * CLONED(3): Cloned successfully.
+        // * DEPLOY_ERROR(4): Deployment failed.
+        // * CLONING(5): Cloning.
+        // * REJECT(6): Deployment rejected.
         shared_ptr<int32_t> status_ {};
       };
 
@@ -361,7 +340,7 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request ID. You can use this ID to locate logs and troubleshoot issues.
+    // The request ID. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call was successful.
     // 

@@ -101,11 +101,11 @@ namespace Models
 
 
       protected:
-        // The content of the artifact.
+        // The artifact content.
         shared_ptr<string> artifactContent_ {};
-        // The name of the artifact.
+        // The artifact name.
         shared_ptr<string> artifactName_ {};
-        // The path of the artifact.
+        // The artifact path.
         shared_ptr<string> artifactPath_ {};
       };
 
@@ -135,11 +135,11 @@ namespace Models
 
 
     protected:
-      // The ID from the original request.
+      // The ID provided by the requester. This value is returned as-is.
       shared_ptr<string> id_ {};
-      // The JSON-RPC version. The value is `2.0`.
+      // The JSON-RPC version. Fixed at 2.0.
       shared_ptr<string> jsonrpc_ {};
-      // Contains the metadata and content of the artifact.
+      // The metadata of the model artifact.
       shared_ptr<JsonRpcResponse::Result> result_ {};
     };
 
@@ -162,9 +162,9 @@ namespace Models
 
 
   protected:
-    // The JSON-RPC response object.
+    // The JSON-RPC response result.
     shared_ptr<GetAgentSessionArtifactMetaResponseBody::JsonRpcResponse> jsonRpcResponse_ {};
-    // The ID of the request. You can use it to trace the request in logs.
+    // The `trace_id` of the request. You can use it to correlate with logs.
     shared_ptr<string> requestId_ {};
   };
 

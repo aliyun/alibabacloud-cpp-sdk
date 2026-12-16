@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> administratorUserId_ {};
-    // The ID of the knowledge base.
+    // The knowledge base ID.
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeBaseId_ {};

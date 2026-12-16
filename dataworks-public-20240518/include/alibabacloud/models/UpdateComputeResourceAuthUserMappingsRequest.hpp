@@ -83,11 +83,11 @@ namespace Models
 
 
     protected:
-      // The password of the target system for the mapping, such as an LDAP password.
+      // The password for the target system mapping, such as an LDAP password.
       shared_ptr<string> password_ {};
-      // The Alibaba Cloud UID.
+      // The Alibaba Cloud user ID.
       shared_ptr<string> userId_ {};
-      // The username of the target system for the mapping, such as an LDAP username.
+      // The username for the target system mapping, such as an LDAP username.
       shared_ptr<string> username_ {};
     };
 
@@ -126,11 +126,11 @@ namespace Models
 
 
   protected:
-    // The compute resource ID.
+    // The ID of the compute resource.
     // 
     // This parameter is required.
     shared_ptr<int64_t> computeResourceId_ {};
-    // The workspace ID.
+    // The ID of the workspace.
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};

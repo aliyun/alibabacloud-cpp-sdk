@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The data quality monitoring alert rule ID.
+    // The ID of the data quality alert rule. You can obtain the ID from the `PageInfo.DataQualityAlertRules[].Id` parameter returned by the [ListDataQualityAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules) operation.
     shared_ptr<int64_t> id_ {};
   };
 

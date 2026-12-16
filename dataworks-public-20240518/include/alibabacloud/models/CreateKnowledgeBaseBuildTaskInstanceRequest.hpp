@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The idempotency key for this creation request. We recommend providing it for automatic retries. Reuse the same value when retrying the same operation.
+    // The idempotency token for this creation request. We recommend providing it for automatic retries. Use the same token when retrying the same operation.
     shared_ptr<string> clientToken_ {};
-    // The knowledge base ID.
+    // The ID of the associated knowledge base.
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeBaseId_ {};
-    // The source task ID.
+    // The ID of the source task.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};

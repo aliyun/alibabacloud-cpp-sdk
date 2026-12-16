@@ -195,11 +195,11 @@ namespace Models
 
 
         protected:
-          // The number of compute units (CUs) consumed by the task run configuration.
+          // The CU consumption configured for task execution.
           shared_ptr<string> cu_ {};
-          // The ID of the image configured for the task run.
+          // The ID of the image configured for task execution.
           shared_ptr<string> image_ {};
-          // The identifier of the scheduling resource group configured for the task run.
+          // The identifier of the scheduling resource group configured for task execution.
           shared_ptr<string> resourceGroupId_ {};
         };
 
@@ -241,9 +241,9 @@ namespace Models
 
 
         protected:
-          // The gateway machine.
+          // The execution machine.
           shared_ptr<string> gateway_ {};
-          // The unique ID of the run.
+          // The unique run ID.
           shared_ptr<string> processId_ {};
         };
 
@@ -576,32 +576,32 @@ namespace Models
         shared_ptr<int64_t> finishedTime_ {};
         // The unique identifier of the task instance.
         shared_ptr<int64_t> id_ {};
-        // The modification time.
+        // The update time.
         // 
         // The value is a 13-digit number, such as `1710239005403`.
         shared_ptr<int64_t> modifyTime_ {};
-        // The account ID of the user who modified the instance.
+        // The account ID of the user who updated the instance.
         shared_ptr<string> modifyUser_ {};
         // The type of the latest operation on the instance.
         shared_ptr<string> operationType_ {};
         // The account ID of the task owner.
         shared_ptr<string> owner_ {};
-        // The cycle number. It indicates which scheduling cycle of the day the task instance belongs to.
+        // The cycle sequence number, which indicates the cycle round of the task instance on the current day.
         shared_ptr<int32_t> periodNumber_ {};
-        // The priority of the task run. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+        // The execution priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
         shared_ptr<int32_t> priority_ {};
-        // The project environment.
-        // - Prod: Production.
-        // - Dev: Development.
+        // The project environment. Valid values:
+        // - Prod: Production environment.
+        // - Dev: Development environment.
         shared_ptr<string> projectEnv_ {};
-        // The project ID.
+        // The ID of the DataWorks workspace.
         shared_ptr<int64_t> projectId_ {};
-        // Specifies whether the task can be rerun. Valid values:
-        // - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
-        // - FailureAllowed: The task can be rerun only when it fails.
-        // - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
+        // The rerun configuration for the task. Valid values:
+        // - AllDenied: rerun is not allowed regardless of success or failure
+        // - FailureAllowed: only failed runs can be rerun
+        // - AllAllowed: rerun is allowed regardless of success or failure
         shared_ptr<string> rerunMode_ {};
-        // The current number of runs. Default value: 1.
+        // The run sequence number of the task instance, starting from `1`. The number increments each time the instance is rerun.
         shared_ptr<int32_t> runNumber_ {};
         // The runtime information of the instance.
         shared_ptr<TaskInstances::Runtime> runtime_ {};
@@ -609,20 +609,20 @@ namespace Models
         shared_ptr<TaskInstances::RuntimeResource> runtimeResource_ {};
         // The list of script parameters.
         shared_ptr<string> scriptParameters_ {};
-        // The start time of the run.
+        // The start time.
         // 
         // The value is a 13-digit number, such as `1710239005403`.
         shared_ptr<int64_t> startedTime_ {};
-        // The run status of the instance. Valid values:
-        // - NotRun: Not run.
-        // - Running: Running.
-        // - WaitTime: Waiting for the trigger time.
-        // - CheckingCondition: Checking branch conditions.
-        // - WaitResource: Waiting for resources.
-        // - Failure: Failed.
-        // - Success: Successful.
-        // - Checking: Submitted for data quality check.
-        // - WaitTrigger: Waiting for an external trigger. A trigger node changes to this status after the waiting period.
+        // The execution status of the instance. Valid values:
+        // - NotRun: not run
+        // - Running: running
+        // - WaitTime: waiting for the trigger time
+        // - CheckingCondition: checking branch conditions
+        // - WaitResource: waiting for resources
+        // - Failure: failed
+        // - Success: successful
+        // - Checking: submitted for data quality check
+        // - WaitTrigger: waiting for an external trigger (a trigger node changes to this status after the waiting period)
         shared_ptr<string> status_ {};
         // The ID of the task.
         shared_ptr<int64_t> taskId_ {};
@@ -634,38 +634,38 @@ namespace Models
         // 
         // Note: The scheduling system rounds the configured value to a whole number of hours.
         shared_ptr<int32_t> timeout_ {};
-        // The run mode when the node is triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
-        // - Pause: Paused.
-        // - Skip: Dry run.
-        // - Normal: Normal run.
+        // The run mode when triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
+        // - Pause: paused
+        // - Skip: dry run
+        // - Normal: normal run
         shared_ptr<string> triggerRecurrence_ {};
         // The scheduled trigger time.
         // 
         // The value is a 13-digit number, such as `1710239005403`.
         shared_ptr<int64_t> triggerTime_ {};
         // The trigger type. Valid values:
-        // - Scheduler: Triggered by a scheduling cycle.
-        // - Manual: Triggered manually.
+        // - Scheduler: scheduled trigger
+        // - Manual: manual trigger
         shared_ptr<string> triggerType_ {};
         // The unified workflow instance ID. The value of this field is the same for all task instances within a specific business date under a single trigger.
         shared_ptr<int64_t> unifiedWorkflowInstanceId_ {};
-        // The time when the instance starts waiting for resources.
+        // The time when the instance entered the resource waiting state. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> waitingResourceTime_ {};
-        // The time when the instance starts waiting for the scheduled time.
+        // The time when the instance entered the trigger time waiting state.
         // 
         // The value is a 13-digit number, such as `1710239005403`.
         shared_ptr<int64_t> waitingTriggerTime_ {};
-        // The ID of the workflow to which the task belongs.
+        // The ID of the associated workflow.
         shared_ptr<int64_t> workflowId_ {};
-        // The ID of the workflow instance.
+        // The ID of the associated workflow instance.
         shared_ptr<int64_t> workflowInstanceId_ {};
         // The type of the workflow instance to which the task belongs. Valid values:
-        // - SmokeTest: Test.
-        // - SupplementData: Data backfill.
-        // - Manual: Manual.
-        // - ManualWorkflow: Manual workflow.
-        // - Normal: Scheduled cycle.
-        // - ManualFlow: Manually executed business flow.
+        // - SmokeTest: smoke test
+        // - SupplementData: data backfill
+        // - Manual: manual
+        // - ManualWorkflow: manual workflow
+        // - Normal: scheduled
+        // - ManualFlow: manually executed business flow
         shared_ptr<string> workflowInstanceType_ {};
         // The name of the workflow to which the task belongs.
         shared_ptr<string> workflowName_ {};
@@ -710,7 +710,7 @@ namespace Models
       shared_ptr<int32_t> pageSize_ {};
       // The list of task instances.
       shared_ptr<vector<PagingInfo::TaskInstances>> taskInstances_ {};
-      // The total number of entries.
+      // The total number of records that meet the query conditions. If `Id` is specified, this value indicates the total number of run history records for the instance.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -735,7 +735,7 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<ListTaskInstancesResponseBody::PagingInfo> pagingInfo_ {};
-    // The request ID. You can use this ID to locate logs and troubleshoot issues.
+    // The request ID, which is used to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

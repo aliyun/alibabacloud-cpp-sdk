@@ -77,19 +77,17 @@ namespace Models
   protected:
     // The description of the submission.
     shared_ptr<string> comment_ {};
-    // The file ID. You can call the [ListFiles](https://help.aliyun.com/document_detail/173942.html) operation to obtain the ID.
+    // The ID of the file. You can call the [ListFiles](https://help.aliyun.com/document_detail/173942.html) operation to query the ID of the file.
     // 
     // This parameter is required.
     shared_ptr<int64_t> fileId_ {};
-    // The DataWorks workspace ID. You can log on to the DataWorks console and go to the workspace configuration page to query the ID. You must specify either this parameter or the ProjectIdentifier parameter to identify the DataWorks workspace when you call this operation.
+    // The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace ID. You must specify either this parameter or the ProjectIdentifier parameter to determine the DataWorks workspace on which the API operation is performed.
     shared_ptr<int64_t> projectId_ {};
-    // The name of the DataWorks workspace. You can log on to the DataWorks console and go to the workspace configuration page to query the workspace name. You must specify either this parameter or the ProjectId parameter to identify the DataWorks workspace when you call this operation.
+    // The name of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace name. You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace on which the API operation is performed.
     shared_ptr<string> projectIdentifier_ {};
-    // Whether to skip the pre-deployment check after the file is submitted:
-    // 
-    // - false: Do not skip. After the file is submitted, the system automatically triggers the pre-deployment check. The file becomes available for deployment only after the check is passed.
-    // 
-    // - true: Skip. After the file is submitted, the system does not trigger the pre-deployment check. The file can proceed directly to deployment.
+    // Specifies whether to skip the pre-publish check after the file is submitted. Valid values:
+    // - false: Does not skip the check. After the file is submitted, the pre-publish check is automatically triggered. The file enters the publishable state only after it passes the check.
+    // - true: Skips the check. After the file is submitted, the pre-publish check is not triggered, and the file can directly enter the publishing process.
     shared_ptr<bool> skipAllDeployFileExtensions_ {};
   };
 

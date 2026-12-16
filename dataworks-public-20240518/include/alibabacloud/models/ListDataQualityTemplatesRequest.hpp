@@ -75,9 +75,9 @@ namespace Models
 
 
   protected:
-    // The catalog path to which the data quality template belongs.
+    // The directory path where the template is located. Directory levels are separated by a forward slash (/). If specified, only templates in the specified directory are queried.
     shared_ptr<string> catalog_ {};
-    // The template rule name for fuzzy match.
+    // The keyword for fuzzy matching the template rule name.
     shared_ptr<string> name_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};

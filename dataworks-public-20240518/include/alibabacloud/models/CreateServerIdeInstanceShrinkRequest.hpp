@@ -130,33 +130,33 @@ namespace Models
 
 
   protected:
-    // The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
+    // The credential injection configuration of the instance. After this feature is enabled, you can use the default Resource Access Management (RAM) role chain or specify a custom RAM role.
     shared_ptr<string> credentialConfigShrink_ {};
-    // The number of CUs used by the instance.
+    // The number of compute units (CUs) used by the instance.
     shared_ptr<int32_t> cu_ {};
-    // The list of datasets mounted to the instance.
+    // The datasets mounted to the instance.
     shared_ptr<string> datasetsShrink_ {};
-    // The image ID. You can call ListServerIdeImages to obtain the image ID.
+    // The image ID. You can call the ListServerIdeImages operation to obtain the image ID.
     shared_ptr<string> imageId_ {};
-    // The image URL. This parameter is required when you use a non-official DataWorks image.
+    // The image URL. Specify this parameter when you use an image other than an official DataWorks image.
     shared_ptr<string> imageUrl_ {};
     // The name of the personal development environment instance.
     // 
     // This parameter is required.
     shared_ptr<string> instanceName_ {};
-    // The Alibaba Cloud account ID of the user who owns the instance. If this parameter is not specified, the current caller is used by default.
+    // The Alibaba Cloud account ID of the instance owner. If omitted, the default is the account ID of the current caller.
     shared_ptr<string> owner_ {};
     // The DataWorks workspace ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
-    // The DataWorks resource group identifier. You can specify the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
+    // The DataWorks resource group identifier. Supports the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
     // 
     // This parameter is required.
     shared_ptr<string> resourceGroupId_ {};
-    // The user command configuration to be executed when the instance starts.
+    // The configuration for user commands to run when the instance starts.
     shared_ptr<string> userCommandShrink_ {};
-    // The Virtual Private Cloud (VPC) configuration used by the instance.
+    // The virtual private cloud (VPC) configuration used by the instance.
     shared_ptr<string> userVpcShrink_ {};
   };
 

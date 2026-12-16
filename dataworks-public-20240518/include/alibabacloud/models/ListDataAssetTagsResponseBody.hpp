@@ -178,7 +178,7 @@ namespace Models
         shared_ptr<string> category_ {};
         // The time when the tag was created.
         // 
-        // The value is a 13-digit number, such as `1735890003000`.
+        // The format is a 13-digit number, such as `1735890003000`.
         shared_ptr<int64_t> createTime_ {};
         // The user who created the tag.
         shared_ptr<string> createUser_ {};
@@ -190,11 +190,11 @@ namespace Models
         shared_ptr<vector<string>> managers_ {};
         // The time when the tag was last modified.
         // 
-        // The value is a 13-digit number, such as `1735890003000`.
+        // The format is a 13-digit number, such as `1735890003000`.
         shared_ptr<int64_t> modifyTime_ {};
         // The user who last modified the tag.
         shared_ptr<string> modifyUser_ {};
-        // The type of the tag value.
+        // The value type of the tag.
         shared_ptr<string> valueType_ {};
         // The list of tag values.
         shared_ptr<vector<string>> values_ {};
@@ -262,7 +262,7 @@ namespace Models
 
 
   protected:
-    // The paginated query results of the tag list.
+    // The paginated list of tags.
     shared_ptr<ListDataAssetTagsResponseBody::PagingInfo> pagingInfo_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

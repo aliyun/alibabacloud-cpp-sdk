@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the knowledge base to which the object belongs.
+    // The knowledge base to which the object belongs.
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeBaseId_ {};

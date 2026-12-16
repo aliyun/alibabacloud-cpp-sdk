@@ -226,19 +226,19 @@ namespace Models
 
 
           protected:
-            // The ID of the principal.
+            // The principal ID.
             // 
-            // Note: The meaning of the ID varies based on the principal type:
+            // Note: The semantics vary based on the principal type:
             // 
             // - RamUser: DataWorks user ID.
-            // - RamRole: DataWorks user ID that starts with "ROLE_".
+            // - RamRole: DataWorks user ID starting with "ROLE_".
             // - DataworksTenantMember: DataWorks user ID.
             // - DataworksTenantRole: DataWorks tenant role code.
             // - DataworksProjectRole: DataWorks workspace role code.
             // - DataworksProjectMember: DataWorks user ID.
-            // - DlfRole: DLF Next role name.
+            // - DlfRole: DlfNext role name.
             shared_ptr<string> principalId_ {};
-            // The type of the principal. Valid values:
+            // The principal type. Valid values:
             // 
             // - RamRole
             // - RamUser
@@ -361,11 +361,11 @@ namespace Models
 
 
         protected:
-          // The permissions requested for the resource operations.
+          // The resource operation permissions requested in the application.
           shared_ptr<vector<string>> accessTypes_ {};
           // The authorization method.
           shared_ptr<string> authMethod_ {};
-          // The creation time.
+          // The creation time of the application content. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> createTime_ {};
           // The resource type.
           shared_ptr<string> defSchema_ {};
@@ -377,7 +377,7 @@ namespace Models
           shared_ptr<Contents::Grantee> grantee_ {};
           // The unique identifier of the application content.
           shared_ptr<string> id_ {};
-          // The ID of the approval process instance for the request.
+          // The ID of the approval workflow instance for the application.
           shared_ptr<string> processInstanceId_ {};
           // The resource declaration.
           shared_ptr<Contents::Resource> resource_ {};
@@ -385,17 +385,17 @@ namespace Models
           shared_ptr<string> resourceName_ {};
           // Filters by approval status. Valid values:
           // 
-          // - WaitApproval: Pending approval.
-          // - Confirmed: Pending authorization.
-          // - RejectApproval: Rejected.
-          // - AuthorizeSucceed: Authorized.
-          // - AuthorizeFailed: Authorization failed.
-          // - Deleted: Deleted.
-          // - Canceled: Withdrawn.
+          // - WaitApproval: pending approval
+          // - Confirmed: pending authorization
+          // - RejectApproval: rejected
+          // - AuthorizeSucceed: authorized
+          // - AuthorizeFailed: authorization failed
+          // - Deleted: deleted
+          // - Canceled: withdrawn
           shared_ptr<string> status_ {};
           // The tenant ID.
           shared_ptr<string> tenantId_ {};
-          // The update time.
+          // The update time of the application content. The value is a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> updateTime_ {};
         };
 
@@ -446,25 +446,27 @@ namespace Models
 
 
       protected:
-        // The time when the request was submitted.
+        // The time when the application was initiated.
+        // 
+        // The value is a 13-digit number, such as `1779695088000`.
         shared_ptr<int64_t> applicationTime_ {};
-        // The request details.
+        // The application content.
         shared_ptr<vector<DataItem::Contents>> contents_ {};
         // The resource type.
         shared_ptr<string> defSchema_ {};
         // The process instance ID.
         shared_ptr<string> processInstanceId_ {};
-        // The reason for the request.
+        // The reason for the application.
         shared_ptr<string> reason_ {};
         // Filters by approval status. Valid values:
         // 
-        // - WaitApproval: Pending approval.
-        // - Confirmed: Pending authorization.
-        // - RejectApproval: Rejected.
-        // - AuthorizeSucceed: Authorized.
-        // - AuthorizeFailed: Authorization failed.
-        // - Deleted: Deleted.
-        // - Canceled: Withdrawn.
+        // - WaitApproval: pending approval
+        // - Confirmed: pending authorization
+        // - RejectApproval: rejected
+        // - AuthorizeSucceed: authorized
+        // - AuthorizeFailed: authorization failed
+        // - Deleted: deleted
+        // - Canceled: withdrawn
         shared_ptr<string> status_ {};
       };
 
@@ -501,11 +503,11 @@ namespace Models
 
 
     protected:
-      // The permission request details.
+      // The application ticket details.
       shared_ptr<vector<Data::DataItem>> data_ {};
       // Indicates whether more data exists.
       shared_ptr<bool> hasMore_ {};
-      // The pagination cursor.
+      // The pagination token.
       shared_ptr<string> nextToken_ {};
       // The number of entries per page. Default value: 10. Maximum value: 200.
       shared_ptr<int32_t> pageSize_ {};
@@ -532,7 +534,7 @@ namespace Models
   protected:
     // The paginated results.
     shared_ptr<ListMyRelatedApprovalsResponseBody::Data> data_ {};
-    // The ID of the API request. The ID is a UUID.
+    // The API request ID, generated as a UUID.
     shared_ptr<string> requestId_ {};
   };
 

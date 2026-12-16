@@ -132,9 +132,9 @@ namespace Models
   protected:
     // The type of the change.
     shared_ptr<string> changeType_ {};
-    // The start time of the commit. The value is a UNIX timestamp in milliseconds.
+    // The start commit time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> commitTimeFrom_ {};
-    // The end time of the commit. The value is a UNIX timestamp in milliseconds.
+    // The end commit time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> commitTimeTo_ {};
     // The committer.
     shared_ptr<string> commitUser_ {};

@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The instance ID.
+    // The ID of the task instance. You can obtain the ID from the `PagingInfo.TaskInstances[].Id` parameter returned by the [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
-    // The sequence number of an instance run. Minimum value: 1. By default, the latest run is used.
+    // The sequence number of the run to query. The value starts from `1`. You can call the [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) operation by specifying the instance `Id` and obtain the sequence number from the `PagingInfo.TaskInstances[].RunNumber` parameter in the response. By default, the most recent run is queried.
     shared_ptr<int32_t> runNumber_ {};
   };
 

@@ -115,9 +115,9 @@ namespace Models
 
 
       protected:
-        // Optional. Limits the read environment to Dev or Prod. If this parameter is not specified, cross-environment read access is not granted.
+        // Optional. Restricts reads to `Dev` or `Prod`. If this field is omitted, the caller still needs authorization to read either environment.
         shared_ptr<string> envType_ {};
-        // The DataWorks workspace ID, which is used to locate the source.
+        // The ID of the DataWorks workspace. This field is used to locate the source.
         shared_ptr<int64_t> projectId_ {};
       };
 
@@ -324,7 +324,7 @@ namespace Models
 
 
           protected:
-            // The identity of the shared space.
+            // The ID of the shared space.
             shared_ptr<string> spaceId_ {};
             // The display name verified by the server. This field is not used for identity verification.
             shared_ptr<string> spaceName_ {};
@@ -349,7 +349,7 @@ namespace Models
 
 
         protected:
-          // The WeCom bot ID.
+          // The ID of the WeCom bot.
           shared_ptr<string> botId_ {};
           // The selected shared spaces, including their identities and display names.
           shared_ptr<vector<WeCom::Spaces>> spaces_ {};
@@ -395,7 +395,7 @@ namespace Models
 
 
         protected:
-          // The application ID of Feishu or Lark. This is not the AppSecret.
+          // The ID of the Feishu or Lark application. This is not the AppSecret.
           shared_ptr<string> appId_ {};
           // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
           shared_ptr<vector<string>> sourceUrls_ {};
@@ -441,7 +441,7 @@ namespace Models
 
 
         protected:
-          // The application ID of Feishu or Lark. This is not the AppSecret.
+          // The ID of the Feishu or Lark application. This is not the AppSecret.
           shared_ptr<string> appId_ {};
           // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
           shared_ptr<vector<string>> sourceUrls_ {};
@@ -487,7 +487,7 @@ namespace Models
 
 
         protected:
-          // The application ID of Feishu or Lark. This is not the AppSecret.
+          // The ID of the Feishu or Lark application. This is not the AppSecret.
           shared_ptr<string> appId_ {};
           // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
           shared_ptr<vector<string>> sourceUrls_ {};
@@ -556,19 +556,19 @@ namespace Models
 
 
       protected:
-        // The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. This value cannot be changed after creation.
+        // The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The value cannot be changed after creation.
         shared_ptr<string> connectorType_ {};
         // Indicates whether the credentials required for the connector are configured. This field is read-only and does not return the credential content or ciphertext.
         shared_ptr<bool> credentialConfigured_ {};
-        // The DingTalk configuration. This parameter is present only when the connector type is DINGTALK.
+        // Present only when the connector type is DingTalk.
         shared_ptr<Document::DingTalk> dingTalk_ {};
-        // The Feishu configuration. This parameter is present only when the connector type is FEISHU.
+        // Present only when the connector type is Feishu.
         shared_ptr<Document::Feishu> feishu_ {};
-        // The Lark configuration. This parameter is present only when the connector type is LARK.
+        // Present only when the connector type is Lark.
         shared_ptr<Document::Lark> lark_ {};
-        // The WeCom configuration. This parameter is present only when the connector type is WECOM.
+        // Present only when the connector type is WeCom.
         shared_ptr<Document::WeCom> weCom_ {};
-        // The Yuque configuration. This parameter is present only when the connector type is YUQUE.
+        // Present only when the connector type is Yuque.
         shared_ptr<Document::Yuque> yuque_ {};
       };
 
@@ -600,7 +600,7 @@ namespace Models
 
 
       protected:
-        // The DataWorks data source ID. The server uses this ID to resolve the associated workspace, environment, and data source type.
+        // The ID of the DataWorks data source. The server uses this ID to resolve the associated workspace, environment, and data source type.
         shared_ptr<int64_t> dataSourceId_ {};
       };
 
@@ -695,23 +695,23 @@ namespace Models
       shared_ptr<int64_t> createTime_ {};
       // The creator. This field is written by the server.
       shared_ptr<string> createUser_ {};
-      // The data source information. This field is available only when Type is set to DATA_SOURCE.
+      // This field is available only when Type is set to DATA_SOURCE.
       shared_ptr<Data::DataSource> dataSource_ {};
-      // The optional description of the purpose.
+      // The description of the purpose. This field is optional.
       shared_ptr<string> description_ {};
-      // The document information. This field is available only when Type is set to DOCUMENT.
+      // This field is available only when Type is set to DOCUMENT.
       shared_ptr<Data::Document> document_ {};
       // The ID of the knowledge base to which the source belongs. The source cannot be migrated to another knowledge base after creation.
       shared_ptr<string> knowledgeBaseId_ {};
       // The last modification time. The value is a timestamp in milliseconds.
       shared_ptr<int64_t> modifyTime_ {};
-      // The name users use to identify the source.
+      // The name used to identify the source.
       shared_ptr<string> name_ {};
-      // The project information. This field is available only when Type is set to PROJECT.
+      // This field is available only when Type is set to PROJECT.
       shared_ptr<Data::Project> project_ {};
       // The stable source ID generated by the service.
       shared_ptr<string> sourceId_ {};
-      // The source type. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).
+      // The type of the source. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).
       shared_ptr<string> type_ {};
     };
 
@@ -755,13 +755,13 @@ namespace Models
 
 
   protected:
-    // The business error code. You can use this code to determine the error type when the request fails.
+    // The business error code. You can use this code to determine the error type when a request fails.
     shared_ptr<string> code_ {};
-    // The business data returned when the request is successful.
+    // The business data returned upon success.
     shared_ptr<UpdateKnowledgeSourceResponseBody::Data> data_ {};
-    // The error message returned when the request fails.
+    // The secure error message returned when the request fails.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request. Use it to troubleshoot issues.
+    // The unique identifier of the request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

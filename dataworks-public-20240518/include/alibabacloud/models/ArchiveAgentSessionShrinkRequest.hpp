@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> id_ {};
     // The JSON-RPC protocol version. Set this parameter to 2.0 when you call the operation.
     shared_ptr<string> jsonrpc_ {};
-    // The session operation parameters. The parameters are serialized as a JSON object and submitted as a form field. The parameters must include SessionId.
+    // The session operation parameters. Serialize the parameters as a JSON object and submit them as a form field. The parameters must include SessionId.
     // 
     // This parameter is required.
     shared_ptr<string> paramsShrink_ {};

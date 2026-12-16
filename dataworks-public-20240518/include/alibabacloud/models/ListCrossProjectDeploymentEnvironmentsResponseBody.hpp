@@ -135,17 +135,17 @@ namespace Models
 
 
       protected:
-        // The cross-workspace deployment environment ID.
+        // The ID of the cross-workspace deployment environment.
         shared_ptr<int64_t> deploymentEnvironmentId_ {};
-        // The environment name.
+        // The name of the environment.
         shared_ptr<string> name_ {};
-        // The source project workspace ID.
+        // The ID of the source workspace.
         shared_ptr<int64_t> sourceProjectId_ {};
-        // The environment status.
+        // The status of the environment.
         shared_ptr<string> status_ {};
-        // The target project workspace ID.
+        // The ID of the target workspace.
         shared_ptr<int64_t> targetProjectId_ {};
-        // The target project workspace name.
+        // The name of the target workspace.
         shared_ptr<string> targetProjectName_ {};
       };
 
@@ -189,11 +189,11 @@ namespace Models
 
 
     protected:
-      // The list of enabled cross-workspace deployment environments in the source project.
+      // The list of enabled cross-workspace deployment environments in the source workspace.
       shared_ptr<vector<Data::DeploymentEnvironments>> deploymentEnvironments_ {};
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries per page.
+      // The number of items per page.
       shared_ptr<int32_t> pageSize_ {};
       // The request ID.
       shared_ptr<string> requestId_ {};
@@ -227,11 +227,11 @@ namespace Models
 
 
   protected:
-    // The business response.
+    // The response data.
     shared_ptr<ListCrossProjectDeploymentEnvironmentsResponseBody::Data> data_ {};
-    // The request ID, which is used to locate and troubleshoot this API call.
+    // The request ID used to locate and troubleshoot this API call.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

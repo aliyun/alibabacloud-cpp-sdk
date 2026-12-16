@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The parameter ID.
+    // The ID of the created parameter. You can pass this ID to [GetParameter](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetParameter) to query the parameter details.
     shared_ptr<int64_t> id_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

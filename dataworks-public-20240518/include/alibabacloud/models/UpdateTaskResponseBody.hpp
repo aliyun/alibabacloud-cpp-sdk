@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The request ID, used for locating logs and troubleshooting issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful.
+    // Indicates whether the task was updated successfully.
     shared_ptr<bool> success_ {};
   };
 

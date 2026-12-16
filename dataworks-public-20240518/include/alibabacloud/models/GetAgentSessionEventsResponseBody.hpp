@@ -68,13 +68,13 @@ namespace Models
 
 
   protected:
-    // The event data of the current frame. The content varies with the Event type and should be parsed according to the event type. Preserve the original session, turn, and tool invocation identifiers.
+    // The event data of the current frame. The content varies with the Event type and must be parsed accordingly. It retains the original session, turn, and tool call identifier.
     Darabonba::Json data_ {};
     // The SSE event type, such as session_update. Process control frames and business frames separately.
     shared_ptr<string> event_ {};
-    // The remote SSE event cursor. Save it after consumption for subsequent resumption using Last-Event-Id. Some control frames may not have a cursor. Do not generate a local cursor for them.
+    // The remote SSE event cursor. Save it after consumption for subsequent resumption via Last-Event-Id. Some control frames may not have a cursor. Do not generate a local cursor for them.
     shared_ptr<string> id_ {};
-    // The request ID of the current OpenAPI subscription request, used to troubleshoot subscription failures. It is not an event cursor or an interactive question ID.
+    // The request ID of the current OpenAPI subscription request, used to troubleshoot subscription failures. It is not an event cursor or a human-machine interaction prompt ID.
     shared_ptr<string> requestId_ {};
   };
 

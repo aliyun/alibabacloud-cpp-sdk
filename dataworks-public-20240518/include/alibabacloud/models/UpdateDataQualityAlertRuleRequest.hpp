@@ -78,7 +78,7 @@ namespace Models
 
 
     protected:
-      // The list of monitored target IDs. Currently, only one ID is supported.
+      // The ID of the data quality scan currently associated with the rule. Specify only one ID. The ID must be the same as the `DataQualityAlertRule.Target.Ids` parameter returned by the [GetDataQualityAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDataQualityAlertRule) operation.
       shared_ptr<vector<int64_t>> ids_ {};
       // The type of the monitored object. Only DataQualityScan is supported.
       shared_ptr<string> type_ {};
@@ -154,9 +154,9 @@ namespace Models
 
 
       protected:
-        // The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set `{"atAll":true}` to mention all members.
+        // The additional configuration for the alert recipient. When `ReceiverType` is `DingdingUrl`, you can set `{"atAll":true}` to mention everyone.
         shared_ptr<string> extension_ {};
-        // The type of the alert recipient.
+        // The type of the alert recipient. Valid values:
         // - AliUid
         // - WebhookUrl
         // - DingdingUrl
@@ -193,11 +193,11 @@ namespace Models
 
 
     protected:
-      // The list of notification channels. You can configure both Email and Sms simultaneously. For other cases, only one channel can be configured.
+      // The notification channels. You can combine email and SMS. Otherwise, specify only one channel.
       // 
       // This parameter is required.
       shared_ptr<vector<string>> channels_ {};
-      // The alert recipients.
+      // The list of alert recipients. Specify only one recipient.
       shared_ptr<vector<Notification::Receivers>> receivers_ {};
     };
 
@@ -245,11 +245,11 @@ namespace Models
   protected:
     // The alert condition of the data quality monitoring alert rule.
     shared_ptr<string> condition_ {};
-    // The ID of the alert rule.
+    // The ID of the data quality monitoring alert rule. You can obtain the ID from the `PageInfo.DataQualityAlertRules[].Id` parameter returned by the [ListDataQualityAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules) operation.
     shared_ptr<int64_t> id_ {};
     // The alert notification configuration.
     shared_ptr<UpdateDataQualityAlertRuleRequest::Notification> notification_ {};
-    // The ID of the project.
+    // The ID of the DataWorks workspace.
     shared_ptr<int64_t> projectId_ {};
     // The target of the data quality monitoring alert rule.
     shared_ptr<UpdateDataQualityAlertRuleRequest::Target> target_ {};

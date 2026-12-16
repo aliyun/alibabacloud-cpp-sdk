@@ -38,6 +38,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ExpertSuites, expertSuites_);
         DARABONBA_PTR_TO_JSON(GmtCreateTime, gmtCreateTime_);
         DARABONBA_PTR_TO_JSON(GmtModifiedTime, gmtModifiedTime_);
+        DARABONBA_PTR_TO_JSON(InitialConfigOptions, initialConfigOptions_);
         DARABONBA_PTR_TO_JSON(Name, name_);
         DARABONBA_PTR_TO_JSON(Skills, skills_);
       };
@@ -45,6 +46,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ExpertSuites, expertSuites_);
         DARABONBA_PTR_FROM_JSON(GmtCreateTime, gmtCreateTime_);
         DARABONBA_PTR_FROM_JSON(GmtModifiedTime, gmtModifiedTime_);
+        DARABONBA_PTR_FROM_JSON(InitialConfigOptions, initialConfigOptions_);
         DARABONBA_PTR_FROM_JSON(Name, name_);
         DARABONBA_PTR_FROM_JSON(Skills, skills_);
       };
@@ -135,16 +137,71 @@ namespace Models
       protected:
         // The name of the custom skill.
         shared_ptr<string> name_ {};
-        // This field is not returned during creation. Use GetAgent to explicitly query the published version to obtain the fixed official artifact version.
+        // The artifact version of the official skill.
         shared_ptr<string> packageVersion_ {};
         // The ID of the official skill.
         shared_ptr<string> skillId_ {};
         // The source of the skill.
         shared_ptr<string> source_ {};
-        // The release version number of the custom skill.
+        // The published version number of the custom skill.
         shared_ptr<int32_t> version_ {};
-        // The saved version selection strategy is returned only for personal or enterprise resources and is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. This field is not returned for official resources.
+        // The version selection expression.
         shared_ptr<string> versionSelector_ {};
+      };
+
+      class InitialConfigOptions : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const InitialConfigOptions& obj) { 
+          DARABONBA_PTR_TO_JSON(Mode, mode_);
+          DARABONBA_PTR_TO_JSON(Model, model_);
+          DARABONBA_PTR_TO_JSON(ReasoningEffort, reasoningEffort_);
+        };
+        friend void from_json(const Darabonba::Json& j, InitialConfigOptions& obj) { 
+          DARABONBA_PTR_FROM_JSON(Mode, mode_);
+          DARABONBA_PTR_FROM_JSON(Model, model_);
+          DARABONBA_PTR_FROM_JSON(ReasoningEffort, reasoningEffort_);
+        };
+        InitialConfigOptions() = default ;
+        InitialConfigOptions(const InitialConfigOptions &) = default ;
+        InitialConfigOptions(InitialConfigOptions &&) = default ;
+        InitialConfigOptions(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~InitialConfigOptions() = default ;
+        InitialConfigOptions& operator=(const InitialConfigOptions &) = default ;
+        InitialConfigOptions& operator=(InitialConfigOptions &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->mode_ == nullptr
+        && this->model_ == nullptr && this->reasoningEffort_ == nullptr; };
+        // mode Field Functions 
+        bool hasMode() const { return this->mode_ != nullptr;};
+        void deleteMode() { this->mode_ = nullptr;};
+        inline string getMode() const { DARABONBA_PTR_GET_DEFAULT(mode_, "") };
+        inline InitialConfigOptions& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
+
+
+        // model Field Functions 
+        bool hasModel() const { return this->model_ != nullptr;};
+        void deleteModel() { this->model_ = nullptr;};
+        inline string getModel() const { DARABONBA_PTR_GET_DEFAULT(model_, "") };
+        inline InitialConfigOptions& setModel(string model) { DARABONBA_PTR_SET_VALUE(model_, model) };
+
+
+        // reasoningEffort Field Functions 
+        bool hasReasoningEffort() const { return this->reasoningEffort_ != nullptr;};
+        void deleteReasoningEffort() { this->reasoningEffort_ = nullptr;};
+        inline string getReasoningEffort() const { DARABONBA_PTR_GET_DEFAULT(reasoningEffort_, "") };
+        inline InitialConfigOptions& setReasoningEffort(string reasoningEffort) { DARABONBA_PTR_SET_VALUE(reasoningEffort_, reasoningEffort) };
+
+
+      protected:
+        // The default execution mode.
+        shared_ptr<string> mode_ {};
+        // The default model identifier.
+        shared_ptr<string> model_ {};
+        // The default reasoning effort.
+        shared_ptr<string> reasoningEffort_ {};
       };
 
       class ExpertSuites : public Darabonba::Model {
@@ -212,7 +269,7 @@ namespace Models
 
 
       protected:
-        // This field is not returned during creation. Use GetAgent to explicitly query the published version to obtain the fixed official suite artifact version.
+        // The artifact version of the official suite.
         shared_ptr<string> packageVersion_ {};
         // The source of the expert suite.
         shared_ptr<string> source_ {};
@@ -220,12 +277,12 @@ namespace Models
         shared_ptr<string> suiteId_ {};
         // The release version number of the custom suite.
         shared_ptr<int32_t> version_ {};
-        // The saved version selection strategy is returned only for personal or enterprise resources and is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. This field is not returned for official resources.
+        // The version selection expression.
         shared_ptr<string> versionSelector_ {};
       };
 
       virtual bool empty() const override { return this->expertSuites_ == nullptr
-        && this->gmtCreateTime_ == nullptr && this->gmtModifiedTime_ == nullptr && this->name_ == nullptr && this->skills_ == nullptr; };
+        && this->gmtCreateTime_ == nullptr && this->gmtModifiedTime_ == nullptr && this->initialConfigOptions_ == nullptr && this->name_ == nullptr && this->skills_ == nullptr; };
       // expertSuites Field Functions 
       bool hasExpertSuites() const { return this->expertSuites_ != nullptr;};
       void deleteExpertSuites() { this->expertSuites_ = nullptr;};
@@ -249,6 +306,15 @@ namespace Models
       inline Agent& setGmtModifiedTime(int64_t gmtModifiedTime) { DARABONBA_PTR_SET_VALUE(gmtModifiedTime_, gmtModifiedTime) };
 
 
+      // initialConfigOptions Field Functions 
+      bool hasInitialConfigOptions() const { return this->initialConfigOptions_ != nullptr;};
+      void deleteInitialConfigOptions() { this->initialConfigOptions_ = nullptr;};
+      inline const Agent::InitialConfigOptions & getInitialConfigOptions() const { DARABONBA_PTR_GET_CONST(initialConfigOptions_, Agent::InitialConfigOptions) };
+      inline Agent::InitialConfigOptions getInitialConfigOptions() { DARABONBA_PTR_GET(initialConfigOptions_, Agent::InitialConfigOptions) };
+      inline Agent& setInitialConfigOptions(const Agent::InitialConfigOptions & initialConfigOptions) { DARABONBA_PTR_SET_VALUE(initialConfigOptions_, initialConfigOptions) };
+      inline Agent& setInitialConfigOptions(Agent::InitialConfigOptions && initialConfigOptions) { DARABONBA_PTR_SET_RVALUE(initialConfigOptions_, initialConfigOptions) };
+
+
       // name Field Functions 
       bool hasName() const { return this->name_ != nullptr;};
       void deleteName() { this->name_ = nullptr;};
@@ -266,15 +332,17 @@ namespace Models
 
 
     protected:
-      // The saved suite references. Official resources return the source and directory ID. The published artifact version is represented by PackageVersion.
+      // The associated expert suites.
       shared_ptr<vector<Agent::ExpertSuites>> expertSuites_ {};
-      // The creation time, expressed as a timestamp in milliseconds.
+      // The time when the agent was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> gmtCreateTime_ {};
-      // The last modification time, expressed as a timestamp in milliseconds.
+      // The time when the agent was last modified. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> gmtModifiedTime_ {};
-      // The name of the agent.
+      // The default configurations of the agent after this save operation. Sessions and single-turn prompts can overwrite the settings by field.
+      shared_ptr<Agent::InitialConfigOptions> initialConfigOptions_ {};
+      // The agent name.
       shared_ptr<string> name_ {};
-      // The saved skill references. Official skills return a fixed PackageVersion after the agent is published.
+      // The associated skills.
       shared_ptr<vector<Agent::Skills>> skills_ {};
     };
 

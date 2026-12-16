@@ -161,25 +161,21 @@ namespace Models
 
 
         protected:
-          // This parameter is deprecated and replaced by the DdlTypes parameter.
+          // **[Deprecated]** Use the DdlTypes field instead.
           shared_ptr<vector<string>> ddlReportTags_ {};
-          // The types of DDL operations for which the alert rule takes effect. This parameter is returned only if the MetricType parameter is set to DdlReport.
+          // The list of DDL operations to take effect. This parameter is returned only when MetricType is set to DdlReport.
           shared_ptr<vector<string>> ddlTypes_ {};
-          // The time interval for alert calculation. Unit: minutes.
+          // The time interval for alert calculation, in minutes.
           shared_ptr<int64_t> duration_ {};
           // The severity level. Valid values:
-          // 
           // - Warning
-          // 
           // - Critical
           shared_ptr<string> severity_ {};
           // The alert threshold.
           // 
-          // - If the alert rule is for task status, no threshold is used.
-          // 
-          // - If the alert rule is for failovers, the threshold is the number of failovers.
-          // 
-          // - If the alert rule is for latency, the threshold is the latency duration, in seconds.
+          // - Task status alert: no threshold
+          // - Failover count alert: the number of failovers
+          // - Task delay alert: the delay duration, in seconds
           shared_ptr<int64_t> threshold_ {};
         };
 
@@ -248,13 +244,11 @@ namespace Models
 
 
           protected:
-            // The recipient type. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.
+            // The type of the recipient. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.
             shared_ptr<string> receiverType_ {};
-            // The recipient.
-            // 
-            // - If the value of the ReceiverType parameter is AliyunUid, the value of this parameter is the Alibaba Cloud account ID of a user.
-            // 
-            // - If the value of the ReceiverType parameter is DingToken, the value of this parameter is the token of a DingTalk chatbot.
+            // The value of the recipient.
+            // - If the recipient type is AliyunUid, the value is the specific Alibaba Cloud user ID.
+            // - If the recipient type is DingToken, the value is the specific DingTalk token.
             shared_ptr<vector<string>> receiverValues_ {};
           };
 
@@ -298,12 +292,10 @@ namespace Models
 
 
           protected:
-            // The alert notification methods.
+            // The array of alert channel settings.
             shared_ptr<vector<string>> channels_ {};
             // The severity level. Valid values:
-            // 
             // - Warning
-            // 
             // - Critical
             shared_ptr<string> severity_ {};
           };
@@ -343,13 +335,13 @@ namespace Models
 
 
         protected:
-          // This parameter is deprecated and replaced by the MuteInterval parameter.
+          // **[Deprecated]** Use the MuteInterval field instead.
           shared_ptr<int64_t> inhibitionInterval_ {};
-          // The duration of the alert suppression interval. Unit: minutes.
+          // The alert mute interval, in minutes.
           shared_ptr<int64_t> muteInterval_ {};
-          // The alert notification methods.
+          // The array of alert notification channels.
           shared_ptr<vector<NotificationSettings::NotificationChannels>> notificationChannels_ {};
-          // The settings of alert notification recipients.
+          // The alert notification recipients.
           shared_ptr<vector<NotificationSettings::NotificationReceivers>> notificationReceivers_ {};
         };
 
@@ -424,32 +416,28 @@ namespace Models
 
 
       protected:
-        // This parameter is deprecated. Use the Id parameter instead.
+        // **[Deprecated]** Use the Id field instead.
         shared_ptr<int64_t> DIAlarmRuleId_ {};
-        // The ID of the synchronization task.
+        // The ID of the task.
         shared_ptr<int64_t> DIJobId_ {};
         // The description of the alert rule.
         shared_ptr<string> description_ {};
-        // Indicates whether the alert rule is enabled. Valid values: True and False.
+        // Specifies whether the alert rule is enabled.
         shared_ptr<bool> enabled_ {};
         // The ID of the alert rule.
         shared_ptr<int64_t> id_ {};
-        // The metric type in the alert rule. Valid values:
-        // 
-        // 
-        // 
-        // 
+        // The type of the alert metric. Valid values:
         // - Heartbeat: task status alert
         // - FailoverCount: failover count alert
-        // - Delay: task latency alert
+        // - Delay: task delay alert
         // - DdlReport: DDL notification
         // - ResourceUtilization: resource group utilization
         shared_ptr<string> metricType_ {};
         // The name of the alert rule.
         shared_ptr<string> name_ {};
-        // The alert notification method and recipient settings.
+        // The alert notification channels and recipient settings.
         shared_ptr<DIJobAlarmRules::NotificationSettings> notificationSettings_ {};
-        // The conditions that are used to trigger the alert rule.
+        // The list of alert trigger conditions. Multiple trigger conditions are supported.
         shared_ptr<vector<DIJobAlarmRules::TriggerConditions>> triggerConditions_ {};
       };
 
@@ -486,13 +474,13 @@ namespace Models
 
 
     protected:
-      // The alert rules.
+      // The list of alert rules.
       shared_ptr<vector<PagingInfo::DIJobAlarmRules>> DIJobAlarmRules_ {};
-      // The page number. Pages start from page 1.
+      // The page number. Pages start from 1.
       shared_ptr<int64_t> pageNumber_ {};
-      // The number of entries per page.
+      // The number of entries returned per page.
       shared_ptr<int64_t> pageSize_ {};
-      // The total number of entries that meet the conditions.
+      // The total number of entries that meet the specified conditions.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -517,7 +505,7 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<ListDIAlarmRulesResponseBody::PagingInfo> pagingInfo_ {};
-    // The request ID. You can use the ID to query logs and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

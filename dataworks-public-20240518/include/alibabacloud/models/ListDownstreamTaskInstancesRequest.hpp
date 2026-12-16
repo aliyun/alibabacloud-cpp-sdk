@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The instance ID.
+    // The ID of the task instance. You can obtain the ID from the `PagingInfo.TaskInstances[].Id` field returned by the [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
-    // The page number. Pages start from 1. Default value: 1.
+    // The page number, starting from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};

@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The Request ID. Use this ID to troubleshoot issues.
+    // The request ID. You can use this ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

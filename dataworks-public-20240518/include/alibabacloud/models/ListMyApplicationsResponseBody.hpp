@@ -180,11 +180,11 @@ namespace Models
 
 
           protected:
-            // **The ResourceSchema.name that the resource parsing depends on**
+            // **The ResourceSchema.name on which resource parsing depends**
             shared_ptr<string> defSchema_ {};
-            // **The ResourceSchema.version that the resource parsing depends on**
+            // **The ResourceSchema.version on which resource parsing depends**
             shared_ptr<string> defVersion_ {};
-            // **The resource metadata. The data content is constrained by ResourceSchema.**
+            // **The resource metadata, where the data content is constrained by ResourceSchema**
             Darabonba::Json metaData_ {};
           };
 
@@ -226,14 +226,14 @@ namespace Models
 
 
           protected:
-            // The principal ID:
-            // - RamUser: DataWorks user ID
-            // - RamRole: DataWorks user ID starting with "ROLE_"
-            // - DataworksTenantMember: DataWorks user ID
-            // - DataworksTenantRole: DataWorks tenant role code
-            // - DataworksProjectRole: DataWorks workspace role code
-            // - DataworksProjectMember: DataWorks user ID
-            // - DlfRole: DlfNext role name
+            // The principal ID. Valid values:
+            // - RamUser: DataWorks user ID.
+            // - RamRole: DataWorks user ID starting with "ROLE_".
+            // - DataworksTenantMember: DataWorks user ID.
+            // - DataworksTenantRole: DataWorks tenant roleCode.
+            // - DataworksProjectRole: DataWorks workspace roleCode.
+            // - DataworksProjectMember: DataWorks user ID.
+            // - DlfRole: DlfNext role name.
             shared_ptr<string> principalId_ {};
             // The principal type. Valid values:
             // - RamRole
@@ -357,15 +357,15 @@ namespace Models
 
 
         protected:
-          // The permissions requested for the resource operations.
+          // The requested resource operation permissions.
           shared_ptr<vector<string>> accessTypes_ {};
           // The authorization method.
           shared_ptr<string> authMethod_ {};
-          // The creation time.
+          // The creation time of the application content, as a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> createTime_ {};
           // The resource type.
           shared_ptr<string> defSchema_ {};
-          // The expiration time of the permissions in milliseconds.
+          // The expiration timestamp of the permissions, in milliseconds.
           shared_ptr<int64_t> expirationTime_ {};
           // The final approved resource operation permissions.
           shared_ptr<vector<string>> finalAccessTypes_ {};
@@ -373,7 +373,7 @@ namespace Models
           shared_ptr<Contents::Grantee> grantee_ {};
           // The primary key of the application content.
           shared_ptr<string> id_ {};
-          // The ID of the approval process instance for the request.
+          // The ID of the approval workflow instance for the application.
           shared_ptr<string> processInstanceId_ {};
           // **Resource declaration**
           shared_ptr<Contents::Resource> resource_ {};
@@ -381,17 +381,17 @@ namespace Models
           shared_ptr<string> resourceName_ {};
           // Filters by approval status. Valid values:
           // 
-          // - WaitApproval: pending approval
-          // - Confirmed: pending authorization
-          // - RejectApproval: approval rejected
-          // - AuthorizeSucceed: authorization succeeded
-          // - AuthorizeFailed: authorization failed
-          // - Deleted: deleted
-          // - Canceled: withdrawn
+          // - WaitApproval: Pending approval.
+          // - Confirmed: Pending authorization.
+          // - RejectApproval: Approval rejected.
+          // - AuthorizeSucceed: Authorization succeeded.
+          // - AuthorizeFailed: Authorization failed.
+          // - Deleted: Deleted.
+          // - Canceled: Withdrawn.
           shared_ptr<string> status_ {};
           // The tenant ID.
           shared_ptr<string> tenantId_ {};
-          // The update time.
+          // The update time of the application content, as a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> updateTime_ {};
         };
 
@@ -442,25 +442,27 @@ namespace Models
 
 
       protected:
-        // The time when the request was submitted.
+        // The time when the application was initiated.
+        // 
+        // The value is a 13-digit number, such as `1779695088000`.
         shared_ptr<int64_t> applicationTime_ {};
-        // The request details.
+        // The application content.
         shared_ptr<vector<DataItem::Contents>> contents_ {};
         // The resource type.
         shared_ptr<string> defSchema_ {};
         // The process instance ID.
         shared_ptr<string> processInstanceId_ {};
-        // The reason for the request.
+        // The reason for the application.
         shared_ptr<string> reason_ {};
         // Filters by approval status. Valid values:
         // 
-        // - WaitApproval: pending approval
-        // - Confirmed: pending authorization
-        // - RejectApproval: approval rejected
-        // - AuthorizeSucceed: authorization succeeded
-        // - AuthorizeFailed: authorization failed
-        // - Deleted: deleted
-        // - Canceled: withdrawn
+        // - WaitApproval: Pending approval.
+        // - Confirmed: Pending authorization.
+        // - RejectApproval: Approval rejected.
+        // - AuthorizeSucceed: Authorization succeeded.
+        // - AuthorizeFailed: Authorization failed.
+        // - Deleted: Deleted.
+        // - Canceled: Withdrawn.
         shared_ptr<string> status_ {};
       };
 
@@ -497,7 +499,7 @@ namespace Models
 
 
     protected:
-      // The list of request details.
+      // The list of application ticket details.
       shared_ptr<vector<Data::DataItem>> data_ {};
       // Indicates whether more data is available.
       shared_ptr<bool> hasMore_ {};
@@ -526,9 +528,9 @@ namespace Models
 
 
   protected:
-    // The data in the paginated results.
+    // The data section of the paged result.
     shared_ptr<ListMyApplicationsResponseBody::Data> data_ {};
-    // The API request ID generated by using a UUID.
+    // The API request ID, which is a UUID.
     shared_ptr<string> requestId_ {};
   };
 

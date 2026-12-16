@@ -16,11 +16,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Code, code_);
       DARABONBA_PTR_TO_JSON(Id, id_);
       DARABONBA_PTR_TO_JSON(ProjectId, projectId_);
+      DARABONBA_PTR_TO_JSON(Skip, skip_);
     };
     friend void from_json(const Darabonba::Json& j, ExecPipelineRunStageRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Code, code_);
       DARABONBA_PTR_FROM_JSON(Id, id_);
       DARABONBA_PTR_FROM_JSON(ProjectId, projectId_);
+      DARABONBA_PTR_FROM_JSON(Skip, skip_);
     };
     ExecPipelineRunStageRequest() = default ;
     ExecPipelineRunStageRequest(const ExecPipelineRunStageRequest &) = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->code_ == nullptr
-        && this->id_ == nullptr && this->projectId_ == nullptr; };
+        && this->id_ == nullptr && this->projectId_ == nullptr && this->skip_ == nullptr; };
     // code Field Functions 
     bool hasCode() const { return this->code_ != nullptr;};
     void deleteCode() { this->code_ = nullptr;};
@@ -56,8 +58,15 @@ namespace Models
     inline ExecPipelineRunStageRequest& setProjectId(int64_t projectId) { DARABONBA_PTR_SET_VALUE(projectId_, projectId) };
 
 
+    // skip Field Functions 
+    bool hasSkip() const { return this->skip_ != nullptr;};
+    void deleteSkip() { this->skip_ = nullptr;};
+    inline bool getSkip() const { DARABONBA_PTR_GET_DEFAULT(skip_, false) };
+    inline ExecPipelineRunStageRequest& setSkip(bool skip) { DARABONBA_PTR_SET_VALUE(skip_, skip) };
+
+
   protected:
-    // The code of the stage in the deployment pipeline. For the specific value, refer to the return values of the GetPipelineRun operation.
+    // The code of the deployment pipeline stage. For more information, see the response of the GetPipelineRun operation.
     // 
     // This parameter is required.
     shared_ptr<string> code_ {};
@@ -69,6 +78,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
+    // Specifies whether to skip the DeleteNode stage. A value of true indicates that the deletion is skipped and the node is retained. A value of false or no value indicates that the original logic is executed. This parameter takes effect only for the DeleteNode stage.
+    shared_ptr<bool> skip_ {};
   };
 
   } // namespace Models

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The remarks.
+    // The comment.
     shared_ptr<string> comment_ {};
-    // The list of tasks.
+    // The list of nodes to update. You can specify up to 50 nodes at a time. For each node, specify the node ID and the fields to be updated.
     shared_ptr<string> tasksShrink_ {};
   };
 

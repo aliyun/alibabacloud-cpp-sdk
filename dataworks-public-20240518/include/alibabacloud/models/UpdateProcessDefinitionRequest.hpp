@@ -89,7 +89,7 @@ namespace Models
 
 
     protected:
-      // The conditional expression, such as `((#type==\\"typeValue\\"))` or `((#odpsProject==\\"PX_BEIJING_TEST\\"))`.
+      // The conditional expression, such as `((#type==\"typeValue\"))` or `((#odpsProject==\"PX_BEIJING_TEST\"))`.
       shared_ptr<string> expression_ {};
       // The stage where the rule takes effect. Valid values:
       // - **Deployment**: Used to determine whether the approval policy is matched when the application is submitted.

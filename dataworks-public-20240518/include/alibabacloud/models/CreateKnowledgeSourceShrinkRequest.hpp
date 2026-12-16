@@ -105,11 +105,11 @@ namespace Models
   protected:
     // The client token used to ensure idempotence.
     shared_ptr<string> clientToken_ {};
-    // The data source configuration. This parameter is required when Type is set to DATA_SOURCE.
+    // The data source configuration. Required when Type is set to DATA_SOURCE.
     shared_ptr<string> dataSourceShrink_ {};
     // The description.
     shared_ptr<string> description_ {};
-    // The document configuration. This parameter is required when Type is set to DOCUMENT.
+    // The document configuration. Required when Type is set to DOCUMENT.
     shared_ptr<string> documentShrink_ {};
     // The ID of the knowledge base.
     // 
@@ -119,9 +119,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The project configuration. This parameter is required when Type is set to PROJECT.
+    // The project configuration. Required when Type is set to PROJECT.
     shared_ptr<string> projectShrink_ {};
-    // The type of the knowledge source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
+    // The type of the source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

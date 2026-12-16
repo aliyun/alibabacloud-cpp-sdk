@@ -233,39 +233,39 @@ namespace Models
 
 
       protected:
-        // The name of the database in the destination.
+        // The name of the destination database.
         shared_ptr<string> destinationDatabaseName_ {};
-        // The name of the destination.
+        // The name of the destination data source.
         shared_ptr<string> destinationDatasourceName_ {};
-        // The name of the schema of the destination.
+        // The name of the destination schema.
         shared_ptr<string> destinationSchemaName_ {};
-        // The name of the table in the destination.
+        // The name of the destination table.
         shared_ptr<string> destinationTableName_ {};
-        // The error message that is returned if an error occurs during full batch synchronization. If no error occurs, no value is returned for this parameter.
+        // The error message of full batch migration. This parameter is empty if no error occurs.
         shared_ptr<string> fullMigrationErrorMessage_ {};
-        // The status of full batch synchronization.
+        // The status of full batch migration.
         shared_ptr<string> fullMigrationStatus_ {};
-        // The total number of errors that occur during full synchronization.
+        // The number of error records in the full batch synchronization of the table.
         shared_ptr<int64_t> offlineErrorRecords_ {};
-        // The total number of bytes that are synchronized during full synchronization.
+        // The total amount of data in the full batch synchronization of the table. Unit: bytes.
         shared_ptr<int64_t> offlineTotalBytes_ {};
-        // The total number of data records that are synchronized during full synchronization.
+        // The total number of records in the full batch synchronization of the table.
         shared_ptr<int64_t> offlineTotalRecords_ {};
-        // The error message that is returned if an error occurs during real-time synchronization. If no error occurs, no value is returned for this parameter.
+        // The error message of real-time synchronization. This parameter is empty if no error occurs.
         shared_ptr<string> realtimeMigrationErrorMessage_ {};
         // The status of real-time synchronization.
         shared_ptr<string> realtimeMigrationStatus_ {};
-        // The name of the database in the source.
+        // The name of the source database.
         shared_ptr<string> sourceDatabaseName_ {};
-        // The name of the source.
+        // The name of the source data source.
         shared_ptr<string> sourceDatasourceName_ {};
-        // The name of the schema of the source.
+        // The name of the source schema.
         shared_ptr<string> sourceSchemaName_ {};
-        // The name of the table in the source.
+        // The name of the source table.
         shared_ptr<string> sourceTableName_ {};
-        // The error message that is returned if an error occurs during schema synchronization. If no error occurs, no value is returned for this parameter.
+        // The error message of schema synchronization. This parameter is empty if no error occurs.
         shared_ptr<string> structureMigrationErrorMessage_ {};
-        // The synchronization status of the schema.
+        // The status of schema synchronization.
         shared_ptr<string> structureMigrationStatus_ {};
       };
 
@@ -302,13 +302,13 @@ namespace Models
 
 
     protected:
-      // The running information about the synchronization task.
+      // The list of synchronization progress records returned by table, including the running information of schema synchronization, full batch synchronization, and real-time synchronization.
       shared_ptr<vector<PagingInfo::JobRunInfos>> jobRunInfos_ {};
-      // The page number.
+      // The page number of the returned page.
       shared_ptr<string> pageNumber_ {};
       // The number of entries per page.
       shared_ptr<string> pageSize_ {};
-      // The total number of entries that meet the conditions.
+      // The total number of table synchronization progress records that meet the query conditions.
       shared_ptr<string> totalCount_ {};
     };
 
@@ -333,7 +333,7 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<ListDIJobRunDetailsResponseBody::PagingInfo> pagingInfo_ {};
-    // The request ID. You can use the ID to query logs and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

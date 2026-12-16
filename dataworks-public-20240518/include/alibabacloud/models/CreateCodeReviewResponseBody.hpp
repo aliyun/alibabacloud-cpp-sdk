@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The unique identifier of the created code review.
+    // The unique identifier of the created review.
     shared_ptr<string> id_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

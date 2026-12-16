@@ -210,29 +210,18 @@ namespace Models
         protected:
           // The type of the approver for the node. Valid values:
           // 
-          // - `DataWorksProjectRole`: A workspace role
-          // 
-          // - `DataWorksProjectMember`: A workspace member
-          // 
-          // - `TableAdministrator`: A table administrator
-          // 
-          // - `TableOrProjectAdministrator`: A table or workspace administrator
-          // 
-          // - `AliyunResourceOwner`: An Alibaba Cloud account
-          // 
-          // - `MaxComputeRole`: A MaxCompute role
-          // 
-          // - `DLFAdmin`: A DlfLegacy administrator
-          // 
-          // - `DLFNextAdmin`: A DLFNext administrator
-          // 
-          // - `TenantRole`: A tenant role
-          // 
-          // - `EmrAdministrator`: An Emr administrator
-          // 
-          // - `LindormAdministrator`: A Lindorm administrator
-          // 
-          // - `AliyunRamUser`: A RAM user
+          // - DataWorksProjectRole: workspace role
+          // - DataWorksProjectMember: workspace member
+          // - TableAdministrator: table owner
+          // - TableOrProjectAdministrator: table or workspace administrator
+          // - AliyunResourceOwner: Alibaba Cloud account
+          // - MaxComputeRole: MaxCompute role
+          // - DLFAdmin: DlfLegacy administrator
+          // - DLFNextAdmin: DLFNext administrator
+          // - TenantRole: tenant role
+          // - EmrAdministrator: EMR administrator
+          // - LindormAdministrator: Lindorm administrator
+          // - AliyunRamUser: RAM user
           shared_ptr<string> accountType_ {};
           // The specified approvers.
           // 
@@ -347,8 +336,12 @@ namespace Models
         // The name of the actual approver.
         shared_ptr<string> assigneeName_ {};
         // The time when the task was completed.
+        // 
+        // The value is a 13-digit number, such as `1715590800000`.
         shared_ptr<int64_t> completeTime_ {};
         // The time when the task was created.
+        // 
+        // The value is a 13-digit number, such as `1715587200000`.
         shared_ptr<int64_t> createTime_ {};
         // The approval task ID.
         shared_ptr<string> id_ {};
@@ -446,7 +439,7 @@ namespace Models
 
 
         protected:
-          // The expression of the rule condition. Format: `((#type==\\"typeValue\\"))`.
+          // The conditional expression for the policy to take effect, such as `((#type==\"typeValue\"))`.
           shared_ptr<string> expression_ {};
           // The rule scope. Valid values:
           // 
@@ -600,29 +593,18 @@ namespace Models
         protected:
           // The type of the approver for the node. Valid values:
           // 
-          // - `DataWorksProjectRole`: A workspace role
-          // 
-          // - `DataWorksProjectMember`: A workspace member
-          // 
-          // - `TableAdministrator`: A table administrator
-          // 
-          // - `TableOrProjectAdministrator`: A table or workspace administrator
-          // 
-          // - `AliyunResourceOwner`: An Alibaba Cloud account
-          // 
-          // - `MaxComputeRole`: A MaxCompute role
-          // 
-          // - `DLFAdmin`: A DlfLegacy administrator
-          // 
-          // - `DLFNextAdmin`: A DLFNext administrator
-          // 
-          // - `TenantRole`: A tenant role
-          // 
-          // - `EmrAdministrator`: An Emr administrator
-          // 
-          // - `LindormAdministrator`: A Lindorm administrator
-          // 
-          // - `AliyunRamUser`: A RAM user
+          // - DataWorksProjectRole: workspace role
+          // - DataWorksProjectMember: workspace member
+          // - TableAdministrator: table owner
+          // - TableOrProjectAdministrator: table or workspace administrator
+          // - AliyunResourceOwner: Alibaba Cloud account
+          // - MaxComputeRole: MaxCompute role
+          // - DLFAdmin: DlfLegacy administrator
+          // - DLFNextAdmin: DLFNext administrator
+          // - TenantRole: tenant role
+          // - EmrAdministrator: EMR administrator
+          // - LindormAdministrator: Lindorm administrator
+          // - AliyunRamUser: RAM user
           shared_ptr<string> accountType_ {};
           // The specified approvers.
           // 
@@ -727,7 +709,7 @@ namespace Models
         shared_ptr<bool> enabled_ {};
         // The approval policy ID.
         shared_ptr<string> id_ {};
-        // The name of the approval policy.
+        // The approval policy name.
         shared_ptr<string> name_ {};
         // The notification services.
         shared_ptr<vector<ApprovalProcessDefinition::NotificationServices>> notificationServices_ {};
@@ -853,7 +835,7 @@ namespace Models
     protected:
       // The user ID of the applicant.
       shared_ptr<string> applicator_ {};
-      // The username of the applicant\\"s Alibaba Cloud account.
+      // The Alibaba Cloud account name of the applicant.
       shared_ptr<string> applicatorName_ {};
       // The approval policy applied to this process instance.
       shared_ptr<ProcessInstance::ApprovalProcessDefinition> approvalProcessDefinition_ {};
@@ -863,19 +845,16 @@ namespace Models
       // 
       // **Note**: This parameter is returned only if the authorization fails.
       shared_ptr<string> authErrorMessage_ {};
-      // The process instance ID.
+      // The ID of the process instance.
       shared_ptr<string> id_ {};
       // The reason for the request.
       shared_ptr<string> reason_ {};
-      // The time when the approval process started.
+      // The time when the application was initiated.
       Darabonba::Json startTime_ {};
       // The status of the process instance. Valid values:
-      // 
-      // - `Completed`: The request is approved.
-      // 
-      // - `Running`: The request is in the approval process.
-      // 
-      // - `Aborted`: The request is withdrawn.
+      // - Completed: Approved.
+      // - Running: Under approval.
+      // - Aborted: Withdrawn.
       shared_ptr<string> status_ {};
       // The name of the process instance.
       shared_ptr<string> title_ {};

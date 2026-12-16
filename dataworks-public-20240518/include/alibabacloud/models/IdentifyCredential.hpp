@@ -109,22 +109,22 @@ namespace Models
 
 
     protected:
-      // The data source instance ID.
+      // The ID of the data source instance.
       shared_ptr<string> instanceId_ {};
-      // The data source instance name.
+      // The name of the data source instance.
       shared_ptr<string> instanceName_ {};
-      // The data source password.
+      // The password of the data source.
       shared_ptr<string> password_ {};
       // The data source user type. Valid values:
-      // - Admin: administrator.
-      // - RegularUser: regular user.
+      // - Admin
+      // - RegularUser
       shared_ptr<string> role_ {};
       // The data source type. Valid values:
       // - hive
       // - lindorm_for_engine
       // - starrocks
       shared_ptr<string> type_ {};
-      // The data source username.
+      // The username of the data source.
       shared_ptr<string> userName_ {};
     };
 
@@ -163,14 +163,14 @@ namespace Models
   protected:
     // The data source.
     shared_ptr<IdentifyCredential::DataSource> dataSource_ {};
-    // The workspace ID. This parameter is optional.
+    // The ID of the workspace. This parameter is optional.
     shared_ptr<string> projectId_ {};
-    // The user ID. For a role, add the ROLE_ prefix.
+    // The DataWorks user ID (baseId) of the target user. This parameter is required when you create an identity credential. To configure a credential for a workspace member, call the [ListProjectMembers](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectMembers) operation and obtain the ID of the target member from PagingInfo.ProjectMembers[].UserId. If UserType is set to Role, prefix the role ID with ROLE_.
     shared_ptr<string> userId_ {};
     // The user type. Valid values:
     // - PrimaryAccount: Alibaba Cloud account.
     // - SubAccount: RAM user.
-    // - Role: role.
+    // - Role: Role.
     shared_ptr<string> userType_ {};
   };
 

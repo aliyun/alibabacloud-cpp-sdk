@@ -83,11 +83,11 @@ namespace Models
 
 
     protected:
-      // The CU configuration reserved for the resource group when running the data quality monitoring task.
+      // The reserved compute unit (CU) configuration when the resource group runs the data quality monitoring task.
       shared_ptr<float> cu_ {};
-      // The resource group ID.
+      // The ID of the resource group.
       shared_ptr<string> id_ {};
-      // The image settings used when running the data quality monitoring task on the resource group.
+      // The image settings when the resource group is used to run the data quality monitoring task.
       shared_ptr<string> image_ {};
     };
 
@@ -129,13 +129,12 @@ namespace Models
 
 
     protected:
-      // The parameter name. Currently supported parameter:
+      // The parameter name. Supported parameters:
       // - triggerTime
       // 
       // Other scheduling parameters are not supported.
       shared_ptr<string> name_ {};
-      // The parameter value:
-      // - If the parameter name is triggerTime, the value must be the timestamp of the scheduling time.
+      // The value of the run parameter. If `Name` is `triggerTime`, specify the millisecond-level UNIX timestamp corresponding to the scheduling time as a string.
       shared_ptr<string> value_ {};
     };
 
@@ -174,13 +173,13 @@ namespace Models
 
 
   protected:
-    // The ID of the data quality monitoring task.
+    // The ID of the data quality monitoring task to run. This parameter is required. Call the [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans) operation to query the quality monitoring tasks in the destination workspace, read the `Id` from the target record in `PageInfo.DataQualityScans[]`, and use the corresponding `ProjectId` to submit the run.
     shared_ptr<int64_t> dataQualityScanId_ {};
     // The parameter settings used during the actual run. The `triggerTime` parameter is required.
     shared_ptr<vector<CreateDataQualityScanRunRequest::Parameters>> parameters_ {};
     // The project ID.
     shared_ptr<int64_t> projectId_ {};
-    // The schedule resource group used when the data quality monitoring task runs. This shares the same data structure as the scheduling API.
+    // The scheduling resource group used during the runtime of the data quality monitoring task. This parameter shares the same data structure as the scheduling API.
     shared_ptr<CreateDataQualityScanRunRequest::RuntimeResource> runtimeResource_ {};
   };
 

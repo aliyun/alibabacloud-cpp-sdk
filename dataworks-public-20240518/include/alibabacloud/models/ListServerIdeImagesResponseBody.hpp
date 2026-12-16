@@ -117,13 +117,13 @@ namespace Models
 
 
       protected:
-        // The image ID used by the instance.
+        // The ID of the image used by the instance.
         shared_ptr<string> imageId_ {};
-        // The image name.
+        // The name of the image.
         shared_ptr<string> imageName_ {};
-        // The image URL.
+        // The URL of the image.
         shared_ptr<string> imageUrl_ {};
-        // The image status.
+        // The status of the image.
         shared_ptr<string> status_ {};
       };
 
@@ -160,13 +160,13 @@ namespace Models
 
 
     protected:
-      // The list of images available for personal development environments.
+      // The list of available images for personal development environments.
       shared_ptr<vector<PagingInfo::Images>> images_ {};
       // The current page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of records per page.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of records that match the filter conditions.
+      // The total number of entries that meet the conditions.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -203,13 +203,13 @@ namespace Models
 
 
   protected:
-    // The maximum number of records returned in this response.
+    // The maximum number of entries returned in the current response.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token for the next page. An empty value indicates that no more results are available.
     shared_ptr<string> nextToken_ {};
     // The pagination information.
     shared_ptr<ListServerIdeImagesResponseBody::PagingInfo> pagingInfo_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

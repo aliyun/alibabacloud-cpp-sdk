@@ -231,13 +231,13 @@ namespace Models
       shared_ptr<int64_t> abolishTime_ {};
       // The user who terminated the pipeline run.
       shared_ptr<string> abolisher_ {};
-      // The change type.
+      // The type of the change.
       shared_ptr<string> changeType_ {};
       // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
       // The creator.
       shared_ptr<string> creator_ {};
-      // The cross-workspace deployment environment ID.
+      // The ID of the cross-workspace deployment environment.
       shared_ptr<int64_t> deploymentEnvironmentId_ {};
       // The deployment description.
       shared_ptr<string> description_ {};
@@ -251,13 +251,13 @@ namespace Models
       shared_ptr<string> executor_ {};
       // The completion time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> finishTime_ {};
-      // The ID of the deployment object.
+      // The ID of the deployed object.
       shared_ptr<string> objectId_ {};
-      // The name of the deployment object.
+      // The name of the deployed object.
       shared_ptr<string> objectName_ {};
       // The type of the deployment object.
       shared_ptr<string> objectType_ {};
-      // The version of the deployment object.
+      // The version of the deployed object.
       shared_ptr<string> objectVersion_ {};
       // The cross-workspace deployment pipeline run ID.
       shared_ptr<string> pipelineRunId_ {};
@@ -295,7 +295,7 @@ namespace Models
   protected:
     // The business response.
     shared_ptr<GetCrossProjectPipelineRunResponseBody::Data> data_ {};
-    // The request ID, which is used to locate and troubleshoot the current API call.
+    // The request ID, which is used to locate and troubleshoot the API call.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

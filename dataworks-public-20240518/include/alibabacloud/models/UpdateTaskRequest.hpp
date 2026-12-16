@@ -140,28 +140,25 @@ namespace Models
 
 
     protected:
-      // The cron expression. This parameter takes effect when Type is set to Scheduler.
+      // The cron expression. This parameter takes effect only when Type is set to Scheduler.
       shared_ptr<string> cron_ {};
-      // The cycle type. This parameter takes effect when Type is set to Scheduler and the cron expression specifies timed scheduling at a specific hour. Default value: Daily. Valid values:
-      // 
-      // 
-      // 
-      // 
-      // - Daily: daily scheduling.
-      // - NotDaily: hourly scheduling.
+      // The cycle type. This parameter takes effect when Type is set to Scheduler and the cron expression specifies scheduling at a specific hour. Valid values:
+      // - Daily: daily scheduling
+      // - NotDaily: hourly scheduling
+      // Default value: Daily.
       shared_ptr<string> cycleType_ {};
-      // The expiration time of the periodic trigger. This parameter takes effect when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+      // The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is yyyy-mm-dd hh:mm:ss.
       shared_ptr<string> endTime_ {};
-      // The run mode when triggered. This parameter takes effect when Type is set to Scheduler. Valid values:
-      // - Pause: paused.
-      // - Skip: dry run.
-      // - Normal: normal run.
+      // The running mode when the task is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
+      // - Pause: paused
+      // - Skip: dry run
+      // - Normal: normal running
       shared_ptr<string> recurrence_ {};
-      // The time when the periodic trigger takes effect. This parameter takes effect when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+      // The start time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
       shared_ptr<string> startTime_ {};
       // The trigger type. Valid values:
-      // - Scheduler: periodic scheduling trigger.
-      // - Manual: manual trigger.
+      // - Scheduler: triggered by a scheduling cycle
+      // - Manual: triggered manually
       shared_ptr<string> type_ {};
     };
 
@@ -302,11 +299,11 @@ namespace Models
 
 
     protected:
-      // The CU consumption configured for the node.
+      // The number of compute units (CUs) consumed by the task execution configuration.
       shared_ptr<string> cu_ {};
-      // The image ID configured for the node.
+      // The ID of the image configured for task execution.
       shared_ptr<string> image_ {};
-      // The identifier of the schedule resource group configured for the node.
+      // The identifier of the scheduling resource group configured for task execution.
       shared_ptr<string> resourceGroupId_ {};
     };
 
@@ -381,10 +378,10 @@ namespace Models
         // The variable name.
         shared_ptr<string> name_ {};
         // The type. Valid values:
-        // - Constant: constant.
-        // - PassThrough: parameter node output.
-        // - System: variable.
-        // - NodeOutput: script output.
+        // - Constant: constant
+        // - PassThrough: output of a parameter node
+        // - System: variable
+        // - NodeOutput: script output
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
@@ -445,7 +442,7 @@ namespace Models
 
 
     protected:
-      // The list of node output definitions.
+      // The list of task output definitions.
       shared_ptr<vector<Outputs::TaskOutputs>> taskOutputs_ {};
       // The list of variable definitions.
       shared_ptr<vector<Outputs::Variables>> variables_ {};
@@ -520,10 +517,10 @@ namespace Models
         // The variable name.
         shared_ptr<string> name_ {};
         // The type. Valid values:
-        // - Constant: constant.
-        // - PassThrough: parameter node output.
-        // - System: variable.
-        // - NodeOutput: script output.
+        // - Constant: constant
+        // - PassThrough: output of a parameter node
+        // - System: variable
+        // - NodeOutput: script output
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
@@ -594,16 +591,16 @@ namespace Models
 
     protected:
       // The dependency type. Valid values:
-      // - CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes.
-      // - CrossCycleDependsOnSelf: cross-cycle dependency on self.
-      // - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes.
-      // - Normal: same-cycle dependency.
+      // - CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes
+      // - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself
+      // - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
+      // - Normal: same-cycle dependency
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
-      // The output identifier of the upstream node. This field is returned when the dependency type is same-cycle dependency and input content is configured.
+      // The output identifier of the upstream task. This field is returned when the dependency type is same-cycle dependency and the input content is configured.
       shared_ptr<string> upstreamOutput_ {};
-      // The ID of the upstream node. This field is returned when the dependency type is cross-cycle dependency on other nodes, or same-cycle dependency without input content configured. It is not returned in other cases.
+      // The ID of the upstream task. This field is returned when the dependency type is cross-cycle dependency on other nodes or same-cycle dependency without input content configured. This field is not returned in other cases.
       shared_ptr<int64_t> upstreamTaskId_ {};
     };
 
@@ -635,7 +632,7 @@ namespace Models
 
 
     protected:
-      // The data source name.
+      // The name of the data source.
       shared_ptr<string> name_ {};
     };
 
@@ -794,7 +791,7 @@ namespace Models
 
 
   protected:
-    // The client unique code of the node, used to uniquely identify a node. This code is used to implement asynchronous operations and idempotence. If not specified during creation, the system automatically generates one, and the code is uniquely bound to the resource ID. When updating or deleting a resource, if this parameter is specified, it must be consistent with the client unique code used during creation.
+    // The client unique code of the task, which is used to uniquely identify the task. This parameter is used to implement asynchronous processing and idempotence. If you do not specify this parameter when you create the task, the system automatically generates a client unique code and uniquely binds it to the resource ID. If you specify this parameter when you update or delete the resource, the value must be the same as the client unique code used when the resource was created.
     shared_ptr<string> clientUniqueCode_ {};
     // The associated data source information.
     shared_ptr<UpdateTaskRequest::DataSource> dataSource_ {};
@@ -803,47 +800,43 @@ namespace Models
     // The description.
     shared_ptr<string> description_ {};
     // The project environment. Valid values:
-    // - Prod: production.
-    // - Dev: development.
+    // - Prod: production
+    // - Dev: development
     shared_ptr<string> envType_ {};
-    // The node ID.
+    // The ID of the task to update. You can obtain the ID from the PagingInfo.Tasks[].Id parameter returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
     // The input information.
     shared_ptr<UpdateTaskRequest::Inputs> inputs_ {};
     // The instance generation mode. Valid values:
-    // 
-    // 
-    // 
-    // 
-    // - T+1: The instance is generated the next day.
-    // - Immediately: The instance is generated immediately. Note: Only periodic instances whose scheduled time is at least ten minutes after the node deployment time are generated normally. During the full instance generation period (22:00 to 24:00), real-time instance generation is not available. You can submit and deploy nodes, but new nodes do not automatically generate instances.
+    // - T+1: generated on the next day
+    // - Immediately: generated immediately. Note: Periodic instances are generated normally only when the scheduled time of the node is at least 10 minutes after the node is published. During the full instance generation period (22:00 to 24:00), real-time instance generation is not supported. You can submit and publish nodes, but new nodes are not automatically converted into instances.
     shared_ptr<string> instanceMode_ {};
     // The name.
     shared_ptr<string> name_ {};
     // The output information.
     shared_ptr<UpdateTaskRequest::Outputs> outputs_ {};
-    // The account ID of the node owner.
+    // The account ID of the task owner.
     shared_ptr<string> owner_ {};
     // The retry time interval, in milliseconds. The value cannot exceed 1800000.
     shared_ptr<int32_t> rerunInterval_ {};
-    // Specifies whether the node can be rerun. Valid values:
-    // - AllDenied: The node cannot be rerun regardless of whether it succeeds or fails.
-    // - FailureAllowed: The node can be rerun only when it fails.
-    // - AllAllowed: The node can be rerun regardless of whether it succeeds or fails.
+    // Specifies whether the task can be rerun. Valid values:
+    // - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
+    // - FailureAllowed: The task can be rerun only when it fails.
+    // - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
     shared_ptr<string> rerunMode_ {};
-    // The number of retries. This parameter takes effect when the node is configured to allow reruns.
+    // The number of retries. This parameter takes effect only when the task is configured to be rerunnable.
     shared_ptr<int32_t> rerunTimes_ {};
-    // The environment configuration, such as resource group information.
+    // The runtime environment configuration, such as the resource group information.
     shared_ptr<UpdateTaskRequest::RuntimeResource> runtimeResource_ {};
     // The script information.
     shared_ptr<UpdateTaskRequest::Script> script_ {};
-    // The list of node tags.
+    // The list of task tags.
     shared_ptr<vector<UpdateTaskRequest::Tags>> tags_ {};
-    // The node execution timeout period, in seconds. The value must be greater than 3600.
+    // The timeout period for task execution, in seconds. The scheduling system uses this configuration in whole hours. The number of seconds you specify is rounded down to the nearest hour.
     shared_ptr<int32_t> timeout_ {};
-    // The node trigger method.
+    // The task trigger method.
     shared_ptr<UpdateTaskRequest::Trigger> trigger_ {};
   };
 

@@ -115,18 +115,18 @@ namespace Models
     protected:
       // **[Deprecated]** Use the DdlTypes parameter instead.
       shared_ptr<vector<string>> ddlReportTags_ {};
-      // The list of DDL types that take effect. This parameter takes effect only when the metric type is DDL notification.
+      // The list of DDL operations to take effect. This parameter takes effect only when DDL notifications are enabled.
       shared_ptr<vector<string>> ddlTypes_ {};
-      // The time window for alert calculation. Unit: minutes.
+      // The time interval for alert calculation, in minutes.
       shared_ptr<int64_t> duration_ {};
       // The severity level. Valid values:
       // - Warning
       // - Critical
       shared_ptr<string> severity_ {};
       // The alert threshold.
-      // - Task status alert: no threshold is required.
-      // - Failover count alert: the threshold is the number of failovers.
-      // - Task latency alert: the threshold is the latency duration. Unit: seconds.
+      // - Task status alert: No threshold is required.
+      // - Failover count alert: The threshold is the number of failovers.
+      // - Task latency alert: The threshold is the latency duration, in seconds.
       shared_ptr<int64_t> threshold_ {};
     };
 
@@ -195,11 +195,11 @@ namespace Models
 
 
       protected:
-        // The receiver type. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.
+        // The recipient type. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.
         shared_ptr<string> receiverType_ {};
-        // The receiver values.
-        // - If the receiver type is AliyunUid, the value is the Alibaba Cloud account ID.
-        // - If the receiver type is DingToken, the value is the DingTalk token.
+        // The recipient value.
+        // - If the recipient type is AliyunUid, the value is the specific Alibaba Cloud user ID.
+        // - If the recipient type is DingToken, the value is the specific DingTalk token.
         shared_ptr<vector<string>> receiverValues_ {};
       };
 
@@ -244,10 +244,10 @@ namespace Models
 
       protected:
         // The notification channel. Valid values:
-        // - Mail: email.
-        // - Phone: phone call.
-        // - Sms: text message.
-        // - Ding: DingTalk.
+        // - Mail: email
+        // - Phone: phone call
+        // - Sms: text message
+        // - Ding: DingTalk
         shared_ptr<vector<string>> channels_ {};
         // The severity level. Valid values:
         // - Warning
@@ -292,11 +292,11 @@ namespace Models
     protected:
       // **[Deprecated]** Use the MuteInterval parameter instead.
       shared_ptr<int32_t> inhibitionInterval_ {};
-      // The alert mute interval. Unit: minutes. Default value: 5.
+      // The alert mute interval, in minutes. Default value: 5.
       shared_ptr<int32_t> muteInterval_ {};
       // The alert notification channels.
       shared_ptr<vector<NotificationSettings::NotificationChannels>> notificationChannels_ {};
-      // The alert notification receivers.
+      // The alert notification recipients.
       shared_ptr<vector<NotificationSettings::NotificationReceivers>> notificationReceivers_ {};
     };
 
@@ -364,22 +364,22 @@ namespace Models
 
 
   protected:
-    // The idempotency parameter.
+    // The idempotency token.
     shared_ptr<string> clientToken_ {};
-    // The task ID associated with the alert rule.
+    // The ID of the task with which the alert rule is associated.
     // 
     // This parameter is required.
     shared_ptr<int64_t> DIJobId_ {};
-    // The description of the alert rule.
+    // The description.
     shared_ptr<string> description_ {};
-    // Specifies whether to enable the alert rule. By default, the alert rule is disabled.
+    // Specifies whether the alert rule is enabled. By default, the alert rule is disabled.
     shared_ptr<bool> enabled_ {};
     // The alert metric type. Valid values:
-    // - Heartbeat: task status alert.
-    // - FailoverCount: failover count alert.
-    // - Delay: task latency alert.
-    // - DdlReport: DDL notification.
-    // - ResourceUtilization: resource group utilization.
+    // - Heartbeat: task status alert
+    // - FailoverCount: failover count alert
+    // - Delay: task latency alert
+    // - DdlReport: DDL notification
+    // - ResourceUtilization: resource group utilization
     // 
     // This parameter is required.
     shared_ptr<string> metricType_ {};

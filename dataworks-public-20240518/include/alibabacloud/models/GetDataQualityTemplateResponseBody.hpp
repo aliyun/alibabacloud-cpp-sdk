@@ -124,21 +124,21 @@ namespace Models
 
 
     protected:
-      // The time when the data quality rule template was created.
+      // The creation time of the rule template. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
       // The creator of the data quality rule template.
       shared_ptr<string> createUser_ {};
       // The ID of the data quality rule template.
       shared_ptr<string> id_ {};
-      // The time when the data quality rule template was updated.
+      // The last modification time of the rule template. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> modifyTime_ {};
-      // The last updater of the data quality rule template.
+      // The user who last updated the data quality rule template.
       shared_ptr<string> modifyUser_ {};
       // The owner of the data quality rule template.
       shared_ptr<string> owner_ {};
       // The project ID.
       shared_ptr<int64_t> projectId_ {};
-      // Specific configurations of the data quality rule template. For more information, see [Data quality Spec configuration description](~2963394~).
+      // The specific configurations of the data quality rule template. For more information, see [Data quality spec configuration instructions](https://help.aliyun.com/document_detail/2963394.html).
       shared_ptr<string> spec_ {};
     };
 
@@ -163,7 +163,7 @@ namespace Models
   protected:
     // The data quality rule template.
     shared_ptr<GetDataQualityTemplateResponseBody::DataQualityTemplate> dataQualityTemplate_ {};
-    // The API request ID, which is generated as a UUID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

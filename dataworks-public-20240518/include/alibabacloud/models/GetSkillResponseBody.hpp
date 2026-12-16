@@ -43,6 +43,10 @@ namespace Models
         DARABONBA_PTR_TO_JSON(GmtModifiedTime, gmtModifiedTime_);
         DARABONBA_PTR_TO_JSON(ModifierId, modifierId_);
         DARABONBA_PTR_TO_JSON(Name, name_);
+        DARABONBA_PTR_TO_JSON(PublishedVersion, publishedVersion_);
+        DARABONBA_PTR_TO_JSON(SkillId, skillId_);
+        DARABONBA_PTR_TO_JSON(SkillVersion, skillVersion_);
+        DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(Visibility, visibility_);
         DARABONBA_PTR_TO_JSON(VisibilityScope, visibilityScope_);
       };
@@ -55,6 +59,10 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(GmtModifiedTime, gmtModifiedTime_);
         DARABONBA_PTR_FROM_JSON(ModifierId, modifierId_);
         DARABONBA_PTR_FROM_JSON(Name, name_);
+        DARABONBA_PTR_FROM_JSON(PublishedVersion, publishedVersion_);
+        DARABONBA_PTR_FROM_JSON(SkillId, skillId_);
+        DARABONBA_PTR_FROM_JSON(SkillVersion, skillVersion_);
+        DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(Visibility, visibility_);
         DARABONBA_PTR_FROM_JSON(VisibilityScope, visibilityScope_);
       };
@@ -111,15 +119,16 @@ namespace Models
 
 
       protected:
-        // **A list of project IDs that can access the Skill.**
+        // **The list of visible project IDs.**
         shared_ptr<vector<string>> projectIds_ {};
-        // A list of user IDs that can access the Skill.
+        // The list of visible user IDs.
         shared_ptr<vector<string>> userIds_ {};
       };
 
       virtual bool empty() const override { return this->body_ == nullptr
         && this->bundleUrl_ == nullptr && this->creatorId_ == nullptr && this->description_ == nullptr && this->gmtCreateTime_ == nullptr && this->gmtModifiedTime_ == nullptr
-        && this->modifierId_ == nullptr && this->name_ == nullptr && this->visibility_ == nullptr && this->visibilityScope_ == nullptr; };
+        && this->modifierId_ == nullptr && this->name_ == nullptr && this->publishedVersion_ == nullptr && this->skillId_ == nullptr && this->skillVersion_ == nullptr
+        && this->status_ == nullptr && this->visibility_ == nullptr && this->visibilityScope_ == nullptr; };
       // body Field Functions 
       bool hasBody() const { return this->body_ != nullptr;};
       void deleteBody() { this->body_ = nullptr;};
@@ -176,6 +185,34 @@ namespace Models
       inline Skill& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+      // publishedVersion Field Functions 
+      bool hasPublishedVersion() const { return this->publishedVersion_ != nullptr;};
+      void deletePublishedVersion() { this->publishedVersion_ = nullptr;};
+      inline int32_t getPublishedVersion() const { DARABONBA_PTR_GET_DEFAULT(publishedVersion_, 0) };
+      inline Skill& setPublishedVersion(int32_t publishedVersion) { DARABONBA_PTR_SET_VALUE(publishedVersion_, publishedVersion) };
+
+
+      // skillId Field Functions 
+      bool hasSkillId() const { return this->skillId_ != nullptr;};
+      void deleteSkillId() { this->skillId_ = nullptr;};
+      inline string getSkillId() const { DARABONBA_PTR_GET_DEFAULT(skillId_, "") };
+      inline Skill& setSkillId(string skillId) { DARABONBA_PTR_SET_VALUE(skillId_, skillId) };
+
+
+      // skillVersion Field Functions 
+      bool hasSkillVersion() const { return this->skillVersion_ != nullptr;};
+      void deleteSkillVersion() { this->skillVersion_ = nullptr;};
+      inline int32_t getSkillVersion() const { DARABONBA_PTR_GET_DEFAULT(skillVersion_, 0) };
+      inline Skill& setSkillVersion(int32_t skillVersion) { DARABONBA_PTR_SET_VALUE(skillVersion_, skillVersion) };
+
+
+      // status Field Functions 
+      bool hasStatus() const { return this->status_ != nullptr;};
+      void deleteStatus() { this->status_ = nullptr;};
+      inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+      inline Skill& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
       // visibility Field Functions 
       bool hasVisibility() const { return this->visibility_ != nullptr;};
       void deleteVisibility() { this->visibility_ = nullptr;};
@@ -193,26 +230,34 @@ namespace Models
 
 
     protected:
-      // **The content of the SKILL.md file.**
+      // **The SKILL.md body.**
       shared_ptr<string> body_ {};
-      // A temporary download link for `bundle.zip`, which does not require authentication and will expire.
+      // The download URL for bundle.zip. This is a temporary URL that does not require authentication and expires after a certain period.
       shared_ptr<string> bundleUrl_ {};
-      // The ID of the user who created the Skill.
+      // The creator ID.
       shared_ptr<string> creatorId_ {};
-      // **The Skill description.**
+      // **The skill description.**
       shared_ptr<string> description_ {};
-      // The time the Skill was created, provided as a UNIX timestamp in milliseconds.
+      // The creation time. The value is a 13-digit millisecond UNIX timestamp returned as a string.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> gmtCreateTime_ {};
-      // The time the Skill was last modified, provided as a UNIX timestamp in milliseconds.
+      // The last modification time. The value is a 13-digit millisecond UNIX timestamp returned as a string.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> gmtModifiedTime_ {};
-      // The ID of the user who last modified the Skill.
+      // The last modifier ID.
       shared_ptr<string> modifierId_ {};
-      // **The name of the Skill.**
+      // **The skill name.**
       shared_ptr<string> name_ {};
+      // The version number of the currently published skill. This field is empty if the skill has not been published. When you query a historical version, this field contains the version number only if that version is currently published. An empty field can also occur for a version that was published in the past.
+      shared_ptr<int32_t> publishedVersion_ {};
+      // The stable resource identifier of the skill.
+      shared_ptr<string> skillId_ {};
+      // The integer definition version retrieved in this request. If no historical version is specified, this value is used as the ExpectedVersion for the next UpdateSkill call.
+      shared_ptr<int32_t> skillVersion_ {};
+      // The status of the retrieved skill. To determine whether the current draft is consistent with the published version, check both SkillVersion and PublishedVersion.
+      shared_ptr<string> status_ {};
       // **The visibility level.**
       shared_ptr<string> visibility_ {};
       // **The visibility scope.**
@@ -238,9 +283,9 @@ namespace Models
 
 
   protected:
-    // The unique ID for the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The returned Skill object.
+    // The skill.
     shared_ptr<GetSkillResponseBody::Skill> skill_ {};
   };
 

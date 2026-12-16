@@ -199,7 +199,7 @@ namespace Models
 
 
   protected:
-    // The list of folders that meet the specified conditions.
+    // The list of folders that meet the query conditions.
     shared_ptr<ListFoldersResponseBody::Data> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
@@ -207,7 +207,7 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request ID. You can use this ID to troubleshoot issues.
+    // The request ID. You can use the ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call was successful. Valid values:
     // 

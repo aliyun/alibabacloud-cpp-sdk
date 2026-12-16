@@ -420,10 +420,10 @@ namespace Models
                 // For fixed value rules, you can also use an expression to configure the threshold. If both are configured, the expression takes precedence over Operator and Value.
                 shared_ptr<string> expression_ {};
                 // The comparison operator. Valid values:
-                // - \\>
-                // - \\>=
-                // - \\<
-                // - \\<=
+                // - \>
+                // - \>=
+                // - \<
+                // - \<=
                 // - !=
                 // - =
                 shared_ptr<string> operator_ {};
@@ -489,10 +489,10 @@ namespace Models
                 // For fixed value rules, you can also use an expression to configure the threshold. If both are configured, the expression takes precedence over Operator and Value.
                 shared_ptr<string> expression_ {};
                 // The comparison operator. Valid values:
-                // - \\>
-                // - \\>=
-                // - \\<
-                // - \\<=
+                // - \>
+                // - \>=
+                // - \<
+                // - \<=
                 // - !=
                 // - =
                 shared_ptr<string> operator_ {};
@@ -558,10 +558,10 @@ namespace Models
                 // For fixed value rules, you can also use an expression to configure the threshold. If both are configured, the expression takes precedence over Operator and Value.
                 shared_ptr<string> expression_ {};
                 // The comparison operator. Valid values:
-                // - \\>
-                // - \\>=
-                // - \\<
-                // - \\<=
+                // - \>
+                // - \>=
+                // - \<
+                // - \<=
                 // - !=
                 // - =
                 shared_ptr<string> operator_ {};

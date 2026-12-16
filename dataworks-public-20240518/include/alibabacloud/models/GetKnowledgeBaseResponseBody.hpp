@@ -139,11 +139,11 @@ namespace Models
 
 
     protected:
-      // The read-only access role of the current caller for the knowledge base. Valid values: OWNER (owner), ADMIN (administrator), and VIEWER (viewer).
+      // The read-only access role of the current caller for the knowledge base. Valid values: OWNER for owner, ADMIN for administrator, and VIEWER for viewer.
       shared_ptr<string> accessRole_ {};
       // The creation time of the knowledge base. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The description of the knowledge base. This field can be empty if it is not set.
+      // The description of the knowledge base. This field can be empty if no description is set.
       shared_ptr<string> description_ {};
       // The stable ID of the knowledge base, which can be used to limit the search scope.
       shared_ptr<string> knowledgeBaseId_ {};
@@ -153,9 +153,9 @@ namespace Models
       shared_ptr<string> name_ {};
       // The DataWorks user ID of the knowledge base owner.
       shared_ptr<string> owner_ {};
-      // The public status of the knowledge base. This list returns only normal and visible knowledge bases. The value is ACTIVE.
+      // The public status of the knowledge base. Only normally visible knowledge bases are returned, and the value is ACTIVE.
       shared_ptr<string> status_ {};
-      // The type of the knowledge base. Valid values: PERSONAL (personal knowledge base) and ENTERPRISE (enterprise knowledge base).
+      // The type of the knowledge base. Valid values: PERSONAL for a personal knowledge base and ENTERPRISE for an enterprise knowledge base.
       shared_ptr<string> type_ {};
     };
 
@@ -199,11 +199,11 @@ namespace Models
 
 
   protected:
-    // The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.
+    // The business error code. This field may be omitted when the request is successful. If the request fails, the common error response protocol is followed.
     shared_ptr<string> code_ {};
     // The public configuration information of the target knowledge base.
     shared_ptr<GetKnowledgeBaseResponseBody::Data> data_ {};
-    // A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.
+    // The readable description of the business error. This field may be omitted when the request is successful. When troubleshooting a failure, provide the RequestId as well.
     shared_ptr<string> message_ {};
     // The unique identifier of the request, which can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};

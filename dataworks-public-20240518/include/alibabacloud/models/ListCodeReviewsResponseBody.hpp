@@ -218,17 +218,17 @@ namespace Models
       protected:
         // The node command of the root object.
         shared_ptr<string> command_ {};
-        // The creation time. The value is a UNIX timestamp in milliseconds.
+        // The creation time as a timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
         // The account ID of the actual submitter.
         shared_ptr<string> creator_ {};
-        // The review description provided upon creation.
+        // The review description provided at creation.
         shared_ptr<string> description_ {};
-        // The account ID of the final approver. This field is empty if no approval decision has been made.
+        // The account ID of the final reviewer. This value is empty if the review has not been approved.
         shared_ptr<string> finalReviewer_ {};
-        // The unique ID of the review.
+        // The unique identifier of the review.
         shared_ptr<string> id_ {};
-        // The update time. The value is a UNIX timestamp in milliseconds.
+        // The modification time as a timestamp in milliseconds.
         shared_ptr<int64_t> modifyTime_ {};
         // The ID of the root review object.
         shared_ptr<string> objectId_ {};
@@ -240,7 +240,7 @@ namespace Models
         shared_ptr<int64_t> projectId_ {};
         // The region ID.
         shared_ptr<string> regionId_ {};
-        // The approval time. This field is empty if no approval decision has been made.
+        // The review time. This value is empty if the review has not been approved. The value is a 13-digit UNIX timestamp in milliseconds.
         shared_ptr<int64_t> reviewTime_ {};
         // The list of account IDs of the specified reviewers.
         shared_ptr<vector<string>> reviewers_ {};

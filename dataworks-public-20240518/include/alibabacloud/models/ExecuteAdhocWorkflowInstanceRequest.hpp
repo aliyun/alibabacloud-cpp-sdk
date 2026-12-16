@@ -288,7 +288,7 @@ namespace Models
 
 
         protected:
-          // The output identifier. Example: pre.odps_sql_demo_0.
+          // The output identifier.
           shared_ptr<string> output_ {};
         };
 
@@ -313,7 +313,7 @@ namespace Models
 
 
       protected:
-        // The list of task output definitions.
+        // The list of node output definitions.
         shared_ptr<vector<Outputs::TaskOutputs>> taskOutputs_ {};
         // The list of variable definitions.
         shared_ptr<vector<Outputs::Variables>> variables_ {};
@@ -378,7 +378,7 @@ namespace Models
         protected:
           // The variable name.
           shared_ptr<string> name_ {};
-          // The variable value. Specify it in the `Upstream task Output:upstream task output variable name` format.
+          // The variable value. Specify the upstream task output identifier and the upstream task output variable name, separated by a colon (`:`).
           shared_ptr<string> value_ {};
         };
 
@@ -425,7 +425,7 @@ namespace Models
 
 
       protected:
-        // The output identifier of the upstream task. Required when DependencyType is set to Normal.
+        // The output identifier of the upstream task.
         shared_ptr<string> upstreamOutput_ {};
       };
 
@@ -554,7 +554,7 @@ namespace Models
 
 
     protected:
-      // The client unique code of the task, which uniquely identifies the task.
+      // The unique identifier specified by the client for the task. The `ClientUniqueCode` of each task must be unique within the same request.
       // 
       // This parameter is required.
       shared_ptr<string> clientUniqueCode_ {};
@@ -574,7 +574,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> owner_ {};
-      // The runtime environment configurations, such as the resource group information.
+      // The runtime environment configuration, such as the resource group information.
       // 
       // This parameter is required.
       shared_ptr<Tasks::RuntimeResource> runtimeResource_ {};
@@ -635,11 +635,11 @@ namespace Models
 
 
   protected:
-    // The business date. The value is a timestamp.
+    // The business date of the temporary workflow instance. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> bizDate_ {};
     // The project environment. Valid values:
-    // - Prod: production.
-    // - Dev: development.
+    // - Prod: Production.
+    // - Dev: Development.
     shared_ptr<string> envType_ {};
     // The name.
     // 
@@ -649,7 +649,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> owner_ {};
-    // The project ID.
+    // The ID of the DataWorks workspace.
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};

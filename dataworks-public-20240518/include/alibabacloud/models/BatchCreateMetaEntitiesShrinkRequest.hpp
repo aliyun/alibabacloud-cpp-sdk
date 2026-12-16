@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The list of entities. A maximum of five entities are supported. All entities in the same batch must have the same entityType.
+    // The list of entities. You can specify up to 5 entities. All entities in the same batch must have the same entityType.
     // 
     // This parameter is required.
     shared_ptr<string> entitiesShrink_ {};

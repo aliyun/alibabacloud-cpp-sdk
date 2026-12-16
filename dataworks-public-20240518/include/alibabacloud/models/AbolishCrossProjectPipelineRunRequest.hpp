@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The ID of the cross-workspace deployment pipeline.
+    // The ID of the cross-workspace deployment pipeline run.
     // 
     // This parameter is required.
     shared_ptr<string> pipelineRunId_ {};
@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
-    // The reason for stopping the pipeline.
+    // The reason for termination.
     shared_ptr<string> reason_ {};
   };
 

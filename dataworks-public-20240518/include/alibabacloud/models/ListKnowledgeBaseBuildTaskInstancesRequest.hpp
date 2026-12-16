@@ -72,9 +72,9 @@ namespace Models
     shared_ptr<string> knowledgeBaseId_ {};
     // The maximum number of entries per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token.
+    // The pagination cursor.
     shared_ptr<string> nextToken_ {};
-    // The task ID used to filter results.
+    // The task ID used to filter the results.
     shared_ptr<string> taskId_ {};
   };
 

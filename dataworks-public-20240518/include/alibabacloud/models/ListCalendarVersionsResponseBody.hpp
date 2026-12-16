@@ -266,20 +266,18 @@ namespace Models
 
 
       protected:
-        // Specifies whether the calendar applies to all workspaces.
+        // Specifies whether the scheduling calendar applies to all workspaces.
         shared_ptr<bool> allProjects_ {};
         // The description of the scheduling calendar.
         shared_ptr<string> description_ {};
-        // The end date of the calendar validity period, in the `yyyy-mm-dd` format. This parameter is returned only for strongly constrained calendars.
+        // The end date of the calendar validity period. Format: `yyyy-MM-dd`. This parameter is returned only for strongly constrained calendars.
         shared_ptr<string> endDate_ {};
         // The expiration reminder. This parameter is returned only for strongly constrained calendars. Valid values:
-        // 
         // - OneMonthBefore: One month in advance.
         // - OneWeekBefore: One week in advance.
         // - ThreeDaysBefore: Three days in advance.
         shared_ptr<string> expirationReminder_ {};
         // The default scheduling policy for dates that are not specified. This parameter is returned only for weakly constrained calendars. Valid values:
-        // 
         // - Normal: Normal scheduling.
         // - Pause: Pause scheduling.
         // - Skip: Dry run.
@@ -291,21 +289,19 @@ namespace Models
         // The name of the scheduling calendar.
         shared_ptr<string> name_ {};
         // The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars. Valid values:
-        // 
         // - Normal: Normal scheduling.
         // - Pause: Pause scheduling.
         // - Skip: Dry run.
         shared_ptr<string> overduePolicy_ {};
         // The account ID of the owner.
         shared_ptr<string> owner_ {};
-        // The list of applicable workspace IDs. An empty array is returned if AllProjects is set to true.
+        // The IDs of the applicable workspaces. An empty array is returned if AllProjects is set to true.
         shared_ptr<vector<int64_t>> projectIds_ {};
         // The date scheduling policy.
         shared_ptr<CalendarVersions::SchedulePolicy> schedulePolicy_ {};
-        // The start date of the calendar validity period, in the `yyyy-mm-dd` format. This parameter is returned only for strongly constrained calendars.
+        // The start date of the calendar validity period. Format: `yyyy-MM-dd`. This parameter is returned only for strongly constrained calendars.
         shared_ptr<string> startDate_ {};
         // The calendar type. Valid values:
-        // 
         // - StrongConstraint: Strongly constrained calendar.
         // - WeakConstraint: Weakly constrained calendar.
         shared_ptr<string> type_ {};
@@ -346,13 +342,13 @@ namespace Models
 
 
     protected:
-      // The complete list of historical versions of the scheduling calendar, sorted in descending order by version number.
+      // The scheduling calendar configurations returned by page in descending order of version numbers. The version list includes the current version.
       shared_ptr<vector<PagingInfo::CalendarVersions>> calendarVersions_ {};
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries.
+      // The total number of versions for the scheduling calendar.
       shared_ptr<int32_t> totalCount_ {};
     };
 

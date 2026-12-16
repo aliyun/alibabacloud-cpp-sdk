@@ -69,9 +69,9 @@ namespace Models
 
 
     protected:
-      // The failure message. Returned if the rerun fails.
+      // The failure message. This field is returned when the rerun operation fails.
       shared_ptr<string> failureMessage_ {};
-      // The status. NotRun Success Failure
+      // The status of the asynchronous rerun operation. `NotRun` indicates that the operation has not been executed, `Success` indicates that the operation succeeded, and `Failure` indicates that the operation failed.
       shared_ptr<string> status_ {};
     };
 
@@ -94,9 +94,9 @@ namespace Models
 
 
   protected:
-    // The request ID, used for log tracing and troubleshooting.
+    // The request ID. You can use it to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The result of the workflow instance rerun.
+    // The rerun result of the workflow instance.
     shared_ptr<GetRerunWorkflowInstancesResultResponseBody::Result> result_ {};
   };
 

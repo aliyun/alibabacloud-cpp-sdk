@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The image ID.
+    // The ID of the image.
     // 
     // This parameter is required.
     shared_ptr<string> id_ {};
-    // The ID of the image publishing execution, which is used as an idempotency token.
+    // The image publication execution ID, which is used as an idempotency token.
     shared_ptr<string> processId_ {};
   };
 

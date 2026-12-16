@@ -84,18 +84,17 @@ namespace Models
 
 
   protected:
-    // **[Deprecated]** This parameter is deprecated. Use the Id parameter instead.
+    // **[Deprecated]** Use the Id field instead.
     shared_ptr<int64_t> DIJobId_ {};
-    // The failover ID.
+    // The ID of the failover.
     shared_ptr<int64_t> failoverId_ {};
-    // The task ID.
+    // The ID of the data integration synchronization task for which you want to query runtime logs. This parameter is required. You can obtain the ID from the PagingInfo.DIJobs[].Id field in the response of the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation.
     shared_ptr<int64_t> id_ {};
-    // The instance ID.
+    // The ID of the instance.
     shared_ptr<int64_t> instanceId_ {};
-    // The node type. This parameter is applicable only to tasks that run on resource group 2.0. Valid values:
-    // 
-    // * **MASTER**: retrieves the JobManager logs.
-    // * **WORKER**: retrieves the TaskManager logs.
+    // The node type. This parameter is applicable only to tasks in Resource Group 2.0. Valid values:
+    // * **MASTER**: Retrieves JobManager logs.
+    // * **WORKER**: Retrieves TaskManager logs.
     shared_ptr<string> nodeType_ {};
     // The page number for paging. The value must be a positive integer greater than or equal to 1.
     shared_ptr<int32_t> pageNumber_ {};

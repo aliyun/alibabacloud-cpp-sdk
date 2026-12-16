@@ -125,15 +125,15 @@ namespace Models
     shared_ptr<string> contentLocale_ {};
     // The new description.
     shared_ptr<string> description_ {};
-    // The input configuration that completely replaces the original input.
+    // The new input configuration that completely replaces the original input.
     shared_ptr<string> inputShrink_ {};
-    // The associated knowledge base.
+    // The ID of the knowledge base that the task belongs to.
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeBaseId_ {};
     // The specific model ID or AUTO.
     shared_ptr<string> llmModel_ {};
-    // The new task name.
+    // The new name of the task.
     shared_ptr<string> name_ {};
     // The workspace used for future runs.
     shared_ptr<int64_t> projectId_ {};
@@ -143,7 +143,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};
-    // The trigger configuration that completely replaces the original trigger.
+    // The new trigger configuration that completely replaces the original trigger.
     shared_ptr<string> triggerShrink_ {};
   };
 

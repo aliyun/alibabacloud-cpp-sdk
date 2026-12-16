@@ -180,9 +180,9 @@ namespace Models
 
 
           protected:
-            // The ResourceSchema.name on which the resource parsing depends.
+            // The ResourceSchema.name that the resource parsing depends on.
             shared_ptr<string> defSchema_ {};
-            // The ResourceSchema.version on which the resource parsing depends.
+            // The ResourceSchema.version that the resource parsing depends on.
             shared_ptr<string> defVersion_ {};
             // The resource metadata. The data content is constrained by ResourceSchema.
             Darabonba::Json metaData_ {};
@@ -228,12 +228,12 @@ namespace Models
           protected:
             // The ID of the principal.
             // 
-            // Note: When principalType is of different types, it corresponds to different semantics:
+            // Note: The semantic meaning varies based on the principalType:
             // - RamUser: DataWorks user ID
             // - RamRole: DataWorks user ID starting with "ROLE_"
             // - DataworksTenantMember: DataWorks user ID
-            // - DataworksTenantRole: DataWorks tenant roleCode
-            // - DataworksProjectRole: DataWorks workspace roleCode
+            // - DataworksTenantRole: DataWorks tenant role code
+            // - DataworksProjectRole: DataWorks workspace role code
             // - DataworksProjectMember: DataWorks user ID
             // - DlfRole: DlfNext role name
             shared_ptr<string> principalId_ {};
@@ -360,25 +360,23 @@ namespace Models
 
 
         protected:
-          // The requested resource operation permissions.
+          // The resource operation permissions requested in the application.
           shared_ptr<vector<string>> accessTypes_ {};
           // The authorization method.
           shared_ptr<string> authMethod_ {};
-          // The creation time.
-          // 
-          // The format is `yyyy-MM-dd HH:mm:ss`, such as `2025-09-11 10:13:21`. This example does not include a time zone identifier.
+          // The time when the application content was created, specified as a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> createTime_ {};
           // The resource type.
           shared_ptr<string> defSchema_ {};
-          // The expiration date of the permissions. The value is a UNIX timestamp in milliseconds.
+          // The expiration date of the permissions, specified as a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> expirationTime_ {};
-          // The resource operation permissions that received final approval.
+          // The final approved resource operation permissions.
           shared_ptr<vector<string>> finalAccessTypes_ {};
           // The description of the authorization principal.
           shared_ptr<Contents::Grantee> grantee_ {};
           // The unique identifier of the application content.
           shared_ptr<string> id_ {};
-          // **The approval process instance ID.**
+          // **The flow instance ID.**
           shared_ptr<string> processInstanceId_ {};
           // The resource declaration.
           shared_ptr<Contents::Resource> resource_ {};
@@ -396,9 +394,7 @@ namespace Models
           shared_ptr<string> status_ {};
           // The ID of the tenant.
           shared_ptr<string> tenantId_ {};
-          // The update time.
-          // 
-          // The format is `yyyy-MM-dd HH:mm:ss`, such as `2022-07-06 19:13:05`. This example does not include a time zone identifier.
+          // The time when the application content was updated, specified as a UNIX timestamp in milliseconds.
           shared_ptr<int64_t> updateTime_ {};
         };
 
@@ -449,13 +445,13 @@ namespace Models
 
 
       protected:
-        // The time when the application was initiated.
+        // The time when the application was initiated, specified as a 13-digit UNIX timestamp in milliseconds.
         shared_ptr<int64_t> applicationTime_ {};
         // The application content.
         shared_ptr<vector<DataItem::Contents>> contents_ {};
         // The resource type.
         shared_ptr<string> defSchema_ {};
-        // The approval process instance ID.
+        // The flow instance ID.
         shared_ptr<string> processInstanceId_ {};
         // The reason for the application.
         shared_ptr<string> reason_ {};
@@ -508,9 +504,9 @@ namespace Models
       shared_ptr<vector<Data::DataItem>> data_ {};
       // Indicates whether more data is available.
       shared_ptr<bool> hasMore_ {};
-      // The cursor.
+      // The pagination token.
       shared_ptr<string> nextToken_ {};
-      // The number of entries per page. Default value: 10. Maximum value: 200.
+      // The number of items per page. Default value: 10. Maximum value: 200.
       shared_ptr<int32_t> pageSize_ {};
     };
 
@@ -535,7 +531,7 @@ namespace Models
   protected:
     // The paginated results.
     shared_ptr<ListPendingApprovalsResponseBody::Data> data_ {};
-    // The ID of the API request, generated by using a UUID.
+    // The ID of the API request, which is a UUID.
     shared_ptr<string> requestId_ {};
   };
 

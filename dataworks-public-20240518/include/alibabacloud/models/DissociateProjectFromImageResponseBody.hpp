@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // Whether the image was successfully disassociated from the workspace.
+    // The API request result.
     shared_ptr<bool> data_ {};
-    // The request ID. Use this ID to locate logs and troubleshoot issues.
+    // The request ID, which is used to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

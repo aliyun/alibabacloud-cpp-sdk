@@ -94,9 +94,9 @@ namespace Models
 
 
     protected:
-      // The list of normal scheduling dates.
+      // The list of normal scheduling dates. For a weak constraint calendar, you must specify at least one normal scheduling date.
       shared_ptr<vector<string>> normalDates_ {};
-      // The list of non-scheduling dates. Tasks perform dry runs on these dates. This parameter is used only for strong constraint calendars.
+      // The list of non-scheduling dates. Tasks perform dry runs on these dates. Used only for strong constraint calendars.
       shared_ptr<vector<string>> skipDates_ {};
     };
 
@@ -195,22 +195,23 @@ namespace Models
   protected:
     // Specifies whether the calendar applies to all workspaces. Default value: false.
     // 
-    // - true: all workspaces.
-    // - false: the workspaces specified by ProjectIds.
+    // Valid values:
+    // - true: All workspaces.
+    // - false: The workspaces specified by ProjectIds.
     shared_ptr<bool> allProjects_ {};
     // The description of the scheduling calendar. The description must be 5 to 2,048 characters in length.
     // 
     // This parameter is required.
     shared_ptr<string> description_ {};
-    // The end date of the calendar validity period. Format: `yyyy-mm-dd`. This parameter is required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.
+    // The end date of the calendar validity period. Format: `yyyy-MM-dd`. Required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.
     shared_ptr<string> endDate_ {};
-    // The expiration reminder. This parameter is required when Type is set to StrongConstraint.
+    // The expiration reminder. Required when Type is set to StrongConstraint. Valid values:
     // 
     // - OneMonthBefore: one month in advance.
     // - OneWeekBefore: one week in advance.
     // - ThreeDaysBefore: three days in advance.
     shared_ptr<string> expirationReminder_ {};
-    // The default scheduling policy for dates that are not configured. This parameter is required when Type is set to WeakConstraint.
+    // The default scheduling policy for unspecified dates. Required when Type is set to WeakConstraint. Valid values:
     // 
     // - Normal: normal scheduling.
     // - Pause: pause scheduling.
@@ -220,7 +221,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The scheduling policy after the calendar expires. This parameter is required when Type is set to StrongConstraint.
+    // The scheduling policy after the calendar expires. Required when Type is set to StrongConstraint. Valid values:
     // 
     // - Normal: normal scheduling.
     // - Pause: pause scheduling.
@@ -230,18 +231,18 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> owner_ {};
-    // The list of applicable workspace IDs.
+    // The IDs of the applicable workspaces.
     // 
-    // - If AllProjects is set to false or left empty: This parameter is required and cannot be empty.
-    // - If AllProjects is set to true: Leave this parameter empty or pass an empty array.
+    // - Required and cannot be empty when AllProjects is false or not specified.
+    // - Leave this parameter empty or pass an empty array when AllProjects is true.
     shared_ptr<vector<int64_t>> projectIds_ {};
     // The date scheduling policy. For a strong constraint calendar, the normal scheduling dates and non-scheduling dates must cover every day within the validity period and cannot overlap.
     // 
     // This parameter is required.
     shared_ptr<CreateCalendarRequest::SchedulePolicy> schedulePolicy_ {};
-    // The start date of the calendar validity period. Format: `yyyy-mm-dd`. This parameter is required when Type is set to StrongConstraint.
+    // The start date of the calendar validity period. Format: `yyyy-MM-dd`. Required when Type is set to StrongConstraint.
     shared_ptr<string> startDate_ {};
-    // The type of the calendar.
+    // The calendar type. Valid values:
     // 
     // - StrongConstraint: strong constraint calendar.
     // - WeakConstraint: weak constraint calendar.

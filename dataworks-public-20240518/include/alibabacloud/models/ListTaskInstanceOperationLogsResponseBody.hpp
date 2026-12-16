@@ -122,9 +122,7 @@ namespace Models
 
 
       protected:
-        // The time when the operation log was generated.
-        // 
-        // The value is a 13-digit number, such as `1710239005403`.
+        // The time when the operation was performed. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
         // The content of the operation.
         shared_ptr<string> operationContent_ {};
@@ -132,7 +130,7 @@ namespace Models
         shared_ptr<int64_t> operationSeq_ {};
         // The ID of the task instance on which the operation was performed.
         shared_ptr<int64_t> taskInstanceId_ {};
-        // The account ID of the user who performed the operation.
+        // The ID of the account that performed the operation.
         shared_ptr<string> user_ {};
       };
 
@@ -175,7 +173,7 @@ namespace Models
       shared_ptr<int32_t> pageNumber_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries.
+      // The total number of operation logs for the task instance on the specified date.
       shared_ptr<int32_t> totalCount_ {};
     };
 

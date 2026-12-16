@@ -144,17 +144,15 @@ namespace Models
 
 
         protected:
-          // The name of the column.
+          // The name of the field.
           shared_ptr<string> columnName_ {};
-          // The data type of the column.
+          // The type of the field.
           shared_ptr<string> columnType_ {};
-          // The remarks of the column.
+          // The comment of the field.
           shared_ptr<string> comment_ {};
-          // Indicates whether the column is a partition key column. Valid values:
-          // 
-          // - true
-          // 
-          // - false
+          // Specifies whether the field is a partition field. Valid values:
+          // - true: The field is a partition field.
+          // - false: The field is not a partition field.
           shared_ptr<bool> isPartitionColumn_ {};
         };
 
@@ -213,21 +211,19 @@ namespace Models
 
 
       protected:
-        // The columns in the table.
+        // The field information.
         shared_ptr<vector<TableModel::Columns>> columns_ {};
-        // The remarks of the table.
+        // The comment of the table.
         shared_ptr<string> comment_ {};
         // The unique identifier of the data source to which the table belongs.
         shared_ptr<string> dataSourceName_ {};
-        // The environment in which the table is used. Valid values:
-        // 
-        // - DEV
-        // 
-        // - PROD
+        // The environment to which the table belongs. Valid values:
+        // - DEV: Development environment
+        // - PROD: Production environment
         shared_ptr<string> env_ {};
-        // The lifecycle of the table. Unit: day.
+        // The lifecycle of the table. Unit: days.
         shared_ptr<int64_t> lifeCycle_ {};
-        // The Location information of the external table.
+        // The location information of the external table.
         shared_ptr<string> location_ {};
         // The name of the table.
         shared_ptr<string> tableName_ {};
@@ -289,13 +285,13 @@ namespace Models
 
 
       protected:
-        // The code in the file of the current version.
+        // The file code that generates the current file version.
         shared_ptr<string> content_ {};
-        // The unique identifier of the data source with which the file is associated.
+        // The unique identifier of the data source associated with the file.
         shared_ptr<string> dataSourceName_ {};
-        // The file ID.
+        // The ID of the file.
         shared_ptr<int64_t> fileId_ {};
-        // The file type. The code for files varies based on the file type. For more information, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+        // The file type. The code varies based on the file type. For more information, see [DataWorks node collection](https://help.aliyun.com/document_detail/600169.html).
         shared_ptr<int64_t> fileType_ {};
       };
 
@@ -431,37 +427,33 @@ namespace Models
       protected:
         // The ID of the workflow to which the file belongs.
         shared_ptr<int64_t> businessId_ {};
-        // The code in the file of the current version.
+        // The file code that generates the current file version.
         shared_ptr<string> content_ {};
-        // The latest version number of the file.
+        // The latest version of the current file.
         shared_ptr<int64_t> currentVersion_ {};
-        // The unique identifier of the data source with which the file is associated.
+        // The unique identifier of the data source associated with the file.
         shared_ptr<string> dataSourceName_ {};
-        // The file ID.
+        // The ID of the file.
         shared_ptr<int64_t> fileId_ {};
         // The name of the file.
         shared_ptr<string> fileName_ {};
-        // The file type. The code for files varies based on the file type. For more information, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+        // The file type. The code varies based on the file type. For more information, see [DataWorks node collection](https://help.aliyun.com/document_detail/600169.html).
         shared_ptr<int64_t> fileType_ {};
-        // The ID of the folder to which the file belongs. You can call the [GetFolder](https://help.aliyun.com/document_detail/173952.html) operation to query the details of the file based on the folder ID.
+        // The ID of the folder to which the file belongs. You can call the [GetFolder](https://help.aliyun.com/document_detail/173952.html) operation to query the file details by folder ID.
         shared_ptr<string> folderId_ {};
-        // The ID of the node that is scheduled.
+        // The ID of the scheduling node.
         shared_ptr<int64_t> nodeId_ {};
-        // The file owner.
+        // The owner of the file.
         shared_ptr<string> owner_ {};
-        // The ID of the do-while node or for-each node that corresponds to the file.
+        // The node ID of the loop node or traversal node to which the file belongs.
         shared_ptr<int64_t> parentFileId_ {};
-        // The module to which the file belongs. Valid values:
-        // 
-        // 
-        // 
-        // 
-        // - NORMAL: The file is used for Data Studio.
-        // - MANUAL: The file is used for a manually triggered node.
-        // - MANUAL_BIZ: The file is used for a manually triggered workflow.
-        // - SKIP: The file is used for a dry-run node in Data Studio.
-        // - ADHOCQUERY: The file is used for an ad hoc query.
-        // - COMPONENT: The file is used for component management.
+        // The functional module to which the file belongs. Valid values:
+        // - NORMAL: Data development
+        // - MANUAL: Manual task
+        // - MANUAL_BIZ: Manual workflow
+        // - SKIP: Dry run scheduling in data development
+        // - ADHOCQUERY: Ad hoc query
+        // - COMPONENT: Component management
         shared_ptr<string> useType_ {};
       };
 
@@ -583,19 +575,13 @@ namespace Models
 
 
           protected:
-            // The output name of the current file.
+            // The output name of the file.
             // 
-            // 
-            // 
-            // 
-            // This parameter corresponds to the Output Name parameter under Output Name of Current Node in the Dependencies section of the Properties tab on the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+            // This parameter corresponds to the "Output name" under "Scheduling configuration > Scheduling dependencies > Output name of the current node" for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
             shared_ptr<string> output_ {};
-            // The output table name of the current file.
+            // The output table name of the file.
             // 
-            // 
-            // 
-            // 
-            // This parameter corresponds to the Output Table Name parameter under Output Name of Current Node in the Dependencies section of the Properties tab on the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+            // This parameter corresponds to the "Output table name" under "Scheduling configuration > Scheduling dependencies > Output name of the current node" for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
             shared_ptr<string> refTableName_ {};
           };
 
@@ -637,18 +623,13 @@ namespace Models
 
 
           protected:
-            // The output name of the parent file on which the current file depends.
+            // The output name of the upstream file on which the file depends.
             // 
-            // 
-            // 
-            // 
-            // This parameter corresponds to the Output Name of Ancestor Node parameter under Parent Nodes in the Dependencies section of the Properties tab on the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+            // This parameter corresponds to the "Upstream node output name" under "Scheduling configuration > Scheduling dependencies > Dependent upstream nodes" for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
             shared_ptr<string> input_ {};
-            // The mode of the configuration file dependency. Valid values:
-            // 
-            // - MANUAL: Scheduling dependencies are manually configured.
-            // 
-            // - AUTO: Scheduling dependencies are automatically parsed.
+            // The method used to configure file dependencies. Valid values:
+            // - MANUAL: Manual configuration
+            // - AUTO: Automatic parsing
             shared_ptr<string> parseType_ {};
           };
 
@@ -745,72 +726,46 @@ namespace Models
 
 
         protected:
-          // The interval at which the node corresponding to the file is automatically rerun. Unit: milliseconds.
+          // The interval for automatic reruns, in milliseconds.
           shared_ptr<int64_t> autoRerunIntervalMillis_ {};
           // The number of automatic reruns.
           shared_ptr<int64_t> autoRerunTimes_ {};
-          // The cron expression that is used to schedule the node corresponding to the file.
+          // The cron expression for scheduling.
           shared_ptr<string> cronExpress_ {};
-          // The type of the scheduling cycle of the node that corresponds to the file. Valid values: NOT_DAY and DAY. The value NOT_DAY indicates that the node is scheduled to run by minute or hour. The value DAY indicates that the node is scheduled to run by day, week, or month.
+          // The type of the scheduling cycle. Valid values: NOT_DAY (minute and hour) and DAY (day, week, and month).
           // 
-          // 
-          // 
-          // 
-          // This parameter corresponds to the Scheduling Cycle parameter in the Schedule section of the Properties tab on the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+          // This parameter corresponds to the "Scheduling configuration > Time attributes > Scheduling cycle" setting for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
           shared_ptr<string> cycleType_ {};
-          // The ID of the node on which the node that corresponds to the file depends when the DependentType parameter is set to USER_DEFINE. Multiple IDs are separated by commas (,).
-          // 
-          // 
-          // 
-          // 
-          // The value of this parameter is equivalent to the ID of the node that you specified after you select Other Nodes for Cross-Cycle Dependency (Original Previous-Cycle Dependency) in the Dependencies section of the Properties tab on the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+          // The IDs of the nodes on which the current file depends when `DependentType` is set to `USER_DEFINE`. Separate multiple IDs with commas (,). In the scheduling dependencies of a data development task, this corresponds to selecting Other Nodes for Cross-cycle Dependencies (previously Previous Cycle).
           shared_ptr<string> dependentNodeIdList_ {};
-          // The type of the cross-cycle scheduling dependency of the node. Valid values:
-          // 
-          // - SELF: The instance generated for the node in the current cycle depends on the instance generated for the node in the previous cycle.
-          // 
-          // - CHILD: The instance generated for the node in the current cycle depends on the instances generated for the descendant nodes at the nearest level of the node in the previous cycle.
-          // 
-          // - USER_DEFINE: The instance generated for the node in the current cycle depends on the instances generated for one or more specified nodes in the previous cycle.
-          // 
-          // - NONE: No cross-cycle scheduling dependency type is selected for the node.
+          // The method used to depend on the previous cycle. Valid values:
+          // - SELF: The dependent item is the current node.
+          // - CHILD: The dependent item is the first-level child node.
+          // - USER_DEFINE: The dependent item is another node.
+          // - NONE: No dependent item is selected, which means the node does not depend on the previous cycle.
           shared_ptr<string> dependentType_ {};
-          // The output information about the parent files on which the current file depends.
+          // The output information of the upstream files on which the file depends.
           shared_ptr<vector<NodeConfiguration::InputList>> inputList_ {};
-          // The output information about the current file.
+          // The output information of the file.
           shared_ptr<vector<NodeConfiguration::OutputList>> outputList_ {};
-          // The scheduling parameters of the node.
+          // The scheduling parameters.
           // 
-          // 
-          // 
-          // 
-          // This parameter corresponds to the Scheduling Parameter section of the Properties tab on the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console). For more information about the configurations of scheduling parameters, see [Configure scheduling parameters](https://help.aliyun.com/document_detail/137548.html).
+          // This parameter corresponds to the "Scheduling configuration > Parameters" setting for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console). For more information, see [Scheduling parameters](https://help.aliyun.com/document_detail/137548.html).
           shared_ptr<string> paraValue_ {};
-          // Indicates whether the node that corresponds to the file can be rerun. Valid values:
+          // The rerun mode. Valid values:
+          // - ALL_ALLOWED: The node can be rerun after a successful or failed run.
+          // - FAILURE_ALLOWED: The node cannot be rerun after a successful run, but can be rerun after a failed run.
+          // - ALL_DENIED: The node cannot be rerun regardless of whether the previous run was successful or failed.
           // 
-          // 
-          // 
-          // 
-          // - ALL_ALLOWED: The node can be rerun regardless of whether it is successfully run or fails to run.
-          // - FAILURE_ALLOWED: The node can be rerun only after it fails to run.
-          // - ALL_DENIED: The node cannot be rerun regardless of whether it is successfully run or fails to run.
-          // 
-          // 
-          // 
-          // 
-          // This parameter corresponds to the Rerun parameter in the Schedule section of the Properties tab on the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+          // This parameter corresponds to the "Scheduling configuration > Time attributes > Rerun mode" setting for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
           shared_ptr<string> rerunMode_ {};
-          // The ID of the resource group that is used to run the node that corresponds to the file. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/173913.html) operation to query the available resource groups in the workspace.
+          // The resource group used when the task is executed after the file is deployed as a task. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/173913.html) operation to obtain the list of available resource groups in the workspace.
           shared_ptr<int64_t> resourceGroupId_ {};
-          // The scheduling type of the node. Valid values:
-          // 
-          // - NORMAL: The node is an auto triggered node.
-          // 
-          // - MANUAL: The node is a manually triggered node. Manually triggered nodes cannot be automatically triggered. They correspond to the nodes in the Manually Triggered Workflows pane.
-          // 
-          // - PAUSE: The node is a paused node.
-          // 
-          // - SKIP: The node is a dry-run node. Dry-run nodes are started as scheduled, but the system sets the status of the nodes to successful when it starts to run them.
+          // The scheduling type. Valid values:
+          // - NORMAL: Normal scheduled task
+          // - MANUAL: Manual task, which is not scheduled on a daily basis and corresponds to a node under a manual workflow
+          // - PAUSE: Paused task
+          // - SKIP: Dry run task, which is scheduled on a daily basis but is directly set to successful when the scheduling is started
           shared_ptr<string> schedulerType_ {};
         };
 
@@ -890,15 +845,15 @@ namespace Models
         protected:
           // The ID of the workflow to which the file belongs.
           shared_ptr<int64_t> businessId_ {};
-          // The latest version number of the file.
+          // The latest version of the current file.
           shared_ptr<int64_t> currentVersion_ {};
-          // The unique identifier of the data source with which the file is associated.
+          // The unique identifier of the data source associated with the file.
           shared_ptr<string> dataSourceName_ {};
-          // The ID of the folder to which the file belongs. You can call the [GetFolder](https://help.aliyun.com/document_detail/173952.html) operation to query the details of the file based on the folder ID.
+          // The ID of the folder to which the file belongs. You can call the [GetFolder](https://help.aliyun.com/document_detail/173952.html) operation to query the file details by folder ID.
           shared_ptr<string> folderId_ {};
-          // The file owner.
+          // The owner of the file.
           shared_ptr<string> owner_ {};
-          // The ID of the do-while node or for-each node that corresponds to the file.
+          // The node ID of the loop node or traversal node to which the file belongs.
           shared_ptr<int64_t> parentFileId_ {};
         };
 
@@ -987,37 +942,33 @@ namespace Models
 
 
       protected:
-        // The type of the change to the file of the current version. Valid values: CREATE, UPDATE, and DELETE.
+        // The change type of the current file version. Valid values: CREATE, UPDATE, and DELETE.
         shared_ptr<string> changeType_ {};
-        // The description of the file version.
+        // The description of the current file version.
         shared_ptr<string> comment_ {};
-        // The ID of the Alibaba Cloud account that is used to generate the file of the current version.
+        // The ID of the Alibaba Cloud user who generated the current file version.
         shared_ptr<string> committor_ {};
-        // The code in the file of the current version.
+        // The file code that generates the current file version.
         shared_ptr<string> content_ {};
-        // The file ID.
+        // The ID of the file.
         shared_ptr<int64_t> fileId_ {};
         // The name of the file.
         shared_ptr<string> fileName_ {};
-        // The details of the file.
+        // The additional properties of the file.
         shared_ptr<CommittedFile::FilePropertyContent> filePropertyContent_ {};
-        // The file type. The code for files varies based on the file type. For more information, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+        // The file type. The code varies based on the file type. For more information, see [DataWorks node collection](https://help.aliyun.com/document_detail/600169.html).
         shared_ptr<int64_t> fileType_ {};
-        // The scheduling properties of the node that corresponds to the file.
+        // The scheduling property configurations of the file.
         shared_ptr<CommittedFile::NodeConfiguration> nodeConfiguration_ {};
-        // The ID of the node that is scheduled.
+        // The ID of the scheduling node.
         shared_ptr<int64_t> nodeId_ {};
-        // The module to which the file belongs. Valid values:
-        // 
-        // 
-        // 
-        // 
-        // - NORMAL: The file is used for Data Studio.
-        // - MANUAL: The file is used for a manually triggered node.
-        // - MANUAL_BIZ: The file is used for a manually triggered workflow.
-        // - SKIP: The file is used for a dry-run node in Data Studio.
-        // - ADHOCQUERY: The file is used for an ad hoc query.
-        // - COMPONENT: The file is used for component management.
+        // The functional module to which the file belongs. Valid values:
+        // - NORMAL: Data development
+        // - MANUAL: Manual task
+        // - MANUAL_BIZ: Manual workflow
+        // - SKIP: Dry run scheduling in data development
+        // - ADHOCQUERY: Ad hoc query
+        // - COMPONENT: Component management
         shared_ptr<string> useType_ {};
       };
 
@@ -1060,15 +1011,13 @@ namespace Models
 
 
     protected:
-      // The data snapshot when the file is committed and deployed.
-      // 
-      // This parameter is valid only if the message type is IDE_FILE_SUBMIT_BEFORE or IDE_FILE_DEPLOY_BEFORE.
+      // The snapshot captured when a file is committed or deployed. This field applies only to `IDE_FILE_SUBMIT_BEFORE` and `IDE_FILE_DEPLOY_BEFORE` messages.
       shared_ptr<EventDetail::CommittedFile> committedFile_ {};
-      // The data snapshot when the file is deleted. This parameter is valid only if the message type is IDE_FILE_DELETE_BEFORE.
+      // The snapshot information when a file is deleted. This field is valid when the Message type is IDE_FILE_DELETE_BEFORE.
       shared_ptr<EventDetail::DeletedFile> deletedFile_ {};
-      // The data snapshot when the code in the file is run. This parameter is valid only if the message type is IDE_FILE_EXECUTE_BEFORE.
+      // The snapshot when the file code is executed. This field is valid when the Message type is IDE_FILE_EXECUTE_BEFORE.
       shared_ptr<EventDetail::FileExecutionCommand> fileExecutionCommand_ {};
-      // The data snapshot when the table is committed and deployed. This parameter is valid only if the message type is IDE_TABLE_SUBMIT_BEFORE or IDE_TABLE_DEPLOY_BEFORE.
+      // The snapshot captured when a table is committed or deployed. This field applies to `IDE_TABLE_SUBMIT_BEFORE` and `IDE_TABLE_DEPLOY_BEFORE` messages.
       shared_ptr<EventDetail::TableModel> tableModel_ {};
     };
 
@@ -1091,11 +1040,11 @@ namespace Models
 
 
   protected:
-    // The data snapshot that is generated when an extension point event is triggered.
+    // The data snapshot when the extension point event is triggered.
     // 
-    // The fields contained in data snapshots vary based on the types of the triggered extension point events. For more information, see the description of the fields.
+    // The valid fields in the data snapshot vary based on the message event type. For more information, refer to the field descriptions of each message event.
     shared_ptr<GetIDEEventDetailResponseBody::EventDetail> eventDetail_ {};
-    // The request ID.
+    // The unique identifier of the request. This ID is used for troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

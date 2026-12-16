@@ -130,35 +130,29 @@ namespace Models
 
 
   protected:
-    // The start of the creation time range. This value is a UNIX timestamp in milliseconds.
+    // The start time of creation. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createTimeFrom_ {};
-    // The end of the creation time range. This value is a UNIX timestamp in milliseconds.
+    // The end time of creation. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createTimeTo_ {};
     // The creator.
     shared_ptr<string> creator_ {};
-    // The cross-workspace publish environment ID.
+    // The cross-workspace publishing environment ID.
     shared_ptr<int64_t> deploymentEnvironmentId_ {};
     // The executor.
     shared_ptr<string> executor_ {};
-    // The publish object ID.
+    // The publishing object ID.
     shared_ptr<string> objectId_ {};
-    // The publish object type.
+    // The publishing object type.
     shared_ptr<string> objectType_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of items per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The workspace ID.
+    // The project workspace ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
-    // The publish flow status. Valid values:
-    // - Building: Building.
-    // - Ready: Ready and waiting for execution.
-    // - Running: Running.
-    // - Termination: Terminated.
-    // - Success: Succeeded.
-    // - Fail: Failed.
+    // The publishing flow status.
     shared_ptr<string> status_ {};
   };
 

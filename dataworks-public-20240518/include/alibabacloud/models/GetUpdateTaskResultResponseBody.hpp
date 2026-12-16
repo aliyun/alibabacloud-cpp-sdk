@@ -69,13 +69,12 @@ namespace Models
 
 
     protected:
-      // The failure message. This field is returned if the update fails.
+      // The reason for the task update failure.
       shared_ptr<string> failureMessage_ {};
       // The update status. Valid values:
-      // 
-      // - Updating: The node is being updated.
-      // - Updated: The node is updated.
-      // - UpdateFailed: The node failed to be updated.
+      // - Updating: The update is in progress.
+      // - Updated: The update succeeded.
+      // - UpdateFailed: The update failed.
       shared_ptr<string> status_ {};
     };
 
@@ -98,9 +97,9 @@ namespace Models
 
 
   protected:
-    // Id of the request
+    // The request ID. You can use this ID to locate the logs for this query.
     shared_ptr<string> requestId_ {};
-    // The node update result.
+    // The task update result.
     shared_ptr<GetUpdateTaskResultResponseBody::Result> result_ {};
   };
 

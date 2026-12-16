@@ -138,11 +138,9 @@ namespace Models
 
 
         protected:
-          // The environment type. Valid values:
-          // 
-          // - `Prod`: production environment
-          // 
-          // - `Dev`: development environment
+          // The project environment. Valid values:
+          // - Prod: production.
+          // - Dev: development.
           shared_ptr<string> envType_ {};
           // The parameter value.
           shared_ptr<string> value_ {};
@@ -246,35 +244,32 @@ namespace Models
 
 
       protected:
-        // The creation time.
+        // The time when the parameter was created. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
-        // The ID of the creator.
+        // The user who created the parameter.
         shared_ptr<string> createUser_ {};
-        // The parameter description.
+        // The description.
         shared_ptr<string> description_ {};
         // The parameter ID.
         shared_ptr<int64_t> id_ {};
-        // The modification time.
+        // The time when the parameter settings of this version were updated. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> modifyTime_ {};
-        // The ID of the modifier.
+        // The user who updated the parameter.
         shared_ptr<string> modifyUser_ {};
         // The parameter name.
         shared_ptr<string> name_ {};
-        // The ID of the owner.
+        // The owner.
         shared_ptr<string> owner_ {};
         // The workspace ID.
         shared_ptr<int64_t> projectId_ {};
-        // The environment-specific configurations of the parameter value.
+        // The parameter value configurations.
         shared_ptr<vector<ParameterVersion::Properties>> properties_ {};
-        // The scope of the parameter.
+        // The parameter scope.
         shared_ptr<string> scope_ {};
-        // The type of the parameter. Valid values:
-        // 
-        // - `PlainConstant`: a plaintext constant.
-        // 
-        // - `SecretConstant`: a secret constant.
-        // 
-        // - `Variable`: a variable.
+        // The parameter type. Valid values:
+        // - PlainConstant: plaintext constant.
+        // - SecretConstant: ciphertext constant.
+        // - Variable: variable.
         shared_ptr<string> type_ {};
         // The version number.
         shared_ptr<int32_t> version_ {};
@@ -315,11 +310,11 @@ namespace Models
     protected:
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries per page.
+      // The number of entries returned per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The list of parameter versions.
+      // The list of parameter versions. Each item contains the parameter settings of the version. You can obtain the target version number required for a rollback from the `Version` field.
       shared_ptr<vector<PagingInfo::ParameterVersion>> parameterVersion_ {};
-      // The total count.
+      // The total number of versions for the parameter.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -342,7 +337,7 @@ namespace Models
 
 
   protected:
-    // The pagination information.
+    // The response data.
     shared_ptr<ListParameterVersionsResponseBody::PagingInfo> pagingInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

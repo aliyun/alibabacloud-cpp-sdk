@@ -76,7 +76,7 @@ namespace Models
 
 
     protected:
-      // The list of monitored target IDs. Currently, only one ID is supported.
+      // The ID of the data quality scan to be monitored. Specify exactly one ID. You can use the `PageInfo.DataQualityScans[].Id` value returned by [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans).
       // 
       // This parameter is required.
       shared_ptr<vector<int64_t>> ids_ {};
@@ -156,7 +156,7 @@ namespace Models
 
 
       protected:
-        // The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set `{"atAll":true}` to mention all members.
+        // The additional configuration for the alert recipient. When `ReceiverType` is `DingdingUrl`, you can set this parameter to `{"atAll":true}` to mention all members.
         shared_ptr<string> extension_ {};
         // The type of the alert recipient.
         // - AliUid
@@ -170,7 +170,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> receiverType_ {};
-        // The values of the alert recipients.
+        // The value of the alert recipient.
         shared_ptr<vector<string>> receiverValues_ {};
       };
 
@@ -195,11 +195,11 @@ namespace Models
 
 
     protected:
-      // The list of channels. You can specify both `Email` and `Sms` at the same time. For other types, you can specify only one channel.
+      // The notification channels. You can combine email and SMS. Otherwise, specify only one channel.
       // 
       // This parameter is required.
       shared_ptr<vector<string>> channels_ {};
-      // The alert recipients.
+      // The list of alert recipients. Specify exactly one recipient.
       // 
       // This parameter is required.
       shared_ptr<vector<Notification::Receivers>> receivers_ {};
@@ -252,7 +252,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
-    // The target of the data quality monitoring alert rule.
+    // The monitoring target for the data quality alert rule.
     // 
     // This parameter is required.
     shared_ptr<CreateDataQualityAlertRuleRequest::Target> target_ {};

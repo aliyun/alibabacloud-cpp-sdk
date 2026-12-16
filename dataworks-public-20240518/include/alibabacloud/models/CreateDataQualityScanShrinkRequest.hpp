@@ -134,25 +134,25 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
-    // The compute engine used when the data quality monitor runs. This parameter is optional. If it is not specified, the data source connection specified in the Spec is used.
+    // The compute engine used when the data quality monitor runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.
     shared_ptr<string> computeResourceShrink_ {};
     // The description of the data quality monitor.
     shared_ptr<string> description_ {};
-    // The configuration for hooks that run after the data quality monitor finishes.
+    // The hook configurations after the data quality monitor finishes running.
     shared_ptr<string> hooksShrink_ {};
     // The name of the data quality monitor.
     shared_ptr<string> name_ {};
     // The user ID of the owner of the data quality monitor.
     shared_ptr<string> owner_ {};
-    // The execution parameter definitions of the data quality monitor.
+    // The execution parameters for the data quality monitor.
     shared_ptr<string> parametersShrink_ {};
-    // The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/overview) and go to the Workspace Management page to obtain the workspace ID. This parameter specifies the DataWorks workspace for the API call.
+    // The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/overview) and go to the Workspace Configuration page to obtain the workspace ID. This parameter is used to specify the DataWorks workspace for the API operation.
     shared_ptr<int64_t> projectId_ {};
     // The resource group used when the data quality monitor runs.
     shared_ptr<string> runtimeResourceShrink_ {};
-    // The Spec code that defines the data quality monitor. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
+    // The spec code for the data quality monitor. For more information, see [Data quality spec configuration](https://help.aliyun.com/document_detail/2963394.html).
     shared_ptr<string> spec_ {};
-    // The trigger settings of the data quality monitor.
+    // The trigger settings for the data quality monitor.
     shared_ptr<string> triggerShrink_ {};
   };
 

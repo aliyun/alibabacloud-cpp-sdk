@@ -80,9 +80,9 @@ namespace Models
 
 
     protected:
-      // Optional. Limits the read environment to Dev or Prod. If this parameter is not specified, cross-environment read access is not granted.
+      // Optional. Restricts reads to `Dev` or `Prod`. If this field is omitted, the caller still needs authorization to read either environment.
       shared_ptr<string> envType_ {};
-      // The DataWorks workspace ID, which is used to locate the source.
+      // The ID of the DataWorks workspace. This field is used to locate the source.
       shared_ptr<int64_t> projectId_ {};
     };
 
@@ -187,7 +187,7 @@ namespace Models
           shared_ptr<string> host_ {};
           // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
           shared_ptr<vector<string>> sourceUrls_ {};
-          // The Yuque team access credential. This credential is used only for creation or updates and is not returned in the response.
+          // The access credential for the Yuque team. It is used only for creation or updates and is not returned in the response.
           shared_ptr<string> token_ {};
         };
 
@@ -255,9 +255,9 @@ namespace Models
 
 
       protected:
-        // The WeCom bot ID.
+        // The ID of the WeCom bot.
         shared_ptr<string> botId_ {};
-        // The secret of the WeCom bot. This secret is used only for creation or updates and is not returned in the response.
+        // The secret of the WeCom bot. It is used only for creation or updates and is not returned in the response.
         shared_ptr<string> botSecret_ {};
         // The IDs of the shared spaces selected for the WeCom connector.
         shared_ptr<vector<string>> spaceIds_ {};
@@ -312,9 +312,9 @@ namespace Models
 
 
       protected:
-        // The application ID of Feishu or Lark. This is not the AppSecret.
+        // The ID of the Feishu or Lark application. This is not the AppSecret.
         shared_ptr<string> appId_ {};
-        // The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.
+        // The secret of the Feishu or Lark application. It is used only for creation or updates and is not returned in the response.
         shared_ptr<string> appSecret_ {};
         // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
         shared_ptr<vector<string>> sourceUrls_ {};
@@ -369,9 +369,9 @@ namespace Models
 
 
       protected:
-        // The application ID of Feishu or Lark. This is not the AppSecret.
+        // The ID of the Feishu or Lark application. This is not the AppSecret.
         shared_ptr<string> appId_ {};
-        // The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.
+        // The secret of the Feishu or Lark application. It is used only for creation or updates and is not returned in the response.
         shared_ptr<string> appSecret_ {};
         // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
         shared_ptr<vector<string>> sourceUrls_ {};
@@ -417,7 +417,7 @@ namespace Models
 
 
       protected:
-        // The MCP authorization credential for the DingTalk document connector. This credential is used only for creation or updates and is not returned in the response.
+        // The MCP authorization credential for the DingTalk document connector. It is used only for creation or updates and is not returned in the response.
         shared_ptr<string> mcpKey_ {};
         // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
         shared_ptr<vector<string>> sourceUrls_ {};
@@ -478,17 +478,17 @@ namespace Models
 
 
     protected:
-      // The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. This value cannot be changed after creation.
+      // The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The value cannot be changed after creation.
       shared_ptr<string> connectorType_ {};
-      // The DingTalk configuration. This parameter is present only when the connector type is DINGTALK.
+      // Present only when the connector type is DingTalk.
       shared_ptr<Document::DingTalk> dingTalk_ {};
-      // The Feishu configuration. This parameter is present only when the connector type is FEISHU.
+      // Present only when the connector type is Feishu.
       shared_ptr<Document::Feishu> feishu_ {};
-      // The Lark configuration. This parameter is present only when the connector type is LARK.
+      // Present only when the connector type is Lark.
       shared_ptr<Document::Lark> lark_ {};
-      // The WeCom configuration. This parameter is present only when the connector type is WECOM.
+      // Present only when the connector type is WeCom.
       shared_ptr<Document::WeCom> weCom_ {};
-      // The Yuque configuration. This parameter is present only when the connector type is YUQUE.
+      // Present only when the connector type is Yuque.
       shared_ptr<Document::Yuque> yuque_ {};
     };
 
@@ -520,7 +520,7 @@ namespace Models
 
 
     protected:
-      // The DataWorks data source ID. The server uses this ID to resolve the associated workspace, environment, and data source type.
+      // The ID of the DataWorks data source. The server uses this ID to resolve the associated workspace, environment, and data source type.
       shared_ptr<int64_t> dataSourceId_ {};
     };
 
@@ -583,11 +583,11 @@ namespace Models
 
 
   protected:
-    // The complete configuration for Type=DATA_SOURCE.
+    // The full configuration for Type=DATA_SOURCE.
     shared_ptr<UpdateKnowledgeSourceRequest::DataSource> dataSource_ {};
     // The new description.
     shared_ptr<string> description_ {};
-    // The complete configuration for Type=DOCUMENT. Credentials are not returned after they are written.
+    // The full configuration for Type=DOCUMENT. Credentials are not returned in the response after being saved.
     shared_ptr<UpdateKnowledgeSourceRequest::Document> document_ {};
     // The ID of the knowledge base to which the source belongs.
     // 
@@ -595,9 +595,9 @@ namespace Models
     shared_ptr<string> knowledgeBaseId_ {};
     // The new name.
     shared_ptr<string> name_ {};
-    // The complete configuration for Type=PROJECT.
+    // The full configuration for Type=PROJECT.
     shared_ptr<UpdateKnowledgeSourceRequest::Project> project_ {};
-    // The source ID.
+    // The ID of the source.
     // 
     // This parameter is required.
     shared_ptr<string> sourceId_ {};

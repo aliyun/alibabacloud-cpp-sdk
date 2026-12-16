@@ -81,13 +81,12 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The unique ID of this request. You can use this ID to troubleshoot issues if errors occur.
+    // The unique ID of the request. You can use this ID to troubleshoot issues when an error occurs.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request succeeded. Valid values:
+    // Indicates whether the request was successful. Valid values:
     // 
-    // - true
-    // 
-    // - false
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

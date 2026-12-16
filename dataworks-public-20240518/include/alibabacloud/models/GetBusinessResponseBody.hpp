@@ -113,17 +113,17 @@ namespace Models
 
 
     protected:
-      // The ID of the business flow.
+      // The ID of the workflow.
       shared_ptr<int64_t> businessId_ {};
-      // The name of the business flow. The name must be unique within the same workspace.
+      // The name of the workflow. The workflow name must be unique within the same workspace.
       shared_ptr<string> businessName_ {};
-      // The description of the business flow.
+      // The description of the workflow.
       shared_ptr<string> description_ {};
-      // The Alibaba Cloud user ID of the business flow owner.
+      // The Alibaba Cloud user ID of the workflow owner.
       shared_ptr<string> owner_ {};
-      // The ID of the DataWorks workspace to which the business flow belongs.
+      // The ID of the DataWorks workspace to which the workflow belongs.
       shared_ptr<string> projectId_ {};
-      // The functional module to which the business flow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (Manual business flow).
+      // The functional module to which the workflow belongs. Valid values: `NORMAL` (Data Studio) and `MANUAL_BIZ` (manual workflow).
       shared_ptr<string> useType_ {};
     };
 
@@ -174,7 +174,7 @@ namespace Models
 
 
   protected:
-    // The details of the business flow.
+    // The details of the workflow.
     shared_ptr<GetBusinessResponseBody::Data> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
@@ -182,7 +182,7 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request ID. You can use the ID to troubleshoot issues when an error occurs.
+    // The request ID. It is used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call was successful. Valid values:
     // 

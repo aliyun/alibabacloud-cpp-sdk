@@ -910,8 +910,8 @@ namespace Models
                 // The threshold expression.
                 shared_ptr<string> expression_ {};
                 // The comparison operator. Valid values:
-                // - \\>
-                // - \\>=
+                // - \>
+                // - \>=
                 // - <
                 // - <=
                 // - !=
@@ -971,8 +971,8 @@ namespace Models
                 // The threshold expression.
                 shared_ptr<string> expression_ {};
                 // The comparison operator. Valid values:
-                // - \\>
-                // - \\>=
+                // - \>
+                // - \>=
                 // - <
                 // - <=
                 // - !=
@@ -1032,8 +1032,8 @@ namespace Models
                 // The check expression.
                 shared_ptr<string> expression_ {};
                 // The comparison operator. Valid values:
-                // - \\>
-                // - \\>=
+                // - \>
+                // - \>=
                 // - <
                 // - <=
                 // - !=

@@ -78,17 +78,17 @@ namespace Models
 
 
   protected:
-    // The cross-workspace deployment environment ID.
+    // The ID of the cross-workspace deployment environment.
     // 
     // This parameter is required.
     shared_ptr<int64_t> deploymentEnvironmentId_ {};
     // The deployment description.
     shared_ptr<string> description_ {};
-    // The list of top-level object IDs from the source workspace to be deployed. The list must contain one and only one object. Sub-objects of composite objects such as workflows are automatically included by the system.
+    // The list of top-level object IDs from the source workspace to be deployed. The list must contain exactly one object. Child objects of composite objects such as workflows are automatically included by the system.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> objectIds_ {};
-    // The workspace ID.
+    // The ID of the DataWorks workspace.
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};

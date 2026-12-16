@@ -150,9 +150,9 @@ namespace Models
 
 
         protected:
-          // The IDs of the scheduling tasks that trigger the data quality monitoring task when the trigger method is set to BySchedule.
+          // The IDs of the scheduled tasks that trigger the data quality scan. This parameter is required when the trigger method is BySchedule.
           shared_ptr<vector<int64_t>> taskIds_ {};
-          // The trigger method of the data quality monitoring task. Valid values:
+          // The trigger method of the data quality scan. Valid values:
           // - ByManual
           // - BySchedule
           shared_ptr<string> type_ {};
@@ -209,7 +209,7 @@ namespace Models
           shared_ptr<float> cu_ {};
           // The ID of the resource group.
           shared_ptr<string> id_ {};
-          // The ID of the image used for the run configuration.
+          // The ID of the image used for the runtime configuration.
           shared_ptr<string> image_ {};
         };
 
@@ -251,9 +251,9 @@ namespace Models
 
 
         protected:
-          // The parameter name.
+          // The name of the parameter.
           shared_ptr<string> name_ {};
-          // The parameter value.
+          // The value of the parameter.
           shared_ptr<string> value_ {};
         };
 
@@ -295,11 +295,11 @@ namespace Models
 
 
         protected:
-          // The condition that triggers the hook. Currently, only one expression syntax is supported:
+          // The trigger condition of the hook. When this condition is met, the hook is triggered. Currently, only one expression format is supported:
           // 
-          // * Specify multiple groups of rule severity types and rule check statuses. For example, `results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }` indicates that the condition is met if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn among the executed rules. The enum values of severity in the conditional expression are the same as those in the spec, and the enum values of status are the same as those in DataQualityResult.
+          // * Specify multiple groups of rule severity types and rule check statuses. For example, `results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }` indicates that when you execute the rules, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The enum values of severity in the conditional expression are the same as those in the specification, and the enum values of status are the same as those in DataQualityResult.
           shared_ptr<string> condition_ {};
-          // The hook type. Valid values:
+          // The type of the hook. Valid values:
           // - BlockTaskInstance
           shared_ptr<string> type_ {};
         };
@@ -378,14 +378,14 @@ namespace Models
 
 
           protected:
-            // The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:
+            // The type of the engine used. This parameter can be configured only when the EMR compute engine is used. Valid values:
             // - Hive
             // - Spark
             // - Kyuubi
             shared_ptr<string> engine_ {};
-            // The additional parameter settings when the Hive engine is used. Currently, only the queue can be configured by using mapreduce.job.queuename.
+            // The additional parameter settings when the Hive engine is used. Currently, you can only set the queue by using mapreduce.job.queuename.
             Darabonba::Json hiveConf_ {};
-            // The additional parameter settings when the Spark engine is used. Currently, only the queue can be configured by using spark.yarn.queue.
+            // The additional parameter settings when the Spark engine is used. Currently, you can only set the queue by using spark.yarn.queue.
             Darabonba::Json sparkConf_ {};
           };
 
@@ -421,7 +421,7 @@ namespace Models
           shared_ptr<string> envType_ {};
           // The name of the compute resource. This corresponds to the Name property in the ComputeResource data structure of the compute resource API.
           shared_ptr<string> name_ {};
-          // The additional runtime settings for the data quality monitoring task.
+          // The additional runtime settings of the data quality scan.
           shared_ptr<ComputeResource::Runtime> runtime_ {};
         };
 
@@ -545,39 +545,35 @@ namespace Models
 
 
       protected:
-        // The compute resource settings of the data quality monitoring task.
+        // The compute resource settings of the data quality scan.
         shared_ptr<Scan::ComputeResource> computeResource_ {};
-        // The time when the data quality monitoring task was created.
-        // 
-        // The value is a 13-digit number, such as `1706247622000`.
+        // The time when the data quality scan was created. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
-        // The user who created the data quality monitoring task.
+        // The user who created the data quality scan.
         shared_ptr<string> createUser_ {};
         // The description of the data quality check task. The description can be up to 65,535 characters in length.
         shared_ptr<string> description_ {};
-        // The configuration for hooks that run after the data quality monitor finishes.
+        // The hook configuration after the data quality scan finishes.
         shared_ptr<vector<Scan::Hooks>> hooks_ {};
-        // The ID of the data quality monitor.
+        // The ID of the data quality scan.
         shared_ptr<int64_t> id_ {};
-        // The time when the data quality monitoring task was updated.
-        // 
-        // The value is a 13-digit number, such as `1706247622000`.
+        // The time when the data quality scan was last modified. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> modifyTime_ {};
-        // The user who last updated the data quality monitoring task.
+        // The user who last updated the data quality scan.
         shared_ptr<string> modifyUser_ {};
         // The name of the data quality check task. The name can contain digits, letters, Chinese characters, and half-width or full-width punctuation marks, and can be up to 255 characters in length.
         shared_ptr<string> name_ {};
-        // The owner of the data quality monitoring task.
+        // The owner of the data quality scan.
         shared_ptr<string> owner_ {};
-        // The parameter settings of the data quality monitoring task.
+        // The parameter settings of the data quality scan.
         shared_ptr<vector<Scan::Parameters>> parameters_ {};
-        // The project ID.
+        // The ID of the project.
         shared_ptr<int64_t> projectId_ {};
-        // The resource group used when the data quality monitoring task runs.
+        // The resource group used when the data quality scan runs.
         shared_ptr<Scan::RuntimeResource> runtimeResource_ {};
-        // The spec of the data quality monitoring task. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
+        // The specification of the data quality scan. For more information, see [Data quality specification configuration](https://help.aliyun.com/document_detail/2963394.html).
         shared_ptr<string> spec_ {};
-        // The trigger configuration of the data quality monitoring task.
+        // The trigger configuration of the data quality scan.
         shared_ptr<Scan::Trigger> trigger_ {};
       };
 
@@ -657,7 +653,7 @@ namespace Models
         protected:
           // The final value used to compare with the threshold.
           shared_ptr<string> checkValue_ {};
-          // The baseline value from the referenced sample used to calculate CheckedValue.
+          // The baseline value that is used to calculate the CheckedValue based on the referenced sample.
           shared_ptr<string> referenceValue_ {};
           // The status of the final comparison result. Valid values:
           // - Pass
@@ -707,13 +703,11 @@ namespace Models
 
 
       protected:
-        // The time when the check result was generated.
-        // 
-        // The value is a 13-digit number, such as `1725506795000`.
+        // The time when the check result was generated. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
         // The details of the current check.
         shared_ptr<vector<Results::Details>> details_ {};
-        // The snapshot of the rule spec at the start of the check.
+        // The snapshot of the rule specification at the start of the check.
         shared_ptr<string> rule_ {};
         // The sample value used for the current check.
         shared_ptr<string> sample_ {};
@@ -764,9 +758,9 @@ namespace Models
 
 
       protected:
-        // The parameter name.
+        // The name of the parameter.
         shared_ptr<string> name_ {};
-        // The parameter value.
+        // The value of the parameter.
         shared_ptr<string> value_ {};
       };
 
@@ -829,23 +823,19 @@ namespace Models
 
 
     protected:
-      // The time when the data quality monitoring run started.
-      // 
-      // The value is a 13-digit number, such as `1706247622000`.
+      // The time when the scan run was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The time when the data quality monitoring run ended.
-      // 
-      // The value is a 13-digit number, such as `1706247622000`.
+      // The time when the scan run was last updated. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> finishTime_ {};
-      // The ID of the run record.
+      // The ID of the scan run.
       shared_ptr<int64_t> id_ {};
       // The parameter settings used during the actual run.
       shared_ptr<vector<DataQualityScanRun::Parameters>> parameters_ {};
-      // The check results for individual rules.
+      // The check results of each rule.
       shared_ptr<vector<DataQualityScanRun::Results>> results_ {};
-      // The snapshot of the data quality monitoring configuration at the start of the check.
+      // The snapshot of the data quality scan configuration at the start of the check.
       shared_ptr<DataQualityScanRun::Scan> scan_ {};
-      // The current run status. Valid values:
+      // The current status of the scan run. Valid values:
       // - Pass
       // - Running
       // - Error
@@ -873,7 +863,7 @@ namespace Models
 
 
   protected:
-    // The run record of the data quality monitor.
+    // The data quality scan run.
     shared_ptr<GetDataQualityScanRunResponseBody::DataQualityScanRun> dataQualityScanRun_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

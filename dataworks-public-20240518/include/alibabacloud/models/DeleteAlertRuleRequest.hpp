@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the custom rule.
+    // The ID of the alert rule to delete. You can obtain the ID from the `PagingInfo.AlertRules[].Id` field returned by the [ListAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAlertRules) operation.
     shared_ptr<int64_t> id_ {};
   };
 

@@ -189,36 +189,36 @@ namespace Models
         protected:
           // The code of the deployment stage.
           shared_ptr<string> code_ {};
-          // The description of the deployment stage.
+          // The description of the stage.
           shared_ptr<string> description_ {};
           // The additional supplementary information about the deployment stage.
           Darabonba::Json detail_ {};
-          // The error message returned when an error occurs during a deployment stage.
+          // The error message returned when an error occurs in the deployment stage.
           shared_ptr<string> message_ {};
-          // The name of the deployment stage.
+          // The name of the stage.
           shared_ptr<string> name_ {};
           // The status of the deployment stage.
           // 
           // Valid values:
           // 
-          // - Init: Initialized.
-          // - Running: Running.
-          // - Success: Succeeded.
-          // - Fail: Failed.
-          // - Termination: Terminated.
-          // - Cancel: Canceled.
+          // - Init: The stage is initialized.
+          // - Running: The stage is running.
+          // - Success: The stage succeeded.
+          // - Fail: The stage failed.
+          // - Termination: The stage is terminated.
+          // - Cancel: The stage is canceled.
           shared_ptr<string> status_ {};
           // The step number of the deployment stage.
           shared_ptr<int32_t> step_ {};
-          // The type of the deployment stage. This parameter categorizes the operation type of the deployment stage.
+          // The type of the deployment stage. This parameter classifies the operation type of the deployment stage.
           // 
           // Valid values:
           // 
-          // - Deploy: Deployment operation.
-          // - Check: Check operation.
-          // - Offline: Undeployment operation.
-          // - Build: Build operation.
-          // - Delete: Delete operation.
+          // - Deploy: The deployment operation.
+          // - Check: The check operation.
+          // - Offline: The offline operation.
+          // - Build: The build operation.
+          // - Delete: The delete operation.
           shared_ptr<string> type_ {};
         };
 
@@ -299,11 +299,11 @@ namespace Models
         shared_ptr<string> description_ {};
         // The ID of the deployment pipeline.
         shared_ptr<string> id_ {};
-        // The error message returned when an error occurs during a deployment stage.
+        // The error message returned when an error occurs in the deployment stage.
         shared_ptr<string> message_ {};
-        // The time when the deployment pipeline was updated.
+        // The update time.
         // 
-        // The value is a 13-digit timestamp, such as `1702736654000`.
+        // The value is a 13-digit number, such as `1702736654000`.
         shared_ptr<int64_t> modifyTime_ {};
         // The ID of the project.
         shared_ptr<int64_t> projectId_ {};
@@ -313,12 +313,12 @@ namespace Models
         // 
         // Valid values:
         // 
-        // - Init: Initialized.
-        // - Running: Running.
-        // - Success: Succeeded.
-        // - Fail: Failed.
-        // - Termination: Terminated.
-        // - Cancel: Canceled.
+        // - Init: The pipeline is initialized.
+        // - Running: The pipeline is running.
+        // - Success: The pipeline succeeded.
+        // - Fail: The pipeline failed.
+        // - Termination: The pipeline is terminated.
+        // - Cancel: The pipeline is canceled.
         shared_ptr<string> status_ {};
       };
 

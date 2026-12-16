@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The ID of the created image.
     shared_ptr<string> imageId_ {};
-    // The ID of the request. You can use the ID to query logs and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

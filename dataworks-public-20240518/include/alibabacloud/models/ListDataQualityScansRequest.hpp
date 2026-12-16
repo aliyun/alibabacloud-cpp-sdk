@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The data quality scan task name for fuzzy match.
+    // The name of the data quality check task. Fuzzy match is supported.
     shared_ptr<string> name_ {};
     // The page number. Default value: 1.
     // 
@@ -98,15 +98,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
-    // The list of sorting fields. Supports fields such as last modified time and creation time. Format: "SortField+SortOrder (Desc/Asc)", where Asc is the default. Valid values:
+    // The list of sort fields. You can sort by fields such as modification time and creation time. The format is SortField+SortOrder (Desc/Asc). The default value is Asc and can be omitted. Valid values for the sort field:
     // 
     // - ModifyTime (Desc/Asc)
-    // 
     // - CreateTime (Desc/Asc)
-    // 
     // - Id (Desc/Asc)
     shared_ptr<string> sortBy_ {};
-    // Fuzzy match for the monitored table name.
+    // The name of the monitored table. Fuzzy match is supported.
     shared_ptr<string> table_ {};
   };
 

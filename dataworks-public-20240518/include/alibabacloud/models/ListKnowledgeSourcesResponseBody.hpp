@@ -138,7 +138,7 @@ namespace Models
 
 
         protected:
-          // The environment type. This optional field restricts the read environment to Dev or Prod. If this field is not specified, it does not mean that you have the permissions to read both environments.
+          // Optional. Limits the read environment to Dev or Prod. If this field is not specified, it does not grant permissions to read both environments.
           shared_ptr<string> envType_ {};
           // The ID of the DataWorks workspace. This field is used to locate the source.
           shared_ptr<int64_t> projectId_ {};
@@ -261,9 +261,9 @@ namespace Models
 
 
             protected:
-              // The URL of the team site.
+              // The team site address.
               shared_ptr<string> host_ {};
-              // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
+              // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.
               shared_ptr<vector<string>> sourceUrls_ {};
               // The team ID verified by the server.
               shared_ptr<string> teamId_ {};
@@ -284,7 +284,7 @@ namespace Models
 
 
           protected:
-            // The Yuque team configurations. Each team independently selects the synchronization scope.
+            // The Yuque team configurations. Each team independently selects its synchronization scope.
             shared_ptr<vector<Yuque::Teams>> teams_ {};
           };
 
@@ -349,7 +349,7 @@ namespace Models
             protected:
               // The identity of the shared space.
               shared_ptr<string> spaceId_ {};
-              // The display name verified by the server. This field is not used for identity verification.
+              // The display name verified by the server. This field is not used to determine identity.
               shared_ptr<string> spaceName_ {};
             };
 
@@ -372,9 +372,9 @@ namespace Models
 
 
           protected:
-            // The ID of the WeCom bot.
+            // The WeCom bot ID.
             shared_ptr<string> botId_ {};
-            // The selected shared spaces, including their identities and display names.
+            // The selected shared spaces, along with their identities and display names.
             shared_ptr<vector<WeCom::Spaces>> spaces_ {};
           };
 
@@ -418,9 +418,9 @@ namespace Models
 
 
           protected:
-            // The Feishu or Lark application ID. This is not the AppSecret.
+            // The Feishu/Lark application ID. This is not the AppSecret.
             shared_ptr<string> appId_ {};
-            // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
+            // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.
             shared_ptr<vector<string>> sourceUrls_ {};
           };
 
@@ -464,9 +464,9 @@ namespace Models
 
 
           protected:
-            // The Feishu or Lark application ID. This is not the AppSecret.
+            // The Feishu/Lark application ID. This is not the AppSecret.
             shared_ptr<string> appId_ {};
-            // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
+            // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.
             shared_ptr<vector<string>> sourceUrls_ {};
           };
 
@@ -510,9 +510,9 @@ namespace Models
 
 
           protected:
-            // The Feishu or Lark application ID. This is not the AppSecret.
+            // The Feishu/Lark application ID. This is not the AppSecret.
             shared_ptr<string> appId_ {};
-            // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
+            // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual accessible scope is determined by the connector and authorization.
             shared_ptr<vector<string>> sourceUrls_ {};
           };
 
@@ -579,19 +579,19 @@ namespace Models
 
 
         protected:
-          // The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, or YUQUE. The connector type cannot be changed after the source is created.
+          // The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, or YUQUE. The connector type cannot be changed after creation.
           shared_ptr<string> connectorType_ {};
-          // Indicates whether the credentials required by the connector are configured. This field is read-only, and the credential content or ciphertext is not returned.
+          // Indicates whether the credentials required by the connector are configured. This field is read-only and does not return the credential content or ciphertext.
           shared_ptr<bool> credentialConfigured_ {};
-          // The DingTalk configuration. This field is available only when the connector type is DingTalk.
+          // This field is present only when the connector is DingTalk.
           shared_ptr<Document::DingTalk> dingTalk_ {};
-          // The Feishu configuration. This field is available only when the connector type is Feishu.
+          // This field is present only when the connector is Feishu.
           shared_ptr<Document::Feishu> feishu_ {};
-          // The Lark configuration. This field is available only when the connector type is Lark.
+          // This field is present only when the connector is Lark.
           shared_ptr<Document::Lark> lark_ {};
-          // The WeCom configuration. This field is available only when the connector type is WeCom.
+          // This field is present only when the connector is WeCom.
           shared_ptr<Document::WeCom> weCom_ {};
-          // The Yuque configuration. This field is available only when the connector type is Yuque.
+          // This field is present only when the connector is Yuque.
           shared_ptr<Document::Yuque> yuque_ {};
         };
 
@@ -623,7 +623,7 @@ namespace Models
 
 
         protected:
-          // The ID of the DataWorks data source. The server uses this ID to resolve the workspace, environment, and data source type.
+          // The ID of the DataWorks data source. The server uses this ID to parse the associated workspace, environment, and data source type.
           shared_ptr<int64_t> dataSourceId_ {};
         };
 
@@ -714,23 +714,23 @@ namespace Models
 
 
       protected:
-        // The creation time. The value is a UNIX timestamp in milliseconds.
+        // The creation time. The value is a timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
         // The creator. This field is written by the server.
         shared_ptr<string> createUser_ {};
-        // The data source information. This field is available only when Type is set to DATA_SOURCE.
+        // This field is present only when Type is set to DATA_SOURCE.
         shared_ptr<Sources::DataSource> dataSource_ {};
-        // The optional description of the purpose.
+        // The description of the purpose. This field is optional.
         shared_ptr<string> description_ {};
-        // The document information. This field is available only when Type is set to DOCUMENT.
+        // This field is present only when Type is set to DOCUMENT.
         shared_ptr<Sources::Document> document_ {};
-        // The ID of the knowledge base to which the source belongs. The source cannot be migrated to another knowledge base after it is created.
+        // The ID of the knowledge base to which the source belongs. The source cannot be migrated to another knowledge base after creation.
         shared_ptr<string> knowledgeBaseId_ {};
-        // The last modification time. The value is a UNIX timestamp in milliseconds.
+        // The last modification time. The value is a timestamp in milliseconds.
         shared_ptr<int64_t> modifyTime_ {};
         // The name used to identify the source.
         shared_ptr<string> name_ {};
-        // The project information. This field is available only when Type is set to PROJECT.
+        // This field is present only when Type is set to PROJECT.
         shared_ptr<Sources::Project> project_ {};
         // The stable source ID generated by the service.
         shared_ptr<string> sourceId_ {};
@@ -757,7 +757,7 @@ namespace Models
 
 
     protected:
-      // The pagination token for the next page. If no next page exists, the value is null.
+      // The pagination token for the next page. If there is no next page, the value is null.
       shared_ptr<string> nextToken_ {};
       // The knowledge sources that you have permission to read on the current page.
       shared_ptr<vector<Data::Sources>> sources_ {};
@@ -812,13 +812,13 @@ namespace Models
   protected:
     // The business error code. This code is used to determine the error type when the request fails.
     shared_ptr<string> code_ {};
-    // The business data returned when the request is successful.
+    // The business data returned if the request is successful.
     shared_ptr<ListKnowledgeSourcesResponseBody::Data> data_ {};
     // The maximum number of entries per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The error message returned when the request fails.
+    // The secure error message returned when the request fails.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request, which can be used to troubleshoot issues.
+    // The unique identifier of the request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

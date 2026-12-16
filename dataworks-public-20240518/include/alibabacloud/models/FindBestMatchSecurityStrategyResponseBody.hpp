@@ -315,7 +315,7 @@ namespace Models
             shared_ptr<string> displayName_ {};
             // The **English display name**.
             shared_ptr<string> displayNameEn_ {};
-            // Indicates whether the control item is **enabled**.
+            // **Indicates whether** the control item is enabled.
             shared_ptr<bool> enable_ {};
             // The default value for Enterprise Edition.
             Darabonba::Json enterpriseEditionDefaultValue_ {};
@@ -329,7 +329,7 @@ namespace Models
             Darabonba::Json standardEditionDefaultValue_ {};
             // The valid value range [min, max] for Standard Edition.
             shared_ptr<vector<int32_t>> standardEditionIntervalValue_ {};
-            // The **user-configured value. The data type depends on the ControllerValueType**.
+            // The **user-configured value**. The data type depends on ControllerValueType.
             Darabonba::Json userConfigValue_ {};
           };
 
@@ -420,7 +420,7 @@ namespace Models
           shared_ptr<string> name_ {};
           // The display name of the system policy.
           shared_ptr<string> systemPolicyDisplayName_ {};
-          // The system policy name. If this parameter is not empty, automatic creation of a default policy is triggered.
+          // The system policy name. If this parameter is not empty, automatic creation of a default policy is performed.
           shared_ptr<string> systemPolicyName_ {};
         };
 
@@ -552,7 +552,7 @@ namespace Models
         shared_ptr<string> creator_ {};
         // The **policy description**.
         shared_ptr<string> description_ {};
-        // Indicates whether the policy is **enabled**.
+        // **Indicates whether** the policy is enabled.
         shared_ptr<bool> enabled_ {};
         // The **policy ID**.
         shared_ptr<int64_t> id_ {};

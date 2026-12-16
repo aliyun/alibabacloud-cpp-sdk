@@ -151,46 +151,47 @@ namespace Models
         // The rule expression in JSON string format.
         // 
         // 1. Rename rule (Rename)
-        // - Example: {"expression":"${srcDatasourceName}_${srcDatabaseName}_0922"}
-        // - expression: the expression for the rename transformation rule. Supported variables in the expression include: ${srcDatasourceName} (source data source name), ${srcDatabaseName} (source database name), and ${srcTableName} (source table name).
+        //  - Example: {"expression":"${srcDatasourceName}_${srcDatabaseName}_0922" }
+        //   - expression: the expression for the rename transformation rule. Supported variables in the expression include: ${srcDatasourceName} (source data source name), ${srcDatabaseName} (source database name), and ${srcTableName} (source table name).
         // 
-        // 2. Add column rule (AddColumn)
+        // 2. Add column rule (AddColumn) 
         // - Example: {"columns":[{"columnName":"my_add_column","columnValueType":"Constant","columnValue":"123"}]}
         // - If not specified, the default rule is to add no columns and perform no replication.
-        // - columnName: the name of the appended column.
-        // - columnValueType: the value type of the appended column. Valid values: Constant and Variable.
-        // - columnValue: the value of the appended column. When columnValueType is Constant, the value is a custom constant of the String type. When columnValueType is Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).
+        // - columnName: the name of the added column.
+        // - columnValueType: the value type of the added column. Valid values: Constant and Variable.
+        // - columnValue: the value of the added column. When columnValueType is set to Constant, the value is a custom constant of the String type. When columnValueType is set to Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).
         // 
         // 3. Specify the primary key column names for the destination table (DefinePrimaryKey)
         // - Example: {"columns":["ukcolumn1","ukcolumn2"]}
         // - If not specified, the source primary key columns are used by default.
         // - When the destination is an existing table: the data integration system does not modify the destination table schema. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.
-        // - When the destination is a table to be created automatically: the data integration system automatically creates the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.
+        // - When the destination uses automatic table creation: the data integration system automatically creates the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.
         // 
         // 4. DML handling rule (HandleDml)
         // - Example:
         // {"dmlPolicies":[{"dmlType":"Delete","dmlAction":"Filter","filterCondition":"id > 1"}]}
         // - If not specified, the default rule is Normal for Insert, Update, and Delete.
         // - dmlType: the DML operations type. Valid values: Insert, Update, and Delete.
-        // - dmlAction: the DML handling policy. Valid values: Normal (normal processing), Ignore (ignore), Filter (conditional normal processing, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).
-        // - filterCondition: the DML filter condition, used when dmlAction is Filter.
+        // - dmlAction: the DML handling policy. Valid values: Normal (normal handling), Ignore (ignore), Filter (conditional normal handling, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).
+        // - filterCondition: the DML filter condition, used when dmlAction is set to Filter.
+        // 
         // 
         // 5. Incremental condition (DefineIncrementalCondition)
         // - Example:
-        // {"where":"id > 0"}
+        // {"where":"id > 0"} 
         // - Specifies the incremental filter condition.
         // 
         // 6. Periodic scheduling parameters (DefineCycleScheduleSettings)
         // - Example:
         // {"cronExpress":" * * * * * *", "cycleType":"1"}
-        // - Specifies the scheduling parameters for the scheduled task.
+        // - Specifies the scheduling parameters for the periodic task.
         // 
         // 7. Specify the partition key (DefinePartitionKey)
         // - Example:
-        // {"columns":["id"]}
+        // {"columns":["id"]} 
         // - Specifies the partition key.
         shared_ptr<string> ruleExpression_ {};
-        // The rule name. The rule name must be unique under a specific combination of action type and target type.
+        // The name of the rule. The rule name must be unique under a specific combination of action type and target type.
         shared_ptr<string> ruleName_ {};
         // The target type of the action. Valid values:
         // - Table: table.
@@ -273,7 +274,7 @@ namespace Models
           // - AddColumn: adds a column.
           // - HandleDml: handles DML operations.
           shared_ptr<string> ruleActionType_ {};
-          // The rule name. The rule name must be unique when the action type and the target type of the action are the same.
+          // The name of the rule. The rule name must be unique when the action type and the target type of the action are the same.
           shared_ptr<string> ruleName_ {};
           // The target type of the action. Valid values:
           // - Table: table.
@@ -575,7 +576,7 @@ namespace Models
         protected:
           // The number of CUs of the data integration resource group used for real-time synchronization.
           shared_ptr<double> requestedCu_ {};
-          // The name of the data integration resource group used for real-time tasks.
+          // The name of the data integration resource group used by the real-time task.
           shared_ptr<string> resourceGroupIdentifier_ {};
         };
 
@@ -657,7 +658,7 @@ namespace Models
         shared_ptr<ResourceSettings::OfflineResourceSettings> offlineResourceSettings_ {};
         // The real-time synchronization resources.
         shared_ptr<ResourceSettings::RealtimeResourceSettings> realtimeResourceSettings_ {};
-        // The scheduling resource.
+        // The scheduling resources.
         shared_ptr<ResourceSettings::ScheduleResourceSettings> scheduleResourceSettings_ {};
       };
 
@@ -726,7 +727,7 @@ namespace Models
 
 
         protected:
-          // The setting name. Valid values:
+          // The name of the setting. Valid values:
           // - src.offline.datasource.max.connection: the maximum number of connections to the source for batch tasks.
           // - dst.offline.truncate: specifies whether to truncate the destination table.
           // - runtime.offline.speed.limit.enable: specifies whether to enable throttling for batch tasks.
@@ -736,7 +737,7 @@ namespace Models
           // - runtime.realtime.failover.minute.dataxcdc: the wait time in minutes before restarting after a failover failure.
           // - runtime.realtime.failover.times.dataxcdc: the number of restart attempts after a failover failure.
           shared_ptr<string> name_ {};
-          // The setting value.
+          // The value of the setting.
           shared_ptr<string> value_ {};
         };
 
@@ -779,11 +780,13 @@ namespace Models
 
         protected:
           // The handling action. Valid values:
+          // 
           // - Ignore: ignores the DDL statement.
           // - Critical: reports an error.
-          // - Normal: processes the DDL statement normally.
+          // - Normal: handles the DDL statement normally.
           shared_ptr<string> action_ {};
           // The DDL type. Valid values:
+          // 
           // - RenameColumn: renames a column.
           // - ModifyColumn: modifies a column.
           // - CreateTable: creates a table.
@@ -832,7 +835,7 @@ namespace Models
         protected:
           // The synchronization type that requires periodic scheduling. Valid values:
           // - Full: full data synchronization.
-          // - OfflineIncremental: batch incremental synchronization.
+          // - OfflineIncremental: batch incremental data synchronization.
           shared_ptr<string> cycleMigrationType_ {};
           // The scheduling parameters.
           shared_ptr<string> scheduleParameters_ {};
@@ -876,9 +879,9 @@ namespace Models
 
 
         protected:
-          // The destination data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, and binary. Data types vary based on the data source type.
+          // The destination data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, or binary. Data types vary based on the data source type.
           shared_ptr<string> destinationDataType_ {};
-          // The source data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, and binary. Data types vary based on the data source type.
+          // The source data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, or binary. Data types vary based on the data source type.
           shared_ptr<string> sourceDataType_ {};
         };
 
@@ -929,17 +932,19 @@ namespace Models
 
       protected:
         // The channel-related task settings. You can configure specific channels. Currently, Holo2Holo (synchronization from Hologres to Hologres) and Holo2Kafka (synchronization from Hologres to Kafka) are supported.
-        // 1. Holo2Kafka
-        // - Example: {"destinationChannelSettings":{"kafkaClientProperties":[{"key":"linger.ms","value":"100"}],"keyColumns":["col3"],"writeMode":"canal"}}
+        //  1. Holo2Kafka
+        //  - Example: {"destinationChannelSettings":{"kafkaClientProperties":[{"key":"linger.ms","value":"100"}],"keyColumns":["col3"],"writeMode":"canal"}}
         // - kafkaClientProperties: the Kafka producer parameters used when writing data to Kafka.
         // - keyColumns: the Kafka columns to which data is written.
         // - writeMode: the format in which data is written to Kafka. Valid values: json and canal.
         // 
-        // 2. Holo2Holo
-        // - Example: {"destinationChannelSettings":{"conflictMode":"replace","dynamicColumnAction":"replay","writeMode":"replay"}}
+        //  2. Holo2Holo 
+        // 
+        //    - Example: {"destinationChannelSettings":{"conflictMode":"replace","dynamicColumnAction":"replay","writeMode":"replay"}}
+        // 
         // - conflictMode: the conflict handling policy when writing data to Hologres. Valid values: replace (overwrite) and ignore (ignore).
-        // - writeMode: the method used to write data to Hologres. Valid values: replay and insert.
-        // - dynamicColumnAction: the method used to write dynamic columns to Hologres. Valid values: replay, insert, and ignore.
+        // - writeMode: the method used to write data to Hologres. Valid values: replay (replay) and insert (insert).
+        // - dynamicColumnAction: the method used to write dynamic columns to Hologres. Valid values: replay (replay), insert (insert), and ignore (ignore).
         shared_ptr<string> channelSettings_ {};
         // The column type mappings.
         shared_ptr<vector<JobSettings::ColumnDataTypeSettings>> columnDataTypeSettings_ {};
@@ -1128,37 +1133,41 @@ namespace Models
       shared_ptr<vector<PagingInfo::DestinationDataSourceSettings>> destinationDataSourceSettings_ {};
       // The type of the destination data source. Valid values: Hologres, OSS-HDFS, OSS, MaxCompute, LogHub, StarRocks, DataHub, AnalyticDB_For_MySQL, Kafka, and Hive.
       shared_ptr<string> destinationDataSourceType_ {};
-      // The task ID.
+      // The ID of the task.
       shared_ptr<int64_t> id_ {};
-      // The task name.
+      // The name of the task.
       shared_ptr<string> jobName_ {};
       // The runtime settings.
       shared_ptr<PagingInfo::JobSettings> jobSettings_ {};
-      // The task status. Valid values:
-      // - Finished: the task ran successfully and has finished.
-      // - Failed: the task failed to run.
-      // - Running: the task is running.
-      // - Initialized: the task is initialized but not started.
-      // - Stopping: the task is being stopped.
-      // - Stop: the task is stopped.
+      // The status of the task.
+      // Synchronization status. Valid values:
+      // - Finished: The task is completed successfully.
+      // - Failed: The task failed.
+      // - Running: The task is running.
+      // - Initialized: The task is initialized but not started.
+      // - Stopping: The task is being stopped.
+      // - Stop: The task is stopped.
       shared_ptr<string> jobStatus_ {};
       // The task type. Valid values:
-      // - DatabaseRealtimeMigration: performs stream synchronization for multiple tables across multiple source databases. Supports full data only, incremental data only, or both full and incremental data.
-      // - DatabaseOfflineMigration: performs batch synchronization for multiple tables across multiple source databases. Supports full data only, incremental data only, or both full and incremental data.
-      // - SingleTableRealtimeMigration: performs stream synchronization for a single source table.
+      // 
+      // - DatabaseRealtimeMigration: real-time synchronization for the entire database. Synchronizes multiple tables from multiple source databases in streaming mode. Supports full data only, incremental data only, or both full and incremental data.
+      // 
+      // - DatabaseOfflineMigration: batch synchronization for the entire database. Synchronizes multiple tables from multiple source databases in batch mode. Supports full data only, incremental data only, or both full and incremental data.
+      // 
+      // - SingleTableRealtimeMigration: real-time synchronization for a single table. Synchronizes a single source table in streaming mode.
       shared_ptr<string> jobType_ {};
       // The synchronization type. Valid values:
-      // - FullAndRealtimeIncremental: full and real-time incremental synchronization (real-time synchronization for the entire database).
-      // - RealtimeIncremental: real-time incremental synchronization (real-time synchronization for a single table).
+      // - FullAndRealtimeIncremental: full and real-time incremental data synchronization (real-time synchronization for the entire database).
+      // - RealtimeIncremental: real-time incremental data synchronization (real-time synchronization for a single table).
       // - Full: full data synchronization (batch synchronization for the entire database).
-      // - OfflineIncremental: batch incremental synchronization (batch synchronization for the entire database).
-      // - FullAndOfflineIncremental: full and batch incremental synchronization (batch synchronization for the entire database).
+      // - OfflineIncremental: batch incremental data synchronization (batch synchronization for the entire database).
+      // - FullAndOfflineIncremental: full and batch incremental data synchronization (batch synchronization for the entire database).
       shared_ptr<string> migrationType_ {};
-      // The task owner.
+      // The owner of the task.
       shared_ptr<string> owner_ {};
       // The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace configuration page to obtain the workspace ID.
       // 
-      // This parameter specifies the DataWorks workspace used for this API call.
+      // This parameter specifies the DataWorks workspace for the current API operation.
       shared_ptr<int64_t> projectId_ {};
       // The resource settings.
       shared_ptr<PagingInfo::ResourceSettings> resourceSettings_ {};
@@ -1166,7 +1175,7 @@ namespace Models
       shared_ptr<vector<PagingInfo::SourceDataSourceSettings>> sourceDataSourceSettings_ {};
       // The type of the source data source. Valid values: PolarDB, MySQL, Kafka, LogHub, Hologres, Oracle, OceanBase, MongoDB, RedShift, Hive, SQLServer, Doris, and ClickHouse.
       shared_ptr<string> sourceDataSourceType_ {};
-      // The list of synchronization object transformation mappings. Each element in the list describes a set of source object selection rules and a list of transformation rules applied to the selected synchronization objects.
+      // The list of transformation mappings for synchronization objects. Each element in the list describes a set of source object selection rules and a list of transformation rules applied to the selected synchronization objects.
       // 
       // > [
       //   {
@@ -1207,7 +1216,7 @@ namespace Models
       //     "RuleName":"my_database_rename_rule",
       //     "RuleActionType":"Rename",
       //     "RuleTargetType":"Schema",
-      //     "RuleExpression":"{\\"expression\\":\\"${srcDatasoureName}_${srcDatabaseName}\\"}"
+      //     "RuleExpression":"{\"expression\":\"${srcDatasoureName}_${srcDatabaseName}\"}"
       //   }
       // ]
       shared_ptr<vector<PagingInfo::TransformationRules>> transformationRules_ {};
@@ -1232,9 +1241,9 @@ namespace Models
 
 
   protected:
-    // The pagination information.
+    // The configuration details of the synchronization task.
     shared_ptr<GetDIJobResponseBody::PagingInfo> pagingInfo_ {};
-    // The request ID. You can use the ID to locate logs and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

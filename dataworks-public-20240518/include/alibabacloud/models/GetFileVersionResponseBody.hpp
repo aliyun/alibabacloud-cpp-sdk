@@ -182,43 +182,39 @@ namespace Models
       shared_ptr<string> changeType_ {};
       // The description of this file version.
       shared_ptr<string> comment_ {};
-      // The timestamp when the file version was generated, in milliseconds.
+      // The millisecond timestamp when the file version was generated.
       shared_ptr<int64_t> commitTime_ {};
-      // The Alibaba Cloud user ID that generated this file version.
+      // The ID of the Alibaba Cloud user that generated this file version.
       shared_ptr<string> commitUser_ {};
-      // The file code that generated this file version.
+      // The file code in this version.
       shared_ptr<string> fileContent_ {};
-      // The name of the file that generated this file version.
+      // The file name in this version.
       shared_ptr<string> fileName_ {};
-      // The basic file information when this file version was generated.
+      // The basic properties of the file in this version.
       shared_ptr<string> filePropertyContent_ {};
       // The version of the file.
       shared_ptr<int32_t> fileVersion_ {};
-      // Indicates whether this file version is the latest version in the production environment. Valid values:
-      // - true: The version is the latest version.
-      // - false: The version is not the latest version.
+      // Indicates whether this file version is the latest version in the current production environment. Valid values:
+      // - true: It is the latest version.
+      // - false: It is not the latest version.
       shared_ptr<bool> isCurrentProd_ {};
       // The scheduling configuration when this file version was generated.
       shared_ptr<string> nodeContent_ {};
-      // The ID of the scheduling node associated with the file version when it was generated.
+      // The ID of the scheduling node that corresponds to the file version when it was generated.
       shared_ptr<int64_t> nodeId_ {};
       // The current status of the file version. Valid values:
-      // - COMMITTING: The version is being committed.
-      // - COMMITTED or CHECK_OK: The version has been committed.
-      // - PACKAGED: The version is ready for deployment.
-      // - DEPLOYING: The version is being deployed.
-      // - DEPLOYED: The version has been deployed.
-      // - CANCELLED: The deployment has been canceled.
+      // - COMMITTING: committing
+      // - COMMITTED or CHECK_OK: committed
+      // - PACKAGED: ready for deployment
+      // - DEPLOYING: deploying
+      // - DEPLOYED: deployed
+      // - CANCELLED: canceled
       shared_ptr<string> status_ {};
       // The functional module to which the file belongs. Valid values:
-      // 
-      // 
-      // 
-      // 
-      // - 0: NORMAL (Data Studio)
-      // - 1: MANUAL (manual node)
+      // - 0: NORMAL (DataStudio)
+      // - 1: MANUAL (manual task)
       // - 2: MANUAL_BIZ (manual workflow)
-      // - 3: SKIP (dry-run scheduling in Data Studio)
+      // - 3: SKIP (dry-run scheduling in DataStudio)
       // - 10: ADHOCQUERY (ad hoc query)
       // - 30: COMPONENT (component management)
       shared_ptr<string> useType_ {};
@@ -279,7 +275,7 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The unique ID of the request. You can use this ID to troubleshoot issues.
+    // The unique ID of the request. You can use the ID to troubleshoot issues when an error occurs.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call was successful. Valid values:
     // - true: The call was successful.

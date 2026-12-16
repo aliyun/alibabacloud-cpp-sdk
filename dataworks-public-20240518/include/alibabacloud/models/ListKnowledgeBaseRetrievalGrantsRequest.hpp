@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The knowledge base ID.
+    // The ID of the knowledge base.
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeBaseId_ {};
-    // The number of entries per page. This parameter is optional. Default value: 20. Valid values: 1 to 100.
+    // The number of entries per page. Default value: 20. Valid values: 1 to 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The cursor returned from the previous page. Do not specify this parameter for the first request.
+    // The pagination token returned from the previous call. Do not specify this parameter for the first request.
     shared_ptr<string> nextToken_ {};
-    // The type of the principal that receives the share. This parameter is optional. Default value: USER. Only USER is supported in the initial release.
+    // The type of principal receiving the share. This field is optional and defaults to `USER`, the only supported value in the initial release.
     shared_ptr<string> principalType_ {};
   };
 

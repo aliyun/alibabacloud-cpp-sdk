@@ -369,12 +369,12 @@ namespace Models
           protected:
             // The comparison operator. Valid values:
             // 
-            // *   \\>
-            // *   \\>=
+            // *   \>
+            // *   \>=
             // *   <
             // *   <=
             // *   !=
-            // *   \\=
+            // *   \=
             shared_ptr<string> operator_ {};
             // The threshold value.
             shared_ptr<string> value_ {};
@@ -420,12 +420,12 @@ namespace Models
           protected:
             // The comparison operator. Valid values:
             // 
-            // *   \\>
-            // *   \\>=
+            // *   \>
+            // *   \>=
             // *   <
             // *   <=
             // *   !=
-            // *   \\=
+            // *   \=
             shared_ptr<string> operator_ {};
             // The threshold value.
             shared_ptr<string> value_ {};
@@ -471,12 +471,12 @@ namespace Models
           protected:
             // The comparison operator. Valid values:
             // 
-            // *   \\>
-            // *   \\>=
+            // *   \>
+            // *   \>=
             // *   <
             // *   <=
             // *   !=
-            // *   \\=
+            // *   \=
             shared_ptr<string> operator_ {};
             // The threshold value.
             shared_ptr<string> value_ {};

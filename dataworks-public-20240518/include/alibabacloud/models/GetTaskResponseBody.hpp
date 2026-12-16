@@ -172,26 +172,24 @@ namespace Models
 
 
       protected:
-        // The CRON expression of the task. This parameter takes effect only if the Type parameter is set to Scheduler.
+        // The cron expression. This parameter takes effect only when Type is set to Scheduler.
         shared_ptr<string> cron_ {};
-        // The end time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+        // The expiration time of the cycle trigger. This parameter takes effect only when Type is set to Scheduler.
+        // 
+        // The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
         shared_ptr<string> endTime_ {};
-        // The running mode of the task after it is triggered. This parameter takes effect only if the Type parameter is set to Scheduler. Valid values:
-        // 
-        // 
-        // 
-        // 
-        // - Pause: paused
-        // - Skip: dry run
-        // - Normal: normal operation
+        // The running mode when triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
+        // - Pause: Paused.
+        // - Skip: Dry run.
+        // - Normal: Normal execution.
         shared_ptr<string> recurrence_ {};
-        // The start time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+        // The time when periodic triggering starts. This parameter applies only when `Type` is set to `Scheduler`.
+        // 
+        // The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. This example does not include a time zone identifier.
         shared_ptr<string> startTime_ {};
         // The trigger type. Valid values:
-        // 
-        // - Scheduler: periodic scheduling
-        // 
-        // - Manual: manual scheduling
+        // - Scheduler: Triggered by a scheduling cycle.
+        // - Manual: Triggered manually.
         shared_ptr<string> type_ {};
       };
 
@@ -386,26 +384,24 @@ namespace Models
 
 
           protected:
-            // The CRON expression of the task. This parameter takes effect only if the Type parameter is set to Scheduler.
+            // The cron expression. This parameter takes effect only when Type is set to Scheduler.
             shared_ptr<string> cron_ {};
-            // The end time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+            // The expiration time of the cycle trigger. This parameter takes effect only when Type is set to Scheduler.
+            // 
+            // The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
             shared_ptr<string> endTime_ {};
-            // The running mode of the task after it is triggered. This parameter takes effect only if the Type parameter is set to Scheduler. Valid values:
-            // 
-            // 
-            // 
-            // 
-            // - Pause: paused
-            // - Skip: dry run
-            // - Normal: normal operation
+            // The running mode when triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
+            // - Pause: Paused.
+            // - Skip: Dry run.
+            // - Normal: Normal execution.
             shared_ptr<string> recurrence_ {};
-            // The start time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+            // The time when periodic triggering starts. This parameter applies only when `Type` is set to `Scheduler`.
+            // 
+            // The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. This example does not include a time zone identifier.
             shared_ptr<string> startTime_ {};
             // The trigger type. Valid values:
-            // 
-            // - Scheduler: periodic scheduling
-            // 
-            // - Manual: manual scheduling
+            // - Scheduler: Triggered by a scheduling cycle.
+            // - Manual: Triggered manually.
             shared_ptr<string> type_ {};
           };
 
@@ -456,11 +452,11 @@ namespace Models
 
 
           protected:
-            // The number of CUs configured for task running.
+            // The compute unit (CU) consumption configured for task execution.
             shared_ptr<string> cu_ {};
-            // The ID of the image configured for task running.
+            // The ID of the image configured for task execution.
             shared_ptr<string> image_ {};
-            // The ID of the resource group for scheduling configured for task running.
+            // The identifier of the scheduling resource group configured for task execution.
             shared_ptr<string> resourceGroupId_ {};
           };
 
@@ -665,59 +661,52 @@ namespace Models
         protected:
           // The baseline ID.
           shared_ptr<int64_t> baselineId_ {};
-          // The creation time.
+          // The creation time. The value is a 13-digit number, such as `1710239005403`.
           shared_ptr<int64_t> createTime_ {};
-          // The account ID of the creator.
+          // The account ID of the user who created the task.
           shared_ptr<string> createUser_ {};
-          // The information about the associated data source.
+          // The associated data source information.
           shared_ptr<SubTasksItem::DataSource> dataSource_ {};
-          // The description of the task.
+          // The description.
           shared_ptr<string> description_ {};
-          // The environment of the workspace. Valid values:
-          // 
-          // - Prod: production environment
-          // 
-          // - Dev: development environment
+          // The project environment. Valid values:
+          // - Prod: production
+          // - Dev: development
           shared_ptr<string> envType_ {};
-          // The task ID.
+          // The unique identifier of the task.
           shared_ptr<int64_t> id_ {};
-          // The modification time.
+          // The update time. The value is a 13-digit number, such as `1710239005403`.
           shared_ptr<int64_t> modifyTime_ {};
-          // The account ID of the modifier.
+          // The account ID of the user who updated the task.
           shared_ptr<string> modifyUser_ {};
           // The name of the task.
           shared_ptr<string> name_ {};
           // The account ID of the task owner.
           shared_ptr<string> owner_ {};
-          // The priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+          // The task priority. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
           shared_ptr<int32_t> priority_ {};
-          // The environment of the workspace. This parameter is deprecated and replaced by the EnvType parameter. Valid values:
-          // 
-          // - Prod: production environment
-          // 
-          // - Dev: development environment
+          // The project environment. **[Deprecated]** Use EnvType instead. Valid values:
+          // - Prod: production
+          // - Dev: development
           shared_ptr<string> projectEnv_ {};
-          // The workspace ID.
+          // The ID of the DataWorks workspace.
           shared_ptr<int64_t> projectId_ {};
-          // The rerun interval. Unit: seconds.
+          // The retry time interval in seconds.
           shared_ptr<int32_t> rerunInterval_ {};
-          // The rerun mode. Valid values:
-          // 
-          // - AllDenied: The task cannot be rerun regardless of whether the task is successfully run or fails to be run.
-          // 
-          // - FailureAllowed: The task can be rerun only after it fails to be run.
-          // 
-          // - AllAllowed: The task can be rerun regardless of whether the task is successfully run or fails to be run.
+          // The configuration that specifies whether the task can be rerun. Valid values:
+          // - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
+          // - FailureAllowed: The task can be rerun only when it fails.
+          // - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
           shared_ptr<string> rerunMode_ {};
-          // The number of times that the task is rerun. This parameter takes effect only if the RerunMode parameter is set to AllAllowed or FailureAllowed.
+          // The number of retries. This parameter takes effect only when the task is configured to allow reruns.
           shared_ptr<int32_t> rerunTimes_ {};
-          // The runtime environment configuration of the task, such as the resource group.
+          // The runtime environment configuration, such as resource group information.
           shared_ptr<SubTasksItem::RuntimeResource> runtimeResource_ {};
-          // The timeout period of task running. Unit: seconds.
+          // The task execution timeout period, in seconds.
           shared_ptr<int32_t> timeout_ {};
-          // The method to trigger task scheduling.
+          // The task trigger method.
           shared_ptr<SubTasksItem::Trigger> trigger_ {};
-          // The type of the task.
+          // The task type.
           shared_ptr<string> type_ {};
           // The ID of the workflow to which the task belongs.
           shared_ptr<int64_t> workflowId_ {};
@@ -742,14 +731,11 @@ namespace Models
 
 
       protected:
-        // The subtasks.
+        // The list of subtasks.
         shared_ptr<vector<SubTasks::SubTasksItem>> subTasks_ {};
-        // The type of the subtask. Valid values:
-        // 
+        // The subtask type. Valid values:
         // - DoWhile: do-while node
-        // 
-        // - Combined: node group
-        // 
+        // - Combined: combined node
         // - ForEach: for-each node
         shared_ptr<string> type_ {};
       };
@@ -794,7 +780,7 @@ namespace Models
       protected:
         // The script content.
         shared_ptr<string> content_ {};
-        // The script parameters.
+        // The list of script parameters.
         shared_ptr<string> parameters_ {};
       };
 
@@ -845,11 +831,11 @@ namespace Models
 
 
       protected:
-        // The number of compute units (CUs) configured for task running.
+        // The compute unit (CU) consumption configured for task execution.
         shared_ptr<string> cu_ {};
-        // The ID of the image configured for task running.
+        // The ID of the image configured for task execution.
         shared_ptr<string> image_ {};
-        // The ID of the resource group for scheduling configured for task running.
+        // The identifier of the scheduling resource group configured for task execution.
         shared_ptr<string> resourceGroupId_ {};
       };
 
@@ -924,14 +910,10 @@ namespace Models
           // The name of the variable.
           shared_ptr<string> name_ {};
           // The type. Valid values:
-          // 
-          // 
-          // 
-          // 
-          // - Constant: constant
-          // - PassThrough: parameter node output
-          // - System: variable
-          // - NodeOutput: script output
+          // - Constant: Constant.
+          // - PassThrough: Parameter node output.
+          // - System: Variable.
+          // - NodeOutput: Script output.
           shared_ptr<string> type_ {};
           // The value of the variable.
           shared_ptr<string> value_ {};
@@ -965,7 +947,7 @@ namespace Models
 
 
         protected:
-          // The identifier of the output.
+          // The output identifier.
           shared_ptr<string> output_ {};
         };
 
@@ -990,9 +972,9 @@ namespace Models
 
 
       protected:
-        // The task outputs.
+        // The list of task output definitions.
         shared_ptr<vector<Outputs::TaskOutputs>> taskOutputs_ {};
-        // The variables.
+        // The list of variable definitions.
         shared_ptr<vector<Outputs::Variables>> variables_ {};
       };
 
@@ -1065,14 +1047,10 @@ namespace Models
           // The name of the variable.
           shared_ptr<string> name_ {};
           // The type. Valid values:
-          // 
-          // 
-          // 
-          // 
-          // - Constant: constant
-          // - PassThrough: parameter node output
-          // - System: variable
-          // - NodeOutput: script output
+          // - Constant: Constant.
+          // - PassThrough: Parameter node output.
+          // - System: Variable.
+          // - NodeOutput: Script output.
           shared_ptr<string> type_ {};
           // The value of the variable.
           shared_ptr<string> value_ {};
@@ -1089,7 +1067,7 @@ namespace Models
 
 
       protected:
-        // The variables.
+        // The list of variable definitions.
         shared_ptr<vector<Inputs::Variables>> variables_ {};
       };
 
@@ -1141,18 +1119,14 @@ namespace Models
 
       protected:
         // The dependency type. Valid values:
-        // 
-        // - CrossCycleDependsOnChildren: cross-cycle dependency on level-1 descendant nodes
-        // 
-        // - CrossCycleDependsOnSelf: cross-cycle dependency on the current node
-        // 
-        // - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
-        // 
-        // - Normal: same-cycle scheduling dependency
+        // - CrossCycleDependsOnChildren: Cross-cycle dependency on first-level child nodes.
+        // - CrossCycleDependsOnSelf: Cross-cycle dependency on the node itself.
+        // - CrossCycleDependsOnOtherNode: Cross-cycle dependency on other nodes.
+        // - Normal: Same-cycle dependency.
         shared_ptr<string> type_ {};
-        // The identifier of the output of the ancestor task. This parameter is returned only if `same-cycle scheduling dependencies` and the node input are configured.
+        // The output identifier of the upstream task. This field is returned when the dependency type is `Normal` and the input content is specified.
         shared_ptr<string> upstreamOutput_ {};
-        // The ID of the upstream task. This field is returned for cross-cycle dependencies on other nodes, or for same-cycle dependencies when input content is not configured. It is not returned in other cases.
+        // The ID of the upstream task. This field is returned when the dependency type is `CrossCycleDependsOnOtherNode` or `Normal` and the input content is not specified. This field is not returned in other cases.
         shared_ptr<string> upstreamTaskId_ {};
       };
 
@@ -1419,79 +1393,68 @@ namespace Models
     protected:
       // The baseline ID.
       shared_ptr<int64_t> baselineId_ {};
-      // The creation time.
+      // The creation time of the scheduled task. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The account ID of the creator.
+      // The account ID of the user who created the task.
       shared_ptr<string> createUser_ {};
-      // The information about the associated data source.
+      // The associated data source information.
       shared_ptr<Task::DataSource> dataSource_ {};
       // The dependency information.
       shared_ptr<vector<Task::Dependencies>> dependencies_ {};
-      // The description of the task.
+      // The description.
       shared_ptr<string> description_ {};
-      // The environment of the workspace. Valid values:
-      // 
-      // - Prod: production environment
-      // 
-      // - Dev: development environment
+      // The project environment. Valid values:
+      // - Prod: production
+      // - Dev: development
       shared_ptr<string> envType_ {};
       // The unique identifier of the task.
       shared_ptr<int64_t> id_ {};
       // The input information.
       shared_ptr<Task::Inputs> inputs_ {};
       // The instance generation mode. Valid values:
-      // 
-      // 
-      // 
-      // 
-      // - T+1: generated the next day
-      // - Immediately: generated immediately
+      // - T+1: Generated on the next day.
+      // - Immediately: Generated immediately.
       shared_ptr<string> instanceMode_ {};
-      // The modification time.
+      // The last update time of the scheduled task. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> modifyTime_ {};
-      // The account ID of the modifier.
+      // The account ID of the user who updated the task.
       shared_ptr<string> modifyUser_ {};
-      // The name of the task.
+      // The name.
       shared_ptr<string> name_ {};
       // The output information.
       shared_ptr<Task::Outputs> outputs_ {};
       // The account ID of the task owner.
       shared_ptr<string> owner_ {};
-      // The priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+      // The task priority. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
       shared_ptr<int32_t> priority_ {};
-      // The environment of the workspace. This parameter is deprecated and replaced by the EnvType parameter. Valid values:
-      // 
-      // - Prod: production environment
-      // 
-      // - Dev: development environment
+      // The project environment. **[Deprecated]** Use EnvType instead. Valid values:
+      // - Prod: production
+      // - Dev: development
       shared_ptr<string> projectEnv_ {};
-      // The workspace ID.
+      // The ID of the DataWorks workspace.
       shared_ptr<int64_t> projectId_ {};
-      // The rerun interval. Unit: seconds.
+      // The retry time interval, in seconds.
       shared_ptr<int32_t> rerunInterval_ {};
-      // The rerun mode. Valid values:
-      // 
-      // - AllDenied: The task cannot be rerun regardless of whether the task is successfully run or fails to be run.
-      // 
-      // - FailureAllowed: The task can be rerun only after it fails to be run.
-      // 
-      // - AllAllowed: The task can be rerun regardless of whether the task is successfully run or fails to be run.
+      // The configuration that specifies whether the task can be rerun. Valid values:
+      // - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
+      // - FailureAllowed: The task can be rerun only when it fails.
+      // - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
       shared_ptr<string> rerunMode_ {};
-      // The number of times that the task is rerun. This parameter takes effect only if the RerunMode parameter is set to AllAllowed or FailureAllowed.
+      // The number of retries. This parameter takes effect only when the task is configured to allow reruns.
       shared_ptr<int32_t> rerunTimes_ {};
-      // The configurations of the runtime environment, such as the resource group information.
+      // The runtime environment configuration, such as resource group information.
       shared_ptr<Task::RuntimeResource> runtimeResource_ {};
       // The script information.
       shared_ptr<Task::Script> script_ {};
-      // The configurations of the subtasks, such as a do-while node.
+      // The nested configuration for complex tasks, such as loop nodes.
       shared_ptr<Task::SubTasks> subTasks_ {};
-      // The tags.
+      // The list of node tags.
       shared_ptr<vector<Task::Tags>> tags_ {};
-      // The timeout period of task running. Unit: seconds.
+      // The task execution timeout period, in seconds.
       shared_ptr<int32_t> timeout_ {};
-      // The method to trigger task scheduling.
+      // The task trigger method.
       shared_ptr<Task::Trigger> trigger_ {};
-      // The type of the task.
+      // The task type.
       shared_ptr<string> type_ {};
       // The workflow ID.
       shared_ptr<int64_t> workflowId_ {};
@@ -1516,9 +1479,9 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The request ID, which is used to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The details of the task.
+    // The detailed information about the task.
     shared_ptr<GetTaskResponseBody::Task> task_ {};
   };
 

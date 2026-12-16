@@ -152,20 +152,20 @@ namespace Models
         shared_ptr<string> cron_ {};
         // The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.
         // 
-        // The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+        // The time is in the `yyyy-MM-dd HH:mm:ss` format, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
         shared_ptr<string> endTime_ {};
-        // The running mode when the workflow is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
-        // - Pause: paused.
-        // - Skip: dry run.
-        // - Normal: normal running.
+        // The execution mode when triggered. This parameter takes effect when type is set to Scheduler. Valid values:
+        // - Pause: The workflow is paused.
+        // - Skip: The workflow performs a dry run.
+        // - Normal: The workflow runs normally.
         shared_ptr<string> recurrence_ {};
-        // The start time for periodic triggers. This parameter takes effect only when Type is set to Scheduler.
+        // The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.
         // 
-        // The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+        // The time is in the `yyyy-MM-dd HH:mm:ss` format, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
         shared_ptr<string> startTime_ {};
-        // The trigger type. Valid values:
-        // - Scheduler: triggered by a scheduling period.
-        // - Manual: manually triggered.
+        // The type of the trigger method. Valid values:
+        // - Scheduler: Triggered periodically by scheduling.
+        // - Manual: Triggered manually.
         shared_ptr<string> type_ {};
       };
 
@@ -277,11 +277,11 @@ namespace Models
 
 
         protected:
-          // The number of compute units (CUs) consumed during task execution.
+          // The CU consumption configured for node execution.
           shared_ptr<string> cu_ {};
-          // The ID of the image configured for task execution.
+          // The ID of the image configured for node execution.
           shared_ptr<string> image_ {};
-          // The identifier of the scheduling resource group configured for task execution.
+          // The identifier of the resource group for scheduling configured for node execution.
           shared_ptr<string> resourceGroupId_ {};
         };
 
@@ -484,59 +484,59 @@ namespace Models
       protected:
         // The ID of the baseline.
         shared_ptr<int64_t> baselineId_ {};
-        // The client unique code of the task, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the task, the system automatically generates one and uniquely binds the code to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.
+        // The client unique code of the node, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the node, the system automatically generates a code and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.
         shared_ptr<string> clientUniqueCode_ {};
         // The creation time.
         // 
-        // The value is a 13-digit number, such as `1710239005403`.
+        // The time is a 13-digit timestamp, such as `1710239005403`.
         shared_ptr<int64_t> createTime_ {};
-        // The account ID of the user who created the task.
+        // The account ID of the user who created the node.
         shared_ptr<string> createUser_ {};
         // The associated data source information.
         shared_ptr<Tasks::DataSource> dataSource_ {};
         // The description.
         shared_ptr<string> description_ {};
         // The project environment. Valid values:
-        // - Prod: production.
-        // - Dev: development.
+        // - Prod: Production.
+        // - Dev: Development.
         shared_ptr<string> envType_ {};
-        // The ID of the task.
+        // The ID of the node.
         shared_ptr<int64_t> id_ {};
         // The modification time.
         // 
-        // The value is a 13-digit number, such as `1710239005403`.
+        // The time is a 13-digit timestamp, such as `1710239005403`.
         shared_ptr<int64_t> modifyTime_ {};
-        // The account ID of the user who modified the task.
+        // The account ID of the user who last modified the node.
         shared_ptr<string> modifyUser_ {};
-        // The name of the task.
+        // The name of the node.
         shared_ptr<string> name_ {};
-        // The account ID of the task owner.
+        // The account ID of the node owner.
         shared_ptr<string> owner_ {};
-        // The priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+        // The priority of the node. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
         shared_ptr<int32_t> priority_ {};
         // The ID of the project.
         shared_ptr<int64_t> projectId_ {};
         // The retry time interval, in seconds.
         shared_ptr<int32_t> rerunInterval_ {};
-        // Specifies whether the task can be rerun. Valid values:
-        // - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
-        // - FailureAllowed: The task can be rerun only when it fails.
-        // - AllAllowed: The task can be rerun after either success or failure.
+        // The configuration that specifies whether a node can be rerun. Valid values:
+        // - AllDenied: Neither failed nor successful nodes can be rerun.
+        // - FailureAllowed: Only failed nodes can be rerun.
+        // - AllAllowed: Both failed and successful nodes can be rerun.
         shared_ptr<string> rerunMode_ {};
-        // The number of retries. This parameter takes effect only when the task is configured to allow reruns.
+        // The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
         shared_ptr<int32_t> rerunTimes_ {};
         // The runtime environment configuration, such as the resource group information.
         shared_ptr<Tasks::RuntimeResource> runtimeResource_ {};
-        // The timeout period for task execution, in seconds.
+        // The timeout period for node execution, in seconds.
         shared_ptr<int32_t> timeout_ {};
-        // The running mode when the task is triggered. Valid values:
-        // - Pause: paused.
-        // - Skip: dry run.
-        // - Normal: normal running.
+        // The running mode when the trigger is fired. Valid values:
+        // - Pause: Paused.
+        // - Skip: Dry run.
+        // - Normal: Normal operation.
         shared_ptr<string> triggerRecurrence_ {};
-        // The type of the task.
+        // The type of the node.
         shared_ptr<string> type_ {};
-        // The ID of the workflow to which the task belongs.
+        // The ID of the workflow to which the node belongs.
         shared_ptr<int64_t> workflowId_ {};
       };
 
@@ -646,7 +646,7 @@ namespace Models
 
 
       protected:
-        // The list of task output definitions.
+        // The list of node output definitions.
         shared_ptr<vector<Outputs::TaskOutputs>> taskOutputs_ {};
       };
 
@@ -698,14 +698,14 @@ namespace Models
 
       protected:
         // The dependency type. Valid values:
-        // - CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes.
-        // - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself.
-        // - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes.
-        // - Normal: same-cycle dependency.
+        // - CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes
+        // - CrossCycleDependsOnSelf: cross-cycle dependency on itself
+        // - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
+        // - Normal: same-cycle dependency
         shared_ptr<string> type_ {};
-        // The output identifier of the upstream task. This field is returned when the dependency type is same-cycle dependency and the input content is configured.
+        // The output identifier of the upstream task. This field is returned when the dependency type is Normal and the input content is configured.
         shared_ptr<string> upstreamOutput_ {};
-        // The ID of the upstream task. This field is returned when the dependency type is cross-cycle dependency on other nodes or same-cycle dependency without input content configured. It is not returned in other cases.
+        // The ID of the upstream task. This field is returned when the dependency type is CrossCycleDependsOnOtherNode or Normal without input content configured. It is not returned in other cases.
         shared_ptr<int64_t> upstreamTaskId_ {};
       };
 
@@ -844,11 +844,11 @@ namespace Models
 
 
     protected:
-      // The client unique code of the workflow, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the workflow, the system automatically generates one and uniquely binds the code to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.
+      // The client unique code of the workflow, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the workflow, the system automatically generates a code and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.
       shared_ptr<string> clientUniqueCode_ {};
       // The creation time.
       // 
-      // The value is a 13-digit number, such as `1710239005403`.
+      // The time is a 13-digit timestamp, such as `1710239005403`.
       shared_ptr<int64_t> createTime_ {};
       // The account ID of the user who created the workflow.
       shared_ptr<string> createUser_ {};
@@ -857,16 +857,16 @@ namespace Models
       // The description.
       shared_ptr<string> description_ {};
       // The project environment. Valid values:
-      // - Prod: production.
-      // - Dev: development.
+      // - Prod: Production.
+      // - Dev: Development.
       shared_ptr<string> envType_ {};
       // The unique identifier of the workflow.
       shared_ptr<int64_t> id_ {};
       // The modification time.
       // 
-      // The value is a 13-digit number, such as `1710239005403`.
+      // The time is a 13-digit timestamp, such as `1710239005403`.
       shared_ptr<int64_t> modifyTime_ {};
-      // The account ID of the user who modified the workflow.
+      // The account ID of the user who last modified the workflow.
       shared_ptr<string> modifyUser_ {};
       // The name.
       shared_ptr<string> name_ {};
@@ -880,9 +880,9 @@ namespace Models
       shared_ptr<int64_t> projectId_ {};
       // The list of tags.
       shared_ptr<vector<Workflow::Tags>> tags_ {};
-      // The list of tasks.
+      // The list of nodes.
       shared_ptr<vector<Workflow::Tasks>> tasks_ {};
-      // The trigger method.
+      // The trigger configuration.
       shared_ptr<Workflow::Trigger> trigger_ {};
     };
 

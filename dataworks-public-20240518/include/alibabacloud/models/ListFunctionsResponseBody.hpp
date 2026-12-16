@@ -199,11 +199,11 @@ namespace Models
 
 
         protected:
-          // The script ID.
+          // The ID of the script.
           // 
-          // >Notice: This field was of the Long type in SDK versions earlier than 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect normal SDK usage. The parameter is still returned in the type defined in the SDK**. Only when you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures, and you need to manually correct the data type.
+          // >Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
           shared_ptr<string> id_ {};
-          // The script path.
+          // The path of the script.
           shared_ptr<string> path_ {};
           // The runtime.
           shared_ptr<Script::Runtime> runtime_ {};
@@ -452,23 +452,23 @@ namespace Models
 
 
       protected:
-        // The list of resource files for the ARM cluster.
+        // The list of ARM cluster resource files.
         shared_ptr<string> armResource_ {};
-        // The fully qualified class name of the UDF function.
+        // The fully qualified class name of the UDF.
         shared_ptr<string> className_ {};
-        // The command description.
+        // The description of the command.
         shared_ptr<string> commandDescription_ {};
-        // The timestamp when the UDF function was created.
+        // The timestamp when the UDF was created.
         shared_ptr<int64_t> createTime_ {};
-        // The data source information of the UDF function.
+        // The data source information of the UDF.
         shared_ptr<Functions::DataSource> dataSource_ {};
-        // The database name. This field is used only when the function type is EMR Function.
+        // The name of the database. This parameter is used only when the function type is EMR Function.
         shared_ptr<string> databaseName_ {};
         // The overall description of the function.
         shared_ptr<string> description_ {};
-        // The embedded function code content.
+        // The content of the embedded function code.
         shared_ptr<string> embeddedCode_ {};
-        // The embedded code type.
+        // The type of the embedded code.
         // 
         // Valid values:
         // 
@@ -478,49 +478,49 @@ namespace Models
         // - Java11
         // - Java17
         shared_ptr<string> embeddedCodeType_ {};
-        // The embedded resource type.
+        // The type of the embedded resource.
         // 
         // Valid values:
         // 
-        // - File: common resource file
+        // - File: regular resource file
         // - Embedded: embedded resource
         shared_ptr<string> embeddedResourceType_ {};
-        // The example description.
+        // The description of the example.
         shared_ptr<string> exampleDescription_ {};
-        // The implementation code of the function. The list of resource files.
+        // The implementation code of the function and the list of resource files.
         shared_ptr<string> fileResource_ {};
-        // The unique identifier of the UDF function.
+        // The unique identifier of the UDF.
         // 
-        // >Notice: This field was of the Long type in SDK versions earlier than 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect normal SDK usage. The parameter is still returned in the type defined in the SDK**. Only when you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures, and you need to manually correct the data type.
+        // >Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
         shared_ptr<string> id_ {};
-        // The modification time.
+        // The time when the UDF was updated.
         // 
-        // The value is a 13-digit number, such as `1655953028000`.
+        // The value is a 13-digit timestamp, such as `1655953028000`.
         shared_ptr<int64_t> modifyTime_ {};
-        // The name of the UDF function.
+        // The name of the UDF.
         shared_ptr<string> name_ {};
-        // The owner of the UDF function.
+        // The owner of the UDF.
         shared_ptr<string> owner_ {};
-        // The parameter description.
+        // The description of the parameters.
         shared_ptr<string> parameterDescription_ {};
-        // The ID of the project to which the UDF function belongs.
+        // The ID of the project to which the UDF belongs.
         shared_ptr<int64_t> projectId_ {};
-        // The return value description.
+        // The description of the return value.
         shared_ptr<string> returnValueDescription_ {};
-        // The runtime resource group information.
+        // The information about the runtime resource group.
         shared_ptr<Functions::RuntimeResource> runtimeResource_ {};
-        // The script information of the UDF function.
+        // The script information of the UDF.
         shared_ptr<Functions::Script> script_ {};
-        // The type of the UDF function.
+        // The type of the UDF.
         // 
         // Valid values:
         // 
-        // - Math: mathematical operation function
+        // - Math: mathematical operation functions
         // - Aggregate: aggregate functions
-        // - String: character string processing function
-        // - Date: date function
-        // - Analytic: window function
-        // - Other: other function
+        // - String: string processing functions
+        // - Date: date functions
+        // - Analytic: window functions
+        // - Other: other functions
         shared_ptr<string> type_ {};
       };
 
@@ -559,9 +559,9 @@ namespace Models
     protected:
       // The list of functions.
       shared_ptr<vector<PagingInfo::Functions>> functions_ {};
-      // The page number of the returned data. Used for pagination.
+      // The page number of the returned data.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries per page.
+      // The number of entries returned per page.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries that meet the filter conditions.
       shared_ptr<int32_t> totalCount_ {};
@@ -588,7 +588,7 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<ListFunctionsResponseBody::PagingInfo> pagingInfo_ {};
-    // The request ID. Used for troubleshooting when an error occurs.
+    // The request ID. You can use this ID to troubleshoot errors.
     shared_ptr<string> requestId_ {};
   };
 

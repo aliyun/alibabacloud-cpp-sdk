@@ -71,7 +71,7 @@ namespace Models
     protected:
       // The task logs.
       shared_ptr<string> log_ {};
-      // The start offset of the next log segment. A value of -1 indicates that all logs have been read.
+      // The starting offset of the next log segment. A value of -1 indicates that all logs have been read.
       shared_ptr<int64_t> nextOffset_ {};
     };
 

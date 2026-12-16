@@ -198,38 +198,34 @@ namespace Models
       protected:
         // The processing result of the DDL event. Valid values: Critical, Ignore, Normal, and Warning.
         shared_ptr<string> action_ {};
-        // The alert notification method. Valid values: Phone, Mail, Sms, Ding, and Webhook.
+        // The notification method of the alert. Valid values: Phone, Mail, Sms, Ding, and Webhook.
         shared_ptr<string> channels_ {};
-        // The time when the event was created.
+        // The creation time. The value is a 10-digit UNIX timestamp, such as `1663573162`.
         shared_ptr<string> createTime_ {};
-        // The alert details.
+        // The details of the alert.
         shared_ptr<string> detail_ {};
         // The DDL statement of the destination table.
         shared_ptr<string> dstSql_ {};
         // The name of the destination table.
         shared_ptr<string> dstTable_ {};
-        // The error logs for failovers.
+        // The error log of the failover.
         shared_ptr<string> failoverMessage_ {};
-        // The event ID.
+        // The unique ID of the event.
         shared_ptr<string> id_ {};
-        // The severity level of the alert. Valid values: Warning and Critical.
+        // The severity of the alert. Valid values: Warning and Critical.
         shared_ptr<string> severity_ {};
         // The DDL statement of the source table.
         shared_ptr<string> srcSql_ {};
         // The name of the source table.
         shared_ptr<string> srcTable_ {};
-        // The sending status of an alert notification. Valid values: Success, Fail, and Silence.
+        // The sending status of the alert. Valid values: Success, Fail, and Silence.
         shared_ptr<string> status_ {};
-        // The type of the alert event.
-        // 
-        // 
-        // 
-        // 
-        // - Heartbeat: task heartbeat alert.
-        // - Delay: task latency alert.
-        // - FailoverCount: failover count alert.
+        // The alert event type. Valid values:
+        // - Heartbeat: Task heartbeat alert.
+        // - Delay: Task latency alert.
+        // - FailoverCount: Failover count alert.
         // - DdlReport: DDL notification.
-        // - ResourceUtilization: resource group utilization.
+        // - ResourceUtilization: Resource group utilization.
         shared_ptr<string> type_ {};
       };
 
@@ -266,9 +262,9 @@ namespace Models
 
 
     protected:
-      // The events returned. The value of this parameter is an array.
+      // The array of events.
       shared_ptr<vector<PagingInfo::DIJobEvent>> DIJobEvent_ {};
-      // The page number.
+      // The page number of the returned data.
       shared_ptr<int64_t> pageNumber_ {};
       // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
@@ -297,7 +293,7 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<ListDIJobEventsResponseBody::PagingInfo> pagingInfo_ {};
-    // The request ID. You can locate logs and troubleshoot issues based on the ID.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

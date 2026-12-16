@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The task ID.
+    // The ID of the node whose downstream nodes you want to query. You can obtain the ID from the `PagingInfo.Tasks[].Id` field in the response of the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
-    // The page number, starting from 1. Default value: 1.
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The project environment.
+    // The workspace environment where the node resides. A value of `Prod` indicates the production environment, and a value of `Dev` indicates the development environment. Default value: `Prod`.
     shared_ptr<string> projectEnv_ {};
   };
 

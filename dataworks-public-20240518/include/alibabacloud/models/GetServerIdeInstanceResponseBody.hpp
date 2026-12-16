@@ -214,21 +214,21 @@ namespace Models
 
 
         protected:
-          // The list of access types.
+          // The access types.
           shared_ptr<vector<string>> accessType_ {};
-          // The name of the target container.
+          // The name of the destination container.
           shared_ptr<string> containerName_ {};
-          // The instance ID of the public Elastic IP Address (EIP).
+          // The ID of the elastic IP address (EIP).
           shared_ptr<string> eipAllocationId_ {};
-          // Indicates whether this port forwarding configuration is enabled.
+          // Specifies whether to enable the port forwarding configuration.
           shared_ptr<bool> enable_ {};
           // The mapped public port.
           shared_ptr<string> externalPort_ {};
-          // The target port inside the instance container.
+          // The destination port in the instance container.
           shared_ptr<string> forwardPort_ {};
           // The name of the port forwarding configuration.
           shared_ptr<string> name_ {};
-          // The NAT gateway ID.
+          // The ID of the NAT gateway.
           shared_ptr<string> natGatewayId_ {};
           // The public key used for SSH access.
           shared_ptr<string> SSHPublicKey_ {};
@@ -267,13 +267,13 @@ namespace Models
 
 
       protected:
-        // The list of port forwarding configurations.
+        // The port forwarding configurations.
         shared_ptr<vector<UserVpc::ForwardInfos>> forwardInfos_ {};
-        // The security group ID.
+        // The ID of the security group.
         shared_ptr<string> securityGroupId_ {};
-        // The vSwitch ID.
+        // The ID of the vSwitch.
         shared_ptr<string> vSwitchId_ {};
-        // The VPC ID.
+        // The ID of the VPC.
         shared_ptr<string> vpcId_ {};
       };
 
@@ -353,15 +353,15 @@ namespace Models
       protected:
         // The custom mount properties of the dataset. The content is passed as mount options.
         shared_ptr<string> extOptions_ {};
-        // The dataset identifier.
+        // The identifier of the dataset.
         shared_ptr<string> identifier_ {};
         // The mount path of the dataset in the instance.
         shared_ptr<string> mountPath_ {};
-        // Indicates whether the dataset is mounted in read-only mode.
+        // Specifies whether to mount the dataset in read-only mode.
         shared_ptr<bool> readOnly_ {};
         // The URI of the storage service directory used for direct mounting.
         shared_ptr<string> uri_ {};
-        // The dataset version number.
+        // The version number of the dataset.
         shared_ptr<int32_t> version_ {};
       };
 
@@ -494,13 +494,13 @@ namespace Models
 
 
             protected:
-              // The temporary AccessKey ID used for credential injection.
+              // The temporary access key ID used for credential injection.
               shared_ptr<string> accessKeyId_ {};
               // The account ID of the proxied user.
               shared_ptr<string> id_ {};
               // The temporary security token used for credential injection.
               shared_ptr<string> securityToken_ {};
-              // The user type. Valid values: customer (Alibaba Cloud account), sub (RAM user), and AssumedRoleUser (RAM role).
+              // The user type. Valid values: customer, sub, and AssumedRoleUser. The value customer indicates an Alibaba Cloud account, sub indicates a RAM user, and AssumedRoleUser indicates a RAM role.
               shared_ptr<string> type_ {};
             };
 
@@ -544,15 +544,15 @@ namespace Models
 
 
           protected:
-            // The Alibaba Cloud account ID of the principal that owns the assumed role.
+            // The ID of the Alibaba Cloud account of the principal for which the role is assumed.
             shared_ptr<string> assumeRoleFor_ {};
             // The policy used to further restrict the permissions of the role.
             shared_ptr<string> policy_ {};
-            // The ARN of the RAM role.
+            // The Alibaba Cloud Resource Name (ARN) of the RAM role.
             shared_ptr<string> roleArn_ {};
-            // The role assumption type. Valid values: service (assumed by a service) and user (assumed by a user).
+            // The role assumption type. Valid values: service and user. The value service indicates that the role is assumed by a service, and user indicates that the role is assumed by a user.
             shared_ptr<string> roleType_ {};
-            // The information of the proxied user.
+            // The information about the proxied user.
             shared_ptr<Roles::UserInfo> userInfo_ {};
           };
 
@@ -584,9 +584,9 @@ namespace Models
         protected:
           // The identifier key of the credential configuration.
           shared_ptr<string> key_ {};
-          // The list of roles in the credential configuration.
+          // The roles in the credential configuration.
           shared_ptr<vector<Configs::Roles>> roles_ {};
-          // The credential configuration type. Valid values: Role (single role assumption) and RoleChain (role chain assumption).
+          // The type of the credential configuration. Valid values: Role and RoleChain. The value Role indicates single role assumption, and RoleChain indicates role chain assumption.
           shared_ptr<string> type_ {};
         };
 
@@ -616,11 +616,11 @@ namespace Models
 
 
       protected:
-        // The environment variable role key.
+        // The key of the environment variable role.
         shared_ptr<string> aliyunEnvRoleKey_ {};
-        // The list of credential configurations.
+        // The credential configurations.
         shared_ptr<vector<CredentialConfig::Configs>> configs_ {};
-        // Indicates whether credential injection is enabled.
+        // Specifies whether to enable credential injection.
         shared_ptr<bool> enable_ {};
       };
 
@@ -762,41 +762,41 @@ namespace Models
 
 
     protected:
-      // The time when the instance was created. This value is a UNIX timestamp in milliseconds.
+      // The time when the instance was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The credential injection configuration of the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
+      // The credential injection configuration of the instance. After this feature is enabled, you can use the default Resource Access Management (RAM) role chain or specify a custom RAM role.
       shared_ptr<Instance::CredentialConfig> credentialConfig_ {};
-      // The number of CUs used by the instance.
+      // The number of compute units (CUs) used by the instance.
       shared_ptr<int32_t> cu_ {};
-      // The list of datasets mounted to the instance.
+      // The datasets mounted to the instance.
       shared_ptr<vector<Instance::Datasets>> datasets_ {};
       // The reason why the instance entered the failed state.
       shared_ptr<string> failReason_ {};
       // The ID of the image used by the instance.
       shared_ptr<string> imageId_ {};
-      // The image name.
+      // The name of the image.
       shared_ptr<string> imageName_ {};
-      // The image URL.
+      // The URL of the image.
       shared_ptr<string> imageUrl_ {};
-      // The personal development environment instance ID.
+      // The ID of the personal development environment instance.
       shared_ptr<string> instanceId_ {};
       // The name of the personal development environment instance.
       shared_ptr<string> instanceName_ {};
-      // The account ID of the user who owns the instance.
+      // The account ID of the user to which the instance belongs.
       shared_ptr<string> ownerId_ {};
-      // The DataWorks workspace ID.
+      // The ID of the DataWorks workspace.
       shared_ptr<int64_t> projectId_ {};
-      // The DataWorks workspace name.
+      // The name of the DataWorks workspace.
       shared_ptr<string> projectName_ {};
       // The internal numeric ID of the resource group.
       shared_ptr<int64_t> resourceGroupId_ {};
-      // The resource group name.
+      // The name of the resource group.
       shared_ptr<string> resourceGroupName_ {};
       // The instance status. Valid values: Creating, Starting, Running, Stopping, Stopped, Updating, Deleting, DELETED, Failed, Arrearage, Saving, SaveFailed, and Saved.
       shared_ptr<string> status_ {};
-      // The time when the instance was last updated. This value is a UNIX timestamp in milliseconds.
+      // The time when the instance was last updated. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
-      // The VPC configuration used by the instance.
+      // The virtual private cloud (VPC) configuration used by the instance.
       shared_ptr<Instance::UserVpc> userVpc_ {};
     };
 

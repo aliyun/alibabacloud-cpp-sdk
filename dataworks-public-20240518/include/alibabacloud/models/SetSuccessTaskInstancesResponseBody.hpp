@@ -54,7 +54,7 @@ namespace Models
   protected:
     // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The results of the batch operation. Each map entry uses a node instance ID as the key and the corresponding operation result as the value.
+    // The batch results keyed by task instance ID. In each result, `Success` indicates whether the instance was marked as successful. If an operation fails for an instance, see its `Message` field.
     shared_ptr<map<string, SuccessInfoValue>> successInfo_ {};
   };
 

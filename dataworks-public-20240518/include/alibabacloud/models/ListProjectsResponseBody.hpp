@@ -227,31 +227,42 @@ namespace Models
         shared_ptr<string> aliyunResourceGroupId_ {};
         // The tags.
         shared_ptr<vector<Projects::AliyunResourceTags>> aliyunResourceTags_ {};
-        // The description of the workspace.
+        // The workspace description.
         shared_ptr<string> description_ {};
         // Indicates whether the development environment is enabled. Valid values:
         // 
-        // - true: The development environment is enabled. In this case, the development environment is isolated from the production environment in the workspace.
-        // 
-        // - false: The development environment is disabled. In this case, only the production environment is used in the workspace.
+        // - true: The development environment is enabled. The workspace supports the isolation of the development and production environments.
+        // - false: The development environment is disabled. Only the production environment is used.
         shared_ptr<bool> devEnvironmentEnabled_ {};
-        // Indicates whether the developer role is disabled. Valid values: false (enabled) and true (disabled).
+        // Indicates whether the development role is disabled. Valid values:
+        // 
+        // - false: The development role is enabled.
+        // - true: The development role is disabled.
         shared_ptr<bool> devRoleDisabled_ {};
         // The display name of the workspace.
         shared_ptr<string> displayName_ {};
         // The workspace ID.
         shared_ptr<int64_t> id_ {};
-        // The name of the workspace.
+        // The workspace name.
         shared_ptr<string> name_ {};
-        // The ID of the Alibaba Cloud account to which the workspace belongs.
+        // The user ID of the workspace owner, which is the Alibaba Cloud account ID.
         shared_ptr<string> owner_ {};
-        // Indicates whether scheduling of PAI tasks is enabled. Valid values:
+        // Indicates whether PAI node scheduling is enabled. Valid values:
         // 
-        // - true: Scheduling of PAI tasks is enabled. In this case, you can create a PAI node in a DataWorks workspace and configure scheduling properties for the node to implement periodic scheduling of PAI tasks.
-        // 
-        // - false: Scheduling of PAI tasks is disabled.
+        // - true: PAI node scheduling is enabled. You can create machine learning (PAI) nodes in the DataWorks workspace and run them on a recurring schedule based on the node configurations.
+        // - false: PAI node scheduling is disabled.
         shared_ptr<bool> paiTaskEnabled_ {};
-        // The status of the workspace. Valid values: Available (running normally), Initializing (initializing), InitFailed (initialization failed), Forbidden (manually disabled), Deleting (being deleted), DeleteFailed (deletion failed), Frozen (frozen due to overdue payments), Updating (being updated), and UpdateFailed (update failed).
+        // The workspace status. Valid values:
+        // 
+        // - Available: The workspace runs normally.
+        // - Initializing: The workspace is being initialized.
+        // - InitFailed: The workspace fails to be initialized.
+        // - Forbidden: The workspace is manually disabled.
+        // - Deleting: The workspace is being deleted.
+        // - DeleteFailed: The workspace fails to be deleted.
+        // - Frozen: The workspace is frozen due to an overdue payment.
+        // - Updating: The workspace is being updated.
+        // - UpdateFailed: The workspace fails to be updated.
         shared_ptr<string> status_ {};
       };
 
@@ -288,13 +299,13 @@ namespace Models
 
 
     protected:
-      // The page number.
+      // The page number of the requested data.
       shared_ptr<int32_t> pageNumber_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The workspaces.
+      // The list of workspaces.
       shared_ptr<vector<PagingInfo::Projects>> projects_ {};
-      // The total number of entries returned.
+      // The total number of entries that meet the conditions.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -319,7 +330,7 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<ListProjectsResponseBody::PagingInfo> pagingInfo_ {};
-    // The request ID.
+    // The request ID. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

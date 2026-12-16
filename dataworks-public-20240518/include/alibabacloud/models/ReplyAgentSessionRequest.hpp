@@ -97,9 +97,11 @@ namespace Models
 
 
       protected:
-        // Required and cannot be empty when Outcome is selected. It takes the optionId of the actual option in the options of the current event (when submitting an answer, the option with kind=allow_once is usually selected). Omit this parameter when Outcome is cancelled.
+        // Required and cannot be empty when Outcome is selected. Set this parameter to the optionId of the actual option in the options of the current event. When submitting an answer, the option with kind=allow_once is usually selected. Omit this parameter when Outcome is cancelled.
         shared_ptr<string> optionId_ {};
-        // The processing type. selected indicates that an option is selected, and cancelled indicates that the user explicitly cancels the interaction.
+        // The processing type. Valid values:
+        // - selected: An option is selected.
+        // - cancelled: The user explicitly cancels the interaction.
         // 
         // This parameter is required.
         shared_ptr<string> outcome_ {};
@@ -140,17 +142,17 @@ namespace Models
 
 
     protected:
-      // The answers to ask_user_question. The key is a 0-based string index of the question, and the value is the answer text. Fill in each question one by one for multiple questions. Omit this parameter for general tool authorization or cancellation.
+      // The answers to `ask_user_question`. The key is a 0-based string index of the question, and the value is the answer text. Fill in each question one by one for multiple questions. Omit this parameter for common tool authorization or cancellation.
       shared_ptr<map<string, string>> answers_ {};
-      // The processing result of the user for the current interaction.
+      // The user processing result for the current interaction.
       // 
       // This parameter is required.
       shared_ptr<Params::Outcome> outcome_ {};
-      // The identifier of the current permission_request. It is obtained from _qwen/notify.params.data.requestId of the original SSE, and is not ToolCallId, HTTP RequestId, or the current JSON-RPC Id. It cannot be . or ..
+      // The ID of the current permission_request. Obtain this value from `_qwen/notify.params.data.requestId` of the original SSE. It is not ToolCallId, HTTP RequestId, or the current JSON-RPC Id. It cannot be `.` or `..`.
       // 
       // This parameter is required.
       shared_ptr<string> permissionRequestId_ {};
-      // The LSP session ID. Use the SessionId returned when creating the session, not the internal session ID of the daemon.
+      // The LSP session ID. Use the SessionId returned when the session is created. It is not the internal session ID of the daemon.
       // 
       // This parameter is required.
       shared_ptr<string> sessionId_ {};
@@ -182,7 +184,7 @@ namespace Models
 
 
   protected:
-    // The JSON-RPC correlation ID for the current reply request. It is returned as-is in the response and is different from PermissionRequestId.
+    // The JSON-RPC correlation ID for this reply request. It is returned as-is in the response and is different from PermissionRequestId.
     // 
     // This parameter is required.
     shared_ptr<string> id_ {};

@@ -14,6 +14,8 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ListPipelineRunsRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Creator, creator_);
+      DARABONBA_PTR_TO_JSON(ModifyTimeFrom, modifyTimeFrom_);
+      DARABONBA_PTR_TO_JSON(ModifyTimeTo, modifyTimeTo_);
       DARABONBA_PTR_TO_JSON(ObjectId, objectId_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
@@ -22,6 +24,8 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, ListPipelineRunsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Creator, creator_);
+      DARABONBA_PTR_FROM_JSON(ModifyTimeFrom, modifyTimeFrom_);
+      DARABONBA_PTR_FROM_JSON(ModifyTimeTo, modifyTimeTo_);
       DARABONBA_PTR_FROM_JSON(ObjectId, objectId_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
@@ -40,12 +44,27 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->creator_ == nullptr
-        && this->objectId_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->projectId_ == nullptr && this->status_ == nullptr; };
+        && this->modifyTimeFrom_ == nullptr && this->modifyTimeTo_ == nullptr && this->objectId_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr
+        && this->projectId_ == nullptr && this->status_ == nullptr; };
     // creator Field Functions 
     bool hasCreator() const { return this->creator_ != nullptr;};
     void deleteCreator() { this->creator_ = nullptr;};
     inline string getCreator() const { DARABONBA_PTR_GET_DEFAULT(creator_, "") };
     inline ListPipelineRunsRequest& setCreator(string creator) { DARABONBA_PTR_SET_VALUE(creator_, creator) };
+
+
+    // modifyTimeFrom Field Functions 
+    bool hasModifyTimeFrom() const { return this->modifyTimeFrom_ != nullptr;};
+    void deleteModifyTimeFrom() { this->modifyTimeFrom_ = nullptr;};
+    inline int64_t getModifyTimeFrom() const { DARABONBA_PTR_GET_DEFAULT(modifyTimeFrom_, 0L) };
+    inline ListPipelineRunsRequest& setModifyTimeFrom(int64_t modifyTimeFrom) { DARABONBA_PTR_SET_VALUE(modifyTimeFrom_, modifyTimeFrom) };
+
+
+    // modifyTimeTo Field Functions 
+    bool hasModifyTimeTo() const { return this->modifyTimeTo_ != nullptr;};
+    void deleteModifyTimeTo() { this->modifyTimeTo_ = nullptr;};
+    inline int64_t getModifyTimeTo() const { DARABONBA_PTR_GET_DEFAULT(modifyTimeTo_, 0L) };
+    inline ListPipelineRunsRequest& setModifyTimeTo(int64_t modifyTimeTo) { DARABONBA_PTR_SET_VALUE(modifyTimeTo_, modifyTimeTo) };
 
 
     // objectId Field Functions 
@@ -86,15 +105,19 @@ namespace Models
   protected:
     // The creator of the deployment pipeline. This parameter is used as a filter condition.
     shared_ptr<string> creator_ {};
+    // The lower bound of the last update time of the pipeline. The value is a UNIX timestamp in milliseconds and is inclusive. You can specify only the lower bound. If you do not specify this parameter, the lower bound is not limited. If you specify both this parameter and ModifyTimeTo, the value of this parameter must be less than or equal to the value of ModifyTimeTo. This parameter is used to filter the last update time of the pipeline and does not indicate the exact time of the production offline event.
+    shared_ptr<int64_t> modifyTimeFrom_ {};
+    // The upper bound of the last update time of the pipeline. The value is a UNIX timestamp in milliseconds and is inclusive. You can specify only the upper bound. If you do not specify this parameter, the upper bound is not limited. If you specify both this parameter and ModifyTimeFrom, the value of this parameter must be greater than or equal to the value of ModifyTimeFrom. This parameter is used to filter the last update time of the pipeline and does not indicate the exact time of the production offline event.
+    shared_ptr<int64_t> modifyTimeTo_ {};
     // The ID of the deployment object.
     shared_ptr<string> objectId_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Default value: 10. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the DataWorks workspace. You can logon to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace management page to obtain the ID.
+    // The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace Management page to obtain the ID.
     // 
-    // This parameter specifies the DataWorks workspace for the current API invoke operation.
+    // This parameter specifies the DataWorks workspace in which you invoke the current API.
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
@@ -102,12 +125,12 @@ namespace Models
     // 
     // Valid values:
     // 
-    // - Init: Initialized.
-    // - Running: Running.
-    // - Success: Succeeded.
-    // - Fail: Failed.
-    // - Termination: Terminated.
-    // - Cancel: Canceled.
+    // - Init: The pipeline is initialized.
+    // - Running: The pipeline is running.
+    // - Success: The pipeline succeeded.
+    // - Fail: The pipeline failed.
+    // - Termination: The pipeline is terminated.
+    // - Cancel: The pipeline is canceled.
     shared_ptr<string> status_ {};
   };
 

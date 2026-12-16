@@ -200,15 +200,15 @@ namespace Models
 
 
     protected:
-      // The JSON-RPC error message. This field is not returned when the request is successful.
+      // The JSON-RPC error message. Not returned on success.
       shared_ptr<JsonRpcResponse::Error> error_ {};
-      // The ID passed by the requester. The value is returned as is.
+      // The ID passed by the requester, which is returned as-is.
       shared_ptr<string> id_ {};
       // The JSON-RPC version. Fixed to 2.0.
       shared_ptr<string> jsonrpc_ {};
-      // The business data. The value is null when an error occurs.
+      // The business data. Null if an error occurs.
       shared_ptr<JsonRpcResponse::Result> result_ {};
-      // The response time. It is a UNIX timestamp in milliseconds.
+      // The response time, which is a Unix timestamp in milliseconds.
       shared_ptr<int64_t> timestamp_ {};
     };
 
@@ -233,7 +233,7 @@ namespace Models
   protected:
     // The JSON-RPC response result.
     shared_ptr<CreateAgentSessionResponseBody::JsonRpcResponse> jsonRpcResponse_ {};
-    // The request ID for this OpenAPI call. You can use it to troubleshoot issues with the call.
+    // The request ID of this API call, which is used to troubleshoot call issues.
     shared_ptr<string> requestId_ {};
   };
 

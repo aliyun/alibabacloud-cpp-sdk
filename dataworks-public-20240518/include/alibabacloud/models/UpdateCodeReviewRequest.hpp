@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
-    // The final decision. Valid values: Accepted, Rejected.
+    // The final decision. Valid values: Accepted and Rejected.
     // 
     // This parameter is required.
     shared_ptr<string> status_ {};

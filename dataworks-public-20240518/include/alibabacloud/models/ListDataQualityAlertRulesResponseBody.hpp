@@ -124,9 +124,9 @@ namespace Models
 
 
         protected:
-          // The list of monitored target IDs
+          // The list of monitored target IDs.
           shared_ptr<vector<int64_t>> ids_ {};
-          // The type of the monitored target. Only DataQualityScan is supported.
+          // The type of the monitored object. Only DataQualityScan is supported.
           shared_ptr<string> type_ {};
         };
 
@@ -200,27 +200,19 @@ namespace Models
 
 
           protected:
-            // Additional configurations required for the alert recipients. When ReceiverType is DingdingUrl, you can set `{"atAll":true}` to mention all members.
+            // The additional configuration required for the alert recipient. If ReceiverType is DingdingUrl, you can set this parameter to `{"atAll":true}` to mention all members.
             shared_ptr<string> extension_ {};
-            // The type of alert recipients.
-            // 
+            // The type of the alert recipient. Valid values:
             // - ShiftSchedule
-            // 
             // - WebhookUrl
-            // 
             // - FeishuUrl
-            // 
             // - TaskOwner
-            // 
             // - WeixinUrl
-            // 
             // - DingdingUrl
-            // 
             // - DataQualityScanOwner
-            // 
             // - AliUid
             shared_ptr<string> receiverType_ {};
-            // The value of alert recipients.
+            // The value of the alert recipient.
             shared_ptr<vector<string>> receiverValues_ {};
           };
 
@@ -245,7 +237,7 @@ namespace Models
 
 
         protected:
-          // In Channels, you can set both Email and Sms at the same time. In other cases, only one channel can be set.
+          // The notification channels. You can combine email and SMS. Otherwise, specify only one channel.
           shared_ptr<vector<string>> channels_ {};
           // The alert recipients.
           shared_ptr<vector<Notification::Receivers>> receivers_ {};
@@ -293,15 +285,15 @@ namespace Models
 
 
       protected:
-        // The alert conditions.
+        // The alert condition of the data quality alert rule.
         shared_ptr<string> condition_ {};
-        // The ID of the data quality monitor alert rule.
+        // The ID of the data quality alert rule.
         shared_ptr<int64_t> id_ {};
-        // Alert notification configurations.
+        // The alert notification configuration.
         shared_ptr<DataQualityAlertRules::Notification> notification_ {};
-        // The project ID.
+        // The ID of the DataWorks workspace.
         shared_ptr<int64_t> projectId_ {};
-        // Monitored targets of the data quality alert rule.
+        // The monitored target of the data quality alert rule.
         shared_ptr<DataQualityAlertRules::Target> target_ {};
       };
 
@@ -340,11 +332,11 @@ namespace Models
     protected:
       // The list of alert rule configurations.
       shared_ptr<vector<PageInfo::DataQualityAlertRules>> dataQualityAlertRules_ {};
-      // The current page number.
+      // The page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of records per page.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries that meet the conditions.
+      // The total number of data quality alert rules that meet the query conditions.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -367,7 +359,7 @@ namespace Models
 
 
   protected:
-    // Alert rule configurations.
+    // The paging query results of the alert rules.
     shared_ptr<ListDataQualityAlertRulesResponseBody::PageInfo> pageInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

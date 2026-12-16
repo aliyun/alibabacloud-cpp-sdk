@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the flow definition.
+    // The ID of the process definition.
     shared_ptr<string> id_ {};
     // **The API request ID.**
     shared_ptr<string> requestId_ {};

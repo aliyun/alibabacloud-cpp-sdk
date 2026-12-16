@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The unique name of the Skill.
+    // The name of the skill to retrieve.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

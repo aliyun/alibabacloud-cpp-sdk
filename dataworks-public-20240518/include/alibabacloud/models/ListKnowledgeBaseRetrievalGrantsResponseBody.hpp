@@ -108,11 +108,11 @@ namespace Models
 
 
       protected:
-        // The knowledge base ID.
+        // The ID of the knowledge base.
         shared_ptr<string> knowledgeBaseId_ {};
-        // The DataWorks user ID of the principal that receives the share. When a principal is added, the system verifies whether the user is a member of the same tenant.
+        // The DataWorks user ID of the share recipient. When a grant is added, DataWorks verifies that the recipient belongs to the same tenant.
         shared_ptr<string> principalId_ {};
-        // The type of principal that receives the share. Default value: USER. Only USER is supported in the initial release.
+        // The object type to accept the share. Default value: USER. Only USER is allowed in the initial phase.
         shared_ptr<string> principalType_ {};
       };
 
@@ -142,11 +142,11 @@ namespace Models
 
 
     protected:
-      // The user grants on the current page.
+      // The retrieval grants for users on the current page.
       shared_ptr<vector<Data::KnowledgeBaseRetrievalGrants>> knowledgeBaseRetrievalGrants_ {};
-      // The maximum number of entries per page used in the current request. If you do not specify this parameter in the request, the value is 20. This value is not the actual number of entries returned on the current page.
+      // The maximum number of entries per page used in the current request. If the input parameter is not specified, the value is 20. This value is not the actual number of entries returned on the current page.
       shared_ptr<int32_t> maxResults_ {};
-      // The cursor for the next page. If no subsequent pages exist, null is returned.
+      // The pagination token for the next page. If no more pages are available, null is returned.
       shared_ptr<string> nextToken_ {};
     };
 
@@ -194,7 +194,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The business data returned when the request is successful.
     shared_ptr<ListKnowledgeBaseRetrievalGrantsResponseBody::Data> data_ {};
-    // The error message returned when the request fails.
+    // The security error message returned when the request fails.
     shared_ptr<string> message_ {};
     // The unique identifier of the request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};

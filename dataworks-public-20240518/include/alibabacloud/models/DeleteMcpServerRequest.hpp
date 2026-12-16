@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The name of the MCP Server to delete.
+    // The name of the MCP server to delete.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

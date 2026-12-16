@@ -202,15 +202,15 @@ namespace Models
       shared_ptr<string> aliyunResourceGroupId_ {};
       // The tags.
       shared_ptr<vector<Project::AliyunResourceTags>> aliyunResourceTags_ {};
-      // The description of the workspace.
+      // The workspace description.
       shared_ptr<string> description_ {};
-      // Indicates whether the development environment is enabled. Valid values:
+      // Specifies whether the development environment is enabled. Valid values:
       // 
-      // - true: The development environment is enabled for the workspace, which supports isolation between the development and production environments.
+      // - true: The development environment is enabled for the workspace. This supports isolation between the development and production environments.
       // 
       // - false: Only the production environment is used.
       shared_ptr<bool> devEnvironmentEnabled_ {};
-      // Indicates whether the development role is disabled. Valid values:
+      // Specifies whether the development role is disabled. Valid values:
       // 
       // - false: The development role is enabled.
       // 
@@ -224,9 +224,9 @@ namespace Models
       shared_ptr<string> name_ {};
       // The user ID of the workspace owner, which is the Alibaba Cloud account ID.
       shared_ptr<string> owner_ {};
-      // Indicates whether PAI task scheduling is enabled. Valid values:
+      // Specifies whether Machine Learning Platform for AI (PAI) task scheduling is enabled. Valid values:
       // 
-      // - true: You can create Machine Learning Platform for AI (PAI) nodes in the DataWorks workspace and run them on a periodic schedule based on the node configurations.
+      // - true: PAI task scheduling is enabled. You can create PAI nodes in the DataWorks workspace and schedule them to run periodically based on the node configurations.
       // 
       // - false: PAI task scheduling is disabled.
       shared_ptr<bool> paiTaskEnabled_ {};
@@ -234,13 +234,13 @@ namespace Models
       // 
       // - Available: The workspace is running normally.
       // - Initializing: The workspace is being initialized.
-      // - InitFailed: The workspace failed to be initialized.
+      // - InitFailed: The workspace initialization failed.
       // - Forbidden: The workspace is manually disabled.
       // - Deleting: The workspace is being deleted.
-      // - DeleteFailed: The workspace failed to be deleted.
-      // - Frozen: The workspace is frozen due to overdue payment.
+      // - DeleteFailed: The workspace deletion failed.
+      // - Frozen: The workspace is frozen due to an overdue payment.
       // - Updating: The workspace is being updated.
-      // - UpdateFailed: The workspace failed to be updated.
+      // - UpdateFailed: The workspace update failed.
       shared_ptr<string> status_ {};
     };
 
@@ -263,9 +263,9 @@ namespace Models
 
 
   protected:
-    // The details of the workspace.
+    // The workspace details.
     shared_ptr<GetProjectResponseBody::Project> project_ {};
-    // The request ID, which is used to locate logs and troubleshoot issues.
+    // The request ID. You can use this ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The knowledge base.
+    // The ID of the knowledge base.
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeBaseId_ {};
-    // The execution ID.
+    // The ID of the task instance.
     // 
     // This parameter is required.
     shared_ptr<string> taskInstanceId_ {};

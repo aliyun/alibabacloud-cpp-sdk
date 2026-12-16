@@ -94,7 +94,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
-    // The account ID of the specified reviewer. Exact match is used.
+    // The account ID of the specified reviewer for an exact match.
     shared_ptr<string> reviewer_ {};
     // The review status.
     shared_ptr<string> status_ {};

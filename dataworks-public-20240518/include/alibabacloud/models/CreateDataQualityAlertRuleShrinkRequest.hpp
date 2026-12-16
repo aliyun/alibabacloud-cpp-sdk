@@ -78,7 +78,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
-    // The target of the data quality monitoring alert rule.
+    // The monitoring target for the data quality alert rule.
     // 
     // This parameter is required.
     shared_ptr<string> targetShrink_ {};

@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The network ID.
+    // The ID of the created network resource.
     shared_ptr<int64_t> id_ {};
-    // The request ID.
+    // The ID of the request, which is used to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};

@@ -150,13 +150,13 @@ namespace Models
 
 
       protected:
-        // The time when the data quality rule template was created.
+        // The time when the rule template was created. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
-        // The user who created the data quality rule template.
+        // The creator of the data quality rule template.
         shared_ptr<string> createUser_ {};
         // The ID of the data quality rule template.
         shared_ptr<string> id_ {};
-        // The time when the data quality rule template was last updated.
+        // The time when the rule template was last modified. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> modifyTime_ {};
         // The user who last updated the data quality rule template.
         shared_ptr<string> modifyUser_ {};
@@ -164,7 +164,7 @@ namespace Models
         shared_ptr<string> owner_ {};
         // The project ID.
         shared_ptr<int64_t> projectId_ {};
-        // The specific configuration of the data quality rule template. For more information, see [Data quality Spec configuration](https://help.aliyun.com/document_detail/2963394.html).
+        // The specific configurations of the data quality rule template. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
         shared_ptr<string> spec_ {};
       };
 
@@ -201,13 +201,13 @@ namespace Models
 
 
     protected:
-      // The list of rule templates.
+      // The rule templates.
       shared_ptr<vector<PageInfo::DataQualityTemplates>> dataQualityTemplates_ {};
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The page size.
+      // The maximum number of entries returned per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries.
+      // The total number of data quality rule templates that meet the query conditions.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -230,7 +230,7 @@ namespace Models
 
 
   protected:
-    // The paging query result of data quality rule templates.
+    // The paginated results for data quality rule templates.
     shared_ptr<ListDataQualityTemplatesResponseBody::PageInfo> pageInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

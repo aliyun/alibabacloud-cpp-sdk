@@ -48,13 +48,13 @@ namespace Models
 
 
   protected:
-    // The request ID. You can troubleshoot issues based on the ID.
+    // The request ID. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the call was successful. Valid values:
     // 
-    // true
+    // true: The call was successful.
     // 
-    // false
+    // false: The call failed.
     shared_ptr<bool> success_ {};
   };
 

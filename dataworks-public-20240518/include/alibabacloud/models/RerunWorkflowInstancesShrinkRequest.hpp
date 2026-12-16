@@ -130,38 +130,30 @@ namespace Models
 
 
   protected:
-    // The data timestamp specified for the manual workflow instance run, used for matching.
-    // 
-    // The value is a 13-digit number, such as `1710239005403`.
+    // The business date of the manual workflow instances to be filtered. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> bizdate_ {};
-    // The end trigger time (creation time) of the manual workflow instance used for matching. This parameter must be used together with StartTriggerTime.
-    // 
-    // The value is a 13-digit number, such as `1710239005403`.
+    // The end time of the creation time range used to filter manual workflow instances. This parameter must be used together with StartTriggerTime. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endTriggerTime_ {};
     // The project environment. Valid values:
-    // 
-    // - Prod: Production.
-    // - Dev: Development.
+    // - Prod: production.
+    // - Dev: development.
     shared_ptr<string> envType_ {};
-    // The matching conditions for the internal instances of the manual workflow instance.
+    // The filter conditions for the internal instances of the manual workflow instance.
     shared_ptr<string> filterShrink_ {};
-    // The list of manual workflow instance IDs used for matching.
+    // The list of manual workflow instance IDs to match.
     shared_ptr<string> idsShrink_ {};
-    // The name of the manual workflow used for fuzzy matching.
+    // The name of the manual workflow for fuzzy matching.
     shared_ptr<string> name_ {};
-    // The project ID.
+    // The ID of the DataWorks workspace.
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
-    // The start trigger time (creation time) of the manual workflow instance used for matching. This parameter must be used together with EndTriggerTime.
-    // 
-    // The value is a 13-digit number, such as `1710239005403`.
+    // The start time of the creation time range used to filter manual workflow instances. This parameter must be used together with EndTriggerTime. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTriggerTime_ {};
-    // The running status of the manual workflow instance used for matching.
+    // The running status of the manual workflow instances to match.
     shared_ptr<string> status_ {};
     // The type of the workflow instance. Valid values:
-    // 
-    // - ManualWorkflow: Manual workflow.
+    // - ManualWorkflow: manual workflow.
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

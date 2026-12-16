@@ -172,13 +172,13 @@ namespace Models
 
 
       protected:
-        // The type of the change.
+        // The change type.
         shared_ptr<string> changeType_ {};
         // The error code.
         shared_ptr<string> errorCode_ {};
         // The error message.
         shared_ptr<string> errorMessage_ {};
-        // Indicates whether the object is a root object.
+        // Specifies whether the object is a root object.
         shared_ptr<bool> isRoot_ {};
         // The ID of the object to deploy.
         shared_ptr<string> objectId_ {};
@@ -236,9 +236,9 @@ namespace Models
     protected:
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of items per page.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The list of deployment items for the root object and its child objects snapshotted in the cross-workspace deployment pipeline.
+      // The list of deployment items recorded in the cross-workspace deployment pipeline for the root object and its child objects.
       shared_ptr<vector<Data::PipelineRunItems>> pipelineRunItems_ {};
       // The request ID.
       shared_ptr<string> requestId_ {};
@@ -272,11 +272,11 @@ namespace Models
 
 
   protected:
-    // The business response.
+    // The response data.
     shared_ptr<ListCrossProjectPipelineRunItemsResponseBody::Data> data_ {};
     // The request ID, which is used to locate and troubleshoot the API call.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful.
+    // Specifies whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

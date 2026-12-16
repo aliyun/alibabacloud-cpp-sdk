@@ -112,7 +112,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Stops the cross-workspace deployment pipeline.
+ * @summary Terminates a cross-workspace deployment pipeline run.
  *
  * @param request AbolishCrossProjectPipelineRunRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -151,7 +151,7 @@ AbolishCrossProjectPipelineRunResponse Client::abolishCrossProjectPipelineRunWit
 }
 
 /**
- * @summary Stops the cross-workspace deployment pipeline.
+ * @summary Terminates a cross-workspace deployment pipeline run.
  *
  * @param request AbolishCrossProjectPipelineRunRequest
  * @return AbolishCrossProjectPipelineRunResponse
@@ -268,7 +268,7 @@ AddEntityIntoMetaCollectionResponse Client::addEntityIntoMetaCollection(const Ad
 /**
  * @summary Adds an administrator to a specified knowledge base.
  *
- * @description Adds an administrator. Only the owner or an administrator of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
+ * @description Adds an administrator. Only the owner or administrators of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
  *
  * @param request AddKnowledgeBaseAdministratorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -305,7 +305,7 @@ AddKnowledgeBaseAdministratorResponse Client::addKnowledgeBaseAdministratorWithO
 /**
  * @summary Adds an administrator to a specified knowledge base.
  *
- * @description Adds an administrator. Only the owner or an administrator of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
+ * @description Adds an administrator. Only the owner or administrators of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
  *
  * @param request AddKnowledgeBaseAdministratorRequest
  * @return AddKnowledgeBaseAdministratorResponse
@@ -397,9 +397,9 @@ ApplyResourceAccessPermissionResponse Client::applyResourceAccessPermission(cons
  * @summary Approves or rejects a specified approval process instance.
  *
  * @description ## Request description
- * - This operation allows you to approve or reject a specified approval process instance by passing in the ProcessInstanceId and approval information (including ApprovalComment and ApprovalAction).
- * - ApprovalAction can be `Agree` or `Deny`, indicating approval or rejection respectively.
- * - ApprovalComment is required and records the specific approval opinion.
+ * - This operation allows you to approve or reject a specified approval process instance by specifying the `ProcessInstanceId` and approval information, including `ApprovalComment` and `ApprovalAction`.
+ * - You can set `ApprovalAction` to `Agree` or `Deny` to approve or reject the request.
+ * - The `ApprovalComment` parameter is required and used to record specific comments for the approval.
  *
  * @param request ApproveProcessInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -449,9 +449,9 @@ ApproveProcessInstanceResponse Client::approveProcessInstanceWithOptions(const A
  * @summary Approves or rejects a specified approval process instance.
  *
  * @description ## Request description
- * - This operation allows you to approve or reject a specified approval process instance by passing in the ProcessInstanceId and approval information (including ApprovalComment and ApprovalAction).
- * - ApprovalAction can be `Agree` or `Deny`, indicating approval or rejection respectively.
- * - ApprovalComment is required and records the specific approval opinion.
+ * - This operation allows you to approve or reject a specified approval process instance by specifying the `ProcessInstanceId` and approval information, including `ApprovalComment` and `ApprovalAction`.
+ * - You can set `ApprovalAction` to `Agree` or `Deny` to approve or reject the request.
+ * - The `ApprovalComment` parameter is required and used to record specific comments for the approval.
  *
  * @param request ApproveProcessInstanceRequest
  * @return ApproveProcessInstanceResponse
@@ -462,11 +462,11 @@ ApproveProcessInstanceResponse Client::approveProcessInstance(const ApproveProce
 }
 
 /**
- * @summary Sets the archive status of a specified agent session to archived or unarchived. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
+ * @summary Sets the archive status of a specified agent session. You can archive or unarchive the session. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
  *
  * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
  * Archiving only modifies the archive flag of the session and does not stop or delete the session. If Archived is set to true, the session is archived. If Archived is set to false, the session is unarchived. If this parameter is omitted, the default value true is used. You can use the Archived parameter of ListAgentSessions to query archived and unarchived sessions separately.
- * The caller must have access permissions on the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate that the business operation is successful. You must check JsonRpcResponse.Error. The successful result is located in JsonRpcResponse.Result.
+ * The caller must have access permissions on the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate a successful business operation. You must check JsonRpcResponse.Error. The successful result is located in JsonRpcResponse.Result.
  *
  * @param tmpReq ArchiveAgentSessionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -511,11 +511,11 @@ ArchiveAgentSessionResponse Client::archiveAgentSessionWithOptions(const Archive
 }
 
 /**
- * @summary Sets the archive status of a specified agent session to archived or unarchived. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
+ * @summary Sets the archive status of a specified agent session. You can archive or unarchive the session. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
  *
  * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
  * Archiving only modifies the archive flag of the session and does not stop or delete the session. If Archived is set to true, the session is archived. If Archived is set to false, the session is unarchived. If this parameter is omitted, the default value true is used. You can use the Archived parameter of ListAgentSessions to query archived and unarchived sessions separately.
- * The caller must have access permissions on the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate that the business operation is successful. You must check JsonRpcResponse.Error. The successful result is located in JsonRpcResponse.Result.
+ * The caller must have access permissions on the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate a successful business operation. You must check JsonRpcResponse.Error. The successful result is located in JsonRpcResponse.Result.
  *
  * @param request ArchiveAgentSessionRequest
  * @return ArchiveAgentSessionResponse
@@ -528,8 +528,8 @@ ArchiveAgentSessionResponse Client::archiveAgentSession(const ArchiveAgentSessio
 /**
  * @summary Associates an image with a workspace.
  *
- * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
- * 2. **Before calling this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks has been created.**
+ * @description 1. DataWorks Basic Edition or higher is required.
+ * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
  *
  * @param request AssociateProjectToImageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -566,8 +566,8 @@ AssociateProjectToImageResponse Client::associateProjectToImageWithOptions(const
 /**
  * @summary Associates an image with a workspace.
  *
- * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
- * 2. **Before calling this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks has been created.**
+ * @description 1. DataWorks Basic Edition or higher is required.
+ * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
  *
  * @param request AssociateProjectToImageRequest
  * @return AssociateProjectToImageResponse
@@ -696,9 +696,9 @@ AttachDataQualityRulesToEvaluationTaskResponse Client::attachDataQualityRulesToE
 }
 
 /**
- * @summary Creates metadata entities in batches. All entities in the same batch must be of the same type. Currently, only custom entity types and extension table types (corresponding to Database/Table) are supported.
+ * @summary Creates metadata entities in batches. All entities in a batch must be of the same type. Currently, only pure custom types and extended table types (corresponding to databases and tables) are supported.
  *
- * @description DataWorks Professional Edition or a higher edition is required.
+ * @description DataWorks Professional Edition or higher is required to use this feature.
  *
  * @param tmpReq BatchCreateMetaEntitiesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -735,9 +735,9 @@ BatchCreateMetaEntitiesResponse Client::batchCreateMetaEntitiesWithOptions(const
 }
 
 /**
- * @summary Creates metadata entities in batches. All entities in the same batch must be of the same type. Currently, only custom entity types and extension table types (corresponding to Database/Table) are supported.
+ * @summary Creates metadata entities in batches. All entities in a batch must be of the same type. Currently, only pure custom types and extended table types (corresponding to databases and tables) are supported.
  *
- * @description DataWorks Professional Edition or a higher edition is required.
+ * @description DataWorks Professional Edition or higher is required to use this feature.
  *
  * @param request BatchCreateMetaEntitiesRequest
  * @return BatchCreateMetaEntitiesResponse
@@ -748,9 +748,9 @@ BatchCreateMetaEntitiesResponse Client::batchCreateMetaEntities(const BatchCreat
 }
 
 /**
- * @summary Deletes metadata entity objects in batches. Supports deleting custom entities and extension table type objects (Database/Table). Does not support deleting columns individually. You can delete associated Column objects by deleting the Table.
+ * @summary Deletes metadata entity objects in batches. This operation supports deleting purely custom entities and extended table-type objects (Database/Table). It does not support deleting columns individually. To delete associated columns, delete the parent table.
  *
- * @description Requires DataWorks Professional Edition or a higher edition.
+ * @description You must purchase DataWorks Professional Edition or higher to use this operation.
  *
  * @param tmpReq BatchDeleteMetaEntitiesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -787,9 +787,9 @@ BatchDeleteMetaEntitiesResponse Client::batchDeleteMetaEntitiesWithOptions(const
 }
 
 /**
- * @summary Deletes metadata entity objects in batches. Supports deleting custom entities and extension table type objects (Database/Table). Does not support deleting columns individually. You can delete associated Column objects by deleting the Table.
+ * @summary Deletes metadata entity objects in batches. This operation supports deleting purely custom entities and extended table-type objects (Database/Table). It does not support deleting columns individually. To delete associated columns, delete the parent table.
  *
- * @description Requires DataWorks Professional Edition or a higher edition.
+ * @description You must purchase DataWorks Professional Edition or higher to use this operation.
  *
  * @param request BatchDeleteMetaEntitiesRequest
  * @return BatchDeleteMetaEntitiesResponse
@@ -800,9 +800,9 @@ BatchDeleteMetaEntitiesResponse Client::batchDeleteMetaEntities(const BatchDelet
 }
 
 /**
- * @summary Applies incremental updates to multiple tasks in a batch.
+ * @summary Applies incremental updates to multiple nodes.
  *
- * @description DataWorks Basic Edition or later is required.
+ * @description This operation requires DataWorks Basic Edition or a higher edition.
  *
  * @param tmpReq BatchUpdateTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -843,9 +843,9 @@ BatchUpdateTasksResponse Client::batchUpdateTasksWithOptions(const BatchUpdateTa
 }
 
 /**
- * @summary Applies incremental updates to multiple tasks in a batch.
+ * @summary Applies incremental updates to multiple nodes.
  *
- * @description DataWorks Basic Edition or later is required.
+ * @description This operation requires DataWorks Basic Edition or a higher edition.
  *
  * @param request BatchUpdateTasksRequest
  * @return BatchUpdateTasksResponse
@@ -982,7 +982,7 @@ CancelAgentSessionResponse Client::cancelAgentSession(const CancelAgentSessionRe
 /**
  * @summary Cancels an image test.
  *
- * @description 1. DataWorks Basic Edition or a higher edition is required.
+ * @description 1. You must purchase DataWorks Basic Edition or higher to use this feature.
  * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
  *
  * @param request CancelImageTestRequest
@@ -1020,7 +1020,7 @@ CancelImageTestResponse Client::cancelImageTestWithOptions(const CancelImageTest
 /**
  * @summary Cancels an image test.
  *
- * @description 1. DataWorks Basic Edition or a higher edition is required.
+ * @description 1. You must purchase DataWorks Basic Edition or higher to use this feature.
  * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
  *
  * @param request CancelImageTestRequest
@@ -1032,11 +1032,11 @@ CancelImageTestResponse Client::cancelImageTest(const CancelImageTestRequest &re
 }
 
 /**
- * @summary Clones an existing data source to create a new one.
+ * @summary Clones a data source based on an existing data source.
  *
- * @description 1. DataWorks Basic Edition or higher is required.
+ * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  * 2. You must have at least one of the following roles in the DataWorks workspace:
- * - Tenant owner, workspace administrator, project owner, or O&M engineer.
+ * - tenant owner, workspace administrator, project owner, or operator.
  *
  * @param request CloneDataSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1071,11 +1071,11 @@ CloneDataSourceResponse Client::cloneDataSourceWithOptions(const CloneDataSource
 }
 
 /**
- * @summary Clones an existing data source to create a new one.
+ * @summary Clones a data source based on an existing data source.
  *
- * @description 1. DataWorks Basic Edition or higher is required.
+ * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  * 2. You must have at least one of the following roles in the DataWorks workspace:
- * - Tenant owner, workspace administrator, project owner, or O&M engineer.
+ * - tenant owner, workspace administrator, project owner, or operator.
  *
  * @param request CloneDataSourceRequest
  * @return CloneDataSourceResponse
@@ -1088,12 +1088,9 @@ CloneDataSourceResponse Client::cloneDataSource(const CloneDataSourceRequest &re
 /**
  * @summary Creates an agent.
  *
- * @description ## Request description
- * - **Agent name**: Must be unique within the current account.
- * - **Model configuration**: Optional. Specifies the model used by the agent and its related settings.
- * - **Visibility level**: Defines who can access the agent. Supports account-wide, project-specific, or user-specific visibility.
- * - **Visibility scope**: When `PROJECT` or `USER` is selected as the visibility level, you must specify the specific project IDs or user IDs.
- * - **Other parameters**: Parameters such as the display name and description are optional. Specify them as needed.
+ * @description Creates a custom agent. Name must be unique within the current account. Tools use the same tool type configuration as UpdateAgent.
+ * For official skills, only specify Source=OFFICIAL and SkillId. For official expert suites, only specify Source=OFFICIAL and SuiteId. Do not include Name, Version, VersionSelector, or client artifact fields. For custom resources, the integer Version and VersionSelector cannot be passed at the same time. The version selection capability is subject to the deployment on the target server. Replace the sample resource identifiers with real values that the current identity has permission to use.
+ * If PublishImmediately is omitted or set to false, only a draft is saved. If set to true, the draft is saved first and then a publish request is made. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back first. Do not blindly retry creation.
  *
  * @param tmpReq CreateAgentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1109,6 +1106,10 @@ CreateAgentResponse Client::createAgentWithOptions(const CreateAgentRequest &tmp
 
   if (!!tmpReq.hasExpertSuites()) {
     request.setExpertSuitesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getExpertSuites(), "ExpertSuites", "json"));
+  }
+
+  if (!!tmpReq.hasInitialConfigOptions()) {
+    request.setInitialConfigOptionsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getInitialConfigOptions(), "InitialConfigOptions", "json"));
   }
 
   if (!!tmpReq.hasMetadata()) {
@@ -1146,6 +1147,10 @@ CreateAgentResponse Client::createAgentWithOptions(const CreateAgentRequest &tmp
 
   if (!!request.hasExpertSuitesShrink()) {
     body["ExpertSuites"] = request.getExpertSuitesShrink();
+  }
+
+  if (!!request.hasInitialConfigOptionsShrink()) {
+    body["InitialConfigOptions"] = request.getInitialConfigOptionsShrink();
   }
 
   if (!!request.hasMetadataShrink()) {
@@ -1204,12 +1209,9 @@ CreateAgentResponse Client::createAgentWithOptions(const CreateAgentRequest &tmp
 /**
  * @summary Creates an agent.
  *
- * @description ## Request description
- * - **Agent name**: Must be unique within the current account.
- * - **Model configuration**: Optional. Specifies the model used by the agent and its related settings.
- * - **Visibility level**: Defines who can access the agent. Supports account-wide, project-specific, or user-specific visibility.
- * - **Visibility scope**: When `PROJECT` or `USER` is selected as the visibility level, you must specify the specific project IDs or user IDs.
- * - **Other parameters**: Parameters such as the display name and description are optional. Specify them as needed.
+ * @description Creates a custom agent. Name must be unique within the current account. Tools use the same tool type configuration as UpdateAgent.
+ * For official skills, only specify Source=OFFICIAL and SkillId. For official expert suites, only specify Source=OFFICIAL and SuiteId. Do not include Name, Version, VersionSelector, or client artifact fields. For custom resources, the integer Version and VersionSelector cannot be passed at the same time. The version selection capability is subject to the deployment on the target server. Replace the sample resource identifiers with real values that the current identity has permission to use.
+ * If PublishImmediately is omitted or set to false, only a draft is saved. If set to true, the draft is saved first and then a publish request is made. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back first. Do not blindly retry creation.
  *
  * @param request CreateAgentRequest
  * @return CreateAgentResponse
@@ -1224,13 +1226,13 @@ CreateAgentResponse Client::createAgent(const CreateAgentRequest &request) {
  *
  * @description ## Request description
  * - This operation creates a new agent session.
- * - Specify the name of the bound agent by using `Params.Meta.Agent.AgentName`. This parameter is required.
- *   - dataworks_data_agent: DataWorks built-in agent - Data Agent. It provides AI capabilities for the entire data development lifecycle, including data integration, development, O&M, governance, and analysis.
- *   - dataworks_chatbi_agent: DataWorks built-in agent - ChatBI. Based on natural language processing and intelligent analysis technologies, it automates the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.
- *   - dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant. An enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.
- * - You can specify the session source by using `Params.Meta.Config.SessionSource` to facilitate subsequent retrieval by source.
- * - You can pass session tags by using `Params.Meta.Config.SessionTags[].SessionTagCode`.
- * - Set optional initial session configurations by using `Params.Meta.InitialConfigOptions`. Use `Model`, `Mode`, and `ReasoningEffort` for the model, authorization mode, and reasoning configuration, respectively. After the session is created, save the session ID from the response to send prompts or subscribe to session events later.
+ * - Specify the bound agent name in `Params.Meta.Agent.AgentName`. This parameter is required.
+ *   - dataworks_data_agent: DataWorks built-in agent - Data Agent, which provides AI capabilities for the entire data development lifecycle, including data integration, development, O&M, governance, and analysis.
+ *   - dataworks_chatbi_agent: DataWorks built-in agent - ChatBI, which uses natural language processing and intelligent analysis technologies to automate the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.
+ *   - dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant Service, an enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.
+ * - You can specify the session source in `Params.Meta.Config.SessionSource` to facilitate subsequent retrieval by source.
+ * - You can pass session tags in `Params.Meta.Config.SessionTags[].SessionTagCode`.
+ * - Set optional initial session configurations in `Params.Meta.InitialConfigOptions`. Use `Model`, `Mode`, and `ReasoningEffort` for the model, authorization mode, and reasoning configuration, respectively. After the session is created, save the session ID from the response to send prompts or subscribe to session events later.
  *
  * @param tmpReq CreateAgentSessionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1279,13 +1281,13 @@ CreateAgentSessionResponse Client::createAgentSessionWithOptions(const CreateAge
  *
  * @description ## Request description
  * - This operation creates a new agent session.
- * - Specify the name of the bound agent by using `Params.Meta.Agent.AgentName`. This parameter is required.
- *   - dataworks_data_agent: DataWorks built-in agent - Data Agent. It provides AI capabilities for the entire data development lifecycle, including data integration, development, O&M, governance, and analysis.
- *   - dataworks_chatbi_agent: DataWorks built-in agent - ChatBI. Based on natural language processing and intelligent analysis technologies, it automates the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.
- *   - dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant. An enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.
- * - You can specify the session source by using `Params.Meta.Config.SessionSource` to facilitate subsequent retrieval by source.
- * - You can pass session tags by using `Params.Meta.Config.SessionTags[].SessionTagCode`.
- * - Set optional initial session configurations by using `Params.Meta.InitialConfigOptions`. Use `Model`, `Mode`, and `ReasoningEffort` for the model, authorization mode, and reasoning configuration, respectively. After the session is created, save the session ID from the response to send prompts or subscribe to session events later.
+ * - Specify the bound agent name in `Params.Meta.Agent.AgentName`. This parameter is required.
+ *   - dataworks_data_agent: DataWorks built-in agent - Data Agent, which provides AI capabilities for the entire data development lifecycle, including data integration, development, O&M, governance, and analysis.
+ *   - dataworks_chatbi_agent: DataWorks built-in agent - ChatBI, which uses natural language processing and intelligent analysis technologies to automate the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.
+ *   - dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant Service, an enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.
+ * - You can specify the session source in `Params.Meta.Config.SessionSource` to facilitate subsequent retrieval by source.
+ * - You can pass session tags in `Params.Meta.Config.SessionTags[].SessionTagCode`.
+ * - Set optional initial session configurations in `Params.Meta.InitialConfigOptions`. Use `Model`, `Mode`, and `ReasoningEffort` for the model, authorization mode, and reasoning configuration, respectively. After the session is created, save the session ID from the response to send prompts or subscribe to session events later.
  *
  * @param request CreateAgentSessionRequest
  * @return CreateAgentSessionResponse
@@ -1364,7 +1366,7 @@ CreateAlertRuleResponse Client::createAlertRule(const CreateAlertRuleRequest &re
 }
 
 /**
- * @summary Creates a business process in Data Studio for data development.
+ * @summary Creates a workflow in Data Studio.
  *
  * @param request CreateBusinessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1415,7 +1417,7 @@ CreateBusinessResponse Client::createBusinessWithOptions(const CreateBusinessReq
 }
 
 /**
- * @summary Creates a business process in Data Studio for data development.
+ * @summary Creates a workflow in Data Studio.
  *
  * @param request CreateBusinessRequest
  * @return CreateBusinessResponse
@@ -1428,7 +1430,7 @@ CreateBusinessResponse Client::createBusiness(const CreateBusinessRequest &reque
 /**
  * @summary Creates a scheduling calendar.
  *
- * @description You must purchase DataWorks Enterprise Edition to use this feature.
+ * @description DataWorks Enterprise Edition is required.
  *
  * @param tmpReq CreateCalendarRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1515,7 +1517,7 @@ CreateCalendarResponse Client::createCalendarWithOptions(const CreateCalendarReq
 /**
  * @summary Creates a scheduling calendar.
  *
- * @description You must purchase DataWorks Enterprise Edition to use this feature.
+ * @description DataWorks Enterprise Edition is required.
  *
  * @param request CreateCalendarRequest
  * @return CreateCalendarResponse
@@ -1636,10 +1638,10 @@ CreateComponentResponse Client::createComponent(const CreateComponentRequest &re
 }
 
 /**
- * @summary Creates a compute resource in a specified workspace. The compute resource can be used in the development or production environment.
+ * @summary Creates a compute resource in a specified workspace for the development or production environment.
  *
- * @description DataWorks Basic Edition or later is required.
- * You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, project owner, or O&M engineer.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * You must have at least one of the following roles in the DataWorks workspace: Tenant Owner, Workspace Administrator, Project Owner, or O&M engineer.
  *
  * @param request CreateComputeResourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1690,10 +1692,10 @@ CreateComputeResourceResponse Client::createComputeResourceWithOptions(const Cre
 }
 
 /**
- * @summary Creates a compute resource in a specified workspace. The compute resource can be used in the development or production environment.
+ * @summary Creates a compute resource in a specified workspace for the development or production environment.
  *
- * @description DataWorks Basic Edition or later is required.
- * You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, project owner, or O&M engineer.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * You must have at least one of the following roles in the DataWorks workspace: Tenant Owner, Workspace Administrator, Project Owner, or O&M engineer.
  *
  * @param request CreateComputeResourceRequest
  * @return CreateComputeResourceResponse
@@ -1810,9 +1812,213 @@ CreateCrawlerResponse Client::createCrawler(const CreateCrawlerRequest &request)
 }
 
 /**
- * @summary Creates a cross-workspace deployment pipeline.
+ * @summary Creates an export pipeline run for a cross-cloud deployment package.
  *
- * @description Creates and finalizes a cross-workspace deployment pipeline. The ObjectIds parameter must contain one and only one top-level object ID from the source workspace. Sub-objects of composite objects such as workflows are automatically included by the system. Passing multiple objects causes parameter validation to fail. You can call ListCrossProjectDeploymentCandidates to query candidate objects. After creation, call ExecCrossProjectPipelineRun to execute the deployment, and call GetCrossProjectPipelineRun to query the status.
+ * @param tmpReq CreateCrossCloudExportPipelineRunRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateCrossCloudExportPipelineRunResponse
+ */
+CreateCrossCloudExportPipelineRunResponse Client::createCrossCloudExportPipelineRunWithOptions(const CreateCrossCloudExportPipelineRunRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateCrossCloudExportPipelineRunShrinkRequest request = CreateCrossCloudExportPipelineRunShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasObjectIds()) {
+    request.setObjectIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getObjectIds(), "ObjectIds", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasDeploymentEnvironmentId()) {
+    body["DeploymentEnvironmentId"] = request.getDeploymentEnvironmentId();
+  }
+
+  if (!!request.hasDescription()) {
+    body["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasName()) {
+    body["Name"] = request.getName();
+  }
+
+  if (!!request.hasObjectIdsShrink()) {
+    body["ObjectIds"] = request.getObjectIdsShrink();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "CreateCrossCloudExportPipelineRun"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateCrossCloudExportPipelineRunResponse>();
+}
+
+/**
+ * @summary Creates an export pipeline run for a cross-cloud deployment package.
+ *
+ * @param request CreateCrossCloudExportPipelineRunRequest
+ * @return CreateCrossCloudExportPipelineRunResponse
+ */
+CreateCrossCloudExportPipelineRunResponse Client::createCrossCloudExportPipelineRun(const CreateCrossCloudExportPipelineRunRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createCrossCloudExportPipelineRunWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates an import pipeline for a cross-cloud release package.
+ *
+ * @param request CreateCrossCloudImportPipelineRunRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateCrossCloudImportPipelineRunResponse
+ */
+CreateCrossCloudImportPipelineRunResponse Client::createCrossCloudImportPipelineRunWithOptions(const CreateCrossCloudImportPipelineRunRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasDescription()) {
+    body["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasName()) {
+    body["Name"] = request.getName();
+  }
+
+  if (!!request.hasPackageSource()) {
+    body["PackageSource"] = request.getPackageSource();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "CreateCrossCloudImportPipelineRun"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateCrossCloudImportPipelineRunResponse>();
+}
+
+/**
+ * @summary Creates an import pipeline for a cross-cloud release package.
+ *
+ * @param request CreateCrossCloudImportPipelineRunRequest
+ * @return CreateCrossCloudImportPipelineRunResponse
+ */
+CreateCrossCloudImportPipelineRunResponse Client::createCrossCloudImportPipelineRun(const CreateCrossCloudImportPipelineRunRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createCrossCloudImportPipelineRunWithOptions(request, runtime);
+}
+
+CreateCrossCloudImportPipelineRunResponse Client::createCrossCloudImportPipelineRunAdvance(const CreateCrossCloudImportPipelineRunAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  // Step 0: init client
+  if (Darabonba::isNull(_credential)) {
+    throw ClientException(json({
+      {"code" , "InvalidCredentials"},
+      {"message" , "Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details."}
+    }).get<map<string, string>>());
+  }
+
+  CredentialModel credentialModel = _credential->getCredential();
+  string accessKeyId = credentialModel.getAccessKeyId();
+  string accessKeySecret = credentialModel.getAccessKeySecret();
+  string securityToken = credentialModel.getSecurityToken();
+  string credentialType = credentialModel.getType();
+  string openPlatformEndpoint = _openPlatformEndpoint;
+  if (Darabonba::isNull(openPlatformEndpoint) || openPlatformEndpoint == "") {
+    openPlatformEndpoint = "openplatform.aliyuncs.com";
+  }
+
+  if (Darabonba::isNull(credentialType)) {
+    credentialType = "access_key";
+  }
+
+  AlibabaCloud::OpenApi::Utils::Models::Config authConfig = AlibabaCloud::OpenApi::Utils::Models::Config(json({
+    {"accessKeyId" , accessKeyId},
+    {"accessKeySecret" , accessKeySecret},
+    {"securityToken" , securityToken},
+    {"type" , credentialType},
+    {"endpoint" , openPlatformEndpoint},
+    {"protocol" , _protocol},
+    {"regionId" , _regionId}
+  }).get<map<string, string>>());
+  shared_ptr<OpenApiClient> authClient = make_shared<OpenApiClient>(authConfig);
+  map<string, string> authRequest = json({
+    {"Product" , "dataworks-public"},
+    {"RegionId" , _regionId}
+  }).get<map<string, string>>();
+  OpenApiRequest authReq = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(authRequest)}
+  }).get<map<string, map<string, string>>>());
+  Params authParams = Params(json({
+    {"action" , "AuthorizeFileUpload"},
+    {"version" , "2019-12-19"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  json authResponse = {};
+  Darabonba::Http::FileField fileObj = FileField();
+  json ossHeader = {};
+  json tmpBody = {};
+  bool useAccelerate = false;
+  map<string, string> authResponseBody = {};
+  CreateCrossCloudImportPipelineRunRequest createCrossCloudImportPipelineRunReq = CreateCrossCloudImportPipelineRunRequest();
+  Utils::Utils::convert(request, createCrossCloudImportPipelineRunReq);
+  if (!!request.hasPackageSourceObject()) {
+    authResponse = authClient->callApi(authParams, authReq, runtime);
+    tmpBody = json(authResponse.at("body"));
+    useAccelerate = Darabonba::Convert::boolVal(tmpBody.at("UseAccelerate"));
+    authResponseBody = Utils::Utils::stringifyMapValue(tmpBody);
+    fileObj = FileField(json({
+      {"filename" , authResponseBody.at("ObjectKey")},
+      {"content" , request.getPackageSourceObject()},
+      {"contentType" , ""}
+    }));
+    ossHeader = json({
+      {"host" , authResponseBody.at("Endpoint")},
+      {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
+      {"policy" , authResponseBody.at("EncodedPolicy")},
+      {"Signature" , authResponseBody.at("Signature")},
+      {"key" , authResponseBody.at("ObjectKey")},
+      {"file" , fileObj},
+      {"success_action_status" , "201"}
+    });
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
+    createCrossCloudImportPipelineRunReq.setPackageSource(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
+  }
+
+  CreateCrossCloudImportPipelineRunResponse createCrossCloudImportPipelineRunResp = createCrossCloudImportPipelineRunWithOptions(createCrossCloudImportPipelineRunReq, runtime);
+  return createCrossCloudImportPipelineRunResp;
+}
+
+/**
+ * @summary Creates a cross-workspace deployment pipeline run.
+ *
+ * @description Creates and finalizes a cross-workspace deployment pipeline run. `ObjectIds` must contain exactly one top-level object ID from the source workspace. Child objects of composite objects such as workflows are included automatically. Specifying more than one object causes parameter validation to fail. Call ListCrossProjectDeploymentCandidates to list candidate objects. After you create the run, call ExecCrossProjectPipelineRun to execute it and GetCrossProjectPipelineRun to check its status.
  *
  * @param tmpReq CreateCrossProjectPipelineRunRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1865,9 +2071,9 @@ CreateCrossProjectPipelineRunResponse Client::createCrossProjectPipelineRunWithO
 }
 
 /**
- * @summary Creates a cross-workspace deployment pipeline.
+ * @summary Creates a cross-workspace deployment pipeline run.
  *
- * @description Creates and finalizes a cross-workspace deployment pipeline. The ObjectIds parameter must contain one and only one top-level object ID from the source workspace. Sub-objects of composite objects such as workflows are automatically included by the system. Passing multiple objects causes parameter validation to fail. You can call ListCrossProjectDeploymentCandidates to query candidate objects. After creation, call ExecCrossProjectPipelineRun to execute the deployment, and call GetCrossProjectPipelineRun to query the status.
+ * @description Creates and finalizes a cross-workspace deployment pipeline run. `ObjectIds` must contain exactly one top-level object ID from the source workspace. Child objects of composite objects such as workflows are included automatically. Specifying more than one object causes parameter validation to fail. Call ListCrossProjectDeploymentCandidates to list candidate objects. After you create the run, call ExecCrossProjectPipelineRun to execute it and GetCrossProjectPipelineRun to check its status.
  *
  * @param request CreateCrossProjectPipelineRunRequest
  * @return CreateCrossProjectPipelineRunResponse
@@ -1958,9 +2164,12 @@ CreateCustomAttributeResponse Client::createCustomAttribute(const CreateCustomAt
 }
 
 /**
- * @summary Creates an alert rule for a data integration task.
+ * @summary Creates a Data Integration alert rule.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description DataWorks Basic Edition or a higher edition is required.
+ * ## Before you begin
+ * Use [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) to query the target workspace and obtain the ID of an existing synchronization task from `PagingInfo.DIJobs[].Id`. Then, specify the ID in `DIJobId`. The target task must be a new-version Data Integration task that supports alerting. Some offline synchronization channels do not support alert creation.
+ * To create a synchronization task, use [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) to query the workspace ID, and configure an available resource group for the task according to the resource settings required by [CreateDIJob](https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateDIJob). After the task is created, use the `Id` in the response as `DIJobId`.
  *
  * @param tmpReq CreateDIAlarmRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1997,9 +2206,12 @@ CreateDIAlarmRuleResponse Client::createDIAlarmRuleWithOptions(const CreateDIAla
 }
 
 /**
- * @summary Creates an alert rule for a data integration task.
+ * @summary Creates a Data Integration alert rule.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description DataWorks Basic Edition or a higher edition is required.
+ * ## Before you begin
+ * Use [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) to query the target workspace and obtain the ID of an existing synchronization task from `PagingInfo.DIJobs[].Id`. Then, specify the ID in `DIJobId`. The target task must be a new-version Data Integration task that supports alerting. Some offline synchronization channels do not support alert creation.
+ * To create a synchronization task, use [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) to query the workspace ID, and configure an available resource group for the task according to the resource settings required by [CreateDIJob](https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateDIJob). After the task is created, use the `Id` in the response as `DIJobId`.
  *
  * @param request CreateDIAlarmRuleRequest
  * @return CreateDIAlarmRuleResponse
@@ -2010,10 +2222,10 @@ CreateDIAlarmRuleResponse Client::createDIAlarmRule(const CreateDIAlarmRuleReque
 }
 
 /**
- * @summary Creates a task in the new version of Data Integration.
+ * @summary Creates a Data Integration task.
  *
- * @description - You must purchase DataWorks Basic Edition or a higher edition to use this feature.
- * - This operation creates a data integration synchronization task. Parameters include the source configuration SourceDataSourceSettings and the destination configuration DestinationDataSourceSettings, the supported synchronization type MigrationType, transformation rules defined through TransformationRules for mapping operations such as adding columns and renaming tables, specific tables to synchronize and the mapping rules to apply defined in TableMappings, and task-level settings such as column mappings and scheduling configurations defined in JobSettings.
+ * @description - You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
+ * - This operation creates a Data Integration synchronization task. The parameters include the source data source settings (SourceDataSourceSettings) and destination data source settings (DestinationDataSourceSettings) of the synchronization task, as well as the supported synchronization type (MigrationType). TransformationRules defines mapping rules applied to synchronized tables, such as adding columns and replacing table names. TableMappings defines the specific tables to be synchronized and the mapping rules to be applied to the tables. JobSettings defines the column mappings and cycle settings of the task.
  *
  * @param tmpReq CreateDIJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2132,10 +2344,10 @@ CreateDIJobResponse Client::createDIJobWithOptions(const CreateDIJobRequest &tmp
 }
 
 /**
- * @summary Creates a task in the new version of Data Integration.
+ * @summary Creates a Data Integration task.
  *
- * @description - You must purchase DataWorks Basic Edition or a higher edition to use this feature.
- * - This operation creates a data integration synchronization task. Parameters include the source configuration SourceDataSourceSettings and the destination configuration DestinationDataSourceSettings, the supported synchronization type MigrationType, transformation rules defined through TransformationRules for mapping operations such as adding columns and renaming tables, specific tables to synchronize and the mapping rules to apply defined in TableMappings, and task-level settings such as column mappings and scheduling configurations defined in JobSettings.
+ * @description - You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
+ * - This operation creates a Data Integration synchronization task. The parameters include the source data source settings (SourceDataSourceSettings) and destination data source settings (DestinationDataSourceSettings) of the synchronization task, as well as the supported synchronization type (MigrationType). TransformationRules defines mapping rules applied to synchronized tables, such as adding columns and replacing table names. TableMappings defines the specific tables to be synchronized and the mapping rules to be applied to the tables. JobSettings defines the column mappings and cycle settings of the task.
  *
  * @param request CreateDIJobRequest
  * @return CreateDIJobResponse
@@ -2218,9 +2430,9 @@ CreateDataAssetTagResponse Client::createDataAssetTag(const CreateDataAssetTagRe
 }
 
 /**
- * @summary Creates a data quality monitoring alert rule in a specified project.
+ * @summary Creates a data quality monitoring alert rule in a specified workspace.
  *
- * @description DataWorks Basic Edition or later is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param tmpReq CreateDataQualityAlertRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2273,9 +2485,9 @@ CreateDataQualityAlertRuleResponse Client::createDataQualityAlertRuleWithOptions
 }
 
 /**
- * @summary Creates a data quality monitoring alert rule in a specified project.
+ * @summary Creates a data quality monitoring alert rule in a specified workspace.
  *
- * @description DataWorks Basic Edition or later is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request CreateDataQualityAlertRuleRequest
  * @return CreateDataQualityAlertRuleResponse
@@ -2648,7 +2860,7 @@ CreateDataQualityRuleTemplateResponse Client::createDataQualityRuleTemplate(cons
 /**
  * @summary Creates a data quality monitor.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this feature.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
  *
  * @param tmpReq CreateDataQualityScanRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2743,7 +2955,7 @@ CreateDataQualityScanResponse Client::createDataQualityScanWithOptions(const Cre
 /**
  * @summary Creates a data quality monitor.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this feature.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
  *
  * @param request CreateDataQualityScanRequest
  * @return CreateDataQualityScanResponse
@@ -2756,7 +2968,7 @@ CreateDataQualityScanResponse Client::createDataQualityScan(const CreateDataQual
 /**
  * @summary Triggers the execution of a specified data quality monitoring task and returns the run instance ID.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
  *
  * @param tmpReq CreateDataQualityScanRunRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2811,7 +3023,7 @@ CreateDataQualityScanRunResponse Client::createDataQualityScanRunWithOptions(con
 /**
  * @summary Triggers the execution of a specified data quality monitoring task and returns the run instance ID.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
  *
  * @param request CreateDataQualityScanRunRequest
  * @return CreateDataQualityScanRunResponse
@@ -2822,9 +3034,9 @@ CreateDataQualityScanRunResponse Client::createDataQualityScanRun(const CreateDa
 }
 
 /**
- * @summary Creates a data quality rule template in a specified project.
+ * @summary Creates a data quality rule template in a specified workspace.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request CreateDataQualityTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2863,9 +3075,9 @@ CreateDataQualityTemplateResponse Client::createDataQualityTemplateWithOptions(c
 }
 
 /**
- * @summary Creates a data quality rule template in a specified project.
+ * @summary Creates a data quality rule template in a specified workspace.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request CreateDataQualityTemplateRequest
  * @return CreateDataQualityTemplateResponse
@@ -2878,7 +3090,7 @@ CreateDataQualityTemplateResponse Client::createDataQualityTemplate(const Create
 /**
  * @summary Creates a data source in a specified workspace for the development or production environment.
  *
- * @description 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this API.
+ * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  * 2. You must have at least one of the following roles in the DataWorks workspace:
  * - tenant owner, workspace administrator, project owner, or operator.
  *
@@ -2933,7 +3145,7 @@ CreateDataSourceResponse Client::createDataSourceWithOptions(const CreateDataSou
 /**
  * @summary Creates a data source in a specified workspace for the development or production environment.
  *
- * @description 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this API.
+ * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  * 2. You must have at least one of the following roles in the DataWorks workspace:
  * - tenant owner, workspace administrator, project owner, or operator.
  *
@@ -3144,7 +3356,7 @@ CreateDatasetVersionResponse Client::createDatasetVersion(const CreateDatasetVer
 }
 
 /**
- * @summary Creates a file in Data Studio. This operation does not support creating data integration node tasks.
+ * @summary Creates a file in Data Studio. This operation does not support creating Data Integration nodes.
  *
  * @param request CreateFileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3311,7 +3523,7 @@ CreateFileResponse Client::createFileWithOptions(const CreateFileRequest &reques
 }
 
 /**
- * @summary Creates a file in Data Studio. This operation does not support creating data integration node tasks.
+ * @summary Creates a file in Data Studio. This operation does not support creating Data Integration nodes.
  *
  * @param request CreateFileRequest
  * @return CreateFileResponse
@@ -3422,6 +3634,106 @@ CreateFunctionResponse Client::createFunction(const CreateFunctionRequest &reque
 }
 
 /**
+ * @summary Initiates a merge request preview.
+ *
+ * @param request CreateGitMergeRequestRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateGitMergeRequestResponse
+ */
+CreateGitMergeRequestResponse Client::createGitMergeRequestWithOptions(const CreateGitMergeRequestRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasGitRepositoryId()) {
+    body["GitRepositoryId"] = request.getGitRepositoryId();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasSourceBranchName()) {
+    body["SourceBranchName"] = request.getSourceBranchName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "CreateGitMergeRequest"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateGitMergeRequestResponse>();
+}
+
+/**
+ * @summary Initiates a merge request preview.
+ *
+ * @param request CreateGitMergeRequestRequest
+ * @return CreateGitMergeRequestResponse
+ */
+CreateGitMergeRequestResponse Client::createGitMergeRequest(const CreateGitMergeRequestRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createGitMergeRequestWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates a code repository configuration.
+ *
+ * @param request CreateGitRepositoryRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateGitRepositoryResponse
+ */
+CreateGitRepositoryResponse Client::createGitRepositoryWithOptions(const CreateGitRepositoryRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasConnectionProperties()) {
+    body["ConnectionProperties"] = request.getConnectionProperties();
+  }
+
+  if (!!request.hasConnectionPropertiesMode()) {
+    body["ConnectionPropertiesMode"] = request.getConnectionPropertiesMode();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "CreateGitRepository"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateGitRepositoryResponse>();
+}
+
+/**
+ * @summary Creates a code repository configuration.
+ *
+ * @param request CreateGitRepositoryRequest
+ * @return CreateGitRepositoryResponse
+ */
+CreateGitRepositoryResponse Client::createGitRepository(const CreateGitRepositoryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createGitRepositoryWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates an identity credential.
  *
  * @description >Notice: This operation does not support batch operations. If you specify multiple publish entities in the parameters, all entities except the first one are ignored.
@@ -3476,7 +3788,7 @@ CreateIdentifyCredentialResponse Client::createIdentifyCredential(const CreateId
 /**
  * @summary Creates an image.
  *
- * @description 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
+ * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
  * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
  *
  * @param tmpReq CreateImageRequest
@@ -3572,7 +3884,7 @@ CreateImageResponse Client::createImageWithOptions(const CreateImageRequest &tmp
 /**
  * @summary Creates an image.
  *
- * @description 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
+ * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
  * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
  *
  * @param request CreateImageRequest
@@ -3584,7 +3896,7 @@ CreateImageResponse Client::createImage(const CreateImageRequest &request) {
 }
 
 /**
- * @summary Creates a knowledge base and returns the knowledge base ID, name, ownership, and the access role of the current caller. This operation does not automatically add sources, build knowledge, or generate retrieval results. You can continue to configure knowledge sources and build tasks. The tenant and owner of the knowledge base are determined by the current caller identity. You do not need to specify a workspace or resource group.
+ * @summary Creates a knowledge base and returns the knowledge base ID, name, ownership, and the access role of the current caller. The creation process does not automatically add sources, build knowledge, or generate retrieval results. You can continue to configure knowledge sources and build tasks. The tenant and owner of the knowledge base are determined by the current caller identity. You do not need to specify a workspace or resource group.
  *
  * @description Creates a knowledge base. The tenant and caller identity are determined by the POP authentication context.
  *
@@ -3629,7 +3941,7 @@ CreateKnowledgeBaseResponse Client::createKnowledgeBaseWithOptions(const CreateK
 }
 
 /**
- * @summary Creates a knowledge base and returns the knowledge base ID, name, ownership, and the access role of the current caller. This operation does not automatically add sources, build knowledge, or generate retrieval results. You can continue to configure knowledge sources and build tasks. The tenant and owner of the knowledge base are determined by the current caller identity. You do not need to specify a workspace or resource group.
+ * @summary Creates a knowledge base and returns the knowledge base ID, name, ownership, and the access role of the current caller. The creation process does not automatically add sources, build knowledge, or generate retrieval results. You can continue to configure knowledge sources and build tasks. The tenant and owner of the knowledge base are determined by the current caller identity. You do not need to specify a workspace or resource group.
  *
  * @description Creates a knowledge base. The tenant and caller identity are determined by the POP authentication context.
  *
@@ -3642,9 +3954,9 @@ CreateKnowledgeBaseResponse Client::createKnowledgeBase(const CreateKnowledgeBas
 }
 
 /**
- * @summary Creates a repeatable knowledge build task and configures the input scope, trigger mode, and runtime resources.
+ * @summary Creates a reusable knowledge base build task with the specified input scope, trigger mode, and runtime resources.
  *
- * @description Creates a knowledge base build task. The tenant and caller identities are determined by the POP authentication context.
+ * @description Creates a knowledge base build task. The POP authentication context identifies the tenant and the caller.
  *
  * @param tmpReq CreateKnowledgeBaseBuildTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3729,9 +4041,9 @@ CreateKnowledgeBaseBuildTaskResponse Client::createKnowledgeBaseBuildTaskWithOpt
 }
 
 /**
- * @summary Creates a repeatable knowledge build task and configures the input scope, trigger mode, and runtime resources.
+ * @summary Creates a reusable knowledge base build task with the specified input scope, trigger mode, and runtime resources.
  *
- * @description Creates a knowledge base build task. The tenant and caller identities are determined by the POP authentication context.
+ * @description Creates a knowledge base build task. The POP authentication context identifies the tenant and the caller.
  *
  * @param request CreateKnowledgeBaseBuildTaskRequest
  * @return CreateKnowledgeBaseBuildTaskResponse
@@ -3742,7 +4054,7 @@ CreateKnowledgeBaseBuildTaskResponse Client::createKnowledgeBaseBuildTask(const 
 }
 
 /**
- * @summary Creates a build instance based on the current configuration of a specified task, and freezes the input and runtime configurations for this execution.
+ * @summary Creates a build instance based on the current configuration of a specified task and freezes the input and runtime configurations for the current execution.
  *
  * @description Creates a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -3783,7 +4095,7 @@ CreateKnowledgeBaseBuildTaskInstanceResponse Client::createKnowledgeBaseBuildTas
 }
 
 /**
- * @summary Creates a build instance based on the current configuration of a specified task, and freezes the input and runtime configurations for this execution.
+ * @summary Creates a build instance based on the current configuration of a specified task and freezes the input and runtime configurations for the current execution.
  *
  * @description Creates a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -3796,7 +4108,7 @@ CreateKnowledgeBaseBuildTaskInstanceResponse Client::createKnowledgeBaseBuildTas
 }
 
 /**
- * @summary Creates a document object in a knowledge base by using the document body or an uploaded file.
+ * @summary Creates a document object in a knowledge base by using the document content or an uploaded file.
  *
  * @description Creates a knowledge object. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -3859,7 +4171,7 @@ CreateKnowledgeObjectResponse Client::createKnowledgeObjectWithOptions(const Cre
 }
 
 /**
- * @summary Creates a document object in a knowledge base by using the document body or an uploaded file.
+ * @summary Creates a document object in a knowledge base by using the document content or an uploaded file.
  *
  * @description Creates a knowledge object. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -3944,7 +4256,7 @@ CreateKnowledgeObjectUploadResponse Client::createKnowledgeObjectUpload(const Cr
 /**
  * @summary Registers projects, data sources, or external document sources that can be referenced by a knowledge base.
  *
- * @description Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in query responses.
+ * @description Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
  *
  * @param tmpReq CreateKnowledgeSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4019,7 +4331,7 @@ CreateKnowledgeSourceResponse Client::createKnowledgeSourceWithOptions(const Cre
 /**
  * @summary Registers projects, data sources, or external document sources that can be referenced by a knowledge base.
  *
- * @description Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in query responses.
+ * @description Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
  *
  * @param request CreateKnowledgeSourceRequest
  * @return CreateKnowledgeSourceResponse
@@ -4300,9 +4612,9 @@ CreateMetaEntityDefResponse Client::createMetaEntityDef(const CreateMetaEntityDe
 }
 
 /**
- * @summary Creates a network and associates the network with a general resource group.
+ * @summary Creates and associates a network resource with a general-purpose resource group.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request CreateNetworkRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4345,9 +4657,9 @@ CreateNetworkResponse Client::createNetworkWithOptions(const CreateNetworkReques
 }
 
 /**
- * @summary Creates a network and associates the network with a general resource group.
+ * @summary Creates and associates a network resource with a general-purpose resource group.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request CreateNetworkRequest
  * @return CreateNetworkResponse
@@ -4418,7 +4730,7 @@ CreateNodeResponse Client::createNode(const CreateNodeRequest &request) {
 /**
  * @summary Creates a parameter.
  *
- * @description DataWorks Professional Edition or higher is required.
+ * @description You must purchase DataWorks Professional Edition or higher to use this feature.
  *
  * @param tmpReq CreateParameterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4481,7 +4793,7 @@ CreateParameterResponse Client::createParameterWithOptions(const CreateParameter
 /**
  * @summary Creates a parameter.
  *
- * @description DataWorks Professional Edition or higher is required.
+ * @description You must purchase DataWorks Professional Edition or higher to use this feature.
  *
  * @param request CreateParameterRequest
  * @return CreateParameterResponse
@@ -4566,14 +4878,16 @@ CreatePipelineRunResponse Client::createPipelineRun(const CreatePipelineRunReque
 }
 
 /**
- * @summary Creates an approval flow definition with custom approval rules and notification services.
+ * @summary Creates an approval process definition with custom approval rules and notification services.
  *
- * @description ## Request description
- * - This API allows you to create an approval flow definition, including setting basic information such as the policy name, description, type, and subtype.
- * - You can define a list of condition rules (RuleConditions) to specify the conditions under which the approval flow is triggered.
- * - You can configure multiple notification services (NotificationServices) to send notifications to relevant personnel at different stages of the approval flow.
- * - The list of approval nodes (ApprovalNodes) defines the nodes that the approval process must pass through and the approver information.
- * - You can choose whether to immediately enable the newly created approval flow definition.
+ * @description ## Before you begin
+ * Activate DataWorks in the target region and call this operation by using an identity that has the permission to manage approval policies in the current tenant. The process definition is created in the tenant to which the calling identity belongs.
+ * ## Request description
+ * - This operation allows you to create an approval process definition, including settings such as the policy name, description, type, and subtype.
+ * - You can define a list of rule conditions (RuleConditions) to specify the conditions under which the approval process is triggered.
+ * - You can configure multiple notification services (NotificationServices) to send notifications to relevant personnel at different stages of the approval process.
+ * - The list of approval nodes (ApprovalNodes) defines the nodes that the approval process must pass through and the approver information for each node.
+ * - The approval process definition is enabled immediately after it is created. To disable it, you can call [DisableProcessDefinition](https://api.aliyun.com/document/dataworks-public/2024-05-18/DisableProcessDefinition) by using the returned Id.
  * - Note: Some fields, such as Type, have specific value limits. Refer to the constraint description section in the documentation.
  *
  * @param tmpReq CreateProcessDefinitionRequest
@@ -4651,14 +4965,16 @@ CreateProcessDefinitionResponse Client::createProcessDefinitionWithOptions(const
 }
 
 /**
- * @summary Creates an approval flow definition with custom approval rules and notification services.
+ * @summary Creates an approval process definition with custom approval rules and notification services.
  *
- * @description ## Request description
- * - This API allows you to create an approval flow definition, including setting basic information such as the policy name, description, type, and subtype.
- * - You can define a list of condition rules (RuleConditions) to specify the conditions under which the approval flow is triggered.
- * - You can configure multiple notification services (NotificationServices) to send notifications to relevant personnel at different stages of the approval flow.
- * - The list of approval nodes (ApprovalNodes) defines the nodes that the approval process must pass through and the approver information.
- * - You can choose whether to immediately enable the newly created approval flow definition.
+ * @description ## Before you begin
+ * Activate DataWorks in the target region and call this operation by using an identity that has the permission to manage approval policies in the current tenant. The process definition is created in the tenant to which the calling identity belongs.
+ * ## Request description
+ * - This operation allows you to create an approval process definition, including settings such as the policy name, description, type, and subtype.
+ * - You can define a list of rule conditions (RuleConditions) to specify the conditions under which the approval process is triggered.
+ * - You can configure multiple notification services (NotificationServices) to send notifications to relevant personnel at different stages of the approval process.
+ * - The list of approval nodes (ApprovalNodes) defines the nodes that the approval process must pass through and the approver information for each node.
+ * - The approval process definition is enabled immediately after it is created. To disable it, you can call [DisableProcessDefinition](https://api.aliyun.com/document/dataworks-public/2024-05-18/DisableProcessDefinition) by using the returned Id.
  * - Note: Some fields, such as Type, have specific value limits. Refer to the constraint description section in the documentation.
  *
  * @param request CreateProcessDefinitionRequest
@@ -4672,7 +4988,7 @@ CreateProcessDefinitionResponse Client::createProcessDefinition(const CreateProc
 /**
  * @summary Creates a workspace.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param tmpReq CreateProjectRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4739,7 +5055,7 @@ CreateProjectResponse Client::createProjectWithOptions(const CreateProjectReques
 /**
  * @summary Creates a workspace.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request CreateProjectRequest
  * @return CreateProjectResponse
@@ -4750,9 +5066,9 @@ CreateProjectResponse Client::createProject(const CreateProjectRequest &request)
 }
 
 /**
- * @summary Adds a workspace member and grants workspace roles to the member.
+ * @summary Adds a member to a workspace and assigns workspace roles.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param tmpReq CreateProjectMemberRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4797,9 +5113,9 @@ CreateProjectMemberResponse Client::createProjectMemberWithOptions(const CreateP
 }
 
 /**
- * @summary Adds a workspace member and grants workspace roles to the member.
+ * @summary Adds a member to a workspace and assigns workspace roles.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request CreateProjectMemberRequest
  * @return CreateProjectMemberResponse
@@ -4869,6 +5185,156 @@ CreateProjectRoleResponse Client::createProjectRoleWithOptions(const CreateProje
 CreateProjectRoleResponse Client::createProjectRole(const CreateProjectRoleRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createProjectRoleWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates a local document knowledge reference file.
+ *
+ * @description Creates a reference file under a node or workflow. The maximum file size is 10 MiB. A successful creation indicates that the upload task has been accepted. You must call GetReferenceFile or ListReferenceFiles to query the UploadingStatus. The file content is fully uploaded only when the status is Uploaded. Files with the same name cannot be repeatedly created within the same object.
+ *
+ * @param request CreateReferenceFileRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateReferenceFileResponse
+ */
+CreateReferenceFileResponse Client::createReferenceFileWithOptions(const CreateReferenceFileRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasClientToken()) {
+    body["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasFileName()) {
+    body["FileName"] = request.getFileName();
+  }
+
+  if (!!request.hasObjectId()) {
+    body["ObjectId"] = request.getObjectId();
+  }
+
+  if (!!request.hasResourceFile()) {
+    body["ResourceFile"] = request.getResourceFile();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateReferenceFile"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateReferenceFileResponse>();
+}
+
+/**
+ * @summary Creates a local document knowledge reference file.
+ *
+ * @description Creates a reference file under a node or workflow. The maximum file size is 10 MiB. A successful creation indicates that the upload task has been accepted. You must call GetReferenceFile or ListReferenceFiles to query the UploadingStatus. The file content is fully uploaded only when the status is Uploaded. Files with the same name cannot be repeatedly created within the same object.
+ *
+ * @param request CreateReferenceFileRequest
+ * @return CreateReferenceFileResponse
+ */
+CreateReferenceFileResponse Client::createReferenceFile(const CreateReferenceFileRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createReferenceFileWithOptions(request, runtime);
+}
+
+CreateReferenceFileResponse Client::createReferenceFileAdvance(const CreateReferenceFileAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  // Step 0: init client
+  if (Darabonba::isNull(_credential)) {
+    throw ClientException(json({
+      {"code" , "InvalidCredentials"},
+      {"message" , "Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details."}
+    }).get<map<string, string>>());
+  }
+
+  CredentialModel credentialModel = _credential->getCredential();
+  string accessKeyId = credentialModel.getAccessKeyId();
+  string accessKeySecret = credentialModel.getAccessKeySecret();
+  string securityToken = credentialModel.getSecurityToken();
+  string credentialType = credentialModel.getType();
+  string openPlatformEndpoint = _openPlatformEndpoint;
+  if (Darabonba::isNull(openPlatformEndpoint) || openPlatformEndpoint == "") {
+    openPlatformEndpoint = "openplatform.aliyuncs.com";
+  }
+
+  if (Darabonba::isNull(credentialType)) {
+    credentialType = "access_key";
+  }
+
+  AlibabaCloud::OpenApi::Utils::Models::Config authConfig = AlibabaCloud::OpenApi::Utils::Models::Config(json({
+    {"accessKeyId" , accessKeyId},
+    {"accessKeySecret" , accessKeySecret},
+    {"securityToken" , securityToken},
+    {"type" , credentialType},
+    {"endpoint" , openPlatformEndpoint},
+    {"protocol" , _protocol},
+    {"regionId" , _regionId}
+  }).get<map<string, string>>());
+  shared_ptr<OpenApiClient> authClient = make_shared<OpenApiClient>(authConfig);
+  map<string, string> authRequest = json({
+    {"Product" , "dataworks-public"},
+    {"RegionId" , _regionId}
+  }).get<map<string, string>>();
+  OpenApiRequest authReq = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(authRequest)}
+  }).get<map<string, map<string, string>>>());
+  Params authParams = Params(json({
+    {"action" , "AuthorizeFileUpload"},
+    {"version" , "2019-12-19"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  json authResponse = {};
+  Darabonba::Http::FileField fileObj = FileField();
+  json ossHeader = {};
+  json tmpBody = {};
+  bool useAccelerate = false;
+  map<string, string> authResponseBody = {};
+  CreateReferenceFileRequest createReferenceFileReq = CreateReferenceFileRequest();
+  Utils::Utils::convert(request, createReferenceFileReq);
+  if (!!request.hasResourceFileObject()) {
+    authResponse = authClient->callApi(authParams, authReq, runtime);
+    tmpBody = json(authResponse.at("body"));
+    useAccelerate = Darabonba::Convert::boolVal(tmpBody.at("UseAccelerate"));
+    authResponseBody = Utils::Utils::stringifyMapValue(tmpBody);
+    fileObj = FileField(json({
+      {"filename" , authResponseBody.at("ObjectKey")},
+      {"content" , request.getResourceFileObject()},
+      {"contentType" , ""}
+    }));
+    ossHeader = json({
+      {"host" , authResponseBody.at("Endpoint")},
+      {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
+      {"policy" , authResponseBody.at("EncodedPolicy")},
+      {"Signature" , authResponseBody.at("Signature")},
+      {"key" , authResponseBody.at("ObjectKey")},
+      {"file" , fileObj},
+      {"success_action_status" , "201"}
+    });
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
+    createReferenceFileReq.setResourceFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
+  }
+
+  CreateReferenceFileResponse createReferenceFileResp = createReferenceFileWithOptions(createReferenceFileReq, runtime);
+  return createReferenceFileResp;
 }
 
 /**
@@ -4995,7 +5461,7 @@ CreateResourceResponse Client::createResourceAdvance(const CreateResourceAdvance
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -5003,7 +5469,7 @@ CreateResourceResponse Client::createResourceAdvance(const CreateResourceAdvance
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     createResourceReq.setResourceFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -5012,7 +5478,7 @@ CreateResourceResponse Client::createResourceAdvance(const CreateResourceAdvance
 }
 
 /**
- * @summary Supports users in specifying their own files (such as JAR, PY, archive, or file) to create Data Studio resource files.
+ * @summary Creates a resource file in Data Studio from a file you provide, such as a JAR file, Python file, archive, or other file.
  *
  * @param request CreateResourceFileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5087,7 +5553,7 @@ CreateResourceFileResponse Client::createResourceFileWithOptions(const CreateRes
 }
 
 /**
- * @summary Supports users in specifying their own files (such as JAR, PY, archive, or file) to create Data Studio resource files.
+ * @summary Creates a resource file in Data Studio from a file you provide, such as a JAR file, Python file, archive, or other file.
  *
  * @param request CreateResourceFileRequest
  * @return CreateResourceFileResponse
@@ -5167,7 +5633,7 @@ CreateResourceFileResponse Client::createResourceFileAdvance(const CreateResourc
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -5175,7 +5641,7 @@ CreateResourceFileResponse Client::createResourceFileAdvance(const CreateResourc
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     createResourceFileReq.setResourceFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -5534,7 +6000,7 @@ CreateSemanticJobResponse Client::createSemanticJob(const CreateSemanticJobReque
 /**
  * @summary Creates a personal development environment instance.
  *
- * @description Creates a personal development environment (ServerIDE) instance. After you specify the DataWorks workspace, resource group, image, and specifications, the instance is created and the instance ID is returned.
+ * @description Creates a personal development environment (ServerIDE) instance using the specified DataWorks workspace, resource group, image, and specifications. Returns the instance ID.
  *
  * @param tmpReq CreateServerIdeInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5625,7 +6091,7 @@ CreateServerIdeInstanceResponse Client::createServerIdeInstanceWithOptions(const
 /**
  * @summary Creates a personal development environment instance.
  *
- * @description Creates a personal development environment (ServerIDE) instance. After you specify the DataWorks workspace, resource group, image, and specifications, the instance is created and the instance ID is returned.
+ * @description Creates a personal development environment (ServerIDE) instance using the specified DataWorks workspace, resource group, image, and specifications. Returns the instance ID.
  *
  * @param request CreateServerIdeInstanceRequest
  * @return CreateServerIdeInstanceResponse
@@ -5636,12 +6102,12 @@ CreateServerIdeInstanceResponse Client::createServerIdeInstance(const CreateServ
 }
 
 /**
- * @summary Creates a skill in DataWorks.
+ * @summary Creates a new skill in DataWorks.
  *
  * @description ## Request description
  * - You must specify either the SkillMdOverride or BundleUrl parameter.
- * - You can set Visibility to TENANT, PROJECT, or USER, which indicates that the skill is visible within the account, visible to specified projects, or visible to specified users, respectively.
- * - If Visibility is set to PROJECT, you must specify the IDs of the projects in which the skill is visible by using VisibilityScope.ProjectIds. If Visibility is set to USER, you must specify the IDs of the users who can see the skill by using VisibilityScope.UserIds.
+ * - The Visibility parameter can be set to TENANT, PROJECT, or USER. These values indicate that the skill is visible to the tenant, specific projects, or specific users, respectively.
+ * - When Visibility is set to PROJECT, you must use VisibilityScope.ProjectIds to specify the list of visible project IDs. When Visibility is set to USER, you must use VisibilityScope.UserIds to specify the list of visible user IDs.
  *
  * @param tmpReq CreateSkillRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5674,6 +6140,10 @@ CreateSkillResponse Client::createSkillWithOptions(const CreateSkillRequest &tmp
 
   if (!!request.hasName()) {
     body["Name"] = request.getName();
+  }
+
+  if (!!request.hasPublishImmediately()) {
+    body["PublishImmediately"] = request.getPublishImmediately();
   }
 
   if (!!request.hasSkillMdOverride()) {
@@ -5710,12 +6180,12 @@ CreateSkillResponse Client::createSkillWithOptions(const CreateSkillRequest &tmp
 }
 
 /**
- * @summary Creates a skill in DataWorks.
+ * @summary Creates a new skill in DataWorks.
  *
  * @description ## Request description
  * - You must specify either the SkillMdOverride or BundleUrl parameter.
- * - You can set Visibility to TENANT, PROJECT, or USER, which indicates that the skill is visible within the account, visible to specified projects, or visible to specified users, respectively.
- * - If Visibility is set to PROJECT, you must specify the IDs of the projects in which the skill is visible by using VisibilityScope.ProjectIds. If Visibility is set to USER, you must specify the IDs of the users who can see the skill by using VisibilityScope.UserIds.
+ * - The Visibility parameter can be set to TENANT, PROJECT, or USER. These values indicate that the skill is visible to the tenant, specific projects, or specific users, respectively.
+ * - When Visibility is set to PROJECT, you must use VisibilityScope.ProjectIds to specify the list of visible project IDs. When Visibility is set to USER, you must use VisibilityScope.UserIds to specify the list of visible user IDs.
  *
  * @param request CreateSkillRequest
  * @return CreateSkillResponse
@@ -5726,7 +6196,7 @@ CreateSkillResponse Client::createSkill(const CreateSkillRequest &request) {
 }
 
 /**
- * @summary Creates a file for a function in Data Studio.
+ * @summary Creates a function file in Data Studio.
  *
  * @param request CreateUdfFileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5805,7 +6275,7 @@ CreateUdfFileResponse Client::createUdfFileWithOptions(const CreateUdfFileReques
 }
 
 /**
- * @summary Creates a file for a function in Data Studio.
+ * @summary Creates a function file in Data Studio.
  *
  * @param request CreateUdfFileRequest
  * @return CreateUdfFileResponse
@@ -5868,7 +6338,7 @@ CreateWorkflowDefinitionResponse Client::createWorkflowDefinition(const CreateWo
 }
 
 /**
- * @summary Creates a workflow instance from the specified configuration, for example, a data backfill workflow instance.
+ * @summary Creates a workflow instance based on configurations, such as a data backfill workflow instance.
  *
  * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
@@ -5963,7 +6433,7 @@ CreateWorkflowInstancesResponse Client::createWorkflowInstancesWithOptions(const
 }
 
 /**
- * @summary Creates a workflow instance from the specified configuration, for example, a data backfill workflow instance.
+ * @summary Creates a workflow instance based on configurations, such as a data backfill workflow instance.
  *
  * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
@@ -6024,9 +6494,9 @@ DeleteAgentResponse Client::deleteAgent(const DeleteAgentRequest &request) {
 }
 
 /**
- * @summary Deletes a specified agent session. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+ * @summary Deletes a specified agent session. This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for the current account and the target region.
  *
- * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+ * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for the current account and the target region.
  * Verify the target session before proceeding. A deleted session cannot be recovered by unarchiving it through ArchiveAgentSession. To temporarily hide a session, use ArchiveAgentSession. To stop the current execution, use CancelAgentSession.
  * The caller must have access permissions for the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate a successful business operation. You must check JsonRpcResponse.Error for errors. Successful results are located in JsonRpcResponse.Result.
  *
@@ -6073,9 +6543,9 @@ DeleteAgentSessionResponse Client::deleteAgentSessionWithOptions(const DeleteAge
 }
 
 /**
- * @summary Deletes a specified agent session. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+ * @summary Deletes a specified agent session. This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for the current account and the target region.
  *
- * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+ * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for the current account and the target region.
  * Verify the target session before proceeding. A deleted session cannot be recovered by unarchiving it through ArchiveAgentSession. To temporarily hide a session, use ArchiveAgentSession. To stop the current execution, use CancelAgentSession.
  * The caller must have access permissions for the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate a successful business operation. You must check JsonRpcResponse.Error for errors. Successful results are located in JsonRpcResponse.Result.
  *
@@ -6130,7 +6600,7 @@ DeleteAlertRuleResponse Client::deleteAlertRule(const DeleteAlertRuleRequest &re
 }
 
 /**
- * @summary Deletes a workflow.
+ * @summary Deletes a business flow.
  *
  * @param request DeleteBusinessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6169,7 +6639,7 @@ DeleteBusinessResponse Client::deleteBusinessWithOptions(const DeleteBusinessReq
 }
 
 /**
- * @summary Deletes a workflow.
+ * @summary Deletes a business flow.
  *
  * @param request DeleteBusinessRequest
  * @return DeleteBusinessResponse
@@ -6183,7 +6653,7 @@ DeleteBusinessResponse Client::deleteBusiness(const DeleteBusinessRequest &reque
  * @summary Deletes a scheduling calendar.
  *
  * @description DataWorks Enterprise Edition is required.
- * You cannot delete a scheduling calendar that is referenced by nodes. Remove the node references first.
+ * You cannot delete a scheduling calendar that is referenced by nodes. Dissociate the nodes from the calendar first.
  *
  * @param request DeleteCalendarRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6217,7 +6687,7 @@ DeleteCalendarResponse Client::deleteCalendarWithOptions(const DeleteCalendarReq
  * @summary Deletes a scheduling calendar.
  *
  * @description DataWorks Enterprise Edition is required.
- * You cannot delete a scheduling calendar that is referenced by nodes. Remove the node references first.
+ * You cannot delete a scheduling calendar that is referenced by nodes. Dissociate the nodes from the calendar first.
  *
  * @param request DeleteCalendarRequest
  * @return DeleteCalendarResponse
@@ -6632,7 +7102,7 @@ DeleteDataAssetTagResponse Client::deleteDataAssetTag(const DeleteDataAssetTagRe
 /**
  * @summary Deletes a data quality monitoring alert rule based on the specified ID.
  *
- * @description DataWorks Basic Edition or a more advanced edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request DeleteDataQualityAlertRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6665,7 +7135,7 @@ DeleteDataQualityAlertRuleResponse Client::deleteDataQualityAlertRuleWithOptions
 /**
  * @summary Deletes a data quality monitoring alert rule based on the specified ID.
  *
- * @description DataWorks Basic Edition or a more advanced edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request DeleteDataQualityAlertRuleRequest
  * @return DeleteDataQualityAlertRuleResponse
@@ -6834,9 +7304,9 @@ DeleteDataQualityRuleTemplateResponse Client::deleteDataQualityRuleTemplate(cons
 }
 
 /**
- * @summary Deletes a data quality monitor.
+ * @summary Deletes data quality monitoring.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  *
  * @param request DeleteDataQualityScanRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6871,9 +7341,9 @@ DeleteDataQualityScanResponse Client::deleteDataQualityScanWithOptions(const Del
 }
 
 /**
- * @summary Deletes a data quality monitor.
+ * @summary Deletes data quality monitoring.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  *
  * @param request DeleteDataQualityScanRequest
  * @return DeleteDataQualityScanResponse
@@ -6936,11 +7406,11 @@ DeleteDataQualityTemplateResponse Client::deleteDataQualityTemplate(const Delete
 }
 
 /**
- * @summary Deletes a data source by data source ID.
+ * @summary Deletes a specified data source based on the data source ID.
  *
  * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
- * 2. To call this operation, you must have one of the following roles in DataWorks:
- * - Tenant Owner, Workspace Administrator, Workspace Owner, and O&amp;M
+ * 2. You must have at least one of the following roles in the DataWorks workspace:
+ * - tenant owner, workspace administrator, project owner, or operator.
  *
  * @param request DeleteDataSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6967,11 +7437,11 @@ DeleteDataSourceResponse Client::deleteDataSourceWithOptions(const DeleteDataSou
 }
 
 /**
- * @summary Deletes a data source by data source ID.
+ * @summary Deletes a specified data source based on the data source ID.
  *
  * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
- * 2. To call this operation, you must have one of the following roles in DataWorks:
- * - Tenant Owner, Workspace Administrator, Workspace Owner, and O&amp;M
+ * 2. You must have at least one of the following roles in the DataWorks workspace:
+ * - tenant owner, workspace administrator, project owner, or operator.
  *
  * @param request DeleteDataSourceRequest
  * @return DeleteDataSourceResponse
@@ -7116,7 +7586,7 @@ DeleteDatasetVersionResponse Client::deleteDatasetVersion(const DeleteDatasetVer
 }
 
 /**
- * @summary Deletes a file from Data Studio. If the file has been committed, an asynchronous process is triggered to delete the file in the scheduling system. The value of the DeploymentId parameter returned is used to call the GetDeployment operation to poll the status of the asynchronous process.
+ * @summary Deletes a file in Data Studio. If the file has been committed, this operation also starts an asynchronous deletion in the scheduling system. To check its status, call `GetDeployment` with the `DeploymentId` returned by `DeleteFile`.
  *
  * @param request DeleteFileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7155,7 +7625,7 @@ DeleteFileResponse Client::deleteFileWithOptions(const DeleteFileRequest &reques
 }
 
 /**
- * @summary Deletes a file from Data Studio. If the file has been committed, an asynchronous process is triggered to delete the file in the scheduling system. The value of the DeploymentId parameter returned is used to call the GetDeployment operation to poll the status of the asynchronous process.
+ * @summary Deletes a file in Data Studio. If the file has been committed, this operation also starts an asynchronous deletion in the scheduling system. To check its status, call `GetDeployment` with the `DeploymentId` returned by `DeleteFile`.
  *
  * @param request DeleteFileRequest
  * @return DeleteFileResponse
@@ -7166,7 +7636,7 @@ DeleteFileResponse Client::deleteFile(const DeleteFileRequest &request) {
 }
 
 /**
- * @summary Invoke DeleteFolder to delete a folder on the Data Studio page.
+ * @summary Deletes a folder in Data Studio.
  *
  * @param request DeleteFolderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7205,7 +7675,7 @@ DeleteFolderResponse Client::deleteFolderWithOptions(const DeleteFolderRequest &
 }
 
 /**
- * @summary Invoke DeleteFolder to delete a folder on the Data Studio page.
+ * @summary Deletes a folder in Data Studio.
  *
  * @param request DeleteFolderRequest
  * @return DeleteFolderResponse
@@ -7265,6 +7735,52 @@ DeleteFunctionResponse Client::deleteFunctionWithOptions(const DeleteFunctionReq
 DeleteFunctionResponse Client::deleteFunction(const DeleteFunctionRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteFunctionWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes the code repository configuration.
+ *
+ * @param request DeleteGitRepositoryRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteGitRepositoryResponse
+ */
+DeleteGitRepositoryResponse Client::deleteGitRepositoryWithOptions(const DeleteGitRepositoryRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasId()) {
+    body["Id"] = request.getId();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "DeleteGitRepository"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteGitRepositoryResponse>();
+}
+
+/**
+ * @summary Deletes the code repository configuration.
+ *
+ * @param request DeleteGitRepositoryRequest
+ * @return DeleteGitRepositoryResponse
+ */
+DeleteGitRepositoryResponse Client::deleteGitRepository(const DeleteGitRepositoryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteGitRepositoryWithOptions(request, runtime);
 }
 
 /**
@@ -7412,7 +7928,7 @@ DeleteKnowledgeBaseBuildTaskResponse Client::deleteKnowledgeBaseBuildTask(const 
 }
 
 /**
- * @summary Removes a document object from a knowledge base or archives a semantic model object.
+ * @summary Removes document objects from a knowledge base, or archives semantic model objects.
  *
  * @description Deletes a knowledge object. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -7449,7 +7965,7 @@ DeleteKnowledgeObjectResponse Client::deleteKnowledgeObjectWithOptions(const Del
 }
 
 /**
- * @summary Removes a document object from a knowledge base or archives a semantic model object.
+ * @summary Removes document objects from a knowledge base, or archives semantic model objects.
  *
  * @description Deletes a knowledge object. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -7464,7 +7980,7 @@ DeleteKnowledgeObjectResponse Client::deleteKnowledgeObject(const DeleteKnowledg
 /**
  * @summary Deletes a knowledge source from a specified knowledge base.
  *
- * @description Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
+ * @description Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
  *
  * @param request DeleteKnowledgeSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7501,7 +8017,7 @@ DeleteKnowledgeSourceResponse Client::deleteKnowledgeSourceWithOptions(const Del
 /**
  * @summary Deletes a knowledge source from a specified knowledge base.
  *
- * @description Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
+ * @description Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
  *
  * @param request DeleteKnowledgeSourceRequest
  * @return DeleteKnowledgeSourceResponse
@@ -7558,13 +8074,11 @@ DeleteLineageRelationshipResponse Client::deleteLineageRelationship(const Delete
 }
 
 /**
- * @summary Delete MCP Server
+ * @summary Deletes an MCP server.
  *
- * @description ## Request Description
- * This API allows you to delete the corresponding MCP Server instance based on the provided MCP Server name. Make sure you have the appropriate permissions and verify that the MCP Server name to be deleted is correct before calling.
- * ### Notes
- * - The deletion operation is irreversible. Proceed with caution.
- * - Ensure that you have sufficient permissions (`dataworks:DeleteMcpServer`) to perform this operation.
+ * @description ## Request description
+ * Deletes a custom MCP server of the current tenant by using the name of the MCP server (`Name`). The caller must have the `dataworks:DeleteMcpServer` permission. Built-in MCP servers cannot be deleted by calling this operation.
+ * Before deleting an MCP server, remove the references to the target MCP server from agents. If the MCP server is still referenced by any agent, the deletion request fails. The deletion operation is irreversible.
  *
  * @param request DeleteMcpServerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7595,13 +8109,11 @@ DeleteMcpServerResponse Client::deleteMcpServerWithOptions(const DeleteMcpServer
 }
 
 /**
- * @summary Delete MCP Server
+ * @summary Deletes an MCP server.
  *
- * @description ## Request Description
- * This API allows you to delete the corresponding MCP Server instance based on the provided MCP Server name. Make sure you have the appropriate permissions and verify that the MCP Server name to be deleted is correct before calling.
- * ### Notes
- * - The deletion operation is irreversible. Proceed with caution.
- * - Ensure that you have sufficient permissions (`dataworks:DeleteMcpServer`) to perform this operation.
+ * @description ## Request description
+ * Deletes a custom MCP server of the current tenant by using the name of the MCP server (`Name`). The caller must have the `dataworks:DeleteMcpServer` permission. Built-in MCP servers cannot be deleted by calling this operation.
+ * Before deleting an MCP server, remove the references to the target MCP server from agents. If the MCP server is still referenced by any agent, the deletion request fails. The deletion operation is irreversible.
  *
  * @param request DeleteMcpServerRequest
  * @return DeleteMcpServerResponse
@@ -7712,7 +8224,9 @@ DeleteMetaEntityDefResponse Client::deleteMetaEntityDef(const DeleteMetaEntityDe
 /**
  * @summary Disassociates and deletes a network resource from a general-purpose resource group.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description Requires DataWorks Basic Edition or higher.
+ * ## Pre-deletion checks
+ * Use [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups) to check the `Status` of the general-purpose resource group to which the network resource belongs. The resource group must be in the `Normal` state and must have completed the current creation or modification process. If the resource group creation fails or the resource group is frozen, resolve the resource group status before you delete the network binding.
  *
  * @param request DeleteNetworkRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7745,7 +8259,9 @@ DeleteNetworkResponse Client::deleteNetworkWithOptions(const DeleteNetworkReques
 /**
  * @summary Disassociates and deletes a network resource from a general-purpose resource group.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description Requires DataWorks Basic Edition or higher.
+ * ## Pre-deletion checks
+ * Use [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups) to check the `Status` of the general-purpose resource group to which the network resource belongs. The resource group must be in the `Normal` state and must have completed the current creation or modification process. If the resource group creation fails or the resource group is frozen, resolve the resource group status before you delete the network binding.
  *
  * @param request DeleteNetworkRequest
  * @return DeleteNetworkResponse
@@ -7808,7 +8324,7 @@ DeleteNodeResponse Client::deleteNode(const DeleteNodeRequest &request) {
 /**
  * @summary Deletes a specified parameter.
  *
- * @description This operation is available only in DataWorks Professional Edition and later versions.
+ * @description Requires DataWorks Professional Edition or higher.
  *
  * @param request DeleteParameterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7841,7 +8357,7 @@ DeleteParameterResponse Client::deleteParameterWithOptions(const DeleteParameter
 /**
  * @summary Deletes a specified parameter.
  *
- * @description This operation is available only in DataWorks Professional Edition and later versions.
+ * @description Requires DataWorks Professional Edition or higher.
  *
  * @param request DeleteParameterRequest
  * @return DeleteParameterResponse
@@ -7952,9 +8468,9 @@ DeleteProjectResponse Client::deleteProject(const DeleteProjectRequest &request)
 }
 
 /**
- * @summary Removes a workspace member and the workspace roles granted to the member.
+ * @summary Removes a workspace member and the workspace roles assigned to the member.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param request DeleteProjectMemberRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7989,9 +8505,9 @@ DeleteProjectMemberResponse Client::deleteProjectMemberWithOptions(const DeleteP
 }
 
 /**
- * @summary Removes a workspace member and the workspace roles granted to the member.
+ * @summary Removes a workspace member and the workspace roles assigned to the member.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param request DeleteProjectMemberRequest
  * @return DeleteProjectMemberResponse
@@ -8045,6 +8561,60 @@ DeleteProjectRoleResponse Client::deleteProjectRoleWithOptions(const DeleteProje
 DeleteProjectRoleResponse Client::deleteProjectRole(const DeleteProjectRoleRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteProjectRoleWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a resource file.
+ *
+ * @description Deletes a resource file with a specified name in the associated object.
+ *
+ * @param request DeleteReferenceFileRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteReferenceFileResponse
+ */
+DeleteReferenceFileResponse Client::deleteReferenceFileWithOptions(const DeleteReferenceFileRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasFileName()) {
+    query["FileName"] = request.getFileName();
+  }
+
+  if (!!request.hasObjectId()) {
+    query["ObjectId"] = request.getObjectId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteReferenceFile"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteReferenceFileResponse>();
+}
+
+/**
+ * @summary Deletes a resource file.
+ *
+ * @description Deletes a resource file with a specified name in the associated object.
+ *
+ * @param request DeleteReferenceFileRequest
+ * @return DeleteReferenceFileResponse
+ */
+DeleteReferenceFileResponse Client::deleteReferenceFile(const DeleteReferenceFileRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteReferenceFileWithOptions(request, runtime);
 }
 
 /**
@@ -8102,9 +8672,14 @@ DeleteResourceResponse Client::deleteResource(const DeleteResourceRequest &reque
 /**
  * @summary Deletes a general-purpose resource group.
  *
- * @description 1. This operation requires DataWorks Basic Edition or a later version.
- * 2. **Before you use this operation, ensure you understand the billing method and [pricing](https://help.aliyun.com/document_detail/2680173.html) for DataWorks general-purpose resource groups.**
- * 3. **Before you use this operation, ensure you have created the Service-Linked Role AliyunServiceRoleForDataWorks.**
+ * @description 1. Before calling this operation, make sure that DataWorks is activated in the requested region. The Basic Edition is sufficient.
+ * 2. **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/2680173.html) of DataWorks general-purpose resource groups.**
+ * 3. **Before calling this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks is created.**
+ * ## Troubleshoot 403 errors
+ * If `AccessDeniedDetail.AuthAction` in the response is `dataworks:DeleteResourceGroup`, troubleshoot RAM permissions by following these steps.
+ * 1. Use `PolicyType` to determine the policy to check. For `AccountLevelIdentityBasedPolicy`, check the RAM access policy of the identity used to invoke the operation. For `SessionPolicy`, check the session policy attached when assuming a role. For `ControlPolicy`, check the control policy of the resource directory. For other types, refer to [Troubleshoot access denied errors in RAM](https://www.alibabacloud.com/help/en/ram/support/how-to-troubleshoot-an-access-denied-error).
+ * 2. Use `NoPermissionType` to determine the rule to check. If the value is `ImplicitDeny`, check whether the `Allow` rule covers the current operation, resource, and condition. If the value is `ExplicitDeny`, check the matched `Deny` rule. If it is a control policy of the resource directory, also check whether the operation is within the allowed scope.
+ * If the response only returns a generic 403 error, the error code itself cannot distinguish between RAM permission issues and service activation issues. You can switch to the requested region in the DataWorks console and check the DataWorks edition and activation status for that region in the Purchased Resources and Services section.
  *
  * @param request DeleteResourceGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8137,9 +8712,14 @@ DeleteResourceGroupResponse Client::deleteResourceGroupWithOptions(const DeleteR
 /**
  * @summary Deletes a general-purpose resource group.
  *
- * @description 1. This operation requires DataWorks Basic Edition or a later version.
- * 2. **Before you use this operation, ensure you understand the billing method and [pricing](https://help.aliyun.com/document_detail/2680173.html) for DataWorks general-purpose resource groups.**
- * 3. **Before you use this operation, ensure you have created the Service-Linked Role AliyunServiceRoleForDataWorks.**
+ * @description 1. Before calling this operation, make sure that DataWorks is activated in the requested region. The Basic Edition is sufficient.
+ * 2. **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/2680173.html) of DataWorks general-purpose resource groups.**
+ * 3. **Before calling this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks is created.**
+ * ## Troubleshoot 403 errors
+ * If `AccessDeniedDetail.AuthAction` in the response is `dataworks:DeleteResourceGroup`, troubleshoot RAM permissions by following these steps.
+ * 1. Use `PolicyType` to determine the policy to check. For `AccountLevelIdentityBasedPolicy`, check the RAM access policy of the identity used to invoke the operation. For `SessionPolicy`, check the session policy attached when assuming a role. For `ControlPolicy`, check the control policy of the resource directory. For other types, refer to [Troubleshoot access denied errors in RAM](https://www.alibabacloud.com/help/en/ram/support/how-to-troubleshoot-an-access-denied-error).
+ * 2. Use `NoPermissionType` to determine the rule to check. If the value is `ImplicitDeny`, check whether the `Allow` rule covers the current operation, resource, and condition. If the value is `ExplicitDeny`, check the matched `Deny` rule. If it is a control policy of the resource directory, also check whether the operation is within the allowed scope.
+ * If the response only returns a generic 403 error, the error code itself cannot distinguish between RAM permission issues and service activation issues. You can switch to the requested region in the DataWorks console and check the DataWorks edition and activation status for that region in the Purchased Resources and Services section.
  *
  * @param request DeleteResourceGroupRequest
  * @return DeleteResourceGroupResponse
@@ -8352,13 +8932,13 @@ DeleteServerIdeInstanceResponse Client::deleteServerIdeInstance(const DeleteServ
 }
 
 /**
- * @summary Delete Skill
+ * @summary Deletes a skill.
  *
- * @description ## Request Description
- * This API is used to delete a Skill with the specified name from DataWorks. The exact name of the Skill to delete must be provided when invoking this API.
- * ### Notes
+ * @description ## Operation description
+ * This operation deletes a skill with a specified name from DataWorks. You must specify the exact name of the skill to delete when you call this operation.
+ * ### Precautions
  * - Ensure that you have sufficient permissions to perform the delete operation.
- * - The delete operation is irreversible. Use it with caution.
+ * - The delete operation is irreversible. Proceed with caution.
  *
  * @param request DeleteSkillRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8389,13 +8969,13 @@ DeleteSkillResponse Client::deleteSkillWithOptions(const DeleteSkillRequest &req
 }
 
 /**
- * @summary Delete Skill
+ * @summary Deletes a skill.
  *
- * @description ## Request Description
- * This API is used to delete a Skill with the specified name from DataWorks. The exact name of the Skill to delete must be provided when invoking this API.
- * ### Notes
+ * @description ## Operation description
+ * This operation deletes a skill with a specified name from DataWorks. You must specify the exact name of the skill to delete when you call this operation.
+ * ### Precautions
  * - Ensure that you have sufficient permissions to perform the delete operation.
- * - The delete operation is irreversible. Use it with caution.
+ * - The delete operation is irreversible. Proceed with caution.
  *
  * @param request DeleteSkillRequest
  * @return DeleteSkillResponse
@@ -8408,7 +8988,7 @@ DeleteSkillResponse Client::deleteSkill(const DeleteSkillRequest &request) {
 /**
  * @summary Deletes a specified task.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this feature.
+ * @description This operation requires DataWorks Basic Edition or a higher edition.
  *
  * @param request DeleteTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8445,7 +9025,7 @@ DeleteTaskResponse Client::deleteTaskWithOptions(const DeleteTaskRequest &reques
 /**
  * @summary Deletes a specified task.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this feature.
+ * @description This operation requires DataWorks Basic Edition or a higher edition.
  *
  * @param request DeleteTaskRequest
  * @return DeleteTaskResponse
@@ -8684,6 +9264,52 @@ DetachDataQualityRulesFromEvaluationTaskResponse Client::detachDataQualityRulesF
 }
 
 /**
+ * @summary Disables code synchronization.
+ *
+ * @param request DisableGitRepositoryCodeSyncRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DisableGitRepositoryCodeSyncResponse
+ */
+DisableGitRepositoryCodeSyncResponse Client::disableGitRepositoryCodeSyncWithOptions(const DisableGitRepositoryCodeSyncRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasId()) {
+    body["Id"] = request.getId();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "DisableGitRepositoryCodeSync"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DisableGitRepositoryCodeSyncResponse>();
+}
+
+/**
+ * @summary Disables code synchronization.
+ *
+ * @param request DisableGitRepositoryCodeSyncRequest
+ * @return DisableGitRepositoryCodeSyncResponse
+ */
+DisableGitRepositoryCodeSyncResponse Client::disableGitRepositoryCodeSync(const DisableGitRepositoryCodeSyncRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return disableGitRepositoryCodeSyncWithOptions(request, runtime);
+}
+
+/**
  * @summary Disables an image.
  *
  * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this API operation.
@@ -8788,10 +9414,13 @@ DisableProcessDefinitionResponse Client::disableProcessDefinition(const DisableP
 }
 
 /**
- * @summary Disassociates an image from a workspace.
+ * @summary Dissociates an image from a workspace.
  *
- * @description 1. This operation requires DataWorks Basic Edition or a later version.
- * 2. **Before calling this operation, ensure you have created the AliyunServiceRoleForDataWorks service-linked role.**
+ * @description 1. DataWorks Basic Edition or a higher edition is required.
+ * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
+ * ## Before dissociation
+ * Call [ListImageAssociatedProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImageAssociatedProjects) to query the workspaces associated with a custom image. Specify the ID of the image to be dissociated and the workspace ID in the `Id` and `ProjectId` parameters, respectively. To associate an image with a workspace, call [AssociateProjectToImage](https://api.aliyun.com/document/dataworks-public/2024-05-18/AssociateProjectToImage).
+ * If the association between the image and the workspace is not deleted after the pre-check, the returned value of `Data` is `false`.
  *
  * @param request DissociateProjectFromImageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8826,10 +9455,13 @@ DissociateProjectFromImageResponse Client::dissociateProjectFromImageWithOptions
 }
 
 /**
- * @summary Disassociates an image from a workspace.
+ * @summary Dissociates an image from a workspace.
  *
- * @description 1. This operation requires DataWorks Basic Edition or a later version.
- * 2. **Before calling this operation, ensure you have created the AliyunServiceRoleForDataWorks service-linked role.**
+ * @description 1. DataWorks Basic Edition or a higher edition is required.
+ * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
+ * ## Before dissociation
+ * Call [ListImageAssociatedProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImageAssociatedProjects) to query the workspaces associated with a custom image. Specify the ID of the image to be dissociated and the workspace ID in the `Id` and `ProjectId` parameters, respectively. To associate an image with a workspace, call [AssociateProjectToImage](https://api.aliyun.com/document/dataworks-public/2024-05-18/AssociateProjectToImage).
+ * If the association between the image and the workspace is not deleted after the pre-check, the returned value of `Data` is `false`.
  *
  * @param request DissociateProjectFromImageRequest
  * @return DissociateProjectFromImageResponse
@@ -8958,6 +9590,52 @@ DownloadSemanticResultsResponse Client::downloadSemanticResults(const DownloadSe
 }
 
 /**
+ * @summary Enables code synchronization.
+ *
+ * @param request EnableGitRepositoryCodeSyncRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return EnableGitRepositoryCodeSyncResponse
+ */
+EnableGitRepositoryCodeSyncResponse Client::enableGitRepositoryCodeSyncWithOptions(const EnableGitRepositoryCodeSyncRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasId()) {
+    body["Id"] = request.getId();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "EnableGitRepositoryCodeSync"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<EnableGitRepositoryCodeSyncResponse>();
+}
+
+/**
+ * @summary Enables code synchronization.
+ *
+ * @param request EnableGitRepositoryCodeSyncRequest
+ * @return EnableGitRepositoryCodeSyncResponse
+ */
+EnableGitRepositoryCodeSyncResponse Client::enableGitRepositoryCodeSync(const EnableGitRepositoryCodeSyncRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return enableGitRepositoryCodeSyncWithOptions(request, runtime);
+}
+
+/**
  * @summary Enables an image.
  *
  * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
@@ -9058,7 +9736,10 @@ EnableProcessDefinitionResponse Client::enableProcessDefinition(const EnableProc
 }
 
 /**
- * @summary Imports a table to a workflow. Calling this operation is equivalent to right-clicking a workflow on the Data Studio page and selecting Import Table.
+ * @summary Imports a table to a workflow. This operation is equivalent to right-clicking a workflow on the DataStudio page and selecting Import Table.
+ *
+ * @description ## Prerequisites and common errors when you invoke the API
+ * - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request EstablishRelationTableToBusinessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9105,7 +9786,10 @@ EstablishRelationTableToBusinessResponse Client::establishRelationTableToBusines
 }
 
 /**
- * @summary Imports a table to a workflow. Calling this operation is equivalent to right-clicking a workflow on the Data Studio page and selecting Import Table.
+ * @summary Imports a table to a workflow. This operation is equivalent to right-clicking a workflow on the DataStudio page and selecting Import Table.
+ *
+ * @description ## Prerequisites and common errors when you invoke the API
+ * - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request EstablishRelationTableToBusinessRequest
  * @return EstablishRelationTableToBusinessResponse
@@ -9116,7 +9800,53 @@ EstablishRelationTableToBusinessResponse Client::establishRelationTableToBusines
 }
 
 /**
- * @summary Executes a cross-workspace deployment flow.
+ * @summary Executes the import pipeline run for a cross-cloud deployment package.
+ *
+ * @param request ExecCrossCloudImportPipelineRunRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ExecCrossCloudImportPipelineRunResponse
+ */
+ExecCrossCloudImportPipelineRunResponse Client::execCrossCloudImportPipelineRunWithOptions(const ExecCrossCloudImportPipelineRunRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasImportPipelineRunId()) {
+    body["ImportPipelineRunId"] = request.getImportPipelineRunId();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ExecCrossCloudImportPipelineRun"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ExecCrossCloudImportPipelineRunResponse>();
+}
+
+/**
+ * @summary Executes the import pipeline run for a cross-cloud deployment package.
+ *
+ * @param request ExecCrossCloudImportPipelineRunRequest
+ * @return ExecCrossCloudImportPipelineRunResponse
+ */
+ExecCrossCloudImportPipelineRunResponse Client::execCrossCloudImportPipelineRun(const ExecCrossCloudImportPipelineRunRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return execCrossCloudImportPipelineRunWithOptions(request, runtime);
+}
+
+/**
+ * @summary Runs a cross-workspace deployment flow.
  *
  * @param request ExecCrossProjectPipelineRunRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9151,7 +9881,7 @@ ExecCrossProjectPipelineRunResponse Client::execCrossProjectPipelineRunWithOptio
 }
 
 /**
- * @summary Executes a cross-workspace deployment flow.
+ * @summary Runs a cross-workspace deployment flow.
  *
  * @param request ExecCrossProjectPipelineRunRequest
  * @return ExecCrossProjectPipelineRunResponse
@@ -9162,10 +9892,60 @@ ExecCrossProjectPipelineRunResponse Client::execCrossProjectPipelineRun(const Ex
 }
 
 /**
+ * @summary Executes a merge request.
+ *
+ * @param request ExecGitMergeRequestRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ExecGitMergeRequestResponse
+ */
+ExecGitMergeRequestResponse Client::execGitMergeRequestWithOptions(const ExecGitMergeRequestRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasGitRepositoryId()) {
+    body["GitRepositoryId"] = request.getGitRepositoryId();
+  }
+
+  if (!!request.hasId()) {
+    body["Id"] = request.getId();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ExecGitMergeRequest"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ExecGitMergeRequestResponse>();
+}
+
+/**
+ * @summary Executes a merge request.
+ *
+ * @param request ExecGitMergeRequestRequest
+ * @return ExecGitMergeRequestResponse
+ */
+ExecGitMergeRequestResponse Client::execGitMergeRequest(const ExecGitMergeRequestRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return execGitMergeRequestWithOptions(request, runtime);
+}
+
+/**
  * @summary Executes a specified stage of a deployment pipeline.
  *
- * @description >Notice: The stages in a deployment pipeline are sequential. For more information, see the return values of GetPipelineRun. You cannot skip or repeatedly execute a stage.
- * >Notice: The execution process is asynchronous. The return value only indicates whether the execution is successfully triggered, not whether the stage is successfully executed. The execution result is subject to the return values of GetPipelineRun.
+ * @description >Notice: The stages in a deployment pipeline are executed in sequence. For more information, see the response of GetPipelineRun. You cannot skip or repeatedly execute a stage.
+ * >Notice: The execution is asynchronous. The response only indicates whether the execution is successfully triggered, not whether the stage is successfully executed. Check the response of GetPipelineRun for the actual execution result.
  * >Notice: This operation may not be available in earlier SDK versions. In this case, use the ExecDeploymentStage operation, which uses the same parameters as described in this document.
  *
  * @param request ExecPipelineRunStageRequest
@@ -9186,6 +9966,10 @@ ExecPipelineRunStageResponse Client::execPipelineRunStageWithOptions(const ExecP
 
   if (!!request.hasId()) {
     body["Id"] = request.getId();
+  }
+
+  if (!!request.hasSkip()) {
+    body["Skip"] = request.getSkip();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -9209,8 +9993,8 @@ ExecPipelineRunStageResponse Client::execPipelineRunStageWithOptions(const ExecP
 /**
  * @summary Executes a specified stage of a deployment pipeline.
  *
- * @description >Notice: The stages in a deployment pipeline are sequential. For more information, see the return values of GetPipelineRun. You cannot skip or repeatedly execute a stage.
- * >Notice: The execution process is asynchronous. The return value only indicates whether the execution is successfully triggered, not whether the stage is successfully executed. The execution result is subject to the return values of GetPipelineRun.
+ * @description >Notice: The stages in a deployment pipeline are executed in sequence. For more information, see the response of GetPipelineRun. You cannot skip or repeatedly execute a stage.
+ * >Notice: The execution is asynchronous. The response only indicates whether the execution is successfully triggered, not whether the stage is successfully executed. Check the response of GetPipelineRun for the actual execution result.
  * >Notice: This operation may not be available in earlier SDK versions. In this case, use the ExecDeploymentStage operation, which uses the same parameters as described in this document.
  *
  * @param request ExecPipelineRunStageRequest
@@ -9222,9 +10006,9 @@ ExecPipelineRunStageResponse Client::execPipelineRunStage(const ExecPipelineRunS
 }
 
 /**
- * @summary Creates a temporary workflow instance based on the specified configurations.
+ * @summary Creates a temporary workflow instance based on the configuration.
  *
- * @description DataWorks Basic Edition or later is required to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param tmpReq ExecuteAdhocWorkflowInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9281,9 +10065,9 @@ ExecuteAdhocWorkflowInstanceResponse Client::executeAdhocWorkflowInstanceWithOpt
 }
 
 /**
- * @summary Creates a temporary workflow instance based on the specified configurations.
+ * @summary Creates a temporary workflow instance based on the configuration.
  *
- * @description DataWorks Basic Edition or later is required to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request ExecuteAdhocWorkflowInstanceRequest
  * @return ExecuteAdhocWorkflowInstanceResponse
@@ -9294,10 +10078,12 @@ ExecuteAdhocWorkflowInstanceResponse Client::executeAdhocWorkflowInstance(const 
 }
 
 /**
- * @summary Queries the best-matching security policy based on specified conditions.
+ * @summary Retrieves the best-matching security policy based on the specified conditions.
  *
- * @description ## Operation description
- * This API operation queries the most suitable security policy based on the provided control module, submodule, and workspace ID. If a workspace ID is provided, the system preferentially matches policies at the specified workspace level. Otherwise, tenant-level policies are returned. Note that system policies cannot be deleted or modified.
+ * @description ## Before you begin
+ * Activate DataWorks in the target region. To query the effective policy for a workspace, obtain the workspace ID from PagingInfo.Projects[].Id in the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) API and specify it in WorkspaceId.
+ * ## Matching rules
+ * If WorkspaceId is specified, the system preferentially matches custom policies applicable to the workspace, and then matches tenant-level global policies. If no custom policy is matched, the system default policy is used. If WorkspaceId is omitted, the service matches policies by module and submodule under the current tenant without filtering by workspace. If ControlSubModule is specified, an exact match is required. If it is omitted, only policies without a specified submodule are matched.
  *
  * @param request FindBestMatchSecurityStrategyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9336,10 +10122,12 @@ FindBestMatchSecurityStrategyResponse Client::findBestMatchSecurityStrategyWithO
 }
 
 /**
- * @summary Queries the best-matching security policy based on specified conditions.
+ * @summary Retrieves the best-matching security policy based on the specified conditions.
  *
- * @description ## Operation description
- * This API operation queries the most suitable security policy based on the provided control module, submodule, and workspace ID. If a workspace ID is provided, the system preferentially matches policies at the specified workspace level. Otherwise, tenant-level policies are returned. Note that system policies cannot be deleted or modified.
+ * @description ## Before you begin
+ * Activate DataWorks in the target region. To query the effective policy for a workspace, obtain the workspace ID from PagingInfo.Projects[].Id in the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) API and specify it in WorkspaceId.
+ * ## Matching rules
+ * If WorkspaceId is specified, the system preferentially matches custom policies applicable to the workspace, and then matches tenant-level global policies. If no custom policy is matched, the system default policy is used. If WorkspaceId is omitted, the service matches policies by module and submodule under the current tenant without filtering by workspace. If ControlSubModule is specified, an exact match is required. If it is omitted, only policies without a specified submodule are matched.
  *
  * @param request FindBestMatchSecurityStrategyRequest
  * @return FindBestMatchSecurityStrategyResponse
@@ -9353,7 +10141,8 @@ FindBestMatchSecurityStrategyResponse Client::findBestMatchSecurityStrategy(cons
  * @summary Retrieves the details of an agent.
  *
  * @description ## Request description
- * This API operation retrieves the detailed configuration information of an agent by its name, including but not limited to model configurations, system prompts, and tool lists. You must provide the exact agent name as a parameter in the request.
+ * This API operation retrieves the detailed configuration information of an agent based on the specified agent name. The configuration information includes but is not limited to the model configuration, system prompt, and tool list. You must provide the exact agent name as a parameter in the request.
+ * To query a custom agent, you can first call [ListCustomAgents](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCustomAgents) to obtain the agent name. [ListAgents](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAgents) returns the agents available for a session. However, you may not be able to retrieve the configurations of system agents by using this API operation.
  *
  * @param request GetAgentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9391,7 +10180,8 @@ GetAgentResponse Client::getAgentWithOptions(const GetAgentRequest &request, con
  * @summary Retrieves the details of an agent.
  *
  * @description ## Request description
- * This API operation retrieves the detailed configuration information of an agent by its name, including but not limited to model configurations, system prompts, and tool lists. You must provide the exact agent name as a parameter in the request.
+ * This API operation retrieves the detailed configuration information of an agent based on the specified agent name. The configuration information includes but is not limited to the model configuration, system prompt, and tool list. You must provide the exact agent name as a parameter in the request.
+ * To query a custom agent, you can first call [ListCustomAgents](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCustomAgents) to obtain the agent name. [ListAgents](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAgents) returns the agents available for a session. However, you may not be able to retrieve the configurations of system agents by using this API operation.
  *
  * @param request GetAgentRequest
  * @return GetAgentResponse
@@ -9402,11 +10192,16 @@ GetAgentResponse Client::getAgent(const GetAgentRequest &request) {
 }
 
 /**
- * @summary Retrieves the metadata and content of an artifact based on a session ID and artifact path.
+ * @summary Retrieves the metadata and body content of an artifact based on the session ID and file path.
  *
- * @description ## Description
- * - This operation retrieves the metadata and content of a single artifact based on `SessionId` and `ArtifactPath`.
- * - `SessionId` and `ArtifactPath` are required.
+ * @description ## Request description
+ * Retrieves the metadata and body content of a single artifact by using `Params.SessionId` and `Params.ArtifactPath`. Both parameters are required.
+ * ## Before you begin
+ * If you do not have a session and an artifact, obtain them in the following order:
+ * 1. Call [CreateAgentSession](https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateAgentSession) to create a session and record the returned `JsonRpcResponse.Result.SessionId`.
+ * 2. Use the session ID to call [PromptAgentSession](https://api.aliyun.com/document/dataworks-public/2024-05-18/PromptAgentSession) to instruct the agent to generate an artifact. Use the ACS v3 signature when you call this streaming API operation.
+ * 3. After the artifact is generated, call [ListAgentSessionArtifacts](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAgentSessionArtifacts) to list the artifacts in the session.
+ * 4. Pass the same session ID and the `JsonRpcResponse.Result.Artifacts[].ArtifactPath` returned in the list to this API operation. If you already have these two values, you can directly call this API operation.
  *
  * @param tmpReq GetAgentSessionArtifactMetaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9451,11 +10246,16 @@ GetAgentSessionArtifactMetaResponse Client::getAgentSessionArtifactMetaWithOptio
 }
 
 /**
- * @summary Retrieves the metadata and content of an artifact based on a session ID and artifact path.
+ * @summary Retrieves the metadata and body content of an artifact based on the session ID and file path.
  *
- * @description ## Description
- * - This operation retrieves the metadata and content of a single artifact based on `SessionId` and `ArtifactPath`.
- * - `SessionId` and `ArtifactPath` are required.
+ * @description ## Request description
+ * Retrieves the metadata and body content of a single artifact by using `Params.SessionId` and `Params.ArtifactPath`. Both parameters are required.
+ * ## Before you begin
+ * If you do not have a session and an artifact, obtain them in the following order:
+ * 1. Call [CreateAgentSession](https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateAgentSession) to create a session and record the returned `JsonRpcResponse.Result.SessionId`.
+ * 2. Use the session ID to call [PromptAgentSession](https://api.aliyun.com/document/dataworks-public/2024-05-18/PromptAgentSession) to instruct the agent to generate an artifact. Use the ACS v3 signature when you call this streaming API operation.
+ * 3. After the artifact is generated, call [ListAgentSessionArtifacts](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAgentSessionArtifacts) to list the artifacts in the session.
+ * 4. Pass the same session ID and the `JsonRpcResponse.Result.Artifacts[].ArtifactPath` returned in the list to this API operation. If you already have these two values, you can directly call this API operation.
  *
  * @param request GetAgentSessionArtifactMetaRequest
  * @return GetAgentSessionArtifactMetaResponse
@@ -9466,14 +10266,74 @@ GetAgentSessionArtifactMetaResponse Client::getAgentSessionArtifactMeta(const Ge
 }
 
 /**
- * @summary Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resumption using a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
+ * @summary Queries the active model, execution mode, and reasoning effort of a ready agent session.
  *
- * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
- * This API operation provides a read-only SSE subscription and does not submit questions. Use a GET request and maintain streaming reads. Do not read the response as a standard JSON object at once. For long-running tasks that may exceed the timeout of a single request, establish an independent event subscription before calling PromptAgentSession. After creating a session, set SessionCode to the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the built-in SSE of the Prompt stream is used to read the final state and business errors of the current turn.
- * Events display messages, tool invoke, and execution progress. The establishment of a subscription connection, heartbeats, or an HTTP 200 status code does not indicate task completion. Determine task completion based on the actual final state events and the Prompt invoke results.
- * When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if the server has returned it. When subscribing for the first time without a cursor, omit these two parameters to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id to 0 attempts to replay from the starting point still in the cache, which does not mean the complete history can be retrieved. Retrieve the complete history by calling LoadAgentSession. Do not generate cursors or epochs yourself, or use local message sequence numbers as replacements.
- * The event cache is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor is no longer available, restore the history by calling LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refreshing and exception recovery, and should not be called repeatedly to replace real-time event subscriptions. If the Prompt stream times out or disconnects before receiving the business final state, the result of the current turn is unknown, and you can continue to observe the progress through the Events stream. Avoid automatically resending the Prompt. Closing the Events subscription does not trigger CancelAgentSession.
- * Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session, and cannot be reused across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
+ * @description Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.
+ *
+ * @param tmpReq GetAgentSessionConfigRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAgentSessionConfigResponse
+ */
+GetAgentSessionConfigResponse Client::getAgentSessionConfigWithOptions(const GetAgentSessionConfigRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  GetAgentSessionConfigShrinkRequest request = GetAgentSessionConfigShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasParams()) {
+    request.setParamsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getParams(), "Params", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasId()) {
+    body["Id"] = request.getId();
+  }
+
+  if (!!request.hasJsonrpc()) {
+    body["Jsonrpc"] = request.getJsonrpc();
+  }
+
+  if (!!request.hasParamsShrink()) {
+    body["Params"] = request.getParamsShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetAgentSessionConfig"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAgentSessionConfigResponse>();
+}
+
+/**
+ * @summary Queries the active model, execution mode, and reasoning effort of a ready agent session.
+ *
+ * @description Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.
+ *
+ * @param request GetAgentSessionConfigRequest
+ * @return GetAgentSessionConfigResponse
+ */
+GetAgentSessionConfigResponse Client::getAgentSessionConfig(const GetAgentSessionConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getAgentSessionConfigWithOptions(request, runtime);
+}
+
+/**
+ * @summary Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resuming via a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+ *
+ * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+ * This API operation provides a read-only SSE subscription and does not submit prompts. Use the GET method and maintain streaming reads. Do not read the response as a single JSON object. When initiating direct HTTP requests, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`). For long-running tasks that may exceed a single request timeout, establish an independent event subscription before sending PromptAgentSession. After creating the session, populate SessionCode with the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the Prompt SSE stream provides the final state and business errors for the current turn.
+ * The Events stream displays messages, tool calls, and execution progress. Use the final-state events and the result of the Prompt call to determine whether the task has completed. A subscription connection, a heartbeat, and an HTTP 200 status code only indicate connection or response status.
+ * When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if returned by the server. Omit both parameters during the initial subscription when no cursor is available to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id=0 attempts to replay from the starting point still in the cache, which does not guarantee retrieval of the complete history. Retrieve the complete history by using LoadAgentSession. Do not generate cursors or epochs, or use local message sequence numbers as replacements.
+ * Event caching is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor becomes unavailable, restore the history by using LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refresh and exception recovery. Do not call it repeatedly to replace real-time event subscriptions. If the Prompt times out or the stream disconnects before receiving the business final state, the result of the current turn is unknown. You can continue to monitor progress through Events. Avoid automatically resending the Prompt. Closing the Events subscription does not initiate CancelAgentSession.
+ * Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session. Do not reuse them across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
  *
  * @param request GetAgentSessionEventsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9522,14 +10382,14 @@ return Darabonba::FutureGenerator<json>(__retrun);
 }
 
 /**
- * @summary Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resumption using a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
+ * @summary Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resuming via a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
  *
- * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
- * This API operation provides a read-only SSE subscription and does not submit questions. Use a GET request and maintain streaming reads. Do not read the response as a standard JSON object at once. For long-running tasks that may exceed the timeout of a single request, establish an independent event subscription before calling PromptAgentSession. After creating a session, set SessionCode to the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the built-in SSE of the Prompt stream is used to read the final state and business errors of the current turn.
- * Events display messages, tool invoke, and execution progress. The establishment of a subscription connection, heartbeats, or an HTTP 200 status code does not indicate task completion. Determine task completion based on the actual final state events and the Prompt invoke results.
- * When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if the server has returned it. When subscribing for the first time without a cursor, omit these two parameters to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id to 0 attempts to replay from the starting point still in the cache, which does not mean the complete history can be retrieved. Retrieve the complete history by calling LoadAgentSession. Do not generate cursors or epochs yourself, or use local message sequence numbers as replacements.
- * The event cache is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor is no longer available, restore the history by calling LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refreshing and exception recovery, and should not be called repeatedly to replace real-time event subscriptions. If the Prompt stream times out or disconnects before receiving the business final state, the result of the current turn is unknown, and you can continue to observe the progress through the Events stream. Avoid automatically resending the Prompt. Closing the Events subscription does not trigger CancelAgentSession.
- * Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session, and cannot be reused across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
+ * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+ * This API operation provides a read-only SSE subscription and does not submit prompts. Use the GET method and maintain streaming reads. Do not read the response as a single JSON object. When initiating direct HTTP requests, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`). For long-running tasks that may exceed a single request timeout, establish an independent event subscription before sending PromptAgentSession. After creating the session, populate SessionCode with the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the Prompt SSE stream provides the final state and business errors for the current turn.
+ * The Events stream displays messages, tool calls, and execution progress. Use the final-state events and the result of the Prompt call to determine whether the task has completed. A subscription connection, a heartbeat, and an HTTP 200 status code only indicate connection or response status.
+ * When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if returned by the server. Omit both parameters during the initial subscription when no cursor is available to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id=0 attempts to replay from the starting point still in the cache, which does not guarantee retrieval of the complete history. Retrieve the complete history by using LoadAgentSession. Do not generate cursors or epochs, or use local message sequence numbers as replacements.
+ * Event caching is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor becomes unavailable, restore the history by using LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refresh and exception recovery. Do not call it repeatedly to replace real-time event subscriptions. If the Prompt times out or the stream disconnects before receiving the business final state, the result of the current turn is unknown. You can continue to monitor progress through Events. Avoid automatically resending the Prompt. Closing the Events subscription does not initiate CancelAgentSession.
+ * Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session. Do not reuse them across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
  *
  * @param request GetAgentSessionEventsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9564,14 +10424,14 @@ GetAgentSessionEventsResponse Client::getAgentSessionEventsWithOptions(const Get
 }
 
 /**
- * @summary Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resumption using a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
+ * @summary Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resuming via a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
  *
- * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
- * This API operation provides a read-only SSE subscription and does not submit questions. Use a GET request and maintain streaming reads. Do not read the response as a standard JSON object at once. For long-running tasks that may exceed the timeout of a single request, establish an independent event subscription before calling PromptAgentSession. After creating a session, set SessionCode to the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the built-in SSE of the Prompt stream is used to read the final state and business errors of the current turn.
- * Events display messages, tool invoke, and execution progress. The establishment of a subscription connection, heartbeats, or an HTTP 200 status code does not indicate task completion. Determine task completion based on the actual final state events and the Prompt invoke results.
- * When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if the server has returned it. When subscribing for the first time without a cursor, omit these two parameters to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id to 0 attempts to replay from the starting point still in the cache, which does not mean the complete history can be retrieved. Retrieve the complete history by calling LoadAgentSession. Do not generate cursors or epochs yourself, or use local message sequence numbers as replacements.
- * The event cache is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor is no longer available, restore the history by calling LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refreshing and exception recovery, and should not be called repeatedly to replace real-time event subscriptions. If the Prompt stream times out or disconnects before receiving the business final state, the result of the current turn is unknown, and you can continue to observe the progress through the Events stream. Avoid automatically resending the Prompt. Closing the Events subscription does not trigger CancelAgentSession.
- * Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session, and cannot be reused across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
+ * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+ * This API operation provides a read-only SSE subscription and does not submit prompts. Use the GET method and maintain streaming reads. Do not read the response as a single JSON object. When initiating direct HTTP requests, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`). For long-running tasks that may exceed a single request timeout, establish an independent event subscription before sending PromptAgentSession. After creating the session, populate SessionCode with the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the Prompt SSE stream provides the final state and business errors for the current turn.
+ * The Events stream displays messages, tool calls, and execution progress. Use the final-state events and the result of the Prompt call to determine whether the task has completed. A subscription connection, a heartbeat, and an HTTP 200 status code only indicate connection or response status.
+ * When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if returned by the server. Omit both parameters during the initial subscription when no cursor is available to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id=0 attempts to replay from the starting point still in the cache, which does not guarantee retrieval of the complete history. Retrieve the complete history by using LoadAgentSession. Do not generate cursors or epochs, or use local message sequence numbers as replacements.
+ * Event caching is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor becomes unavailable, restore the history by using LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refresh and exception recovery. Do not call it repeatedly to replace real-time event subscriptions. If the Prompt times out or the stream disconnects before receiving the business final state, the result of the current turn is unknown. You can continue to monitor progress through Events. Avoid automatically resending the Prompt. Closing the Events subscription does not initiate CancelAgentSession.
+ * Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session. Do not reuse them across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
  *
  * @param request GetAgentSessionEventsRequest
  * @return GetAgentSessionEventsResponse
@@ -9736,6 +10596,8 @@ GetApplicationContentsResponse Client::getApplicationContents(const GetApplicati
 /**
  * @summary Queries the status of a batch table owner transfer task.
  *
+ * @description Queries the progress of a batch table owner transfer task. First, prepare a DataWorks workspace and the MaxCompute tables. Then call SubmitBatchChangeTableOwner to submit the transfer and obtain the BatchId. Use the BatchId to poll this operation until the task reaches a terminal state.
+ *
  * @param request GetBatchChangeTableOwnerStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return GetBatchChangeTableOwnerStatusResponse
@@ -9767,6 +10629,8 @@ GetBatchChangeTableOwnerStatusResponse Client::getBatchChangeTableOwnerStatusWit
 /**
  * @summary Queries the status of a batch table owner transfer task.
  *
+ * @description Queries the progress of a batch table owner transfer task. First, prepare a DataWorks workspace and the MaxCompute tables. Then call SubmitBatchChangeTableOwner to submit the transfer and obtain the BatchId. Use the BatchId to poll this operation until the task reaches a terminal state.
+ *
  * @param request GetBatchChangeTableOwnerStatusRequest
  * @return GetBatchChangeTableOwnerStatusResponse
  */
@@ -9776,7 +10640,7 @@ GetBatchChangeTableOwnerStatusResponse Client::getBatchChangeTableOwnerStatus(co
 }
 
 /**
- * @summary Queries the details of a business flow.
+ * @summary Queries the details of a workflow.
  *
  * @param request GetBusinessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9815,7 +10679,7 @@ GetBusinessResponse Client::getBusinessWithOptions(const GetBusinessRequest &req
 }
 
 /**
- * @summary Queries the details of a business flow.
+ * @summary Queries the details of a workflow.
  *
  * @param request GetBusinessRequest
  * @return GetBusinessResponse
@@ -9828,7 +10692,7 @@ GetBusinessResponse Client::getBusiness(const GetBusinessRequest &request) {
 /**
  * @summary Retrieves the current configuration of a specified scheduling calendar.
  *
- * @description DataWorks Enterprise Edition is required to use this API.
+ * @description DataWorks Enterprise Edition is required.
  *
  * @param request GetCalendarRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9861,7 +10725,7 @@ GetCalendarResponse Client::getCalendarWithOptions(const GetCalendarRequest &req
 /**
  * @summary Retrieves the current configuration of a specified scheduling calendar.
  *
- * @description DataWorks Enterprise Edition is required to use this API.
+ * @description DataWorks Enterprise Edition is required.
  *
  * @param request GetCalendarRequest
  * @return GetCalendarResponse
@@ -10150,11 +11014,11 @@ GetComputeResourceResponse Client::getComputeResource(const GetComputeResourceRe
 }
 
 /**
- * @summary Queries the user mappings for compute resources, supporting EMR and Serverless Spark resource types.
+ * @summary Queries the user mappings for compute resources. EMR and Serverless Spark resources are supported.
  *
- * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description 1. You must purchase DataWorks Basic Edition or higher to use this operation.
  * 2. You must have at least one of the following roles in the DataWorks workspace:
- * - Tenant owner, workspace administrator, deployer, developer, project owner, or operator.
+ *    - Tenant owner, workspace administrator, deployer, developer, project owner, or operator.
  *
  * @param request GetComputeResourceAuthUserMappingsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10189,11 +11053,11 @@ GetComputeResourceAuthUserMappingsResponse Client::getComputeResourceAuthUserMap
 }
 
 /**
- * @summary Queries the user mappings for compute resources, supporting EMR and Serverless Spark resource types.
+ * @summary Queries the user mappings for compute resources. EMR and Serverless Spark resources are supported.
  *
- * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description 1. You must purchase DataWorks Basic Edition or higher to use this operation.
  * 2. You must have at least one of the following roles in the DataWorks workspace:
- * - Tenant owner, workspace administrator, deployer, developer, project owner, or operator.
+ *    - Tenant owner, workspace administrator, deployer, developer, project owner, or operator.
  *
  * @param request GetComputeResourceAuthUserMappingsRequest
  * @return GetComputeResourceAuthUserMappingsResponse
@@ -10323,9 +11187,9 @@ GetCrawlerTypeCapabilitiesResponse Client::getCrawlerTypeCapabilities(const GetC
 }
 
 /**
- * @summary Queries the result of asynchronously creating a workflow instance.
+ * @summary Queries the results of asynchronously creating workflow instances.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description DataWorks Basic Edition or higher is required to use this operation.
  *
  * @param request GetCreateWorkflowInstancesResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10352,9 +11216,9 @@ GetCreateWorkflowInstancesResultResponse Client::getCreateWorkflowInstancesResul
 }
 
 /**
- * @summary Queries the result of asynchronously creating a workflow instance.
+ * @summary Queries the results of asynchronously creating workflow instances.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description DataWorks Basic Edition or higher is required to use this operation.
  *
  * @param request GetCreateWorkflowInstancesResultRequest
  * @return GetCreateWorkflowInstancesResultResponse
@@ -10362,6 +11226,98 @@ GetCreateWorkflowInstancesResultResponse Client::getCreateWorkflowInstancesResul
 GetCreateWorkflowInstancesResultResponse Client::getCreateWorkflowInstancesResult(const GetCreateWorkflowInstancesResultRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getCreateWorkflowInstancesResultWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries an export run for a cross-cloud deployment package.
+ *
+ * @param request GetCrossCloudExportPipelineRunRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetCrossCloudExportPipelineRunResponse
+ */
+GetCrossCloudExportPipelineRunResponse Client::getCrossCloudExportPipelineRunWithOptions(const GetCrossCloudExportPipelineRunRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasExportPipelineRunId()) {
+    body["ExportPipelineRunId"] = request.getExportPipelineRunId();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetCrossCloudExportPipelineRun"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetCrossCloudExportPipelineRunResponse>();
+}
+
+/**
+ * @summary Queries an export run for a cross-cloud deployment package.
+ *
+ * @param request GetCrossCloudExportPipelineRunRequest
+ * @return GetCrossCloudExportPipelineRunResponse
+ */
+GetCrossCloudExportPipelineRunResponse Client::getCrossCloudExportPipelineRun(const GetCrossCloudExportPipelineRunRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getCrossCloudExportPipelineRunWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the import pipeline run for a cross-cloud deployment package.
+ *
+ * @param request GetCrossCloudImportPipelineRunRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetCrossCloudImportPipelineRunResponse
+ */
+GetCrossCloudImportPipelineRunResponse Client::getCrossCloudImportPipelineRunWithOptions(const GetCrossCloudImportPipelineRunRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasImportPipelineRunId()) {
+    body["ImportPipelineRunId"] = request.getImportPipelineRunId();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetCrossCloudImportPipelineRun"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetCrossCloudImportPipelineRunResponse>();
+}
+
+/**
+ * @summary Queries the import pipeline run for a cross-cloud deployment package.
+ *
+ * @param request GetCrossCloudImportPipelineRunRequest
+ * @return GetCrossCloudImportPipelineRunResponse
+ */
+GetCrossCloudImportPipelineRunResponse Client::getCrossCloudImportPipelineRun(const GetCrossCloudImportPipelineRunRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getCrossCloudImportPipelineRunWithOptions(request, runtime);
 }
 
 /**
@@ -10453,9 +11409,9 @@ GetCustomAttributeResponse Client::getCustomAttribute(const GetCustomAttributeRe
 }
 
 /**
- * @summary Queries the details of a data integration task.
+ * @summary Queries a data integration task.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request GetDIJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10482,9 +11438,9 @@ GetDIJobResponse Client::getDIJobWithOptions(const GetDIJobRequest &request, con
 }
 
 /**
- * @summary Queries the details of a data integration task.
+ * @summary Queries a data integration task.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request GetDIJobRequest
  * @return GetDIJobResponse
@@ -10497,7 +11453,7 @@ GetDIJobResponse Client::getDIJob(const GetDIJobRequest &request) {
 /**
  * @summary Retrieves the logs of a data integration task.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param request GetDIJobLogRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10526,7 +11482,7 @@ GetDIJobLogResponse Client::getDIJobLogWithOptions(const GetDIJobLogRequest &req
 /**
  * @summary Retrieves the logs of a data integration task.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param request GetDIJobLogRequest
  * @return GetDIJobLogResponse
@@ -10537,9 +11493,9 @@ GetDIJobLogResponse Client::getDIJobLog(const GetDIJobLogRequest &request) {
 }
 
 /**
- * @summary Retrieves the details of a data quality alert rule by rule ID.
+ * @summary Queries the details of a data quality alert rule by alert rule ID.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request GetDataQualityAlertRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10570,9 +11526,9 @@ GetDataQualityAlertRuleResponse Client::getDataQualityAlertRuleWithOptions(const
 }
 
 /**
- * @summary Retrieves the details of a data quality alert rule by rule ID.
+ * @summary Queries the details of a data quality alert rule by alert rule ID.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request GetDataQualityAlertRuleRequest
  * @return GetDataQualityAlertRuleResponse
@@ -10767,9 +11723,9 @@ GetDataQualityRuleTemplateResponse Client::getDataQualityRuleTemplate(const GetD
 }
 
 /**
- * @summary Gets data quality monitoring details.
+ * @summary Retrieves the details of a data quality scan.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request GetDataQualityScanRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10800,9 +11756,9 @@ GetDataQualityScanResponse Client::getDataQualityScanWithOptions(const GetDataQu
 }
 
 /**
- * @summary Gets data quality monitoring details.
+ * @summary Retrieves the details of a data quality scan.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request GetDataQualityScanRequest
  * @return GetDataQualityScanResponse
@@ -10813,9 +11769,9 @@ GetDataQualityScanResponse Client::getDataQualityScan(const GetDataQualityScanRe
 }
 
 /**
- * @summary Creates a data quality monitoring run instance.
+ * @summary Queries the details of a specified data quality scan run.
  *
- * @description DataWorks Basic Edition or higher is required.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
  *
  * @param request GetDataQualityScanRunRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10846,9 +11802,9 @@ GetDataQualityScanRunResponse Client::getDataQualityScanRunWithOptions(const Get
 }
 
 /**
- * @summary Creates a data quality monitoring run instance.
+ * @summary Queries the details of a specified data quality scan run.
  *
- * @description DataWorks Basic Edition or higher is required.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
  *
  * @param request GetDataQualityScanRunRequest
  * @return GetDataQualityScanRunResponse
@@ -10861,7 +11817,7 @@ GetDataQualityScanRunResponse Client::getDataQualityScanRun(const GetDataQuality
 /**
  * @summary Queries the log content of a specified data quality monitoring task instance.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this API.
  *
  * @param request GetDataQualityScanRunLogRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10898,7 +11854,7 @@ GetDataQualityScanRunLogResponse Client::getDataQualityScanRunLogWithOptions(con
 /**
  * @summary Queries the log content of a specified data quality monitoring task instance.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this API.
  *
  * @param request GetDataQualityScanRunLogRequest
  * @return GetDataQualityScanRunLogResponse
@@ -10909,9 +11865,9 @@ GetDataQualityScanRunLogResponse Client::getDataQualityScanRunLog(const GetDataQ
 }
 
 /**
- * @summary Retrieves the details of a data quality rule template by template ID.
+ * @summary Queries the details of a specified data quality rule template by ID.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param request GetDataQualityTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10942,9 +11898,9 @@ GetDataQualityTemplateResponse Client::getDataQualityTemplateWithOptions(const G
 }
 
 /**
- * @summary Retrieves the details of a data quality rule template by template ID.
+ * @summary Queries the details of a specified data quality rule template by ID.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param request GetDataQualityTemplateRequest
  * @return GetDataQualityTemplateResponse
@@ -10955,11 +11911,11 @@ GetDataQualityTemplateResponse Client::getDataQualityTemplate(const GetDataQuali
 }
 
 /**
- * @summary Queries a specified data source by data source ID.
+ * @summary Queries a specified data source by its ID.
  *
- * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  * 2. You must have at least one of the following roles in the DataWorks workspace:
- * - Tenant Owner, Workspace Administrator, Deployment, Developer, Project Owner, or O&M Engineer
+ * - tenant owner, workspace administrator, deployer, developer, project owner, or operator.
  *
  * @param request GetDataSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10986,11 +11942,11 @@ GetDataSourceResponse Client::getDataSourceWithOptions(const GetDataSourceReques
 }
 
 /**
- * @summary Queries a specified data source by data source ID.
+ * @summary Queries a specified data source by its ID.
  *
- * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  * 2. You must have at least one of the following roles in the DataWorks workspace:
- * - Tenant Owner, Workspace Administrator, Deployment, Developer, Project Owner, or O&M Engineer
+ * - tenant owner, workspace administrator, deployer, developer, project owner, or operator.
  *
  * @param request GetDataSourceRequest
  * @return GetDataSourceResponse
@@ -11129,6 +12085,9 @@ GetDatasetVersionResponse Client::getDatasetVersion(const GetDatasetVersionReque
 /**
  * @summary Retrieves the details of a deployment package.
  *
+ * @description ## Invocation prerequisites and common errors
+ * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+ *
  * @param request GetDeploymentPackageRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return GetDeploymentPackageResponse
@@ -11167,6 +12126,9 @@ GetDeploymentPackageResponse Client::getDeploymentPackageWithOptions(const GetDe
 
 /**
  * @summary Retrieves the details of a deployment package.
+ *
+ * @description ## Invocation prerequisites and common errors
+ * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request GetDeploymentPackageRequest
  * @return GetDeploymentPackageResponse
@@ -11285,7 +12247,7 @@ GetFileVersionResponse Client::getFileVersion(const GetFileVersionRequest &reque
 }
 
 /**
- * @summary Queries the information about a folder.
+ * @summary Retrieves the details of a folder.
  *
  * @param request GetFolderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11328,7 +12290,7 @@ GetFolderResponse Client::getFolderWithOptions(const GetFolderRequest &request, 
 }
 
 /**
- * @summary Queries the information about a folder.
+ * @summary Retrieves the details of a folder.
  *
  * @param request GetFolderRequest
  * @return GetFolderResponse
@@ -11377,7 +12339,157 @@ GetFunctionResponse Client::getFunction(const GetFunctionRequest &request) {
 }
 
 /**
- * @summary Queries the data snapshot of an extension point based on the ID of a message in DataWorks OpenEvent when the related extension point event is triggered.
+ * @summary Retrieves a merge request.
+ *
+ * @param request GetGitMergeRequestRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetGitMergeRequestResponse
+ */
+GetGitMergeRequestResponse Client::getGitMergeRequestWithOptions(const GetGitMergeRequestRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasGitRepositoryId()) {
+    query["GitRepositoryId"] = request.getGitRepositoryId();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetGitMergeRequest"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetGitMergeRequestResponse>();
+}
+
+/**
+ * @summary Retrieves a merge request.
+ *
+ * @param request GetGitMergeRequestRequest
+ * @return GetGitMergeRequestResponse
+ */
+GetGitMergeRequestResponse Client::getGitMergeRequest(const GetGitMergeRequestRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getGitMergeRequestWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the code repository configuration.
+ *
+ * @param request GetGitRepositoryRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetGitRepositoryResponse
+ */
+GetGitRepositoryResponse Client::getGitRepositoryWithOptions(const GetGitRepositoryRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetGitRepository"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetGitRepositoryResponse>();
+}
+
+/**
+ * @summary Retrieves the code repository configuration.
+ *
+ * @param request GetGitRepositoryRequest
+ * @return GetGitRepositoryResponse
+ */
+GetGitRepositoryResponse Client::getGitRepository(const GetGitRepositoryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getGitRepositoryWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the code synchronization logs.
+ *
+ * @param request GetGitRepositoryLogRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetGitRepositoryLogResponse
+ */
+GetGitRepositoryLogResponse Client::getGitRepositoryLogWithOptions(const GetGitRepositoryLogRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasGitRepositoryId()) {
+    query["GitRepositoryId"] = request.getGitRepositoryId();
+  }
+
+  if (!!request.hasLength()) {
+    query["Length"] = request.getLength();
+  }
+
+  if (!!request.hasOffset()) {
+    query["Offset"] = request.getOffset();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetGitRepositoryLog"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetGitRepositoryLogResponse>();
+}
+
+/**
+ * @summary Retrieves the code synchronization logs.
+ *
+ * @param request GetGitRepositoryLogRequest
+ * @return GetGitRepositoryLogResponse
+ */
+GetGitRepositoryLogResponse Client::getGitRepositoryLog(const GetGitRepositoryLogRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getGitRepositoryLogWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the data snapshot captured when an extension point event was triggered. Use the ID of the DataWorks event message to retrieve the snapshot.
  *
  * @param request GetIDEEventDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11412,7 +12524,7 @@ GetIDEEventDetailResponse Client::getIDEEventDetailWithOptions(const GetIDEEvent
 }
 
 /**
- * @summary Queries the data snapshot of an extension point based on the ID of a message in DataWorks OpenEvent when the related extension point event is triggered.
+ * @summary Retrieves the data snapshot captured when an extension point event was triggered. Use the ID of the DataWorks event message to retrieve the snapshot.
  *
  * @param request GetIDEEventDetailRequest
  * @return GetIDEEventDetailResponse
@@ -11475,10 +12587,10 @@ GetImageResponse Client::getImage(const GetImageRequest &request) {
 }
 
 /**
- * @summary Retrieves the details of the image test result.
+ * @summary Retrieves the details of image test results.
  *
  * @description 1. DataWorks Basic Edition or higher is required.
- * 2. **Ensure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this API operation.**
+ * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
  *
  * @param request GetImageTestResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11513,10 +12625,10 @@ GetImageTestResultResponse Client::getImageTestResultWithOptions(const GetImageT
 }
 
 /**
- * @summary Retrieves the details of the image test result.
+ * @summary Retrieves the details of image test results.
  *
  * @description 1. DataWorks Basic Edition or higher is required.
- * 2. **Ensure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this API operation.**
+ * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
  *
  * @param request GetImageTestResultRequest
  * @return GetImageTestResultResponse
@@ -11565,7 +12677,7 @@ GetJobStatusResponse Client::getJobStatus(const GetJobStatusRequest &request) {
 }
 
 /**
- * @summary Retrieves information about a specified knowledge base and the current caller’s access role.
+ * @summary Retrieves the information of a specified knowledge base and the access role of the current caller.
  *
  * @description Retrieves a knowledge base. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -11598,7 +12710,7 @@ GetKnowledgeBaseResponse Client::getKnowledgeBaseWithOptions(const GetKnowledgeB
 }
 
 /**
- * @summary Retrieves information about a specified knowledge base and the current caller’s access role.
+ * @summary Retrieves the information of a specified knowledge base and the access role of the current caller.
  *
  * @description Retrieves a knowledge base. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -11613,7 +12725,7 @@ GetKnowledgeBaseResponse Client::getKnowledgeBase(const GetKnowledgeBaseRequest 
 /**
  * @summary Retrieves the current configuration of a specified knowledge base build task.
  *
- * @description Reads a knowledge base build task or instance. The tenant and caller identity are determined by the POP authentication context.
+ * @description Retrieves a knowledge base build task or instance. The tenant and caller identities are determined by the POP authentication context.
  *
  * @param request GetKnowledgeBaseBuildTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11650,7 +12762,7 @@ GetKnowledgeBaseBuildTaskResponse Client::getKnowledgeBaseBuildTaskWithOptions(c
 /**
  * @summary Retrieves the current configuration of a specified knowledge base build task.
  *
- * @description Reads a knowledge base build task or instance. The tenant and caller identity are determined by the POP authentication context.
+ * @description Retrieves a knowledge base build task or instance. The tenant and caller identities are determined by the POP authentication context.
  *
  * @param request GetKnowledgeBaseBuildTaskRequest
  * @return GetKnowledgeBaseBuildTaskResponse
@@ -11661,7 +12773,7 @@ GetKnowledgeBaseBuildTaskResponse Client::getKnowledgeBaseBuildTask(const GetKno
 }
 
 /**
- * @summary Retrieves the execution status, input and configuration snapshots, and failure details for a build.
+ * @summary Retrieves the running status, input and configuration snapshots, and failure information of a build.
  *
  * @description Retrieves a knowledge base build task or instance. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -11698,7 +12810,7 @@ GetKnowledgeBaseBuildTaskInstanceResponse Client::getKnowledgeBaseBuildTaskInsta
 }
 
 /**
- * @summary Retrieves the execution status, input and configuration snapshots, and failure details for a build.
+ * @summary Retrieves the running status, input and configuration snapshots, and failure information of a build.
  *
  * @description Retrieves a knowledge base build task or instance. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -11711,9 +12823,9 @@ GetKnowledgeBaseBuildTaskInstanceResponse Client::getKnowledgeBaseBuildTaskInsta
 }
 
 /**
- * @summary Retrieves the original artifact information and temporary download URL of a successful build.
+ * @summary Retrieves the original artifact information and temporary download URL for a successful build.
  *
- * @description Retrieves the temporary download link for the original artifact package of a successful build instance. The model YAML is obtained through the knowledge object API and is not included in the TGZ result of this API.
+ * @description Retrieves the temporary download link for the original artifact package of a successful build instance. The model YAML is obtained through the knowledge object API and is not part of the TGZ result returned by this API.
  *
  * @param request GetKnowledgeBaseBuildTaskResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11748,9 +12860,9 @@ GetKnowledgeBaseBuildTaskResultResponse Client::getKnowledgeBaseBuildTaskResultW
 }
 
 /**
- * @summary Retrieves the original artifact information and temporary download URL of a successful build.
+ * @summary Retrieves the original artifact information and temporary download URL for a successful build.
  *
- * @description Retrieves the temporary download link for the original artifact package of a successful build instance. The model YAML is obtained through the knowledge object API and is not included in the TGZ result of this API.
+ * @description Retrieves the temporary download link for the original artifact package of a successful build instance. The model YAML is obtained through the knowledge object API and is not part of the TGZ result returned by this API.
  *
  * @param request GetKnowledgeBaseBuildTaskResultRequest
  * @return GetKnowledgeBaseBuildTaskResultResponse
@@ -11763,7 +12875,7 @@ GetKnowledgeBaseBuildTaskResultResponse Client::getKnowledgeBaseBuildTaskResult(
 /**
  * @summary Retrieves the current content and available download URLs of a document or semantic model.
  *
- * @description Retrieves a knowledge object. The tenant and caller identities are determined by the POP authentication context.
+ * @description Retrieves a knowledge object. The tenant and caller identity are determined by the POP authentication context.
  *
  * @param request GetKnowledgeObjectRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11804,7 +12916,7 @@ GetKnowledgeObjectResponse Client::getKnowledgeObjectWithOptions(const GetKnowle
 /**
  * @summary Retrieves the current content and available download URLs of a document or semantic model.
  *
- * @description Retrieves a knowledge object. The tenant and caller identities are determined by the POP authentication context.
+ * @description Retrieves a knowledge object. The tenant and caller identity are determined by the POP authentication context.
  *
  * @param request GetKnowledgeObjectRequest
  * @return GetKnowledgeObjectResponse
@@ -11879,7 +12991,7 @@ GetKnowledgePointResponse Client::getKnowledgePoint(const GetKnowledgePointReque
 /**
  * @summary Retrieves the current configuration of a knowledge source without returning connector credentials.
  *
- * @description Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
+ * @description Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
  *
  * @param request GetKnowledgeSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11916,7 +13028,7 @@ GetKnowledgeSourceResponse Client::getKnowledgeSourceWithOptions(const GetKnowle
 /**
  * @summary Retrieves the current configuration of a knowledge source without returning connector credentials.
  *
- * @description Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
+ * @description Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
  *
  * @param request GetKnowledgeSourceRequest
  * @return GetKnowledgeSourceResponse
@@ -12229,9 +13341,9 @@ GetNodeResponse Client::getNode(const GetNodeRequest &request) {
 }
 
 /**
- * @summary Gets the details of a parameter by its ID.
+ * @summary Retrieves the details of a parameter by ID.
  *
- * @description This operation is available only in DataWorks Professional Edition or later.
+ * @description DataWorks Professional Edition or higher is required.
  *
  * @param request GetParameterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12262,9 +13374,9 @@ GetParameterResponse Client::getParameterWithOptions(const GetParameterRequest &
 }
 
 /**
- * @summary Gets the details of a parameter by its ID.
+ * @summary Retrieves the details of a parameter by ID.
  *
- * @description This operation is available only in DataWorks Professional Edition or later.
+ * @description DataWorks Professional Edition or higher is required.
  *
  * @param request GetParameterRequest
  * @return GetParameterResponse
@@ -12417,8 +13529,13 @@ GetProcessDefinitionResponse Client::getProcessDefinition(const GetProcessDefini
 /**
  * @summary Retrieves details for a specified approval process instance, including its approval nodes and task list.
  *
- * @description ## Request
- * This API is used to monitor and manage the status of an approval process. By providing the approval process instance ID, you can query for related information, such as the approval process definition, current approval nodes, and the tasks on each node.
+ * @description ## Request description
+ * By providing the approval process instance ID, you can query all related information about the instance, such as the approval process definition, approval nodes in the current state, and details of approval tasks on each node. This API operation is primarily used to monitor and manage the status of approval processes.
+ * ## Before you begin
+ * Before calling this API operation, you must activate DataWorks and have the permissions to view the target approval ticket. If the approval ticket involves a workspace, make sure that the calling account has been added to the corresponding workspace.
+ * You can obtain the `ProcessInstanceId` required for this API operation from the following sources:
+ * - After submitting a resource permission application, you can obtain the approval process instance ID from `Data[]` in the response of [ApplyResourceAccessPermission](https://api.aliyun.com/document/dataworks-public/2024-05-18/ApplyResourceAccessPermission).
+ * - When querying existing approval tickets, you can use [ListMyApplications](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyApplications), [ListMyRelatedApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyRelatedApprovals), or [ListPendingApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListPendingApprovals) and extract `Data.Data[].ProcessInstanceId` from the list items. When querying the list, you must pass in `DefSchema` and `ResourceType`.
  *
  * @param request GetProcessInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12451,8 +13568,13 @@ GetProcessInstanceResponse Client::getProcessInstanceWithOptions(const GetProces
 /**
  * @summary Retrieves details for a specified approval process instance, including its approval nodes and task list.
  *
- * @description ## Request
- * This API is used to monitor and manage the status of an approval process. By providing the approval process instance ID, you can query for related information, such as the approval process definition, current approval nodes, and the tasks on each node.
+ * @description ## Request description
+ * By providing the approval process instance ID, you can query all related information about the instance, such as the approval process definition, approval nodes in the current state, and details of approval tasks on each node. This API operation is primarily used to monitor and manage the status of approval processes.
+ * ## Before you begin
+ * Before calling this API operation, you must activate DataWorks and have the permissions to view the target approval ticket. If the approval ticket involves a workspace, make sure that the calling account has been added to the corresponding workspace.
+ * You can obtain the `ProcessInstanceId` required for this API operation from the following sources:
+ * - After submitting a resource permission application, you can obtain the approval process instance ID from `Data[]` in the response of [ApplyResourceAccessPermission](https://api.aliyun.com/document/dataworks-public/2024-05-18/ApplyResourceAccessPermission).
+ * - When querying existing approval tickets, you can use [ListMyApplications](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyApplications), [ListMyRelatedApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyRelatedApprovals), or [ListPendingApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListPendingApprovals) and extract `Data.Data[].ProcessInstanceId` from the list items. When querying the list, you must pass in `DefSchema` and `ResourceType`.
  *
  * @param request GetProcessInstanceRequest
  * @return GetProcessInstanceResponse
@@ -12465,7 +13587,7 @@ GetProcessInstanceResponse Client::getProcessInstance(const GetProcessInstanceRe
 /**
  * @summary Queries the details of a DataWorks workspace.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param request GetProjectRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12494,7 +13616,7 @@ GetProjectResponse Client::getProjectWithOptions(const GetProjectRequest &reques
 /**
  * @summary Queries the details of a DataWorks workspace.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param request GetProjectRequest
  * @return GetProjectResponse
@@ -12507,7 +13629,7 @@ GetProjectResponse Client::getProject(const GetProjectRequest &request) {
 /**
  * @summary Queries the details of a workspace member.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request GetProjectMemberRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12544,7 +13666,7 @@ GetProjectMemberResponse Client::getProjectMemberWithOptions(const GetProjectMem
 /**
  * @summary Queries the details of a workspace member.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request GetProjectMemberRequest
  * @return GetProjectMemberResponse
@@ -12605,7 +13727,61 @@ GetProjectRoleResponse Client::getProjectRole(const GetProjectRoleRequest &reque
 }
 
 /**
- * @summary Query the result of an asynchronous rerun workflow instance
+ * @summary Queries the reference file and its upload status.
+ *
+ * @description Queries the metadata and upload status of a reference file. If the file content exists, returns a temporary HTTPS download URL valid for 5 minutes.
+ *
+ * @param request GetReferenceFileRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetReferenceFileResponse
+ */
+GetReferenceFileResponse Client::getReferenceFileWithOptions(const GetReferenceFileRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasFileName()) {
+    query["FileName"] = request.getFileName();
+  }
+
+  if (!!request.hasObjectId()) {
+    query["ObjectId"] = request.getObjectId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetReferenceFile"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetReferenceFileResponse>();
+}
+
+/**
+ * @summary Queries the reference file and its upload status.
+ *
+ * @description Queries the metadata and upload status of a reference file. If the file content exists, returns a temporary HTTPS download URL valid for 5 minutes.
+ *
+ * @param request GetReferenceFileRequest
+ * @return GetReferenceFileResponse
+ */
+GetReferenceFileResponse Client::getReferenceFile(const GetReferenceFileRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getReferenceFileWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the result of an asynchronous workflow instance rerun operation.
  *
  * @param request GetRerunWorkflowInstancesResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12636,7 +13812,7 @@ GetRerunWorkflowInstancesResultResponse Client::getRerunWorkflowInstancesResultW
 }
 
 /**
- * @summary Query the result of an asynchronous rerun workflow instance
+ * @summary Queries the result of an asynchronous workflow instance rerun operation.
  *
  * @param request GetRerunWorkflowInstancesResultRequest
  * @return GetRerunWorkflowInstancesResultResponse
@@ -12870,13 +14046,13 @@ GetSecurityStrategyResponse Client::getSecurityStrategy(const GetSecurityStrateg
  * @summary Queries the executor status and runtime configuration by using the ExecutorJobId returned by RunSemanticJob or ListSemanticJobRuns.
  *
  * @description ## Scenarios
- * Queries the detailed status and runtime information of a semantic job run on the executor side. This is used to poll execution progress or troubleshoot run failures.
- * ## Procedure
+ * Queries the detailed status and runtime information of a specific semantic job run on the executor side to poll the execution progress or troubleshoot run failures.
+ * ## Call procedure
  * 1. Call `RunSemanticJob` or `ListSemanticJobRuns` to obtain the `ExecutorJobId`.
  * 2. Use the `ProjectId` returned by the job definition as the `ProjectId` for this operation.
- * 3. Determine the current status based on the executor details in `Data`. If the job is still running, continue polling this operation.
+ * 3. Determine the current status based on the executor details in `Data`. If the job is still running, you can continue to poll this operation.
  * ## Related operations
- * To retrieve logs, call `GetSemanticJobLog`. To stop a run, call `KillSemanticJob`.
+ * Call `GetSemanticJobLog` to retrieve logs. Call `KillSemanticJob` to stop the run.
  *
  * @param request GetSemanticJobDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12914,13 +14090,13 @@ GetSemanticJobDetailResponse Client::getSemanticJobDetailWithOptions(const GetSe
  * @summary Queries the executor status and runtime configuration by using the ExecutorJobId returned by RunSemanticJob or ListSemanticJobRuns.
  *
  * @description ## Scenarios
- * Queries the detailed status and runtime information of a semantic job run on the executor side. This is used to poll execution progress or troubleshoot run failures.
- * ## Procedure
+ * Queries the detailed status and runtime information of a specific semantic job run on the executor side to poll the execution progress or troubleshoot run failures.
+ * ## Call procedure
  * 1. Call `RunSemanticJob` or `ListSemanticJobRuns` to obtain the `ExecutorJobId`.
  * 2. Use the `ProjectId` returned by the job definition as the `ProjectId` for this operation.
- * 3. Determine the current status based on the executor details in `Data`. If the job is still running, continue polling this operation.
+ * 3. Determine the current status based on the executor details in `Data`. If the job is still running, you can continue to poll this operation.
  * ## Related operations
- * To retrieve logs, call `GetSemanticJobLog`. To stop a run, call `KillSemanticJob`.
+ * Call `GetSemanticJobLog` to retrieve logs. Call `KillSemanticJob` to stop the run.
  *
  * @param request GetSemanticJobDetailRequest
  * @return GetSemanticJobDetailResponse
@@ -12997,7 +14173,7 @@ GetSemanticJobLogResponse Client::getSemanticJobLog(const GetSemanticJobLogReque
 /**
  * @summary Queries the details of a specified personal development environment instance.
  *
- * @description Queries the basic information, running status, image, network, dataset, and credential configurations of a specified personal development environment (ServerIDE) instance.
+ * @description Queries the basic information, running status, image, network, datasets, and credential configurations of a specified personal development environment (ServerIDE) instance.
  *
  * @param request GetServerIdeInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13030,7 +14206,7 @@ GetServerIdeInstanceResponse Client::getServerIdeInstanceWithOptions(const GetSe
 /**
  * @summary Queries the details of a specified personal development environment instance.
  *
- * @description Queries the basic information, running status, image, network, dataset, and credential configurations of a specified personal development environment (ServerIDE) instance.
+ * @description Queries the basic information, running status, image, network, datasets, and credential configurations of a specified personal development environment (ServerIDE) instance.
  *
  * @param request GetServerIdeInstanceRequest
  * @return GetServerIdeInstanceResponse
@@ -13041,12 +14217,12 @@ GetServerIdeInstanceResponse Client::getServerIdeInstance(const GetServerIdeInst
 }
 
 /**
- * @summary Retrieves the details of a specified Skill by name, including the body of the SKILL.md file and the bundle\\"s download link.
+ * @summary Retrieves the details of a single skill by name, including the SKILL.md body and the bundle download URL.
  *
- * @description ## Overview
- * - **request parameters**: The name of the target Skill.
- * - **response parameters**: The details of the Skill, including its name, description, creator ID, modifier ID, visibility level, visibility scope, the body of the SKILL.md file, a temporary download link for bundle.zip (which requires no authentication and will expire), the creation time, and the last modified time.
- * - **Note**: The `BundleUrl` is a temporary download link. Once the link expires, you must call this operation again to get a new one.
+ * @description ## Request description
+ * - **Request parameters**: The name of the skill to retrieve is required.
+ * - **Response parameters**: Returns the details of the skill, including the name, description, creator ID, last modifier ID, visibility level and scope, SKILL.md body, temporary download URL for bundle.zip (no additional authentication is required, but the URL has an expiration time), creation time, and last modification time.
+ * - **Precautions**: BundleUrl is a temporary download URL. If the URL expires, you must call this operation again to obtain a new URL.
  *
  * @param request GetSkillRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13077,12 +14253,12 @@ GetSkillResponse Client::getSkillWithOptions(const GetSkillRequest &request, con
 }
 
 /**
- * @summary Retrieves the details of a specified Skill by name, including the body of the SKILL.md file and the bundle\\"s download link.
+ * @summary Retrieves the details of a single skill by name, including the SKILL.md body and the bundle download URL.
  *
- * @description ## Overview
- * - **request parameters**: The name of the target Skill.
- * - **response parameters**: The details of the Skill, including its name, description, creator ID, modifier ID, visibility level, visibility scope, the body of the SKILL.md file, a temporary download link for bundle.zip (which requires no authentication and will expire), the creation time, and the last modified time.
- * - **Note**: The `BundleUrl` is a temporary download link. Once the link expires, you must call this operation again to get a new one.
+ * @description ## Request description
+ * - **Request parameters**: The name of the skill to retrieve is required.
+ * - **Response parameters**: Returns the details of the skill, including the name, description, creator ID, last modifier ID, visibility level and scope, SKILL.md body, temporary download URL for bundle.zip (no additional authentication is required, but the URL has an expiration time), creation time, and last modification time.
+ * - **Precautions**: BundleUrl is a temporary download URL. If the URL expires, you must call this operation again to obtain a new URL.
  *
  * @param request GetSkillRequest
  * @return GetSkillResponse
@@ -13177,9 +14353,9 @@ GetTableResponse Client::getTable(const GetTableRequest &request) {
 }
 
 /**
- * @summary Queries the information about a task.
+ * @summary Retrieves the details of a specified task.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request GetTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13206,9 +14382,9 @@ GetTaskResponse Client::getTaskWithOptions(const GetTaskRequest &request, const 
 }
 
 /**
- * @summary Queries the information about a task.
+ * @summary Retrieves the details of a specified task.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request GetTaskRequest
  * @return GetTaskResponse
@@ -13221,7 +14397,7 @@ GetTaskResponse Client::getTask(const GetTaskRequest &request) {
 /**
  * @summary Retrieves the details of a specified task instance.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this feature.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request GetTaskInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13250,7 +14426,7 @@ GetTaskInstanceResponse Client::getTaskInstanceWithOptions(const GetTaskInstance
 /**
  * @summary Retrieves the details of a specified task instance.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this feature.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request GetTaskInstanceRequest
  * @return GetTaskInstanceResponse
@@ -13261,9 +14437,9 @@ GetTaskInstanceResponse Client::getTaskInstance(const GetTaskInstanceRequest &re
 }
 
 /**
- * @summary Queries the run log generated during a specific run of an instance.
+ * @summary Retrieves the runtime log of a specific run for a specified task instance.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description This operation requires DataWorks Basic Edition or higher.
  *
  * @param request GetTaskInstanceLogRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13290,9 +14466,9 @@ GetTaskInstanceLogResponse Client::getTaskInstanceLogWithOptions(const GetTaskIn
 }
 
 /**
- * @summary Queries the run log generated during a specific run of an instance.
+ * @summary Retrieves the runtime log of a specific run for a specified task instance.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description This operation requires DataWorks Basic Edition or higher.
  *
  * @param request GetTaskInstanceLogRequest
  * @return GetTaskInstanceLogResponse
@@ -13303,9 +14479,9 @@ GetTaskInstanceLogResponse Client::getTaskInstanceLog(const GetTaskInstanceLogRe
 }
 
 /**
- * @summary Queries the result of asynchronously creating a workflow instance.
+ * @summary Queries the result of an asynchronous task update.
  *
- * @description DataWorks Basic Edition or a more advanced edition is required.
+ * @description This operation requires DataWorks Basic Edition or a higher edition.
  *
  * @param request GetUpdateTaskResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13336,9 +14512,9 @@ GetUpdateTaskResultResponse Client::getUpdateTaskResultWithOptions(const GetUpda
 }
 
 /**
- * @summary Queries the result of asynchronously creating a workflow instance.
+ * @summary Queries the result of an asynchronous task update.
  *
- * @description DataWorks Basic Edition or a more advanced edition is required.
+ * @description This operation requires DataWorks Basic Edition or a higher edition.
  *
  * @param request GetUpdateTaskResultRequest
  * @return GetUpdateTaskResultResponse
@@ -13351,7 +14527,7 @@ GetUpdateTaskResultResponse Client::getUpdateTaskResult(const GetUpdateTaskResul
 /**
  * @summary Retrieves the details of a specified workflow.
  *
- * @description DataWorks Basic Edition or higher is required to use this feature.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request GetWorkflowRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13380,7 +14556,7 @@ GetWorkflowResponse Client::getWorkflowWithOptions(const GetWorkflowRequest &req
 /**
  * @summary Retrieves the details of a specified workflow.
  *
- * @description DataWorks Basic Edition or higher is required to use this feature.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request GetWorkflowRequest
  * @return GetWorkflowResponse
@@ -13429,9 +14605,9 @@ GetWorkflowDefinitionResponse Client::getWorkflowDefinition(const GetWorkflowDef
 }
 
 /**
- * @summary Queries the information about a workflow instance.
+ * @summary Retrieves the details of a specified workflow instance.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description This feature requires DataWorks Basic Edition or higher. Before calling this operation, call ListWorkflowInstances with ProjectId and BizDate to obtain the workflow instance ID. You can query ProjectId by calling ListProjects.
  *
  * @param request GetWorkflowInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13458,9 +14634,9 @@ GetWorkflowInstanceResponse Client::getWorkflowInstanceWithOptions(const GetWork
 }
 
 /**
- * @summary Queries the information about a workflow instance.
+ * @summary Retrieves the details of a specified workflow instance.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description This feature requires DataWorks Basic Edition or higher. Before calling this operation, call ListWorkflowInstances with ProjectId and BizDate to obtain the workflow instance ID. You can query ProjectId by calling ListProjects.
  *
  * @param request GetWorkflowInstanceRequest
  * @return GetWorkflowInstanceResponse
@@ -13471,7 +14647,7 @@ GetWorkflowInstanceResponse Client::getWorkflowInstance(const GetWorkflowInstanc
 }
 
 /**
- * @summary Grants a specified user retrieval access to a knowledge base.
+ * @summary Grants knowledge base retrieval permissions to a specified user.
  *
  * @description Grants retrieval permissions to a user. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.
  *
@@ -13512,7 +14688,7 @@ GrantKnowledgeBaseRetrievalResponse Client::grantKnowledgeBaseRetrievalWithOptio
 }
 
 /**
- * @summary Grants a specified user retrieval access to a knowledge base.
+ * @summary Grants knowledge base retrieval permissions to a specified user.
  *
  * @description Grants retrieval permissions to a user. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.
  *
@@ -13525,9 +14701,9 @@ GrantKnowledgeBaseRetrievalResponse Client::grantKnowledgeBaseRetrieval(const Gr
 }
 
 /**
- * @summary Assigns roles to members in a workspace.
+ * @summary Grants workspace roles to a workspace member.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param tmpReq GrantMemberProjectRolesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13572,9 +14748,9 @@ GrantMemberProjectRolesResponse Client::grantMemberProjectRolesWithOptions(const
 }
 
 /**
- * @summary Assigns roles to members in a workspace.
+ * @summary Grants workspace roles to a workspace member.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request GrantMemberProjectRolesRequest
  * @return GrantMemberProjectRolesResponse
@@ -13587,8 +14763,29 @@ GrantMemberProjectRolesResponse Client::grantMemberProjectRoles(const GrantMembe
 /**
  * @summary Imports a certificate file.
  *
- * @description 1. This feature requires DataWorks Basic Edition or a higher edition.
- * 2. You must be assigned one of the following roles in the DataWorks project: Tenant Owner, Space Administrator, Project Owner, or O&amp;M.
+ * @description 1. You must purchase DataWorks Basic Edition or higher to use this feature.
+ * 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, project owner, or O&M engineer.
+ * ## Java SDK file upload example
+ * Pass the `client` initialized for the target region. Before you call the operation, replace `0L` in the example with the ID of the DataWorks workspace where you want to import the certificate, and update the local certificate file path `ca.crt` as needed. This method does not require an OSS bucket or a public download URL.
+ * ```java
+ * import com.aliyun.dataworks_public20240518.Client;
+ * import com.aliyun.dataworks_public20240518.models.ImportCertificateAdvanceRequest;
+ * import com.aliyun.teautil.models.RuntimeOptions;
+ * import java.io.InputStream;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * public final class ImportCertificateExample {
+ *     public static void importLocalCertificate(Client client) throws Exception {
+ *         try (InputStream file = Files.newInputStream(Paths.get("ca.crt"))) {
+ *             ImportCertificateAdvanceRequest request = new ImportCertificateAdvanceRequest()
+ *                 .setProjectId(0L) // Replace with your DataWorks workspace ID
+ *                 .setName("ca.crt")
+ *                 .setCertificateFileObject(file);
+ *             client.importCertificateAdvance(request, new RuntimeOptions());
+ *         }
+ *     }
+ * }
+ * ```
  *
  * @param request ImportCertificateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13633,8 +14830,29 @@ ImportCertificateResponse Client::importCertificateWithOptions(const ImportCerti
 /**
  * @summary Imports a certificate file.
  *
- * @description 1. This feature requires DataWorks Basic Edition or a higher edition.
- * 2. You must be assigned one of the following roles in the DataWorks project: Tenant Owner, Space Administrator, Project Owner, or O&amp;M.
+ * @description 1. You must purchase DataWorks Basic Edition or higher to use this feature.
+ * 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, project owner, or O&M engineer.
+ * ## Java SDK file upload example
+ * Pass the `client` initialized for the target region. Before you call the operation, replace `0L` in the example with the ID of the DataWorks workspace where you want to import the certificate, and update the local certificate file path `ca.crt` as needed. This method does not require an OSS bucket or a public download URL.
+ * ```java
+ * import com.aliyun.dataworks_public20240518.Client;
+ * import com.aliyun.dataworks_public20240518.models.ImportCertificateAdvanceRequest;
+ * import com.aliyun.teautil.models.RuntimeOptions;
+ * import java.io.InputStream;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * public final class ImportCertificateExample {
+ *     public static void importLocalCertificate(Client client) throws Exception {
+ *         try (InputStream file = Files.newInputStream(Paths.get("ca.crt"))) {
+ *             ImportCertificateAdvanceRequest request = new ImportCertificateAdvanceRequest()
+ *                 .setProjectId(0L) // Replace with your DataWorks workspace ID
+ *                 .setName("ca.crt")
+ *                 .setCertificateFileObject(file);
+ *             client.importCertificateAdvance(request, new RuntimeOptions());
+ *         }
+ *     }
+ * }
+ * ```
  *
  * @param request ImportCertificateRequest
  * @return ImportCertificateResponse
@@ -13714,7 +14932,7 @@ ImportCertificateResponse Client::importCertificateAdvance(const ImportCertifica
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -13722,7 +14940,7 @@ ImportCertificateResponse Client::importCertificateAdvance(const ImportCertifica
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     importCertificateReq.setCertificateFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -13854,6 +15072,56 @@ KillSemanticJobResponse Client::killSemanticJobWithOptions(const KillSemanticJob
 KillSemanticJobResponse Client::killSemanticJob(const KillSemanticJobRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return killSemanticJobWithOptions(request, runtime);
+}
+
+/**
+ * @summary Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.
+ *
+ * @description Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.
+ *
+ * @param request ListAgentModelsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAgentModelsResponse
+ */
+ListAgentModelsResponse Client::listAgentModelsWithOptions(const ListAgentModelsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasMaxResults()) {
+    body["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    body["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListAgentModels"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAgentModelsResponse>();
+}
+
+/**
+ * @summary Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.
+ *
+ * @description Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.
+ *
+ * @param request ListAgentModelsRequest
+ * @return ListAgentModelsResponse
+ */
+ListAgentModelsResponse Client::listAgentModels(const ListAgentModelsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listAgentModelsWithOptions(request, runtime);
 }
 
 /**
@@ -14055,7 +15323,7 @@ ListAgentsResponse Client::listAgents(const ListAgentsRequest &request) {
 }
 
 /**
- * @summary Queries a list of custom monitoring alert rules.
+ * @summary Retrieves a paginated list of custom monitoring alert rules.
  *
  * @param tmpReq ListAlertRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14120,7 +15388,7 @@ ListAlertRulesResponse Client::listAlertRulesWithOptions(const ListAlertRulesReq
 }
 
 /**
- * @summary Queries a list of custom monitoring alert rules.
+ * @summary Retrieves a paginated list of custom monitoring alert rules.
  *
  * @param request ListAlertRulesRequest
  * @return ListAlertRulesResponse
@@ -14132,6 +15400,9 @@ ListAlertRulesResponse Client::listAlertRules(const ListAlertRulesRequest &reque
 
 /**
  * @summary Queries a list of workflows.
+ *
+ * @description ## Prerequisites and common errors
+ * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request ListBusinessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14180,6 +15451,9 @@ ListBusinessResponse Client::listBusinessWithOptions(const ListBusinessRequest &
 /**
  * @summary Queries a list of workflows.
  *
+ * @description ## Prerequisites and common errors
+ * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+ *
  * @param request ListBusinessRequest
  * @return ListBusinessResponse
  */
@@ -14191,7 +15465,7 @@ ListBusinessResponse Client::listBusiness(const ListBusinessRequest &request) {
 /**
  * @summary Queries the versions of a specified scheduling calendar.
  *
- * @description DataWorks Enterprise Edition is required.
+ * @description DataWorks Enterprise Edition is required. Before calling this operation, you must create a scheduling calendar by calling CreateCalendar, or query existing calendars and obtain the calendar ID by calling ListCalendars.
  *
  * @param request ListCalendarVersionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14232,7 +15506,7 @@ ListCalendarVersionsResponse Client::listCalendarVersionsWithOptions(const ListC
 /**
  * @summary Queries the versions of a specified scheduling calendar.
  *
- * @description DataWorks Enterprise Edition is required.
+ * @description DataWorks Enterprise Edition is required. Before calling this operation, you must create a scheduling calendar by calling CreateCalendar, or query existing calendars and obtain the calendar ID by calling ListCalendars.
  *
  * @param request ListCalendarVersionsRequest
  * @return ListCalendarVersionsResponse
@@ -14243,7 +15517,7 @@ ListCalendarVersionsResponse Client::listCalendarVersions(const ListCalendarVers
 }
 
 /**
- * @summary Queries a list of scheduling calendars.
+ * @summary Retrieves a list of scheduling calendars.
  *
  * @description DataWorks Enterprise Edition is required.
  *
@@ -14296,7 +15570,7 @@ ListCalendarsResponse Client::listCalendarsWithOptions(const ListCalendarsReques
 }
 
 /**
- * @summary Queries a list of scheduling calendars.
+ * @summary Retrieves a list of scheduling calendars.
  *
  * @description DataWorks Enterprise Edition is required.
  *
@@ -14401,7 +15675,7 @@ ListCertificatesResponse Client::listCertificates(const ListCertificatesRequest 
 }
 
 /**
- * @summary Performs a paging query of code reviews.
+ * @summary Lists code reviews with pagination.
  *
  * @param request ListCodeReviewsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14452,7 +15726,7 @@ ListCodeReviewsResponse Client::listCodeReviewsWithOptions(const ListCodeReviews
 }
 
 /**
- * @summary Performs a paging query of code reviews.
+ * @summary Lists code reviews with pagination.
  *
  * @param request ListCodeReviewsRequest
  * @return ListCodeReviewsResponse
@@ -14861,6 +16135,218 @@ ListCrawlersResponse Client::listCrawlers(const ListCrawlersRequest &request) {
 }
 
 /**
+ * @summary Queries cross-cloud deployment candidates.
+ *
+ * @param request ListCrossCloudDeploymentCandidatesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListCrossCloudDeploymentCandidatesResponse
+ */
+ListCrossCloudDeploymentCandidatesResponse Client::listCrossCloudDeploymentCandidatesWithOptions(const ListCrossCloudDeploymentCandidatesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasDeploymentEnvironmentId()) {
+    body["DeploymentEnvironmentId"] = request.getDeploymentEnvironmentId();
+  }
+
+  if (!!request.hasPageNumber()) {
+    body["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListCrossCloudDeploymentCandidates"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListCrossCloudDeploymentCandidatesResponse>();
+}
+
+/**
+ * @summary Queries cross-cloud deployment candidates.
+ *
+ * @param request ListCrossCloudDeploymentCandidatesRequest
+ * @return ListCrossCloudDeploymentCandidatesResponse
+ */
+ListCrossCloudDeploymentCandidatesResponse Client::listCrossCloudDeploymentCandidates(const ListCrossCloudDeploymentCandidatesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listCrossCloudDeploymentCandidatesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries cross-cloud deployment environments.
+ *
+ * @param request ListCrossCloudDeploymentEnvironmentsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListCrossCloudDeploymentEnvironmentsResponse
+ */
+ListCrossCloudDeploymentEnvironmentsResponse Client::listCrossCloudDeploymentEnvironmentsWithOptions(const ListCrossCloudDeploymentEnvironmentsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasPageNumber()) {
+    body["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListCrossCloudDeploymentEnvironments"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListCrossCloudDeploymentEnvironmentsResponse>();
+}
+
+/**
+ * @summary Queries cross-cloud deployment environments.
+ *
+ * @param request ListCrossCloudDeploymentEnvironmentsRequest
+ * @return ListCrossCloudDeploymentEnvironmentsResponse
+ */
+ListCrossCloudDeploymentEnvironmentsResponse Client::listCrossCloudDeploymentEnvironments(const ListCrossCloudDeploymentEnvironmentsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listCrossCloudDeploymentEnvironmentsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the deployment items of a cross-cloud export pipeline.
+ *
+ * @param request ListCrossCloudExportPipelineRunItemsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListCrossCloudExportPipelineRunItemsResponse
+ */
+ListCrossCloudExportPipelineRunItemsResponse Client::listCrossCloudExportPipelineRunItemsWithOptions(const ListCrossCloudExportPipelineRunItemsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasExportPipelineRunId()) {
+    body["ExportPipelineRunId"] = request.getExportPipelineRunId();
+  }
+
+  if (!!request.hasPageNumber()) {
+    body["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListCrossCloudExportPipelineRunItems"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListCrossCloudExportPipelineRunItemsResponse>();
+}
+
+/**
+ * @summary Queries the deployment items of a cross-cloud export pipeline.
+ *
+ * @param request ListCrossCloudExportPipelineRunItemsRequest
+ * @return ListCrossCloudExportPipelineRunItemsResponse
+ */
+ListCrossCloudExportPipelineRunItemsResponse Client::listCrossCloudExportPipelineRunItems(const ListCrossCloudExportPipelineRunItemsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listCrossCloudExportPipelineRunItemsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the release items of a cross-cloud import pipeline.
+ *
+ * @param request ListCrossCloudImportPipelineRunItemsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListCrossCloudImportPipelineRunItemsResponse
+ */
+ListCrossCloudImportPipelineRunItemsResponse Client::listCrossCloudImportPipelineRunItemsWithOptions(const ListCrossCloudImportPipelineRunItemsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasImportPipelineRunId()) {
+    body["ImportPipelineRunId"] = request.getImportPipelineRunId();
+  }
+
+  if (!!request.hasPageNumber()) {
+    body["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListCrossCloudImportPipelineRunItems"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListCrossCloudImportPipelineRunItemsResponse>();
+}
+
+/**
+ * @summary Queries the release items of a cross-cloud import pipeline.
+ *
+ * @param request ListCrossCloudImportPipelineRunItemsRequest
+ * @return ListCrossCloudImportPipelineRunItemsResponse
+ */
+ListCrossCloudImportPipelineRunItemsResponse Client::listCrossCloudImportPipelineRunItems(const ListCrossCloudImportPipelineRunItemsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listCrossCloudImportPipelineRunItemsWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries candidate objects for cross-workspace deployment.
  *
  * @param request ListCrossProjectDeploymentCandidatesRequest
@@ -14993,7 +16479,7 @@ ListCrossProjectDeploymentEnvironmentsResponse Client::listCrossProjectDeploymen
 }
 
 /**
- * @summary Queries the deployment items of a cross-workspace deployment pipeline.
+ * @summary Lists deployment items in a cross-workspace deployment pipeline.
  *
  * @param request ListCrossProjectPipelineRunItemsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15036,7 +16522,7 @@ ListCrossProjectPipelineRunItemsResponse Client::listCrossProjectPipelineRunItem
 }
 
 /**
- * @summary Queries the deployment items of a cross-workspace deployment pipeline.
+ * @summary Lists deployment items in a cross-workspace deployment pipeline.
  *
  * @param request ListCrossProjectPipelineRunItemsRequest
  * @return ListCrossProjectPipelineRunItemsResponse
@@ -15047,7 +16533,7 @@ ListCrossProjectPipelineRunItemsResponse Client::listCrossProjectPipelineRunItem
 }
 
 /**
- * @summary Queries the list of cross-workspace publish flows.
+ * @summary Queries cross-workspace publishing flows.
  *
  * @param request ListCrossProjectPipelineRunsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15118,7 +16604,7 @@ ListCrossProjectPipelineRunsResponse Client::listCrossProjectPipelineRunsWithOpt
 }
 
 /**
- * @summary Queries the list of cross-workspace publish flows.
+ * @summary Queries cross-workspace publishing flows.
  *
  * @param request ListCrossProjectPipelineRunsRequest
  * @return ListCrossProjectPipelineRunsResponse
@@ -15267,7 +16753,7 @@ ListCustomAttributesResponse Client::listCustomAttributes(const ListCustomAttrib
 }
 
 /**
- * @summary Views alert rules configured for a synchronization task.
+ * @summary Queries the alert rules for data integration.
  *
  * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  *
@@ -15296,7 +16782,7 @@ ListDIAlarmRulesResponse Client::listDIAlarmRulesWithOptions(const ListDIAlarmRu
 }
 
 /**
- * @summary Views alert rules configured for a synchronization task.
+ * @summary Queries the alert rules for data integration.
  *
  * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  *
@@ -15309,9 +16795,9 @@ ListDIAlarmRulesResponse Client::listDIAlarmRules(const ListDIAlarmRulesRequest 
 }
 
 /**
- * @summary Queries events for a synchronization task.
+ * @summary Retrieves data integration task events.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  *
  * @param request ListDIJobEventsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15338,9 +16824,9 @@ ListDIJobEventsResponse Client::listDIJobEventsWithOptions(const ListDIJobEvents
 }
 
 /**
- * @summary Queries events for a synchronization task.
+ * @summary Retrieves data integration task events.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  *
  * @param request ListDIJobEventsRequest
  * @return ListDIJobEventsResponse
@@ -15351,9 +16837,9 @@ ListDIJobEventsResponse Client::listDIJobEvents(const ListDIJobEventsRequest &re
 }
 
 /**
- * @summary Queries metrics for a synchronization task.
+ * @summary Retrieves the metrics of a data integration task.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param tmpReq ListDIJobMetricsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15386,9 +16872,9 @@ ListDIJobMetricsResponse Client::listDIJobMetricsWithOptions(const ListDIJobMetr
 }
 
 /**
- * @summary Queries metrics for a synchronization task.
+ * @summary Retrieves the metrics of a data integration task.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param request ListDIJobMetricsRequest
  * @return ListDIJobMetricsResponse
@@ -15399,9 +16885,9 @@ ListDIJobMetricsResponse Client::listDIJobMetrics(const ListDIJobMetricsRequest 
 }
 
 /**
- * @summary Queries the running information about a synchronization task.
+ * @summary Retrieves runtime information for data integration tasks.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request ListDIJobRunDetailsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15428,9 +16914,9 @@ ListDIJobRunDetailsResponse Client::listDIJobRunDetailsWithOptions(const ListDIJ
 }
 
 /**
- * @summary Queries the running information about a synchronization task.
+ * @summary Retrieves runtime information for data integration tasks.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request ListDIJobRunDetailsRequest
  * @return ListDIJobRunDetailsResponse
@@ -15441,9 +16927,9 @@ ListDIJobRunDetailsResponse Client::listDIJobRunDetails(const ListDIJobRunDetail
 }
 
 /**
- * @summary Queries synchronization tasks in the new version of Data Integration, including full-database real-time synchronization tasks, full-database batch synchronization tasks, and single-table real-time synchronization tasks.
+ * @summary Queries a list of new-version data integration tasks, including full-database real-time synchronization tasks, full-database batch synchronization tasks, and single-table real-time synchronization tasks.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description To use this API, you must purchase DataWorks Basic Edition or a higher edition.
  *
  * @param request ListDIJobsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15470,9 +16956,9 @@ ListDIJobsResponse Client::listDIJobsWithOptions(const ListDIJobsRequest &reques
 }
 
 /**
- * @summary Queries synchronization tasks in the new version of Data Integration, including full-database real-time synchronization tasks, full-database batch synchronization tasks, and single-table real-time synchronization tasks.
+ * @summary Queries a list of new-version data integration tasks, including full-database real-time synchronization tasks, full-database batch synchronization tasks, and single-table real-time synchronization tasks.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description To use this API, you must purchase DataWorks Basic Edition or a higher edition.
  *
  * @param request ListDIJobsRequest
  * @return ListDIJobsResponse
@@ -15483,9 +16969,9 @@ ListDIJobsResponse Client::listDIJobs(const ListDIJobsRequest &request) {
 }
 
 /**
- * @summary Queries a list of tags.
+ * @summary Queries the list of tags.
  *
- * @description You must purchase DataWorks Enterprise Edition or higher to use this operation.
+ * @description Requires DataWorks Enterprise Edition or later.
  *
  * @param request ListDataAssetTagsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15512,9 +16998,9 @@ ListDataAssetTagsResponse Client::listDataAssetTagsWithOptions(const ListDataAss
 }
 
 /**
- * @summary Queries a list of tags.
+ * @summary Queries the list of tags.
  *
- * @description You must purchase DataWorks Enterprise Edition or higher to use this operation.
+ * @description Requires DataWorks Enterprise Edition or later.
  *
  * @param request ListDataAssetTagsRequest
  * @return ListDataAssetTagsResponse
@@ -15525,7 +17011,7 @@ ListDataAssetTagsResponse Client::listDataAssetTags(const ListDataAssetTagsReque
 }
 
 /**
- * @summary Performs a paging query on DataWorks data assets associated with tags.
+ * @summary Lists DataWorks data assets associated with tags, with pagination.
  *
  * @description You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
  *
@@ -15564,7 +17050,7 @@ ListDataAssetsResponse Client::listDataAssetsWithOptions(const ListDataAssetsReq
 }
 
 /**
- * @summary Performs a paging query on DataWorks data assets associated with tags.
+ * @summary Lists DataWorks data assets associated with tags, with pagination.
  *
  * @description You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
  *
@@ -15577,9 +17063,9 @@ ListDataAssetsResponse Client::listDataAssets(const ListDataAssetsRequest &reque
 }
 
 /**
- * @summary Queries the list of data quality alert rules in a project.
+ * @summary Queries the data quality alert rules in a specified workspace.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param request ListDataQualityAlertRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15626,9 +17112,9 @@ ListDataQualityAlertRulesResponse Client::listDataQualityAlertRulesWithOptions(c
 }
 
 /**
- * @summary Queries the list of data quality alert rules in a project.
+ * @summary Queries the data quality alert rules in a specified workspace.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param request ListDataQualityAlertRulesRequest
  * @return ListDataQualityAlertRulesResponse
@@ -15869,9 +17355,9 @@ ListDataQualityRulesResponse Client::listDataQualityRules(const ListDataQualityR
 }
 
 /**
- * @summary Queries the data quality scan run records of a specified project.
+ * @summary Lists data quality scan runs for the specified project.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this feature.
+ * @description This operation is available in DataWorks Basic Edition and higher editions.
  *
  * @param tmpReq ListDataQualityScanRunsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15940,9 +17426,9 @@ ListDataQualityScanRunsResponse Client::listDataQualityScanRunsWithOptions(const
 }
 
 /**
- * @summary Queries the data quality scan run records of a specified project.
+ * @summary Lists data quality scan runs for the specified project.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this feature.
+ * @description This operation is available in DataWorks Basic Edition and higher editions.
  *
  * @param request ListDataQualityScanRunsRequest
  * @return ListDataQualityScanRunsResponse
@@ -15953,9 +17439,9 @@ ListDataQualityScanRunsResponse Client::listDataQualityScanRuns(const ListDataQu
 }
 
 /**
- * @summary Queries the list of data quality scan tasks in a project.
+ * @summary Queries the list of data quality check tasks in a specified project.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request ListDataQualityScansRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16006,9 +17492,9 @@ ListDataQualityScansResponse Client::listDataQualityScansWithOptions(const ListD
 }
 
 /**
- * @summary Queries the list of data quality scan tasks in a project.
+ * @summary Queries the list of data quality check tasks in a specified project.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request ListDataQualityScansRequest
  * @return ListDataQualityScansResponse
@@ -16019,9 +17505,9 @@ ListDataQualityScansResponse Client::listDataQualityScans(const ListDataQualityS
 }
 
 /**
- * @summary Queries the list of data quality rule templates in a specified project.
+ * @summary Queries the data quality rule templates in a specified workspace.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request ListDataQualityTemplatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16068,9 +17554,9 @@ ListDataQualityTemplatesResponse Client::listDataQualityTemplatesWithOptions(con
 }
 
 /**
- * @summary Queries the list of data quality rule templates in a specified project.
+ * @summary Queries the data quality rule templates in a specified workspace.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request ListDataQualityTemplatesRequest
  * @return ListDataQualityTemplatesResponse
@@ -16127,11 +17613,11 @@ ListDataSourceSharedRulesResponse Client::listDataSourceSharedRules(const ListDa
 }
 
 /**
- * @summary Retrieves a list of data sources that match the specified filter conditions.
+ * @summary Queries the data sources that match the specified business information.
  *
  * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
- * 2. To call this operation, you must have one of the following roles in DataWorks:
- * - Tenant Owner, Workspace Administrator, Deploy, Develop, Visitor, Workspace Owner, O&amp;M, Model Designer, Security Administrator, Data Analyst, OpenPlatform Administrator, and Data Governance Administrator
+ * 2. You must have at least one of the following roles in the DataWorks workspace:
+ * - tenant owner, workspace administrator, deployer, developer, guest, project owner, operator, model designer, security administrator, data analyst, development platform administrator, or data governance administrator.
  *
  * @param tmpReq ListDataSourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16164,11 +17650,11 @@ ListDataSourcesResponse Client::listDataSourcesWithOptions(const ListDataSources
 }
 
 /**
- * @summary Retrieves a list of data sources that match the specified filter conditions.
+ * @summary Queries the data sources that match the specified business information.
  *
  * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
- * 2. To call this operation, you must have one of the following roles in DataWorks:
- * - Tenant Owner, Workspace Administrator, Deploy, Develop, Visitor, Workspace Owner, O&amp;M, Model Designer, Security Administrator, Data Analyst, OpenPlatform Administrator, and Data Governance Administrator
+ * 2. You must have at least one of the following roles in the DataWorks workspace:
+ * - tenant owner, workspace administrator, deployer, developer, guest, project owner, operator, model designer, security administrator, data analyst, development platform administrator, or data governance administrator.
  *
  * @param request ListDataSourcesRequest
  * @return ListDataSourcesResponse
@@ -16467,6 +17953,9 @@ ListDeploymentPackageFilesResponse Client::listDeploymentPackageFiles(const List
 /**
  * @summary Queries a list of deployment packages.
  *
+ * @description ## Prerequisites and common errors
+ * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+ *
  * @param request ListDeploymentPackagesRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return ListDeploymentPackagesResponse
@@ -16534,6 +18023,9 @@ ListDeploymentPackagesResponse Client::listDeploymentPackagesWithOptions(const L
 /**
  * @summary Queries a list of deployment packages.
  *
+ * @description ## Prerequisites and common errors
+ * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+ *
  * @param request ListDeploymentPackagesRequest
  * @return ListDeploymentPackagesResponse
  */
@@ -16543,9 +18035,9 @@ ListDeploymentPackagesResponse Client::listDeploymentPackages(const ListDeployme
 }
 
 /**
- * @summary Retrieves a paginated list of downstream instances for a specified instance.
+ * @summary Retrieves a paginated list of downstream task instances for a specified task instance.
  *
- * @description DataWorks Basic Edition or a more advanced edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request ListDownstreamTaskInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16572,9 +18064,9 @@ ListDownstreamTaskInstancesResponse Client::listDownstreamTaskInstancesWithOptio
 }
 
 /**
- * @summary Retrieves a paginated list of downstream instances for a specified instance.
+ * @summary Retrieves a paginated list of downstream task instances for a specified task instance.
  *
- * @description DataWorks Basic Edition or a more advanced edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request ListDownstreamTaskInstancesRequest
  * @return ListDownstreamTaskInstancesResponse
@@ -16585,9 +18077,9 @@ ListDownstreamTaskInstancesResponse Client::listDownstreamTaskInstances(const Li
 }
 
 /**
- * @summary Retrieves a paginated list of downstream tasks for a specified task.
+ * @summary Retrieves a paginated list of downstream nodes for a specified node.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description This operation requires DataWorks Basic Edition or a higher edition.
  *
  * @param request ListDownstreamTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16614,9 +18106,9 @@ ListDownstreamTasksResponse Client::listDownstreamTasksWithOptions(const ListDow
 }
 
 /**
- * @summary Retrieves a paginated list of downstream tasks for a specified task.
+ * @summary Retrieves a paginated list of downstream nodes for a specified node.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description This operation requires DataWorks Basic Edition or a higher edition.
  *
  * @param request ListDownstreamTasksRequest
  * @return ListDownstreamTasksResponse
@@ -16669,7 +18161,10 @@ ListEntitiesInMetaCollectionResponse Client::listEntitiesInMetaCollection(const 
 }
 
 /**
- * @summary Queries the version list of a file.
+ * @summary Queries the versions of a file.
+ *
+ * @description ## Prerequisites to invoke the operation and common errors
+ * - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request ListFileVersionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16716,7 +18211,10 @@ ListFileVersionsResponse Client::listFileVersionsWithOptions(const ListFileVersi
 }
 
 /**
- * @summary Queries the version list of a file.
+ * @summary Queries the versions of a file.
+ *
+ * @description ## Prerequisites to invoke the operation and common errors
+ * - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request ListFileVersionsRequest
  * @return ListFileVersionsResponse
@@ -16727,7 +18225,7 @@ ListFileVersionsResponse Client::listFileVersions(const ListFileVersionsRequest 
 }
 
 /**
- * @summary Queries a list of files by calling ListFiles.
+ * @summary Queries a list of files.
  *
  * @param request ListFilesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16818,7 +18316,7 @@ ListFilesResponse Client::listFilesWithOptions(const ListFilesRequest &request, 
 }
 
 /**
- * @summary Queries a list of files by calling ListFiles.
+ * @summary Queries a list of files.
  *
  * @param request ListFilesRequest
  * @return ListFilesResponse
@@ -16830,6 +18328,9 @@ ListFilesResponse Client::listFiles(const ListFilesRequest &request) {
 
 /**
  * @summary Queries a list of folders.
+ *
+ * @description ## Prerequisites to invoke and common faults
+ * - This API requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` fault (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request ListFoldersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16878,6 +18379,9 @@ ListFoldersResponse Client::listFoldersWithOptions(const ListFoldersRequest &req
 /**
  * @summary Queries a list of folders.
  *
+ * @description ## Prerequisites to invoke and common faults
+ * - This API requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` fault (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+ *
  * @param request ListFoldersRequest
  * @return ListFoldersResponse
  */
@@ -16887,7 +18391,9 @@ ListFoldersResponse Client::listFolders(const ListFoldersRequest &request) {
 }
 
 /**
- * @summary Retrieves a paginated list of UDF functions in Data Studio. You can also use filter conditions to filter UDF functions.
+ * @summary Queries a paginated list of user-defined functions (UDFs) in data development, or filters UDFs based on specified conditions.
+ *
+ * @description Use the DataWorks endpoint in the region where the target workspace resides. You can call [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) in the same region to obtain the `ProjectId` from `PagingInfo.Projects[].Id`, and then pass `Name`, `Owner`, or `Type` as needed to query data development functions in the workspace. If you encounter a `Forbidden.Access` error, verify the endpoint region, workspace ID, and access permissions of the calling identity.
  *
  * @param request ListFunctionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16914,7 +18420,9 @@ ListFunctionsResponse Client::listFunctionsWithOptions(const ListFunctionsReques
 }
 
 /**
- * @summary Retrieves a paginated list of UDF functions in Data Studio. You can also use filter conditions to filter UDF functions.
+ * @summary Queries a paginated list of user-defined functions (UDFs) in data development, or filters UDFs based on specified conditions.
+ *
+ * @description Use the DataWorks endpoint in the region where the target workspace resides. You can call [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) in the same region to obtain the `ProjectId` from `PagingInfo.Projects[].Id`, and then pass `Name`, `Owner`, or `Type` as needed to query data development functions in the workspace. If you encounter a `Forbidden.Access` error, verify the endpoint region, workspace ID, and access permissions of the calling identity.
  *
  * @param request ListFunctionsRequest
  * @return ListFunctionsResponse
@@ -16922,6 +18430,284 @@ ListFunctionsResponse Client::listFunctionsWithOptions(const ListFunctionsReques
 ListFunctionsResponse Client::listFunctions(const ListFunctionsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listFunctionsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves a paginated list of change plans.
+ *
+ * @param request ListGitMergeRequestChangesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListGitMergeRequestChangesResponse
+ */
+ListGitMergeRequestChangesResponse Client::listGitMergeRequestChangesWithOptions(const ListGitMergeRequestChangesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasGitMergeRequestId()) {
+    query["GitMergeRequestId"] = request.getGitMergeRequestId();
+  }
+
+  if (!!request.hasGitRepositoryId()) {
+    query["GitRepositoryId"] = request.getGitRepositoryId();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListGitMergeRequestChanges"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListGitMergeRequestChangesResponse>();
+}
+
+/**
+ * @summary Retrieves a paginated list of change plans.
+ *
+ * @param request ListGitMergeRequestChangesRequest
+ * @return ListGitMergeRequestChangesResponse
+ */
+ListGitMergeRequestChangesResponse Client::listGitMergeRequestChanges(const ListGitMergeRequestChangesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listGitMergeRequestChangesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the source and target files for changed objects.
+ *
+ * @param request ListGitMergeRequestFileDetailsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListGitMergeRequestFileDetailsResponse
+ */
+ListGitMergeRequestFileDetailsResponse Client::listGitMergeRequestFileDetailsWithOptions(const ListGitMergeRequestFileDetailsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasGitMergeRequestId()) {
+    query["GitMergeRequestId"] = request.getGitMergeRequestId();
+  }
+
+  if (!!request.hasGitRepositoryId()) {
+    query["GitRepositoryId"] = request.getGitRepositoryId();
+  }
+
+  if (!!request.hasLogicalNames()) {
+    query["LogicalNames"] = request.getLogicalNames();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListGitMergeRequestFileDetails"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListGitMergeRequestFileDetailsResponse>();
+}
+
+/**
+ * @summary Retrieves the source and target files for changed objects.
+ *
+ * @param request ListGitMergeRequestFileDetailsRequest
+ * @return ListGitMergeRequestFileDetailsResponse
+ */
+ListGitMergeRequestFileDetailsResponse Client::listGitMergeRequestFileDetails(const ListGitMergeRequestFileDetailsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listGitMergeRequestFileDetailsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the paginated object-level execution results.
+ *
+ * @param request ListGitMergeRequestResultsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListGitMergeRequestResultsResponse
+ */
+ListGitMergeRequestResultsResponse Client::listGitMergeRequestResultsWithOptions(const ListGitMergeRequestResultsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasGitMergeRequestId()) {
+    query["GitMergeRequestId"] = request.getGitMergeRequestId();
+  }
+
+  if (!!request.hasGitRepositoryId()) {
+    query["GitRepositoryId"] = request.getGitRepositoryId();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListGitMergeRequestResults"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListGitMergeRequestResultsResponse>();
+}
+
+/**
+ * @summary Retrieves the paginated object-level execution results.
+ *
+ * @param request ListGitMergeRequestResultsRequest
+ * @return ListGitMergeRequestResultsResponse
+ */
+ListGitMergeRequestResultsResponse Client::listGitMergeRequestResults(const ListGitMergeRequestResultsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listGitMergeRequestResultsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves a paginated list of merge requests.
+ *
+ * @param request ListGitMergeRequestsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListGitMergeRequestsResponse
+ */
+ListGitMergeRequestsResponse Client::listGitMergeRequestsWithOptions(const ListGitMergeRequestsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasGitRepositoryId()) {
+    query["GitRepositoryId"] = request.getGitRepositoryId();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasStatus()) {
+    query["Status"] = request.getStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListGitMergeRequests"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListGitMergeRequestsResponse>();
+}
+
+/**
+ * @summary Retrieves a paginated list of merge requests.
+ *
+ * @param request ListGitMergeRequestsRequest
+ * @return ListGitMergeRequestsResponse
+ */
+ListGitMergeRequestsResponse Client::listGitMergeRequests(const ListGitMergeRequestsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listGitMergeRequestsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves code repository configurations with pagination.
+ *
+ * @param request ListGitRepositoriesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListGitRepositoriesResponse
+ */
+ListGitRepositoriesResponse Client::listGitRepositoriesWithOptions(const ListGitRepositoriesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListGitRepositories"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListGitRepositoriesResponse>();
+}
+
+/**
+ * @summary Retrieves code repository configurations with pagination.
+ *
+ * @param request ListGitRepositoriesRequest
+ * @return ListGitRepositoriesResponse
+ */
+ListGitRepositoriesResponse Client::listGitRepositories(const ListGitRepositoriesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listGitRepositoriesWithOptions(request, runtime);
 }
 
 /**
@@ -16973,10 +18759,10 @@ ListImageAssociatedProjectsResponse Client::listImageAssociatedProjects(const Li
 }
 
 /**
- * @summary Queries a list of image test results.
+ * @summary Retrieves a list of image test results.
  *
- * @description 1. You must purchase DataWorks Basic Edition or later to use this API operation.
- * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this API operation.**
+ * @description 1. DataWorks Basic Edition or higher is required.
+ * 2. **Before you call this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks is created.**
  *
  * @param request ListImageTestResultsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17015,10 +18801,10 @@ ListImageTestResultsResponse Client::listImageTestResultsWithOptions(const ListI
 }
 
 /**
- * @summary Queries a list of image test results.
+ * @summary Retrieves a list of image test results.
  *
- * @description 1. You must purchase DataWorks Basic Edition or later to use this API operation.
- * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this API operation.**
+ * @description 1. DataWorks Basic Edition or higher is required.
+ * 2. **Before you call this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks is created.**
  *
  * @param request ListImageTestResultsRequest
  * @return ListImageTestResultsResponse
@@ -17207,9 +18993,9 @@ ListImagesResponse Client::listImages(const ListImagesRequest &request) {
 }
 
 /**
- * @summary Lists administrators of a specified knowledge base with pagination.
+ * @summary Performs a paging query for the administrators of a specified knowledge base.
  *
- * @description Lists the administrators. Only the owner or administrators of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
+ * @description Lists the administrators. Only the knowledge base owner or administrators can perform this operation. The caller and tenant are determined by the POP authentication context.
  *
  * @param request ListKnowledgeBaseAdministratorsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17248,9 +19034,9 @@ ListKnowledgeBaseAdministratorsResponse Client::listKnowledgeBaseAdministratorsW
 }
 
 /**
- * @summary Lists administrators of a specified knowledge base with pagination.
+ * @summary Performs a paging query for the administrators of a specified knowledge base.
  *
- * @description Lists the administrators. Only the owner or administrators of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
+ * @description Lists the administrators. Only the knowledge base owner or administrators can perform this operation. The caller and tenant are determined by the POP authentication context.
  *
  * @param request ListKnowledgeBaseAdministratorsRequest
  * @return ListKnowledgeBaseAdministratorsResponse
@@ -17261,7 +19047,7 @@ ListKnowledgeBaseAdministratorsResponse Client::listKnowledgeBaseAdministrators(
 }
 
 /**
- * @summary Lists knowledge base build task instances and their run statuses with pagination.
+ * @summary Lists knowledge base build task instances and their execution statuses with pagination.
  *
  * @description Reads knowledge base build tasks or instances. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -17306,7 +19092,7 @@ ListKnowledgeBaseBuildTaskInstancesResponse Client::listKnowledgeBaseBuildTaskIn
 }
 
 /**
- * @summary Lists knowledge base build task instances and their run statuses with pagination.
+ * @summary Lists knowledge base build task instances and their execution statuses with pagination.
  *
  * @description Reads knowledge base build tasks or instances. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -17319,7 +19105,7 @@ ListKnowledgeBaseBuildTaskInstancesResponse Client::listKnowledgeBaseBuildTaskIn
 }
 
 /**
- * @summary Lists the build tasks for a specified knowledge base with pagination.
+ * @summary Lists the build tasks of the specified knowledge base with pagination.
  *
  * @description Reads knowledge base build tasks or instances. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -17360,7 +19146,7 @@ ListKnowledgeBaseBuildTasksResponse Client::listKnowledgeBaseBuildTasksWithOptio
 }
 
 /**
- * @summary Lists the build tasks for a specified knowledge base with pagination.
+ * @summary Lists the build tasks of the specified knowledge base with pagination.
  *
  * @description Reads knowledge base build tasks or instances. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -17373,7 +19159,7 @@ ListKnowledgeBaseBuildTasksResponse Client::listKnowledgeBaseBuildTasks(const Li
 }
 
 /**
- * @summary Lists retrieval grants for a specified knowledge base with pagination.
+ * @summary Lists the retrieval grants for a specified knowledge base with pagination.
  *
  * @description Lists user retrieval authorizations. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.
  *
@@ -17418,7 +19204,7 @@ ListKnowledgeBaseRetrievalGrantsResponse Client::listKnowledgeBaseRetrievalGrant
 }
 
 /**
- * @summary Lists retrieval grants for a specified knowledge base with pagination.
+ * @summary Lists the retrieval grants for a specified knowledge base with pagination.
  *
  * @description Lists user retrieval authorizations. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.
  *
@@ -17431,7 +19217,7 @@ ListKnowledgeBaseRetrievalGrantsResponse Client::listKnowledgeBaseRetrievalGrant
 }
 
 /**
- * @summary Lists the knowledge bases that the current caller can view in the specified region, with pagination.
+ * @summary Performs a paging query for the knowledge bases that the current caller has permission to view in a specified region.
  *
  * @description Lists knowledge bases. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -17468,7 +19254,7 @@ ListKnowledgeBasesResponse Client::listKnowledgeBasesWithOptions(const ListKnowl
 }
 
 /**
- * @summary Lists the knowledge bases that the current caller can view in the specified region, with pagination.
+ * @summary Performs a paging query for the knowledge bases that the current caller has permission to view in a specified region.
  *
  * @description Lists knowledge bases. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -17481,7 +19267,7 @@ ListKnowledgeBasesResponse Client::listKnowledgeBases(const ListKnowledgeBasesRe
 }
 
 /**
- * @summary Lists knowledge objects in a knowledge base with pagination.
+ * @summary Lists the knowledge objects in a knowledge base with pagination.
  *
  * @description Lists knowledge objects. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -17526,7 +19312,7 @@ ListKnowledgeObjectsResponse Client::listKnowledgeObjectsWithOptions(const ListK
 }
 
 /**
- * @summary Lists knowledge objects in a knowledge base with pagination.
+ * @summary Lists the knowledge objects in a knowledge base with pagination.
  *
  * @description Lists knowledge objects. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -17539,9 +19325,9 @@ ListKnowledgeObjectsResponse Client::listKnowledgeObjects(const ListKnowledgeObj
 }
 
 /**
- * @summary Lists knowledge points in a knowledge base by type with pagination.
+ * @summary Lists the knowledge points in a knowledge base by type, with pagination.
  *
- * @description Lists the currently visible knowledge points in a knowledge base in a paginated manner. You can filter the knowledge points by type, such as GRAPH, WIKI, and KNOWLEDGE_CONTENT.
+ * @description Lists the currently visible knowledge points in a knowledge base with pagination. You can filter the knowledge points by GRAPH, WIKI, and KNOWLEDGE_CONTENT.
  *
  * @param request ListKnowledgePointsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17584,9 +19370,9 @@ ListKnowledgePointsResponse Client::listKnowledgePointsWithOptions(const ListKno
 }
 
 /**
- * @summary Lists knowledge points in a knowledge base by type with pagination.
+ * @summary Lists the knowledge points in a knowledge base by type, with pagination.
  *
- * @description Lists the currently visible knowledge points in a knowledge base in a paginated manner. You can filter the knowledge points by type, such as GRAPH, WIKI, and KNOWLEDGE_CONTENT.
+ * @description Lists the currently visible knowledge points in a knowledge base with pagination. You can filter the knowledge points by GRAPH, WIKI, and KNOWLEDGE_CONTENT.
  *
  * @param request ListKnowledgePointsRequest
  * @return ListKnowledgePointsResponse
@@ -17597,9 +19383,9 @@ ListKnowledgePointsResponse Client::listKnowledgePoints(const ListKnowledgePoint
 }
 
 /**
- * @summary Lists the registered knowledge sources for a specified knowledge base with pagination.
+ * @summary Lists the registered sources for the specified knowledge base with pagination.
  *
- * @description Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
+ * @description Manages knowledge sources for a knowledge base. The identity is determined by the POP context. Credentials are not returned in the response.
  *
  * @param request ListKnowledgeSourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17642,9 +19428,9 @@ ListKnowledgeSourcesResponse Client::listKnowledgeSourcesWithOptions(const ListK
 }
 
 /**
- * @summary Lists the registered knowledge sources for a specified knowledge base with pagination.
+ * @summary Lists the registered sources for the specified knowledge base with pagination.
  *
- * @description Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
+ * @description Manages knowledge sources for a knowledge base. The identity is determined by the POP context. Credentials are not returned in the response.
  *
  * @param request ListKnowledgeSourcesRequest
  * @return ListKnowledgeSourcesResponse
@@ -17741,14 +19527,10 @@ ListLineagesResponse Client::listLineages(const ListLineagesRequest &request) {
 }
 
 /**
- * @summary Retrieves a paginated list of MCP servers.
+ * @summary Lists MCP servers with pagination.
  *
- * @description ## Request
- * This operation retrieves a paginated list of all MCP Servers within your account. You can filter the list by search keyword and visibility level, and control pagination by specifying the maximum number of results and a next page token.
- * - **Q**: Optional. The search keyword for a fuzzy search on MCP Server names.
- * - **Visibility**: Optional. The visibility levels for filtering the results. You can specify multiple levels, such as TENANT, PROJECT, or USER.
- * - **MaxResults**: Optional. The maximum number of results to return per page. By default, no limit is applied.
- * - **NextToken**: Optional. The next page token from a previous response. Use this parameter to retrieve the next page of results.
+ * @description Call this operation in the target region where the MCP server feature is enabled. Results are returned based on the visibility scope of the current caller identity. You can use Q to search by name, or use Visibility to filter by TENANT, PROJECT, or USER.
+ * For pagination, omit NextToken in the first request. The default value of MaxResults is 20, and the maximum value is 100. For subsequent pages, use the PagingInfo.NextToken returned in the previous response. Keep the caller identity, region, and filter conditions consistent within the same pagination session. An empty cursor indicates that the last page has been reached.
  *
  * @param tmpReq ListMcpServersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17799,14 +19581,10 @@ ListMcpServersResponse Client::listMcpServersWithOptions(const ListMcpServersReq
 }
 
 /**
- * @summary Retrieves a paginated list of MCP servers.
+ * @summary Lists MCP servers with pagination.
  *
- * @description ## Request
- * This operation retrieves a paginated list of all MCP Servers within your account. You can filter the list by search keyword and visibility level, and control pagination by specifying the maximum number of results and a next page token.
- * - **Q**: Optional. The search keyword for a fuzzy search on MCP Server names.
- * - **Visibility**: Optional. The visibility levels for filtering the results. You can specify multiple levels, such as TENANT, PROJECT, or USER.
- * - **MaxResults**: Optional. The maximum number of results to return per page. By default, no limit is applied.
- * - **NextToken**: Optional. The next page token from a previous response. Use this parameter to retrieve the next page of results.
+ * @description Call this operation in the target region where the MCP server feature is enabled. Results are returned based on the visibility scope of the current caller identity. You can use Q to search by name, or use Visibility to filter by TENANT, PROJECT, or USER.
+ * For pagination, omit NextToken in the first request. The default value of MaxResults is 20, and the maximum value is 100. For subsequent pages, use the PagingInfo.NextToken returned in the previous response. Keep the caller identity, region, and filter conditions consistent within the same pagination session. An empty cursor indicates that the last page has been reached.
  *
  * @param request ListMcpServersRequest
  * @return ListMcpServersResponse
@@ -18009,15 +19787,15 @@ ListMetaEntityDefsResponse Client::listMetaEntityDefs(const ListMetaEntityDefsRe
 }
 
 /**
- * @summary Lists all requests for resource access permissions submitted by the current user.
+ * @summary Queries all application tickets for resource access permissions initiated by the current user.
  *
  * @description ## Request description
- * - Use `NextToken` and `PageSize` to paginate the results.
+ * - This operation supports pagination, controlled by the `NextToken` and `PageSize` parameters.
  * - `DefSchema` is required and specifies the resource type.
- * - Specify multiple resource types in `ResourceType` to narrow the results.
- * - Use `StartTime` and `EndTime` to restrict the query to a time range.
- * - Use `Statuses` to filter requests by status, such as pending approval or authorization succeeded.
- * - To filter by specific resources or grantees, specify the details in `Resource` and `Grantee`.
+ * - The `ResourceType` list can contain multiple resource types for more precise filtering of application tickets.
+ * - You can limit the query time range by setting `StartTime` and `EndTime`.
+ * - `Statuses` allows you to filter application tickets in specific states, such as pending approval or authorized.
+ * - If you need to filter by specific resources or authorization objects, you can provide detailed information through the `Resource` and `Grantee` fields.
  *
  * @param tmpReq ListMyApplicationsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18090,15 +19868,15 @@ ListMyApplicationsResponse Client::listMyApplicationsWithOptions(const ListMyApp
 }
 
 /**
- * @summary Lists all requests for resource access permissions submitted by the current user.
+ * @summary Queries all application tickets for resource access permissions initiated by the current user.
  *
  * @description ## Request description
- * - Use `NextToken` and `PageSize` to paginate the results.
+ * - This operation supports pagination, controlled by the `NextToken` and `PageSize` parameters.
  * - `DefSchema` is required and specifies the resource type.
- * - Specify multiple resource types in `ResourceType` to narrow the results.
- * - Use `StartTime` and `EndTime` to restrict the query to a time range.
- * - Use `Statuses` to filter requests by status, such as pending approval or authorization succeeded.
- * - To filter by specific resources or grantees, specify the details in `Resource` and `Grantee`.
+ * - The `ResourceType` list can contain multiple resource types for more precise filtering of application tickets.
+ * - You can limit the query time range by setting `StartTime` and `EndTime`.
+ * - `Statuses` allows you to filter application tickets in specific states, such as pending approval or authorized.
+ * - If you need to filter by specific resources or authorization objects, you can provide detailed information through the `Resource` and `Grantee` fields.
  *
  * @param request ListMyApplicationsRequest
  * @return ListMyApplicationsResponse
@@ -18109,13 +19887,13 @@ ListMyApplicationsResponse Client::listMyApplications(const ListMyApplicationsRe
 }
 
 /**
- * @summary Lists all permission requests for which the current user is an approver or a related party.
+ * @summary Queries all permission application tickets where the current user is an approver or a related party.
  *
  * @description ## Request description
- * - This operation lists permission requests for which the current user is an approver, including requests pending approval and requests that have already been reviewed.
- * - Use `Statuses` to filter requests by status.
- * - For the first page, omit `NextToken` or set it to `null`. For subsequent pages, pass the `NextToken` value returned in the previous response.
- * - `PageSize` defaults to 10 and supports a maximum of 200.
+ * - This operation retrieves all permission application tickets where the current user is an approver, including pending and approved tickets.
+ * - You can use the `Statuses` parameter to filter tickets by specific statuses.
+ * - `NextToken` is used for pagination. You can omit it or set it to `null` in the first request, and pass the `NextToken` value from the previous response in subsequent requests.
+ * - The default value of `PageSize` is 10, and the maximum value is 200.
  * - `DefSchema` and `ResourceType` are required. Other parameters are optional.
  *
  * @param tmpReq ListMyRelatedApprovalsRequest
@@ -18205,13 +19983,13 @@ ListMyRelatedApprovalsResponse Client::listMyRelatedApprovalsWithOptions(const L
 }
 
 /**
- * @summary Lists all permission requests for which the current user is an approver or a related party.
+ * @summary Queries all permission application tickets where the current user is an approver or a related party.
  *
  * @description ## Request description
- * - This operation lists permission requests for which the current user is an approver, including requests pending approval and requests that have already been reviewed.
- * - Use `Statuses` to filter requests by status.
- * - For the first page, omit `NextToken` or set it to `null`. For subsequent pages, pass the `NextToken` value returned in the previous response.
- * - `PageSize` defaults to 10 and supports a maximum of 200.
+ * - This operation retrieves all permission application tickets where the current user is an approver, including pending and approved tickets.
+ * - You can use the `Statuses` parameter to filter tickets by specific statuses.
+ * - `NextToken` is used for pagination. You can omit it or set it to `null` in the first request, and pass the `NextToken` value from the previous response in subsequent requests.
+ * - The default value of `PageSize` is 10, and the maximum value is 200.
  * - `DefSchema` and `ResourceType` are required. Other parameters are optional.
  *
  * @param request ListMyRelatedApprovalsRequest
@@ -18303,7 +20081,7 @@ ListNodeDependenciesResponse Client::listNodeDependencies(const ListNodeDependen
 }
 
 /**
- * @summary Retrieves a list of data development nodes with paging. You can also perform a filtered query on the list by using specified conditions.
+ * @summary Lists data development nodes with pagination and optional filters.
  *
  * @param request ListNodesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18330,7 +20108,7 @@ ListNodesResponse Client::listNodesWithOptions(const ListNodesRequest &request, 
 }
 
 /**
- * @summary Retrieves a list of data development nodes with paging. You can also perform a filtered query on the list by using specified conditions.
+ * @summary Lists data development nodes with pagination and optional filters.
  *
  * @param request ListNodesRequest
  * @return ListNodesResponse
@@ -18341,9 +20119,9 @@ ListNodesResponse Client::listNodes(const ListNodesRequest &request) {
 }
 
 /**
- * @summary Lists parameter versions.
+ * @summary Queries the list of parameter versions.
  *
- * @description This feature is available in DataWorks Professional Edition and higher editions.
+ * @description You must purchase DataWorks Professional Edition or higher to use this feature.
  *
  * @param request ListParameterVersionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18386,9 +20164,9 @@ ListParameterVersionsResponse Client::listParameterVersionsWithOptions(const Lis
 }
 
 /**
- * @summary Lists parameter versions.
+ * @summary Queries the list of parameter versions.
  *
- * @description This feature is available in DataWorks Professional Edition and higher editions.
+ * @description You must purchase DataWorks Professional Edition or higher to use this feature.
  *
  * @param request ListParameterVersionsRequest
  * @return ListParameterVersionsResponse
@@ -18399,9 +20177,9 @@ ListParameterVersionsResponse Client::listParameterVersions(const ListParameterV
 }
 
 /**
- * @summary Queries the list of query parameters.
+ * @summary Queries a list of parameters.
  *
- * @description DataWorks Professional Edition or later is required.
+ * @description You must purchase DataWorks Professional Edition or higher to use this feature.
  *
  * @param tmpReq ListParametersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18474,9 +20252,9 @@ ListParametersResponse Client::listParametersWithOptions(const ListParametersReq
 }
 
 /**
- * @summary Queries the list of query parameters.
+ * @summary Queries a list of parameters.
  *
- * @description DataWorks Professional Edition or later is required.
+ * @description You must purchase DataWorks Professional Edition or higher to use this feature.
  *
  * @param request ListParametersRequest
  * @return ListParametersResponse
@@ -18533,26 +20311,26 @@ ListPartitionsResponse Client::listPartitions(const ListPartitionsRequest &reque
 }
 
 /**
- * @summary Queries the pending permission requests for which the current user is the approver.
+ * @summary Retrieves the list of pending permission applications where the current user is the approver.
  *
  * @description ## Request description
- * This operation queries all pending permission requests for which the current logged-on user is the approver. You can filter the applications by using various conditions, such as resource type, time range, and approval status, to accurately locate specific applications.
- * - **ResourceType**: specifies the resource types, such as tables. Multiple values are supported.
- * - **Resource**: specifies the exact resource search conditions, such as the project, database, or table name.
- * - **StartTime and EndTime**: define the time range when the applications were initiated.
- * - **Statuses**: filters the results by approval status, such as viewing only the pending approval status.
- * - **Grantee**: filters the applications based on the grantee information.
- * - **AccessTypes**: filters the applications based on the specific permission types requested, such as read or update.
- * - **PageSize and NextToken**: are used for pagination control. PageSize specifies the number of entries to return per page, and NextToken specifies the cursor required to retrieve the next page.
+ * This operation queries all pending permission applications where the current logged-on user is the approver. You can filter the applications by multiple conditions, such as resource type, time range, and approval status, to locate specific applications.
+ * - **ResourceType**: Specifies the resource types, such as tables. Multiple values are supported.
+ * - **Resource**: Specifies the specific resource search conditions, such as the project, database, or table name.
+ * - **StartTime and EndTime**: Defines the time range when the applications were initiated.
+ * - **Statuses**: Filters the results by approval status, such as viewing only the pending approval status.
+ * - **Grantee**: Filters the applications by the grantee information.
+ * - **AccessTypes**: Filters the applications by the specific permission types requested, such as read or update.
+ * - **PageSize and NextToken**: Used for pagination control. Specifies the number of items returned per request and the cursor required to retrieve the next page.
  * Precautions:
  * - If no filter conditions are provided, all matching records are returned by default.
- * - The `NextToken` parameter can be left empty or omitted in the first call. For subsequent page requests, you must use the `NextToken` value provided in the previous response.
+ * - The `NextToken` parameter can be empty or omitted in the first call. For subsequent page requests, use the `NextToken` value provided in the previous response.
  * - The default value of `PageSize` is 10, and the maximum value is 200. If the specified value exceeds the maximum limit, the maximum value is used.
  * - When no more data is available, the `HasMore` field is set to `false`, and `NextToken` is empty or does not exist.
  * ## Response description
- * After a successful API call, the response body contains the paginated results and the details of each application, such as the application time, resource description, grantee, and requested permissions. In addition, the status of the approval process and other related metadata are provided.
- * - **Data**: the paginated result set, which includes information such as the page size (`PageSize`), cursor (`NextToken`), and whether more data is available (`HasMore`).
- * - **ApplicationQueryResponse**: the specific content of each application, including the application reason, initiation time, status, and the detailed list of application contents.
+ * After a successful API call, the response body contains the paginated results and the details of each application, such as the application time, resource description, grantee, and requested permissions. It also provides the status of the approval process and other related metadata.
+ * - **Data**: The paginated result set, including the page size (`PageSize`), cursor (`NextToken`), and whether more data is available (`HasMore`).
+ * - **ApplicationQueryResponse**: The specific content of each application, including the application reason, initiation time, status, and the detailed list of application contents.
  *
  * @param tmpReq ListPendingApprovalsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18633,26 +20411,26 @@ ListPendingApprovalsResponse Client::listPendingApprovalsWithOptions(const ListP
 }
 
 /**
- * @summary Queries the pending permission requests for which the current user is the approver.
+ * @summary Retrieves the list of pending permission applications where the current user is the approver.
  *
  * @description ## Request description
- * This operation queries all pending permission requests for which the current logged-on user is the approver. You can filter the applications by using various conditions, such as resource type, time range, and approval status, to accurately locate specific applications.
- * - **ResourceType**: specifies the resource types, such as tables. Multiple values are supported.
- * - **Resource**: specifies the exact resource search conditions, such as the project, database, or table name.
- * - **StartTime and EndTime**: define the time range when the applications were initiated.
- * - **Statuses**: filters the results by approval status, such as viewing only the pending approval status.
- * - **Grantee**: filters the applications based on the grantee information.
- * - **AccessTypes**: filters the applications based on the specific permission types requested, such as read or update.
- * - **PageSize and NextToken**: are used for pagination control. PageSize specifies the number of entries to return per page, and NextToken specifies the cursor required to retrieve the next page.
+ * This operation queries all pending permission applications where the current logged-on user is the approver. You can filter the applications by multiple conditions, such as resource type, time range, and approval status, to locate specific applications.
+ * - **ResourceType**: Specifies the resource types, such as tables. Multiple values are supported.
+ * - **Resource**: Specifies the specific resource search conditions, such as the project, database, or table name.
+ * - **StartTime and EndTime**: Defines the time range when the applications were initiated.
+ * - **Statuses**: Filters the results by approval status, such as viewing only the pending approval status.
+ * - **Grantee**: Filters the applications by the grantee information.
+ * - **AccessTypes**: Filters the applications by the specific permission types requested, such as read or update.
+ * - **PageSize and NextToken**: Used for pagination control. Specifies the number of items returned per request and the cursor required to retrieve the next page.
  * Precautions:
  * - If no filter conditions are provided, all matching records are returned by default.
- * - The `NextToken` parameter can be left empty or omitted in the first call. For subsequent page requests, you must use the `NextToken` value provided in the previous response.
+ * - The `NextToken` parameter can be empty or omitted in the first call. For subsequent page requests, use the `NextToken` value provided in the previous response.
  * - The default value of `PageSize` is 10, and the maximum value is 200. If the specified value exceeds the maximum limit, the maximum value is used.
  * - When no more data is available, the `HasMore` field is set to `false`, and `NextToken` is empty or does not exist.
  * ## Response description
- * After a successful API call, the response body contains the paginated results and the details of each application, such as the application time, resource description, grantee, and requested permissions. In addition, the status of the approval process and other related metadata are provided.
- * - **Data**: the paginated result set, which includes information such as the page size (`PageSize`), cursor (`NextToken`), and whether more data is available (`HasMore`).
- * - **ApplicationQueryResponse**: the specific content of each application, including the application reason, initiation time, status, and the detailed list of application contents.
+ * After a successful API call, the response body contains the paginated results and the details of each application, such as the application time, resource description, grantee, and requested permissions. It also provides the status of the approval process and other related metadata.
+ * - **Data**: The paginated result set, including the page size (`PageSize`), cursor (`NextToken`), and whether more data is available (`HasMore`).
+ * - **ApplicationQueryResponse**: The specific content of each application, including the application reason, initiation time, status, and the detailed list of application contents.
  *
  * @param request ListPendingApprovalsRequest
  * @return ListPendingApprovalsResponse
@@ -18701,9 +20479,9 @@ ListPipelineRunItemsResponse Client::listPipelineRunItems(const ListPipelineRunI
 }
 
 /**
- * @summary Retrieves a paginated list of deployment pipelines. You can also filter the results.
+ * @summary Queries a paginated list of deployment pipelines and allows you to filter the pipelines by using filter conditions.
  *
- * @description >Notice: This operation may not be available in earlier versions of the SDK. In this case, use the ListDeployments operation, which uses the same parameters as described in this document.</notice>
+ * @description >Notice: This operation may not be available in earlier versions of the SDK. In this case, use the ListDeployments operation, which has the same parameters as described in this document.
  *
  * @param request ListPipelineRunsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18730,9 +20508,9 @@ ListPipelineRunsResponse Client::listPipelineRunsWithOptions(const ListPipelineR
 }
 
 /**
- * @summary Retrieves a paginated list of deployment pipelines. You can also filter the results.
+ * @summary Queries a paginated list of deployment pipelines and allows you to filter the pipelines by using filter conditions.
  *
- * @description >Notice: This operation may not be available in earlier versions of the SDK. In this case, use the ListDeployments operation, which uses the same parameters as described in this document.</notice>
+ * @description >Notice: This operation may not be available in earlier versions of the SDK. In this case, use the ListDeployments operation, which has the same parameters as described in this document.
  *
  * @param request ListPipelineRunsRequest
  * @return ListPipelineRunsResponse
@@ -18799,9 +20577,9 @@ ListProcessDefinitionsResponse Client::listProcessDefinitions(const ListProcessD
 }
 
 /**
- * @summary Performs a paging query on the details of workspace members.
+ * @summary Lists workspace members with pagination.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param tmpReq ListProjectMembersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18858,9 +20636,9 @@ ListProjectMembersResponse Client::listProjectMembersWithOptions(const ListProje
 }
 
 /**
- * @summary Performs a paging query on the details of workspace members.
+ * @summary Lists workspace members with pagination.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request ListProjectMembersRequest
  * @return ListProjectMembersResponse
@@ -18947,9 +20725,9 @@ ListProjectRolesResponse Client::listProjectRoles(const ListProjectRolesRequest 
 }
 
 /**
- * @summary Queries a list of DataWorks workspaces of the tenant to which your account belongs.
+ * @summary Queries the DataWorks workspaces in the tenant of the current user.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param tmpReq ListProjectsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19030,9 +20808,9 @@ ListProjectsResponse Client::listProjectsWithOptions(const ListProjectsRequest &
 }
 
 /**
- * @summary Queries a list of DataWorks workspaces of the tenant to which your account belongs.
+ * @summary Queries the DataWorks workspaces in the tenant of the current user.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request ListProjectsRequest
  * @return ListProjectsResponse
@@ -19040,6 +20818,64 @@ ListProjectsResponse Client::listProjectsWithOptions(const ListProjectsRequest &
 ListProjectsResponse Client::listProjects(const ListProjectsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listProjectsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves a paginated list of reference files for an object.
+ *
+ * @description Performs a paged query on the metadata of reference files by node or workflow. The paging process does not load the content or generate a download URL.
+ *
+ * @param request ListReferenceFilesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListReferenceFilesResponse
+ */
+ListReferenceFilesResponse Client::listReferenceFilesWithOptions(const ListReferenceFilesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasObjectId()) {
+    query["ObjectId"] = request.getObjectId();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListReferenceFiles"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListReferenceFilesResponse>();
+}
+
+/**
+ * @summary Retrieves a paginated list of reference files for an object.
+ *
+ * @description Performs a paged query on the metadata of reference files by node or workflow. The paging process does not load the content or generate a download URL.
+ *
+ * @param request ListReferenceFilesRequest
+ * @return ListReferenceFilesResponse
+ */
+ListReferenceFilesResponse Client::listReferenceFiles(const ListReferenceFilesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listReferenceFilesWithOptions(request, runtime);
 }
 
 /**
@@ -19553,7 +21389,7 @@ ListSemanticJobsResponse Client::listSemanticJobs(const ListSemanticJobsRequest 
 /**
  * @summary Queries the list of available ECS instance types for personal development environments.
  *
- * @description Queries the ECS instance types available when creating a personal development environment (ServerIDE). You can filter by CPU or GPU type. If no type is specified, both CPU and GPU instance types are returned.
+ * @description Queries the available ECS instance types when creating a personal development environment (ServerIDE). You can filter the results by CPU or GPU type. If no type is specified, both CPU and GPU instance types are returned.
  *
  * @param request ListServerIdeEcsSpecsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19598,7 +21434,7 @@ ListServerIdeEcsSpecsResponse Client::listServerIdeEcsSpecsWithOptions(const Lis
 /**
  * @summary Queries the list of available ECS instance types for personal development environments.
  *
- * @description Queries the ECS instance types available when creating a personal development environment (ServerIDE). You can filter by CPU or GPU type. If no type is specified, both CPU and GPU instance types are returned.
+ * @description Queries the available ECS instance types when creating a personal development environment (ServerIDE). You can filter the results by CPU or GPU type. If no type is specified, both CPU and GPU instance types are returned.
  *
  * @param request ListServerIdeEcsSpecsRequest
  * @return ListServerIdeEcsSpecsResponse
@@ -19611,7 +21447,7 @@ ListServerIdeEcsSpecsResponse Client::listServerIdeEcsSpecs(const ListServerIdeE
 /**
  * @summary Queries the list of available images for personal development environments by using paging.
  *
- * @description Queries the available images for creating a personal development environment (ServerIDE) by using paging. Supports filtering by image name and labels.
+ * @description Queries the available images for creating a personal development environment (ServerIDE) by using paging, and supports filtering by image name and labels.
  *
  * @param request ListServerIdeImagesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19664,7 +21500,7 @@ ListServerIdeImagesResponse Client::listServerIdeImagesWithOptions(const ListSer
 /**
  * @summary Queries the list of available images for personal development environments by using paging.
  *
- * @description Queries the available images for creating a personal development environment (ServerIDE) by using paging. Supports filtering by image name and labels.
+ * @description Queries the available images for creating a personal development environment (ServerIDE) by using paging, and supports filtering by image name and labels.
  *
  * @param request ListServerIdeImagesRequest
  * @return ListServerIdeImagesResponse
@@ -19675,9 +21511,11 @@ ListServerIdeImagesResponse Client::listServerIdeImages(const ListServerIdeImage
 }
 
 /**
- * @summary Lists personal development environment instances with pagination. Use the DataWorks endpoint for the region of the target workspace.
+ * @summary Queries personal development environment instances by paging. When you call this operation, use the DataWorks endpoint that corresponds to the region of the target workspace.
  *
- * @description Lists personal development environment (ServerIDE) instances with pagination. You can filter by workspace, resource group, keyword, owner, and instance subtype.
+ * @description Queries personal development environment (ServerIDE) instances by paging. You can filter the instances by workspace, resource group, keyword, owner, and instance subtype.
+ * ## Instance visibility
+ * When querying by ProjectId, workspace administrators can perform a conditional query of instances in the workspace. Other invokers can only query their own instances. Before querying instances of other members in the workspace, confirm that the invoking account has administrator permissions for the workspace.
  *
  * @param request ListServerIdeInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19740,9 +21578,11 @@ ListServerIdeInstancesResponse Client::listServerIdeInstancesWithOptions(const L
 }
 
 /**
- * @summary Lists personal development environment instances with pagination. Use the DataWorks endpoint for the region of the target workspace.
+ * @summary Queries personal development environment instances by paging. When you call this operation, use the DataWorks endpoint that corresponds to the region of the target workspace.
  *
- * @description Lists personal development environment (ServerIDE) instances with pagination. You can filter by workspace, resource group, keyword, owner, and instance subtype.
+ * @description Queries personal development environment (ServerIDE) instances by paging. You can filter the instances by workspace, resource group, keyword, owner, and instance subtype.
+ * ## Instance visibility
+ * When querying by ProjectId, workspace administrators can perform a conditional query of instances in the workspace. Other invokers can only query their own instances. Before querying instances of other members in the workspace, confirm that the invoking account has administrator permissions for the workspace.
  *
  * @param request ListServerIdeInstancesRequest
  * @return ListServerIdeInstancesResponse
@@ -19753,14 +21593,14 @@ ListServerIdeInstancesResponse Client::listServerIdeInstances(const ListServerId
 }
 
 /**
- * @summary Returns a paginated list of skills for the current account.
+ * @summary Retrieves a paginated list of skills in the current account.
  *
- * @description ## Request description
- * This operation returns a paginated list of skills for the current account. You can filter the results by search keywords and visibility levels.
- * - **Q**: Optional. The search keyword used for fuzzy match by skill name.
- * - **Visibility**: Optional. The visibility levels used to filter the results. You can specify multiple values.
- * - **MaxResults**: Optional. The maximum number of entries to return in the current request.
- * - **NextToken**: Optional. The paging token used to retrieve the next page of results. Do not specify this parameter in the first request. In subsequent requests, specify the NextToken value returned in the previous response to retrieve the next page.
+ * @description ## Operation description
+ * This API operation queries the list of skills under the current account by paging and supports filtering by conditions such as search keywords and visibility levels.
+ * - **Q**: optional. Used for fuzzy matching by skill name.
+ * - **Visibility**: optional. Used to filter by visibility level. Multiple values can be specified.
+ * - **MaxResults**: optional. Specifies the maximum number of entries to return in this request.
+ * - **NextToken**: optional. Used to retrieve the next page of data during paging. Do not specify this parameter in the first query. Specify the NextToken returned in the previous query to retrieve the next page.
  *
  * @param tmpReq ListSkillsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19811,14 +21651,14 @@ ListSkillsResponse Client::listSkillsWithOptions(const ListSkillsRequest &tmpReq
 }
 
 /**
- * @summary Returns a paginated list of skills for the current account.
+ * @summary Retrieves a paginated list of skills in the current account.
  *
- * @description ## Request description
- * This operation returns a paginated list of skills for the current account. You can filter the results by search keywords and visibility levels.
- * - **Q**: Optional. The search keyword used for fuzzy match by skill name.
- * - **Visibility**: Optional. The visibility levels used to filter the results. You can specify multiple values.
- * - **MaxResults**: Optional. The maximum number of entries to return in the current request.
- * - **NextToken**: Optional. The paging token used to retrieve the next page of results. Do not specify this parameter in the first request. In subsequent requests, specify the NextToken value returned in the previous response to retrieve the next page.
+ * @description ## Operation description
+ * This API operation queries the list of skills under the current account by paging and supports filtering by conditions such as search keywords and visibility levels.
+ * - **Q**: optional. Used for fuzzy matching by skill name.
+ * - **Visibility**: optional. Used to filter by visibility level. Multiple values can be specified.
+ * - **MaxResults**: optional. Specifies the maximum number of entries to return in this request.
+ * - **NextToken**: optional. Used to retrieve the next page of data during paging. Do not specify this parameter in the first query. Specify the NextToken returned in the previous query to retrieve the next page.
  *
  * @param request ListSkillsRequest
  * @return ListSkillsResponse
@@ -19937,8 +21777,8 @@ ListTablesResponse Client::listTables(const ListTablesRequest &request) {
 /**
  * @summary Retrieves a paginated list of operation logs for a specified task instance.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this API.
- * You can only query operation logs generated within the past 31 days.
+ * @description This operation is available in DataWorks Basic Edition and higher editions.
+ * You can query operation logs from the past 31 days.
  *
  * @param request ListTaskInstanceOperationLogsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19967,8 +21807,8 @@ ListTaskInstanceOperationLogsResponse Client::listTaskInstanceOperationLogsWithO
 /**
  * @summary Retrieves a paginated list of operation logs for a specified task instance.
  *
- * @description You must purchase DataWorks Basic Edition or a higher edition to use this API.
- * You can only query operation logs generated within the past 31 days.
+ * @description This operation is available in DataWorks Basic Edition and higher editions.
+ * You can query operation logs from the past 31 days.
  *
  * @param request ListTaskInstanceOperationLogsRequest
  * @return ListTaskInstanceOperationLogsResponse
@@ -19979,9 +21819,9 @@ ListTaskInstanceOperationLogsResponse Client::listTaskInstanceOperationLogs(cons
 }
 
 /**
- * @summary Queries a paginated list of task instances. You can also perform a filtered query based on specified conditions.
+ * @summary Retrieves a paginated list of task instances. You can also perform a filtered query based on conditions.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param tmpReq ListTaskInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -20106,9 +21946,9 @@ ListTaskInstancesResponse Client::listTaskInstancesWithOptions(const ListTaskIns
 }
 
 /**
- * @summary Queries a paginated list of task instances. You can also perform a filtered query based on specified conditions.
+ * @summary Retrieves a paginated list of task instances. You can also perform a filtered query based on conditions.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request ListTaskInstancesRequest
  * @return ListTaskInstancesResponse
@@ -20119,10 +21959,10 @@ ListTaskInstancesResponse Client::listTaskInstances(const ListTaskInstancesReque
 }
 
 /**
- * @summary Queries a paginated list of operation logs for a specified task.
+ * @summary Retrieves a paginated list of operation logs for a specified task.
  *
- * @description DataWorks Basic Edition or later is required to use this feature.
- * Only operation logs from the past 31 days can be queried.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
+ * You can query only operation logs from the past 31 days.
  *
  * @param request ListTaskOperationLogsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -20149,10 +21989,10 @@ ListTaskOperationLogsResponse Client::listTaskOperationLogsWithOptions(const Lis
 }
 
 /**
- * @summary Queries a paginated list of operation logs for a specified task.
+ * @summary Retrieves a paginated list of operation logs for a specified task.
  *
- * @description DataWorks Basic Edition or later is required to use this feature.
- * Only operation logs from the past 31 days can be queried.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
+ * You can query only operation logs from the past 31 days.
  *
  * @param request ListTaskOperationLogsRequest
  * @return ListTaskOperationLogsResponse
@@ -20163,9 +22003,9 @@ ListTaskOperationLogsResponse Client::listTaskOperationLogs(const ListTaskOperat
 }
 
 /**
- * @summary Queries a paginated list of tasks. You can also filter the results by specifying conditions.
+ * @summary Lists tasks with pagination and optional filters.
  *
- * @description You must purchase DataWorks Basic Edition or a later edition to use this feature.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param tmpReq ListTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -20250,9 +22090,9 @@ ListTasksResponse Client::listTasksWithOptions(const ListTasksRequest &tmpReq, c
 }
 
 /**
- * @summary Queries a paginated list of tasks. You can also filter the results by specifying conditions.
+ * @summary Lists tasks with pagination and optional filters.
  *
- * @description You must purchase DataWorks Basic Edition or a later edition to use this feature.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param request ListTasksRequest
  * @return ListTasksResponse
@@ -20263,9 +22103,9 @@ ListTasksResponse Client::listTasks(const ListTasksRequest &request) {
 }
 
 /**
- * @summary Retrieves the upstream instances of a specified instance by page.
+ * @summary Retrieves a paginated list of upstream task instances for a specified task instance.
  *
- * @description DataWorks Basic Edition or a more advanced edition is required.
+ * @description You must purchase DataWorks Basic Edition or later to use this feature.
  *
  * @param request ListUpstreamTaskInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -20292,9 +22132,9 @@ ListUpstreamTaskInstancesResponse Client::listUpstreamTaskInstancesWithOptions(c
 }
 
 /**
- * @summary Retrieves the upstream instances of a specified instance by page.
+ * @summary Retrieves a paginated list of upstream task instances for a specified task instance.
  *
- * @description DataWorks Basic Edition or a more advanced edition is required.
+ * @description You must purchase DataWorks Basic Edition or later to use this feature.
  *
  * @param request ListUpstreamTaskInstancesRequest
  * @return ListUpstreamTaskInstancesResponse
@@ -20305,9 +22145,14 @@ ListUpstreamTaskInstancesResponse Client::listUpstreamTaskInstances(const ListUp
 }
 
 /**
- * @summary Queries a list of ancestor tasks of a task by page.
+ * @summary Retrieves a paginated list of upstream nodes for a specified node.
  *
  * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * ## Before you begin
+ * - A DataWorks workspace is activated in the target region, and you have access permissions for the workspace.
+ * - The calling identity is assigned the AliyunDataWorksFullAccess policy or an equivalent DataWorks access policy.
+ * - The node ID (Id) can be obtained by calling ListTasks.
+ * If the preceding prerequisites are not met, the operation returns a 403 Forbidden.Access error.
  *
  * @param request ListUpstreamTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -20334,9 +22179,14 @@ ListUpstreamTasksResponse Client::listUpstreamTasksWithOptions(const ListUpstrea
 }
 
 /**
- * @summary Queries a list of ancestor tasks of a task by page.
+ * @summary Retrieves a paginated list of upstream nodes for a specified node.
  *
  * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+ * ## Before you begin
+ * - A DataWorks workspace is activated in the target region, and you have access permissions for the workspace.
+ * - The calling identity is assigned the AliyunDataWorksFullAccess policy or an equivalent DataWorks access policy.
+ * - The node ID (Id) can be obtained by calling ListTasks.
+ * If the preceding prerequisites are not met, the operation returns a 403 Forbidden.Access error.
  *
  * @param request ListUpstreamTasksRequest
  * @return ListUpstreamTasksResponse
@@ -20347,7 +22197,7 @@ ListUpstreamTasksResponse Client::listUpstreamTasks(const ListUpstreamTasksReque
 }
 
 /**
- * @summary Queries a paginated list of data development workflows. You can also filter workflows based on specified conditions.
+ * @summary Retrieves a paginated list of Data Studio workflows and supports filtering workflows based on specified conditions.
  *
  * @param request ListWorkflowDefinitionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -20374,7 +22224,7 @@ ListWorkflowDefinitionsResponse Client::listWorkflowDefinitionsWithOptions(const
 }
 
 /**
- * @summary Queries a paginated list of data development workflows. You can also filter workflows based on specified conditions.
+ * @summary Retrieves a paginated list of Data Studio workflows and supports filtering workflows based on specified conditions.
  *
  * @param request ListWorkflowDefinitionsRequest
  * @return ListWorkflowDefinitionsResponse
@@ -20385,9 +22235,10 @@ ListWorkflowDefinitionsResponse Client::listWorkflowDefinitions(const ListWorkfl
 }
 
 /**
- * @summary Retrieves a list of workflow instances by using paging. You can also perform a filtered query based on conditions.
+ * @summary Queries a paginated list of workflow instances and supports filtering by conditions.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this feature.
+ * @description You must purchase DataWorks Basic Edition or higher to use this API.
+ * The calling identity must have access to the workspace specified by `ProjectId`. You can call the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) operation in the requested region and check the workspace ID from `PagingInfo.Projects[].Id`. If you still receive a `Forbidden.Access` error, go to the member management page of the workspace in the DataWorks console and check whether the current calling identity has access to the workspace.
  *
  * @param tmpReq ListWorkflowInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -20480,9 +22331,10 @@ ListWorkflowInstancesResponse Client::listWorkflowInstancesWithOptions(const Lis
 }
 
 /**
- * @summary Retrieves a list of workflow instances by using paging. You can also perform a filtered query based on conditions.
+ * @summary Queries a paginated list of workflow instances and supports filtering by conditions.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this feature.
+ * @description You must purchase DataWorks Basic Edition or higher to use this API.
+ * The calling identity must have access to the workspace specified by `ProjectId`. You can call the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) operation in the requested region and check the workspace ID from `PagingInfo.Projects[].Id`. If you still receive a `Forbidden.Access` error, go to the member management page of the workspace in the DataWorks console and check whether the current calling identity has access to the workspace.
  *
  * @param request ListWorkflowInstancesRequest
  * @return ListWorkflowInstancesResponse
@@ -20493,9 +22345,9 @@ ListWorkflowInstancesResponse Client::listWorkflowInstances(const ListWorkflowIn
 }
 
 /**
- * @summary Retrieves a paginated list of workflows with optional filters.
+ * @summary Lists workflows with pagination and optional filters.
  *
- * @description You must purchase DataWorks Basic Edition or a later edition to use this feature.
+ * @description You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
  *
  * @param tmpReq ListWorkflowsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -20572,9 +22424,9 @@ ListWorkflowsResponse Client::listWorkflowsWithOptions(const ListWorkflowsReques
 }
 
 /**
- * @summary Retrieves a paginated list of workflows with optional filters.
+ * @summary Lists workflows with pagination and optional filters.
  *
- * @description You must purchase DataWorks Basic Edition or a later edition to use this feature.
+ * @description You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
  *
  * @param request ListWorkflowsRequest
  * @return ListWorkflowsResponse
@@ -20585,14 +22437,16 @@ ListWorkflowsResponse Client::listWorkflows(const ListWorkflowsRequest &request)
 }
 
 /**
- * @summary Loads the historical messages of an existing agent session and returns them by using Server-Sent Events (SSE) for page refreshes and history recovery after exceptions.
+ * @summary Retrieves the historical messages of an existing agent session and returns them over Server-Sent Events (SSE) for page refresh and history recovery after exceptions.
  *
  * @description ## Request description
- * - This operation recovers the details of a specified session and returns the agent response in a streaming manner by using Server-Sent Events (SSE).
+ * - This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).
  * - If the target session does not exist, an error frame with the error code 400 is returned.
- * - The response includes processing information about how the agent handles the request, such as message chunks, thinking process, and tool invocation status updates.
- * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum number of turns and being canceled.
- * - The returned content complies with the open source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
+ * - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.
+ * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.
+ * - The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit https://agentclientprotocol.com.
+ * ## Request signature
+ * When you call this operation directly over HTTP, use [V3 signatures](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
  *
  * @param tmpReq LoadAgentSessionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -20651,14 +22505,16 @@ return Darabonba::FutureGenerator<json>(__retrun);
 }
 
 /**
- * @summary Loads the historical messages of an existing agent session and returns them by using Server-Sent Events (SSE) for page refreshes and history recovery after exceptions.
+ * @summary Retrieves the historical messages of an existing agent session and returns them over Server-Sent Events (SSE) for page refresh and history recovery after exceptions.
  *
  * @description ## Request description
- * - This operation recovers the details of a specified session and returns the agent response in a streaming manner by using Server-Sent Events (SSE).
+ * - This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).
  * - If the target session does not exist, an error frame with the error code 400 is returned.
- * - The response includes processing information about how the agent handles the request, such as message chunks, thinking process, and tool invocation status updates.
- * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum number of turns and being canceled.
- * - The returned content complies with the open source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
+ * - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.
+ * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.
+ * - The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit https://agentclientprotocol.com.
+ * ## Request signature
+ * When you call this operation directly over HTTP, use [V3 signatures](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
  *
  * @param tmpReq LoadAgentSessionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -20703,14 +22559,16 @@ LoadAgentSessionResponse Client::loadAgentSessionWithOptions(const LoadAgentSess
 }
 
 /**
- * @summary Loads the historical messages of an existing agent session and returns them by using Server-Sent Events (SSE) for page refreshes and history recovery after exceptions.
+ * @summary Retrieves the historical messages of an existing agent session and returns them over Server-Sent Events (SSE) for page refresh and history recovery after exceptions.
  *
  * @description ## Request description
- * - This operation recovers the details of a specified session and returns the agent response in a streaming manner by using Server-Sent Events (SSE).
+ * - This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).
  * - If the target session does not exist, an error frame with the error code 400 is returned.
- * - The response includes processing information about how the agent handles the request, such as message chunks, thinking process, and tool invocation status updates.
- * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum number of turns and being canceled.
- * - The returned content complies with the open source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
+ * - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.
+ * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.
+ * - The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit https://agentclientprotocol.com.
+ * ## Request signature
+ * When you call this operation directly over HTTP, use [V3 signatures](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
  *
  * @param request LoadAgentSessionRequest
  * @return LoadAgentSessionResponse
@@ -20967,13 +22825,13 @@ PreviewDatasetVersionResponse Client::previewDatasetVersion(const PreviewDataset
 }
 
 /**
- * @summary Previews scheduling parameters without creating actual nodes or running instances.
+ * @summary Previews scheduling parameters without creating real nodes or running instances.
  *
- * @description Previews the parameter parsing results for each cycle based on the provided script parameters, business date, and scheduling configuration. A task ID is not required.
- * - This operation only performs a simulated preview and does not create or run actual tasks. The simulated cycles returned for weekly and monthly schedules cannot be used as the basis for determining actual trigger dates.
+ * @description Previews the parameter parsing results for each cycle based on the provided script parameters, business date, and scheduling configuration. No node ID is required.
+ * - This operation only performs a simulated preview and does not create or run real nodes. The simulated cycles returned for weekly and monthly scheduling cannot be used as the basis for determining actual trigger dates.
  * - `Bizdate` is the starting business date, normalized to 00:00:00 on that date in the time zone of the service region. `TriggerTime` is the scheduled trigger time for the corresponding simulated cycle.
- * - System identifiers such as `$nodeid` use a simulated context. The preview value of `$nodeid` is `0`, which does not represent an actual task.
- * - The parsing result for each cycle is indicated by `Success`. If the parsing is successful, `Parameters` is returned. If the parsing fails, `ErrorMessage` is returned, and partial parsing results for the cycle are not returned.
+ * - System identifiers such as `$nodeid` use a simulated context. The preview value of `$nodeid` is `0`, which does not represent a real node.
+ * - Each cycle uses `Success` to indicate the parsing result. If the parsing is successful, `Parameters` is returned. If the parsing fails, `ErrorMessage` is returned, and partial parsing results for the cycle are not returned.
  *
  * @param request PreviewTaskParametersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21028,13 +22886,13 @@ PreviewTaskParametersResponse Client::previewTaskParametersWithOptions(const Pre
 }
 
 /**
- * @summary Previews scheduling parameters without creating actual nodes or running instances.
+ * @summary Previews scheduling parameters without creating real nodes or running instances.
  *
- * @description Previews the parameter parsing results for each cycle based on the provided script parameters, business date, and scheduling configuration. A task ID is not required.
- * - This operation only performs a simulated preview and does not create or run actual tasks. The simulated cycles returned for weekly and monthly schedules cannot be used as the basis for determining actual trigger dates.
+ * @description Previews the parameter parsing results for each cycle based on the provided script parameters, business date, and scheduling configuration. No node ID is required.
+ * - This operation only performs a simulated preview and does not create or run real nodes. The simulated cycles returned for weekly and monthly scheduling cannot be used as the basis for determining actual trigger dates.
  * - `Bizdate` is the starting business date, normalized to 00:00:00 on that date in the time zone of the service region. `TriggerTime` is the scheduled trigger time for the corresponding simulated cycle.
- * - System identifiers such as `$nodeid` use a simulated context. The preview value of `$nodeid` is `0`, which does not represent an actual task.
- * - The parsing result for each cycle is indicated by `Success`. If the parsing is successful, `Parameters` is returned. If the parsing fails, `ErrorMessage` is returned, and partial parsing results for the cycle are not returned.
+ * - System identifiers such as `$nodeid` use a simulated context. The preview value of `$nodeid` is `0`, which does not represent a real node.
+ * - Each cycle uses `Success` to indicate the parsing result. If the parsing is successful, `Parameters` is returned. If the parsing fails, `ErrorMessage` is returned, and partial parsing results for the cycle are not returned.
  *
  * @param request PreviewTaskParametersRequest
  * @return PreviewTaskParametersResponse
@@ -21048,17 +22906,18 @@ PreviewTaskParametersResponse Client::previewTaskParameters(const PreviewTaskPar
  * @summary Sends a user prompt to an existing session and streams the agent response.
  *
  * @description ## Request description
- * - This API operation sends a user prompt to a specified session ID and accepts the agent response as Server-Sent Events (SSE) streams.
- * - The response may include message chunks, thinking procedures, and tool invocation status updates.
- * - If the specified session does not exist, a 400 error is returned in an SSE error frame.
+ * - This API operation sends a user prompt to a specified session ID and accepts the response from the agent in a Server-Sent Events (SSE) stream.
+ * - When you initiate an HTTP request directly, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
+ * - The response may include information such as message chunks, reasoning, and tool call status updates.
+ * - If the specified session does not exist, an SSE error frame returns a 400 error.
  * - The `stopReason` field indicates the reason why the agent stopped the current conversation turn.
- * - This operation supports multiple types of content blocks as prompt input, such as text and OSS file download links.
- * - You can optionally provide additional metadata in `Meta` to pass more context to the server.
- * - The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
- * - **Before you use this API operation, make sure that you fully understand the billing methods and pricing of Data Agent**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
+ * - Multiple types of content blocks are supported as prompt input, such as text and OSS file download links.
+ * - You can optionally provide additional metadata `Meta` to pass more context to the server.
+ * - The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com.
+ * - **Make sure that you fully understand the billing methods and pricing of the Data Agent product before you invoke this API operation**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
  * ## Long-running tasks and timeout recovery
- * For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and target region, first establish an Events subscription and then call PromptAgentSession to read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
- * If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Do not automatically resend the prompt.
+ * For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and destination region, establish an Events subscription before sending PromptAgentSession, and read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
+ * If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Avoid automatically resending the Prompt.
  *
  * @param tmpReq PromptAgentSessionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21120,17 +22979,18 @@ return Darabonba::FutureGenerator<json>(__retrun);
  * @summary Sends a user prompt to an existing session and streams the agent response.
  *
  * @description ## Request description
- * - This API operation sends a user prompt to a specified session ID and accepts the agent response as Server-Sent Events (SSE) streams.
- * - The response may include message chunks, thinking procedures, and tool invocation status updates.
- * - If the specified session does not exist, a 400 error is returned in an SSE error frame.
+ * - This API operation sends a user prompt to a specified session ID and accepts the response from the agent in a Server-Sent Events (SSE) stream.
+ * - When you initiate an HTTP request directly, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
+ * - The response may include information such as message chunks, reasoning, and tool call status updates.
+ * - If the specified session does not exist, an SSE error frame returns a 400 error.
  * - The `stopReason` field indicates the reason why the agent stopped the current conversation turn.
- * - This operation supports multiple types of content blocks as prompt input, such as text and OSS file download links.
- * - You can optionally provide additional metadata in `Meta` to pass more context to the server.
- * - The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
- * - **Before you use this API operation, make sure that you fully understand the billing methods and pricing of Data Agent**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
+ * - Multiple types of content blocks are supported as prompt input, such as text and OSS file download links.
+ * - You can optionally provide additional metadata `Meta` to pass more context to the server.
+ * - The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com.
+ * - **Make sure that you fully understand the billing methods and pricing of the Data Agent product before you invoke this API operation**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
  * ## Long-running tasks and timeout recovery
- * For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and target region, first establish an Events subscription and then call PromptAgentSession to read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
- * If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Do not automatically resend the prompt.
+ * For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and destination region, establish an Events subscription before sending PromptAgentSession, and read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
+ * If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Avoid automatically resending the Prompt.
  *
  * @param tmpReq PromptAgentSessionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21178,17 +23038,18 @@ PromptAgentSessionResponse Client::promptAgentSessionWithOptions(const PromptAge
  * @summary Sends a user prompt to an existing session and streams the agent response.
  *
  * @description ## Request description
- * - This API operation sends a user prompt to a specified session ID and accepts the agent response as Server-Sent Events (SSE) streams.
- * - The response may include message chunks, thinking procedures, and tool invocation status updates.
- * - If the specified session does not exist, a 400 error is returned in an SSE error frame.
+ * - This API operation sends a user prompt to a specified session ID and accepts the response from the agent in a Server-Sent Events (SSE) stream.
+ * - When you initiate an HTTP request directly, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
+ * - The response may include information such as message chunks, reasoning, and tool call status updates.
+ * - If the specified session does not exist, an SSE error frame returns a 400 error.
  * - The `stopReason` field indicates the reason why the agent stopped the current conversation turn.
- * - This operation supports multiple types of content blocks as prompt input, such as text and OSS file download links.
- * - You can optionally provide additional metadata in `Meta` to pass more context to the server.
- * - The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
- * - **Before you use this API operation, make sure that you fully understand the billing methods and pricing of Data Agent**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
+ * - Multiple types of content blocks are supported as prompt input, such as text and OSS file download links.
+ * - You can optionally provide additional metadata `Meta` to pass more context to the server.
+ * - The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com.
+ * - **Make sure that you fully understand the billing methods and pricing of the Data Agent product before you invoke this API operation**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
  * ## Long-running tasks and timeout recovery
- * For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and target region, first establish an Events subscription and then call PromptAgentSession to read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
- * If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Do not automatically resend the prompt.
+ * For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and destination region, establish an Events subscription before sending PromptAgentSession, and read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
+ * If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Avoid automatically resending the Prompt.
  *
  * @param request PromptAgentSessionRequest
  * @return PromptAgentSessionResponse
@@ -21201,8 +23062,11 @@ PromptAgentSessionResponse Client::promptAgentSession(const PromptAgentSessionRe
 /**
  * @summary Publishes an image.
  *
- * @description 1. You must purchase DataWorks Basic Edition or later to use this operation.
- * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
+ * @description 1. You must purchase DataWorks Basic Edition or higher to use this operation.
+ * 2. Before calling this operation, create the service-linked role `AliyunServiceRoleForDataWorks`.
+ * ## Pre-publish checks
+ * 1. Call [RunImageTest](https://api.aliyun.com/document/dataworks-public/2024-05-18/RunImageTest) to test the target image. The test requires a general-purpose resource group ID (`ResourceGroupId`), which you can obtain by calling [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups).
+ * 2. Call [ListImageTestResults](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImageTestResults) by using the same image ID. After you confirm that the `PublishStage` of the test is `UNPUBLISHED` (the test has passed and the image is pending publication), call this operation.
  *
  * @param request PublishImageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21239,8 +23103,11 @@ PublishImageResponse Client::publishImageWithOptions(const PublishImageRequest &
 /**
  * @summary Publishes an image.
  *
- * @description 1. You must purchase DataWorks Basic Edition or later to use this operation.
- * 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
+ * @description 1. You must purchase DataWorks Basic Edition or higher to use this operation.
+ * 2. Before calling this operation, create the service-linked role `AliyunServiceRoleForDataWorks`.
+ * ## Pre-publish checks
+ * 1. Call [RunImageTest](https://api.aliyun.com/document/dataworks-public/2024-05-18/RunImageTest) to test the target image. The test requires a general-purpose resource group ID (`ResourceGroupId`), which you can obtain by calling [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups).
+ * 2. Call [ListImageTestResults](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImageTestResults) by using the same image ID. After you confirm that the `PublishStage` of the test is `UNPUBLISHED` (the test has passed and the image is pending publication), call this operation.
  *
  * @param request PublishImageRequest
  * @return PublishImageResponse
@@ -21353,9 +23220,10 @@ RemoveKnowledgeBaseAdministratorResponse Client::removeKnowledgeBaseAdministrato
 }
 
 /**
- * @summary Removes multiple upstream dependencies of a node instance.
+ * @summary Removes multiple upstream dependencies of a task instance in batches.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this operation.
+ * @description DataWorks Basic Edition or higher is required.
+ * The caller must have the **remove upstream dependencies of instances** permission in the workspace to which the target instance belongs. First, call [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) to obtain the ID of the target instance from `PagingInfo.TaskInstances[].Id`. Then, pass this ID to [ListUpstreamTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListUpstreamTaskInstances) to obtain the IDs of the direct upstream instances to remove from `PagingInfo.UpstreamTaskInstances[].TaskInstance.Id`, and specify them in `UpstreamTaskInstanceIds`.
  *
  * @param tmpReq RemoveTaskInstanceDependenciesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21402,9 +23270,10 @@ RemoveTaskInstanceDependenciesResponse Client::removeTaskInstanceDependenciesWit
 }
 
 /**
- * @summary Removes multiple upstream dependencies of a node instance.
+ * @summary Removes multiple upstream dependencies of a task instance in batches.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this operation.
+ * @description DataWorks Basic Edition or higher is required.
+ * The caller must have the **remove upstream dependencies of instances** permission in the workspace to which the target instance belongs. First, call [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) to obtain the ID of the target instance from `PagingInfo.TaskInstances[].Id`. Then, pass this ID to [ListUpstreamTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListUpstreamTaskInstances) to obtain the IDs of the direct upstream instances to remove from `PagingInfo.UpstreamTaskInstances[].TaskInstance.Id`, and specify them in `UpstreamTaskInstanceIds`.
  *
  * @param request RemoveTaskInstanceDependenciesRequest
  * @return RemoveTaskInstanceDependenciesResponse
@@ -21465,7 +23334,10 @@ RenameFunctionResponse Client::renameFunction(const RenameFunctionRequest &reque
 }
 
 /**
- * @summary Renames a node in Data Studio.
+ * @summary Renames a data development node.
+ *
+ * @description Before calling this operation, ensure that DataWorks is activated in the target region and the caller has permissions to edit data development nodes in the workspace specified by ProjectId. You can obtain the workspace ID from PagingInfo.Projects[].Id returned by [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects). Then, call [ListNodes](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListNodes) in the workspace to get the target node ID from PagingInfo.Nodes[].Id, and submit it with the new Name.
+ * If a Forbidden.Access error is returned indicating that Enterprise Edition or Ultimate Edition is required, activate the corresponding edition in the target region before calling this operation. For more information, see [Data development FAQ](https://www.alibabacloud.com/help/en/dataworks/datastudio).
  *
  * @param request RenameNodeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21504,7 +23376,10 @@ RenameNodeResponse Client::renameNodeWithOptions(const RenameNodeRequest &reques
 }
 
 /**
- * @summary Renames a node in Data Studio.
+ * @summary Renames a data development node.
+ *
+ * @description Before calling this operation, ensure that DataWorks is activated in the target region and the caller has permissions to edit data development nodes in the workspace specified by ProjectId. You can obtain the workspace ID from PagingInfo.Projects[].Id returned by [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects). Then, call [ListNodes](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListNodes) in the workspace to get the target node ID from PagingInfo.Nodes[].Id, and submit it with the new Name.
+ * If a Forbidden.Access error is returned indicating that Enterprise Edition or Ultimate Edition is required, activate the corresponding edition in the target region before calling this operation. For more information, see [Data development FAQ](https://www.alibabacloud.com/help/en/dataworks/datastudio).
  *
  * @param request RenameNodeRequest
  * @return RenameNodeResponse
@@ -21565,7 +23440,12 @@ RenameResourceResponse Client::renameResource(const RenameResourceRequest &reque
 }
 
 /**
- * @summary Renames a workflow in Data Studio.
+ * @summary Renames a data development workflow.
+ *
+ * @description ## Before you begin
+ * 1. Activate DataWorks and create a workspace. You can call [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) to query existing workspaces and use the ID of the target workspace in the response as the value of ProjectId.
+ * 2. Ensure that the calling account has data development edit permissions for the target workspace.
+ * 3. Call [ListWorkflowDefinitions](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListWorkflowDefinitions) in the target workspace to query the workflow that you want to rename, and pass its ID to the Id parameter.
  *
  * @param request RenameWorkflowDefinitionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21604,7 +23484,12 @@ RenameWorkflowDefinitionResponse Client::renameWorkflowDefinitionWithOptions(con
 }
 
 /**
- * @summary Renames a workflow in Data Studio.
+ * @summary Renames a data development workflow.
+ *
+ * @description ## Before you begin
+ * 1. Activate DataWorks and create a workspace. You can call [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) to query existing workspaces and use the ID of the target workspace in the response as the value of ProjectId.
+ * 2. Ensure that the calling account has data development edit permissions for the target workspace.
+ * 3. Call [ListWorkflowDefinitions](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListWorkflowDefinitions) in the target workspace to query the workflow that you want to rename, and pass its ID to the Id parameter.
  *
  * @param request RenameWorkflowDefinitionRequest
  * @return RenameWorkflowDefinitionResponse
@@ -21617,7 +23502,14 @@ RenameWorkflowDefinitionResponse Client::renameWorkflowDefinition(const RenameWo
 /**
  * @summary Replies to a pending user interaction in a DataAgent session.
  *
- * @description Replies to a permission_request issued by the DataAgent daemon. Supports submitting answers to ask_user_question or canceling the current interaction. The PermissionRequestId must be obtained from params.data.requestId in the _qwen/notify event (params.kind=permission_request) of the original PromptAgentSession SSE. The reply only returns whether it is accepted. Subsequent execution events are still returned through the original PromptAgentSession SSE. Do not repeatedly submit the same round of prompt.
+ * @description ## Prerequisites
+ * - Call CreateAgentSession to create a session, and then call PromptAgentSession to establish a Server-Sent Events (SSE) connection to activate the DataAgent daemon. The daemon shares the same lifecycle as the SSE connection and is immediately released when the connection is disconnected.
+ * - If no active SSE connection exists, this operation cannot complete the reply and returns the error code 5225072769238040781.
+ * - Complete workflow: CreateAgentSession → PromptAgentSession (SSE) → Wait for the `permission_request` event → ReplyAgentSession.
+ * ## Request description
+ * - This operation is used to reply to a `permission_request` issued by the DataAgent daemon. You can submit answers to `ask_user_question` or cancel the current interaction.
+ * - The `PermissionRequestId` must be obtained from the SSE event of the original PromptAgentSession (the `params.data.requestId` where `params.kind=permission_request` in the `_qwen/notify` event). Do not construct it manually.
+ * - The reply result only indicates whether the reply is accepted. Subsequent execution events are still returned through the SSE of the original PromptAgentSession. Do not submit duplicate replies for the same prompt round.
  *
  * @param tmpReq ReplyAgentSessionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21664,7 +23556,14 @@ ReplyAgentSessionResponse Client::replyAgentSessionWithOptions(const ReplyAgentS
 /**
  * @summary Replies to a pending user interaction in a DataAgent session.
  *
- * @description Replies to a permission_request issued by the DataAgent daemon. Supports submitting answers to ask_user_question or canceling the current interaction. The PermissionRequestId must be obtained from params.data.requestId in the _qwen/notify event (params.kind=permission_request) of the original PromptAgentSession SSE. The reply only returns whether it is accepted. Subsequent execution events are still returned through the original PromptAgentSession SSE. Do not repeatedly submit the same round of prompt.
+ * @description ## Prerequisites
+ * - Call CreateAgentSession to create a session, and then call PromptAgentSession to establish a Server-Sent Events (SSE) connection to activate the DataAgent daemon. The daemon shares the same lifecycle as the SSE connection and is immediately released when the connection is disconnected.
+ * - If no active SSE connection exists, this operation cannot complete the reply and returns the error code 5225072769238040781.
+ * - Complete workflow: CreateAgentSession → PromptAgentSession (SSE) → Wait for the `permission_request` event → ReplyAgentSession.
+ * ## Request description
+ * - This operation is used to reply to a `permission_request` issued by the DataAgent daemon. You can submit answers to `ask_user_question` or cancel the current interaction.
+ * - The `PermissionRequestId` must be obtained from the SSE event of the original PromptAgentSession (the `params.data.requestId` where `params.kind=permission_request` in the `_qwen/notify` event). Do not construct it manually.
+ * - The reply result only indicates whether the reply is accepted. Subsequent execution events are still returned through the SSE of the original PromptAgentSession. Do not submit duplicate replies for the same prompt round.
  *
  * @param request ReplyAgentSessionRequest
  * @return ReplyAgentSessionResponse
@@ -21675,9 +23574,9 @@ ReplyAgentSessionResponse Client::replyAgentSession(const ReplyAgentSessionReque
 }
 
 /**
- * @summary Reruns multiple task instances in a batch.
+ * @summary Reruns multiple task instances.
  *
- * @description Requires DataWorks Basic Edition or higher.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param tmpReq RerunTaskInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21722,9 +23621,9 @@ RerunTaskInstancesResponse Client::rerunTaskInstancesWithOptions(const RerunTask
 }
 
 /**
- * @summary Reruns multiple task instances in a batch.
+ * @summary Reruns multiple task instances.
  *
- * @description Requires DataWorks Basic Edition or higher.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request RerunTaskInstancesRequest
  * @return RerunTaskInstancesResponse
@@ -21735,7 +23634,7 @@ RerunTaskInstancesResponse Client::rerunTaskInstances(const RerunTaskInstancesRe
 }
 
 /**
- * @summary Reruns a workflow instance.
+ * @summary Reruns workflow instances.
  *
  * @param tmpReq RerunWorkflowInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21816,7 +23715,7 @@ RerunWorkflowInstancesResponse Client::rerunWorkflowInstancesWithOptions(const R
 }
 
 /**
- * @summary Reruns a workflow instance.
+ * @summary Reruns workflow instances.
  *
  * @param request RerunWorkflowInstancesRequest
  * @return RerunWorkflowInstancesResponse
@@ -21827,9 +23726,9 @@ RerunWorkflowInstancesResponse Client::rerunWorkflowInstances(const RerunWorkflo
 }
 
 /**
- * @summary Resumes multiple paused node instances.
+ * @summary Resumes multiple paused task instances.
  *
- * @description DataWorks Basic Edition or later is required.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param tmpReq ResumeTaskInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21870,9 +23769,9 @@ ResumeTaskInstancesResponse Client::resumeTaskInstancesWithOptions(const ResumeT
 }
 
 /**
- * @summary Resumes multiple paused node instances.
+ * @summary Resumes multiple paused task instances.
  *
- * @description DataWorks Basic Edition or later is required.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param request ResumeTaskInstancesRequest
  * @return ResumeTaskInstancesResponse
@@ -21883,9 +23782,9 @@ ResumeTaskInstancesResponse Client::resumeTaskInstances(const ResumeTaskInstance
 }
 
 /**
- * @summary Searches one or more authorized knowledge bases for knowledge points and returns summaries, relationship paths, and candidates for ambiguous references.
+ * @summary Searches one or more authorized knowledge bases and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
  *
- * @description Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous references.
+ * @description Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
  *
  * @param tmpReq RetrieveKnowledgePointsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21903,6 +23802,10 @@ RetrieveKnowledgePointsResponse Client::retrieveKnowledgePointsWithOptions(const
     request.setKnowledgeBaseIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getKnowledgeBaseIds(), "KnowledgeBaseIds", "json"));
   }
 
+  if (!!tmpReq.hasKnowledgePointTypes()) {
+    request.setKnowledgePointTypesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getKnowledgePointTypes(), "KnowledgePointTypes", "json"));
+  }
+
   json body = {};
   if (!!request.hasFocusObjectsShrink()) {
     body["FocusObjects"] = request.getFocusObjectsShrink();
@@ -21910,6 +23813,10 @@ RetrieveKnowledgePointsResponse Client::retrieveKnowledgePointsWithOptions(const
 
   if (!!request.hasKnowledgeBaseIdsShrink()) {
     body["KnowledgeBaseIds"] = request.getKnowledgeBaseIdsShrink();
+  }
+
+  if (!!request.hasKnowledgePointTypesShrink()) {
+    body["KnowledgePointTypes"] = request.getKnowledgePointTypesShrink();
   }
 
   if (!!request.hasMaxResults()) {
@@ -21938,9 +23845,9 @@ RetrieveKnowledgePointsResponse Client::retrieveKnowledgePointsWithOptions(const
 }
 
 /**
- * @summary Searches one or more authorized knowledge bases for knowledge points and returns summaries, relationship paths, and candidates for ambiguous references.
+ * @summary Searches one or more authorized knowledge bases and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
  *
- * @description Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous references.
+ * @description Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
  *
  * @param request RetrieveKnowledgePointsRequest
  * @return RetrieveKnowledgePointsResponse
@@ -21951,9 +23858,9 @@ RetrieveKnowledgePointsResponse Client::retrieveKnowledgePoints(const RetrieveKn
 }
 
 /**
- * @summary Retries a specified build instance using the original frozen input and configuration.
+ * @summary Retries a specified build instance by using the original frozen input and configuration.
  *
- * @description Retries a knowledge base build task instance. The tenant and caller identity are determined by the POP authentication context.
+ * @description Retries a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.
  *
  * @param request RetryKnowledgeBaseBuildTaskInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -21992,9 +23899,9 @@ RetryKnowledgeBaseBuildTaskInstanceResponse Client::retryKnowledgeBaseBuildTaskI
 }
 
 /**
- * @summary Retries a specified build instance using the original frozen input and configuration.
+ * @summary Retries a specified build instance by using the original frozen input and configuration.
  *
- * @description Retries a knowledge base build task instance. The tenant and caller identity are determined by the POP authentication context.
+ * @description Retries a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.
  *
  * @param request RetryKnowledgeBaseBuildTaskInstanceRequest
  * @return RetryKnowledgeBaseBuildTaskInstanceResponse
@@ -22005,9 +23912,9 @@ RetryKnowledgeBaseBuildTaskInstanceResponse Client::retryKnowledgeBaseBuildTaskI
 }
 
 /**
- * @summary Revokes a specified user’s retrieval access to a knowledge base.
+ * @summary Revokes the knowledge base retrieval permissions of a specified user.
  *
- * @description Revokes user retrieval permissions. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.
+ * @description Revokes the retrieval permissions of a user. Only the owner or administrator of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
  *
  * @param request RevokeKnowledgeBaseRetrievalRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -22046,9 +23953,9 @@ RevokeKnowledgeBaseRetrievalResponse Client::revokeKnowledgeBaseRetrievalWithOpt
 }
 
 /**
- * @summary Revokes a specified user’s retrieval access to a knowledge base.
+ * @summary Revokes the knowledge base retrieval permissions of a specified user.
  *
- * @description Revokes user retrieval permissions. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.
+ * @description Revokes the retrieval permissions of a user. Only the owner or administrator of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
  *
  * @param request RevokeKnowledgeBaseRetrievalRequest
  * @return RevokeKnowledgeBaseRetrievalResponse
@@ -22061,7 +23968,7 @@ RevokeKnowledgeBaseRetrievalResponse Client::revokeKnowledgeBaseRetrieval(const 
 /**
  * @summary Revokes roles from a workspace member.
  *
- * @description DataWorks Basic Edition or a more advanced edition is required to use this operation.
+ * @description This operation is available only in DataWorks Basic Edition or higher.
  *
  * @param tmpReq RevokeMemberProjectRolesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -22108,7 +24015,7 @@ RevokeMemberProjectRolesResponse Client::revokeMemberProjectRolesWithOptions(con
 /**
  * @summary Revokes roles from a workspace member.
  *
- * @description DataWorks Basic Edition or a more advanced edition is required to use this operation.
+ * @description This operation is available only in DataWorks Basic Edition or higher.
  *
  * @param request RevokeMemberProjectRolesRequest
  * @return RevokeMemberProjectRolesResponse
@@ -22173,7 +24080,7 @@ RollbackImageResponse Client::rollbackImage(const RollbackImageRequest &request)
 /**
  * @summary Rolls back a specified parameter.
  *
- * @description This operation is available only in DataWorks Professional Edition or a later version.
+ * @description You must purchase DataWorks Professional Edition or higher to use this operation.
  *
  * @param request RollbackParameterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -22210,7 +24117,7 @@ RollbackParameterResponse Client::rollbackParameterWithOptions(const RollbackPar
 /**
  * @summary Rolls back a specified parameter.
  *
- * @description This operation is available only in DataWorks Professional Edition or a later version.
+ * @description You must purchase DataWorks Professional Edition or higher to use this operation.
  *
  * @param request RollbackParameterRequest
  * @return RollbackParameterResponse
@@ -22411,7 +24318,67 @@ RunSemanticJobResponse Client::runSemanticJob(const RunSemanticJobRequest &reque
 }
 
 /**
- * @summary Marks multiple node instances as successful.
+ * @summary Updates the model, execution mode, or reasoning effort of an idle agent session. The settings apply only to the current runtime.
+ *
+ * @description Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.
+ *
+ * @param tmpReq SetAgentSessionConfigRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SetAgentSessionConfigResponse
+ */
+SetAgentSessionConfigResponse Client::setAgentSessionConfigWithOptions(const SetAgentSessionConfigRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  SetAgentSessionConfigShrinkRequest request = SetAgentSessionConfigShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasParams()) {
+    request.setParamsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getParams(), "Params", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasId()) {
+    body["Id"] = request.getId();
+  }
+
+  if (!!request.hasJsonrpc()) {
+    body["Jsonrpc"] = request.getJsonrpc();
+  }
+
+  if (!!request.hasParamsShrink()) {
+    body["Params"] = request.getParamsShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "SetAgentSessionConfig"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SetAgentSessionConfigResponse>();
+}
+
+/**
+ * @summary Updates the model, execution mode, or reasoning effort of an idle agent session. The settings apply only to the current runtime.
+ *
+ * @description Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.
+ *
+ * @param request SetAgentSessionConfigRequest
+ * @return SetAgentSessionConfigResponse
+ */
+SetAgentSessionConfigResponse Client::setAgentSessionConfig(const SetAgentSessionConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return setAgentSessionConfigWithOptions(request, runtime);
+}
+
+/**
+ * @summary Marks multiple task instances as successful.
  *
  * @description You must purchase DataWorks Basic Edition or later to use this operation.
  *
@@ -22454,7 +24421,7 @@ SetSuccessTaskInstancesResponse Client::setSuccessTaskInstancesWithOptions(const
 }
 
 /**
- * @summary Marks multiple node instances as successful.
+ * @summary Marks multiple task instances as successful.
  *
  * @description You must purchase DataWorks Basic Edition or later to use this operation.
  *
@@ -22563,7 +24530,7 @@ StartServerIdeInstanceResponse Client::startServerIdeInstance(const StartServerI
 /**
  * @summary Starts multiple workflow instances.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param tmpReq StartWorkflowInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -22606,7 +24573,7 @@ StartWorkflowInstancesResponse Client::startWorkflowInstancesWithOptions(const S
 /**
  * @summary Starts multiple workflow instances.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this operation.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request StartWorkflowInstancesRequest
  * @return StartWorkflowInstancesResponse
@@ -22723,7 +24690,7 @@ StopDIJobResponse Client::stopDIJob(const StopDIJobRequest &request) {
 }
 
 /**
- * @summary Requests that a specified build task instance stop and returns its current status.
+ * @summary Requests that the specified build task instance stop and returns its current status.
  *
  * @description Stops a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -22760,7 +24727,7 @@ StopKnowledgeBaseBuildTaskInstanceResponse Client::stopKnowledgeBaseBuildTaskIns
 }
 
 /**
- * @summary Requests that a specified build task instance stop and returns its current status.
+ * @summary Requests that the specified build task instance stop and returns its current status.
  *
  * @description Stops a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.
  *
@@ -22875,13 +24842,13 @@ StopServerIdeInstanceResponse Client::stopServerIdeInstance(const StopServerIdeI
 }
 
 /**
- * @summary Terminates multiple task instances.
+ * @summary Stops multiple task instances in a batch.
  *
- * @description You must purchase DataWorks Basic Edition or higher to use this operation.
- * Instance termination mechanism and precautions:
- * 1. Instance termination is an asynchronous operation. Sending a termination request does not mean that the instance stops immediately. Continue to query the instance status after the request to confirm the termination result. If external compute resources are involved, you must also verify the actual status of the remote job.
- * 2. The DataWorks instance status may not be consistent with the remote job status. For tasks that rely on external compute resources (such as MaxCompute, EMR, and SSH), DataWorks sends a termination request to the remote end through a client. Due to network exceptions, client compatibility, and other factors, the DataWorks instance may be marked as failed while the remote job is still running. Therefore, you cannot determine that the remote job has terminated based only on the DataWorks instance status. Go to the corresponding computing platform to check the status and manually terminate the job if necessary to prevent the job from continuing to run or consuming additional resources.
- * 3. Pay special attention to MaxCompute tasks that run in public scheduling resource groups. DataWorks public scheduling resource groups will be taken offline soon. Due to component version and compatibility limitations, the termination commands for some MaxCompute tasks may not take effect on the remote end. In this case, go to MaxCompute to query the actual status of the corresponding instance. If it is still running, execute the kill operation in MaxCompute and confirm again that it has terminated.
+ * @description To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
+ * ## How DataWorks stops instances
+ * 1. Stopping an instance is asynchronous. An instance may continue to run after you send a stop request. Keep checking the instance status until you can confirm the outcome. If the task uses external compute resources, also check the status of the remote job.
+ * 2. The status of a DataWorks instance can differ from that of the remote job. For tasks that use external compute resources, such as MaxCompute, EMR, and SSH tasks, DataWorks sends a stop request through a client. Network or client compatibility issues can cause DataWorks to mark the instance as failed while the remote job continues to run. Always check the job status on the corresponding compute platform. If necessary, stop the job manually to prevent it from continuing to consume resources.
+ * 3. Pay special attention to MaxCompute tasks that use shared resource groups for scheduling. DataWorks will retire these resource groups soon. Component version and compatibility limitations may prevent stop requests from taking effect in MaxCompute. Check the status of the corresponding MaxCompute instance. If it is still running, use the Kill operation in MaxCompute and verify that the instance has stopped.
  *
  * @param tmpReq StopTaskInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -22922,13 +24889,13 @@ StopTaskInstancesResponse Client::stopTaskInstancesWithOptions(const StopTaskIns
 }
 
 /**
- * @summary Terminates multiple task instances.
+ * @summary Stops multiple task instances in a batch.
  *
- * @description You must purchase DataWorks Basic Edition or higher to use this operation.
- * Instance termination mechanism and precautions:
- * 1. Instance termination is an asynchronous operation. Sending a termination request does not mean that the instance stops immediately. Continue to query the instance status after the request to confirm the termination result. If external compute resources are involved, you must also verify the actual status of the remote job.
- * 2. The DataWorks instance status may not be consistent with the remote job status. For tasks that rely on external compute resources (such as MaxCompute, EMR, and SSH), DataWorks sends a termination request to the remote end through a client. Due to network exceptions, client compatibility, and other factors, the DataWorks instance may be marked as failed while the remote job is still running. Therefore, you cannot determine that the remote job has terminated based only on the DataWorks instance status. Go to the corresponding computing platform to check the status and manually terminate the job if necessary to prevent the job from continuing to run or consuming additional resources.
- * 3. Pay special attention to MaxCompute tasks that run in public scheduling resource groups. DataWorks public scheduling resource groups will be taken offline soon. Due to component version and compatibility limitations, the termination commands for some MaxCompute tasks may not take effect on the remote end. In this case, go to MaxCompute to query the actual status of the corresponding instance. If it is still running, execute the kill operation in MaxCompute and confirm again that it has terminated.
+ * @description To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
+ * ## How DataWorks stops instances
+ * 1. Stopping an instance is asynchronous. An instance may continue to run after you send a stop request. Keep checking the instance status until you can confirm the outcome. If the task uses external compute resources, also check the status of the remote job.
+ * 2. The status of a DataWorks instance can differ from that of the remote job. For tasks that use external compute resources, such as MaxCompute, EMR, and SSH tasks, DataWorks sends a stop request through a client. Network or client compatibility issues can cause DataWorks to mark the instance as failed while the remote job continues to run. Always check the job status on the corresponding compute platform. If necessary, stop the job manually to prevent it from continuing to consume resources.
+ * 3. Pay special attention to MaxCompute tasks that use shared resource groups for scheduling. DataWorks will retire these resource groups soon. Component version and compatibility limitations may prevent stop requests from taking effect in MaxCompute. Check the status of the corresponding MaxCompute instance. If it is still running, use the Kill operation in MaxCompute and verify that the instance has stopped.
  *
  * @param request StopTaskInstancesRequest
  * @return StopTaskInstancesResponse
@@ -22939,9 +24906,9 @@ StopTaskInstancesResponse Client::stopTaskInstances(const StopTaskInstancesReque
 }
 
 /**
- * @summary Terminates multiple workflow instances.
+ * @summary Stops multiple workflow instances in a single request.
  *
- * @description You must purchase DataWorks Basic Edition or higher to use this feature.
+ * @description This operation is available in DataWorks Basic Edition and higher editions.
  *
  * @param tmpReq StopWorkflowInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -22982,9 +24949,9 @@ StopWorkflowInstancesResponse Client::stopWorkflowInstancesWithOptions(const Sto
 }
 
 /**
- * @summary Terminates multiple workflow instances.
+ * @summary Stops multiple workflow instances in a single request.
  *
- * @description You must purchase DataWorks Basic Edition or higher to use this feature.
+ * @description This operation is available in DataWorks Basic Edition and higher editions.
  *
  * @param request StopWorkflowInstancesRequest
  * @return StopWorkflowInstancesResponse
@@ -22995,7 +24962,7 @@ StopWorkflowInstancesResponse Client::stopWorkflowInstances(const StopWorkflowIn
 }
 
 /**
- * @summary Submits a batch request to transfer table ownership.
+ * @summary Submits a batch task to transfer table ownership.
  *
  * @param tmpReq SubmitBatchChangeTableOwnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -23040,7 +25007,7 @@ SubmitBatchChangeTableOwnerResponse Client::submitBatchChangeTableOwnerWithOptio
 }
 
 /**
- * @summary Submits a batch request to transfer table ownership.
+ * @summary Submits a batch task to transfer table ownership.
  *
  * @param request SubmitBatchChangeTableOwnerRequest
  * @return SubmitBatchChangeTableOwnerResponse
@@ -23051,7 +25018,7 @@ SubmitBatchChangeTableOwnerResponse Client::submitBatchChangeTableOwner(const Su
 }
 
 /**
- * @summary Commits a file to the development environment of the scheduling system to generate a task.
+ * @summary Submits a file to the development environment of the scheduling system to generate the corresponding node.
  *
  * @param request SubmitFileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -23098,7 +25065,7 @@ SubmitFileResponse Client::submitFileWithOptions(const SubmitFileRequest &reques
 }
 
 /**
- * @summary Commits a file to the development environment of the scheduling system to generate a task.
+ * @summary Submits a file to the development environment of the scheduling system to generate the corresponding node.
  *
  * @param request SubmitFileRequest
  * @return SubmitFileResponse
@@ -23111,7 +25078,7 @@ SubmitFileResponse Client::submitFile(const SubmitFileRequest &request) {
 /**
  * @summary Pauses multiple task instances.
  *
- * @description You must purchase DataWorks Basic Edition or higher to use this operation.
+ * @description To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
  *
  * @param tmpReq SuspendTaskInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -23154,7 +25121,7 @@ SuspendTaskInstancesResponse Client::suspendTaskInstancesWithOptions(const Suspe
 /**
  * @summary Pauses multiple task instances.
  *
- * @description You must purchase DataWorks Basic Edition or higher to use this operation.
+ * @description To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
  *
  * @param request SuspendTaskInstancesRequest
  * @return SuspendTaskInstancesResponse
@@ -23167,7 +25134,7 @@ SuspendTaskInstancesResponse Client::suspendTaskInstances(const SuspendTaskInsta
 /**
  * @summary Attaches tags to data assets.
  *
- * @description You must purchase DataWorks Enterprise Edition or higher to use this operation.
+ * @description DataWorks Enterprise Edition or later is required.
  *
  * @param tmpReq TagDataAssetsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -23230,7 +25197,7 @@ TagDataAssetsResponse Client::tagDataAssetsWithOptions(const TagDataAssetsReques
 /**
  * @summary Attaches tags to data assets.
  *
- * @description You must purchase DataWorks Enterprise Edition or higher to use this operation.
+ * @description DataWorks Enterprise Edition or later is required.
  *
  * @param request TagDataAssetsRequest
  * @return TagDataAssetsResponse
@@ -23241,11 +25208,10 @@ TagDataAssetsResponse Client::tagDataAssets(const TagDataAssetsRequest &request)
 }
 
 /**
- * @summary Test the connectivity of a data source on a resource group.
+ * @summary Tests the connectivity of a data source on a resource group.
  *
- * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
- * 2. You must have at least one of the following roles in the DataWorks project space:&lt;br&gt;
- *     Tenant Owner, Workspace Administrator, Deployer, Developer, Project Owner, or Operator.
+ * @description 1. You must purchase DataWorks Basic Edition or higher to use this operation.
+ * 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, deployer, developer, project owner, or operator.
  *
  * @param request TestDataSourceConnectivityRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -23284,11 +25250,10 @@ TestDataSourceConnectivityResponse Client::testDataSourceConnectivityWithOptions
 }
 
 /**
- * @summary Test the connectivity of a data source on a resource group.
+ * @summary Tests the connectivity of a data source on a resource group.
  *
- * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
- * 2. You must have at least one of the following roles in the DataWorks project space:&lt;br&gt;
- *     Tenant Owner, Workspace Administrator, Deployer, Developer, Project Owner, or Operator.
+ * @description 1. You must purchase DataWorks Basic Edition or higher to use this operation.
+ * 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, deployer, developer, project owner, or operator.
  *
  * @param request TestDataSourceConnectivityRequest
  * @return TestDataSourceConnectivityResponse
@@ -23427,13 +25392,13 @@ UnTagDataAssetsResponse Client::unTagDataAssets(const UnTagDataAssetsRequest &re
 }
 
 /**
- * @summary Updates the definition of a specified agent and increments the definition version, with the option to publish immediately. This operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+ * @summary Updates the definition of a specified agent and increments the definition version, with the option to publish immediately. This API operation is available only when the canary release feature is enabled. Before calling this operation, make sure that the canary release feature is enabled for the current account and the target region.
  *
- * @description This operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+ * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, make sure that the canary release feature is enabled for the current account and the target region.
  * Updates a custom agent that the current identity has administrative permissions for. The Name parameter is used to locate the target agent and is not used for renaming. Call GetAgent first to read the current AgentVersion, and explicitly pass ExpectedVersion during the update. If a conflict occurs, re-read the version and verify the differences instead of blindly overwriting.
- * Omit reference lists that do not need to be modified. The current new backend retains existing references for empty arrays of Tools, Skills, and CallableAgents, but clears references for an empty array of ExpertSuites. A unified empty array clearing rule cannot be used. Tools already includes Kind and the corresponding tool configurations, using the same structure as CreateAgent. Specifying only Name is not a valid tool configuration.
- * For official skills, specify only Source=OFFICIAL and SkillId. For official suites, specify only Source=OFFICIAL and SuiteId, without mixing in name, version, or artifact fields. The integer Version and VersionSelector for custom resources are mutually exclusive. The version selection capability depends on the deployment of the target server.
- * If PublishImmediately is omitted or set to false, only the definition is saved. If it is set to true, a new draft version is saved before requesting publication. Saving and publishing are not atomic operations. If publishing fails, the draft version may have already been incremented. In this case, call GetAgent to read the current version before deciding whether to retry, to avoid generating duplicate versions.
+ * Omit reference lists that do not need to be modified. The new backend retains existing references for empty arrays of Tools, Skills, and CallableAgents, but clears references for an empty array of ExpertSuites. A unified empty array clearing rule cannot be used. Tools already include Kind and the corresponding tool configurations, using the same structure as CreateAgent. Specifying only Name does not constitute a valid tool configuration.
+ * For official skills, specify only Source=OFFICIAL and SkillId. For official suites, specify only Source=OFFICIAL and SuiteId, without mixing in name, version, or artifact fields. The integer Version and VersionSelector of custom resources are mutually exclusive. The version selection capability depends on the deployment of the target server.
+ * If PublishImmediately is omitted or set to false, only the definition is saved. If it is set to true, a new draft version is saved before a publish request is made. Saving and publishing are not atomic operations. If publishing fails, the draft version may have already been incremented. In this case, call GetAgent to read the current version before deciding whether to retry, to avoid generating duplicate versions.
  *
  * @param tmpReq UpdateAgentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -23449,6 +25414,10 @@ UpdateAgentResponse Client::updateAgentWithOptions(const UpdateAgentRequest &tmp
 
   if (!!tmpReq.hasExpertSuites()) {
     request.setExpertSuitesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getExpertSuites(), "ExpertSuites", "json"));
+  }
+
+  if (!!tmpReq.hasInitialConfigOptions()) {
+    request.setInitialConfigOptionsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getInitialConfigOptions(), "InitialConfigOptions", "json"));
   }
 
   if (!!tmpReq.hasMetadata()) {
@@ -23490,6 +25459,10 @@ UpdateAgentResponse Client::updateAgentWithOptions(const UpdateAgentRequest &tmp
 
   if (!!request.hasExpertSuitesShrink()) {
     body["ExpertSuites"] = request.getExpertSuitesShrink();
+  }
+
+  if (!!request.hasInitialConfigOptionsShrink()) {
+    body["InitialConfigOptions"] = request.getInitialConfigOptionsShrink();
   }
 
   if (!!request.hasMetadataShrink()) {
@@ -23546,13 +25519,13 @@ UpdateAgentResponse Client::updateAgentWithOptions(const UpdateAgentRequest &tmp
 }
 
 /**
- * @summary Updates the definition of a specified agent and increments the definition version, with the option to publish immediately. This operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+ * @summary Updates the definition of a specified agent and increments the definition version, with the option to publish immediately. This API operation is available only when the canary release feature is enabled. Before calling this operation, make sure that the canary release feature is enabled for the current account and the target region.
  *
- * @description This operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+ * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, make sure that the canary release feature is enabled for the current account and the target region.
  * Updates a custom agent that the current identity has administrative permissions for. The Name parameter is used to locate the target agent and is not used for renaming. Call GetAgent first to read the current AgentVersion, and explicitly pass ExpectedVersion during the update. If a conflict occurs, re-read the version and verify the differences instead of blindly overwriting.
- * Omit reference lists that do not need to be modified. The current new backend retains existing references for empty arrays of Tools, Skills, and CallableAgents, but clears references for an empty array of ExpertSuites. A unified empty array clearing rule cannot be used. Tools already includes Kind and the corresponding tool configurations, using the same structure as CreateAgent. Specifying only Name is not a valid tool configuration.
- * For official skills, specify only Source=OFFICIAL and SkillId. For official suites, specify only Source=OFFICIAL and SuiteId, without mixing in name, version, or artifact fields. The integer Version and VersionSelector for custom resources are mutually exclusive. The version selection capability depends on the deployment of the target server.
- * If PublishImmediately is omitted or set to false, only the definition is saved. If it is set to true, a new draft version is saved before requesting publication. Saving and publishing are not atomic operations. If publishing fails, the draft version may have already been incremented. In this case, call GetAgent to read the current version before deciding whether to retry, to avoid generating duplicate versions.
+ * Omit reference lists that do not need to be modified. The new backend retains existing references for empty arrays of Tools, Skills, and CallableAgents, but clears references for an empty array of ExpertSuites. A unified empty array clearing rule cannot be used. Tools already include Kind and the corresponding tool configurations, using the same structure as CreateAgent. Specifying only Name does not constitute a valid tool configuration.
+ * For official skills, specify only Source=OFFICIAL and SkillId. For official suites, specify only Source=OFFICIAL and SuiteId, without mixing in name, version, or artifact fields. The integer Version and VersionSelector of custom resources are mutually exclusive. The version selection capability depends on the deployment of the target server.
+ * If PublishImmediately is omitted or set to false, only the definition is saved. If it is set to true, a new draft version is saved before a publish request is made. Saving and publishing are not atomic operations. If publishing fails, the draft version may have already been incremented. In this case, call GetAgent to read the current version before deciding whether to retry, to avoid generating duplicate versions.
  *
  * @param request UpdateAgentRequest
  * @return UpdateAgentResponse
@@ -23563,9 +25536,9 @@ UpdateAgentResponse Client::updateAgent(const UpdateAgentRequest &request) {
 }
 
 /**
- * @summary Modifies the title of an agent session accessible by the current identity without changing the task execution status.
+ * @summary Modifies the title of an agent session accessible to the current identity without changing the task execution status.
  *
- * @description Modifies the title of an agent session accessible by the current identity without changing the task execution status.
+ * @description Modifies the title of an agent session accessible to the current identity without changing the task execution status.
  *
  * @param tmpReq UpdateAgentSessionTitleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -23610,9 +25583,9 @@ UpdateAgentSessionTitleResponse Client::updateAgentSessionTitleWithOptions(const
 }
 
 /**
- * @summary Modifies the title of an agent session accessible by the current identity without changing the task execution status.
+ * @summary Modifies the title of an agent session accessible to the current identity without changing the task execution status.
  *
- * @description Modifies the title of an agent session accessible by the current identity without changing the task execution status.
+ * @description Modifies the title of an agent session accessible to the current identity without changing the task execution status.
  *
  * @param request UpdateAgentSessionTitleRequest
  * @return UpdateAgentSessionTitleResponse
@@ -23623,7 +25596,7 @@ UpdateAgentSessionTitleResponse Client::updateAgentSessionTitle(const UpdateAgen
 }
 
 /**
- * @summary Updates the information about a custom alert monitoring rule.
+ * @summary Updates a custom monitoring alert rule.
  *
  * @param tmpReq UpdateAlertRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -23684,7 +25657,7 @@ UpdateAlertRuleResponse Client::updateAlertRuleWithOptions(const UpdateAlertRule
 }
 
 /**
- * @summary Updates the information about a custom alert monitoring rule.
+ * @summary Updates a custom monitoring alert rule.
  *
  * @param request UpdateAlertRuleRequest
  * @return UpdateAlertRuleResponse
@@ -23695,7 +25668,7 @@ UpdateAlertRuleResponse Client::updateAlertRule(const UpdateAlertRuleRequest &re
 }
 
 /**
- * @summary Updates a workflow.
+ * @summary Updates a business flow.
  *
  * @param request UpdateBusinessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -23746,7 +25719,7 @@ UpdateBusinessResponse Client::updateBusinessWithOptions(const UpdateBusinessReq
 }
 
 /**
- * @summary Updates a workflow.
+ * @summary Updates a business flow.
  *
  * @param request UpdateBusinessRequest
  * @return UpdateBusinessResponse
@@ -23757,7 +25730,7 @@ UpdateBusinessResponse Client::updateBusiness(const UpdateBusinessRequest &reque
 }
 
 /**
- * @summary Updates a scheduling calendar. This is a full update that requires you to submit the complete editable configuration.
+ * @summary Updates a scheduling calendar. This operation performs a full update and requires the complete editable configuration.
  *
  * @description You must purchase DataWorks Enterprise Edition to use this feature.
  * The calendar name cannot be modified. Unsubmitted dates are not retained.
@@ -23845,7 +25818,7 @@ UpdateCalendarResponse Client::updateCalendarWithOptions(const UpdateCalendarReq
 }
 
 /**
- * @summary Updates a scheduling calendar. This is a full update that requires you to submit the complete editable configuration.
+ * @summary Updates a scheduling calendar. This operation performs a full update and requires the complete editable configuration.
  *
  * @description You must purchase DataWorks Enterprise Edition to use this feature.
  * The calendar name cannot be modified. Unsubmitted dates are not retained.
@@ -24029,7 +26002,7 @@ UpdateComponentResponse Client::updateComponent(const UpdateComponentRequest &re
 /**
  * @summary Modifies a specified compute resource based on the compute resource ID.
  *
- * @description 1. DataWorks Basic Edition or later is required.
+ * @description 1. DataWorks Basic Edition or a higher edition is required.
  * 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, tenant administrator, workspace administrator, project owner, or O&M engineer.
  *
  * @param request UpdateComputeResourceRequest
@@ -24079,7 +26052,7 @@ UpdateComputeResourceResponse Client::updateComputeResourceWithOptions(const Upd
 /**
  * @summary Modifies a specified compute resource based on the compute resource ID.
  *
- * @description 1. DataWorks Basic Edition or later is required.
+ * @description 1. DataWorks Basic Edition or a higher edition is required.
  * 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, tenant administrator, workspace administrator, project owner, or O&M engineer.
  *
  * @param request UpdateComputeResourceRequest
@@ -24091,11 +26064,11 @@ UpdateComputeResourceResponse Client::updateComputeResource(const UpdateComputeR
 }
 
 /**
- * @summary Updates the account mapping of a compute resource. Currently supports EMR and Serverless Spark resource types.
+ * @summary Updates the account mapping for compute resources. EMR and Serverless Spark resources are currently supported.
  *
- * @description 1. DataWorks Basic Edition or a higher edition is required.
+ * @description 1. You must purchase DataWorks Basic Edition or higher to use this feature.
  * 2. You must have at least one of the following roles in the DataWorks workspace:
- * 3. Tenant owner, tenant administrator, workspace administrator, project owner, or O&amp;M engineer.
+ * 3. Tenant owner, tenant administrator, workspace administrator, project owner, or O&M engineer.
  *
  * @param tmpReq UpdateComputeResourceAuthUserMappingsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -24148,11 +26121,11 @@ UpdateComputeResourceAuthUserMappingsResponse Client::updateComputeResourceAuthU
 }
 
 /**
- * @summary Updates the account mapping of a compute resource. Currently supports EMR and Serverless Spark resource types.
+ * @summary Updates the account mapping for compute resources. EMR and Serverless Spark resources are currently supported.
  *
- * @description 1. DataWorks Basic Edition or a higher edition is required.
+ * @description 1. You must purchase DataWorks Basic Edition or higher to use this feature.
  * 2. You must have at least one of the following roles in the DataWorks workspace:
- * 3. Tenant owner, tenant administrator, workspace administrator, project owner, or O&amp;M engineer.
+ * 3. Tenant owner, tenant administrator, workspace administrator, project owner, or O&M engineer.
  *
  * @param request UpdateComputeResourceAuthUserMappingsRequest
  * @return UpdateComputeResourceAuthUserMappingsResponse
@@ -24493,7 +26466,7 @@ UpdateDIJobResponse Client::updateDIJob(const UpdateDIJobRequest &request) {
 /**
  * @summary Updates a tag.
  *
- * @description You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
+ * @description You must purchase DataWorks Enterprise Edition or higher to use this feature.
  *
  * @param tmpReq UpdateDataAssetTagRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -24548,7 +26521,7 @@ UpdateDataAssetTagResponse Client::updateDataAssetTagWithOptions(const UpdateDat
 /**
  * @summary Updates a tag.
  *
- * @description You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
+ * @description You must purchase DataWorks Enterprise Edition or higher to use this feature.
  *
  * @param request UpdateDataAssetTagRequest
  * @return UpdateDataAssetTagResponse
@@ -24559,9 +26532,9 @@ UpdateDataAssetTagResponse Client::updateDataAssetTag(const UpdateDataAssetTagRe
 }
 
 /**
- * @summary Updates a specified data quality monitoring alert rule.
+ * @summary Updates the specified data quality monitoring alert rule.
  *
- * @description DataWorks Basic Edition or later is required.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param tmpReq UpdateDataQualityAlertRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -24618,9 +26591,9 @@ UpdateDataQualityAlertRuleResponse Client::updateDataQualityAlertRuleWithOptions
 }
 
 /**
- * @summary Updates a specified data quality monitoring alert rule.
+ * @summary Updates the specified data quality monitoring alert rule.
  *
- * @description DataWorks Basic Edition or later is required.
+ * @description DataWorks Basic Edition or higher is required.
  *
  * @param request UpdateDataQualityAlertRuleRequest
  * @return UpdateDataQualityAlertRuleResponse
@@ -24927,9 +26900,9 @@ UpdateDataQualityRuleTemplateResponse Client::updateDataQualityRuleTemplate(cons
 }
 
 /**
- * @summary Updates a data quality monitor.
+ * @summary Updates a data quality scan.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param tmpReq UpdateDataQualityScanRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -25022,9 +26995,9 @@ UpdateDataQualityScanResponse Client::updateDataQualityScanWithOptions(const Upd
 }
 
 /**
- * @summary Updates a data quality monitor.
+ * @summary Updates a data quality scan.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this feature.
  *
  * @param request UpdateDataQualityScanRequest
  * @return UpdateDataQualityScanResponse
@@ -25035,9 +27008,9 @@ UpdateDataQualityScanResponse Client::updateDataQualityScan(const UpdateDataQual
 }
 
 /**
- * @summary Updates a data quality rule template in a project
+ * @summary Updates the configuration of a data quality rule template in a specified workspace.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request UpdateDataQualityTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -25082,9 +27055,9 @@ UpdateDataQualityTemplateResponse Client::updateDataQualityTemplateWithOptions(c
 }
 
 /**
- * @summary Updates a data quality rule template in a project
+ * @summary Updates the configuration of a data quality rule template in a specified workspace.
  *
- * @description DataWorks Basic Edition or a higher edition is required.
+ * @description You must purchase DataWorks Basic Edition or higher to use this operation.
  *
  * @param request UpdateDataQualityTemplateRequest
  * @return UpdateDataQualityTemplateResponse
@@ -25095,11 +27068,11 @@ UpdateDataQualityTemplateResponse Client::updateDataQualityTemplate(const Update
 }
 
 /**
- * @summary Modifies a specified data source based on the data source ID.
+ * @summary Updates the data source with the specified ID.
  *
- * @description 1. DataWorks Basic Edition or later is required.
+ * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  * 2. You must have at least one of the following roles in the DataWorks workspace:
- * - Tenant Owner, Tenant Administrator, Workspace Administrator, Project Owner, or O&M Engineer.
+ * - tenant owner, tenant administrator, workspace administrator, project owner, or operator.
  *
  * @param request UpdateDataSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -25146,11 +27119,11 @@ UpdateDataSourceResponse Client::updateDataSourceWithOptions(const UpdateDataSou
 }
 
 /**
- * @summary Modifies a specified data source based on the data source ID.
+ * @summary Updates the data source with the specified ID.
  *
- * @description 1. DataWorks Basic Edition or later is required.
+ * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  * 2. You must have at least one of the following roles in the DataWorks workspace:
- * - Tenant Owner, Tenant Administrator, Workspace Administrator, Project Owner, or O&M Engineer.
+ * - tenant owner, tenant administrator, workspace administrator, project owner, or operator.
  *
  * @param request UpdateDataSourceRequest
  * @return UpdateDataSourceResponse
@@ -25431,7 +27404,7 @@ UpdateFileResponse Client::updateFile(const UpdateFileRequest &request) {
 }
 
 /**
- * @summary Invoke UpdateFolder to update the folder information.
+ * @summary Updates the information about a folder.
  *
  * @param request UpdateFolderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -25474,7 +27447,7 @@ UpdateFolderResponse Client::updateFolderWithOptions(const UpdateFolderRequest &
 }
 
 /**
- * @summary Invoke UpdateFolder to update the folder information.
+ * @summary Updates the information about a folder.
  *
  * @param request UpdateFolderRequest
  * @return UpdateFolderResponse
@@ -25485,7 +27458,7 @@ UpdateFolderResponse Client::updateFolder(const UpdateFolderRequest &request) {
 }
 
 /**
- * @summary Updates the basic information about a user-defined function (UDF) in Data Studio. This API operation performs an incremental update. The update information is described by using FlowSpec.
+ * @summary Updates the information of a user-defined function (UDF). Updates are applied incrementally and described in the FlowSpec format.
  *
  * @param request UpdateFunctionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -25524,7 +27497,7 @@ UpdateFunctionResponse Client::updateFunctionWithOptions(const UpdateFunctionReq
 }
 
 /**
- * @summary Updates the basic information about a user-defined function (UDF) in Data Studio. This API operation performs an incremental update. The update information is described by using FlowSpec.
+ * @summary Updates the information of a user-defined function (UDF). Updates are applied incrementally and described in the FlowSpec format.
  *
  * @param request UpdateFunctionRequest
  * @return UpdateFunctionResponse
@@ -25535,7 +27508,61 @@ UpdateFunctionResponse Client::updateFunction(const UpdateFunctionRequest &reque
 }
 
 /**
- * @summary Reports the check result of an extension point event message through a callback.
+ * @summary Updates the code repository configuration.
+ *
+ * @param request UpdateGitRepositoryRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateGitRepositoryResponse
+ */
+UpdateGitRepositoryResponse Client::updateGitRepositoryWithOptions(const UpdateGitRepositoryRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasConnectionProperties()) {
+    body["ConnectionProperties"] = request.getConnectionProperties();
+  }
+
+  if (!!request.hasConnectionPropertiesMode()) {
+    body["ConnectionPropertiesMode"] = request.getConnectionPropertiesMode();
+  }
+
+  if (!!request.hasId()) {
+    body["Id"] = request.getId();
+  }
+
+  if (!!request.hasProjectId()) {
+    body["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "UpdateGitRepository"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateGitRepositoryResponse>();
+}
+
+/**
+ * @summary Updates the code repository configuration.
+ *
+ * @param request UpdateGitRepositoryRequest
+ * @return UpdateGitRepositoryResponse
+ */
+UpdateGitRepositoryResponse Client::updateGitRepository(const UpdateGitRepositoryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateGitRepositoryWithOptions(request, runtime);
+}
+
+/**
+ * @summary Reports the check result for an extension point message to DataWorks.
  *
  * @param request UpdateIDEEventResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -25578,7 +27605,7 @@ UpdateIDEEventResultResponse Client::updateIDEEventResultWithOptions(const Updat
 }
 
 /**
- * @summary Reports the check result of an extension point event message through a callback.
+ * @summary Reports the check result for an extension point message to DataWorks.
  *
  * @param request UpdateIDEEventResultRequest
  * @return UpdateIDEEventResultResponse
@@ -25695,7 +27722,7 @@ UpdateImageResponse Client::updateImage(const UpdateImageRequest &request) {
 /**
  * @summary Updates the editable information of a knowledge base.
  *
- * @description Updates a knowledge base. The tenant and caller identities are determined by the POP authentication context.
+ * @description Updates a knowledge base. The tenant and caller identity are determined by the POP authentication context.
  *
  * @param request UpdateKnowledgeBaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -25736,7 +27763,7 @@ UpdateKnowledgeBaseResponse Client::updateKnowledgeBaseWithOptions(const UpdateK
 /**
  * @summary Updates the editable information of a knowledge base.
  *
- * @description Updates a knowledge base. The tenant and caller identities are determined by the POP authentication context.
+ * @description Updates a knowledge base. The tenant and caller identity are determined by the POP authentication context.
  *
  * @param request UpdateKnowledgeBaseRequest
  * @return UpdateKnowledgeBaseResponse
@@ -25845,7 +27872,7 @@ UpdateKnowledgeBaseBuildTaskResponse Client::updateKnowledgeBaseBuildTask(const 
 /**
  * @summary Updates the name, description, or content of a document or semantic model.
  *
- * @description Updates a knowledge object. The tenant and caller identities are determined by the POP authentication context.
+ * @description Updates a knowledge object. The tenant and caller identity are determined by the POP authentication context.
  *
  * @param tmpReq UpdateKnowledgeObjectRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -25916,7 +27943,7 @@ UpdateKnowledgeObjectResponse Client::updateKnowledgeObjectWithOptions(const Upd
 /**
  * @summary Updates the name, description, or content of a document or semantic model.
  *
- * @description Updates a knowledge object. The tenant and caller identities are determined by the POP authentication context.
+ * @description Updates a knowledge object. The tenant and caller identity are determined by the POP authentication context.
  *
  * @param request UpdateKnowledgeObjectRequest
  * @return UpdateKnowledgeObjectResponse
@@ -25929,7 +27956,7 @@ UpdateKnowledgeObjectResponse Client::updateKnowledgeObject(const UpdateKnowledg
 /**
  * @summary Updates the name, description, or supported connector configuration of a knowledge source.
  *
- * @description Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
+ * @description Manages knowledge sources in a knowledge base. The identity is determined by the POP context. Credentials are omitted from query responses.
  *
  * @param tmpReq UpdateKnowledgeSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -26000,7 +28027,7 @@ UpdateKnowledgeSourceResponse Client::updateKnowledgeSourceWithOptions(const Upd
 /**
  * @summary Updates the name, description, or supported connector configuration of a knowledge source.
  *
- * @description Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
+ * @description Manages knowledge sources in a knowledge base. The identity is determined by the POP context. Credentials are omitted from query responses.
  *
  * @param request UpdateKnowledgeSourceRequest
  * @return UpdateKnowledgeSourceResponse
@@ -26347,9 +28374,9 @@ UpdateNodeResponse Client::updateNode(const UpdateNodeRequest &request) {
 }
 
 /**
- * @summary Updates a parameter. This operation performs an incremental update and modifies only the specified fields.
+ * @summary Updates a parameter. This is an incremental update that modifies only the specified fields.
  *
- * @description This operation is available only in DataWorks Professional Edition and later.
+ * @description DataWorks Professional Edition or higher is required.
  *
  * @param tmpReq UpdateParameterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -26398,9 +28425,9 @@ UpdateParameterResponse Client::updateParameterWithOptions(const UpdateParameter
 }
 
 /**
- * @summary Updates a parameter. This operation performs an incremental update and modifies only the specified fields.
+ * @summary Updates a parameter. This is an incremental update that modifies only the specified fields.
  *
- * @description This operation is available only in DataWorks Professional Edition and later.
+ * @description DataWorks Professional Edition or higher is required.
  *
  * @param request UpdateParameterRequest
  * @return UpdateParameterResponse
@@ -26503,9 +28530,9 @@ UpdateProcessDefinitionResponse Client::updateProcessDefinition(const UpdateProc
 }
 
 /**
- * @summary This operation updates a DataWorks workspace.
+ * @summary Updates a DataWorks workspace.
  *
- * @description This feature requires DataWorks Basic Edition or a later version.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  *
  * @param request UpdateProjectRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -26560,9 +28587,9 @@ UpdateProjectResponse Client::updateProjectWithOptions(const UpdateProjectReques
 }
 
 /**
- * @summary This operation updates a DataWorks workspace.
+ * @summary Updates a DataWorks workspace.
  *
- * @description This feature requires DataWorks Basic Edition or a later version.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  *
  * @param request UpdateProjectRequest
  * @return UpdateProjectResponse
@@ -26574,6 +28601,8 @@ UpdateProjectResponse Client::updateProject(const UpdateProjectRequest &request)
 
 /**
  * @summary Updates the permissions of a custom role in a workspace.
+ *
+ * @description The caller must have role management permissions for the target workspace. If you call this operation as a RAM user or RAM role, you must also be granted the `dataworks:UpdateProjectRole` permission.
  *
  * @param tmpReq UpdateProjectRoleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -26626,12 +28655,160 @@ UpdateProjectRoleResponse Client::updateProjectRoleWithOptions(const UpdateProje
 /**
  * @summary Updates the permissions of a custom role in a workspace.
  *
+ * @description The caller must have role management permissions for the target workspace. If you call this operation as a RAM user or RAM role, you must also be granted the `dataworks:UpdateProjectRole` permission.
+ *
  * @param request UpdateProjectRoleRequest
  * @return UpdateProjectRoleResponse
  */
 UpdateProjectRoleResponse Client::updateProjectRole(const UpdateProjectRoleRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateProjectRoleWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates a local document knowledge resource file.
+ *
+ * @description Replaces the content of an existing resource file. The maximum file size is 10 MiB. A success response indicates that the upload task is accepted. You can call the GetReferenceFile operation to query the final status. If the task fails, the original content is retained. Upload tasks for the same file in the same object are mutually exclusive.
+ *
+ * @param request UpdateReferenceFileRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateReferenceFileResponse
+ */
+UpdateReferenceFileResponse Client::updateReferenceFileWithOptions(const UpdateReferenceFileRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasFileName()) {
+    body["FileName"] = request.getFileName();
+  }
+
+  if (!!request.hasObjectId()) {
+    body["ObjectId"] = request.getObjectId();
+  }
+
+  if (!!request.hasResourceFile()) {
+    body["ResourceFile"] = request.getResourceFile();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateReferenceFile"},
+    {"version" , "2024-05-18"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateReferenceFileResponse>();
+}
+
+/**
+ * @summary Updates a local document knowledge resource file.
+ *
+ * @description Replaces the content of an existing resource file. The maximum file size is 10 MiB. A success response indicates that the upload task is accepted. You can call the GetReferenceFile operation to query the final status. If the task fails, the original content is retained. Upload tasks for the same file in the same object are mutually exclusive.
+ *
+ * @param request UpdateReferenceFileRequest
+ * @return UpdateReferenceFileResponse
+ */
+UpdateReferenceFileResponse Client::updateReferenceFile(const UpdateReferenceFileRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateReferenceFileWithOptions(request, runtime);
+}
+
+UpdateReferenceFileResponse Client::updateReferenceFileAdvance(const UpdateReferenceFileAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  // Step 0: init client
+  if (Darabonba::isNull(_credential)) {
+    throw ClientException(json({
+      {"code" , "InvalidCredentials"},
+      {"message" , "Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details."}
+    }).get<map<string, string>>());
+  }
+
+  CredentialModel credentialModel = _credential->getCredential();
+  string accessKeyId = credentialModel.getAccessKeyId();
+  string accessKeySecret = credentialModel.getAccessKeySecret();
+  string securityToken = credentialModel.getSecurityToken();
+  string credentialType = credentialModel.getType();
+  string openPlatformEndpoint = _openPlatformEndpoint;
+  if (Darabonba::isNull(openPlatformEndpoint) || openPlatformEndpoint == "") {
+    openPlatformEndpoint = "openplatform.aliyuncs.com";
+  }
+
+  if (Darabonba::isNull(credentialType)) {
+    credentialType = "access_key";
+  }
+
+  AlibabaCloud::OpenApi::Utils::Models::Config authConfig = AlibabaCloud::OpenApi::Utils::Models::Config(json({
+    {"accessKeyId" , accessKeyId},
+    {"accessKeySecret" , accessKeySecret},
+    {"securityToken" , securityToken},
+    {"type" , credentialType},
+    {"endpoint" , openPlatformEndpoint},
+    {"protocol" , _protocol},
+    {"regionId" , _regionId}
+  }).get<map<string, string>>());
+  shared_ptr<OpenApiClient> authClient = make_shared<OpenApiClient>(authConfig);
+  map<string, string> authRequest = json({
+    {"Product" , "dataworks-public"},
+    {"RegionId" , _regionId}
+  }).get<map<string, string>>();
+  OpenApiRequest authReq = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(authRequest)}
+  }).get<map<string, map<string, string>>>());
+  Params authParams = Params(json({
+    {"action" , "AuthorizeFileUpload"},
+    {"version" , "2019-12-19"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  json authResponse = {};
+  Darabonba::Http::FileField fileObj = FileField();
+  json ossHeader = {};
+  json tmpBody = {};
+  bool useAccelerate = false;
+  map<string, string> authResponseBody = {};
+  UpdateReferenceFileRequest updateReferenceFileReq = UpdateReferenceFileRequest();
+  Utils::Utils::convert(request, updateReferenceFileReq);
+  if (!!request.hasResourceFileObject()) {
+    authResponse = authClient->callApi(authParams, authReq, runtime);
+    tmpBody = json(authResponse.at("body"));
+    useAccelerate = Darabonba::Convert::boolVal(tmpBody.at("UseAccelerate"));
+    authResponseBody = Utils::Utils::stringifyMapValue(tmpBody);
+    fileObj = FileField(json({
+      {"filename" , authResponseBody.at("ObjectKey")},
+      {"content" , request.getResourceFileObject()},
+      {"contentType" , ""}
+    }));
+    ossHeader = json({
+      {"host" , authResponseBody.at("Endpoint")},
+      {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
+      {"policy" , authResponseBody.at("EncodedPolicy")},
+      {"Signature" , authResponseBody.at("Signature")},
+      {"key" , authResponseBody.at("ObjectKey")},
+      {"file" , fileObj},
+      {"success_action_status" , "201"}
+    });
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
+    updateReferenceFileReq.setResourceFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
+  }
+
+  UpdateReferenceFileResponse updateReferenceFileResp = updateReferenceFileWithOptions(updateReferenceFileReq, runtime);
+  return updateReferenceFileResp;
 }
 
 /**
@@ -26758,7 +28935,7 @@ UpdateResourceResponse Client::updateResourceAdvance(const UpdateResourceAdvance
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -26766,7 +28943,7 @@ UpdateResourceResponse Client::updateResourceAdvance(const UpdateResourceAdvance
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     updateResourceReq.setResourceFile(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -26883,14 +29060,14 @@ UpdateRouteResponse Client::updateRoute(const UpdateRouteRequest &request) {
 }
 
 /**
- * @summary To modify the configuration of an existing security policy, you must be both a DataWorks tenant administrator and a security administrator.
+ * @summary Updates the configuration of an existing security policy. Requires DataWorks tenant administrator and security administrator permissions.
  *
- * @description ## Usage
- * - Use this API to update a specified security policy, including its name, description, associated workspace IDs, and policy content.
- * - You cannot modify some properties of default system policies, such as the schema name and control module.
- * - When `ControlDwScope` is set to `Workspace`, use the `Workspaces` parameter to associate the policy with specific workspaces.
- * - When updating the policy content (`Content`), ensure that the provided controllers (`Controllers`) conform to the requirements of the selected schema.
- * - The optional `ClientToken` parameter ensures request idempotence.
+ * @description ## Before you begin
+ * Activate DataWorks in the target region and use an identity with tenant-level security policy management permissions to call this operation. Obtain the policy ID of the current tenant from `PagingInfo.SecurityStrategies[].Id` in the response of [ListSecurityStrategies](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListSecurityStrategies), and then verify the scope and configuration of the existing policy by calling [GetSecurityStrategy](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetSecurityStrategy).
+ * ## Update rules
+ * - For workspace-level policies, submit the updated complete list of workspace IDs in `Workspaces`. To retain the existing scope, pass back the original list. For tenant-level policies, `Workspaces` must not contain any workspaces.
+ * - For system default policies, only `Content.Controllers` can be adjusted in the control configuration. When updating control items, `Controllers` must comply with the schema used by the policy.
+ * - You can use `ClientToken` to ensure request idempotence.
  *
  * @param tmpReq UpdateSecurityStrategyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -26951,14 +29128,14 @@ UpdateSecurityStrategyResponse Client::updateSecurityStrategyWithOptions(const U
 }
 
 /**
- * @summary To modify the configuration of an existing security policy, you must be both a DataWorks tenant administrator and a security administrator.
+ * @summary Updates the configuration of an existing security policy. Requires DataWorks tenant administrator and security administrator permissions.
  *
- * @description ## Usage
- * - Use this API to update a specified security policy, including its name, description, associated workspace IDs, and policy content.
- * - You cannot modify some properties of default system policies, such as the schema name and control module.
- * - When `ControlDwScope` is set to `Workspace`, use the `Workspaces` parameter to associate the policy with specific workspaces.
- * - When updating the policy content (`Content`), ensure that the provided controllers (`Controllers`) conform to the requirements of the selected schema.
- * - The optional `ClientToken` parameter ensures request idempotence.
+ * @description ## Before you begin
+ * Activate DataWorks in the target region and use an identity with tenant-level security policy management permissions to call this operation. Obtain the policy ID of the current tenant from `PagingInfo.SecurityStrategies[].Id` in the response of [ListSecurityStrategies](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListSecurityStrategies), and then verify the scope and configuration of the existing policy by calling [GetSecurityStrategy](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetSecurityStrategy).
+ * ## Update rules
+ * - For workspace-level policies, submit the updated complete list of workspace IDs in `Workspaces`. To retain the existing scope, pass back the original list. For tenant-level policies, `Workspaces` must not contain any workspaces.
+ * - For system default policies, only `Content.Controllers` can be adjusted in the control configuration. When updating control items, `Controllers` must comply with the schema used by the policy.
+ * - You can use `ClientToken` to ensure request idempotence.
  *
  * @param request UpdateSecurityStrategyRequest
  * @return UpdateSecurityStrategyResponse
@@ -26971,7 +29148,7 @@ UpdateSecurityStrategyResponse Client::updateSecurityStrategy(const UpdateSecuri
 /**
  * @summary Updates the configuration of a specified personal development environment instance.
  *
- * @description Updates the configuration of a specified personal development environment (ServerIDE) instance. You can modify the CU, image, instance name, VPC, dataset, and credential configurations. If the CU and image parameters are not specified, the existing instance configurations are retained.
+ * @description Updates the configuration of the specified personal development environment (ServerIDE) instance. You can change the number of compute units (CUs), image, instance name, virtual private cloud (VPC), datasets, and credential configuration. If the CU and image parameters are omitted, the instance retains its current settings for both.
  *
  * @param tmpReq UpdateServerIdeInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -27052,7 +29229,7 @@ UpdateServerIdeInstanceResponse Client::updateServerIdeInstanceWithOptions(const
 /**
  * @summary Updates the configuration of a specified personal development environment instance.
  *
- * @description Updates the configuration of a specified personal development environment (ServerIDE) instance. You can modify the CU, image, instance name, VPC, dataset, and credential configurations. If the CU and image parameters are not specified, the existing instance configurations are retained.
+ * @description Updates the configuration of the specified personal development environment (ServerIDE) instance. You can change the number of compute units (CUs), image, instance name, virtual private cloud (VPC), datasets, and credential configuration. If the CU and image parameters are omitted, the instance retains its current settings for both.
  *
  * @param request UpdateServerIdeInstanceRequest
  * @return UpdateServerIdeInstanceResponse
@@ -27063,10 +29240,10 @@ UpdateServerIdeInstanceResponse Client::updateServerIdeInstance(const UpdateServ
 }
 
 /**
- * @summary Updates a specified Skill and generates a new version.
+ * @summary Updates a specified skill and generates a new version.
  *
  * @description ## Request description
- * This API allows you to update an existing Skill and create a new version based on the current highest version or a specified version. Fields not provided in the request retain their original values. You can update the Skill content by providing either `SkillMdOverride` or `BundleUrl`. You can also set additional information such as the visibility scope.
+ * This API allows you to update an existing skill and create a new version based on the current highest version or a specified version. Fields that are not provided in the request remain unchanged. You can update the skill content by providing either `SkillMdOverride` or `BundleUrl`. Additionally, you can configure extra information such as the visibility scope.
  *
  * @param tmpReq UpdateSkillRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -27105,6 +29282,10 @@ UpdateSkillResponse Client::updateSkillWithOptions(const UpdateSkillRequest &tmp
     body["Name"] = request.getName();
   }
 
+  if (!!request.hasPublishImmediately()) {
+    body["PublishImmediately"] = request.getPublishImmediately();
+  }
+
   if (!!request.hasSkillMdOverride()) {
     body["SkillMdOverride"] = request.getSkillMdOverride();
   }
@@ -27135,10 +29316,10 @@ UpdateSkillResponse Client::updateSkillWithOptions(const UpdateSkillRequest &tmp
 }
 
 /**
- * @summary Updates a specified Skill and generates a new version.
+ * @summary Updates a specified skill and generates a new version.
  *
  * @description ## Request description
- * This API allows you to update an existing Skill and create a new version based on the current highest version or a specified version. Fields not provided in the request retain their original values. You can update the Skill content by providing either `SkillMdOverride` or `BundleUrl`. You can also set additional information such as the visibility scope.
+ * This API allows you to update an existing skill and create a new version based on the current highest version or a specified version. Fields that are not provided in the request remain unchanged. You can update the skill content by providing either `SkillMdOverride` or `BundleUrl`. Additionally, you can configure extra information such as the visibility scope.
  *
  * @param request UpdateSkillRequest
  * @return UpdateSkillResponse
@@ -27149,9 +29330,10 @@ UpdateSkillResponse Client::updateSkill(const UpdateSkillRequest &request) {
 }
 
 /**
- * @summary Updates the business metadata of a table in Data Map. Currently, only the table usage description and custom attributes can be updated.
+ * @summary Updates the business metadata of a table in DataWorks Data Map. Currently, only the readme and custom attributes of the table can be updated.
  *
- * @description 1. You must have DataWorks Basic Edition or a higher edition to use this feature.
+ * @description 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this operation.
+ * Before you call this operation, call [GetTable](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetTable) in the target region to verify the target table and the returned Table.Id, and then set Id to this value. The caller must have the permissions to edit the business metadata of the table. To update only custom attributes, pass CustomAttributes and omit Readme to retain the existing readme.
  *
  * @param tmpReq UpdateTableBusinessMetadataRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -27196,9 +29378,10 @@ UpdateTableBusinessMetadataResponse Client::updateTableBusinessMetadataWithOptio
 }
 
 /**
- * @summary Updates the business metadata of a table in Data Map. Currently, only the table usage description and custom attributes can be updated.
+ * @summary Updates the business metadata of a table in DataWorks Data Map. Currently, only the readme and custom attributes of the table can be updated.
  *
- * @description 1. You must have DataWorks Basic Edition or a higher edition to use this feature.
+ * @description 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this operation.
+ * Before you call this operation, call [GetTable](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetTable) in the target region to verify the target table and the returned Table.Id, and then set Id to this value. The caller must have the permissions to edit the business metadata of the table. To update only custom attributes, pass CustomAttributes and omit Readme to retain the existing readme.
  *
  * @param request UpdateTableBusinessMetadataRequest
  * @return UpdateTableBusinessMetadataResponse
@@ -27209,7 +29392,7 @@ UpdateTableBusinessMetadataResponse Client::updateTableBusinessMetadata(const Up
 }
 
 /**
- * @summary Updates a specified node. The modifications are synchronized to Data Studio, where a new saved version is created.
+ * @summary Updates a specified task. The modifications are synchronized to Data Studio, and a new saved version is created.
  *
  * @param tmpReq UpdateTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -27346,7 +29529,7 @@ UpdateTaskResponse Client::updateTaskWithOptions(const UpdateTaskRequest &tmpReq
 }
 
 /**
- * @summary Updates a specified node. The modifications are synchronized to Data Studio, where a new saved version is created.
+ * @summary Updates a specified task. The modifications are synchronized to Data Studio, and a new saved version is created.
  *
  * @param request UpdateTaskRequest
  * @return UpdateTaskResponse
@@ -27357,13 +29540,13 @@ UpdateTaskResponse Client::updateTask(const UpdateTaskRequest &request) {
 }
 
 /**
- * @summary Asynchronously updates a specified node and syncs the updates to Data Studio to generate a new saved version.
+ * @summary Asynchronously updates a specified node and synchronizes the changes to DataStudio to create a new saved version.
  *
  * @description ## Request description
- * - This API operation is asynchronous. You must call the `GetUpdateTaskResult` operation to poll the update result.
- * - This API operation is used to update the information of a specified node, including but not limited to the node name, description, and owner.
- * - The modifications are synced to Data Studio, and a new saved version is generated in Data Studio.
- * - You can set detailed parameters such as the trigger mode, runtime environment configuration, and dependencies of the node.
+ * - This API operation is asynchronous. You must call the GetUpdateTaskResult operation to poll the update result.
+ * - This API operation updates the information of a specified node, including but not limited to the node name, description, and owner.
+ * - The modifications are synchronized to Data Studio, and a new saved version is created in Data Studio.
+ * - You can configure detailed parameters such as the trigger mode, runtime environment configurations, and dependencies of the node.
  *
  * @param tmpReq UpdateTaskAsyncRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -27500,13 +29683,13 @@ UpdateTaskAsyncResponse Client::updateTaskAsyncWithOptions(const UpdateTaskAsync
 }
 
 /**
- * @summary Asynchronously updates a specified node and syncs the updates to Data Studio to generate a new saved version.
+ * @summary Asynchronously updates a specified node and synchronizes the changes to DataStudio to create a new saved version.
  *
  * @description ## Request description
- * - This API operation is asynchronous. You must call the `GetUpdateTaskResult` operation to poll the update result.
- * - This API operation is used to update the information of a specified node, including but not limited to the node name, description, and owner.
- * - The modifications are synced to Data Studio, and a new saved version is generated in Data Studio.
- * - You can set detailed parameters such as the trigger mode, runtime environment configuration, and dependencies of the node.
+ * - This API operation is asynchronous. You must call the GetUpdateTaskResult operation to poll the update result.
+ * - This API operation updates the information of a specified node, including but not limited to the node name, description, and owner.
+ * - The modifications are synchronized to Data Studio, and a new saved version is created in Data Studio.
+ * - You can configure detailed parameters such as the trigger mode, runtime environment configurations, and dependencies of the node.
  *
  * @param request UpdateTaskAsyncRequest
  * @return UpdateTaskAsyncResponse
@@ -27517,9 +29700,9 @@ UpdateTaskAsyncResponse Client::updateTaskAsync(const UpdateTaskAsyncRequest &re
 }
 
 /**
- * @summary Updates the properties of multiple task instances in batches, including the priority, scheduling resource group, and data source.
+ * @summary Updates the attributes of multiple task instances, including the priority, scheduling resource group, and data source.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this operation.
+ * @description To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
  *
  * @param tmpReq UpdateTaskInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -27560,9 +29743,9 @@ UpdateTaskInstancesResponse Client::updateTaskInstancesWithOptions(const UpdateT
 }
 
 /**
- * @summary Updates the properties of multiple task instances in batches, including the priority, scheduling resource group, and data source.
+ * @summary Updates the attributes of multiple task instances, including the priority, scheduling resource group, and data source.
  *
- * @description You must purchase DataWorks Basic Edition or later to use this operation.
+ * @description To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
  *
  * @param request UpdateTaskInstancesRequest
  * @return UpdateTaskInstancesResponse
@@ -27659,9 +29842,9 @@ UpdateUdfFileResponse Client::updateUdfFile(const UpdateUdfFileRequest &request)
 }
 
 /**
- * @summary Performs a full update of the specified workflow. The owner, data source, scheduling resource group, description, and trigger run mode (normal, dry run, or paused) can be synchronized to Data Studio.
+ * @summary Updates a specified workflow by using a full update. The following fields can be synchronously updated in DataStudio: owner, data source, scheduling resource group, description, and trigger run mode (normal, dry run, or paused).
  *
- * @description You must purchase DataWorks Basic Edition or later to use this operation.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  *
  * @param tmpReq UpdateWorkflowRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -27762,9 +29945,9 @@ UpdateWorkflowResponse Client::updateWorkflowWithOptions(const UpdateWorkflowReq
 }
 
 /**
- * @summary Performs a full update of the specified workflow. The owner, data source, scheduling resource group, description, and trigger run mode (normal, dry run, or paused) can be synchronized to Data Studio.
+ * @summary Updates a specified workflow by using a full update. The following fields can be synchronously updated in DataStudio: owner, data source, scheduling resource group, description, and trigger run mode (normal, dry run, or paused).
  *
- * @description You must purchase DataWorks Basic Edition or later to use this operation.
+ * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
  *
  * @param request UpdateWorkflowRequest
  * @return UpdateWorkflowResponse
@@ -27831,19 +30014,19 @@ UpdateWorkflowDefinitionResponse Client::updateWorkflowDefinition(const UpdateWo
 }
 
 /**
- * @summary Issues a file upload URL for an agent session and confirms that the file has been written to the session instance for use in later messages. This operation is available during a canary release. Before calling it, make sure the canary release is enabled for your account and the target region.
+ * @summary Issues a file upload URL for an agent session and confirms writing the file to the session instance for reference in subsequent conversations. This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for your account and the target region.
  *
- * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
- * Uploads a local file to an agent session that the current caller has access to, and references the file in the conversation. The size of a single file ranges from 1 byte to 10,485,760 bytes (10 MiB). The caller must have access permissions to the target session and the dataworks:UploadAgentSessionFile permission.
+ * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for your account and the target region.
+ * Uploads a local file to an agent session that the caller has access to, and references the file in the conversation. The size of a single file ranges from 1 byte to 10,485,760 bytes (10 MiB). The caller must have access permissions to the target session and the dataworks:UploadAgentSessionFile permission.
  * Call sequence.
- * 1. Use the SessionId of an existing session, set UploadMode to prepare, and pass the original file name, the byte count Size, and the 32-character lowercase hexadecimal ContentMd5 of the original bytes. The prepare step returns UploadId and Signature, issuing only the upload URL without starting a cold session instance.
- * 2. Within the validity period of the signature, send an HTTP PUT request to Signature.Url with the original file bytes as the request body, using all the request headers returned in Signature.Headers. The URL and request headers must be used exactly as provided. The ContentMd5 parameter is in hexadecimal format, while the Content-MD5 signature header is Base64-encoded. The two are not interchangeable. The signature is valid for 5 minutes. For the exact expiration time, see ExpiresAt.
- * 3. After the PUT request succeeds, set UploadMode to complete, pass the UploadId returned by prepare, and keep SessionId, Name, Size, and ContentMd5 consistent. The server resumes the session, and the runtime within the instance downloads the staged object, verifies the size and MD5, writes it to the working directory, and returns Id, Name, RelativePath, and Size. Repeated complete calls use the same UploadId. The same attachment receipt is returned only when the existing file content is identical.
- * 4. Call PromptAgentSession, add a content block with Type set to resource_link, Name set to the original file name, and Uri set to dataagent-attachment: followed by RelativePath in Params.Prompt, and send it along with the text content block. The backend resolves the reference to the working directory of the session based on the current authenticated session.
- * For the sample file sample.csv, the original bytes are hello followed by a line feed, Size is 6, and ContentMd5 is b1946ac92492d2347c6235b4d2611184. The SessionId example session and the upload identifier examples are used only to illustrate the parameter structure. Actual calls must use a created session and the values returned by prepare. The Signature.Url example is used only to illustrate the format. The actual PUT request must use the complete signed URL returned by the current prepare call.
+ * 1. Use the SessionId of an existing session, set UploadMode to prepare, and pass the original file name, the byte size Size, and the 32-character lowercase hexadecimal ContentMd5 of the original bytes. The prepare mode returns UploadId and Signature. It only issues an upload URL and does not start a cold session instance.
+ * 2. Within the validity period of the signature, send an HTTP PUT request to Signature.Url. Set the request body to the original bytes of the file and use all the request headers returned in Signature.Headers. The URL and request headers must be used exactly as returned. The ContentMd5 parameter is in hexadecimal format, whereas the Content-MD5 signature header is Base64-encoded. The two formats are not interchangeable. The signature is valid for 5 minutes. For the exact expiration time, see ExpiresAt.
+ * 3. After the PUT request succeeds, set UploadMode to complete, pass the UploadId returned by prepare, and keep SessionId, Name, Size, and ContentMd5 consistent. The server resumes the session. The runtime in the instance downloads the staged object, verifies the size and MD5 hash, writes the file to the working directory, and returns Id, Name, RelativePath, and Size. Repeated complete calls use the same UploadId. The same attachment receipt is returned only when the existing file content is identical.
+ * 4. Call PromptAgentSession. Add a content block with Type set to resource_link, Name set to the original file name, and Uri set to dataagent-attachment: followed by RelativePath in Params.Prompt, and send it together with the text content block. The backend resolves the reference to the working directory of the session based on the current authenticated session.
+ * For the sample file sample.csv, the original bytes are hello followed by a line feed. Size is 6, and ContentMd5 is b1946ac92492d2347c6235b4d2611184. The SessionId example session and the upload identifier examples are used only to illustrate the parameter structure. For actual calls, you must use a created session and the values returned by prepare. The Signature.Url example is used only to illustrate the format. For the actual PUT request, you must use the complete signed URL returned by the current prepare call.
  * Error handling.
- * You must check the outer POP/BFF failures, JsonRpcResponse.Error, and the expected result fields simultaneously. Missing upload stages or size limit exceedances may result in an HTTP 400 response from the gateway, such as MissingUploadMode or InvalidSize. Business rejections such as object not found or metadata mismatch return an HTTP 400 response with a general Code 400 in the public POP, and the Message retains the actual business code, such as SESSION_ATTACHMENT_OBJECT_MISMATCH. Dependency failures, HTTP 5xx errors, timeouts, and unknown execution results must not be treated as parameter rejections or successful uploads, and automatic write retries must not be performed. When the result is unknown, retain the original upload metadata and UploadId, and verify the result first.
- * This API operation does not accept ContentBase64. Signature expiration only invalidates the upload authorization and does not indicate that the staged object has been deleted. This description does not guarantee an automatic cleanup cycle for the object.
+ * You must check the outer POP/BFF failures, JsonRpcResponse.Error, and the expected result fields at the same time. Missing upload stages or oversized files may result in an HTTP 400 error returned by the gateway, such as MissingUploadMode or InvalidSize. Business rejections such as non-existent objects or metadata mismatches return an HTTP 400 error and a general Code 400 in the public POP. The Message field retains the actual business code, such as SESSION_ATTACHMENT_OBJECT_MISMATCH. Dependency failures, HTTP 5xx errors, timeouts, and unknown execution results must not be treated as parameter rejections or successful uploads. Do not automatically retry the write operation. When the result is unknown, retain the original upload metadata and UploadId, and verify the result first.
+ * This API operation does not accept ContentBase64. Signature expiration only invalidates the upload authorization and does not indicate that the staged object is deleted. This documentation does not guarantee an automatic cleanup cycle for objects.
  *
  * @param tmpReq UploadAgentSessionFileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -27888,19 +30071,19 @@ UploadAgentSessionFileResponse Client::uploadAgentSessionFileWithOptions(const U
 }
 
 /**
- * @summary Issues a file upload URL for an agent session and confirms that the file has been written to the session instance for use in later messages. This operation is available during a canary release. Before calling it, make sure the canary release is enabled for your account and the target region.
+ * @summary Issues a file upload URL for an agent session and confirms writing the file to the session instance for reference in subsequent conversations. This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for your account and the target region.
  *
- * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
- * Uploads a local file to an agent session that the current caller has access to, and references the file in the conversation. The size of a single file ranges from 1 byte to 10,485,760 bytes (10 MiB). The caller must have access permissions to the target session and the dataworks:UploadAgentSessionFile permission.
+ * @description This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for your account and the target region.
+ * Uploads a local file to an agent session that the caller has access to, and references the file in the conversation. The size of a single file ranges from 1 byte to 10,485,760 bytes (10 MiB). The caller must have access permissions to the target session and the dataworks:UploadAgentSessionFile permission.
  * Call sequence.
- * 1. Use the SessionId of an existing session, set UploadMode to prepare, and pass the original file name, the byte count Size, and the 32-character lowercase hexadecimal ContentMd5 of the original bytes. The prepare step returns UploadId and Signature, issuing only the upload URL without starting a cold session instance.
- * 2. Within the validity period of the signature, send an HTTP PUT request to Signature.Url with the original file bytes as the request body, using all the request headers returned in Signature.Headers. The URL and request headers must be used exactly as provided. The ContentMd5 parameter is in hexadecimal format, while the Content-MD5 signature header is Base64-encoded. The two are not interchangeable. The signature is valid for 5 minutes. For the exact expiration time, see ExpiresAt.
- * 3. After the PUT request succeeds, set UploadMode to complete, pass the UploadId returned by prepare, and keep SessionId, Name, Size, and ContentMd5 consistent. The server resumes the session, and the runtime within the instance downloads the staged object, verifies the size and MD5, writes it to the working directory, and returns Id, Name, RelativePath, and Size. Repeated complete calls use the same UploadId. The same attachment receipt is returned only when the existing file content is identical.
- * 4. Call PromptAgentSession, add a content block with Type set to resource_link, Name set to the original file name, and Uri set to dataagent-attachment: followed by RelativePath in Params.Prompt, and send it along with the text content block. The backend resolves the reference to the working directory of the session based on the current authenticated session.
- * For the sample file sample.csv, the original bytes are hello followed by a line feed, Size is 6, and ContentMd5 is b1946ac92492d2347c6235b4d2611184. The SessionId example session and the upload identifier examples are used only to illustrate the parameter structure. Actual calls must use a created session and the values returned by prepare. The Signature.Url example is used only to illustrate the format. The actual PUT request must use the complete signed URL returned by the current prepare call.
+ * 1. Use the SessionId of an existing session, set UploadMode to prepare, and pass the original file name, the byte size Size, and the 32-character lowercase hexadecimal ContentMd5 of the original bytes. The prepare mode returns UploadId and Signature. It only issues an upload URL and does not start a cold session instance.
+ * 2. Within the validity period of the signature, send an HTTP PUT request to Signature.Url. Set the request body to the original bytes of the file and use all the request headers returned in Signature.Headers. The URL and request headers must be used exactly as returned. The ContentMd5 parameter is in hexadecimal format, whereas the Content-MD5 signature header is Base64-encoded. The two formats are not interchangeable. The signature is valid for 5 minutes. For the exact expiration time, see ExpiresAt.
+ * 3. After the PUT request succeeds, set UploadMode to complete, pass the UploadId returned by prepare, and keep SessionId, Name, Size, and ContentMd5 consistent. The server resumes the session. The runtime in the instance downloads the staged object, verifies the size and MD5 hash, writes the file to the working directory, and returns Id, Name, RelativePath, and Size. Repeated complete calls use the same UploadId. The same attachment receipt is returned only when the existing file content is identical.
+ * 4. Call PromptAgentSession. Add a content block with Type set to resource_link, Name set to the original file name, and Uri set to dataagent-attachment: followed by RelativePath in Params.Prompt, and send it together with the text content block. The backend resolves the reference to the working directory of the session based on the current authenticated session.
+ * For the sample file sample.csv, the original bytes are hello followed by a line feed. Size is 6, and ContentMd5 is b1946ac92492d2347c6235b4d2611184. The SessionId example session and the upload identifier examples are used only to illustrate the parameter structure. For actual calls, you must use a created session and the values returned by prepare. The Signature.Url example is used only to illustrate the format. For the actual PUT request, you must use the complete signed URL returned by the current prepare call.
  * Error handling.
- * You must check the outer POP/BFF failures, JsonRpcResponse.Error, and the expected result fields simultaneously. Missing upload stages or size limit exceedances may result in an HTTP 400 response from the gateway, such as MissingUploadMode or InvalidSize. Business rejections such as object not found or metadata mismatch return an HTTP 400 response with a general Code 400 in the public POP, and the Message retains the actual business code, such as SESSION_ATTACHMENT_OBJECT_MISMATCH. Dependency failures, HTTP 5xx errors, timeouts, and unknown execution results must not be treated as parameter rejections or successful uploads, and automatic write retries must not be performed. When the result is unknown, retain the original upload metadata and UploadId, and verify the result first.
- * This API operation does not accept ContentBase64. Signature expiration only invalidates the upload authorization and does not indicate that the staged object has been deleted. This description does not guarantee an automatic cleanup cycle for the object.
+ * You must check the outer POP/BFF failures, JsonRpcResponse.Error, and the expected result fields at the same time. Missing upload stages or oversized files may result in an HTTP 400 error returned by the gateway, such as MissingUploadMode or InvalidSize. Business rejections such as non-existent objects or metadata mismatches return an HTTP 400 error and a general Code 400 in the public POP. The Message field retains the actual business code, such as SESSION_ATTACHMENT_OBJECT_MISMATCH. Dependency failures, HTTP 5xx errors, timeouts, and unknown execution results must not be treated as parameter rejections or successful uploads. Do not automatically retry the write operation. When the result is unknown, retain the original upload metadata and UploadId, and verify the result first.
+ * This API operation does not accept ContentBase64. Signature expiration only invalidates the upload authorization and does not indicate that the staged object is deleted. This documentation does not guarantee an automatic cleanup cycle for objects.
  *
  * @param request UploadAgentSessionFileRequest
  * @return UploadAgentSessionFileResponse
@@ -27976,6 +30159,16 @@ UploadSemanticFileResponse Client::uploadSemanticFileWithOptions(const UploadSem
 UploadSemanticFileResponse Client::uploadSemanticFile(const UploadSemanticFileRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return uploadSemanticFileWithOptions(request, runtime);
+}
+
+Darabonba::Json Client::_uploadOSSObject(const string &bucketName, const Darabonba::Json &form, const bool &useAccelerate, const Darabonba::RuntimeOptions &runtime) {
+  string ossPrivateUrl = getOSSPrivateUrl(runtime);
+  if (!Darabonba::isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+    return postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+  }
+
+  form["host"] = Utils::Utils::getEndpoint(Darabonba::Convert::stringVal(form.value("host", Darabonba::Json())), useAccelerate, _endpointType);
+  return _postOSSObject(bucketName, form, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace DataworksPublic20240518

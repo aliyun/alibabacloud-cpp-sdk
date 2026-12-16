@@ -77,11 +77,11 @@ namespace Models
   protected:
     // The alert condition of the data quality monitoring alert rule.
     shared_ptr<string> condition_ {};
-    // The ID of the alert rule.
+    // The ID of the data quality monitoring alert rule. You can obtain the ID from the `PageInfo.DataQualityAlertRules[].Id` parameter returned by the [ListDataQualityAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules) operation.
     shared_ptr<int64_t> id_ {};
     // The alert notification configuration.
     shared_ptr<string> notificationShrink_ {};
-    // The ID of the project.
+    // The ID of the DataWorks workspace.
     shared_ptr<int64_t> projectId_ {};
     // The target of the data quality monitoring alert rule.
     shared_ptr<string> targetShrink_ {};

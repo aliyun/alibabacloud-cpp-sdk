@@ -84,11 +84,11 @@ namespace Models
 
 
   protected:
-    // The business date. The value is a timestamp.
+    // The business date of the temporary workflow instance. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> bizDate_ {};
     // The project environment. Valid values:
-    // - Prod: production.
-    // - Dev: development.
+    // - Prod: Production.
+    // - Dev: Development.
     shared_ptr<string> envType_ {};
     // The name.
     // 
@@ -98,7 +98,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> owner_ {};
-    // The project ID.
+    // The ID of the DataWorks workspace.
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};

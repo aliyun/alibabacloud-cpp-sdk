@@ -103,22 +103,22 @@ namespace Models
 
 
   protected:
-    // The idempotency parameter.
+    // The idempotency token.
     shared_ptr<string> clientToken_ {};
-    // The task ID associated with the alert rule.
+    // The ID of the task with which the alert rule is associated.
     // 
     // This parameter is required.
     shared_ptr<int64_t> DIJobId_ {};
-    // The description of the alert rule.
+    // The description.
     shared_ptr<string> description_ {};
-    // Specifies whether to enable the alert rule. By default, the alert rule is disabled.
+    // Specifies whether the alert rule is enabled. By default, the alert rule is disabled.
     shared_ptr<bool> enabled_ {};
     // The alert metric type. Valid values:
-    // - Heartbeat: task status alert.
-    // - FailoverCount: failover count alert.
-    // - Delay: task latency alert.
-    // - DdlReport: DDL notification.
-    // - ResourceUtilization: resource group utilization.
+    // - Heartbeat: task status alert
+    // - FailoverCount: failover count alert
+    // - Delay: task latency alert
+    // - DdlReport: DDL notification
+    // - ResourceUtilization: resource group utilization
     // 
     // This parameter is required.
     shared_ptr<string> metricType_ {};

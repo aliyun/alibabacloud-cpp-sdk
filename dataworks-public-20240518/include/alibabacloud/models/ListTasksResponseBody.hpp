@@ -187,15 +187,15 @@ namespace Models
         protected:
           // The cron expression. This parameter takes effect only when type is set to Scheduler.
           shared_ptr<string> cron_ {};
-          // The expiration time for periodic triggers. This parameter takes effect only when type is set to Scheduler.
+          // The expiration time for periodic triggering. This parameter takes effect only when type is set to Scheduler.
           // 
           // The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
           shared_ptr<string> endTime_ {};
-          // The running mode upon trigger. This parameter takes effect only when type is set to Scheduler.
+          // The running mode upon triggering. This parameter takes effect only when type is set to Scheduler.
           shared_ptr<string> recurrence_ {};
-          // The effective time for periodic triggers. This parameter takes effect only when type is set to Scheduler.
+          // The time when periodic triggering starts. This parameter applies only when `Type` is set to `Scheduler`.
           // 
-          // The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+          // The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. This example does not include a time zone identifier.
           shared_ptr<string> startTime_ {};
           // The trigger type.
           shared_ptr<string> type_ {};
@@ -248,11 +248,11 @@ namespace Models
 
 
         protected:
-          // The number of compute units (CUs) consumed by the task run configuration.
+          // The compute unit (CU) consumption configured for task execution.
           shared_ptr<string> cu_ {};
-          // The ID of the image configured for the task runtime.
+          // The ID of the image configured for task execution.
           shared_ptr<string> image_ {};
-          // The identifier of the scheduling resource group configured for the task runtime.
+          // The identifier of the scheduling resource group configured for task execution.
           shared_ptr<string> resourceGroupId_ {};
         };
 
@@ -464,9 +464,7 @@ namespace Models
       protected:
         // The baseline ID.
         shared_ptr<int64_t> baselineId_ {};
-        // The creation time.
-        // 
-        // The value is a 13-digit number, such as `1710239005403`.
+        // The creation time of the scheduling task. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
         // The account ID of the user who created the task.
         shared_ptr<string> createUser_ {};
@@ -477,14 +475,13 @@ namespace Models
         // The unique identifier of the task.
         shared_ptr<int64_t> id_ {};
         // The instance generation mode. Valid values:
+        // 
         // - T+1: Generated on the next day.
         // - Immediately: Generated immediately.
         shared_ptr<string> instanceMode_ {};
-        // The modification time.
-        // 
-        // The value is a 13-digit number, such as `1710239005403`.
+        // The last modification time of the scheduling task. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> modifyTime_ {};
-        // The account ID of the user who modified the task.
+        // The account ID of the user who last modified the task.
         shared_ptr<string> modifyUser_ {};
         // The name.
         shared_ptr<string> name_ {};
@@ -494,11 +491,11 @@ namespace Models
         shared_ptr<int32_t> priority_ {};
         // The project environment.
         shared_ptr<string> projectEnv_ {};
-        // The project ID.
+        // The ID of the DataWorks workspace.
         shared_ptr<int64_t> projectId_ {};
         // The retry time interval, in seconds.
         shared_ptr<int32_t> rerunInterval_ {};
-        // The rerun configuration of the task.
+        // The configuration that specifies whether the task can be rerun.
         shared_ptr<string> rerunMode_ {};
         // The number of retries. This parameter takes effect only when the task is configured to allow reruns.
         shared_ptr<int32_t> rerunTimes_ {};
@@ -508,7 +505,7 @@ namespace Models
         shared_ptr<string> scriptParameters_ {};
         // The task execution timeout period, in seconds.
         shared_ptr<int32_t> timeout_ {};
-        // The trigger type of the task.
+        // The task trigger method.
         shared_ptr<Tasks::Trigger> trigger_ {};
         // The task type.
         shared_ptr<string> type_ {};
@@ -555,7 +552,7 @@ namespace Models
       shared_ptr<int32_t> pageSize_ {};
       // The list of tasks.
       shared_ptr<vector<PagingInfo::Tasks>> tasks_ {};
-      // The total number of entries.
+      // The total number of scheduling tasks that match the query conditions.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -580,7 +577,7 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<ListTasksResponseBody::PagingInfo> pagingInfo_ {};
-    // The request ID. You can use this ID to locate logs and troubleshoot issues.
+    // The request ID, which is used to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

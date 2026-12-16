@@ -114,7 +114,7 @@ namespace Models
   protected:
     // The list of parameter IDs.
     shared_ptr<string> idsShrink_ {};
-    // The list of parameter names.
+    // The list of full parameter names to query. Exact match by name.
     shared_ptr<string> namesShrink_ {};
     // The account ID of the owner.
     shared_ptr<string> owner_ {};
@@ -122,19 +122,19 @@ namespace Models
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries to return on each page. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the workspace. You can call the ListProjects operation to obtain the workspace ID.
+    // The ID of the workspace to query. This parameter is required when Scope is set to Project. You can obtain the ID by calling the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) operation.
     shared_ptr<int64_t> projectId_ {};
-    // The scope of the parameter. Default value: Project. Other types are not supported.
+    // The scope of the parameter. Default value: Project. Other types are not currently supported.
     shared_ptr<string> scope_ {};
-    // The list of fields by which to sort the results. Supported fields include modification time and creation time. The format is "SortField+SortOrder(Desc/Asc)". You can omit Asc. Valid values:
+    // The list of fields by which to sort the results. Fields such as modification time and creation time are supported. The format is SortField+SortOrder(Desc/Asc), where Asc can be omitted. Valid values for the sort field:
     // - ModifyTime (Desc/Asc)
     // - CreateTime (Desc/Asc)
     // - Name (Desc/Asc)
     shared_ptr<string> sortBy_ {};
-    // The parameter type. Valid values:
-    // - PlainConstant: plaintext constant.
-    // - SecretConstant: ciphertext constant.
-    // - Variable: variable.
+    // The type of the parameter. Valid values:
+    // - PlainConstant: plaintext constant
+    // - SecretConstant: ciphertext constant
+    // - Variable: variable
     shared_ptr<string> type_ {};
   };
 

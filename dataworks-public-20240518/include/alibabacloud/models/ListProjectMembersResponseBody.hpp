@@ -137,9 +137,9 @@ namespace Models
           shared_ptr<string> name_ {};
           // The type of the workspace role. Valid values:
           // 
-          // - UserCustom: Custom role.
+          // - UserCustom: custom role.
           // 
-          // - System: System role.
+          // - System: system role.
           shared_ptr<string> type_ {};
         };
 
@@ -185,13 +185,13 @@ namespace Models
       protected:
         // The ID of the DataWorks workspace.
         shared_ptr<int64_t> projectId_ {};
-        // The list of workspace roles assigned to the workspace member.
+        // The list of workspace roles granted to the workspace member.
         shared_ptr<vector<ProjectMembers::Roles>> roles_ {};
         // The status of the workspace member. Valid values:
         // 
-        // - Normal: Normal.
+        // - Normal: The member is normal.
         // 
-        // - Forbidden: Disabled.
+        // - Forbidden: The member is disabled.
         shared_ptr<string> status_ {};
         // The DataWorks account ID.
         shared_ptr<string> userId_ {};

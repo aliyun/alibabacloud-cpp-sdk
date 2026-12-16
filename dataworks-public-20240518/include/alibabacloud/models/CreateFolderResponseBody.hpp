@@ -92,13 +92,13 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request ID. Used for troubleshooting when errors occur.
+    // The request ID. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call succeeded. Valid values:
+    // Indicates whether the call was successful. Valid values:
     // 
-    // true
+    // - true: The call was successful.
     // 
-    // false
+    // - false: The call failed.
     shared_ptr<bool> success_ {};
   };
 

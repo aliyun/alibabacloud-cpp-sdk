@@ -147,7 +147,7 @@ namespace Models
         shared_ptr<string> imageId_ {};
         // The test result message.
         shared_ptr<string> message_ {};
-        // The operation time, which is a 64-bit timestamp.
+        // The operation time. The value is a 64-bit timestamp.
         shared_ptr<int64_t> operateTime_ {};
         // The process ID.
         shared_ptr<string> processId_ {};
@@ -230,9 +230,9 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<ListImageTestResultsResponseBody::PagingInfo> pagingInfo_ {};
-    // The request ID, which is used to locate logs and troubleshoot issues.
+    // The request ID. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

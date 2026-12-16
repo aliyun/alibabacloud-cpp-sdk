@@ -668,8 +668,8 @@ namespace Models
             // Fixed value rules can also use expressions to configure thresholds. If both are configured, the expression takes precedence over Operator and Value.
             shared_ptr<string> expression_ {};
             // The comparison operator. Valid values:
-            // - \\>
-            // - \\>=
+            // - \>
+            // - \>=
             // - <
             // - <=
             // - !=
@@ -737,8 +737,8 @@ namespace Models
             // Fixed value rules can also use expressions to configure thresholds. If both are configured, the expression takes precedence over Operator and Value.
             shared_ptr<string> expression_ {};
             // The comparison operator. Valid values:
-            // - \\>
-            // - \\>=
+            // - \>
+            // - \>=
             // - <
             // - <=
             // - !=
@@ -806,8 +806,8 @@ namespace Models
             // Fixed value rules can also use expressions to configure thresholds. If both are configured, the expression takes precedence over Operator and Value.
             shared_ptr<string> expression_ {};
             // The comparison operator. Valid values:
-            // - \\>
-            // - \\>=
+            // - \>
+            // - \>=
             // - <
             // - <=
             // - !=

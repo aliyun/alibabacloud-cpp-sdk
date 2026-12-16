@@ -74,7 +74,7 @@ namespace Models
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token.
     shared_ptr<string> nextToken_ {};
-    // Filters the results by source type.
+    // The source type used to filter results.
     shared_ptr<string> type_ {};
   };
 

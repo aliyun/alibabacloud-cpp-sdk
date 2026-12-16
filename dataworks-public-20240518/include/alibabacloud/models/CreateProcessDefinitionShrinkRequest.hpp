@@ -116,21 +116,21 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> approvalNodesShrink_ {};
-    // The client token that is used to ensure idempotence. We recommend using a UUID.
+    // The client token that is used to ensure idempotence. Use a UUID.
     shared_ptr<string> clientToken_ {};
-    // The description of the flow definition.
+    // The description of the process definition.
     // 
     // This parameter is required.
     shared_ptr<string> description_ {};
-    // Specifies whether to enable the flow definition.
+    // Specifies whether to enable the process definition.
     shared_ptr<bool> enabled_ {};
-    // The name of the flow definition.
+    // The name of the process definition.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
     // The notification service declarations.
     shared_ptr<string> notificationServicesShrink_ {};
-    // The list of condition rules.
+    // The list of rule conditions.
     // 
     // This parameter is required.
     shared_ptr<string> ruleConditionsShrink_ {};
@@ -142,7 +142,7 @@ namespace Models
     // - Schema
     // - Default
     shared_ptr<string> subType_ {};
-    // The type of the flow definition. Valid values:
+    // The type of the process definition. Valid values:
     // 
     // 1. MaxCompute
     // 2. DataService

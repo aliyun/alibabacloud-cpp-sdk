@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The data quality rule template ID.
+    // The ID of the data quality rule template. You can use the `Id` returned when the template is created, or obtain it from `PageInfo.DataQualityTemplates[].Id` in the response of [ListDataQualityTemplates](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityTemplates).
     shared_ptr<string> id_ {};
   };
 

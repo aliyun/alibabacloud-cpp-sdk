@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The instance ID.
+    // The task instance ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};

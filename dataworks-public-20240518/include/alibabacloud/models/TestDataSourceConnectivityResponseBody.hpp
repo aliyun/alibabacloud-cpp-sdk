@@ -113,11 +113,11 @@ namespace Models
       protected:
         // The code of the test item.
         shared_ptr<string> code_ {};
-        // The end time of a step.
+        // The end time of the step. The value is a 13-digit number, such as 1730217604002.
         shared_ptr<int64_t> endTime_ {};
-        // The name of the step.
+        // The name of the test step.
         shared_ptr<string> message_ {};
-        // The start time of a step.
+        // The start time of the step. The value is a 13-digit number, such as 1730217600001.
         shared_ptr<int64_t> startTime_ {};
       };
 
@@ -147,11 +147,15 @@ namespace Models
 
 
     protected:
-      // The error message returned if the connectivity test fails. No such a message is returned if the connectivity test is successful.
+      // The detailed description when the connectivity test fails. This message is not returned when the connectivity test succeeds.
       shared_ptr<string> connectMessage_ {};
-      // The result of the connectivity test. Valid values: Connectable: The network can be connected. ConfigError: The network can be connected, but the configurations are incorrect. Unreachable: The network cannot be connected. Unsupport: The scenario is not supported. For example, the desired resource group is being initialized.
+      // The connectivity status after the test. Valid values:
+      // - Connectable: The data source is reachable.
+      // - ConfigError: The network is reachable, but the configuration is incorrect.
+      // - Unreachable: The data source is unreachable.
+      // - Unsupport: Other unsupported scenarios, such as the resource group being initialized.
       shared_ptr<string> connectState_ {};
-      // The detailed logs of each step in the connectivity test.
+      // The detailed logs for each stage of the connectivity test.
       shared_ptr<vector<Connectivity::DetailLogs>> detailLogs_ {};
     };
 
@@ -174,7 +178,7 @@ namespace Models
 
 
   protected:
-    // The details of the connectivity test.
+    // The connectivity details.
     shared_ptr<TestDataSourceConnectivityResponseBody::Connectivity> connectivity_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

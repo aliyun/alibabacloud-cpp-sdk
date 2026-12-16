@@ -48,15 +48,13 @@ namespace Models
 
 
   protected:
-    // The task ID.
+    // The ID of the scheduled task. You can obtain the ID from `PagingInfo.Tasks[].Id` returned by [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks).
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
-    // The environment of the workspace. Valid values:
-    // 
-    // - Prod: production environment
-    // 
-    // - Dev: development environment
+    // The project environment. Valid values:
+    // - Prod: production
+    // - Dev: development
     shared_ptr<string> projectEnv_ {};
   };
 

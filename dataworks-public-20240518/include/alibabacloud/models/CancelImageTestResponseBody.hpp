@@ -103,9 +103,9 @@ namespace Models
 
 
   protected:
-    // The result of the API request.
+    // The API request result.
     shared_ptr<CancelImageTestResponseBody::Data> data_ {};
-    // The request ID, which is used to locate logs and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

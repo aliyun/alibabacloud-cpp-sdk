@@ -124,7 +124,7 @@ namespace Models
         protected:
           // The parameter name.
           shared_ptr<string> name_ {};
-          // The parameter value. You can use a scheduling time expression.
+          // The parameter value. A scheduling time expression can be used.
           shared_ptr<string> value_ {};
         };
 
@@ -168,13 +168,9 @@ namespace Models
 
 
       protected:
-        // The start time of the data quality monitoring run.
-        // 
-        // The value is a 13-digit number, such as `1710239005403`.
+        // The creation time of the run record. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
-        // The end time of the data quality monitoring run.
-        // 
-        // The value is a 13-digit number, such as `1710239005403`.
+        // The last update time of the run record. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> finishTime_ {};
         // The ID of the data quality monitoring run record.
         shared_ptr<int64_t> id_ {};
@@ -228,7 +224,7 @@ namespace Models
       shared_ptr<int32_t> pageNumber_ {};
       // The number of entries per page. Default value: 10.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries.
+      // The total number of data quality monitoring run records that meet the query conditions.
       shared_ptr<int32_t> totalCount_ {};
     };
 

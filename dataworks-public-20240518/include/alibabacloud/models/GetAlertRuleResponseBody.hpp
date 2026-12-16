@@ -135,16 +135,15 @@ namespace Models
 
 
         protected:
-          // The whitelist of monitored nodes.
+          // The whitelist of monitored tasks.
           shared_ptr<vector<int64_t>> allowTasks_ {};
           // The list of monitored object IDs.
           shared_ptr<vector<int64_t>> ids_ {};
           // The monitored object type. Valid values:
-          // 
-          // - Task: node.
-          // - Baseline: baseline.
-          // - Project: workspace.
-          // - BizProcess: business process flow.
+          // - Task: node
+          // - Baseline: baseline
+          // - Project: workspace
+          // - BizProcess: business flow
           shared_ptr<string> type_ {};
         };
 
@@ -207,7 +206,7 @@ namespace Models
 
 
           protected:
-            // The not-completed time. Format: hh:mm. Valid values of hh: 0 to 47. Valid values of mm: 0 to 59.
+            // The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
             shared_ptr<string> unFinishedTime_ {};
           };
 
@@ -239,7 +238,7 @@ namespace Models
 
 
           protected:
-            // The timeout duration, in minutes.
+            // The timeout period, in minutes.
             shared_ptr<int32_t> timeoutInMinutes_ {};
           };
 
@@ -281,13 +280,12 @@ namespace Models
 
 
           protected:
-            // The fluctuation percentage. Valid values: 1 to 100.
+            // The fluctuation percentage of the task-to-instance transfer. Valid values: 1 to 100.
             shared_ptr<int32_t> percentage_ {};
-            // The fluctuation type. Valid values:
-            // 
-            // - abs: absolute value.
-            // - increase: increase.
-            // - decrease: decrease.
+            // The fluctuation type of the task-to-instance transfer. Valid values:
+            // - abs: absolute value
+            // - increase: increase
+            // - decrease: decrease
             shared_ptr<string> trend_ {};
           };
 
@@ -319,7 +317,7 @@ namespace Models
 
 
           protected:
-            // The percentage of failed instances. Valid values: 1 to 100.
+            // The percentage of error instances. Valid values: 1 to 100.
             shared_ptr<int32_t> percentage_ {};
           };
 
@@ -351,7 +349,7 @@ namespace Models
 
 
           protected:
-            // The number of failed instances. Valid values: 1 to 10000.
+            // The number of error instances. Valid values: 1 to 10000.
             shared_ptr<int32_t> count_ {};
           };
 
@@ -395,9 +393,9 @@ namespace Models
 
 
           protected:
-            // Specifies whether to generate an alert when a batch task is automatically rerun due to a failure.
+            // Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.
             shared_ptr<bool> autoRerunAlertEnabled_ {};
-            // The IDs of real-time computing nodes to monitor.
+            // The IDs of the real-time computing tasks to monitor.
             shared_ptr<vector<int64_t>> streamTaskIds_ {};
           };
 
@@ -460,7 +458,7 @@ namespace Models
             protected:
               // The cycle ID. Valid values: 1 to 288.
               shared_ptr<int32_t> cycleId_ {};
-              // The timeout time. Format: hh:mm. Valid values of hh: 0 to 47. Valid values of mm: 0 to 59.
+              // The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
               shared_ptr<string> time_ {};
             };
 
@@ -546,7 +544,7 @@ namespace Models
 
 
         protected:
-          // The cycle-not-completed alert configuration.
+          // The settings for alerts when a cycle has not finished.
           shared_ptr<Extension::CycleUnfinished> cycleUnfinished_ {};
           // The error alert configuration.
           shared_ptr<Extension::Error> error_ {};
@@ -554,11 +552,11 @@ namespace Models
           shared_ptr<Extension::InstanceErrorCount> instanceErrorCount_ {};
           // The instance error percentage alert configuration.
           shared_ptr<Extension::InstanceErrorPercentage> instanceErrorPercentage_ {};
-          // The instance count fluctuation alert configuration.
+          // The task-to-instance transfer fluctuation alert configuration.
           shared_ptr<Extension::InstanceTransferFluctuate> instanceTransferFluctuate_ {};
           // The timeout alert configuration.
           shared_ptr<Extension::Timeout> timeout_ {};
-          // The not-completed alert configuration.
+          // The settings for alerts when an instance has not finished.
           shared_ptr<Extension::UnFinished> unFinished_ {};
         };
 
@@ -590,28 +588,24 @@ namespace Models
 
 
       protected:
-        // The extension information. Required for certain trigger conditions.
+        // The extension information. This parameter is required for some trigger conditions.
         shared_ptr<TriggerCondition::Extension> extension_ {};
         // The monitored object.
         shared_ptr<TriggerCondition::Target> target_ {};
-        // The type of the alert trigger. Valid values:
-        // 
-        // 
-        // 
-        // 
-        // - Finished: instance completed.
-        // - UnFinished: instance not completed.
-        // - Error: instance failed.
-        // - CycleUnfinished: instance cycle not completed.
-        // - Timeout: instance timed out.
-        // - InstanceTransferComplete: node-to-instance conversion completed.
-        // - InstanceTransferFluctuate: instance count fluctuation.
-        // - ExhaustedError: instance still failed after automatic reruns.
-        // - InstanceKeyword: failed instance contains keyword.
-        // - InstanceErrorCount: number of failed instances.
-        // - InstanceErrorPercentage: percentage of failed instances.
-        // - ResourceGroupPercentage: resource group utilization.
-        // - ResourceGroupWaitCount: number of instances waiting for resource group resources.
+        // The type of the trigger condition. Valid values:
+        // - Finished: the instance is completed
+        // - UnFinished: the instance is not completed
+        // - Error: an error occurs on the instance
+        // - CycleUnfinished: the instance cycle is not completed
+        // - Timeout: the instance times out
+        // - InstanceTransferComplete: the task-to-instance transfer is completed
+        // - InstanceTransferFluctuate: the number of instances fluctuates
+        // - ExhaustedError: an error still occurs after automatic reruns
+        // - InstanceKeyword: the error instance contains a keyword
+        // - InstanceErrorCount: the number of error instances
+        // - InstanceErrorPercentage: the proportion of error instances 
+        // - ResourceGroupPercentage: the resource group utilization rate
+        // - ResourceGroupWaitCount: the number of instances waiting for resources in the resource group
         shared_ptr<string> type_ {};
       };
 
@@ -693,23 +687,19 @@ namespace Models
 
 
         protected:
-          // The additional configuration required by the alert recipient. If ReceiverType is DingdingUrl, you can set {"atAll":true} to @ all members.
+          // The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to {"atAll":true} to mention all members.
           shared_ptr<string> extension_ {};
-          // The type of the alert recipient. Valid values:
-          // 
-          // 
-          // 
-          // 
-          // - AliUid: Alibaba Cloud UID.
-          // - ShiftSchedule: shift schedule.
-          // - TaskOwner: node owner. Applicable to custom alerting and event alerting.
-          // - Owner: owner. Applicable to baseline alerting.
-          // - WebhookUrl: custom webhook URL.
-          // - DingdingUrl: DingTalk webhook URL.
-          // - FeishuUrl: Lark webhook URL.
-          // - WeixinUrl: WeCom webhook URL.
+          // The alert recipient type. Valid values:
+          // - AliUid: Alibaba Cloud UID
+          // - ShiftSchedule: shift schedule
+          // - TaskOwner: node owner, applicable to custom alerting and event alerting
+          // - Owner: owner, applicable to baseline alerting
+          // - WebhookUrl: custom webhook URL
+          // - DingdingUrl: DingTalk webhook URL
+          // - FeishuUrl: Lark webhook URL
+          // - WeixinUrl: WeCom webhook URL
           shared_ptr<string> receiverType_ {};
-          // The values of the alert recipient.
+          // The values of the alert recipients.
           shared_ptr<vector<string>> receiverValues_ {};
         };
 
@@ -766,13 +756,13 @@ namespace Models
         shared_ptr<vector<string>> channels_ {};
         // The alert interval, in minutes. Valid values: 5 to 10000.
         shared_ptr<int32_t> intervalInMinutes_ {};
-        // The maximum number of alerts within a calendar day. Valid values: 1 to 10000.
+        // The maximum number of alerts per calendar day. Valid values: 1 to 10000.
         shared_ptr<int32_t> maximum_ {};
         // The alert recipients.
         shared_ptr<vector<Notification::Receivers>> receivers_ {};
-        // The end time of the mute period. Format: HH:mm:ss.
+        // The end time of the alert silence period, in the 24-hour format `HH:mm`.
         shared_ptr<string> silenceEndTime_ {};
-        // The start time of the mute period. Format: HH:mm:ss.
+        // The start time of the alert silence period, in the 24-hour format `HH:mm`.
         shared_ptr<string> silenceStartTime_ {};
       };
 
@@ -827,15 +817,15 @@ namespace Models
     protected:
       // Indicates whether the alert rule is enabled.
       shared_ptr<bool> enabled_ {};
-      // The ID of the custom alert rule.
+      // The ID of the custom rule.
       shared_ptr<int64_t> id_ {};
-      // The name of the custom alert rule.
+      // The name of the custom rule.
       shared_ptr<string> name_ {};
       // The alert notification configuration.
       shared_ptr<AlertRule::Notification> notification_ {};
-      // The Alibaba Cloud UID of the owner of the custom alert rule.
+      // The Alibaba Cloud UID of the owner of the custom rule.
       shared_ptr<string> owner_ {};
-      // The condition that triggers the alert.
+      // The conditions that trigger the alert.
       shared_ptr<AlertRule::TriggerCondition> triggerCondition_ {};
     };
 
@@ -858,9 +848,9 @@ namespace Models
 
 
   protected:
-    // The details of the custom alert rule.
+    // The details of the custom rule.
     shared_ptr<GetAlertRuleResponseBody::AlertRule> alertRule_ {};
-    // The request ID, which is used to locate logs and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

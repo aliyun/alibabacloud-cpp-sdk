@@ -255,49 +255,43 @@ namespace Models
 
 
       protected:
-        // The termination time. This value is a UNIX timestamp in milliseconds. This parameter is returned only after the pipeline is terminated.
+        // The termination time. The value is a UNIX timestamp in milliseconds. This parameter is returned only after the pipeline is terminated.
         shared_ptr<int64_t> abolishTime_ {};
         // The user who terminated the pipeline.
         shared_ptr<string> abolisher_ {};
         // The change type.
         shared_ptr<string> changeType_ {};
-        // The creation time. This value is a UNIX timestamp in milliseconds.
+        // The creation time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
         // The creator.
         shared_ptr<string> creator_ {};
-        // The cross-workspace publish environment ID.
+        // The cross-workspace publishing environment ID.
         shared_ptr<int64_t> deploymentEnvironmentId_ {};
-        // The description of the publish operation.
+        // The publishing description.
         shared_ptr<string> description_ {};
         // The error code.
         shared_ptr<string> errorCode_ {};
         // The error message.
         shared_ptr<string> errorMessage_ {};
-        // The execution time. This value is a UNIX timestamp in milliseconds.
+        // The execution time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> executeTime_ {};
         // The executor.
         shared_ptr<string> executor_ {};
-        // The completion time. This value is a UNIX timestamp in milliseconds.
+        // The completion time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> finishTime_ {};
-        // The publish object ID.
+        // The publishing object ID.
         shared_ptr<string> objectId_ {};
         // The name of the published object.
         shared_ptr<string> objectName_ {};
-        // The publish object type.
+        // The publishing object type.
         shared_ptr<string> objectType_ {};
         // The version of the published object.
         shared_ptr<string> objectVersion_ {};
-        // The ID of the cross-workspace publish pipeline.
+        // The ID of the cross-workspace publishing pipeline.
         shared_ptr<string> pipelineRunId_ {};
         // The request ID.
         shared_ptr<string> requestId_ {};
-        // The publish flow status. Valid values:
-        // - Building: Building.
-        // - Ready: Ready and waiting for execution.
-        // - Running: Running.
-        // - Termination: Terminated.
-        // - Success: Succeeded.
-        // - Fail: Failed.
+        // The publishing flow status.
         shared_ptr<string> status_ {};
       };
 
@@ -343,9 +337,9 @@ namespace Models
     protected:
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries per page.
+      // The number of items per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The list of cross-workspace publish pipelines that match the query conditions.
+      // The list of cross-workspace publishing pipelines that meet the query conditions.
       shared_ptr<vector<Data::PipelineRuns>> pipelineRuns_ {};
       // The request ID.
       shared_ptr<string> requestId_ {};
@@ -379,11 +373,11 @@ namespace Models
 
 
   protected:
-    // The business response data.
+    // The business response.
     shared_ptr<ListCrossProjectPipelineRunsResponseBody::Data> data_ {};
     // The request ID, which is used to locate and troubleshoot this API call.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

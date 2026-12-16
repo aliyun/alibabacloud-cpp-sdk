@@ -65,6 +65,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(GmtCreateTime, gmtCreateTime_);
           DARABONBA_PTR_TO_JSON(ModifierId, modifierId_);
           DARABONBA_PTR_TO_JSON(Name, name_);
+          DARABONBA_PTR_TO_JSON(SkillId, skillId_);
           DARABONBA_PTR_TO_JSON(Visibility, visibility_);
         };
         friend void from_json(const Darabonba::Json& j, Skills& obj) { 
@@ -73,6 +74,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(GmtCreateTime, gmtCreateTime_);
           DARABONBA_PTR_FROM_JSON(ModifierId, modifierId_);
           DARABONBA_PTR_FROM_JSON(Name, name_);
+          DARABONBA_PTR_FROM_JSON(SkillId, skillId_);
           DARABONBA_PTR_FROM_JSON(Visibility, visibility_);
         };
         Skills() = default ;
@@ -87,7 +89,8 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->creatorId_ == nullptr
-        && this->description_ == nullptr && this->gmtCreateTime_ == nullptr && this->modifierId_ == nullptr && this->name_ == nullptr && this->visibility_ == nullptr; };
+        && this->description_ == nullptr && this->gmtCreateTime_ == nullptr && this->modifierId_ == nullptr && this->name_ == nullptr && this->skillId_ == nullptr
+        && this->visibility_ == nullptr; };
         // creatorId Field Functions 
         bool hasCreatorId() const { return this->creatorId_ != nullptr;};
         void deleteCreatorId() { this->creatorId_ = nullptr;};
@@ -123,6 +126,13 @@ namespace Models
         inline Skills& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+        // skillId Field Functions 
+        bool hasSkillId() const { return this->skillId_ != nullptr;};
+        void deleteSkillId() { this->skillId_ = nullptr;};
+        inline string getSkillId() const { DARABONBA_PTR_GET_DEFAULT(skillId_, "") };
+        inline Skills& setSkillId(string skillId) { DARABONBA_PTR_SET_VALUE(skillId_, skillId) };
+
+
         // visibility Field Functions 
         bool hasVisibility() const { return this->visibility_ != nullptr;};
         void deleteVisibility() { this->visibility_ = nullptr;};
@@ -145,6 +155,8 @@ namespace Models
         shared_ptr<string> modifierId_ {};
         // **The skill name.**
         shared_ptr<string> name_ {};
+        // The stable resource identifier of the skill.
+        shared_ptr<string> skillId_ {};
         // **The visibility level.**
         shared_ptr<string> visibility_ {};
       };
@@ -182,13 +194,13 @@ namespace Models
 
 
     protected:
-      // The maximum number of entries returned in the current response.
+      // The maximum number of entries returned in this request.
       shared_ptr<int32_t> maxResults_ {};
       // The token for the next page. An empty value indicates that the last page is reached.
       shared_ptr<string> nextToken_ {};
       // The list of skills.
       shared_ptr<vector<PagingInfo::Skills>> skills_ {};
-      // The total number of entries that meet the specified conditions.
+      // The total number of entries that meet the conditions.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -211,7 +223,7 @@ namespace Models
 
 
   protected:
-    // The pagination information.
+    // The pagination result.
     shared_ptr<ListSkillsResponseBody::PagingInfo> pagingInfo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

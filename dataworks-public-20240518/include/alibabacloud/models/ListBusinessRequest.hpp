@@ -75,19 +75,19 @@ namespace Models
 
 
   protected:
-    // The keyword, used for fuzzy match of workflow names.
+    // The keyword used to perform a fuzzy match on the workflow name.
     shared_ptr<string> keyword_ {};
-    // The requested page number, used for pagination.
+    // The page number of the requested data, which is used for pagination.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of records per page. Default: 10. Maximum: 100.
+    // The number of entries to return on each page. Default value: 10. Maximum value: 100.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The DataWorks workspace ID. You can log on to the DataWorks console and go to the Workspace page to query the ID. You must specify either this parameter or the ProjectIdentifier parameter to identify the DataWorks workspace when you call this operation.
+    // The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace ID. You must specify either this parameter or the ProjectIdentifier parameter to determine the DataWorks workspace for the current API call.
     shared_ptr<int64_t> projectId_ {};
-    // The name of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace page to query the workspace name. You must specify either this parameter or the ProjectId parameter to identify the DataWorks workspace when you call this operation.
+    // The name of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace name. You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for the current API call.
     shared_ptr<string> projectIdentifier_ {};
   };
 

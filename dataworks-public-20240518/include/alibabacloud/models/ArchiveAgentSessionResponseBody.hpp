@@ -98,7 +98,7 @@ namespace Models
       protected:
         // The archive status after the operation is completed. A value of true indicates that the session is archived, and a value of false indicates that the session is unarchived.
         shared_ptr<bool> archived_ {};
-        // The ID of the session for which the archive status is set.
+        // The ID of the session whose archive status is set.
         shared_ptr<string> sessionId_ {};
       };
 
@@ -212,13 +212,13 @@ namespace Models
 
 
     protected:
-      // The JSON-RPC fault message. This field is not returned if the call is successful.
+      // The error message of the JSON-RPC fault. This field is not returned upon success.
       shared_ptr<JsonRpcResponse::Error> error_ {};
       // The JSON-RPC correlation identifier of the current request, which is passed by the caller and returned as-is.
       shared_ptr<string> id_ {};
       // The JSON-RPC protocol version.
       shared_ptr<string> jsonrpc_ {};
-      // The session archive status.
+      // The archive status of the session.
       shared_ptr<JsonRpcResponse::Result> result_ {};
       // The response time, which is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> timestamp_ {};
@@ -243,7 +243,7 @@ namespace Models
 
 
   protected:
-    // The JSON-RPC response. Result is returned if the call is successful, and Error is returned if a protocol error occurs.
+    // The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.
     shared_ptr<ArchiveAgentSessionResponseBody::JsonRpcResponse> jsonRpcResponse_ {};
     // The OpenAPI request ID, which can be used to troubleshoot call failures.
     shared_ptr<string> requestId_ {};

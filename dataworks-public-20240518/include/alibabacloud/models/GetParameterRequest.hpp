@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the parameter.
+    // The ID of the parameter to query. You can obtain the ID from the PagingInfo.Parameters[].Id field in the response of the [ListParameters](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};

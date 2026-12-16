@@ -103,23 +103,23 @@ namespace Models
 
 
   protected:
-    // The ID of the synchronization task.
+    // The ID of the data integration task. To obtain the ID, call the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation by using a workspace ID (`ProjectId`) and obtain the ID from the `PagingInfo.DIJobs[].Id` parameter in the response. If you want to find the workspace from a general resource group, call the [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups) operation to obtain the resource group ID, and then call the [ListResourceGroupAssociateProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroupAssociateProjects) operation by using the resource group ID to obtain the associated workspace ID from the `ProjectIdList` parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> DIJobId_ {};
-    // The instance ID.
+    // The ID of the instance.
     shared_ptr<int64_t> instanceId_ {};
-    // The page number.
+    // The page number of the requested data.
     shared_ptr<int64_t> pageNumber_ {};
     // The number of entries per page. Default value: 10. Maximum value: 100.
     shared_ptr<int64_t> pageSize_ {};
-    // The name of the source.
+    // The name of the source data source used for filtering.
     shared_ptr<string> sourceDataSourceName_ {};
-    // The name of the database in the source.
+    // The name of the source database used for filtering.
     shared_ptr<string> sourceDatabaseName_ {};
-    // The name of the schema of the source.
+    // The name of the source schema used for filtering.
     shared_ptr<string> sourceSchemaName_ {};
-    // The name of the table in the source.
+    // The name of the source table used for filtering.
     shared_ptr<string> sourceTableName_ {};
   };
 

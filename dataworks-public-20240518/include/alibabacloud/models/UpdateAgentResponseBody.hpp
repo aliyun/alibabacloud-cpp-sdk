@@ -39,6 +39,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ExpertSuites, expertSuites_);
         DARABONBA_PTR_TO_JSON(GmtCreateTime, gmtCreateTime_);
         DARABONBA_PTR_TO_JSON(GmtModifiedTime, gmtModifiedTime_);
+        DARABONBA_PTR_TO_JSON(InitialConfigOptions, initialConfigOptions_);
         DARABONBA_PTR_TO_JSON(Name, name_);
         DARABONBA_PTR_TO_JSON(Skills, skills_);
       };
@@ -47,6 +48,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ExpertSuites, expertSuites_);
         DARABONBA_PTR_FROM_JSON(GmtCreateTime, gmtCreateTime_);
         DARABONBA_PTR_FROM_JSON(GmtModifiedTime, gmtModifiedTime_);
+        DARABONBA_PTR_FROM_JSON(InitialConfigOptions, initialConfigOptions_);
         DARABONBA_PTR_FROM_JSON(Name, name_);
         DARABONBA_PTR_FROM_JSON(Skills, skills_);
       };
@@ -130,12 +132,67 @@ namespace Models
         shared_ptr<string> name_ {};
         // The official skill ID.
         shared_ptr<string> skillId_ {};
-        // The source of the skill.
+        // The skill source.
         shared_ptr<string> source_ {};
         // The published version number of the bound custom skill.
         shared_ptr<int32_t> version_ {};
         // The version selection expression.
         shared_ptr<string> versionSelector_ {};
+      };
+
+      class InitialConfigOptions : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const InitialConfigOptions& obj) { 
+          DARABONBA_PTR_TO_JSON(Mode, mode_);
+          DARABONBA_PTR_TO_JSON(Model, model_);
+          DARABONBA_PTR_TO_JSON(ReasoningEffort, reasoningEffort_);
+        };
+        friend void from_json(const Darabonba::Json& j, InitialConfigOptions& obj) { 
+          DARABONBA_PTR_FROM_JSON(Mode, mode_);
+          DARABONBA_PTR_FROM_JSON(Model, model_);
+          DARABONBA_PTR_FROM_JSON(ReasoningEffort, reasoningEffort_);
+        };
+        InitialConfigOptions() = default ;
+        InitialConfigOptions(const InitialConfigOptions &) = default ;
+        InitialConfigOptions(InitialConfigOptions &&) = default ;
+        InitialConfigOptions(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~InitialConfigOptions() = default ;
+        InitialConfigOptions& operator=(const InitialConfigOptions &) = default ;
+        InitialConfigOptions& operator=(InitialConfigOptions &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->mode_ == nullptr
+        && this->model_ == nullptr && this->reasoningEffort_ == nullptr; };
+        // mode Field Functions 
+        bool hasMode() const { return this->mode_ != nullptr;};
+        void deleteMode() { this->mode_ = nullptr;};
+        inline string getMode() const { DARABONBA_PTR_GET_DEFAULT(mode_, "") };
+        inline InitialConfigOptions& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
+
+
+        // model Field Functions 
+        bool hasModel() const { return this->model_ != nullptr;};
+        void deleteModel() { this->model_ = nullptr;};
+        inline string getModel() const { DARABONBA_PTR_GET_DEFAULT(model_, "") };
+        inline InitialConfigOptions& setModel(string model) { DARABONBA_PTR_SET_VALUE(model_, model) };
+
+
+        // reasoningEffort Field Functions 
+        bool hasReasoningEffort() const { return this->reasoningEffort_ != nullptr;};
+        void deleteReasoningEffort() { this->reasoningEffort_ = nullptr;};
+        inline string getReasoningEffort() const { DARABONBA_PTR_GET_DEFAULT(reasoningEffort_, "") };
+        inline InitialConfigOptions& setReasoningEffort(string reasoningEffort) { DARABONBA_PTR_SET_VALUE(reasoningEffort_, reasoningEffort) };
+
+
+      protected:
+        // The default execution mode.
+        shared_ptr<string> mode_ {};
+        // The default model identifier.
+        shared_ptr<string> model_ {};
+        // The default reasoning effort.
+        shared_ptr<string> reasoningEffort_ {};
       };
 
       class ExpertSuites : public Darabonba::Model {
@@ -239,9 +296,9 @@ namespace Models
         shared_ptr<string> name_ {};
         // The semantic version of the bound version.
         shared_ptr<string> semanticVersion_ {};
-        // The source of the expert suite.
+        // The expert suite source.
         shared_ptr<string> source_ {};
-        // The ID of the expert suite.
+        // The expert suite ID.
         shared_ptr<string> suiteId_ {};
         // The bound published version number.
         shared_ptr<int32_t> version_ {};
@@ -250,7 +307,8 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->agentVersion_ == nullptr
-        && this->expertSuites_ == nullptr && this->gmtCreateTime_ == nullptr && this->gmtModifiedTime_ == nullptr && this->name_ == nullptr && this->skills_ == nullptr; };
+        && this->expertSuites_ == nullptr && this->gmtCreateTime_ == nullptr && this->gmtModifiedTime_ == nullptr && this->initialConfigOptions_ == nullptr && this->name_ == nullptr
+        && this->skills_ == nullptr; };
       // agentVersion Field Functions 
       bool hasAgentVersion() const { return this->agentVersion_ != nullptr;};
       void deleteAgentVersion() { this->agentVersion_ = nullptr;};
@@ -281,6 +339,15 @@ namespace Models
       inline Agent& setGmtModifiedTime(int64_t gmtModifiedTime) { DARABONBA_PTR_SET_VALUE(gmtModifiedTime_, gmtModifiedTime) };
 
 
+      // initialConfigOptions Field Functions 
+      bool hasInitialConfigOptions() const { return this->initialConfigOptions_ != nullptr;};
+      void deleteInitialConfigOptions() { this->initialConfigOptions_ = nullptr;};
+      inline const Agent::InitialConfigOptions & getInitialConfigOptions() const { DARABONBA_PTR_GET_CONST(initialConfigOptions_, Agent::InitialConfigOptions) };
+      inline Agent::InitialConfigOptions getInitialConfigOptions() { DARABONBA_PTR_GET(initialConfigOptions_, Agent::InitialConfigOptions) };
+      inline Agent& setInitialConfigOptions(const Agent::InitialConfigOptions & initialConfigOptions) { DARABONBA_PTR_SET_VALUE(initialConfigOptions_, initialConfigOptions) };
+      inline Agent& setInitialConfigOptions(Agent::InitialConfigOptions && initialConfigOptions) { DARABONBA_PTR_SET_RVALUE(initialConfigOptions_, initialConfigOptions) };
+
+
       // name Field Functions 
       bool hasName() const { return this->name_ != nullptr;};
       void deleteName() { this->name_ = nullptr;};
@@ -302,11 +369,13 @@ namespace Models
       shared_ptr<int32_t> agentVersion_ {};
       // The bound expert suites.
       shared_ptr<vector<Agent::ExpertSuites>> expertSuites_ {};
-      // The time when the agent was created. The value is a UNIX timestamp in milliseconds.
+      // The agent creation time. It is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> gmtCreateTime_ {};
-      // The time when the agent was last modified. The value is a UNIX timestamp in milliseconds.
+      // The last time the agent was modified. It is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> gmtModifiedTime_ {};
-      // The name of the agent.
+      // The default configurations of the agent after the current save operation. Sessions and single-turn prompts can overwrite these settings by field.
+      shared_ptr<Agent::InitialConfigOptions> initialConfigOptions_ {};
+      // The agent name.
       shared_ptr<string> name_ {};
       // The list of bound skill references after the update.
       shared_ptr<vector<Agent::Skills>> skills_ {};

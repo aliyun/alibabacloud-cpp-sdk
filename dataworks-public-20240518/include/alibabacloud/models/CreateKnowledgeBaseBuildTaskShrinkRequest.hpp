@@ -130,17 +130,17 @@ namespace Models
 
 
   protected:
-    // The idempotency token for the creation request.
+    // The client token that is used to ensure the idempotence of the creation request.
     shared_ptr<string> clientToken_ {};
     // The language of the content.
     shared_ptr<string> contentLocale_ {};
     // The description of the task. The description can be up to 1,024 characters in length. If this parameter is omitted, no description is set.
     shared_ptr<string> description_ {};
-    // Specifies the input scope by selecting projects, entities, sources, or files based on the type.
+    // The input scope, which includes projects, entities, sources, or files selected based on the task type.
     // 
     // This parameter is required.
     shared_ptr<string> inputShrink_ {};
-    // The ID of the knowledge base to which the task belongs.
+    // The ID of the knowledge base that the task belongs to.
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeBaseId_ {};
@@ -158,9 +158,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> runtimeResourceShrink_ {};
-    // The manual or periodic trigger configuration.
+    // The trigger configuration, which can be manual or periodic.
     shared_ptr<string> triggerShrink_ {};
-    // The available build types.
+    // The supported build types.
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

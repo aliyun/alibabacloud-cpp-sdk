@@ -84,9 +84,9 @@ namespace Models
 
 
   protected:
-    // A client token to ensure request idempotence.
+    // The idempotence parameter. Used to prevent duplicate operations caused by multiple calls.
     shared_ptr<string> clientToken_ {};
-    // The policy content, which is constrained by the `SecurityStrategySchema`.
+    // The policy content. The content is constrained by SecurityStrategySchema.
     // 
     // This parameter is required.
     shared_ptr<string> contentShrink_ {};
@@ -98,7 +98,7 @@ namespace Models
     shared_ptr<int64_t> id_ {};
     // **The policy name.**
     shared_ptr<string> name_ {};
-    // **A list of associated workspace IDs.**
+    // **The list of associated workspace IDs.**
     shared_ptr<string> workspacesShrink_ {};
   };
 

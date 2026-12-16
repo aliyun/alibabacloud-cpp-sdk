@@ -75,22 +75,19 @@ namespace Models
 
 
   protected:
-    // The ID of the file. You can call [ListFiles](https://help.aliyun.com/document_detail/173942.html) to query the file ID.
+    // The ID of the file. You can call the [ListFiles](https://help.aliyun.com/document_detail/173942.html) operation to query the ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> fileId_ {};
-    // The page number. Used for paging.
+    // The page number of the requested data, which is used for pagination.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Default value: 10. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the DataWorks workspace. You can click the small wrench icon in the upper-right corner of the page to go to the workspace management page and view the ID.
+    // The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner of the page to go to the Workspace Management page and view the ID.
     shared_ptr<int64_t> projectId_ {};
-    // The unique identifier of the DataWorks workspace, which is the English identifier displayed in the workspace switcher at the top of the Data Studio page.
+    // The unique identifier of the DataWorks workspace, which is the English identifier displayed when you switch workspaces at the top of the DataStudio page.
     // 
-    // 
-    // 
-    // 
-    // You must set either this parameter or ProjectId to determine the DataWorks workspace for this API call.
+    // You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace for this API call.
     shared_ptr<string> projectIdentifier_ {};
   };
 

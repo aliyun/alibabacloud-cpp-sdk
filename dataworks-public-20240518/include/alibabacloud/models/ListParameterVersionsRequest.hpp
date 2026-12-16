@@ -66,17 +66,18 @@ namespace Models
 
 
   protected:
-    // The parameter ID.
+    // The ID of the parameter whose version records you want to query. You can obtain the ID from the `PagingInfo.Parameters[].Id` field in the response of the [ListParameters](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
-    // Specifies the page number of the results to return. Default value: 1.
+    // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // Specifies the number of entries to return per page. Default value: 20.
+    // The number of entries to return on each page. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // Specifies the sort criterion in the format \\<sort field> \\<sort order>. You can omit Asc for ascending order. The only valid value for the sort field is:
-    // 
-    // - Version (Desc/Asc)
+    // The sort order by version number. Valid values:
+    // - `Version Desc`: descending order.
+    // - `Version Asc`: ascending order.
+    // If you omit this parameter or specify only `Version`, the versions are sorted in descending order.
     shared_ptr<string> sortBy_ {};
   };
 

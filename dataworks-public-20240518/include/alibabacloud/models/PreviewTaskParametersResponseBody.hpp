@@ -103,7 +103,7 @@ namespace Models
       shared_ptr<string> errorMessage_ {};
       // The complete script parameter string parsed for the cycle. Multiple parameters are separated by spaces. This parameter is returned when Success is true.
       shared_ptr<string> parameters_ {};
-      // Specifies whether the scheduling parameters for the cycle are parsed successfully. Valid values:
+      // Indicates whether the scheduling parameters for the cycle are parsed successfully. Valid values:
       // - true: The parsing is successful.
       // - false: The parsing fails.
       shared_ptr<bool> success_ {};

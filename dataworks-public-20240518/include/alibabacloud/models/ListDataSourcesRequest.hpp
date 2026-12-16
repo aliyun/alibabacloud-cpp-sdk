@@ -115,55 +115,40 @@ namespace Models
 
 
   protected:
-    // The environment in which the data sources are used. Valid values:
-    // 
-    // - Dev: development environment
-    // 
-    // - Prod: production environment
+    // The environment type of the data source. Valid values:
+    // - Dev: development environment.
+    // - Prod: production environment.
     shared_ptr<string> envType_ {};
-    // The name of the data source. Fuzzy match by data source name is supported.
+    // The name of the data source. Fuzzy match is supported.
     shared_ptr<string> name_ {};
-    // The order in which you want to sort the data sources. Valid values:
+    // The sort order of the data sources. Valid values:
+    // - Desc: descending order.
+    // - Asc: ascending order.
     // 
-    // - Desc: descending order
-    // 
-    // - Asc: ascending order
-    // 
-    // Default value: Desc
+    // Default value: Desc.
     shared_ptr<string> order_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Default value: 10. Maximum value: 100.
     shared_ptr<int32_t> pageSize_ {};
-    // The DataWorks workspace ID. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace page to query the ID.
+    // The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace Management page to obtain the workspace ID.
     // 
-    // You must configure this parameter to specify the DataWorks workspace to which the API operation is applied.
+    // This parameter specifies the DataWorks workspace for the current API call.
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
-    // The field that you want to use to sort the data sources. Valid values:
+    // The field by which to sort the data sources. Valid values:
+    // - CreateTime: sort by creation time.
+    // - Id: sort by data source ID.
+    // - Name: sort by data source name.
     // 
-    // 
-    // 
-    // 
-    // - CreateTime: creation time
-    // - Id: data source ID
-    // - Name: data source name
-    // 
-    // 
-    // 
-    // 
-    // Default value: CreateTime
+    // Default value: CreateTime.
     shared_ptr<string> sortBy_ {};
-    // The tag of the data source. This parameter specifies a filter condition.
-    // 
-    // 
-    // 
-    // 
-    // - You can specify multiple tags, which are in the logical AND relation. For example, you can query the data sources that contain the following tags: `["tag1", "tag2", "tag3"]`.
-    // - If you do not configure this parameter or leave it empty, tag-based filtering is not performed. You can specify up to 10 tags.
+    // The tags of the data sources. You can filter data sources by tag.
+    // - Multiple values are connected by the AND operator. For example, if you specify `["tag1", "tag2", "tag3"]`, the system queries data sources that have all three tags.
+    // - If you do not specify this parameter or leave it empty, no tag filtering is applied. You can specify up to 10 tags.
     shared_ptr<string> tags_ {};
-    // The data source types. This parameter specifies a filter condition. You can specify multiple data source types.
+    // The types of the data sources used to filter the query results. You can specify multiple types.
     shared_ptr<vector<string>> types_ {};
   };
 

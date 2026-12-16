@@ -69,13 +69,13 @@ namespace Models
 
 
   protected:
-    // The maximum number of results to return per page.
+    // The maximum number of entries to return for this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The next page token from a previous response. Use this token to retrieve the next page of results. Leave this parameter empty for the first request.
+    // The pagination token. Do not specify this parameter for the first query. For subsequent queries, specify the NextToken returned in the previous response to retrieve the next page.
     shared_ptr<string> nextToken_ {};
-    // The search keyword for a fuzzy search on MCP Server names.
+    // The search keyword for fuzzy matching by MCP server name.
     shared_ptr<string> q_ {};
-    // The visibility levels for filtering the results. You can specify multiple levels.
+    // The visibility levels used to filter results. You can specify multiple values.
     shared_ptr<vector<string>> visibility_ {};
   };
 

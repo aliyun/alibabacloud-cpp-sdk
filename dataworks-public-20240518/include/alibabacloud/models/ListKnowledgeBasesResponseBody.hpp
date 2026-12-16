@@ -163,10 +163,7 @@ namespace Models
 
 
       protected:
-        // The read-only access role of the current caller for the knowledge base. Valid values:
-        // - OWNER: owner
-        // - ADMIN: administrator
-        // - VIEWER: viewer
+        // The read-only access role of the current caller for the knowledge base. Valid values: OWNER for the owner, ADMIN for the administrator, and VIEWER for the viewer.
         shared_ptr<string> accessRole_ {};
         // The creation time of the knowledge base. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
@@ -180,11 +177,9 @@ namespace Models
         shared_ptr<string> name_ {};
         // The DataWorks user ID of the knowledge base owner.
         shared_ptr<string> owner_ {};
-        // The public status of the knowledge base. This list returns only normally visible knowledge bases, and the value is ACTIVE.
+        // The public status of the knowledge base. This list returns only normally visible knowledge bases. The value is ACTIVE.
         shared_ptr<string> status_ {};
-        // The type of the knowledge base. Valid values:
-        // - PERSONAL: personal knowledge base
-        // - ENTERPRISE: enterprise knowledge base
+        // The type of the knowledge base. Valid values: PERSONAL for personal knowledge bases and ENTERPRISE for enterprise knowledge bases.
         shared_ptr<string> type_ {};
       };
 
@@ -207,9 +202,9 @@ namespace Models
 
 
     protected:
-      // The list of knowledge bases that the current caller has permission to view in the current region.
+      // The list of knowledge bases that the current caller has permission to view in the local region.
       shared_ptr<vector<Data::KnowledgeBases>> knowledgeBases_ {};
-      // The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response as is. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. Keep the same MaxResults value during pagination.
+      // The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. Keep the same MaxResults value during pagination.
       shared_ptr<string> nextToken_ {};
     };
 
@@ -260,13 +255,13 @@ namespace Models
 
 
   protected:
-    // The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.
+    // The business error code. This field may be omitted when the request is successful. If the request fails, the common error response protocol applies.
     shared_ptr<string> code_ {};
     // The list of knowledge bases on the current page and the cursor for the next page.
     shared_ptr<ListKnowledgeBasesResponseBody::Data> data_ {};
     // The maximum number of knowledge bases to return per page. Valid values: 1 to 100.
     shared_ptr<int32_t> maxResults_ {};
-    // A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.
+    // The readable description of the business error. This field can be omitted when the request is successful. Provide the RequestId when you troubleshoot failures.
     shared_ptr<string> message_ {};
     // The unique identifier of the request, which can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};

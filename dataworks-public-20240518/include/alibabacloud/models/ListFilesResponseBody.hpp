@@ -287,32 +287,29 @@ namespace Models
 
 
       protected:
-        // The path of the folder where the file is stored.
+        // The path of the folder where the file is located.
         shared_ptr<string> absoluteFolderPath_ {};
-        // Indicates whether the automatic parsing feature is enabled for the file. Valid values:
-        // 
-        // 
-        // 
+        // Specifies whether the automatic parsing feature is enabled for the file. Valid values:
         // 
         // - true: The file automatically parses code.
         // - false: The file does not automatically parse code.
         // 
-        // 
-        // 
-        // 
-        // This parameter corresponds to the "Code Parsing" option when you select "Same Cycle" in "Scheduling Configuration &gt; Scheduling Dependencies" for a Data Studio task in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        // This parameter corresponds to the Code Parsing setting when you select Same Cycle for Schedule Dependencies in the Schedule section of the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
         shared_ptr<bool> autoParsing_ {};
-        // **[Deprecated]** The ID of the workflow to which the file belongs. This field is deprecated. Use the BusinessId field instead.
+        // **[Deprecated]** The ID of the workflow to which the file belongs. Use the BusinessId field instead.
         shared_ptr<int64_t> bizId_ {};
         // The ID of the workflow to which the file belongs.
         shared_ptr<int64_t> businessId_ {};
-        // The current commit status of the file. Valid values: 0 (the latest code has not been committed) and 1 (the latest code has been committed).
+        // The current commit status of the file. Valid values:
+        // 
+        // - 0: The latest code is not committed.
+        // - 1: The latest code is committed.
         shared_ptr<int32_t> commitStatus_ {};
-        // The name of the data source used when the task corresponding to the file is executed.
+        // The name of the data source used to run the task corresponding to the file.
         shared_ptr<string> connectionName_ {};
-        // **[Deprecated]** This parameter is deprecated. You can call the [GetFile](https://help.aliyun.com/document_detail/173954.html) operation to query file content.
+        // Deprecated. Call `GetFile` to retrieve the file content.
         shared_ptr<string> content_ {};
-        // The timestamp when the file was created, in milliseconds.
+        // The timestamp in milliseconds when the file was created.
         shared_ptr<int64_t> createTime_ {};
         // The Alibaba Cloud user ID of the file creator.
         shared_ptr<string> createUser_ {};
@@ -320,19 +317,19 @@ namespace Models
         shared_ptr<int32_t> currentVersion_ {};
         // The description of the file.
         shared_ptr<string> fileDescription_ {};
-        // The ID of the folder where the file is stored.
+        // The ID of the folder where the file is located.
         shared_ptr<string> fileFolderId_ {};
         // The ID of the file.
         shared_ptr<int64_t> fileId_ {};
         // The name of the file.
         shared_ptr<string> fileName_ {};
-        // The file type. Different file types have different codes. For more information, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+        // The type of the file. Different file types use different code types. For more information, see [DataWorks node types](https://help.aliyun.com/document_detail/600169.html).
         shared_ptr<int32_t> fileType_ {};
-        // If the current file is a MaxCompute resource file, this field indicates whether the resource file needs to be uploaded to MaxCompute.
+        // Indicates whether the resource file needs to be uploaded to MaxCompute if the current file is a MaxCompute resource file.
         // 
-        // This parameter needs to be configured only when the file is a MaxCompute resource file.
+        // You need to configure this parameter only when the file is a MaxCompute resource file.
         shared_ptr<bool> isMaxCompute_ {};
-        // The timestamp of the last file edit, in milliseconds.
+        // The timestamp in milliseconds when the file was last edited.
         shared_ptr<int64_t> lastEditTime_ {};
         // The Alibaba Cloud ID of the user who last updated the file.
         shared_ptr<string> lastEditUser_ {};
@@ -340,19 +337,16 @@ namespace Models
         shared_ptr<int64_t> nodeId_ {};
         // The Alibaba Cloud user ID of the file owner.
         shared_ptr<string> owner_ {};
-        // If the current file is an internal file of a combined node, this field indicates the ID of the corresponding combined node file.
+        // The ID of the corresponding combination node file if the current file is an internal file of a combination node file.
         shared_ptr<int64_t> parentId_ {};
         // The functional module to which the file belongs. Valid values:
         // 
-        // 
-        // 
-        // 
         // - NORMAL: Data Studio.
-        // - MANUAL: manual node.
-        // - MANUAL_BIZ: manual workflow.
-        // - SKIP: dry-run scheduling in Data Studio.
-        // - ADHOCQUERY: ad hoc query.
-        // - COMPONENT: component management.
+        // - MANUAL: Manual task.
+        // - MANUAL_BIZ: Manual workflow.
+        // - SKIP: Dry run in Data Studio.
+        // - ADHOCQUERY: Ad hoc query.
+        // - COMPONENT: Component management.
         shared_ptr<string> useType_ {};
       };
 
@@ -389,13 +383,13 @@ namespace Models
 
 
     protected:
-      // The file details.
+      // The details of the files.
       shared_ptr<vector<Data::Files>> files_ {};
-      // The page number of the returned data.
+      // The page number of the requested data.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries per page.
+      // The number of data entries returned on each page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries that meet the conditions.
+      // The total number of entries that meet the query conditions.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -446,7 +440,7 @@ namespace Models
 
 
   protected:
-    // The returned data details.
+    // The details of the response data.
     shared_ptr<ListFilesResponseBody::Data> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
@@ -454,7 +448,7 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request ID. You can use this ID to troubleshoot issues.
+    // The request ID. You can use this ID to troubleshoot errors.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call was successful. Valid values:
     // 

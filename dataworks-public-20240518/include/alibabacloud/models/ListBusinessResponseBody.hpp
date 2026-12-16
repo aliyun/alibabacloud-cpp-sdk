@@ -139,7 +139,7 @@ namespace Models
 
 
       protected:
-        // The workflow ID.
+        // The ID of the workflow.
         shared_ptr<int64_t> businessId_ {};
         // The name of the workflow.
         shared_ptr<string> businessName_ {};
@@ -149,7 +149,7 @@ namespace Models
         shared_ptr<string> owner_ {};
         // The ID of the workspace to which the workflow belongs.
         shared_ptr<int64_t> projectId_ {};
-        // The module to which the workflow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (Manually Triggered Workflow).
+        // The functional module to which the workflow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (manual workflow).
         shared_ptr<string> useType_ {};
       };
 
@@ -186,13 +186,13 @@ namespace Models
 
 
     protected:
-      // Information about the workflow list.
+      // The information about the workflows.
       shared_ptr<vector<Data::Business>> business_ {};
       // The current page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of records on the current page.
+      // The number of entries on the current page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of records that meet the query conditions.
+      // The total number of entries that meet the query conditions.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -243,7 +243,7 @@ namespace Models
 
 
   protected:
-    // Details of workflows.
+    // The details of the workflows.
     shared_ptr<ListBusinessResponseBody::Data> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
@@ -251,9 +251,9 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request ID. Used for troubleshooting when an error occurs.
+    // The request ID, which is used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the call was successful.
     shared_ptr<bool> success_ {};
   };
 

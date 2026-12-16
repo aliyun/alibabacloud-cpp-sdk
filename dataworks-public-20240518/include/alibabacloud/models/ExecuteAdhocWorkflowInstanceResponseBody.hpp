@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID, which is used to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The workflow instance ID.
+    // The ID of the temporary workflow instance created by this execution. You can pass this ID to [GetWorkflowInstance](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetWorkflowInstance) to query the instance details.
     shared_ptr<int64_t> workflowInstanceId_ {};
   };
 

@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the approval is successful. This does not indicate that the publish process is complete.
+    // Indicates whether the approval is successful. This does not mean that the release process is complete.
     shared_ptr<bool> success_ {};
   };
 

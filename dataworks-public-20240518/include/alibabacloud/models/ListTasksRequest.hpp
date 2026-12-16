@@ -152,7 +152,7 @@ namespace Models
 
 
   protected:
-    // The list of task IDs. You can query multiple tasks at a time by specifying task IDs.
+    // The list of task IDs. You can use this parameter to query multiple tasks in a batch.
     shared_ptr<vector<int64_t>> ids_ {};
     // The name. Fuzzy match is supported.
     shared_ptr<string> name_ {};
@@ -164,13 +164,13 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The project environment.
     shared_ptr<string> projectEnv_ {};
-    // The project ID.
+    // The ID of the DataWorks workspace.
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
     // The resource group information. Specify the identifier of the scheduling resource group.
     shared_ptr<string> runtimeResource_ {};
-    // The sort field. You can sort by fields such as modification time and creation time. The format is "Sort field + Sort order (Desc/Asc)". Asc can be omitted. Valid values for the sort field:
+    // The sort field. Fields such as modification time and creation time are supported. The format is "Sort field + Sort order (Desc/Asc)" (Asc can be omitted). Valid values for the sort field:
     // 
     // - `ModifyTime (Desc/Asc)`
     // - `CreateTime (Desc/Asc)`
@@ -201,9 +201,9 @@ namespace Models
     // - HOLOGRES_SYNC_DDL
     // - HOLOGRES_SYNC_DATA
     shared_ptr<string> taskType_ {};
-    // The running mode upon triggering. This parameter takes effect only when TriggerType is set to Scheduler.
+    // The running mode upon trigger. This parameter takes effect only when TriggerType is set to Scheduler.
     shared_ptr<string> triggerRecurrence_ {};
-    // The trigger type.
+    // Filters tasks by trigger type. `Scheduler` indicates a periodically scheduled task, and `Manual` indicates a manually triggered task.
     shared_ptr<string> triggerType_ {};
     // The ID of the workflow to which the task belongs.
     shared_ptr<int64_t> workflowId_ {};

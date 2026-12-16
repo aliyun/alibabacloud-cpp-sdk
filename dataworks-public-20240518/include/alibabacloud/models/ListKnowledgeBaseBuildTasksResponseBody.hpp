@@ -151,11 +151,11 @@ namespace Models
 
 
         protected:
-          // The DataWorks scheduling cron expression. This field is provided only when the trigger mode is PERIODIC.
+          // The cron expression for DataWorks scheduling. This parameter is provided only when the trigger mode is PERIODIC.
           shared_ptr<string> cron_ {};
-          // Specifies whether periodic automatic triggering is enabled. This field is provided only when the trigger mode is PERIODIC and does not indicate the instance status.
+          // Specifies whether to enable automatic periodic triggering. This parameter is provided only when the trigger mode is PERIODIC. It does not indicate the instance status.
           shared_ptr<bool> enabled_ {};
-          // The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.
+          // The trigger mode. Valid values: `MANUAL` and `PERIODIC`. Manual tasks do not create instances automatically.
           shared_ptr<string> mode_ {};
         };
 
@@ -197,9 +197,9 @@ namespace Models
 
 
         protected:
-          // The Builder compute specifications. Valid values: 4 to 16. If this parameter is omitted during creation, the default value 4 is used. The actual value is returned when reading.
+          // The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
           shared_ptr<int32_t> cu_ {};
-          // The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.
+          // The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that it is available in the workspace corresponding to the top-level ProjectId of the task.
           shared_ptr<string> resourceGroupId_ {};
         };
 
@@ -268,9 +268,9 @@ namespace Models
 
 
           protected:
-            // The metadata entity ID returned by Data Map. The client passes this ID as is and does not concatenate database, schema, or table identifiers.
+            // The metadata entity ID returned by Data Map. The client must pass this ID as is and must not concatenate database, schema, or table identifiers.
             shared_ptr<string> entityId_ {};
-            // The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this against Data Map identities. The presence of an enum value does not guarantee that all engines support it.
+            // The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.
             shared_ptr<string> entityType_ {};
           };
 
@@ -322,11 +322,11 @@ namespace Models
         protected:
           // The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The values must be non-empty and deduplicated.
           shared_ptr<vector<Input::Entities>> entities_ {};
-          // The IDs of the knowledge objects. This field is required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix this field with SourceIds for external connector synchronization scopes.
+          // The knowledge object IDs. This parameter is required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix this parameter with SourceIds for external connector synchronization scopes.
           shared_ptr<vector<string>> knowledgeObjectIds_ {};
           // The IDs of the DataWorks workspaces selected for workspace-scoped builds. The values must be non-empty and deduplicated.
           shared_ptr<vector<int64_t>> projectIds_ {};
-          // The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this field is required and the allowed source types depend on the task input scenario. For more information, see the following table.
+          // The IDs of the registered sources in the knowledge base. The values must be deduplicated. Whether this parameter is required and the allowed source types depend on the task input scenario. See the following table for details.
           shared_ptr<vector<string>> sourceIds_ {};
           // The YAML upload session ID in the knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.
           shared_ptr<string> yamlUploadId_ {};
@@ -434,31 +434,31 @@ namespace Models
 
 
       protected:
-        // The content language of the task. This field is optional and is explicitly selected when the task is created.
+        // The content language selected when the task was created. This field is optional.
         shared_ptr<string> contentLocale_ {};
-        // The creation time.
+        // The creation time. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> createTime_ {};
-        // The description of the task. This field is optional.
+        // The task description. This parameter is optional.
         shared_ptr<string> description_ {};
         // The typed input scope selected for the task. System-managed upload build tasks do not have fixed inputs, and this field is omitted when reading.
         shared_ptr<Tasks::Input> input_ {};
-        // The knowledge base to which the task belongs.
+        // The ID of the knowledge base that the task belongs to.
         shared_ptr<string> knowledgeBaseId_ {};
-        // The model configured for tasks that require a model. You can specify a model ID or set this parameter to AUTO. If this parameter is omitted during creation, the default value AUTO is used. Do not configure this parameter for tasks that do not call a model.
+        // The LLM model. For tasks that require a model, you can specify a model ID or set this parameter to AUTO. If this parameter is omitted during creation, the default value is AUTO. Do not configure this parameter for tasks that do not call a model.
         shared_ptr<string> llmModel_ {};
-        // The time when the definition was last modified.
+        // The time when the definition was last modified. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> modifyTime_ {};
-        // The name of the task.
+        // The task name.
         shared_ptr<string> name_ {};
         // The ID of the DataWorks workspace where the task runs. This is different from the build asset scope specified by Input.ProjectIds.
         shared_ptr<int64_t> projectId_ {};
-        // The resource group and Builder compute specifications for running the task.
+        // The resource group and Builder compute specifications for task execution.
         shared_ptr<Tasks::RuntimeResource> runtimeResource_ {};
         // The stable task ID.
         shared_ptr<string> taskId_ {};
         // The manual or periodic trigger configuration.
         shared_ptr<Tasks::Trigger> trigger_ {};
-        // The task type. Valid values: PROJECT_SPACE_BUILD, SEMANTIC_GRAPH, DOCUMENT_GRAPH, DOCUMENT_SYNC, DOCUMENT_SYNC_AND_GRAPH, and SEMANTIC_MODEL. The SEMANTIC_MODEL value is used only for YAML import.
+        // The task type. Valid values: PROJECT_SPACE_BUILD, SEMANTIC_GRAPH, DOCUMENT_GRAPH, DOCUMENT_SYNC, DOCUMENT_SYNC_AND_GRAPH, and SEMANTIC_MODEL. SEMANTIC_MODEL is used only for YAML import.
         shared_ptr<string> type_ {};
       };
 
@@ -481,7 +481,7 @@ namespace Models
 
 
     protected:
-      // The cursor for the next page. If there is no next page, the value is null.
+      // The pagination token for the next page. The value is null if no next page exists.
       shared_ptr<string> nextToken_ {};
       // The knowledge objects that you have permission to read on the current page.
       shared_ptr<vector<Data::Tasks>> tasks_ {};

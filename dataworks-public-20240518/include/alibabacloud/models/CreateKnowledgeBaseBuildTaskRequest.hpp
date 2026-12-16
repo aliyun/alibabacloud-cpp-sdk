@@ -97,11 +97,11 @@ namespace Models
 
 
     protected:
-      // The DataWorks scheduling cron expression. This parameter is provided only when the mode is set to PERIODIC.
+      // The cron expression for DataWorks scheduling. This parameter is only provided when the trigger mode is PERIODIC.
       shared_ptr<string> cron_ {};
-      // Specifies whether to enable or disable automatic periodic triggering. This parameter is provided only when the mode is set to PERIODIC and does not indicate the instance status.
+      // Specifies whether to enable or disable automatic periodic triggering. This parameter is only provided when the trigger mode is PERIODIC and does not indicate the instance status.
       shared_ptr<bool> enabled_ {};
-      // The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.
+      // The trigger mode. Valid values: `MANUAL` and `PERIODIC`. Manual tasks do not create instances automatically.
       shared_ptr<string> mode_ {};
     };
 
@@ -143,9 +143,9 @@ namespace Models
 
 
     protected:
-      // The Builder compute specifications. Valid values: 4 to 16. If this parameter is omitted during creation, the default value is 4. The actual valid value is returned in read operations.
+      // The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
       shared_ptr<int32_t> cu_ {};
-      // The ID of the DataWorks resource group used by the actual Builder nodes. The server validates that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.
+      // The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.
       shared_ptr<string> resourceGroupId_ {};
     };
 
@@ -214,9 +214,9 @@ namespace Models
 
 
       protected:
-        // The metadata entity ID returned by Data Map. The client must pass this value as is and must not concatenate database, schema, or table identifiers.
+        // The metadata entity ID returned by Data Map. The client must pass this ID as is and must not concatenate database, schema, or table identifiers.
         shared_ptr<string> entityId_ {};
-        // The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.
+        // The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this value by using the Data Map identity. The presence of an enumerated value does not guarantee that all engines support it.
         shared_ptr<string> entityType_ {};
       };
 
@@ -266,11 +266,11 @@ namespace Models
 
 
     protected:
-      // The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The list cannot be empty and must contain unique values.
+      // The Data Map entities, such as databases, schemas, and tables, selected for data asset-scoped building. The list cannot be empty and must contain unique values.
       shared_ptr<vector<Input::Entities>> entities_ {};
-      // Required when building from document objects in the current knowledge base. The list cannot be empty and must contain unique values. Each item is the KnowledgeObjectId of a DOCUMENT type object in the current knowledge base. This parameter cannot be mixed with SourceIds for external connector synchronization scopes.
+      // The IDs of the knowledge objects. This parameter is required, cannot be empty, and must contain unique values when building from document objects in the current knowledge base. Each item is the KnowledgeObjectId of a DOCUMENT type object in the current knowledge base. This parameter cannot be mixed with SourceIds for external connector synchronization scopes.
       shared_ptr<vector<string>> knowledgeObjectIds_ {};
-      // The IDs of the DataWorks workspaces selected for workspace-scoped builds. The list cannot be empty and must contain unique values.
+      // The IDs of the DataWorks workspaces selected for workspace-scoped building. The list cannot be empty and must contain unique values.
       shared_ptr<vector<int64_t>> projectIds_ {};
       // The IDs of the registered sources in the current knowledge base. The list must contain unique values. Whether this parameter is required and the allowed source types depend on the task input scenario. For more information, see the following table.
       shared_ptr<vector<string>> sourceIds_ {};
@@ -365,17 +365,17 @@ namespace Models
 
 
   protected:
-    // The idempotency token for the creation request.
+    // The client token that is used to ensure the idempotence of the creation request.
     shared_ptr<string> clientToken_ {};
     // The language of the content.
     shared_ptr<string> contentLocale_ {};
     // The description of the task. The description can be up to 1,024 characters in length. If this parameter is omitted, no description is set.
     shared_ptr<string> description_ {};
-    // Specifies the input scope by selecting projects, entities, sources, or files based on the type.
+    // The input scope, which includes projects, entities, sources, or files selected based on the task type.
     // 
     // This parameter is required.
     shared_ptr<CreateKnowledgeBaseBuildTaskRequest::Input> input_ {};
-    // The ID of the knowledge base to which the task belongs.
+    // The ID of the knowledge base that the task belongs to.
     // 
     // This parameter is required.
     shared_ptr<string> knowledgeBaseId_ {};
@@ -393,9 +393,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<CreateKnowledgeBaseBuildTaskRequest::RuntimeResource> runtimeResource_ {};
-    // The manual or periodic trigger configuration.
+    // The trigger configuration, which can be manual or periodic.
     shared_ptr<CreateKnowledgeBaseBuildTaskRequest::Trigger> trigger_ {};
-    // The available build types.
+    // The supported build types.
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

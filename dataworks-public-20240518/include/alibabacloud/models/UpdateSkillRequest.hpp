@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ExpectedVersion, expectedVersion_);
       DARABONBA_ANY_TO_JSON(Extra, extra_);
       DARABONBA_PTR_TO_JSON(Name, name_);
+      DARABONBA_PTR_TO_JSON(PublishImmediately, publishImmediately_);
       DARABONBA_PTR_TO_JSON(SkillMdOverride, skillMdOverride_);
       DARABONBA_PTR_TO_JSON(VersionNote, versionNote_);
       DARABONBA_PTR_TO_JSON(VisibilityScope, visibilityScope_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ExpectedVersion, expectedVersion_);
       DARABONBA_ANY_FROM_JSON(Extra, extra_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
+      DARABONBA_PTR_FROM_JSON(PublishImmediately, publishImmediately_);
       DARABONBA_PTR_FROM_JSON(SkillMdOverride, skillMdOverride_);
       DARABONBA_PTR_FROM_JSON(VersionNote, versionNote_);
       DARABONBA_PTR_FROM_JSON(VisibilityScope, visibilityScope_);
@@ -86,15 +88,15 @@ namespace Models
 
 
     protected:
-      // The IDs of the projects in which the Skill is visible.
+      // The list of visible project IDs.
       shared_ptr<vector<string>> projectIds_ {};
-      // The IDs of the users to whom the Skill is visible.
+      // The list of visible user IDs.
       shared_ptr<vector<string>> userIds_ {};
     };
 
     virtual bool empty() const override { return this->bundleUrl_ == nullptr
-        && this->description_ == nullptr && this->expectedVersion_ == nullptr && this->extra_ == nullptr && this->name_ == nullptr && this->skillMdOverride_ == nullptr
-        && this->versionNote_ == nullptr && this->visibilityScope_ == nullptr; };
+        && this->description_ == nullptr && this->expectedVersion_ == nullptr && this->extra_ == nullptr && this->name_ == nullptr && this->publishImmediately_ == nullptr
+        && this->skillMdOverride_ == nullptr && this->versionNote_ == nullptr && this->visibilityScope_ == nullptr; };
     // bundleUrl Field Functions 
     bool hasBundleUrl() const { return this->bundleUrl_ != nullptr;};
     void deleteBundleUrl() { this->bundleUrl_ = nullptr;};
@@ -132,6 +134,13 @@ namespace Models
     inline UpdateSkillRequest& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+    // publishImmediately Field Functions 
+    bool hasPublishImmediately() const { return this->publishImmediately_ != nullptr;};
+    void deletePublishImmediately() { this->publishImmediately_ = nullptr;};
+    inline bool getPublishImmediately() const { DARABONBA_PTR_GET_DEFAULT(publishImmediately_, false) };
+    inline UpdateSkillRequest& setPublishImmediately(bool publishImmediately) { DARABONBA_PTR_SET_VALUE(publishImmediately_, publishImmediately) };
+
+
     // skillMdOverride Field Functions 
     bool hasSkillMdOverride() const { return this->skillMdOverride_ != nullptr;};
     void deleteSkillMdOverride() { this->skillMdOverride_ = nullptr;};
@@ -156,23 +165,25 @@ namespace Models
 
 
   protected:
-    // The downloadable URL (HTTP/HTTPS) of the bundle.zip file. Mutually exclusive with SkillMdOverride. If provided, the bundle is replaced.
+    // The downloadable URL (HTTP or HTTPS) of bundle.zip. Mutually exclusive with SkillMdOverride. If specified, the bundle is replaced.
     shared_ptr<string> bundleUrl_ {};
-    // The Skill description.
+    // The description of the skill.
     shared_ptr<string> description_ {};
     // The expected version number for optimistic locking. If not specified, the update is based on the current highest version.
     shared_ptr<int32_t> expectedVersion_ {};
-    // The extended metadata (key-value pairs).
+    // The extended metadata as key-value pairs.
     Darabonba::Json extra_ {};
-    // The name of the Skill to update.
+    // The name of the skill to update.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The SKILL.md body content. Mutually exclusive with BundleUrl.
+    // Specifies whether to publish the current skill version immediately after saving. If this parameter is omitted, set to null, or set to false, only a draft is saved. If this parameter is set to true, the existing publish validation is reused to publish the exact saved version. If publishing fails, the saved draft is retained and the original error is returned. Call GetSkill to read back the data before you retry.
+    shared_ptr<bool> publishImmediately_ {};
+    // The body of SKILL.md. Mutually exclusive with BundleUrl.
     shared_ptr<string> skillMdOverride_ {};
     // The version note.
     shared_ptr<string> versionNote_ {};
-    // The visibility scope. The corresponding field is used based on the visibility level.
+    // The visibility scope. The corresponding fields are used based on the visibility level.
     shared_ptr<UpdateSkillRequest::VisibilityScope> visibilityScope_ {};
   };
 

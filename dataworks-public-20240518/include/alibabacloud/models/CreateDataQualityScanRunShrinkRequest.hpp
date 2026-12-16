@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The ID of the data quality monitoring task.
+    // The ID of the data quality monitoring task to run. This parameter is required. Call the [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans) operation to query the quality monitoring tasks in the destination workspace, read the `Id` from the target record in `PageInfo.DataQualityScans[]`, and use the corresponding `ProjectId` to submit the run.
     shared_ptr<int64_t> dataQualityScanId_ {};
     // The parameter settings used during the actual run. The `triggerTime` parameter is required.
     shared_ptr<string> parametersShrink_ {};
     // The project ID.
     shared_ptr<int64_t> projectId_ {};
-    // The schedule resource group used when the data quality monitoring task runs. This shares the same data structure as the scheduling API.
+    // The scheduling resource group used during the runtime of the data quality monitoring task. This parameter shares the same data structure as the scheduling API.
     shared_ptr<string> runtimeResourceShrink_ {};
   };
 

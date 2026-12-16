@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The unique identifier of the created rule template.
+    // The ID of the created rule template. If `identity` is specified in `Spec`, this identifier is returned. The format of a system-generated template ID is `USER_DEFINED:<number>`.
     shared_ptr<string> id_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

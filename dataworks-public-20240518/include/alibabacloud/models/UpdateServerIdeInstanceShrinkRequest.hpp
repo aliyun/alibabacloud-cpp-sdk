@@ -112,23 +112,23 @@ namespace Models
 
 
   protected:
-    // The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
+    // The credential injection configuration of the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
     shared_ptr<string> credentialConfigShrink_ {};
     // The number of CUs used by the instance.
     shared_ptr<int32_t> cu_ {};
-    // The list of datasets mounted to the instance.
+    // The datasets mounted to the instance.
     shared_ptr<string> datasetsShrink_ {};
-    // The image ID. You can call ListServerIdeImages to obtain the ID.
+    // The ID of the image. You can call the ListServerIdeImages operation to obtain the image ID.
     shared_ptr<string> imageId_ {};
-    // The image URL. This parameter is required when you use a non-DataWorks official image.
+    // The URL of the image. This parameter is required when you use a non-DataWorks official image.
     shared_ptr<string> imageUrl_ {};
-    // The personal development environment instance ID. You can call ListServerIdeInstances to obtain the ID.
+    // The ID of the personal development environment instance. You can call the ListServerIdeInstances operation to obtain the instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
     // The name of the personal development environment instance.
     shared_ptr<string> instanceName_ {};
-    // The DataWorks workspace ID.
+    // The ID of the DataWorks workspace.
     shared_ptr<int64_t> projectId_ {};
     // The VPC configuration used by the instance.
     shared_ptr<string> userVpcShrink_ {};

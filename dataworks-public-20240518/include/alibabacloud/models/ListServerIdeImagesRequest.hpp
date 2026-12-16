@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The image label filter condition. Separate multiple Key=Value conditions with commas.
+    // The filter condition for image labels. Separate multiple key=value conditions with commas.
     shared_ptr<string> labels_ {};
-    // The maximum number of records to return in a single request.
+    // The maximum number of entries to return for a single request.
     shared_ptr<int32_t> maxResults_ {};
-    // The image name filter condition. Supports fuzzy match.
+    // The filter condition for the image name. Fuzzy matching is supported.
     shared_ptr<string> name_ {};
-    // The pagination token used to continue a query. You do not need to specify this parameter for the first request.
+    // The pagination token used to continue the query. This parameter is not required for the first call.
     shared_ptr<string> nextToken_ {};
-    // The page number. The value starts from 1.
+    // The page number. Pages start from 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of records per page.
+    // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
   };
 

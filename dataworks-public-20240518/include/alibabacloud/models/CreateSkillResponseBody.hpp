@@ -42,6 +42,10 @@ namespace Models
         DARABONBA_PTR_TO_JSON(GmtModifiedTime, gmtModifiedTime_);
         DARABONBA_PTR_TO_JSON(ModifierId, modifierId_);
         DARABONBA_PTR_TO_JSON(Name, name_);
+        DARABONBA_PTR_TO_JSON(PublishedVersion, publishedVersion_);
+        DARABONBA_PTR_TO_JSON(SkillId, skillId_);
+        DARABONBA_PTR_TO_JSON(SkillVersion, skillVersion_);
+        DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(Visibility, visibility_);
         DARABONBA_PTR_TO_JSON(VisibilityScope, visibilityScope_);
       };
@@ -53,6 +57,10 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(GmtModifiedTime, gmtModifiedTime_);
         DARABONBA_PTR_FROM_JSON(ModifierId, modifierId_);
         DARABONBA_PTR_FROM_JSON(Name, name_);
+        DARABONBA_PTR_FROM_JSON(PublishedVersion, publishedVersion_);
+        DARABONBA_PTR_FROM_JSON(SkillId, skillId_);
+        DARABONBA_PTR_FROM_JSON(SkillVersion, skillVersion_);
+        DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(Visibility, visibility_);
         DARABONBA_PTR_FROM_JSON(VisibilityScope, visibilityScope_);
       };
@@ -109,15 +117,16 @@ namespace Models
 
 
       protected:
-        // The IDs of the projects in which the skill is visible.
+        // The list of visible project IDs.
         shared_ptr<vector<string>> projectIds_ {};
-        // The IDs of the users who can see the skill. This field takes effect when Visibility is set to USER.
+        // The list of visible user IDs. This field applies when `Visibility` is set to `USER`.
         shared_ptr<vector<string>> userIds_ {};
       };
 
       virtual bool empty() const override { return this->body_ == nullptr
         && this->creatorId_ == nullptr && this->description_ == nullptr && this->gmtCreateTime_ == nullptr && this->gmtModifiedTime_ == nullptr && this->modifierId_ == nullptr
-        && this->name_ == nullptr && this->visibility_ == nullptr && this->visibilityScope_ == nullptr; };
+        && this->name_ == nullptr && this->publishedVersion_ == nullptr && this->skillId_ == nullptr && this->skillVersion_ == nullptr && this->status_ == nullptr
+        && this->visibility_ == nullptr && this->visibilityScope_ == nullptr; };
       // body Field Functions 
       bool hasBody() const { return this->body_ != nullptr;};
       void deleteBody() { this->body_ = nullptr;};
@@ -167,6 +176,34 @@ namespace Models
       inline Skill& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+      // publishedVersion Field Functions 
+      bool hasPublishedVersion() const { return this->publishedVersion_ != nullptr;};
+      void deletePublishedVersion() { this->publishedVersion_ = nullptr;};
+      inline int32_t getPublishedVersion() const { DARABONBA_PTR_GET_DEFAULT(publishedVersion_, 0) };
+      inline Skill& setPublishedVersion(int32_t publishedVersion) { DARABONBA_PTR_SET_VALUE(publishedVersion_, publishedVersion) };
+
+
+      // skillId Field Functions 
+      bool hasSkillId() const { return this->skillId_ != nullptr;};
+      void deleteSkillId() { this->skillId_ = nullptr;};
+      inline string getSkillId() const { DARABONBA_PTR_GET_DEFAULT(skillId_, "") };
+      inline Skill& setSkillId(string skillId) { DARABONBA_PTR_SET_VALUE(skillId_, skillId) };
+
+
+      // skillVersion Field Functions 
+      bool hasSkillVersion() const { return this->skillVersion_ != nullptr;};
+      void deleteSkillVersion() { this->skillVersion_ = nullptr;};
+      inline int32_t getSkillVersion() const { DARABONBA_PTR_GET_DEFAULT(skillVersion_, 0) };
+      inline Skill& setSkillVersion(int32_t skillVersion) { DARABONBA_PTR_SET_VALUE(skillVersion_, skillVersion) };
+
+
+      // status Field Functions 
+      bool hasStatus() const { return this->status_ != nullptr;};
+      void deleteStatus() { this->status_ = nullptr;};
+      inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+      inline Skill& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
       // visibility Field Functions 
       bool hasVisibility() const { return this->visibility_ != nullptr;};
       void deleteVisibility() { this->visibility_ = nullptr;};
@@ -184,24 +221,32 @@ namespace Models
 
 
     protected:
-      // The body of the SKILL.md file.
+      // The body of SKILL.md.
       shared_ptr<string> body_ {};
-      // The ID of the creator.
+      // The creator ID.
       shared_ptr<string> creatorId_ {};
-      // The description of the skill.
+      // The skill description.
       shared_ptr<string> description_ {};
-      // The creation time. The value is a UNIX timestamp in milliseconds.
+      // The creation time (UNIX timestamp in milliseconds).
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> gmtCreateTime_ {};
-      // The update time. The value is a UNIX timestamp in milliseconds.
+      // The update time in milliseconds.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> gmtModifiedTime_ {};
       // The ID of the last modifier.
       shared_ptr<string> modifierId_ {};
-      // The name of the skill.
+      // The skill name.
       shared_ptr<string> name_ {};
+      // The integer version number of the currently published skill. This field is empty if the skill has not been published. If `PublishImmediately` is `true` and publishing succeeds, this field contains the version saved by this request.
+      shared_ptr<int32_t> publishedVersion_ {};
+      // The stable resource identifier of the skill.
+      shared_ptr<string> skillId_ {};
+      // The integer definition version saved in this request. This value can be used as ExpectedVersion for concurrency control in subsequent updates.
+      shared_ptr<int32_t> skillVersion_ {};
+      // The current status of the skill. Saving a new draft does not automatically clear the existing publish pointer. Check this status together with SkillVersion and PublishedVersion.
+      shared_ptr<string> status_ {};
       // The visibility level.
       shared_ptr<string> visibility_ {};
       // The visibility scope.

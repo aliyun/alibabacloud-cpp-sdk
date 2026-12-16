@@ -130,7 +130,7 @@ namespace Models
 
 
   protected:
-    // Details about the folder.
+    // The details of the folder.
     shared_ptr<GetFolderResponseBody::Data> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
@@ -138,13 +138,12 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request ID. Used for troubleshooting when errors occur.
+    // The request ID. You can use this ID to troubleshoot issues when an error occurs.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call was successful.
     // 
-    // - **true**
-    // 
-    // - **false**
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

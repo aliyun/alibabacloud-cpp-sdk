@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Specifies whether the compute resource is updated:
+    // Indicates whether the compute resource was updated:
     // - true: Yes.
     // - false: No.
     shared_ptr<bool> success_ {};

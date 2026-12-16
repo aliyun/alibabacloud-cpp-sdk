@@ -126,13 +126,13 @@ namespace Models
       // The process ID.
       shared_ptr<string> processId_ {};
       // The image publishing status. Valid values:
-      // - Untest: Not tested.
+      // - Untest: Untested.
       // - Testing: Testing.
       // - TestFailed: Test failed.
       // - Unpublished: Unpublished.
       // - Publishing: Publishing.
       // - Published: Published.
-      // - PublishFailed: Publishing failed.
+      // - PublishFailed: Publish failed.
       // - Building: Building.
       // - BuildSuccess: Build succeeded.
       // - BuildFailed: Build failed.
@@ -143,10 +143,10 @@ namespace Models
       // The resource group ID.
       shared_ptr<int64_t> resourceGroupId_ {};
       // The test process status. Valid values:
-      // - running: Running.
-      // - completed: Completed.
-      // - failed: Failed.
-      // - cancelled: Canceled.
+      // - running: The process is running.
+      // - completed: The process is completed.
+      // - failed: The process failed.
+      // - cancelled: The process is canceled.
       shared_ptr<string> status_ {};
     };
 

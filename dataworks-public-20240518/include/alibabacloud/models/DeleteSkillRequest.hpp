@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The name of the Skill to delete.
+    // The name of the skill to delete.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};

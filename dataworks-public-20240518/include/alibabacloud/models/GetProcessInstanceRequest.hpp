@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the process instance.
+    // The process instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> processInstanceId_ {};

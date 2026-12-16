@@ -141,7 +141,7 @@ namespace Models
 
 
         protected:
-          // The temporary HTTPS download URL of the original file, which is valid for 2 hours. This parameter is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.
+          // The temporary HTTPS download URL of the original file, valid for 2 hours. This field is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.
           shared_ptr<string> downloadUrl_ {};
           // The expiration time of the download URL, in UNIX milliseconds.
           shared_ptr<int64_t> expirationTime_ {};
@@ -175,9 +175,9 @@ namespace Models
 
 
       protected:
-        // The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+        // The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
         shared_ptr<string> content_ {};
-        // The download information of the uploaded original document explicitly associated with the current content. This parameter is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
+        // The download information of the uploaded original document explicitly associated with the current content. This field is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
         shared_ptr<vector<Wiki::Sources>> sources_ {};
         // The display title of the current knowledge point.
         shared_ptr<string> title_ {};
@@ -297,7 +297,7 @@ namespace Models
 
 
         protected:
-          // The temporary HTTPS download URL of the original file, which is valid for 2 hours. This parameter is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.
+          // The temporary HTTPS download URL of the original file, valid for 2 hours. This field is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.
           shared_ptr<string> downloadUrl_ {};
           // The expiration time of the download URL, in UNIX milliseconds.
           shared_ptr<int64_t> expirationTime_ {};
@@ -331,9 +331,9 @@ namespace Models
 
 
       protected:
-        // The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+        // The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
         shared_ptr<string> content_ {};
-        // The download information of the uploaded original document explicitly associated with the current content. This parameter is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
+        // The download information of the uploaded original document explicitly associated with the current content. This field is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
         shared_ptr<vector<KnowledgeContent::Sources>> sources_ {};
         // The display title of the current knowledge point.
         shared_ptr<string> title_ {};
@@ -373,6 +373,8 @@ namespace Models
             DARABONBA_PTR_TO_JSON(Definition, definition_);
             DARABONBA_PTR_TO_JSON(Description, description_);
             DARABONBA_PTR_TO_JSON(EntityId, entityId_);
+            DARABONBA_PTR_TO_JSON(Expression, expression_);
+            DARABONBA_PTR_TO_JSON(ExpressionDialect, expressionDialect_);
             DARABONBA_PTR_TO_JSON(KnowledgeBaseId, knowledgeBaseId_);
             DARABONBA_PTR_TO_JSON(Name, name_);
             DARABONBA_PTR_TO_JSON(NodeId, nodeId_);
@@ -383,6 +385,8 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(Definition, definition_);
             DARABONBA_PTR_FROM_JSON(Description, description_);
             DARABONBA_PTR_FROM_JSON(EntityId, entityId_);
+            DARABONBA_PTR_FROM_JSON(Expression, expression_);
+            DARABONBA_PTR_FROM_JSON(ExpressionDialect, expressionDialect_);
             DARABONBA_PTR_FROM_JSON(KnowledgeBaseId, knowledgeBaseId_);
             DARABONBA_PTR_FROM_JSON(Name, name_);
             DARABONBA_PTR_FROM_JSON(NodeId, nodeId_);
@@ -400,8 +404,8 @@ namespace Models
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->aliases_ == nullptr
-        && this->definition_ == nullptr && this->description_ == nullptr && this->entityId_ == nullptr && this->knowledgeBaseId_ == nullptr && this->name_ == nullptr
-        && this->nodeId_ == nullptr && this->type_ == nullptr; };
+        && this->definition_ == nullptr && this->description_ == nullptr && this->entityId_ == nullptr && this->expression_ == nullptr && this->expressionDialect_ == nullptr
+        && this->knowledgeBaseId_ == nullptr && this->name_ == nullptr && this->nodeId_ == nullptr && this->type_ == nullptr; };
           // aliases Field Functions 
           bool hasAliases() const { return this->aliases_ != nullptr;};
           void deleteAliases() { this->aliases_ = nullptr;};
@@ -430,6 +434,20 @@ namespace Models
           void deleteEntityId() { this->entityId_ = nullptr;};
           inline string getEntityId() const { DARABONBA_PTR_GET_DEFAULT(entityId_, "") };
           inline Nodes& setEntityId(string entityId) { DARABONBA_PTR_SET_VALUE(entityId_, entityId) };
+
+
+          // expression Field Functions 
+          bool hasExpression() const { return this->expression_ != nullptr;};
+          void deleteExpression() { this->expression_ = nullptr;};
+          inline string getExpression() const { DARABONBA_PTR_GET_DEFAULT(expression_, "") };
+          inline Nodes& setExpression(string expression) { DARABONBA_PTR_SET_VALUE(expression_, expression) };
+
+
+          // expressionDialect Field Functions 
+          bool hasExpressionDialect() const { return this->expressionDialect_ != nullptr;};
+          void deleteExpressionDialect() { this->expressionDialect_ = nullptr;};
+          inline string getExpressionDialect() const { DARABONBA_PTR_GET_DEFAULT(expressionDialect_, "") };
+          inline Nodes& setExpressionDialect(string expressionDialect) { DARABONBA_PTR_SET_VALUE(expressionDialect_, expressionDialect) };
 
 
           // knowledgeBaseId Field Functions 
@@ -461,21 +479,25 @@ namespace Models
 
 
         protected:
-          // The list of reliable aliases for the node. This parameter is omitted when no aliases are available.
+          // The list of reliable aliases for the node. This field may be omitted when no aliases are available.
           shared_ptr<vector<string>> aliases_ {};
-          // The reliable business definition of the graph node. This parameter is omitted when no public definition is available.
+          // The reliable business definition of the graph node. This field is omitted when no public definition is available.
           shared_ptr<string> definition_ {};
-          // The readable supplementary description of the current node or relationship. This parameter is omitted when no reliable content is available.
+          // The readable supplementary description of the current node or relationship. This field is omitted when no reliable content is available.
           shared_ptr<string> description_ {};
-          // The asset ID in DataWorks Data Map that can be reliably located. This is not the NodeId of the graph node. This parameter is omitted when no unique and reliable asset mapping is available.
+          // The asset ID in DataWorks Data Map that can be reliably located. This is not the NodeId of the graph node. This field is omitted when no unique and reliable asset mapping is available.
           shared_ptr<string> entityId_ {};
-          // The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+          // The published and verifiable complete metric calculation expression. This field is omitted when no reliable formula is available.
+          shared_ptr<string> expression_ {};
+          // The expression dialect explicitly marked in the published definition. This field is omitted when no dialect is marked.
+          shared_ptr<string> expressionDialect_ {};
+          // The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
           shared_ptr<string> knowledgeBaseId_ {};
           // The display name of the graph node.
           shared_ptr<string> name_ {};
-          // The ID of the node in the current knowledge base graph. You can use this value as the Id parameter when Type is set to GRAPH to read the local graph of this node.
+          // The ID of the node in the current knowledge base graph. You can use this value as the Id when Type is set to GRAPH to read the local graph of this node.
           shared_ptr<string> nodeId_ {};
-          // The business category of the graph node, such as TABLE for a data table. This is not the read category of the knowledge point.
+          // The business category of the graph node. For example, TABLE indicates a data table. This is not the read category of the knowledge point.
           shared_ptr<string> type_ {};
         };
 
@@ -594,9 +616,9 @@ namespace Models
 
 
           protected:
-            // The association cardinality from the start node to the end node. Valid values: ONE_TO_ONE, ONE_TO_MANY, MANY_TO_ONE, and MANY_TO_MANY. This parameter is returned when the cardinality is reliable.
+            // The association cardinality from the start node to the end node. Returns ONE_TO_ONE, ONE_TO_MANY, MANY_TO_ONE, or MANY_TO_MANY when reliable.
             shared_ptr<string> cardinality_ {};
-            // The equivalent association field pairing for the nodes at both ends. Composite keys are returned in full.
+            // The pairs of fields used to join the two endpoint nodes on equal values. Composite keys are returned in full.
             shared_ptr<vector<Join::JoinKeys>> joinKeys_ {};
           };
 
@@ -655,19 +677,19 @@ namespace Models
 
 
         protected:
-          // The readable supplementary description of the current node or relationship. This parameter is omitted when no reliable content is available.
+          // The readable supplementary description of the current node or relationship. This field is omitted when no reliable content is available.
           shared_ptr<string> description_ {};
           // The ID of the relationship in the current knowledge base graph.
           shared_ptr<string> edgeId_ {};
-          // The NodeId of the start node of the relationship. The start node must exist in the Graph.Nodes of the same page.
+          // The NodeId of the start node of the relationship. The start node should exist in Graph.Nodes on the same page.
           shared_ptr<string> fromNodeId_ {};
-          // The typed field association information for verified relationships. This parameter is omitted when no reliable and complete field pairing is available.
+          // The typed field association information of the verified relationship. This field is omitted when no reliable and complete field pairing is available.
           shared_ptr<Edges::Join> join_ {};
-          // The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+          // The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
           shared_ptr<string> knowledgeBaseId_ {};
-          // The public relationship type from the start node to the end node. For example, CALCULATED_FROM indicates that the start node is calculated based on the end node. You cannot infer the complete formula based solely on the type.
+          // The public relationship type from the start node to the end node. For example, CALCULATED_FROM indicates that the start node is calculated based on the end node. You cannot infer the complete formula solely based on the type.
           shared_ptr<string> relationType_ {};
-          // The NodeId of the end node of the relationship. The end node must exist in the Graph.Nodes of the same page.
+          // The NodeId of the end node of the relationship. The end node should exist in Graph.Nodes on the same page.
           shared_ptr<string> toNodeId_ {};
         };
 
@@ -715,13 +737,13 @@ namespace Models
       protected:
         // The visible one-hop adjacency relationships on the current page. At least one end of each edge is the RootNodeId, and both ends are in the Nodes of the current page.
         shared_ptr<vector<Graph::Edges>> edges_ {};
-        // The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+        // The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
         shared_ptr<string> knowledgeBaseId_ {};
-        // All visible endpoints involved by the entry node and the relationships on the current page, deduplicated by NodeId. Subsequent pages still include the entry node.
+        // The entry node and all visible endpoints involved in the relationships on the current page, deduplicated by NodeId. Subsequent pages still include the entry node.
         shared_ptr<vector<Graph::Nodes>> nodes_ {};
         // The ID of the entry node for the current local graph, which is the same as the requested Id.
         shared_ptr<string> rootNodeId_ {};
-        // The time when the current graph was last published. This parameter is returned when the time is reliable.
+        // The time when the current graph was last published, in UNIX milliseconds. Returned when a valid publish time is obtained.
         shared_ptr<int64_t> updateTime_ {};
       };
 
@@ -793,21 +815,21 @@ namespace Models
 
 
     protected:
-      // The one-hop local graph with the requested Id as the entry point. This parameter is returned only when Type is set to GRAPH. It includes the entry point, the relationships on the current page, and their visible endpoints.
+      // The one-hop local graph with the requested Id as the entry point. This field is returned only when Type is set to GRAPH. It includes the entry point, the relationships on the current page, and their visible endpoints.
       shared_ptr<Data::Graph> graph_ {};
       // The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
       shared_ptr<string> id_ {};
-      // The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+      // The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
       shared_ptr<string> knowledgeBaseId_ {};
-      // The title, Markdown body, and optional sources of the knowledge content. This parameter is returned only when Type is set to KNOWLEDGE_CONTENT.
+      // The title, Markdown body, and optional sources of the knowledge content. This field is returned only when Type is set to KNOWLEDGE_CONTENT.
       shared_ptr<Data::KnowledgeContent> knowledgeContent_ {};
-      // The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.
+      // The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.
       shared_ptr<string> nextToken_ {};
-      // The read category of the knowledge point. Valid values: GRAPH for local graphs, WIKI for topic pages, and KNOWLEDGE_CONTENT for knowledge content.
+      // The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.
       shared_ptr<string> type_ {};
       // The truncation, scope limitation, or degradation prompts for the current call. Use Code for programmatic judgment. Message is for reading purposes only.
       shared_ptr<vector<Data::Warnings>> warnings_ {};
-      // The title, Markdown body, and optional sources of the topic page. This parameter is returned only when Type is set to WIKI.
+      // The title, Markdown body, and optional sources of the topic page. This field is returned only when Type is set to WIKI.
       shared_ptr<Data::Wiki> wiki_ {};
     };
 
@@ -851,11 +873,11 @@ namespace Models
 
 
   protected:
-    // The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.
+    // The business error code. This field may be omitted when the request is successful. For failures, the common error response protocol applies.
     shared_ptr<string> code_ {};
     // The typed details of a single knowledge point. Only the item corresponding to the Type value is returned among Graph, Wiki, and KnowledgeContent.
     shared_ptr<GetKnowledgePointResponseBody::Data> data_ {};
-    // A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.
+    // The readable description of the business error. This field may be omitted when the request is successful. Provide the RequestId when troubleshooting failures.
     shared_ptr<string> message_ {};
     // The unique identifier of the request, which can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};

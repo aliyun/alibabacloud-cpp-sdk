@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // **[Deprecated]** Use the Id response parameter instead.
+    // **[Deprecated]** Use the Id parameter instead.
     shared_ptr<int64_t> DIJobId_ {};
-    // The ID of the data integration task.
+    // The ID of the Data Integration task.
     shared_ptr<int64_t> id_ {};
-    // The request ID. You can use this ID to locate logs and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

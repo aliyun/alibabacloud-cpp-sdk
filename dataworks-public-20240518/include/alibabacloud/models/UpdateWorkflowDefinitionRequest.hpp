@@ -71,7 +71,7 @@ namespace Models
     // 
     // 
     // 
-    // This operation updates only the workflow\\"s own information. Internal node information described in FlowSpec is not updated.
+    // This operation updates only the workflow\"s own information. Internal node information described in FlowSpec is not updated.
     // 
     // This parameter is required.
     shared_ptr<string> spec_ {};

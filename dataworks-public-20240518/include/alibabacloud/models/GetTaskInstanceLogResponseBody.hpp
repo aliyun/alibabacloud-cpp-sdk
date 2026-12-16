@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The run log of the instance.
+    // The runtime log of the task instance.
     shared_ptr<string> taskInstanceLog_ {};
   };
 

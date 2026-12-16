@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The deprecated parameter. No configuration is required.
     shared_ptr<string> description_ {};
-    // The ID of the data quality monitor.
+    // The ID of the data quality monitoring.
     shared_ptr<int64_t> id_ {};
   };
 

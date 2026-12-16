@@ -114,11 +114,11 @@ namespace Models
   protected:
     // The client token. This parameter is supported only for DOCUMENT. Model updates do not guarantee exactly-once remote save notifications.
     shared_ptr<string> clientToken_ {};
-    // The typed content update. Object properties are submitted as needed. Arrays are replaced in their entirety when submitted. Unspecified properties are retained.
+    // The updated content in the structure for its type. Specify only the properties you want to update. Providing an array replaces it in full. Omitted properties retain their values.
     shared_ptr<string> contentShrink_ {};
     // The new description. An empty string clears the description. If this parameter is not specified, the original value is retained.
     shared_ptr<string> description_ {};
-    // The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the body text and optional when modifying metadata.
+    // The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the document body and optional when modifying metadata.
     shared_ptr<int64_t> expectedModifyTime_ {};
     // The ID of the knowledge base to which the object belongs.
     // 

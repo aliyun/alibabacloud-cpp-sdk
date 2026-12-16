@@ -187,7 +187,7 @@ namespace Models
         protected:
           // The URL of the team site.
           shared_ptr<string> host_ {};
-          // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+          // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
           shared_ptr<vector<string>> sourceUrls_ {};
           // The access token for the Yuque team. This token is used only for creation or updates and is not returned in the response.
           shared_ptr<string> token_ {};
@@ -318,7 +318,7 @@ namespace Models
         shared_ptr<string> appId_ {};
         // The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.
         shared_ptr<string> appSecret_ {};
-        // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+        // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
         shared_ptr<vector<string>> sourceUrls_ {};
       };
 
@@ -375,7 +375,7 @@ namespace Models
         shared_ptr<string> appId_ {};
         // The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.
         shared_ptr<string> appSecret_ {};
-        // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+        // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
         shared_ptr<vector<string>> sourceUrls_ {};
       };
 
@@ -421,7 +421,7 @@ namespace Models
       protected:
         // The MCP authorization credential for the DingTalk document connector. This credential is used only for creation or updates and is not returned in the response.
         shared_ptr<string> mcpKey_ {};
-        // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+        // The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
         shared_ptr<vector<string>> sourceUrls_ {};
       };
 
@@ -480,7 +480,7 @@ namespace Models
 
 
     protected:
-      // The type of the connector. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.
+      // The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.
       shared_ptr<string> connectorType_ {};
       // The DingTalk configuration. This parameter is available only when ConnectorType is set to DINGTALK.
       shared_ptr<Document::DingTalk> dingTalk_ {};
@@ -594,11 +594,11 @@ namespace Models
   protected:
     // The client token used to ensure idempotence.
     shared_ptr<string> clientToken_ {};
-    // The data source configuration. This parameter is required when Type is set to DATA_SOURCE.
+    // The data source configuration. Required when Type is set to DATA_SOURCE.
     shared_ptr<CreateKnowledgeSourceRequest::DataSource> dataSource_ {};
     // The description.
     shared_ptr<string> description_ {};
-    // The document configuration. This parameter is required when Type is set to DOCUMENT.
+    // The document configuration. Required when Type is set to DOCUMENT.
     shared_ptr<CreateKnowledgeSourceRequest::Document> document_ {};
     // The ID of the knowledge base.
     // 
@@ -608,9 +608,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The project configuration. This parameter is required when Type is set to PROJECT.
+    // The project configuration. Required when Type is set to PROJECT.
     shared_ptr<CreateKnowledgeSourceRequest::Project> project_ {};
-    // The type of the knowledge source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
+    // The type of the source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

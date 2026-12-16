@@ -86,9 +86,9 @@ namespace Models
     protected:
       // The stable ID of the associated knowledge base.
       shared_ptr<string> knowledgeBaseId_ {};
-      // The DataWorks user ID of the principal that receives the share. The system verifies that the user belongs to the same tenant when the principal is added.
+      // The DataWorks user ID of the share recipient. When a grant is added, DataWorks verifies that the recipient belongs to the same tenant.
       shared_ptr<string> principalId_ {};
-      // The type of principal that receives the share. This field is optional in the request. The default and the only response value is USER.
+      // The type of principal receiving the share. This field is optional in requests and defaults to `USER`. The response always returns `USER`.
       shared_ptr<string> principalType_ {};
     };
 
@@ -132,13 +132,13 @@ namespace Models
 
 
   protected:
-    // The business error code, which is used to determine the error type when the request fails.
+    // The business error code. You can use this code to determine the error type when a request fails.
     shared_ptr<string> code_ {};
     // The business data returned when the request is successful.
     shared_ptr<GrantKnowledgeBaseRetrievalResponseBody::Data> data_ {};
     // The security error message returned when the request fails.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request, which can be used to troubleshoot issues.
+    // The unique identifier of the request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

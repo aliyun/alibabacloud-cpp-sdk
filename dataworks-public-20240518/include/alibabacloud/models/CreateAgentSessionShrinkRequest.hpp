@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The ID passed by the requester. The value is returned as is.
+    // The ID passed by the requester, which is returned as-is.
     shared_ptr<string> id_ {};
     // The JSON-RPC version. Fixed to 2.0.
     shared_ptr<string> jsonrpc_ {};

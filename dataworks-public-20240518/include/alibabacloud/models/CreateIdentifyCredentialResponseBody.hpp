@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // success true or false
+    // The additional response fields. A successful response may only include `RequestId`. The result of the call is determined by the HTTP status code.
     shared_ptr<string> data_ {};
-    // Id of the request
+    // The request ID, which is used to troubleshoot API call issues.
     shared_ptr<string> requestId_ {};
   };
 

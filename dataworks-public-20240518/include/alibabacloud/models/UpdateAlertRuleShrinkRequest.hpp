@@ -84,17 +84,19 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable the rule.
+    // Specifies whether to enable the alert rule. This parameter is required. Valid values:
+    // - true: Enabled.
+    // - false: Disabled.
     shared_ptr<bool> enabled_ {};
-    // The rule ID.
+    // The ID of the alert rule to update. You can obtain the ID from the PagingInfo.AlertRules[].Id parameter returned by the [ListAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAlertRules) operation.
     shared_ptr<int64_t> id_ {};
-    // The name of the rule.
+    // The name of the alert rule. This parameter is required.
     shared_ptr<string> name_ {};
-    // The configuration for the alert notification.
+    // The alert notification configuration.
     shared_ptr<string> notificationShrink_ {};
-    // The ID of the Alibaba Cloud account used by the owner of the rule.
+    // The UID of the Alibaba Cloud account of the alert rule owner. This parameter is required.
     shared_ptr<string> owner_ {};
-    // The alert triggering condition.
+    // The condition that triggers the alert. This parameter is required.
     shared_ptr<string> triggerConditionShrink_ {};
   };
 

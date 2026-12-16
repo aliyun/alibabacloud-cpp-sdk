@@ -74,7 +74,7 @@ namespace Models
     shared_ptr<string> key_ {};
     // The list of tag administrators.
     shared_ptr<string> managersShrink_ {};
-    // The list of tag values.
+    // The list of tag values. Tag values cannot change after the tag is created. Omit this parameter from update requests.
     shared_ptr<string> valuesShrink_ {};
   };
 
