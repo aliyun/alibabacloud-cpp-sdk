@@ -110,7 +110,7 @@ AddAppLoginMethodResponse Client::addAppLoginMethod(const AddAppLoginMethodReque
 }
 
 /**
- * @summary 站点内容聚合
+ * @summary Aggregates site content.
  *
  * @param tmpReq AggregateAppDatabaseRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -187,7 +187,7 @@ AggregateAppDatabaseRecordsResponse Client::aggregateAppDatabaseRecordsWithOptio
 }
 
 /**
- * @summary 站点内容聚合
+ * @summary Aggregates site content.
  *
  * @param request AggregateAppDatabaseRecordsRequest
  * @return AggregateAppDatabaseRecordsResponse
@@ -1329,7 +1329,7 @@ CreateAppChatResponse Client::createAppChat(const CreateAppChatRequest &request)
 }
 
 /**
- * @summary 站点内容创建
+ * @summary Creates a site content record.
  *
  * @param tmpReq CreateAppDatabaseRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1378,7 +1378,7 @@ CreateAppDatabaseRecordResponse Client::createAppDatabaseRecordWithOptions(const
 }
 
 /**
- * @summary 站点内容创建
+ * @summary Creates a site content record.
  *
  * @param request CreateAppDatabaseRecordRequest
  * @return CreateAppDatabaseRecordResponse
@@ -1837,7 +1837,7 @@ CreateAppTokenServiceResponse Client::createAppTokenService(const CreateAppToken
 }
 
 /**
- * @summary Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+ * @summary Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.
  *
  * @param request CreateDesignLoginTicketForPartnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1880,7 +1880,7 @@ CreateDesignLoginTicketForPartnerResponse Client::createDesignLoginTicketForPart
 }
 
 /**
- * @summary Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+ * @summary Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.
  *
  * @param request CreateDesignLoginTicketForPartnerRequest
  * @return CreateDesignLoginTicketForPartnerResponse
@@ -1891,9 +1891,9 @@ CreateDesignLoginTicketForPartnerResponse Client::createDesignLoginTicketForPart
 }
 
 /**
- * @summary Generates and distributes channel drafts.
+ * @summary Generates channel drafts for distribution.
  *
- * @description Generates and distributes channel drafts.
+ * @description Generates channel drafts for distribution.
  *
  * @param tmpReq CreateDistributionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1916,6 +1916,10 @@ CreateDistributionResponse Client::createDistributionWithOptions(const CreateDis
     query["Channels"] = request.getChannelsShrink();
   }
 
+  if (!!request.hasWebsiteId()) {
+    query["WebsiteId"] = request.getWebsiteId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -1934,9 +1938,9 @@ CreateDistributionResponse Client::createDistributionWithOptions(const CreateDis
 }
 
 /**
- * @summary Generates and distributes channel drafts.
+ * @summary Generates channel drafts for distribution.
  *
- * @description Generates and distributes channel drafts.
+ * @description Generates channel drafts for distribution.
  *
  * @param request CreateDistributionRequest
  * @return CreateDistributionResponse
@@ -2267,7 +2271,7 @@ CreateRbacRoleResponse Client::createRbacRole(const CreateRbacRoleRequest &reque
 }
 
 /**
- * @summary 站点内容软删
+ * @summary Soft deletes a site content record.
  *
  * @param request DeleteAppDatabaseRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2314,7 +2318,7 @@ DeleteAppDatabaseRecordResponse Client::deleteAppDatabaseRecordWithOptions(const
 }
 
 /**
- * @summary 站点内容软删
+ * @summary Soft deletes a site content record.
  *
  * @param request DeleteAppDatabaseRecordRequest
  * @return DeleteAppDatabaseRecordResponse
@@ -3222,6 +3226,52 @@ ExportRbacConfigResponse Client::exportRbacConfigWithOptions(const ExportRbacCon
 ExportRbacConfigResponse Client::exportRbacConfig(const ExportRbacConfigRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return exportRbacConfigWithOptions(request, runtime);
+}
+
+/**
+ * @summary Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+ *
+ * @param request GenerateAppInstanceShareUrlForPartnerRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GenerateAppInstanceShareUrlForPartnerResponse
+ */
+GenerateAppInstanceShareUrlForPartnerResponse Client::generateAppInstanceShareUrlForPartnerWithOptions(const GenerateAppInstanceShareUrlForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasPublishOrderId()) {
+    query["PublishOrderId"] = request.getPublishOrderId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GenerateAppInstanceShareUrlForPartner"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GenerateAppInstanceShareUrlForPartnerResponse>();
+}
+
+/**
+ * @summary Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+ *
+ * @param request GenerateAppInstanceShareUrlForPartnerRequest
+ * @return GenerateAppInstanceShareUrlForPartnerResponse
+ */
+GenerateAppInstanceShareUrlForPartnerResponse Client::generateAppInstanceShareUrlForPartner(const GenerateAppInstanceShareUrlForPartnerRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return generateAppInstanceShareUrlForPartnerWithOptions(request, runtime);
 }
 
 /**
@@ -4363,7 +4413,7 @@ GetAppSeoTrendsResponse Client::getAppSeoTrends(const GetAppSeoTrendsRequest &re
 }
 
 /**
- * @summary Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+ * @summary Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.
  *
  * @param request GetAppServiceForPartnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4398,7 +4448,7 @@ GetAppServiceForPartnerResponse Client::getAppServiceForPartnerWithOptions(const
 }
 
 /**
- * @summary Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+ * @summary Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.
  *
  * @param request GetAppServiceForPartnerRequest
  * @return GetAppServiceForPartnerResponse
@@ -4691,7 +4741,7 @@ GetAppTokenServiceResponse Client::getAppTokenService() {
 }
 
 /**
- * @summary Queries the website requirement analysis details.
+ * @summary Queries the details of website requirement analysis.
  *
  * @param request GetAppWebsiteRequirementAnalysisForPartnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4722,7 +4772,7 @@ GetAppWebsiteRequirementAnalysisForPartnerResponse Client::getAppWebsiteRequirem
 }
 
 /**
- * @summary Queries the website requirement analysis details.
+ * @summary Queries the details of website requirement analysis.
  *
  * @param request GetAppWebsiteRequirementAnalysisForPartnerRequest
  * @return GetAppWebsiteRequirementAnalysisForPartnerResponse
@@ -4925,9 +4975,9 @@ GetIcpFilingInfoForPartnerResponse Client::getIcpFilingInfoForPartner(const GetI
 }
 
 /**
- * @summary Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
+ * @summary Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
  *
- * @description This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
+ * @description This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
  *
  * @param request GetImageGenerationTaskForPartnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4958,9 +5008,9 @@ GetImageGenerationTaskForPartnerResponse Client::getImageGenerationTaskForPartne
 }
 
 /**
- * @summary Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
+ * @summary Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
  *
- * @description This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
+ * @description This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
  *
  * @param request GetImageGenerationTaskForPartnerRequest
  * @return GetImageGenerationTaskForPartnerResponse
@@ -8305,7 +8355,7 @@ PushResourceMeasureResponse Client::pushResourceMeasure(const PushResourceMeasur
 }
 
 /**
- * @summary 站点内容查询
+ * @summary Queries site content records.
  *
  * @param tmpReq QueryAppDatabaseRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8406,7 +8456,7 @@ QueryAppDatabaseRecordsResponse Client::queryAppDatabaseRecordsWithOptions(const
 }
 
 /**
- * @summary 站点内容查询
+ * @summary Queries site content records.
  *
  * @param request QueryAppDatabaseRecordsRequest
  * @return QueryAppDatabaseRecordsResponse
@@ -10018,9 +10068,9 @@ ReportGenerationTargetResponse Client::reportGenerationTarget(const ReportGenera
 }
 
 /**
- * @summary Retries a publish operation.
+ * @summary Retries publishing.
  *
- * @description Retries a publish operation.
+ * @description Retries publishing.
  *
  * @param request RetryChannelPublishRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10051,9 +10101,9 @@ RetryChannelPublishResponse Client::retryChannelPublishWithOptions(const RetryCh
 }
 
 /**
- * @summary Retries a publish operation.
+ * @summary Retries publishing.
  *
- * @description Retries a publish operation.
+ * @description Retries publishing.
  *
  * @param request RetryChannelPublishRequest
  * @return RetryChannelPublishResponse
@@ -10942,9 +10992,9 @@ SubmitAppSeoIndexResponse Client::submitAppSeoIndex(const SubmitAppSeoIndexReque
 }
 
 /**
- * @summary Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
+ * @summary Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.
  *
- * @description This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
+ * @description This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.
  *
  * @param request SubmitImageGenerationTaskForPartnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10987,9 +11037,9 @@ SubmitImageGenerationTaskForPartnerResponse Client::submitImageGenerationTaskFor
 }
 
 /**
- * @summary Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
+ * @summary Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.
  *
- * @description This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
+ * @description This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.
  *
  * @param request SubmitImageGenerationTaskForPartnerRequest
  * @return SubmitImageGenerationTaskForPartnerResponse

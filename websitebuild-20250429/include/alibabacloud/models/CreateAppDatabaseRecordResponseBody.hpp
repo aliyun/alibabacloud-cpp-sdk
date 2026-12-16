@@ -77,7 +77,9 @@ namespace Models
 
 
     protected:
+      // Indicates whether a new record was created.
       shared_ptr<bool> created_ {};
+      // The record returned by this operation. The fields depend on the target table.
       Darabonba::Json record_ {};
     };
 
@@ -121,10 +123,15 @@ namespace Models
 
 
   protected:
+    // The error code returned when the request fails.
     shared_ptr<string> code_ {};
+    // The result of creating the site content record.
     shared_ptr<CreateAppDatabaseRecordResponseBody::Data> data_ {};
+    // The error message returned when the request fails.
     shared_ptr<string> message_ {};
+    // The unique identifier of the request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request was successful. For batch operations, also check the processing result of each record.
     shared_ptr<bool> success_ {};
   };
 

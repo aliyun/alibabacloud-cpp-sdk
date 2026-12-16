@@ -102,10 +102,15 @@ namespace Models
 
 
     protected:
+      // Indicates whether the record was already soft deleted before the request. Repeated deletions do not update the version or deletion time.
       shared_ptr<bool> alreadyDeleted_ {};
+      // Indicates whether a soft delete was performed in this request.
       shared_ptr<bool> deleted_ {};
+      // The time when the record was first soft deleted.
       shared_ptr<string> deletedAt_ {};
+      // The UUID of the processed record.
       shared_ptr<string> id_ {};
+      // The record version number after the operation is completed, which can be used for the next version check.
       shared_ptr<int64_t> revision_ {};
     };
 
@@ -149,10 +154,15 @@ namespace Models
 
 
   protected:
+    // The error code returned when the request fails.
     shared_ptr<string> code_ {};
+    // The result of soft deleting the site content record.
     shared_ptr<DeleteAppDatabaseRecordResponseBody::Data> data_ {};
+    // The error message returned when the request fails.
     shared_ptr<string> message_ {};
+    // The unique identifier of the request, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request was successful. For batch operations, you should also check the processing result of each record.
     shared_ptr<bool> success_ {};
   };
 

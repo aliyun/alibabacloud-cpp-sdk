@@ -228,6 +228,9 @@
 #include <alibabacloud/models/ExportRbacConfigRequest.hpp>
 #include <alibabacloud/models/ExportRbacConfigResponseBody.hpp>
 #include <alibabacloud/models/ExportRbacConfigResponse.hpp>
+#include <alibabacloud/models/GenerateAppInstanceShareUrlForPartnerRequest.hpp>
+#include <alibabacloud/models/GenerateAppInstanceShareUrlForPartnerResponseBody.hpp>
+#include <alibabacloud/models/GenerateAppInstanceShareUrlForPartnerResponse.hpp>
 #include <alibabacloud/models/GetAIStaffPreviewUrlRequest.hpp>
 #include <alibabacloud/models/GetAIStaffPreviewUrlResponseBody.hpp>
 #include <alibabacloud/models/GetAIStaffPreviewUrlResponse.hpp>

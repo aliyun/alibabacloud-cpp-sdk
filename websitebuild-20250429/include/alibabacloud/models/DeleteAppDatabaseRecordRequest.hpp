@@ -75,10 +75,15 @@ namespace Models
 
 
   protected:
+    // The business ID of the target site. Use a site that the current account has permissions to manage and that has standard CMS initialized.
     shared_ptr<string> bizId_ {};
+    // Specifies whether to check reference relationships. This check is mandatory when deleting categories or single pages, and false is not allowed.
     shared_ptr<bool> checkReferences_ {};
+    // Required when modifying a record with a version number. Use the revision returned when reading the record. If a version conflict occurs, re-read the record first.
     shared_ptr<int64_t> expectedRevision_ {};
+    // The UUID of the target record.
     shared_ptr<string> id_ {};
+    // The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents products.
     shared_ptr<string> table_ {};
   };
 

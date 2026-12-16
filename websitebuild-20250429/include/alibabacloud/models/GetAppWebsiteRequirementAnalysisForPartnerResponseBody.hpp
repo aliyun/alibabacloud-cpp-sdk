@@ -78,15 +78,15 @@ namespace Models
 
 
     protected:
-      // The Markdown content of the website requirement analysis for the original customer website building conversation. This field is returned only when the status is READY.
+      // The website requirement analysis Markdown for the original customer website building conversation. Returned only when the status is READY.
       shared_ptr<string> analysisDetail_ {};
       // The analysis status. Valid values:
-      // - READY: The analysis is completed.
-      // - EMPTY: No customer history is available.
-      // - PENDING: The analysis is in progress. You can query the same instance later.
-      // - FAILED: The analysis failed.
+      // - READY: Completed.
+      // - EMPTY: No customer history.
+      // - PENDING: Analysis in progress. You can query the same instance later.
+      // - FAILED: Analysis failed.
       shared_ptr<string> analysisStatus_ {};
-      // The customer input revision identifier. This field is returned only when the status is READY.
+      // The customer input revision identifier. Returned only when the status is READY.
       shared_ptr<string> inputRevision_ {};
     };
 

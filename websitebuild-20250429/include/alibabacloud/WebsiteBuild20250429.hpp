@@ -42,7 +42,7 @@ namespace WebsiteBuild20250429
       Models::AddAppLoginMethodResponse addAppLoginMethod(const Models::AddAppLoginMethodRequest &request);
 
       /**
-       * @summary 站点内容聚合
+       * @summary Aggregates site content.
        *
        * @param tmpReq AggregateAppDatabaseRecordsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -51,7 +51,7 @@ namespace WebsiteBuild20250429
       Models::AggregateAppDatabaseRecordsResponse aggregateAppDatabaseRecordsWithOptions(const Models::AggregateAppDatabaseRecordsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 站点内容聚合
+       * @summary Aggregates site content.
        *
        * @param request AggregateAppDatabaseRecordsRequest
        * @return AggregateAppDatabaseRecordsResponse
@@ -405,7 +405,7 @@ namespace WebsiteBuild20250429
       Models::CreateAppChatResponse createAppChat(const Models::CreateAppChatRequest &request);
 
       /**
-       * @summary 站点内容创建
+       * @summary Creates a site content record.
        *
        * @param tmpReq CreateAppDatabaseRecordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -414,7 +414,7 @@ namespace WebsiteBuild20250429
       Models::CreateAppDatabaseRecordResponse createAppDatabaseRecordWithOptions(const Models::CreateAppDatabaseRecordRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 站点内容创建
+       * @summary Creates a site content record.
        *
        * @param request CreateAppDatabaseRecordRequest
        * @return CreateAppDatabaseRecordResponse
@@ -540,7 +540,7 @@ namespace WebsiteBuild20250429
       Models::CreateAppTokenServiceResponse createAppTokenService(const Models::CreateAppTokenServiceRequest &request);
 
       /**
-       * @summary Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+       * @summary Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.
        *
        * @param request CreateDesignLoginTicketForPartnerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -549,7 +549,7 @@ namespace WebsiteBuild20250429
       Models::CreateDesignLoginTicketForPartnerResponse createDesignLoginTicketForPartnerWithOptions(const Models::CreateDesignLoginTicketForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+       * @summary Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.
        *
        * @param request CreateDesignLoginTicketForPartnerRequest
        * @return CreateDesignLoginTicketForPartnerResponse
@@ -557,9 +557,9 @@ namespace WebsiteBuild20250429
       Models::CreateDesignLoginTicketForPartnerResponse createDesignLoginTicketForPartner(const Models::CreateDesignLoginTicketForPartnerRequest &request);
 
       /**
-       * @summary Generates and distributes channel drafts.
+       * @summary Generates channel drafts for distribution.
        *
-       * @description Generates and distributes channel drafts.
+       * @description Generates channel drafts for distribution.
        *
        * @param tmpReq CreateDistributionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -568,9 +568,9 @@ namespace WebsiteBuild20250429
       Models::CreateDistributionResponse createDistributionWithOptions(const Models::CreateDistributionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Generates and distributes channel drafts.
+       * @summary Generates channel drafts for distribution.
        *
-       * @description Generates and distributes channel drafts.
+       * @description Generates channel drafts for distribution.
        *
        * @param request CreateDistributionRequest
        * @return CreateDistributionResponse
@@ -692,7 +692,7 @@ namespace WebsiteBuild20250429
       Models::CreateRbacRoleResponse createRbacRole(const Models::CreateRbacRoleRequest &request);
 
       /**
-       * @summary 站点内容软删
+       * @summary Soft deletes a site content record.
        *
        * @param request DeleteAppDatabaseRecordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -701,7 +701,7 @@ namespace WebsiteBuild20250429
       Models::DeleteAppDatabaseRecordResponse deleteAppDatabaseRecordWithOptions(const Models::DeleteAppDatabaseRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 站点内容软删
+       * @summary Soft deletes a site content record.
        *
        * @param request DeleteAppDatabaseRecordRequest
        * @return DeleteAppDatabaseRecordResponse
@@ -1049,6 +1049,23 @@ namespace WebsiteBuild20250429
        * @return ExportRbacConfigResponse
        */
       Models::ExportRbacConfigResponse exportRbacConfig(const Models::ExportRbacConfigRequest &request);
+
+      /**
+       * @summary Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+       *
+       * @param request GenerateAppInstanceShareUrlForPartnerRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GenerateAppInstanceShareUrlForPartnerResponse
+       */
+      Models::GenerateAppInstanceShareUrlForPartnerResponse generateAppInstanceShareUrlForPartnerWithOptions(const Models::GenerateAppInstanceShareUrlForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+       *
+       * @param request GenerateAppInstanceShareUrlForPartnerRequest
+       * @return GenerateAppInstanceShareUrlForPartnerResponse
+       */
+      Models::GenerateAppInstanceShareUrlForPartnerResponse generateAppInstanceShareUrlForPartner(const Models::GenerateAppInstanceShareUrlForPartnerRequest &request);
 
       /**
        * @summary Retrieves the site preview URL for WanXiaoZhi 2.0.
@@ -1525,7 +1542,7 @@ namespace WebsiteBuild20250429
       Models::GetAppSeoTrendsResponse getAppSeoTrends(const Models::GetAppSeoTrendsRequest &request);
 
       /**
-       * @summary Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+       * @summary Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.
        *
        * @param request GetAppServiceForPartnerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1534,7 +1551,7 @@ namespace WebsiteBuild20250429
       Models::GetAppServiceForPartnerResponse getAppServiceForPartnerWithOptions(const Models::GetAppServiceForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+       * @summary Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.
        *
        * @param request GetAppServiceForPartnerRequest
        * @return GetAppServiceForPartnerResponse
@@ -1666,7 +1683,7 @@ namespace WebsiteBuild20250429
       Models::GetAppTokenServiceResponse getAppTokenService();
 
       /**
-       * @summary Queries the website requirement analysis details.
+       * @summary Queries the details of website requirement analysis.
        *
        * @param request GetAppWebsiteRequirementAnalysisForPartnerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1675,7 +1692,7 @@ namespace WebsiteBuild20250429
       Models::GetAppWebsiteRequirementAnalysisForPartnerResponse getAppWebsiteRequirementAnalysisForPartnerWithOptions(const Models::GetAppWebsiteRequirementAnalysisForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the website requirement analysis details.
+       * @summary Queries the details of website requirement analysis.
        *
        * @param request GetAppWebsiteRequirementAnalysisForPartnerRequest
        * @return GetAppWebsiteRequirementAnalysisForPartnerResponse
@@ -1755,9 +1772,9 @@ namespace WebsiteBuild20250429
       Models::GetIcpFilingInfoForPartnerResponse getIcpFilingInfoForPartner(const Models::GetIcpFilingInfoForPartnerRequest &request);
 
       /**
-       * @summary Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
+       * @summary Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
        *
-       * @description This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
+       * @description This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
        *
        * @param request GetImageGenerationTaskForPartnerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1766,9 +1783,9 @@ namespace WebsiteBuild20250429
       Models::GetImageGenerationTaskForPartnerResponse getImageGenerationTaskForPartnerWithOptions(const Models::GetImageGenerationTaskForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
+       * @summary Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
        *
-       * @description This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
+       * @description This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
        *
        * @param request GetImageGenerationTaskForPartnerRequest
        * @return GetImageGenerationTaskForPartnerResponse
@@ -2865,7 +2882,7 @@ namespace WebsiteBuild20250429
       Models::PushResourceMeasureResponse pushResourceMeasure(const Models::PushResourceMeasureRequest &request);
 
       /**
-       * @summary 站点内容查询
+       * @summary Queries site content records.
        *
        * @param tmpReq QueryAppDatabaseRecordsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2874,7 +2891,7 @@ namespace WebsiteBuild20250429
       Models::QueryAppDatabaseRecordsResponse queryAppDatabaseRecordsWithOptions(const Models::QueryAppDatabaseRecordsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 站点内容查询
+       * @summary Queries site content records.
        *
        * @param request QueryAppDatabaseRecordsRequest
        * @return QueryAppDatabaseRecordsResponse
@@ -3380,9 +3397,9 @@ namespace WebsiteBuild20250429
       Models::ReportGenerationTargetResponse reportGenerationTarget(const Models::ReportGenerationTargetRequest &request);
 
       /**
-       * @summary Retries a publish operation.
+       * @summary Retries publishing.
        *
-       * @description Retries a publish operation.
+       * @description Retries publishing.
        *
        * @param request RetryChannelPublishRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3391,9 +3408,9 @@ namespace WebsiteBuild20250429
       Models::RetryChannelPublishResponse retryChannelPublishWithOptions(const Models::RetryChannelPublishRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retries a publish operation.
+       * @summary Retries publishing.
        *
-       * @description Retries a publish operation.
+       * @description Retries publishing.
        *
        * @param request RetryChannelPublishRequest
        * @return RetryChannelPublishResponse
@@ -3683,9 +3700,9 @@ namespace WebsiteBuild20250429
       Models::SubmitAppSeoIndexResponse submitAppSeoIndex(const Models::SubmitAppSeoIndexRequest &request);
 
       /**
-       * @summary Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
+       * @summary Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.
        *
-       * @description This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
+       * @description This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.
        *
        * @param request SubmitImageGenerationTaskForPartnerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3694,9 +3711,9 @@ namespace WebsiteBuild20250429
       Models::SubmitImageGenerationTaskForPartnerResponse submitImageGenerationTaskForPartnerWithOptions(const Models::SubmitImageGenerationTaskForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
+       * @summary Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.
        *
-       * @description This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
+       * @description This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.
        *
        * @param request SubmitImageGenerationTaskForPartnerRequest
        * @return SubmitImageGenerationTaskForPartnerResponse

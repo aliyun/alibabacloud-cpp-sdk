@@ -324,9 +324,9 @@ namespace Models
         shared_ptr<string> externalUrl_ {};
         // The reason for the failure.
         shared_ptr<string> failReason_ {};
-        // The channel-specific publishing fields in JSON format.
+        // The JSON string of channel-specific publishing fields.
         shared_ptr<string> publishConfig_ {};
-        // The publish time, in milliseconds.
+        // The publishing time. The value is a millisecond timestamp.
         shared_ptr<int64_t> publishedAt_ {};
         // The status. Valid values: EDITING, PUBLISHING, SUCCESS, and FAILED.
         shared_ptr<string> status_ {};
@@ -369,7 +369,7 @@ namespace Models
       shared_ptr<string> articleId_ {};
       // The distribution batch ID.
       shared_ptr<string> batchId_ {};
-      // The creation time, in milliseconds.
+      // The creation time. The value is a millisecond timestamp.
       shared_ptr<int64_t> createTime_ {};
       // The list of channel drafts in the batch.
       shared_ptr<vector<Module::Drafts>> drafts_ {};
@@ -460,7 +460,7 @@ namespace Models
 
 
   protected:
-    // The detailed cause of access denial.
+    // The detailed reason for access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // Specifies whether retries are allowed. Valid values:
     // - false: Retries are not allowed.

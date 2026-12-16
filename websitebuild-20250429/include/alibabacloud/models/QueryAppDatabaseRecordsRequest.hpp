@@ -160,18 +160,31 @@ namespace Models
 
 
   protected:
+    // The business ID of the target site. Use a site that the current account has permissions to manage and that has initialized the standard CMS.
     shared_ptr<string> bizId_ {};
+    // The starting point for cursor-based pagination. Do not pass this parameter for the first query. For subsequent queries, pass the NextCursor value from the previous page as is, retaining six decimal places for the UTC time.
     Darabonba::Json cursor_ {};
+    // The list of filter conditions. Each condition specifies a field (Field), an operator (Op), and a comparison value (Value).
     shared_ptr<vector<Darabonba::Json>> filters_ {};
+    // The associated data to return simultaneously. For products, you can expand product_skus and product_category_links.
     shared_ptr<vector<string>> include_ {};
+    // Specifies whether to include soft-deleted primary records. Default value: false.
     shared_ptr<bool> includeDeleted_ {};
+    // Specifies whether to include soft-deleted child records when expanding associated data. Default value: false.
     shared_ptr<bool> includeDeletedChildren_ {};
+    // Specifies whether to count the total number of records that meet the conditions. Standard pagination counts the total by default, while cursor-based pagination does not.
     shared_ptr<bool> needTotal_ {};
+    // The sorting rules for standard paging. The Direction parameter can be set to asc or desc. Cursor-based paging is fixed in ascending order by update time and primary key.
     shared_ptr<vector<Darabonba::Json>> orderBy_ {};
+    // The page number for standard pagination. Pages start from 1.
     shared_ptr<int32_t> page_ {};
+    // The number of records per page. Default value: 20. Standard pagination supports up to 200 records per page, and cursor-based pagination supports up to 500 records per page.
     shared_ptr<int32_t> pageSize_ {};
+    // The pagination mode. offset queries by page number, and cursor queries by cursor. Default value: offset.
     shared_ptr<string> paginationMode_ {};
+    // The list of field names to return. When synchronizing records with versions, we recommend including id, revision, and updated_at.
     shared_ptr<vector<string>> select_ {};
+    // The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents commodities.
     shared_ptr<string> table_ {};
   };
 

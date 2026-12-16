@@ -84,13 +84,13 @@ namespace Models
 
 
   protected:
-    // The content of the channel (outside China only).
+    // The channel content (outside China only).
     shared_ptr<string> adaptedContent_ {};
-    // The title of the channel.
+    // The channel title.
     shared_ptr<string> adaptedTitle_ {};
-    // The display name of the publishing account. If this parameter is left empty, the original value is not overwritten. Maximum length: 256 characters.
+    // The display name of the publishing account. An empty value does not overwrite the original value. Maximum length: 256 characters.
     shared_ptr<string> channelAccountName_ {};
-    // The collection of cover images for the channel. This parameter overwrites all existing cover images.
+    // The collection of channel cover images (full overwrite).
     shared_ptr<string> coverImagesShrink_ {};
     // The ID of the channel draft.
     // 
