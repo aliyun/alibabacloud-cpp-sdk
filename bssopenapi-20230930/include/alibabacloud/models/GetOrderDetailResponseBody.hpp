@@ -94,6 +94,7 @@ namespace Models
             DARABONBA_PTR_TO_JSON(Config, config_);
             DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
             DARABONBA_PTR_TO_JSON(Currency, currency_);
+            DARABONBA_PTR_TO_JSON(ExchangeRate, exchangeRate_);
             DARABONBA_PTR_TO_JSON(ExtendInfos, extendInfos_);
             DARABONBA_PTR_TO_JSON(InstanceIds, instanceIds_);
             DARABONBA_PTR_TO_JSON(Operator, operator_);
@@ -113,6 +114,9 @@ namespace Models
             DARABONBA_PTR_TO_JSON(Quantity, quantity_);
             DARABONBA_PTR_TO_JSON(Region, region_);
             DARABONBA_PTR_TO_JSON(RelatedOrderId, relatedOrderId_);
+            DARABONBA_PTR_TO_JSON(SettleCurrency, settleCurrency_);
+            DARABONBA_PTR_TO_JSON(SettleTaxFee, settleTaxFee_);
+            DARABONBA_PTR_TO_JSON(SettleTotalPayFee, settleTotalPayFee_);
             DARABONBA_PTR_TO_JSON(SubOrderId, subOrderId_);
             DARABONBA_PTR_TO_JSON(SubscriptionType, subscriptionType_);
             DARABONBA_PTR_TO_JSON(Tax, tax_);
@@ -126,6 +130,7 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(Config, config_);
             DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
             DARABONBA_PTR_FROM_JSON(Currency, currency_);
+            DARABONBA_PTR_FROM_JSON(ExchangeRate, exchangeRate_);
             DARABONBA_PTR_FROM_JSON(ExtendInfos, extendInfos_);
             DARABONBA_PTR_FROM_JSON(InstanceIds, instanceIds_);
             DARABONBA_PTR_FROM_JSON(Operator, operator_);
@@ -145,6 +150,9 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(Quantity, quantity_);
             DARABONBA_PTR_FROM_JSON(Region, region_);
             DARABONBA_PTR_FROM_JSON(RelatedOrderId, relatedOrderId_);
+            DARABONBA_PTR_FROM_JSON(SettleCurrency, settleCurrency_);
+            DARABONBA_PTR_FROM_JSON(SettleTaxFee, settleTaxFee_);
+            DARABONBA_PTR_FROM_JSON(SettleTotalPayFee, settleTotalPayFee_);
             DARABONBA_PTR_FROM_JSON(SubOrderId, subOrderId_);
             DARABONBA_PTR_FROM_JSON(SubscriptionType, subscriptionType_);
             DARABONBA_PTR_FROM_JSON(Tax, tax_);
@@ -518,11 +526,12 @@ namespace Models
 
           virtual bool empty() const override { return this->afterTaxAmount_ == nullptr
         && this->billModuleConfig_ == nullptr && this->commodityCode_ == nullptr && this->config_ == nullptr && this->createTime_ == nullptr && this->currency_ == nullptr
-        && this->extendInfos_ == nullptr && this->instanceIds_ == nullptr && this->operator_ == nullptr && this->orderId_ == nullptr && this->orderSubType_ == nullptr
-        && this->orderType_ == nullptr && this->originalConfig_ == nullptr && this->originalModuleConfig_ == nullptr && this->paymentCurrency_ == nullptr && this->paymentStatus_ == nullptr
-        && this->paymentTime_ == nullptr && this->pretaxAmount_ == nullptr && this->pretaxAmountLocal_ == nullptr && this->pretaxGrossAmount_ == nullptr && this->productCode_ == nullptr
-        && this->productType_ == nullptr && this->quantity_ == nullptr && this->region_ == nullptr && this->relatedOrderId_ == nullptr && this->subOrderId_ == nullptr
-        && this->subscriptionType_ == nullptr && this->tax_ == nullptr && this->usageEndTime_ == nullptr && this->usageStartTime_ == nullptr; };
+        && this->exchangeRate_ == nullptr && this->extendInfos_ == nullptr && this->instanceIds_ == nullptr && this->operator_ == nullptr && this->orderId_ == nullptr
+        && this->orderSubType_ == nullptr && this->orderType_ == nullptr && this->originalConfig_ == nullptr && this->originalModuleConfig_ == nullptr && this->paymentCurrency_ == nullptr
+        && this->paymentStatus_ == nullptr && this->paymentTime_ == nullptr && this->pretaxAmount_ == nullptr && this->pretaxAmountLocal_ == nullptr && this->pretaxGrossAmount_ == nullptr
+        && this->productCode_ == nullptr && this->productType_ == nullptr && this->quantity_ == nullptr && this->region_ == nullptr && this->relatedOrderId_ == nullptr
+        && this->settleCurrency_ == nullptr && this->settleTaxFee_ == nullptr && this->settleTotalPayFee_ == nullptr && this->subOrderId_ == nullptr && this->subscriptionType_ == nullptr
+        && this->tax_ == nullptr && this->usageEndTime_ == nullptr && this->usageStartTime_ == nullptr; };
           // afterTaxAmount Field Functions 
           bool hasAfterTaxAmount() const { return this->afterTaxAmount_ != nullptr;};
           void deleteAfterTaxAmount() { this->afterTaxAmount_ = nullptr;};
@@ -565,6 +574,13 @@ namespace Models
           void deleteCurrency() { this->currency_ = nullptr;};
           inline string getCurrency() const { DARABONBA_PTR_GET_DEFAULT(currency_, "") };
           inline Order& setCurrency(string currency) { DARABONBA_PTR_SET_VALUE(currency_, currency) };
+
+
+          // exchangeRate Field Functions 
+          bool hasExchangeRate() const { return this->exchangeRate_ != nullptr;};
+          void deleteExchangeRate() { this->exchangeRate_ = nullptr;};
+          inline string getExchangeRate() const { DARABONBA_PTR_GET_DEFAULT(exchangeRate_, "") };
+          inline Order& setExchangeRate(string exchangeRate) { DARABONBA_PTR_SET_VALUE(exchangeRate_, exchangeRate) };
 
 
           // extendInfos Field Functions 
@@ -704,6 +720,27 @@ namespace Models
           inline Order& setRelatedOrderId(string relatedOrderId) { DARABONBA_PTR_SET_VALUE(relatedOrderId_, relatedOrderId) };
 
 
+          // settleCurrency Field Functions 
+          bool hasSettleCurrency() const { return this->settleCurrency_ != nullptr;};
+          void deleteSettleCurrency() { this->settleCurrency_ = nullptr;};
+          inline string getSettleCurrency() const { DARABONBA_PTR_GET_DEFAULT(settleCurrency_, "") };
+          inline Order& setSettleCurrency(string settleCurrency) { DARABONBA_PTR_SET_VALUE(settleCurrency_, settleCurrency) };
+
+
+          // settleTaxFee Field Functions 
+          bool hasSettleTaxFee() const { return this->settleTaxFee_ != nullptr;};
+          void deleteSettleTaxFee() { this->settleTaxFee_ = nullptr;};
+          inline string getSettleTaxFee() const { DARABONBA_PTR_GET_DEFAULT(settleTaxFee_, "") };
+          inline Order& setSettleTaxFee(string settleTaxFee) { DARABONBA_PTR_SET_VALUE(settleTaxFee_, settleTaxFee) };
+
+
+          // settleTotalPayFee Field Functions 
+          bool hasSettleTotalPayFee() const { return this->settleTotalPayFee_ != nullptr;};
+          void deleteSettleTotalPayFee() { this->settleTotalPayFee_ = nullptr;};
+          inline string getSettleTotalPayFee() const { DARABONBA_PTR_GET_DEFAULT(settleTotalPayFee_, "") };
+          inline Order& setSettleTotalPayFee(string settleTotalPayFee) { DARABONBA_PTR_SET_VALUE(settleTotalPayFee_, settleTotalPayFee) };
+
+
           // subOrderId Field Functions 
           bool hasSubOrderId() const { return this->subOrderId_ != nullptr;};
           void deleteSubOrderId() { this->subOrderId_ = nullptr;};
@@ -746,6 +783,7 @@ namespace Models
           shared_ptr<string> config_ {};
           shared_ptr<string> createTime_ {};
           shared_ptr<string> currency_ {};
+          shared_ptr<string> exchangeRate_ {};
           shared_ptr<map<string, string>> extendInfos_ {};
           shared_ptr<string> instanceIds_ {};
           shared_ptr<string> operator_ {};
@@ -765,6 +803,9 @@ namespace Models
           shared_ptr<string> quantity_ {};
           shared_ptr<string> region_ {};
           shared_ptr<string> relatedOrderId_ {};
+          shared_ptr<string> settleCurrency_ {};
+          shared_ptr<string> settleTaxFee_ {};
+          shared_ptr<string> settleTotalPayFee_ {};
           shared_ptr<string> subOrderId_ {};
           shared_ptr<string> subscriptionType_ {};
           shared_ptr<string> tax_ {};
