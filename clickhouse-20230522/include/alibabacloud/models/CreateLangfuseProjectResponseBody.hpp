@@ -87,7 +87,7 @@ namespace Models
 
 
     protected:
-      // The time when the Langfuse project was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
+      // The creation time of the Langfuse project. The time is in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> createdAt_ {};
       // The name of the Langfuse project.
       shared_ptr<string> name_ {};

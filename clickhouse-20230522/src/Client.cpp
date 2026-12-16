@@ -575,6 +575,60 @@ CreateEndpointResponse Client::createEndpoint(const CreateEndpointRequest &reque
 }
 
 /**
+ * @summary Creates a Langfuse instance.
+ *
+ * @param request CreateLangfuseInstanceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateLangfuseInstanceResponse
+ */
+CreateLangfuseInstanceResponse Client::createLangfuseInstanceWithOptions(const CreateLangfuseInstanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClickHouseInstanceId()) {
+    query["ClickHouseInstanceId"] = request.getClickHouseInstanceId();
+  }
+
+  if (!!request.hasClickHouseInstanceType()) {
+    query["ClickHouseInstanceType"] = request.getClickHouseInstanceType();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateLangfuseInstance"},
+    {"version" , "2023-05-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateLangfuseInstanceResponse>();
+}
+
+/**
+ * @summary Creates a Langfuse instance.
+ *
+ * @param request CreateLangfuseInstanceRequest
+ * @return CreateLangfuseInstanceResponse
+ */
+CreateLangfuseInstanceResponse Client::createLangfuseInstance(const CreateLangfuseInstanceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createLangfuseInstanceWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates a Langfuse organization.
  *
  * @param request CreateLangfuseOrgRequest
@@ -1821,7 +1875,7 @@ DescribeDBInstanceDataSourcesResponse Client::describeDBInstanceDataSources(cons
 }
 
 /**
- * @summary Queries a list of clusters.
+ * @summary Queries the list of clusters.
  *
  * @param request DescribeDBInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1884,7 +1938,7 @@ DescribeDBInstancesResponse Client::describeDBInstancesWithOptions(const Describ
 }
 
 /**
- * @summary Queries a list of clusters.
+ * @summary Queries the list of clusters.
  *
  * @param request DescribeDBInstancesRequest
  * @return DescribeDBInstancesResponse
@@ -1988,6 +2042,52 @@ DescribeLangfuseEndpointsResponse Client::describeLangfuseEndpointsWithOptions(c
 DescribeLangfuseEndpointsResponse Client::describeLangfuseEndpoints(const DescribeLangfuseEndpointsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeLangfuseEndpointsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the details of a Langfuse instance.
+ *
+ * @param request DescribeLangfuseInstanceAttributeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeLangfuseInstanceAttributeResponse
+ */
+DescribeLangfuseInstanceAttributeResponse Client::describeLangfuseInstanceAttributeWithOptions(const DescribeLangfuseInstanceAttributeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDBInstanceId()) {
+    query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeLangfuseInstanceAttribute"},
+    {"version" , "2023-05-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeLangfuseInstanceAttributeResponse>();
+}
+
+/**
+ * @summary Queries the details of a Langfuse instance.
+ *
+ * @param request DescribeLangfuseInstanceAttributeRequest
+ * @return DescribeLangfuseInstanceAttributeResponse
+ */
+DescribeLangfuseInstanceAttributeResponse Client::describeLangfuseInstanceAttribute(const DescribeLangfuseInstanceAttributeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeLangfuseInstanceAttributeWithOptions(request, runtime);
 }
 
 /**
@@ -2212,6 +2312,52 @@ DescribeLangfuseProjectsResponse Client::describeLangfuseProjectsWithOptions(con
 DescribeLangfuseProjectsResponse Client::describeLangfuseProjects(const DescribeLangfuseProjectsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeLangfuseProjectsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the SSO logon configuration of a Langfuse instance.
+ *
+ * @param request DescribeLangfuseSSOSettingsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeLangfuseSSOSettingsResponse
+ */
+DescribeLangfuseSSOSettingsResponse Client::describeLangfuseSSOSettingsWithOptions(const DescribeLangfuseSSOSettingsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDBInstanceId()) {
+    query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeLangfuseSSOSettings"},
+    {"version" , "2023-05-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeLangfuseSSOSettingsResponse>();
+}
+
+/**
+ * @summary Queries the SSO logon configuration of a Langfuse instance.
+ *
+ * @param request DescribeLangfuseSSOSettingsRequest
+ * @return DescribeLangfuseSSOSettingsResponse
+ */
+DescribeLangfuseSSOSettingsResponse Client::describeLangfuseSSOSettings(const DescribeLangfuseSSOSettingsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeLangfuseSSOSettingsWithOptions(request, runtime);
 }
 
 /**
@@ -3408,6 +3554,64 @@ ModifyDBInstanceConnectionStringResponse Client::modifyDBInstanceConnectionStrin
 ModifyDBInstanceConnectionStringResponse Client::modifyDBInstanceConnectionString(const ModifyDBInstanceConnectionStringRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return modifyDBInstanceConnectionStringWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the logon configuration of a Langfuse instance.
+ *
+ * @param request ModifyLangfuseLoginSettingsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyLangfuseLoginSettingsResponse
+ */
+ModifyLangfuseLoginSettingsResponse Client::modifyLangfuseLoginSettingsWithOptions(const ModifyLangfuseLoginSettingsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDBInstanceId()) {
+    query["DBInstanceId"] = request.getDBInstanceId();
+  }
+
+  if (!!request.hasDisableSignup()) {
+    query["DisableSignup"] = request.getDisableSignup();
+  }
+
+  if (!!request.hasDisableUsernamePassword()) {
+    query["DisableUsernamePassword"] = request.getDisableUsernamePassword();
+  }
+
+  if (!!request.hasLoginEndpointType()) {
+    query["LoginEndpointType"] = request.getLoginEndpointType();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ModifyLangfuseLoginSettings"},
+    {"version" , "2023-05-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyLangfuseLoginSettingsResponse>();
+}
+
+/**
+ * @summary Updates the logon configuration of a Langfuse instance.
+ *
+ * @param request ModifyLangfuseLoginSettingsRequest
+ * @return ModifyLangfuseLoginSettingsResponse
+ */
+ModifyLangfuseLoginSettingsResponse Client::modifyLangfuseLoginSettings(const ModifyLangfuseLoginSettingsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyLangfuseLoginSettingsWithOptions(request, runtime);
 }
 
 /**

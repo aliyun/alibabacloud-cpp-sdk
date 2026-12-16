@@ -352,27 +352,27 @@ namespace Models
         // - PrePaid: subscription.
         // - PostPaid: pay-as-you-go.
         shared_ptr<string> chargeType_ {};
-        // The creation time.
+        // The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> createTime_ {};
         // The cluster ID.
         shared_ptr<string> DBInstanceId_ {};
-        // Indicates whether deletion protection is enabled.
+        // Indicates whether release protection is enabled.
         shared_ptr<string> deletionProtection_ {};
-        // The parameter description.
+        // The description.
         shared_ptr<string> description_ {};
         // The engine type.
         shared_ptr<string> engine_ {};
-        // The DPI engine version.
+        // The database engine version.
         shared_ptr<string> engineVersion_ {};
-        // The expiration time.
+        // The expiration time. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> expireTime_ {};
         // The lock mode.
         shared_ptr<string> lockMode_ {};
         // The lock reason.
         shared_ptr<string> lockReason_ {};
-        // The end time of the maintenance window.
+        // The end time of the maintenance window. The time is in the HH:mm:ssZ format, where Z indicates UTC.
         shared_ptr<string> maintainEndTime_ {};
-        // The start time of the maintenance window.
+        // The start time of the maintenance window. The time is in the HH:mmZ format, where Z indicates UTC.
         shared_ptr<string> maintainStartTime_ {};
         // The region ID.
         shared_ptr<string> regionId_ {};
@@ -390,7 +390,7 @@ namespace Models
         shared_ptr<vector<DBInstances::Tags>> tags_ {};
         // The vSwitch ID.
         shared_ptr<string> vSwitchId_ {};
-        // VPC ID。
+        // The VPC ID.
         shared_ptr<string> vpcId_ {};
         // The zone ID.
         shared_ptr<string> zoneId_ {};
@@ -458,7 +458,7 @@ namespace Models
 
 
   protected:
-    // The returned result.
+    // The returned results.
     shared_ptr<DescribeDBInstancesResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

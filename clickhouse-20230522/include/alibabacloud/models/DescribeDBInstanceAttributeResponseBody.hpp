@@ -569,8 +569,7 @@ namespace Models
       // 
       // - enterprise: Enterprise Edition.
       shared_ptr<string> category_ {};
-      // The billing method. 
-      // Enterprise Edition clusters only support the pay-as-you-go billing method.
+      // The billing method. Enterprise Edition clusters only support the pay-as-you-go billing method.
       shared_ptr<string> chargeType_ {};
       // The status of the ClickObserve service.
       shared_ptr<string> clickObserveServiceStatus_ {};
@@ -580,11 +579,12 @@ namespace Models
       shared_ptr<string> DBInstanceId_ {};
       // Indicates whether release protection is enabled.
       shared_ptr<bool> deletionProtection_ {};
-      // The zone deployment status of the cluster. Valid values:
+      // The zone deployment mode of the cluster. Valid values:
+      // 
       // - single_az: Servers are deployed in the primary zone specified by ZoneId.
       // - multi_az: Servers are deployed in multiple zones specified by MultiZones.
       // 
-      // Keeper nodes are always deployed in multiple zones specified by MultiZones.
+      // Keepers are always deployed in multiple zones specified by MultiZones.
       shared_ptr<string> deploySchema_ {};
       // The cluster description.
       shared_ptr<string> description_ {};
@@ -597,9 +597,9 @@ namespace Models
       // The database engine version.
       shared_ptr<string> engineVersion_ {};
       // The expiration time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.
-      // > Pay-as-you-go clusters do not have an expiration time. An empty value is returned.
+      // > This parameter is empty for pay-as-you-go clusters because they do not expire.
       shared_ptr<string> expireTime_ {};
-      // The Langfuse instance IDs.
+      // The list of Langfuse instance IDs.
       shared_ptr<vector<string>> langfuseInstanceIds_ {};
       // The latest minor engine version.
       shared_ptr<string> latestEngineMinorVersion_ {};
@@ -607,9 +607,9 @@ namespace Models
       shared_ptr<string> lockMode_ {};
       // The lock reason.
       shared_ptr<string> lockReason_ {};
-      // The end time of the maintenance window.
+      // The end time of the maintenance window. Format: HH:mmZ. Z represents UTC.
       shared_ptr<string> maintainEndTime_ {};
-      // The start time of the maintenance window.
+      // The start time of the maintenance window. Format: HH:mmZ. Z represents UTC.
       shared_ptr<string> maintainStartTime_ {};
       // The multi-zone information.
       shared_ptr<vector<Data::MultiZones>> multiZones_ {};
@@ -627,13 +627,13 @@ namespace Models
       shared_ptr<string> regionId_ {};
       // The resource group ID.
       shared_ptr<string> resourceGroupId_ {};
-      // The maximum value for serverless elastic scaling.
+      // The maximum elastic scaling value for the serverless cluster.
       shared_ptr<int32_t> scaleMax_ {};
-      // The minimum value for serverless elastic scaling.
+      // The minimum elastic scaling value for the serverless cluster.
       shared_ptr<int32_t> scaleMin_ {};
       // The instance status.
       shared_ptr<string> status_ {};
-      // The purchased storage quota, in GB.
+      // The storage quota in GB.
       shared_ptr<string> storageQuota_ {};
       // The storage space size. Unit: GB.
       shared_ptr<int32_t> storageSize_ {};
@@ -645,6 +645,7 @@ namespace Models
       shared_ptr<string> vSwitchId_ {};
       // The VPC ID.
       shared_ptr<string> vpcId_ {};
+      // The public network Source Network Address Translation (SNAT) status of the WebUI service.
       shared_ptr<string> webUISnatStatus_ {};
       // The zone ID.
       shared_ptr<string> zoneId_ {};
@@ -669,7 +670,7 @@ namespace Models
 
 
   protected:
-    // The response result.
+    // The response data.
     shared_ptr<DescribeDBInstanceAttributeResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -25,6 +25,9 @@
 #include <alibabacloud/models/CreateEndpointRequest.hpp>
 #include <alibabacloud/models/CreateEndpointResponseBody.hpp>
 #include <alibabacloud/models/CreateEndpointResponse.hpp>
+#include <alibabacloud/models/CreateLangfuseInstanceRequest.hpp>
+#include <alibabacloud/models/CreateLangfuseInstanceResponseBody.hpp>
+#include <alibabacloud/models/CreateLangfuseInstanceResponse.hpp>
 #include <alibabacloud/models/CreateLangfuseOrgRequest.hpp>
 #include <alibabacloud/models/CreateLangfuseOrgResponseBody.hpp>
 #include <alibabacloud/models/CreateLangfuseOrgResponse.hpp>
@@ -106,6 +109,9 @@
 #include <alibabacloud/models/DescribeLangfuseEndpointsRequest.hpp>
 #include <alibabacloud/models/DescribeLangfuseEndpointsResponseBody.hpp>
 #include <alibabacloud/models/DescribeLangfuseEndpointsResponse.hpp>
+#include <alibabacloud/models/DescribeLangfuseInstanceAttributeRequest.hpp>
+#include <alibabacloud/models/DescribeLangfuseInstanceAttributeResponseBody.hpp>
+#include <alibabacloud/models/DescribeLangfuseInstanceAttributeResponse.hpp>
 #include <alibabacloud/models/DescribeLangfuseOrgMembershipsRequest.hpp>
 #include <alibabacloud/models/DescribeLangfuseOrgMembershipsResponseBody.hpp>
 #include <alibabacloud/models/DescribeLangfuseOrgMembershipsResponse.hpp>
@@ -118,6 +124,9 @@
 #include <alibabacloud/models/DescribeLangfuseProjectsRequest.hpp>
 #include <alibabacloud/models/DescribeLangfuseProjectsResponseBody.hpp>
 #include <alibabacloud/models/DescribeLangfuseProjectsResponse.hpp>
+#include <alibabacloud/models/DescribeLangfuseSSOSettingsRequest.hpp>
+#include <alibabacloud/models/DescribeLangfuseSSOSettingsResponseBody.hpp>
+#include <alibabacloud/models/DescribeLangfuseSSOSettingsResponse.hpp>
 #include <alibabacloud/models/DescribeLangfuseSecurityIPListRequest.hpp>
 #include <alibabacloud/models/DescribeLangfuseSecurityIPListResponseBody.hpp>
 #include <alibabacloud/models/DescribeLangfuseSecurityIPListResponse.hpp>
@@ -182,6 +191,9 @@
 #include <alibabacloud/models/ModifyDBInstanceConnectionStringRequest.hpp>
 #include <alibabacloud/models/ModifyDBInstanceConnectionStringResponseBody.hpp>
 #include <alibabacloud/models/ModifyDBInstanceConnectionStringResponse.hpp>
+#include <alibabacloud/models/ModifyLangfuseLoginSettingsRequest.hpp>
+#include <alibabacloud/models/ModifyLangfuseLoginSettingsResponseBody.hpp>
+#include <alibabacloud/models/ModifyLangfuseLoginSettingsResponse.hpp>
 #include <alibabacloud/models/ModifyLangfuseOrgMembershipRequest.hpp>
 #include <alibabacloud/models/ModifyLangfuseOrgMembershipResponseBody.hpp>
 #include <alibabacloud/models/ModifyLangfuseOrgMembershipResponse.hpp>

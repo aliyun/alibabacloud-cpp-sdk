@@ -140,6 +140,23 @@ namespace Clickhouse20230522
       Models::CreateEndpointResponse createEndpoint(const Models::CreateEndpointRequest &request);
 
       /**
+       * @summary Creates a Langfuse instance.
+       *
+       * @param request CreateLangfuseInstanceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateLangfuseInstanceResponse
+       */
+      Models::CreateLangfuseInstanceResponse createLangfuseInstanceWithOptions(const Models::CreateLangfuseInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a Langfuse instance.
+       *
+       * @param request CreateLangfuseInstanceRequest
+       * @return CreateLangfuseInstanceResponse
+       */
+      Models::CreateLangfuseInstanceResponse createLangfuseInstance(const Models::CreateLangfuseInstanceRequest &request);
+
+      /**
        * @summary Creates a Langfuse organization.
        *
        * @param request CreateLangfuseOrgRequest
@@ -548,7 +565,7 @@ namespace Clickhouse20230522
       Models::DescribeDBInstanceDataSourcesResponse describeDBInstanceDataSources(const Models::DescribeDBInstanceDataSourcesRequest &request);
 
       /**
-       * @summary Queries a list of clusters.
+       * @summary Queries the list of clusters.
        *
        * @param request DescribeDBInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -557,7 +574,7 @@ namespace Clickhouse20230522
       Models::DescribeDBInstancesResponse describeDBInstancesWithOptions(const Models::DescribeDBInstancesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of clusters.
+       * @summary Queries the list of clusters.
        *
        * @param request DescribeDBInstancesRequest
        * @return DescribeDBInstancesResponse
@@ -597,6 +614,23 @@ namespace Clickhouse20230522
        * @return DescribeLangfuseEndpointsResponse
        */
       Models::DescribeLangfuseEndpointsResponse describeLangfuseEndpoints(const Models::DescribeLangfuseEndpointsRequest &request);
+
+      /**
+       * @summary Queries the details of a Langfuse instance.
+       *
+       * @param request DescribeLangfuseInstanceAttributeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeLangfuseInstanceAttributeResponse
+       */
+      Models::DescribeLangfuseInstanceAttributeResponse describeLangfuseInstanceAttributeWithOptions(const Models::DescribeLangfuseInstanceAttributeRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of a Langfuse instance.
+       *
+       * @param request DescribeLangfuseInstanceAttributeRequest
+       * @return DescribeLangfuseInstanceAttributeResponse
+       */
+      Models::DescribeLangfuseInstanceAttributeResponse describeLangfuseInstanceAttribute(const Models::DescribeLangfuseInstanceAttributeRequest &request);
 
       /**
        * @summary Queries the members of a Langfuse organization.
@@ -665,6 +699,23 @@ namespace Clickhouse20230522
        * @return DescribeLangfuseProjectsResponse
        */
       Models::DescribeLangfuseProjectsResponse describeLangfuseProjects(const Models::DescribeLangfuseProjectsRequest &request);
+
+      /**
+       * @summary Queries the SSO logon configuration of a Langfuse instance.
+       *
+       * @param request DescribeLangfuseSSOSettingsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeLangfuseSSOSettingsResponse
+       */
+      Models::DescribeLangfuseSSOSettingsResponse describeLangfuseSSOSettingsWithOptions(const Models::DescribeLangfuseSSOSettingsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the SSO logon configuration of a Langfuse instance.
+       *
+       * @param request DescribeLangfuseSSOSettingsRequest
+       * @return DescribeLangfuseSSOSettingsResponse
+       */
+      Models::DescribeLangfuseSSOSettingsResponse describeLangfuseSSOSettings(const Models::DescribeLangfuseSSOSettingsRequest &request);
 
       /**
        * @summary Queries the Langfuse whitelist.
@@ -1036,6 +1087,23 @@ namespace Clickhouse20230522
        * @return ModifyDBInstanceConnectionStringResponse
        */
       Models::ModifyDBInstanceConnectionStringResponse modifyDBInstanceConnectionString(const Models::ModifyDBInstanceConnectionStringRequest &request);
+
+      /**
+       * @summary Updates the logon configuration of a Langfuse instance.
+       *
+       * @param request ModifyLangfuseLoginSettingsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifyLangfuseLoginSettingsResponse
+       */
+      Models::ModifyLangfuseLoginSettingsResponse modifyLangfuseLoginSettingsWithOptions(const Models::ModifyLangfuseLoginSettingsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the logon configuration of a Langfuse instance.
+       *
+       * @param request ModifyLangfuseLoginSettingsRequest
+       * @return ModifyLangfuseLoginSettingsResponse
+       */
+      Models::ModifyLangfuseLoginSettingsResponse modifyLangfuseLoginSettings(const Models::ModifyLangfuseLoginSettingsRequest &request);
 
       /**
        * @summary Modifies the permissions of a user in a Langfuse organization.
