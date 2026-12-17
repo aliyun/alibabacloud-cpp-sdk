@@ -93,8 +93,21 @@ namespace Models
 
 
     protected:
+      // The type of the matching item. Valid values:
+      // 
+      // - **md5**: The MD5 hash of the file.
+      // - **sha256**: The SHA-256 hash of the file.
+      // - **path**: The file path.
       shared_ptr<string> itemType_ {};
+      // The value of the matching item.
       shared_ptr<string> itemValue_ {};
+      // The matching operator. Valid values:
+      // 
+      // - **str_equal**: Equal to.
+      // - **str_not_equal**: Not equal to.
+      // - **contains**: Contains.
+      // - **not_contains**: Does not contain.
+      // - **regex**: Regular expression match.
       shared_ptr<string> operator_ {};
     };
 
@@ -169,14 +182,39 @@ namespace Models
 
 
   protected:
+    // The asset scope. Valid values:
+    // 
+    // - **all_bucket**: All assets.
     shared_ptr<string> assetSelectionFlag_ {};
+    // The list of buckets to which the rule applies.
     shared_ptr<vector<string>> bucketList_ {};
+    // The alert description.
     shared_ptr<string> description_ {};
+    // The name of the threat tag.
     shared_ptr<string> eventName_ {};
+    // The remark.
     shared_ptr<string> remark_ {};
+    // The risk level. Valid values:
+    // 
+    // - **high**: High risk.
+    // 
+    // - **medium**: Medium risk.
+    // 
+    // - **low**: Low risk.
     shared_ptr<string> riskLevel_ {};
+    // The rule content.
     shared_ptr<vector<CreateFileDetectCustomRuleRequest::RuleContent>> ruleContent_ {};
+    // The type of the service to which the rule applies. Valid values:
+    // 
+    // - **OSS**: Object Storage Service (OSS).
+    // - **NAS**: File Storage NAS.
+    // 
+    // If you do not specify this parameter, the rule applies to file detection events of all service types.
     shared_ptr<string> source_ {};
+    // The enabling status of the rule. Valid values:
+    // 
+    // - **0**: Disabled.
+    // - **1**: Enabled.
     shared_ptr<int32_t> status_ {};
   };
 

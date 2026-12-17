@@ -38,6 +38,7 @@ namespace Models
 
 
   protected:
+    // Specifies whether to automatically deactivate the trial plan upon expiration. Valid values: 1: Enabled. 0: Disabled. Default value: 1.
     shared_ptr<int32_t> autoCloseSwitch_ {};
   };
 

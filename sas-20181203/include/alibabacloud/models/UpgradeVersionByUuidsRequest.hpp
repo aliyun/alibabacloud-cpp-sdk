@@ -51,11 +51,11 @@ namespace Models
 
 
   protected:
-    // The target version to which you want to upgrade.
+    // The target version to which the agent is upgraded.
     // 
     // This parameter is required.
     shared_ptr<string> upgradeVersion_ {};
-    // The list of UUIDs of the assets to be checked.
+    // The UUIDs of the assets to be checked.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> uuidList_ {};

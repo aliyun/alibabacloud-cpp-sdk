@@ -130,7 +130,7 @@ namespace Models
 
 
   protected:
-    // The processing status of suspicious events. Valid values:
+    // The processing status of the suspicious events. Valid values:
     // - **exporting**: Processing.
     // - **success**: Succeeded.
     // - **failed**: Failed.
@@ -146,7 +146,7 @@ namespace Models
     shared_ptr<int32_t> id_ {};
     // The download link of the exported Excel file.
     shared_ptr<string> link_ {};
-    // The export progress percentage of suspicious events.
+    // The export progress percentage of the suspicious events.
     shared_ptr<int32_t> progress_ {};
     // The export parameters for suspicious events.
     shared_ptr<string> properties_ {};

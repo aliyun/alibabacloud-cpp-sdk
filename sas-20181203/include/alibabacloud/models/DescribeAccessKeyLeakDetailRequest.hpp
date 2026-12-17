@@ -48,14 +48,14 @@ namespace Models
 
 
   protected:
-    // The ID of the AccessKey pair leak event to query.
+    // The ID of the AccessKey leak event.
     // 
-    // > Call the [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) operation to obtain this parameter.
+    // > You can call the [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
     // The ID of the member accounts in the resource folder (Alibaba Cloud account).
-    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

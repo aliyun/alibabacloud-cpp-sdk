@@ -121,24 +121,24 @@ namespace Models
 
 
     protected:
-      // The rule conditions. The value is in JSON format. Valid keys:
+      // The rule conditions in JSON format. Valid keys:
       // - **condition**: The matching condition.
       // - **type**: The matching type.
       // - **value**: The matching value.
       shared_ptr<string> conditions_ {};
-      // The alert metric keyword.
+      // The alert item keyword.
       shared_ptr<string> eventKey_ {};
-      // The alert metric name.
+      // The alert item name.
       shared_ptr<string> eventName_ {};
-      // The Alarm Metric for alerting. Valid values:
-      // - **sensitiveFile**: Sensitive file.
+      // The alerting type. Valid values:
+      // - **sensitiveFile**: Sensitive files.
       shared_ptr<string> eventType_ {};
       // The primary key of the alert handling rule.
       shared_ptr<int64_t> id_ {};
       // The operation code. Valid values:
       // - **whitelist**: Whitelist.
       shared_ptr<string> operationCode_ {};
-      // The rule scope. The value is in JSON format. Valid keys:
+      // The rule scope in JSON format. Valid keys:
       // - **type**: The scope type.
       // - **value**: The scope value.
       shared_ptr<string> scenarios_ {};
@@ -184,17 +184,17 @@ namespace Models
 
 
   protected:
-    // The status code returned.
+    // The status code returned by the API request.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<AddImageEventOperationResponseBody::Data> data_ {};
-    // The message returned.
+    // The message returned by the API request.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call is successful. Valid values:
+    // Indicates whether the API call was successful. Valid values:
     // 
-    // - **true**: The API call succeeded.
+    // - **true**: The API call was successful.
     // - **false**: The API call failed.
     shared_ptr<bool> success_ {};
   };

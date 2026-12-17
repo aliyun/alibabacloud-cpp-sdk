@@ -103,32 +103,32 @@ namespace Models
 
 
   protected:
-    // The rule conditions. The value is in JSON format. Valid keys:
+    // The rule conditions in JSON format. Valid keys:
     // - **condition**: The matching condition.
     // - **type**: The matching type.
     // - **value**: The matching value.
     shared_ptr<string> conditions_ {};
-    // The alert metric keyword.
+    // The alert item keyword.
     shared_ptr<string> eventKey_ {};
-    // The alert metric name.
+    // The alert item name.
     shared_ptr<string> eventName_ {};
-    // The Alarm Metric for alerting. Valid values:
-    // - **sensitiveFile**: Sensitive file.
+    // The alerting type. Valid values:
+    // - **sensitiveFile**: Sensitive files.
     shared_ptr<string> eventType_ {};
-    // The note to add.
+    // The note to be added.
     shared_ptr<string> note_ {};
     // The operation code. Valid values:
     // - **whitelist**: Whitelist.
     shared_ptr<string> operationCode_ {};
-    // The rule scope. The value is in JSON format. Valid keys:
+    // The rule scope in JSON format. Valid keys:
     // - **type**: The scope type.
     // - **value**: The scope value.
-    // > This parameter and **Source** cannot be empty at the same time. If **Source** is set to **agentless**, this parameter does not take effect.
+    // > This parameter and **Source** cannot be left empty at the same time. If **Source** is set to **agentless**, this parameter is invalid.
     shared_ptr<string> scenarios_ {};
     // The source of the whitelist. Valid values:
     // - **image**: Image.
     // - **agentless**: Agentless detection.
-    // > This parameter and **Scenarios** cannot be empty at the same time. If this parameter is set to **agentless**, the **Scenarios** parameter does not take effect.
+    // > This parameter and **Scenarios** cannot be left empty at the same time. If this parameter is set to **agentless**, the **Scenarios** parameter is invalid.
     shared_ptr<string> source_ {};
   };
 

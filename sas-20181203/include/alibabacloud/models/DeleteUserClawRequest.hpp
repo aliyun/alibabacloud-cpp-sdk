@@ -38,6 +38,7 @@ namespace Models
 
 
   protected:
+    // The unique ID of the SasClaw instance to be deleted. The ID is a 32-character hexadecimal string without hyphens, formatted as a UUID. This parameter is required. If it is empty, a PARAM_ERROR error is returned. If the instance does not exist or does not belong to the current account, a NOT_FOUND error is returned.
     shared_ptr<string> clawId_ {};
   };
 

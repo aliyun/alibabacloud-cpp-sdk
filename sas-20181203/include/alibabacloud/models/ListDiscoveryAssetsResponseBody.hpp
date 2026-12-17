@@ -94,7 +94,7 @@ namespace Models
       shared_ptr<int32_t> count_ {};
       // The current page number.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of entries returned per page.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -223,7 +223,7 @@ namespace Models
 
 
       protected:
-        // The ID of the tag.
+        // The tag ID.
         shared_ptr<int64_t> tagId_ {};
       };
 
@@ -303,13 +303,13 @@ namespace Models
       protected:
         // The subtype of the cloud asset.
         shared_ptr<int32_t> assetSubType_ {};
-        // The Asset Type of the cloud asset.
+        // The cloud asset type.
         shared_ptr<int32_t> assetType_ {};
         // The instance ID of the cloud asset.
         shared_ptr<string> instanceId_ {};
-        // The name of the cloud asset instance. If the name is empty, the instance ID is returned instead.
+        // The name of the cloud asset instance. If the name is empty, the instance ID is returned.
         shared_ptr<string> instanceName_ {};
-        // The ID of the region where the cloud asset is located.
+        // The region ID of the cloud asset.
         shared_ptr<string> regionId_ {};
         // The vendor of the cloud asset. A value of 0 indicates Alibaba Cloud.
         shared_ptr<int32_t> vendor_ {};
@@ -614,27 +614,27 @@ namespace Models
       shared_ptr<vector<string>> applicationList_ {};
       // The number of cloud assets associated with the IP address.
       shared_ptr<int32_t> assetCount_ {};
-      // The asset details. It is a JSON string and is returned only in the subdomain scenario. The keys include portPreview (port preview list), portTotalCount, urlCount, pageUrlCount, apiUrlCount, staticUrlCount, and apiCount.
+      // The asset details. The value is a JSON string and is returned only in the subdomain scenario. Keys include portPreview (port preview list), portTotalCount, urlCount, pageUrlCount, apiUrlCount, staticUrlCount, and apiCount.
       shared_ptr<string> assetDetail_ {};
       // The associated cloud asset information.
       shared_ptr<DiscoveryAssets::AssetInfo> assetInfo_ {};
       // The organization of the certificate subject.
       shared_ptr<string> brand_ {};
-      // The type of the certificate.
+      // The certificate type.
       shared_ptr<string> certType_ {};
-      // The version of the certificate.
+      // The certificate version.
       shared_ptr<string> certVersion_ {};
-      // The country or region to which the IP address belongs.
+      // The country to which the IP address belongs.
       shared_ptr<string> country_ {};
-      // The creation time. It is a UNIX timestamp in milliseconds. In the subdomain scenario, this is the WHOIS registration time. In the certificate scenario, this is the effective period of the certificate. In the website scenario, this is the discovery time.
+      // The creation time. The value is a UNIX timestamp in milliseconds. In the subdomain scenario, this is the WHOIS registration time. In the certificate scenario, this is the effective period of the certificate. In the website scenario, this is the discovery time.
       shared_ptr<int64_t> createTime_ {};
-      // The WHOIS name server information. It is returned as an original string and may be a JSON array string.
+      // The WHOIS name server information. The value is a raw string and may be a JSON array string.
       shared_ptr<string> dns_ {};
       // The subdomain. In the domain name details scenario, this is a concatenation of the domain name and port. In the cloud resource scenario, this is the asset key.
       shared_ptr<string> domain_ {};
-      // The original value of the WHOIS domain name status.
+      // The original WHOIS domain name status.
       shared_ptr<string> domainStatus_ {};
-      // The expiration time. It is a UNIX timestamp in milliseconds. In the subdomain scenario, this is the WHOIS expiration time. In the certificate scenario, this is the expiration time of the certificate.
+      // The expiration time. The value is a UNIX timestamp in milliseconds. In the subdomain scenario, this is the WHOIS expiration time. In the certificate scenario, this is the expiration time of the certificate.
       shared_ptr<int64_t> expireTime_ {};
       // The ISP to which the IP address belongs.
       shared_ptr<string> ISP_ {};
@@ -644,7 +644,7 @@ namespace Models
       shared_ptr<string> ipAddress_ {};
       // The organization of the certificate issuer.
       shared_ptr<string> issuer_ {};
-      // The status of the certificate. Valid values:
+      // The certificate status. Valid values:
       // - **ASSIGNED**: Normal.
       // - **EXPIRED**: Expired.
       // - **INVALID**: Invalid.
@@ -671,14 +671,14 @@ namespace Models
       shared_ptr<string> resourceName_ {};
       // The root domain name.
       shared_ptr<string> rootDomain_ {};
-      // The certificate sequence number.
+      // The certificate serial number sequence.
       shared_ptr<string> serialNumber_ {};
       // The service fingerprint.
       shared_ptr<string> service_ {};
-      // The source of the asset. Valid values:
+      // The asset source. Valid values:
       // - **CLOUD_ASSET**: Cloud asset.
       // - **MULTI_CLOUD_ASSET**: Multi-cloud asset.
-      // - **OUT_CLOUD**: Off-cloud asset.
+      // - **OUT_CLOUD**: Asset outside the cloud.
       // - **BLUE_TEAM_SCAN**: Blue team scan.
       // - **ALIYUN_OPENAPI**: Alibaba Cloud OpenAPI.
       // - **BLUE_TEAM_CUSTOM_FEATURE**: Blue team custom feature.
@@ -694,11 +694,11 @@ namespace Models
       shared_ptr<string> subDomain_ {};
       // The list of asset tags. The list returns only TagId.
       shared_ptr<vector<DiscoveryAssets::TagList>> tagList_ {};
-      // The name of the website. This field is not returned in the current version.
+      // The website name. This field is not returned in the current version.
       shared_ptr<string> webName_ {};
-      // The URL of the website.
+      // The website URL.
       shared_ptr<string> webUrl_ {};
-      // The version of the website. This field is not returned in the current version.
+      // The website version. This field is not returned in the current version.
       shared_ptr<string> webVersion_ {};
     };
 
@@ -730,11 +730,11 @@ namespace Models
 
 
   protected:
-    // The list of discovered assets.
+    // The asset discovery list.
     shared_ptr<vector<ListDiscoveryAssetsResponseBody::DiscoveryAssets>> discoveryAssets_ {};
     // The pagination information.
     shared_ptr<ListDiscoveryAssetsResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

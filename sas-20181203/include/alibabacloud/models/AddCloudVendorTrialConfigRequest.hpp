@@ -57,30 +57,30 @@ namespace Models
 
 
   protected:
-    // The unique ID of the AccessKey pair.
+    // The unique ID of the AccessKey.
     // 
-    // > You can call [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) to obtain the AuthId.
+    // > You can call [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) to retrieve the AuthId.
     // > -
     // 
     // This parameter is required.
     shared_ptr<int64_t> authId_ {};
     // The multi-cloud configuration information:
-    // - *AWS*: Input parameters sqsQueueName and sqsRegion.
-    // - *Tencent*: Input parameters kafkaUserName, kafkaBootstrapServers, and kafkaTopic.
+    // - *AWS*: Specify the sqsQueueName and sqsRegion parameters.
+    // - *Tencent*: Specify the kafkaUserName, kafkaBootstrapServers, and kafkaTopic parameters.
     // 
     // This parameter is required.
     shared_ptr<string> authInfo_ {};
     // The cloud asset vendor. Valid values:
     // 
-    // - **Tencent**: Tencent Cloud.
-    // - **HUAWEICLOUD**: Huawei Cloud.
-    // - **Azure**: Azure.
-    // - **AWS**: AWS.
-    // - **VOLCENGINE**: Volcengine.
-    // - **google**: Google Cloud.
-    // - **CHAITIN**: Chaitin Technology.
-    // - **FORTINET**: Fortinet.
-    // - **THREATBOOK**: ThreatBook.
+    // - **Tencent**: Tencent Cloud
+    // - **HUAWEICLOUD**: Huawei Cloud
+    // - **Azure**: Azure
+    // - **AWS**: AWS
+    // - **VOLCENGINE**: Volcengine
+    // - **google**: Google Cloud
+    // - **CHAITIN**: Chaitin Tech
+    // - **FORTINET**: Fortinet
+    // - **THREATBOOK**: ThreatBook
     // 
     // This parameter is required.
     shared_ptr<string> vendor_ {};

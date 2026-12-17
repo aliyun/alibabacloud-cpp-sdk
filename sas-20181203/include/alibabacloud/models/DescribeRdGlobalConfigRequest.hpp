@@ -64,14 +64,14 @@ namespace Models
     // - **CommonOverallConfig**: the general global switch configuration.
     // - **ClientConfSetup**: the client resource configuration.
     // - **ServiceTrailStatus**: the ActionTrail data delivery (service trail) switch.
-    // - **PostPaidAutoBindConfig**: the automatic edition binding configuration for pay-as-you-go servers.
-    // This parameter is required. If this parameter is left empty, an invalid parameter error is returned.
+    // - **PostPaidAutoBindConfig**: the automatic binding edition for pay-as-you-go servers.
+    // This parameter is required. If it is empty, an invalid parameter error is returned.
     // 
     // This parameter is required.
     shared_ptr<string> code_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The code of the child configuration item. This parameter is optional and is used together with Code to locate a global configuration record. The valid values are determined by the convention when you invoke the API.
+    // The code of the child configuration item. This parameter is optional. It is used together with Code to locate a global configuration record. The valid values are subject to the convention of the caller that invokes the operation.
     shared_ptr<string> subCode_ {};
   };
 

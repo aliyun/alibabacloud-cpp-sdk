@@ -3,6 +3,7 @@
 #define ALIBABACLOUD_SAS20181203MODEL_HPP_
 #include <darabonba/Core.hpp>
 #include <alibabacloud/models/QueryIncidentTracingSubNodesCountRequest.hpp>
+#include <alibabacloud/models/DataEndpointsValue.hpp>
 #include <alibabacloud/models/DataValue.hpp>
 #include <alibabacloud/models/AddAssetSelectionCriteriaRequest.hpp>
 #include <alibabacloud/models/AddAssetSelectionCriteriaResponseBody.hpp>
@@ -202,6 +203,9 @@
 #include <alibabacloud/models/CreateFileDetectRequest.hpp>
 #include <alibabacloud/models/CreateFileDetectResponseBody.hpp>
 #include <alibabacloud/models/CreateFileDetectResponse.hpp>
+#include <alibabacloud/models/CreateFileDetectCustomEventNameRequest.hpp>
+#include <alibabacloud/models/CreateFileDetectCustomEventNameResponseBody.hpp>
+#include <alibabacloud/models/CreateFileDetectCustomEventNameResponse.hpp>
 #include <alibabacloud/models/CreateFileDetectCustomRuleRequest.hpp>
 #include <alibabacloud/models/CreateFileDetectCustomRuleResponseBody.hpp>
 #include <alibabacloud/models/CreateFileDetectCustomRuleResponse.hpp>
@@ -395,6 +399,9 @@
 #include <alibabacloud/models/DeleteDingTalkRequest.hpp>
 #include <alibabacloud/models/DeleteDingTalkResponseBody.hpp>
 #include <alibabacloud/models/DeleteDingTalkResponse.hpp>
+#include <alibabacloud/models/DeleteFileDetectCustomEventNameRequest.hpp>
+#include <alibabacloud/models/DeleteFileDetectCustomEventNameResponseBody.hpp>
+#include <alibabacloud/models/DeleteFileDetectCustomEventNameResponse.hpp>
 #include <alibabacloud/models/DeleteFileProtectClientRuleRequest.hpp>
 #include <alibabacloud/models/DeleteFileProtectClientRuleResponseBody.hpp>
 #include <alibabacloud/models/DeleteFileProtectClientRuleResponse.hpp>
@@ -1168,6 +1175,9 @@
 #include <alibabacloud/models/DescribeRdGlobalConfigRequest.hpp>
 #include <alibabacloud/models/DescribeRdGlobalConfigResponseBody.hpp>
 #include <alibabacloud/models/DescribeRdGlobalConfigResponse.hpp>
+#include <alibabacloud/models/DescribeRegionsRequest.hpp>
+#include <alibabacloud/models/DescribeRegionsResponseBody.hpp>
+#include <alibabacloud/models/DescribeRegionsResponse.hpp>
 #include <alibabacloud/models/DescribeReportExportRequest.hpp>
 #include <alibabacloud/models/DescribeReportExportResponseBody.hpp>
 #include <alibabacloud/models/DescribeReportExportResponse.hpp>
@@ -1656,6 +1666,9 @@
 #include <alibabacloud/models/GetCanTrySasRequest.hpp>
 #include <alibabacloud/models/GetCanTrySasResponseBody.hpp>
 #include <alibabacloud/models/GetCanTrySasResponse.hpp>
+#include <alibabacloud/models/GetCheckAiAnalysisRequest.hpp>
+#include <alibabacloud/models/GetCheckAiAnalysisResponseBody.hpp>
+#include <alibabacloud/models/GetCheckAiAnalysisResponse.hpp>
 #include <alibabacloud/models/GetCheckConfigRequest.hpp>
 #include <alibabacloud/models/GetCheckConfigResponseBody.hpp>
 #include <alibabacloud/models/GetCheckConfigResponse.hpp>
@@ -2195,6 +2208,9 @@
 #include <alibabacloud/models/ListCriteriaStrategyRequest.hpp>
 #include <alibabacloud/models/ListCriteriaStrategyResponseBody.hpp>
 #include <alibabacloud/models/ListCriteriaStrategyResponse.hpp>
+#include <alibabacloud/models/ListCspmAiReportHistoryRequest.hpp>
+#include <alibabacloud/models/ListCspmAiReportHistoryResponseBody.hpp>
+#include <alibabacloud/models/ListCspmAiReportHistoryResponse.hpp>
 #include <alibabacloud/models/ListDiscoveryAssetsRequest.hpp>
 #include <alibabacloud/models/ListDiscoveryAssetsResponseBody.hpp>
 #include <alibabacloud/models/ListDiscoveryAssetsResponse.hpp>
@@ -2207,6 +2223,9 @@
 #include <alibabacloud/models/ListFileDetectCustomEventNameRequest.hpp>
 #include <alibabacloud/models/ListFileDetectCustomEventNameResponseBody.hpp>
 #include <alibabacloud/models/ListFileDetectCustomEventNameResponse.hpp>
+#include <alibabacloud/models/ListFileDetectCustomRuleRequest.hpp>
+#include <alibabacloud/models/ListFileDetectCustomRuleResponseBody.hpp>
+#include <alibabacloud/models/ListFileDetectCustomRuleResponse.hpp>
 #include <alibabacloud/models/ListFileProtectBindMachineRequest.hpp>
 #include <alibabacloud/models/ListFileProtectBindMachineResponseBody.hpp>
 #include <alibabacloud/models/ListFileProtectBindMachineResponse.hpp>
@@ -2535,6 +2554,9 @@
 #include <alibabacloud/models/ModifyGroupPropertyRequest.hpp>
 #include <alibabacloud/models/ModifyGroupPropertyResponseBody.hpp>
 #include <alibabacloud/models/ModifyGroupPropertyResponse.hpp>
+#include <alibabacloud/models/ModifyHybridPaidModuleSwitchRequest.hpp>
+#include <alibabacloud/models/ModifyHybridPaidModuleSwitchResponseBody.hpp>
+#include <alibabacloud/models/ModifyHybridPaidModuleSwitchResponse.hpp>
 #include <alibabacloud/models/ModifyHybridProxyClusterRequest.hpp>
 #include <alibabacloud/models/ModifyHybridProxyClusterResponseBody.hpp>
 #include <alibabacloud/models/ModifyHybridProxyClusterResponse.hpp>
@@ -2896,6 +2918,9 @@
 #include <alibabacloud/models/SubmitCspmAiReportRequest.hpp>
 #include <alibabacloud/models/SubmitCspmAiReportResponseBody.hpp>
 #include <alibabacloud/models/SubmitCspmAiReportResponse.hpp>
+#include <alibabacloud/models/SubmitFeedbackRequest.hpp>
+#include <alibabacloud/models/SubmitFeedbackResponseBody.hpp>
+#include <alibabacloud/models/SubmitFeedbackResponse.hpp>
 #include <alibabacloud/models/SubmitOperationTaskRequest.hpp>
 #include <alibabacloud/models/SubmitOperationTaskResponseBody.hpp>
 #include <alibabacloud/models/SubmitOperationTaskResponse.hpp>

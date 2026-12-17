@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The task ID. Call [ListAgentlessTask](~~ListAgentlessTask~~) to obtain the task ID.
+    // The ID of the task. Call [ListAgentlessTask](~~ListAgentlessTask~~) to obtain the task ID.
     shared_ptr<string> taskId_ {};
   };
 

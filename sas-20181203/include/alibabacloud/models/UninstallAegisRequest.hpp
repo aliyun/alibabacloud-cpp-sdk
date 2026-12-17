@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The reason for performing the current operation.
     shared_ptr<string> reason_ {};
-    // The UUIDs of the client machines to uninstall. Separate multiple UUIDs with commas.
+    // The list of UUIDs of the client machines to uninstall. Separate multiple UUIDs with commas.
     // 
     // This parameter is required.
     shared_ptr<string> uuids_ {};

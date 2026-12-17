@@ -159,8 +159,8 @@ namespace Models
 
   protected:
     // Specifies whether the configuration applies to all assets. Valid values:
-    // - **0**: no. The configuration applies only to the assets specified by Uuids.
-    // - **1**: yes.
+    // - **0**: No. The configuration applies only to the assets specified by Uuids.
+    // - **1**: Yes.
     // 
     // This parameter is required.
     shared_ptr<int32_t> allUuid_ {};
@@ -169,42 +169,41 @@ namespace Models
     // The ID of the automatic fix configuration.
     shared_ptr<string> configId_ {};
     // Specifies whether the automatic fix configuration is enabled. Valid values:
-    // - **0**: disabled
-    // - **1**: enabled
+    // - **0**: Disabled.
+    // - **1**: Enabled.
     // 
     // This parameter is required.
     shared_ptr<int32_t> enable_ {};
     // The priority levels of the vulnerabilities to be fixed. Separate multiple levels with commas (,). Valid values:
-    // - **asap**: high
-    // - **later**: medium
-    // - **nntf**: low
+    // - **asap**: High priority.
+    // - **later**: Medium priority.
+    // - **nntf**: Low priority.
     shared_ptr<string> necessity_ {};
     // Specifies whether to create a snapshot before the fix. Valid values:
-    // - **0**: no
-    // - **1**: yes
+    // - **0**: Do not create a snapshot.
+    // - **1**: Create a snapshot.
     // 
     // This parameter is required.
     shared_ptr<int32_t> needSnapshot_ {};
     // The unit of the fix cycle. Valid values:
-    // - **day**: days
-    // - **week**: weeks
-    // Default value: day.
+    // - **day**: Day.
+    // - **week**: Week. Default value: day.
     shared_ptr<string> periodUnit_ {};
     // The list of vulnerability rules for automatic fixes. The value is a JSON string. Array elements include type (vulnerability type) and name (vulnerability name).
     shared_ptr<string> rules_ {};
     // The name of the snapshot to be created when the fix operation is executed.
     shared_ptr<string> snapshotName_ {};
-    // The retention period in days for the snapshot created before the fix.
+    // The retention period of the snapshot created before the fix. Unit: days.
     shared_ptr<int32_t> snapshotTime_ {};
     // The start time of the automatic fix task. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
-    // The end hour of the daily execution window for the fix task. Valid values: 0 to 24. Default value: 24.
+    // The end hour of the daily execution window for the fix task. Valid values: 0 to 24. Default value: 24. Unit: hours.
     shared_ptr<int32_t> targetEndTime_ {};
     // The start hour of the daily execution window for the fix task. Valid values: 0 to 24. Default value: 0.
     shared_ptr<int32_t> targetStartTime_ {};
     // The type of the automatic fix task. Valid values:
-    // - **cron**: periodic task
-    // - **once**: one-time task
+    // - **cron**: Periodic task.
+    // - **once**: One-time task.
     shared_ptr<string> type_ {};
   };
 

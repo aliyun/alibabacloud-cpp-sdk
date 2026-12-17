@@ -53,9 +53,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> feedbackId_ {};
-    // The language of the request and response messages. Default value: **zh**. Valid values:
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // The language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
   };
 

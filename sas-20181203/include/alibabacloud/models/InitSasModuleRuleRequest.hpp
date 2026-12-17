@@ -97,7 +97,7 @@ namespace Models
       // The region ID of the asset instance.
       shared_ptr<string> regionId_ {};
       // The UUID of the asset instance, which is the Server Guard agent UUID.
-      // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+      // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
       shared_ptr<string> uuid_ {};
     };
 
@@ -127,15 +127,15 @@ namespace Models
 
 
   protected:
-    // The automatic binding mode for protecting new assets. Valid values:
-    // - **0**: Do not bind.
-    // - **1**: Bind only for the Free Edition.
-    // - **2**: Bind for paid editions.
+    // Specifies the automatic protection binding mode for new assets. Valid values:
+    // - **0**: No binding.
+    // - **1**: Bind only for free protection.
+    // - **2**: Bind for paid protection.
     shared_ptr<int32_t> autoBind_ {};
     // The list of asset instances.
     shared_ptr<vector<InitSasModuleRuleRequest::Instances>> instances_ {};
     // Specifies whether to activate the service in trial mode. Valid values:
-    // - **true**: Trial.
+    // - **true**: Trial mode.
     // - **false**: Official activation.
     shared_ptr<bool> isTrial_ {};
   };

@@ -210,24 +210,24 @@ namespace Models
       shared_ptr<int64_t> cloudProductCount_ {};
       // The policy ID.
       shared_ptr<string> configId_ {};
-      // The specific days of the month for monthly reminders. Valid values: 1 to 31.
+      // The specific days of the month for reminders. Valid values: 1 to 31.
       shared_ptr<vector<int32_t>> daysOfMonth_ {};
       // The check cycle. You can specify multiple days, separated by commas. Valid values:
       // 
-      // - **1**: Monday.
-      // - **2**: Tuesday.
-      // - **3**: Wednesday.
-      // - **4**: Thursday.
-      // - **5**: Friday.
-      // - **6**: Saturday.
-      // - **7**: Sunday.
+      // - **1**: Monday
+      // - **2**: Tuesday
+      // - **3**: Wednesday
+      // - **4**: Thursday
+      // - **5**: Friday
+      // - **6**: Saturday
+      // - **7**: Sunday
       shared_ptr<vector<int32_t>> daysOfWeek_ {};
       // Specifies whether to enable automatic periodic checks. Valid values:
       // 
       // - **true**: Enabled.
       // - **false**: Disabled.
       shared_ptr<bool> enableAutoCheck_ {};
-      // The end time of the check. The value is the hour of the day (on the hour, 0 to 24). Valid values:
+      // The end time of the check. The value is the hour of the day (on the hour, 0 to 24). Unit: hours. Valid values:
       // 
       // - **6**: The check ends between 00:00 and 06:00.
       // - **12**: The check ends between 06:00 and 12:00.
@@ -236,11 +236,7 @@ namespace Models
       shared_ptr<int32_t> endTime_ {};
       // The end time of policy execution. Unit: seconds.
       shared_ptr<int32_t> endTimeSeconds_ {};
-      // The frequency type. Valid values:
-      // - DAILY: Daily.
-      // - WEEKLY: Weekly.
-      // - MONTHLY: Monthly.
-      // - 6HOURLY: Every 6 hours.
+      // The frequency type. Valid values: DAILY: daily, WEEKLY: weekly, MONTHLY: monthly, 6HOURLY: every 6 hours.
       shared_ptr<string> frequency_ {};
       // The creation time. Unit: milliseconds.
       // 
@@ -250,9 +246,9 @@ namespace Models
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> gmtModifiedTime_ {};
-      // Specifies whether the policy is the default policy.
+      // Indicates whether the policy is the default policy.
       shared_ptr<bool> isDefault_ {};
-      // The start time of the check. The value is the hour of the day (on the hour, 0 to 23). Valid values:
+      // The start time of the check. The value is the hour of the day (on the hour, 0 to 23). Unit: hours. Valid values:
       // 
       // - **0**: The check starts between 00:00 and 06:00.
       // - **6**: The check starts between 06:00 and 12:00.

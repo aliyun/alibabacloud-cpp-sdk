@@ -57,14 +57,14 @@ namespace Models
 
 
   protected:
-    // The name of the cluster.
+    // The cluster name.
     // 
     // This parameter is required.
     shared_ptr<string> clusterName_ {};
-    // The endpoint of the cluster.
-    // >  You can specify an IP address or a domain name
+    // The access address of the cluster.
+    // > The access IP address or domain name.
     shared_ptr<string> ip_ {};
-    // The description of the cluster.
+    // The cluster remark.
     shared_ptr<string> remark_ {};
   };
 

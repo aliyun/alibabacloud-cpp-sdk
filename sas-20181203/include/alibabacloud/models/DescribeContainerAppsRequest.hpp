@@ -66,16 +66,15 @@ namespace Models
 
 
   protected:
-    // The ID of the container cluster. Note: This parameter is required. If this parameter is not specified, the service returns a 400 error.
+    // The ID of the container cluster. Note: This parameter is required. If it is not provided, the service returns a 400 error.
     shared_ptr<string> clusterId_ {};
-    // The page number for a paged query.
+    // The page number for paging.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // The application value to query. Fuzzy match is supported.
+    // The application value to query. Fuzzy matching is supported.
     shared_ptr<string> fieldValue_ {};
-    // The maximum number of entries per page for a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned.
-    // > Do not leave PageSize empty.
+    // The maximum number of entries to return per page during paging. The default value is 20. If this parameter is left empty, 20 entries are returned by default. Specify a value for this parameter.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};

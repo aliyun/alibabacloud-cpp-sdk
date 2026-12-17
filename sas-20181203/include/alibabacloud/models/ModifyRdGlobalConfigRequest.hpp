@@ -68,29 +68,29 @@ namespace Models
   protected:
     // The code of the global configuration item. Valid values:
     // - **PropertyScheduleConfig**: the scheduled collection configuration for Asset Fingerprints.
-    // - **AssetRefreshConfig**: the custom cycle configuration for asset refresh.
+    // - **AssetRefreshConfig**: the custom refresh cycle configuration for assets.
     // - **SuspiciousOverallConfig**: the proactive defense switch configuration.
     // - **CommonOverallConfig**: the general global switch configuration.
     // - **ClientConfSetup**: the client resource configuration.
     // - **ServiceTrailStatus**: the switch for ActionTrail data delivery (service trail).
-    // - **PostPaidAutoBindConfig**: the automatic binding edition for pay-as-you-go servers.
-    // This parameter is required. If it is empty, an invalid parameter error is returned.
+    // - **PostPaidAutoBindConfig**: the automatic version binding for pay-as-you-go servers.
+    // This parameter is required. If you leave this parameter empty, an invalid parameter error is returned.
     // 
     // This parameter is required.
     shared_ptr<string> code_ {};
-    // The value of the configuration item. The format varies based on the Code parameter:
+    // The value of the configuration item. The format varies based on the Code parameter. Valid values:
     // - **PropertyScheduleConfig** and **AssetRefreshConfig**: a JSON array string.
     // - **SuspiciousOverallConfig** and **CommonOverallConfig**: a JSON object string that contains Type, Config, and NoTargetAsOn.
     // - **ClientConfSetup**: a JSON object string that contains StrategyTag, StrategyConfig, and StrategyTagValue.
     // - **ServiceTrailStatus**: a JSON object string that contains Config. Valid values for Config: on and off.
     // - **PostPaidAutoBindConfig**: an integer string.
-    // This parameter is required. If it is empty, an invalid parameter error is returned.
+    // This parameter is required. If you leave this parameter empty, an invalid parameter error is returned.
     // 
     // This parameter is required.
     shared_ptr<string> config_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The code of the child configuration item. This parameter is optional. It is used together with the Code parameter to locate a global configuration record. The valid values are defined by convention of the invoker.
+    // The code of the child configuration item. This parameter is optional and is used together with the Code parameter to locate a global configuration record. The valid values are determined by the invoke convention.
     shared_ptr<string> subCode_ {};
   };
 

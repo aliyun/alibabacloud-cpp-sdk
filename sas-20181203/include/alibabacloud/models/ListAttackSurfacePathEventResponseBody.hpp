@@ -90,9 +90,9 @@ namespace Models
 
 
     protected:
-      // The number of entries displayed on the current page during paging in a paged query.
+      // The number of entries returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page displayed during paging in a paged query.
+      // The current page number.
       shared_ptr<int32_t> currentPage_ {};
       // The number of entries returned per page. Default value: 10.
       shared_ptr<int32_t> pageSize_ {};
@@ -212,15 +212,15 @@ namespace Models
       shared_ptr<int64_t> lastTime_ {};
       // The length of the path, which is the number of nodes included in the path.
       shared_ptr<int32_t> pathLength_ {};
-      // The path name description. The readable text is returned in the language specified by Lang.
+      // The path name description, which returns the readable text in the language specified by Lang.
       shared_ptr<string> pathNameDesc_ {};
       // The list of path type tags, which indicates the combination of attack techniques used in the path.
       shared_ptr<vector<string>> pathType_ {};
-      // The list of path type descriptions, which corresponds to PathType one by one. The readable text is returned in the language specified by Lang.
+      // The list of path type descriptions. Each item corresponds to a path type in PathType and returns the readable text in the language specified by Lang.
       shared_ptr<vector<string>> pathTypeDesc_ {};
       // The risk level of the path. Valid values:
-      // - **high**: High risk. The score is not lower than the high-risk threshold, which is 80 by default.
-      // - **medium**: Medium risk. The score is not lower than the medium-risk threshold, which is 50 by default.
+      // - **high**: High risk. The score is not lower than the high-risk threshold, which defaults to 80.
+      // - **medium**: Medium risk. The score is not lower than the medium-risk threshold, which defaults to 50.
       // - **low**: Low risk. The score is lower than the medium-risk threshold.
       // The thresholds are configurable on the server side.
       shared_ptr<string> riskLevel_ {};

@@ -74,7 +74,7 @@ namespace Models
       // 
       // - **alihips**: Executes the virus and trojan protection feature.
       // - **alisecguard**: Executes the attack prevention feature.
-      // - **alinet**: Protects servers against network attacks.
+      // - **alinet**: Protects servers against network-side attacks.
       // - **aliwebguard**: Executes the file tamper-proofing feature.
       shared_ptr<string> pluginName_ {};
       // Indicates whether the plugin is supported. Valid values:
@@ -103,7 +103,7 @@ namespace Models
 
 
   protected:
-    // The list of information about kernels supported by plugins.
+    // The list of information about the kernels supported by the plugin.
     shared_ptr<vector<ListPluginSupportKernelStatusResponseBody::List>> list_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

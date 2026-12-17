@@ -103,7 +103,7 @@ namespace Models
 
 
   protected:
-    // The BOM asset name, which is the asset subtype identifier. Fuzzy match is supported. The translated name is also reverse-looked up as an identifier for matching based on the Lang parameter. Sample values: ecsInstance, serverless, linJun, ecsImage, ecsSnapshot, containerImage, pai, modelArts, tiOne, sageMaker, azureAiService, and azureMachineLearning. For AI services and tools, this parameter specifies the specific service or tool name.
+    // The name of the BOM asset, which is the asset subtype identifier. Fuzzy match is supported. The translated name is also reverse-looked up as an identifier for matching based on the Lang parameter. Sample values: ecsInstance, serverless, linJun, ecsImage, ecsSnapshot, containerImage, pai, modelArts, tiOne, sageMaker, azureAiService, and azureMachineLearning. For AI services and tools, specify the specific service or tool name.
     shared_ptr<string> bomName_ {};
     // The BOM type. Valid values:
     // - **0**: AI workload.
@@ -125,10 +125,10 @@ namespace Models
     shared_ptr<string> nextToken_ {};
     // The number of entries to return on each page. Default value: 20. This parameter takes effect only when the value is greater than 0 and does not exceed 100. Otherwise, the default value 20 is used.
     shared_ptr<int32_t> pageSize_ {};
-    // Specifies whether to filter by risk status. Valid values:
+    // Specifies whether to filter records by risk status. Valid values:
     // - **YES**: Returns only records with risks.
     // - **NO**: Returns only records without risks.
-    // If you do not specify this parameter, no filtering is applied.
+    // If you do not specify this parameter, no filtering is performed.
     shared_ptr<string> riskStatus_ {};
   };
 

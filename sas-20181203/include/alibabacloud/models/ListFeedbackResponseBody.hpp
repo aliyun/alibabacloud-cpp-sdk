@@ -99,17 +99,17 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page.
+      // The number of entries on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paged query. This parameter applies to standard paging.
+      // The page number of the current page displayed in a paged query when using paging.
       // 
-      // > This parameter is not returned when **UseNextToken** is set to **true**.
+      // > This parameter is not returned if **UseNextToken** is set to **true**.
       shared_ptr<int32_t> currentPage_ {};
       // The number of entries returned per page.
       shared_ptr<int32_t> maxResults_ {};
       // The NextToken value returned when the NextToken method is used.
       // 
-      // > This parameter is returned when the NextToken method is used. If this parameter is empty, no more data is available.
+      // > This parameter is returned only when the NextToken method is used. If this parameter is empty, no more data is available.
       shared_ptr<string> nextToken_ {};
       // The total number of entries returned.
       shared_ptr<int32_t> totalCount_ {};
@@ -189,7 +189,7 @@ namespace Models
 
 
     protected:
-      // The time when the feedback ticket was created.
+      // The time when the feedback ticket was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
       // The ID of the feedback ticket.
       shared_ptr<string> feedbackId_ {};

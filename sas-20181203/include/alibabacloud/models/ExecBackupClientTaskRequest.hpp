@@ -65,10 +65,10 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> execType_ {};
-    // The ID of the policy for which the task is to be executed.
-    // > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
+    // The ID of the policy for which you want to execute the task.
+    // > Call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
     shared_ptr<int64_t> policyId_ {};
-    // The list of UUIDs of the servers on which to execute the task.
+    // The list of UUIDs of the servers on which you want to execute the task.
     // > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
     shared_ptr<vector<string>> uuidList_ {};
   };

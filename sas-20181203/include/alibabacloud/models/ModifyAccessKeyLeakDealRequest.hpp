@@ -70,16 +70,16 @@ namespace Models
 
   protected:
     // The ID of the AccessKey leak record.
-    // >Call the [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) operation to obtain this parameter. This parameter and **IdList** cannot both be empty.
+    // > You can call the [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) operation to obtain this parameter. This parameter and the **IdList** parameter cannot both be empty.
     shared_ptr<int64_t> id_ {};
-    // The collection of AccessKey leak record IDs.
+    // The list of AccessKey leak record IDs.
     shared_ptr<vector<int64_t>> idList_ {};
-    // The remarks for handling the AccessKey leak record.
+    // The remarks for processing the AccessKey leak record.
     shared_ptr<string> remark_ {};
-    // The method used to handle the AccessKey leak information. Valid values:
-    // - **manual**: Manual handling.
-    // - **disable**: Disable.
-    // - **add-whitelist**: Add to whitelist.
+    // The method used to process the AccessKey leak information. Valid values:
+    // - **manual**: Manually processes the record.
+    // - **disable**: Disables the AccessKey.
+    // - **add-whitelist**: Adds the AccessKey to the whitelist.
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

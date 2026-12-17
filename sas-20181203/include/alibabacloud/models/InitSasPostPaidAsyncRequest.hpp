@@ -99,7 +99,7 @@ namespace Models
       // The region ID of the asset instance.
       shared_ptr<string> regionId_ {};
       // The UUID of the asset instance, which is the UUID of the Server Guard agent.
-      // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the value of this parameter.
+      // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
       shared_ptr<string> uuid_ {};
     };
 
@@ -141,7 +141,7 @@ namespace Models
     // - **1**: Bind only for the free edition.
     // - **2**: Bind for both free and paid editions.
     shared_ptr<int32_t> autoBind_ {};
-    // Specifies whether to automatically disable the service when the trial plan expires. Valid values: 1 (enabled) and 0 (disabled). Default value: 1.
+    // Specifies whether to automatically disable the service when the trial plan expires. A value of 1 indicates that the feature is enabled. A value of 0 indicates that the feature is disabled. Default value: 1.
     shared_ptr<int32_t> autoCloseSwitch_ {};
     // The list of asset instances.
     shared_ptr<vector<InitSasPostPaidAsyncRequest::Instances>> instances_ {};

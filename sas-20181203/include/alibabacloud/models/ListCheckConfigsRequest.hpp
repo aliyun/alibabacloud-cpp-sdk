@@ -77,10 +77,10 @@ namespace Models
   protected:
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The maximum number of entries to return on each page.
+    // The maximum number of entries to return on each page during a paged query. This parameter specifies the paging size.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the member account in the resource directory (Alibaba Cloud account).
-    // >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The policy name.
     shared_ptr<string> strategyName_ {};

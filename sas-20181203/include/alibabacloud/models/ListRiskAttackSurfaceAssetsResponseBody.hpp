@@ -124,11 +124,11 @@ namespace Models
 
 
       protected:
-        // The number of high-risk paths. A path is considered high-risk if its score is not lower than the high-risk threshold. The default threshold is 80 and can be configured on the server.
+        // The number of high-risk paths. A path is high-risk if its score is greater than or equal to the high-risk threshold. The default threshold is 80 and can be configured on the server.
         shared_ptr<int32_t> highCnt_ {};
-        // The number of low-risk paths. A path is considered low-risk if its score is lower than the medium-risk threshold. The default threshold is 50 and can be configured on the server.
+        // The number of low-risk paths. A path is low-risk if its score is less than the medium-risk threshold. The default threshold is 50 and can be configured on the server.
         shared_ptr<int32_t> lowCnt_ {};
-        // The number of medium-risk paths. A path is considered medium-risk if its score is not lower than the medium-risk threshold (default: 50) and lower than the high-risk threshold (default: 80). The thresholds can be configured on the server.
+        // The number of medium-risk paths. A path is medium-risk if its score is greater than or equal to the medium-risk threshold and less than the high-risk threshold. The default medium-risk threshold is 50 and the default high-risk threshold is 80. You can configure both thresholds on the server.
         shared_ptr<int32_t> mediumCnt_ {};
       };
 
@@ -232,18 +232,18 @@ namespace Models
 
 
     protected:
-      // The asset subtype code of the cloud service asset. This parameter is interpreted together with AssetType. Known valid values:
-      // - When AssetType is 0 (ECS): **100**.
-      // - When AssetType is 1 (Load balancing): **0** indicates CLB, **1** indicates ALB, and **3** indicates NLB.
-      // - When AssetType is 9 (VPC): **0** indicates NAT gateway, and **1** indicates EIP.
+      // The asset subtype code of the cloud asset. This code is interpreted together with AssetType. Known valid values:
+      // - When AssetType is 0 (ECS), the value is **100**.
+      // - When AssetType is 1 (Load balancing), **0** indicates CLB, **1** indicates ALB, and **3** indicates NLB.
+      // - When AssetType is 9 (VPC), **0** indicates NAT, and **1** indicates EIP.
       shared_ptr<int32_t> assetSubType_ {};
-      // The asset type code of the cloud service asset in the cloud asset platform coding system. This parameter, together with Vendor and AssetSubType, forms a triplet to locate the asset type. Known valid values:
+      // The asset type code of the cloud asset in the cloud asset platform coding system. This code forms a triplet with Vendor and AssetSubType to identify the asset type. Known valid values:
       // - **0**: ECS.
       // - **1**: Load balancing (CLB, ALB, or NLB).
-      // - **3**: ApsaraDB RDS.
-      // - **4**: ApsaraDB for MongoDB.
-      // - **5**: ApsaraDB for Redis.
-      // - **9**: VPC (NAT gateway or EIP).
+      // - **3**: RDS.
+      // - **4**: MongoDB.
+      // - **5**: Redis.
+      // - **9**: VPC (NAT or EIP).
       // - **12**: CDN.
       // - **13**: Certificate.
       // - **17**: WAF.
@@ -253,30 +253,30 @@ namespace Models
       // - **40**: Function Compute.
       // - **50**: Domain name.
       // - **53**: PAI.
-      // - **71**: ApsaraDB for Memcache.
+      // - **71**: Memcache.
       shared_ptr<int32_t> assetType_ {};
-      // The ID of the risky asset record. This ID can be used as the value for the id filter key in Criteria.
+      // The ID of the risky asset record. You can use this ID as the value for the id filter key in Criteria.
       shared_ptr<int64_t> id_ {};
-      // The instance ID of the cloud service asset.
+      // The instance ID of the cloud asset.
       shared_ptr<string> instanceId_ {};
-      // The instance name. For ECS assets, the value is the machine name from the basic asset information in Security Center. For non-ECS assets, the value is the instance name from the cloud asset details. If the instance name cannot be obtained, the instance ID is used.
+      // The instance name. For ECS assets, the value is the machine name from the basic asset information in Security Center. For non-ECS assets, the value is the instance name from the cloud asset details. If the instance name is unavailable, the instance ID is used.
       shared_ptr<string> instanceName_ {};
-      // The public IP address of the server. This field is returned only for ECS assets. For non-ECS assets, this field is empty.
+      // The public IP address of the server. This field is returned only for ECS assets and is empty for non-ECS assets.
       shared_ptr<string> internetIp_ {};
-      // The private IP address of the server. This field is returned only for ECS assets. For non-ECS assets, this field is empty.
+      // The private IP address of the server. This field is returned only for ECS assets and is empty for non-ECS assets.
       shared_ptr<string> intranetIp_ {};
-      // The number of reachable attack paths that end at this asset. If the value is empty, 0 is returned.
+      // The number of reachable attack paths that end at the asset. If no paths exist, 0 is returned.
       shared_ptr<int32_t> pathCnt_ {};
-      // The statistics of risk levels for attack paths that end at this asset. The paths are counted in tiers based on path scores and thresholds.
+      // The statistics on the risk levels of attack paths that end at the asset. Paths are counted in tiers based on path scores and thresholds.
       shared_ptr<RiskAssets::PathStatistics> pathStatistics_ {};
       // The region ID of the asset.
       // > For the mappings between region IDs and region names, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
       shared_ptr<string> regionId_ {};
-      // The list of asset risk tags.
+      // The list of risk tags for the asset.
       shared_ptr<vector<string>> tags_ {};
-      // The UUID of the asset. For ECS assets, the value is the UUID of the Security Center agent on the server. For non-ECS assets, the value is the cloud service instance ID.
+      // The UUID of the asset. For ECS assets, the value is the UUID of the Security Center agent on the server. For non-ECS assets, the value is the instance ID of the cloud asset.
       shared_ptr<string> uuid_ {};
-      // The vendor code of the cloud service asset. Valid values:
+      // The vendor code of the cloud asset. Valid values:
       // - **0**: Alibaba Cloud.
       // - **3**: Tencent Cloud.
       // - **4**: Huawei Cloud.
@@ -343,9 +343,9 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page in a paged query.
+      // The number of entries returned on the current page in a paging query.
       shared_ptr<int32_t> count_ {};
-      // The current page number returned in a paged query.
+      // The current page number in a paging query.
       shared_ptr<int32_t> currentPage_ {};
       // The number of entries returned per page. Default value: 10.
       shared_ptr<int32_t> pageSize_ {};
@@ -383,9 +383,9 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<ListRiskAttackSurfaceAssetsResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request.
+    // The request ID. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The list of risky assets. Each item represents an attack surface risk record where the cloud asset serves as the endpoint.
+    // The list of risky assets. Each item represents an attack surface risk record where the cloud asset is the endpoint.
     shared_ptr<vector<ListRiskAttackSurfaceAssetsResponseBody::RiskAssets>> riskAssets_ {};
   };
 

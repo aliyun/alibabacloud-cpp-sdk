@@ -74,13 +74,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> interval_ {};
-    // The dimension for asset selection. Valid values:
+    // The asset selection dimension. Valid values:
     // 
-    // - **0**: server instance
-    // - **1**: server group
+    // - **0**: machine instance
+    // - **1**: machine group
     // - **2**: VPC-connected instance ID
     shared_ptr<int32_t> operationBase_ {};
-    // The target version to which you want to upgrade.
+    // Specifies the target upgrade version.
     // 
     // This parameter is required.
     shared_ptr<string> upgradeVersion_ {};

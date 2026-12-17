@@ -232,27 +232,78 @@ namespace Models
 
 
   protected:
+    // The UID of the Alibaba Cloud account. This parameter is automatically populated by the POP gateway based on the caller identity. If you explicitly specify a value, the specified value is used. If this parameter is empty, an invalid parameter error is returned.
     shared_ptr<int64_t> aliUid_ {};
+    // The channel BID. This parameter is automatically populated by the POP gateway based on the caller identity and is not consumed by this operation. Valid values:
+    // - **26842**: China site.
+    // - **26888**: International site.
     shared_ptr<string> bid_ {};
+    // The page number of the returned page. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
+    // Specifies whether the queried web tamper-proofing events are handled. Valid values:
+    // - **n**: Not handled.
+    // - **y**: Handled.
     shared_ptr<string> dealed_ {};
+    // Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The event IDs are consumed by the ModifyWebLockOperateEvents operation. Separate multiple event IDs with commas (,).
     shared_ptr<string> eventIds_ {};
+    // The name of the web tamper-proofing event. Fuzzy match is supported. You can specify a partial string of the full event name. Valid values:
+    // - **异常添加文件**: Abnormal file addition event.
+    // - **异常修改文件**: Abnormal file modification event.
+    // - **异常删除文件**: Abnormal file deletion event.
+    // > If the language is set to English (Lang=en), the valid values are **File Added**, **File Modified**, and **File Deleted**. If you specify a value that does not match any event, an empty list is returned.
     shared_ptr<string> eventName_ {};
+    // Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The data source identifier. Set the value to **sas**.
     shared_ptr<string> from_ {};
+    // Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The end time of the event occurrence range used by the web tamper-proofing event statistics operation. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> gmtEventEndTs_ {};
+    // Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The start time of the event occurrence range used by the web tamper-proofing event statistics operation. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> gmtEventStartTs_ {};
+    // The IDs of the asset groups. Separate multiple IDs with commas (,).
+    // > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the asset group IDs.
     shared_ptr<string> groupId_ {};
+    // The language of the request and response. Default value: **zh**. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
+    // The vulnerability priority of the event. Separate multiple priorities with commas (,). Only **medium** (medium-risk) is supported. The specified value must include medium. Otherwise, an empty list is returned.
     shared_ptr<string> level_ {};
+    // Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The event handling operation type is consumed by the ModifyWebLockOperateEvents operation. Valid values:
+    // - **mark_mis_info**: Mark as false positive.
+    // - **rm_mark_mis_info**: Unmark as false positive.
+    // - **offline_handled**: Handled offline.
+    // - **whitelist**: Add to whitelist.
+    // - **rm_whitelist**: Remove from whitelist.
     shared_ptr<string> operation_ {};
+    // The number of tamper-proofing events to return on each page during a paged query. Default value: **10**. If you specify a value less than or equal to 0 or greater than 1,000,000, the default value 10 is used.
     shared_ptr<int32_t> pageSize_ {};
+    // Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The name of the process.
     shared_ptr<string> processName_ {};
+    // The name of the asset.
+    // > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the asset name.
     shared_ptr<string> remark_ {};
+    // The statuses of the events. Separate multiple statuses with commas (,). Valid values:
+    // - **1**: Not handled.
+    // - **2**: Ignored.
+    // - **4**: Handled offline.
+    // - **8**: False positive.
+    // - **10**: Added to whitelist.
+    // - **16**: Handling.
+    // - **32**: Defended.
+    // - **64**: Invalidated.
+    // - **128**: Deleted.
+    // - **512**: Automatically handled.
+    // > If both Dealed and StatusList are specified, the intersection of the corresponding status sets is used.
     shared_ptr<string> statusList_ {};
+    // The IDs of the asset tags. Separate multiple IDs with commas (,).
+    // > You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the asset tag IDs.
     shared_ptr<string> tag_ {};
+    // Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result.
     shared_ptr<int64_t> timeBegin_ {};
+    // Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result.
     shared_ptr<int64_t> timeEnd_ {};
+    // Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The UUID of the asset instance.
     shared_ptr<string> uuid_ {};
+    // Reserved parameter. This operation does not consume this parameter, and any value does not affect the query result. The UUIDs of the asset instances. Separate multiple UUIDs with commas (,).
     shared_ptr<string> uuids_ {};
   };
 

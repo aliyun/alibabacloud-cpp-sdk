@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The name of the attestor.
+    // > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message "The parameter Name should not be empty".
     shared_ptr<string> name_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
+    // The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves it.
     shared_ptr<string> sourceIp_ {};
   };
 
