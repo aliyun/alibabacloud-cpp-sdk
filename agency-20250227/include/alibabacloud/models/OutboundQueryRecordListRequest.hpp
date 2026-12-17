@@ -158,21 +158,44 @@ namespace Models
 
 
   protected:
+    // The call status filter. Valid values:
+    // - 1: Waiting for answer.
+    // - 2: Connecting.
+    // - 3: Call completed.
+    // - 4: No answer.
+    // - 5: Rejected.
+    // - 6: Call failed.
+    // - 7: Canceled by agent.
     shared_ptr<int32_t> callStatus_ {};
+    // The end time of the outbound call, which is the record creation time. Format: yyyy-MM-dd HH:mm:ss.
     shared_ptr<string> callTimeEnd_ {};
+    // The start time of the outbound call, which is the record creation time. Format: yyyy-MM-dd HH:mm:ss.
     shared_ptr<string> callTimeStart_ {};
+    // The caller name for exact search.
     shared_ptr<string> callerName_ {};
+    // The customer name for fuzzy search.
     shared_ptr<string> customerName_ {};
+    // The language code for display.
     shared_ptr<string> language_ {};
+    // The lead name for fuzzy search.
     shared_ptr<string> leadName_ {};
+    // The page number. Pages start from 1.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> pageNum_ {};
+    // The number of entries per page. Minimum value: 1. Maximum value: 100. Default value: 50.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // The last four digits of the phone number.
     shared_ptr<string> phoneLast4_ {};
+    // The field used for sorting. Valid value: callStartTime.
     shared_ptr<string> sortField_ {};
+    // The sort order. Valid values: asc, desc.
     shared_ptr<string> sortOrder_ {};
+    // The UID of the partner whose records you want to view. This parameter takes effect only when called by a primary account and must be consistent with the partner to which the caller belongs. Otherwise, the query is performed based on the caller identity.
     shared_ptr<int64_t> viewPartnerUid_ {};
+    // The UID of the RAM user whose records you want to view. This parameter takes effect only when called by a RAM user and must be consistent with the caller. Otherwise, the query is performed based on the caller identity.
     shared_ptr<int64_t> viewRamUid_ {};
   };
 

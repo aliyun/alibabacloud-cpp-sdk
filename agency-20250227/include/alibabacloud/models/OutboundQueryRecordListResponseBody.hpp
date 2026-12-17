@@ -128,8 +128,11 @@ namespace Models
 
 
       protected:
+        // The current page number.
         shared_ptr<int32_t> page_ {};
+        // The number of entries per page.
         shared_ptr<int32_t> pageSize_ {};
+        // The total number of entries.
         shared_ptr<int32_t> total_ {};
       };
 
@@ -336,25 +339,52 @@ namespace Models
 
 
       protected:
+        // The content of the ASR transcript.
         shared_ptr<string> asrText_ {};
+        // The display content of the ASR transcript. It is a JSON array string concatenated sentence by sentence according to the speaker, such as ["Partner: xxx", "Customer: yyy"].
         shared_ptr<string> asrTextShow_ {};
+        // The duration of the call, in seconds.
         shared_ptr<int64_t> callDuration_ {};
+        // The end time of the call. Format: yyyy-MM-dd HH:mm:ss.
         shared_ptr<string> callEndTime_ {};
+        // The start time of the call. Format: yyyy-MM-dd HH:mm:ss.
         shared_ptr<string> callStartTime_ {};
+        // The call status. Valid values:
+        // - 1: Waiting for answer.
+        // - 2: Connecting.
+        // - 3: Call completed.
+        // - 4: No answer.
+        // - 5: Rejected.
+        // - 6: Call failed.
+        // - 7: Canceled by agent.
         shared_ptr<int32_t> callStatus_ {};
+        // The Chinese name of the call status.
         shared_ptr<string> callStatusName_ {};
+        // The name of the caller.
         shared_ptr<string> callerName_ {};
+        // The name of the contact. The name is masked by retaining the first character and replacing the remaining characters with asterisks (*).
         shared_ptr<string> contactName_ {};
+        // The contact phone number. The phone number is masked by retaining only the last four digits.
         shared_ptr<string> contactPhone_ {};
+        // The unique identifier of the CTI call.
         shared_ptr<string> ctiId_ {};
+        // The name of the customer account. The name is masked by retaining only the last four characters.
         shared_ptr<string> customerAccountName_ {};
+        // The name of the customer.
         shared_ptr<string> customerName_ {};
+        // The UID of the customer. The UID is masked by retaining only the last four digits.
         shared_ptr<string> customerUid_ {};
+        // The time when the record was created. Format: yyyy-MM-dd HH:mm:ss.
         shared_ptr<string> gmtCreate_ {};
+        // Indicates whether an ASR transcript is available.
         shared_ptr<bool> hasAsrText_ {};
+        // Indicates whether a recording is available.
         shared_ptr<bool> hasRecording_ {};
+        // The name of the lead.
         shared_ptr<string> leadName_ {};
+        // The signed URL for recording playback. The URL is valid for 2 hours.
         shared_ptr<string> recordingUrl_ {};
+        // The summary of the call.
         shared_ptr<string> summary_ {};
       };
 
@@ -443,16 +473,27 @@ namespace Models
 
 
     protected:
+      // The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
       shared_ptr<string> accessDeniedDetail_ {};
+      // The return code. A value of 200 indicates success.
       shared_ptr<string> code_ {};
+      // The list of outbound call records.
       shared_ptr<vector<Data::DataItem>> data_ {};
+      // The HTTP status code used in the response of the POP API.
       shared_ptr<int32_t> httpStatusCode_ {};
+      // The message. This is a compatibility field.
       shared_ptr<string> message_ {};
+      // The message.
       shared_ptr<string> msg_ {};
+      // The pagination information compatible with the legacy fenxiao-service API.
       shared_ptr<Data::PageInfo> pageInfo_ {};
+      // The current page number.
       shared_ptr<int32_t> pageNo_ {};
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
+      // The request ID.
       shared_ptr<string> requestId_ {};
+      // The total number of records.
       shared_ptr<int32_t> total_ {};
     };
 
@@ -511,12 +552,19 @@ namespace Models
 
 
   protected:
+    // The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
     shared_ptr<string> accessDeniedDetail_ {};
+    // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
+    // The paginated result of outbound call records.
     shared_ptr<OutboundQueryRecordListResponseBody::Data> data_ {};
+    // The HTTP status code used in the response of the POP API.
     shared_ptr<int32_t> httpStatusCode_ {};
+    // The message. This is a compatibility field.
     shared_ptr<string> message_ {};
+    // The message.
     shared_ptr<string> msg_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -244,13 +244,13 @@ namespace Models
         shared_ptr<int64_t> creator_ {};
         // The logon name of the creator.
         shared_ptr<string> creatorName_ {};
-        // The creation time. Format: yyyy-MM-dd HH:mm:ss.
+        // The time when the note was created. Format: yyyy-MM-dd HH:mm:ss.
         shared_ptr<string> gmtCreate_ {};
         // The content of the note.
         shared_ptr<string> noteContent_ {};
         // The note ID.
         shared_ptr<int64_t> noteId_ {};
-        // The note type. Valid value: CUSTOMER.
+        // The note type.
         shared_ptr<string> noteType_ {};
         // The name of the note type.
         shared_ptr<string> noteTypeLabel_ {};
@@ -343,7 +343,7 @@ namespace Models
 
 
     protected:
-      // The details of the access denial returned by the POP API when the RAM user lacks the required permissions.
+      // The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.
       shared_ptr<string> accessDeniedDetail_ {};
       // The result code.
       shared_ptr<string> code_ {};
@@ -355,7 +355,7 @@ namespace Models
       shared_ptr<string> message_ {};
       // The prompt message. This parameter is the same as Message.
       shared_ptr<string> msg_ {};
-      // **[Deprecated]** The pagination information compatible with the legacy fenxiao-service API.
+      // **[Deprecated]** The pagination information compatible with the legacy API.
       shared_ptr<Data::PageInfo> pageInfo_ {};
       // The current page number.
       shared_ptr<int32_t> pageNo_ {};
@@ -422,7 +422,7 @@ namespace Models
 
 
   protected:
-    // The details of the access denial returned by the POP API when the RAM user lacks the required permissions.
+    // The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.
     shared_ptr<string> accessDeniedDetail_ {};
     // The result code.
     shared_ptr<string> code_ {};

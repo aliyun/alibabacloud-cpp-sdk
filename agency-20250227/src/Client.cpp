@@ -219,7 +219,7 @@ CustomerNoteEditResponse Client::customerNoteEdit(const CustomerNoteEditRequest 
 }
 
 /**
- * @summary Queries the customer note list by using paging.
+ * @summary Queries the list of customer notes by using paging.
  *
  * @param request CustomerNoteListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -258,7 +258,7 @@ CustomerNoteListResponse Client::customerNoteListWithOptions(const CustomerNoteL
 }
 
 /**
- * @summary Queries the customer note list by using paging.
+ * @summary Queries the list of customer notes by using paging.
  *
  * @param request CustomerNoteListRequest
  * @return CustomerNoteListResponse
@@ -855,7 +855,539 @@ GetSubPartnerOrderListResponse Client::getSubPartnerOrderList(const GetSubPartne
 }
 
 /**
- * @summary 外呼-分页查询外呼记录列表
+ * @summary Queries the details of an intelligence group by group ID. The group ID is grouped by customer UID and can be queried from the intelligence list API.
+ *
+ * @param request IntelligenceDetailRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return IntelligenceDetailResponse
+ */
+IntelligenceDetailResponse Client::intelligenceDetailWithOptions(const IntelligenceDetailRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasGroupId()) {
+    body["GroupId"] = request.getGroupId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "IntelligenceDetail"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<IntelligenceDetailResponse>();
+}
+
+/**
+ * @summary Queries the details of an intelligence group by group ID. The group ID is grouped by customer UID and can be queried from the intelligence list API.
+ *
+ * @param request IntelligenceDetailRequest
+ * @return IntelligenceDetailResponse
+ */
+IntelligenceDetailResponse Client::intelligenceDetail(const IntelligenceDetailRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return intelligenceDetailWithOptions(request, runtime);
+}
+
+/**
+ * @summary Submits batch feedback for intelligence groups.
+ *
+ * @param request IntelligenceFeedbackRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return IntelligenceFeedbackResponse
+ */
+IntelligenceFeedbackResponse Client::intelligenceFeedbackWithOptions(const IntelligenceFeedbackRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasFeedbackInfo()) {
+    body["FeedbackInfo"] = request.getFeedbackInfo();
+  }
+
+  if (!!request.hasFeedbackJson()) {
+    body["FeedbackJson"] = request.getFeedbackJson();
+  }
+
+  if (!!request.hasGroupId()) {
+    body["GroupId"] = request.getGroupId();
+  }
+
+  if (!!request.hasOpportunityId()) {
+    body["OpportunityId"] = request.getOpportunityId();
+  }
+
+  if (!!request.hasOpportunityName()) {
+    body["OpportunityName"] = request.getOpportunityName();
+  }
+
+  if (!!request.hasTargetStatus()) {
+    body["TargetStatus"] = request.getTargetStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "IntelligenceFeedback"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<IntelligenceFeedbackResponse>();
+}
+
+/**
+ * @summary Submits batch feedback for intelligence groups.
+ *
+ * @param request IntelligenceFeedbackRequest
+ * @return IntelligenceFeedbackResponse
+ */
+IntelligenceFeedbackResponse Client::intelligenceFeedback(const IntelligenceFeedbackRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return intelligenceFeedbackWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the intelligence records grouped by customer.
+ *
+ * @param tmpReq IntelligenceListRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return IntelligenceListResponse
+ */
+IntelligenceListResponse Client::intelligenceListWithOptions(const IntelligenceListRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  IntelligenceListShrinkRequest request = IntelligenceListShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasIntelligenceStatusList()) {
+    request.setIntelligenceStatusListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getIntelligenceStatusList(), "IntelligenceStatusList", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasAccountName()) {
+    body["AccountName"] = request.getAccountName();
+  }
+
+  if (!!request.hasBusinessRelationType()) {
+    body["BusinessRelationType"] = request.getBusinessRelationType();
+  }
+
+  if (!!request.hasCustomerName()) {
+    body["CustomerName"] = request.getCustomerName();
+  }
+
+  if (!!request.hasEmployeeAccountName()) {
+    body["EmployeeAccountName"] = request.getEmployeeAccountName();
+  }
+
+  if (!!request.hasFollowDaysMax()) {
+    body["FollowDaysMax"] = request.getFollowDaysMax();
+  }
+
+  if (!!request.hasFollowDaysMin()) {
+    body["FollowDaysMin"] = request.getFollowDaysMin();
+  }
+
+  if (!!request.hasGmtCreateEnd()) {
+    body["GmtCreateEnd"] = request.getGmtCreateEnd();
+  }
+
+  if (!!request.hasGmtCreateStart()) {
+    body["GmtCreateStart"] = request.getGmtCreateStart();
+  }
+
+  if (!!request.hasIntelligenceName()) {
+    body["IntelligenceName"] = request.getIntelligenceName();
+  }
+
+  if (!!request.hasIntelligenceStatusListShrink()) {
+    body["IntelligenceStatusList"] = request.getIntelligenceStatusListShrink();
+  }
+
+  if (!!request.hasOrderDirection()) {
+    body["OrderDirection"] = request.getOrderDirection();
+  }
+
+  if (!!request.hasOrderField()) {
+    body["OrderField"] = request.getOrderField();
+  }
+
+  if (!!request.hasPageNo()) {
+    body["PageNo"] = request.getPageNo();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["PageSize"] = request.getPageSize();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "IntelligenceList"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<IntelligenceListResponse>();
+}
+
+/**
+ * @summary Queries the intelligence records grouped by customer.
+ *
+ * @param request IntelligenceListRequest
+ * @return IntelligenceListResponse
+ */
+IntelligenceListResponse Client::intelligenceList(const IntelligenceListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return intelligenceListWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.
+ *
+ * @param request IntelligenceProcessRecordsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return IntelligenceProcessRecordsResponse
+ */
+IntelligenceProcessRecordsResponse Client::intelligenceProcessRecordsWithOptions(const IntelligenceProcessRecordsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasGroupId()) {
+    body["GroupId"] = request.getGroupId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "IntelligenceProcessRecords"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<IntelligenceProcessRecordsResponse>();
+}
+
+/**
+ * @summary Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.
+ *
+ * @param request IntelligenceProcessRecordsRequest
+ * @return IntelligenceProcessRecordsResponse
+ */
+IntelligenceProcessRecordsResponse Client::intelligenceProcessRecords(const IntelligenceProcessRecordsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return intelligenceProcessRecordsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the details of a lead based on the lead ID.
+ *
+ * @param request LeadsDetailRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return LeadsDetailResponse
+ */
+LeadsDetailResponse Client::leadsDetailWithOptions(const LeadsDetailRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasLeadsId()) {
+    body["LeadsId"] = request.getLeadsId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "LeadsDetail"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<LeadsDetailResponse>();
+}
+
+/**
+ * @summary Queries the details of a lead based on the lead ID.
+ *
+ * @param request LeadsDetailRequest
+ * @return LeadsDetailResponse
+ */
+LeadsDetailResponse Client::leadsDetail(const LeadsDetailRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return leadsDetailWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.
+ *
+ * @param request LeadsListRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return LeadsListResponse
+ */
+LeadsListResponse Client::leadsListWithOptions(const LeadsListRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAssignedEmpId()) {
+    body["AssignedEmpId"] = request.getAssignedEmpId();
+  }
+
+  if (!!request.hasBusinessRelationType()) {
+    body["BusinessRelationType"] = request.getBusinessRelationType();
+  }
+
+  if (!!request.hasCustomerName()) {
+    body["CustomerName"] = request.getCustomerName();
+  }
+
+  if (!!request.hasGmtCreateEnd()) {
+    body["GmtCreateEnd"] = request.getGmtCreateEnd();
+  }
+
+  if (!!request.hasGmtCreateStart()) {
+    body["GmtCreateStart"] = request.getGmtCreateStart();
+  }
+
+  if (!!request.hasGmtProtectionEndEnd()) {
+    body["GmtProtectionEndEnd"] = request.getGmtProtectionEndEnd();
+  }
+
+  if (!!request.hasGmtProtectionEndStart()) {
+    body["GmtProtectionEndStart"] = request.getGmtProtectionEndStart();
+  }
+
+  if (!!request.hasLeadsName()) {
+    body["LeadsName"] = request.getLeadsName();
+  }
+
+  if (!!request.hasLeadsStatus()) {
+    body["LeadsStatus"] = request.getLeadsStatus();
+  }
+
+  if (!!request.hasLeadsTag()) {
+    body["LeadsTag"] = request.getLeadsTag();
+  }
+
+  if (!!request.hasOrderDirection()) {
+    body["OrderDirection"] = request.getOrderDirection();
+  }
+
+  if (!!request.hasOrderField()) {
+    body["OrderField"] = request.getOrderField();
+  }
+
+  if (!!request.hasPageNo()) {
+    body["PageNo"] = request.getPageNo();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["PageSize"] = request.getPageSize();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "LeadsList"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<LeadsListResponse>();
+}
+
+/**
+ * @summary Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.
+ *
+ * @param request LeadsListRequest
+ * @return LeadsListResponse
+ */
+LeadsListResponse Client::leadsList(const LeadsListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return leadsListWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the feedback records for a lead by lead ID, sorted in descending order by time.
+ *
+ * @param request LeadsProcessRecordsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return LeadsProcessRecordsResponse
+ */
+LeadsProcessRecordsResponse Client::leadsProcessRecordsWithOptions(const LeadsProcessRecordsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasLeadsId()) {
+    body["LeadsId"] = request.getLeadsId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "LeadsProcessRecords"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<LeadsProcessRecordsResponse>();
+}
+
+/**
+ * @summary Queries the feedback records for a lead by lead ID, sorted in descending order by time.
+ *
+ * @param request LeadsProcessRecordsRequest
+ * @return LeadsProcessRecordsResponse
+ */
+LeadsProcessRecordsResponse Client::leadsProcessRecords(const LeadsProcessRecordsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return leadsProcessRecordsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the registration records of a lead customer based on the lead ID.
+ *
+ * @param request LeadsReportRecordsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return LeadsReportRecordsResponse
+ */
+LeadsReportRecordsResponse Client::leadsReportRecordsWithOptions(const LeadsReportRecordsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasLeadsId()) {
+    body["LeadsId"] = request.getLeadsId();
+  }
+
+  if (!!request.hasPageNo()) {
+    body["PageNo"] = request.getPageNo();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["PageSize"] = request.getPageSize();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "LeadsReportRecords"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<LeadsReportRecordsResponse>();
+}
+
+/**
+ * @summary Queries the registration records of a lead customer based on the lead ID.
+ *
+ * @param request LeadsReportRecordsRequest
+ * @return LeadsReportRecordsResponse
+ */
+LeadsReportRecordsResponse Client::leadsReportRecords(const LeadsReportRecordsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return leadsReportRecordsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Submits lead feedback information.
+ *
+ * @param request LeadsSubmitFeedbackRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return LeadsSubmitFeedbackResponse
+ */
+LeadsSubmitFeedbackResponse Client::leadsSubmitFeedbackWithOptions(const LeadsSubmitFeedbackRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasFeedbackInfo()) {
+    body["FeedbackInfo"] = request.getFeedbackInfo();
+  }
+
+  if (!!request.hasFeedbackJson()) {
+    body["FeedbackJson"] = request.getFeedbackJson();
+  }
+
+  if (!!request.hasLeadsId()) {
+    body["LeadsId"] = request.getLeadsId();
+  }
+
+  if (!!request.hasLeadsStatus()) {
+    body["LeadsStatus"] = request.getLeadsStatus();
+  }
+
+  if (!!request.hasNoIntentionReason()) {
+    body["NoIntentionReason"] = request.getNoIntentionReason();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "LeadsSubmitFeedback"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<LeadsSubmitFeedbackResponse>();
+}
+
+/**
+ * @summary Submits lead feedback information.
+ *
+ * @param request LeadsSubmitFeedbackRequest
+ * @return LeadsSubmitFeedbackResponse
+ */
+LeadsSubmitFeedbackResponse Client::leadsSubmitFeedback(const LeadsSubmitFeedbackRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return leadsSubmitFeedbackWithOptions(request, runtime);
+}
+
+/**
+ * @summary Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.
  *
  * @param request OutboundQueryRecordListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -940,7 +1472,7 @@ OutboundQueryRecordListResponse Client::outboundQueryRecordListWithOptions(const
 }
 
 /**
- * @summary 外呼-分页查询外呼记录列表
+ * @summary Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.
  *
  * @param request OutboundQueryRecordListRequest
  * @return OutboundQueryRecordListResponse

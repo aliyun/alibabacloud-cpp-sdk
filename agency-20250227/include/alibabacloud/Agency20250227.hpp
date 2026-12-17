@@ -55,7 +55,7 @@ namespace Agency20250227
       Models::CustomerNoteEditResponse customerNoteEdit(const Models::CustomerNoteEditRequest &request);
 
       /**
-       * @summary Queries the customer note list by using paging.
+       * @summary Queries the list of customer notes by using paging.
        *
        * @param request CustomerNoteListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -64,7 +64,7 @@ namespace Agency20250227
       Models::CustomerNoteListResponse customerNoteListWithOptions(const Models::CustomerNoteListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the customer note list by using paging.
+       * @summary Queries the list of customer notes by using paging.
        *
        * @param request CustomerNoteListRequest
        * @return CustomerNoteListResponse
@@ -226,7 +226,160 @@ namespace Agency20250227
       Models::GetSubPartnerOrderListResponse getSubPartnerOrderList(const Models::GetSubPartnerOrderListRequest &request);
 
       /**
-       * @summary 外呼-分页查询外呼记录列表
+       * @summary Queries the details of an intelligence group by group ID. The group ID is grouped by customer UID and can be queried from the intelligence list API.
+       *
+       * @param request IntelligenceDetailRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return IntelligenceDetailResponse
+       */
+      Models::IntelligenceDetailResponse intelligenceDetailWithOptions(const Models::IntelligenceDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of an intelligence group by group ID. The group ID is grouped by customer UID and can be queried from the intelligence list API.
+       *
+       * @param request IntelligenceDetailRequest
+       * @return IntelligenceDetailResponse
+       */
+      Models::IntelligenceDetailResponse intelligenceDetail(const Models::IntelligenceDetailRequest &request);
+
+      /**
+       * @summary Submits batch feedback for intelligence groups.
+       *
+       * @param request IntelligenceFeedbackRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return IntelligenceFeedbackResponse
+       */
+      Models::IntelligenceFeedbackResponse intelligenceFeedbackWithOptions(const Models::IntelligenceFeedbackRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Submits batch feedback for intelligence groups.
+       *
+       * @param request IntelligenceFeedbackRequest
+       * @return IntelligenceFeedbackResponse
+       */
+      Models::IntelligenceFeedbackResponse intelligenceFeedback(const Models::IntelligenceFeedbackRequest &request);
+
+      /**
+       * @summary Queries the intelligence records grouped by customer.
+       *
+       * @param tmpReq IntelligenceListRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return IntelligenceListResponse
+       */
+      Models::IntelligenceListResponse intelligenceListWithOptions(const Models::IntelligenceListRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the intelligence records grouped by customer.
+       *
+       * @param request IntelligenceListRequest
+       * @return IntelligenceListResponse
+       */
+      Models::IntelligenceListResponse intelligenceList(const Models::IntelligenceListRequest &request);
+
+      /**
+       * @summary Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.
+       *
+       * @param request IntelligenceProcessRecordsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return IntelligenceProcessRecordsResponse
+       */
+      Models::IntelligenceProcessRecordsResponse intelligenceProcessRecordsWithOptions(const Models::IntelligenceProcessRecordsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the processing records of a lead group by group ID. The records are sorted in descending order of feedback time.
+       *
+       * @param request IntelligenceProcessRecordsRequest
+       * @return IntelligenceProcessRecordsResponse
+       */
+      Models::IntelligenceProcessRecordsResponse intelligenceProcessRecords(const Models::IntelligenceProcessRecordsRequest &request);
+
+      /**
+       * @summary Queries the details of a lead based on the lead ID.
+       *
+       * @param request LeadsDetailRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return LeadsDetailResponse
+       */
+      Models::LeadsDetailResponse leadsDetailWithOptions(const Models::LeadsDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of a lead based on the lead ID.
+       *
+       * @param request LeadsDetailRequest
+       * @return LeadsDetailResponse
+       */
+      Models::LeadsDetailResponse leadsDetail(const Models::LeadsDetailRequest &request);
+
+      /**
+       * @summary Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.
+       *
+       * @param request LeadsListRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return LeadsListResponse
+       */
+      Models::LeadsListResponse leadsListWithOptions(const Models::LeadsListRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the leads list with pagination. A master account can query all leads under the partner, while an employee account can only query leads assigned to that employee.
+       *
+       * @param request LeadsListRequest
+       * @return LeadsListResponse
+       */
+      Models::LeadsListResponse leadsList(const Models::LeadsListRequest &request);
+
+      /**
+       * @summary Queries the feedback records for a lead by lead ID, sorted in descending order by time.
+       *
+       * @param request LeadsProcessRecordsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return LeadsProcessRecordsResponse
+       */
+      Models::LeadsProcessRecordsResponse leadsProcessRecordsWithOptions(const Models::LeadsProcessRecordsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the feedback records for a lead by lead ID, sorted in descending order by time.
+       *
+       * @param request LeadsProcessRecordsRequest
+       * @return LeadsProcessRecordsResponse
+       */
+      Models::LeadsProcessRecordsResponse leadsProcessRecords(const Models::LeadsProcessRecordsRequest &request);
+
+      /**
+       * @summary Queries the registration records of a lead customer based on the lead ID.
+       *
+       * @param request LeadsReportRecordsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return LeadsReportRecordsResponse
+       */
+      Models::LeadsReportRecordsResponse leadsReportRecordsWithOptions(const Models::LeadsReportRecordsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the registration records of a lead customer based on the lead ID.
+       *
+       * @param request LeadsReportRecordsRequest
+       * @return LeadsReportRecordsResponse
+       */
+      Models::LeadsReportRecordsResponse leadsReportRecords(const Models::LeadsReportRecordsRequest &request);
+
+      /**
+       * @summary Submits lead feedback information.
+       *
+       * @param request LeadsSubmitFeedbackRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return LeadsSubmitFeedbackResponse
+       */
+      Models::LeadsSubmitFeedbackResponse leadsSubmitFeedbackWithOptions(const Models::LeadsSubmitFeedbackRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Submits lead feedback information.
+       *
+       * @param request LeadsSubmitFeedbackRequest
+       * @return LeadsSubmitFeedbackResponse
+       */
+      Models::LeadsSubmitFeedbackResponse leadsSubmitFeedback(const Models::LeadsSubmitFeedbackRequest &request);
+
+      /**
+       * @summary Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.
        *
        * @param request OutboundQueryRecordListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -235,7 +388,7 @@ namespace Agency20250227
       Models::OutboundQueryRecordListResponse outboundQueryRecordListWithOptions(const Models::OutboundQueryRecordListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 外呼-分页查询外呼记录列表
+       * @summary Performs a paging query on outbound call records and returns information such as call records, call statuses, recording playback URLs, and automatic speech recognition (ASR) transcriptions. Data visibility is controlled based on the caller identity: the primary account can view all partner records, department administrators can view records of their department and sub-departments, and regular employees can view only their own records.
        *
        * @param request OutboundQueryRecordListRequest
        * @return OutboundQueryRecordListResponse
