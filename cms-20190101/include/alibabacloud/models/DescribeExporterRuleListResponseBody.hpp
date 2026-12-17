@@ -290,8 +290,8 @@ namespace Models
     // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:  
-    // - `true`: The request was successful.
-    // - `false`: The request failed.
+    // - `true`: Successful.
+    // - `false`: Failed.
     shared_ptr<bool> success_ {};
     // The total number of entries.
     shared_ptr<int32_t> total_ {};

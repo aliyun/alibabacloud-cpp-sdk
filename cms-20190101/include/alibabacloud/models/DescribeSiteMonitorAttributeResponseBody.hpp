@@ -2023,6 +2023,10 @@ namespace Models
         // Specifies whether to perform SSE probing.
         shared_ptr<bool> sse_ {};
         shared_ptr<OptionJson::Steps> steps_ {};
+        // Specifies whether page elements are allowed to fail to load. Valid values:
+        // 
+        // - `false`: Page elements are allowed to fail to load.
+        // - `true`: Page elements are not allowed to fail to load.
         shared_ptr<bool> strictMode_ {};
         // The supported cipher suites.
         shared_ptr<string> supportedCipherSuits_ {};

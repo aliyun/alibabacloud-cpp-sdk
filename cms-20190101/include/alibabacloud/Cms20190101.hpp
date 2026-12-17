@@ -634,7 +634,7 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI DeleteExporterOutput is deprecated
        *
-       * @summary exporteroutput
+       * @summary Deletes a monitoring data export configuration.
        *
        * @param request DeleteExporterOutputRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -645,7 +645,7 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI DeleteExporterOutput is deprecated
        *
-       * @summary exporteroutput
+       * @summary Deletes a monitoring data export configuration.
        *
        * @param request DeleteExporterOutputRequest
        * @return DeleteExporterOutputResponse
@@ -945,7 +945,7 @@ namespace Cms20190101
       /**
        * @summary Deletes a specified process monitoring task on a specified host.
        *
-       * @description Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
+       * @description Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
        *
        * @param request DeleteMonitoringAgentProcessRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -956,7 +956,7 @@ namespace Cms20190101
       /**
        * @summary Deletes a specified process monitoring task on a specified host.
        *
-       * @description Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
+       * @description Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
        *
        * @param request DeleteMonitoringAgentProcessRequest
        * @return DeleteMonitoringAgentProcessResponse
@@ -1326,7 +1326,7 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI DescribeExporterOutputList is deprecated
        *
-       * @summary exporteroutput
+       * @summary Queries the monitoring data export list.
        *
        * @param request DescribeExporterOutputListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1337,7 +1337,7 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI DescribeExporterOutputList is deprecated
        *
-       * @summary exporteroutput
+       * @summary Queries the monitoring data export list.
        *
        * @param request DescribeExporterOutputListRequest
        * @return DescribeExporterOutputListResponse
@@ -1349,7 +1349,7 @@ namespace Cms20190101
        *
        * @summary Queries the list of data export rules.
        *
-       * @description This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is `Rule_01` and the ID is `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
+       * @description This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named `Rule_01` with the ID `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
        *
        * @param request DescribeExporterRuleListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1362,7 +1362,7 @@ namespace Cms20190101
        *
        * @summary Queries the list of data export rules.
        *
-       * @description This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is `Rule_01` and the ID is `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
+       * @description This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named `Rule_01` with the ID `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
        *
        * @param request DescribeExporterRuleListRequest
        * @return DescribeExporterRuleListResponse
@@ -1835,6 +1835,23 @@ namespace Cms20190101
        * @return DescribeMetricTopResponse
        */
       Models::DescribeMetricTopResponse describeMetricTop(const Models::DescribeMetricTopRequest &request);
+
+      /**
+       * @summary Queries all metric units.
+       *
+       * @param request DescribeMetricUnitListRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeMetricUnitListResponse
+       */
+      Models::DescribeMetricUnitListResponse describeMetricUnitListWithOptions(const Models::DescribeMetricUnitListRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries all metric units.
+       *
+       * @param request DescribeMetricUnitListRequest
+       * @return DescribeMetricUnitListResponse
+       */
+      Models::DescribeMetricUnitListResponse describeMetricUnitList(const Models::DescribeMetricUnitListRequest &request);
 
       /**
        * @summary Queries the cloud services to which the resources in an application group belong and the number of resources that belong to each cloud service in the application group.
@@ -3036,7 +3053,7 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI PutExporterRule is deprecated
        *
-       * @summary Invokes the PutExporterRule API operation to create or modify data export rules.
+       * @summary Invokes the PutExporterRule operation to create or modify export rules.
        *
        * @param request PutExporterRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3047,7 +3064,7 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI PutExporterRule is deprecated
        *
-       * @summary Invokes the PutExporterRule API operation to create or modify data export rules.
+       * @summary Invokes the PutExporterRule operation to create or modify export rules.
        *
        * @param request PutExporterRuleRequest
        * @return PutExporterRuleResponse

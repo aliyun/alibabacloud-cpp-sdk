@@ -274,6 +274,9 @@
 #include <alibabacloud/models/DescribeMetricTopRequest.hpp>
 #include <alibabacloud/models/DescribeMetricTopResponseBody.hpp>
 #include <alibabacloud/models/DescribeMetricTopResponse.hpp>
+#include <alibabacloud/models/DescribeMetricUnitListRequest.hpp>
+#include <alibabacloud/models/DescribeMetricUnitListResponseBody.hpp>
+#include <alibabacloud/models/DescribeMetricUnitListResponse.hpp>
 #include <alibabacloud/models/DescribeMonitorGroupCategoriesRequest.hpp>
 #include <alibabacloud/models/DescribeMonitorGroupCategoriesResponseBody.hpp>
 #include <alibabacloud/models/DescribeMonitorGroupCategoriesResponse.hpp>
