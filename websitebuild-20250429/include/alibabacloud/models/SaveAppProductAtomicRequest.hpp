@@ -119,23 +119,23 @@ namespace Models
 
 
   protected:
-    // The business ID of the target site. Use a site that the current account has permissions to manage and that has the standard CMS initialized.
+    // The business ID of the target site. Use a site that the current account has permission to manage and where the standard CMS is initialized.
     shared_ptr<string> bizId_ {};
-    // The list of product category UUIDs to associate.
+    // The array of category UUIDs.
     shared_ptr<vector<string>> categoryIds_ {};
-    // The idempotency token used to identify a specific creation request. Keep the token and request content unchanged during retries.
+    // The idempotency token used to identify the same creation request. Keep the token and request content unchanged during retries.
     shared_ptr<string> clientToken_ {};
     // Required when modifying a versioned record. Use the revision returned when reading the record. If a version conflict occurs, re-read the record first.
     shared_ptr<int64_t> expectedRevision_ {};
-    // The synchronization identifier of the product in an external system. This identifier is used for subsequent lookups by business key.
+    // The synchronization identifier of the product in the external system, used for subsequent lookups by business key.
     shared_ptr<string> externalSyncKey_ {};
-    // The writable fields of the product main record. Provide at least the title and slug when creating a product.
+    // The product main record JSON.
     Darabonba::Json product_ {};
-    // The UUID of the product to update. Provide this parameter along with ExpectedRevision when updating a product. Omit both parameters when creating a product.
+    // The UUID of the product to update. Provide this parameter along with ExpectedRevision when updating a product. Omit both parameters when creating a new product.
     shared_ptr<string> productId_ {};
-    // The product specification details. Each object describes a SKU and uses fields such as sku_code, spec_key, and price.
+    // The array of SKUs.
     shared_ptr<vector<Darabonba::Json>> skus_ {};
-    // The child synchronization mode. Set to patch_children for partial updates or replace_children for full replacement. Provide all child items when performing a full replacement.
+    // The child synchronization mode. Use patch_children for partial updates and replace_children for full replacement. Provide all child items when performing a full replacement.
     shared_ptr<string> syncMode_ {};
   };
 

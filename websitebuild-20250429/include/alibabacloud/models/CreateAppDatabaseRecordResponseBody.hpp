@@ -131,7 +131,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The unique identifier of the request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. For batch operations, also check the processing result of each record.
+    // Indicates whether the request was successful. For batch operations, you must also check the processing result of each record.
     shared_ptr<bool> success_ {};
   };
 

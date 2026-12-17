@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The business ID of the target site. Specify a site that the current account has permissions to manage and that is initialized with standard CMS.
+    // The business ID of the destination site. Specify a site that the current account has permissions to manage and that is initialized with standard CMS.
     shared_ptr<string> bizId_ {};
-    // Required when modifying a record with a revision number. Use the revision returned when you read the record. If a version conflict occurs, re-read the record first.
+    // Required when you modify a record with a version number. Use the revision returned when you read the record. If a version conflict occurs, re-read the record first.
     shared_ptr<int64_t> expectedRevision_ {};
-    // The UUID of the target record.
+    // The UUID of the destination record.
     shared_ptr<string> id_ {};
-    // Contains only the writable columns that need to be modified. Fields that are not specified retain their original values.
+    // The JSON payload for partially updating the record. The fields must be included in the write whitelist.
     shared_ptr<string> patchShrink_ {};
-    // The name of the site content table. Use a lowercase table name. The available options depend on the operation. For example, products represents products.
+    // The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.
     shared_ptr<string> table_ {};
   };
 

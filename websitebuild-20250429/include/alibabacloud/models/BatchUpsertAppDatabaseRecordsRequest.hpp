@@ -87,17 +87,17 @@ namespace Models
 
 
   protected:
-    // The business ID of the target site. Use a site that the current account has permissions to manage and that has the standard CMS initialized.
+    // The business ID of the target site. Use a site that is managed by the current account and has the standard CMS initialized.
     shared_ptr<string> bizId_ {};
     // The key used to determine whether a record already exists. Use external_sync_key for products, articles, cases, blogs, and media. Use type_slug for categories. Use relation_edge for content associations.
     shared_ptr<string> conflictKey_ {};
-    // The maximum number of records to process in this request. The maximum value is 200.
+    // The maximum number of records to process in this request. Maximum value: 200.
     shared_ptr<int32_t> limit_ {};
-    // The processing method when a valid record is matched. require_revision updates the record by version, and skip skips existing versioned records.
+    // The action to take when an active record is matched. require_revision updates the record by version. skip skips existing versioned records.
     shared_ptr<string> onExisting_ {};
-    // Each element is a record that contains the fields corresponding to the conflict key. When an existing versioned record is matched and updated, provide ExpectedRevision in the element.
+    // The array of records. The fields must be included in the write whitelist.
     shared_ptr<vector<Darabonba::Json>> records_ {};
-    // The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents items.
+    // The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.
     shared_ptr<string> table_ {};
   };
 

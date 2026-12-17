@@ -119,15 +119,15 @@ namespace Models
     protected:
       // Indicates whether a next page exists.
       shared_ptr<bool> hasMore_ {};
-      // The list of records on the current page. An empty list is returned if no records match the conditions.
+      // The list of records on the current page. An empty list is returned if no records match.
       shared_ptr<vector<Darabonba::Json>> items_ {};
-      // The cursor returned when a next page exists. It includes UpdatedAt and Id. Pass the entire object to the Cursor parameter in the next request.
+      // The cursor returned when a next page exists. The cursor includes UpdatedAt and Id. Pass the entire object to the Cursor parameter in the next request.
       shared_ptr<map<string, string>> nextCursor_ {};
-      // The current page number. This parameter is returned only for offset pagination.
+      // The current page number. This field is returned only for standard pagination.
       shared_ptr<int32_t> page_ {};
-      // The number of records per page used in the current query.
+      // The number of records per page used in this query.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of records that match the conditions. This parameter may not be returned if the total count is not requested.
+      // The total number of records that meet the conditions. This field may not be returned if the total count is not requested.
       shared_ptr<int64_t> total_ {};
     };
 

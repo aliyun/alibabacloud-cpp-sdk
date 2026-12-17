@@ -91,9 +91,9 @@ namespace Models
 
 
     protected:
-      // The grouping and aggregation results. Each row contains the grouping fields and the metrics named by the Alias parameter.
+      // The grouping and aggregation results. Each row contains the grouping fields and metrics named by their aliases.
       shared_ptr<vector<Darabonba::Json>> rows_ {};
-      // The list of available values summarized by product specification name.
+      // The list of available values summarized by item specification name.
       shared_ptr<vector<Darabonba::Json>> specs_ {};
       // The list of distinct values for the specified field.
       shared_ptr<vector<Darabonba::Json>> values_ {};
@@ -141,11 +141,11 @@ namespace Models
   protected:
     // The error code returned when the request fails.
     shared_ptr<string> code_ {};
-    // The aggregation results of the site content records.
+    // The results of aggregating site content records.
     shared_ptr<AggregateAppDatabaseRecordsResponseBody::Data> data_ {};
     // The error message returned when the request fails.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request. You can use this ID to troubleshoot issues.
+    // The unique identifier of the request, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. For batch operations, also check the processing result of each record.
     shared_ptr<bool> success_ {};

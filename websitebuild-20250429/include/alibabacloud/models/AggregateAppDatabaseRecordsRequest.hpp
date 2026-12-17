@@ -119,26 +119,23 @@ namespace Models
 
 
   protected:
-    // The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS is initialized.
+    // The business ID of the target site. Use a site that the current account has permissions to manage and that has been initialized with the standard CMS.
     shared_ptr<string> bizId_ {};
-    // The name of the field used to query distinct values. This parameter applies only to the distinct_values mode.
+    // The name of the field used to query distinct values. This parameter is only applicable to the distinct_values mode.
     shared_ptr<string> distinctField_ {};
-    // The list of filter conditions. Each condition specifies a field (Field), an operator (Op), and a comparison value (Value).
+    // The filter conditions in JSON format.
     shared_ptr<vector<Darabonba::Json>> filters_ {};
-    // The list of grouping fields. You can specify up to two fields. This parameter is used only in group_agg mode.
+    // The array of grouping fields.
     shared_ptr<vector<string>> groupBy_ {};
     // Specifies whether to include soft-deleted primary records. Default value: false.
     shared_ptr<bool> includeDeleted_ {};
-    // The maximum number of rows to return in the aggregation results. Maximum value: 2000.
+    // The maximum number of rows to return for the statistical results. Maximum value: 2000.
     shared_ptr<int32_t> limit_ {};
-    // The list of aggregation metrics. The Op parameter supports count, min, and max. The Field parameter specifies the field to be aggregated, and the Alias parameter specifies the name of the result column.
+    // The array of aggregation metrics.
     shared_ptr<vector<Darabonba::Json>> metrics_ {};
-    // The statistical method. Valid values:
-    // - group_agg: Performs grouping and aggregation by field.
-    // - distinct_values: Queries values to deduplicate.
-    // - jsonb_specs_summary: Summarizes product specifications.
+    // The statistical method. group_agg performs grouping and aggregation by field, distinct_values queries deduplicate values, and jsonb_specs_summary summarizes item specifications.
     shared_ptr<string> mode_ {};
-    // The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.
+    // The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents items.
     shared_ptr<string> table_ {};
   };
 

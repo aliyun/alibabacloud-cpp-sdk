@@ -67,7 +67,7 @@ namespace Models
 
 
     protected:
-      // The record returned by this operation. The fields depend on the target table.
+      // The record returned by the operation. The fields depend on the target table.
       Darabonba::Json record_ {};
     };
 
@@ -111,15 +111,15 @@ namespace Models
 
 
   protected:
-    // The error code returned when the request fails.
+    // The error code returned if the request fails.
     shared_ptr<string> code_ {};
     // The result of querying a single site content record.
     shared_ptr<GetAppDatabaseRecordResponseBody::Data> data_ {};
-    // The error message returned when the request fails.
+    // The error message returned if the request fails.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request, which can be used for troubleshooting.
+    // The unique identifier of the request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. For batch operations, you should also check the processing result of each record.
+    // Indicates whether the request was successful. For batch operations, also check the processing result of each record.
     shared_ptr<bool> success_ {};
   };
 

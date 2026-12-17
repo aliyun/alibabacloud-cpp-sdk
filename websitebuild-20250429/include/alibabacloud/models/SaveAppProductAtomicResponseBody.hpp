@@ -109,15 +109,15 @@ namespace Models
 
 
     protected:
-      // Indicates whether a record was created.
+      // Indicates whether a new record was created.
       shared_ptr<bool> created_ {};
       // The saved product main record.
       Darabonba::Json product_ {};
-      // The product-category association records returned in this save operation.
+      // The product-category association records returned by this save operation.
       shared_ptr<vector<Darabonba::Json>> productCategoryLinks_ {};
-      // The SKU records returned in this save operation.
+      // The SKU records returned by this save operation.
       shared_ptr<vector<Darabonba::Json>> productSkus_ {};
-      // The record version number after the operation is completed. You can use this version number for the next version check.
+      // The record version number after the operation is completed, which can be used for the next version check.
       shared_ptr<int64_t> revision_ {};
     };
 
@@ -163,11 +163,11 @@ namespace Models
   protected:
     // The error code returned when the request fails.
     shared_ptr<string> code_ {};
-    // The result of saving the product, its categories, and its specifications in a single transaction.
+    // The result of saving the product and its categories and specifications in a single transaction.
     shared_ptr<SaveAppProductAtomicResponseBody::Data> data_ {};
     // The error message returned when the request fails.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request. You can use this ID for troubleshooting.
+    // The unique identifier of the request, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. For batch operations, also check the processing result of each record.
     shared_ptr<bool> success_ {};

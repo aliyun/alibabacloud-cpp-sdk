@@ -692,7 +692,7 @@ namespace WebsiteBuild20250429
       Models::CreateRbacRoleResponse createRbacRole(const Models::CreateRbacRoleRequest &request);
 
       /**
-       * @summary Soft deletes a site content record.
+       * @summary Soft deletes site content records.
        *
        * @param request DeleteAppDatabaseRecordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -701,7 +701,7 @@ namespace WebsiteBuild20250429
       Models::DeleteAppDatabaseRecordResponse deleteAppDatabaseRecordWithOptions(const Models::DeleteAppDatabaseRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Soft deletes a site content record.
+       * @summary Soft deletes site content records.
        *
        * @param request DeleteAppDatabaseRecordRequest
        * @return DeleteAppDatabaseRecordResponse
@@ -1051,7 +1051,7 @@ namespace WebsiteBuild20250429
       Models::ExportRbacConfigResponse exportRbacConfig(const Models::ExportRbacConfigRequest &request);
 
       /**
-       * @summary Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+       * @summary Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.
        *
        * @param request GenerateAppInstanceShareUrlForPartnerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1060,7 +1060,7 @@ namespace WebsiteBuild20250429
       Models::GenerateAppInstanceShareUrlForPartnerResponse generateAppInstanceShareUrlForPartnerWithOptions(const Models::GenerateAppInstanceShareUrlForPartnerRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+       * @summary Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.
        *
        * @param request GenerateAppInstanceShareUrlForPartnerRequest
        * @return GenerateAppInstanceShareUrlForPartnerResponse
@@ -3523,7 +3523,7 @@ namespace WebsiteBuild20250429
       Models::RollbackAppPluginVersionResponse rollbackAppPluginVersion(const Models::RollbackAppPluginVersionRequest &request);
 
       /**
-       * @summary Atomically saves a site product, its category associations, and SKUs.
+       * @summary Atomically saves products, category associations, and SKUs for a site.
        *
        * @param tmpReq SaveAppProductAtomicRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3532,7 +3532,7 @@ namespace WebsiteBuild20250429
       Models::SaveAppProductAtomicResponse saveAppProductAtomicWithOptions(const Models::SaveAppProductAtomicRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Atomically saves a site product, its category associations, and SKUs.
+       * @summary Atomically saves products, category associations, and SKUs for a site.
        *
        * @param request SaveAppProductAtomicRequest
        * @return SaveAppProductAtomicResponse
@@ -3881,7 +3881,7 @@ namespace WebsiteBuild20250429
       Models::UpdateAppCodeResponse updateAppCode(const Models::UpdateAppCodeRequest &request);
 
       /**
-       * @summary Updates a site content record.
+       * @summary Updates site content.
        *
        * @param tmpReq UpdateAppDatabaseRecordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3890,7 +3890,7 @@ namespace WebsiteBuild20250429
       Models::UpdateAppDatabaseRecordResponse updateAppDatabaseRecordWithOptions(const Models::UpdateAppDatabaseRecordRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a site content record.
+       * @summary Updates site content.
        *
        * @param request UpdateAppDatabaseRecordRequest
        * @return UpdateAppDatabaseRecordResponse

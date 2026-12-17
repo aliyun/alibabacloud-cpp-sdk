@@ -141,24 +141,12 @@ AggregateAppDatabaseRecordsResponse Client::aggregateAppDatabaseRecordsWithOptio
     query["DistinctField"] = request.getDistinctField();
   }
 
-  if (!!request.hasFiltersShrink()) {
-    query["Filters"] = request.getFiltersShrink();
-  }
-
-  if (!!request.hasGroupByShrink()) {
-    query["GroupBy"] = request.getGroupByShrink();
-  }
-
   if (!!request.hasIncludeDeleted()) {
     query["IncludeDeleted"] = request.getIncludeDeleted();
   }
 
   if (!!request.hasLimit()) {
     query["Limit"] = request.getLimit();
-  }
-
-  if (!!request.hasMetricsShrink()) {
-    query["Metrics"] = request.getMetricsShrink();
   }
 
   if (!!request.hasMode()) {
@@ -169,9 +157,23 @@ AggregateAppDatabaseRecordsResponse Client::aggregateAppDatabaseRecordsWithOptio
     query["Table"] = request.getTable();
   }
 
+  json body = {};
+  if (!!request.hasFiltersShrink()) {
+    body["Filters"] = request.getFiltersShrink();
+  }
+
+  if (!!request.hasGroupByShrink()) {
+    body["GroupBy"] = request.getGroupByShrink();
+  }
+
+  if (!!request.hasMetricsShrink()) {
+    body["Metrics"] = request.getMetricsShrink();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
   Params params = Params(json({
     {"action" , "AggregateAppDatabaseRecords"},
     {"version" , "2025-04-29"},
@@ -457,33 +459,35 @@ BatchUpdateAppDatabaseRecordsResponse Client::batchUpdateAppDatabaseRecordsWithO
     query["BizId"] = request.getBizId();
   }
 
-  if (!!request.hasExpectedRevisionsShrink()) {
-    query["ExpectedRevisions"] = request.getExpectedRevisionsShrink();
-  }
-
-  if (!!request.hasFiltersShrink()) {
-    query["Filters"] = request.getFiltersShrink();
-  }
-
-  if (!!request.hasIdsShrink()) {
-    query["Ids"] = request.getIdsShrink();
-  }
-
   if (!!request.hasLimit()) {
     query["Limit"] = request.getLimit();
-  }
-
-  if (!!request.hasPatchShrink()) {
-    query["Patch"] = request.getPatchShrink();
   }
 
   if (!!request.hasTable()) {
     query["Table"] = request.getTable();
   }
 
+  json body = {};
+  if (!!request.hasExpectedRevisionsShrink()) {
+    body["ExpectedRevisions"] = request.getExpectedRevisionsShrink();
+  }
+
+  if (!!request.hasFiltersShrink()) {
+    body["Filters"] = request.getFiltersShrink();
+  }
+
+  if (!!request.hasIdsShrink()) {
+    body["Ids"] = request.getIdsShrink();
+  }
+
+  if (!!request.hasPatchShrink()) {
+    body["Patch"] = request.getPatchShrink();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
   Params params = Params(json({
     {"action" , "BatchUpdateAppDatabaseRecords"},
     {"version" , "2025-04-29"},
@@ -541,17 +545,19 @@ BatchUpsertAppDatabaseRecordsResponse Client::batchUpsertAppDatabaseRecordsWithO
     query["OnExisting"] = request.getOnExisting();
   }
 
-  if (!!request.hasRecordsShrink()) {
-    query["Records"] = request.getRecordsShrink();
-  }
-
   if (!!request.hasTable()) {
     query["Table"] = request.getTable();
   }
 
+  json body = {};
+  if (!!request.hasRecordsShrink()) {
+    body["Records"] = request.getRecordsShrink();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
   Params params = Params(json({
     {"action" , "BatchUpsertAppDatabaseRecords"},
     {"version" , "2025-04-29"},
@@ -1352,17 +1358,19 @@ CreateAppDatabaseRecordResponse Client::createAppDatabaseRecordWithOptions(const
     query["ClientToken"] = request.getClientToken();
   }
 
-  if (!!request.hasRecordShrink()) {
-    query["Record"] = request.getRecordShrink();
-  }
-
   if (!!request.hasTable()) {
     query["Table"] = request.getTable();
   }
 
+  json body = {};
+  if (!!request.hasRecordShrink()) {
+    body["Record"] = request.getRecordShrink();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
   Params params = Params(json({
     {"action" , "CreateAppDatabaseRecord"},
     {"version" , "2025-04-29"},
@@ -2271,7 +2279,7 @@ CreateRbacRoleResponse Client::createRbacRole(const CreateRbacRoleRequest &reque
 }
 
 /**
- * @summary Soft deletes a site content record.
+ * @summary Soft deletes site content records.
  *
  * @param request DeleteAppDatabaseRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2318,7 +2326,7 @@ DeleteAppDatabaseRecordResponse Client::deleteAppDatabaseRecordWithOptions(const
 }
 
 /**
- * @summary Soft deletes a site content record.
+ * @summary Soft deletes site content records.
  *
  * @param request DeleteAppDatabaseRecordRequest
  * @return DeleteAppDatabaseRecordResponse
@@ -3229,7 +3237,7 @@ ExportRbacConfigResponse Client::exportRbacConfig(const ExportRbacConfigRequest 
 }
 
 /**
- * @summary Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+ * @summary Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.
  *
  * @param request GenerateAppInstanceShareUrlForPartnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3264,7 +3272,7 @@ GenerateAppInstanceShareUrlForPartnerResponse Client::generateAppInstanceShareUr
 }
 
 /**
- * @summary Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+ * @summary Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.
  *
  * @param request GenerateAppInstanceShareUrlForPartnerRequest
  * @return GenerateAppInstanceShareUrlForPartnerResponse
@@ -3546,10 +3554,6 @@ GetAppDatabaseRecordResponse Client::getAppDatabaseRecordWithOptions(const GetAp
     query["Id"] = request.getId();
   }
 
-  if (!!request.hasIncludeShrink()) {
-    query["Include"] = request.getIncludeShrink();
-  }
-
   if (!!request.hasIncludeDeleted()) {
     query["IncludeDeleted"] = request.getIncludeDeleted();
   }
@@ -3558,17 +3562,23 @@ GetAppDatabaseRecordResponse Client::getAppDatabaseRecordWithOptions(const GetAp
     query["IncludeDeletedChildren"] = request.getIncludeDeletedChildren();
   }
 
-  if (!!request.hasLookupKeyShrink()) {
-    query["LookupKey"] = request.getLookupKeyShrink();
-  }
-
   if (!!request.hasTable()) {
     query["Table"] = request.getTable();
   }
 
+  json body = {};
+  if (!!request.hasIncludeShrink()) {
+    body["Include"] = request.getIncludeShrink();
+  }
+
+  if (!!request.hasLookupKeyShrink()) {
+    body["LookupKey"] = request.getLookupKeyShrink();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
   Params params = Params(json({
     {"action" , "GetAppDatabaseRecord"},
     {"version" , "2025-04-29"},
@@ -8390,18 +8400,6 @@ QueryAppDatabaseRecordsResponse Client::queryAppDatabaseRecordsWithOptions(const
     query["BizId"] = request.getBizId();
   }
 
-  if (!!request.hasCursorShrink()) {
-    query["Cursor"] = request.getCursorShrink();
-  }
-
-  if (!!request.hasFiltersShrink()) {
-    query["Filters"] = request.getFiltersShrink();
-  }
-
-  if (!!request.hasIncludeShrink()) {
-    query["Include"] = request.getIncludeShrink();
-  }
-
   if (!!request.hasIncludeDeleted()) {
     query["IncludeDeleted"] = request.getIncludeDeleted();
   }
@@ -8412,10 +8410,6 @@ QueryAppDatabaseRecordsResponse Client::queryAppDatabaseRecordsWithOptions(const
 
   if (!!request.hasNeedTotal()) {
     query["NeedTotal"] = request.getNeedTotal();
-  }
-
-  if (!!request.hasOrderByShrink()) {
-    query["OrderBy"] = request.getOrderByShrink();
   }
 
   if (!!request.hasPage()) {
@@ -8430,17 +8424,35 @@ QueryAppDatabaseRecordsResponse Client::queryAppDatabaseRecordsWithOptions(const
     query["PaginationMode"] = request.getPaginationMode();
   }
 
-  if (!!request.hasSelectShrink()) {
-    query["Select"] = request.getSelectShrink();
-  }
-
   if (!!request.hasTable()) {
     query["Table"] = request.getTable();
   }
 
+  json body = {};
+  if (!!request.hasCursorShrink()) {
+    body["Cursor"] = request.getCursorShrink();
+  }
+
+  if (!!request.hasFiltersShrink()) {
+    body["Filters"] = request.getFiltersShrink();
+  }
+
+  if (!!request.hasIncludeShrink()) {
+    body["Include"] = request.getIncludeShrink();
+  }
+
+  if (!!request.hasOrderByShrink()) {
+    body["OrderBy"] = request.getOrderByShrink();
+  }
+
+  if (!!request.hasSelectShrink()) {
+    body["Select"] = request.getSelectShrink();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
   Params params = Params(json({
     {"action" , "QueryAppDatabaseRecords"},
     {"version" , "2025-04-29"},
@@ -10372,7 +10384,7 @@ RollbackAppPluginVersionResponse Client::rollbackAppPluginVersion(const Rollback
 }
 
 /**
- * @summary Atomically saves a site product, its category associations, and SKUs.
+ * @summary Atomically saves products, category associations, and SKUs for a site.
  *
  * @param tmpReq SaveAppProductAtomicRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10399,10 +10411,6 @@ SaveAppProductAtomicResponse Client::saveAppProductAtomicWithOptions(const SaveA
     query["BizId"] = request.getBizId();
   }
 
-  if (!!request.hasCategoryIdsShrink()) {
-    query["CategoryIds"] = request.getCategoryIdsShrink();
-  }
-
   if (!!request.hasClientToken()) {
     query["ClientToken"] = request.getClientToken();
   }
@@ -10415,25 +10423,31 @@ SaveAppProductAtomicResponse Client::saveAppProductAtomicWithOptions(const SaveA
     query["ExternalSyncKey"] = request.getExternalSyncKey();
   }
 
-  if (!!request.hasProductShrink()) {
-    query["Product"] = request.getProductShrink();
-  }
-
   if (!!request.hasProductId()) {
     query["ProductId"] = request.getProductId();
-  }
-
-  if (!!request.hasSkusShrink()) {
-    query["Skus"] = request.getSkusShrink();
   }
 
   if (!!request.hasSyncMode()) {
     query["SyncMode"] = request.getSyncMode();
   }
 
+  json body = {};
+  if (!!request.hasCategoryIdsShrink()) {
+    body["CategoryIds"] = request.getCategoryIdsShrink();
+  }
+
+  if (!!request.hasProductShrink()) {
+    body["Product"] = request.getProductShrink();
+  }
+
+  if (!!request.hasSkusShrink()) {
+    body["Skus"] = request.getSkusShrink();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
   Params params = Params(json({
     {"action" , "SaveAppProductAtomic"},
     {"version" , "2025-04-29"},
@@ -10449,7 +10463,7 @@ SaveAppProductAtomicResponse Client::saveAppProductAtomicWithOptions(const SaveA
 }
 
 /**
- * @summary Atomically saves a site product, its category associations, and SKUs.
+ * @summary Atomically saves products, category associations, and SKUs for a site.
  *
  * @param request SaveAppProductAtomicRequest
  * @return SaveAppProductAtomicResponse
@@ -11468,7 +11482,7 @@ UpdateAppCodeResponse Client::updateAppCode(const UpdateAppCodeRequest &request)
 }
 
 /**
- * @summary Updates a site content record.
+ * @summary Updates site content.
  *
  * @param tmpReq UpdateAppDatabaseRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11495,17 +11509,19 @@ UpdateAppDatabaseRecordResponse Client::updateAppDatabaseRecordWithOptions(const
     query["Id"] = request.getId();
   }
 
-  if (!!request.hasPatchShrink()) {
-    query["Patch"] = request.getPatchShrink();
-  }
-
   if (!!request.hasTable()) {
     query["Table"] = request.getTable();
   }
 
+  json body = {};
+  if (!!request.hasPatchShrink()) {
+    body["Patch"] = request.getPatchShrink();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
   Params params = Params(json({
     {"action" , "UpdateAppDatabaseRecord"},
     {"version" , "2025-04-29"},
@@ -11521,7 +11537,7 @@ UpdateAppDatabaseRecordResponse Client::updateAppDatabaseRecordWithOptions(const
 }
 
 /**
- * @summary Updates a site content record.
+ * @summary Updates site content.
  *
  * @param request UpdateAppDatabaseRecordRequest
  * @return UpdateAppDatabaseRecordResponse

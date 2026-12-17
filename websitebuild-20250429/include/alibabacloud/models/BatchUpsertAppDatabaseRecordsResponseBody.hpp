@@ -107,9 +107,9 @@ namespace Models
     protected:
       // The number of records that failed to be processed.
       shared_ptr<int32_t> failedCount_ {};
-      // The processing results of individual records. Locate the input record by the original sequence number and determine whether it was successful based on the status.
+      // The processing result of each record. You can locate the input record by its original index and determine whether the operation was successful based on the status.
       shared_ptr<vector<Darabonba::Json>> results_ {};
-      // The number of records skipped according to the processing strategy.
+      // The number of records skipped based on the processing policy.
       shared_ptr<int32_t> skippedCount_ {};
       // The number of records that were successfully created or updated.
       shared_ptr<int32_t> successCount_ {};
@@ -163,7 +163,7 @@ namespace Models
     shared_ptr<BatchUpsertAppDatabaseRecordsResponseBody::Data> data_ {};
     // The error message returned when the request fails.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request, which can be used for troubleshooting.
+    // The unique identifier of the request. You can use this ID for troubleshooting.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. For batch operations, also check the processing result of each record.
     shared_ptr<bool> success_ {};

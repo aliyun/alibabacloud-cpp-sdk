@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS is initialized.
+    // The business ID of the target site. Specify a site that the current account has permissions to manage and that has standard CMS initialized.
     shared_ptr<string> bizId_ {};
-    // The mapping of record UUIDs to expected version numbers. When updating versioned records by using Ids, you must provide a version for each record.
+    // The mapping from primary keys to expected versions.
     shared_ptr<string> expectedRevisionsShrink_ {};
-    // Used only to clear placeholder data. Only one condition is allowed: is_sample equals true. In this case, set is_deleted to true in Patch and omit Ids.
+    // The filter conditions in JSON format. This parameter is mutually exclusive with ids. All matched records are updated.
     shared_ptr<string> filtersShrink_ {};
-    // The UUIDs of the records to be updated. This parameter is mutually exclusive with Filters.
+    // The primary keys of the records to update. This parameter is mutually exclusive with filters.
     shared_ptr<string> idsShrink_ {};
-    // The maximum number of records to process in this request. The maximum value is 200.
+    // The maximum number of records to process in this request. Maximum value: 200.
     shared_ptr<int32_t> limit_ {};
-    // Contains only the writable columns to be modified. Fields not specified retain their original values.
+    // The unified update payload in JSON format. The fields must be included in the write whitelist.
     shared_ptr<string> patchShrink_ {};
-    // The name of the site content table in lowercase. The valid values depend on the operation. For example, products indicates commodities.
+    // The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products indicates commodities.
     shared_ptr<string> table_ {};
   };
 

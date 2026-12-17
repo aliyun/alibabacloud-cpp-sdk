@@ -99,19 +99,19 @@ namespace Models
 
 
   protected:
-    // The business ID of the target site. Use a site that the current account has permissions to manage and that has been initialized with the standard CMS.
+    // The business ID of the target site. Specify a site that the current account has permissions to manage and that is initialized with the standard CMS.
     shared_ptr<string> bizId_ {};
-    // The UUID of the record. If you specify Id, you cannot specify LookupKey at the same time.
+    // The UUID of the record. You cannot specify both Id and LookupKey.
     shared_ptr<string> id_ {};
-    // The associated data to return at the same time. For products, you can expand product_skus and product_category_links.
+    // The array of allowed expanded association aliases.
     shared_ptr<vector<string>> include_ {};
     // Specifies whether to include soft-deleted primary records. Default value: false.
     shared_ptr<bool> includeDeleted_ {};
     // Specifies whether to include soft-deleted child records when expanding associated data. Default value: false.
     shared_ptr<bool> includeDeletedChildren_ {};
-    // Looks up a record by business key. You can query products by Slug or ExternalSyncKey. For categories, you must specify both CategoryType and Slug. You cannot specify this parameter and Id at the same time.
+    // The unique business key in JSON format. Specify at least one of Id and LookupKey.
     Darabonba::Json lookupKey_ {};
-    // The name of the site content table. Use lowercase table names. The valid values depend on the operation. For example, products represents products.
+    // The name of the site content table. Use lowercase letters for the table name. The valid values depend on the operation. For example, products represents products.
     shared_ptr<string> table_ {};
   };
 
