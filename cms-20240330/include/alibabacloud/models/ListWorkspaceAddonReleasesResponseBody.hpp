@@ -208,11 +208,11 @@ namespace Models
           shared_ptr<string> instanceId_ {};
           // The public network access endpoint of the storage instance.
           shared_ptr<string> interURL_ {};
-          // The internal network endpoint of the storage instance.
+          // The internal network access endpoint of the storage instance.
           shared_ptr<string> intraURL_ {};
           // The name of the storage status record.
           shared_ptr<string> name_ {};
-          // The project to which data is actually written.
+          // The actual project to which data is written.
           shared_ptr<string> project_ {};
           // The name of the Prometheus metric store. This field is empty for non-Prometheus storage.
           shared_ptr<string> promMetricStore_ {};
@@ -484,9 +484,9 @@ namespace Models
 
 
       protected:
-        // The Alibaba Cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
+        // The cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
         shared_ptr<string> entityType_ {};
-        // The SPL used to query this entity type. Filter conditions are retained in this statement.
+        // The Search Processing Language (SPL) query for this entity type. Filter conditions are retained in this statement.
         shared_ptr<string> spl_ {};
       };
 
@@ -579,7 +579,7 @@ namespace Models
       shared_ptr<string> addonName_ {};
       // The ID of the entity group used by this release to deliver data. The primary release and sub-releases installed in the same batch share this entity group.
       shared_ptr<string> entityGroupId_ {};
-      // The statements used to query the workspace EntityStore and obtain the connected entities. Only queries that match the entity type bound to the add-on in the current environment are retained. This field is empty if no type is bound or the group does not contain this type.
+      // The statements used to query the workspace EntityStore and retrieve connected entities. Only queries that match the entity type bound to the add-on in the current environment are retained. This field is empty if no type is bound or the group does not contain this type.
       shared_ptr<vector<Releases::EntityQueries>> entityQueries_ {};
       // The environment type to which this release belongs, which is the same as the envType in the request.
       shared_ptr<string> envType_ {};
@@ -591,7 +591,7 @@ namespace Models
       shared_ptr<string> releaseId_ {};
       // The name of the add-on release.
       shared_ptr<string> releaseName_ {};
-      // The installation result. A value of Ready indicates that the release is ready. A value of NotReady indicates that the release is not ready.
+      // The installation result. Ready indicates that the release is ready. NotReady indicates that the release is not ready.
       shared_ptr<string> status_ {};
       // The storage instances associated with this release.
       shared_ptr<vector<Releases::Storages>> storages_ {};
@@ -632,9 +632,9 @@ namespace Models
 
 
   protected:
-    // The pagination token for the next page. An empty value indicates that there are no more pages. The example shows the format only. Do not construct it manually.
+    // The pagination token for the next page. An empty value indicates that no more pages are available. The example shows only the format. Do not construct the value.
     shared_ptr<string> nextToken_ {};
-    // The add-on releases on the current page. Use the nextToken value in the response to query the next page.
+    // The add-on releases on the current page. To query the next page, use the nextToken value in the response.
     shared_ptr<vector<ListWorkspaceAddonReleasesResponseBody::Releases>> releases_ {};
     // The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.
     shared_ptr<string> requestId_ {};

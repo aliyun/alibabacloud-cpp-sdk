@@ -240,6 +240,10 @@
 #include <alibabacloud/models/ChangeResourceGroupRequest.hpp>
 #include <alibabacloud/models/ChangeResourceGroupResponseBody.hpp>
 #include <alibabacloud/models/ChangeResourceGroupResponse.hpp>
+#include <alibabacloud/models/CountAlertHistoriesByFieldsRequest.hpp>
+#include <alibabacloud/models/CountAlertHistoriesByFieldsShrinkRequest.hpp>
+#include <alibabacloud/models/CountAlertHistoriesByFieldsResponseBody.hpp>
+#include <alibabacloud/models/CountAlertHistoriesByFieldsResponse.hpp>
 #include <alibabacloud/models/CreateAddonReleaseRequest.hpp>
 #include <alibabacloud/models/CreateAddonReleaseResponseBody.hpp>
 #include <alibabacloud/models/CreateAddonReleaseResponse.hpp>
@@ -491,6 +495,9 @@
 #include <alibabacloud/models/DeleteWorkspaceRequest.hpp>
 #include <alibabacloud/models/DeleteWorkspaceResponseBody.hpp>
 #include <alibabacloud/models/DeleteWorkspaceResponse.hpp>
+#include <alibabacloud/models/DescribeMetricDataForAlertPreviewRequest.hpp>
+#include <alibabacloud/models/DescribeMetricDataForAlertPreviewResponseBody.hpp>
+#include <alibabacloud/models/DescribeMetricDataForAlertPreviewResponse.hpp>
 #include <alibabacloud/models/DescribeMetricMetaListRequest.hpp>
 #include <alibabacloud/models/DescribeMetricMetaListShrinkRequest.hpp>
 #include <alibabacloud/models/DescribeMetricMetaListResponseBody.hpp>
@@ -662,6 +669,9 @@
 #include <alibabacloud/models/GetServiceRequest.hpp>
 #include <alibabacloud/models/GetServiceResponseBody.hpp>
 #include <alibabacloud/models/GetServiceResponse.hpp>
+#include <alibabacloud/models/GetServiceDictionaryRequest.hpp>
+#include <alibabacloud/models/GetServiceDictionaryResponseBody.hpp>
+#include <alibabacloud/models/GetServiceDictionaryResponse.hpp>
 #include <alibabacloud/models/GetServiceObservabilityRequest.hpp>
 #include <alibabacloud/models/GetServiceObservabilityResponseBody.hpp>
 #include <alibabacloud/models/GetServiceObservabilityResponse.hpp>
@@ -710,6 +720,12 @@
 #include <alibabacloud/models/ListAlertHistoriesShrinkRequest.hpp>
 #include <alibabacloud/models/ListAlertHistoriesResponseBody.hpp>
 #include <alibabacloud/models/ListAlertHistoriesResponse.hpp>
+#include <alibabacloud/models/ListAlertMetricGroupsRequest.hpp>
+#include <alibabacloud/models/ListAlertMetricGroupsResponseBody.hpp>
+#include <alibabacloud/models/ListAlertMetricGroupsResponse.hpp>
+#include <alibabacloud/models/ListAlertMetricsRequest.hpp>
+#include <alibabacloud/models/ListAlertMetricsResponseBody.hpp>
+#include <alibabacloud/models/ListAlertMetricsResponse.hpp>
 #include <alibabacloud/models/ListAlertNotifyTemplatesRequest.hpp>
 #include <alibabacloud/models/ListAlertNotifyTemplatesShrinkRequest.hpp>
 #include <alibabacloud/models/ListAlertNotifyTemplatesResponseBody.hpp>
@@ -722,6 +738,9 @@
 #include <alibabacloud/models/ListAlertWebhooksShrinkRequest.hpp>
 #include <alibabacloud/models/ListAlertWebhooksResponseBody.hpp>
 #include <alibabacloud/models/ListAlertWebhooksResponse.hpp>
+#include <alibabacloud/models/ListArtifactsRequest.hpp>
+#include <alibabacloud/models/ListArtifactsResponseBody.hpp>
+#include <alibabacloud/models/ListArtifactsResponse.hpp>
 #include <alibabacloud/models/ListBizTracesRequest.hpp>
 #include <alibabacloud/models/ListBizTracesResponseBody.hpp>
 #include <alibabacloud/models/ListBizTracesResponse.hpp>
@@ -838,6 +857,9 @@
 #include <alibabacloud/models/ListServicesShrinkRequest.hpp>
 #include <alibabacloud/models/ListServicesResponseBody.hpp>
 #include <alibabacloud/models/ListServicesResponse.hpp>
+#include <alibabacloud/models/ListSubscriptionAndNotifyStrategiesRequest.hpp>
+#include <alibabacloud/models/ListSubscriptionAndNotifyStrategiesResponseBody.hpp>
+#include <alibabacloud/models/ListSubscriptionAndNotifyStrategiesResponse.hpp>
 #include <alibabacloud/models/ListSubscriptionsRequest.hpp>
 #include <alibabacloud/models/ListSubscriptionsResponseBody.hpp>
 #include <alibabacloud/models/ListSubscriptionsResponse.hpp>
@@ -1007,6 +1029,9 @@
 #include <alibabacloud/models/UpdateTransformerRequest.hpp>
 #include <alibabacloud/models/UpdateTransformerResponseBody.hpp>
 #include <alibabacloud/models/UpdateTransformerResponse.hpp>
+#include <alibabacloud/models/UpdateTransformerSortIdRequest.hpp>
+#include <alibabacloud/models/UpdateTransformerSortIdResponseBody.hpp>
+#include <alibabacloud/models/UpdateTransformerSortIdResponse.hpp>
 #include <alibabacloud/models/UpdateUmodelRequest.hpp>
 #include <alibabacloud/models/UpdateUmodelResponseBody.hpp>
 #include <alibabacloud/models/UpdateUmodelResponse.hpp>

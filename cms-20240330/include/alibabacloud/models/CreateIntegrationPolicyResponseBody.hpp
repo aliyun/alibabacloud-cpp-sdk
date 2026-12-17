@@ -125,7 +125,7 @@ namespace Models
       shared_ptr<string> policyName_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};
-      // The region ID.
+      // The region.
       shared_ptr<string> regionId_ {};
       // The user ID.
       shared_ptr<string> userId_ {};
@@ -161,7 +161,7 @@ namespace Models
   protected:
     // Indicates whether the policy is created.
     shared_ptr<bool> created_ {};
-    // The policy.
+    // The uploaded policy.
     shared_ptr<CreateIntegrationPolicyResponseBody::Policy> policy_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

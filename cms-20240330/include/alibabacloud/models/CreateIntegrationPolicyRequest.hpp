@@ -15,6 +15,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const CreateIntegrationPolicyRequest& obj) { 
       DARABONBA_PTR_TO_JSON(apiVersion, apiVersion_);
+      DARABONBA_PTR_TO_JSON(dryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(entityGroup, entityGroup_);
       DARABONBA_PTR_TO_JSON(policyName, policyName_);
       DARABONBA_PTR_TO_JSON(policyType, policyType_);
@@ -24,6 +25,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, CreateIntegrationPolicyRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(apiVersion, apiVersion_);
+      DARABONBA_PTR_FROM_JSON(dryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(entityGroup, entityGroup_);
       DARABONBA_PTR_FROM_JSON(policyName, policyName_);
       DARABONBA_PTR_FROM_JSON(policyType, policyType_);
@@ -80,9 +82,9 @@ namespace Models
 
 
     protected:
-      // The tag key.
+      // The key of the tag.
       shared_ptr<string> key_ {};
-      // The tag value.
+      // The value of the tag.
       shared_ptr<string> value_ {};
     };
 
@@ -176,7 +178,7 @@ namespace Models
       shared_ptr<string> clusterId_ {};
       // The namespace where the probe is deployed.
       shared_ptr<string> clusterNamespace_ {};
-      // Specifies whether to disable unique policy binding. If this feature is enabled, you can create multiple policies for a single container cluster.
+      // Specifies whether to disable the unique binding of the policy. If this parameter is set to true, you can create multiple policies for a single container cluster.
       shared_ptr<bool> disablePolicyShare_ {};
       // The entity group ID.
       shared_ptr<string> entityGroupId_ {};
@@ -187,13 +189,20 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->apiVersion_ == nullptr
-        && this->entityGroup_ == nullptr && this->policyName_ == nullptr && this->policyType_ == nullptr && this->resourceGroupId_ == nullptr && this->tags_ == nullptr
-        && this->workspace_ == nullptr; };
+        && this->dryRun_ == nullptr && this->entityGroup_ == nullptr && this->policyName_ == nullptr && this->policyType_ == nullptr && this->resourceGroupId_ == nullptr
+        && this->tags_ == nullptr && this->workspace_ == nullptr; };
     // apiVersion Field Functions 
     bool hasApiVersion() const { return this->apiVersion_ != nullptr;};
     void deleteApiVersion() { this->apiVersion_ = nullptr;};
     inline string getApiVersion() const { DARABONBA_PTR_GET_DEFAULT(apiVersion_, "") };
     inline CreateIntegrationPolicyRequest& setApiVersion(string apiVersion) { DARABONBA_PTR_SET_VALUE(apiVersion_, apiVersion) };
+
+
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline CreateIntegrationPolicyRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
 
 
     // entityGroup Field Functions 
@@ -243,13 +252,15 @@ namespace Models
 
 
   protected:
-    // The policy creation version. Valid values: v1 and v2. If you do not specify this parameter or leave it empty, v2 is used. If you specify v1, a v1-compatible environment is created for ECS and Cloud.
+    // The policy creation version. Valid values: v1 and v2. If this parameter is not specified or is left empty, v2 is used. If v1 is specified, a v1-compatible environment is created for ECS and Cloud.
     shared_ptr<string> apiVersion_ {};
+    // Specifies whether to perform only pre-checks. Default value: false. If this parameter is set to true, parameter, permission, and resource read checks are retained, but no policy or dependent resources are created, no data is written to the business database, and no asynchronous tasks are submitted. If this parameter is not specified or is set to false, the normal process is executed.
+    shared_ptr<bool> dryRun_ {};
     // The entity group used to create the policy. You can quickly create the policy by using the entity group. The clusterId and vpcId parameters are independent of each other.
     shared_ptr<CreateIntegrationPolicyRequest::EntityGroup> entityGroup_ {};
     // The policy name.
     shared_ptr<string> policyName_ {};
-    // The policy type, such as CS, ECS, or Cloud.
+    // The policy type. Valid values: CS, ECS, and Cloud.
     // 
     // This parameter is required.
     shared_ptr<string> policyType_ {};
@@ -257,7 +268,7 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     // The resource tags.
     shared_ptr<vector<CreateIntegrationPolicyRequest::Tags>> tags_ {};
-    // The workspace. If you do not specify this parameter, a default workspace is created or used.
+    // The workspace.
     shared_ptr<string> workspace_ {};
   };
 

@@ -282,7 +282,7 @@ namespace Models
 
 
           protected:
-            // The operation performed.
+            // The operation to perform.
             shared_ptr<string> op_ {};
             // The tag key of the instance.
             shared_ptr<string> tagKey_ {};
@@ -339,7 +339,7 @@ namespace Models
 
 
           protected:
-            // The operation performed.
+            // The operation to perform.
             shared_ptr<string> op_ {};
             // The tag key of the instance.
             shared_ptr<string> tagKey_ {};
@@ -387,7 +387,7 @@ namespace Models
           protected:
             // The IP CIDR block.
             shared_ptr<string> ipCidr_ {};
-            // The key of the IP address field.
+            // The key of the IP field.
             shared_ptr<string> ipFieldKey_ {};
           };
 
@@ -442,9 +442,9 @@ namespace Models
           protected:
             // The unique identifier of the field.
             shared_ptr<string> fieldKey_ {};
-            // The field content.
+            // The field values.
             shared_ptr<vector<string>> fieldValues_ {};
-            // The operation performed.
+            // The operation to perform.
             shared_ptr<string> op_ {};
           };
 
@@ -497,7 +497,7 @@ namespace Models
 
 
           protected:
-            // The operation performed.
+            // The operation to perform.
             shared_ptr<string> op_ {};
             // The tag key.
             shared_ptr<string> tagKey_ {};
@@ -592,11 +592,11 @@ namespace Models
           shared_ptr<vector<EntityRules::Annotations>> annotations_ {};
           // The list of entity types.
           shared_ptr<vector<string>> entityTypes_ {};
-          // The list of property rules.
+          // The list of field rules.
           shared_ptr<vector<EntityRules::FieldRules>> fieldRules_ {};
           // The instance IDs.
           shared_ptr<vector<string>> instanceIds_ {};
-          // The IP address matching rule.
+          // The IP match rule.
           shared_ptr<EntityRules::IpMatchRule> ipMatchRule_ {};
           // The labels.
           shared_ptr<vector<EntityRules::Labels>> labels_ {};
@@ -678,7 +678,7 @@ namespace Models
         shared_ptr<string> entityGroupName_ {};
         // The entity rules.
         shared_ptr<EntityGroup::EntityRules> entityRules_ {};
-        // The query condition.
+        // Used for queries.
         shared_ptr<string> query_ {};
         // The region ID.
         shared_ptr<string> regionId_ {};
@@ -691,6 +691,7 @@ namespace Models
       class BindResource : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const BindResource& obj) { 
+          DARABONBA_PTR_TO_JSON(apiServerAccess, apiServerAccess_);
           DARABONBA_PTR_TO_JSON(clusterId, clusterId_);
           DARABONBA_PTR_TO_JSON(clusterType, clusterType_);
           DARABONBA_PTR_TO_JSON(entityUserId, entityUserId_);
@@ -698,6 +699,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(vpcId, vpcId_);
         };
         friend void from_json(const Darabonba::Json& j, BindResource& obj) { 
+          DARABONBA_PTR_FROM_JSON(apiServerAccess, apiServerAccess_);
           DARABONBA_PTR_FROM_JSON(clusterId, clusterId_);
           DARABONBA_PTR_FROM_JSON(clusterType, clusterType_);
           DARABONBA_PTR_FROM_JSON(entityUserId, entityUserId_);
@@ -715,8 +717,100 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->clusterId_ == nullptr
-        && this->clusterType_ == nullptr && this->entityUserId_ == nullptr && this->vpcCidr_ == nullptr && this->vpcId_ == nullptr; };
+        class ApiServerAccess : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const ApiServerAccess& obj) { 
+            DARABONBA_PTR_TO_JSON(aclType, aclType_);
+            DARABONBA_PTR_TO_JSON(controlPlaneAccessible, controlPlaneAccessible_);
+            DARABONBA_PTR_TO_JSON(dataPlaneAccessible, dataPlaneAccessible_);
+            DARABONBA_PTR_TO_JSON(entries, entries_);
+            DARABONBA_PTR_TO_JSON(loadBalancerId, loadBalancerId_);
+          };
+          friend void from_json(const Darabonba::Json& j, ApiServerAccess& obj) { 
+            DARABONBA_PTR_FROM_JSON(aclType, aclType_);
+            DARABONBA_PTR_FROM_JSON(controlPlaneAccessible, controlPlaneAccessible_);
+            DARABONBA_PTR_FROM_JSON(dataPlaneAccessible, dataPlaneAccessible_);
+            DARABONBA_PTR_FROM_JSON(entries, entries_);
+            DARABONBA_PTR_FROM_JSON(loadBalancerId, loadBalancerId_);
+          };
+          ApiServerAccess() = default ;
+          ApiServerAccess(const ApiServerAccess &) = default ;
+          ApiServerAccess(ApiServerAccess &&) = default ;
+          ApiServerAccess(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~ApiServerAccess() = default ;
+          ApiServerAccess& operator=(const ApiServerAccess &) = default ;
+          ApiServerAccess& operator=(ApiServerAccess &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->aclType_ == nullptr
+        && this->controlPlaneAccessible_ == nullptr && this->dataPlaneAccessible_ == nullptr && this->entries_ == nullptr && this->loadBalancerId_ == nullptr; };
+          // aclType Field Functions 
+          bool hasAclType() const { return this->aclType_ != nullptr;};
+          void deleteAclType() { this->aclType_ = nullptr;};
+          inline string getAclType() const { DARABONBA_PTR_GET_DEFAULT(aclType_, "") };
+          inline ApiServerAccess& setAclType(string aclType) { DARABONBA_PTR_SET_VALUE(aclType_, aclType) };
+
+
+          // controlPlaneAccessible Field Functions 
+          bool hasControlPlaneAccessible() const { return this->controlPlaneAccessible_ != nullptr;};
+          void deleteControlPlaneAccessible() { this->controlPlaneAccessible_ = nullptr;};
+          inline bool getControlPlaneAccessible() const { DARABONBA_PTR_GET_DEFAULT(controlPlaneAccessible_, false) };
+          inline ApiServerAccess& setControlPlaneAccessible(bool controlPlaneAccessible) { DARABONBA_PTR_SET_VALUE(controlPlaneAccessible_, controlPlaneAccessible) };
+
+
+          // dataPlaneAccessible Field Functions 
+          bool hasDataPlaneAccessible() const { return this->dataPlaneAccessible_ != nullptr;};
+          void deleteDataPlaneAccessible() { this->dataPlaneAccessible_ = nullptr;};
+          inline bool getDataPlaneAccessible() const { DARABONBA_PTR_GET_DEFAULT(dataPlaneAccessible_, false) };
+          inline ApiServerAccess& setDataPlaneAccessible(bool dataPlaneAccessible) { DARABONBA_PTR_SET_VALUE(dataPlaneAccessible_, dataPlaneAccessible) };
+
+
+          // entries Field Functions 
+          bool hasEntries() const { return this->entries_ != nullptr;};
+          void deleteEntries() { this->entries_ = nullptr;};
+          inline const vector<string> & getEntries() const { DARABONBA_PTR_GET_CONST(entries_, vector<string>) };
+          inline vector<string> getEntries() { DARABONBA_PTR_GET(entries_, vector<string>) };
+          inline ApiServerAccess& setEntries(const vector<string> & entries) { DARABONBA_PTR_SET_VALUE(entries_, entries) };
+          inline ApiServerAccess& setEntries(vector<string> && entries) { DARABONBA_PTR_SET_RVALUE(entries_, entries) };
+
+
+          // loadBalancerId Field Functions 
+          bool hasLoadBalancerId() const { return this->loadBalancerId_ != nullptr;};
+          void deleteLoadBalancerId() { this->loadBalancerId_ = nullptr;};
+          inline string getLoadBalancerId() const { DARABONBA_PTR_GET_DEFAULT(loadBalancerId_, "") };
+          inline ApiServerAccess& setLoadBalancerId(string loadBalancerId) { DARABONBA_PTR_SET_VALUE(loadBalancerId_, loadBalancerId) };
+
+
+        protected:
+          // The access control type of the Classic Load Balancer (CLB) listener. Valid values:
+          // - off: Disabled.
+          // - white: Whitelist.
+          // - black: Blacklist.
+          // This field is omitted for Network Load Balancer (NLB) instances.
+          shared_ptr<string> aclType_ {};
+          // Indicates whether the control plane can access the internal API server. If this field is not returned, the accessibility cannot be determined in the current query.
+          shared_ptr<bool> controlPlaneAccessible_ {};
+          // Indicates whether the data plane can access the internal API server. If this field is not returned, the accessibility cannot be determined in the current query.
+          shared_ptr<bool> dataPlaneAccessible_ {};
+          // The access control entries for the internal API server port listener. Bare IP addresses are normalized to /32 or /128. This field is omitted for Network Load Balancer (NLB) instances.
+          shared_ptr<vector<string>> entries_ {};
+          // The ID of the internal load balancer instance for the control plane. Both Classic Load Balancer (CLB) instances with the lb- prefix and Network Load Balancer (NLB) instances with the nlb- prefix are supported.
+          shared_ptr<string> loadBalancerId_ {};
+        };
+
+        virtual bool empty() const override { return this->apiServerAccess_ == nullptr
+        && this->clusterId_ == nullptr && this->clusterType_ == nullptr && this->entityUserId_ == nullptr && this->vpcCidr_ == nullptr && this->vpcId_ == nullptr; };
+        // apiServerAccess Field Functions 
+        bool hasApiServerAccess() const { return this->apiServerAccess_ != nullptr;};
+        void deleteApiServerAccess() { this->apiServerAccess_ = nullptr;};
+        inline const BindResource::ApiServerAccess & getApiServerAccess() const { DARABONBA_PTR_GET_CONST(apiServerAccess_, BindResource::ApiServerAccess) };
+        inline BindResource::ApiServerAccess getApiServerAccess() { DARABONBA_PTR_GET(apiServerAccess_, BindResource::ApiServerAccess) };
+        inline BindResource& setApiServerAccess(const BindResource::ApiServerAccess & apiServerAccess) { DARABONBA_PTR_SET_VALUE(apiServerAccess_, apiServerAccess) };
+        inline BindResource& setApiServerAccess(BindResource::ApiServerAccess && apiServerAccess) { DARABONBA_PTR_SET_RVALUE(apiServerAccess_, apiServerAccess) };
+
+
         // clusterId Field Functions 
         bool hasClusterId() const { return this->clusterId_ != nullptr;};
         void deleteClusterId() { this->clusterId_ = nullptr;};
@@ -753,11 +847,13 @@ namespace Models
 
 
       protected:
+        // The internal API server connectivity of the cluster attached to the access policy. This field is returned only when you query a single Container Service (CS) policy and obtain the internal load balancer information.
+        shared_ptr<BindResource::ApiServerAccess> apiServerAccess_ {};
         // The cluster ID.
         shared_ptr<string> clusterId_ {};
         // The cluster type.
         shared_ptr<string> clusterType_ {};
-        // The UID of the actual owner of the bound resource in cross-account scenarios.
+        // The actual owner UID of the bound resource in cross-account scenarios.
         shared_ptr<string> entityUserId_ {};
         // The VPC CIDR block.
         shared_ptr<string> vpcCidr_ {};
@@ -882,9 +978,9 @@ namespace Models
       shared_ptr<vector<string>> addonNames_ {};
       // The policy version.
       shared_ptr<string> apiVersion_ {};
-      // The bound resource information.
+      // The information about the bound resources.
       shared_ptr<Policy::BindResource> bindResource_ {};
-      // The installation status of umodel in the container environment.
+      // The umodel installation status in the container environment.
       shared_ptr<bool> csUmodelStatus_ {};
       // The entity group.
       shared_ptr<Policy::EntityGroup> entityGroup_ {};

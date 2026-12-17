@@ -81,7 +81,7 @@ namespace Models
     shared_ptr<string> operatorName_ {};
     // The root cause category.
     shared_ptr<string> rootCauseCategory_ {};
-    // The description of the Solutions.
+    // The Solutions description.
     shared_ptr<string> solution_ {};
     // The name of the workspace.
     shared_ptr<string> workspace_ {};

@@ -1,0 +1,220 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_COUNTALERTHISTORIESBYFIELDSSHRINKREQUEST_HPP_
+#define ALIBABACLOUD_MODELS_COUNTALERTHISTORIESBYFIELDSSHRINKREQUEST_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace Cms20240330
+{
+namespace Models
+{
+  class CountAlertHistoriesByFieldsShrinkRequest : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const CountAlertHistoriesByFieldsShrinkRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(alertRuleId, alertRuleId_);
+      DARABONBA_PTR_TO_JSON(bizSource, bizSource_);
+      DARABONBA_PTR_TO_JSON(displayNameKeyWord, displayNameKeyWord_);
+      DARABONBA_PTR_TO_JSON(fieldList, fieldListShrink_);
+      DARABONBA_PTR_TO_JSON(instanceKey, instanceKey_);
+      DARABONBA_PTR_TO_JSON(labelFilter, labelFilterShrink_);
+      DARABONBA_PTR_TO_JSON(latestLevel, latestLevel_);
+      DARABONBA_PTR_TO_JSON(maxLevel, maxLevel_);
+      DARABONBA_PTR_TO_JSON(notificationFilter, notificationFilterShrink_);
+      DARABONBA_PTR_TO_JSON(observeResourceGlobalScope, observeResourceGlobalScope_);
+      DARABONBA_PTR_TO_JSON(observeResourceInstanceId, observeResourceInstanceId_);
+      DARABONBA_PTR_TO_JSON(observeResourceType, observeResourceType_);
+      DARABONBA_PTR_TO_JSON(startTimeFrom, startTimeFrom_);
+      DARABONBA_PTR_TO_JSON(startTimeTo, startTimeTo_);
+      DARABONBA_PTR_TO_JSON(status, status_);
+      DARABONBA_PTR_TO_JSON(workspace, workspace_);
+    };
+    friend void from_json(const Darabonba::Json& j, CountAlertHistoriesByFieldsShrinkRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(alertRuleId, alertRuleId_);
+      DARABONBA_PTR_FROM_JSON(bizSource, bizSource_);
+      DARABONBA_PTR_FROM_JSON(displayNameKeyWord, displayNameKeyWord_);
+      DARABONBA_PTR_FROM_JSON(fieldList, fieldListShrink_);
+      DARABONBA_PTR_FROM_JSON(instanceKey, instanceKey_);
+      DARABONBA_PTR_FROM_JSON(labelFilter, labelFilterShrink_);
+      DARABONBA_PTR_FROM_JSON(latestLevel, latestLevel_);
+      DARABONBA_PTR_FROM_JSON(maxLevel, maxLevel_);
+      DARABONBA_PTR_FROM_JSON(notificationFilter, notificationFilterShrink_);
+      DARABONBA_PTR_FROM_JSON(observeResourceGlobalScope, observeResourceGlobalScope_);
+      DARABONBA_PTR_FROM_JSON(observeResourceInstanceId, observeResourceInstanceId_);
+      DARABONBA_PTR_FROM_JSON(observeResourceType, observeResourceType_);
+      DARABONBA_PTR_FROM_JSON(startTimeFrom, startTimeFrom_);
+      DARABONBA_PTR_FROM_JSON(startTimeTo, startTimeTo_);
+      DARABONBA_PTR_FROM_JSON(status, status_);
+      DARABONBA_PTR_FROM_JSON(workspace, workspace_);
+    };
+    CountAlertHistoriesByFieldsShrinkRequest() = default ;
+    CountAlertHistoriesByFieldsShrinkRequest(const CountAlertHistoriesByFieldsShrinkRequest &) = default ;
+    CountAlertHistoriesByFieldsShrinkRequest(CountAlertHistoriesByFieldsShrinkRequest &&) = default ;
+    CountAlertHistoriesByFieldsShrinkRequest(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~CountAlertHistoriesByFieldsShrinkRequest() = default ;
+    CountAlertHistoriesByFieldsShrinkRequest& operator=(const CountAlertHistoriesByFieldsShrinkRequest &) = default ;
+    CountAlertHistoriesByFieldsShrinkRequest& operator=(CountAlertHistoriesByFieldsShrinkRequest &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->alertRuleId_ == nullptr
+        && this->bizSource_ == nullptr && this->displayNameKeyWord_ == nullptr && this->fieldListShrink_ == nullptr && this->instanceKey_ == nullptr && this->labelFilterShrink_ == nullptr
+        && this->latestLevel_ == nullptr && this->maxLevel_ == nullptr && this->notificationFilterShrink_ == nullptr && this->observeResourceGlobalScope_ == nullptr && this->observeResourceInstanceId_ == nullptr
+        && this->observeResourceType_ == nullptr && this->startTimeFrom_ == nullptr && this->startTimeTo_ == nullptr && this->status_ == nullptr && this->workspace_ == nullptr; };
+    // alertRuleId Field Functions 
+    bool hasAlertRuleId() const { return this->alertRuleId_ != nullptr;};
+    void deleteAlertRuleId() { this->alertRuleId_ = nullptr;};
+    inline string getAlertRuleId() const { DARABONBA_PTR_GET_DEFAULT(alertRuleId_, "") };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setAlertRuleId(string alertRuleId) { DARABONBA_PTR_SET_VALUE(alertRuleId_, alertRuleId) };
+
+
+    // bizSource Field Functions 
+    bool hasBizSource() const { return this->bizSource_ != nullptr;};
+    void deleteBizSource() { this->bizSource_ = nullptr;};
+    inline string getBizSource() const { DARABONBA_PTR_GET_DEFAULT(bizSource_, "") };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setBizSource(string bizSource) { DARABONBA_PTR_SET_VALUE(bizSource_, bizSource) };
+
+
+    // displayNameKeyWord Field Functions 
+    bool hasDisplayNameKeyWord() const { return this->displayNameKeyWord_ != nullptr;};
+    void deleteDisplayNameKeyWord() { this->displayNameKeyWord_ = nullptr;};
+    inline string getDisplayNameKeyWord() const { DARABONBA_PTR_GET_DEFAULT(displayNameKeyWord_, "") };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setDisplayNameKeyWord(string displayNameKeyWord) { DARABONBA_PTR_SET_VALUE(displayNameKeyWord_, displayNameKeyWord) };
+
+
+    // fieldListShrink Field Functions 
+    bool hasFieldListShrink() const { return this->fieldListShrink_ != nullptr;};
+    void deleteFieldListShrink() { this->fieldListShrink_ = nullptr;};
+    inline string getFieldListShrink() const { DARABONBA_PTR_GET_DEFAULT(fieldListShrink_, "") };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setFieldListShrink(string fieldListShrink) { DARABONBA_PTR_SET_VALUE(fieldListShrink_, fieldListShrink) };
+
+
+    // instanceKey Field Functions 
+    bool hasInstanceKey() const { return this->instanceKey_ != nullptr;};
+    void deleteInstanceKey() { this->instanceKey_ = nullptr;};
+    inline string getInstanceKey() const { DARABONBA_PTR_GET_DEFAULT(instanceKey_, "") };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setInstanceKey(string instanceKey) { DARABONBA_PTR_SET_VALUE(instanceKey_, instanceKey) };
+
+
+    // labelFilterShrink Field Functions 
+    bool hasLabelFilterShrink() const { return this->labelFilterShrink_ != nullptr;};
+    void deleteLabelFilterShrink() { this->labelFilterShrink_ = nullptr;};
+    inline string getLabelFilterShrink() const { DARABONBA_PTR_GET_DEFAULT(labelFilterShrink_, "") };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setLabelFilterShrink(string labelFilterShrink) { DARABONBA_PTR_SET_VALUE(labelFilterShrink_, labelFilterShrink) };
+
+
+    // latestLevel Field Functions 
+    bool hasLatestLevel() const { return this->latestLevel_ != nullptr;};
+    void deleteLatestLevel() { this->latestLevel_ = nullptr;};
+    inline string getLatestLevel() const { DARABONBA_PTR_GET_DEFAULT(latestLevel_, "") };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setLatestLevel(string latestLevel) { DARABONBA_PTR_SET_VALUE(latestLevel_, latestLevel) };
+
+
+    // maxLevel Field Functions 
+    bool hasMaxLevel() const { return this->maxLevel_ != nullptr;};
+    void deleteMaxLevel() { this->maxLevel_ = nullptr;};
+    inline string getMaxLevel() const { DARABONBA_PTR_GET_DEFAULT(maxLevel_, "") };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setMaxLevel(string maxLevel) { DARABONBA_PTR_SET_VALUE(maxLevel_, maxLevel) };
+
+
+    // notificationFilterShrink Field Functions 
+    bool hasNotificationFilterShrink() const { return this->notificationFilterShrink_ != nullptr;};
+    void deleteNotificationFilterShrink() { this->notificationFilterShrink_ = nullptr;};
+    inline string getNotificationFilterShrink() const { DARABONBA_PTR_GET_DEFAULT(notificationFilterShrink_, "") };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setNotificationFilterShrink(string notificationFilterShrink) { DARABONBA_PTR_SET_VALUE(notificationFilterShrink_, notificationFilterShrink) };
+
+
+    // observeResourceGlobalScope Field Functions 
+    bool hasObserveResourceGlobalScope() const { return this->observeResourceGlobalScope_ != nullptr;};
+    void deleteObserveResourceGlobalScope() { this->observeResourceGlobalScope_ = nullptr;};
+    inline bool getObserveResourceGlobalScope() const { DARABONBA_PTR_GET_DEFAULT(observeResourceGlobalScope_, false) };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setObserveResourceGlobalScope(bool observeResourceGlobalScope) { DARABONBA_PTR_SET_VALUE(observeResourceGlobalScope_, observeResourceGlobalScope) };
+
+
+    // observeResourceInstanceId Field Functions 
+    bool hasObserveResourceInstanceId() const { return this->observeResourceInstanceId_ != nullptr;};
+    void deleteObserveResourceInstanceId() { this->observeResourceInstanceId_ = nullptr;};
+    inline string getObserveResourceInstanceId() const { DARABONBA_PTR_GET_DEFAULT(observeResourceInstanceId_, "") };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setObserveResourceInstanceId(string observeResourceInstanceId) { DARABONBA_PTR_SET_VALUE(observeResourceInstanceId_, observeResourceInstanceId) };
+
+
+    // observeResourceType Field Functions 
+    bool hasObserveResourceType() const { return this->observeResourceType_ != nullptr;};
+    void deleteObserveResourceType() { this->observeResourceType_ = nullptr;};
+    inline string getObserveResourceType() const { DARABONBA_PTR_GET_DEFAULT(observeResourceType_, "") };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setObserveResourceType(string observeResourceType) { DARABONBA_PTR_SET_VALUE(observeResourceType_, observeResourceType) };
+
+
+    // startTimeFrom Field Functions 
+    bool hasStartTimeFrom() const { return this->startTimeFrom_ != nullptr;};
+    void deleteStartTimeFrom() { this->startTimeFrom_ = nullptr;};
+    inline int64_t getStartTimeFrom() const { DARABONBA_PTR_GET_DEFAULT(startTimeFrom_, 0L) };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setStartTimeFrom(int64_t startTimeFrom) { DARABONBA_PTR_SET_VALUE(startTimeFrom_, startTimeFrom) };
+
+
+    // startTimeTo Field Functions 
+    bool hasStartTimeTo() const { return this->startTimeTo_ != nullptr;};
+    void deleteStartTimeTo() { this->startTimeTo_ = nullptr;};
+    inline int64_t getStartTimeTo() const { DARABONBA_PTR_GET_DEFAULT(startTimeTo_, 0L) };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setStartTimeTo(int64_t startTimeTo) { DARABONBA_PTR_SET_VALUE(startTimeTo_, startTimeTo) };
+
+
+    // status Field Functions 
+    bool hasStatus() const { return this->status_ != nullptr;};
+    void deleteStatus() { this->status_ = nullptr;};
+    inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
+    // workspace Field Functions 
+    bool hasWorkspace() const { return this->workspace_ != nullptr;};
+    void deleteWorkspace() { this->workspace_ = nullptr;};
+    inline string getWorkspace() const { DARABONBA_PTR_GET_DEFAULT(workspace_, "") };
+    inline CountAlertHistoriesByFieldsShrinkRequest& setWorkspace(string workspace) { DARABONBA_PTR_SET_VALUE(workspace_, workspace) };
+
+
+  protected:
+    // The ID of the alert rule used to filter the alert history.
+    shared_ptr<string> alertRuleId_ {};
+    // The business source, such as CI--CloudInsight.
+    shared_ptr<string> bizSource_ {};
+    // The keyword in the display name of the alert rule.
+    shared_ptr<string> displayNameKeyWord_ {};
+    // The names of the fields used for aggregation. Supported fields:
+    // maxLevel, latestLevel, bizSource, status, and workspace.
+    shared_ptr<string> fieldListShrink_ {};
+    // The unique identifier of the alert object.
+    shared_ptr<string> instanceKey_ {};
+    // The label filter conditions.
+    shared_ptr<string> labelFilterShrink_ {};
+    // The latest alert level of the alert record.
+    shared_ptr<string> latestLevel_ {};
+    // The maximum alert level of the alert record.
+    shared_ptr<string> maxLevel_ {};
+    // Filters the alert rule list. Only rules that contain at least one notification recipient specified in notifyTargets are included in the result list.
+    shared_ptr<string> notificationFilterShrink_ {};
+    // Specifies whether to filter the alert history by the global monitoring scope. Valid values:
+    // - true: Counts only the alert history within the global monitoring scope and ignores observeResourceInstanceId.
+    // - false: Filters by instance. You must also specify observeResourceInstanceId.
+    // You must explicitly specify this parameter when specifying an instance ID.
+    shared_ptr<bool> observeResourceGlobalScope_ {};
+    // The IDs of the resource instances used to filter the alert history. Separate multiple IDs with commas (,). When you specify this parameter, you must explicitly specify observeResourceGlobalScope. If observeResourceGlobalScope is set to false, the alert history is filtered by instance. If observeResourceGlobalScope is set to true, this parameter is ignored.
+    shared_ptr<string> observeResourceInstanceId_ {};
+    // The observable resource type used to filter the alert history. For example, apm.service indicates the application monitoring service.
+    shared_ptr<string> observeResourceType_ {};
+    // The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is 30 days ago.
+    shared_ptr<int64_t> startTimeFrom_ {};
+    // The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is the current time.
+    shared_ptr<int64_t> startTimeTo_ {};
+    // The status used to filter the alert history.
+    shared_ptr<string> status_ {};
+    // The name of the workspace.
+    shared_ptr<string> workspace_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace Cms20240330
+#endif

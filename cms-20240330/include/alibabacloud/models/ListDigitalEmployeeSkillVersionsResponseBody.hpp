@@ -133,7 +133,7 @@ namespace Models
       shared_ptr<string> description_ {};
       // The display name.
       shared_ptr<string> displayName_ {};
-      // Indicates whether it is enabled.
+      // Indicates whether the skill version is enabled.
       shared_ptr<bool> enable_ {};
       // The remark.
       shared_ptr<string> remark_ {};

@@ -134,7 +134,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<UpdateDigitalEmployeeSkillRequest::Files>> files_ {};
-    // The remarks.
+    // The remark.
     shared_ptr<string> remark_ {};
   };
 

@@ -51,7 +51,7 @@ namespace Models
 
 
   protected:
-    // The single alert template object.
+    // The alert template object.
     shared_ptr<IncidentForView> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

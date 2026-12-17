@@ -131,7 +131,7 @@ namespace Models
 
 
   protected:
-    // The skill description.
+    // The description of the skill.
     shared_ptr<string> description_ {};
     // The display name of the skill.
     shared_ptr<string> displayName_ {};
@@ -141,9 +141,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<CreateDigitalEmployeeSkillRequest::Files>> files_ {};
-    // The remark.
+    // The remarks.
     shared_ptr<string> remark_ {};
-    // The skill name.
+    // The name of the skill.
     // 
     // This parameter is required.
     shared_ptr<string> skillName_ {};

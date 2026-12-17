@@ -327,6 +327,125 @@ ChangeResourceGroupResponse Client::changeResourceGroup(const ChangeResourceGrou
 }
 
 /**
+ * @summary Counts the number of alert history records grouped by field values.
+ *
+ * @param tmpReq CountAlertHistoriesByFieldsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CountAlertHistoriesByFieldsResponse
+ */
+CountAlertHistoriesByFieldsResponse Client::countAlertHistoriesByFieldsWithOptions(const CountAlertHistoriesByFieldsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CountAlertHistoriesByFieldsShrinkRequest request = CountAlertHistoriesByFieldsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasFieldList()) {
+    request.setFieldListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFieldList(), "fieldList", "json"));
+  }
+
+  if (!!tmpReq.hasLabelFilter()) {
+    request.setLabelFilterShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getLabelFilter(), "labelFilter", "json"));
+  }
+
+  if (!!tmpReq.hasNotificationFilter()) {
+    request.setNotificationFilterShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getNotificationFilter(), "notificationFilter", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAlertRuleId()) {
+    query["alertRuleId"] = request.getAlertRuleId();
+  }
+
+  if (!!request.hasBizSource()) {
+    query["bizSource"] = request.getBizSource();
+  }
+
+  if (!!request.hasDisplayNameKeyWord()) {
+    query["displayNameKeyWord"] = request.getDisplayNameKeyWord();
+  }
+
+  if (!!request.hasFieldListShrink()) {
+    query["fieldList"] = request.getFieldListShrink();
+  }
+
+  if (!!request.hasInstanceKey()) {
+    query["instanceKey"] = request.getInstanceKey();
+  }
+
+  if (!!request.hasLabelFilterShrink()) {
+    query["labelFilter"] = request.getLabelFilterShrink();
+  }
+
+  if (!!request.hasLatestLevel()) {
+    query["latestLevel"] = request.getLatestLevel();
+  }
+
+  if (!!request.hasMaxLevel()) {
+    query["maxLevel"] = request.getMaxLevel();
+  }
+
+  if (!!request.hasNotificationFilterShrink()) {
+    query["notificationFilter"] = request.getNotificationFilterShrink();
+  }
+
+  if (!!request.hasObserveResourceGlobalScope()) {
+    query["observeResourceGlobalScope"] = request.getObserveResourceGlobalScope();
+  }
+
+  if (!!request.hasObserveResourceInstanceId()) {
+    query["observeResourceInstanceId"] = request.getObserveResourceInstanceId();
+  }
+
+  if (!!request.hasObserveResourceType()) {
+    query["observeResourceType"] = request.getObserveResourceType();
+  }
+
+  if (!!request.hasStartTimeFrom()) {
+    query["startTimeFrom"] = request.getStartTimeFrom();
+  }
+
+  if (!!request.hasStartTimeTo()) {
+    query["startTimeTo"] = request.getStartTimeTo();
+  }
+
+  if (!!request.hasStatus()) {
+    query["status"] = request.getStatus();
+  }
+
+  if (!!request.hasWorkspace()) {
+    query["workspace"] = request.getWorkspace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CountAlertHistoriesByFields"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/alertHistories/countByFields")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CountAlertHistoriesByFieldsResponse>();
+}
+
+/**
+ * @summary Counts the number of alert history records grouped by field values.
+ *
+ * @param request CountAlertHistoriesByFieldsRequest
+ * @return CountAlertHistoriesByFieldsResponse
+ */
+CountAlertHistoriesByFieldsResponse Client::countAlertHistoriesByFields(const CountAlertHistoriesByFieldsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return countAlertHistoriesByFieldsWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Installs an integration component to perform an integration.
  *
  * @description Creates a site monitoring task.
@@ -1623,6 +1742,10 @@ CreateIntegrationPolicyResponse Client::createIntegrationPolicyWithOptions(const
     body["apiVersion"] = request.getApiVersion();
   }
 
+  if (!!request.hasDryRun()) {
+    body["dryRun"] = request.getDryRun();
+  }
+
   if (!!request.hasEntityGroup()) {
     body["entityGroup"] = request.getEntityGroup();
   }
@@ -2777,7 +2900,7 @@ CreateUmodelResponse Client::createUmodel(const string &workspace, const CreateU
 /**
  * @summary Deletes addon release information.
  *
- * @description 请先通过 ListIntegrationPolicies 查询已存在的接入策略，取得 `policyId`；再使用 ListAddonReleases 查询该策略下的组件接入记录，取得 `addonReleaseName`，最后调用本接口删除对应记录。尚无接入策略时，可先使用 CreateIntegrationPolicy 创建。
+ * @description First, call ListIntegrationPolicies to query existing integration policies and obtain the `policyId`. Then, call ListAddonReleases to query the component integration records under the policy and obtain the `addonReleaseName`. Finally, call this operation to delete the corresponding record. If no integration policy exists, call CreateIntegrationPolicy to create one first.
  *
  * @param request DeleteAddonReleaseRequest
  * @param headers map
@@ -2789,6 +2912,10 @@ DeleteAddonReleaseResponse Client::deleteAddonReleaseWithOptions(const string &p
   json query = {};
   if (!!request.hasAddonName()) {
     query["addonName"] = request.getAddonName();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["dryRun"] = request.getDryRun();
   }
 
   if (!!request.hasForce()) {
@@ -2820,7 +2947,7 @@ DeleteAddonReleaseResponse Client::deleteAddonReleaseWithOptions(const string &p
 /**
  * @summary Deletes addon release information.
  *
- * @description 请先通过 ListIntegrationPolicies 查询已存在的接入策略，取得 `policyId`；再使用 ListAddonReleases 查询该策略下的组件接入记录，取得 `addonReleaseName`，最后调用本接口删除对应记录。尚无接入策略时，可先使用 CreateIntegrationPolicy 创建。
+ * @description First, call ListIntegrationPolicies to query existing integration policies and obtain the `policyId`. Then, call ListAddonReleases to query the component integration records under the policy and obtain the `addonReleaseName`. Finally, call this operation to delete the corresponding record. If no integration policy exists, call CreateIntegrationPolicy to create one first.
  *
  * @param request DeleteAddonReleaseRequest
  * @return DeleteAddonReleaseResponse
@@ -4829,6 +4956,107 @@ DeleteWorkspaceResponse Client::deleteWorkspace(const string &workspaceName, con
 }
 
 /**
+ * @summary Previews the monitoring metrics data within a specified time range.
+ *
+ * @param request DescribeMetricDataForAlertPreviewRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeMetricDataForAlertPreviewResponse
+ */
+DescribeMetricDataForAlertPreviewResponse Client::describeMetricDataForAlertPreviewWithOptions(const DescribeMetricDataForAlertPreviewRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasComparator()) {
+    query["comparator"] = request.getComparator();
+  }
+
+  if (!!request.hasConditionConfig()) {
+    query["conditionConfig"] = request.getConditionConfig();
+  }
+
+  if (!!request.hasDatasource()) {
+    query["datasource"] = request.getDatasource();
+  }
+
+  if (!!request.hasDatasourceConfig()) {
+    query["datasourceConfig"] = request.getDatasourceConfig();
+  }
+
+  if (!!request.hasDirection()) {
+    query["direction"] = request.getDirection();
+  }
+
+  if (!!request.hasEndTime()) {
+    query["endTime"] = request.getEndTime();
+  }
+
+  if (!!request.hasForecastHorizonSecs()) {
+    query["forecastHorizonSecs"] = request.getForecastHorizonSecs();
+  }
+
+  if (!!request.hasLimit()) {
+    query["limit"] = request.getLimit();
+  }
+
+  if (!!request.hasPreviewAction()) {
+    query["previewAction"] = request.getPreviewAction();
+  }
+
+  if (!!request.hasQuery()) {
+    query["query"] = request.getQuery();
+  }
+
+  if (!!request.hasQueryConfig()) {
+    query["queryConfig"] = request.getQueryConfig();
+  }
+
+  if (!!request.hasQueryIndex()) {
+    query["queryIndex"] = request.getQueryIndex();
+  }
+
+  if (!!request.hasStartTime()) {
+    query["startTime"] = request.getStartTime();
+  }
+
+  if (!!request.hasThreshold()) {
+    query["threshold"] = request.getThreshold();
+  }
+
+  if (!!request.hasWorkspace()) {
+    query["workspace"] = request.getWorkspace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeMetricDataForAlertPreview"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/metric/preview/list")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeMetricDataForAlertPreviewResponse>();
+}
+
+/**
+ * @summary Previews the monitoring metrics data within a specified time range.
+ *
+ * @param request DescribeMetricDataForAlertPreviewRequest
+ * @return DescribeMetricDataForAlertPreviewResponse
+ */
+DescribeMetricDataForAlertPreviewResponse Client::describeMetricDataForAlertPreview(const DescribeMetricDataForAlertPreviewRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return describeMetricDataForAlertPreviewWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Queries metadata.
  *
  * @description Queries the details of monitoring metrics metadata in CloudMonitor.
@@ -5243,7 +5471,7 @@ DisableTransformerResponse Client::disableTransformer(const string &transformerI
 }
 
 /**
- * @summary Starts the integration.
+ * @summary Starts an integration.
  *
  * @description Starts an integration based on the specified ID.
  *
@@ -5278,7 +5506,7 @@ EnableAlertEventIntegrationPolicyResponse Client::enableAlertEventIntegrationPol
 }
 
 /**
- * @summary Starts the integration.
+ * @summary Starts an integration.
  *
  * @description Starts an integration based on the specified ID.
  *
@@ -6687,7 +6915,7 @@ GetIncidentResponse Client::getIncident(const string &uuid, const GetIncidentReq
 }
 
 /**
- * @summary Queries Access Center policy information.
+ * @summary Queries access center policy information.
  *
  * @param request GetIntegrationPolicyRequest
  * @param headers map
@@ -6714,7 +6942,7 @@ GetIntegrationPolicyResponse Client::getIntegrationPolicyWithOptions(const strin
 }
 
 /**
- * @summary Queries Access Center policy information.
+ * @summary Queries access center policy information.
  *
  * @param request GetIntegrationPolicyRequest
  * @return GetIntegrationPolicyResponse
@@ -7124,7 +7352,7 @@ GetNotifyPolicyResponse Client::getNotifyPolicy(const GetNotifyPolicyRequest &re
 }
 
 /**
- * @summary Retrieves the notification policy.
+ * @summary Retrieves a notification policy.
  *
  * @param request GetNotifyStrategyRequest
  * @param headers map
@@ -7157,7 +7385,7 @@ GetNotifyStrategyResponse Client::getNotifyStrategyWithOptions(const string &not
 }
 
 /**
- * @summary Retrieves the notification policy.
+ * @summary Retrieves a notification policy.
  *
  * @param request GetNotifyStrategyRequest
  * @return GetNotifyStrategyResponse
@@ -7649,6 +7877,55 @@ GetServiceResponse Client::getService(const string &workspace, const string &ser
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return getServiceWithOptions(workspace, serviceId, request, headers, runtime);
+}
+
+/**
+ * @summary Queries the application monitoring dictionary in a specified workspace and returns the text corresponding to exception, SQL, or API codes by application.
+ *
+ * @param request GetServiceDictionaryRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetServiceDictionaryResponse
+ */
+GetServiceDictionaryResponse Client::getServiceDictionaryWithOptions(const string &workspace, const string &type, const GetServiceDictionaryRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasMetaKeys()) {
+    body["metaKeys"] = request.getMetaKeys();
+  }
+
+  if (!!request.hasMetaType()) {
+    body["metaType"] = request.getMetaType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "GetServiceDictionary"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/workspace/" , Darabonba::Encode::Encoder::percentEncode(workspace) , "/service-dictionary/" , Darabonba::Encode::Encoder::percentEncode(type))},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetServiceDictionaryResponse>();
+}
+
+/**
+ * @summary Queries the application monitoring dictionary in a specified workspace and returns the text corresponding to exception, SQL, or API codes by application.
+ *
+ * @param request GetServiceDictionaryRequest
+ * @return GetServiceDictionaryResponse
+ */
+GetServiceDictionaryResponse Client::getServiceDictionary(const string &workspace, const string &type, const GetServiceDictionaryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getServiceDictionaryWithOptions(workspace, type, request, headers, runtime);
 }
 
 /**
@@ -8571,6 +8848,140 @@ ListAlertHistoriesResponse Client::listAlertHistories(const ListAlertHistoriesRe
 }
 
 /**
+ * @summary Queries the alert metric groups of CloudMonitor 2.0.
+ *
+ * @param request ListAlertMetricGroupsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAlertMetricGroupsResponse
+ */
+ListAlertMetricGroupsResponse Client::listAlertMetricGroupsWithOptions(const ListAlertMetricGroupsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAlertMetricGroupId()) {
+    query["alertMetricGroupId"] = request.getAlertMetricGroupId();
+  }
+
+  if (!!request.hasAlertMetricGroupIdPrefix()) {
+    query["alertMetricGroupIdPrefix"] = request.getAlertMetricGroupIdPrefix();
+  }
+
+  if (!!request.hasDatasourceType()) {
+    query["datasourceType"] = request.getDatasourceType();
+  }
+
+  if (!!request.hasIncludeDetails()) {
+    query["includeDetails"] = request.getIncludeDetails();
+  }
+
+  if (!!request.hasLang()) {
+    query["lang"] = request.getLang();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAlertMetricGroups"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/alertMetricGroups")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAlertMetricGroupsResponse>();
+}
+
+/**
+ * @summary Queries the alert metric groups of CloudMonitor 2.0.
+ *
+ * @param request ListAlertMetricGroupsRequest
+ * @return ListAlertMetricGroupsResponse
+ */
+ListAlertMetricGroupsResponse Client::listAlertMetricGroups(const ListAlertMetricGroupsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listAlertMetricGroupsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Queries the alert metrics for CloudMonitor 2.0.
+ *
+ * @param request ListAlertMetricsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAlertMetricsResponse
+ */
+ListAlertMetricsResponse Client::listAlertMetricsWithOptions(const ListAlertMetricsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAlertMetricId()) {
+    query["alertMetricId"] = request.getAlertMetricId();
+  }
+
+  if (!!request.hasGroup()) {
+    query["group"] = request.getGroup();
+  }
+
+  if (!!request.hasIncludeDetails()) {
+    query["includeDetails"] = request.getIncludeDetails();
+  }
+
+  if (!!request.hasLang()) {
+    query["lang"] = request.getLang();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAlertMetrics"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/alertMetrics")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAlertMetricsResponse>();
+}
+
+/**
+ * @summary Queries the alert metrics for CloudMonitor 2.0.
+ *
+ * @param request ListAlertMetricsRequest
+ * @return ListAlertMetricsResponse
+ */
+ListAlertMetricsResponse Client::listAlertMetrics(const ListAlertMetricsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listAlertMetricsWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Queries notification templates.
  *
  * @param tmpReq ListAlertNotifyTemplatesRequest
@@ -8785,6 +9196,59 @@ ListAlertWebhooksResponse Client::listAlertWebhooks(const ListAlertWebhooksReque
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return listAlertWebhooksWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Lists the artifacts of a specified digital worker.
+ *
+ * @param request ListArtifactsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListArtifactsResponse
+ */
+ListArtifactsResponse Client::listArtifactsWithOptions(const string &name, const ListArtifactsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasArtifactPath()) {
+    query["artifactPath"] = request.getArtifactPath();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListArtifacts"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/digitalEmployee/" , Darabonba::Encode::Encoder::percentEncode(name) , "/artifacts")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListArtifactsResponse>();
+}
+
+/**
+ * @summary Lists the artifacts of a specified digital worker.
+ *
+ * @param request ListArtifactsRequest
+ * @return ListArtifactsResponse
+ */
+ListArtifactsResponse Client::listArtifacts(const string &name, const ListArtifactsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listArtifactsWithOptions(name, request, headers, runtime);
 }
 
 /**
@@ -9286,7 +9750,7 @@ ListDeliveryTasksResponse Client::listDeliveryTasks(const ListDeliveryTasksReque
 }
 
 /**
- * @summary Lists skill versions.
+ * @summary Lists the skill versions.
  *
  * @description Lists historical skill versions.
  *
@@ -9315,7 +9779,7 @@ ListDigitalEmployeeSkillVersionsResponse Client::listDigitalEmployeeSkillVersion
 }
 
 /**
- * @summary Lists skill versions.
+ * @summary Lists the skill versions.
  *
  * @description Lists historical skill versions.
  *
@@ -11106,6 +11570,71 @@ ListServicesResponse Client::listServices(const string &workspace, const ListSer
 }
 
 /**
+ * @summary Queries the subscription and notification policies in a specified workspace by using paging.
+ *
+ * @param request ListSubscriptionAndNotifyStrategiesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListSubscriptionAndNotifyStrategiesResponse
+ */
+ListSubscriptionAndNotifyStrategiesResponse Client::listSubscriptionAndNotifyStrategiesWithOptions(const ListSubscriptionAndNotifyStrategiesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["maxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasName()) {
+    query["name"] = request.getName();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["nextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasOrderBy()) {
+    query["orderBy"] = request.getOrderBy();
+  }
+
+  if (!!request.hasOrderDesc()) {
+    query["orderDesc"] = request.getOrderDesc();
+  }
+
+  if (!!request.hasWorkspace()) {
+    query["workspace"] = request.getWorkspace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListSubscriptionAndNotifyStrategies"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/api/eventbase/strategy/subscription-and-notify/listV2")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListSubscriptionAndNotifyStrategiesResponse>();
+}
+
+/**
+ * @summary Queries the subscription and notification policies in a specified workspace by using paging.
+ *
+ * @param request ListSubscriptionAndNotifyStrategiesRequest
+ * @return ListSubscriptionAndNotifyStrategiesResponse
+ */
+ListSubscriptionAndNotifyStrategiesResponse Client::listSubscriptionAndNotifyStrategies(const ListSubscriptionAndNotifyStrategiesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listSubscriptionAndNotifyStrategiesWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Queries subscriptions.
  *
  * @param request ListSubscriptionsRequest
@@ -11476,7 +12005,7 @@ ListUserNotifyHistoriesResponse Client::listUserNotifyHistories(const ListUserNo
 }
 
 /**
- * @summary Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+ * @summary Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
  *
  * @description Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
  *
@@ -11529,7 +12058,7 @@ ListWorkspaceAddonReleasesResponse Client::listWorkspaceAddonReleasesWithOptions
 }
 
 /**
- * @summary Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+ * @summary Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
  *
  * @description Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
  *
@@ -12861,7 +13390,7 @@ UpdateAlertActionResponse Client::updateAlertAction(const string &alertActionId,
 }
 
 /**
- * @summary Updates the integration.
+ * @summary Updates an integration.
  *
  * @description Updates the integration configuration.
  *
@@ -12897,7 +13426,7 @@ UpdateAlertEventIntegrationPolicyResponse Client::updateAlertEventIntegrationPol
 }
 
 /**
- * @summary Updates the integration.
+ * @summary Updates an integration.
  *
  * @description Updates the integration configuration.
  *
@@ -14628,6 +15157,55 @@ UpdateTransformerResponse Client::updateTransformer(const string &transformerId,
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return updateTransformerWithOptions(transformerId, request, headers, runtime);
+}
+
+/**
+ * @summary Adjusts the execution order of event processing flows.
+ *
+ * @param request UpdateTransformerSortIdRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateTransformerSortIdResponse
+ */
+UpdateTransformerSortIdResponse Client::updateTransformerSortIdWithOptions(const string &transformerId, const UpdateTransformerSortIdRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasSortId()) {
+    query["sortId"] = request.getSortId();
+  }
+
+  if (!!request.hasWorkspace()) {
+    query["workspace"] = request.getWorkspace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateTransformerSortId"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/transformers/" , Darabonba::Encode::Encoder::percentEncode(transformerId) , "/updateSortId")},
+    {"method" , "PUT"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateTransformerSortIdResponse>();
+}
+
+/**
+ * @summary Adjusts the execution order of event processing flows.
+ *
+ * @param request UpdateTransformerSortIdRequest
+ * @return UpdateTransformerSortIdResponse
+ */
+UpdateTransformerSortIdResponse Client::updateTransformerSortId(const string &transformerId, const UpdateTransformerSortIdRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateTransformerSortIdWithOptions(transformerId, request, headers, runtime);
 }
 
 /**

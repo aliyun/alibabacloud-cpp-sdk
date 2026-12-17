@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the integration.
+    // The returned integration ID.
     shared_ptr<string> alertEventIntegrationPolicyId_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

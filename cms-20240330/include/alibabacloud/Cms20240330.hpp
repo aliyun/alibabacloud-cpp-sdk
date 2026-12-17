@@ -93,6 +93,24 @@ namespace Cms20240330
       Models::ChangeResourceGroupResponse changeResourceGroup(const Models::ChangeResourceGroupRequest &request);
 
       /**
+       * @summary Counts the number of alert history records grouped by field values.
+       *
+       * @param tmpReq CountAlertHistoriesByFieldsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CountAlertHistoriesByFieldsResponse
+       */
+      Models::CountAlertHistoriesByFieldsResponse countAlertHistoriesByFieldsWithOptions(const Models::CountAlertHistoriesByFieldsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Counts the number of alert history records grouped by field values.
+       *
+       * @param request CountAlertHistoriesByFieldsRequest
+       * @return CountAlertHistoriesByFieldsResponse
+       */
+      Models::CountAlertHistoriesByFieldsResponse countAlertHistoriesByFields(const Models::CountAlertHistoriesByFieldsRequest &request);
+
+      /**
        * @summary Installs an integration component to perform an integration.
        *
        * @description Creates a site monitoring task.
@@ -845,7 +863,7 @@ namespace Cms20240330
       /**
        * @summary Deletes addon release information.
        *
-       * @description 请先通过 ListIntegrationPolicies 查询已存在的接入策略，取得 `policyId`；再使用 ListAddonReleases 查询该策略下的组件接入记录，取得 `addonReleaseName`，最后调用本接口删除对应记录。尚无接入策略时，可先使用 CreateIntegrationPolicy 创建。
+       * @description First, call ListIntegrationPolicies to query existing integration policies and obtain the `policyId`. Then, call ListAddonReleases to query the component integration records under the policy and obtain the `addonReleaseName`. Finally, call this operation to delete the corresponding record. If no integration policy exists, call CreateIntegrationPolicy to create one first.
        *
        * @param request DeleteAddonReleaseRequest
        * @param headers map
@@ -857,7 +875,7 @@ namespace Cms20240330
       /**
        * @summary Deletes addon release information.
        *
-       * @description 请先通过 ListIntegrationPolicies 查询已存在的接入策略，取得 `policyId`；再使用 ListAddonReleases 查询该策略下的组件接入记录，取得 `addonReleaseName`，最后调用本接口删除对应记录。尚无接入策略时，可先使用 CreateIntegrationPolicy 创建。
+       * @description First, call ListIntegrationPolicies to query existing integration policies and obtain the `policyId`. Then, call ListAddonReleases to query the component integration records under the policy and obtain the `addonReleaseName`. Finally, call this operation to delete the corresponding record. If no integration policy exists, call CreateIntegrationPolicy to create one first.
        *
        * @param request DeleteAddonReleaseRequest
        * @return DeleteAddonReleaseResponse
@@ -1727,6 +1745,24 @@ namespace Cms20240330
       Models::DeleteWorkspaceResponse deleteWorkspace(const string &workspaceName, const Models::DeleteWorkspaceRequest &request);
 
       /**
+       * @summary Previews the monitoring metrics data within a specified time range.
+       *
+       * @param request DescribeMetricDataForAlertPreviewRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeMetricDataForAlertPreviewResponse
+       */
+      Models::DescribeMetricDataForAlertPreviewResponse describeMetricDataForAlertPreviewWithOptions(const Models::DescribeMetricDataForAlertPreviewRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Previews the monitoring metrics data within a specified time range.
+       *
+       * @param request DescribeMetricDataForAlertPreviewRequest
+       * @return DescribeMetricDataForAlertPreviewResponse
+       */
+      Models::DescribeMetricDataForAlertPreviewResponse describeMetricDataForAlertPreview(const Models::DescribeMetricDataForAlertPreviewRequest &request);
+
+      /**
        * @summary Queries metadata.
        *
        * @description Queries the details of monitoring metrics metadata in CloudMonitor.
@@ -1887,7 +1923,7 @@ namespace Cms20240330
       Models::DisableTransformerResponse disableTransformer(const string &transformerId, const Models::DisableTransformerRequest &request);
 
       /**
-       * @summary Starts the integration.
+       * @summary Starts an integration.
        *
        * @description Starts an integration based on the specified ID.
        *
@@ -1899,7 +1935,7 @@ namespace Cms20240330
       Models::EnableAlertEventIntegrationPolicyResponse enableAlertEventIntegrationPolicyWithOptions(const string &alertEventIntegrationPolicyId, const Models::EnableAlertEventIntegrationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Starts the integration.
+       * @summary Starts an integration.
        *
        * @description Starts an integration based on the specified ID.
        *
@@ -2509,7 +2545,7 @@ namespace Cms20240330
       Models::GetIncidentResponse getIncident(const string &uuid, const Models::GetIncidentRequest &request);
 
       /**
-       * @summary Queries Access Center policy information.
+       * @summary Queries access center policy information.
        *
        * @param request GetIntegrationPolicyRequest
        * @param headers map
@@ -2519,7 +2555,7 @@ namespace Cms20240330
       Models::GetIntegrationPolicyResponse getIntegrationPolicyWithOptions(const string &policyId, const Models::GetIntegrationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries Access Center policy information.
+       * @summary Queries access center policy information.
        *
        * @param request GetIntegrationPolicyRequest
        * @return GetIntegrationPolicyResponse
@@ -2695,7 +2731,7 @@ namespace Cms20240330
       Models::GetNotifyPolicyResponse getNotifyPolicy(const Models::GetNotifyPolicyRequest &request);
 
       /**
-       * @summary Retrieves the notification policy.
+       * @summary Retrieves a notification policy.
        *
        * @param request GetNotifyStrategyRequest
        * @param headers map
@@ -2705,7 +2741,7 @@ namespace Cms20240330
       Models::GetNotifyStrategyResponse getNotifyStrategyWithOptions(const string &notifyStrategyId, const Models::GetNotifyStrategyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the notification policy.
+       * @summary Retrieves a notification policy.
        *
        * @param request GetNotifyStrategyRequest
        * @return GetNotifyStrategyResponse
@@ -2885,6 +2921,24 @@ namespace Cms20240330
        * @return GetServiceResponse
        */
       Models::GetServiceResponse getService(const string &workspace, const string &serviceId, const Models::GetServiceRequest &request);
+
+      /**
+       * @summary Queries the application monitoring dictionary in a specified workspace and returns the text corresponding to exception, SQL, or API codes by application.
+       *
+       * @param request GetServiceDictionaryRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetServiceDictionaryResponse
+       */
+      Models::GetServiceDictionaryResponse getServiceDictionaryWithOptions(const string &workspace, const string &type, const Models::GetServiceDictionaryRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the application monitoring dictionary in a specified workspace and returns the text corresponding to exception, SQL, or API codes by application.
+       *
+       * @param request GetServiceDictionaryRequest
+       * @return GetServiceDictionaryResponse
+       */
+      Models::GetServiceDictionaryResponse getServiceDictionary(const string &workspace, const string &type, const Models::GetServiceDictionaryRequest &request);
 
       /**
        * @summary Retrieves the application observability instance.
@@ -3193,6 +3247,42 @@ namespace Cms20240330
       Models::ListAlertHistoriesResponse listAlertHistories(const Models::ListAlertHistoriesRequest &request);
 
       /**
+       * @summary Queries the alert metric groups of CloudMonitor 2.0.
+       *
+       * @param request ListAlertMetricGroupsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAlertMetricGroupsResponse
+       */
+      Models::ListAlertMetricGroupsResponse listAlertMetricGroupsWithOptions(const Models::ListAlertMetricGroupsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the alert metric groups of CloudMonitor 2.0.
+       *
+       * @param request ListAlertMetricGroupsRequest
+       * @return ListAlertMetricGroupsResponse
+       */
+      Models::ListAlertMetricGroupsResponse listAlertMetricGroups(const Models::ListAlertMetricGroupsRequest &request);
+
+      /**
+       * @summary Queries the alert metrics for CloudMonitor 2.0.
+       *
+       * @param request ListAlertMetricsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAlertMetricsResponse
+       */
+      Models::ListAlertMetricsResponse listAlertMetricsWithOptions(const Models::ListAlertMetricsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the alert metrics for CloudMonitor 2.0.
+       *
+       * @param request ListAlertMetricsRequest
+       * @return ListAlertMetricsResponse
+       */
+      Models::ListAlertMetricsResponse listAlertMetrics(const Models::ListAlertMetricsRequest &request);
+
+      /**
        * @summary Queries notification templates.
        *
        * @param tmpReq ListAlertNotifyTemplatesRequest
@@ -3249,6 +3339,24 @@ namespace Cms20240330
        * @return ListAlertWebhooksResponse
        */
       Models::ListAlertWebhooksResponse listAlertWebhooks(const Models::ListAlertWebhooksRequest &request);
+
+      /**
+       * @summary Lists the artifacts of a specified digital worker.
+       *
+       * @param request ListArtifactsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListArtifactsResponse
+       */
+      Models::ListArtifactsResponse listArtifactsWithOptions(const string &name, const Models::ListArtifactsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists the artifacts of a specified digital worker.
+       *
+       * @param request ListArtifactsRequest
+       * @return ListArtifactsResponse
+       */
+      Models::ListArtifactsResponse listArtifacts(const string &name, const Models::ListArtifactsRequest &request);
 
       /**
        * @summary Queries a list of business links.
@@ -3415,7 +3523,7 @@ namespace Cms20240330
       Models::ListDeliveryTasksResponse listDeliveryTasks(const Models::ListDeliveryTasksRequest &request);
 
       /**
-       * @summary Lists skill versions.
+       * @summary Lists the skill versions.
        *
        * @description Lists historical skill versions.
        *
@@ -3427,7 +3535,7 @@ namespace Cms20240330
       Models::ListDigitalEmployeeSkillVersionsResponse listDigitalEmployeeSkillVersionsWithOptions(const string &name, const string &skillName, const Models::ListDigitalEmployeeSkillVersionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists skill versions.
+       * @summary Lists the skill versions.
        *
        * @description Lists historical skill versions.
        *
@@ -4001,6 +4109,24 @@ namespace Cms20240330
       Models::ListServicesResponse listServices(const string &workspace, const Models::ListServicesRequest &request);
 
       /**
+       * @summary Queries the subscription and notification policies in a specified workspace by using paging.
+       *
+       * @param request ListSubscriptionAndNotifyStrategiesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListSubscriptionAndNotifyStrategiesResponse
+       */
+      Models::ListSubscriptionAndNotifyStrategiesResponse listSubscriptionAndNotifyStrategiesWithOptions(const Models::ListSubscriptionAndNotifyStrategiesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the subscription and notification policies in a specified workspace by using paging.
+       *
+       * @param request ListSubscriptionAndNotifyStrategiesRequest
+       * @return ListSubscriptionAndNotifyStrategiesResponse
+       */
+      Models::ListSubscriptionAndNotifyStrategiesResponse listSubscriptionAndNotifyStrategies(const Models::ListSubscriptionAndNotifyStrategiesRequest &request);
+
+      /**
        * @summary Queries subscriptions.
        *
        * @param request ListSubscriptionsRequest
@@ -4073,7 +4199,7 @@ namespace Cms20240330
       Models::ListUserNotifyHistoriesResponse listUserNotifyHistories(const Models::ListUserNotifyHistoriesRequest &request);
 
       /**
-       * @summary Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+       * @summary Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
        *
        * @description Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
        *
@@ -4085,7 +4211,7 @@ namespace Cms20240330
       Models::ListWorkspaceAddonReleasesResponse listWorkspaceAddonReleasesWithOptions(const string &workspace, const Models::ListWorkspaceAddonReleasesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+       * @summary Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
        *
        * @description Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
        *
@@ -4485,7 +4611,7 @@ namespace Cms20240330
       Models::UpdateAlertActionResponse updateAlertAction(const string &alertActionId, const Models::UpdateAlertActionRequest &request);
 
       /**
-       * @summary Updates the integration.
+       * @summary Updates an integration.
        *
        * @description Updates the integration configuration.
        *
@@ -4497,7 +4623,7 @@ namespace Cms20240330
       Models::UpdateAlertEventIntegrationPolicyResponse updateAlertEventIntegrationPolicyWithOptions(const string &alertEventIntegrationPolicyId, const Models::UpdateAlertEventIntegrationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the integration.
+       * @summary Updates an integration.
        *
        * @description Updates the integration configuration.
        *
@@ -5075,6 +5201,24 @@ namespace Cms20240330
        * @return UpdateTransformerResponse
        */
       Models::UpdateTransformerResponse updateTransformer(const string &transformerId, const Models::UpdateTransformerRequest &request);
+
+      /**
+       * @summary Adjusts the execution order of event processing flows.
+       *
+       * @param request UpdateTransformerSortIdRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateTransformerSortIdResponse
+       */
+      Models::UpdateTransformerSortIdResponse updateTransformerSortIdWithOptions(const string &transformerId, const Models::UpdateTransformerSortIdRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Adjusts the execution order of event processing flows.
+       *
+       * @param request UpdateTransformerSortIdRequest
+       * @return UpdateTransformerSortIdResponse
+       */
+      Models::UpdateTransformerSortIdResponse updateTransformerSortId(const string &transformerId, const Models::UpdateTransformerSortIdRequest &request);
 
       /**
        * @summary Updates the configuration of a Umodel.
