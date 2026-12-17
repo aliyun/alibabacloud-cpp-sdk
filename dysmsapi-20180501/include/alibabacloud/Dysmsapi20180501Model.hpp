@@ -17,11 +17,12 @@
 #include <alibabacloud/models/SendMessageWithTemplateRequest.hpp>
 #include <alibabacloud/models/SendMessageWithTemplateResponseBody.hpp>
 #include <alibabacloud/models/SendMessageWithTemplateResponse.hpp>
+#include <alibabacloud/models/SendRcsMessageRequest.hpp>
+#include <alibabacloud/models/SendRcsMessageShrinkRequest.hpp>
+#include <alibabacloud/models/SendRcsMessageResponseBody.hpp>
+#include <alibabacloud/models/SendRcsMessageResponse.hpp>
 #include <alibabacloud/models/SmsConversionRequest.hpp>
 #include <alibabacloud/models/SmsConversionResponseBody.hpp>
 #include <alibabacloud/models/SmsConversionResponse.hpp>
-#include <alibabacloud/models/QueryMessageResponseBodyNumberDetail.hpp>
-#include <alibabacloud/models/SendMessageToGlobeResponseBodyNumberDetail.hpp>
-#include <alibabacloud/models/SendMessageWithTemplateResponseBodyNumberDetail.hpp>
 
 #endif

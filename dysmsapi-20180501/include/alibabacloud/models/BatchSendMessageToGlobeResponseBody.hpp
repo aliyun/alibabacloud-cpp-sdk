@@ -42,72 +42,72 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->failedList_ == nullptr
-        && return this->from_ == nullptr && return this->messageIdList_ == nullptr && return this->requestId_ == nullptr && return this->responseCode_ == nullptr && return this->responseDescription_ == nullptr
-        && return this->successCount_ == nullptr; };
+        && this->from_ == nullptr && this->messageIdList_ == nullptr && this->requestId_ == nullptr && this->responseCode_ == nullptr && this->responseDescription_ == nullptr
+        && this->successCount_ == nullptr; };
     // failedList Field Functions 
     bool hasFailedList() const { return this->failedList_ != nullptr;};
     void deleteFailedList() { this->failedList_ = nullptr;};
-    inline string failedList() const { DARABONBA_PTR_GET_DEFAULT(failedList_, "") };
+    inline string getFailedList() const { DARABONBA_PTR_GET_DEFAULT(failedList_, "") };
     inline BatchSendMessageToGlobeResponseBody& setFailedList(string failedList) { DARABONBA_PTR_SET_VALUE(failedList_, failedList) };
 
 
     // from Field Functions 
     bool hasFrom() const { return this->from_ != nullptr;};
     void deleteFrom() { this->from_ = nullptr;};
-    inline string from() const { DARABONBA_PTR_GET_DEFAULT(from_, "") };
+    inline string getFrom() const { DARABONBA_PTR_GET_DEFAULT(from_, "") };
     inline BatchSendMessageToGlobeResponseBody& setFrom(string from) { DARABONBA_PTR_SET_VALUE(from_, from) };
 
 
     // messageIdList Field Functions 
     bool hasMessageIdList() const { return this->messageIdList_ != nullptr;};
     void deleteMessageIdList() { this->messageIdList_ = nullptr;};
-    inline string messageIdList() const { DARABONBA_PTR_GET_DEFAULT(messageIdList_, "") };
+    inline string getMessageIdList() const { DARABONBA_PTR_GET_DEFAULT(messageIdList_, "") };
     inline BatchSendMessageToGlobeResponseBody& setMessageIdList(string messageIdList) { DARABONBA_PTR_SET_VALUE(messageIdList_, messageIdList) };
 
 
     // requestId Field Functions 
     bool hasRequestId() const { return this->requestId_ != nullptr;};
     void deleteRequestId() { this->requestId_ = nullptr;};
-    inline string requestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
+    inline string getRequestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
     inline BatchSendMessageToGlobeResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
 
 
     // responseCode Field Functions 
     bool hasResponseCode() const { return this->responseCode_ != nullptr;};
     void deleteResponseCode() { this->responseCode_ = nullptr;};
-    inline string responseCode() const { DARABONBA_PTR_GET_DEFAULT(responseCode_, "") };
+    inline string getResponseCode() const { DARABONBA_PTR_GET_DEFAULT(responseCode_, "") };
     inline BatchSendMessageToGlobeResponseBody& setResponseCode(string responseCode) { DARABONBA_PTR_SET_VALUE(responseCode_, responseCode) };
 
 
     // responseDescription Field Functions 
     bool hasResponseDescription() const { return this->responseDescription_ != nullptr;};
     void deleteResponseDescription() { this->responseDescription_ = nullptr;};
-    inline string responseDescription() const { DARABONBA_PTR_GET_DEFAULT(responseDescription_, "") };
+    inline string getResponseDescription() const { DARABONBA_PTR_GET_DEFAULT(responseDescription_, "") };
     inline BatchSendMessageToGlobeResponseBody& setResponseDescription(string responseDescription) { DARABONBA_PTR_SET_VALUE(responseDescription_, responseDescription) };
 
 
     // successCount Field Functions 
     bool hasSuccessCount() const { return this->successCount_ != nullptr;};
     void deleteSuccessCount() { this->successCount_ = nullptr;};
-    inline string successCount() const { DARABONBA_PTR_GET_DEFAULT(successCount_, "") };
+    inline string getSuccessCount() const { DARABONBA_PTR_GET_DEFAULT(successCount_, "") };
     inline BatchSendMessageToGlobeResponseBody& setSuccessCount(string successCount) { DARABONBA_PTR_SET_VALUE(successCount_, successCount) };
 
 
   protected:
-    // The list of the mobile phone numbers that failed to receive the messages.
-    std::shared_ptr<string> failedList_ = nullptr;
-    // The sender ID that was returned. The API operation returns the sender ID that you have specified in the request parameters.
-    std::shared_ptr<string> from_ = nullptr;
-    // The ID of the sent message.
-    std::shared_ptr<string> messageIdList_ = nullptr;
-    // The ID of the request.
-    std::shared_ptr<string> requestId_ = nullptr;
-    // The HTTP status code. If OK is returned, the request is successful. For more information, see [Error codes](https://help.aliyun.com/document_detail/180674.html).
-    std::shared_ptr<string> responseCode_ = nullptr;
-    // The description of the status code.
-    std::shared_ptr<string> responseDescription_ = nullptr;
-    // The number of sent messages.
-    std::shared_ptr<string> successCount_ = nullptr;
+    // The list of numbers to which the text messages failed to be sent.
+    shared_ptr<string> failedList_ {};
+    // The sender ID. The value is the sender ID that you specified in the request.
+    shared_ptr<string> from_ {};
+    // The IDs of the messages that were successfully sent.
+    shared_ptr<string> messageIdList_ {};
+    // The request ID.
+    shared_ptr<string> requestId_ {};
+    // The response code. A value of OK indicates that the request is successful. For other error codes, see [Error codes](https://www.alibabacloud.com/help/zh/short-message-service/latest/error-codes).
+    shared_ptr<string> responseCode_ {};
+    // The description of the response code.
+    shared_ptr<string> responseDescription_ {};
+    // The number of text messages that were successfully sent.
+    shared_ptr<string> successCount_ {};
   };
 
   } // namespace Models

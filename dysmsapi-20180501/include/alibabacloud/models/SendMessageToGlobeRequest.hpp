@@ -42,79 +42,83 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->channelId_ == nullptr
-        && return this->from_ == nullptr && return this->message_ == nullptr && return this->taskId_ == nullptr && return this->to_ == nullptr && return this->type_ == nullptr
-        && return this->validityPeriod_ == nullptr; };
+        && this->from_ == nullptr && this->message_ == nullptr && this->taskId_ == nullptr && this->to_ == nullptr && this->type_ == nullptr
+        && this->validityPeriod_ == nullptr; };
     // channelId Field Functions 
     bool hasChannelId() const { return this->channelId_ != nullptr;};
     void deleteChannelId() { this->channelId_ = nullptr;};
-    inline string channelId() const { DARABONBA_PTR_GET_DEFAULT(channelId_, "") };
+    inline string getChannelId() const { DARABONBA_PTR_GET_DEFAULT(channelId_, "") };
     inline SendMessageToGlobeRequest& setChannelId(string channelId) { DARABONBA_PTR_SET_VALUE(channelId_, channelId) };
 
 
     // from Field Functions 
     bool hasFrom() const { return this->from_ != nullptr;};
     void deleteFrom() { this->from_ = nullptr;};
-    inline string from() const { DARABONBA_PTR_GET_DEFAULT(from_, "") };
+    inline string getFrom() const { DARABONBA_PTR_GET_DEFAULT(from_, "") };
     inline SendMessageToGlobeRequest& setFrom(string from) { DARABONBA_PTR_SET_VALUE(from_, from) };
 
 
     // message Field Functions 
     bool hasMessage() const { return this->message_ != nullptr;};
     void deleteMessage() { this->message_ = nullptr;};
-    inline string message() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
+    inline string getMessage() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
     inline SendMessageToGlobeRequest& setMessage(string message) { DARABONBA_PTR_SET_VALUE(message_, message) };
 
 
     // taskId Field Functions 
     bool hasTaskId() const { return this->taskId_ != nullptr;};
     void deleteTaskId() { this->taskId_ = nullptr;};
-    inline string taskId() const { DARABONBA_PTR_GET_DEFAULT(taskId_, "") };
+    inline string getTaskId() const { DARABONBA_PTR_GET_DEFAULT(taskId_, "") };
     inline SendMessageToGlobeRequest& setTaskId(string taskId) { DARABONBA_PTR_SET_VALUE(taskId_, taskId) };
 
 
     // to Field Functions 
     bool hasTo() const { return this->to_ != nullptr;};
     void deleteTo() { this->to_ = nullptr;};
-    inline string to() const { DARABONBA_PTR_GET_DEFAULT(to_, "") };
+    inline string getTo() const { DARABONBA_PTR_GET_DEFAULT(to_, "") };
     inline SendMessageToGlobeRequest& setTo(string to) { DARABONBA_PTR_SET_VALUE(to_, to) };
 
 
     // type Field Functions 
     bool hasType() const { return this->type_ != nullptr;};
     void deleteType() { this->type_ = nullptr;};
-    inline string type() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+    inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
     inline SendMessageToGlobeRequest& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
 
 
     // validityPeriod Field Functions 
     bool hasValidityPeriod() const { return this->validityPeriod_ != nullptr;};
     void deleteValidityPeriod() { this->validityPeriod_ = nullptr;};
-    inline int64_t validityPeriod() const { DARABONBA_PTR_GET_DEFAULT(validityPeriod_, 0L) };
+    inline int64_t getValidityPeriod() const { DARABONBA_PTR_GET_DEFAULT(validityPeriod_, 0L) };
     inline SendMessageToGlobeRequest& setValidityPeriod(int64_t validityPeriod) { DARABONBA_PTR_SET_VALUE(validityPeriod_, validityPeriod) };
 
 
   protected:
-    // The ID of the channel.
-    std::shared_ptr<string> channelId_ = nullptr;
-    // The mobile phone number of the sender. You can also specify a sender ID. The sender ID can contain both letters and digits. If it does, the ID must be between 1 to 11 characters in length. If the sender ID contains only digits, it must be 1 to 15 characters in length.
-    std::shared_ptr<string> from_ = nullptr;
-    // The content of the message.
+    // The channel ID.
+    shared_ptr<string> channelId_ {};
+    // The sender ID. Sender IDs are supported and can contain only digits and letters. A sender ID that contains letters can be up to 11 characters in length, and a sender ID that contains only digits can be up to 15 characters in length.
+    shared_ptr<string> from_ {};
+    // The content of the text message.
     // 
     // This parameter is required.
-    std::shared_ptr<string> message_ = nullptr;
-    // The ID of the messaging campaign. It must be 1 to 255 characters in length. The ID is the value of the TaskId field in the delivery receipt of the message.
-    std::shared_ptr<string> taskId_ = nullptr;
-    // The mobile phone number to which the message is sent. You must add the dialing code to the beginning of the mobile phone number. Example: 8521245567\\*\\*\\*\\*.
+    shared_ptr<string> message_ {};
+    // The task ID. The ID can be up to 255 characters in length. You can obtain the task ID from the TaskId field in the text message receipt.
+    shared_ptr<string> taskId_ {};
+    // The recipient phone number. Format: `Country code+Phone number`. Example: 8521245567\*\*\*\*.
     // 
-    // For more information, see [Dialing codes](https://www.alibabacloud.com/help/en/sms/product-overview/dialing-codes?spm=a2c63.p38356.0.0.48b940a1PFYRMz).
+    // For more information about country codes, see [Dialing codes](https://www.alibabacloud.com/help/zh/short-message-service/latest/dialing-codes).
     // 
-    // >  You cannot call the SendMessageToGlobe operation to send messages to the Chinese mainland.
+    // > The SendMessageToGlobe operation does not support sending text messages to the Chinese mainland.
     // 
     // This parameter is required.
-    std::shared_ptr<string> to_ = nullptr;
-    std::shared_ptr<string> type_ = nullptr;
-    // The validity period of the message. Unit: seconds.
-    std::shared_ptr<int64_t> validityPeriod_ = nullptr;
+    shared_ptr<string> to_ {};
+    // The message type. Valid values:
+    // - OTP: verification code message.
+    // - NOTIFY: notification message.
+    // - MKT: promotional message.
+    shared_ptr<string> type_ {};
+    // The validity period of the text message. Unit: seconds.
+    shared_ptr<int64_t> validityPeriod_ {};
   };
 
   } // namespace Models

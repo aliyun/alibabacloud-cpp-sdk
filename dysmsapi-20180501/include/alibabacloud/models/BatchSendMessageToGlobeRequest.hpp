@@ -42,81 +42,82 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->channelId_ == nullptr
-        && return this->from_ == nullptr && return this->message_ == nullptr && return this->taskId_ == nullptr && return this->to_ == nullptr && return this->type_ == nullptr
-        && return this->validityPeriod_ == nullptr; };
+        && this->from_ == nullptr && this->message_ == nullptr && this->taskId_ == nullptr && this->to_ == nullptr && this->type_ == nullptr
+        && this->validityPeriod_ == nullptr; };
     // channelId Field Functions 
     bool hasChannelId() const { return this->channelId_ != nullptr;};
     void deleteChannelId() { this->channelId_ = nullptr;};
-    inline string channelId() const { DARABONBA_PTR_GET_DEFAULT(channelId_, "") };
+    inline string getChannelId() const { DARABONBA_PTR_GET_DEFAULT(channelId_, "") };
     inline BatchSendMessageToGlobeRequest& setChannelId(string channelId) { DARABONBA_PTR_SET_VALUE(channelId_, channelId) };
 
 
     // from Field Functions 
     bool hasFrom() const { return this->from_ != nullptr;};
     void deleteFrom() { this->from_ = nullptr;};
-    inline string from() const { DARABONBA_PTR_GET_DEFAULT(from_, "") };
+    inline string getFrom() const { DARABONBA_PTR_GET_DEFAULT(from_, "") };
     inline BatchSendMessageToGlobeRequest& setFrom(string from) { DARABONBA_PTR_SET_VALUE(from_, from) };
 
 
     // message Field Functions 
     bool hasMessage() const { return this->message_ != nullptr;};
     void deleteMessage() { this->message_ = nullptr;};
-    inline string message() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
+    inline string getMessage() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
     inline BatchSendMessageToGlobeRequest& setMessage(string message) { DARABONBA_PTR_SET_VALUE(message_, message) };
 
 
     // taskId Field Functions 
     bool hasTaskId() const { return this->taskId_ != nullptr;};
     void deleteTaskId() { this->taskId_ = nullptr;};
-    inline string taskId() const { DARABONBA_PTR_GET_DEFAULT(taskId_, "") };
+    inline string getTaskId() const { DARABONBA_PTR_GET_DEFAULT(taskId_, "") };
     inline BatchSendMessageToGlobeRequest& setTaskId(string taskId) { DARABONBA_PTR_SET_VALUE(taskId_, taskId) };
 
 
     // to Field Functions 
     bool hasTo() const { return this->to_ != nullptr;};
     void deleteTo() { this->to_ = nullptr;};
-    inline string to() const { DARABONBA_PTR_GET_DEFAULT(to_, "") };
+    inline string getTo() const { DARABONBA_PTR_GET_DEFAULT(to_, "") };
     inline BatchSendMessageToGlobeRequest& setTo(string to) { DARABONBA_PTR_SET_VALUE(to_, to) };
 
 
     // type Field Functions 
     bool hasType() const { return this->type_ != nullptr;};
     void deleteType() { this->type_ = nullptr;};
-    inline string type() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+    inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
     inline BatchSendMessageToGlobeRequest& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
 
 
     // validityPeriod Field Functions 
     bool hasValidityPeriod() const { return this->validityPeriod_ != nullptr;};
     void deleteValidityPeriod() { this->validityPeriod_ = nullptr;};
-    inline int64_t validityPeriod() const { DARABONBA_PTR_GET_DEFAULT(validityPeriod_, 0L) };
+    inline int64_t getValidityPeriod() const { DARABONBA_PTR_GET_DEFAULT(validityPeriod_, 0L) };
     inline BatchSendMessageToGlobeRequest& setValidityPeriod(int64_t validityPeriod) { DARABONBA_PTR_SET_VALUE(validityPeriod_, validityPeriod) };
 
 
   protected:
-    // The ID of the delivery channel.
-    std::shared_ptr<string> channelId_ = nullptr;
-    // The mobile phone number of the sender. You can specify the sender ID when you call the API operation. The sender ID can contain only digits and letters. If the sender ID contains letters, it can be a maximum of 11 characters in length. If the sender ID contains only digits, it can be a maximum of 15 characters in length.
-    std::shared_ptr<string> from_ = nullptr;
-    // The content of the message.
+    // The ID of the text message channel.
+    shared_ptr<string> channelId_ {};
+    // The sender ID. Sender IDs are supported and can contain only digits and letters. A sender ID that contains letters can be up to 11 characters in length, and a sender ID that contains only digits can be up to 15 characters in length.
+    shared_ptr<string> from_ {};
+    // The message content.
     // 
     // This parameter is required.
-    std::shared_ptr<string> message_ = nullptr;
-    // The ID of the messaging campaign. It must be 1 to 255 characters in length. The ID is the value of the TaskId field in the delivery receipt of the message.
-    std::shared_ptr<string> taskId_ = nullptr;
-    // The mobile phone number of the recipient. You must add the dialing code to the beginning of each mobile phone number.
+    shared_ptr<string> message_ {};
+    // The task ID. The value can be up to 255 characters in length. You can obtain the task ID from the TaskId field in the text message receipt.
+    shared_ptr<string> taskId_ {};
+    // The recipient number. The number format is: country code + phone number.
     // 
-    // For more information, see [Dialing codes](https://help.aliyun.com/document_detail/158400.html).
+    // For more information about country codes, see [Dialing codes](https://www.alibabacloud.com/help/zh/short-message-service/latest/dialing-codes).
     // 
     // This parameter is required.
-    std::shared_ptr<string> to_ = nullptr;
-    // The type of the message. Valid values:
+    shared_ptr<string> to_ {};
+    // The message type. Valid values:
     // 
-    // *   **NOTIFY**: notification
-    // *   **MKT**: promotional message
-    std::shared_ptr<string> type_ = nullptr;
-    // The validity period of the message. Unit: seconds.
-    std::shared_ptr<int64_t> validityPeriod_ = nullptr;
+    // - **NOTIFY**: notification message.
+    // 
+    // - **MKT**: promotional message.
+    shared_ptr<string> type_ {};
+    // The validity period of the text message. Unit: seconds.
+    shared_ptr<int64_t> validityPeriod_ {};
   };
 
   } // namespace Models

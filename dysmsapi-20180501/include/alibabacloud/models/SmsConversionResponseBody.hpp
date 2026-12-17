@@ -34,35 +34,35 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->requestId_ == nullptr
-        && return this->responseCode_ == nullptr && return this->responseDescription_ == nullptr; };
+        && this->responseCode_ == nullptr && this->responseDescription_ == nullptr; };
     // requestId Field Functions 
     bool hasRequestId() const { return this->requestId_ != nullptr;};
     void deleteRequestId() { this->requestId_ = nullptr;};
-    inline string requestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
+    inline string getRequestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
     inline SmsConversionResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
 
 
     // responseCode Field Functions 
     bool hasResponseCode() const { return this->responseCode_ != nullptr;};
     void deleteResponseCode() { this->responseCode_ = nullptr;};
-    inline string responseCode() const { DARABONBA_PTR_GET_DEFAULT(responseCode_, "") };
+    inline string getResponseCode() const { DARABONBA_PTR_GET_DEFAULT(responseCode_, "") };
     inline SmsConversionResponseBody& setResponseCode(string responseCode) { DARABONBA_PTR_SET_VALUE(responseCode_, responseCode) };
 
 
     // responseDescription Field Functions 
     bool hasResponseDescription() const { return this->responseDescription_ != nullptr;};
     void deleteResponseDescription() { this->responseDescription_ = nullptr;};
-    inline string responseDescription() const { DARABONBA_PTR_GET_DEFAULT(responseDescription_, "") };
+    inline string getResponseDescription() const { DARABONBA_PTR_GET_DEFAULT(responseDescription_, "") };
     inline SmsConversionResponseBody& setResponseDescription(string responseDescription) { DARABONBA_PTR_SET_VALUE(responseDescription_, responseDescription) };
 
 
   protected:
-    // The ID of the request.
-    std::shared_ptr<string> requestId_ = nullptr;
-    // The status code. If OK is returned, the request is successful. For more information, see [Error codes](https://help.aliyun.com/document_detail/180674.html).
-    std::shared_ptr<string> responseCode_ = nullptr;
+    // The request ID.
+    shared_ptr<string> requestId_ {};
+    // The status code. A value of OK indicates that the request is successful. For other error codes, see [Error codes](https://www.alibabacloud.com/help/zh/doc-detail/180674.html).
+    shared_ptr<string> responseCode_ {};
     // The description of the status code.
-    std::shared_ptr<string> responseDescription_ = nullptr;
+    shared_ptr<string> responseDescription_ {};
   };
 
   } // namespace Models

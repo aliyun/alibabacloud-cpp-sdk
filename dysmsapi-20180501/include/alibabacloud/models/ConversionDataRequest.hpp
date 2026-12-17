@@ -32,32 +32,31 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->conversionRate_ == nullptr
-        && return this->reportTime_ == nullptr; };
+        && this->reportTime_ == nullptr; };
     // conversionRate Field Functions 
     bool hasConversionRate() const { return this->conversionRate_ != nullptr;};
     void deleteConversionRate() { this->conversionRate_ = nullptr;};
-    inline string conversionRate() const { DARABONBA_PTR_GET_DEFAULT(conversionRate_, "") };
+    inline string getConversionRate() const { DARABONBA_PTR_GET_DEFAULT(conversionRate_, "") };
     inline ConversionDataRequest& setConversionRate(string conversionRate) { DARABONBA_PTR_SET_VALUE(conversionRate_, conversionRate) };
 
 
     // reportTime Field Functions 
     bool hasReportTime() const { return this->reportTime_ != nullptr;};
     void deleteReportTime() { this->reportTime_ = nullptr;};
-    inline int64_t reportTime() const { DARABONBA_PTR_GET_DEFAULT(reportTime_, 0L) };
+    inline int64_t getReportTime() const { DARABONBA_PTR_GET_DEFAULT(reportTime_, 0L) };
     inline ConversionDataRequest& setReportTime(int64_t reportTime) { DARABONBA_PTR_SET_VALUE(reportTime_, reportTime) };
 
 
   protected:
-    // Conversion rate monitoring return value.
-    // 
-    // >  The value of this parameter is of type double, and the value is between [0,1].
+    // The reported value for conversion rate monitoring.
+    // > The value must be of the double type and fall within the range of [0, 1].
     // 
     // This parameter is required.
-    std::shared_ptr<string> conversionRate_ = nullptr;
-    // Timestamp of the conversion rate observation should be a Unix timestamp, a millisecond-level long integer.
+    shared_ptr<string> conversionRate_ {};
+    // The time when the conversion rate is observed. The value must be a UNIX timestamp in milliseconds.
     // 
-    // >  If this field is not specified: the current timestamp is the default.
-    std::shared_ptr<int64_t> reportTime_ = nullptr;
+    // > If this parameter is not specified, the current timestamp is used by default.
+    shared_ptr<int64_t> reportTime_ {};
   };
 
   } // namespace Models

@@ -36,51 +36,50 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->conversionTime_ == nullptr
-        && return this->delivered_ == nullptr && return this->messageId_ == nullptr && return this->to_ == nullptr; };
+        && this->delivered_ == nullptr && this->messageId_ == nullptr && this->to_ == nullptr; };
     // conversionTime Field Functions 
     bool hasConversionTime() const { return this->conversionTime_ != nullptr;};
     void deleteConversionTime() { this->conversionTime_ = nullptr;};
-    inline int64_t conversionTime() const { DARABONBA_PTR_GET_DEFAULT(conversionTime_, 0L) };
+    inline int64_t getConversionTime() const { DARABONBA_PTR_GET_DEFAULT(conversionTime_, 0L) };
     inline SmsConversionRequest& setConversionTime(int64_t conversionTime) { DARABONBA_PTR_SET_VALUE(conversionTime_, conversionTime) };
 
 
     // delivered Field Functions 
     bool hasDelivered() const { return this->delivered_ != nullptr;};
     void deleteDelivered() { this->delivered_ = nullptr;};
-    inline bool delivered() const { DARABONBA_PTR_GET_DEFAULT(delivered_, false) };
+    inline bool getDelivered() const { DARABONBA_PTR_GET_DEFAULT(delivered_, false) };
     inline SmsConversionRequest& setDelivered(bool delivered) { DARABONBA_PTR_SET_VALUE(delivered_, delivered) };
 
 
     // messageId Field Functions 
     bool hasMessageId() const { return this->messageId_ != nullptr;};
     void deleteMessageId() { this->messageId_ = nullptr;};
-    inline string messageId() const { DARABONBA_PTR_GET_DEFAULT(messageId_, "") };
+    inline string getMessageId() const { DARABONBA_PTR_GET_DEFAULT(messageId_, "") };
     inline SmsConversionRequest& setMessageId(string messageId) { DARABONBA_PTR_SET_VALUE(messageId_, messageId) };
 
 
     // to Field Functions 
     bool hasTo() const { return this->to_ != nullptr;};
     void deleteTo() { this->to_ = nullptr;};
-    inline string to() const { DARABONBA_PTR_GET_DEFAULT(to_, "") };
+    inline string getTo() const { DARABONBA_PTR_GET_DEFAULT(to_, "") };
     inline SmsConversionRequest& setTo(string to) { DARABONBA_PTR_SET_VALUE(to_, to) };
 
 
   protected:
-    // The time when the OTP message was delivered. The value is a UNIX timestamp. Unit: milliseconds.
+    // The timestamp when the message was delivered to the recipient. The value must be a UNIX timestamp in milliseconds.
     // 
-    // *   If you leave the parameter empty, the current timestamp is specified by default.
-    // *   If you specify the parameter, the timestamp must be greater than the message sending time and less than the current timestamp.
-    std::shared_ptr<int64_t> conversionTime_ = nullptr;
-    // Specifies whether customers replied to the OTP message. Valid values: true and false.
+    // - If you do not specify this parameter, the current timestamp is used by default.
+    // 
+    // - If you specify this parameter, the timestamp must be later than the time when the message was sent and earlier than the current timestamp.
+    shared_ptr<int64_t> conversionTime_ {};
+    // Specifies whether the user replied to the message you sent. Set this parameter to true if the user replied to the message. Otherwise, set this parameter to false.
     // 
     // This parameter is required.
-    std::shared_ptr<bool> delivered_ = nullptr;
-    // The ID of the OTP message.
-    std::shared_ptr<string> messageId_ = nullptr;
-    // The mobile phone number of the recipient. You must add the dialing code to the beginning of the mobile phone number.
-    // 
-    // For more information, see [Dialing codes](https://help.aliyun.com/document_detail/158400.html).
-    std::shared_ptr<string> to_ = nullptr;
+    shared_ptr<bool> delivered_ {};
+    // The message ID.
+    shared_ptr<string> messageId_ {};
+    // The phone number of the recipient. The number must be in the format of country code + phone number. For more information about country codes, see [Country codes](https://help.aliyun.com/document_detail/158400.html).
+    shared_ptr<string> to_ {};
   };
 
   } // namespace Models

@@ -42,80 +42,80 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->channelId_ == nullptr
-        && return this->from_ == nullptr && return this->smsUpExtendCode_ == nullptr && return this->templateCode_ == nullptr && return this->templateParam_ == nullptr && return this->to_ == nullptr
-        && return this->validityPeriod_ == nullptr; };
+        && this->from_ == nullptr && this->smsUpExtendCode_ == nullptr && this->templateCode_ == nullptr && this->templateParam_ == nullptr && this->to_ == nullptr
+        && this->validityPeriod_ == nullptr; };
     // channelId Field Functions 
     bool hasChannelId() const { return this->channelId_ != nullptr;};
     void deleteChannelId() { this->channelId_ = nullptr;};
-    inline string channelId() const { DARABONBA_PTR_GET_DEFAULT(channelId_, "") };
+    inline string getChannelId() const { DARABONBA_PTR_GET_DEFAULT(channelId_, "") };
     inline SendMessageWithTemplateRequest& setChannelId(string channelId) { DARABONBA_PTR_SET_VALUE(channelId_, channelId) };
 
 
     // from Field Functions 
     bool hasFrom() const { return this->from_ != nullptr;};
     void deleteFrom() { this->from_ = nullptr;};
-    inline string from() const { DARABONBA_PTR_GET_DEFAULT(from_, "") };
+    inline string getFrom() const { DARABONBA_PTR_GET_DEFAULT(from_, "") };
     inline SendMessageWithTemplateRequest& setFrom(string from) { DARABONBA_PTR_SET_VALUE(from_, from) };
 
 
     // smsUpExtendCode Field Functions 
     bool hasSmsUpExtendCode() const { return this->smsUpExtendCode_ != nullptr;};
     void deleteSmsUpExtendCode() { this->smsUpExtendCode_ = nullptr;};
-    inline string smsUpExtendCode() const { DARABONBA_PTR_GET_DEFAULT(smsUpExtendCode_, "") };
+    inline string getSmsUpExtendCode() const { DARABONBA_PTR_GET_DEFAULT(smsUpExtendCode_, "") };
     inline SendMessageWithTemplateRequest& setSmsUpExtendCode(string smsUpExtendCode) { DARABONBA_PTR_SET_VALUE(smsUpExtendCode_, smsUpExtendCode) };
 
 
     // templateCode Field Functions 
     bool hasTemplateCode() const { return this->templateCode_ != nullptr;};
     void deleteTemplateCode() { this->templateCode_ = nullptr;};
-    inline string templateCode() const { DARABONBA_PTR_GET_DEFAULT(templateCode_, "") };
+    inline string getTemplateCode() const { DARABONBA_PTR_GET_DEFAULT(templateCode_, "") };
     inline SendMessageWithTemplateRequest& setTemplateCode(string templateCode) { DARABONBA_PTR_SET_VALUE(templateCode_, templateCode) };
 
 
     // templateParam Field Functions 
     bool hasTemplateParam() const { return this->templateParam_ != nullptr;};
     void deleteTemplateParam() { this->templateParam_ = nullptr;};
-    inline string templateParam() const { DARABONBA_PTR_GET_DEFAULT(templateParam_, "") };
+    inline string getTemplateParam() const { DARABONBA_PTR_GET_DEFAULT(templateParam_, "") };
     inline SendMessageWithTemplateRequest& setTemplateParam(string templateParam) { DARABONBA_PTR_SET_VALUE(templateParam_, templateParam) };
 
 
     // to Field Functions 
     bool hasTo() const { return this->to_ != nullptr;};
     void deleteTo() { this->to_ = nullptr;};
-    inline string to() const { DARABONBA_PTR_GET_DEFAULT(to_, "") };
+    inline string getTo() const { DARABONBA_PTR_GET_DEFAULT(to_, "") };
     inline SendMessageWithTemplateRequest& setTo(string to) { DARABONBA_PTR_SET_VALUE(to_, to) };
 
 
     // validityPeriod Field Functions 
     bool hasValidityPeriod() const { return this->validityPeriod_ != nullptr;};
     void deleteValidityPeriod() { this->validityPeriod_ = nullptr;};
-    inline int64_t validityPeriod() const { DARABONBA_PTR_GET_DEFAULT(validityPeriod_, 0L) };
+    inline int64_t getValidityPeriod() const { DARABONBA_PTR_GET_DEFAULT(validityPeriod_, 0L) };
     inline SendMessageWithTemplateRequest& setValidityPeriod(int64_t validityPeriod) { DARABONBA_PTR_SET_VALUE(validityPeriod_, validityPeriod) };
 
 
   protected:
-    // The ID of the channel.
-    std::shared_ptr<string> channelId_ = nullptr;
-    // The signature. To query the signature, log on to the [Short Message Service (SMS) console](https://sms-intl.console.aliyun.com/overview) and navigate to the **Signatures** tab of the **Go China** page.
+    // The channel ID.
+    shared_ptr<string> channelId_ {};
+    // The sender identifier. Specify the name of the text message signature. You can log on to the [Short Message Service console](https://sms-intl.console.aliyun.com/overview), choose **Send to Chinese Mainland** > **Signatures**, and view the signature name in the signature list.
     // 
     // This parameter is required.
-    std::shared_ptr<string> from_ = nullptr;
-    // The extension code of the MO message.
-    std::shared_ptr<string> smsUpExtendCode_ = nullptr;
-    // The code of the message template. To query the code, log on to the [SMS console](https://sms-intl.console.aliyun.com/overview) and navigate to the **Templates** tab of the **Go China** page.
+    shared_ptr<string> from_ {};
+    // The extension code for upstream text messages.
+    shared_ptr<string> smsUpExtendCode_ {};
+    // The code of the text message template. You can log on to the [Short Message Service console](https://sms-intl.console.aliyun.com/overview), choose **Send to Chinese Mainland** > **Message Templates**, and view the template code in the template list.
     // 
     // This parameter is required.
-    std::shared_ptr<string> templateCode_ = nullptr;
-    // The value of the variable in the message template. If a variable exists in the template, the parameter is required.
-    std::shared_ptr<string> templateParam_ = nullptr;
-    // The mobile phone number to which the message is sent. You must add the country code to the beginning of the mobile phone number. Example: 861503871\\*\\*\\*\\*.
+    shared_ptr<string> templateCode_ {};
+    // The actual values of the variables in the text message template. This parameter is required if the template contains variables.
+    shared_ptr<string> templateParam_ {};
+    // The phone number of the recipient. Format: country code + phone number. Example: 861503871\*\*\*\*.
     // 
-    // For more information, see [Dialing codes](https://www.alibabacloud.com/help/en/sms/product-overview/dialing-codes?spm=a2c63.p38356.0.0.367279cbwQFoeM).
+    // For more information about country codes, see [Dialing codes](https://www.alibabacloud.com/help/zh/short-message-service/latest/dialing-codes).
     // 
     // This parameter is required.
-    std::shared_ptr<string> to_ = nullptr;
-    // The validity period of the message.
-    std::shared_ptr<int64_t> validityPeriod_ = nullptr;
+    shared_ptr<string> to_ {};
+    // The validity period of the text message.
+    shared_ptr<int64_t> validityPeriod_ {};
   };
 
   } // namespace Models

@@ -2,11 +2,13 @@
 #include <alibabacloud/Dysmsapi20180501.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,6 +19,9 @@ namespace Dysmsapi20180501
 {
 
 AlibabaCloud::Dysmsapi20180501::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "Dysmsapi";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "central";
   this->_endpointMap = json({
     {"ap-southeast-1" , "dysmsapi.ap-southeast-1.aliyuncs.com"},
@@ -44,13 +49,14 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Sends a message to multiple recipients in countries or regions outside the Chinese mainland.
+ * @summary Sends text messages in batches to destinations outside the Chinese mainland.
  *
- * @description ## Usage notes
- * *   You cannot call the BatchSendMessageToGlobe operation to send messages to the Chinese mainland.
- * *   You can call the BatchSendMessageToGlobe operation to send notifications and promotional messages to a small number of mobile phone numbers at a time. To send messages to a large number of mobile phone numbers at a time, use the mass messaging feature of the SMS console.
- * *   To ensure that messages can be sent on time, call the [SendMessageToGlobe](https://help.aliyun.com/document_detail/406238.html) operation.
- * *   In each request, you can send messages to up to 1,000 mobile phone numbers.
+ * @description - This operation does not support sending text messages to the Chinese mainland.
+ * - The BatchSendMessageToGlobe operation is mainly used for sending small batches of promotional and notification text messages. To send text messages in large batches, use the quick send feature in the Short Message Service (SMS) console.
+ * - If you have requirements for text message timeliness, use the [SendMessageToGlobe](https://www.alibabacloud.com/help/zh/sms/developer-reference/api-dysmsapi-2018-05-01-batchsendmessagetoglobe) operation.
+ * - In a single request, you can send text messages to up to 1,000 mobile phone numbers.
+ * ### QPS limit
+ * The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) is 1 call per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
  *
  * @param request BatchSendMessageToGlobeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -60,31 +66,31 @@ BatchSendMessageToGlobeResponse Client::batchSendMessageToGlobeWithOptions(const
   request.validate();
   json query = {};
   if (!!request.hasChannelId()) {
-    query["ChannelId"] = request.channelId();
+    query["ChannelId"] = request.getChannelId();
   }
 
   if (!!request.hasFrom()) {
-    query["From"] = request.from();
+    query["From"] = request.getFrom();
   }
 
   if (!!request.hasMessage()) {
-    query["Message"] = request.message();
+    query["Message"] = request.getMessage();
   }
 
   if (!!request.hasTaskId()) {
-    query["TaskId"] = request.taskId();
+    query["TaskId"] = request.getTaskId();
   }
 
   if (!!request.hasTo()) {
-    query["To"] = request.to();
+    query["To"] = request.getTo();
   }
 
   if (!!request.hasType()) {
-    query["Type"] = request.type();
+    query["Type"] = request.getType();
   }
 
   if (!!request.hasValidityPeriod()) {
-    query["ValidityPeriod"] = request.validityPeriod();
+    query["ValidityPeriod"] = request.getValidityPeriod();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -105,13 +111,14 @@ BatchSendMessageToGlobeResponse Client::batchSendMessageToGlobeWithOptions(const
 }
 
 /**
- * @summary Sends a message to multiple recipients in countries or regions outside the Chinese mainland.
+ * @summary Sends text messages in batches to destinations outside the Chinese mainland.
  *
- * @description ## Usage notes
- * *   You cannot call the BatchSendMessageToGlobe operation to send messages to the Chinese mainland.
- * *   You can call the BatchSendMessageToGlobe operation to send notifications and promotional messages to a small number of mobile phone numbers at a time. To send messages to a large number of mobile phone numbers at a time, use the mass messaging feature of the SMS console.
- * *   To ensure that messages can be sent on time, call the [SendMessageToGlobe](https://help.aliyun.com/document_detail/406238.html) operation.
- * *   In each request, you can send messages to up to 1,000 mobile phone numbers.
+ * @description - This operation does not support sending text messages to the Chinese mainland.
+ * - The BatchSendMessageToGlobe operation is mainly used for sending small batches of promotional and notification text messages. To send text messages in large batches, use the quick send feature in the Short Message Service (SMS) console.
+ * - If you have requirements for text message timeliness, use the [SendMessageToGlobe](https://www.alibabacloud.com/help/zh/sms/developer-reference/api-dysmsapi-2018-05-01-batchsendmessagetoglobe) operation.
+ * - In a single request, you can send text messages to up to 1,000 mobile phone numbers.
+ * ### QPS limit
+ * The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) is 1 call per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
  *
  * @param request BatchSendMessageToGlobeRequest
  * @return BatchSendMessageToGlobeResponse
@@ -122,12 +129,12 @@ BatchSendMessageToGlobeResponse Client::batchSendMessageToGlobe(const BatchSendM
 }
 
 /**
- * @summary This API, sends conversion data to the Alibaba SMS service.
+ * @summary Reports SMS conversion rate statistics to the Alibaba Cloud international SMS platform.
  *
- * @description Metrics:
- * *   Requested OTP messages
- * *   Verified OTP messages
- * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.
+ * @description Metric descriptions:
+ * - OTP sent: The number of OTP messages sent.
+ * - OTP conversions: The number of OTP conversions. (The user successfully receives the verification code, and the event is reported back.)
+ * Conversion rate = OTP conversions / OTP sent.
  *
  * @param request ConversionDataRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -137,11 +144,11 @@ ConversionDataResponse Client::conversionDataWithOptions(const ConversionDataReq
   request.validate();
   json body = {};
   if (!!request.hasConversionRate()) {
-    body["ConversionRate"] = request.conversionRate();
+    body["ConversionRate"] = request.getConversionRate();
   }
 
   if (!!request.hasReportTime()) {
-    body["ReportTime"] = request.reportTime();
+    body["ReportTime"] = request.getReportTime();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -162,12 +169,12 @@ ConversionDataResponse Client::conversionDataWithOptions(const ConversionDataReq
 }
 
 /**
- * @summary This API, sends conversion data to the Alibaba SMS service.
+ * @summary Reports SMS conversion rate statistics to the Alibaba Cloud international SMS platform.
  *
- * @description Metrics:
- * *   Requested OTP messages
- * *   Verified OTP messages
- * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.
+ * @description Metric descriptions:
+ * - OTP sent: The number of OTP messages sent.
+ * - OTP conversions: The number of OTP conversions. (The user successfully receives the verification code, and the event is reported back.)
+ * Conversion rate = OTP conversions / OTP sent.
  *
  * @param request ConversionDataRequest
  * @return ConversionDataResponse
@@ -178,10 +185,10 @@ ConversionDataResponse Client::conversionData(const ConversionDataRequest &reque
 }
 
 /**
- * @summary Queries the delivery report of a message.
+ * @summary Queries the SMS delivery records by using the message ID.
  *
- * @description ### QPS limit
- * You can call this operation up to 300 times per second. If the number of the calls per second exceeds a limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limits when you call this operation.
+ * @description ### QPS limits
+ * The queries per second (QPS) limit on this API operation for a single user (within the same Alibaba Cloud account) is 300 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
  *
  * @param request QueryMessageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -191,7 +198,7 @@ QueryMessageResponse Client::queryMessageWithOptions(const QueryMessageRequest &
   request.validate();
   json query = {};
   if (!!request.hasMessageId()) {
-    query["MessageId"] = request.messageId();
+    query["MessageId"] = request.getMessageId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -212,10 +219,10 @@ QueryMessageResponse Client::queryMessageWithOptions(const QueryMessageRequest &
 }
 
 /**
- * @summary Queries the delivery report of a message.
+ * @summary Queries the SMS delivery records by using the message ID.
  *
- * @description ### QPS limit
- * You can call this operation up to 300 times per second. If the number of the calls per second exceeds a limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limits when you call this operation.
+ * @description ### QPS limits
+ * The queries per second (QPS) limit on this API operation for a single user (within the same Alibaba Cloud account) is 300 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
  *
  * @param request QueryMessageRequest
  * @return QueryMessageResponse
@@ -226,12 +233,14 @@ QueryMessageResponse Client::queryMessage(const QueryMessageRequest &request) {
 }
 
 /**
- * @summary Sends a message to regions outside the Chinese mainland.
+ * @summary Sends a text message to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland.
  *
- * @description ### [](#)
- * The SendMessageToGlobe API operation does not support message delivery to the Chinese mainland.
- * ### [](#qps-)QPS limit
- * You can call this operation up to 2,000 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation.
+ * @description - You can invoke this operation to send text messages to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland, or manually send text messages on the [Send node](https://sms.console.alibabacloud.com/batch) interface.
+ * - This operation does not support sending text messages to the Chinese mainland.
+ * - Resource plans cannot be used when your account has an overdue payment. Check your [account balance](https://home.console.alibabacloud.com/home/dashboard/ProductAndService) and [resource plan balance](https://sms-intl.console.aliyun.com/expense) before you invoke this operation.
+ * - Short Message Service (SMS) on the international site is billed based on the commit status of text messages. You are still charged even if the carrier receipt indicates "failed". For details about resource plans and the pay-as-you-go billing method, see [Billing](https://www.alibabacloud.com/help/zh/sms/product-overview/pricing).
+ * ### QPS limit
+ * The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) on this operation is 2,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
  *
  * @param request SendMessageToGlobeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -241,31 +250,31 @@ SendMessageToGlobeResponse Client::sendMessageToGlobeWithOptions(const SendMessa
   request.validate();
   json query = {};
   if (!!request.hasChannelId()) {
-    query["ChannelId"] = request.channelId();
+    query["ChannelId"] = request.getChannelId();
   }
 
   if (!!request.hasFrom()) {
-    query["From"] = request.from();
+    query["From"] = request.getFrom();
   }
 
   if (!!request.hasMessage()) {
-    query["Message"] = request.message();
+    query["Message"] = request.getMessage();
   }
 
   if (!!request.hasTaskId()) {
-    query["TaskId"] = request.taskId();
+    query["TaskId"] = request.getTaskId();
   }
 
   if (!!request.hasTo()) {
-    query["To"] = request.to();
+    query["To"] = request.getTo();
   }
 
   if (!!request.hasType()) {
-    query["Type"] = request.type();
+    query["Type"] = request.getType();
   }
 
   if (!!request.hasValidityPeriod()) {
-    query["ValidityPeriod"] = request.validityPeriod();
+    query["ValidityPeriod"] = request.getValidityPeriod();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -286,12 +295,14 @@ SendMessageToGlobeResponse Client::sendMessageToGlobeWithOptions(const SendMessa
 }
 
 /**
- * @summary Sends a message to regions outside the Chinese mainland.
+ * @summary Sends a text message to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland.
  *
- * @description ### [](#)
- * The SendMessageToGlobe API operation does not support message delivery to the Chinese mainland.
- * ### [](#qps-)QPS limit
- * You can call this operation up to 2,000 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation.
+ * @description - You can invoke this operation to send text messages to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland, or manually send text messages on the [Send node](https://sms.console.alibabacloud.com/batch) interface.
+ * - This operation does not support sending text messages to the Chinese mainland.
+ * - Resource plans cannot be used when your account has an overdue payment. Check your [account balance](https://home.console.alibabacloud.com/home/dashboard/ProductAndService) and [resource plan balance](https://sms-intl.console.aliyun.com/expense) before you invoke this operation.
+ * - Short Message Service (SMS) on the international site is billed based on the commit status of text messages. You are still charged even if the carrier receipt indicates "failed". For details about resource plans and the pay-as-you-go billing method, see [Billing](https://www.alibabacloud.com/help/zh/sms/product-overview/pricing).
+ * ### QPS limit
+ * The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) on this operation is 2,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
  *
  * @param request SendMessageToGlobeRequest
  * @return SendMessageToGlobeResponse
@@ -302,10 +313,10 @@ SendMessageToGlobeResponse Client::sendMessageToGlobe(const SendMessageToGlobeRe
 }
 
 /**
- * @summary Sends a message to the Chinese mainland by using a message template.
+ * @summary Sends a text message by using a message template. This operation supports sending text messages only to the Chinese mainland.
  *
  * @description ### Usage notes
- * You can call the SendMessageWithTemplate operation to send messages only to the Chinese mainland.
+ * The SendMessageWithTemplate operation only supports sending text messages to the Chinese mainland.
  *
  * @param request SendMessageWithTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -315,31 +326,31 @@ SendMessageWithTemplateResponse Client::sendMessageWithTemplateWithOptions(const
   request.validate();
   json query = {};
   if (!!request.hasChannelId()) {
-    query["ChannelId"] = request.channelId();
+    query["ChannelId"] = request.getChannelId();
   }
 
   if (!!request.hasFrom()) {
-    query["From"] = request.from();
+    query["From"] = request.getFrom();
   }
 
   if (!!request.hasSmsUpExtendCode()) {
-    query["SmsUpExtendCode"] = request.smsUpExtendCode();
+    query["SmsUpExtendCode"] = request.getSmsUpExtendCode();
   }
 
   if (!!request.hasTemplateCode()) {
-    query["TemplateCode"] = request.templateCode();
+    query["TemplateCode"] = request.getTemplateCode();
   }
 
   if (!!request.hasTemplateParam()) {
-    query["TemplateParam"] = request.templateParam();
+    query["TemplateParam"] = request.getTemplateParam();
   }
 
   if (!!request.hasTo()) {
-    query["To"] = request.to();
+    query["To"] = request.getTo();
   }
 
   if (!!request.hasValidityPeriod()) {
-    query["ValidityPeriod"] = request.validityPeriod();
+    query["ValidityPeriod"] = request.getValidityPeriod();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -360,10 +371,10 @@ SendMessageWithTemplateResponse Client::sendMessageWithTemplateWithOptions(const
 }
 
 /**
- * @summary Sends a message to the Chinese mainland by using a message template.
+ * @summary Sends a text message by using a message template. This operation supports sending text messages only to the Chinese mainland.
  *
  * @description ### Usage notes
- * You can call the SendMessageWithTemplate operation to send messages only to the Chinese mainland.
+ * The SendMessageWithTemplate operation only supports sending text messages to the Chinese mainland.
  *
  * @param request SendMessageWithTemplateRequest
  * @return SendMessageWithTemplateResponse
@@ -374,15 +385,75 @@ SendMessageWithTemplateResponse Client::sendMessageWithTemplate(const SendMessag
 }
 
 /**
- * @summary Delivers one-time password (OTP) message statuses to Alibaba Cloud, which calculates and monitors OTP conversion rates.
+ * @summary 国际RCS消息受理
  *
- * @description Metrics:
- * *   Requested OTP messages
- * *   Verified OTP messages
- * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.
- * > If you call the SmsConversion operation to query OTP conversion rates, your business may be affected. We recommend that you perform the following operations:
- * >*   Call the SmsConversion operation in an asynchronous manner by configuring queues or events.
- * >*   Manually degrade your services or use a circuit breaker to automatically degrade services.
+ * @param tmpReq SendRcsMessageRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SendRcsMessageResponse
+ */
+SendRcsMessageResponse Client::sendRcsMessageWithOptions(const SendRcsMessageRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  SendRcsMessageShrinkRequest request = SendRcsMessageShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasContent()) {
+    request.setContentShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getContent(), "Content", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAgentId()) {
+    query["AgentId"] = request.getAgentId();
+  }
+
+  if (!!request.hasContentShrink()) {
+    query["Content"] = request.getContentShrink();
+  }
+
+  if (!!request.hasExtra()) {
+    query["Extra"] = request.getExtra();
+  }
+
+  if (!!request.hasRecipient()) {
+    query["Recipient"] = request.getRecipient();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SendRcsMessage"},
+    {"version" , "2018-05-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SendRcsMessageResponse>();
+}
+
+/**
+ * @summary 国际RCS消息受理
+ *
+ * @param request SendRcsMessageRequest
+ * @return SendRcsMessageResponse
+ */
+SendRcsMessageResponse Client::sendRcsMessage(const SendRcsMessageRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return sendRcsMessageWithOptions(request, runtime);
+}
+
+/**
+ * @summary Reports the delivery status of the SMS message corresponding to each message ID to the Alibaba Cloud international SMS platform.
+ *
+ * @description Metric description:
+ * - OTP sent: The number of verification codes sent.
+ * - OTP conversions: The number of verification codes successfully received and reported back by users.
+ * Conversion rate = OTP conversions / OTP sent.
+ * > The conversion rate feedback feature may intrude on your business system to some extent. To prevent API call fluctuations from affecting your business logic, consider the following measures:
+ * - Use an asynchronous mode, such as a queue or event-driven approach, to call the API.
+ * - Implement a fallback mechanism to protect your business logic, such as manual fallback or automatic fallback by using a circuit breaker.
  *
  * @param request SmsConversionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -392,19 +463,19 @@ SmsConversionResponse Client::smsConversionWithOptions(const SmsConversionReques
   request.validate();
   json query = {};
   if (!!request.hasConversionTime()) {
-    query["ConversionTime"] = request.conversionTime();
+    query["ConversionTime"] = request.getConversionTime();
   }
 
   if (!!request.hasDelivered()) {
-    query["Delivered"] = request.delivered();
+    query["Delivered"] = request.getDelivered();
   }
 
   if (!!request.hasMessageId()) {
-    query["MessageId"] = request.messageId();
+    query["MessageId"] = request.getMessageId();
   }
 
   if (!!request.hasTo()) {
-    query["To"] = request.to();
+    query["To"] = request.getTo();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -425,15 +496,15 @@ SmsConversionResponse Client::smsConversionWithOptions(const SmsConversionReques
 }
 
 /**
- * @summary Delivers one-time password (OTP) message statuses to Alibaba Cloud, which calculates and monitors OTP conversion rates.
+ * @summary Reports the delivery status of the SMS message corresponding to each message ID to the Alibaba Cloud international SMS platform.
  *
- * @description Metrics:
- * *   Requested OTP messages
- * *   Verified OTP messages
- * An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.
- * > If you call the SmsConversion operation to query OTP conversion rates, your business may be affected. We recommend that you perform the following operations:
- * >*   Call the SmsConversion operation in an asynchronous manner by configuring queues or events.
- * >*   Manually degrade your services or use a circuit breaker to automatically degrade services.
+ * @description Metric description:
+ * - OTP sent: The number of verification codes sent.
+ * - OTP conversions: The number of verification codes successfully received and reported back by users.
+ * Conversion rate = OTP conversions / OTP sent.
+ * > The conversion rate feedback feature may intrude on your business system to some extent. To prevent API call fluctuations from affecting your business logic, consider the following measures:
+ * - Use an asynchronous mode, such as a queue or event-driven approach, to call the API.
+ * - Implement a fallback mechanism to protect your business logic, such as manual fallback or automatic fallback by using a circuit breaker.
  *
  * @param request SmsConversionRequest
  * @return SmsConversionResponse
