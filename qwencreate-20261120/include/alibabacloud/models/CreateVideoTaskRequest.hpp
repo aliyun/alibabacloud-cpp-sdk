@@ -38,15 +38,27 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Parameters& obj) { 
         DARABONBA_PTR_TO_JSON(aiWatermark, aiWatermark_);
+        DARABONBA_PTR_TO_JSON(audio, audio_);
         DARABONBA_PTR_TO_JSON(brandWatermark, brandWatermark_);
         DARABONBA_PTR_TO_JSON(duration, duration_);
+        DARABONBA_PTR_TO_JSON(outputFormat, outputFormat_);
+        DARABONBA_PTR_TO_JSON(ratio, ratio_);
+        DARABONBA_PTR_TO_JSON(referenceTaskType, referenceTaskType_);
         DARABONBA_PTR_TO_JSON(resolution, resolution_);
+        DARABONBA_PTR_TO_JSON(returnLastFrame, returnLastFrame_);
+        DARABONBA_PTR_TO_JSON(seed, seed_);
       };
       friend void from_json(const Darabonba::Json& j, Parameters& obj) { 
         DARABONBA_PTR_FROM_JSON(aiWatermark, aiWatermark_);
+        DARABONBA_PTR_FROM_JSON(audio, audio_);
         DARABONBA_PTR_FROM_JSON(brandWatermark, brandWatermark_);
         DARABONBA_PTR_FROM_JSON(duration, duration_);
+        DARABONBA_PTR_FROM_JSON(outputFormat, outputFormat_);
+        DARABONBA_PTR_FROM_JSON(ratio, ratio_);
+        DARABONBA_PTR_FROM_JSON(referenceTaskType, referenceTaskType_);
         DARABONBA_PTR_FROM_JSON(resolution, resolution_);
+        DARABONBA_PTR_FROM_JSON(returnLastFrame, returnLastFrame_);
+        DARABONBA_PTR_FROM_JSON(seed, seed_);
       };
       Parameters() = default ;
       Parameters(const Parameters &) = default ;
@@ -60,12 +72,20 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->aiWatermark_ == nullptr
-        && this->brandWatermark_ == nullptr && this->duration_ == nullptr && this->resolution_ == nullptr; };
+        && this->audio_ == nullptr && this->brandWatermark_ == nullptr && this->duration_ == nullptr && this->outputFormat_ == nullptr && this->ratio_ == nullptr
+        && this->referenceTaskType_ == nullptr && this->resolution_ == nullptr && this->returnLastFrame_ == nullptr && this->seed_ == nullptr; };
       // aiWatermark Field Functions 
       bool hasAiWatermark() const { return this->aiWatermark_ != nullptr;};
       void deleteAiWatermark() { this->aiWatermark_ = nullptr;};
       inline bool getAiWatermark() const { DARABONBA_PTR_GET_DEFAULT(aiWatermark_, false) };
       inline Parameters& setAiWatermark(bool aiWatermark) { DARABONBA_PTR_SET_VALUE(aiWatermark_, aiWatermark) };
+
+
+      // audio Field Functions 
+      bool hasAudio() const { return this->audio_ != nullptr;};
+      void deleteAudio() { this->audio_ = nullptr;};
+      inline bool getAudio() const { DARABONBA_PTR_GET_DEFAULT(audio_, false) };
+      inline Parameters& setAudio(bool audio) { DARABONBA_PTR_SET_VALUE(audio_, audio) };
 
 
       // brandWatermark Field Functions 
@@ -82,6 +102,27 @@ namespace Models
       inline Parameters& setDuration(int32_t duration) { DARABONBA_PTR_SET_VALUE(duration_, duration) };
 
 
+      // outputFormat Field Functions 
+      bool hasOutputFormat() const { return this->outputFormat_ != nullptr;};
+      void deleteOutputFormat() { this->outputFormat_ = nullptr;};
+      inline string getOutputFormat() const { DARABONBA_PTR_GET_DEFAULT(outputFormat_, "") };
+      inline Parameters& setOutputFormat(string outputFormat) { DARABONBA_PTR_SET_VALUE(outputFormat_, outputFormat) };
+
+
+      // ratio Field Functions 
+      bool hasRatio() const { return this->ratio_ != nullptr;};
+      void deleteRatio() { this->ratio_ = nullptr;};
+      inline string getRatio() const { DARABONBA_PTR_GET_DEFAULT(ratio_, "") };
+      inline Parameters& setRatio(string ratio) { DARABONBA_PTR_SET_VALUE(ratio_, ratio) };
+
+
+      // referenceTaskType Field Functions 
+      bool hasReferenceTaskType() const { return this->referenceTaskType_ != nullptr;};
+      void deleteReferenceTaskType() { this->referenceTaskType_ = nullptr;};
+      inline string getReferenceTaskType() const { DARABONBA_PTR_GET_DEFAULT(referenceTaskType_, "") };
+      inline Parameters& setReferenceTaskType(string referenceTaskType) { DARABONBA_PTR_SET_VALUE(referenceTaskType_, referenceTaskType) };
+
+
       // resolution Field Functions 
       bool hasResolution() const { return this->resolution_ != nullptr;};
       void deleteResolution() { this->resolution_ = nullptr;};
@@ -89,15 +130,41 @@ namespace Models
       inline Parameters& setResolution(string resolution) { DARABONBA_PTR_SET_VALUE(resolution_, resolution) };
 
 
+      // returnLastFrame Field Functions 
+      bool hasReturnLastFrame() const { return this->returnLastFrame_ != nullptr;};
+      void deleteReturnLastFrame() { this->returnLastFrame_ = nullptr;};
+      inline bool getReturnLastFrame() const { DARABONBA_PTR_GET_DEFAULT(returnLastFrame_, false) };
+      inline Parameters& setReturnLastFrame(bool returnLastFrame) { DARABONBA_PTR_SET_VALUE(returnLastFrame_, returnLastFrame) };
+
+
+      // seed Field Functions 
+      bool hasSeed() const { return this->seed_ != nullptr;};
+      void deleteSeed() { this->seed_ = nullptr;};
+      inline int32_t getSeed() const { DARABONBA_PTR_GET_DEFAULT(seed_, 0) };
+      inline Parameters& setSeed(int32_t seed) { DARABONBA_PTR_SET_VALUE(seed_, seed) };
+
+
     protected:
-      // Specifies whether to add an AI watermark to the output video. Set to `true` to enable, or set to `false` or omit to disable. This can be enabled simultaneously with brandWatermark.
+      // Specifies whether to add an AI watermark to the output video. Set this parameter to true to enable the feature, or set it to false or leave it empty to disable the feature. This feature can be enabled together with brandWatermark.
       shared_ptr<bool> aiWatermark_ {};
-      // Specifies whether to add a brand watermark to the output video. Set to `true` to enable, or set to `false` or omit to disable. This can be enabled simultaneously with aiWatermark.
+      // Specifies whether to generate audio. Default value: true. A value of true indicates that audio is generated. A value of false indicates that audio is not generated.
+      shared_ptr<bool> audio_ {};
+      // Specifies whether to add a brand watermark to the output video. Set this parameter to true to enable the feature, or set it to false or leave it empty to disable the feature. This feature can be enabled together with aiWatermark.
       shared_ptr<bool> brandWatermark_ {};
-      // The target video duration in seconds. Default value: 5. You can specify an integer from 2 to 30, or specify `-1` to let the model determine the duration.
+      // The target video duration in seconds. Default value: 5. You can specify an integer from 2 to 30, or specify -1 to let the model determine the duration.
       shared_ptr<int32_t> duration_ {};
-      // The target video resolution. This parameter is required by the server. `c_qwen_video` and `c_qwen_video_turbo` support `480P`, `720P`, and `1080P`. `c_qwen_video_lite` supports `720P` and `1080P`.
+      // The video output format. Valid values: mp4 and mov. This parameter is supported only by c_qwen_video_1.0 and c_qwen_video_turbo_1.0.
+      shared_ptr<string> outputFormat_ {};
+      // The video aspect ratio. Valid values: adaptive, 16:9, 9:16, 4:3, 3:4, and 1:1. c_qwen_video_1.0 and c_qwen_video_turbo_1.0 also support 21:9.
+      shared_ptr<string> ratio_ {};
+      // The reference task type. Valid values: auto (default), reference (reference generation), edit (editing), and extend (extension). This parameter is supported only by c_qwen_video_1.0 and c_qwen_video_turbo_1.0.
+      shared_ptr<string> referenceTaskType_ {};
+      // The target video resolution. This parameter is required by the server. c_qwen_video and c_qwen_video_turbo support 480P, 720P, and 1080P. c_qwen_video_lite supports 720P and 1080P.
       shared_ptr<string> resolution_ {};
+      // Specifies whether to return the last frame image. Default value: false. This parameter is supported only by c_qwen_video_1.0 and c_qwen_video_turbo_1.0.
+      shared_ptr<bool> returnLastFrame_ {};
+      // The random seed. Valid values: integers from 0 to 2147483647.
+      shared_ptr<int32_t> seed_ {};
     };
 
     class Input : public Darabonba::Model {
@@ -159,9 +226,9 @@ namespace Models
 
 
       protected:
-        // The purpose of the media. Valid values: `first_frame` for the first frame image, `last_frame` for the last frame image, `reference_image` for the reference image, `reference_video` for the reference video, and `reference_audio` for the reference audio.
+        // The purpose of the material. Valid values: first_frame for the first frame image, last_frame for the last frame image, reference_image for the reference image, reference_video for the reference video, and reference_audio for the reference audio.
         shared_ptr<string> type_ {};
-        // The public HTTP or HTTPS URL of the reference media item. The file content must match the media purpose specified by the type parameter.
+        // The public HTTP or HTTPS URL of the reference material. The file content must match the material purpose specified by type.
         shared_ptr<string> url_ {};
       };
 
@@ -184,9 +251,9 @@ namespace Models
 
 
     protected:
-      // The list of reference media. For each item, use the type parameter to specify the media purpose and the url parameter to specify the file address. This parameter can be omitted when using text-only generation.
+      // The list of reference materials. For each item, use type to specify the material purpose and url to specify the file address. This parameter can be omitted when only text generation is used.
       shared_ptr<vector<Input::Media>> media_ {};
-      // The description of the desired scenes, actions, or shots to generate. The maximum length is 5,000 characters. This parameter is required if no reference media is provided.
+      // The description of the desired scenes, actions, or shots to generate. The maximum length is 5,000 characters. This parameter is required when no reference material is provided.
       shared_ptr<string> prompt_ {};
     };
 
@@ -218,11 +285,11 @@ namespace Models
 
 
   protected:
-    // The input for video generation. You must provide at least the prompt parameter, the media parameter, or both.
+    // The input for video generation. You must provide at least one of the text prompt and the reference material, or provide both.
     // 
     // This parameter is required.
     shared_ptr<CreateVideoTaskRequest::Input> input_ {};
-    // The identifier of the video generation model. Valid values: `c_qwen_video`, `c_qwen_video_lite`, and `c_qwen_video_turbo`. You must also specify parameters.resolution.
+    // The identifier of the video generation model. Valid values: c_qwen_video, c_qwen_video_lite, and c_qwen_video_turbo. You must also specify parameters.resolution.
     // 
     // This parameter is required.
     shared_ptr<string> model_ {};

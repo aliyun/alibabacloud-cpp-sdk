@@ -73,13 +73,9 @@ namespace Models
 
 
     protected:
-      // The reason for the failure or unsubscription when the status is `FAILED`, or the items to be verified when the status is `PENDING_CONFIRMATION`. This field is omitted when the status is `ACTIVE` or `ACTIVATING`.
+      // The reason for failure or unsubscription when the status is `FAILED`, or the items to be verified when the status is `PENDING_CONFIRMATION`. This field is omitted when the status is `ACTIVE` or `ACTIVATING`.
       shared_ptr<string> failMessage_ {};
-      // The activation status. Valid values:
-      // - `ACTIVATING`: The activation is being processed.
-      // - `ACTIVE`: The service is activated.
-      // - `FAILED`: The activation failed or the service has been unsubscribed.
-      // - `PENDING_CONFIRMATION`: The order placement or activation result is not confirmed. Contact technical support to verify the original order.
+      // The activation status. Valid values: `ACTIVATING`: The activation is in progress. `ACTIVE`: The service is activated. `FAILED`: The activation failed or the service is unsubscribed. `PENDING_CONFIRMATION`: The order or activation result is not confirmed. Contact technical support to verify the original order.
       shared_ptr<string> status_ {};
     };
 
@@ -116,13 +112,13 @@ namespace Models
 
 
   protected:
-    // The result code of the request. `OK` indicates that the API operation has returned the activation result. Check `data.status` to determine whether the service is activated. If an error occurs, the corresponding error code is returned, such as `BAD_REQUEST`.
+    // The result code of the request. `OK` indicates that the API operation returned the activation result. To check whether the service is activated, refer to `data.status`. If an error occurs, the corresponding error code is returned, such as `BAD_REQUEST`.
     shared_ptr<string> code_ {};
-    // The activation result for the Alibaba Cloud account to which the caller belongs. This includes the activation status and the reason description if applicable. If a RAM user calls the operation, the result of the parent Alibaba Cloud account is returned.
+    // The activation result for the Alibaba Cloud account to which the caller belongs, including the activation status and the reason if applicable. If a RAM user calls this operation, the result of the parent Alibaba Cloud account is returned.
     shared_ptr<ActivateQwenCreateApiResponseBody::Data> data_ {};
-    // The text description of `code`. The value is `success` when `code` is `OK`. If the activation fails or the order needs to be verified, check `data.failMessage`.
+    // The text description of `code`. If `code` is `OK`, the value is `success`. If the activation fails or the order needs to be verified, refer to `data.failMessage`.
     shared_ptr<string> message_ {};
-    // The request ID of the API call. Provide this value when you troubleshoot call issues or contact technical support.
+    // The ID of the request. Provide this value when you troubleshoot API call issues or contact technical support.
     shared_ptr<string> requestId_ {};
   };
 

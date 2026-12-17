@@ -121,17 +121,17 @@ namespace Models
     protected:
       // The error code when the task execution fails, which is used to locate the cause of the task failure. The top-level code indicates the result of the API call. For the task status, see data.taskStatus.
       shared_ptr<string> code_ {};
-      // The task end time in ISO 8601 format with the time zone offset, such as `2026-11-20T20:01:00+08:00`. This parameter can be empty if the task has not ended.
+      // The task end time in ISO 8601 format with the time zone offset, such as 2026-11-20T20:01:00+08:00. This parameter is empty if the task has not ended.
       shared_ptr<string> endTime_ {};
       // The cause description when the task execution fails. You can use this parameter together with data.code for troubleshooting. The top-level message describes the result of the API call.
       shared_ptr<string> message_ {};
-      // The task submission time in ISO 8601 format with the UTC+8 time zone offset, such as `2026-11-19T00:00:00+08:00`.
+      // The task submission time in ISO 8601 format with the UTC+8 time zone offset, such as 2026-11-19T00:00:00+08:00.
       shared_ptr<string> submitTime_ {};
-      // The task ID. When calling GetGenerationTask, pass this value as taskId to query the task progress and generation results.
+      // The task ID. When you call GetGenerationTask, pass this value as taskId to query the task progress and generation results.
       shared_ptr<string> taskId_ {};
-      // The task status. Valid values: `PENDING` for waiting to be processed, `RUNNING` for processing, `SUCCEEDED` for success, `FAILED` for failure, and `CANCELED` for canceled.
+      // The task status. Valid values: PENDING (waiting to be processed), RUNNING (being processed), SUCCEEDED (successful), FAILED (failed), and CANCELED (canceled).
       shared_ptr<string> taskStatus_ {};
-      // The task type. For video generation tasks created by this operation, the value is `VIDEO_GENERATION`.
+      // The task type. For video generation tasks created by this operation, the value is VIDEO_GENERATION.
       shared_ptr<string> taskType_ {};
     };
 
@@ -168,13 +168,13 @@ namespace Models
 
 
   protected:
-    // The result code of the request processing. `OK` indicates that the call is successful, and the task progress is subject to data.taskStatus. If the call fails, the corresponding error code is returned.
+    // The result code of the request. A value of OK indicates that the call is successful, and the task progress is subject to data.taskStatus. If the call fails, the corresponding error code is returned.
     shared_ptr<string> code_ {};
-    // The video generation task information, including the task ID, task type, current status, and submission time. The value is `null` if the call fails.
+    // The video generation task information, including the task ID, task type, current status, and submission time. The value is null if the call fails.
     shared_ptr<CreateVideoTaskResponseBody::Data> data_ {};
-    // The result description of the API call. The value is `SUCCESS` if the call is successful, or the cause of failure if the call fails.
+    // The result description of the API call. The value is SUCCESS if the call is successful, or the cause of the failure if the call fails.
     shared_ptr<string> message_ {};
-    // The request ID of the API call. Provide this value when troubleshooting call issues. To query the task progress, use data.taskId.
+    // The request ID of the API call. Provide this value when you troubleshoot call issues. To query the task progress, use data.taskId.
     shared_ptr<string> requestId_ {};
   };
 

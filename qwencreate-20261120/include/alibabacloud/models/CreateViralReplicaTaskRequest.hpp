@@ -116,11 +116,11 @@ namespace Models
 
 
     protected:
-      // Specifies whether to add an AI watermark to the output video. Set to true to enable this feature, or set to false or omit this parameter to disable it. This feature can be enabled simultaneously with brandWatermark.
+      // Specifies whether to add an AI watermark to the output video. Set to true to enable, or set to false or omit to disable. Can be enabled simultaneously with brandWatermark.
       shared_ptr<bool> aiWatermark_ {};
-      // Specifies whether to add a brand watermark to the output video. Set to true to enable this feature, or set to false or omit this parameter to disable it. This feature can be enabled simultaneously with aiWatermark.
+      // Specifies whether to add a brand watermark to the output video. Set to true to enable, or set to false or omit to disable. Can be enabled simultaneously with aiWatermark.
       shared_ptr<bool> brandWatermark_ {};
-      // The target video duration in seconds. Valid values: integers from 1 to 60. If this parameter is omitted, the duration of the main reference video is rounded up to the nearest whole second.
+      // The target video duration in seconds. Supports integers from 1 to 60. If omitted, the duration of the main reference video is rounded up to the nearest whole second.
       shared_ptr<int32_t> duration_ {};
       // The language or dialect used in the replicated video. Valid values: zh-CN, yue, dongbei, chongqing, en, ja, ko, es, pt, id, taiwan, shaanxi, sichuan, shanghai, fr, and ar.
       // 
@@ -372,17 +372,17 @@ namespace Models
 
 
     protected:
-      // The optional brand logo image, provided through the url.
+      // The optional brand logo image, provided through url.
       shared_ptr<Input::LogoImage> logoImage_ {};
-      // The optional other reference image, such as a scene image, provided through the url.
+      // The optional other reference image, such as a scene image, provided through url.
       shared_ptr<Input::OtherImage> otherImage_ {};
-      // The list of product images to be displayed in the replicated video. This parameter is required. You can specify 1 to 5 images. For each item, provide the url of the image.
+      // The list of product images to be displayed in the replicated video. This parameter is required. Supports 1 to 5 images. Specify the url for each image.
       // 
       // This parameter is required.
       shared_ptr<vector<Input::ProductImages>> productImages_ {};
       // The supplementary requirements for the replicated video, such as the product features to be highlighted. This parameter is optional and can contain up to 1,000 characters.
       shared_ptr<string> prompt_ {};
-      // The optional list of character reference materials. You can specify up to 3 items in total, including at most 1 video. The remaining items can be images.
+      // The optional list of character reference materials. A maximum of 3 items are allowed in total, including at most 1 video. The rest can be images.
       shared_ptr<vector<Input::RoleMaterials>> roleMaterials_ {};
       // The public HTTP or HTTPS URL of the main reference video used to guide the replication. The duration must be greater than 0 and no more than 60 seconds. The file size must not exceed 200 MiB.
       // 
@@ -411,7 +411,7 @@ namespace Models
 
 
   protected:
-    // The input materials and customization requirements for the replication task. You must provide a main reference video and product images. You can also add character materials, brand logos, other reference images, and text descriptions.
+    // The input materials and customization requirements for the replication task. A main reference video and product images are required. You can also add character materials, brand logos, other reference images, and text descriptions.
     // 
     // This parameter is required.
     shared_ptr<CreateViralReplicaTaskRequest::Input> input_ {};
