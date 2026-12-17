@@ -3,6 +3,7 @@
 #define ALIBABACLOUD_AGENTLOOP20260520MODEL_HPP_
 #include <darabonba/Core.hpp>
 #include <alibabacloud/models/AnalysisTask.hpp>
+#include <alibabacloud/models/AuditRuleConfig.hpp>
 #include <alibabacloud/models/AuditTaskState.hpp>
 #include <alibabacloud/models/BackfillStrategy.hpp>
 #include <alibabacloud/models/EvaluatorVariableExtractorMappingValue.hpp>
@@ -22,6 +23,9 @@
 #include <alibabacloud/models/IndexJsonKey.hpp>
 #include <alibabacloud/models/IndexKey.hpp>
 #include <alibabacloud/models/OfflineExperimentConfig.hpp>
+#include <alibabacloud/models/OptimizationProjectResource.hpp>
+#include <alibabacloud/models/OptimizationProject.hpp>
+#include <alibabacloud/models/OptimizationProjectSummary.hpp>
 #include <alibabacloud/models/PipelineOssSource.hpp>
 #include <alibabacloud/models/SelectedDataStrategy.hpp>
 #include <alibabacloud/models/RunStrategies.hpp>
@@ -70,6 +74,9 @@
 #include <alibabacloud/models/CreateMultiModalTaskRequest.hpp>
 #include <alibabacloud/models/CreateMultiModalTaskResponseBody.hpp>
 #include <alibabacloud/models/CreateMultiModalTaskResponse.hpp>
+#include <alibabacloud/models/CreateOptimizationProjectRequest.hpp>
+#include <alibabacloud/models/CreateOptimizationProjectResponseBody.hpp>
+#include <alibabacloud/models/CreateOptimizationProjectResponse.hpp>
 #include <alibabacloud/models/CreateOptimizeRunRequest.hpp>
 #include <alibabacloud/models/CreateOptimizeRunResponseBody.hpp>
 #include <alibabacloud/models/CreateOptimizeRunResponse.hpp>
@@ -115,6 +122,9 @@
 #include <alibabacloud/models/DeleteGymRequest.hpp>
 #include <alibabacloud/models/DeleteGymResponseBody.hpp>
 #include <alibabacloud/models/DeleteGymResponse.hpp>
+#include <alibabacloud/models/DeleteOptimizationProjectRequest.hpp>
+#include <alibabacloud/models/DeleteOptimizationProjectResponseBody.hpp>
+#include <alibabacloud/models/DeleteOptimizationProjectResponse.hpp>
 #include <alibabacloud/models/DeleteOptimizeTaskRequest.hpp>
 #include <alibabacloud/models/DeleteOptimizeTaskResponseBody.hpp>
 #include <alibabacloud/models/DeleteOptimizeTaskResponse.hpp>
@@ -166,6 +176,9 @@
 #include <alibabacloud/models/GetGymRequest.hpp>
 #include <alibabacloud/models/GetGymResponseBody.hpp>
 #include <alibabacloud/models/GetGymResponse.hpp>
+#include <alibabacloud/models/GetOptimizationProjectRequest.hpp>
+#include <alibabacloud/models/GetOptimizationProjectResponseBody.hpp>
+#include <alibabacloud/models/GetOptimizationProjectResponse.hpp>
 #include <alibabacloud/models/GetOptimizeRunRequest.hpp>
 #include <alibabacloud/models/GetOptimizeRunResponseBody.hpp>
 #include <alibabacloud/models/GetOptimizeRunResponse.hpp>
@@ -225,7 +238,11 @@
 #include <alibabacloud/models/ListGymsRequest.hpp>
 #include <alibabacloud/models/ListGymsResponseBody.hpp>
 #include <alibabacloud/models/ListGymsResponse.hpp>
+#include <alibabacloud/models/ListOptimizationProjectsRequest.hpp>
+#include <alibabacloud/models/ListOptimizationProjectsResponseBody.hpp>
+#include <alibabacloud/models/ListOptimizationProjectsResponse.hpp>
 #include <alibabacloud/models/ListOptimizeRunsRequest.hpp>
+#include <alibabacloud/models/ListOptimizeRunsShrinkRequest.hpp>
 #include <alibabacloud/models/ListOptimizeRunsResponseBody.hpp>
 #include <alibabacloud/models/ListOptimizeRunsResponse.hpp>
 #include <alibabacloud/models/ListOptimizeTasksRequest.hpp>
@@ -307,6 +324,9 @@
 #include <alibabacloud/models/UpdateGymRequest.hpp>
 #include <alibabacloud/models/UpdateGymResponseBody.hpp>
 #include <alibabacloud/models/UpdateGymResponse.hpp>
+#include <alibabacloud/models/UpdateOptimizationProjectRequest.hpp>
+#include <alibabacloud/models/UpdateOptimizationProjectResponseBody.hpp>
+#include <alibabacloud/models/UpdateOptimizationProjectResponse.hpp>
 #include <alibabacloud/models/UpdateOptimizeRunRequest.hpp>
 #include <alibabacloud/models/UpdateOptimizeRunResponseBody.hpp>
 #include <alibabacloud/models/UpdateOptimizeRunResponse.hpp>

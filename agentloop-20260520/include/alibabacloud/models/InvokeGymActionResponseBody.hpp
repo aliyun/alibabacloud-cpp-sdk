@@ -69,13 +69,13 @@ namespace Models
 
 
   protected:
-    // The name of the accepted gym action.
+    // Accepted gym action name
     shared_ptr<string> action_ {};
-    // The snapshot of the gym resource after the action is accepted. The assets are omitted.
+    // Gym resource snapshot after accepting the action (assets omitted)
     shared_ptr<Gym> gym_ {};
-    // The request ID.
+    // Request ID
     shared_ptr<string> requestId_ {};
-    // The trigger ID of the current action. You can use this ID to query the execution result in the gym.actions list of the GetGym response.
+    // Trigger ID for this action, used to correlate and query execution results in gym.actions of the GetGym response
     shared_ptr<string> triggerId_ {};
   };
 

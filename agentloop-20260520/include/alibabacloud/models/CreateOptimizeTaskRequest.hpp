@@ -77,13 +77,13 @@ namespace Models
 
 
   protected:
-    // The type-specific configurations. For ExperienceMining and SkillOptimize, optional prompts only support inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.
+    // The type-specific configurations. The example shows a draft configuration for RSIOptimize. Optional prompts for SkillOptimize use inline Markdown. The body is saved to inputs.prompt.content and must be non-empty UTF-8 text with a maximum size of 16 KiB.
     Darabonba::Json config_ {};
     // The name of the optimization task. The name of a new service task is specified by the caller and must be unique within the same AgentSpace.
     shared_ptr<string> optimizeTaskName_ {};
-    // The status of the task. Valid values: Enabled and Disabled.
+    // The initial status of the task. Valid values for persistent status are Enabled, Disabled, and Draft. Default value: Enabled. DryRun performs creation validation as Enabled and skips persistence if the validation succeeds.
     shared_ptr<string> status_ {};
-    // The type of the optimization task. Valid values: ExperienceMining, SkillOptimize, EfficiencyAnalysis, SOPGeneration, EvalMining, PolicyMining, and AssetMining. The memory store uses the current ContextStore and original Worker, and is not integrated with Mining.
+    // The types of tasks that can be created depend on the task capabilities enabled on the server. Valid types include SkillOptimize, EfficiencyAnalysis, SOPGeneration, EvalMining, PolicyMining, AssetMining, ToolReport, EnvironmentReport, PatternReport, RSIOptimize, IssueGeneration, FixIssue, and PackageRolloutScan. Historical ExperienceMining tasks can still be queried. Memory stores are managed through ContextStore.
     shared_ptr<string> type_ {};
     // The idempotency token.
     shared_ptr<string> clientToken_ {};

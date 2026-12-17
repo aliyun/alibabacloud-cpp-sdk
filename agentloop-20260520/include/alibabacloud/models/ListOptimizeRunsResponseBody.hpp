@@ -14,6 +14,7 @@ namespace Models
   class ListOptimizeRunsResponseBody : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ListOptimizeRunsResponseBody& obj) { 
+      DARABONBA_ANY_TO_JSON(extra, extra_);
       DARABONBA_PTR_TO_JSON(maxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(nextToken, nextToken_);
       DARABONBA_PTR_TO_JSON(optimizeRuns, optimizeRuns_);
@@ -21,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(totalCount, totalCount_);
     };
     friend void from_json(const Darabonba::Json& j, ListOptimizeRunsResponseBody& obj) { 
+      DARABONBA_ANY_FROM_JSON(extra, extra_);
       DARABONBA_PTR_FROM_JSON(maxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(nextToken, nextToken_);
       DARABONBA_PTR_FROM_JSON(optimizeRuns, optimizeRuns_);
@@ -231,13 +233,13 @@ namespace Models
       shared_ptr<int32_t> attemptCount_ {};
       // The creation time.
       shared_ptr<string> createTime_ {};
-      // The current execution stage.
+      // The current run stage.
       shared_ptr<string> currentStage_ {};
       // The error code.
       shared_ptr<string> errorCode_ {};
       // The error message.
       shared_ptr<string> errorMessage_ {};
-      // The execution summary and finite-state information. Full result references, frozen outputs, and publish receipts are retrieved by calling GetOptimizeRun.
+      // The run overview and finite state information. Full result references, frozen outputs, and publish receipts are read by calling GetOptimizeRun.
       Darabonba::Json extra_ {};
       // The completion time.
       shared_ptr<string> finishTime_ {};
@@ -247,13 +249,13 @@ namespace Models
       shared_ptr<string> optimizeRunId_ {};
       // The name of the optimization task.
       shared_ptr<string> optimizeTaskName_ {};
-      // The current execution progress. The fields are defined by the task type.
+      // The current run progress. The fields are defined by the task type.
       Darabonba::Json progress_ {};
       // The first start time.
       shared_ptr<string> startTime_ {};
-      // The execution status.
+      // The run status.
       shared_ptr<string> status_ {};
-      // The number of analyzed trajectories.
+      // The number of analysis trajectories.
       shared_ptr<int64_t> trajectoryCount_ {};
       // The trigger type.
       shared_ptr<string> triggerType_ {};
@@ -265,8 +267,17 @@ namespace Models
       shared_ptr<int64_t> windowStartTime_ {};
     };
 
-    virtual bool empty() const override { return this->maxResults_ == nullptr
-        && this->nextToken_ == nullptr && this->optimizeRuns_ == nullptr && this->requestId_ == nullptr && this->totalCount_ == nullptr; };
+    virtual bool empty() const override { return this->extra_ == nullptr
+        && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->optimizeRuns_ == nullptr && this->requestId_ == nullptr && this->totalCount_ == nullptr; };
+    // extra Field Functions 
+    bool hasExtra() const { return this->extra_ != nullptr;};
+    void deleteExtra() { this->extra_ = nullptr;};
+    inline     const Darabonba::Json & getExtra() const { DARABONBA_GET(extra_) };
+    Darabonba::Json & getExtra() { DARABONBA_GET(extra_) };
+    inline ListOptimizeRunsResponseBody& setExtra(const Darabonba::Json & extra) { DARABONBA_SET_VALUE(extra_, extra) };
+    inline ListOptimizeRunsResponseBody& setExtra(Darabonba::Json && extra) { DARABONBA_SET_RVALUE(extra_, extra) };
+
+
     // maxResults Field Functions 
     bool hasMaxResults() const { return this->maxResults_ != nullptr;};
     void deleteMaxResults() { this->maxResults_ = nullptr;};
@@ -305,6 +316,8 @@ namespace Models
 
 
   protected:
+    // The summary content is determined by the task type and is not affected by the filter conditions on the current page. For example, BenchmarkRegression can return the run ID and summary of the most recent valid full backtest.
+    Darabonba::Json extra_ {};
     // The maximum number of entries per page.
     shared_ptr<int32_t> maxResults_ {};
     // The token for the next page.

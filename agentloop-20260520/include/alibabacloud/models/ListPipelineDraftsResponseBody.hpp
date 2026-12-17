@@ -112,9 +112,9 @@ namespace Models
 
 
     protected:
-      // The time when the draft was created. The time is in the UTC RFC 3339 format.
+      // The time when the draft was created. The time is in UTC RFC 3339 format.
       shared_ptr<string> createTime_ {};
-      // The unique identifier of the draft. For published snapshots, the value is in the published:<pipelineName> format.
+      // The unique identifier of the draft. For published snapshots, the format is published:<pipelineName>.
       shared_ptr<string> draftId_ {};
       // The draft type. Valid values: DRAFT and PUBLISHED.
       shared_ptr<string> draftType_ {};
@@ -122,7 +122,7 @@ namespace Models
       shared_ptr<string> pipelineName_ {};
       // The lightweight JSON summary used to display the draft, which includes information such as the source, number of fields, and time.
       Darabonba::Json summary_ {};
-      // The time when the draft was last saved. The time is in the UTC RFC 3339 format.
+      // The time when the draft was last saved. The time is in UTC RFC 3339 format.
       shared_ptr<string> updateTime_ {};
     };
 

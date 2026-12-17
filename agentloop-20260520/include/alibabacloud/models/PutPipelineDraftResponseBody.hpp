@@ -107,13 +107,13 @@ namespace Models
 
 
   protected:
-    // The creation time of the draft, in UTC RFC 3339 format.
+    // The creation time of the draft in UTC RFC 3339 format.
     shared_ptr<string> createTime_ {};
     // The draft ID after saving. For published snapshots, the value is published:<pipelineName>.
     shared_ptr<string> draftId_ {};
     // The draft type after saving. DRAFT indicates an unpublished draft, and PUBLISHED indicates a published snapshot.
     shared_ptr<string> draftType_ {};
-    // The full JSON content of the draft after saving, used to restore the edit state.
+    // The full JSON content of the draft after saving, used to restore the editing state.
     Darabonba::Json payload_ {};
     // The associated pipeline name. An empty string is returned for newly created drafts.
     shared_ptr<string> pipelineName_ {};
@@ -121,7 +121,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The lightweight JSON summary after saving, used for list display.
     Darabonba::Json summary_ {};
-    // The time when the draft was last saved, in UTC RFC 3339 format.
+    // The time when the draft was last saved in UTC RFC 3339 format.
     shared_ptr<string> updateTime_ {};
   };
 

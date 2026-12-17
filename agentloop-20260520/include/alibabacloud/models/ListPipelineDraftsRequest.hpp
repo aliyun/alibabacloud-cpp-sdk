@@ -68,7 +68,7 @@ namespace Models
   protected:
     // The draft type. Valid values: DRAFT (unpublished drafts) and PUBLISHED (published snapshots). Default value: DRAFT.
     shared_ptr<string> draftType_ {};
-    // The maximum number of drafts to return in this request. Default value: 20. Maximum value: 50. If you set this parameter to 0, the default value is used. If you set this parameter to a value greater than 50, the maximum value 50 is used.
+    // The maximum number of drafts to return in this request. Default value: 20. Maximum value: 50. If you set this parameter to 0, the default value is used. If you specify a value greater than 50, a maximum of 50 results are returned.
     shared_ptr<int32_t> maxResults_ {};
     // The reserved pagination parameter. The current version does not support pagination. Omit this parameter.
     shared_ptr<string> nextToken_ {};

@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_LISTOPTIMIZERUNSREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_LISTOPTIMIZERUNSREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <map>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -13,6 +14,7 @@ namespace Models
   class ListOptimizeRunsRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ListOptimizeRunsRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(filters, filters_);
       DARABONBA_PTR_TO_JSON(maxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(nextToken, nextToken_);
       DARABONBA_PTR_TO_JSON(status, status_);
@@ -20,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(windowStartTimeEnd, windowStartTimeEnd_);
     };
     friend void from_json(const Darabonba::Json& j, ListOptimizeRunsRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(filters, filters_);
       DARABONBA_PTR_FROM_JSON(maxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(nextToken, nextToken_);
       DARABONBA_PTR_FROM_JSON(status, status_);
@@ -37,8 +40,17 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->maxResults_ == nullptr
-        && this->nextToken_ == nullptr && this->status_ == nullptr && this->windowStartTimeBegin_ == nullptr && this->windowStartTimeEnd_ == nullptr; };
+    virtual bool empty() const override { return this->filters_ == nullptr
+        && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->status_ == nullptr && this->windowStartTimeBegin_ == nullptr && this->windowStartTimeEnd_ == nullptr; };
+    // filters Field Functions 
+    bool hasFilters() const { return this->filters_ != nullptr;};
+    void deleteFilters() { this->filters_ = nullptr;};
+    inline const map<string, string> & getFilters() const { DARABONBA_PTR_GET_CONST(filters_, map<string, string>) };
+    inline map<string, string> getFilters() { DARABONBA_PTR_GET(filters_, map<string, string>) };
+    inline ListOptimizeRunsRequest& setFilters(const map<string, string> & filters) { DARABONBA_PTR_SET_VALUE(filters_, filters) };
+    inline ListOptimizeRunsRequest& setFilters(map<string, string> && filters) { DARABONBA_PTR_SET_RVALUE(filters_, filters) };
+
+
     // maxResults Field Functions 
     bool hasMaxResults() const { return this->maxResults_ != nullptr;};
     void deleteMaxResults() { this->maxResults_ = nullptr;};
@@ -75,11 +87,13 @@ namespace Models
 
 
   protected:
+    // The available filter keys are determined by the task type. For example, BenchmarkRegression supports runScope, businessStatus, and triggerSource.
+    shared_ptr<map<string, string>> filters_ {};
     // The maximum number of entries to return. Default value: 20. Maximum value: 100.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token.
     shared_ptr<string> nextToken_ {};
-    // The status used to filter results.
+    // Filters the results by status.
     shared_ptr<string> status_ {};
     // The lower bound of the window start time, in UNIX seconds.
     shared_ptr<int64_t> windowStartTimeBegin_ {};

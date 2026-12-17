@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Indicates whether a record was actually deleted. A value of true indicates that the record was deleted. A value of false indicates that the draft did not exist.
+    // Indicates whether a record was actually deleted. A value of true indicates that the record was deleted. A value of false indicates that the draft did not originally exist.
     shared_ptr<bool> deleted_ {};
-    // The request ID used to trace this call.
+    // The request ID used to trace the call.
     shared_ptr<string> requestId_ {};
   };
 

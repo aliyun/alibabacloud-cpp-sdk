@@ -247,11 +247,11 @@ namespace Models
 
 
     protected:
-      // The SPL statement for aggregation analysis.
+      // The Search Processing Language (SPL) statement for aggregation analysis.
       shared_ptr<string> aggQuery_ {};
-      // The `meta.columnTypes` field provides a mapping from column names to data types, such as string, long, double, and json.
+      // The `meta.columnTypes` parameter provides a mapping from column names to data types, such as string, long, double, and json.
       shared_ptr<vector<string>> columnTypes_ {};
-      // The number of matched log entries. For OSS sources, the actual number of sample rows is returned.
+      // The number of matched log entries. For Object Storage Service (OSS) sources, the actual number of sample rows is returned.
       shared_ptr<int32_t> count_ {};
       // The number of consumed CPU cores.
       shared_ptr<int32_t> cpuCores_ {};
@@ -259,15 +259,15 @@ namespace Models
       shared_ptr<double> cpuSec_ {};
       // The query duration in milliseconds.
       shared_ptr<int64_t> elapsedMillisecond_ {};
-      // The number of rows that failed to be processed in the preview sample. This field is omitted if it is not counted or the count is 0.
+      // The number of rows that failed to be processed in the preview sample. This parameter is omitted if it is not counted or the count is 0.
       shared_ptr<int64_t> failedRows_ {};
-      // Specifies whether an SQL query is used.
+      // Indicates whether an SQL query is used.
       shared_ptr<bool> hasSQL_ {};
-      // Specifies whether nanosecond-level ordering is enabled.
+      // Indicates whether nanosecond-level ordering is enabled.
       shared_ptr<bool> isAccurate_ {};
       // The list of result column names.
       shared_ptr<vector<string>> keys_ {};
-      // The maximum number of rows returned in the result.
+      // The maximum number of rows in the returned results.
       shared_ptr<int32_t> limited_ {};
       // The query mode identifier.
       shared_ptr<int32_t> mode_ {};
@@ -275,13 +275,13 @@ namespace Models
       shared_ptr<int64_t> processedBytes_ {};
       // The number of processed log rows.
       shared_ptr<int64_t> processedRows_ {};
-      // The SLS query progress. A value of Complete indicates that the query is completed.
+      // The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is completed.
       shared_ptr<string> progress_ {};
       // The number of bytes of scanned raw data.
       shared_ptr<int64_t> scanBytes_ {};
-      // The final output dataset schema of the pipeline. The keys are field names, and the type in the values supports text, long, double, and json. The field order is subject to keys.
+      // The dataset schema for the final output of the pipeline. The key is the field name, and the type in the value supports text, long, double, and json. The field order is subject to keys.
       shared_ptr<map<string, MetaSchemaValue>> schema_ {};
-      // The number of rows skipped in the preview sample, such as rows filtered by the processing chain. This field is omitted if it is not counted or the count is 0.
+      // The number of rows skipped in the preview sample, such as rows filtered by the processing chain. This parameter is omitted if it is not counted or the count is 0.
       shared_ptr<int64_t> skippedRows_ {};
       // The column types and aggregation information.
       shared_ptr<vector<Darabonba::Json>> terms_ {};
@@ -317,11 +317,11 @@ namespace Models
 
 
   protected:
-    // The `data` field is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.
+    // The `data` parameter is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.
     shared_ptr<vector<map<string, string>>> data_ {};
     // The query metadata.
     shared_ptr<PreviewPipelineResponseBody::Meta> meta_ {};
-    // The request ID used to locate the request during troubleshooting.
+    // The request ID, which is used to locate the request during troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 
