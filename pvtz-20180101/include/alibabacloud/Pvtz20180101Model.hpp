@@ -5,6 +5,9 @@
 #include <alibabacloud/models/AddCustomLineRequest.hpp>
 #include <alibabacloud/models/AddCustomLineResponseBody.hpp>
 #include <alibabacloud/models/AddCustomLineResponse.hpp>
+#include <alibabacloud/models/AddInboundEndpointRequest.hpp>
+#include <alibabacloud/models/AddInboundEndpointResponseBody.hpp>
+#include <alibabacloud/models/AddInboundEndpointResponse.hpp>
 #include <alibabacloud/models/AddResolverEndpointRequest.hpp>
 #include <alibabacloud/models/AddResolverEndpointResponseBody.hpp>
 #include <alibabacloud/models/AddResolverEndpointResponse.hpp>
@@ -35,6 +38,9 @@
 #include <alibabacloud/models/DeleteCustomLineRequest.hpp>
 #include <alibabacloud/models/DeleteCustomLineResponseBody.hpp>
 #include <alibabacloud/models/DeleteCustomLineResponse.hpp>
+#include <alibabacloud/models/DeleteInboundEndpointRequest.hpp>
+#include <alibabacloud/models/DeleteInboundEndpointResponseBody.hpp>
+#include <alibabacloud/models/DeleteInboundEndpointResponse.hpp>
 #include <alibabacloud/models/DeleteResolverEndpointRequest.hpp>
 #include <alibabacloud/models/DeleteResolverEndpointResponseBody.hpp>
 #include <alibabacloud/models/DeleteResolverEndpointResponse.hpp>
@@ -59,6 +65,12 @@
 #include <alibabacloud/models/DescribeCustomLinesRequest.hpp>
 #include <alibabacloud/models/DescribeCustomLinesResponseBody.hpp>
 #include <alibabacloud/models/DescribeCustomLinesResponse.hpp>
+#include <alibabacloud/models/DescribeInboundEndpointRequest.hpp>
+#include <alibabacloud/models/DescribeInboundEndpointResponseBody.hpp>
+#include <alibabacloud/models/DescribeInboundEndpointResponse.hpp>
+#include <alibabacloud/models/DescribeInboundEndpointsRequest.hpp>
+#include <alibabacloud/models/DescribeInboundEndpointsResponseBody.hpp>
+#include <alibabacloud/models/DescribeInboundEndpointsResponse.hpp>
 #include <alibabacloud/models/DescribeIntranetUserCanAnalysisVpcsRequest.hpp>
 #include <alibabacloud/models/DescribeIntranetUserCanAnalysisVpcsResponseBody.hpp>
 #include <alibabacloud/models/DescribeIntranetUserCanAnalysisVpcsResponse.hpp>
@@ -152,6 +164,13 @@
 #include <alibabacloud/models/UpdateCustomLineRequest.hpp>
 #include <alibabacloud/models/UpdateCustomLineResponseBody.hpp>
 #include <alibabacloud/models/UpdateCustomLineResponse.hpp>
+#include <alibabacloud/models/UpdateInboundEndpointRequest.hpp>
+#include <alibabacloud/models/UpdateInboundEndpointResponseBody.hpp>
+#include <alibabacloud/models/UpdateInboundEndpointResponse.hpp>
+#include <alibabacloud/models/UpdatePvtzGlobalAlertRequest.hpp>
+#include <alibabacloud/models/UpdatePvtzGlobalAlertShrinkRequest.hpp>
+#include <alibabacloud/models/UpdatePvtzGlobalAlertResponseBody.hpp>
+#include <alibabacloud/models/UpdatePvtzGlobalAlertResponse.hpp>
 #include <alibabacloud/models/UpdateRecordRemarkRequest.hpp>
 #include <alibabacloud/models/UpdateRecordRemarkResponseBody.hpp>
 #include <alibabacloud/models/UpdateRecordRemarkResponse.hpp>

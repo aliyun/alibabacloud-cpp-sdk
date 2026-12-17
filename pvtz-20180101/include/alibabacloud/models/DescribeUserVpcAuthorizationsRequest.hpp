@@ -67,16 +67,14 @@ namespace Models
 
   protected:
     // The authorization type. Valid values:
-    // 
-    // - NORMAL: A regular authorization.
-    // 
-    // - CLOUD_PRODUCT: An authorization for an Alibaba Cloud service.
+    // - NORMAL: Regular authorization.
+    // - CLOUD_PRODUCT: Cloud service authorization.
     shared_ptr<string> authType_ {};
-    // The ID of the Alibaba Cloud account that owns the authorized resources.
+    // The ID of the Alibaba Cloud account to which the authorized resources belong.
     shared_ptr<int64_t> authorizedUserId_ {};
-    // The page number. The value starts from 1. The default value is 1.
+    // The page number for paging in a paged query. Settings: the starting value is 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. The maximum value is 100. The default value is 20.
+    // The data volume per page for paging in a paged query. Settings: the maximum value is 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
   };
 

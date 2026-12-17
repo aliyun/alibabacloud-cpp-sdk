@@ -124,9 +124,9 @@ namespace Models
 
 
   protected:
-    // The end of the creation time range. This value is a UNIX timestamp.
+    // The end of the creation time range. The value is a UNIX timestamp.
     shared_ptr<int64_t> createTimestampEnd_ {};
-    // The start of the creation time range. This value is a UNIX timestamp.
+    // The start of the creation time range. The value is a UNIX timestamp.
     shared_ptr<int64_t> createTimestampStart_ {};
     // The list of creator IDs.
     shared_ptr<vector<string>> creator_ {};
@@ -134,15 +134,15 @@ namespace Models
     shared_ptr<string> ipv4_ {};
     // The language.
     shared_ptr<string> lang_ {};
-    // The name of the custom ACL.
+    // The name of the custom line.
     shared_ptr<string> name_ {};
-    // The page number. The value starts from **1**. The default value is **1**.
+    // The current page number. Pages start from **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for a paged query. The maximum value is **100**. The default value is **10**.
+    // The settings for the number of entries to return on each page during paging in a paged query. Maximum value: **100**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
-    // The end of the update time range. This value is a UNIX timestamp.
+    // The end of the update time range. The value is a UNIX timestamp.
     shared_ptr<int64_t> updateTimestampEnd_ {};
-    // The start of the update time range. This value is a UNIX timestamp.
+    // The start of the update time range. The value is a UNIX timestamp.
     shared_ptr<int64_t> updateTimestampStart_ {};
   };
 

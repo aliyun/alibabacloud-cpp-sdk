@@ -76,7 +76,7 @@ namespace Models
     protected:
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The ID of the user who owns the region. This parameter is used for cross-account synchronization.
+      // The ID of the user that owns the region. This parameter is used in cross-account synchronization scenarios.
       shared_ptr<int64_t> userId_ {};
     };
 
@@ -119,21 +119,20 @@ namespace Models
     // 
     // - en: English.
     // 
-    // Default value: en
+    // Default value: en.
     shared_ptr<string> lang_ {};
-    // The regions for synchronization.
+    // The list of regions to synchronize.
     // 
     // This parameter is required.
     shared_ptr<vector<UpdateSyncEcsHostTaskRequest::Region>> region_ {};
-    // The status of the ECS hostname sync task. Valid values:
+    // The status of the hostname synchronization task. Valid values:
     // 
-    // - ON: enables the task.
-    // 
-    // - OFF: disables the task.
+    // - ON: Enabled.
+    // - OFF: Disabled.
     // 
     // This parameter is required.
     shared_ptr<string> status_ {};
-    // The unique ID of the zone.
+    // The zone ID.
     // 
     // This parameter is required.
     shared_ptr<string> zoneId_ {};

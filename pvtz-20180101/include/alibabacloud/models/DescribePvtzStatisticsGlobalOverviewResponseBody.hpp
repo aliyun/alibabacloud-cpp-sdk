@@ -105,17 +105,17 @@ namespace Models
 
 
     protected:
-      // The average resolution latency for all VPCs with traffic analysis enabled. The average resolution latency is the average time from when an Alibaba Cloud DNS server receives a DNS query to when it returns a response.
+      // The average resolution latency across all VPCs that have network traffic analysis enabled. The average resolution latency is the average time elapsed from when the Alibaba Cloud DNS server receives a DNS query request to when it generates and returns a resolution response.
       shared_ptr<int64_t> avgResolveLatency_ {};
-      // The trend in the average resolution latency for all VPCs with traffic analysis enabled.
+      // The trend of the average resolution latency across all VPCs that have network traffic analysis enabled.
       shared_ptr<int64_t> avgResolveLatencyTrend_ {};
-      // The average resolution success rate for all VPCs with traffic analysis enabled.
+      // The average resolution success rate across all VPCs that have network traffic analysis enabled.
       shared_ptr<int64_t> avgSuccessRatio_ {};
-      // The trend in the average resolution success rate for all VPCs with traffic analysis enabled.
+      // The trend of the average resolution success rate across all VPCs that have network traffic analysis enabled.
       shared_ptr<int64_t> avgSuccessRatioTrend_ {};
-      // The total number of resolutions for all VPCs with traffic analysis enabled.
+      // The total number of DNS resolutions across all VPCs that have network traffic analysis enabled.
       shared_ptr<int64_t> totalResolveCount_ {};
-      // The trend in the resolution volume for all VPCs with traffic analysis enabled.
+      // The trend of DNS resolution volume across all VPCs that have network traffic analysis enabled.
       shared_ptr<int64_t> totalResolveCountTrend_ {};
     };
 
@@ -138,9 +138,9 @@ namespace Models
 
 
   protected:
-    // The statistical results.
+    // The statistics result.
     shared_ptr<DescribePvtzStatisticsGlobalOverviewResponseBody::Data> data_ {};
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

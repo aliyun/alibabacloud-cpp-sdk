@@ -57,17 +57,12 @@ namespace Models
 
 
   protected:
-    // A client token that is used to ensure the idempotence of the request. Generate a unique value for this parameter on your client. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
+    // The client token that is used to ensure the idempotence of the request. You can generate the parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter only supports ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
     shared_ptr<string> clientToken_ {};
-    // The built-in authoritative DNS group.
-    // 
-    // - Standard zone group: NORMAL_ZONE
-    // 
-    // - Acceleration zone group: FAST_ZONE
-    // 
-    // <props="china">
-    // 
-    // > Starting from April 30, 2025 (UTC+8), when new users of Alibaba Cloud DNS PrivateZone create a zone, the zone is set to an acceleration zone by default.
+    // The built-in authoritative location zone. Valid values:
+    // - NORMAL_ZONE: Normal zone.
+    // - FAST_ZONE: Accelerated zone.
+    // > <props="china">Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone create a zone, the zone is set to an accelerated zone by default.
     // 
     // This parameter is required.
     shared_ptr<string> dnsGroup_ {};

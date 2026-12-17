@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The unique ID of the custom line.
     shared_ptr<string> lineId_ {};
-    // The request ID.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
   };
 

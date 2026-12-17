@@ -429,67 +429,60 @@ namespace Models
   protected:
     shared_ptr<DescribeZoneInfoResponseBody::BindEdgeDnsClusters> bindEdgeDnsClusters_ {};
     shared_ptr<DescribeZoneInfoResponseBody::BindVpcs> bindVpcs_ {};
-    // The time when the zone was created.
+    // The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
     shared_ptr<string> createTime_ {};
-    // The timestamp that indicates when the zone was created.
+    // The creation timestamp.
     shared_ptr<int64_t> createTimestamp_ {};
     // The creator of the zone.
     shared_ptr<string> creator_ {};
     // The type of the creator.
     shared_ptr<string> creatorType_ {};
-    // The DNS group. Valid values:
+    // The built-in authoritative zone group. Valid values:
     // 
-    // - **NORMAL_ZONE**: Regular group
-    // 
-    // - **FAST_ZONE**: Fast group
+    // - **NORMAL_ZONE**: Standard zone group.
+    // - **FAST_ZONE**: Fast zone group.
     shared_ptr<string> dnsGroup_ {};
-    // The status of switching the DNS group for the zone. You can switch a zone between the regular and fast groups. Valid values:
+    // Indicates whether the zone is switching zone groups (between the standard zone group and the fast zone group). Valid values:
     // 
-    // - true: The DNS group is being switched.
-    // 
-    // - false: The DNS group is not being switched.
+    // - true: Switching.
+    // - false: Not switching.
     shared_ptr<bool> dnsGroupChanging_ {};
     // Indicates whether the zone is a reverse lookup zone. Valid values:
-    // 
-    // - true: The zone is a reverse lookup zone.
-    // 
-    // - false: The zone is not a reverse lookup zone.
+    // - true: Yes.
+    // - false: No.
     shared_ptr<bool> isPtr_ {};
-    // Indicates whether the recursive proxy for subdomains is enabled.
+    // Indicates whether recursive proxying for subdomains is enabled. Description:
     // 
-    // - ZONE: Disabled. If a non-existent subdomain is resolved, an NXDOMAIN response is returned to indicate that the subdomain does not exist.
+    // - ZONE: Disabled. If a query is made for a non-existent subdomain under the domain name, NXDOMAIN is returned to indicate that the subdomain does not exist.
     // 
-    // - RECORD: Enabled. If a non-existent subdomain is resolved, the system queries the forwarding and recursion modules in sequence and uses the final result to respond to the DNS query.
+    // - RECORD: Enabled. If a query is made for a non-existent subdomain under the domain name, the system queries the forwarding and recursive modules in sequence and responds with the final resolution result.
     shared_ptr<string> proxyPattern_ {};
-    // The total number of DNS records in the zone.
+    // The total number of DNS records configured for the zone.
     shared_ptr<int32_t> recordCount_ {};
-    // The remarks.
+    // The remark.
     shared_ptr<string> remark_ {};
-    // The unique ID of the request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The ID of the resource group to which the zone belongs.
     shared_ptr<string> resourceGroupId_ {};
-    // Indicates whether secondary DNS is enabled. Valid values:
+    // Indicates whether Secondary DNS is enabled. Valid values:
     // 
-    // - **true**: Enabled
-    // 
-    // - **false**: Disabled
+    // - **true**: Enabled.
+    // - **false**: Disabled.
     shared_ptr<bool> slaveDns_ {};
-    // The time when the zone was last updated.
+    // The update time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
     shared_ptr<string> updateTime_ {};
-    // The timestamp that indicates when the zone was last updated.
+    // The update timestamp.
     shared_ptr<int64_t> updateTimestamp_ {};
-    // The unique ID of the zone.
+    // The ID of the zone.
     shared_ptr<string> zoneId_ {};
     // The name of the zone.
     shared_ptr<string> zoneName_ {};
     // The tag of the zone.
     shared_ptr<string> zoneTag_ {};
-    // The type of the zone. Valid values:
-    // 
+    // The zone type. Valid values:
     // - **AUTH_ZONE**: Authoritative zone.
-    // 
-    // - **CLOUD_PRODUCT_ZONE**: Authoritative zone for a cloud product.
+    // - **CLOUD_PRODUCT_ZONE**: Cloud product authoritative zone.
     shared_ptr<string> zoneType_ {};
   };
 

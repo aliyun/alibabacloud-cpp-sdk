@@ -140,7 +140,7 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. A client generates this value to ensure that it is unique among different requests. The value can be up to 64 ASCII characters in length.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters.
     shared_ptr<string> clientToken_ {};
     // The language of the response. Valid values:
     // 
@@ -148,61 +148,54 @@ namespace Models
     // 
     // - en: English.
     // 
-    // Default value: en
+    // Default value: en.
     shared_ptr<string> lang_ {};
-    // The source of the DNS resolution request. Valid values:
+    // The source of the DNS query. Valid values:
     // 
-    // - default: The default line. This is equivalent to a global line. Configure a default line to ensure that a DNS record is returned even if no smart line is hit.
+    // - default: The default DNS line, which is equivalent to a global line. We recommend that you configure the default line as a fallback to ensure that a DNS record is returned when no intelligent line is matched.
+    // - Alibaba Cloud line: Indicates that the DNS query originates from Alibaba Cloud, including the public cloud, Finance Cloud, and Gov Cloud.
+    // - Custom line: Allows you to customize internal domain name resolution to return specific IP addresses for DNS queries from a specific CIDR block.
     // 
-    // - Alibaba Cloud line: The DNS resolution request comes from Alibaba Cloud, including Public Cloud, Alibaba Finance Cloud, and Alibaba Gov Cloud.
+    // > - Only domain names in built-in authoritative accelerated zones support adding DNS query source lines.
+    // > - To select the default resolution, enter default. For the Alibaba Cloud line and custom lines, you must enter the specified line code.
     // 
-    // - Custom line: Customize internal domain name resolution to return a specific IP address for DNS query requests from a specific IP address segment.
-    // 
-    // > * Only zones in built-in authoritative acceleration regions support adding DNS resolution request source lines.
-    // >
-    // > * To use the default line, enter "default". For Alibaba Cloud lines and custom lines, enter the specified line code. Example: aliyun_r_cn-beijing-a
+    // Example: aliyun_r_cn-beijing-a.
     shared_ptr<string> line_ {};
-    // The priority of the MX record. A smaller value indicates a higher priority. Valid values: **[1, 99]**.
+    // The priority of the MX record. A smaller value indicates a higher priority. Valid values: **[1,99]**.
     shared_ptr<int32_t> priority_ {};
-    // The remarks.
+    // The remark.
     shared_ptr<string> remark_ {};
-    // The host record. A host record is the prefix of a domain name. Common host records include www, @, \\* (for wildcard DNS), and mail (for mailboxes).
+    // The hostname record. The hostname record is the prefix of the domain name. Common values include www, @, * (wildcard DNS record), and mail (commonly used for email).
     // 
-    // For example, to resolve @.example.com, set the host record to "@", not an empty string.
+    // For example, to resolve @.example.com, set the hostname record to @ instead of leaving it empty.
     // 
     // This parameter is required.
     shared_ptr<string> rr_ {};
-    // The time to live (TTL). The unit is seconds (s). Valid values are 5, 30, 60, 3600 (1 hour), 43200 (12 hours), and 86400 (1 day). The default value is 60.
+    // The local cache time-to-live (TTL). Valid values: 5, 30, 60, 3600 (1 hour), 43200 (12 hours), and 86400 (24 hours). Unit: seconds. Default value: 60.
     shared_ptr<int32_t> ttl_ {};
-    // The type of the DNS record. The following types are supported:
+    // The type of the DNS record. Valid values:
     // 
-    // - **A**: Maps a domain name to an IPv4 address in dotted decimal notation.
-    // 
-    // - **AAAA**: Maps a domain name to an IPv6 address.
-    // 
-    // - **CNAME**: Maps a domain name to another domain name.
-    // 
-    // - **TXT**: A text record. The text can be up to 255 characters in length. TXT records are often used for Sender Policy Framework (SPF) records to prevent spam.
-    // 
-    // - **MX**: Maps a domain name to the domain name of a mail server.
-    // 
+    // - **A**: Maps the domain name to an IPv4 address in dotted-decimal format.
+    // - **AAAA**: Maps the domain name to an IPv6 address.
+    // - **CNAME**: Maps the domain name to another domain name.
+    // - **TXT**: Specifies a text string up to 255 characters in length. It is typically used for Sender Policy Framework (SPF) records to prevent spam.
+    // - **MX**: Maps the domain name to the domain name of a mail server.
     // - **PTR**: Maps an IP address to a domain name.
+    // - **SRV**: Records the server that provides a specific service. The format is priority weight port target address, with each item separated by a space.
     // 
-    // - **SRV**: Specifies the server for a specific service. The format is: Priority Weight Port Target. Separate each value with a space.
-    // 
-    // > Before adding a PTR record, configure a reverse lookup zone. For more information, see [Reverse DNS lookups and PTR records](https://help.aliyun.com/document_detail/2592976.html).
+    // > Before adding a PTR record, you must configure a reverse resolution zone. For more information, see [Reverse resolution and PTR records](https://help.aliyun.com/document_detail/2592976.html).
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};
-    // The IP address of the client.
+    // The IP address of the user.
     shared_ptr<string> userClientIp_ {};
-    // The record value. Enter a value based on the DNS record type.
+    // The record value. Specify the record value based on the DNS record type.
     // 
     // This parameter is required.
     shared_ptr<string> value_ {};
-    // The weight. Valid values are integers from 1 to 100. The default value is 1. Set different weights for each address to return addresses based on the weight ratio for DNS queries.
+    // The weight value. The value must be an integer from 1 to 100. Default value: 1. You can set different weight values for each address so that DNS queries return addresses based on the weight ratio.
     shared_ptr<int32_t> weight_ {};
-    // The ID of the zone. This is the unique identifier of the zone.
+    // The zone ID, which is the unique identifier of the zone.
     // 
     // This parameter is required.
     shared_ptr<string> zoneId_ {};

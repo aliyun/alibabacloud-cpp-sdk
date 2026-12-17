@@ -78,12 +78,13 @@ namespace Models
 
 
   protected:
+    // The network category. Valid values: INTERNET (public network) and INTRANET (internal network).
     shared_ptr<string> dnsCategory_ {};
-    // An array of IPv4 address ranges for the custom line. Specify each range in the `StartIP-EndIP` format.
+    // The list of IPv4 CIDR blocks.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> ipv4s_ {};
-    // The language of the response. Valid values: `en` and `zh`. Default value: `en`.
+    // The language.
     shared_ptr<string> lang_ {};
     // The unique ID of the custom line.
     // 

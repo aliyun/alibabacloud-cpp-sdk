@@ -289,15 +289,15 @@ namespace Models
 
   protected:
     shared_ptr<DescribeCustomLinesResponseBody::CustomLines> customLines_ {};
-    // The page number of the returned page.
+    // The current page number. Starting value: **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries returned per page.
+    // The paging Settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalItems_ {};
-    // The total number of pages returned.
+    // The total number of pages.
     shared_ptr<int32_t> totalPages_ {};
   };
 

@@ -104,15 +104,15 @@ namespace Models
     protected:
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The ID of the VPC.
+      // The VPC ID. The unique identifier of the VPC.
       shared_ptr<string> vpcId_ {};
-      // The ID of the VPC owner.
+      // The VPC owner.
       shared_ptr<string> vpcOwner_ {};
       // The VPC type. Valid values:
       // 
-      // - `STANDARD`: Standard VPC.
+      // - STANDARD: standard VPC.
       // 
-      // - `EDS`: Elastic Desktop Service VPC.
+      // - EDS: EDS workspace VPC.
       shared_ptr<string> vpcType_ {};
     };
 
@@ -187,7 +187,7 @@ namespace Models
   protected:
     // The domain name.
     shared_ptr<string> domainName_ {};
-    // The end of the query time range. This value is a UNIX timestamp in milliseconds.
+    // The end time (timestamp).
     shared_ptr<string> endTimestamp_ {};
     // The statistics module.
     shared_ptr<string> module_ {};
@@ -197,9 +197,9 @@ namespace Models
     shared_ptr<string> rcode_ {};
     // The service region.
     shared_ptr<string> serverRegion_ {};
-    // The start of the query time range. This value is a UNIX timestamp in milliseconds.
+    // The start time (timestamp).
     shared_ptr<string> startTimestamp_ {};
-    // The type of statistics to collect.
+    // The collection statistics type.
     shared_ptr<string> statisticalType_ {};
     // The zone name.
     shared_ptr<string> zoneName_ {};

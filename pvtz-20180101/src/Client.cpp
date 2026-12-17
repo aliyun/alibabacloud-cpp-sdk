@@ -2,11 +2,13 @@
 #include <alibabacloud/Pvtz20180101.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::Pvtz20180101::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
@@ -17,23 +19,10 @@ namespace Pvtz20180101
 {
 
 AlibabaCloud::Pvtz20180101::Client::Client(Config &config): OpenApiClient(config){
-  this->_endpointRule = "regional";
-  this->_endpointMap = json({
-    {"ap-northeast-1" , "pvtz.aliyuncs.com"},
-    {"cn-hangzhou" , "pvtz.aliyuncs.com"},
-    {"cn-qingdao" , "pvtz.aliyuncs.com"},
-    {"cn-zhangjiakou" , "pvtz.aliyuncs.com"},
-    {"eu-west-1" , "pvtz.aliyuncs.com"},
-    {"us-east-1" , "pvtz.aliyuncs.com"},
-    {"us-west-1" , "pvtz.aliyuncs.com"},
-    {"ap-south-1" , "pvtz.aliyuncs.com"},
-    {"me-east-1" , "pvtz.aliyuncs.com"},
-    {"cn-beijing-finance-1" , "pvtz.aliyuncs.com"},
-    {"cn-hangzhou-finance" , "pvtz.aliyuncs.com"},
-    {"cn-north-2-gov-1" , "pvtz.aliyuncs.com"},
-    {"cn-shanghai-finance-1" , "pvtz.aliyuncs.com"},
-    {"cn-shenzhen-finance-1" , "pvtz.aliyuncs.com"}
-  }).get<map<string, string>>();
+  this->_productId = "pvtz";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
+  this->_endpointRule = "central";
   checkConfig(config);
   this->_endpoint = getEndpoint("pvtz", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
 }
@@ -110,7 +99,81 @@ AddCustomLineResponse Client::addCustomLine(const AddCustomLineRequest &request)
 }
 
 /**
- * @summary You can call this operation to add an endpoint.
+ * @summary Creates an inbound endpoint.
+ *
+ * @description Creates an inbound endpoint for PrivateZone.
+ *
+ * @param request AddInboundEndpointRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AddInboundEndpointResponse
+ */
+AddInboundEndpointResponse Client::addInboundEndpointWithOptions(const AddInboundEndpointRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasIpConfig()) {
+    query["IpConfig"] = request.getIpConfig();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasSecurityGroupId()) {
+    query["SecurityGroupId"] = request.getSecurityGroupId();
+  }
+
+  if (!!request.hasSpecVersion()) {
+    query["SpecVersion"] = request.getSpecVersion();
+  }
+
+  if (!!request.hasVpcId()) {
+    query["VpcId"] = request.getVpcId();
+  }
+
+  if (!!request.hasVpcRegionId()) {
+    query["VpcRegionId"] = request.getVpcRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "AddInboundEndpoint"},
+    {"version" , "2018-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AddInboundEndpointResponse>();
+}
+
+/**
+ * @summary Creates an inbound endpoint.
+ *
+ * @description Creates an inbound endpoint for PrivateZone.
+ *
+ * @param request AddInboundEndpointRequest
+ * @return AddInboundEndpointResponse
+ */
+AddInboundEndpointResponse Client::addInboundEndpoint(const AddInboundEndpointRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return addInboundEndpointWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates an outbound endpoint.
  *
  * @param request AddResolverEndpointRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -161,7 +224,7 @@ AddResolverEndpointResponse Client::addResolverEndpointWithOptions(const AddReso
 }
 
 /**
- * @summary You can call this operation to add an endpoint.
+ * @summary Creates an outbound endpoint.
  *
  * @param request AddResolverEndpointRequest
  * @return AddResolverEndpointResponse
@@ -172,9 +235,10 @@ AddResolverEndpointResponse Client::addResolverEndpoint(const AddResolverEndpoin
 }
 
 /**
- * @summary Adds a forwarding rule.
+ * @summary Creates a forwarding rule.
  *
- * @description If the outbound VPC and the inbound VPC are the same, the IP address of the external DNS system in the forwarding rule for the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. This is because if the IP addresses are the same, a request loopback occurs and DNS resolution fails.
+ * @description #### **Precautions**
+ * If the outbound VPC and the inbound VPC are the same VPC, the IP address of the external DNS system in the forwarding rule associated with the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. Otherwise, a request loop occurs and causes resolution failures.
  *
  * @param request AddResolverRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -233,9 +297,10 @@ AddResolverRuleResponse Client::addResolverRuleWithOptions(const AddResolverRule
 }
 
 /**
- * @summary Adds a forwarding rule.
+ * @summary Creates a forwarding rule.
  *
- * @description If the outbound VPC and the inbound VPC are the same, the IP address of the external DNS system in the forwarding rule for the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. This is because if the IP addresses are the same, a request loopback occurs and DNS resolution fails.
+ * @description #### **Precautions**
+ * If the outbound VPC and the inbound VPC are the same VPC, the IP address of the external DNS system in the forwarding rule associated with the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. Otherwise, a request loop occurs and causes resolution failures.
  *
  * @param request AddResolverRuleRequest
  * @return AddResolverRuleResponse
@@ -312,9 +377,9 @@ AddUserVpcAuthorizationResponse Client::addUserVpcAuthorization(const AddUserVpc
 }
 
 /**
- * @summary Call the AddZone operation to create a built-in authoritative zone. The built-in authoritative zone can be a standard zone or an accelerated zone.
+ * @summary Creates a built-in authoritative zone, which can be added to a normal zone or an accelerated zone.
  *
- * @description Starting from April 30, 2025 (UTC+8), zones added by new users of Alibaba Cloud DNS PrivateZone are set as accelerated zones by default. Starting from <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), all built-in authoritative standard zones will be automatically switched to accelerated zones. After the switch, the number of DNS queries may increase, which can increase your costs. To reduce the increase in DNS queries caused by the absence of a local cache, [enable NSCD for your ECS instances](https://help.aliyun.com/document_detail/2592999.html).
+ * @description Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the zone Settings default to an accelerated zone. Starting <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to the accelerated zone. After the switchover, the number of parse requests may increase, resulting in higher costs. Enable [NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in parse requests caused by the lack of local cache.
  *
  * @param request AddZoneRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -373,9 +438,9 @@ AddZoneResponse Client::addZoneWithOptions(const AddZoneRequest &request, const 
 }
 
 /**
- * @summary Call the AddZone operation to create a built-in authoritative zone. The built-in authoritative zone can be a standard zone or an accelerated zone.
+ * @summary Creates a built-in authoritative zone, which can be added to a normal zone or an accelerated zone.
  *
- * @description Starting from April 30, 2025 (UTC+8), zones added by new users of Alibaba Cloud DNS PrivateZone are set as accelerated zones by default. Starting from <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), all built-in authoritative standard zones will be automatically switched to accelerated zones. After the switch, the number of DNS queries may increase, which can increase your costs. To reduce the increase in DNS queries caused by the absence of a local cache, [enable NSCD for your ECS instances](https://help.aliyun.com/document_detail/2592999.html).
+ * @description Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the zone Settings default to an accelerated zone. Starting <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to the accelerated zone. After the switchover, the number of parse requests may increase, resulting in higher costs. Enable [NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in parse requests caused by the lack of local cache.
  *
  * @param request AddZoneRequest
  * @return AddZoneResponse
@@ -386,7 +451,7 @@ AddZoneResponse Client::addZone(const AddZoneRequest &request) {
 }
 
 /**
- * @summary Call the AddZoneRecord operation to add a DNS record to an authoritative zone. Within the effective scope of the zone, the internal DNS record for a domain name overwrites its public DNS record.
+ * @summary Calls AddZoneRecord to add a built-in authoritative DNS record. Within the effective scope of resolution, the internal network DNS records of the domain name overwrite its public network DNS records.
  *
  * @param request AddZoneRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -461,7 +526,7 @@ AddZoneRecordResponse Client::addZoneRecordWithOptions(const AddZoneRecordReques
 }
 
 /**
- * @summary Call the AddZoneRecord operation to add a DNS record to an authoritative zone. Within the effective scope of the zone, the internal DNS record for a domain name overwrites its public DNS record.
+ * @summary Calls AddZoneRecord to add a built-in authoritative DNS record. Within the effective scope of resolution, the internal network DNS records of the domain name overwrite its public network DNS records.
  *
  * @param request AddZoneRecordRequest
  * @return AddZoneRecordResponse
@@ -472,10 +537,9 @@ AddZoneRecordResponse Client::addZoneRecord(const AddZoneRecordRequest &request)
 }
 
 /**
- * @summary The BindResolverRuleVpc operation associates a forwarding rule with a virtual private cloud (VPC).
+ * @summary Associates a forwarding rule with a VPC.
  *
- * @description >Notice: 
- * This operation performs a full replacement. Any existing VPC associations not included in your request will be removed. To add a new VPC, you must include the IDs of all VPCs that should remain associated.
+ * @description >Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC bindings that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.
  *
  * @param request BindResolverRuleVpcRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -514,10 +578,9 @@ BindResolverRuleVpcResponse Client::bindResolverRuleVpcWithOptions(const BindRes
 }
 
 /**
- * @summary The BindResolverRuleVpc operation associates a forwarding rule with a virtual private cloud (VPC).
+ * @summary Associates a forwarding rule with a VPC.
  *
- * @description >Notice: 
- * This operation performs a full replacement. Any existing VPC associations not included in your request will be removed. To add a new VPC, you must include the IDs of all VPCs that should remain associated.
+ * @description >Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC bindings that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.
  *
  * @param request BindResolverRuleVpcRequest
  * @return BindResolverRuleVpcResponse
@@ -528,11 +591,11 @@ BindResolverRuleVpcResponse Client::bindResolverRuleVpc(const BindResolverRuleVp
 }
 
 /**
- * @summary Binds a Zone to, or unbinds it from, one or more VPCs to define its effective scope.
+ * @summary Associates or dissociates a zone with or from a list of VPCs to set the effective scope of the zone.
  *
- * @description ##### Notes
- * We recommend binding VPCs to a Zone only after you configure all its DNS records. Otherwise, DNS queries for the domain name in the specified VPCs may fail. This issue does not occur if the subdomain recursive resolution proxy feature is enabled.
- * >Notice: This API operation performs a full overwrite. The list of VPCs provided in a request replaces all existing associated VPCs. To add a VPC, you must include the IDs of the new VPC and all existing VPCs that you want to retain.
+ * @description ##### Precautions:
+ * Set the effective scope of a zone after you configure all DNS records. If you set the effective scope when you create a zone, DNS resolution for the zone fails in the effective scope after the zone is created and before DNS records are added, unless the recursive resolution proxy for subdomains is enabled.
+ * >Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC associations that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.
  *
  * @param request BindZoneVpcRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -579,11 +642,11 @@ BindZoneVpcResponse Client::bindZoneVpcWithOptions(const BindZoneVpcRequest &req
 }
 
 /**
- * @summary Binds a Zone to, or unbinds it from, one or more VPCs to define its effective scope.
+ * @summary Associates or dissociates a zone with or from a list of VPCs to set the effective scope of the zone.
  *
- * @description ##### Notes
- * We recommend binding VPCs to a Zone only after you configure all its DNS records. Otherwise, DNS queries for the domain name in the specified VPCs may fail. This issue does not occur if the subdomain recursive resolution proxy feature is enabled.
- * >Notice: This API operation performs a full overwrite. The list of VPCs provided in a request replaces all existing associated VPCs. To add a VPC, you must include the IDs of the new VPC and all existing VPCs that you want to retain.
+ * @description ##### Precautions:
+ * Set the effective scope of a zone after you configure all DNS records. If you set the effective scope when you create a zone, DNS resolution for the zone fails in the effective scope after the zone is created and before DNS records are added, unless the recursive resolution proxy for subdomains is enabled.
+ * >Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC associations that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.
  *
  * @param request BindZoneVpcRequest
  * @return BindZoneVpcResponse
@@ -594,9 +657,9 @@ BindZoneVpcResponse Client::bindZoneVpc(const BindZoneVpcRequest &request) {
 }
 
 /**
- * @summary Modify the location of a ZONE.
+ * @summary Modifies the location zone of a zone.
  *
- * @description Starting April 30, 2025 (UTC+8), zones added by new Alibaba Cloud DNS PrivateZone users will be set to acceleration zones by default. <props="china">Starting October 30, 2025 (UTC+8)<props="intl">Starting April 30, 2026 (UTC+8), built-in authoritative zones in the standard zone group for all users will be automatically switched to the acceleration zone group. After the switch, the number of DNS requests may increase, which can result in higher usage costs. You can enable [NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in DNS requests caused by the lack of a local cache.
+ * @description Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the default Settings will be an accelerated zone. Starting <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), the built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to accelerated zones. After the switchover, the number of parse requests may increase, resulting in higher costs. [Enable NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in parse requests caused by the absence of a local cache.
  *
  * @param request ChangeZoneDnsGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -635,9 +698,9 @@ ChangeZoneDnsGroupResponse Client::changeZoneDnsGroupWithOptions(const ChangeZon
 }
 
 /**
- * @summary Modify the location of a ZONE.
+ * @summary Modifies the location zone of a zone.
  *
- * @description Starting April 30, 2025 (UTC+8), zones added by new Alibaba Cloud DNS PrivateZone users will be set to acceleration zones by default. <props="china">Starting October 30, 2025 (UTC+8)<props="intl">Starting April 30, 2026 (UTC+8), built-in authoritative zones in the standard zone group for all users will be automatically switched to the acceleration zone group. After the switch, the number of DNS requests may increase, which can result in higher usage costs. You can enable [NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in DNS requests caused by the lack of a local cache.
+ * @description Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the default Settings will be an accelerated zone. Starting <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), the built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to accelerated zones. After the switchover, the number of parse requests may increase, resulting in higher costs. [Enable NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in parse requests caused by the absence of a local cache.
  *
  * @param request ChangeZoneDnsGroupRequest
  * @return ChangeZoneDnsGroupResponse
@@ -648,7 +711,7 @@ ChangeZoneDnsGroupResponse Client::changeZoneDnsGroup(const ChangeZoneDnsGroupRe
 }
 
 /**
- * @summary You can call the CheckZoneName operation to check whether a zone name is available.
+ * @summary Checks whether a zone name can be added based on rules.
  *
  * @param request CheckZoneNameRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -687,7 +750,7 @@ CheckZoneNameResponse Client::checkZoneNameWithOptions(const CheckZoneNameReques
 }
 
 /**
- * @summary You can call the CheckZoneName operation to check whether a zone name is available.
+ * @summary Checks whether a zone name can be added based on rules.
  *
  * @param request CheckZoneNameRequest
  * @return CheckZoneNameResponse
@@ -744,7 +807,61 @@ DeleteCustomLineResponse Client::deleteCustomLine(const DeleteCustomLineRequest 
 }
 
 /**
- * @summary You can call the DeleteResolverEndpoint operation to delete an endpoint by its ID.
+ * @summary Deletes an inbound endpoint.
+ *
+ * @description Deletes an inbound endpoint.
+ *
+ * @param request DeleteInboundEndpointRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteInboundEndpointResponse
+ */
+DeleteInboundEndpointResponse Client::deleteInboundEndpointWithOptions(const DeleteInboundEndpointRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasEndpointId()) {
+    query["EndpointId"] = request.getEndpointId();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteInboundEndpoint"},
+    {"version" , "2018-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteInboundEndpointResponse>();
+}
+
+/**
+ * @summary Deletes an inbound endpoint.
+ *
+ * @description Deletes an inbound endpoint.
+ *
+ * @param request DeleteInboundEndpointRequest
+ * @return DeleteInboundEndpointResponse
+ */
+DeleteInboundEndpointResponse Client::deleteInboundEndpoint(const DeleteInboundEndpointRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteInboundEndpointWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes an endpoint based on the endpoint ID.
  *
  * @param request DeleteResolverEndpointRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -779,7 +896,7 @@ DeleteResolverEndpointResponse Client::deleteResolverEndpointWithOptions(const D
 }
 
 /**
- * @summary You can call the DeleteResolverEndpoint operation to delete an endpoint by its ID.
+ * @summary Deletes an endpoint based on the endpoint ID.
  *
  * @param request DeleteResolverEndpointRequest
  * @return DeleteResolverEndpointResponse
@@ -836,7 +953,7 @@ DeleteResolverRuleResponse Client::deleteResolverRule(const DeleteResolverRuleRe
 }
 
 /**
- * @summary Deletes a cross-account authorization based on a specified account ID and authorization type.
+ * @summary Deletes cross-account authorization based on the account ID and authorization type.
  *
  * @param request DeleteUserVpcAuthorizationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -871,7 +988,7 @@ DeleteUserVpcAuthorizationResponse Client::deleteUserVpcAuthorizationWithOptions
 }
 
 /**
- * @summary Deletes a cross-account authorization based on a specified account ID and authorization type.
+ * @summary Deletes cross-account authorization based on the account ID and authorization type.
  *
  * @param request DeleteUserVpcAuthorizationRequest
  * @return DeleteUserVpcAuthorizationResponse
@@ -882,10 +999,10 @@ DeleteUserVpcAuthorizationResponse Client::deleteUserVpcAuthorization(const Dele
 }
 
 /**
- * @summary Deletes an idle zone (built-in authoritative domain name).
+ * @summary Deletes an idle built-in authoritative zone.
  *
- * @description #### Notes
- * You must dissociate a zone from its scope before you delete it.
+ * @description #### Precautions
+ * If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.
  *
  * @param request DeleteZoneRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -928,10 +1045,10 @@ DeleteZoneResponse Client::deleteZoneWithOptions(const DeleteZoneRequest &reques
 }
 
 /**
- * @summary Deletes an idle zone (built-in authoritative domain name).
+ * @summary Deletes an idle built-in authoritative zone.
  *
- * @description #### Notes
- * You must dissociate a zone from its scope before you delete it.
+ * @description #### Precautions
+ * If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.
  *
  * @param request DeleteZoneRequest
  * @return DeleteZoneResponse
@@ -942,10 +1059,10 @@ DeleteZoneResponse Client::deleteZone(const DeleteZoneRequest &request) {
 }
 
 /**
- * @summary The DeleteZoneRecord operation deletes a DNS record by its ID.
+ * @summary Deletes a DNS record based on the record ID.
  *
- * @description #### **Notes**
- * This operation is irreversible. Deleted records cannot be recovered.
+ * @description #### **Precautions**
+ * Deleted records cannot be recovered. Proceed with caution.
  *
  * @param request DeleteZoneRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -988,10 +1105,10 @@ DeleteZoneRecordResponse Client::deleteZoneRecordWithOptions(const DeleteZoneRec
 }
 
 /**
- * @summary The DeleteZoneRecord operation deletes a DNS record by its ID.
+ * @summary Deletes a DNS record based on the record ID.
  *
- * @description #### **Notes**
- * This operation is irreversible. Deleted records cannot be recovered.
+ * @description #### **Precautions**
+ * Deleted records cannot be recovered. Proceed with caution.
  *
  * @param request DeleteZoneRecordRequest
  * @return DeleteZoneRecordResponse
@@ -1002,10 +1119,10 @@ DeleteZoneRecordResponse Client::deleteZoneRecord(const DeleteZoneRecordRequest 
 }
 
 /**
- * @summary You can call the DescribeChangeLogs operation to retrieve the operation logs for a private zone. The logs record operations related to built-in authoritative zones, cache management, forwarding management, endpoints, and DNS record queries. You can perform a fuzzy search by keywords such as behavior and content.
+ * @summary Queries the operation logs for internal DNS resolution. The operation logs record operations on built-in authoritative zones, cache management, forwarding management, service addresses, and DNS record queries. You can perform fuzzy searches by using keywords such as actions and content.
  *
  * @description #### **Limits**
- * You can query operation logs for a private zone generated within the last six months.
+ * The time limit for querying internal DNS operation logs is 6 months.
  *
  * @param request DescribeChangeLogsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1068,10 +1185,10 @@ DescribeChangeLogsResponse Client::describeChangeLogsWithOptions(const DescribeC
 }
 
 /**
- * @summary You can call the DescribeChangeLogs operation to retrieve the operation logs for a private zone. The logs record operations related to built-in authoritative zones, cache management, forwarding management, endpoints, and DNS record queries. You can perform a fuzzy search by keywords such as behavior and content.
+ * @summary Queries the operation logs for internal DNS resolution. The operation logs record operations on built-in authoritative zones, cache management, forwarding management, service addresses, and DNS record queries. You can perform fuzzy searches by using keywords such as actions and content.
  *
  * @description #### **Limits**
- * You can query operation logs for a private zone generated within the last six months.
+ * The time limit for querying internal DNS operation logs is 6 months.
  *
  * @param request DescribeChangeLogsRequest
  * @return DescribeChangeLogsResponse
@@ -1082,7 +1199,7 @@ DescribeChangeLogsResponse Client::describeChangeLogs(const DescribeChangeLogsRe
 }
 
 /**
- * @summary Retrieves the details of a custom line.
+ * @summary Queries the details of a custom line.
  *
  * @param request DescribeCustomLineInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1117,7 +1234,7 @@ DescribeCustomLineInfoResponse Client::describeCustomLineInfoWithOptions(const D
 }
 
 /**
- * @summary Retrieves the details of a custom line.
+ * @summary Queries the details of a custom line.
  *
  * @param request DescribeCustomLineInfoRequest
  * @return DescribeCustomLineInfoResponse
@@ -1128,7 +1245,7 @@ DescribeCustomLineInfoResponse Client::describeCustomLineInfo(const DescribeCust
 }
 
 /**
- * @summary Queries a list of custom lines.
+ * @summary Queries the list of custom lines.
  *
  * @param request DescribeCustomLinesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1167,7 +1284,7 @@ DescribeCustomLinesResponse Client::describeCustomLinesWithOptions(const Describ
 }
 
 /**
- * @summary Queries a list of custom lines.
+ * @summary Queries the list of custom lines.
  *
  * @param request DescribeCustomLinesRequest
  * @return DescribeCustomLinesResponse
@@ -1178,9 +1295,113 @@ DescribeCustomLinesResponse Client::describeCustomLines(const DescribeCustomLine
 }
 
 /**
- * @summary Retrieves a list of VPCs that a user can analyze.
+ * @summary Retrieves the inbound endpoint.
  *
- * @description This operation is not recommended due to its low performance. To retrieve a list of zones, call the `DescribeZones` operation. To get details about a VPC in a specific zone, call `DescribeZoneInfo` and specify the `zoneId`.
+ * @description Retrieves the inbound endpoint.
+ *
+ * @param request DescribeInboundEndpointRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeInboundEndpointResponse
+ */
+DescribeInboundEndpointResponse Client::describeInboundEndpointWithOptions(const DescribeInboundEndpointRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEndpointId()) {
+    query["EndpointId"] = request.getEndpointId();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeInboundEndpoint"},
+    {"version" , "2018-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeInboundEndpointResponse>();
+}
+
+/**
+ * @summary Retrieves the inbound endpoint.
+ *
+ * @description Retrieves the inbound endpoint.
+ *
+ * @param request DescribeInboundEndpointRequest
+ * @return DescribeInboundEndpointResponse
+ */
+DescribeInboundEndpointResponse Client::describeInboundEndpoint(const DescribeInboundEndpointRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeInboundEndpointWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the list of inbound endpoints.
+ *
+ * @description Queries the list of inbound endpoints.
+ *
+ * @param request DescribeInboundEndpointsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeInboundEndpointsResponse
+ */
+DescribeInboundEndpointsResponse Client::describeInboundEndpointsWithOptions(const DescribeInboundEndpointsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeInboundEndpoints"},
+    {"version" , "2018-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeInboundEndpointsResponse>();
+}
+
+/**
+ * @summary Queries the list of inbound endpoints.
+ *
+ * @description Queries the list of inbound endpoints.
+ *
+ * @param request DescribeInboundEndpointsRequest
+ * @return DescribeInboundEndpointsResponse
+ */
+DescribeInboundEndpointsResponse Client::describeInboundEndpoints(const DescribeInboundEndpointsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeInboundEndpointsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the list of VPCs that the user can analyze.
+ *
+ * @description This API operation has low performance and is not recommended. Use DescribeZones to retrieve the list of zones. To retrieve the details of associated VPCs, call DescribeZoneInfo based on the zone ID.
  *
  * @param request DescribeIntranetUserCanAnalysisVpcsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1235,9 +1456,9 @@ DescribeIntranetUserCanAnalysisVpcsResponse Client::describeIntranetUserCanAnaly
 }
 
 /**
- * @summary Retrieves a list of VPCs that a user can analyze.
+ * @summary Retrieves the list of VPCs that the user can analyze.
  *
- * @description This operation is not recommended due to its low performance. To retrieve a list of zones, call the `DescribeZones` operation. To get details about a VPC in a specific zone, call `DescribeZoneInfo` and specify the `zoneId`.
+ * @description This API operation has low performance and is not recommended. Use DescribeZones to retrieve the list of zones. To retrieve the details of associated VPCs, call DescribeZoneInfo based on the zone ID.
  *
  * @param request DescribeIntranetUserCanAnalysisVpcsRequest
  * @return DescribeIntranetUserCanAnalysisVpcsResponse
@@ -1248,10 +1469,11 @@ DescribeIntranetUserCanAnalysisVpcsResponse Client::describeIntranetUserCanAnaly
 }
 
 /**
- * @summary Retrieves global DNS resolution statistics for PrivateZone.
+ * @summary Queries the global overview of DNS resolution statistics for Alibaba Cloud DNS PrivateZone.
  *
- * @description #### **Usage notes**
- * This operation queries tag information only for zone resources.
+ * @description #### **Limits**
+ * - Currently, only label information of zone resources can be queried.
+ * - This operation can be invoked only by customers who are added to a whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.
  *
  * @param request DescribePvtzStatisticsGlobalOverviewRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1290,10 +1512,11 @@ DescribePvtzStatisticsGlobalOverviewResponse Client::describePvtzStatisticsGloba
 }
 
 /**
- * @summary Retrieves global DNS resolution statistics for PrivateZone.
+ * @summary Queries the global overview of DNS resolution statistics for Alibaba Cloud DNS PrivateZone.
  *
- * @description #### **Usage notes**
- * This operation queries tag information only for zone resources.
+ * @description #### **Limits**
+ * - Currently, only label information of zone resources can be queried.
+ * - This operation can be invoked only by customers who are added to a whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.
  *
  * @param request DescribePvtzStatisticsGlobalOverviewRequest
  * @return DescribePvtzStatisticsGlobalOverviewResponse
@@ -1304,10 +1527,11 @@ DescribePvtzStatisticsGlobalOverviewResponse Client::describePvtzStatisticsGloba
 }
 
 /**
- * @summary PrivateZone Resolution Trends
+ * @summary Queries the trends of PrivateZone resolution statistics.
  *
  * @description #### **Limits**
- * Currently, you can only query tags for availability zone resources.
+ * - Currently, only the tag information of zone resources can be queried.
+ * - This operation is available only to customers who have been added to the whitelist. To use this operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access.
  *
  * @param request DescribePvtzStatisticsHistoryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1370,10 +1594,11 @@ DescribePvtzStatisticsHistoryResponse Client::describePvtzStatisticsHistoryWithO
 }
 
 /**
- * @summary PrivateZone Resolution Trends
+ * @summary Queries the trends of PrivateZone resolution statistics.
  *
  * @description #### **Limits**
- * Currently, you can only query tags for availability zone resources.
+ * - Currently, only the tag information of zone resources can be queried.
+ * - This operation is available only to customers who have been added to the whitelist. To use this operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access.
  *
  * @param request DescribePvtzStatisticsHistoryRequest
  * @return DescribePvtzStatisticsHistoryResponse
@@ -1384,10 +1609,11 @@ DescribePvtzStatisticsHistoryResponse Client::describePvtzStatisticsHistory(cons
 }
 
 /**
- * @summary PrivateZone Resolution Statistics Summary
+ * @summary Queries the summary list of Alibaba Cloud DNS PrivateZone parse statistics information.
  *
  * @description #### **Limits**
- * You can only query tags for zone resources.
+ * - Currently, only label information of Zone resources can be queried.
+ * - This operation can be invoked only by customers who have been added to the whitelist. To use this operation, contact your account manager or [submit a ticket](~~recent~~) to request whitelist access permissions.
  *
  * @param request DescribePvtzStatisticsSummaryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1474,10 +1700,11 @@ DescribePvtzStatisticsSummaryResponse Client::describePvtzStatisticsSummaryWithO
 }
 
 /**
- * @summary PrivateZone Resolution Statistics Summary
+ * @summary Queries the summary list of Alibaba Cloud DNS PrivateZone parse statistics information.
  *
  * @description #### **Limits**
- * You can only query tags for zone resources.
+ * - Currently, only label information of Zone resources can be queried.
+ * - This operation can be invoked only by customers who have been added to the whitelist. To use this operation, contact your account manager or [submit a ticket](~~recent~~) to request whitelist access permissions.
  *
  * @param request DescribePvtzStatisticsSummaryRequest
  * @return DescribePvtzStatisticsSummaryResponse
@@ -1488,9 +1715,10 @@ DescribePvtzStatisticsSummaryResponse Client::describePvtzStatisticsSummary(cons
 }
 
 /**
- * @summary Provides an overview of resolution statistics for zones in PrivateZone.
+ * @summary Queries the overview of DNS parse statistics information at the zone dimension for Alibaba Cloud DNS PrivateZone.
  *
- * @description This is a low-performance operation and is not recommended. To retrieve a list of zones, use the DescribeZones operation. To get details of the VPCs bound to a zone, call the DescribeZoneInfo operation and specify the zone ID.
+ * @description - This API operation has low performance. Use DescribeZones to obtain the zone list instead. To obtain the details of attached VPCs, invoke DescribeZoneInfo with the corresponding zoneId.
+ * - This API operation is available only to customers who have been added to the whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.
  *
  * @param request DescribePvtzStatisticsZoneOverviewRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1541,9 +1769,10 @@ DescribePvtzStatisticsZoneOverviewResponse Client::describePvtzStatisticsZoneOve
 }
 
 /**
- * @summary Provides an overview of resolution statistics for zones in PrivateZone.
+ * @summary Queries the overview of DNS parse statistics information at the zone dimension for Alibaba Cloud DNS PrivateZone.
  *
- * @description This is a low-performance operation and is not recommended. To retrieve a list of zones, use the DescribeZones operation. To get details of the VPCs bound to a zone, call the DescribeZoneInfo operation and specify the zone ID.
+ * @description - This API operation has low performance. Use DescribeZones to obtain the zone list instead. To obtain the details of attached VPCs, invoke DescribeZoneInfo with the corresponding zoneId.
+ * - This API operation is available only to customers who have been added to the whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.
  *
  * @param request DescribePvtzStatisticsZoneOverviewRequest
  * @return DescribePvtzStatisticsZoneOverviewResponse
@@ -1554,7 +1783,7 @@ DescribePvtzStatisticsZoneOverviewResponse Client::describePvtzStatisticsZoneOve
 }
 
 /**
- * @summary Call the DescribeRegions operation to query a list of available regions. You can filter the list by criteria such as the scenario and VPC type.
+ * @summary Queries the list of available regions for selection, which can be filtered by scenario, VPC type, and other conditions.
  *
  * @param request DescribeRegionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1605,7 +1834,7 @@ DescribeRegionsResponse Client::describeRegionsWithOptions(const DescribeRegions
 }
 
 /**
- * @summary Call the DescribeRegions operation to query a list of available regions. You can filter the list by criteria such as the scenario and VPC type.
+ * @summary Queries the list of available regions for selection, which can be filtered by scenario, VPC type, and other conditions.
  *
  * @param request DescribeRegionsRequest
  * @return DescribeRegionsResponse
@@ -1616,7 +1845,7 @@ DescribeRegionsResponse Client::describeRegions(const DescribeRegionsRequest &re
 }
 
 /**
- * @summary Queries details about the number of requests based on conditions such as a time range.
+ * @summary Invokes DescribeRequestGraph to perform a conditional query on request volume details based on conditions such as the time range.
  *
  * @param request DescribeRequestGraphRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1675,7 +1904,7 @@ DescribeRequestGraphResponse Client::describeRequestGraphWithOptions(const Descr
 }
 
 /**
- * @summary Queries details about the number of requests based on conditions such as a time range.
+ * @summary Invokes DescribeRequestGraph to perform a conditional query on request volume details based on conditions such as the time range.
  *
  * @param request DescribeRequestGraphRequest
  * @return DescribeRequestGraphResponse
@@ -1736,7 +1965,7 @@ DescribeResolverAvailableZonesResponse Client::describeResolverAvailableZones(co
 }
 
 /**
- * @summary You can call DescribeResolverEndpoint to retrieve the details of an endpoint by its ID.
+ * @summary Retrieves the details of an endpoint based on the endpoint ID.
  *
  * @param request DescribeResolverEndpointRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1771,7 +2000,7 @@ DescribeResolverEndpointResponse Client::describeResolverEndpointWithOptions(con
 }
 
 /**
- * @summary You can call DescribeResolverEndpoint to retrieve the details of an endpoint by its ID.
+ * @summary Retrieves the details of an endpoint based on the endpoint ID.
  *
  * @param request DescribeResolverEndpointRequest
  * @return DescribeResolverEndpointResponse
@@ -1782,7 +2011,7 @@ DescribeResolverEndpointResponse Client::describeResolverEndpoint(const Describe
 }
 
 /**
- * @summary You can call DescribeResolverEndpoints to retrieve a list of endpoints.
+ * @summary Queries a list of endpoints.
  *
  * @param request DescribeResolverEndpointsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1833,7 +2062,7 @@ DescribeResolverEndpointsResponse Client::describeResolverEndpointsWithOptions(c
 }
 
 /**
- * @summary You can call DescribeResolverEndpoints to retrieve a list of endpoints.
+ * @summary Queries a list of endpoints.
  *
  * @param request DescribeResolverEndpointsRequest
  * @return DescribeResolverEndpointsResponse
@@ -1844,7 +2073,7 @@ DescribeResolverEndpointsResponse Client::describeResolverEndpoints(const Descri
 }
 
 /**
- * @summary Call the DescribeResolverRule operation to retrieve the details of a forwarding rule.
+ * @summary Queries the details of a forwarding rule by forwarding rule ID.
  *
  * @param request DescribeResolverRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1879,7 +2108,7 @@ DescribeResolverRuleResponse Client::describeResolverRuleWithOptions(const Descr
 }
 
 /**
- * @summary Call the DescribeResolverRule operation to retrieve the details of a forwarding rule.
+ * @summary Queries the details of a forwarding rule by forwarding rule ID.
  *
  * @param request DescribeResolverRuleRequest
  * @return DescribeResolverRuleResponse
@@ -1890,7 +2119,7 @@ DescribeResolverRuleResponse Client::describeResolverRule(const DescribeResolver
 }
 
 /**
- * @summary Describes one or more forwarding rules.
+ * @summary Queries a list of forwarding rules.
  *
  * @param request DescribeResolverRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1941,7 +2170,7 @@ DescribeResolverRulesResponse Client::describeResolverRulesWithOptions(const Des
 }
 
 /**
- * @summary Describes one or more forwarding rules.
+ * @summary Queries a list of forwarding rules.
  *
  * @param request DescribeResolverRulesRequest
  * @return DescribeResolverRulesResponse
@@ -2146,7 +2375,7 @@ DescribeUserServiceStatusResponse Client::describeUserServiceStatus(const Descri
 }
 
 /**
- * @summary Call the DescribeUserVpcAuthorizations operation to retrieve a list of cross-account authorizations.
+ * @summary Queries the cross-account authorizations.
  *
  * @param request DescribeUserVpcAuthorizationsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2189,7 +2418,7 @@ DescribeUserVpcAuthorizationsResponse Client::describeUserVpcAuthorizationsWithO
 }
 
 /**
- * @summary Call the DescribeUserVpcAuthorizations operation to retrieve a list of cross-account authorizations.
+ * @summary Queries the cross-account authorizations.
  *
  * @param request DescribeUserVpcAuthorizationsRequest
  * @return DescribeUserVpcAuthorizationsResponse
@@ -2200,7 +2429,7 @@ DescribeUserVpcAuthorizationsResponse Client::describeUserVpcAuthorizations(cons
 }
 
 /**
- * @summary Call the DescribeZoneInfo operation to retrieve the details of a specified built-in authoritative zone. The details include the list of VPCs that are bound to the zone.
+ * @summary Queries the details of a specified built-in authoritative zone, including the list of VPCs associated with the zone.
  *
  * @param request DescribeZoneInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2235,7 +2464,7 @@ DescribeZoneInfoResponse Client::describeZoneInfoWithOptions(const DescribeZoneI
 }
 
 /**
- * @summary Call the DescribeZoneInfo operation to retrieve the details of a specified built-in authoritative zone. The details include the list of VPCs that are bound to the zone.
+ * @summary Queries the details of a specified built-in authoritative zone, including the list of VPCs associated with the zone.
  *
  * @param request DescribeZoneInfoRequest
  * @return DescribeZoneInfoResponse
@@ -2288,7 +2517,7 @@ DescribeZoneRecordResponse Client::describeZoneRecord(const DescribeZoneRecordRe
 }
 
 /**
- * @summary You can call DescribeZoneRecords to query DNS records for a zone.
+ * @summary Queries the DNS records.
  *
  * @param request DescribeZoneRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2347,7 +2576,7 @@ DescribeZoneRecordsResponse Client::describeZoneRecordsWithOptions(const Describ
 }
 
 /**
- * @summary You can call DescribeZoneRecords to query DNS records for a zone.
+ * @summary Queries the DNS records.
  *
  * @param request DescribeZoneRecordsRequest
  * @return DescribeZoneRecordsResponse
@@ -2408,7 +2637,7 @@ DescribeZoneVpcTreeResponse Client::describeZoneVpcTree(const DescribeZoneVpcTre
 }
 
 /**
- * @summary You can call the DescribeZones operation to query a list of zones available to your account.
+ * @summary Queries the zones of the current user.
  *
  * @param request DescribeZonesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2479,7 +2708,7 @@ DescribeZonesResponse Client::describeZonesWithOptions(const DescribeZonesReques
 }
 
 /**
- * @summary You can call the DescribeZones operation to query a list of zones available to your account.
+ * @summary Queries the zones of the current user.
  *
  * @param request DescribeZonesRequest
  * @return DescribeZonesResponse
@@ -2618,7 +2847,7 @@ MoveResourceGroupResponse Client::moveResourceGroup(const MoveResourceGroupReque
 }
 
 /**
- * @summary Searches for custom access control lists (ACLs).
+ * @summary Searches for custom lines.
  *
  * @param request SearchCustomLinesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2685,7 +2914,7 @@ SearchCustomLinesResponse Client::searchCustomLinesWithOptions(const SearchCusto
 }
 
 /**
- * @summary Searches for custom access control lists (ACLs).
+ * @summary Searches for custom lines.
  *
  * @param request SearchCustomLinesRequest
  * @return SearchCustomLinesResponse
@@ -2754,10 +2983,10 @@ SetProxyPatternResponse Client::setProxyPattern(const SetProxyPatternRequest &re
 }
 
 /**
- * @summary Sets the weight enabling status.
+ * @summary Sets the weight enablement status.
  *
  * @description #### Precautions
- * Built-in authoritative domain names that have configured domain name effective scopes must first be dissociated from the domain name effective scope before they can be deleted.
+ * You must dissociate a built-in authoritative domain name from its effective domain name scope before you can delete it.
  *
  * @param request SetZoneLbaStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2816,10 +3045,10 @@ SetZoneLbaStatusResponse Client::setZoneLbaStatusWithOptions(const SetZoneLbaSta
 }
 
 /**
- * @summary Sets the weight enabling status.
+ * @summary Sets the weight enablement status.
  *
  * @description #### Precautions
- * Built-in authoritative domain names that have configured domain name effective scopes must first be dissociated from the domain name effective scope before they can be deleted.
+ * You must dissociate a built-in authoritative domain name from its effective domain name scope before you can delete it.
  *
  * @param request SetZoneLbaStatusRequest
  * @return SetZoneLbaStatusResponse
@@ -3074,7 +3303,135 @@ UpdateCustomLineResponse Client::updateCustomLine(const UpdateCustomLineRequest 
 }
 
 /**
- * @summary You can call the UpdateRecordRemark operation to modify the remarks of a DNS record based on its ID.
+ * @summary Modifies an inbound endpoint.
+ *
+ * @description #### **Precautions**
+ * Modifying DNS records for regular zone domain names takes effect only after the TTL expires. Modifying DNS records for accelerated zone domain names takes effect immediately and is not affected by the TTL value.
+ *
+ * @param request UpdateInboundEndpointRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateInboundEndpointResponse
+ */
+UpdateInboundEndpointResponse Client::updateInboundEndpointWithOptions(const UpdateInboundEndpointRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasEndpointId()) {
+    query["EndpointId"] = request.getEndpointId();
+  }
+
+  if (!!request.hasIpConfig()) {
+    query["IpConfig"] = request.getIpConfig();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateInboundEndpoint"},
+    {"version" , "2018-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateInboundEndpointResponse>();
+}
+
+/**
+ * @summary Modifies an inbound endpoint.
+ *
+ * @description #### **Precautions**
+ * Modifying DNS records for regular zone domain names takes effect only after the TTL expires. Modifying DNS records for accelerated zone domain names takes effect immediately and is not affected by the TTL value.
+ *
+ * @param request UpdateInboundEndpointRequest
+ * @return UpdateInboundEndpointResponse
+ */
+UpdateInboundEndpointResponse Client::updateInboundEndpoint(const UpdateInboundEndpointRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateInboundEndpointWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the global alert configuration for private DNS resolution.
+ *
+ * @param tmpReq UpdatePvtzGlobalAlertRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdatePvtzGlobalAlertResponse
+ */
+UpdatePvtzGlobalAlertResponse Client::updatePvtzGlobalAlertWithOptions(const UpdatePvtzGlobalAlertRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdatePvtzGlobalAlertShrinkRequest request = UpdatePvtzGlobalAlertShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAlertConfig()) {
+    request.setAlertConfigShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAlertConfig(), "AlertConfig", "json"));
+  }
+
+  if (!!tmpReq.hasAlertGroup()) {
+    request.setAlertGroupShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAlertGroup(), "AlertGroup", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAcceptLanguage()) {
+    query["AcceptLanguage"] = request.getAcceptLanguage();
+  }
+
+  if (!!request.hasAlertConfigShrink()) {
+    query["AlertConfig"] = request.getAlertConfigShrink();
+  }
+
+  if (!!request.hasAlertGroupShrink()) {
+    query["AlertGroup"] = request.getAlertGroupShrink();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdatePvtzGlobalAlert"},
+    {"version" , "2018-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdatePvtzGlobalAlertResponse>();
+}
+
+/**
+ * @summary Updates the global alert configuration for private DNS resolution.
+ *
+ * @param request UpdatePvtzGlobalAlertRequest
+ * @return UpdatePvtzGlobalAlertResponse
+ */
+UpdatePvtzGlobalAlertResponse Client::updatePvtzGlobalAlert(const UpdatePvtzGlobalAlertRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updatePvtzGlobalAlertWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the remark of a DNS record based on the DNS record ID.
  *
  * @param request UpdateRecordRemarkRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3117,7 +3474,7 @@ UpdateRecordRemarkResponse Client::updateRecordRemarkWithOptions(const UpdateRec
 }
 
 /**
- * @summary You can call the UpdateRecordRemark operation to modify the remarks of a DNS record based on its ID.
+ * @summary Updates the remark of a DNS record based on the DNS record ID.
  *
  * @param request UpdateRecordRemarkRequest
  * @return UpdateRecordRemarkResponse
@@ -3244,7 +3601,7 @@ UpdateResolverRuleResponse Client::updateResolverRule(const UpdateResolverRuleRe
 }
 
 /**
- * @summary Call the UpdateSyncEcsHostTask operation to add or update a hostname sync task.
+ * @summary Creates or updates a hostname synchronization task.
  *
  * @param request UpdateSyncEcsHostTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3287,7 +3644,7 @@ UpdateSyncEcsHostTaskResponse Client::updateSyncEcsHostTaskWithOptions(const Upd
 }
 
 /**
- * @summary Call the UpdateSyncEcsHostTask operation to add or update a hostname sync task.
+ * @summary Creates or updates a hostname synchronization task.
  *
  * @param request UpdateSyncEcsHostTaskRequest
  * @return UpdateSyncEcsHostTaskResponse
@@ -3386,9 +3743,9 @@ UpdateZoneRecordResponse Client::updateZoneRecord(const UpdateZoneRecordRequest 
 }
 
 /**
- * @summary Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.
+ * @summary Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.
  *
- * @description Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.
+ * @description Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.
  *
  * @param request UpdateZoneRecordWeightRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3431,9 +3788,9 @@ UpdateZoneRecordWeightResponse Client::updateZoneRecordWeightWithOptions(const U
 }
 
 /**
- * @summary Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.
+ * @summary Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.
  *
- * @description Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.
+ * @description Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.
  *
  * @param request UpdateZoneRecordWeightRequest
  * @return UpdateZoneRecordWeightResponse

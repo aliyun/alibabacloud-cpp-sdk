@@ -96,7 +96,7 @@ namespace Models
     protected:
       // The destination IP address.
       shared_ptr<string> ip_ {};
-      // The destination port.
+      // The destination port number.
       shared_ptr<int32_t> port_ {};
     };
 
@@ -174,21 +174,21 @@ namespace Models
 
 
     protected:
-      // The region ID.
+      // The ID of the region.
       shared_ptr<string> regionId_ {};
       // The name of the region.
       shared_ptr<string> regionName_ {};
       // The VPC ID.
       shared_ptr<string> vpcId_ {};
-      // The VPC name.
+      // The name of the VPC.
       shared_ptr<string> vpcName_ {};
       // The type of the VPC. Valid values:
       // 
-      // - STANDARD: A standard VPC.
+      // - STANDARD: standard VPC.
       // 
-      // - EDS: An Elastic Desktop Service (EDS) workspace VPC.
+      // - EDS: Elastic Desktop Service (EDS) workspace VPC.
       shared_ptr<string> vpcType_ {};
-      // The ID of the user to which the VPC belongs.
+      // The ID of the VPC owner.
       shared_ptr<string> vpcUserId_ {};
     };
 
@@ -239,8 +239,11 @@ namespace Models
 
 
     protected:
+      // The ID of the self-managed DNS cluster.
       shared_ptr<string> clusterId_ {};
+      // The name of the self-managed DNS cluster.
       shared_ptr<string> clusterName_ {};
+      // The ID of the owner of the self-managed DNS cluster.
       shared_ptr<int64_t> clusterUserId_ {};
     };
 
@@ -353,32 +356,33 @@ namespace Models
 
 
   protected:
+    // The list of associated self-managed DNS clusters.
     shared_ptr<vector<DescribeResolverRuleResponseBody::BindEdgeDnsClusters>> bindEdgeDnsClusters_ {};
-    // A list of Virtual Private Clouds (VPCs) that are associated with the forwarding rule.
+    // The list of VPCs associated with the forwarding rule.
     shared_ptr<vector<DescribeResolverRuleResponseBody::BindVpcs>> bindVpcs_ {};
-    // The time when the rule was created.
+    // The creation time. The format is yyyy-MM-dd HH:mm:ss.
     shared_ptr<string> createTime_ {};
-    // The timestamp that indicates when the rule was created.
+    // The creation timestamp.
     shared_ptr<int64_t> createTimestamp_ {};
-    // The endpoint ID.
+    // The ID of the endpoint.
     shared_ptr<string> endpointId_ {};
     // The name of the endpoint.
     shared_ptr<string> endpointName_ {};
-    // A list of destination IP addresses.
+    // The list of destination IP addresses.
     shared_ptr<vector<DescribeResolverRuleResponseBody::ForwardIps>> forwardIps_ {};
-    // The forwarding rule ID.
+    // The ID of the forwarding rule.
     shared_ptr<string> id_ {};
     // The name of the forwarding rule.
     shared_ptr<string> name_ {};
-    // The unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The type of the forwarding rule. The only valid value is OUTBOUND, which indicates that traffic is forwarded to an external IP address.
+    // The type of the forwarding rule. Only forwarding to external IP addresses is supported. Valid values:
     // 
-    // OUTBOUND: Forwards to an external IP.
+    // OUTBOUND: forwards traffic to external IP addresses.
     shared_ptr<string> type_ {};
-    // The time when the rule was last updated.
+    // The update time. The format is yyyy-MM-dd HH:mm:ss.
     shared_ptr<string> updateTime_ {};
-    // The timestamp that indicates when the rule was last updated.
+    // The update timestamp.
     shared_ptr<int64_t> updateTimestamp_ {};
     // The name of the forwarding zone.
     shared_ptr<string> zoneName_ {};

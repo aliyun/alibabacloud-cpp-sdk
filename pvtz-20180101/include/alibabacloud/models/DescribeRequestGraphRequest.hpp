@@ -103,23 +103,21 @@ namespace Models
 
 
   protected:
-    // The data ID. This parameter is used with BizType.
+    // The data ID. This parameter is used together with BizType:
     // 
     // - If BizType is set to AUTH_ZONE, set this parameter to the zone ID.
-    // 
     // - If BizType is set to RESOLVER_RULE, set this parameter to the forwarding rule ID.
     shared_ptr<string> bizId_ {};
     // The business type. Valid values:
     // 
-    // - AUTH_ZONE: An authoritative zone.
-    // 
-    // - RESOLVER_RULE: A forwarding rule.
+    // - AUTH_ZONE: Authoritative zone.
+    // - RESOLVER_RULE: Forwarding rule.
     shared_ptr<string> bizType_ {};
-    // The end of the time range to query. This is a UNIX timestamp.
+    // The end time (timestamp).
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTimestamp_ {};
-    // The language of the response. Valid values:
+    // The language of the returned values. Valid values:
     // 
     // - zh: Chinese.
     // 
@@ -127,17 +125,16 @@ namespace Models
     // 
     // Default value: en.
     shared_ptr<string> lang_ {};
-    // The start of the time range to query. This is a UNIX timestamp.
+    // The start time (timestamp).
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTimestamp_ {};
-    // The user\\"s IP address.
+    // The IP address of the user.
     shared_ptr<string> userClientIp_ {};
-    // The ID of the Virtual Private Cloud (VPC).
+    // The VPC ID.
     shared_ptr<string> vpcId_ {};
     // The zone ID.
-    // 
-    // > To query the number of requests for a zone, specify either ZoneId or both BizType and BizId.
+    // >When querying the request volume data for a zone, you can specify either ZoneId or the combination of BizType and BizId.
     shared_ptr<string> zoneId_ {};
   };
 

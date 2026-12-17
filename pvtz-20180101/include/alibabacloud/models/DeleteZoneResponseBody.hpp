@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The unique ID of the request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The unique ID of the zone.
+    // The zone ID, which uniquely identifies the zone.
     shared_ptr<string> zoneId_ {};
   };
 

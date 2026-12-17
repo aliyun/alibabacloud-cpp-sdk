@@ -100,9 +100,13 @@ namespace Models
 
 
     protected:
+      // The ID of the region where the VPC resides.
       shared_ptr<string> regionId_ {};
+      // The ID of the VPC.
       shared_ptr<string> vpcId_ {};
+      // The type of the VPC.
       shared_ptr<string> vpcType_ {};
+      // The ID of the user to which the VPC belongs.
       shared_ptr<int64_t> vpcUserId_ {};
     };
 
@@ -144,13 +148,12 @@ namespace Models
 
 
     protected:
-      // The IP address of the destination server.
-      // 
-      // > The IP addresses in the following ranges are reserved by the system and cannot be used as the IP addresses of external DNS systems: 100.100.2.136 to 100.100.2.138 and 100.100.2.116 to 100.100.2.118.
+      // The IP address of the forwarding destination.
+      // > IP addresses in the following CIDR blocks are reserved for the system and cannot be configured as IP addresses of the external DNS system: 100.100.2.136 to 100.100.2.138, and 100.100.2.116 to 100.100.2.118.
       // 
       // This parameter is required.
       shared_ptr<string> ip_ {};
-      // The port number of the destination server.
+      // The port number of the forwarding destination.
       // 
       // This parameter is required.
       shared_ptr<int32_t> port_ {};
@@ -184,6 +187,7 @@ namespace Models
 
 
     protected:
+      // The ID of the self-managed DNS cluster.
       shared_ptr<string> clusterId_ {};
     };
 
@@ -253,12 +257,12 @@ namespace Models
 
 
   protected:
+    // The list of self-managed DNS clusters associated with the forwarding rule.
     shared_ptr<vector<AddResolverRuleRequest::EdgeDnsClusters>> edgeDnsClusters_ {};
-    // The ID of the outbound endpoint. The outbound endpoint forwards DNS queries to the specified destination IP addresses.
+    // The ID of the outbound endpoint. The outbound endpoint is used to forward DNS query traffic to the IP addresses specified in the destination IP address list.
     shared_ptr<string> endpointId_ {};
-    // The IP addresses and ports of the destination servers in the external DNS system to which DNS queries are forwarded. You can specify up to **6** destination servers. Both private and public IP addresses are supported.
-    // 
-    // > If you specify public IP addresses for the external DNS servers, and the Elastic Compute Service (ECS) instances in the VPC of the outbound endpoint do not have public IP addresses, enable a NAT Gateway and configure SNAT entries.
+    // The IP addresses and ports of the external DNS system. The IP addresses and ports of the destination servers to which DNS query traffic is forwarded. You can specify up to **6** IP addresses and ports. Both private and private IP addresses are supported.
+    // > If the external DNS server you specify uses a private IP address and the ECS instances in the VPC of the outbound endpoint do not have private IP addresses, activate a NAT gateway and configure SNAT entries for the VPC NAT gateway.
     // 
     // This parameter is required.
     shared_ptr<vector<AddResolverRuleRequest::ForwardIp>> forwardIp_ {};
@@ -270,14 +274,15 @@ namespace Models
     // 
     // Default value: en.
     shared_ptr<string> lang_ {};
-    // The name of the forwarding rule. Name the rule as needed.
+    // The name of the forwarding rule. Specify a name based on your business requirements and the business meaning.
     shared_ptr<string> name_ {};
-    // The type of the forwarding rule. The only valid value is OUTBOUND. This value indicates that DNS queries are forwarded to an external IP address.
-    // 
+    // The type of the forwarding rule. Valid values:
+    // - OUTBOUND: Forwards DNS queries to external IP addresses. Currently, this is the only supported value.
     // > You cannot change this value after the forwarding rule is created.
     shared_ptr<string> type_ {};
+    // The list of VPCs associated with the forwarding rule.
     shared_ptr<vector<AddResolverRuleRequest::Vpcs>> vpcs_ {};
-    // The domain name (zone) for which you want to forward DNS queries.
+    // The domain name (zone) for which DNS resolution requests need to be forwarded.
     // 
     // > You cannot change this value after the forwarding rule is created.
     // 

@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // A client token used to ensure the idempotence of a request. The client generates this value, which must be unique across different requests. The token can be up to 64 ASCII characters in length.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can be up to 64 ASCII characters in length.
     shared_ptr<string> clientToken_ {};
     // The language of the response. Valid values:
     // 
@@ -76,11 +76,11 @@ namespace Models
     // 
     // Default value: en.
     shared_ptr<string> lang_ {};
-    // The ID of the DNS record.
+    // The DNS record ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> recordId_ {};
-    // The remarks.
+    // The remark. The value can be up to 50 characters in length.
     shared_ptr<string> remark_ {};
   };
 

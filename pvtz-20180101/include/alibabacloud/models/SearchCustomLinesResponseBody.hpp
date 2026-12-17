@@ -289,9 +289,9 @@ namespace Models
 
   protected:
     shared_ptr<SearchCustomLinesResponseBody::CustomLines> customLines_ {};
-    // The page number. The default value is 1.
+    // The current page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for a paged query. The maximum value is **100**. The default value is **10**.
+    // The settings for the number of entries to return on each page during paging in a paged query. Maximum value: **100**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};

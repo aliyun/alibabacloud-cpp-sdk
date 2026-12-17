@@ -56,7 +56,7 @@ namespace Models
     // 
     // Default value: en.
     shared_ptr<string> lang_ {};
-    // The user\\"s IP address.
+    // The user\"s IP address.
     shared_ptr<string> userClientIp_ {};
   };
 

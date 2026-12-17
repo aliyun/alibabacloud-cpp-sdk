@@ -92,15 +92,17 @@ namespace Models
     protected:
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The VPC ID.
+      // VPC ID。
       shared_ptr<string> vpcId_ {};
-      // The ID of the Alibaba Cloud account to which the VPC belongs.
+      // The VPC owner.
       shared_ptr<string> vpcOwner_ {};
-      // The type of the VPC. Valid values:
+      // The VPC type.
       // 
-      // - **STANDARD**: standard VPC
+      // Valid values:
       // 
-      // - **EDS**: Elastic Desktop Service (EDS) VPC
+      // - **STANDARD**: standard VPC.
+      // 
+      // - **EDS**: Elastic Desktop Service workspace VPC.
       shared_ptr<string> vpcType_ {};
     };
 
@@ -132,9 +134,9 @@ namespace Models
   protected:
     // The network parameters.
     shared_ptr<vector<DescribePvtzStatisticsGlobalOverviewRequest::NetworkParams>> networkParams_ {};
-    // The statistical period. Valid values: `DAY`, `WEEK`, and `MONTH`.
+    // The statistical period.
     shared_ptr<string> overviewPeriod_ {};
-    // The region.
+    // The service region.
     shared_ptr<string> serverRegion_ {};
   };
 

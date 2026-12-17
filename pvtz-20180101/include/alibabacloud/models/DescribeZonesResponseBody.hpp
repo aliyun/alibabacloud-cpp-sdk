@@ -412,7 +412,7 @@ namespace Models
 
 
   protected:
-    // The page number of the returned data.
+    // The page number of the returned page.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries returned per page.
     shared_ptr<int32_t> pageSize_ {};

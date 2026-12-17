@@ -50,13 +50,13 @@ namespace Models
   protected:
     // The language of the response. Valid values:
     // 
-    // - **zh**: Chinese.
+    // * **zh**: Chinese.
     // 
-    // - **en**: English.
+    // * **en**: English.
     // 
-    // Default: **en**
+    // Default value: **en**.
     shared_ptr<string> lang_ {};
-    // The unique ID of the zone.
+    // The ID of the zone.
     // 
     // This parameter is required.
     shared_ptr<string> zoneId_ {};

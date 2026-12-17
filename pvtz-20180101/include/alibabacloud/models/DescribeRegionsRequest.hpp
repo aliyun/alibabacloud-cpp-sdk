@@ -86,21 +86,19 @@ namespace Models
   protected:
     // The supported language. Valid values:
     // 
-    // - zh-CN: Chinese
-    // 
-    // - en-US: English
+    // - zh-CN: Chinese.
+    // - en-US: English.
     // 
     // Default value: en-US.
-    // 
     // > This parameter has a higher priority than Lang.
     shared_ptr<string> acceptLanguage_ {};
-    // The ID of the Alibaba Cloud account to which the authorized resources belong.
+    // The ID of the Alibaba Cloud account to which the authorized resource belongs.
     shared_ptr<int64_t> authorizedUserId_ {};
     // The language of the response. Valid values:
     // 
-    // - **zh**: Chinese.
+    // * **zh**: Chinese.
     // 
-    // - **en**: English.
+    // * **en**: English.
     // 
     // Default value: **en**.
     // 
@@ -108,19 +106,18 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The scenario. Valid values:
     // 
-    // - AUTH: built-in authoritative server
-    // 
-    // - FWD: forwarding management
-    // 
-    // - RA: traffic analysis
+    // - AUTH: built-in authoritative DNS.
+    // - FWD: forwarding management.
+    // - RA: network traffic analysis.
     shared_ptr<string> scene_ {};
     // The IP address of the user.
     shared_ptr<string> userClientIp_ {};
-    // The type of the VPC. Valid values:
+    // The VPC type. Valid values:
     // 
     // - STANDARD: standard VPC.
     // 
-    // - EDS: Elastic Desktop Service (EDS) VPC.
+    // - EDS: EDS workspace VPC.
+    // Default value: STANDARD.
     shared_ptr<string> vpcType_ {};
   };
 

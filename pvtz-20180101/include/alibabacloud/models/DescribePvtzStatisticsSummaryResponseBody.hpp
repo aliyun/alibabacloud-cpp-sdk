@@ -225,43 +225,41 @@ namespace Models
 
 
     protected:
-      // The UNIX timestamp for the start of the current statistical period, rounded down to the minute.
+      // The start time of the current period (the 0th second of the minute).
       shared_ptr<int64_t> aggrTimestamp_ {};
-      // The total number of requests.
+      // The total number of tasks.
       shared_ptr<int64_t> count_ {};
       // The domain name.
       shared_ptr<string> domainName_ {};
       // The fluctuation rate.
       shared_ptr<int32_t> fluctuationValue_ {};
-      // The average resolution latency, in milliseconds (ms).
+      // The average resolution latency, in ms.
       shared_ptr<int64_t> latency_ {};
       // The resolution line.
       shared_ptr<string> line_ {};
       // The statistics module.
       shared_ptr<string> module_ {};
-      // The value from the previous statistical period.
+      // The value of the previous period.
       shared_ptr<int64_t> previousCount_ {};
       // The protocol type.
       shared_ptr<string> protocol_ {};
-      // The DNS query type.
+      // The request record type.
       shared_ptr<string> qtype_ {};
-      // The success rate.
+      // The success rate or ratio.
       shared_ptr<int64_t> ratio_ {};
       // The DNS response code.
       shared_ptr<string> rcode_ {};
-      // The source IP address of the request.
+      // The request source IP address.
       shared_ptr<string> sourceIp_ {};
-      // The source ISP of the request.
+      // The ISP of the request source.
       shared_ptr<string> sourceIsp_ {};
-      // The source region of the request.
+      // The source region of the product.
       shared_ptr<string> sourceRegion_ {};
-      // The VPC ID.
+      // VPC ID。
       shared_ptr<string> vpcId_ {};
-      // The ID of the zone. The operation\\"s behavior depends on whether you specify this parameter:
-      // 
-      // - If you specify a ZoneId, the operation returns the change log of DNS records for that zone.<br>
-      // 
-      // - If you omit ZoneId, the operation returns the change log of all zone operations and DNS resolution changes for all zones in your account.
+      // The zone ID. Whether this parameter is empty:<br>
+      // - If ZoneId is not empty, the DNS record change logs of the current zone are returned.<br>
+      // - If ZoneId is empty, the operation logs and DNS record change logs of all zones under the current account are returned.
       shared_ptr<string> zoneId_ {};
       // The zone name.
       shared_ptr<string> zoneName_ {};
@@ -316,11 +314,11 @@ namespace Models
   protected:
     // The current page number.
     shared_ptr<int32_t> curPage_ {};
-    // A list of statistical entries for the current page.
+    // The pagination data.
     shared_ptr<vector<DescribePvtzStatisticsSummaryResponseBody::PageData>> pageData_ {};
-    // The number of entries per page. The maximum value is **100**. The default value is **10**.
+    // The number of entries per page for paging. Maximum value: **100**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalPage_ {};

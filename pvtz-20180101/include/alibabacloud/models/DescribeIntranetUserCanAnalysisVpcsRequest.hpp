@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // The network type.
+    // The query type.
     shared_ptr<string> networkType_ {};
-    // The page number.
+    // The current page number of the returned data.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The page size.
     shared_ptr<int32_t> pageSize_ {};
-    // The level in the query hierarchy. For example, you can query for VPCs that belong to a specific cloud account.
+    // The query level, such as a specific VPC under an account.
     shared_ptr<int32_t> queryTreeLevel_ {};
-    // The region ID.
+    // The region ID, returned when the query level is region.
     shared_ptr<string> regionId_ {};
-    // The owner of the VPC.
+    // The VPC owner.
     shared_ptr<int64_t> vpcOwner_ {};
-    // The VPC type.
+    // The VPC type, returned when the query level is VPC type.
     shared_ptr<string> vpcType_ {};
   };
 

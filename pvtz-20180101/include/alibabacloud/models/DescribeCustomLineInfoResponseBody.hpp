@@ -143,40 +143,35 @@ namespace Models
 
 
   protected:
-    // The creation time.
+    // The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
     shared_ptr<string> createTime_ {};
-    // The creation timestamp in milliseconds.
+    // The creation timestamp.
     shared_ptr<int64_t> createTimestamp_ {};
     // The creator.
     shared_ptr<string> creator_ {};
-    // The subtype of the creator. Valid values:
-    // 
-    // - `CUSTOM`: Alibaba Cloud account
-    // 
-    // - `SUB`: RAM user
-    // 
-    // - `STS`: assumed role
-    // 
-    // - `OTHER`: other roles
+    // The type of the creator. Valid values:
+    // - CUSTOM: Alibaba Cloud account
+    // - SUB: RAM user
+    // - STS: role assumption
+    // - OTHER: other roles
     shared_ptr<string> creatorSubType_ {};
-    // The creator type. Valid values:
-    // 
-    // - `USER`: user
-    // 
-    // - `SYSTEM`: system
+    // The role of the creator. Valid values:
+    // - USER: user
+    // - SYSTEM: system
     shared_ptr<string> creatorType_ {};
+    // The network type. Valid values: INTERNET (public network) and INTRANET (internal network).
     shared_ptr<string> dnscategory_ {};
-    // A list of IPv4 address segments.
+    // The list of IPv4 CIDR blocks.
     shared_ptr<vector<string>> ipv4s_ {};
     // The unique ID of the custom line.
     shared_ptr<string> lineId_ {};
-    // The custom line name.
+    // The name of the custom line.
     shared_ptr<string> name_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The last update time.
+    // The update time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
     shared_ptr<string> updateTime_ {};
-    // The last update timestamp in milliseconds.
+    // The update timestamp.
     shared_ptr<int64_t> updateTimestamp_ {};
   };
 

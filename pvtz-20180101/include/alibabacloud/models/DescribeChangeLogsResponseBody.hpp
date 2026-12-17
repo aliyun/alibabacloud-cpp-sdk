@@ -275,15 +275,15 @@ namespace Models
 
   protected:
     shared_ptr<DescribeChangeLogsResponseBody::ChangeLogs> changeLogs_ {};
-    // The page number of the returned data.
+    // The current page number of the returned data.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries returned per page.
     shared_ptr<int32_t> pageSize_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of logs.
+    // The total number of log entries.
     shared_ptr<int32_t> totalItems_ {};
-    // The total number of pages returned.
+    // The total number of pages.
     shared_ptr<int32_t> totalPages_ {};
   };
 

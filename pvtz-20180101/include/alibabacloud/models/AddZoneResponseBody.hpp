@@ -66,11 +66,11 @@ namespace Models
 
 
   protected:
-    // The unique ID of the request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The unique ID of the zone.
+    // The ID of the zone, which is the unique identifier of the zone.
     shared_ptr<string> zoneId_ {};
     // The name of the zone.
     shared_ptr<string> zoneName_ {};

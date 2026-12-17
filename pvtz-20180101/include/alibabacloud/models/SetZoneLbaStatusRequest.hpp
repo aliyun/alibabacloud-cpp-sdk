@@ -103,15 +103,15 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
+    // Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length. For more information, see How to ensure idempotence.
     shared_ptr<string> clientToken_ {};
     // The language.
     shared_ptr<string> lang_ {};
-    // The resolution line.
+    // The DNS line.
     // 
     // This parameter is required.
     shared_ptr<string> line_ {};
-    // Specifies whether to enable the weight configuration. Valid values:
+    // Specifies whether to enable weight configuration. Valid values:
     // 
     // - **true**: Enabled.
     // - **false**: Disabled.
@@ -122,13 +122,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> rr_ {};
-    // The DNS record type. Currently, only **A** and **AAAA** record types support the weight toggle.
+    // The DNS record type. Only **A** and **AAAA** records support the weight switch.
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};
-    // The IP address of the user.
+    // The user IP address.
     shared_ptr<string> userClientIp_ {};
-    // Zone ID。
+    // The zone ID.
     // 
     // This parameter is required.
     shared_ptr<string> zoneId_ {};

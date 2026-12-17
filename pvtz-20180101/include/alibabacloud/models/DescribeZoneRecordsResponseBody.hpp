@@ -294,12 +294,12 @@ namespace Models
 
 
   protected:
-    // The page number.
+    // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries returned on each page.
+    // The number of entries returned per page.
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<DescribeZoneRecordsResponseBody::Records> records_ {};
-    // The request ID.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
     // The total number of DNS records.
     shared_ptr<int32_t> totalItems_ {};

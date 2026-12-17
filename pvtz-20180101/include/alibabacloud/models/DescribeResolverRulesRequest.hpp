@@ -86,7 +86,7 @@ namespace Models
   protected:
     // The ID of the outbound endpoint.
     shared_ptr<string> endpointId_ {};
-    // The keyword for the name of the forwarding rule. The search is case-insensitive and supports fuzzy match.
+    // The keyword for the forwarding rule name. Fuzzy match is supported and the search is case-insensitive.
     shared_ptr<string> keyword_ {};
     // The language of the response. Valid values:
     // 
@@ -94,19 +94,18 @@ namespace Models
     // 
     // - en: English.
     // 
-    // Default value: en
+    // Default value: en.
     shared_ptr<string> lang_ {};
-    // Specifies whether to return the list of virtual private clouds (VPCs) that are associated with the forwarding rule. Valid values:
+    // Specifies whether to return additional information, such as the list of VPCs associated with the forwarding rule. Valid values:
     // 
-    // - true: returns the list.
-    // 
-    // - false: does not return the list.
+    // - true: Yes.
+    // - false: No.
     // 
     // Default value: false.
     shared_ptr<bool> needDetailAttributes_ {};
-    // The number of the page to return. The start value is 1. Default value: 1.
+    // The paging settings for the page number in the paged query. The starting value is 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page. Maximum value: 100. Default value: 20.
+    // The paging settings for the data volume per page in the paged query. Maximum value: 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
   };
 

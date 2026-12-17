@@ -106,18 +106,16 @@ namespace Models
 
     protected:
       // The authorization type. Valid values:
-      // 
-      // - NORMAL: A regular authorization.
-      // 
-      // - CLOUD_PRODUCT: An authorization for an Alibaba Cloud service.
+      // - NORMAL: Regular authorization.
+      // - CLOUD_PRODUCT: Cloud service authorization.
       shared_ptr<string> authType_ {};
-      // The name of the Alibaba Cloud account that owns the authorized resources.
+      // The name of the Alibaba Cloud account to which the authorized resources belong.
       shared_ptr<string> authorizedAliyunId_ {};
-      // The ID of the Alibaba Cloud account that owns the authorized resources.
+      // The ID of the Alibaba Cloud account to which the authorized resources belong.
       shared_ptr<int64_t> authorizedUserId_ {};
-      // The time when the authorization was created.
+      // The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
       shared_ptr<string> createTime_ {};
-      // The timestamp that indicates when the authorization was created.
+      // The creation timestamp.
       shared_ptr<int64_t> createTimestamp_ {};
     };
 
@@ -168,17 +166,17 @@ namespace Models
 
 
   protected:
-    // The page number of the returned data.
+    // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries returned per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The total number of authorizations.
     shared_ptr<int32_t> totalItems_ {};
     // The total number of pages returned.
     shared_ptr<int32_t> totalPages_ {};
-    // The information about the Alibaba Cloud accounts that own the authorized resources.
+    // The information about the Alibaba Cloud accounts to which the authorized resources belong.
     shared_ptr<vector<DescribeUserVpcAuthorizationsResponseBody::Users>> users_ {};
   };
 

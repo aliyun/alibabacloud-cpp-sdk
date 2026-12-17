@@ -127,11 +127,11 @@ namespace Models
     // 
     // Default value: en.
     shared_ptr<string> lang_ {};
-    // The forwarding rule ID.
+    // The ID of the forwarding rule.
     // 
     // This parameter is required.
     shared_ptr<string> ruleId_ {};
-    // The VPCs to associate.
+    // The list of VPCs to associate.
     shared_ptr<vector<BindResolverRuleVpcRequest::Vpc>> vpc_ {};
   };
 

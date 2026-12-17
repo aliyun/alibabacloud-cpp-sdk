@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The ID of the DNS record.
+    // The DNS record ID.
     shared_ptr<int64_t> recordId_ {};
-    // The unique ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

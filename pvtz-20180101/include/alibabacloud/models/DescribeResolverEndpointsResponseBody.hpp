@@ -139,13 +139,13 @@ namespace Models
 
 
       protected:
-        // The ID of the zone where the vSwitch is located.
+        // The zone ID of the vSwitch.
         shared_ptr<string> azId_ {};
-        // The subnet mask, which is the IPv4 CIDR block of the vSwitch.
+        // The subnet mask and IPv4 CIDR block of the vSwitch.
         shared_ptr<string> cidrBlock_ {};
-        // The IP address within the CIDR block.
+        // The IP address within the subnet mask range.
         shared_ptr<string> ip_ {};
-        // The ID of the vSwitch.
+        // The vSwitch ID.
         shared_ptr<string> vSwitchId_ {};
       };
 
@@ -247,9 +247,9 @@ namespace Models
 
 
     protected:
-      // The time when the endpoint was created.
+      // The creation time. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> createTime_ {};
-      // The time when the endpoint was created. This is a UNIX timestamp.
+      // The creation timestamp.
       shared_ptr<int64_t> createTimestamp_ {};
       // The ID of the endpoint.
       shared_ptr<string> id_ {};
@@ -259,31 +259,26 @@ namespace Models
       shared_ptr<string> name_ {};
       // The ID of the security group.
       shared_ptr<string> securityGroupId_ {};
-      // The status of the endpoint. Description:
+      // The status of the endpoint. Valid values:
       // 
-      // - SUCCESS: The endpoint is working as expected.
-      // 
-      // - INIT: The endpoint is being created.
-      // 
-      // - FAILED: The endpoint failed to be created.
-      // 
-      // - CHANGE_INIT: The endpoint is being modified.
-      // 
-      // - CHANGE_FAILED: The endpoint failed to be modified.
-      // 
-      // - EXCEPTION: The endpoint is not working as expected.
+      // - SUCCESS: Normal.
+      // - INIT: Creating.
+      // - FAILED: Creation failed.
+      // - CHANGE_INIT: Updating.
+      // - CHANGE_FAILED: Update failed.
+      // - EXCEPTION: Abnormal.
       shared_ptr<string> status_ {};
-      // The time when the endpoint was last updated.
+      // The update time. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> updateTime_ {};
-      // The time when the endpoint was last updated. This is a UNIX timestamp.
+      // The update timestamp.
       shared_ptr<int64_t> updateTimestamp_ {};
-      // The ID of the outbound VPC. All outbound DNS query traffic from the Resolver is forwarded through this VPC.
+      // The ID of the outbound VPC. All outbound DNS query traffic of the Resolver is forwarded through this VPC.
       shared_ptr<string> vpcId_ {};
       // The name of the outbound VPC.
       shared_ptr<string> vpcName_ {};
-      // The ID of the region where the outbound VPC is located.
+      // The region ID of the outbound VPC.
       shared_ptr<string> vpcRegionId_ {};
-      // The name of the region where the outbound VPC is located.
+      // The region name of the outbound VPC.
       shared_ptr<string> vpcRegionName_ {};
     };
 
@@ -336,15 +331,15 @@ namespace Models
   protected:
     // The list of endpoints.
     shared_ptr<vector<DescribeResolverEndpointsResponseBody::Endpoints>> endpoints_ {};
-    // The page number of the returned data.
+    // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries returned per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The total number of endpoints.
     shared_ptr<int32_t> totalItems_ {};
-    // The total number of pages returned.
+    // The total number of pages.
     shared_ptr<int32_t> totalPages_ {};
   };
 

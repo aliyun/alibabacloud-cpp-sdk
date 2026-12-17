@@ -50,11 +50,10 @@ namespace Models
   protected:
     // The authorization type. Valid values:
     // 
-    // - NORMAL: Standard authorization.
+    // - NORMAL: standard authorization.
+    // - CLOUD_PRODUCT: cloud service authorization.
     // 
-    // - CLOUD_PRODUCT: Cloud product authorization.
-    // 
-    // Default value: NORMAL
+    // Default value: NORMAL.
     shared_ptr<string> authType_ {};
     // The ID of the Alibaba Cloud account that owns the authorized resources.
     // 

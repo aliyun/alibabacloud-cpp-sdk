@@ -80,7 +80,7 @@ namespace Models
   protected:
     // This parameter is not available to users. You do not need to specify this parameter.
     shared_ptr<string> dnsCategory_ {};
-    // The list of IPv4 address segments.
+    // The list of IPv4 CIDR blocks.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> ipv4s_ {};

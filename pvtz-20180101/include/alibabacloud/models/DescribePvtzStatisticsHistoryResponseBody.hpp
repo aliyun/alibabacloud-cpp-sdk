@@ -134,23 +134,23 @@ namespace Models
 
 
     protected:
-      // The number of requests.
+      // The total number of tasks.
       shared_ptr<int64_t> count_ {};
       // The domain name.
       shared_ptr<string> domainName_ {};
-      // The number of failed requests.
+      // The number of negative responses.
       shared_ptr<int64_t> failCount_ {};
-      // The protocol.
+      // The protocol type.
       shared_ptr<string> protocol_ {};
-      // The query type.
+      // The request record type.
       shared_ptr<string> qtype_ {};
-      // The success rate.
+      // The success rate or proportion.
       shared_ptr<int64_t> ratio_ {};
-      // The number of successful requests.
+      // The total number of successes.
       shared_ptr<int64_t> successCount_ {};
-      // The timestamp of the data point. Unit: milliseconds.
+      // The statistics time (timestamp).
       shared_ptr<int64_t> timestamp_ {};
-      // The name of the zone.
+      // The zone name.
       shared_ptr<string> zoneName_ {};
     };
 
@@ -173,9 +173,9 @@ namespace Models
 
 
   protected:
-    // The statistical data.
+    // The statistics results.
     shared_ptr<vector<DescribePvtzStatisticsHistoryResponseBody::Data>> data_ {};
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

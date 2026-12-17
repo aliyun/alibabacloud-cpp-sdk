@@ -154,10 +154,15 @@ namespace Models
 
 
       protected:
+        // The list of DoH service addresses provided by Alibaba Cloud DNS.
         shared_ptr<vector<string>> alidnsServiceAddresses_ {};
+        // The list of custom DoH service addresses.
         shared_ptr<vector<string>> customAddresses_ {};
+        // The enabling status of the priority forwarding configuration.
         shared_ptr<string> enableStatus_ {};
+        // The priority of the priority forwarding configuration.
         shared_ptr<int32_t> priority_ {};
+        // The protocol used for priority forwarding.
         shared_ptr<string> protocol_ {};
       };
 
@@ -199,9 +204,9 @@ namespace Models
 
 
       protected:
-        // The destination IP address.
+        // The destination IP address for forwarding.
         shared_ptr<string> ip_ {};
-        // The port of the destination IP address.
+        // The port number of the destination IP address for forwarding.
         shared_ptr<int32_t> port_ {};
       };
 
@@ -279,21 +284,21 @@ namespace Models
 
 
       protected:
-        // The ID of the region where the VPC resides.
+        // The ID of the region to which the VPC belongs.
         shared_ptr<string> regionId_ {};
-        // The name of the region where the VPC resides.
+        // The name of the region to which the VPC belongs.
         shared_ptr<string> regionName_ {};
-        // The unique ID of the VPC.
+        // The ID of the VPC, which is the unique identifier of the VPC.
         shared_ptr<string> vpcId_ {};
         // The name of the VPC.
         shared_ptr<string> vpcName_ {};
         // The type of the VPC. Valid values:
         // 
-        // - STANDARD: a standard VPC.
+        // - STANDARD: Standard VPC.
         // 
-        // - EDS: a workspace VPC of Elastic Desktop Service (EDS).
+        // - EDS: EDS workspace VPC.
         shared_ptr<string> vpcType_ {};
-        // The user ID (UID) of the account to which the VPC belongs.
+        // The UID of the Alibaba Cloud account to which the VPC actually belongs.
         shared_ptr<string> vpcUserId_ {};
       };
 
@@ -344,8 +349,11 @@ namespace Models
 
 
       protected:
+        // The ID of the self-managed DNS cluster.
         shared_ptr<string> clusterId_ {};
+        // The name of the self-managed DNS cluster.
         shared_ptr<string> clusterName_ {};
+        // The user ID of the owner of the self-managed DNS cluster.
         shared_ptr<int64_t> clusterUserId_ {};
       };
 
@@ -460,33 +468,35 @@ namespace Models
 
 
     protected:
+      // The list of associated self-managed DNS clusters.
       shared_ptr<vector<Rules::BindEdgeDnsClusters>> bindEdgeDnsClusters_ {};
       // The list of associated VPCs.
       shared_ptr<vector<Rules::BindVpcs>> bindVpcs_ {};
-      // The time when the rule was created.
+      // The creation time. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> createTime_ {};
-      // The UNIX timestamp when the rule was created.
+      // The creation timestamp.
       shared_ptr<int64_t> createTimestamp_ {};
       // The ID of the endpoint.
       shared_ptr<string> endpointId_ {};
       // The name of the endpoint.
       shared_ptr<string> endpointName_ {};
-      // The IP addresses and ports of the destination servers in an external DNS system. DNS query traffic is forwarded to these servers.
+      // The IP addresses and ports of the external DNS system. The IP addresses and ports of the destination servers to which DNS query traffic is forwarded.
       shared_ptr<vector<Rules::ForwardIps>> forwardIps_ {};
       // The ID of the forwarding rule.
       shared_ptr<string> id_ {};
       // The name of the forwarding rule.
       shared_ptr<string> name_ {};
+      // The list of priority forwarding configurations.
       shared_ptr<vector<Rules::PriorityForwardConfigs>> priorityForwardConfigs_ {};
-      // The type of the forwarding rule. Currently, only forwarding to an external IP address is supported. Valid value:
+      // The type of the forwarding rule. Currently, only forwarding to external IP addresses is supported. Valid values:
       // 
-      // OUTBOUND: Forwards DNS requests to an external IP address.
+      // OUTBOUND: Forward to external IP addresses.
       shared_ptr<string> type_ {};
-      // The time when the rule was last updated.
+      // The update time. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> updateTime_ {};
-      // The UNIX timestamp when the rule was last updated.
+      // The update timestamp.
       shared_ptr<int64_t> updateTimestamp_ {};
-      // The domain name (zone) for which DNS requests are forwarded.
+      // The domain name (zone) for which resolution requests need to be forwarded.
       shared_ptr<string> zoneName_ {};
     };
 
@@ -537,9 +547,9 @@ namespace Models
 
 
   protected:
-    // The page number of the returned page.
+    // The current page number of the returned data.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries returned on each page.
+    // The number of entries returned per page.
     shared_ptr<int32_t> pageSize_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};

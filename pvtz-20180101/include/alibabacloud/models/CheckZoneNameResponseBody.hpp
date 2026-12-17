@@ -57,13 +57,12 @@ namespace Models
 
 
   protected:
-    // The result of the check. Valid values:
+    // The check result. Valid values:
     // 
-    // - **true**: The zone name can be added.
-    // 
-    // - **false**: The zone name cannot be added.
+    // - **true**: The zone can be added.
+    // - **false**: The zone cannot be added.
     shared_ptr<bool> check_ {};
-    // The unique ID of the request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
