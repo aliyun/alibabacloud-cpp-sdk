@@ -135,6 +135,57 @@ namespace Agency20250227
       Models::GetCommissionDetailFileListResponse getCommissionDetailFileList(const Models::GetCommissionDetailFileListRequest &request);
 
       /**
+       * @summary Queries the basic details of a customer (basic information block).
+       *
+       * @param request GetCustomerBasicDetailRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetCustomerBasicDetailResponse
+       */
+      Models::GetCustomerBasicDetailResponse getCustomerBasicDetailWithOptions(const Models::GetCustomerBasicDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the basic details of a customer (basic information block).
+       *
+       * @param request GetCustomerBasicDetailRequest
+       * @return GetCustomerBasicDetailResponse
+       */
+      Models::GetCustomerBasicDetailResponse getCustomerBasicDetail(const Models::GetCustomerBasicDetailRequest &request);
+
+      /**
+       * @summary Queries the customer invitations for a registration record.
+       *
+       * @param request GetCustomerInvitationListRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetCustomerInvitationListResponse
+       */
+      Models::GetCustomerInvitationListResponse getCustomerInvitationListWithOptions(const Models::GetCustomerInvitationListRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the customer invitations for a registration record.
+       *
+       * @param request GetCustomerInvitationListRequest
+       * @return GetCustomerInvitationListResponse
+       */
+      Models::GetCustomerInvitationListResponse getCustomerInvitationList(const Models::GetCustomerInvitationListRequest &request);
+
+      /**
+       * @summary Performs a paging query to retrieve the customers associated with a partner.
+       *
+       * @param tmpReq GetCustomerListRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetCustomerListResponse
+       */
+      Models::GetCustomerListResponse getCustomerListWithOptions(const Models::GetCustomerListRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paging query to retrieve the customers associated with a partner.
+       *
+       * @param request GetCustomerListRequest
+       * @return GetCustomerListResponse
+       */
+      Models::GetCustomerListResponse getCustomerList(const Models::GetCustomerListRequest &request);
+
+      /**
        * @summary Queries partner customer acquisition orders.
        *
        * @param tmpReq GetCustomerOrderListRequest
@@ -150,6 +201,23 @@ namespace Agency20250227
        * @return GetCustomerOrderListResponse
        */
       Models::GetCustomerOrderListResponse getCustomerOrderList(const Models::GetCustomerOrderListRequest &request);
+
+      /**
+       * @summary Queries a list of customer registration records by using paging.
+       *
+       * @param request GetCustomerReportListRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetCustomerReportListResponse
+       */
+      Models::GetCustomerReportListResponse getCustomerReportListWithOptions(const Models::GetCustomerReportListRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries a list of customer registration records by using paging.
+       *
+       * @param request GetCustomerReportListRequest
+       * @return GetCustomerReportListResponse
+       */
+      Models::GetCustomerReportListResponse getCustomerReportList(const Models::GetCustomerReportListRequest &request);
 
       /**
        * @summary Downloads the commission details of international partners.
@@ -173,6 +241,23 @@ namespace Agency20250227
        * @return GetIntlCommissionDetailFileListResponse
        */
       Models::GetIntlCommissionDetailFileListResponse getIntlCommissionDetailFileList(const Models::GetIntlCommissionDetailFileListRequest &request);
+
+      /**
+       * @summary Performs a paging query to retrieve the list of released customers for a partner.
+       *
+       * @param request GetReleasedCustomerListRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetReleasedCustomerListResponse
+       */
+      Models::GetReleasedCustomerListResponse getReleasedCustomerListWithOptions(const Models::GetReleasedCustomerListRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paging query to retrieve the list of released customers for a partner.
+       *
+       * @param request GetReleasedCustomerListRequest
+       * @return GetReleasedCustomerListResponse
+       */
+      Models::GetReleasedCustomerListResponse getReleasedCustomerList(const Models::GetReleasedCustomerListRequest &request);
 
       /**
        * @summary Queries the partner renewal rate.

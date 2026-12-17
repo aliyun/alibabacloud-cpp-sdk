@@ -455,6 +455,226 @@ GetCommissionDetailFileListResponse Client::getCommissionDetailFileList(const Ge
 }
 
 /**
+ * @summary Queries the basic details of a customer (basic information block).
+ *
+ * @param request GetCustomerBasicDetailRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetCustomerBasicDetailResponse
+ */
+GetCustomerBasicDetailResponse Client::getCustomerBasicDetailWithOptions(const GetCustomerBasicDetailRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBusinessRelationType()) {
+    query["BusinessRelationType"] = request.getBusinessRelationType();
+  }
+
+  if (!!request.hasCustomerPk()) {
+    query["CustomerPk"] = request.getCustomerPk();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetCustomerBasicDetail"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetCustomerBasicDetailResponse>();
+}
+
+/**
+ * @summary Queries the basic details of a customer (basic information block).
+ *
+ * @param request GetCustomerBasicDetailRequest
+ * @return GetCustomerBasicDetailResponse
+ */
+GetCustomerBasicDetailResponse Client::getCustomerBasicDetail(const GetCustomerBasicDetailRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getCustomerBasicDetailWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the customer invitations for a registration record.
+ *
+ * @param request GetCustomerInvitationListRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetCustomerInvitationListResponse
+ */
+GetCustomerInvitationListResponse Client::getCustomerInvitationListWithOptions(const GetCustomerInvitationListRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasRecordId()) {
+    query["RecordId"] = request.getRecordId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetCustomerInvitationList"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetCustomerInvitationListResponse>();
+}
+
+/**
+ * @summary Queries the customer invitations for a registration record.
+ *
+ * @param request GetCustomerInvitationListRequest
+ * @return GetCustomerInvitationListResponse
+ */
+GetCustomerInvitationListResponse Client::getCustomerInvitationList(const GetCustomerInvitationListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getCustomerInvitationListWithOptions(request, runtime);
+}
+
+/**
+ * @summary Performs a paging query to retrieve the customers associated with a partner.
+ *
+ * @param tmpReq GetCustomerListRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetCustomerListResponse
+ */
+GetCustomerListResponse Client::getCustomerListWithOptions(const GetCustomerListRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  GetCustomerListShrinkRequest request = GetCustomerListShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasGlobalConsumptionTag()) {
+    request.setGlobalConsumptionTagShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getGlobalConsumptionTag(), "GlobalConsumptionTag", "json"));
+  }
+
+  if (!!tmpReq.hasMaasConsumptionTag()) {
+    request.setMaasConsumptionTagShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getMaasConsumptionTag(), "MaasConsumptionTag", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBusinessRelationType()) {
+    query["BusinessRelationType"] = request.getBusinessRelationType();
+  }
+
+  if (!!request.hasCashBalanceMax()) {
+    query["CashBalanceMax"] = request.getCashBalanceMax();
+  }
+
+  if (!!request.hasCashBalanceMin()) {
+    query["CashBalanceMin"] = request.getCashBalanceMin();
+  }
+
+  if (!!request.hasCustomerAccount()) {
+    query["CustomerAccount"] = request.getCustomerAccount();
+  }
+
+  if (!!request.hasCustomerClassification()) {
+    query["CustomerClassification"] = request.getCustomerClassification();
+  }
+
+  if (!!request.hasCustomerPk()) {
+    query["CustomerPk"] = request.getCustomerPk();
+  }
+
+  if (!!request.hasCustomerRebateType()) {
+    query["CustomerRebateType"] = request.getCustomerRebateType();
+  }
+
+  if (!!request.hasGlobalConsumptionTagShrink()) {
+    query["GlobalConsumptionTag"] = request.getGlobalConsumptionTagShrink();
+  }
+
+  if (!!request.hasIsNewCustomer()) {
+    query["IsNewCustomer"] = request.getIsNewCustomer();
+  }
+
+  if (!!request.hasMaasConsumptionTagShrink()) {
+    query["MaasConsumptionTag"] = request.getMaasConsumptionTagShrink();
+  }
+
+  if (!!request.hasMaasLibraryType()) {
+    query["MaasLibraryType"] = request.getMaasLibraryType();
+  }
+
+  if (!!request.hasPageNum()) {
+    query["PageNum"] = request.getPageNum();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasPaymentNotificationStatus()) {
+    query["PaymentNotificationStatus"] = request.getPaymentNotificationStatus();
+  }
+
+  if (!!request.hasPendingInvoiceAmountMax()) {
+    query["PendingInvoiceAmountMax"] = request.getPendingInvoiceAmountMax();
+  }
+
+  if (!!request.hasPendingInvoiceAmountMin()) {
+    query["PendingInvoiceAmountMin"] = request.getPendingInvoiceAmountMin();
+  }
+
+  if (!!request.hasPlanReleaseDateEnd()) {
+    query["PlanReleaseDateEnd"] = request.getPlanReleaseDateEnd();
+  }
+
+  if (!!request.hasPlanReleaseDateStart()) {
+    query["PlanReleaseDateStart"] = request.getPlanReleaseDateStart();
+  }
+
+  if (!!request.hasPlanReleaseReason()) {
+    query["PlanReleaseReason"] = request.getPlanReleaseReason();
+  }
+
+  if (!!request.hasRealName()) {
+    query["RealName"] = request.getRealName();
+  }
+
+  if (!!request.hasReportType()) {
+    query["ReportType"] = request.getReportType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetCustomerList"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetCustomerListResponse>();
+}
+
+/**
+ * @summary Performs a paging query to retrieve the customers associated with a partner.
+ *
+ * @param request GetCustomerListRequest
+ * @return GetCustomerListResponse
+ */
+GetCustomerListResponse Client::getCustomerList(const GetCustomerListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getCustomerListWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries partner customer acquisition orders.
  *
  * @param tmpReq GetCustomerOrderListRequest
@@ -575,6 +795,104 @@ GetCustomerOrderListResponse Client::getCustomerOrderList(const GetCustomerOrder
 }
 
 /**
+ * @summary Queries a list of customer registration records by using paging.
+ *
+ * @param request GetCustomerReportListRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetCustomerReportListResponse
+ */
+GetCustomerReportListResponse Client::getCustomerReportListWithOptions(const GetCustomerReportListRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasApplyType()) {
+    query["ApplyType"] = request.getApplyType();
+  }
+
+  if (!!request.hasBusinessRelationType()) {
+    query["BusinessRelationType"] = request.getBusinessRelationType();
+  }
+
+  if (!!request.hasCustomerAccount()) {
+    query["CustomerAccount"] = request.getCustomerAccount();
+  }
+
+  if (!!request.hasCustomerPk()) {
+    query["CustomerPk"] = request.getCustomerPk();
+  }
+
+  if (!!request.hasPageNum()) {
+    query["PageNum"] = request.getPageNum();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasReportInvalidTimeEnd()) {
+    query["ReportInvalidTimeEnd"] = request.getReportInvalidTimeEnd();
+  }
+
+  if (!!request.hasReportInvalidTimeStart()) {
+    query["ReportInvalidTimeStart"] = request.getReportInvalidTimeStart();
+  }
+
+  if (!!request.hasReportName()) {
+    query["ReportName"] = request.getReportName();
+  }
+
+  if (!!request.hasReportStatus()) {
+    query["ReportStatus"] = request.getReportStatus();
+  }
+
+  if (!!request.hasReportTimeEnd()) {
+    query["ReportTimeEnd"] = request.getReportTimeEnd();
+  }
+
+  if (!!request.hasReportTimeStart()) {
+    query["ReportTimeStart"] = request.getReportTimeStart();
+  }
+
+  if (!!request.hasSceneType()) {
+    query["SceneType"] = request.getSceneType();
+  }
+
+  if (!!request.hasSubmittedByAccount()) {
+    query["SubmittedByAccount"] = request.getSubmittedByAccount();
+  }
+
+  if (!!request.hasSubmittedByName()) {
+    query["SubmittedByName"] = request.getSubmittedByName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetCustomerReportList"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetCustomerReportListResponse>();
+}
+
+/**
+ * @summary Queries a list of customer registration records by using paging.
+ *
+ * @param request GetCustomerReportListRequest
+ * @return GetCustomerReportListResponse
+ */
+GetCustomerReportListResponse Client::getCustomerReportList(const GetCustomerReportListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getCustomerReportListWithOptions(request, runtime);
+}
+
+/**
  * @summary Downloads the commission details of international partners.
  *
  * @description Ensure that the current caller account is a T1 distribution partner. 
@@ -644,6 +962,112 @@ GetIntlCommissionDetailFileListResponse Client::getIntlCommissionDetailFileListW
 GetIntlCommissionDetailFileListResponse Client::getIntlCommissionDetailFileList(const GetIntlCommissionDetailFileListRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getIntlCommissionDetailFileListWithOptions(request, runtime);
+}
+
+/**
+ * @summary Performs a paging query to retrieve the list of released customers for a partner.
+ *
+ * @param request GetReleasedCustomerListRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetReleasedCustomerListResponse
+ */
+GetReleasedCustomerListResponse Client::getReleasedCustomerListWithOptions(const GetReleasedCustomerListRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasActualReleaseDateEnd()) {
+    query["ActualReleaseDateEnd"] = request.getActualReleaseDateEnd();
+  }
+
+  if (!!request.hasActualReleaseDateStart()) {
+    query["ActualReleaseDateStart"] = request.getActualReleaseDateStart();
+  }
+
+  if (!!request.hasActualReleaseReason()) {
+    query["ActualReleaseReason"] = request.getActualReleaseReason();
+  }
+
+  if (!!request.hasBusinessRelationType()) {
+    query["BusinessRelationType"] = request.getBusinessRelationType();
+  }
+
+  if (!!request.hasCashBalanceMax()) {
+    query["CashBalanceMax"] = request.getCashBalanceMax();
+  }
+
+  if (!!request.hasCashBalanceMin()) {
+    query["CashBalanceMin"] = request.getCashBalanceMin();
+  }
+
+  if (!!request.hasCustomerAccount()) {
+    query["CustomerAccount"] = request.getCustomerAccount();
+  }
+
+  if (!!request.hasCustomerClassification()) {
+    query["CustomerClassification"] = request.getCustomerClassification();
+  }
+
+  if (!!request.hasCustomerPk()) {
+    query["CustomerPk"] = request.getCustomerPk();
+  }
+
+  if (!!request.hasCustomerRebateType()) {
+    query["CustomerRebateType"] = request.getCustomerRebateType();
+  }
+
+  if (!!request.hasPageNum()) {
+    query["PageNum"] = request.getPageNum();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasPaymentNotificationStatus()) {
+    query["PaymentNotificationStatus"] = request.getPaymentNotificationStatus();
+  }
+
+  if (!!request.hasPendingInvoiceAmountMax()) {
+    query["PendingInvoiceAmountMax"] = request.getPendingInvoiceAmountMax();
+  }
+
+  if (!!request.hasPendingInvoiceAmountMin()) {
+    query["PendingInvoiceAmountMin"] = request.getPendingInvoiceAmountMin();
+  }
+
+  if (!!request.hasRealName()) {
+    query["RealName"] = request.getRealName();
+  }
+
+  if (!!request.hasReportType()) {
+    query["ReportType"] = request.getReportType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetReleasedCustomerList"},
+    {"version" , "2025-02-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetReleasedCustomerListResponse>();
+}
+
+/**
+ * @summary Performs a paging query to retrieve the list of released customers for a partner.
+ *
+ * @param request GetReleasedCustomerListRequest
+ * @return GetReleasedCustomerListResponse
+ */
+GetReleasedCustomerListResponse Client::getReleasedCustomerList(const GetReleasedCustomerListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getReleasedCustomerListWithOptions(request, runtime);
 }
 
 /**
