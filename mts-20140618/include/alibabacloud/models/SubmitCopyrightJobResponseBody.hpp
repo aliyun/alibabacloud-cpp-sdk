@@ -63,6 +63,7 @@ namespace Models
 
 
     protected:
+      // The job ID.
       shared_ptr<string> jobId_ {};
     };
 
@@ -99,10 +100,13 @@ namespace Models
 
 
   protected:
+    // The response data.
     shared_ptr<SubmitCopyrightJobResponseBody::Data> data_ {};
+    // The response message.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
+    // The status code.
     shared_ptr<int64_t> statusCode_ {};
   };
 

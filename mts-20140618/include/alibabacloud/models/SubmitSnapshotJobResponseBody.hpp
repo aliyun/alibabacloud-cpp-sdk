@@ -199,13 +199,13 @@ namespace Models
 
 
         protected:
-          // The OSS bucket that stores the object.
+          // The OSS bucket where the output file is stored.
           shared_ptr<string> bucket_ {};
-          // The ID of the region in which the OSS bucket that stores the object is located.
+          // The data center where the output OSS bucket resides (OSS location).
           shared_ptr<string> location_ {};
-          // The OSS object that is generated as the output file of the tiling job.
+          // The output file (OSS object).
           shared_ptr<string> object_ {};
-          // The ARN of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.
+          // The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.
           shared_ptr<string> roleArn_ {};
         };
 
@@ -311,38 +311,41 @@ namespace Models
 
 
         protected:
-          // The height of a single image. The default value is the height of the output snapshot.
+          // The height of a single image. Default value: the height of the snapshot output resolution.
           shared_ptr<string> cellHeight_ {};
-          // The step for selecting a single image.
+          // The step size for selecting a single image.
           shared_ptr<string> cellSelStep_ {};
-          // The width of a single image. The default value is the width of the output snapshot.
+          // The width of a single image. Default value: the width of the snapshot output resolution.
           shared_ptr<string> cellWidth_ {};
           // The background color.
+          // - Default value: **black**.
+          // - Valid values: **color keyword** and **random**.
           // 
-          // *   Default value: **black**.
-          // *   You can set the Color parameter to a **color keyword** or **random** in the request.
-          // 
-          // > If you want to set the background color to black, you can specify the color keyword in one of the following three formats: Black, black, and #000000.
+          // > A color keyword supports three formats. For example, black can be specified as Black, black, or #000000.
           shared_ptr<string> color_ {};
-          // The number of columns that the tiled image contains. Default value: **10**.
+          // The number of columns in the image sprite. Default value: **10**.
           shared_ptr<string> columns_ {};
-          // Indicates whether the single images are retained. Valid values:
+          // Specifies whether to retain the single images. Valid values:
           // 
-          // *   **true**: The single images are retained.
-          // *   **false**: The single images are not retained.
-          // *   Default value: **true**.
+          // - **true**: Retains the single images.
+          // 
+          // - **false**: Does not retain the single images.
+          // 
+          // - Default value: **true**.
           shared_ptr<string> isKeepCellPic_ {};
-          // The number of rows that the tiled image contains. Default value: **10**.
+          // The number of rows in the image sprite. Default value: **10**.
           shared_ptr<string> lines_ {};
-          // The margin width of the tiled image.
+          // The width of the outer frame.
           // 
-          // *   Default value: **0**.
-          // *   Unit: pixel.
+          // - Default value: **0**.
+          // 
+          // - Unit: pixels.
           shared_ptr<string> margin_ {};
-          // The distance between two consecutive single images in the tiled image.
+          // The spacing between images.
           // 
-          // *   Default value: **0**.
-          // *   Unit: pixel.
+          // - Default value: **0**.
+          // 
+          // - Unit: pixels.
           shared_ptr<string> padding_ {};
         };
 
@@ -402,13 +405,13 @@ namespace Models
 
 
         protected:
-          // The OSS bucket that stores the output snapshot.
+          // The OSS bucket where the output file is stored.
           shared_ptr<string> bucket_ {};
-          // The OSS region in which the OSS bucket for storing the output snapshot resides.
+          // The data center where the output OSS bucket resides (OSS location).
           shared_ptr<string> location_ {};
-          // The OSS object that is generated as the output file of the snapshot job.
+          // The output file (OSS object).
           shared_ptr<string> object_ {};
-          // The Alibaba Cloud Resource Name (ARN) of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.
+          // The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.
           shared_ptr<string> roleArn_ {};
         };
 
@@ -494,33 +497,32 @@ namespace Models
 
 
       protected:
-        // The type of the snapshot. Default value: **Normal**. Valid values:
+        // The snapshot type. Default value: **normal**. Valid values:
+        // - **normal**: normal frame.
+        // - **intra**: I-frame (keyframe).
         // 
-        // *   **normal**: normal frames.
-        // *   **intra**: I-frames (keyframes).
-        // 
-        // > If the FrameType parameter is set to intra in the request, only keyframes are captured. If no keyframe is found at the specified point in time, the keyframe closest to the specified point in time is captured. Keyframes are captured faster than normal frames if the same snapshot rules are applied.
+        // > If the FrameType parameter Settings in the request parameter is I-frame (keyframe), only keyframes are captured. If the specified time point is not a keyframe, the nearest keyframe is captured. Under the same snapshot rules, capturing keyframes is faster than capturing normal frames.
         shared_ptr<string> frameType_ {};
-        // The height of the output snapshot.
+        // The height of the output snapshot image.
         shared_ptr<string> height_ {};
-        // The interval for capturing snapshots.
+        // The time interval between snapshots.
         // 
-        // *   If this parameter is specified in the request, snapshots are captured at intervals. The value must be greater than 0 in the request.
-        // *   Unit: seconds.
-        // *   Default value: **10**.
+        // - If this parameter is specified, sequential snapshots are taken, and the value must be greater than 0.
+        // - Unit: seconds.
+        // - Default value: **10**.
         shared_ptr<string> interval_ {};
-        // The number of snapshots. If the Num parameter is set in the request, snapshots are captured at intervals.
+        // The number of snapshots. If this parameter is specified, sequential snapshots are taken.
         shared_ptr<string> num_ {};
-        // The information about the output file of the snapshot job.
+        // The OSS configuration for the snapshot output.
         shared_ptr<SnapshotConfig::OutputFile> outputFile_ {};
-        // The tiling configurations.
+        // The image sprite configuration.
         shared_ptr<SnapshotConfig::TileOut> tileOut_ {};
-        // The information about the output file of the tiling job.
+        // The OSS configuration for the output image sprite.
         shared_ptr<SnapshotConfig::TileOutputFile> tileOutputFile_ {};
-        // The start time for capturing snapshots. Unit: milliseconds.
+        // The start time of the snapshot. Unit: milliseconds.
         shared_ptr<string> time_ {};
         shared_ptr<SnapshotConfig::TimeArray> timeArray_ {};
-        // The width of the output snapshot.
+        // The width of the output snapshot image.
         shared_ptr<string> width_ {};
       };
 
@@ -571,11 +573,11 @@ namespace Models
 
 
       protected:
-        // The error code returned if the job fails. This parameter is not returned if the job is successful.
+        // The error code returned when the notification fails. This parameter is not returned if the notification is successful.
         shared_ptr<string> errorCode_ {};
-        // The error message returned if the job fails. This parameter is not returned if the job is successful.
+        // The error message returned when the notification fails. This parameter is not returned if the notification is successful.
         shared_ptr<string> errorMessage_ {};
-        // The ID of the message. This parameter is not returned if the job fails.
+        // The message ID returned when the notification is successful. This parameter is not returned if the notification fails.
         shared_ptr<string> messageId_ {};
       };
 
@@ -635,13 +637,13 @@ namespace Models
 
 
       protected:
-        // The OSS bucket that stores the object.
+        // The OSS bucket where the input file is stored.
         shared_ptr<string> bucket_ {};
-        // The region in which the OSS bucket resides.
+        // The data center where the input OSS bucket resides (OSS location).
         shared_ptr<string> location_ {};
-        // The OSS object that is used as the input file.
+        // The input file (OSS object).
         shared_ptr<string> object_ {};
-        // The ARN of the specified RAM role. Format: acs:ram::$accountID:role/$roleName.
+        // The ARN of the specified role. Format: acs:ram::$accountID:role/$roleName.
         shared_ptr<string> roleArn_ {};
       };
 
@@ -740,34 +742,35 @@ namespace Models
 
 
     protected:
-      // The error code returned if the job fails. This parameter is not returned if the job is successful.
+      // The error code returned when the snapshot job fails. This parameter is not returned if the job is successful.
       shared_ptr<string> code_ {};
-      // The number of snapshots that are captured.
+      // The number of captured snapshots.
       shared_ptr<string> count_ {};
-      // The time when the job was created.
+      // The time when the job was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> creationTime_ {};
-      // The ID of the snapshot job.
+      // The snapshot job ID.
       shared_ptr<string> id_ {};
-      // The information about the job input.
+      // The job input.
       shared_ptr<SnapshotJob::Input> input_ {};
-      // The message sent by MNS to notify the user of the job result.
+      // The result of the MNS notification for job completion.
       shared_ptr<SnapshotJob::MNSMessageResult> MNSMessageResult_ {};
-      // The error message returned if the job fails. This parameter is not returned if the job is successful.
+      // The error message returned when the snapshot job fails. This parameter is not returned if the job is successful.
       shared_ptr<string> message_ {};
-      // The ID of the MPS queue to which the snapshot job is submitted.
+      // The MPS queue ID.
       shared_ptr<string> pipelineId_ {};
-      // The snapshot configurations.
+      // The snapshot configuration.
       shared_ptr<SnapshotJob::SnapshotConfig> snapshotConfig_ {};
-      // The status of the snapshot job. Valid values:
+      // The snapshot status. Valid values:
+      // - **Submitted**: The job is submitted.
+      // - **Snapshoting**: The snapshot is being taken.
       // 
-      // *   **Submitted**: The job is submitted.
-      // *   **Snapshoting**: The job is being processed.
-      // *   **Success**: The job is successful.
-      // *   **Fail**: The job fails.
+      // - **Success**: The snapshot job is successful.
+      // 
+      // - **Fail**: The snapshot job fails.
       shared_ptr<string> state_ {};
-      // The number of single images that are contained in the tiled image.
+      // The number of images in the image sprite.
       shared_ptr<string> tileCount_ {};
-      // The custom data.
+      // The custom user data.
       shared_ptr<string> userData_ {};
     };
 
@@ -790,9 +793,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The information about the snapshot job.
+    // The snapshot job.
     shared_ptr<SubmitSnapshotJobResponseBody::SnapshotJob> snapshotJob_ {};
   };
 

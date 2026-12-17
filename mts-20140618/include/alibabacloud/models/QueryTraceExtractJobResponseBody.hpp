@@ -63,6 +63,7 @@ namespace Models
 
 
     protected:
+      // The tracing watermark information.
       shared_ptr<string> trace_ {};
     };
 
@@ -99,10 +100,13 @@ namespace Models
 
 
   protected:
+    // The returned data.
     shared_ptr<QueryTraceExtractJobResponseBody::Data> data_ {};
+    // The returned message.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
+    // The status code.
     shared_ptr<int64_t> statusCode_ {};
   };
 

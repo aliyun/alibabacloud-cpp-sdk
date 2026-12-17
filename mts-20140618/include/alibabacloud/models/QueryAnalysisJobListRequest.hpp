@@ -75,7 +75,9 @@ namespace Models
 
 
   protected:
-    // The template analysis job ID list.
+    // The IDs of the template analysis jobs.
+    // - You can query up to 10 jobs at a time.
+    // - Separate multiple IDs with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> analysisJobIds_ {};

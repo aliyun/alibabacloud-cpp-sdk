@@ -94,7 +94,9 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The tag that you want to add to the medial file. The value is encoded in UTF-8 and can be up to 32 bytes in length.
+    // The tag that you want to add to the media file. The value is encoded in UTF-8 and can be up to 32 bytes in length.
+    // 
+    // > Only one tag can be added at a time. To add multiple tags at a time, you can call the [Update media basic information](https://help.aliyun.com/document_detail/44464.html) operation.
     shared_ptr<string> tag_ {};
   };
 

@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The ID of the custom library. Save this ID for use in subsequent API calls.
     shared_ptr<string> customGroupId_ {};
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
   };
 

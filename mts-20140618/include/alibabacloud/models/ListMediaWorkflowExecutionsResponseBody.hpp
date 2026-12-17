@@ -497,9 +497,9 @@ namespace Models
 
   protected:
     shared_ptr<ListMediaWorkflowExecutionsResponseBody::MediaWorkflowExecutionList> mediaWorkflowExecutionList_ {};
-    // The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.
+    // The token used to return the next page.
     shared_ptr<string> nextPageToken_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

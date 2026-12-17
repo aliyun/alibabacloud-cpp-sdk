@@ -759,11 +759,11 @@ namespace Models
 
 
       protected:
-        // The error code returned if the job failed. This parameter is not returned if the job was successful.
+        // The error code returned when the analysis fails. This parameter is not returned when the analysis is successful.
         shared_ptr<string> errorCode_ {};
-        // The error message returned if the job failed. This parameter is not returned if the job was successful.
+        // The error message returned when the analysis fails. This parameter is not returned when the analysis is successful.
         shared_ptr<string> errorMessage_ {};
-        // The ID of the message returned if the job was successful. This parameter is not returned if the job failed.
+        // The message ID returned when the analysis is successful. This parameter is not returned when the analysis fails.
         shared_ptr<string> messageId_ {};
       };
 
@@ -814,11 +814,11 @@ namespace Models
 
 
       protected:
-        // The name of the OSS bucket.
+        // The OSS bucket.
         shared_ptr<string> bucket_ {};
-        // The ID of the OSS region.
+        // The OSS region.
         shared_ptr<string> location_ {};
-        // The name of the OSS object that is used as the input file.
+        // The OSS object.
         shared_ptr<string> object_ {};
       };
 
@@ -881,13 +881,12 @@ namespace Models
 
 
         protected:
-          // The playback mode. Valid values:
-          // 
-          // *   **network**: online playback
-          // *   **local**: playback on local devices
-          // *   Default value: **network**.
+          // The playback method. Valid values:
+          // - **network**: Online.
+          // - **local**: Local.
+          // Default value: **network**.
           shared_ptr<string> methodStreaming_ {};
-          // The quality level of the output file.
+          // The output quality level.
           shared_ptr<string> rateQuality_ {};
         };
 
@@ -977,27 +976,22 @@ namespace Models
 
 
           protected:
-            // The height of the video after the margins were cropped out.
-            // 
-            // > This parameter is invalid if the **Mode** parameter is set to Auto or None.
+            // The height after cropping.
+            // > If **Mode** is set to Auto or None, this value does not take effect.
             shared_ptr<string> height_ {};
-            // The left margin that was cropped out.
-            // 
-            // > This parameter is invalid if the **Mode** parameter is set to Auto or None.
+            // The left margin for cropping.
+            // > If **Mode** is set to Auto or None, this value does not take effect.
             shared_ptr<string> left_ {};
-            // The cropping mode. Valid values:
-            // 
-            // *   **Auto**: Cropping was automatically run. This is the default value.
-            // *   **Force**: Cropping was forced to run.
-            // *   **None**: Cropping was forced not to run.
+            // The cropping method. Valid values:
+            // - **Auto**: Automatic. This is the default value.
+            // - **Force**: Forced.
+            // - **None**: No forced cropping.
             shared_ptr<string> mode_ {};
-            // The top margin that was cropped out.
-            // 
-            // > This parameter is invalid if the **Mode** parameter is set to Auto or None.
+            // The top margin for cropping.
+            // > If **Mode** is set to Auto or None, this value does not take effect.
             shared_ptr<string> top_ {};
-            // The width of the video after the margins were cropped out.
-            // 
-            // > This parameter is invalid if the **Mode** parameter is set to Auto or None.
+            // The width after cropping.
+            // > If **Mode** is set to Auto or None, this value does not take effect.
             shared_ptr<string> width_ {};
           };
 
@@ -1020,13 +1014,12 @@ namespace Models
 
 
         protected:
-          // The cropping configurations of video images.
+          // The video cropping configuration.
           shared_ptr<PropertiesControl::Crop> crop_ {};
-          // Indicates whether deinterlacing was forced to run. Valid values:
-          // 
-          // *   **Auto**: Deinterlacing was automatically run.
-          // *   **Force**: Deinterlacing was forced to run.
-          // *   **None**: Deinterlacing was forced not to run.
+          // The forced scan mode determination. Valid values:
+          // - **Auto**: Automatic.
+          // - **Force**: Forced deinterlacing.
+          // - **None**: No forced deinterlacing.
           shared_ptr<string> deinterlace_ {};
         };
 
@@ -1051,9 +1044,9 @@ namespace Models
 
 
       protected:
-        // The control on the attributes of the job output.
+        // The property control.
         shared_ptr<AnalysisConfig::PropertiesControl> propertiesControl_ {};
-        // The quality control on the job output.
+        // The output quality control.
         shared_ptr<AnalysisConfig::QualityControl> qualityControl_ {};
       };
 
@@ -1161,38 +1154,36 @@ namespace Models
 
 
     protected:
-      // The job configurations.
+      // The job configuration.
       shared_ptr<AnalysisJob::AnalysisConfig> analysisConfig_ {};
-      // The error code returned if the job failed. This parameter is not returned if the job was successful.
+      // The error code returned when the analysis fails. This parameter is not returned when the analysis is successful.
       shared_ptr<string> code_ {};
-      // The time when the job was created.
+      // The time when the job was added. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> creationTime_ {};
-      // The ID of the template analysis job.
+      // The template analysis job ID.
       shared_ptr<string> id_ {};
-      // The information about the job input.
+      // The job input.
       shared_ptr<AnalysisJob::InputFile> inputFile_ {};
-      // The message sent by MNS to notify users of the job result.
+      // The result of the MNS notification sent to the user when the job is completed.
       shared_ptr<AnalysisJob::MNSMessageResult> MNSMessageResult_ {};
-      // The error message returned if the job failed.
+      // The error message returned when the analysis fails.
       shared_ptr<string> message_ {};
       // The transcoding progress.
       shared_ptr<int64_t> percent_ {};
-      // The ID of the MPS queue to which the analysis job was submitted.
+      // The MPS queue ID.
       shared_ptr<string> pipelineId_ {};
-      // The priority of the job in the MPS queue to which the job was submitted.
-      // 
-      // *   Valid values: **1 to 10**. A value of 10 indicates the highest priority.
-      // *   Default value: **10**.
+      // The priority of the job in the corresponding MPS queue.
+      // - Valid values: **[1,10\]**. A value of 10 indicates the highest priority.
+      // - Default value: **10**.
       shared_ptr<string> priority_ {};
-      // The status of the job. Valid values:
-      // 
-      // *   **Submitted**: The job is submitted.
-      // *   **Analyzing**: The job is being run.
-      // *   **Success**: The job is successful.
-      // *   **Fail**: The job fails.
+      // The job status. Valid values:
+      // - **Submitted**: The job is submitted.
+      // - **Analyzing**: The job is being analyzed.
+      // - **Success**: The analysis succeeded.
+      // - **Fail**: The analysis failed.
       shared_ptr<string> state_ {};
       shared_ptr<AnalysisJob::TemplateList> templateList_ {};
-      // The custom data.
+      // The user-defined data.
       shared_ptr<string> userData_ {};
     };
 
@@ -1215,9 +1206,9 @@ namespace Models
 
 
   protected:
-    // The information about the preset template analysis job that was submitted.
+    // The template analysis job for system preset templates.
     shared_ptr<SubmitAnalysisJobResponseBody::AnalysisJob> analysisJob_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -212,7 +212,7 @@ namespace Models
   protected:
     shared_ptr<QueryMediaWorkflowListResponseBody::MediaWorkflowList> mediaWorkflowList_ {};
     shared_ptr<QueryMediaWorkflowListResponseBody::NonExistMediaWorkflowIds> nonExistMediaWorkflowIds_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

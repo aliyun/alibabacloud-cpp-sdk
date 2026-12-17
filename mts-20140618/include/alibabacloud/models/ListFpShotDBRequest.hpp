@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The ID of the media fingerprint library. You can obtain the library ID from the response parameters of the [CreateFpShotDB](https://help.aliyun.com/document_detail/170149.html) operation. You can query up to 10 libraries at a time. Separate multiple library IDs with commas (,).
+    // The list of DNA library IDs. You can obtain the IDs from the response parameters of the [Submit a new DNA library](https://help.aliyun.com/document_detail/170149.html) operation. You can query up to 10 IDs at a time. Separate multiple IDs with commas (,).
     shared_ptr<string> fpDBIds_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};

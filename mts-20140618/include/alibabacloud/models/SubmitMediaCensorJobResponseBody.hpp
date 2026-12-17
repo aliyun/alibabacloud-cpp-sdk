@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the content moderation job. We recommend that you keep this ID for subsequent operation calls.
+    // The content moderation job ID. Save this ID for use when calling other operations.
     shared_ptr<string> jobId_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

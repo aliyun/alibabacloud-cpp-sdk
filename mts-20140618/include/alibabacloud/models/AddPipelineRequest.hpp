@@ -112,11 +112,11 @@ namespace Models
 
 
   protected:
-    // The name of the MPS queue. The name can be up to 128 bytes in size.
+    // The name of the MPS queue. The maximum length is 128 bytes.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The Message Service (MNS) configuration.
+    // The MNS notification configuration.
     shared_ptr<string> notifyConfig_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -126,15 +126,15 @@ namespace Models
     shared_ptr<string> role_ {};
     // The type of the MPS queue. Valid values:
     // 
-    // *   **Boost**: MPS queue with transcoding speed boosted.
-    // *   **Standard**: standard MPS queue.
-    // *   **NarrowBandHDV2**: MPS queue that supports Narrowband HD 2.0.
-    // *   **AIVideoCover**: MPS queue for intelligent snapshot capture.
-    // *   **AIVideoTag**: MPS queue for video tagging. The supported regions are China (Shanghai), China (Beijing), and China (Hangzhou).
+    // - **Boost**: Boost transcoding.
+    // - **Standard**: Standard MPS queue.
+    // - **NarrowBandHDV2**: Narrowband HD 2.0.
+    // - **AIVideoCover**: Intelligent snapshot.
+    // - **AIVideoTag**: Video tagging (supported in the China (Shanghai), China (Beijing), and China (Hangzhou) regions).
     // 
     // Default value: **Standard**.
     shared_ptr<string> speed_ {};
-    // The level of the MPS queue. Valid values: **1 to 3**.
+    // The level of the MPS queue. Valid values: **[1,3\]**.
     shared_ptr<int64_t> speedLevel_ {};
   };
 

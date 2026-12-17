@@ -93,6 +93,9 @@ namespace Models
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     // The settings of Object Storage Service (OSS) hotlink protection. For more information, see [Hotlink protection](https://help.aliyun.com/document_detail/31869.html).
+    // 
+    // > - The hotlink protection settings of MPS do not take effect on the hotlink protection of OSS files. If hotlink protection is not configured for OSS, you do not need to configure hotlink protection for MPS.
+    //    > - The Referer that you specify must be included in the Referers configured for hotlink protection in OSS. If multiple Referers are configured for OSS, you need to specify only one Referer in MPS.
     shared_ptr<string> referer_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

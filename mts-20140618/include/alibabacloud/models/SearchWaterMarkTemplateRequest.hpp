@@ -98,18 +98,18 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The page number. Default value: **1**.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries per page.
+    // The page size Settings for paging in a paged query.
     // 
-    // *   A maximum of **100** entries can be returned on each page.
-    // *   Default value: **10**.
+    // - Maximum value: **100**.
+    // - Default value: **10**.
     shared_ptr<int64_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The state of the watermark templates that you want to query. Valid values:
+    // The status of the watermark template. Valid values:
     // 
-    // *   **All (default)**
-    // *   **Normal**
-    // *   **Deleted**
+    // - **All**: all templates. This is the default value.
+    // - **Normal**: normal templates.
+    // - **Deleted**: deleted templates.
     shared_ptr<string> state_ {};
   };
 

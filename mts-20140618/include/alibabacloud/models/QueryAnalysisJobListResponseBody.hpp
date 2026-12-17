@@ -1237,12 +1237,7 @@ namespace Models
   protected:
     shared_ptr<QueryAnalysisJobListResponseBody::AnalysisJobList> analysisJobList_ {};
     shared_ptr<QueryAnalysisJobListResponseBody::NonExistAnalysisJobIds> nonExistAnalysisJobIds_ {};
-    // The status of the job. Valid values:
-    // 
-    // *   **Submitted**: The job has been submitted.
-    // *   **Analyzing**: The job is being run.
-    // *   **Success**: The job is successful.
-    // *   **Fail**: The job fails.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

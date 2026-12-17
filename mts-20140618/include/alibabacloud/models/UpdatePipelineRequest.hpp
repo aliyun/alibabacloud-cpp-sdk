@@ -121,6 +121,7 @@ namespace Models
 
 
   protected:
+    // Extension configuration
     shared_ptr<string> extendConfig_ {};
     // The new name of the MPS queue. The value can contain letters, digits, and special characters such as hyphens (-) and can be up to 128 bytes in size. The value cannot start with a special character.
     // 

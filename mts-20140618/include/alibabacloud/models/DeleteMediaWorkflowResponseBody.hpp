@@ -96,13 +96,13 @@ namespace Models
 
 
     protected:
-      // The time when the media workflow was created.
+      // The time when the media workflow was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> creationTime_ {};
-      // The ID of the media workflow that is deleted.
+      // The ID of the deleted media workflow.
       shared_ptr<string> mediaWorkflowId_ {};
-      // The name of the media workflow that is deleted.
+      // The name of the deleted media workflow.
       shared_ptr<string> name_ {};
-      // The status of the media workflow. The value is **Deleted**.
+      // The state of the media workflow. The value is **Deleted**.
       shared_ptr<string> state_ {};
       // The topology of the media workflow.
       shared_ptr<string> topology_ {};
@@ -127,9 +127,9 @@ namespace Models
 
 
   protected:
-    // The information about the media workflow.
+    // The detailed information about the media workflow.
     shared_ptr<DeleteMediaWorkflowResponseBody::MediaWorkflow> mediaWorkflow_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

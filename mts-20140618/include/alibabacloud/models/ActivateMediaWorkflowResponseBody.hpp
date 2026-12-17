@@ -96,13 +96,13 @@ namespace Models
 
 
     protected:
-      // The time when the media workflow was created.
+      // The time when the media workflow was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> creationTime_ {};
       // The ID of the media workflow.
       shared_ptr<string> mediaWorkflowId_ {};
       // The name of the media workflow.
       shared_ptr<string> name_ {};
-      // The status of the media workflow. The value is **Active**.
+      // The state of the media workflow. The state returned by this operation is **Active** by default.
       shared_ptr<string> state_ {};
       // The topology of the media workflow.
       shared_ptr<string> topology_ {};
@@ -127,9 +127,9 @@ namespace Models
 
 
   protected:
-    // The details of the media workflow.
+    // The detailed parameters of the media workflow.
     shared_ptr<ActivateMediaWorkflowResponseBody::MediaWorkflow> mediaWorkflow_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

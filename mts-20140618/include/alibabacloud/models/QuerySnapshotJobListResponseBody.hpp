@@ -802,10 +802,10 @@ namespace Models
 
 
   protected:
-    // The OSS object that is used as the input file.
+    // The token for the next page, which is a 32-character UUID. This parameter is returned and updated for each query when the query results exceed one page.
     shared_ptr<string> nextPageToken_ {};
     shared_ptr<QuerySnapshotJobListResponseBody::NonExistSnapshotJobIds> nonExistSnapshotJobIds_ {};
-    // The ID of the snapshot job.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     shared_ptr<QuerySnapshotJobListResponseBody::SnapshotJobList> snapshotJobList_ {};
   };

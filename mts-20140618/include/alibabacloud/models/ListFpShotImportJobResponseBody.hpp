@@ -164,33 +164,35 @@ namespace Models
 
 
     protected:
-      // The error code returned when the job fails.
+      // The error code of the import job.
       shared_ptr<string> code_ {};
-      // The time when the job was created.
+      // The time when the job was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> createTime_ {};
-      // The time when the job was completed.
+      // The time when the job was completed. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> finishTime_ {};
-      // The ID of the text fingerprint library.
+      // The ID of the fingerprint library.
       shared_ptr<string> fpDBId_ {};
-      // The import configuration.
+      // The import configurations.
       shared_ptr<string> fpImportConfig_ {};
-      // The job ID.
+      // The ID of the import job.
       shared_ptr<string> id_ {};
       // The input file.
       shared_ptr<string> input_ {};
-      // The error message returned when the job fails.
+      // The error message of the import job.
       shared_ptr<string> message_ {};
-      // The ID of the ApsaraVideo Media Processing (MPS) queue to which the job is submitted.
+      // The ID of the MPS queue.
       shared_ptr<string> pipelineId_ {};
-      // The processing information of the job.
+      // The processing message of the import job.
       shared_ptr<string> processMessage_ {};
-      // The status of the job. Valid values:
+      // The status of the import job. Valid values:
       // 
-      // *   Processing: The job is in progress.
-      // *   Fail: The job fails.
-      // *   Success: The job is successful.
+      // - Processing: The job is being processed.
+      // 
+      // - Fail: The job failed.
+      // 
+      // - Success: The job succeeded.
       shared_ptr<string> status_ {};
-      // The user-defined data.
+      // The custom user data.
       shared_ptr<string> userData_ {};
     };
 
@@ -222,11 +224,11 @@ namespace Models
 
 
   protected:
-    // The jobs of importing text files to a text fingerprint library.
+    // The text fingerprint import jobs.
     shared_ptr<vector<ListFpShotImportJobResponseBody::FpShotImportJobList>> fpShotImportJobList_ {};
-    // The job IDs that do not exist. This parameter is not returned if all specified job IDs exist.
+    // The list of non-existent job IDs. This parameter is not returned if no data is found.
     shared_ptr<vector<string>> nonExistIds_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

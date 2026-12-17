@@ -138,14 +138,23 @@ namespace Models
 
 
     protected:
+      // The creation time.
       shared_ptr<int64_t> gmtCreate_ {};
+      // The update time.
       shared_ptr<int64_t> gmtModified_ {};
+      // The job ID.
       shared_ptr<string> jobId_ {};
+      // The media ID.
       shared_ptr<string> mediaId_ {};
+      // The watermarked video output.
       shared_ptr<string> output_ {};
+      // The status.
       shared_ptr<string> status_ {};
+      // The watermark information.
       shared_ptr<string> trace_ {};
+      // The user data.
       shared_ptr<string> userData_ {};
+      // The user ID.
       shared_ptr<int64_t> userId_ {};
     };
 
@@ -182,10 +191,13 @@ namespace Models
 
 
   protected:
+    // The returned data.
     shared_ptr<vector<QueryTraceM3u8JobResponseBody::Data>> data_ {};
+    // The returned message.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
+    // The status code.
     shared_ptr<int64_t> statusCode_ {};
   };
 

@@ -79,7 +79,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The response parameters.
+    // The IDs of the templates to query. You can specify up to 10 template IDs at a time. Separate multiple IDs with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> templateIds_ {};

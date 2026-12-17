@@ -103,21 +103,30 @@ namespace Models
 
 
   protected:
-    // The ID of the media workflow that you want to update. To obtain the ID of the media workflow, you can log on to the **ApsaraVideo Media Processing (MPS) console** and choose **Workflows** > **Workflow Settings** in the left-side navigation pane.
+    // The ID of the media workflow to be updated. You can obtain the ID by choosing **MPS console** > **Workflow management** > **Workflow settings**.
     // 
     // This parameter is required.
     shared_ptr<string> mediaWorkflowId_ {};
+    // The name of the media workflow.
+    // 
+    // - The name cannot be an empty string.
+    // - The name must be unique within the same account.
+    // - The name can be up to 64 characters in length.
+    // - The name must be encoded in UTF-8.
     shared_ptr<string> name_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The new topology of the media workflow. The value is a JSON object that contains the activity list and activity dependencies.
+    // The updated topology of the media workflow. The value is a JSON object that includes the list of activities and activity dependencies. 
     // 
-    // > The Object Storage Service (OSS) bucket must reside in the same region as your MPS service.
+    // > The region of the OSS bucket must be the same as the region where MPS is deployed.
     // 
     // This parameter is required.
     shared_ptr<string> topology_ {};
+    // The trigger mode. Valid values:
+    // - OssAutoTrigger: Automatically triggers the workflow.
+    // - NotInAuto: Does not automatically trigger the workflow.
     shared_ptr<string> triggerMode_ {};
   };
 

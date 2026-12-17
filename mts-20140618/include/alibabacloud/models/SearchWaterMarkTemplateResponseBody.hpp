@@ -352,26 +352,13 @@ namespace Models
 
 
   protected:
-    // The width of the watermark image in the output video. The value can be an integer or a decimal.
-    // 
-    // *   **Integer**: the width of the watermark image. This indicates the absolute position. Unit: pixel.
-    // *   **Decimal**: the ratio of the width of the watermark image to the width of the output video. The ratio varies based on the size of the video. Four decimal places are supported, such as 0.9999. More decimal places are discarded.
+    // The current page number.
     shared_ptr<int64_t> pageNumber_ {};
-    // The values of the Height, Width, Dx, and Dy parameters relative to the reference edges. If the values of the Height, Width, Dx, and Dy parameters are decimals between 0 and 1, the values are calculated by referring to the following edges in sequence:
-    // 
-    // *   **Width**: the width edge.
-    // *   **Height**: the height edge.
-    // *   **Long**: the long edge.
-    // *   **Short**: the short edge.
+    // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The type of the watermark. Valid values:
-    // 
-    // *   Image: an image watermark.
-    // *   Text: a text watermark.
-    // 
-    // >  Only watermarks of the **Image** types are supported.
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
     shared_ptr<SearchWaterMarkTemplateResponseBody::WaterMarkTemplateList> waterMarkTemplateList_ {};
   };

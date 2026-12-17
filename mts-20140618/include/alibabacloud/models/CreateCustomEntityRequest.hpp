@@ -103,11 +103,22 @@ namespace Models
 
 
   protected:
+    // The custom type. Valid values:
+    // 
+    // - landmark: custom landmark.
+    // 
+    // - object: custom object.
+    // 
     // This parameter is required.
     shared_ptr<string> algorithm_ {};
+    // The additional information about the custom entity. The value is a JSON string and can be up to 256 bytes in length.
     shared_ptr<string> customEntityInfo_ {};
+    // The name of the custom entity. The name can be up to 64 bytes in length.
+    // 
     // This parameter is required.
     shared_ptr<string> customEntityName_ {};
+    // The ID of the custom library.
+    // 
     // This parameter is required.
     shared_ptr<string> customGroupId_ {};
     shared_ptr<string> ownerAccount_ {};

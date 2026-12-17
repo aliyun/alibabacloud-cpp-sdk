@@ -120,9 +120,9 @@ namespace Models
 
 
       protected:
-        // The tag string.
+        // The MSMQ label.
         shared_ptr<string> mqTag_ {};
-        // The queue of messages that are received.
+        // The MSMQ topic.
         shared_ptr<string> mqTopic_ {};
         // The name of the queue.
         shared_ptr<string> queueName_ {};
@@ -196,9 +196,9 @@ namespace Models
       shared_ptr<string> id_ {};
       // The name of the MPS queue.
       shared_ptr<string> name_ {};
-      // The MNS configuration.
+      // The MNS notification configuration.
       shared_ptr<Pipeline::NotifyConfig> notifyConfig_ {};
-      // The quota that is allocated to the MPS queue.
+      // The quota allocation of the MPS queue.
       shared_ptr<int64_t> quotaAllocate_ {};
       // The role.
       shared_ptr<string> role_ {};
@@ -206,10 +206,10 @@ namespace Models
       shared_ptr<string> speed_ {};
       // The level of the MPS queue.
       shared_ptr<int64_t> speedLevel_ {};
-      // The state of the MPS queue.
+      // The status of the MPS queue. Valid values:
       // 
-      // *   Active: The MPS queue is active. The jobs in the MPS queue are scheduled and transcoded by MPS.
-      // *   Paused: The MPS queue is paused. Jobs in the MPS queue are no longer scheduled for transcoding by MPS. All of the jobs in the MPS queue remain in the Submitted state. Jobs that are being transcoded are not affected.
+      // - Active: Jobs in the MPS queue are scheduled and executed by ApsaraVideo Media Processing.
+      // - Paused: The MPS queue is paused. Jobs are no longer scheduled and executed by ApsaraVideo Media Processing. All jobs in the MPS queue remain in the submitted state. Jobs that are already being transcoded continue to be transcoded and are not affected.
       shared_ptr<string> state_ {};
     };
 
@@ -234,7 +234,7 @@ namespace Models
   protected:
     // The MPS queue.
     shared_ptr<AddPipelineResponseBody::Pipeline> pipeline_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

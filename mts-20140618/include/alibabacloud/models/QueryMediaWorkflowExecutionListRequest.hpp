@@ -79,7 +79,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The IDs of the media workflow execution instances. To obtain the instance ID, log on to the **ApsaraVideo Media Processing (MPS) console** and choose **Workflows** > **Execution Instances** in the left-side navigation pane. Separate multiple IDs with commas (,). You can query a maximum of 10 media workflow execution instances at a time.
+    // The list of media workflow execution instance IDs. You can obtain the IDs by choosing **MPS console** > **Workflow management** > **Execution instances**. Separate multiple IDs with commas (,). You can query up to 10 IDs at a time.
     // 
     // This parameter is required.
     shared_ptr<string> runIds_ {};

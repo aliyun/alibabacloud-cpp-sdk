@@ -1216,7 +1216,7 @@ namespace Models
 
   protected:
     shared_ptr<QueryFpShotJobListResponseBody::FpShotJobList> fpShotJobList_ {};
-    // The token that is used to retrieve the next page of the query results. The value is a 32-bit UUID. If the returned query results cannot be displayed within one page, this parameter is returned. The value of this parameter is updated for each query.
+    // The token for the next page. Record this token and use it in the next request.
     shared_ptr<string> nextPageToken_ {};
     shared_ptr<QueryFpShotJobListResponseBody::NonExistIds> nonExistIds_ {};
     // The ID of the request.

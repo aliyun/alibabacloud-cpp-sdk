@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The ID of the media workflow that is deactivated.
+    // The ID of the media workflow to be deactivated. You can obtain the ID from the **ApsaraVideo Media Processing console** by choosing **Workflows** > **Workflow Settings**.
     // 
     // This parameter is required.
     shared_ptr<string> mediaWorkflowId_ {};

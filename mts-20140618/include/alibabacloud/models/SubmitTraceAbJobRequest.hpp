@@ -112,15 +112,27 @@ namespace Models
 
 
   protected:
+    // The URL for receiving callback notifications. Currently, only HTTP URLs are supported.
     shared_ptr<string> callBack_ {};
+    // The Base64-encoded encryption key.
     shared_ptr<string> cipherBase64ed_ {};
+    // The Object Storage Service (OSS) location of the input video. The region of the OSS bucket must be the same as the region where you use Media Processing Service (MPS).
+    // 
+    // >
     shared_ptr<string> input_ {};
+    // The watermark level. This parameter specifies the color channels for embedding the watermark. Valid values: 0 (U channel), 1 (UV channels), and 2 (YUV channels).
     shared_ptr<int64_t> level_ {};
+    // The Object Storage Service (OSS) location for the job output. You must specify the output directory by using the `Dir` parameter.
+    // 
     // This parameter is required.
     shared_ptr<string> output_ {};
+    // The start time for embedding the watermark, in seconds.
     shared_ptr<int64_t> startTime_ {};
+    // The total duration for embedding the watermark, in seconds.
     shared_ptr<int64_t> totalTime_ {};
+    // A publicly accessible URL of the video. This URL overrides the `Input` parameter.
     shared_ptr<string> url_ {};
+    // The custom user data. The maximum length is 1,024 bytes.
     shared_ptr<string> userData_ {};
   };
 

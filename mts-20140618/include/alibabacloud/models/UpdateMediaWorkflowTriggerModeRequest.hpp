@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The ID of the media workflow that you want to update. To obtain the ID of the media workflow, you can log on to the **ApsaraVideo Media Processing (MPS) console** and choose **Workflows** > **Workflow Settings** in the left-side navigation pane.
+    // The ID of the media workflow to be updated. You can obtain the ID by choosing **MPS Console** > **Workflow Management** > **Workflow Settings**.
     // 
     // This parameter is required.
     shared_ptr<string> mediaWorkflowId_ {};
@@ -92,10 +92,11 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The trigger mode of the media workflow. Valid values:
+    // The trigger mode. Valid values:
     // 
-    // *   **OssAutoTrigger**: automatically triggers the media workflow.
-    // *   **NotInAuto**: does not automatically trigger the media workflow.
+    // - **OssAutoTrigger**: Automatically triggered.
+    // 
+    // - **NotInAuto**: Not automatically triggered.
     // 
     // This parameter is required.
     shared_ptr<string> triggerMode_ {};

@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the import job. We recommend that you save this ID for subsequent operations.
+    // The ID of the batch import job. Save this ID for use in subsequent API calls.
     shared_ptr<string> jobId_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

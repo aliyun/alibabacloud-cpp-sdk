@@ -1119,7 +1119,7 @@ namespace Models
 
   protected:
     shared_ptr<QueryTemplateListResponseBody::NonExistTids> nonExistTids_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     shared_ptr<QueryTemplateListResponseBody::TemplateList> templateList_ {};
   };

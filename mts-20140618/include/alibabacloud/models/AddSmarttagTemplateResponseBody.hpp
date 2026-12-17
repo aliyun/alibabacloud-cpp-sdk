@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The template ID. We recommend that you save this ID for subsequent calls to other related operations.
     shared_ptr<string> templateId_ {};
   };
 

@@ -73,7 +73,9 @@ namespace Models
 
 
     protected:
+      // The job ID.
       shared_ptr<string> jobId_ {};
+      // The media file ID.
       shared_ptr<string> mediaId_ {};
     };
 
@@ -110,10 +112,13 @@ namespace Models
 
 
   protected:
+    // The returned data.
     shared_ptr<SubmitTraceAbJobResponseBody::Data> data_ {};
+    // The response message.
     shared_ptr<string> message_ {};
-    // Id of the request
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // The status code.
     shared_ptr<int64_t> statusCode_ {};
   };
 

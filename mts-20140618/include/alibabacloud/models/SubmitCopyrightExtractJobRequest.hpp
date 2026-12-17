@@ -75,10 +75,19 @@ namespace Models
 
 
   protected:
+    // The callback URL for the node result. Only HTTP URLs are supported.
     shared_ptr<string> callBack_ {};
+    // The input Object Storage Service (OSS) URL of the file from which the copyright watermark is to be extracted.
     shared_ptr<string> input_ {};
+    // The watermark job parameters in JSON string format. The following parameters are supported:
+    // 
+    // - algoType: the algorithm type. Default value: v1.
+    //   - v1: long video copyright extraction.
+    //   - v2: short video copyright extraction.
     shared_ptr<string> params_ {};
+    // The video URL that supports public network access. If you specify this parameter, it is preferentially used as the node input. Otherwise, the Input parameter is used.
     shared_ptr<string> url_ {};
+    // The custom user data. The maximum length is 1,024 bytes.
     shared_ptr<string> userData_ {};
   };
 

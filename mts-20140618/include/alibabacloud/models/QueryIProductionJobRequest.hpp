@@ -75,6 +75,7 @@ namespace Models
 
 
   protected:
+    // The ID of the intelligent production job that you want to query. You can obtain the job ID from the response of the [SubmitMediaProducingJob](https://help.aliyun.com/document_detail/170216.html) operation.
     shared_ptr<string> jobId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};

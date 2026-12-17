@@ -94,12 +94,22 @@ namespace Models
 
 
   protected:
+    // The custom type. Valid values:
+    // 
+    // - landmark: custom landmark.
+    // 
+    // - object: custom object.
+    // 
     // This parameter is required.
     shared_ptr<string> algorithm_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
+    // The page number.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
+    // The number of entries per page. Maximum value: 50.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};

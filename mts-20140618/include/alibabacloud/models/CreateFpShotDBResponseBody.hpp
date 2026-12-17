@@ -105,17 +105,17 @@ namespace Models
 
 
     protected:
-      // The configurations of the media fingerprint library.
+      // The configuration of the DNA library.
       shared_ptr<string> config_ {};
-      // The description of the media fingerprint library.
+      // The description of the DNA library.
       shared_ptr<string> description_ {};
-      // The ID of the media fingerprint library. We recommend that you keep this ID for subsequent operation calls.
+      // The ID of the DNA library. Save this ID for subsequent calls to related operations.
       shared_ptr<string> fpDBId_ {};
-      // The model ID of the media fingerprint library.
+      // The model ID of the DNA library.
       shared_ptr<int32_t> modelId_ {};
-      // The name of the media fingerprint library.
+      // The name of the DNA library.
       shared_ptr<string> name_ {};
-      // The status of the media fingerprint library. After the media fingerprint library is created, it enters the **offline** state. After the media fingerprint library is processed at the backend, it enters the **active** state.
+      // The status of the DNA library. After the DNA library is created, the default status is **offline**. The status automatically transforms to **active** after spooling is complete.
       shared_ptr<string> state_ {};
     };
 
@@ -138,9 +138,9 @@ namespace Models
 
 
   protected:
-    // The details of the media fingerprint library.
+    // The details of the DNA library.
     shared_ptr<CreateFpShotDBResponseBody::FpShotDB> fpShotDB_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

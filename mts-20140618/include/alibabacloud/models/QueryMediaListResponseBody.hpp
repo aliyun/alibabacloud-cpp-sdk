@@ -1879,7 +1879,7 @@ namespace Models
   protected:
     shared_ptr<QueryMediaListResponseBody::MediaList> mediaList_ {};
     shared_ptr<QueryMediaListResponseBody::NonExistMediaIds> nonExistMediaIds_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

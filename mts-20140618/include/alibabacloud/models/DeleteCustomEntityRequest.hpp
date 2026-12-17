@@ -94,10 +94,20 @@ namespace Models
 
 
   protected:
+    // The custom type. Valid values:
+    // 
+    // - landmark: custom landmark.
+    // 
+    // - object: custom object.
+    // 
     // This parameter is required.
     shared_ptr<string> algorithm_ {};
+    // The ID of the custom library entity.
+    // 
     // This parameter is required.
     shared_ptr<string> customEntityId_ {};
+    // The ID of the custom library.
+    // 
     // This parameter is required.
     shared_ptr<string> customGroupId_ {};
     shared_ptr<string> ownerAccount_ {};

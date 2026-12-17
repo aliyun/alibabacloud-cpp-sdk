@@ -201,23 +201,22 @@ namespace Models
 
 
             protected:
-              // The term that the moderated text hits. If the text hits a term, the term is returned. If the text hits the algorithmic model, this parameter is not returned.
+              // The risk keyword hit by the moderated text. This parameter is returned if a keyword is hit. If an algorithm model is hit, this parameter is not returned.
               shared_ptr<string> context_ {};
-              // The code of the custom text library. This parameter is returned if the moderated text hits a term in the custom text library.
+              // The code of the custom text library. This parameter is returned only when your custom text library is hit. The value is the text library code returned by the system after the risk text library is created.
               shared_ptr<string> libCode_ {};
-              // The name of the custom text library. This parameter is returned if the moderated text hits a term in the custom text library.
+              // The name of the custom text library. This parameter is returned only when a custom text library is hit. The value is the name specified when the text library is created.
               shared_ptr<string> libName_ {};
-              // The position of the term that the moderated text hits in the original text.
+              // The position of the keyword in the original text. This parameter is returned if a keyword is hit.
               shared_ptr<vector<string>> positions_ {};
-              // The behavior rule. This parameter is returned if the moderated text hits the behavior rule. Valid values:
-              // 
-              // *   user_id
-              // *   ip
-              // *   umid
-              // *   content
-              // *   similar_content
-              // *   imei
-              // *   imsi
+              // The type of the behavior rule. This parameter is returned only when a behavior rule is hit. Valid values:
+              // - user_id
+              // - ip
+              // - umid
+              // - content
+              // - similar_content
+              // - imei
+              // - imsi
               shared_ptr<string> ruleType_ {};
             };
 
@@ -240,20 +239,27 @@ namespace Models
 
 
           protected:
-            // The category of the risky content that the moderated text hits. Valid values:
+            // The category of the risk hit by the text. Valid values:
             // 
-            // *   spam: spam
-            // *   ad: ad
-            // *   politics: political content
-            // *   terrorism: terrorist content
-            // *   abuse: abuse
-            // *   porn: pornographic content
-            // *   flood: excessive junk content
-            // *   contraband: prohibited content
-            // *   meaningless: meaningless content
-            // *   customized: custom content, such as a custom keyword
+            // - spam: spam.
+            // 
+            // - ad: ad.
+            // 
+            // - politics: political content.
+            // 
+            // - terrorism: terrorist content.
+            // 
+            // - abuse: abusive content.
+            // 
+            // - porn: pornographic content.
+            // 
+            // - flood: flood.
+            // 
+            // - contraband: contraband.
+            // 
+            // - meaningless: meaningless content.
             shared_ptr<string> label_ {};
-            // The context information of the risky content that the moderated text hits.
+            // The context information of the hit risk.
             shared_ptr<vector<Details::Contexts>> contexts_ {};
           };
 
@@ -297,33 +303,45 @@ namespace Models
 
 
         protected:
-          // The risky content that the moderated text hits. A text entry can hit multiple pieces of risky content.
+          // The hit risk information. A single piece of text may hit multiple risk details.
           shared_ptr<vector<Results::Details>> details_ {};
-          // The category of the moderation result for the moderated text. Valid values:
+          // The category of the text spam detection result. Valid values:
           // 
-          // *   normal: normal content
-          // *   spam: spam
-          // *   ad: ad
-          // *   politics: political content
-          // *   terrorism: terrorist content
-          // *   abuse: abuse
-          // *   porn: pornographic content
-          // *   flood: excessive junk content
-          // *   contraband: prohibited content
-          // *   meaningless: meaningless content
-          // *   customized: custom content, such as a custom keyword
+          // - normal: Normal text.
+          // 
+          // - spam: Spam.
+          // 
+          // - ad: Advertising.
+          // 
+          // - politics: Political content.
+          // 
+          // - terrorism: Terrorism.
+          // 
+          // - abuse: Abuse.
+          // 
+          // - porn: Pornography.
+          // 
+          // - flood: Flooding.
+          // 
+          // - contraband: Contraband.
+          // 
+          // - meaningless: Meaningless content.
+          // 
+          // - customized: Custom (for example, matched a custom keyword).
           shared_ptr<string> label_ {};
-          // The score of the confidence level. Valid values: 0 to 100. A greater value indicates a higher confidence level. If a value of pass is returned for the suggestion parameter, a higher confidence level indicates a higher probability that the content is normal. If a value of review or block is returned for the suggestion parameter, a higher confidence level indicates a higher probability that the content contains violations.
+          // The confidence level score. Valid values: 0 (lowest confidence level) to 100 (highest confidence level). If suggestion is pass, a higher confidence level indicates a higher probability that the content is normal. If suggestion is review or block, a lower confidence level indicates a higher probability of a content violation.
           // 
-          // >  This score is for reference only. We strongly recommend that you do not use this score in your business. We recommend that you use the values that are returned for the suggestion, label, and sublabel parameters to determine whether the content contains violations. The sublabel parameter is returned by some operations.
+          // > This value is for reference only. We strongly recommend that you do not use it in your business. Refer to the suggestion and label (or sublabel returned by some operations) results to determine whether there is a content violation.
           shared_ptr<double> rate_ {};
-          // The moderation scenario.
+          // The detection scenario.
           shared_ptr<string> scene_ {};
-          // The recommended subsequent operation. Valid values:
+          // The recommended What to do next to execute. Valid values:
           // 
-          // *   pass: The content passes the moderation.
-          // *   review: The content needs to be manually reviewed again.
-          // *   block: The content contains violations. We recommend that you delete or block the content.
+          // - pass: The text is normal and can be directly allowed.
+          // 
+          // - review: The text requires further manual review.
+          // 
+          // - block: The text is non-compliant and can be directly deleted or restricted from public access.
           shared_ptr<string> suggestion_ {};
         };
 
@@ -374,15 +392,15 @@ namespace Models
 
 
       protected:
-        // The error code. The error code is the same as the HTTP status code. For more information, see [Error codes](https://help.aliyun.com/document_detail/29254.html).
+        // The error code, which is the same as the HTTP status code. For more information, see [Error codes](https://help.aliyun.com/document_detail/29254.html).
         shared_ptr<int64_t> code_ {};
-        // The text that you specify in the moderation request.
+        // The moderated text, which corresponds to the text to be moderated in the request.
         shared_ptr<string> content_ {};
         // The sequence number of the text.
         shared_ptr<string> dataId_ {};
-        // The message that is returned for the request.
+        // The response message of the request.
         shared_ptr<string> msg_ {};
-        // The returned data. If the HTTP status code 200 is returned, the array in the returned results contains one or more elements. Each element is a struct.
+        // The returned results. If the call is successful (code=200), the results contain one or more elements. Each element is a struct.
         shared_ptr<vector<Result::Results>> results_ {};
         // The ID of the moderation task.
         shared_ptr<string> taskId_ {};
@@ -568,11 +586,11 @@ namespace Models
 
 
             protected:
-              // The ID of the detected face. The value is a string.
+              // The face ID. The value is a string.
               shared_ptr<string> idid_ {};
-              // This value is a string, which indicates the name of a similar person.
+              // The name of the similar person. The value is a string.
               shared_ptr<string> name_ {};
-              // The score of the confidence level. The value is a float point number. Valid values: 0 to 100. A greater value indicates a higher confidence level for facial recognition.
+              // The confidence score. The value is a floating-point number. Valid values: 0 to 100. A value of 0 indicates the lowest confidence, and a value of 100 indicates the highest confidence. A higher confidence score indicates a higher credibility of the person recognition result.
               shared_ptr<float> re_ {};
             };
 
@@ -616,15 +634,15 @@ namespace Models
 
 
           protected:
-            // The information about the face detected in the moderated image.
+            // The recognized face information.
             shared_ptr<vector<SfaceData::Faces>> faces_ {};
-            // The height of the face area. Unit: pixel.
+            // The height of the face area. Unit: pixels.
             shared_ptr<float> h_ {};
-            // The width of the face area. Unit: pixel.
+            // The width of the face area. Unit: pixels.
             shared_ptr<float> w_ {};
-            // The distance between the upper-left corner of the face area and the y-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.
+            // The distance from the upper-left corner of the face area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<float> x_ {};
-            // The distance between the upper-left corner of the face area and the y-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.
+            // The distance from the upper-left corner of the face area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<float> y_ {};
           };
 
@@ -693,15 +711,15 @@ namespace Models
 
 
           protected:
-            // The height of the QR code area. Unit: pixel.
+            // The height of the QR code area. Unit: pixels.
             shared_ptr<float> h_ {};
-            // The URL that the detected QR code points to.
+            // The recognized QR code link.
             shared_ptr<string> qrcode_ {};
-            // The width of the QR code area. Unit: pixel.
+            // The width of the QR code area. Unit: pixels.
             shared_ptr<float> w_ {};
-            // The distance between the upper-left corner of the QR code area and the y-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.
+            // The distance from the upper-left corner of the QR code area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<float> x_ {};
-            // The distance between the upper-left corner of the QR code area and the x-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.
+            // The distance from the upper-left corner of the QR code area to the x-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<float> y_ {};
           };
 
@@ -761,13 +779,13 @@ namespace Models
 
 
           protected:
-            // The height of the mini program code area. Unit: pixel.
+            // The height of the mini program code area. Unit: pixels.
             shared_ptr<float> h_ {};
-            // The width of the mini program code area. Unit: pixel.
+            // The width of the mini program code area. Unit: pixels.
             shared_ptr<float> w_ {};
-            // The distance between the upper-left corner of the mini program code area and the y-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.
+            // The distance from the upper-left corner of the mini program code area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<float> x_ {};
-            // The distance between the upper-left corner of the mini program code area and the x-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.
+            // The distance from the upper-left corner of the mini program code area to the x-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<float> y_ {};
           };
 
@@ -845,17 +863,17 @@ namespace Models
 
 
           protected:
-            // The height of the logo area. Unit: pixel.
+            // The height of the logo area. Unit: pixels.
             shared_ptr<float> h_ {};
-            // The name of the detected logo.
+            // The name of the recognized logo.
             shared_ptr<string> name_ {};
-            // The type of the detected logo. For example, a value of TV indicates a controlled media logo.
+            // The type of the recognized logo. Valid values: TV (TV station logo).
             shared_ptr<string> type_ {};
-            // The width of the logo area. Unit: pixel.
+            // The width of the logo area. Unit: pixels.
             shared_ptr<float> w_ {};
-            // The distance between the upper-left corner of the logo area and the y-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.
+            // The distance from the upper-left corner of the logo area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<float> x_ {};
-            // The distance between the upper-left corner of the logo area and the x-axis, with the upper-left corner of the image being the coordinate origin. Unit: pixel.
+            // The distance from the upper-left corner of the logo area to the x-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<float> y_ {};
           };
 
@@ -887,7 +905,7 @@ namespace Models
 
 
           protected:
-            // The term hit by the detected text.
+            // The content of the risk keyword hit by the text.
             shared_ptr<string> context_ {};
           };
 
@@ -929,9 +947,9 @@ namespace Models
 
 
           protected:
-            // The score of the confidence level. Valid values: 0 to 100. A higher confidence level indicates higher reliability of the moderation result. We recommend that you do not use this score in your business.
+            // The confidence score. Valid values: 0 to 100. A higher confidence score indicates a higher credibility of the moderation result. Do not use this score in your business logic.
             shared_ptr<float> rate_ {};
-            // The temporary access URL of the truncated frame. The URL is valid for 5 minutes.
+            // The temporary access URL of the truncated image. The URL is valid for 5 minutes.
             shared_ptr<string> url_ {};
           };
 
@@ -1040,99 +1058,139 @@ namespace Models
 
 
         protected:
-          // The category of the moderation results. Valid values vary based on the specified moderation scenario.
+          // The category of the moderation result. The categories vary based on the moderation scenario. Details:
           // 
-          // *   If the Scenes parameter is set to porn, the valid values are:
+          // - Categories for the porn scenario:
           // 
-          //     *   normal: no pornographic content
-          //     *   sexy: sexy content
-          //     *   porn: pornographic content
+          //     - normal: normal.
           // 
-          // *   If the Scenes parameter is set to terrorism, the valid values are:
+          //     - sexy: sexy.
           // 
-          //     *   normal: no pornographic content
-          //     *   bloody: bloody content
-          //     *   explosion: explosions and smoke
-          //     *   outfit: special costume
-          //     *   logo: special logo
-          //     *   weapon: weapon
-          //     *   politics: political content
-          //     *   violence: violence
-          //     *   crowd: crowd
-          //     *   parade: parade
-          //     *   carcrash: car accident
-          //     *   flag: flag
-          //     *   location: landmark
-          //     *   others: other content
+          //     - porn: pornographic.
           // 
-          // *   If the Scenes parameter is set to ad, the valid values are:
+          // - Categories for the terrorism scenario:
           // 
-          //     *   normal: no pornographic content
-          //     *   ad: ad violation
-          //     *   politics: politically sensitive content in text
-          //     *   porn: pornographic content in text
-          //     *   abuse: abuse in text
-          //     *   terrorism: terrorist content in text
-          //     *   contraband: prohibited content in text
-          //     *   spam: junk content in text
-          //     *   npx: illegal ad
-          //     *   qrcode: QR code
-          //     *   programCode: mini program code
+          //     - normal: normal.
           // 
-          // *   If the Scenes parameter is set to qrcode, the valid values are:
+          //     - bloody: bloody.
           // 
-          //     *   normal: no pornographic content
-          //     *   qrcode: QR code
-          //     *   programCode: mini program code
+          //     - explosion: explosion and smoke.
           // 
-          // *   If the Scenes parameter is set to live, the valid values are:
+          //     - outfit: special outfit.
           // 
-          //     *   normal: no pornographic content
-          //     *   meaningless: no content in the image, such as black or white screen
-          //     *   PIP: picture-in-picture
-          //     *   smoking: smoking
-          //     *   drivelive: live broadcasting in a running vehicle
+          //     - logo: special logo.
           // 
-          // *   If the Scenes parameter is set to logo, the valid values are:
+          //     - weapon: weapon.
           // 
-          //     *   normal: no pornographic content
-          //     *   TV: controlled logo
-          //     *   trademark: trademark
+          //     - politics: political content.
+          // 
+          //     - violence: violence.
+          //     
+          //     - crowd: crowd.
+          // 
+          //     - parade: parade.
+          // 
+          //     - carcrash: car crash.
+          // 
+          //     - flag: flag.
+          // 
+          //     - location: landmark.
+          // 
+          //     - others: others.
+          // 
+          // - Categories for the ad scenario:
+          // 
+          //     - normal: normal.
+          // 
+          //     - ad: other ads.
+          // 
+          //     - politics: political content in text.
+          // 
+          //     - porn: pornographic content in text.
+          // 
+          //     - abuse: abusive content in text.
+          // 
+          //     - terrorism: terrorist content in text.
+          // 
+          //     - contraband: contraband content in text.
+          // 
+          //     - spam: other spam content in text.
+          // 
+          //     - npx: nuisance ad.
+          // 
+          //     - qrcode: QR code.
+          // 
+          //     - programCode: mini program code.
+          // 
+          // - Categories for the qrcode scenario:
+          // 
+          //     - normal: normal.
+          // 
+          //     - qrcode: QR code.
+          // 
+          //     - programCode: mini program code.
+          // 
+          // - Categories for the live scenario:
+          // 
+          //     - normal: normal.
+          // 
+          //     - meaningless: no content in the image, such as a black or white screen.
+          // 
+          //     - PIP: picture-in-picture.
+          // 
+          //     - smoking: smoking.
+          // 
+          //     - drivelive: in-car live streaming.
+          // 
+          // - Categories for the logo scenario:
+          // 
+          //     - normal: normal.
+          // 
+          //     - TV: controlled logo.
+          // 
+          //     - trademark: trademark.
           shared_ptr<string> label_ {};
-          // The score of the confidence level. Valid values: 0 to 100. A greater value indicates a higher confidence level. If a value of pass is returned for the suggestion parameter, a higher confidence level indicates a higher probability that the content is normal. If a value of review or block is returned for the suggestion parameter, a higher confidence level indicates a higher probability that the content contains violations.
+          // The confidence level. Valid values: 0 to 100. A value of 0 indicates the lowest confidence level, and a value of 100 indicates the highest confidence level. If suggestion is pass, a higher confidence level indicates a higher probability that the content is normal. If suggestion is review or block, a lower confidence level indicates a higher probability of a content violation.
           // 
-          // >  This score is for reference only. We strongly recommend that you do not use this score in your business. We recommend that you use the values that are returned for the suggestion, label, and sublabel parameters to determine whether the content contains violations. The sublabel parameter is returned by some operations.
+          // > This value is for reference only. Do not use this value in your business logic. Use the suggestion and label (or sublabel returned by some operations) results to determine content violations.
           shared_ptr<double> rate_ {};
           // The image moderation scenario. Valid values:
           // 
-          // *   porn: pornography
-          // *   terrorism: terrorist content
-          // *   ad: ad violation
-          // *   qrcode: QR code
-          // *   live: undesirable scene
-          // *   logo: special logo
-          shared_ptr<string> scene_ {};
-          // The recommended subsequent operation. Valid values:
+          // - porn: intelligent pornography detection for images.
           // 
-          // *   pass: The content passes the moderation. No further actions are required.
-          // *   review: The moderation object contains suspected violations and requires human review.
-          // *   block: The moderation object contains violations. We recommend that you delete or block the object.
+          // - terrorism: terrorist and political content detection for images.
+          // 
+          // - ad: ad and text violation detection.
+          // 
+          // - qrcode: QR code detection for images.
+          // 
+          // - live: undesirable scene detection for images.
+          // 
+          // - logo: logo detection for images.
+          shared_ptr<string> scene_ {};
+          // The recommended operation to execute. Valid values for what to do next:
+          // 
+          // - pass: The content is normal, and no further operation is required.
+          // 
+          // - review: The result is uncertain, and manual review is required.
+          // 
+          // - block: The content violates regulations. Delete the content or restrict its public access.
           shared_ptr<string> suggestion_ {};
-          // If the temporary access URL of the image is too long, a truncated temporary access URL is returned for each frame.
+          // The temporary access URLs of each frame image after truncation. This parameter is returned if the image to be moderated is truncated because it is too long.
           shared_ptr<vector<Results::Frames>> frames_ {};
-          // The information about the term hit by the ad or violation text detected in the moderated image.
+          // The information about the risk keywords hit by the ad text in the image. This parameter is returned when the image contains ads or text violations.
           shared_ptr<vector<Results::HintWordsInfo>> hintWordsInfo_ {};
-          // The information about the logo detected in the moderated image.
+          // The recognized logo information. This parameter is returned when the image contains a logo.
           shared_ptr<vector<Results::LogoData>> logoData_ {};
           // ocrData
           shared_ptr<vector<string>> ocrData_ {};
-          // The location information of the mini program code detected in the moderated image.
+          // The location information of the mini program code. This parameter is returned when the image contains a mini program code.
           shared_ptr<vector<Results::ProgramCodeData>> programCodeData_ {};
-          // The information about the text that is included in the QR code detected in the moderated image.
+          // The text information contained in all QR codes in the image. This parameter is returned when the image contains QR codes.
           shared_ptr<vector<string>> qrcodeData_ {};
-          // The coordinates of the QR code detected in the image.
+          // The coordinate information of the QR codes recognized in the image.
           shared_ptr<vector<Results::QrcodeLocations>> qrcodeLocations_ {};
-          // The information about the terrorist content detected in the moderated image.
+          // The recognized terrorist and political content information. This parameter is returned when the image contains terrorist or political content.
           shared_ptr<vector<Results::SfaceData>> sfaceData_ {};
         };
 
@@ -1193,17 +1251,18 @@ namespace Models
 
 
       protected:
-        // The error code. The error code is the same as the HTTP status code. This parameter is not returned if the request is successful.
+        // The error code, which is the same as the HTTP status code. This parameter is not returned if the operation is successful.
         shared_ptr<int64_t> code_ {};
-        // The ID of the moderated object.
+        // The data ID of the moderated object.
         // 
-        // >  If you set the dataId parameter in the moderation request, the dataId parameter is returned in the response.
+        // > If dataId is specified in the request parameters, the corresponding dataId is returned.
         shared_ptr<string> dataId_ {};
-        // The additional information about the image. If ad is specified for the Scenes parameter, the following content may be returned for this parameter: hitLibInfo: the information about the custom text library that is hit by the text in the image. The value of this parameter is an array. For more information about the structure, see [hitLibInfo](https://help.aliyun.com/document_detail/268644.html).
+        // The additional information. In the ad scenario, this parameter may return the following content:
+        // hitLibInfo: the information about the custom text library that is hit by the text in the image. The value is an array. For more information about the structure, see [hitLibInfo](https://help.aliyun.com/document_detail/268644.html).
         Darabonba::Json extras_ {};
-        // The message that is returned for the request.
+        // The response message of the request.
         shared_ptr<string> msg_ {};
-        // The returned data. If the call is successful, the array in the returned results contains one or more elements. Each element is a struct.
+        // The returned results. If the call is successful, the results contain one or more elements. Each element is a struct.
         shared_ptr<vector<Result::Results>> results_ {};
         // The ID of the moderation task.
         shared_ptr<string> taskId_ {};
@@ -1268,15 +1327,21 @@ namespace Models
 
 
   protected:
-    // Indicates whether the image moderation QPS exceeds the limit. Valid values: true and false. A value of true indicates that the QPS does not exceed the limit. A value of false indicates that the QPS exceeds the limit.
+    // Indicates whether the queries per second (QPS) limit for image moderation is exceeded. Valid values:
+    // - true: The limit is exceeded.
+    // - false: The limit is not exceeded.
+    // The default QPS limit for image moderation is 5.
     shared_ptr<bool> imageQuotaExceed_ {};
-    // The image moderation results. If the HTTP status code 200 is returned, the array in the returned results contains one or more elements. For more information about the parameters, see [Data returned by the ImAudit operation](https://help.aliyun.com/document_detail/268644.html).
+    // The image moderation results. If the call is successful (code=200), the results contain one or more elements. For more information about the parameters, see [Return data of the image and text moderation API](https://help.aliyun.com/document_detail/268644.html).
     shared_ptr<ImAuditResponseBody::ImageResults> imageResults_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the text moderation QPS exceeds the limit. Valid values: true and false.
+    // Indicates whether the queries per second (QPS) limit for text moderation is exceeded. Valid values:
+    // - true: The limit is exceeded.
+    // - false: The limit is not exceeded.
+    // The default QPS limit for text moderation is 5.
     shared_ptr<bool> textQuotaExceed_ {};
-    // The text moderation results. If the HTTP status code 200 is returned, the array in the returned results contains one or more elements. For more information about the parameters, see [Data returned by the ImAudit operation](https://help.aliyun.com/document_detail/268644.html).
+    // The text moderation results. If the call is successful (code=200), the results contain one or more elements. For more information about the parameters, see [Return data of the image and text moderation API](https://help.aliyun.com/document_detail/268644.html).
     shared_ptr<ImAuditResponseBody::TextResults> textResults_ {};
   };
 

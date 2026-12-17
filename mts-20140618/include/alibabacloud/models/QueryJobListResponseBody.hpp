@@ -3820,7 +3820,7 @@ namespace Models
   protected:
     shared_ptr<QueryJobListResponseBody::JobList> jobList_ {};
     shared_ptr<QueryJobListResponseBody::NonExistJobIds> nonExistJobIds_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -167,24 +167,47 @@ namespace Models
 
 
   protected:
+    // The description of the video content. The description supports Chinese characters, English letters, digits, and hyphens (-). It cannot start with a special character and cannot exceed 1 KB in length.
     shared_ptr<string> content_ {};
+    // **[Deprecated]**
     shared_ptr<string> contentAddr_ {};
+    // **[Deprecated]**
     shared_ptr<string> contentType_ {};
     shared_ptr<string> input_ {};
+    // The callback URL. Only HTTP and HTTPS URLs are supported.
     shared_ptr<string> notifyUrl_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
+    // The additional request parameters, which are represented as a JSON string. Example: `{"needAsrData":true, "needOcrData":false}`. Field descriptions:
+    // 
+    // - needAsrData: a Boolean value that specifies whether to include the original automatic speech recognition (ASR) result in the analysis result. Default value: false. Valid values: true.
+    // 
+    // - needOcrData: a Boolean value that specifies whether to include the original optical character recognition (OCR) result in the analysis result. Default value: false. Valid values: true.
+    // 
+    // - needMetaData: a Boolean value that specifies whether to include metadata in the analysis result. Default value: false. Valid values: true.
+    // 
+    // - nlpParams: a JSON object that specifies the input parameters of the natural language processing (NLP) operator. Default value: empty (the NLP operator is not used). For more information, see the supplementary description of request parameters.
     shared_ptr<string> params_ {};
+    // The ID of the MPS queue, which is used to differentiate business scenarios and bind message notifications. You can obtain the ID by choosing **MPS Console** > **Global Settings** > **MPS Queues**. You can leave this parameter empty or set it to a space to use the default MPS queue. The default concurrency of the default MPS queue is 10. To increase the concurrency, submit a [ticket](https://ia.aliyun.com/home?channel=ticket&mark=console-home).
+    //  > MPS queues can only be created in the background. For related query and update operations, see [Update an MPS queue](https://help.aliyun.com/document_detail/188374.html).
+    // 
     // This parameter is required.
     shared_ptr<string> pipelineId_ {};
-    // The priority of the job in the ApsaraVideo Media Processing (MPS) queue to which the job is added. Valid values: 0 to 9. Default value: 5.
+    // The priority of the job in its corresponding MPS queue. Valid values: 0 to 9. A value of 0 indicates the highest priority, and a value of 9 indicates the lowest priority. Default value: 5.
     shared_ptr<string> priority_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The template ID, which is used to specify the analysis algorithm of the smart tagging job. For more information about how to manage templates, see [AddSmarttagTemplate](https://help.aliyun.com/document_detail/602910.html), [QuerySmarttagTemplateList](https://help.aliyun.com/document_detail/187770.html), [UpdateSmarttagTemplate](https://help.aliyun.com/document_detail/187776.html), and [DeleteSmarttagTemplate](https://help.aliyun.com/document_detail/187775.html).
+    // The ID of the template, which is used to specify the analysis algorithm. Related operations: see [Add a template](https://help.aliyun.com/document_detail/602910.html), [Query templates](https://help.aliyun.com/document_detail/187770.html), [Update a template](https://help.aliyun.com/document_detail/187776.html), and [Delete a template](https://help.aliyun.com/document_detail/187775.html).
+    // 
+    // You can also use public templates:
+    // 
+    // - NLP analysis: public-nlp
     shared_ptr<string> templateId_ {};
+    // The title of the video. The title supports Chinese characters, English letters, digits, and hyphens (-). It cannot start with a special character and cannot exceed 256 bytes in length.
+    // 
     // This parameter is required.
     shared_ptr<string> title_ {};
+    // The custom data that is passed through in the callback notification. The data cannot exceed 1 KB in length.
     shared_ptr<string> userData_ {};
   };
 

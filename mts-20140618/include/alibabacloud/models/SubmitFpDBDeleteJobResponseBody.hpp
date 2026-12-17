@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the job. We recommend that you keep this ID for subsequent operation calls.
+    // The ID of the job that clears or deletes the DNA library. Save this ID for use in subsequent API calls.
     shared_ptr<string> jobId_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

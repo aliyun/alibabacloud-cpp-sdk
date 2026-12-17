@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The ID of the custom entity.
     shared_ptr<string> customEntityId_ {};
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

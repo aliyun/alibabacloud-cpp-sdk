@@ -94,9 +94,18 @@ namespace Models
 
 
   protected:
+    // The custom type. Valid values:
+    // 
+    // - landmark: custom landmark.
+    // 
+    // - object: custom object.
+    // 
     // This parameter is required.
     shared_ptr<string> algorithm_ {};
+    // The description of the custom library. The description can be up to 128 bytes in length.
     shared_ptr<string> customGroupDescription_ {};
+    // The name of the custom library. The name can be up to 64 bytes in length.
+    // 
     // This parameter is required.
     shared_ptr<string> customGroupName_ {};
     shared_ptr<string> ownerAccount_ {};

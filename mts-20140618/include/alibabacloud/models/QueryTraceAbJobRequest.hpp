@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The job ID. You can obtain the job ID from the response parameters returned when you submit a video tracing watermark A/B stream job.
     shared_ptr<string> jobId_ {};
+    // The media ID.
     shared_ptr<string> mediaId_ {};
   };
 

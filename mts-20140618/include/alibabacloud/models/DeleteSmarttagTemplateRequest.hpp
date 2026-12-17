@@ -79,7 +79,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The ID of the template that you want to delete. You can obtain the template ID from the response of the [AddSmarttagTemplate](https://help.aliyun.com/document_detail/187759.html) operation.
+    // The ID of the template to delete. You can obtain the template ID from the response parameters of [Add a template](https://help.aliyun.com/document_detail/187759.html).
     // 
     // This parameter is required.
     shared_ptr<string> templateId_ {};

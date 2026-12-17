@@ -105,20 +105,21 @@ namespace Models
 
 
     protected:
-      // The time when the media workflow was created.
+      // The creation time. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
       shared_ptr<string> creationTime_ {};
-      // The ID of the media workflow. We recommend that you keep this ID for later operations on this workflow.
+      // The ID of the media workflow. We recommend that you save this ID for subsequent operations on the workflow.
       shared_ptr<string> mediaWorkflowId_ {};
       // The name of the media workflow.
       shared_ptr<string> name_ {};
-      // The state of the media workflow. By default, the created workflow is in the **Active** state.
+      // The state of the media workflow. A newly created workflow is in the **Active** state by default.
       shared_ptr<string> state_ {};
-      // The topology of the media workflow. The value is a JSON object that contains the activities and activity dependencies.
+      // The topology of the media workflow. The value is a JSON object that includes the activity list and activity dependencies.
       shared_ptr<string> topology_ {};
-      // The triggering mode of the media workflow. Valid values:
+      // The trigger mode. Valid values:
       // 
-      // *   **OssAutoTrigger**: The media workflow is automatically triggered.
-      // *   **NotInAuto**: The media workflow is not automatically triggered.
+      // - **OssAutoTrigger**: automatically triggered.
+      // 
+      // - **NotInAuto**: not automatically triggered.
       shared_ptr<string> triggerMode_ {};
     };
 
@@ -141,7 +142,7 @@ namespace Models
 
 
   protected:
-    // The information about the media workflow.
+    // The detailed information of the media workflow.
     shared_ptr<AddMediaWorkflowResponseBody::MediaWorkflow> mediaWorkflow_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

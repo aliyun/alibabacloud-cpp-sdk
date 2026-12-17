@@ -61,6 +61,7 @@ namespace Models
 
 
     protected:
+      // The job ID.
       shared_ptr<string> jobId_ {};
     };
 
@@ -90,7 +91,9 @@ namespace Models
 
 
   protected:
+    // The response data.
     shared_ptr<SubmitTraceM3u8JobResponseBody::Data> data_ {};
+    // The response message.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

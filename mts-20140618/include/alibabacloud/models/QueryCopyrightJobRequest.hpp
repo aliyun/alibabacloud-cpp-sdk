@@ -84,11 +84,17 @@ namespace Models
 
 
   protected:
+    // The end creation time, in the UNIX timestamp format.
     shared_ptr<int64_t> createTimeEnd_ {};
+    // The start creation time, in the UNIX timestamp format.
     shared_ptr<int64_t> createTimeStart_ {};
+    // The job ID.
     shared_ptr<string> jobId_ {};
+    // The watermark level, which indicates the embedding channel. Valid values: 0 (u channel), 1 (uv channels), and 2 (yuv channels).
     shared_ptr<int64_t> level_ {};
+    // The page number.
     shared_ptr<int64_t> pageNumber_ {};
+    // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
   };
 

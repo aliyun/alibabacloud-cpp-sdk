@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The ID of the smart tagging job. Save this ID for use in subsequent API calls.
     shared_ptr<string> jobId_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

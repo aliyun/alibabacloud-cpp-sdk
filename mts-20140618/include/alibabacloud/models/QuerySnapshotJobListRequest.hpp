@@ -130,29 +130,41 @@ namespace Models
 
 
   protected:
-    // The snapshot configuration.
-    shared_ptr<string> endOfJobCreatedTimeRange_ {};
-    // The ID of the MPS queue to which the snapshot jobs that you want to query are submitted. To obtain the ID, you can log on to the **MPS console** and choose **Global Settings** > **Pipelines** in the left-side navigation pane.
-    shared_ptr<int64_t> maximumPageSize_ {};
-    // The end of the time range within which the creation time of snapshot jobs to be queried is.
+    // The latest time when the snapshot job was created.
     // 
-    // *   Specify the time in the ISO 8601 standard in the
-    // *   YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC.
+    // - Specify the time in the ISO 8601 standard. The time must be in UTC.
+    // - Format: YYYY-MM-DDThh:mm:ssZ.
+    shared_ptr<string> endOfJobCreatedTimeRange_ {};
+    // The maximum number of entries to return on each page in a paging query.
+    // 
+    // - Valid values: **[1,300\]**.
+    // - Default value: **30**.
+    shared_ptr<int64_t> maximumPageSize_ {};
+    // The token for the next page, which is a 32-character UUID.
+    // - If the query results exceed one page, the NextPageToken parameter is returned and updated for each query. Use the returned token in the next query.
     shared_ptr<string> nextPageToken_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The start time for taking snapshots. Unit: milliseconds.
+    // The ID of the MPS queue. For more information, see [Terms](https://help.aliyun.com/document_detail/29197.html).
+    // - Valid values: You can query and create MPS queues from the [MPS console](https://mps.console.aliyun.com/overview) by choosing **Global Settings** > **Pipelines**.
+    // - If you require asynchronous notifications, bind an MNS message to the MPS queue. For more information, see <props="china">[Receive message notifications](https://help.aliyun.com/document_detail/42618.html)<props="intl">[Receive message notifications](https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications).
     shared_ptr<string> pipelineId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The beginning of the time range within which the creation time of snapshot jobs to be queried is.
-    // 
-    // *   Specify the time in the ISO 8601 standard in the
-    // *   YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC.
+    // The list of snapshot job IDs.
+    // - You can query up to **10** snapshot jobs at a time. Separate multiple IDs with commas (,). 
+    // - You can obtain the IDs from the [MPS console](https://mps.console.aliyun.com/overview) by choosing **Job Management** > **Snapshots**, or from the response parameters of the [Submit a snapshot job](https://help.aliyun.com/document_detail/602857.html) operation.
     shared_ptr<string> snapshotJobIds_ {};
-    // The time when the job was created.
+    // The earliest time when the snapshot job was created.
+    // 
+    // - Specify the time in the ISO 8601 standard. The time must be in UTC.
+    // - Format: YYYY-MM-DDThh:mm:ssZ.
     shared_ptr<string> startOfJobCreatedTimeRange_ {};
-    // The information about the snapshot jobs.
+    // The snapshot status to query. Valid values:
+    // - **Submitted**: submitted
+    // - **Snapshoting**: in progress
+    // - **Success**: successful
+    // - **Fail**: failed
     shared_ptr<string> state_ {};
   };
 

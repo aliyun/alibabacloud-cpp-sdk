@@ -189,12 +189,13 @@ namespace Models
 
 
       protected:
-        // The state of the input file. Valid values:
+        // The status of the file. Valid values:
         // 
-        // *   **Normal**: The input file is normal.
-        // *   **Deleted**: The input file is deleted.
+        // - **Normal**: normal.
+        // 
+        // - **Deleted**: deleted.
         shared_ptr<string> state_ {};
-        // The name of the OSS bucket in which the input media file is stored.
+        // The OSS bucket of the input file.
         shared_ptr<string> URL_ {};
       };
 
@@ -336,45 +337,46 @@ namespace Models
 
 
     protected:
-      // The bitrate of the media file.
+      // The bitrate.
       shared_ptr<string> bitrate_ {};
-      // The ID of the category to which the media file belongs.
+      // The category ID.
       shared_ptr<int64_t> cateId_ {};
-      // The review state of the media file. Valid values:
+      // The content moderation status of the video. Valid values:
       // 
-      // *   **Initiated**: The media file is uploaded but not reviewed.
-      // *   **Pass**: The media file is uploaded and passes the review.
+      // - **Initiated**: The video is uploaded, but moderation is not completed.
+      // 
+      // - **Pass**: The video is uploaded and has passed moderation.
       shared_ptr<string> censorState_ {};
-      // The URL of the thumbnail.
+      // The URL of the cover image.
       shared_ptr<string> coverURL_ {};
-      // The time when the media file was created.
+      // The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> creationTime_ {};
       // The description of the media file.
       shared_ptr<string> description_ {};
-      // The duration of the media file.
+      // The duration.
       shared_ptr<string> duration_ {};
-      // The information about the input file.
+      // The source file.
       shared_ptr<Media::File> file_ {};
-      // The format of the media file. Valid values: mov, mp4, m4a, 3gp, 3g2, and mj2.
+      // The format. Supported formats: mov, mp4, m4a, 3gp, 3g2, and mj2.
       shared_ptr<string> format_ {};
-      // The frame rate of the media file.
+      // The frame rate.
       shared_ptr<string> fps_ {};
       // The height of the media file.
       shared_ptr<string> height_ {};
       // The ID of the media file.
       shared_ptr<string> mediaId_ {};
-      // The publishing state of the media file. Valid values:
+      // The publish status of the media file, which indicates whether the media file is published. Valid values:
       // 
-      // *   **Initiated**: The media file is in the initial state.
-      // *   **UnPublish**: The media file has not been published, and the playback permission on the OSS object is Private.
-      // *   **Published**: The media file has been published, and the playback permission on the OSS object is Default.
-      // *   **Deleted**: The media file is deleted.
+      // - **Initiated**: initial state.
+      // - **UnPublish**: unpublished. The playback permission of the OSS file is Private.
+      // - **Published**: published. The playback permission of the OSS file is Default.
+      // - **Deleted**: deleted.
       shared_ptr<string> publishState_ {};
       shared_ptr<Media::RunIdList> runIdList_ {};
       // The size of the media file.
       shared_ptr<string> size_ {};
       shared_ptr<Media::Tags> tags_ {};
-      // The title of the media file.
+      // The title.
       shared_ptr<string> title_ {};
       // The width of the media file.
       shared_ptr<string> width_ {};
@@ -399,7 +401,7 @@ namespace Models
 
 
   protected:
-    // The information about the media file.
+    // The media information.
     shared_ptr<UpdateMediaResponseBody::Media> media_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

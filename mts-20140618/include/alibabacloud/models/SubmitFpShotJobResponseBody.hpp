@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the media fingerprint analysis job. We recommend that you keep this ID for subsequent operation calls.
+    // The ID of the video fingerprinting job. Save this ID for subsequent calls to other related operations.
     shared_ptr<string> jobId_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

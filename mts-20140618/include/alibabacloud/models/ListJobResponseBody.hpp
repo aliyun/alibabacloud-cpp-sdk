@@ -3531,7 +3531,7 @@ namespace Models
 
   protected:
     shared_ptr<ListJobResponseBody::JobList> jobList_ {};
-    // The pagination token. It can be used in the next request to retrieve a new page of results.
+    // The token for the next page. Record this token and pass it in the next request.
     shared_ptr<string> nextPageToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

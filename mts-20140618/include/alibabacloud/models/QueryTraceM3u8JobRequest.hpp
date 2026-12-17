@@ -75,10 +75,15 @@ namespace Models
 
 
   protected:
+    // The end of the creation time range. The value is a UNIX timestamp.
     shared_ptr<int64_t> createTimeEnd_ {};
+    // The start of the creation time range. The value is a UNIX timestamp.
     shared_ptr<int64_t> createTimeStart_ {};
+    // The job ID. You can obtain the job ID from the response parameters of the API operation used to submit a video tracing watermark M3U8 job.
     shared_ptr<string> jobId_ {};
+    // The page number.
     shared_ptr<int64_t> pageNumber_ {};
+    // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
   };
 

@@ -770,6 +770,7 @@ namespace Models
                 DARABONBA_PTR_TO_JSON(Index, index_);
                 DARABONBA_PTR_TO_JSON(Lang, lang_);
                 DARABONBA_PTR_TO_JSON(NumFrames, numFrames_);
+                DARABONBA_PTR_TO_JSON(Profile, profile_);
                 DARABONBA_PTR_TO_JSON(SampleFmt, sampleFmt_);
                 DARABONBA_PTR_TO_JSON(Samplerate, samplerate_);
                 DARABONBA_PTR_TO_JSON(StartTime, startTime_);
@@ -789,6 +790,7 @@ namespace Models
                 DARABONBA_PTR_FROM_JSON(Index, index_);
                 DARABONBA_PTR_FROM_JSON(Lang, lang_);
                 DARABONBA_PTR_FROM_JSON(NumFrames, numFrames_);
+                DARABONBA_PTR_FROM_JSON(Profile, profile_);
                 DARABONBA_PTR_FROM_JSON(SampleFmt, sampleFmt_);
                 DARABONBA_PTR_FROM_JSON(Samplerate, samplerate_);
                 DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
@@ -808,8 +810,8 @@ namespace Models
               virtual bool empty() const override { return this->bitrate_ == nullptr
         && this->channelLayout_ == nullptr && this->channels_ == nullptr && this->codecLongName_ == nullptr && this->codecName_ == nullptr && this->codecTag_ == nullptr
         && this->codecTagString_ == nullptr && this->codecTimeBase_ == nullptr && this->duration_ == nullptr && this->durationInaccurate_ == nullptr && this->index_ == nullptr
-        && this->lang_ == nullptr && this->numFrames_ == nullptr && this->sampleFmt_ == nullptr && this->samplerate_ == nullptr && this->startTime_ == nullptr
-        && this->timebase_ == nullptr; };
+        && this->lang_ == nullptr && this->numFrames_ == nullptr && this->profile_ == nullptr && this->sampleFmt_ == nullptr && this->samplerate_ == nullptr
+        && this->startTime_ == nullptr && this->timebase_ == nullptr; };
               // bitrate Field Functions 
               bool hasBitrate() const { return this->bitrate_ != nullptr;};
               void deleteBitrate() { this->bitrate_ = nullptr;};
@@ -901,6 +903,13 @@ namespace Models
               inline AudioStream& setNumFrames(string numFrames) { DARABONBA_PTR_SET_VALUE(numFrames_, numFrames) };
 
 
+              // profile Field Functions 
+              bool hasProfile() const { return this->profile_ != nullptr;};
+              void deleteProfile() { this->profile_ = nullptr;};
+              inline string getProfile() const { DARABONBA_PTR_GET_DEFAULT(profile_, "") };
+              inline AudioStream& setProfile(string profile) { DARABONBA_PTR_SET_VALUE(profile_, profile) };
+
+
               // sampleFmt Field Functions 
               bool hasSampleFmt() const { return this->sampleFmt_ != nullptr;};
               void deleteSampleFmt() { this->sampleFmt_ = nullptr;};
@@ -943,6 +952,7 @@ namespace Models
               shared_ptr<string> index_ {};
               shared_ptr<string> lang_ {};
               shared_ptr<string> numFrames_ {};
+              shared_ptr<string> profile_ {};
               shared_ptr<string> sampleFmt_ {};
               shared_ptr<string> samplerate_ {};
               shared_ptr<string> startTime_ {};
@@ -1102,22 +1112,23 @@ namespace Models
 
 
         protected:
-          // The total bitrate. Unit: Kbit/s.
+          // The total bitrate, in Kbps.
           shared_ptr<string> bitrate_ {};
-          // The duration of the input media file. Unit: seconds.
+          // The total duration, in seconds.
           shared_ptr<string> duration_ {};
-          // The full name of the container format.
+          // The long name of the container or wrapper format.
           shared_ptr<string> formatLongName_ {};
-          // The short name of the container format. For more information about the parameters, see [Parameter details](https://help.aliyun.com/document_detail/29253.html).
+          // The short name of the container or wrapper format. For more information, see [Parameter details](https://help.aliyun.com/document_detail/29253.html).
           shared_ptr<string> formatName_ {};
           // The total number of program streams.
           shared_ptr<string> numPrograms_ {};
           // The total number of media streams.
           shared_ptr<string> numStreams_ {};
-          // The size of the file. Unit: bytes.
+          // The size of the file, in bytes.
           shared_ptr<string> size_ {};
-          // The start time.
+          // The start time, in seconds.
           shared_ptr<string> startTime_ {};
+          // The tag information of the media file format.
           Darabonba::Json tags_ {};
         };
 
@@ -1199,24 +1210,25 @@ namespace Models
 
 
       protected:
-        // The bitrate. Unit: Kbit/s.
+        // The bitrate, in Kbps.
         shared_ptr<string> bitrate_ {};
-        // The duration of the input media file. Unit: seconds.
+        // The total duration, in seconds.
         shared_ptr<string> duration_ {};
-        // The format of the input media file.
+        // The file format.
         shared_ptr<string> fileFormat_ {};
-        // The size of the file. Unit: bytes.
+        // The size of the file, in bytes.
         shared_ptr<string> fileSize_ {};
         // The format information.
         shared_ptr<Properties::Format> format_ {};
         // The frame rate.
         shared_ptr<string> fps_ {};
-        // The height of the video. Unit: pixel.
+        // The height of the video, in pixels.
         shared_ptr<string> height_ {};
+        // The MD5 checksum of the media file.
         shared_ptr<string> MD5_ {};
-        // The media streams that are contained in the input media file.
+        // The stream information.
         shared_ptr<Properties::Streams> streams_ {};
-        // The width of the video. Unit: pixel.
+        // The width of the video, in pixels.
         shared_ptr<string> width_ {};
       };
 
@@ -1267,11 +1279,11 @@ namespace Models
 
 
       protected:
-        // The error code that is returned if the job fails. This parameter is not returned if the job is successful.
+        // The error code returned when the job fails. This parameter is not returned if the job succeeds.
         shared_ptr<string> errorCode_ {};
-        // The error message that is returned if the job fails. This parameter is not returned if the job is successful.
+        // The error message returned when the job fails. This parameter is not returned if the job succeeds.
         shared_ptr<string> errorMessage_ {};
-        // The ID of the message that is returned if the job is successful. This parameter is not returned if the job fails.
+        // The message ID returned when the job succeeds. This parameter is not returned if the job fails.
         shared_ptr<string> messageId_ {};
       };
 
@@ -1322,11 +1334,11 @@ namespace Models
 
 
       protected:
-        // The name of the OSS bucket in which the input media file is stored.
+        // The OSS bucket of the input file.
         shared_ptr<string> bucket_ {};
-        // The region in which the OSS bucket that stores the input media file resides.
+        // The OSS region of the input file.
         shared_ptr<string> location_ {};
-        // The name of the OSS object that is used as the input media file.
+        // The OSS object of the input file.
         shared_ptr<string> object_ {};
       };
 
@@ -1417,31 +1429,31 @@ namespace Models
 
 
     protected:
-      // Indicates whether the job is run in asynchronous mode.
+      // Specifies whether the job is asynchronous.
       shared_ptr<bool> async_ {};
-      // The error code returned if the job fails.
+      // The error code returned when the media information analysis fails.
       shared_ptr<string> code_ {};
-      // The time when the job was created.
+      // The time when the job was added. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> creationTime_ {};
-      // The information about the input media file.
+      // The job input.
       shared_ptr<MediaInfoJob::Input> input_ {};
-      // The ID of the job.
+      // The ID of the media information analysis job.
       shared_ptr<string> jobId_ {};
-      // The message sent by Message Service (MNS) to notify users of the job result.
+      // The result of the MNS notification sent upon job completion.
       shared_ptr<MediaInfoJob::MNSMessageResult> MNSMessageResult_ {};
-      // The error message returned if the job fails.
+      // The error message returned when the media information analysis fails.
       shared_ptr<string> message_ {};
-      // The ID of the MPS queue to which the analysis job is submitted.
+      // The ID of the MPS queue.
       shared_ptr<string> pipelineId_ {};
-      // The properties of the input media file.
+      // The properties of the media file.
       shared_ptr<MediaInfoJob::Properties> properties_ {};
       // The status of the job. Valid values:
       // 
-      // *   **Success**: The job is successful.
-      // *   **Fail**: The job fails.
-      // *   **Analyzing**: The job is being run.
+      // - **Success**: The job succeeded.
+      // - **Fail**: The job failed.
+      // - **Analyzing**: The job is being analyzed.
       shared_ptr<string> state_ {};
-      // The custom data.
+      // The custom user data.
       shared_ptr<string> userData_ {};
     };
 
@@ -1466,7 +1478,7 @@ namespace Models
   protected:
     // The details of the media information analysis job.
     shared_ptr<SubmitMediaInfoJobResponseBody::MediaInfoJob> mediaInfoJob_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -75,10 +75,24 @@ namespace Models
 
 
   protected:
+    // The URI of the key server.
     shared_ptr<string> keyUri_ {};
+    // The media ID of the processed AB stream. You can obtain it from the response parameters of the operation for submitting a video tracing watermark AB stream.
     shared_ptr<string> mediaId_ {};
+    // The OSS output URL for the M3U8 file.
+    // 
+    // 
+    // > The region of the OSS bucket must be the same as the region of the current MPS service.
     shared_ptr<string> output_ {};
+    // The watermark job parameters, in JSON string format. The following parameters are supported:
+    // 
+    // - m3u8Type: the algorithm type. Default value: v1.
+    // 
+    //   - v1: generates an M3U8 file with absolute paths, which can be played directly. The signature authentication is valid for 24 hours. After it expires, you must resubmit the job to obtain the M3U8 file.
+    // 
+    //   - v2: generates an M3U8 file with relative paths, which must be placed in the same path as the TS files.
     shared_ptr<string> params_ {};
+    // The tracing watermark information.
     shared_ptr<string> trace_ {};
   };
 

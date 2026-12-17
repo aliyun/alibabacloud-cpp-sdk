@@ -176,11 +176,11 @@ namespace Models
 
 
         protected:
-          // The upper limit of the dynamic bitrate. If this parameter is set, the average bitrate is in the range of (0, 1000000].
+          // The upper limit of the dynamic bitrate. After this parameter is set, the average bitrate falls within the range of (0, 1000000].
           shared_ptr<float> abrmax_ {};
-          // The maximum ratio of the upper limit of dynamic bitrate. If this parameter is set, the value of Abrmax does not exceed x times of the source video bitrate. Valid values: (0,1.0].
+          // The maximum multiplier for the upper bitrate limit. After this parameter is set, abrmax does not exceed x times the bitrate of the source video. Valid values: (0, 1.0].
           shared_ptr<float> maxAbrRatio_ {};
-          // The Narrowband HD version. Only 1.0 may be returned.
+          // The Narrowband HD version. Valid value: 1.0.
           shared_ptr<string> version_ {};
         };
 
@@ -407,96 +407,103 @@ namespace Models
 
 
       protected:
-        // The bitrate of the output video. Unit: Kbit/s.
+        // The bitrate of the output file. Unit: Kbps.
         shared_ptr<string> bitrate_ {};
-        // The bitrate range of the video.
+        // The video bitrate range.
         shared_ptr<Video::BitrateBnd> bitrateBnd_ {};
-        // The size of the buffer.
+        // The buffer size.
         // 
-        // *   Default value: **6000**.
-        // *   Unit: KB.
+        // - Default value: **6000**.
+        // - Unit: KB.
         shared_ptr<string> bufsize_ {};
-        // The video codec. Valid values: H.264, H.265, GIF, and WebP. Default value: **H.264**.
+        // The codec format. Valid values: H.264, H.265, GIF, and WEBP. Default value: **H.264**.
         shared_ptr<string> codec_ {};
-        // The constant rate factor. Default value if the video codec is set to H.264: **23**. Default value if the video codec is set to H.265: **26**.
+        // The constant rate factor (CRF) for bitrate and quality control. Default value: When the encoding format is H.264, the default value is **23**. When the encoding format is H.265, the default value is **26**.
         // 
-        // > If this parameter is specified, the setting of the Bitrate parameter becomes invalid.
+        // > If Crf is set, the Bitrate Settings become invalid.
         shared_ptr<string> crf_ {};
-        // The method of video cropping. Valid values:
+        // The video cropping configuration. Two methods are supported:
         // 
-        // *   **border**: automatically detects and removes borders.
-        // *   **Value in the format of width:height:left:top**: crops the video image based on the custom settings. Example: 1280:800:0:140.
+        // - **Automatic detection and cropping of black bars**: Set the value to border.
+        // - **Custom cropping**: Specify custom parameters for cropping. Parameter format: width:height:left:top. Example: 1280:800:0:140.
         shared_ptr<string> crop_ {};
-        // The level of quality control on the video.
+        // The video quality control level.
         shared_ptr<string> degrain_ {};
-        // The frame rate. Default value: the frame rate of the input file. The value is 60 if the frame rate of the input file exceeds 60. Unit: frames per second.
+        // The frame rate. Default value: the frame rate of the input file. If the frame rate of the input file exceeds 60, the value 60 is used. Unit: FPS.
         shared_ptr<string> fps_ {};
-        // The GOP size. The GOP size can be the maximum interval of keyframes or the maximum number of frames in a frame group. If the maximum interval is specified, the value contains the unit (s). If the maximum number of frames is specified, the value does not contain a unit. Default value: **10s**.
+        // The maximum time interval or maximum number of frames between keyframes. When specifying the maximum time interval, the unit must be seconds. When specifying the maximum number of frames, no unit is required. Default value: **10s**.
         shared_ptr<string> gop_ {};
-        // Indicates whether the HDR2SDR conversion feature is enabled. If this feature is enabled, high dynamic range (HDR) videos are transcoded to standard dynamic range (SDR) videos.
+        // Specifies whether to enable the HDR to SDR conversion feature. When enabled, HDR videos are converted to SDR.
         shared_ptr<string> hdr2sdr_ {};
-        // The height of the video.
+        // The video height.
         // 
-        // *   Unit: pixel.
-        // *   Default value: the height of the input video.
+        // - Unit: pixels.
+        // - Default value: **the original video height**.
         shared_ptr<string> height_ {};
-        // Indicates whether the auto-rotate screen feature is enabled. Default value: **false**. Valid values:
+        // Specifies whether to enable adaptive landscape and portrait mode (long and short side mode). Default value: **false**. Valid values:
         // 
-        // *   **true**: The auto-rotate screen feature is enabled.
-        // *   **false**: The auto-rotate screen feature is disabled.
+        // - **true**: enables adaptive landscape and portrait mode.
+        // - **false**: disables adaptive landscape and portrait mode.
         // 
-        // > If this feature is enabled, the width of the output video corresponds to the long side of the input video, which is the height of the input video in portrait mode. The height of the output video corresponds to the short side of the input video, which is the width of the input video in portrait mode.
+        // > The width of the transcoded output corresponds to the long side of the input video (the height for portrait videos), and the height corresponds to the short side of the input video (the width for portrait videos).
         shared_ptr<string> longShortMode_ {};
         // The maximum frame rate.
         shared_ptr<string> maxFps_ {};
-        // The maximum bitrate of the video. Unit: Kbit/s.
+        // The peak video bitrate. Unit: Kbps.
         shared_ptr<string> maxrate_ {};
-        // The Narrowband HD settings.
+        // The Narrowband HD configuration parameters.
         shared_ptr<Video::NarrowBand> narrowBand_ {};
-        // The black borders to be added to the video. The value is in the width:height:left:top format.
+        // The video padding configuration. Parameter format: width:height:left:top.
         shared_ptr<string> pad_ {};
-        // The pixel format. Standard pixel formats such as yuv420p and yuvj420p are supported. The default pixel format can be **yuv420p** or the pixel format of the input video.
+        // The video pixel format. Valid values include standard pixel formats such as yuv420p and yuvj420p. Default value: **yuv420p** or **the original pixel format**.
         shared_ptr<string> pixFmt_ {};
-        // The preset video algorithm. Default value: **medium**. Valid values:
+        // The video algorithm preset. Default value: **medium**. Valid values:
         // 
-        // *   **veryfast**
-        // *   **fast**
-        // *   **medium**
-        // *   **slow**
-        // *   **slower**
+        // - **veryfast**: ultra-fast
         // 
-        // > This parameter is valid only if the Codec parameter is set to H.264.
+        // - **fast**: fast
+        // 
+        // - **medium**: medium
+        // 
+        // - **slow**: slow
+        // 
+        // - **slower**: ultra-slow
+        // 
+        // > This parameter is supported only by H.264.
         shared_ptr<string> preset_ {};
-        // The codec profile.
+        // The encoding profile.
         // 
-        // *   **baseline**: suitable for mobile devices
-        // *   **main**: suitable for standard-definition devices
-        // *   **high**: suitable for high-definition devices
-        // *   Default value: **high**.
+        // - **baseline**: suitable for mobile devices.
+        // - **main**: suitable for standard-definition devices.
+        // - **high**: suitable for high resolution devices.
         // 
-        // If multiple definitions are available, we recommend that you set this parameter to baseline for the lowest definition to ensure normal playback on low-end devices. Set this parameter to main or high for other definitions.
+        // - Default value: **high**.
         // 
-        // > This parameter is valid only if the Codec parameter is set to H.264.
+        // Best Practices: If you have multiple resolutions, set the lowest resolution to baseline to ensure playback on low-end devices. Set other resolutions to main or high.
+        // 
+        // > This parameter is supported only by H.264.
         shared_ptr<string> profile_ {};
-        // The level of the independent denoising algorithm.
+        // The strength of the independent denoising algorithm.
         shared_ptr<string> qscale_ {};
-        // Indicates whether the video stream is deleted.
+        // Specifies whether to remove the video stream.
         // 
-        // *   **true**: The video stream is deleted.
-        // *   **false**: The video stream is retained.
-        // *   Default value: **false**.
+        // - **true**: removes the video stream.
+        // - **false**: retains the video stream.
+        // 
+        // - Default value: **false**.
         shared_ptr<string> remove_ {};
-        // The policy of resolution adjustment.
+        // The priority of resolution adjustment.
         shared_ptr<string> resoPriority_ {};
         // The scan mode. Valid values:
         // 
-        // *   **interlaced**
-        // *   **progressive**
-        shared_ptr<string> scanMode_ {};
-        // The width of the video.
+        // - **interlaced**: interlaced scanning
         // 
-        // *   Default value: the width of the input video.****
-        // *   Unit: pixel.
+        // - **progressive**: progressive scanning
+        shared_ptr<string> scanMode_ {};
+        // The video width.
+        // 
+        // - Default value: **the original video width**.
+        // - Unit: pixels.
         shared_ptr<string> width_ {};
       };
 
@@ -593,62 +600,64 @@ namespace Models
 
 
       protected:
-        // The method of resolution adjustment. Default value: **none**. Valid values:
+        // The resolution adjustment method. Default value: **none**. Valid values:
         // 
-        // *   **rescale**: The input video is rescaled.
-        // *   **crop**: The input video is cropped.
-        // *   **none**: No change is made.
+        // - **rescale**: stretches the video to fit the resolution.
+        // 
+        // - **crop**: crops the video in batches.
+        // 
+        // - **none**: makes no changes.
         shared_ptr<string> adjDarMethod_ {};
-        // Indicates whether the audio bitrate is checked.
-        // 
-        // If this feature is enabled and the system detects that the audio bitrate of the output file is greater than that of the input file, the audio bitrate of the input file is retained after transcoding.
-        // 
-        // *   **true**: The audio bitrate is checked.
-        // *   **false**: The audio bitrate is not checked.
-        // *   Default value: **false**.
+        // Specifies whether to check the audio bitrate. If the output audio bitrate is greater than the source audio bitrate, the output audio bitrate is considered equal to the source audio bitrate, and the specified audio bitrate parameter does not take effect. The priority of this parameter is lower than that of IsCheckAudioBitrateFail.
+        // - **true**: checks the audio bitrate.
+        // - **false**: does not check the audio bitrate.
+        // - Default value:
+        //     - false if the parameter is empty and the codec is different from that of the input source.
+        //     - true if the parameter is empty and the codec is the same as that of the input source.
         shared_ptr<string> isCheckAudioBitrate_ {};
-        // Indicates whether the audio bitrate is checked. If this feature is enabled and the system detects that the audio bitrate of the output file is higher than that of the input file, the input file is not transcoded. This parameter has a higher priority than the **IsCheckAudioBitrate** parameter. Valid values:
+        // Specifies whether to check the audio bitrate. If the output audio bitrate is greater than the source audio bitrate, the priority of this parameter is higher than that of **IsCheckAudioBitrate**.
         // 
-        // *   **true**: The audio bitrate is checked. In this case, if the audio bitrate of the output file is higher than that of the input file, the input file is not transcoded.
-        // *   **false**: The audio bitrate is not checked.
-        // *   Default value: **false**.
+        // - **true**: skips transcoding.
+        // - **false**: does not check the audio bitrate.
+        // 
+        // - Default value: **false**.
         shared_ptr<string> isCheckAudioBitrateFail_ {};
-        // Indicates whether the resolution is checked.
+        // Specifies whether to check the resolution. If the output resolution is greater than the input resolution in width or height, the output resolution is set to the input resolution.
         // 
-        // *   **true**: The resolution is checked.
-        // *   **false**: The resolution is not checked.
-        // *   Default value: **false**.
-        // 
-        // > If this feature is enabled and the system detects that the resolution of the output file is higher than that of the input file based on the width or height, the resolution of the input file is retained after transcoding.
+        // - **true**: checks the resolution.
+        // - **false**: does not check the resolution.
+        // - Default value: **false**.
         shared_ptr<string> isCheckReso_ {};
-        // Indicates whether the resolution is checked.
+        // Specifies whether to check the resolution. If the output resolution is greater than the input resolution in width or height, a transcoding failure is returned.
         // 
-        // *   **true**: The resolution is checked.
-        // *   **false**: The resolution is not checked.
-        // *   Default value: **false**.
+        // - **true**: checks the resolution.
+        // - **false**: does not check the resolution.
         // 
-        // > If this feature is enabled and the system detects that the resolution of the output file is higher than that of the input file based on the width or height, an error that indicates a transcoding failure is returned.
+        // - Default value: **false**.
         shared_ptr<string> isCheckResoFail_ {};
-        // Indicates whether the video bitrate is checked.
+        // Specifies whether to check the video bitrate. If the output video bitrate is greater than the input video bitrate, the output video bitrate is set to the input video bitrate.
         // 
-        // *   **true**: The video bitrate is checked.
-        // *   **false**: The video bitrate is not checked.
-        // *   Default value: **false**.
+        // - **true**: checks the video bitrate.
+        // - **false**: does not check the video bitrate.
         // 
-        // > If this feature is enabled and the system detects that the video bitrate of the output file is greater than that of the input file, the video bitrate of the input file is retained after transcoding.
+        // - Default value: **false**.
         shared_ptr<string> isCheckVideoBitrate_ {};
-        // Indicates whether the video bitrate is checked. If this feature is enabled and the system detects that the video bitrate of the output file is higher than that of the input file, the input file is not transcoded. This parameter has a higher priority than the IsCheckVideoBitrate parameter.
+        // Specifies whether to check the video bitrate. If the output video bitrate is greater than the source video bitrate, the priority of this parameter is higher than that of IsCheckVideoBitrate.
         // 
-        // *   **true**: The video bitrate is checked. In this case, if the video bitrate of the output file is higher than that of the input file, the input file is not transcoded.
-        // *   **false**: The video bitrate is not checked.
-        // *   Default value: **false**.
+        // - **true**: skips transcoding.
+        // - **false**: does not check the video bitrate.
+        // 
+        // - Default value: **false**.
         shared_ptr<string> isCheckVideoBitrateFail_ {};
         // The transcoding mode. Valid values:
         // 
-        // *   **onepass**
-        // *   **twopass**
-        // *   **CBR**
-        // *   Default value: **onepass**.
+        // - **onepass**
+        // 
+        // - **twopass**
+        // 
+        // - **CBR**
+        // 
+        // - Default value: **onepass**
         shared_ptr<string> transMode_ {};
       };
 
@@ -703,7 +712,7 @@ namespace Models
 
 
         protected:
-          // The loop count.
+          // The number of loops.
           shared_ptr<string> loop_ {};
         };
 
@@ -735,7 +744,7 @@ namespace Models
 
 
         protected:
-          // The length of the segment. Unit: seconds.
+          // The segment duration. Unit: seconds.
           shared_ptr<string> duration_ {};
         };
 
@@ -795,13 +804,13 @@ namespace Models
 
 
         protected:
-          // The color dithering algorithm of the palette. Valid values: sierra and bayer.
+          // The color dithering method for the palette. Valid values: sierra and bayer.
           shared_ptr<string> ditherMode_ {};
-          // The duration for which the final frame is paused. Unit: centiseconds.
+          // The pause duration of the last frame. Unit: centiseconds.
           shared_ptr<string> finalDelay_ {};
-          // Indicates whether the custom palette is used.
+          // Specifies whether to use a custom palette.
           shared_ptr<string> isCustomPalette_ {};
-          // The loop count.
+          // The number of loops.
           shared_ptr<string> loop_ {};
         };
 
@@ -835,11 +844,11 @@ namespace Models
 
 
       protected:
-        // The transmuxing settings for GIF.
+        // The muxing configuration for GIF.
         shared_ptr<MuxConfig::Gif> gif_ {};
-        // The segment settings.
+        // The segment configuration.
         shared_ptr<MuxConfig::Segment> segment_ {};
-        // The transmuxing settings for WebP.
+        // The muxing configuration for WebP.
         shared_ptr<MuxConfig::Webp> webp_ {};
       };
 
@@ -982,54 +991,25 @@ namespace Models
 
 
         protected:
-          // The output volume.
-          // 
-          // This parameter takes effect only when the value of Method is dynamic.
-          // 
-          // Unit: dB.
-          // 
-          // Valid values: [-70,-5].
-          // 
-          // Default value: -6.
+          // The target volume. This parameter takes effect only when Method is set to dynamic. Unit: dB. Valid values: [-70, -5]. Default value: -6.
           shared_ptr<string> integratedLoudnessTarget_ {};
-          // The volume adjustment range.
+          // The volume adjustment level.
           // 
-          // *   Default value: **-20**.
-          // *   Unit: dB.
+          // - Default value: **-20**.
+          // 
+          // - Unit: dB.
           shared_ptr<string> level_ {};
-          // The range of the volume relative to the output volume.
-          // 
-          // This parameter takes effect only when the value of Method is dynamic.
-          // 
-          // Unit: dB.
-          // 
-          // Valid values: [1,20].
-          // 
-          // Default value: 8.
+          // The fluctuation range relative to the target volume. This parameter takes effect only when Method is set to dynamic. Unit: dB. Valid values: [1, 20]. Default value: 8.
           shared_ptr<string> loudnessRangeTarget_ {};
           // The volume adjustment method. Valid values:
           // 
-          // *   **auto**: The volume is automatically adjusted.
-          // *   **dynamic**: The volume is dynamically adjusted.
-          // *   **linear**: The volume is linearly adjusted.
+          // - **auto**: automatic adjustment
+          // - **dynamic**: dynamic adjustment
+          // - **linear**: linear adjustment
           shared_ptr<string> method_ {};
-          // The volume adjustment coefficient.
-          // 
-          // This parameter takes effect only when the value of Method is adaptive.
-          // 
-          // Valid values: [0,1].
-          // 
-          // Default value: 0.9.
+          // The volume adjustment coefficient. This parameter takes effect only when Method is set to adaptive. Valid values: [0, 1]. Default value: 0.9.
           shared_ptr<string> peakLevel_ {};
-          // The peak volume.
-          // 
-          // This parameter takes effect only when the value of Method is dynamic.
-          // 
-          // Unit: dB.
-          // 
-          // Valid values: [-9,0].
-          // 
-          // Default value: -1.
+          // The Peak Volume. This parameter takes effect only when Method is set to dynamic. Unit: dB. Valid values: [-9, 0]. Default value: -1.
           shared_ptr<string> truePeak_ {};
         };
 
@@ -1097,40 +1077,48 @@ namespace Models
       protected:
         // The audio bitrate of the output file.
         // 
-        // *   Unit: Kbit/s.
-        // *   Default value: **128**.
+        // - Unit: Kbps.
+        // - Default value: **128**.
         shared_ptr<string> bitrate_ {};
-        // The number of sound channels. Default value: **2**.
+        // The number of audio channels. Default value: **2**.
         shared_ptr<string> channels_ {};
         // The audio codec format. Default value: **aac**. Valid values:
         // 
-        // *   **aac**
-        // *   **mp3**
-        // *   **vorbis**
-        // *   **flac**
+        // - **aac**
+        // 
+        // - **mp3**
+        // 
+        // - **vorbis**
+        // 
+        // - **flac**
         shared_ptr<string> codec_ {};
-        // The codec profile of the audio. Valid values if the **Codec** parameter is set to **AAC**:
+        // The audio encoding profile. When **Codec** is set to **aac**, valid values are:
         // 
-        // *   **aac_low**
-        // *   **aac_he**
-        // *   **aac_he_v2**
-        // *   **aac_ld**
-        // *   **aac_eld**
+        // - **aac_low**
+        // 
+        // - **aac_he**
+        // 
+        // - **aac_he_v2**
+        // 
+        // - **aac_ld**
+        // 
+        // - **aac_eld**
         shared_ptr<string> profile_ {};
-        // The level of the independent denoising algorithm.
+        // The strength of the independent denoising algorithm.
         shared_ptr<string> qscale_ {};
-        // Indicates whether the audio stream is deleted.
+        // Specifies whether to remove the audio stream.
         // 
-        // *   **true**: The audio stream is deleted.
-        // *   **false**: The audio stream is retained.
-        // *   Default value: **false**.
+        // - **true**: removes the audio stream.
+        // - **false**: retains the audio stream.
+        // 
+        // - Default value: **false**.
         shared_ptr<string> remove_ {};
         // The sampling rate.
         // 
-        // *   Unit: Hz.
-        // *   Default value: **44100**.
+        // - Unit: Hz.
+        // - Default value: **44100**.
         shared_ptr<string> samplerate_ {};
-        // The volume control configurations
+        // The volume details.
         shared_ptr<Audio::Volume> volume_ {};
       };
 
@@ -1204,24 +1192,25 @@ namespace Models
 
 
     protected:
-      // The audio codec configurations.
+      // The audio codec configuration.
       shared_ptr<Template::Audio> audio_ {};
-      // The container format settings.
+      // The container.
       shared_ptr<Template::Container> container_ {};
-      // The ID of the transcoding template. We recommend that you keep this ID for subsequent operation calls.
+      // The ID of the transcoding template. Save this ID for subsequent calls to other related API operations.
       shared_ptr<string> id_ {};
-      // The transmuxing settings.
+      // The transcoding muxing configuration.
       shared_ptr<Template::MuxConfig> muxConfig_ {};
-      // The name of the transcoding template.
+      // The name of the template.
       shared_ptr<string> name_ {};
-      // The status of the template. Valid values:
+      // The status of the template.
       // 
-      // *   **Normal**: The template is normal.
-      // *   **Deleted**: The template is deleted.
+      // - **Normal**: The template is normal.
+      // 
+      // - **Deleted**: The template is deleted.
       shared_ptr<string> state_ {};
-      // The general transcoding settings.
+      // The general transcoding configuration.
       shared_ptr<Template::TransConfig> transConfig_ {};
-      // The video codec configurations.
+      // The video codec configuration.
       shared_ptr<Template::Video> video_ {};
     };
 
@@ -1244,7 +1233,7 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The details of the transcoding template.
     shared_ptr<AddTemplateResponseBody::Template> template_ {};

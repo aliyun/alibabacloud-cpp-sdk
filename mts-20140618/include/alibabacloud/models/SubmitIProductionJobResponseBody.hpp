@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The job ID. Save this ID for use when calling other operations.
     shared_ptr<string> jobId_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The returned result. The result varies depending on the algorithm. For more information, see [Supplementary description of intelligent production operation parameters](https://help.aliyun.com/document_detail/352026.html).
     shared_ptr<string> result_ {};
   };
 

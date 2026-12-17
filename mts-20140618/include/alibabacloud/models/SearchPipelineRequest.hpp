@@ -96,21 +96,25 @@ namespace Models
   protected:
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The number of the page to return. Default value: **1**.
+    // The page number. Default value: **1**.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries to return on each page.
+    // The page size Settings for paging in a paged query.
     // 
-    // *   A maximum of **100** entries can be returned on each page.
-    // *   Default value: **10**.
+    // - Maximum value: **100**.
+    // 
+    // - Default value: **10**.
     shared_ptr<int64_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The status of the MPS queues that you want to query. If you leave this parameter empty, all MPS queues are queried.
+    // The status of the MPS queues to search for. If this parameter is left empty, all MPS queues are searched by default. Valid values:
     // 
-    // *   **All**: queries all MPS queues.
-    // *   **Active**: queries the MPS queues that are active.
-    // *   **Paused**: queues the MPS queues that are paused.
-    // *   Default value: **All**.
+    // - **All**: all MPS queues.
+    // 
+    // - **Active**: the MPS queue is enabled.
+    // 
+    // - **Paused**: the MPS queue is paused.
+    // 
+    // - Default value: **All**.
     shared_ptr<string> state_ {};
   };
 

@@ -361,7 +361,7 @@ namespace Models
   protected:
     shared_ptr<QueryPipelineListResponseBody::NonExistPids> nonExistPids_ {};
     shared_ptr<QueryPipelineListResponseBody::PipelineList> pipelineList_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

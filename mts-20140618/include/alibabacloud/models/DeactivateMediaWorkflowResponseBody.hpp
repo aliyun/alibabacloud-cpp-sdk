@@ -96,20 +96,15 @@ namespace Models
 
 
     protected:
-      // *   After you deactivate a media workflow, you can modify the workflow information.
-      // *   After you delete or deactivate a media workflow, the workflow cannot be used. In this case, the workflow is not automatically triggered when you upload a file to the bucket specified by the workflow.
-      // 
-      // ## Limits on QPS
-      // 
-      // You can call this operation up to 100 times per second. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see [QPS limits](https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit).
+      // The time when the media workflow was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> creationTime_ {};
-      // The ID of the media workflow that you want to deactivate. To obtain the ID of the media workflow, you can log on to the **ApsaraVideo Media Processing (MPS) console** and choose **Workflows** > **Workflow Settings** in the left-side navigation pane.
+      // The ID of the deactivated media workflow.
       shared_ptr<string> mediaWorkflowId_ {};
-      // The details of the media workflow.
+      // The name of the deactivated media workflow.
       shared_ptr<string> name_ {};
-      // The topology of the media workflow.The status of the media workflow. The value is **Inactive**.
+      // The state of the media workflow. The value is **Inactive**, which indicates that the media workflow is deactivated.
       shared_ptr<string> state_ {};
-      // The status of the media workflow. The value is **Inactive**.
+      // The topology of the media workflow.
       shared_ptr<string> topology_ {};
     };
 
@@ -132,9 +127,9 @@ namespace Models
 
 
   protected:
-    // The topology of the media workflow.
+    // The detailed parameters of the media workflow.
     shared_ptr<DeactivateMediaWorkflowResponseBody::MediaWorkflow> mediaWorkflow_ {};
-    // The name of the media workflow that is deactivated.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

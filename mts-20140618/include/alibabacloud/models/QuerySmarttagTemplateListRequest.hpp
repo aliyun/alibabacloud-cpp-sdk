@@ -79,7 +79,7 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The ID of the template. You can obtain the template ID from the response of the [AddSmarttagTemplate](https://help.aliyun.com/document_detail/187759.html) operation. If you set this parameter to a specific value, the information about the corresponding template is returned. If you do not specify this parameter, the operation returns the information about all the templates that are created by the current RAM user.
+    // The template ID. You can obtain this value from the response of the [AddTemplate](https://help.aliyun.com/document_detail/187759.html) operation. If you specify this parameter, only the information about the specified template is returned. Otherwise, the information about all templates of the current RAM user is returned.
     shared_ptr<string> templateId_ {};
   };
 

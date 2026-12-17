@@ -75,10 +75,21 @@ namespace Models
 
 
   protected:
+    // The callback URL for job results. Only HTTP URLs are supported.
     shared_ptr<string> callBack_ {};
+    // The OSS address of the input file for trace watermark extraction.
     shared_ptr<string> input_ {};
+    // Parameters for the extraction job, specified as a JSON string. The following parameter is supported:
+    // 
+    // - m3u8Type: The algorithm type. Default: v1.
+    // 
+    //   - v1: Extracts an M3U8 file with an absolute path.
+    // 
+    //   - v2: Extracts an M3U8 file with a relative path.
     shared_ptr<string> params_ {};
+    // A publicly accessible URL of the video file. If specified, this URL is used as the job input and takes precedence over the Input parameter.
     shared_ptr<string> url_ {};
+    // User-defined data. Maximum length: 1,024 bytes.
     shared_ptr<string> userData_ {};
   };
 

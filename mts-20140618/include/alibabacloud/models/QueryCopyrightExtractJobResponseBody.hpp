@@ -63,6 +63,7 @@ namespace Models
 
 
     protected:
+      // The copyright watermark information.
       shared_ptr<string> message_ {};
     };
 
@@ -99,10 +100,13 @@ namespace Models
 
 
   protected:
+    // The response data.
     shared_ptr<QueryCopyrightExtractJobResponseBody::Data> data_ {};
+    // The response message.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
+    // The status code.
     shared_ptr<int64_t> statusCode_ {};
   };
 

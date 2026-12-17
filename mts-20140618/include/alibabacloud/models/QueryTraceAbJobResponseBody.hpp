@@ -166,17 +166,29 @@ namespace Models
 
 
     protected:
+      // The callback URL.
       shared_ptr<string> callback_ {};
+      // The creation time.
       shared_ptr<int64_t> gmtCreate_ {};
+      // The update time.
       shared_ptr<int64_t> gmtModified_ {};
+      // The watermarked video input.
       shared_ptr<string> input_ {};
+      // The job ID.
       shared_ptr<string> jobId_ {};
+      // The watermark strength.
       shared_ptr<int64_t> level_ {};
+      // The media ID.
       shared_ptr<string> mediaId_ {};
+      // The watermarked video output.
       shared_ptr<string> output_ {};
+      // The node result.
       shared_ptr<string> result_ {};
+      // The status.
       shared_ptr<string> status_ {};
+      // The user data.
       shared_ptr<string> userData_ {};
+      // The user ID.
       shared_ptr<int64_t> userId_ {};
     };
 
@@ -213,10 +225,13 @@ namespace Models
 
 
   protected:
+    // The returned data.
     shared_ptr<vector<QueryTraceAbJobResponseBody::Data>> data_ {};
+    // The response message.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
+    // The status code.
     shared_ptr<int64_t> statusCode_ {};
   };
 

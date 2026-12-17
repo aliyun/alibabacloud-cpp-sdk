@@ -105,23 +105,25 @@ namespace Models
 
 
     protected:
-      // The time when the media workflow was created.
+      // The time when the media workflow was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
       shared_ptr<string> creationTime_ {};
-      // The ID of the media workflow that is updated.
+      // The ID of the updated media workflow.
       shared_ptr<string> mediaWorkflowId_ {};
       // The name of the media workflow.
       shared_ptr<string> name_ {};
       // The state of the media workflow. Valid values:
       // 
-      // *   **Inactive**: The media workflow is disabled.
-      // *   **Active**: The media workflow is enabled.
+      // - **Inactive**: The workflow is disabled.
+      // 
+      // - **Active**: The workflow is enabled.
       shared_ptr<string> state_ {};
       // The topology of the media workflow.
       shared_ptr<string> topology_ {};
-      // The trigger mode of the media workflow. Valid values:
+      // The trigger mode. Valid values:
       // 
-      // *   **OssAutoTrigger**: The media workflow is automatically triggered.
-      // *   **NotInAuto**: The media workflow is not automatically triggered.
+      // - **OssAutoTrigger**: Automatically triggers the workflow.
+      // 
+      // - **NotInAuto**: Does not automatically trigger the workflow.
       shared_ptr<string> triggerMode_ {};
     };
 

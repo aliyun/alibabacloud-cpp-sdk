@@ -824,6 +824,7 @@ namespace Models
                   DARABONBA_PTR_TO_JSON(Index, index_);
                   DARABONBA_PTR_TO_JSON(Lang, lang_);
                   DARABONBA_PTR_TO_JSON(NumFrames, numFrames_);
+                  DARABONBA_PTR_TO_JSON(Profile, profile_);
                   DARABONBA_PTR_TO_JSON(SampleFmt, sampleFmt_);
                   DARABONBA_PTR_TO_JSON(Samplerate, samplerate_);
                   DARABONBA_PTR_TO_JSON(StartTime, startTime_);
@@ -843,6 +844,7 @@ namespace Models
                   DARABONBA_PTR_FROM_JSON(Index, index_);
                   DARABONBA_PTR_FROM_JSON(Lang, lang_);
                   DARABONBA_PTR_FROM_JSON(NumFrames, numFrames_);
+                  DARABONBA_PTR_FROM_JSON(Profile, profile_);
                   DARABONBA_PTR_FROM_JSON(SampleFmt, sampleFmt_);
                   DARABONBA_PTR_FROM_JSON(Samplerate, samplerate_);
                   DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
@@ -862,8 +864,8 @@ namespace Models
                 virtual bool empty() const override { return this->bitrate_ == nullptr
         && this->channelLayout_ == nullptr && this->channels_ == nullptr && this->codecLongName_ == nullptr && this->codecName_ == nullptr && this->codecTag_ == nullptr
         && this->codecTagString_ == nullptr && this->codecTimeBase_ == nullptr && this->duration_ == nullptr && this->durationInaccurate_ == nullptr && this->index_ == nullptr
-        && this->lang_ == nullptr && this->numFrames_ == nullptr && this->sampleFmt_ == nullptr && this->samplerate_ == nullptr && this->startTime_ == nullptr
-        && this->timebase_ == nullptr; };
+        && this->lang_ == nullptr && this->numFrames_ == nullptr && this->profile_ == nullptr && this->sampleFmt_ == nullptr && this->samplerate_ == nullptr
+        && this->startTime_ == nullptr && this->timebase_ == nullptr; };
                 // bitrate Field Functions 
                 bool hasBitrate() const { return this->bitrate_ != nullptr;};
                 void deleteBitrate() { this->bitrate_ = nullptr;};
@@ -955,6 +957,13 @@ namespace Models
                 inline AudioStream& setNumFrames(string numFrames) { DARABONBA_PTR_SET_VALUE(numFrames_, numFrames) };
 
 
+                // profile Field Functions 
+                bool hasProfile() const { return this->profile_ != nullptr;};
+                void deleteProfile() { this->profile_ = nullptr;};
+                inline string getProfile() const { DARABONBA_PTR_GET_DEFAULT(profile_, "") };
+                inline AudioStream& setProfile(string profile) { DARABONBA_PTR_SET_VALUE(profile_, profile) };
+
+
                 // sampleFmt Field Functions 
                 bool hasSampleFmt() const { return this->sampleFmt_ != nullptr;};
                 void deleteSampleFmt() { this->sampleFmt_ = nullptr;};
@@ -997,6 +1006,7 @@ namespace Models
                 shared_ptr<string> index_ {};
                 shared_ptr<string> lang_ {};
                 shared_ptr<string> numFrames_ {};
+                shared_ptr<string> profile_ {};
                 shared_ptr<string> sampleFmt_ {};
                 shared_ptr<string> samplerate_ {};
                 shared_ptr<string> startTime_ {};
@@ -1505,7 +1515,7 @@ namespace Models
   protected:
     shared_ptr<QueryMediaInfoJobListResponseBody::MediaInfoJobList> mediaInfoJobList_ {};
     shared_ptr<QueryMediaInfoJobListResponseBody::NonExistMediaInfoJobIds> nonExistMediaInfoJobIds_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 
