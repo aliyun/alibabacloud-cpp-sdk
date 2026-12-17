@@ -177,33 +177,33 @@ namespace Models
 
 
     protected:
-      // The creation time. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ss format. The time is displayed in UTC.
+      // The time when the snapshot was created. The time is displayed in UTC and follows the [ISO8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ss format.
       shared_ptr<string> creationTime_ {};
-      // The description.
+      // The description of the snapshot.
       shared_ptr<string> description_ {};
       // The ID of the ENS edge zone.
       shared_ptr<string> ensRegionId_ {};
-      // The disk capacity. Unit: MiB.
+      // The size of the cloud disk. Unit: MiB.
       shared_ptr<string> size_ {};
       // The snapshot ID.
       shared_ptr<string> snapshotId_ {};
-      // The display name of the snapshot. This field is returned if a display name was specified when the snapshot was created.
+      // The display name of the snapshot. This parameter is returned only if a display name was specified when the snapshot was created.
       shared_ptr<string> snapshotName_ {};
       // The snapshot type.
       shared_ptr<string> snapshotType_ {};
-      // The disk type. Valid values:
+      // The cloud disk type. Valid values:
       // 
-      // - cloud_efficiency: ultra cloud disk.
-      // - cloud_ssd: all-flash cloud disk.
-      // - local_hdd: local HDD.
-      // - local_ssd: local SSD.
+      // - cloud_efficiency: ultra disk
+      // - cloud_ssd: all-flash cloud disk
+      // - local_hdd: local HDD
+      // - local_ssd: local SSD
       shared_ptr<string> sourceDiskCategory_ {};
       // The ID of the source cloud disk. This field is retained even if the source cloud disk of the snapshot has been released.
       shared_ptr<string> sourceDiskId_ {};
-      // The disk property. Valid values:
+      // The type of the cloud disk. Valid values:
       // 
-      // - 1: system cloud disk.
-      // - 2: data cloud disk.
+      // - 1: system cloud disk
+      // - 2: data cloud disk
       shared_ptr<string> sourceDiskType_ {};
       // The ID of the source ENS edge zone.
       shared_ptr<string> sourceEnsRegionId_ {};
@@ -211,10 +211,10 @@ namespace Models
       shared_ptr<string> sourceSnapshotId_ {};
       // The snapshot status. Valid values:
       // 
-      // - creating: The snapshot is being created.
-      // - available: The snapshot is available.
-      // - deleting: The snapshot is being deleted.
-      // - error: An error occurred.
+      // - creating: creating
+      // - available: available
+      // - deleting: deleting
+      // - error: error
       shared_ptr<string> status_ {};
     };
 
@@ -258,13 +258,13 @@ namespace Models
 
 
   protected:
-    // The page number of the current query.
+    // The number of the page to return.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page in a paged query.
+    // The number of entries to return on each page for paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The collection of snapshot details.
+    // The snapshot details.
     shared_ptr<vector<DescribeSnapshotsResponseBody::Snapshots>> snapshots_ {};
     // The total number of snapshots.
     shared_ptr<int32_t> totalCount_ {};

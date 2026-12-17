@@ -116,31 +116,26 @@ namespace Models
     protected:
       // The data migration policy. Valid values:
       // - abandon: Does not migrate data. This is the default value.
-      // - force_transfer: Performs forcible migration of EPS resource data.
-      // - try_transfer: Migrates data on a best-effort basis.
+      // - force_transfer: Performs forcible migration of EPS resource.
+      // - try_transfer: Attempts to migrate data.
       shared_ptr<string> dataPolicy_ {};
-      // The event ID, in the format of e-*.
+      // The event ID.
       // 
       // This parameter is required.
       shared_ptr<string> eventId_ {};
       // The O&M task type. Valid values:
-      // 
-      // - immediate: immediate execution.
-      // - scheduled: scheduled execution.
+      // - immediate: Executes the task immediately.
+      // - scheduled: Executes the task at a scheduled time.
       // 
       // This parameter is required.
       shared_ptr<string> opsType_ {};
-      // The instance password. This parameter is optional. If you do not specify this parameter, a random password is used.
-      // 
-      // The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits.
-      // 
-      // Note: Password specification is not supported for scheduled execution.
+      // The instance password. This parameter is optional. If you do not specify this parameter, a random password is used. The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits. Note: You cannot specify a password for scheduled execution.
       shared_ptr<string> password_ {};
-      // The scheduled execution time. The value is a timestamp in milliseconds.
-      // This parameter is required when OpsType is set to scheduled.
+      // The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. This parameter is deprecated. Use PlanUtcTime instead.
       shared_ptr<int64_t> planTime_ {};
+      // The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. This parameter is required when OpsType is set to scheduled. If both PlanUtcTime and PlanTime are specified, PlanUtcTime takes precedence.
       shared_ptr<string> planUtcTime_ {};
-      // The resource ID, in the format of i-*.
+      // The resource ID.
       // 
       // This parameter is required.
       shared_ptr<string> resourceId_ {};
@@ -157,7 +152,7 @@ namespace Models
 
 
   protected:
-    // The list of events.
+    // The event list.
     shared_ptr<vector<BatchEventMigrateInstanceRequest::EventInfos>> eventInfos_ {};
   };
 

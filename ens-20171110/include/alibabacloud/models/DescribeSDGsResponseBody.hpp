@@ -135,12 +135,12 @@ namespace Models
 
 
       protected:
-        // The time when the SDG was deployed on the instance.
+        // The time when the SDG was deployed on the instance. The time is in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> creationTime_ {};
         // The SDG deployment type. Valid values:
         // 
-        // - common: standard deployment
-        // - overlay: read/write splitting deployment
+        // - common: Common deployment.
+        // - overlay: Read/write splitting deployment.
         shared_ptr<string> deploymentType_ {};
         // The AIC instance ID.
         shared_ptr<string> instanceId_ {};
@@ -208,7 +208,7 @@ namespace Models
 
 
       protected:
-        // The creation time of the SDG in the edge zone.
+        // The time when the SDG was created in the edge zone. The time is in the yyyy-MM-dd HH:mm:ss format.
         shared_ptr<string> creationTime_ {};
         // The edge zone ID.
         shared_ptr<string> regionId_ {};
@@ -346,17 +346,17 @@ namespace Models
       shared_ptr<string> billingType_ {};
       // The disk type of the source disk used to create the SDG.
       shared_ptr<string> creationDiskType_ {};
-      // The instance ID of the instance used to create the SDG.
+      // The instance ID used to create the SDG.
       shared_ptr<string> creationInstanceId_ {};
-      // The edge zone ID where the SDG was created.
+      // The ID of the edge zone where the SDG was created.
       shared_ptr<string> creationRegionId_ {};
-      // The time when the SDG was first created.
+      // The time when the SDG was first created. The time is in the yyyy-MM-dd HH:mm:ss format.
       shared_ptr<string> creationTime_ {};
       // The list of deployment status information.
       shared_ptr<vector<SDGs::DeployedInstanceIds>> deployedInstanceIds_ {};
       // The description of the SDG.
       shared_ptr<string> description_ {};
-      // The ID of the source SDG used for incremental creation. This is the **FromSDGId** parameter passed when calling [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
+      // The ID of the source SDG for incremental creation, which is the **FromSDGId** passed when calling [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
       shared_ptr<string> parentSDGId_ {};
       // The sharing ratio of the SDG.
       shared_ptr<int64_t> performanceLevel_ {};
@@ -371,7 +371,7 @@ namespace Models
       // - **failed**: Creation failed.
       // - **success**: Creation succeeded.
       shared_ptr<string> status_ {};
-      // The time when the SDG was last updated.
+      // The last update time of the SDG. The time is in the yyyy-MM-dd HH:mm:ss format.
       shared_ptr<string> updateTime_ {};
     };
 

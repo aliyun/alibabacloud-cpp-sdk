@@ -116,21 +116,21 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> appId_ {};
-    // The data file names. This parameter is a filter condition. You can specify multiple names separated by commas (,). By default, all data files are queried.
+    // The names of the data files. This parameter is used as a filter condition for the query. You can specify multiple names separated by commas (,). By default, all data files are queried.
     shared_ptr<string> dataNames_ {};
-    // The data file version numbers. This parameter is a filter condition. You can specify multiple versions separated by commas (,). By default, all versions are queried.
+    // The version numbers of the data files. This parameter is used as a filter condition for the query. You can specify multiple version numbers separated by commas (,). By default, all versions are queried.
     shared_ptr<string> dataVersions_ {};
-    // The list of ENS edge zone IDs.
+    // The IDs of the ENS edge zones.
     shared_ptr<string> ensRegionIdsShrink_ {};
-    // The list of edge instance IDs. This parameter is a filter condition. You can specify multiple IDs separated by commas (,). By default, all instances are queried.
+    // The list of edge instance IDs. This parameter is used as a filter condition for the query. You can specify multiple instance IDs separated by commas (,). By default, all instance IDs are queried.
     shared_ptr<string> instanceIds_ {};
-    // The end date of the query in the format "2006-01-02". By default, no time limit is applied.
+    // The end time of the query. Specify the time in the yyyy-MM-dd format. By default, no time limit is applied.
     shared_ptr<string> maxDate_ {};
-    // The start date of the query in the format "2006-01-02". By default, no time limit is applied.
+    // The start time of the query. Specify the time in the yyyy-MM-dd format. By default, no time limit is applied.
     shared_ptr<string> minDate_ {};
-    // The page number, starting from 1. You do not need to specify this parameter when exporting all data.
+    // The page number. Pages start from 1. You do not need to specify this parameter when you export all information.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for paging queries. This parameter is not required when exporting all data.
+    // The number of entries to return per page in a paging query. You do not need to specify this parameter when you export all entries.
     shared_ptr<int32_t> pageSize_ {};
   };
 

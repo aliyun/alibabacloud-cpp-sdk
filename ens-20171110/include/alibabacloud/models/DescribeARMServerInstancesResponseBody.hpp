@@ -202,15 +202,15 @@ namespace Models
 
 
         protected:
-          // The ID of the SDG.
+          // The SDG ID.
           shared_ptr<string> SDGId_ {};
-          // The deployment status of the SDG. Valid values:
+          // The deployment state of the SDG. Valid values:
           // 
-          // - **sdg_deploying**: Being deployed.
+          // - **sdg_deploying**: The SDG is being deployed.
           // 
-          // - **failed**: Deployment failed.
+          // - **failed**: The deployment failed.
           // 
-          // - **success**: Deployment succeeded.
+          // - **success**: The deployment succeeded.
           shared_ptr<string> status_ {};
         };
 
@@ -354,13 +354,13 @@ namespace Models
 
 
       protected:
-        // The refresh rate of the AIC instance. Unit: Hz.
+        // The refresh rate of the AIC instance, in Hz.
         shared_ptr<int64_t> frequency_ {};
         // The AIC image ID.
         shared_ptr<string> imageId_ {};
         // The AIC instance ID.
         shared_ptr<string> instanceId_ {};
-        // The most recent operation.
+        // The latest operation.
         shared_ptr<string> latestAction_ {};
         // The container name.
         shared_ptr<string> name_ {};
@@ -368,22 +368,22 @@ namespace Models
         shared_ptr<AICInstances::NetworkAttributes> networkAttributes_ {};
         // The resolution of the AIC instance.
         shared_ptr<string> resolution_ {};
-        // The shared data group (SDG) information deployed on the instance.
+        // The information about the shared dataset (SDG) deployed on the instance.
         shared_ptr<AICInstances::SdgDeployInfo> sdgDeployInfo_ {};
         // The specification of the AIC instance.
         shared_ptr<string> spec_ {};
         // The operation state of the AIC instance. Valid values:
-        // - **success**: Succeeded.
-        // - **failed**: Failed.
-        // - **creating**: Being created.
-        // - **releasing**: Being released.
-        // - **rebooting**: Being restarted.
-        // - **reseting**: Being reset.
+        // - **success**: The operation succeeded.
+        // - **failed**: The operation failed.
+        // - **creating**: The instance is being created.
+        // - **releasing**: The instance is being released.
+        // - **rebooting**: The instance is being restarted.
+        // - **reseting**: The instance is being reset.
         shared_ptr<string> state_ {};
-        // The running status of the AIC instance. Valid values:
-        // - **running**: Running.
-        // - **pending**: Pending.
-        // - **terminating**: Being terminated.
+        // The running state of the AIC instance. Valid values:
+        // - **running**: The instance is running.
+        // - **pending**: The instance is pending.
+        // - **terminating**: The instance is being terminated.
         shared_ptr<string> status_ {};
       };
 
@@ -489,17 +489,17 @@ namespace Models
     protected:
       // The array of AIC instance information.
       shared_ptr<vector<Servers::AICInstances>> AICInstances_ {};
-      // The time when the instance was created.
+      // The creation time of the instance. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> creationTime_ {};
       // The ENS edge zone ID.
       shared_ptr<string> ensRegionId_ {};
-      // The time when the instance expires.
+      // The expiration time of the instance. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> expiredTime_ {};
-      // The most recent operation.
+      // The latest operation.
       shared_ptr<string> latestAction_ {};
       // The server name.
       shared_ptr<string> name_ {};
-      // The namespace of the cluster to which the card belongs.
+      // The name of the namespace of the cluster to which the board belongs.
       shared_ptr<string> namespace_ {};
       // The billing method.
       shared_ptr<string> payType_ {};
@@ -508,20 +508,20 @@ namespace Models
       // The server specification.
       shared_ptr<string> specName_ {};
       // The operation state of the server. Valid values:
-      // - **success**: Succeeded.
-      // - **failed**: Failed.
-      // - **creating**: Being created.
-      // - **releasing**: Being released.
-      // - **rebooting**: Being restarted.
-      // - **upgrading**: Being upgraded.
+      // - **success**: The operation succeeded.
+      // - **failed**: The operation failed.
+      // - **creating**: The server is being created.
+      // - **releasing**: The server is being released.
+      // - **rebooting**: The server is being restarted.
+      // - **upgrading**: The server is being upgraded.
       shared_ptr<string> state_ {};
-      // The running status of the server. Valid values:
-      // - **running**: Running.
-      // - **stopping**: Being stopped.
-      // - **down**: Shut down.
-      // - **starting**: Being started.
+      // The running state of the server. Valid values:
+      // - **running**: The server is running.
+      // - **stopping**: The server is being stopped.
+      // - **down**: The server is shut down.
+      // - **starting**: The server is being started.
       shared_ptr<string> status_ {};
-      // The collection of tags.
+      // The tag set.
       shared_ptr<vector<Servers::Tags>> tags_ {};
     };
 
@@ -567,13 +567,13 @@ namespace Models
   protected:
     // The page number of the instance list.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page that was specified in the request.
+    // The number of entries returned per page.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The array of ARM server and AIC instance information.
+    // The array of server and AIC instance information.
     shared_ptr<vector<DescribeARMServerInstancesResponseBody::Servers>> servers_ {};
-    // The total number of instances returned.
+    // The total number of queried instances.
     shared_ptr<int32_t> totalCount_ {};
   };
 

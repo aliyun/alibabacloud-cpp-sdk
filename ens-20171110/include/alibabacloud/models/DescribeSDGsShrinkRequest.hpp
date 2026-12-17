@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The list of AIC instance IDs to query.
+    // The instance ID of the AIC instances to query.
     shared_ptr<string> instanceIdsShrink_ {};
-    // The list of SDG IDs to query.
+    // The IDs of the SDGs to query.
     shared_ptr<string> SDGIdsShrink_ {};
   };
 

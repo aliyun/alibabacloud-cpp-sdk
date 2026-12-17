@@ -84,19 +84,19 @@ namespace Models
 
 
   protected:
-    // The list of event levels.
+    // The event levels.
     shared_ptr<string> eventLevelsShrink_ {};
-    // The list of event statuses.
+    // The event statuses.
     shared_ptr<string> eventStatusShrink_ {};
-    // The list of event types.
+    // The event types.
     // 
     // This parameter is required.
     shared_ptr<string> eventTypesShrink_ {};
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page in a paged query.
+    // The number of entries per page for paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
-    // The list of resource IDs.
+    // The resource IDs.
     shared_ptr<string> resourceIdsShrink_ {};
   };
 

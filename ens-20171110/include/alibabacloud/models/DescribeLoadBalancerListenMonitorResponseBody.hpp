@@ -246,7 +246,7 @@ namespace Models
     protected:
       // The number of active connections.
       shared_ptr<string> actConns_ {};
-      // The business time.
+      // The service time. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> bizTime_ {};
       // The number of new connections.
       shared_ptr<string> conns_ {};
@@ -264,9 +264,9 @@ namespace Models
       shared_ptr<string> inDropPkts_ {};
       // The number of inbound packets.
       shared_ptr<string> inPkts_ {};
-      // The number of unavailable backend servers associated with the listener.
+      // The number of unavailable backend servers attached to the listener.
       shared_ptr<string> inValidRsNum_ {};
-      // The load balancing instance.
+      // The load balancer instance.
       shared_ptr<string> loadBalancerId_ {};
       // The outbound traffic.
       shared_ptr<string> outBytes_ {};
@@ -280,7 +280,7 @@ namespace Models
       shared_ptr<string> proto_ {};
       // The VIP port of the instance.
       shared_ptr<string> VPort_ {};
-      // The number of available backend servers associated with the listener.
+      // The number of available backend servers attached to the listener.
       shared_ptr<string> validRsNum_ {};
       // The VIP of the instance.
       shared_ptr<string> vip_ {};
@@ -307,7 +307,7 @@ namespace Models
 
 
   protected:
-    // The array of Layer 4 monitoring data for the load balancer.
+    // The array of Layer 4 monitoring data for ELB.
     shared_ptr<vector<DescribeLoadBalancerListenMonitorResponseBody::LoadBalancerMonitorListenData>> loadBalancerMonitorListenData_ {};
     // Id of the request.
     shared_ptr<string> requestId_ {};

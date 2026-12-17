@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the ENI.
+    // The ID of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC).
     // 
     // This parameter is required.
     shared_ptr<string> networkInterfaceId_ {};

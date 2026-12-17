@@ -148,7 +148,7 @@ namespace Models
     // The business code. A value of 0 indicates success.
     shared_ptr<int32_t> code_ {};
     shared_ptr<DescribeInstanceMonitorDataResponseBody::MonitorData> monitorData_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

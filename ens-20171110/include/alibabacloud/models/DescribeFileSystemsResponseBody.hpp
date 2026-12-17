@@ -135,18 +135,18 @@ namespace Models
 
 
       protected:
-        // The mount target path.
+        // The path of the mount target.
         shared_ptr<string> mountTargetDomain_ {};
-        // The mount target name.
+        // The name of the mount target.
         shared_ptr<string> mountTargetName_ {};
-        // The network ID.
+        // The ID of the network.
         shared_ptr<string> netWorkId_ {};
-        // The mount target status. Valid values:
+        // The status of the mount target. Valid values:
         // 
         // - active: Available.
         // - inactive: Unavailable.
-        // - pending: Processing a task.
-        // - deleting: Being deleted.
+        // - pending: The task is being processed.
+        // - deleting: The mount target is being deleted.
         shared_ptr<string> status_ {};
       };
 
@@ -243,40 +243,39 @@ namespace Models
     protected:
       // The capacity. Unit: MiB.
       shared_ptr<int64_t> capacity_ {};
-      // The time when the file system was created.
+      // The time when the file system was created. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> creationTime_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // The region ID.
+      // The edge zone ID.
       shared_ptr<string> ensRegionId_ {};
-      // The file system ID.
+      // The ID of the file system.
       shared_ptr<string> fileSystemId_ {};
-      // The file system name.
+      // The name of the file system.
       shared_ptr<string> fileSystemName_ {};
-      // The file system usage.
-      // Non-real-time usage. It indicates the maximum usage in the previous hour. Unit: bytes.
+      // The usage of the file system. This is not real-time usage. It indicates the maximum usage in the previous hour. Unit: Byte.
       shared_ptr<int64_t> meteredSize_ {};
       // The collection of mount target information.
       shared_ptr<vector<FileSystems::MountTargets>> mountTargets_ {};
-      // The billing method. Valid values: PostPaid (pay-as-you-go).
+      // The billing method. Valid value: PostPaid (pay-as-you-go).
       shared_ptr<string> payType_ {};
-      // The file system protocol type. Valid values:
+      // The protocol type of the file system. Valid values:
       // 
       // - NFS: NFS protocol.
       // - SMB: SMB protocol.
       shared_ptr<string> protocolType_ {};
-      // The file system status. Valid values:
+      // The status of the file system. Valid values:
       // 
       // - pending: The file system is processing a node.
-      // - running: The file system is active. You can perform What to do next, such as creating a mount target, only when the status is running.
+      // - running: The file system is active. You can perform What to do next, such as creating a mount target, only when the file system is in the running state.
       // - stopped: The file system is unavailable.
-      // - extending: The file system is being expanded.
+      // - extending: The file system is being scaled out.
       // - stopping: The file system is being stopped.
       // - deleting: The file system is being deleted.
       shared_ptr<string> status_ {};
       // The storage type. Valid values:
       // 
-      // - capacity: Storage-optimized.
+      // - capacity: Capacity.
       // - performance: Extreme.
       shared_ptr<string> storageType_ {};
     };
@@ -327,9 +326,9 @@ namespace Models
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total count.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

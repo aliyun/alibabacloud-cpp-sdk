@@ -229,7 +229,6 @@ namespace Models
           // The host port range.
           shared_ptr<string> hostPorts_ {};
           // The gateway protocol. Valid values:
-          // 
           // - TCP
           // - UDP
           shared_ptr<string> protocol_ {};
@@ -370,7 +369,7 @@ namespace Models
       shared_ptr<string> areaCode_ {};
       // The area name.
       shared_ptr<string> areaName_ {};
-      // The time when the resource was created.
+      // The creation time. The time is in the yyyy-MM-ddTHH:mmZ format (UTC).
       shared_ptr<string> createTime_ {};
       // The list of device information.
       shared_ptr<vector<ResourceInfos::DeviceInfos>> deviceInfos_ {};
@@ -380,11 +379,11 @@ namespace Models
       shared_ptr<string> instanceStatus_ {};
       // The list of internal IP addresses.
       shared_ptr<vector<ResourceInfos::InternalIps>> internalIps_ {};
-      // The public IP addresses.
+      // The public IP address.
       shared_ptr<vector<ResourceInfos::PublicIps>> publicIps_ {};
       // The region code.
       shared_ptr<string> regionCode_ {};
-      // The ID of the ENS edge node.
+      // The Edge Node Service (ENS) edge node ID.
       shared_ptr<string> regionId_ {};
       // The area name.
       shared_ptr<string> regionName_ {};
@@ -507,15 +506,15 @@ namespace Models
       shared_ptr<string> ID_ {};
       // The IP address.
       shared_ptr<string> IP_ {};
-      // The Internet service provider (ISP) information.
+      // The ISP information.
       shared_ptr<string> ISP_ {};
       // The image ID.
       shared_ptr<string> imageID_ {};
       // The MAC address of the device.
       shared_ptr<string> mac_ {};
-      // The ID of the ENS edge node.
+      // The Edge Node Service (ENS) edge node ID.
       shared_ptr<string> regionID_ {};
-      // The server NC name of the ENS edge node.
+      // The name of the server NC in the ENS edge node.
       shared_ptr<string> server_ {};
       // The device status.
       shared_ptr<string> status_ {};
@@ -573,20 +572,19 @@ namespace Models
       // The application status. Valid values:
       // 
       // Three intermediate states:
-      // -   CREATING
-      // -   UPDATING
-      // -   DELETING
+      // - CREATING
+      // - UPDATING
+      // - DELETING
       // 
       // Four final states:
-      //   
       // - CREATE_FAILED
-      // -   UPDATE_FAILED
-      // -   DELETE_FAILED
-      // -   RUNNING
+      // - UPDATE_FAILED
+      // - DELETE_FAILED
+      // - RUNNING
       shared_ptr<string> phase_ {};
       // The description of the application status.
       shared_ptr<string> statusDescrip_ {};
-      // The most recent status update time.
+      // The latest status update time. The time is in the yyyy-MM-ddTHH:mmZ format (UTC).
       shared_ptr<string> updateTime_ {};
     };
 
@@ -681,13 +679,12 @@ namespace Models
       // The stable version number of the application.
       shared_ptr<string> appStableVersion_ {};
       // The application type. Valid values:
-      // 
-      // - Common: common.
-      // - Scheduler: schedule resource.
+      // - Common: Common application.
+      // - Scheduler: Scheduling unit.
       shared_ptr<string> appType_ {};
-      // The application cluster name.
+      // The name of the application cluster.
       shared_ptr<string> clusterName_ {};
-      // The time when the application was created.
+      // The time when the application was created. The time is in the yyyy-MM-ddTHH:mm:ss format.
       shared_ptr<string> createTime_ {};
       // The description of the application.
       shared_ptr<string> description_ {};
@@ -739,13 +736,13 @@ namespace Models
 
 
   protected:
-    // The basic properties of the application.
+    // The basic attributes of the application.
     shared_ptr<DescribeDeviceServiceResponseBody::AppMetaData> appMetaData_ {};
     // The application status information.
     shared_ptr<DescribeDeviceServiceResponseBody::AppStatus> appStatus_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The device list.
+    // The list of devices.
     shared_ptr<vector<DescribeDeviceServiceResponseBody::ResourceDetailInfos>> resourceDetailInfos_ {};
     // The list of resource instance information.
     shared_ptr<vector<DescribeDeviceServiceResponseBody::ResourceInfos>> resourceInfos_ {};

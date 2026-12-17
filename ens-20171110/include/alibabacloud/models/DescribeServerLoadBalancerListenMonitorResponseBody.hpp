@@ -191,33 +191,33 @@ namespace Models
     protected:
       // The total number of requests.
       shared_ptr<int32_t> acc_ {};
-      // The log business time. The log collection granularity is 1 minute.
+      // The log business time in yyyy-MM-dd HH:mm:ss format. The log collection granularity is 1 minute.
       shared_ptr<string> bizTime_ {};
-      // The ID of the edge node.
+      // The ID of the edge zone.
       shared_ptr<string> ensRegionId_ {};
       // The load balancing instance ID.
       shared_ptr<string> loadBalancerId_ {};
-      // The load balancing instance name.
+      // The name of the load balancing instance.
       shared_ptr<string> loadBalancerName_ {};
-      // The load balancing instance specification.
+      // The specification of the load balancing instance.
       shared_ptr<string> loadBalancerSpec_ {};
-      // The request protocol, such as http, https, and tcp.
+      // The request protocol, such as http, https, or tcp.
       shared_ptr<string> proto_ {};
-      // The number of 2xx status code responses.
+      // The number of requests with 2xx status codes.
       shared_ptr<int32_t> reqs2xx_ {};
-      // The number of 3xx status code responses.
+      // The number of requests with 3xx status codes.
       shared_ptr<int32_t> reqs3xx_ {};
-      // The number of 4xx status code responses.
+      // The number of requests with 4xx status codes.
       shared_ptr<int32_t> reqs4xx_ {};
-      // The number of 5xx status code responses.
+      // The number of requests with 5xx status codes.
       shared_ptr<int32_t> reqs5xx_ {};
-      // The average request latency in milliseconds.
+      // The average request duration in milliseconds.
       shared_ptr<int32_t> rtAvg_ {};
       // The VIP of the instance.
       shared_ptr<string> vip_ {};
       // The tunnel ID.
       shared_ptr<int32_t> vni_ {};
-      // The VIP port, such as 80, 8080, and 443.
+      // The VIP port, such as 80, 8080, or 443.
       shared_ptr<int32_t> vport_ {};
     };
 
@@ -240,9 +240,9 @@ namespace Models
 
 
   protected:
-    // Id of the request。
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The array of objects.
+    // The array object.
     shared_ptr<vector<DescribeServerLoadBalancerListenMonitorResponseBody::ServerLoadBalancerMonitorData>> serverLoadBalancerMonitorData_ {};
   };
 

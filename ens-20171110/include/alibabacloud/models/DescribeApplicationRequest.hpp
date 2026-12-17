@@ -75,13 +75,13 @@ namespace Models
 
 
   protected:
-    // The ID of the application. You can obtain the ID by calling the ListApplications operation.
+    // The ID of the application. You can call the ListApplications operation to obtain the ID.
     // 
     // This parameter is required.
     shared_ptr<string> appId_ {};
-    // The business service version numbers of the application. Multiple values are supported and separated by commas (,). If you enter All, data of all versions is returned. By default, only data associated with the stable version number is returned.
+    // The business service version numbers of the application. Multiple values are supported and separated by commas (,). If you enter All, data of all versions is returned. By default, only data associated with stable version numbers is returned.
     shared_ptr<string> appVersions_ {};
-    // The regional statistical level of the application edge resources. Valid values:
+    // The regional statistical level of the edge resources for the application. Valid values:
     // 
     // - National: nationwide
     // - Big: region
@@ -91,7 +91,7 @@ namespace Models
     // 
     // Default value: National.
     shared_ptr<string> level_ {};
-    // Specifies whether to return information about statistical resource instances and container pods. The value is a JSON string. By default, all information is returned.
+    // Specifies whether to output information in dimensions such as statistical resource instances and container pods. The value is a JSON string. By default, all information is returned.
     shared_ptr<string> outDetailStatParams_ {};
     // The resource filter conditions.
     shared_ptr<string> resourceSelector_ {};

@@ -72,11 +72,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> appId_ {};
-    // The list of data files to be pre-pushed, in the string format of a JSON array.
+    // The list of data files to be pre-pushed, formatted as a JSON array string.
     // 
     // This parameter is required.
     shared_ptr<string> data_ {};
-    // The canary pre-push policy in JSON string format. Multiple distribution policies are supported. By default, all data is pre-pushed.
+    // The canary push strategy, formatted as a JSON string. Multiple distribution strategies are supported. By default, a full push is performed.
     shared_ptr<string> pushStrategy_ {};
     // This parameter is invalid.
     shared_ptr<int32_t> timeout_ {};

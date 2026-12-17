@@ -168,63 +168,58 @@ namespace Models
 
   protected:
     // The category of the cloud disk. Valid values:
-    // 
-    // - cloud_efficiency: Ultra cloud disk.
-    // - cloud_ssd: All-flash cloud disk.
-    // - local_hdd: Local HDD.
-    // - local_ssd: Local SSD.
+    // - cloud_efficiency: ultra disk
+    // - cloud_ssd: standard SSD
+    // - local_hdd: local HDD
+    // - local_ssd: local SSD
     shared_ptr<string> category_ {};
     // The billing method. Valid values:
-    // 
-    // - prepay: Subscription.
-    // - postpay: Pay-as-you-go.
+    // - prepay: subscription
+    // - postpay: pay-as-you-go
     shared_ptr<string> diskChargeType_ {};
-    // The cloud disk ID.
+    // The ID of the cloud disk.
     shared_ptr<string> diskId_ {};
     // The IDs of the cloud disks.
     shared_ptr<string> diskIds_ {};
     // The name of the cloud disk.
     shared_ptr<string> diskName_ {};
     // The purchase method of the cloud disk. Valid values:
-    // 
-    // - ServiceDisk: Created by Edge Node Service.
-    // - ResoureDisk: Purchased with an instance.
-    // - PostPayDisk: Purchased separately.
+    // - ServiceDisk: created by Edge Node Service
+    // - ResoureDisk: purchased with an instance
+    // - PostPayDisk: purchased separately
     shared_ptr<string> diskType_ {};
     // The ID of the ENS edge zone.
     shared_ptr<string> ensRegionId_ {};
-    // The list of edge zone IDs.
+    // The list of edge zones.
     shared_ptr<string> ensRegionIds_ {};
-    // The ID of the instance to which the cloud disk is attached.
+    // The ID of the instance to which the cloud disk is mounted.
     shared_ptr<string> instanceId_ {};
-    // The sorting parameter. Format example: {"EnsRegionId":"desc"}. By default, the results are sorted in descending order of edge zone ID.
+    // The sorting parameter. Example format: {"EnsRegionId":"desc"}. By default, the results are sorted in descending order of edge zone ID.
     shared_ptr<string> orderByParams_ {};
-    // The page number of the query list. The minimum value is **1**.
+    // The page number of the query list. Pages start from **1**.
     // 
     // Default value: **1**.
     shared_ptr<string> pageNumber_ {};
-    // The number of entries per page. Maximum value: **50**.
+    // The number of entries per page in a paged query. Maximum value: **50**.
     // 
     // Default value: **10**.
     shared_ptr<string> pageSize_ {};
-    // The snapshot ID.
+    // The ID of the snapshot.
     shared_ptr<string> snapshotId_ {};
     // The status of the cloud disk. Valid values:
-    // 
-    // - In-use: In use.
-    // - Available: Unattached.
-    // - Attaching: Attaching.
-    // - Detaching: Detaching.
-    // - Creating: Creating.
-    // - ReIniting: Reinitializing.
-    // - Deleting: Releasing.
-    // - Deleted: Released.
-    // - Expiring: Expiring.
+    // - In-use: in use
+    // - Available: available for mounting
+    // - Attaching: being mounted
+    // - Detaching: being unmounted
+    // - Creating: being created
+    // - ReIniting: being reset
+    // - Deleting: being released
+    // - Deleted: released
+    // - Expiring: expiring
     shared_ptr<string> status_ {};
     // The type of the cloud disk. Valid values:
-    // 
-    // - system: System cloud disk.
-    // - data: Data cloud disk.
+    // - system: system cloud disk
+    // - data: data cloud disk
     shared_ptr<string> type_ {};
   };
 

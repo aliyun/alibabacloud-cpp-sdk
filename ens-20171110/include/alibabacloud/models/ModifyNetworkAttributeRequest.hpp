@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The description of the network.
     // 
-    // The description must be 2 to 256 characters in length. It must start with a letter but cannot start with http\\:// or https\\://.
+    // The description must be 2 to 256 characters in length. It must start with a letter but cannot start with http\:// or https\://.
     shared_ptr<string> description_ {};
     // The ID of the network.
     // 
@@ -69,7 +69,7 @@ namespace Models
     // 
     // - The name must be 2 to 128 characters in length
     // 
-    // - It must start with a letter but cannot start with http\\:// or https\\://.
+    // - It must start with a letter but cannot start with http\:// or https\://.
     // 
     // - The name can contain letters, digits, colons (:), underscores (_), and hyphens (-).
     shared_ptr<string> networkName_ {};

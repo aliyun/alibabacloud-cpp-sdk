@@ -154,47 +154,38 @@ namespace Models
 
 
     protected:
-      // The description of the security group rule. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+      // The description of the security group rule. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
       shared_ptr<string> description_ {};
-      // The destination IPv4 CIDR block. CIDR blocks and IPv4 addresses are supported.
+      // The destination IPv4 CIDR block. You can specify an IP address range in CIDR format or IPv4 format.
       shared_ptr<string> destCidrIp_ {};
-      // The direction of the security group rule. Valid values:
-      // 
-      // - egress: outbound
-      // 
-      // - ingress: inbound
+      // The authorization direction. Valid values:
+      // - egress: outbound.
+      // - ingress: inbound.
       // 
       // This parameter is required.
       shared_ptr<string> direction_ {};
-      // The transport layer protocol. Valid values:
-      // 
-      // - TCP
-      // 
-      // - UDP
-      // 
-      // - ICMP
-      // 
-      // - ALL
+      // The protocol type. Valid values:
+      // - TCP: TCP.
+      // - UDP: UDP.
+      // - ICMP: ICMP.
+      // - ALL: all protocols.
       // 
       // This parameter is required.
       shared_ptr<string> ipProtocol_ {};
+      // The destination IPv6 address or CIDR block.
       shared_ptr<string> ipv6DestCidrIp_ {};
+      // The source IPv6 address or CIDR block.
       shared_ptr<string> ipv6SourceCidrIp_ {};
-      // The policy of the security group rule. Valid values:
-      // 
-      // - Accept: allows access.
-      // 
-      // - Drop: denies access.
+      // The access permissions. Valid values:
+      // - Accept: allow access.
+      // - Drop: deny access.
       // 
       // This parameter is required.
       shared_ptr<string> policy_ {};
-      // The range of the destination ports for the security group rule. Valid values:
-      // 
-      // - If you set the IpProtocol to TCP or UDP, the port range is 1 to 65535. You must use a forward slash (/) to separate the start port and the end port, for example, 1/200.
-      // 
-      // - If you set the IpProtocol to ICMP, the port range is -1/-1.
-      // 
-      // - If you set the IpProtocol to ALL, the port range is -1/-1.
+      // The destination port range for the protocol specified in the security group rule. Valid values:
+      // - For TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
+      // - For ICMP: -1/-1.
+      // - For ALL: -1/-1.
       // 
       // This parameter is required.
       shared_ptr<string> portRange_ {};
@@ -202,15 +193,12 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<int32_t> priority_ {};
-      // The source IPv4 CIDR block. CIDR blocks and IPv4 addresses are supported.
+      // The source IPv4 CIDR block. You can specify an IP address range in CIDR format or IPv4 format.
       shared_ptr<string> sourceCidrIp_ {};
-      // The range of the source ports for the security group rule. Valid values:
-      // 
-      // - If you set the IpProtocol to TCP or UDP, the port range is 1 to 65535. You must use a forward slash (/) to separate the start port and the end port, for example, 1/200.
-      // 
-      // - If you set the IpProtocol to ICMP, the port range is -1/-1.
-      // 
-      // - If you set the IpProtocol to ALL, the port range is -1/-1.
+      // The source port range for the protocol specified in the security group rule. Valid values:
+      // - For TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
+      // - For ICMP: -1/-1.
+      // - For ALL: -1/-1.
       shared_ptr<string> sourcePortRange_ {};
     };
 
@@ -240,11 +228,11 @@ namespace Models
 
 
   protected:
-    // The description of the security group. The description must be 2 to 256 characters in length. It must start with a letter and cannot start with `http://` or `https://`.
+    // The description of the security group. The description must be 2 to 256 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://.
     shared_ptr<string> description_ {};
-    // The rules of the security group. Valid values of N: 0 to 200.
+    // The security group rules. Array length: 0 to 200.
     shared_ptr<vector<CreateSecurityGroupRequest::Permissions>> permissions_ {};
-    // The name of the security group. The name must be 2 to 128 characters in length, and can contain digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`. By default, this parameter is empty.
+    // The name of the security group. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character and cannot start with http:// or https://. Default value: empty.
     shared_ptr<string> securityGroupName_ {};
   };
 

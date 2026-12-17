@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The task ID. You can use the task ID to query the upgrade progress or status.
     shared_ptr<string> taskId_ {};

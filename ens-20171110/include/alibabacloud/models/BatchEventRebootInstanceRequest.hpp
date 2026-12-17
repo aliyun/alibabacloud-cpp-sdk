@@ -95,18 +95,19 @@ namespace Models
 
 
     protected:
-      // The system event ID.
+      // The ID of the system event.
       shared_ptr<string> eventId_ {};
-      // The O&M task type. Valid values:
+      // The type of the O&M task. Valid values:
       // 
-      // - immediate: immediate execution.
+      // - immediate: Executes the task immediately.
       // 
-      // - scheduled: scheduled execution.
+      // - scheduled: Executes the task on a schedule.
       shared_ptr<string> opsType_ {};
-      // The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled.
+      // The scheduled execution time, which is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. This parameter is deprecated.
       shared_ptr<int64_t> planTime_ {};
+      // The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. If both this parameter and PlanTime are specified, PlanUtcTime takes precedence.
       shared_ptr<string> planUtcTime_ {};
-      // The resource ID.
+      // The ID of the resource.
       shared_ptr<string> resourceId_ {};
     };
 

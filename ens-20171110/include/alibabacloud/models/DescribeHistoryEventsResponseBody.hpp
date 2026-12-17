@@ -160,7 +160,7 @@ namespace Models
     protected:
       // The event ID.
       shared_ptr<string> eventId_ {};
-      // The event level. Valid values:
+      // The specific event level. Valid values:
       // - CRITICAL: Critical.
       // - WARN: Warning.
       // - INFO: Information.
@@ -175,25 +175,27 @@ namespace Models
       // - Avoided: Avoided.
       shared_ptr<string> eventStatus_ {};
       // The event type. Valid values:
-      // - Instance:SystemFailure.Redeploy: The instance deployment due to a system fault.
+      // - Instance:SystemFailure.Redeploy: The instance undergoes a new deployment due to a system failure.
       // - Instance:SystemFailure.Reboot: The instance is restarted due to a system fault.
-      // - Instance:RegionNetworkDown: The edge zone network break.
-      // - Disk:Stalled: The disk performance is degraded.
+      // - Instance:RegionNetworkDown: Edge zone network break.
+      // - Disk:Stalled: The cloud disk performance is impaired.
       // - EnsRegion:NetworkMigration: Instance migration due to a system fault.
-      // - IP:SafeRisk: IP alerting.
+      // - IP:SafeRisk: IP address alerting.
       // - IP:SafeBan: The IP address is blocked.
-      // - Instance:SystemUpgrade.Migrate: The instance needs to be migrated due to an underlying upgrade.
-      // - Instance:SystemMaintenance.Redeploy: The instance deployment due to system maintenance.
+      // - Instance:SystemUpgrade.Migrate: Instance migration due to an underlying upgrade.
+      // - Instance:SystemMaintenance.Redeploy: The instance undergoes a new deployment due to system maintenance.
       shared_ptr<string> eventType_ {};
-      // The extended attribute.
+      // The extended attributes.
       shared_ptr<string> extendedAttribute_ {};
       // The scheduled execution time of the event, in milliseconds.
       shared_ptr<int64_t> notBefore_ {};
+      // The scheduled execution time of the event in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> notBeforeUtcTime_ {};
-      // The publish time, in milliseconds.
+      // The time when the event was published, in milliseconds.
       shared_ptr<int64_t> publishTime_ {};
+      // The time when the event was published in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> publishUtcTime_ {};
-      // The reason for the event.
+      // The cause of the event.
       shared_ptr<string> reason_ {};
       // The ID of the associated resource.
       shared_ptr<string> resourceId_ {};
@@ -239,11 +241,11 @@ namespace Models
 
 
   protected:
-    // The list of events.
+    // The events.
     shared_ptr<vector<DescribeHistoryEventsResponseBody::Events>> events_ {};
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page in a paged query.
+    // The number of entries per page for paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

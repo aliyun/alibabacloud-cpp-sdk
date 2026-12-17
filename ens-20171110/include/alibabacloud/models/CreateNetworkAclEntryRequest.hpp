@@ -127,7 +127,7 @@ namespace Models
     shared_ptr<string> cidrBlock_ {};
     // The description of the network ACL.
     // 
-    // The description must be 1 to 256 characters in length and cannot start with http\\:// or https\\://.
+    // The description must be 1 to 256 characters in length and cannot start with http\:// or https\://.
     shared_ptr<string> description_ {};
     // The destination network.
     shared_ptr<string> destinationCidrBlock_ {};
@@ -141,7 +141,7 @@ namespace Models
     shared_ptr<string> direction_ {};
     // The name of the rule.
     // 
-    // The name must be 1 to 128 characters in length and cannot start with http\\:// or https\\://.
+    // The name must be 1 to 128 characters in length and cannot start with http\:// or https\://.
     shared_ptr<string> networkAclEntryName_ {};
     // The ID of the network ACL.
     // 

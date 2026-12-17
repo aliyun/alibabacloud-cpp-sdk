@@ -80,13 +80,13 @@ namespace Models
 
 
     protected:
-      // The key of tag N of the instance. Valid values of N: **1** to **20**.
+      // The tag key of the instance. Valid values of N: **1** to **20**.
       // 
-      // - The key cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
-      // - The key can be up to 64 characters in length.
-      // - The key cannot be an empty string.
+      // - The tag key cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+      // - The tag key can be up to 64 characters in length.
+      // - The tag key cannot be an empty string.
       shared_ptr<string> key_ {};
-      // The value of tag N of the resource. Valid values of N: 1 to 20. The value can be an empty string. The value can be up to 128 characters in length, and cannot start with acs: or contain http:// or https://.
+      // The tag value of the resource. Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length, and cannot start with acs: or contain http:// or https://.
       shared_ptr<string> value_ {};
     };
 
@@ -155,14 +155,16 @@ namespace Models
     shared_ptr<string> cidrBlock_ {};
     // The description of the network.
     // 
-    // The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with http:// or https://.
+    // The description must be 2 to 256 characters in length. It must start with a letter and cannot start with http:// or https://.
     shared_ptr<string> description_ {};
     // Specifies whether to enable IPv6. Valid values:
     // 
-    // - false (default): disables IPv6.
+    // - false: disables IPv6. This is the default value.
     // - true: enables IPv6.
     shared_ptr<bool> enableIpv6_ {};
-    // The ID of the ENS edge zone.
+    // The ID of the Edge Node Service (ENS) edge zone.
+    // 
+    // You can call the DescribeEnsRegions operation to query the list of available ENS edge zones.
     // 
     // This parameter is required.
     shared_ptr<string> ensRegionId_ {};
@@ -175,8 +177,8 @@ namespace Models
     // The name of the network. The name must meet the following requirements:
     // 
     // - The name must be 2 to 128 characters in length.
-    // - The name must start with a letter or a Chinese character, and cannot start with http:// or https://.
-    // - The name can contain digits, colons (:), underscores (_), and hyphens (-).
+    // - The name must start with a letter and cannot start with http:// or https://.
+    // - The name can contain letters, digits, colons (:), underscores (_), and hyphens (-).
     shared_ptr<string> networkName_ {};
     // The resource tags.
     shared_ptr<vector<CreateNetworkRequest::Tag>> tag_ {};

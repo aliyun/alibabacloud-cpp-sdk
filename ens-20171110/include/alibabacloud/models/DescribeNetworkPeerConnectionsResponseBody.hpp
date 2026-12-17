@@ -115,9 +115,9 @@ namespace Models
 
 
       protected:
-        // The CIDR blocks of the requester network.
+        // The IPv4 CIDR block information of the initiator.
         shared_ptr<vector<string>> ipv4Cidrs_ {};
-        // The network ID of the requester.
+        // The network ID of the initiator.
         shared_ptr<string> networkId_ {};
       };
 
@@ -161,9 +161,9 @@ namespace Models
 
 
       protected:
-        // The CIDR blocks of the accepter network.
+        // The CIDR block information of the acceptor.
         shared_ptr<vector<string>> ipv4Cidrs_ {};
-        // The network ID of the accepter.
+        // The network ID of the acceptor.
         shared_ptr<string> networkId_ {};
       };
 
@@ -245,31 +245,28 @@ namespace Models
 
 
     protected:
-      // Details of the accepter network.
+      // The CIDR block information of the acceptor.
       shared_ptr<NetworkPeerConnects::AcceptingNetwork> acceptingNetwork_ {};
-      // The network ID of the accepter.
+      // The network ID of the acceptor end of the network peer connection.
       shared_ptr<string> acceptingNetworkId_ {};
       // The creation time in UTC.
       shared_ptr<string> creationTime_ {};
-      // The description of the network peering connection.
+      // The description.
       shared_ptr<string> description_ {};
-      // The ID of the ENS node.
+      // The ENS edge zone ID.
       shared_ptr<string> ensRegionId_ {};
-      // The ID of the network peering connection.
+      // The instance ID of the network peer connection.
       shared_ptr<string> instanceId_ {};
-      // The name of the network peering connection.
+      // The name of the network peer connection instance.
       shared_ptr<string> name_ {};
-      // Details of the requester network.
+      // The details of the initiator network instance.
       shared_ptr<NetworkPeerConnects::Network> network_ {};
-      // The network ID of the requester.
+      // The network ID of the initiator end of the network peer connection.
       shared_ptr<string> networkId_ {};
-      // The status of the network peering connection. Valid values:
-      // 
-      // - `Creating`: The connection is being created.
-      // 
-      // - `Activated`: The connection is active.
-      // 
-      // - `Deleting`: The connection is being deleted.
+      // The status of the network peer connection instance. Valid values:
+      // - Creating: The network peer connection is being created.
+      // - Activated: The network peer connection is activated.
+      // - Deleting: The network peer connection is being deleted.
       shared_ptr<string> status_ {};
     };
 
@@ -313,11 +310,11 @@ namespace Models
 
 
   protected:
-    // A list of the network peering connections.
+    // The details of the queried network peer connections.
     shared_ptr<vector<DescribeNetworkPeerConnectionsResponseBody::NetworkPeerConnects>> networkPeerConnects_ {};
     // The current page number.
     shared_ptr<string> pageNumber_ {};
-    // The number of entries per page.
+    // The number of entries per page during paging for a paged query.
     shared_ptr<string> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

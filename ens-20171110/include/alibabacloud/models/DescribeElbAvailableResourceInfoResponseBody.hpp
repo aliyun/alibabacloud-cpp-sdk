@@ -129,14 +129,15 @@ namespace Models
 
 
     protected:
+      // The product capabilities of the edge zone.
       shared_ptr<vector<string>> ability_ {};
       // The area.
       shared_ptr<string> area_ {};
-      // The Quantity available for purchase.
+      // The purchasable quantity.
       shared_ptr<string> canBuyCount_ {};
       // The English name of the edge zone.
       shared_ptr<string> enName_ {};
-      // The edge zone ID.
+      // The ID of the Edge Node Service (ENS) edge zone.
       shared_ptr<string> ensRegionId_ {};
       // The specification of the load balancing instance.
       shared_ptr<vector<string>> loadBalancerSpec_ {};
@@ -167,7 +168,7 @@ namespace Models
   protected:
     // The collection of resource information.
     shared_ptr<vector<DescribeElbAvailableResourceInfoResponseBody::ElbAvailableResourceInfo>> elbAvailableResourceInfo_ {};
-    // The common parameter. The ID of each request is unique and active for troubleshooting and locating issues.
+    // The ID of the request. This is a common parameter. Each request has a unique ID that can be used for troubleshooting and issue tracking.
     shared_ptr<string> requestId_ {};
   };
 

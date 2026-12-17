@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The instance ID of the network peer connection to delete.
+    // The instance ID of the network peering connection to delete.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};

@@ -111,13 +111,13 @@ namespace Models
     shared_ptr<string> dataNames_ {};
     // The version numbers of the data files. This is a filter condition for the query. Multiple values are supported and separated by commas (,). By default, all versions are queried.
     shared_ptr<string> dataVersions_ {};
-    // The end time of the query. Format: YYYY-MM-DD. By default, there is no time limit.
+    // The end time of the query, in the 2006-01-02 format. By default, no time limit is applied.
     shared_ptr<string> maxDate_ {};
-    // The start time of the query. Format: YYYY-MM-DD. By default, there is no time limit.
+    // The start time of the query, in the 2006-01-02 format. By default, no time limit is applied.
     shared_ptr<string> minDate_ {};
     // The page number. Pages start from 1. This parameter is not required when you export all information.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page set in Settings for paging during a paged query. This parameter is not required when you export all entries.
+    // The number of entries per page in a paging query. This parameter is not required when you export all entries.
     shared_ptr<int32_t> pageSize_ {};
     // The IDs of the edge nodes. This is a filter condition for the query. Multiple values are supported and separated by commas (,). By default, all edge nodes are queried.
     shared_ptr<string> regionIds_ {};

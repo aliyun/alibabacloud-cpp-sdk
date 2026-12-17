@@ -96,8 +96,8 @@ namespace Models
   protected:
     // The data migration policy. Valid values:
     // - abandon: Does not migrate data. This is the default value.
-    // - force_transfer: forcible migration of EPS resource.
-    // - try_transfer: Tries to migrate data.
+    // - force_transfer: Performs forcible migration of EPS resource data.
+    // - try_transfer: Attempts to migrate data.
     shared_ptr<string> dataPolicy_ {};
     // The ID of the system event.
     // 
@@ -105,16 +105,16 @@ namespace Models
     shared_ptr<string> eventId_ {};
     // The type of the O&M task. Valid values:
     // 
-    // - immediate: Immediate execution.
-    // - scheduled: Scheduled execution.
+    // - immediate: Executes the task immediately.
+    // - scheduled: Executes the task at a scheduled time.
     // 
     // This parameter is required.
     shared_ptr<string> opsType_ {};
-    // The instance password. This parameter is optional. If you do not specify this parameter, a random password is used.
+    // The password of the instance. This parameter is optional. If you do not specify this parameter, a random password is used.
     // 
     // The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits.
     // 
-    // Note: You cannot specify a password for scheduled execution.
+    // Note: You cannot specify a password when you schedule the execution time.
     shared_ptr<string> password_ {};
     // The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled.
     shared_ptr<int64_t> planTime_ {};

@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The list of events.
+    // The event list.
     shared_ptr<string> eventInfosShrink_ {};
   };
 

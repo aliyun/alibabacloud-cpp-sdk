@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The returned application information.
+    // The application information.
     shared_ptr<string> application_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The end time. The maximum interval between StartTime and EndTime cannot exceed 24 hours.
+    // The end time in yyyy-MM-dd HH:mm:ss format. The maximum interval between StartTime and EndTime is 24 hours.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
@@ -83,13 +83,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> loadBalancerId_ {};
-    // The request protocol, such as http, https, and tcp.
+    // The request protocol, such as http, https, or tcp.
     shared_ptr<string> proto_ {};
-    // The start time in the format of yyyy-MM-dd HH:mm:ss.
+    // The start time in yyyy-MM-dd HH:mm:ss format.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};
-    // The VIP port, such as 80, 8080, and 443.
+    // The VIP port, such as 80, 8080, or 443.
     shared_ptr<string> VPort_ {};
   };
 

@@ -59,19 +59,23 @@ namespace Models
           DARABONBA_PTR_TO_JSON(CpuCoreCount, cpuCoreCount_);
           DARABONBA_PTR_TO_JSON(InstanceBandwidthRx, instanceBandwidthRx_);
           DARABONBA_PTR_TO_JSON(InstanceBandwidthTx, instanceBandwidthTx_);
+          DARABONBA_PTR_TO_JSON(InstancePpsRx, instancePpsRx_);
           DARABONBA_PTR_TO_JSON(InstanceType, instanceType_);
           DARABONBA_PTR_TO_JSON(InstanceTypeId, instanceTypeId_);
           DARABONBA_PTR_TO_JSON(InstanceTypeName, instanceTypeName_);
           DARABONBA_PTR_TO_JSON(MemorySize, memorySize_);
+          DARABONBA_PTR_TO_JSON(QueueNumber, queueNumber_);
         };
         friend void from_json(const Darabonba::Json& j, InstanceType& obj) { 
           DARABONBA_PTR_FROM_JSON(CpuCoreCount, cpuCoreCount_);
           DARABONBA_PTR_FROM_JSON(InstanceBandwidthRx, instanceBandwidthRx_);
           DARABONBA_PTR_FROM_JSON(InstanceBandwidthTx, instanceBandwidthTx_);
+          DARABONBA_PTR_FROM_JSON(InstancePpsRx, instancePpsRx_);
           DARABONBA_PTR_FROM_JSON(InstanceType, instanceType_);
           DARABONBA_PTR_FROM_JSON(InstanceTypeId, instanceTypeId_);
           DARABONBA_PTR_FROM_JSON(InstanceTypeName, instanceTypeName_);
           DARABONBA_PTR_FROM_JSON(MemorySize, memorySize_);
+          DARABONBA_PTR_FROM_JSON(QueueNumber, queueNumber_);
         };
         InstanceType() = default ;
         InstanceType(const InstanceType &) = default ;
@@ -85,8 +89,8 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->cpuCoreCount_ == nullptr
-        && this->instanceBandwidthRx_ == nullptr && this->instanceBandwidthTx_ == nullptr && this->instanceType_ == nullptr && this->instanceTypeId_ == nullptr && this->instanceTypeName_ == nullptr
-        && this->memorySize_ == nullptr; };
+        && this->instanceBandwidthRx_ == nullptr && this->instanceBandwidthTx_ == nullptr && this->instancePpsRx_ == nullptr && this->instanceType_ == nullptr && this->instanceTypeId_ == nullptr
+        && this->instanceTypeName_ == nullptr && this->memorySize_ == nullptr && this->queueNumber_ == nullptr; };
         // cpuCoreCount Field Functions 
         bool hasCpuCoreCount() const { return this->cpuCoreCount_ != nullptr;};
         void deleteCpuCoreCount() { this->cpuCoreCount_ = nullptr;};
@@ -106,6 +110,13 @@ namespace Models
         void deleteInstanceBandwidthTx() { this->instanceBandwidthTx_ = nullptr;};
         inline int64_t getInstanceBandwidthTx() const { DARABONBA_PTR_GET_DEFAULT(instanceBandwidthTx_, 0L) };
         inline InstanceType& setInstanceBandwidthTx(int64_t instanceBandwidthTx) { DARABONBA_PTR_SET_VALUE(instanceBandwidthTx_, instanceBandwidthTx) };
+
+
+        // instancePpsRx Field Functions 
+        bool hasInstancePpsRx() const { return this->instancePpsRx_ != nullptr;};
+        void deleteInstancePpsRx() { this->instancePpsRx_ = nullptr;};
+        inline int64_t getInstancePpsRx() const { DARABONBA_PTR_GET_DEFAULT(instancePpsRx_, 0L) };
+        inline InstanceType& setInstancePpsRx(int64_t instancePpsRx) { DARABONBA_PTR_SET_VALUE(instancePpsRx_, instancePpsRx) };
 
 
         // instanceType Field Functions 
@@ -136,14 +147,23 @@ namespace Models
         inline InstanceType& setMemorySize(int32_t memorySize) { DARABONBA_PTR_SET_VALUE(memorySize_, memorySize) };
 
 
+        // queueNumber Field Functions 
+        bool hasQueueNumber() const { return this->queueNumber_ != nullptr;};
+        void deleteQueueNumber() { this->queueNumber_ = nullptr;};
+        inline int64_t getQueueNumber() const { DARABONBA_PTR_GET_DEFAULT(queueNumber_, 0L) };
+        inline InstanceType& setQueueNumber(int64_t queueNumber) { DARABONBA_PTR_SET_VALUE(queueNumber_, queueNumber) };
+
+
       protected:
         shared_ptr<int32_t> cpuCoreCount_ {};
         shared_ptr<int64_t> instanceBandwidthRx_ {};
         shared_ptr<int64_t> instanceBandwidthTx_ {};
+        shared_ptr<int64_t> instancePpsRx_ {};
         shared_ptr<string> instanceType_ {};
         shared_ptr<string> instanceTypeId_ {};
         shared_ptr<string> instanceTypeName_ {};
         shared_ptr<int32_t> memorySize_ {};
+        shared_ptr<int64_t> queueNumber_ {};
       };
 
       virtual bool empty() const override { return this->instanceType_ == nullptr; };
@@ -186,7 +206,7 @@ namespace Models
 
 
   protected:
-    // The business code. A value of 0 indicates success. An error code is returned upon failure.
+    // The business code. Returns 0 for a successful call and an error code for a failed call.
     shared_ptr<int32_t> code_ {};
     shared_ptr<DescribeInstanceTypesResponseBody::InstanceTypes> instanceTypes_ {};
     // The request ID.

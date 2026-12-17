@@ -103,33 +103,29 @@ namespace Models
 
 
   protected:
-    // The version number of the application. Separate multiple version numbers with commas (,). If you want to query data of all versions of applications, specify All for this parameter. By default, only data of applications in the stable versions are queried.
+    // The business service version numbers of the applications. You can specify multiple version numbers separated by commas (,). Enter All to return data for all versions. By default, only data associated with stable versions is returned.
     shared_ptr<string> appVersions_ {};
-    // The name of the application cluster. Separate multiple names with commas (,). If you want to query applications of all clusters in your account, specify All for this parameter. Default value: All.
+    // The names of the application clusters. You can specify multiple names separated by commas (,). Enter All to query applications in all clusters under your account. By default, all clusters are queried.
     shared_ptr<string> clusterNames_ {};
-    // The region level by which edge resources of the application are collected. The value is of the enumeration type. Valid values:
+    // The regional statistical level of application edge resources. Valid values:
     // 
-    // - National: Chinese mainland
-    // 
-    // - Big: area
-    // 
+    // - National: nationwide
+    // - Big: major region
     // - Middle: province
-    // 
     // - Small: city
-    // 
     // - RegionId: edge node
     // 
     // Default value: National.
     shared_ptr<string> level_ {};
-    // The end of the time range to query. Specify the time in the 2006-01-02 format. By default, the time range to query is not restricted.
+    // The end time of the query. Format: yyyy-MM-dd. By default, no time limit is applied.
     shared_ptr<string> maxDate_ {};
-    // The beginning of the time range to query. Specify the time in the 2006-01-02 format. By default, the time range to query is not restricted.
+    // The start time of the query. Format: yyyy-MM-dd. By default, no time limit is applied.
     shared_ptr<string> minDate_ {};
-    // Specifies whether to return other information about the application, such as statistics on resource instances and pods. The value must be a JSON string. By default, all information is returned.
+    // Specifies whether to return information in dimensions such as statistical resource instances and container pods. The value is a JSON string. By default, all information is returned.
     shared_ptr<string> outAppInfoParams_ {};
-    // The page number. Pages start from page 1. This parameter is optional if you want to return the push status of all data files.
+    // The page number. The minimum value is 1. This parameter is not required when you export all information.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. This parameter is optional if you want to return all information about the applications.
+    // The number of entries per page in the paging Settings for a paged query. This parameter is not required when you export all entries.
     shared_ptr<int32_t> pageSize_ {};
   };
 

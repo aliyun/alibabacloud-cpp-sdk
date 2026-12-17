@@ -57,23 +57,20 @@ namespace Models
 
 
   protected:
-    // The ID of the application.
+    // The application ID.
     // 
     // This parameter is required.
     shared_ptr<string> appId_ {};
-    // The information template for phased update. The value must be a JSON string and contain the following information:
+    // The canary upgrade information template, which is a JSON-formatted string. The content includes:
     // 
-    // - Version range that you want to update
-    // 
-    // - Configuration information of the target version
-    // 
-    // - Canary release policy for resources
-    // 
-    // - Intelligent upgrade policy that contains information such as the time window and resource usage limit
+    // - Version range to be upgraded
+    // - Target version configuration
+    // - Resource canary release selection strategy
+    // - Intelligent upgrade strategy (such as time windows and utilization thresholds)
     // 
     // This parameter is required.
     shared_ptr<string> template_ {};
-    // The timeout period for asynchronous upgrade. Unit: seconds. Default value: 300.
+    // The timeout period for the asynchronous upgrade of the application, in seconds. Default value: 300.
     shared_ptr<int32_t> timeout_ {};
   };
 

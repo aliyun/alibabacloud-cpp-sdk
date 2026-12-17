@@ -412,16 +412,16 @@ namespace Models
 
 
   protected:
-    // The returned business code. A value of 0 indicates success.
+    // The business code returned. A value of 0 indicates success.
     shared_ptr<int32_t> code_ {};
     shared_ptr<DescribeDisksResponseBody::Disks> disks_ {};
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Maximum value: **50**. Default value: **10**.
+    // The number of entries per page in a paged query. Maximum value: **50**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of pages.
+    // The total number of pages in a paged query.
     shared_ptr<int32_t> totalCount_ {};
   };
 

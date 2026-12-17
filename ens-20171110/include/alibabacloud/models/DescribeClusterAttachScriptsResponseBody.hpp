@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The cluster onboarding script.
+    // The cluster access script.
     shared_ptr<string> script_ {};
   };
 

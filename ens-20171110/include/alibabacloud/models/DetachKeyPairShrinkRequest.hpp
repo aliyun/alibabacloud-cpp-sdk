@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // An array of instance IDs from which to detach the key pair.
+    // The IDs of the instances.
     // 
     // This parameter is required.
     shared_ptr<string> instanceIdsShrink_ {};

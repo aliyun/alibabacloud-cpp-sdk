@@ -160,25 +160,23 @@ namespace Models
     protected:
       // The user ID.
       shared_ptr<int64_t> aliUid_ {};
-      // The bandwidth business time. The bandwidth calculation granularity is 5 minutes.
+      // The time when the bandwidth is used. The bandwidth calculation granularity is 5 minutes. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> bizTime_ {};
       // The node ID.
       shared_ptr<string> ensRegionId_ {};
-      // The bandwidth type. Valid values:
-      // - 1: public network.
-      // - 2: internal network.
+      // The bandwidth type. Valid values: 1: Internet. 2: Internal network.
       shared_ptr<int32_t> flowType_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The instance type, such as vm, eip, single_tenant, or nc.
+      // The instance type, such as vm, eip, single_tenant, and nc.
       shared_ptr<string> instanceType_ {};
       // The IP address of the instance.
       shared_ptr<string> ip_ {};
-      // The Internet service provider (ISP) of the IP address.
+      // The ISP of the IP address.
       shared_ptr<string> isp_ {};
       // The inbound bandwidth. Unit: bit/s.
       shared_ptr<int64_t> rxBw_ {};
-      // The service type, such as vm, eip, esk, or meta.
+      // The service type, such as vm, eip, esk, and meta.
       shared_ptr<string> serviceType_ {};
       // The outbound bandwidth. Unit: bit/s.
       shared_ptr<int64_t> txBw_ {};
@@ -224,15 +222,15 @@ namespace Models
 
 
   protected:
-    // The collection of Internet bandwidth cap information.
+    // The Internet bandwidth limit information.
     shared_ptr<vector<DescribeInstanceBandwidthDetailResponseBody::Bandwidths>> bandwidths_ {};
-    // The page number.
+    // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The total number of records.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

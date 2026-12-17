@@ -112,19 +112,19 @@ namespace Models
 
 
     protected:
-      // The entity tag (ETag). When an object is created, an ETag is created to identify the content of the object.
+      // The ETag that is generated when the object is created to identify the object content.
       // 
-      // - For an object that is created by calling the PutObject operation, the ETag value of the object is the MD5 hash of the object content.
+      // - For an object created by a PutObject request, the ETag value is the MD5 hash of the object content.
       // 
-      // - For an object that is not created by calling the PutObject operation, the ETag value of the object is the UUID of the object content.
+      // - For an object created by other methods, the ETag value is the UUID of the object content.
       // 
-      // - The ETag of an object can be used to check whether the object content is modified. However, we recommend that you use the MD5 hash of an object rather than the ETag value of the object to verify data integrity.
+      // - You can use the ETag value to check whether the object content has changed. Do not use the ETag value as the MD5 hash to verify data integrity.
       shared_ptr<string> ETag_ {};
       // The name of the object.
       shared_ptr<string> key_ {};
       // The time when the object was last modified.
       shared_ptr<string> lastModified_ {};
-      // The size of the returned object. Unit: bytes.
+      // The size of the object in bytes.
       shared_ptr<int64_t> size_ {};
     };
 
@@ -237,35 +237,35 @@ namespace Models
   protected:
     // The name of the bucket.
     shared_ptr<string> bucketName_ {};
-    // If the delimiter parameter is specified in the request, the response contains CommonPrefixes. Objects whose names contain the same string from the prefix to the next occurrence of the delimiter are grouped as a single result element in CommonPrefixes.
+    // The common prefixes. If the Delimiter parameter is specified in the request, the response contains the CommonPrefixes element. This element indicates a collection of object names that share the same prefix up to the delimiter.
     shared_ptr<vector<string>> commonPrefixes_ {};
     // The list of object metadata.
     shared_ptr<vector<ListObjectsResponseBody::Contents>> contents_ {};
-    // The token used in this list operation.
+    // The continuation token used for the current listing operation.
     shared_ptr<string> continuationToken_ {};
-    // The character used to group objects by name.
+    // The character used to group object names.
     shared_ptr<string> delimiter_ {};
-    // The encoding type of the object names in the response.
+    // The encoding type used in the response.
     shared_ptr<string> encodingType_ {};
-    // Indicates whether the listed objects are truncated. Valid values:
+    // Indicates whether the listing is truncated.
     // 
-    // - **false**
+    // - **false**: The listing is not truncated.
     // 
-    // - **true**
+    // - **true**: The listing is truncated.
     shared_ptr<bool> isTruncated_ {};
-    // The number of keys returned for this request.
+    // The number of keys returned in the current request.
     shared_ptr<int64_t> keyCount_ {};
-    // The position from which the list operation starts.
+    // The starting point for the current listing.
     shared_ptr<string> marker_ {};
-    // The maximum number of objects returned.
+    // The maximum number of objects to list.
     shared_ptr<int64_t> maxKeys_ {};
-    // The token used in the next list operation.
+    // The continuation token for the next listing.
     shared_ptr<string> nextContinuationToken_ {};
-    // The position from which the next list operation starts.
+    // The starting point for the next listing.
     shared_ptr<string> nextMarker_ {};
-    // The prefix contained in the names of returned objects.
+    // The prefix of the current query result.
     shared_ptr<string> prefix_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -92,7 +92,7 @@ namespace Models
       shared_ptr<int32_t> code_ {};
       // The event ID.
       shared_ptr<string> eventId_ {};
-      // The error message returned when Code is not 200.
+      // The specific error message returned when Code is not 200.
       shared_ptr<string> message_ {};
       // The resource ID.
       shared_ptr<string> resourceId_ {};
@@ -119,7 +119,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of results.
+    // The result list.
     shared_ptr<vector<BatchEventMigrateInstanceResponseBody::Results>> results_ {};
   };
 

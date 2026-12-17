@@ -152,35 +152,37 @@ namespace Models
 
 
   protected:
-    // The ID of the EIP instance. You can specify up to 50 EIP instance IDs. Separate multiple instance IDs with commas (,).
+    // The instance IDs of the EIP instances to query. You can specify up to 50 EIP instance IDs, separated by commas (,).
     shared_ptr<string> allocationId_ {};
     // The instance ID of the cloud service.
     shared_ptr<string> associatedInstanceId_ {};
     // The type of the cloud service instance to attach. Valid values: 
     // 
-    // - **EnsInstance**: ENS instance in a VPC.
+    // - **EnsInstance**: VPC-connected ENS instance.
     // 
     // - **SlbInstance**: load balancing instance.
     shared_ptr<string> associatedInstanceType_ {};
-    // The IP address of the EIP. You can specify up to 50 IP addresses. Separate multiple IP addresses with commas (,).
+    // The IP addresses of the EIPs to query. You can specify up to 50 IP addresses, separated by commas (,).
     shared_ptr<string> eipAddress_ {};
     // The name of the EIP.
     shared_ptr<string> eipName_ {};
     // The ID of the ENS edge zone.
     shared_ptr<string> ensRegionId_ {};
-    // The array of ENS edge zone IDs. The array must contain 1 to 100 IDs.
+    // The array of ENS edge zone IDs. Array length: 1 to 100.
     shared_ptr<vector<string>> ensRegionIds_ {};
     // Specifies whether to enable ICMP echo reply. Valid values:
     // 
-    // - **true**: ICMP echo reply is enabled. This is the default value.
-    // - **false**: ICMP echo reply is disabled.
+    // - **true** (default): Enabled.
+    // 
+    // - **false**: Disabled.
     shared_ptr<bool> icmpReplyEnabled_ {};
     // The lock reason. Valid values:
-    // - **financial**: The EIP is locked due to an overdue payment.
+    // 
+    // - financial: The instance is locked due to overdue payments.
     shared_ptr<string> lockReason_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page in a paging query. Maximum value: 100. Default value: 10.
+    // The number of entries per page for paging in a paged query. Maximum value: 100. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // Specifies whether the EIP is a standby EIP. Valid values:
     // 
@@ -190,10 +192,13 @@ namespace Models
     shared_ptr<string> standby_ {};
     // The status of the EIP. Valid values:
     // 
-    // - **Associating**: The EIP is being associated.
-    // - **Unassociating**: The EIP is being disassociated.
-    // - **InUse**: The EIP is allocated.
-    // - **Available**: The EIP is available.
+    // - **Associating**: Being associated.
+    // 
+    // - **Unassociating**: Being disassociated.
+    // 
+    // - **InUse**: Allocated.
+    // 
+    // - **Available**: Available.
     shared_ptr<string> status_ {};
   };
 

@@ -347,9 +347,9 @@ namespace Models
 
 
   protected:
-    // The page number for paging during a paged query.
+    // The page number of the paged query.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page set in Settings for paging during a paged query.
+    // The number of entries per page for the paged query.
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<DescribeDataPushResultResponseBody::PushResults> pushResults_ {};
     // The request ID.

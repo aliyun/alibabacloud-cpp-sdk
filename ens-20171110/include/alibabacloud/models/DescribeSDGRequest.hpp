@@ -69,14 +69,20 @@ namespace Models
 
 
   protected:
-    // The page number for paging.
+    // The page number of the paging query.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of rows per page in a paging query.
+    // The number of entries per page for the paging query.
     // 
     // Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
     // The IDs of the SDGs to query. By default, all SDGs are queried.
     shared_ptr<vector<string>> SDGIds_ {};
+    // Specifies whether to query SDGs that use the same base disk as the specified SDG.
+    // 
+    // Valid values:
+    // 
+    // - **true**: Queries SDGs that use the same base disk. In this case, you must specify only one SDG ID in SDGIds.
+    // - **false** (default): Does not filter by base disk and queries based on SDGIds.
     shared_ptr<bool> sameDiskId_ {};
   };
 

@@ -96,13 +96,13 @@ namespace Models
 
 
     protected:
-      // The status code for the operation on a specific instance. A value of `200` indicates a successful operation.
+      // The status code returned for the operation. A value of 200 indicates that the operation was successful.
       shared_ptr<int32_t> code_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The response message for the operation. If the `Code` is `200`, the message is `successful`.
+      // The operation message. If the code is 200, the message is "successful".
       shared_ptr<string> message_ {};
-      // Indicates whether the operation on the instance succeeded. Valid values: `true` and `false`.
+      // Indicates whether the operation was successful.
       shared_ptr<bool> success_ {};
     };
 
@@ -153,7 +153,7 @@ namespace Models
 
 
   protected:
-    // The number of instances for which the detach operation failed.
+    // The number of instances from which the key pair failed to be detached.
     shared_ptr<int32_t> failCount_ {};
     // The ID of the key pair.
     shared_ptr<string> keyPairId_ {};
@@ -161,9 +161,9 @@ namespace Models
     shared_ptr<string> keyPairName_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The results of the operation for each instance.
+    // The result set that indicates whether the key pair was successfully detached from the instances.
     shared_ptr<vector<DetachKeyPairResponseBody::Results>> results_ {};
-    // The total number of instances specified in the request.
+    // The total number of instances from which the key pair was detached.
     shared_ptr<int32_t> totalCount_ {};
   };
 

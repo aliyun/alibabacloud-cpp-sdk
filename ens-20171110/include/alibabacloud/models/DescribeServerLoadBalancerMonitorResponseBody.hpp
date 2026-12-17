@@ -173,15 +173,15 @@ namespace Models
     protected:
       // The total number of requests.
       shared_ptr<int32_t> acc_ {};
-      // The log business time. The log collection granularity is 1 minute.
+      // The business time of the log. The log collection granularity is 1 minute. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> bizTime_ {};
       // The ID of the edge zone.
       shared_ptr<string> ensRegionId_ {};
       // The load balancing instance ID.
       shared_ptr<string> loadBalancerId_ {};
-      // The load balancing instance name.
+      // The name of the load balancing instance.
       shared_ptr<string> loadBalancerName_ {};
-      // The load balancing instance specification.
+      // The specification of the load balancing instance.
       shared_ptr<string> loadBalancerSpec_ {};
       // The number of requests with 2xx HTTP status codes.
       shared_ptr<int32_t> reqs2xx_ {};
@@ -191,11 +191,11 @@ namespace Models
       shared_ptr<int32_t> reqs4xx_ {};
       // The number of requests with 5xx HTTP status codes.
       shared_ptr<int32_t> reqs5xx_ {};
-      // The average request latency. Unit: milliseconds.
+      // The average request duration, in milliseconds.
       shared_ptr<int32_t> rtAvg_ {};
       // The virtual IP address (VIP) of the instance.
       shared_ptr<string> vip_ {};
-      // The tunnel ID.
+      // The tunnel identifier.
       shared_ptr<int32_t> vni_ {};
     };
 
@@ -218,9 +218,9 @@ namespace Models
 
 
   protected:
-    // Id of the request。
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The array of objects.
+    // The array object.
     shared_ptr<vector<DescribeServerLoadBalancerMonitorResponseBody::ServerLoadBalancerMonitorData>> serverLoadBalancerMonitorData_ {};
   };
 

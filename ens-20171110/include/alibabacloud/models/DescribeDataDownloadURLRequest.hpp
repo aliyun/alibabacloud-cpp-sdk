@@ -77,7 +77,7 @@ namespace Models
   protected:
     // The application ID.
     // 
-    // You can call ListApplications to obtain the AppId. The call chain is as follows: call CreateApplication to create an application, call PushApplicationData or DistApplicationData to upload data, and then call this operation to query the download URL.
+    // You can call the ListApplications operation to obtain the AppId. The call chain is as follows: call CreateApplication to create an application, call PushApplicationData or DistApplicationData to upload data, and then call this operation to query the download URLs.
     // 
     // This parameter is required.
     shared_ptr<string> appId_ {};
@@ -85,13 +85,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> dataName_ {};
-    // The version number of the data.
+    // The data version number.
     // 
     // This parameter is required.
     shared_ptr<string> dataVersion_ {};
-    // A reserved parameter.
+    // The reserved parameter.
     shared_ptr<int64_t> expireTimeout_ {};
-    // The filter condition for file servers. Multiple canary release strategies are supported. By default, all file servers are queried.
+    // The filter conditions for file servers. Multiple canary release policies are supported. By default, all file servers are queried.
     shared_ptr<string> serverFilterStrategy_ {};
   };
 

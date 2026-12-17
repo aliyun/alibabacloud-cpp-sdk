@@ -99,7 +99,7 @@ namespace Models
       protected:
         // The host address of the file server.
         shared_ptr<string> host_ {};
-        // The ID of the ENS edge node.
+        // The ID of the Edge Node Service (ENS) edge zone.
         shared_ptr<string> regionId_ {};
       };
 
@@ -129,11 +129,11 @@ namespace Models
 
 
     protected:
-      // The expiration time of the download URL in UTC.
+      // The expiration time of the download URL, in UTC.
       shared_ptr<string> expireTime_ {};
       // The list of file servers.
       shared_ptr<vector<Data::ServerList>> serverList_ {};
-      // The download URL of the file.
+      // The download URL path of the file.
       shared_ptr<string> url_ {};
     };
 
@@ -172,9 +172,9 @@ namespace Models
   protected:
     // The return code.
     shared_ptr<int64_t> code_ {};
-    // The list of download URLs for data files.
+    // The list of download URLs for the data file.
     shared_ptr<DescribeDataDownloadURLResponseBody::Data> data_ {};
-    // The response message. A value of success indicates that the request was successful.
+    // The response message. The value is success if the request is successful.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

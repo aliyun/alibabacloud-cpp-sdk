@@ -77,11 +77,11 @@ namespace Models
   protected:
     // The edge zone ID.
     shared_ptr<string> ensRegionId_ {};
-    // The NAS file system ID.
+    // The ID of the NAS file system.
     shared_ptr<string> fileSystemId_ {};
-    // The NAS file system name.
+    // The name of the NAS file system.
     shared_ptr<string> fileSystemName_ {};
-    // The page number. Starting value: **1**. Default value: **1**.
+    // The page number. The starting value is **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Maximum value: **100**. Default value: **10**.
     shared_ptr<int32_t> pageSize_ {};

@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> bucketName_ {};
-    // The client\\"s IP address. Use this parameter when the client\\"s IP address differs from the IP address used to call the API. For example, a server obtains authorization and then sends it to a client.
+    // The client\"s IP address. Use this parameter when the client\"s IP address differs from the IP address used to call the API. For example, a server obtains authorization and then sends it to a client.
     shared_ptr<string> clientIp_ {};
   };
 

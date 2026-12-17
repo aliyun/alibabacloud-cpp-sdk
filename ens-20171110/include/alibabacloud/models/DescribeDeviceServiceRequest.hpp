@@ -86,13 +86,13 @@ namespace Models
   protected:
     // The application ID.
     shared_ptr<string> appId_ {};
-    // Invalid parameter.
+    // This parameter is invalid.
     shared_ptr<string> ensRegionId_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
     // The order ID.
     shared_ptr<string> orderId_ {};
-    // The ID of the ENS edge node.
+    // The Edge Node Service (ENS) edge node ID.
     shared_ptr<string> regionId_ {};
     // Service ID
     shared_ptr<string> serviceId_ {};

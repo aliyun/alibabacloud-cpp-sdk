@@ -173,6 +173,7 @@ namespace Models
   protected:
     // The collection of mount targets.
     shared_ptr<vector<DescribeMountTargetsResponseBody::MountTargets>> mountTargets_ {};
+    // The page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};

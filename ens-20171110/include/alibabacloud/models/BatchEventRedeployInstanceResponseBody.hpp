@@ -90,11 +90,11 @@ namespace Models
     protected:
       // The status code.
       shared_ptr<int32_t> code_ {};
-      // The system event ID.
+      // The ID of the system event.
       shared_ptr<string> eventId_ {};
-      // The operation message. When code is 200, the message is successful.
+      // The operation message. If Code is 200, the message is successful.
       shared_ptr<string> message_ {};
-      // The resource ID.
+      // The ID of the resource.
       shared_ptr<string> resourceId_ {};
     };
 
@@ -117,7 +117,7 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The list of results.
     shared_ptr<vector<BatchEventRedeployInstanceResponseBody::Results>> results_ {};

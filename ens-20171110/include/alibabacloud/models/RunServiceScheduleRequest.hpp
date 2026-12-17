@@ -120,7 +120,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clientIp_ {};
-    // The list of directories of user data files to be mounted. The directories must be absolute paths, and the \\"/../\\" format is not supported. Example: ["/data/app01", "/data/user"]. Note: The input directory path is relative to the /data directory of the virtual device. The actual path on the virtual device is /data/{input path}.
+    // The list of directories of user data files to be mounted. The directories must be absolute paths, and the \"/../\" format is not supported. Example: ["/data/app01", "/data/user"]. Note: The input directory path is relative to the /data directory of the virtual device. The actual path on the virtual device is /data/{input path}.
     shared_ptr<string> directorys_ {};
     // Invalid parameter.
     shared_ptr<string> podConfigName_ {};

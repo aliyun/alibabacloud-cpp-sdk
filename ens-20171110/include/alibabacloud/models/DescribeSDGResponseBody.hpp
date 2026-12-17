@@ -159,17 +159,17 @@ namespace Models
 
 
       protected:
-        // The creation time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        // The creation time. The time follows the ISO 8601 standard and is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
         shared_ptr<string> creationTime_ {};
-        // The disk type of the redundant shared disks.
+        // The disk type of the redundant shared disk.
         shared_ptr<string> diskType_ {};
         // The namespace.
         shared_ptr<string> namespace_ {};
-        // The number of redundant copies for fast shared mounting response.
+        // The number of redundant copies for fast response to shared disk mounting.
         shared_ptr<int32_t> redundantNum_ {};
         // The edge zone ID.
         shared_ptr<string> regionId_ {};
-        // The most recent status update time.
+        // The time of the latest status update. Format: yyyy-MM-ddTHH:mmZ (UTC).
         shared_ptr<string> updateTime_ {};
       };
 
@@ -229,7 +229,7 @@ namespace Models
 
 
       protected:
-        // The creation time of the SDG in the edge zone.
+        // The time when the SDG was created in the edge zone. Format: yyyy-MM-dd HH:mm:ss.
         shared_ptr<string> creationTime_ {};
         // The edge zone ID.
         shared_ptr<string> regionId_ {};
@@ -237,9 +237,9 @@ namespace Models
         shared_ptr<string> snapshotId_ {};
         // The status of the SDG in the edge zone. Valid values:
         // 
-        // - **sdg_making**: Being created.
-        // - **sdg_saving**: Being saved.
-        // - **sdg_copying**: Being synchronized across edge zones.
+        // - **sdg_making**: Creating.
+        // - **sdg_saving**: Saving.
+        // - **sdg_copying**: Synchronizing across edge zones.
         // - **failed**: Creation failed.
         // - **success**: Creation succeeded.
         shared_ptr<string> status_ {};
@@ -359,23 +359,23 @@ namespace Models
 
 
     protected:
-      // The list of edge zones where SDG snapshots exist.
+      // The list of edge zones where the SDG has snapshots.
       shared_ptr<vector<SDGs::AvaliableRegionIds>> avaliableRegionIds_ {};
       // The billing cycle of the shared disk.
       shared_ptr<string> billingCycle_ {};
-      // The billing type.
+      // The billing method.
       shared_ptr<string> billingType_ {};
-      // The disk type of the source disk used to create the SDG.
+      // The disk type of the base disk used to create the SDG.
       shared_ptr<string> creationDiskType_ {};
-      // The instance ID of the instance from which the SDG was created.
+      // The instance ID used to create the SDG.
       shared_ptr<string> creationInstanceId_ {};
       // The ID of the edge zone where the SDG was created.
       shared_ptr<string> creationRegionId_ {};
-      // The time when the SDG was first created.
+      // The time when the SDG was first created. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> creationTime_ {};
       // The description of the SDG.
       shared_ptr<string> description_ {};
-      // The ID of the source SDG for incremental creation. This is the FromSDGId parameter specified when you called [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
+      // The ID of the source SDG for incremental creation, which is the **FromSDGId** passed when calling [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
       shared_ptr<string> parentSDGId_ {};
       // The sharing ratio of the SDG.
       shared_ptr<string> performanceLevel_ {};
@@ -387,12 +387,12 @@ namespace Models
       shared_ptr<int64_t> size_ {};
       // The creation status of the SDG. Valid values:
       // 
-      // - **sdg_making**: Being created.
-      // - **sdg_saving**: Being saved.
+      // - **sdg_making**: Creating.
+      // - **sdg_saving**: Saving.
       // - **failed**: Creation failed.
       // - **success**: Creation succeeded.
       shared_ptr<string> status_ {};
-      // The time when the SDG was last updated.
+      // The time when the SDG was last updated. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -438,7 +438,7 @@ namespace Models
   protected:
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for the current query.
+    // The number of entries per page in the current query.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

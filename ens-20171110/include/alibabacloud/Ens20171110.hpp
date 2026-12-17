@@ -38,10 +38,10 @@ namespace Ens20171110
       Models::AccosicateNetworkAclResponse accosicateNetworkAcl(const Models::AccosicateNetworkAclRequest &request);
 
       /**
-       * @summary Adds backend servers.
+       * @summary Adds one or more backend servers.
        *
        * @description - API call rate limit: 100 calls per second.
-       * - Per-user call rate limit: 10 calls per second.
+       * - Rate limit per user: 10 calls per second.
        *
        * @param tmpReq AddBackendServersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -50,10 +50,10 @@ namespace Ens20171110
       Models::AddBackendServersResponse addBackendServersWithOptions(const Models::AddBackendServersRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds backend servers.
+       * @summary Adds one or more backend servers.
        *
        * @description - API call rate limit: 100 calls per second.
-       * - Per-user call rate limit: 10 calls per second.
+       * - Rate limit per user: 10 calls per second.
        *
        * @param request AddBackendServersRequest
        * @return AddBackendServersResponse
@@ -302,14 +302,14 @@ namespace Ens20171110
       Models::AttachKeyPairResponse attachKeyPair(const Models::AttachKeyPairRequest &request);
 
       /**
-       * @summary Attaches elastic network interfaces (ENIs) to an ENS instance.
+       * @summary Invokes AttachNetworkInterface to attach elastic network interfaces (ENIs), which act as a network interface controller (NIC), to an ENS instance.
        *
-       * @description Note the following when you call this operation:
-       * - The elastic network interfaces (ENIs) must be in the Available state.
-       * - Each ENI can be attached to only one instance in the same zone and VPC at a time.
+       * @description When you invoke this operation, note the following:
+       * - The elastic network interfaces (ENIs), which function as a network interface controller (NIC), must be in the Available state.
+       * - Each of the elastic network interfaces (ENIs) can be attached to only one instance in the same zone and VPC at a time.
        * - The instance must be in the Stopped state.
-       * - You can attach up to 10 elastic network interfaces (ENIs) to an instance.
-       * - This operation is asynchronous. After the call succeeds, you can query the ENI status to check the operation result.
+       * - Up to 10 elastic network interfaces (ENIs) can be attached to an instance.
+       * - This operation is asynchronous. After you successfully invoke the operation, you can query the status of the elastic network interfaces (ENIs) to check the operation result.
        *
        * @param request AttachNetworkInterfaceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -318,14 +318,14 @@ namespace Ens20171110
       Models::AttachNetworkInterfaceResponse attachNetworkInterfaceWithOptions(const Models::AttachNetworkInterfaceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Attaches elastic network interfaces (ENIs) to an ENS instance.
+       * @summary Invokes AttachNetworkInterface to attach elastic network interfaces (ENIs), which act as a network interface controller (NIC), to an ENS instance.
        *
-       * @description Note the following when you call this operation:
-       * - The elastic network interfaces (ENIs) must be in the Available state.
-       * - Each ENI can be attached to only one instance in the same zone and VPC at a time.
+       * @description When you invoke this operation, note the following:
+       * - The elastic network interfaces (ENIs), which function as a network interface controller (NIC), must be in the Available state.
+       * - Each of the elastic network interfaces (ENIs) can be attached to only one instance in the same zone and VPC at a time.
        * - The instance must be in the Stopped state.
-       * - You can attach up to 10 elastic network interfaces (ENIs) to an instance.
-       * - This operation is asynchronous. After the call succeeds, you can query the ENI status to check the operation result.
+       * - Up to 10 elastic network interfaces (ENIs) can be attached to an instance.
+       * - This operation is asynchronous. After you successfully invoke the operation, you can query the status of the elastic network interfaces (ENIs) to check the operation result.
        *
        * @param request AttachNetworkInterfaceRequest
        * @return AttachNetworkInterfaceResponse
@@ -371,10 +371,10 @@ namespace Ens20171110
       Models::AuthorizeSecurityGroupEgressResponse authorizeSecurityGroupEgress(const Models::AuthorizeSecurityGroupEgressRequest &request);
 
       /**
-       * @summary Batch migrates instances under a specified event. Supports immediate or scheduled execution.
+       * @summary Migrates instances associated with a specified event in batches, and supports immediate or scheduled execution.
        *
-       * @description ## Operation description
-       * - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying infrastructure upgrade).
+       * @description ## Request description
+       * - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).
        *
        * @param tmpReq BatchEventMigrateInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -383,10 +383,10 @@ namespace Ens20171110
       Models::BatchEventMigrateInstanceResponse batchEventMigrateInstanceWithOptions(const Models::BatchEventMigrateInstanceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Batch migrates instances under a specified event. Supports immediate or scheduled execution.
+       * @summary Migrates instances associated with a specified event in batches, and supports immediate or scheduled execution.
        *
-       * @description ## Operation description
-       * - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying infrastructure upgrade).
+       * @description ## Request description
+       * - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).
        *
        * @param request BatchEventMigrateInstanceRequest
        * @return BatchEventMigrateInstanceResponse
@@ -394,7 +394,7 @@ namespace Ens20171110
       Models::BatchEventMigrateInstanceResponse batchEventMigrateInstance(const Models::BatchEventMigrateInstanceRequest &request);
 
       /**
-       * @summary Batch restarts specified resources immediately or at a scheduled time.
+       * @summary Restarts events for specified resources immediately or on a schedule in batches.
        *
        * @description - This O&M operation currently supports only the following event type: Instance:SystemMaintenance.Reboot (instance restart due to system maintenance).
        *
@@ -405,7 +405,7 @@ namespace Ens20171110
       Models::BatchEventRebootInstanceResponse batchEventRebootInstanceWithOptions(const Models::BatchEventRebootInstanceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Batch restarts specified resources immediately or at a scheduled time.
+       * @summary Restarts events for specified resources immediately or on a schedule in batches.
        *
        * @description - This O&M operation currently supports only the following event type: Instance:SystemMaintenance.Reboot (instance restart due to system maintenance).
        *
@@ -415,7 +415,7 @@ namespace Ens20171110
       Models::BatchEventRebootInstanceResponse batchEventRebootInstance(const Models::BatchEventRebootInstanceRequest &request);
 
       /**
-       * @summary Batch redeploys specified resources immediately or at a scheduled time.
+       * @summary Redeploys the specified resources immediately or on a schedule in batches.
        *
        * @description - This O&M operation currently supports only the following event types: Instance:SystemFailure.Redeploy (instance redeployment due to system failures) and Instance:SystemMaintenance.Redeploy (instance redeployment due to system maintenance).
        *
@@ -426,7 +426,7 @@ namespace Ens20171110
       Models::BatchEventRedeployInstanceResponse batchEventRedeployInstanceWithOptions(const Models::BatchEventRedeployInstanceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Batch redeploys specified resources immediately or at a scheduled time.
+       * @summary Redeploys the specified resources immediately or on a schedule in batches.
        *
        * @description - This O&M operation currently supports only the following event types: Instance:SystemFailure.Redeploy (instance redeployment due to system failures) and Instance:SystemMaintenance.Redeploy (instance redeployment due to system maintenance).
        *
@@ -1174,6 +1174,12 @@ namespace Ens20171110
       /**
        * @summary Creates a storage volume.
        *
+       * @description ## 前提条件
+       * 1. 先调用 CreateStorageGateway 创建存储网关，并轮询 DescribeStorageGateway 等待网关状态变为 available。
+       * 2. 通过 DescribeDisks 获取 Portable=true 且 Status=Available 的云盘，作为 StorageId。
+       * 3. 通过 DescribeNetworks 获取网络。
+       * 4. 存储网关、云盘与网络必须属于同一个 EnsRegionId；可用节点可通过 DescribeStorageGatewayAvailableResourceInfo 查询。
+       *
        * @param request CreateStorageVolumeRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return CreateStorageVolumeResponse
@@ -1182,6 +1188,12 @@ namespace Ens20171110
 
       /**
        * @summary Creates a storage volume.
+       *
+       * @description ## 前提条件
+       * 1. 先调用 CreateStorageGateway 创建存储网关，并轮询 DescribeStorageGateway 等待网关状态变为 available。
+       * 2. 通过 DescribeDisks 获取 Portable=true 且 Status=Available 的云盘，作为 StorageId。
+       * 3. 通过 DescribeNetworks 获取网络。
+       * 4. 存储网关、云盘与网络必须属于同一个 EnsRegionId；可用节点可通过 DescribeStorageGatewayAvailableResourceInfo 查询。
        *
        * @param request CreateStorageVolumeRequest
        * @return CreateStorageVolumeResponse
@@ -1683,7 +1695,7 @@ namespace Ens20171110
       Models::DeleteNetworkInterfacesResponse deleteNetworkInterfaces(const Models::DeleteNetworkInterfacesRequest &request);
 
       /**
-       * @summary Deletes a network peer connection.
+       * @summary Releases a network peering connection.
        *
        * @param request DeleteNetworkPeerConnectionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1692,7 +1704,7 @@ namespace Ens20171110
       Models::DeleteNetworkPeerConnectionResponse deleteNetworkPeerConnectionWithOptions(const Models::DeleteNetworkPeerConnectionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a network peer connection.
+       * @summary Releases a network peering connection.
        *
        * @param request DeleteNetworkPeerConnectionRequest
        * @return DeleteNetworkPeerConnectionResponse
@@ -1933,7 +1945,7 @@ namespace Ens20171110
       Models::DescribeAICImagesResponse describeAICImages(const Models::DescribeAICImagesRequest &request);
 
       /**
-       * @summary Retrieves information about ARM servers and AIC instances.
+       * @summary Queries the information about ARM servers and AIC instances.
        *
        * @param tmpReq DescribeARMServerInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1942,7 +1954,7 @@ namespace Ens20171110
       Models::DescribeARMServerInstancesResponse describeARMServerInstancesWithOptions(const Models::DescribeARMServerInstancesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves information about ARM servers and AIC instances.
+       * @summary Queries the information about ARM servers and AIC instances.
        *
        * @param request DescribeARMServerInstancesRequest
        * @return DescribeARMServerInstancesResponse
@@ -2107,7 +2119,7 @@ namespace Ens20171110
       Models::DescribeClusterResponse describeCluster(const Models::DescribeClusterRequest &request);
 
       /**
-       * @summary Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing ENS instances to an ECK cluster as worker nodes, or re-add node instances to a node pool after removing worker nodes, ECK supports manually adding existing nodes to a node pool. You can call the DescribeClusterAttachScripts operation to retrieve the script for adding existing nodes.
+       * @summary Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing Edge Node Service (ENS) instances to an ECK cluster as worker nodes or re-add node instances to a node pool after removing worker nodes, you can call this operation to obtain the script for manually adding existing nodes to the node pool.
        *
        * @param request DescribeClusterAttachScriptsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2116,7 +2128,7 @@ namespace Ens20171110
       Models::DescribeClusterAttachScriptsResponse describeClusterAttachScriptsWithOptions(const Models::DescribeClusterAttachScriptsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing ENS instances to an ECK cluster as worker nodes, or re-add node instances to a node pool after removing worker nodes, ECK supports manually adding existing nodes to a node pool. You can call the DescribeClusterAttachScripts operation to retrieve the script for adding existing nodes.
+       * @summary Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing Edge Node Service (ENS) instances to an ECK cluster as worker nodes or re-add node instances to a node pool after removing worker nodes, you can call this operation to obtain the script for manually adding existing nodes to the node pool.
        *
        * @param request DescribeClusterAttachScriptsRequest
        * @return DescribeClusterAttachScriptsResponse
@@ -2263,7 +2275,7 @@ namespace Ens20171110
       Models::DescribeCreatePrePaidInstanceResultResponse describeCreatePrePaidInstanceResult(const Models::DescribeCreatePrePaidInstanceResultRequest &request);
 
       /**
-       * @summary Retrieves the distribution status of data files across edge resource instances of an application by calling DescribeDataDistResult.
+       * @summary Queries the distribution status of data files on application edge resource instances.
        *
        * @param tmpReq DescribeDataDistResultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2272,7 +2284,7 @@ namespace Ens20171110
       Models::DescribeDataDistResultResponse describeDataDistResultWithOptions(const Models::DescribeDataDistResultRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the distribution status of data files across edge resource instances of an application by calling DescribeDataDistResult.
+       * @summary Queries the distribution status of data files on application edge resource instances.
        *
        * @param request DescribeDataDistResultRequest
        * @return DescribeDataDistResultResponse
@@ -2280,7 +2292,7 @@ namespace Ens20171110
       Models::DescribeDataDistResultResponse describeDataDistResult(const Models::DescribeDataDistResultRequest &request);
 
       /**
-       * @summary Retrieves the download URL of application data from file servers and returns the list of file servers to which the data has been successfully pre-pushed.
+       * @summary Retrieves the download URLs of application data on file servers and returns the list of file servers to which the data is successfully pre-pushed.
        *
        * @param request DescribeDataDownloadURLRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2289,7 +2301,7 @@ namespace Ens20171110
       Models::DescribeDataDownloadURLResponse describeDataDownloadURLWithOptions(const Models::DescribeDataDownloadURLRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the download URL of application data from file servers and returns the list of file servers to which the data has been successfully pre-pushed.
+       * @summary Retrieves the download URLs of application data on file servers and returns the list of file servers to which the data is successfully pre-pushed.
        *
        * @param request DescribeDataDownloadURLRequest
        * @return DescribeDataDownloadURLResponse
@@ -2299,7 +2311,7 @@ namespace Ens20171110
       /**
        * @summary Queries the pre-push status of data files for an application on edge nodes.
        *
-       * @description Queries the pre-push results of application data. Before calling this operation, make sure that your account has activated the Edge Node Service (ENS) edge application hosting service.
+       * @description Queries the pre-push results of application data. Before you call this operation, make sure that the Edge Node Service (ENS) edge application hosting service is activated for your account.
        *
        * @param request DescribeDataPushResultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2310,7 +2322,7 @@ namespace Ens20171110
       /**
        * @summary Queries the pre-push status of data files for an application on edge nodes.
        *
-       * @description Queries the pre-push results of application data. Before calling this operation, make sure that your account has activated the Edge Node Service (ENS) edge application hosting service.
+       * @description Queries the pre-push results of application data. Before you call this operation, make sure that the Edge Node Service (ENS) edge application hosting service is activated for your account.
        *
        * @param request DescribeDataPushResultRequest
        * @return DescribeDataPushResultResponse
@@ -2318,7 +2330,7 @@ namespace Ens20171110
       Models::DescribeDataPushResultResponse describeDataPushResult(const Models::DescribeDataPushResultRequest &request);
 
       /**
-       * @summary Queries the list of basic property information such as instances and virtual device network status under an edge application.
+       * @summary Queries a list of basic attributes for an edge application, including instances and virtual device network statuses.
        *
        * @param request DescribeDeviceServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2327,7 +2339,7 @@ namespace Ens20171110
       Models::DescribeDeviceServiceResponse describeDeviceServiceWithOptions(const Models::DescribeDeviceServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of basic property information such as instances and virtual device network status under an edge application.
+       * @summary Queries a list of basic attributes for an edge application, including instances and virtual device network statuses.
        *
        * @param request DescribeDeviceServiceRequest
        * @return DescribeDeviceServiceResponse
@@ -2369,7 +2381,7 @@ namespace Ens20171110
       Models::DescribeDisksResponse describeDisks(const Models::DescribeDisksRequest &request);
 
       /**
-       * @summary Queries the specifications of available resources for creating an instance.
+       * @summary Queries the specifications of available resources for purchase when creating an instance.
        *
        * @param runtime runtime options for this request RuntimeOptions
        * @return DescribeElbAvailableResourceInfoResponse
@@ -2377,7 +2389,7 @@ namespace Ens20171110
       Models::DescribeElbAvailableResourceInfoResponse describeElbAvailableResourceInfoWithOptions(const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the specifications of available resources for creating an instance.
+       * @summary Queries the specifications of available resources for purchase when creating an instance.
        *
        * @return DescribeElbAvailableResourceInfoResponse
        */
@@ -2772,7 +2784,7 @@ namespace Ens20171110
       Models::DescribeExportImageStatusResponse describeExportImageStatus(const Models::DescribeExportImageStatusRequest &request);
 
       /**
-       * @summary Invokes DescribeFileSystems to query NAS file system info.
+       * @summary Invokes DescribeFileSystems to query the system info of NAS file systems.
        *
        * @param request DescribeFileSystemsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2781,7 +2793,7 @@ namespace Ens20171110
       Models::DescribeFileSystemsResponse describeFileSystemsWithOptions(const Models::DescribeFileSystemsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invokes DescribeFileSystems to query NAS file system info.
+       * @summary Invokes DescribeFileSystems to query the system info of NAS file systems.
        *
        * @param request DescribeFileSystemsRequest
        * @return DescribeFileSystemsResponse
@@ -2842,7 +2854,7 @@ namespace Ens20171110
       /**
        * @summary Queries system event information.
        *
-       * @description - EventTypes must specify at least one event type for the query. Multiple event types can be queried at the same time.
+       * @description - You must specify at least one event type in EventTypes. Multiple event types can be queried simultaneously.
        *
        * @param tmpReq DescribeHistoryEventsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2853,7 +2865,7 @@ namespace Ens20171110
       /**
        * @summary Queries system event information.
        *
-       * @description - EventTypes must specify at least one event type for the query. Multiple event types can be queried at the same time.
+       * @description - You must specify at least one event type in EventTypes. Multiple event types can be queried simultaneously.
        *
        * @param request DescribeHistoryEventsRequest
        * @return DescribeHistoryEventsResponse
@@ -2895,7 +2907,7 @@ namespace Ens20171110
       Models::DescribeImageSharePermissionResponse describeImageSharePermission(const Models::DescribeImageSharePermissionRequest &request);
 
       /**
-       * @summary Queries available images.
+       * @summary Queries the image resources that you can use.
        *
        * @param request DescribeImagesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2904,7 +2916,7 @@ namespace Ens20171110
       Models::DescribeImagesResponse describeImagesWithOptions(const Models::DescribeImagesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries available images.
+       * @summary Queries the image resources that you can use.
        *
        * @param request DescribeImagesRequest
        * @return DescribeImagesResponse
@@ -2931,7 +2943,7 @@ namespace Ens20171110
       /**
        * @summary Queries the bandwidth details of an instance at a 5-minute granularity.
        *
-       * @description - Request parameters act as filters. Filters are evaluated by using the logical AND operator. If a parameter is empty, the corresponding filter does not take effect. However, if InstanceIds is set to an empty JSON array, the filter is considered valid and an empty result is returned.
+       * @description - Request parameters act as filters and are combined with the logical AND operator. If a parameter is empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.
        *
        * @param request DescribeInstanceBandwidthDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2942,7 +2954,7 @@ namespace Ens20171110
       /**
        * @summary Queries the bandwidth details of an instance at a 5-minute granularity.
        *
-       * @description - Request parameters act as filters. Filters are evaluated by using the logical AND operator. If a parameter is empty, the corresponding filter does not take effect. However, if InstanceIds is set to an empty JSON array, the filter is considered valid and an empty result is returned.
+       * @description - Request parameters act as filters and are combined with the logical AND operator. If a parameter is empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.
        *
        * @param request DescribeInstanceBandwidthDetailRequest
        * @return DescribeInstanceBandwidthDetailResponse
@@ -3020,7 +3032,7 @@ namespace Ens20171110
       Models::DescribeInstanceSpecResponse describeInstanceSpec();
 
       /**
-       * @summary Queries the list of instance types by calling DescribeInstanceTypes.
+       * @summary Queries the list of instance types.
        *
        * @param request DescribeInstanceTypesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3029,7 +3041,7 @@ namespace Ens20171110
       Models::DescribeInstanceTypesResponse describeInstanceTypesWithOptions(const Models::DescribeInstanceTypesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of instance types by calling DescribeInstanceTypes.
+       * @summary Queries the list of instance types.
        *
        * @param request DescribeInstanceTypesRequest
        * @return DescribeInstanceTypesResponse
@@ -3165,10 +3177,10 @@ namespace Ens20171110
       Models::DescribeLoadBalancerHTTPSListenerAttributeResponse describeLoadBalancerHTTPSListenerAttribute(const Models::DescribeLoadBalancerHTTPSListenerAttributeRequest &request);
 
       /**
-       * @summary Queries Layer 4 listener-level monitoring data for a load balancer.
+       * @summary Queries Layer 4 listener monitoring data for a load balancer.
        *
-       * @description - API call rate: 100 calls per second.
-       * - Call rate per user: 10 calls per second.
+       * @description - API call rate limit: 100 calls per second.
+       * - Call rate limit per user: 10 calls per second.
        *
        * @param request DescribeLoadBalancerListenMonitorRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3177,10 +3189,10 @@ namespace Ens20171110
       Models::DescribeLoadBalancerListenMonitorResponse describeLoadBalancerListenMonitorWithOptions(const Models::DescribeLoadBalancerListenMonitorRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries Layer 4 listener-level monitoring data for a load balancer.
+       * @summary Queries Layer 4 listener monitoring data for a load balancer.
        *
-       * @description - API call rate: 100 calls per second.
-       * - Call rate per user: 10 calls per second.
+       * @description - API call rate limit: 100 calls per second.
+       * - Call rate limit per user: 10 calls per second.
        *
        * @param request DescribeLoadBalancerListenMonitorRequest
        * @return DescribeLoadBalancerListenMonitorResponse
@@ -3431,7 +3443,7 @@ namespace Ens20171110
       Models::DescribeNetworkInterfacesResponse describeNetworkInterfaces(const Models::DescribeNetworkInterfacesRequest &request);
 
       /**
-       * @summary Call `DescribeNetworkPeerConnections` to query network peer connections.
+       * @summary Queries network peer connections.
        *
        * @param request DescribeNetworkPeerConnectionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3440,7 +3452,7 @@ namespace Ens20171110
       Models::DescribeNetworkPeerConnectionsResponse describeNetworkPeerConnectionsWithOptions(const Models::DescribeNetworkPeerConnectionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Call `DescribeNetworkPeerConnections` to query network peer connections.
+       * @summary Queries network peer connections.
        *
        * @param request DescribeNetworkPeerConnectionsRequest
        * @return DescribeNetworkPeerConnectionsResponse
@@ -3571,7 +3583,7 @@ namespace Ens20171110
       Models::DescribeResourceTimelineResponse describeResourceTimeline(const Models::DescribeResourceTimelineRequest &request);
 
       /**
-       * @summary Queries basic SDG information, including node preload information.
+       * @summary Queries the basic information of SDGs, including edge zone preload information.
        *
        * @param tmpReq DescribeSDGRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3580,7 +3592,7 @@ namespace Ens20171110
       Models::DescribeSDGResponse describeSDGWithOptions(const Models::DescribeSDGRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries basic SDG information, including node preload information.
+       * @summary Queries the basic information of SDGs, including edge zone preload information.
        *
        * @param request DescribeSDGRequest
        * @return DescribeSDGResponse
@@ -3622,7 +3634,7 @@ namespace Ens20171110
       Models::DescribeSDGSharedDisksResponse describeSDGSharedDisks(const Models::DescribeSDGSharedDisksRequest &request);
 
       /**
-       * @summary Queries information about created shared data groups (SDGs).
+       * @summary Queries the details of created shared data groups.
        *
        * @param tmpReq DescribeSDGsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3631,7 +3643,7 @@ namespace Ens20171110
       Models::DescribeSDGsResponse describeSDGsWithOptions(const Models::DescribeSDGsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries information about created shared data groups (SDGs).
+       * @summary Queries the details of created shared data groups.
        *
        * @param request DescribeSDGsRequest
        * @return DescribeSDGsResponse
@@ -3726,8 +3738,8 @@ namespace Ens20171110
       /**
        * @summary Queries listener-level monitoring data for an ESLB instance.
        *
-       * @description - API call rate: 100 calls per second.
-       * - Per-user call rate: 10 calls per second.
+       * @description - API call rate limit: 100 calls per second.
+       * - Call rate limit per user: 10 calls per second.
        *
        * @param request DescribeServerLoadBalancerListenMonitorRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3738,8 +3750,8 @@ namespace Ens20171110
       /**
        * @summary Queries listener-level monitoring data for an ESLB instance.
        *
-       * @description - API call rate: 100 calls per second.
-       * - Per-user call rate: 10 calls per second.
+       * @description - API call rate limit: 100 calls per second.
+       * - Call rate limit per user: 10 calls per second.
        *
        * @param request DescribeServerLoadBalancerListenMonitorRequest
        * @return DescribeServerLoadBalancerListenMonitorResponse
@@ -3747,10 +3759,10 @@ namespace Ens20171110
       Models::DescribeServerLoadBalancerListenMonitorResponse describeServerLoadBalancerListenMonitor(const Models::DescribeServerLoadBalancerListenMonitorRequest &request);
 
       /**
-       * @summary Queries request monitoring data of an ESLB instance.
+       * @summary Queries the request monitoring data of an ESLB instance.
        *
-       * @description - API call frequency: 100 calls per second.
-       * - Per-user call frequency: 10 calls per second.
+       * @description - API call rate: 100 calls per second.
+       * - Call rate per user: 10 calls per second.
        *
        * @param request DescribeServerLoadBalancerMonitorRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3759,10 +3771,10 @@ namespace Ens20171110
       Models::DescribeServerLoadBalancerMonitorResponse describeServerLoadBalancerMonitorWithOptions(const Models::DescribeServerLoadBalancerMonitorRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries request monitoring data of an ESLB instance.
+       * @summary Queries the request monitoring data of an ESLB instance.
        *
-       * @description - API call frequency: 100 calls per second.
-       * - Per-user call frequency: 10 calls per second.
+       * @description - API call rate: 100 calls per second.
+       * - Call rate per user: 10 calls per second.
        *
        * @param request DescribeServerLoadBalancerMonitorRequest
        * @return DescribeServerLoadBalancerMonitorResponse
@@ -3787,7 +3799,7 @@ namespace Ens20171110
       Models::DescribeSharedDiskRecordsResponse describeSharedDiskRecords(const Models::DescribeSharedDiskRecordsRequest &request);
 
       /**
-       * @summary Queries snapshot information by calling DescribeSnapshots.
+       * @summary Queries snapshot information.
        *
        * @param request DescribeSnapshotsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3796,7 +3808,7 @@ namespace Ens20171110
       Models::DescribeSnapshotsResponse describeSnapshotsWithOptions(const Models::DescribeSnapshotsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries snapshot information by calling DescribeSnapshots.
+       * @summary Queries snapshot information.
        *
        * @param request DescribeSnapshotsRequest
        * @return DescribeSnapshotsResponse
@@ -3957,14 +3969,14 @@ namespace Ens20171110
       Models::DetachInstanceSDGResponse detachInstanceSDG(const Models::DetachInstanceSDGRequest &request);
 
       /**
-       * @summary Detaches a key pair from up to 30 instances in a single request. You can specify the key pair by its key pair name or key pair ID.
+       * @summary Detaches a specified key pair from up to 30 instances in a batch. You can specify the key pair by name or ID.
        *
-       * @description ## Usage notes
-       * This operation detaches a key pair from multiple instances in a batch. The target instances must be in a stopped state.
-       * - You can detach a key pair from a maximum of 30 instances in a single request.
-       * - The operation returns an error if you specify the `KeyPairName` parameter and any of the specified instances are not associated with that key pair name.
-       * - You must specify either the `KeyPairName` or `KeyPairId` parameter.
-       * - We recommend using the `KeyPairId` parameter. The `KeyPairName` parameter will be deprecated in a future release.
+       * @description ## Request description
+       * This batch API operation detaches a key pair from instances. You can only perform this operation on stopped instances.
+       * - You can detach the key pair from up to 30 instances in a single request.
+       * - If the key pair name of an instance does not match the specified KeyPairName, an error is returned.
+       * - You must specify at least one of KeyPairName and KeyPairId.
+       * - Pass KeyPairId when you call this operation. KeyPairName will be deprecated.
        *
        * @param tmpReq DetachKeyPairRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3973,14 +3985,14 @@ namespace Ens20171110
       Models::DetachKeyPairResponse detachKeyPairWithOptions(const Models::DetachKeyPairRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Detaches a key pair from up to 30 instances in a single request. You can specify the key pair by its key pair name or key pair ID.
+       * @summary Detaches a specified key pair from up to 30 instances in a batch. You can specify the key pair by name or ID.
        *
-       * @description ## Usage notes
-       * This operation detaches a key pair from multiple instances in a batch. The target instances must be in a stopped state.
-       * - You can detach a key pair from a maximum of 30 instances in a single request.
-       * - The operation returns an error if you specify the `KeyPairName` parameter and any of the specified instances are not associated with that key pair name.
-       * - You must specify either the `KeyPairName` or `KeyPairId` parameter.
-       * - We recommend using the `KeyPairId` parameter. The `KeyPairName` parameter will be deprecated in a future release.
+       * @description ## Request description
+       * This batch API operation detaches a key pair from instances. You can only perform this operation on stopped instances.
+       * - You can detach the key pair from up to 30 instances in a single request.
+       * - If the key pair name of an instance does not match the specified KeyPairName, an error is returned.
+       * - You must specify at least one of KeyPairName and KeyPairId.
+       * - Pass KeyPairId when you call this operation. KeyPairName will be deprecated.
        *
        * @param request DetachKeyPairRequest
        * @return DetachKeyPairResponse
@@ -3988,13 +4000,13 @@ namespace Ens20171110
       Models::DetachKeyPairResponse detachKeyPair(const Models::DetachKeyPairRequest &request);
 
       /**
-       * @summary Detach an elastic network interface (ENI) from an instance.
+       * @summary Invokes DetachNetworkInterface to uninstall one of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC), from an instance.
        *
-       * @description Before you call this operation, take note of the following items:
-       * - You cannot detach a primary ENI from an instance.
-       * - The ENI must be in the InUse state.
-       * - The instances are in the Stopped state.
-       * - This operation is an asynchronous operation. After this operation is called to detach an ENI, you can check the state of the ENI to determine whether the ENI is detached.
+       * @description When you invoke this operation, take note of the following items:
+       * - You cannot uninstall the primary network interface controller (NIC) from an instance.
+       * - The elastic network interfaces (ENIs) must be in the InUse state.
+       * - The instance must be in the Stopped state.
+       * - This operation is asynchronous. After you invoke it successfully, you can query the status of the elastic network interfaces (ENIs) to check the operation result.
        *
        * @param request DetachNetworkInterfaceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4003,13 +4015,13 @@ namespace Ens20171110
       Models::DetachNetworkInterfaceResponse detachNetworkInterfaceWithOptions(const Models::DetachNetworkInterfaceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Detach an elastic network interface (ENI) from an instance.
+       * @summary Invokes DetachNetworkInterface to uninstall one of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC), from an instance.
        *
-       * @description Before you call this operation, take note of the following items:
-       * - You cannot detach a primary ENI from an instance.
-       * - The ENI must be in the InUse state.
-       * - The instances are in the Stopped state.
-       * - This operation is an asynchronous operation. After this operation is called to detach an ENI, you can check the state of the ENI to determine whether the ENI is detached.
+       * @description When you invoke this operation, take note of the following items:
+       * - You cannot uninstall the primary network interface controller (NIC) from an instance.
+       * - The elastic network interfaces (ENIs) must be in the InUse state.
+       * - The instance must be in the Stopped state.
+       * - This operation is asynchronous. After you invoke it successfully, you can query the status of the elastic network interfaces (ENIs) to check the operation result.
        *
        * @param request DetachNetworkInterfaceRequest
        * @return DetachNetworkInterfaceResponse
@@ -4034,9 +4046,9 @@ namespace Ens20171110
       Models::DistApplicationDataResponse distApplicationData(const Models::DistApplicationDataRequest &request);
 
       /**
-       * @summary Migrates an instance across nodes after an O&M event occurs.
+       * @summary Migrates an instance across nodes after an O&M event occurs on the instance.
        *
-       * @description - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required for underlying upgrades).
+       * @description - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).
        *
        * @param request EventMigrateInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4045,9 +4057,9 @@ namespace Ens20171110
       Models::EventMigrateInstanceResponse eventMigrateInstanceWithOptions(const Models::EventMigrateInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Migrates an instance across nodes after an O&M event occurs.
+       * @summary Migrates an instance across nodes after an O&M event occurs on the instance.
        *
-       * @description - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required for underlying upgrades).
+       * @description - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).
        *
        * @param request EventMigrateInstanceRequest
        * @return EventMigrateInstanceResponse
@@ -4260,6 +4272,10 @@ namespace Ens20171110
       /**
        * @summary Imports image information.
        *
+       * @description ## Before you begin
+       * Before you call this operation, you must grant ENS the permissions to read OSS image files. Create a RAM role whose trusted entity is ens.aliyuncs.com, and attach the AliyunOSSReadOnlyAccess system policy or another OSS read-only policy to the role. Then, store the OSS image files in a bucket that the role can read.
+       * For the specific role name and authorization page, refer to the instructions for importing an image in the ENS console. If the authorization is not completed, the operation fails because the OSS files cannot be read.
+       *
        * @param tmpReq ImportImageRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ImportImageResponse
@@ -4268,6 +4284,10 @@ namespace Ens20171110
 
       /**
        * @summary Imports image information.
+       *
+       * @description ## Before you begin
+       * Before you call this operation, you must grant ENS the permissions to read OSS image files. Create a RAM role whose trusted entity is ens.aliyuncs.com, and attach the AliyunOSSReadOnlyAccess system policy or another OSS read-only policy to the role. Then, store the OSS image files in a bucket that the role can read.
+       * For the specific role name and authorization page, refer to the instructions for importing an image in the ENS console. If the authorization is not completed, the operation fails because the OSS files cannot be read.
        *
        * @param request ImportImageRequest
        * @return ImportImageResponse
@@ -4465,7 +4485,7 @@ namespace Ens20171110
       Models::ListAddonsResponse listAddons();
 
       /**
-       * @summary Queries the created applications.
+       * @summary Lists the created applications.
        *
        * @param request ListApplicationsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4474,7 +4494,7 @@ namespace Ens20171110
       Models::ListApplicationsResponse listApplicationsWithOptions(const Models::ListApplicationsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the created applications.
+       * @summary Lists the created applications.
        *
        * @param request ListApplicationsRequest
        * @return ListApplicationsResponse
@@ -4516,7 +4536,7 @@ namespace Ens20171110
       Models::ListClusterAddonInstancesResponse listClusterAddonInstances(const Models::ListClusterAddonInstancesRequest &request);
 
       /**
-       * @summary Queries the information about all objects in a bucket.
+       * @summary Queries the information of all objects in a bucket.
        *
        * @param request ListObjectsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4525,7 +4545,7 @@ namespace Ens20171110
       Models::ListObjectsResponse listObjectsWithOptions(const Models::ListObjectsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about all objects in a bucket.
+       * @summary Queries the information of all objects in a bucket.
        *
        * @param request ListObjectsRequest
        * @return ListObjectsResponse
@@ -4781,9 +4801,9 @@ namespace Ens20171110
       /**
        * @summary Modifies the attributes of an instance, including the instance password and name.
        *
-       * @description - You cannot reset the password of an instance when the instance status is Starting.
-       * - You cannot modify the password of an instance when the instance status is Running.
-       * - After you reset the password, you must restart the instance in the console or invoke the RebootInstance operation for the changes to take effect. Restarting the instance from within the operating system does not take effect.
+       * @description - You cannot reset the instance password when the instance status is Starting.
+       * - You cannot modify the instance password when the instance status is Running.
+       * - After you reset the password, the instance automatically starts and the new password takes effect.
        *
        * @param request ModifyInstanceAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4794,9 +4814,9 @@ namespace Ens20171110
       /**
        * @summary Modifies the attributes of an instance, including the instance password and name.
        *
-       * @description - You cannot reset the password of an instance when the instance status is Starting.
-       * - You cannot modify the password of an instance when the instance status is Running.
-       * - After you reset the password, you must restart the instance in the console or invoke the RebootInstance operation for the changes to take effect. Restarting the instance from within the operating system does not take effect.
+       * @description - You cannot reset the instance password when the instance status is Starting.
+       * - You cannot modify the instance password when the instance status is Running.
+       * - After you reset the password, the instance automatically starts and the new password takes effect.
        *
        * @param request ModifyInstanceAttributeRequest
        * @return ModifyInstanceAttributeResponse
@@ -5709,7 +5729,7 @@ namespace Ens20171110
       Models::RevokeSecurityGroupEgressResponse revokeSecurityGroupEgress(const Models::RevokeSecurityGroupEgressRequest &request);
 
       /**
-       * @summary Rolls back the container version of edge resources under an application to a historical version.
+       * @summary Rolls back the container version of edge resources for an application to a historical version.
        *
        * @param request RollbackApplicationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5718,7 +5738,7 @@ namespace Ens20171110
       Models::RollbackApplicationResponse rollbackApplicationWithOptions(const Models::RollbackApplicationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Rolls back the container version of edge resources under an application to a historical version.
+       * @summary Rolls back the container version of edge resources for an application to a historical version.
        *
        * @param request RollbackApplicationRequest
        * @return RollbackApplicationResponse
@@ -6336,7 +6356,7 @@ namespace Ens20171110
        * @summary Updates the cluster certificate.
        *
        * @description - Rate limit per user: 10 calls per second.
-       * - Updating the cluster certificate is an asynchronous operation. After you call the API operation, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.
+       * - Updating a cluster certificate is an asynchronous operation. After the API call returns, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.
        *
        * @param request UpdateClusterCertificateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6348,7 +6368,7 @@ namespace Ens20171110
        * @summary Updates the cluster certificate.
        *
        * @description - Rate limit per user: 10 calls per second.
-       * - Updating the cluster certificate is an asynchronous operation. After you call the API operation, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.
+       * - Updating a cluster certificate is an asynchronous operation. After the API call returns, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.
        *
        * @param request UpdateClusterCertificateRequest
        * @return UpdateClusterCertificateResponse
@@ -6390,7 +6410,7 @@ namespace Ens20171110
       Models::UpgradeAICInstanceImageResponse upgradeAICInstanceImage(const Models::UpgradeAICInstanceImageRequest &request);
 
       /**
-       * @summary Updates the container in an asynchronous manner. You can configure multiple canary release policies.
+       * @summary Upgrades the container version of an application asynchronously and supports multiple canary release strategies.
        *
        * @param request UpgradeApplicationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6399,7 +6419,7 @@ namespace Ens20171110
       Models::UpgradeApplicationResponse upgradeApplicationWithOptions(const Models::UpgradeApplicationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the container in an asynchronous manner. You can configure multiple canary release policies.
+       * @summary Upgrades the container version of an application asynchronously and supports multiple canary release strategies.
        *
        * @param request UpgradeApplicationRequest
        * @return UpgradeApplicationResponse

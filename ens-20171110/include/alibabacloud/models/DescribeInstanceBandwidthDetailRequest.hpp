@@ -103,7 +103,7 @@ namespace Models
 
 
   protected:
-    // The end time. The maximum difference from the start time is 86400 seconds. The query range is left-closed and right-open. Format: yyyy-MM-dd HH:mm:ss.
+    // The end time. The maximum time difference between the start time and the end time is 86,400 seconds. The query range is inclusive of the start time and exclusive of the end time. Format: yyyy-MM-dd HH:mm:ss.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
@@ -111,15 +111,15 @@ namespace Models
     shared_ptr<string> ensRegionId_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The instance type, such as vm, eip, single_tenant, or nc. You can leave this parameter empty if no special query is required.
+    // The instance type, such as vm, eip, single_tenant, and nc. You can leave this parameter empty for general queries.
     shared_ptr<string> instanceType_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Default value: 200.
     shared_ptr<int32_t> pageSize_ {};
-    // The service type, such as vm, eip, esk, or meta.
+    // The service type, such as vm, eip, esk, and meta.
     shared_ptr<string> serviceType_ {};
-    // The start time in the yyyy-MM-dd HH:mm:ss format.
+    // The start time. Format: yyyy-MM-dd HH:mm:ss.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};

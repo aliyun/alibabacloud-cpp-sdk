@@ -75,21 +75,21 @@ namespace Models
 
 
   protected:
-    // The end time.
+    // The end time. Format: yyyy-MM-dd HH:mm:ss.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The load balancer instance ID.
+    // The instance ID of the load balancer.
     // 
     // This parameter is required.
     shared_ptr<string> loadBalancerId_ {};
     // The network protocol, such as TCP or UDP.
     shared_ptr<string> proto_ {};
-    // The start time.
+    // The start time. Format: yyyy-MM-dd HH:mm:ss.
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};
-    // The VIP port of the load balancer instance.
+    // The virtual IP (VIP) port of the load balancer instance.
     // 
     // This parameter is required.
     shared_ptr<string> VPort_ {};
