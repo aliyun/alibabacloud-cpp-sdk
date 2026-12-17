@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // 媒资业务 ID。
+    // The business ID of the media asset.
     // 
     // This parameter is required.
     shared_ptr<string> mediaId_ {};

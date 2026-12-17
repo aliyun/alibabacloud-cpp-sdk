@@ -41,7 +41,7 @@ namespace Models
 
 
   protected:
-    // 媒资 ID 数组。
+    // The array of media asset IDs to query. A maximum of 100 items are allowed, and duplicate items count towards the limit. If an empty array is passed, both result lists are empty.
     shared_ptr<vector<string>> mediaIds_ {};
   };
 

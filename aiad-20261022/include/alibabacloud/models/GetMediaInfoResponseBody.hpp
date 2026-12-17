@@ -229,33 +229,33 @@ namespace Models
 
 
       protected:
-        // 水印媒资封面地址，可能省略。
+        // The cover URL of the watermarked media asset. This may be omitted.
         shared_ptr<string> coverUrl_ {};
-        // 水印失败的展示错误信息。
+        // The display error message for watermark failure.
         shared_ptr<string> displayErrorMessage_ {};
-        // 时长，毫秒。水印媒资可用且对应信息存在时返回。
+        // The duration, in milliseconds. This is returned when the watermarked media asset is available and the corresponding information exists.
         shared_ptr<int64_t> durationMs_ {};
-        // 水印失败的公共错误码，仅失败时返回。
+        // The common error code for watermark failure. This is returned only when the processing fails.
         shared_ptr<string> errorCode_ {};
-        // 水印失败的公共英文错误信息。
+        // The common English error message for watermark failure.
         shared_ptr<string> errorMessage_ {};
-        // 水印媒资文件名。
+        // The file name of the watermarked media asset.
         shared_ptr<string> fileName_ {};
-        // 文件大小，字节。水印媒资可用且对应信息存在时返回。
+        // The size of the file, in bytes. This is returned when the watermarked media asset is available and the corresponding information exists.
         shared_ptr<int64_t> fileSize_ {};
-        // 水印文件临时访问地址，仅可用时返回，失效后重新查询。
+        // The temporary access URL of the watermarked file. This is returned only when the file is available. Query it again after it expires.
         shared_ptr<string> fileUrl_ {};
-        // 像素高度。水印媒资可用且对应信息存在时返回。
+        // The height in pixels. This is returned when the watermarked media asset is available and the corresponding information exists.
         shared_ptr<int64_t> height_ {};
-        // 水印媒资 ID；仅水印任务成功且原始/水印媒资均可用时返回。
+        // The ID of the watermarked media asset. This is returned only when the watermark task is successful and both the original and watermarked media assets are available.
         shared_ptr<string> mediaId_ {};
-        // 水印媒资类型，使用媒资服务的返回值。
+        // The media type of the watermarked version.
         shared_ptr<string> mediaType_ {};
-        // 水印交付状态：PROCESSING 处理中、SUCCESS 可用、FAILED 失败；与外层原始媒资状态独立。
+        // The watermark processing status. PROCESSING indicates that the watermark is being processed. SUCCESS indicates that the watermark is ready. FAILED indicates that the processing failed.
         shared_ptr<string> status_ {};
-        // 水印媒资展示标题。
+        // The display title of the watermarked media asset.
         shared_ptr<string> title_ {};
-        // 像素宽度。水印媒资可用且对应信息存在时返回。
+        // The width in pixels. This is returned when the watermarked media asset is available and the corresponding information exists.
         shared_ptr<int64_t> width_ {};
       };
 
@@ -373,35 +373,35 @@ namespace Models
 
 
     protected:
-      // 封面临时访问地址。
+      // The temporary access URL of the cover image.
       shared_ptr<string> coverUrl_ {};
-      // 创建时间，Unix 毫秒时间戳。 单位毫秒（宽高不在此列）。
+      // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> creationTime_ {};
-      // 媒体或灵感时长，毫秒。 单位毫秒（宽高不在此列）。
+      // The duration of the media or inspiration, in milliseconds.
       shared_ptr<int64_t> durationMs_ {};
-      // 可见动态元数据；默认仅允许的产品字段，不是任意内部元数据。
+      // The additional attributes of the media asset.
       shared_ptr<map<string, string>> dynamicMetadata_ {};
-      // 文件名；媒资查询结果中为可下载名称。
+      // The file name. In the media asset query result, this is the downloadable name.
       shared_ptr<string> fileName_ {};
-      // 文件大小，字节。
+      // The size of the file, in bytes.
       shared_ptr<int64_t> fileSize_ {};
-      // 文件临时访问地址；不要视为永久 URL，失效后重新查询。
+      // The temporary access URL of the file. Do not treat this as a permanent URL. Query it again after it expires.
       shared_ptr<string> fileUrl_ {};
-      // 像素高度；尚未探测完成时可能为空。
+      // The height in pixels. This value may be empty if media probing is not completed.
       shared_ptr<int64_t> height_ {};
-      // 媒资业务 ID。
+      // The business ID of the media asset.
       shared_ptr<string> mediaId_ {};
-      // 媒体类型；模型配置使用 image/video，媒资返回值以实际上游为准。
+      // The media type, such as `image` or `video`.
       shared_ptr<string> mediaType_ {};
-      // 来源类型；取值按对应模块定义。
+      // The source type. Valid values are defined by the corresponding module.
       shared_ptr<string> sourceType_ {};
-      // 状态；不同模块的枚举见状态说明。
+      // The current status.
       shared_ptr<string> status_ {};
-      // 展示标题；媒资改名时不带扩展名。
+      // The display title. The file name extension is not included when the media asset is renamed.
       shared_ptr<string> title_ {};
-      // 独立水印处理信息。POP 保留外层原始媒资并附带本对象；水印功能关闭或没有映射记录时省略。本对象的成功或失败不改变原任务计费结算。
+      // The watermark processing status and available watermark version information. This is provided when watermark information is available. The outer `MediaId` identifies the original media asset.
       shared_ptr<MediaInfo::Watermark> watermark_ {};
-      // 像素宽度；尚未探测完成时可能为空。
+      // The width in pixels. This value may be empty if media probing is not completed.
       shared_ptr<int64_t> width_ {};
     };
 
@@ -431,13 +431,13 @@ namespace Models
 
 
   protected:
-    // 媒资详情。
+    // The details of the media asset.
     shared_ptr<GetMediaInfoResponseBody::MediaInfo> mediaInfo_ {};
-    // 本次请求标识。
+    // The ID of the request.
     // 
     // This parameter is required.
     shared_ptr<string> requestId_ {};
-    // POP 成功响应固定为 true；由 PopResponseAdvice 在 DTO 外补充。
+    // Indicates whether the request is successful. The value is `true` if the request is successful.
     // 
     // This parameter is required.
     shared_ptr<bool> success_ {};

@@ -12,17 +12,37 @@
 #include <alibabacloud/models/CreateOssUploadRequest.hpp>
 #include <alibabacloud/models/CreateOssUploadResponseBody.hpp>
 #include <alibabacloud/models/CreateOssUploadResponse.hpp>
+#include <alibabacloud/models/GetAiGenerationWithSuperResolutionJobRequest.hpp>
+#include <alibabacloud/models/GetAiGenerationWithSuperResolutionJobResponseBody.hpp>
+#include <alibabacloud/models/GetAiGenerationWithSuperResolutionJobResponse.hpp>
 #include <alibabacloud/models/GetMediaInfoRequest.hpp>
 #include <alibabacloud/models/GetMediaInfoResponseBody.hpp>
 #include <alibabacloud/models/GetMediaInfoResponse.hpp>
 #include <alibabacloud/models/GetVideoAutoFlipJobRequest.hpp>
 #include <alibabacloud/models/GetVideoAutoFlipJobResponseBody.hpp>
 #include <alibabacloud/models/GetVideoAutoFlipJobResponse.hpp>
+#include <alibabacloud/models/GetVideoSuperResolutionJobRequest.hpp>
+#include <alibabacloud/models/GetVideoSuperResolutionJobResponseBody.hpp>
+#include <alibabacloud/models/GetVideoSuperResolutionJobResponse.hpp>
+#include <alibabacloud/models/ListAiGenerationWithSuperResolutionJobRequest.hpp>
+#include <alibabacloud/models/ListAiGenerationWithSuperResolutionJobShrinkRequest.hpp>
+#include <alibabacloud/models/ListAiGenerationWithSuperResolutionJobResponseBody.hpp>
+#include <alibabacloud/models/ListAiGenerationWithSuperResolutionJobResponse.hpp>
 #include <alibabacloud/models/ListVideoAutoFlipJobRequest.hpp>
 #include <alibabacloud/models/ListVideoAutoFlipJobResponseBody.hpp>
 #include <alibabacloud/models/ListVideoAutoFlipJobResponse.hpp>
+#include <alibabacloud/models/ListVideoSuperResolutionJobRequest.hpp>
+#include <alibabacloud/models/ListVideoSuperResolutionJobResponseBody.hpp>
+#include <alibabacloud/models/ListVideoSuperResolutionJobResponse.hpp>
+#include <alibabacloud/models/SubmitAiGenerationWithSuperResolutionJobRequest.hpp>
+#include <alibabacloud/models/SubmitAiGenerationWithSuperResolutionJobShrinkRequest.hpp>
+#include <alibabacloud/models/SubmitAiGenerationWithSuperResolutionJobResponseBody.hpp>
+#include <alibabacloud/models/SubmitAiGenerationWithSuperResolutionJobResponse.hpp>
 #include <alibabacloud/models/SubmitVideoAutoFlipJobRequest.hpp>
 #include <alibabacloud/models/SubmitVideoAutoFlipJobResponseBody.hpp>
 #include <alibabacloud/models/SubmitVideoAutoFlipJobResponse.hpp>
+#include <alibabacloud/models/SubmitVideoSuperResolutionJobRequest.hpp>
+#include <alibabacloud/models/SubmitVideoSuperResolutionJobResponseBody.hpp>
+#include <alibabacloud/models/SubmitVideoSuperResolutionJobResponse.hpp>
 
 #endif

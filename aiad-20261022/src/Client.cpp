@@ -22,7 +22,10 @@ AlibabaCloud::Aiad20261022::Client::Client(Config &config): OpenApiClient(config
   this->_productId = "Aiad";
   shared_ptr<POP> gatewayClient = make_shared<POP>();
   this->_spi = gatewayClient;
-  this->_endpointRule = "";
+  this->_endpointRule = "regional";
+  this->_endpointMap = json({
+    {"cn-shanghai" , "aiadinner-pre.cn-shanghai.aliyuncs.com"}
+  }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("aiad", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
 }
@@ -41,9 +44,10 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary 批量查询媒资详情并列出忽略项
+ * @summary Queries the details of up to 100 media assets in a batch and lists the ignored items.
  *
- * @description MediaIds 可为空列表；最多 100 个。不可见、无效或已删除的媒资进入 IgnoredList，不代表整次请求失败。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。
+ * @description Queries up to 100 items at a time. If an empty array is passed, both MediaInfos and IgnoredList are empty. If some media assets are not found, deleted, inaccessible, or temporarily unavailable, their IDs may appear in IgnoredList, and the remaining visible results are returned as usual.
+ * When the original asset is available and watermark processing information exists, the outer MediaId identifies the original asset, and Watermark.Status indicates whether the watermark is being processed, available, or failed. Read the file URL of the watermarked version only when the status is SUCCESS. File and cover URLs are temporary. Query them again after they expire.
  *
  * @param tmpReq BatchGetMediaInfosRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -80,9 +84,10 @@ BatchGetMediaInfosResponse Client::batchGetMediaInfosWithOptions(const BatchGetM
 }
 
 /**
- * @summary 批量查询媒资详情并列出忽略项
+ * @summary Queries the details of up to 100 media assets in a batch and lists the ignored items.
  *
- * @description MediaIds 可为空列表；最多 100 个。不可见、无效或已删除的媒资进入 IgnoredList，不代表整次请求失败。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。
+ * @description Queries up to 100 items at a time. If an empty array is passed, both MediaInfos and IgnoredList are empty. If some media assets are not found, deleted, inaccessible, or temporarily unavailable, their IDs may appear in IgnoredList, and the remaining visible results are returned as usual.
+ * When the original asset is available and watermark processing information exists, the outer MediaId identifies the original asset, and Watermark.Status indicates whether the watermark is being processed, available, or failed. Read the file URL of the watermarked version only when the status is SUCCESS. File and cover URLs are temporary. Query them again after they expire.
  *
  * @param request BatchGetMediaInfosRequest
  * @return BatchGetMediaInfosResponse
@@ -93,9 +98,9 @@ BatchGetMediaInfosResponse Client::batchGetMediaInfos(const BatchGetMediaInfosRe
 }
 
 /**
- * @summary 确认直传文件并登记上传媒资
+ * @summary Confirms a directly uploaded file and registers the uploaded media asset.
  *
- * @description 必须先完成实际 OSS 上传。服务端验证文件并登记媒资；成功返回不等于所有异步媒资处理已完成。
+ * @description After you upload a file to OSS, confirm the upload by using the `UploadRecordId`. The media asset is available for use once it is ready.
  *
  * @param request ConfirmUploadRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -126,9 +131,9 @@ ConfirmUploadResponse Client::confirmUploadWithOptions(const ConfirmUploadReques
 }
 
 /**
- * @summary 确认直传文件并登记上传媒资
+ * @summary Confirms a directly uploaded file and registers the uploaded media asset.
  *
- * @description 必须先完成实际 OSS 上传。服务端验证文件并登记媒资；成功返回不等于所有异步媒资处理已完成。
+ * @description After you upload a file to OSS, confirm the upload by using the `UploadRecordId`. The media asset is available for use once it is ready.
  *
  * @param request ConfirmUploadRequest
  * @return ConfirmUploadResponse
@@ -139,9 +144,9 @@ ConfirmUploadResponse Client::confirmUpload(const ConfirmUploadRequest &request)
 }
 
 /**
- * @summary 申请文件直传 OSS 的临时凭证
+ * @summary Obtains temporary credentials for uploading files directly to OSS.
  *
- * @description 只返回临时上传凭证及 UploadRecordId，不代表文件已上传。前端/客户端直传完成后调用 ConfirmUpload。响应含临时 AK/SK/STS，沿用旧包 responseLog=false。
+ * @description Use the temporary credentials provided by this operation to upload a file to OSS, and then call ConfirmUpload to confirm the upload.
  *
  * @param request CreateOssUploadRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -184,9 +189,9 @@ CreateOssUploadResponse Client::createOssUploadWithOptions(const CreateOssUpload
 }
 
 /**
- * @summary 申请文件直传 OSS 的临时凭证
+ * @summary Obtains temporary credentials for uploading files directly to OSS.
  *
- * @description 只返回临时上传凭证及 UploadRecordId，不代表文件已上传。前端/客户端直传完成后调用 ConfirmUpload。响应含临时 AK/SK/STS，沿用旧包 responseLog=false。
+ * @description Use the temporary credentials provided by this operation to upload a file to OSS, and then call ConfirmUpload to confirm the upload.
  *
  * @param request CreateOssUploadRequest
  * @return CreateOssUploadResponse
@@ -197,9 +202,63 @@ CreateOssUploadResponse Client::createOssUpload(const CreateOssUploadRequest &re
 }
 
 /**
- * @summary 查询单个媒资详细信息
+ * @summary Queries the video generation parameters, super-resolution configurations, task status, and final video by task ID.
  *
- * @description 按 ID 查询详情；不存在或不可访问时 ResourceNotFound。与列表查询不同，不能以列表曾出现推断详情必然存在。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。
+ * @description Queries a task submitted by calling SubmitAiGenerationWithSuperResolutionJob.
+ *
+ * @param request GetAiGenerationWithSuperResolutionJobRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAiGenerationWithSuperResolutionJobResponse
+ */
+GetAiGenerationWithSuperResolutionJobResponse Client::getAiGenerationWithSuperResolutionJobWithOptions(const GetAiGenerationWithSuperResolutionJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasJobId()) {
+    query["JobId"] = request.getJobId();
+  }
+
+  if (!!request.hasTeamId()) {
+    query["TeamId"] = request.getTeamId();
+  }
+
+  if (!!request.hasYikeLang()) {
+    query["YikeLang"] = request.getYikeLang();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAiGenerationWithSuperResolutionJob"},
+    {"version" , "2026-10-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAiGenerationWithSuperResolutionJobResponse>();
+}
+
+/**
+ * @summary Queries the video generation parameters, super-resolution configurations, task status, and final video by task ID.
+ *
+ * @description Queries a task submitted by calling SubmitAiGenerationWithSuperResolutionJob.
+ *
+ * @param request GetAiGenerationWithSuperResolutionJobRequest
+ * @return GetAiGenerationWithSuperResolutionJobResponse
+ */
+GetAiGenerationWithSuperResolutionJobResponse Client::getAiGenerationWithSuperResolutionJob(const GetAiGenerationWithSuperResolutionJobRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getAiGenerationWithSuperResolutionJobWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the details of a single media asset.
+ *
+ * @description Queries a specified media asset. Returns `ResourceNotFound` if the media asset does not exist or you do not have permission to access it.
  *
  * @param request GetMediaInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -230,9 +289,9 @@ GetMediaInfoResponse Client::getMediaInfoWithOptions(const GetMediaInfoRequest &
 }
 
 /**
- * @summary 查询单个媒资详细信息
+ * @summary Queries the details of a single media asset.
  *
- * @description 按 ID 查询详情；不存在或不可访问时 ResourceNotFound。与列表查询不同，不能以列表曾出现推断详情必然存在。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。
+ * @description Queries a specified media asset. Returns `ResourceNotFound` if the media asset does not exist or you do not have permission to access it.
  *
  * @param request GetMediaInfoRequest
  * @return GetMediaInfoResponse
@@ -243,9 +302,9 @@ GetMediaInfoResponse Client::getMediaInfo(const GetMediaInfoRequest &request) {
 }
 
 /**
- * @summary 查询视频横竖屏转换任务
+ * @summary Queries video orientation conversion tasks.
  *
- * @description 查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。
+ * @description Queries the progress and output video of a video orientation conversion task by job ID.
  *
  * @param request GetVideoAutoFlipJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -280,9 +339,9 @@ GetVideoAutoFlipJobResponse Client::getVideoAutoFlipJobWithOptions(const GetVide
 }
 
 /**
- * @summary 查询视频横竖屏转换任务
+ * @summary Queries video orientation conversion tasks.
  *
- * @description 查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。
+ * @description Queries the progress and output video of a video orientation conversion task by job ID.
  *
  * @param request GetVideoAutoFlipJobRequest
  * @return GetVideoAutoFlipJobResponse
@@ -293,9 +352,139 @@ GetVideoAutoFlipJobResponse Client::getVideoAutoFlipJob(const GetVideoAutoFlipJo
 }
 
 /**
- * @summary 分页查询视频横竖屏转换任务
+ * @summary Queries the super-resolution progress, processing parameters, and output video of an existing video by job ID.
  *
- * @description 分页查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。
+ * @description Queries the video super-resolution processing progress and output video by job ID.
+ *
+ * @param request GetVideoSuperResolutionJobRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetVideoSuperResolutionJobResponse
+ */
+GetVideoSuperResolutionJobResponse Client::getVideoSuperResolutionJobWithOptions(const GetVideoSuperResolutionJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasJobId()) {
+    query["JobId"] = request.getJobId();
+  }
+
+  if (!!request.hasTeamId()) {
+    query["TeamId"] = request.getTeamId();
+  }
+
+  if (!!request.hasYikeLang()) {
+    query["YikeLang"] = request.getYikeLang();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetVideoSuperResolutionJob"},
+    {"version" , "2026-10-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetVideoSuperResolutionJobResponse>();
+}
+
+/**
+ * @summary Queries the super-resolution progress, processing parameters, and output video of an existing video by job ID.
+ *
+ * @description Queries the video super-resolution processing progress and output video by job ID.
+ *
+ * @param request GetVideoSuperResolutionJobRequest
+ * @return GetVideoSuperResolutionJobResponse
+ */
+GetVideoSuperResolutionJobResponse Client::getVideoSuperResolutionJob(const GetVideoSuperResolutionJobRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getVideoSuperResolutionJobWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries video generation and super-resolution tasks filtered by status and creation time, and returns the results in descending order of creation time.
+ *
+ * @description You can filter tasks by multiple statuses simultaneously. To query only completed tasks, set Statuses to ["Finished"].
+ *
+ * @param tmpReq ListAiGenerationWithSuperResolutionJobRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAiGenerationWithSuperResolutionJobResponse
+ */
+ListAiGenerationWithSuperResolutionJobResponse Client::listAiGenerationWithSuperResolutionJobWithOptions(const ListAiGenerationWithSuperResolutionJobRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListAiGenerationWithSuperResolutionJobShrinkRequest request = ListAiGenerationWithSuperResolutionJobShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasStatuses()) {
+    request.setStatusesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getStatuses(), "Statuses", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasEndTime()) {
+    query["EndTime"] = request.getEndTime();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasStartTime()) {
+    query["StartTime"] = request.getStartTime();
+  }
+
+  if (!!request.hasStatusesShrink()) {
+    query["Statuses"] = request.getStatusesShrink();
+  }
+
+  if (!!request.hasTeamId()) {
+    query["TeamId"] = request.getTeamId();
+  }
+
+  if (!!request.hasYikeLang()) {
+    query["YikeLang"] = request.getYikeLang();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAiGenerationWithSuperResolutionJob"},
+    {"version" , "2026-10-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAiGenerationWithSuperResolutionJobResponse>();
+}
+
+/**
+ * @summary Queries video generation and super-resolution tasks filtered by status and creation time, and returns the results in descending order of creation time.
+ *
+ * @description You can filter tasks by multiple statuses simultaneously. To query only completed tasks, set Statuses to ["Finished"].
+ *
+ * @param request ListAiGenerationWithSuperResolutionJobRequest
+ * @return ListAiGenerationWithSuperResolutionJobResponse
+ */
+ListAiGenerationWithSuperResolutionJobResponse Client::listAiGenerationWithSuperResolutionJob(const ListAiGenerationWithSuperResolutionJobRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listAiGenerationWithSuperResolutionJobWithOptions(request, runtime);
+}
+
+/**
+ * @summary Performs a paged query on video landscape-to-portrait transform nodes and returns the results with paging.
+ *
+ * @description Filters video landscape-to-portrait conversion tasks by status and returns the results by page.
  *
  * @param request ListVideoAutoFlipJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -338,9 +527,9 @@ ListVideoAutoFlipJobResponse Client::listVideoAutoFlipJobWithOptions(const ListV
 }
 
 /**
- * @summary 分页查询视频横竖屏转换任务
+ * @summary Performs a paged query on video landscape-to-portrait transform nodes and returns the results with paging.
  *
- * @description 分页查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。
+ * @description Filters video landscape-to-portrait conversion tasks by status and returns the results by page.
  *
  * @param request ListVideoAutoFlipJobRequest
  * @return ListVideoAutoFlipJobResponse
@@ -351,9 +540,167 @@ ListVideoAutoFlipJobResponse Client::listVideoAutoFlipJob(const ListVideoAutoFli
 }
 
 /**
- * @summary 提交视频智能横竖屏转换
+ * @summary Queries existing super resolution jobs by status with paging and returns them in descending order of creation time.
  *
- * @description 输入 MediaId，OutputWidth/OutputHeight 为必填正整数。UserData 不支持 NotifyAddress。任务完成后输出媒资仍应按媒资可用状态使用。
+ * @description Filters video super resolution jobs by status and returns the results by paging.
+ *
+ * @param request ListVideoSuperResolutionJobRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListVideoSuperResolutionJobResponse
+ */
+ListVideoSuperResolutionJobResponse Client::listVideoSuperResolutionJobWithOptions(const ListVideoSuperResolutionJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasStatus()) {
+    query["Status"] = request.getStatus();
+  }
+
+  if (!!request.hasTeamId()) {
+    query["TeamId"] = request.getTeamId();
+  }
+
+  if (!!request.hasYikeLang()) {
+    query["YikeLang"] = request.getYikeLang();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListVideoSuperResolutionJob"},
+    {"version" , "2026-10-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListVideoSuperResolutionJobResponse>();
+}
+
+/**
+ * @summary Queries existing super resolution jobs by status with paging and returns them in descending order of creation time.
+ *
+ * @description Filters video super resolution jobs by status and returns the results by paging.
+ *
+ * @param request ListVideoSuperResolutionJobRequest
+ * @return ListVideoSuperResolutionJobResponse
+ */
+ListVideoSuperResolutionJobResponse Client::listVideoSuperResolutionJob(const ListVideoSuperResolutionJobRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listVideoSuperResolutionJobWithOptions(request, runtime);
+}
+
+/**
+ * @summary Generates a video based on a prompt and optional materials, and then applies Video Ultra HD super resolution to the video to a specified short-side resolution.
+ *
+ * @description Select a HappyWan or Wan 3.0 series model to generate the original video. Use Resolution to specify the resolution of the original video, and use SuperResolution.TargetResolution to specify the number of pixels for the short side of the final video.
+ *
+ * @param tmpReq SubmitAiGenerationWithSuperResolutionJobRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitAiGenerationWithSuperResolutionJobResponse
+ */
+SubmitAiGenerationWithSuperResolutionJobResponse Client::submitAiGenerationWithSuperResolutionJobWithOptions(const SubmitAiGenerationWithSuperResolutionJobRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  SubmitAiGenerationWithSuperResolutionJobShrinkRequest request = SubmitAiGenerationWithSuperResolutionJobShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasInputAssets()) {
+    request.setInputAssetsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getInputAssets(), "InputAssets", "json"));
+  }
+
+  if (!!tmpReq.hasJobParams()) {
+    request.setJobParamsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getJobParams(), "JobParams", "json"));
+  }
+
+  if (!!tmpReq.hasSuperResolution()) {
+    request.setSuperResolutionShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSuperResolution(), "SuperResolution", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAspectRatio()) {
+    query["AspectRatio"] = request.getAspectRatio();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasDuration()) {
+    query["Duration"] = request.getDuration();
+  }
+
+  if (!!request.hasInputAssetsShrink()) {
+    query["InputAssets"] = request.getInputAssetsShrink();
+  }
+
+  if (!!request.hasJobParamsShrink()) {
+    query["JobParams"] = request.getJobParamsShrink();
+  }
+
+  if (!!request.hasJobType()) {
+    query["JobType"] = request.getJobType();
+  }
+
+  if (!!request.hasModel()) {
+    query["Model"] = request.getModel();
+  }
+
+  if (!!request.hasPrompt()) {
+    query["Prompt"] = request.getPrompt();
+  }
+
+  if (!!request.hasResolution()) {
+    query["Resolution"] = request.getResolution();
+  }
+
+  if (!!request.hasSuperResolutionShrink()) {
+    query["SuperResolution"] = request.getSuperResolutionShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SubmitAiGenerationWithSuperResolutionJob"},
+    {"version" , "2026-10-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitAiGenerationWithSuperResolutionJobResponse>();
+}
+
+/**
+ * @summary Generates a video based on a prompt and optional materials, and then applies Video Ultra HD super resolution to the video to a specified short-side resolution.
+ *
+ * @description Select a HappyWan or Wan 3.0 series model to generate the original video. Use Resolution to specify the resolution of the original video, and use SuperResolution.TargetResolution to specify the number of pixels for the short side of the final video.
+ *
+ * @param request SubmitAiGenerationWithSuperResolutionJobRequest
+ * @return SubmitAiGenerationWithSuperResolutionJobResponse
+ */
+SubmitAiGenerationWithSuperResolutionJobResponse Client::submitAiGenerationWithSuperResolutionJob(const SubmitAiGenerationWithSuperResolutionJobRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return submitAiGenerationWithSuperResolutionJobWithOptions(request, runtime);
+}
+
+/**
+ * @summary Submits an intelligent landscape-to-portrait video conversion job.
+ *
+ * @description Specifies the source video and output dimensions. After the job is completed, you can use the returned media asset ID to query the video.
  *
  * @param request SubmitVideoAutoFlipJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -400,9 +747,9 @@ SubmitVideoAutoFlipJobResponse Client::submitVideoAutoFlipJobWithOptions(const S
 }
 
 /**
- * @summary 提交视频智能横竖屏转换
+ * @summary Submits an intelligent landscape-to-portrait video conversion job.
  *
- * @description 输入 MediaId，OutputWidth/OutputHeight 为必填正整数。UserData 不支持 NotifyAddress。任务完成后输出媒资仍应按媒资可用状态使用。
+ * @description Specifies the source video and output dimensions. After the job is completed, you can use the returned media asset ID to query the video.
  *
  * @param request SubmitVideoAutoFlipJobRequest
  * @return SubmitVideoAutoFlipJobResponse
@@ -410,6 +757,72 @@ SubmitVideoAutoFlipJobResponse Client::submitVideoAutoFlipJobWithOptions(const S
 SubmitVideoAutoFlipJobResponse Client::submitVideoAutoFlipJob(const SubmitVideoAutoFlipJobRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return submitVideoAutoFlipJobWithOptions(request, runtime);
+}
+
+/**
+ * @summary Submits a super-resolution task for a registered video and returns a task ID for querying the processing progress and the output video.
+ *
+ * @description By default, the short side of the output video is 1080 pixels and the algorithm is standard. If you select pro, you can specify the enhancement strength, which defaults to mid. If you select standard, omit Strength.
+ *
+ * @param request SubmitVideoSuperResolutionJobRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitVideoSuperResolutionJobResponse
+ */
+SubmitVideoSuperResolutionJobResponse Client::submitVideoSuperResolutionJobWithOptions(const SubmitVideoSuperResolutionJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAlgoType()) {
+    query["AlgoType"] = request.getAlgoType();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasMediaId()) {
+    query["MediaId"] = request.getMediaId();
+  }
+
+  if (!!request.hasStrength()) {
+    query["Strength"] = request.getStrength();
+  }
+
+  if (!!request.hasTargetResolution()) {
+    query["TargetResolution"] = request.getTargetResolution();
+  }
+
+  if (!!request.hasUserData()) {
+    query["UserData"] = request.getUserData();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SubmitVideoSuperResolutionJob"},
+    {"version" , "2026-10-22"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitVideoSuperResolutionJobResponse>();
+}
+
+/**
+ * @summary Submits a super-resolution task for a registered video and returns a task ID for querying the processing progress and the output video.
+ *
+ * @description By default, the short side of the output video is 1080 pixels and the algorithm is standard. If you select pro, you can specify the enhancement strength, which defaults to mid. If you select standard, omit Strength.
+ *
+ * @param request SubmitVideoSuperResolutionJobRequest
+ * @return SubmitVideoSuperResolutionJobResponse
+ */
+SubmitVideoSuperResolutionJobResponse Client::submitVideoSuperResolutionJob(const SubmitVideoSuperResolutionJobRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return submitVideoSuperResolutionJobWithOptions(request, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace Aiad20261022

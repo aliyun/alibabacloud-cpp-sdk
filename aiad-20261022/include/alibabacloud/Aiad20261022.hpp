@@ -21,9 +21,10 @@ namespace Aiad20261022
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary 批量查询媒资详情并列出忽略项
+       * @summary Queries the details of up to 100 media assets in a batch and lists the ignored items.
        *
-       * @description MediaIds 可为空列表；最多 100 个。不可见、无效或已删除的媒资进入 IgnoredList，不代表整次请求失败。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。
+       * @description Queries up to 100 items at a time. If an empty array is passed, both MediaInfos and IgnoredList are empty. If some media assets are not found, deleted, inaccessible, or temporarily unavailable, their IDs may appear in IgnoredList, and the remaining visible results are returned as usual.
+       * When the original asset is available and watermark processing information exists, the outer MediaId identifies the original asset, and Watermark.Status indicates whether the watermark is being processed, available, or failed. Read the file URL of the watermarked version only when the status is SUCCESS. File and cover URLs are temporary. Query them again after they expire.
        *
        * @param tmpReq BatchGetMediaInfosRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -32,9 +33,10 @@ namespace Aiad20261022
       Models::BatchGetMediaInfosResponse batchGetMediaInfosWithOptions(const Models::BatchGetMediaInfosRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 批量查询媒资详情并列出忽略项
+       * @summary Queries the details of up to 100 media assets in a batch and lists the ignored items.
        *
-       * @description MediaIds 可为空列表；最多 100 个。不可见、无效或已删除的媒资进入 IgnoredList，不代表整次请求失败。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。
+       * @description Queries up to 100 items at a time. If an empty array is passed, both MediaInfos and IgnoredList are empty. If some media assets are not found, deleted, inaccessible, or temporarily unavailable, their IDs may appear in IgnoredList, and the remaining visible results are returned as usual.
+       * When the original asset is available and watermark processing information exists, the outer MediaId identifies the original asset, and Watermark.Status indicates whether the watermark is being processed, available, or failed. Read the file URL of the watermarked version only when the status is SUCCESS. File and cover URLs are temporary. Query them again after they expire.
        *
        * @param request BatchGetMediaInfosRequest
        * @return BatchGetMediaInfosResponse
@@ -42,9 +44,9 @@ namespace Aiad20261022
       Models::BatchGetMediaInfosResponse batchGetMediaInfos(const Models::BatchGetMediaInfosRequest &request);
 
       /**
-       * @summary 确认直传文件并登记上传媒资
+       * @summary Confirms a directly uploaded file and registers the uploaded media asset.
        *
-       * @description 必须先完成实际 OSS 上传。服务端验证文件并登记媒资；成功返回不等于所有异步媒资处理已完成。
+       * @description After you upload a file to OSS, confirm the upload by using the `UploadRecordId`. The media asset is available for use once it is ready.
        *
        * @param request ConfirmUploadRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -53,9 +55,9 @@ namespace Aiad20261022
       Models::ConfirmUploadResponse confirmUploadWithOptions(const Models::ConfirmUploadRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 确认直传文件并登记上传媒资
+       * @summary Confirms a directly uploaded file and registers the uploaded media asset.
        *
-       * @description 必须先完成实际 OSS 上传。服务端验证文件并登记媒资；成功返回不等于所有异步媒资处理已完成。
+       * @description After you upload a file to OSS, confirm the upload by using the `UploadRecordId`. The media asset is available for use once it is ready.
        *
        * @param request ConfirmUploadRequest
        * @return ConfirmUploadResponse
@@ -63,9 +65,9 @@ namespace Aiad20261022
       Models::ConfirmUploadResponse confirmUpload(const Models::ConfirmUploadRequest &request);
 
       /**
-       * @summary 申请文件直传 OSS 的临时凭证
+       * @summary Obtains temporary credentials for uploading files directly to OSS.
        *
-       * @description 只返回临时上传凭证及 UploadRecordId，不代表文件已上传。前端/客户端直传完成后调用 ConfirmUpload。响应含临时 AK/SK/STS，沿用旧包 responseLog=false。
+       * @description Use the temporary credentials provided by this operation to upload a file to OSS, and then call ConfirmUpload to confirm the upload.
        *
        * @param request CreateOssUploadRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -74,9 +76,9 @@ namespace Aiad20261022
       Models::CreateOssUploadResponse createOssUploadWithOptions(const Models::CreateOssUploadRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 申请文件直传 OSS 的临时凭证
+       * @summary Obtains temporary credentials for uploading files directly to OSS.
        *
-       * @description 只返回临时上传凭证及 UploadRecordId，不代表文件已上传。前端/客户端直传完成后调用 ConfirmUpload。响应含临时 AK/SK/STS，沿用旧包 responseLog=false。
+       * @description Use the temporary credentials provided by this operation to upload a file to OSS, and then call ConfirmUpload to confirm the upload.
        *
        * @param request CreateOssUploadRequest
        * @return CreateOssUploadResponse
@@ -84,9 +86,30 @@ namespace Aiad20261022
       Models::CreateOssUploadResponse createOssUpload(const Models::CreateOssUploadRequest &request);
 
       /**
-       * @summary 查询单个媒资详细信息
+       * @summary Queries the video generation parameters, super-resolution configurations, task status, and final video by task ID.
        *
-       * @description 按 ID 查询详情；不存在或不可访问时 ResourceNotFound。与列表查询不同，不能以列表曾出现推断详情必然存在。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。
+       * @description Queries a task submitted by calling SubmitAiGenerationWithSuperResolutionJob.
+       *
+       * @param request GetAiGenerationWithSuperResolutionJobRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAiGenerationWithSuperResolutionJobResponse
+       */
+      Models::GetAiGenerationWithSuperResolutionJobResponse getAiGenerationWithSuperResolutionJobWithOptions(const Models::GetAiGenerationWithSuperResolutionJobRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the video generation parameters, super-resolution configurations, task status, and final video by task ID.
+       *
+       * @description Queries a task submitted by calling SubmitAiGenerationWithSuperResolutionJob.
+       *
+       * @param request GetAiGenerationWithSuperResolutionJobRequest
+       * @return GetAiGenerationWithSuperResolutionJobResponse
+       */
+      Models::GetAiGenerationWithSuperResolutionJobResponse getAiGenerationWithSuperResolutionJob(const Models::GetAiGenerationWithSuperResolutionJobRequest &request);
+
+      /**
+       * @summary Queries the details of a single media asset.
+       *
+       * @description Queries a specified media asset. Returns `ResourceNotFound` if the media asset does not exist or you do not have permission to access it.
        *
        * @param request GetMediaInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -95,9 +118,9 @@ namespace Aiad20261022
       Models::GetMediaInfoResponse getMediaInfoWithOptions(const Models::GetMediaInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询单个媒资详细信息
+       * @summary Queries the details of a single media asset.
        *
-       * @description 按 ID 查询详情；不存在或不可访问时 ResourceNotFound。与列表查询不同，不能以列表曾出现推断详情必然存在。 水印功能启用且有记录时，POP 保留原始媒资/原始 MediaId，并可能附加 Watermark 状态与可用水印信息；无记录或未启用时不出现 Watermark。GetCreativeJob 的 Watermark 仅含状态/媒资 ID/错误，不交付 URL。
+       * @description Queries a specified media asset. Returns `ResourceNotFound` if the media asset does not exist or you do not have permission to access it.
        *
        * @param request GetMediaInfoRequest
        * @return GetMediaInfoResponse
@@ -105,9 +128,9 @@ namespace Aiad20261022
       Models::GetMediaInfoResponse getMediaInfo(const Models::GetMediaInfoRequest &request);
 
       /**
-       * @summary 查询视频横竖屏转换任务
+       * @summary Queries video orientation conversion tasks.
        *
-       * @description 查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。
+       * @description Queries the progress and output video of a video orientation conversion task by job ID.
        *
        * @param request GetVideoAutoFlipJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -116,9 +139,9 @@ namespace Aiad20261022
       Models::GetVideoAutoFlipJobResponse getVideoAutoFlipJobWithOptions(const Models::GetVideoAutoFlipJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询视频横竖屏转换任务
+       * @summary Queries video orientation conversion tasks.
        *
-       * @description 查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。
+       * @description Queries the progress and output video of a video orientation conversion task by job ID.
        *
        * @param request GetVideoAutoFlipJobRequest
        * @return GetVideoAutoFlipJobResponse
@@ -126,9 +149,51 @@ namespace Aiad20261022
       Models::GetVideoAutoFlipJobResponse getVideoAutoFlipJob(const Models::GetVideoAutoFlipJobRequest &request);
 
       /**
-       * @summary 分页查询视频横竖屏转换任务
+       * @summary Queries the super-resolution progress, processing parameters, and output video of an existing video by job ID.
        *
-       * @description 分页查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。
+       * @description Queries the video super-resolution processing progress and output video by job ID.
+       *
+       * @param request GetVideoSuperResolutionJobRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetVideoSuperResolutionJobResponse
+       */
+      Models::GetVideoSuperResolutionJobResponse getVideoSuperResolutionJobWithOptions(const Models::GetVideoSuperResolutionJobRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the super-resolution progress, processing parameters, and output video of an existing video by job ID.
+       *
+       * @description Queries the video super-resolution processing progress and output video by job ID.
+       *
+       * @param request GetVideoSuperResolutionJobRequest
+       * @return GetVideoSuperResolutionJobResponse
+       */
+      Models::GetVideoSuperResolutionJobResponse getVideoSuperResolutionJob(const Models::GetVideoSuperResolutionJobRequest &request);
+
+      /**
+       * @summary Queries video generation and super-resolution tasks filtered by status and creation time, and returns the results in descending order of creation time.
+       *
+       * @description You can filter tasks by multiple statuses simultaneously. To query only completed tasks, set Statuses to ["Finished"].
+       *
+       * @param tmpReq ListAiGenerationWithSuperResolutionJobRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAiGenerationWithSuperResolutionJobResponse
+       */
+      Models::ListAiGenerationWithSuperResolutionJobResponse listAiGenerationWithSuperResolutionJobWithOptions(const Models::ListAiGenerationWithSuperResolutionJobRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries video generation and super-resolution tasks filtered by status and creation time, and returns the results in descending order of creation time.
+       *
+       * @description You can filter tasks by multiple statuses simultaneously. To query only completed tasks, set Statuses to ["Finished"].
+       *
+       * @param request ListAiGenerationWithSuperResolutionJobRequest
+       * @return ListAiGenerationWithSuperResolutionJobResponse
+       */
+      Models::ListAiGenerationWithSuperResolutionJobResponse listAiGenerationWithSuperResolutionJob(const Models::ListAiGenerationWithSuperResolutionJobRequest &request);
+
+      /**
+       * @summary Performs a paged query on video landscape-to-portrait transform nodes and returns the results with paging.
+       *
+       * @description Filters video landscape-to-portrait conversion tasks by status and returns the results by page.
        *
        * @param request ListVideoAutoFlipJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -137,9 +202,9 @@ namespace Aiad20261022
       Models::ListVideoAutoFlipJobResponse listVideoAutoFlipJobWithOptions(const Models::ListVideoAutoFlipJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 分页查询视频横竖屏转换任务
+       * @summary Performs a paged query on video landscape-to-portrait transform nodes and returns the results with paging.
        *
-       * @description 分页查询视频横竖屏转换任务。字段结构以本页契约为准；请求成功与异步业务成功需分别判断。
+       * @description Filters video landscape-to-portrait conversion tasks by status and returns the results by page.
        *
        * @param request ListVideoAutoFlipJobRequest
        * @return ListVideoAutoFlipJobResponse
@@ -147,9 +212,51 @@ namespace Aiad20261022
       Models::ListVideoAutoFlipJobResponse listVideoAutoFlipJob(const Models::ListVideoAutoFlipJobRequest &request);
 
       /**
-       * @summary 提交视频智能横竖屏转换
+       * @summary Queries existing super resolution jobs by status with paging and returns them in descending order of creation time.
        *
-       * @description 输入 MediaId，OutputWidth/OutputHeight 为必填正整数。UserData 不支持 NotifyAddress。任务完成后输出媒资仍应按媒资可用状态使用。
+       * @description Filters video super resolution jobs by status and returns the results by paging.
+       *
+       * @param request ListVideoSuperResolutionJobRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListVideoSuperResolutionJobResponse
+       */
+      Models::ListVideoSuperResolutionJobResponse listVideoSuperResolutionJobWithOptions(const Models::ListVideoSuperResolutionJobRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries existing super resolution jobs by status with paging and returns them in descending order of creation time.
+       *
+       * @description Filters video super resolution jobs by status and returns the results by paging.
+       *
+       * @param request ListVideoSuperResolutionJobRequest
+       * @return ListVideoSuperResolutionJobResponse
+       */
+      Models::ListVideoSuperResolutionJobResponse listVideoSuperResolutionJob(const Models::ListVideoSuperResolutionJobRequest &request);
+
+      /**
+       * @summary Generates a video based on a prompt and optional materials, and then applies Video Ultra HD super resolution to the video to a specified short-side resolution.
+       *
+       * @description Select a HappyWan or Wan 3.0 series model to generate the original video. Use Resolution to specify the resolution of the original video, and use SuperResolution.TargetResolution to specify the number of pixels for the short side of the final video.
+       *
+       * @param tmpReq SubmitAiGenerationWithSuperResolutionJobRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SubmitAiGenerationWithSuperResolutionJobResponse
+       */
+      Models::SubmitAiGenerationWithSuperResolutionJobResponse submitAiGenerationWithSuperResolutionJobWithOptions(const Models::SubmitAiGenerationWithSuperResolutionJobRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Generates a video based on a prompt and optional materials, and then applies Video Ultra HD super resolution to the video to a specified short-side resolution.
+       *
+       * @description Select a HappyWan or Wan 3.0 series model to generate the original video. Use Resolution to specify the resolution of the original video, and use SuperResolution.TargetResolution to specify the number of pixels for the short side of the final video.
+       *
+       * @param request SubmitAiGenerationWithSuperResolutionJobRequest
+       * @return SubmitAiGenerationWithSuperResolutionJobResponse
+       */
+      Models::SubmitAiGenerationWithSuperResolutionJobResponse submitAiGenerationWithSuperResolutionJob(const Models::SubmitAiGenerationWithSuperResolutionJobRequest &request);
+
+      /**
+       * @summary Submits an intelligent landscape-to-portrait video conversion job.
+       *
+       * @description Specifies the source video and output dimensions. After the job is completed, you can use the returned media asset ID to query the video.
        *
        * @param request SubmitVideoAutoFlipJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -158,14 +265,35 @@ namespace Aiad20261022
       Models::SubmitVideoAutoFlipJobResponse submitVideoAutoFlipJobWithOptions(const Models::SubmitVideoAutoFlipJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 提交视频智能横竖屏转换
+       * @summary Submits an intelligent landscape-to-portrait video conversion job.
        *
-       * @description 输入 MediaId，OutputWidth/OutputHeight 为必填正整数。UserData 不支持 NotifyAddress。任务完成后输出媒资仍应按媒资可用状态使用。
+       * @description Specifies the source video and output dimensions. After the job is completed, you can use the returned media asset ID to query the video.
        *
        * @param request SubmitVideoAutoFlipJobRequest
        * @return SubmitVideoAutoFlipJobResponse
        */
       Models::SubmitVideoAutoFlipJobResponse submitVideoAutoFlipJob(const Models::SubmitVideoAutoFlipJobRequest &request);
+
+      /**
+       * @summary Submits a super-resolution task for a registered video and returns a task ID for querying the processing progress and the output video.
+       *
+       * @description By default, the short side of the output video is 1080 pixels and the algorithm is standard. If you select pro, you can specify the enhancement strength, which defaults to mid. If you select standard, omit Strength.
+       *
+       * @param request SubmitVideoSuperResolutionJobRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SubmitVideoSuperResolutionJobResponse
+       */
+      Models::SubmitVideoSuperResolutionJobResponse submitVideoSuperResolutionJobWithOptions(const Models::SubmitVideoSuperResolutionJobRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Submits a super-resolution task for a registered video and returns a task ID for querying the processing progress and the output video.
+       *
+       * @description By default, the short side of the output video is 1080 pixels and the algorithm is standard. If you select pro, you can specify the enhancement strength, which defaults to mid. If you select standard, omit Strength.
+       *
+       * @param request SubmitVideoSuperResolutionJobRequest
+       * @return SubmitVideoSuperResolutionJobResponse
+       */
+      Models::SubmitVideoSuperResolutionJobResponse submitVideoSuperResolutionJob(const Models::SubmitVideoSuperResolutionJobRequest &request);
   };
 } // namespace AlibabaCloud
 } // namespace Aiad20261022

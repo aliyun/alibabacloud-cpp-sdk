@@ -116,11 +116,11 @@ namespace Models
 
 
       protected:
-        // 产物视频的新媒资 ID；作为产物持久标识保存。
+        // The new media asset ID of the output video. This ID is saved as a persistent identifier for the output.
         // 
         // This parameter is required.
         shared_ptr<string> mediaId_ {};
-        // 产物播放/下载签名 URL，每次查询从媒资服务获取。不要持久化；媒资不可用或地址查询失败时为 null，可稍后重查或通过 MediaId 查询。
+        // The temporary playback or download URL of the output. If the media asset is temporarily unavailable, you can query it again later by using MediaId.
         shared_ptr<string> mediaUrl_ {};
       };
 
@@ -229,53 +229,53 @@ namespace Models
 
 
     protected:
-      // 当前任务步骤。
+      // The current task step of the node.
       // 
       // This parameter is required.
       shared_ptr<string> currentStep_ {};
-      // 仅 FAILED 时有值，可向用户展示，语言由本次查询的 YikeLang 决定。
+      // The error message that can be displayed to users. This parameter has a value only when the status is FAILED. The language is determined by the YikeLang parameter in the current query.
       shared_ptr<string> displayErrorMessage_ {};
-      // 仅 FAILED 时有值，为任务错误码；不是请求级错误映射的根 ErrorCode。
+      // The error code returned when the task fails.
       shared_ptr<string> errorCode_ {};
-      // 仅 FAILED 时有值，任务失败的英文公共描述。
+      // The common English description of the task failure. This parameter has a value only when the status is FAILED.
       shared_ptr<string> errorMessage_ {};
-      // 创建时间，ISO-8601 UTC 字符串。
+      // The creation time in ISO 8601 format.
       // 
       // This parameter is required.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> gmtCreateTime_ {};
-      // 最近修改时间，ISO-8601 UTC 字符串。
+      // The last update time in ISO 8601 format.
       // 
       // This parameter is required.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> gmtModifiedTime_ {};
-      // 任务业务 ID，由提交接口返回。
+      // The business ID of the task, which is returned by the submit operation.
       // 
       // This parameter is required.
       shared_ptr<string> jobId_ {};
-      // 提交任务时的源视频媒资 ID。
+      // The media asset ID of the source video when the task is submitted.
       // 
       // This parameter is required.
       shared_ptr<string> mediaId_ {};
-      // 输出视频高度（像素），必填正整数；无默认值。不限于竖屏或 9:16 比例。
+      // The height of the output video in pixels. This parameter is required and must be a positive integer. No default value is provided. The height is not limited to portrait mode or a 9:16 aspect ratio.
       // 
       // This parameter is required.
       shared_ptr<int32_t> outputHeight_ {};
-      // 输出视频宽度（像素），必填正整数；无默认值。比例和实际处理能力由下游决定。
+      // The width of the output video in pixels. This parameter is required and must be a positive integer. No default value is provided.
       // 
       // This parameter is required.
       shared_ptr<int32_t> outputWidth_ {};
-      // 仅 Status=FINISHED 时有值，其余为 null。
+      // The task result. This parameter has a value only when Status is FINISHED. Otherwise, the value is null.
       shared_ptr<Job::Result> result_ {};
-      // 仅 FAILED 时有值，true 表示临时性错误；需要重做时换新的 ClientToken 提交，同 token 不复活任务。
+      // Indicates whether the task can be retried. This parameter is provided when the task fails. A value of true indicates that the task can be resubmitted. To re-execute the task, you must use a new ClientToken.
       shared_ptr<bool> retryable_ {};
-      // 业务任务状态。FINISHED 为成功，FAILED 为失败；查询成功不代表任务已成功。
+      // The business status of the task. A value of FINISHED indicates that the task is successful, and a value of FAILED indicates that the task has failed. A successful query response does not indicate that the task is successful. Valid values: CREATED, EXECUTING, FINISHED, and FAILED.
       // 
       // This parameter is required.
       shared_ptr<string> status_ {};
-      // 提交时保存的自定义 JSON 字符串，未传为 null。
+      // The custom JSON string saved during submission. If this parameter is not passed, the value is null.
       shared_ptr<string> userData_ {};
     };
 
@@ -305,15 +305,15 @@ namespace Models
 
 
   protected:
-    // 任务详情。
+    // The task details.
     // 
     // This parameter is required.
     shared_ptr<GetVideoAutoFlipJobResponseBody::Job> job_ {};
-    // 本次请求 ID，由平台生成并由后端回填。
+    // The ID of the request.
     // 
     // This parameter is required.
     shared_ptr<string> requestId_ {};
-    // 成功响应固定为 true
+    // Indicates whether the request is successful. A value of true indicates that the request is successful.
     // 
     // This parameter is required.
     shared_ptr<bool> success_ {};

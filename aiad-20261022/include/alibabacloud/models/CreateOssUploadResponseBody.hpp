@@ -140,33 +140,33 @@ namespace Models
 
 
   protected:
-    // 本次上传专用 STS 临时 AccessKeyId；不得记录到日志。
+    // The temporary AccessKey ID for this upload.
     shared_ptr<string> accessKeyId_ {};
-    // 本次上传专用 STS 临时密钥；不得持久化或记录到日志。
+    // The temporary AccessKey secret for this upload.
     shared_ptr<string> accessKeySecret_ {};
-    // 本次上传目标 Bucket；调用方使用签发结果，不自行指定。
+    // The destination bucket for this upload.
     shared_ptr<string> bucket_ {};
-    // 本次上传目标 OSS Endpoint。
+    // The destination OSS endpoint for this upload.
     shared_ptr<string> endpoint_ {};
-    // 临时上传凭证过期时间。
+    // The expiration time of the temporary upload credential.
     shared_ptr<string> expiration_ {};
-    // 本次上传目标对象键。
+    // The destination object key for this upload.
     shared_ptr<string> objectKey_ {};
-    // 预览临时地址，可能为空。
+    // The temporary URL for preview. This value may be empty.
     shared_ptr<string> previewUrl_ {};
-    // 临时凭证附带的区域，可能为空。
+    // The region associated with the temporary credentials. This value may be empty.
     shared_ptr<string> region_ {};
-    // 本次请求标识。
+    // The ID of the request.
     // 
     // This parameter is required.
     shared_ptr<string> requestId_ {};
-    // 本次上传专用 STS SecurityToken。
+    // The security token that is used together with the temporary access key.
     shared_ptr<string> securityToken_ {};
-    // POP 成功响应固定为 true；由 PopResponseAdvice 在 DTO 外补充。
+    // Indicates whether the request was successful. The value is true if the request is successful.
     // 
     // This parameter is required.
     shared_ptr<bool> success_ {};
-    // 上传记录业务句柄；值是服务端返回的字符串，不是自增主键。
+    // The ID of the upload record. You can use this ID to confirm the upload or reference the file.
     shared_ptr<string> uploadRecordId_ {};
   };
 

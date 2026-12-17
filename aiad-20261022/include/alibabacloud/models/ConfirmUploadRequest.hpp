@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // 上传记录业务句柄；值是服务端返回的字符串，不是自增主键。
+    // The upload record ID, which can be used to confirm the upload or reference the file.
     // 
     // This parameter is required.
     shared_ptr<string> uploadRecordId_ {};
