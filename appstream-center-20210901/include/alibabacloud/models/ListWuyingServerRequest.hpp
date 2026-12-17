@@ -247,13 +247,13 @@ namespace Models
     shared_ptr<int32_t> bizType_ {};
     // The billing method.
     shared_ptr<string> chargeType_ {};
-    // The end time of the creation time range in ISO 8601 format, exclusive.
+    // The end time of the creation time range, in ISO 8601 format. This time is excluded.
     shared_ptr<string> createTimeEnd_ {};
-    // The start time of the creation time range in ISO 8601 format, inclusive.
+    // The start time of the creation time range, in ISO 8601 format. This time is included.
     shared_ptr<string> createTimeStart_ {};
-    // The end time of the expiration time range in ISO 8601 format, exclusive.
+    // The end time of the expiration time range, in ISO 8601 format. This time is excluded.
     shared_ptr<string> expiredTimeEnd_ {};
-    // The start time of the expiration time range in ISO 8601 format, inclusive.
+    // The start time of the expiration time range, in ISO 8601 format. This time is included.
     shared_ptr<string> expiredTimeStart_ {};
     // The image ID.
     shared_ptr<string> imageId_ {};
@@ -269,7 +269,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The product type.
     shared_ptr<string> productType_ {};
-    // The workstation specifications.
+    // The workstation specification.
     shared_ptr<string> serverInstanceType_ {};
     // The workstation status.
     shared_ptr<string> status_ {};

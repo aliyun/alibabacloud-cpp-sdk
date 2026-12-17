@@ -181,7 +181,7 @@ namespace Models
       protected:
         // The start time of the session in ISO 8601 format.
         shared_ptr<string> resourceSessionStartTime_ {};
-        // The ID of the user.
+        // The user ID.
         shared_ptr<string> userId_ {};
       };
 
@@ -197,6 +197,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(ModelName, modelName_);
           DARABONBA_PTR_TO_JSON(ModelServiceInferenceStatus, modelServiceInferenceStatus_);
           DARABONBA_PTR_TO_JSON(OutputModalities, outputModalities_);
+          DARABONBA_ANY_TO_JSON(RunConfig, runConfig_);
           DARABONBA_PTR_TO_JSON(ServedModelName, servedModelName_);
         };
         friend void from_json(const Darabonba::Json& j, ServerModelInfo& obj) { 
@@ -209,6 +210,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(ModelName, modelName_);
           DARABONBA_PTR_FROM_JSON(ModelServiceInferenceStatus, modelServiceInferenceStatus_);
           DARABONBA_PTR_FROM_JSON(OutputModalities, outputModalities_);
+          DARABONBA_ANY_FROM_JSON(RunConfig, runConfig_);
           DARABONBA_PTR_FROM_JSON(ServedModelName, servedModelName_);
         };
         ServerModelInfo() = default ;
@@ -224,7 +226,7 @@ namespace Models
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->inferenceEngine_ == nullptr
         && this->inputModalities_ == nullptr && this->maxModelLen_ == nullptr && this->maxNumSeqs_ == nullptr && this->modelAccessMethod_ == nullptr && this->modelId_ == nullptr
-        && this->modelName_ == nullptr && this->modelServiceInferenceStatus_ == nullptr && this->outputModalities_ == nullptr && this->servedModelName_ == nullptr; };
+        && this->modelName_ == nullptr && this->modelServiceInferenceStatus_ == nullptr && this->outputModalities_ == nullptr && this->runConfig_ == nullptr && this->servedModelName_ == nullptr; };
         // inferenceEngine Field Functions 
         bool hasInferenceEngine() const { return this->inferenceEngine_ != nullptr;};
         void deleteInferenceEngine() { this->inferenceEngine_ = nullptr;};
@@ -292,6 +294,15 @@ namespace Models
         inline ServerModelInfo& setOutputModalities(vector<string> && outputModalities) { DARABONBA_PTR_SET_RVALUE(outputModalities_, outputModalities) };
 
 
+        // runConfig Field Functions 
+        bool hasRunConfig() const { return this->runConfig_ != nullptr;};
+        void deleteRunConfig() { this->runConfig_ = nullptr;};
+        inline         const Darabonba::Json & getRunConfig() const { DARABONBA_GET(runConfig_) };
+        Darabonba::Json & getRunConfig() { DARABONBA_GET(runConfig_) };
+        inline ServerModelInfo& setRunConfig(const Darabonba::Json & runConfig) { DARABONBA_SET_VALUE(runConfig_, runConfig) };
+        inline ServerModelInfo& setRunConfig(Darabonba::Json && runConfig) { DARABONBA_SET_RVALUE(runConfig_, runConfig) };
+
+
         // servedModelName Field Functions 
         bool hasServedModelName() const { return this->servedModelName_ != nullptr;};
         void deleteServedModelName() { this->servedModelName_ = nullptr;};
@@ -304,20 +315,22 @@ namespace Models
         shared_ptr<string> inferenceEngine_ {};
         // The list of model input modalities.
         shared_ptr<vector<string>> inputModalities_ {};
-        // The maximum context length in the runtime configuration, in tokens.
+        // The maximum context length in the runtime configuration, measured in tokens.
         shared_ptr<int64_t> maxModelLen_ {};
         // The maximum concurrency in the runtime configuration.
         shared_ptr<int32_t> maxNumSeqs_ {};
-        // The model access method. A value of Normal indicates standard access, and a value of Lan indicates local area network (LAN) access.
+        // The model access method. Valid values: Normal for standard access and Lan for LAN access.
         shared_ptr<string> modelAccessMethod_ {};
         // The ID of the real model associated with the workspace.
         shared_ptr<string> modelId_ {};
         // The display name of the model.
         shared_ptr<string> modelName_ {};
-        // The model service inference status reported by the unique persistent session of the workstation. This field is omitted when no available status is present.
+        // The model service inference status reported by the unique persistent session of the workspace. This field is omitted when no status is available.
         shared_ptr<string> modelServiceInferenceStatus_ {};
         // The list of model output modalities.
         shared_ptr<vector<string>> outputModalities_ {};
+        // The model runtime parameters saved during workspace creation. The key names and JSON value types are returned based on the purchased specifications.
+        Darabonba::Json runConfig_ {};
         // The custom model ID used when accessing the model service.
         shared_ptr<string> servedModelName_ {};
       };
@@ -402,11 +415,11 @@ namespace Models
         shared_ptr<string> gpu_ {};
         // The GPU memory size in MB.
         shared_ptr<int32_t> gpuMemory_ {};
-        // The GPU specification description.
+        // The GPU specifications.
         shared_ptr<string> gpuSpec_ {};
         // The memory size in MB.
         shared_ptr<int32_t> memory_ {};
-        // The workstation specifications.
+        // The workstation specification.
         shared_ptr<string> serverInstanceType_ {};
       };
 
@@ -448,7 +461,7 @@ namespace Models
 
 
       protected:
-        // Specifies whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.
+        // Indicates whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.
         shared_ptr<bool> primary_ {};
         // The private IP address.
         shared_ptr<string> privateIpAddress_ {};
@@ -494,7 +507,7 @@ namespace Models
       protected:
         // The instance ID.
         shared_ptr<string> instanceId_ {};
-        // The ID of the elastic network interface.
+        // The ID of the elastic network interface (ENI).
         shared_ptr<string> networkInterfaceId_ {};
       };
 
@@ -563,7 +576,7 @@ namespace Models
 
 
       protected:
-        // The data cloud disk type.
+        // The data cloud disk category.
         shared_ptr<string> dataDiskCategory_ {};
         // The data cloud disk ID.
         shared_ptr<string> dataDiskId_ {};
@@ -905,13 +918,13 @@ namespace Models
 
 
     protected:
-      // The status of joining a virtual node pool.
+      // The status of adding the instance to a virtual node pool.
       shared_ptr<string> addVirtualNodePoolStatus_ {};
       // The tenant UID.
       shared_ptr<int64_t> aliUid_ {};
-      // The bandwidth in Mbit/s.
+      // The bandwidth in Mbps.
       shared_ptr<int32_t> bandwidth_ {};
-      // The region.
+      // The region ID.
       shared_ptr<string> bizRegionId_ {};
       // The billing method.
       shared_ptr<string> chargeType_ {};
@@ -931,9 +944,9 @@ namespace Models
       shared_ptr<string> imageId_ {};
       // The image name.
       shared_ptr<string> imageName_ {};
-      // The list of workspace instance information.
+      // The list of workspace instances.
       shared_ptr<vector<WuyingServerList::InstanceInfoList>> instanceInfoList_ {};
-      // The maximum price of a spot instance.
+      // The maximum price for a spot instance.
       shared_ptr<float> maxPrice_ {};
       // The internal IP address.
       shared_ptr<string> networkInterfaceIp_ {};
@@ -953,7 +966,7 @@ namespace Models
       shared_ptr<string> resourceSessionStatus_ {};
       // The list of security group IDs.
       shared_ptr<vector<string>> securityGroupIds_ {};
-      // The instance type information.
+      // The instance specifications.
       shared_ptr<WuyingServerList::ServerInstanceTypeInfo> serverInstanceTypeInfo_ {};
       // The model workspace information. This parameter is returned when a real model ID is configured for the delivery group.
       shared_ptr<WuyingServerList::ServerModelInfo> serverModelInfo_ {};
@@ -961,11 +974,11 @@ namespace Models
       shared_ptr<vector<WuyingServerList::Sessions>> sessions_ {};
       // The workstation status.
       shared_ptr<string> status_ {};
-      // The sub-payment type.
+      // The sub-payment method.
       shared_ptr<string> subPayType_ {};
       // Whether ASP streaming connection is supported.
       shared_ptr<bool> supportASP_ {};
-      // The system cloud disk type.
+      // The system cloud disk category.
       shared_ptr<string> systemDiskCategory_ {};
       // The ID of the system cloud disk.
       shared_ptr<string> systemDiskId_ {};
@@ -981,7 +994,7 @@ namespace Models
       shared_ptr<string> virtualKubeletIp_ {};
       // The virtual node pool ID.
       shared_ptr<string> virtualNodePoolId_ {};
-      // Specifies whether a Virtual Kubelet upgrade is required.
+      // Indicates whether a Virtual Kubelet upgrade is required.
       shared_ptr<bool> vkUpgradeNeeded_ {};
       // The Virtual Kubelet version.
       shared_ptr<string> vkVersion_ {};

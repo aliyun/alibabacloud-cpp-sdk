@@ -101,13 +101,13 @@ namespace Models
 
 
     protected:
-      // The JSON object for the model configuration.
+      // The JSON object for model configuration.
       shared_ptr<string> config_ {};
       // The description of the model.
       shared_ptr<string> description_ {};
       // Specifies whether to set the model as the default model. A model group can have at most one default model.
       shared_ptr<bool> isDefaultModel_ {};
-      // The model code, which must be unique under the same provider.
+      // The model code. The code must be unique under the same provider.
       shared_ptr<string> llmCode_ {};
       // The name of the model.
       shared_ptr<string> name_ {};
@@ -150,9 +150,9 @@ namespace Models
     shared_ptr<vector<BatchCreateLlmTemplatesRequest::LlmTemplateItems>> llmTemplateItems_ {};
     // The ID of the associated model group.
     shared_ptr<string> modelTemplateId_ {};
-    // To add an intelligent tier to the target business model group, set this parameter to wuying-preset. To add a configured route, set this parameter to wuying-routing, where the LlmCode of each item is RouterModelId. In this case, ModelTemplateId is required and is mutually exclusive with ProviderTemplateId.
+    // To add an intelligent tier to the target business model group, set this parameter to wuying-preset. To add a configured route, set this parameter to wuying-routing (the LlmCode of each item is RouterModelId). In this case, ModelTemplateId is required and is mutually exclusive with ProviderTemplateId.
     shared_ptr<string> providerName_ {};
-    // The ID of the associated model provider template.
+    // The ID of the model provider template.
     shared_ptr<string> providerTemplateId_ {};
   };
 

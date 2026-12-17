@@ -41,7 +41,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.
+ * @summary Adds a third-party access configuration of the current tenant to a self-managed model group within the same business. Supports both managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.
  *
  * @param request AddProviderTemplateToModelTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -76,7 +76,7 @@ AddProviderTemplateToModelTemplateResponse Client::addProviderTemplateToModelTem
 }
 
 /**
- * @summary Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.
+ * @summary Adds a third-party access configuration of the current tenant to a self-managed model group within the same business. Supports both managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.
  *
  * @param request AddProviderTemplateToModelTemplateRequest
  * @return AddProviderTemplateToModelTemplateResponse
@@ -439,10 +439,9 @@ BatchConfigRuntimeChannelResponse Client::batchConfigRuntimeChannel(const BatchC
 }
 
 /**
- * @summary Creates multiple LLM templates.
+ * @summary Creates LLM templates in batches.
  *
- * @description You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
- * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
+ * @description You can perform batch model creation for model templates under the model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
  *
  * @param request BatchCreateLlmTemplatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -485,10 +484,9 @@ BatchCreateLlmTemplatesResponse Client::batchCreateLlmTemplatesWithOptions(const
 }
 
 /**
- * @summary Creates multiple LLM templates.
+ * @summary Creates LLM templates in batches.
  *
- * @description You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
- * Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
+ * @description You can perform batch model creation for model templates under the model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
  *
  * @param request BatchCreateLlmTemplatesRequest
  * @return BatchCreateLlmTemplatesResponse
@@ -1717,16 +1715,16 @@ CreateModelTemplateResponse Client::createModelTemplate(const CreateModelTemplat
  *
  * @description Creates one or more workstations.
  * ### Before you begin
- * 1. Determine the region where the workstation is located and specify `BizRegionId`. You can call [ListZones](~~ListZones~~) to query the zones in the region. This operation does not return the office network ID.
- * 2. Call [ListImage](~~ListImage~~) to query the images applicable to the target workstation and obtain the `ImageId`.
- * 3. Call [ListNodeInstanceType](~~ListNodeInstanceType~~) to query the workstation specifications available for purchase in the target region, obtain the `ServerInstanceType`, and confirm that the specification supports the selected billing method.
- * 4. To specify an office network, specify an available `OfficeSiteId` for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password `Password` that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
+ * 1. Determine the region for the workstation and specify BizRegionId. You can call [ListZones](~~ListZones~~) to query the zones in the region. This operation does not return the office network ID.
+ * 2. Call [ListImage](~~ListImage~~) to query the images applicable to the target workstation and obtain the ImageId.
+ * 3. Call [ListNodeInstanceType](~~ListNodeInstanceType~~) to query the workstation specifications available for purchase in the target region, obtain the ServerInstanceType, and confirm that the specification supports the selected billing method.
+ * 4. To specify an office network, specify an available OfficeSiteId for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password Password that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
  * ### Billing parameters
- * - To use the subscription billing method, set `ChargeType` to `PrePaid` and specify both `Period` and `PeriodUnit`. Set `SubPayType` to `prePaid`. If `SubPayType` is not specified, the corresponding value is selected based on the billing method.
- * - The combination of `Period` and `PeriodUnit` indicates the subscription duration. For example, `1` and `Month` indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.
+ * - To use the subscription billing method, set ChargeType to PrePaid and specify both Period and PeriodUnit. Set SubPayType to prePaid. If SubPayType is not specified, the system selects the corresponding value based on the billing type.
+ * - The combination of Period and PeriodUnit indicates the subscription duration. For example, 1 and Month indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.
  * ### Creation results and subsequent operations
- * **A returned workstation ID does not indicate that the resource has been created.** If `AutoPay` is set to `false` and the order is unpaid, the returned `WuyingServerIdList` contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to `OrderId` first, and then call [ListWuyingServer](~~ListWuyingServer~~) to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
- * To associate the workstation with a virtual node pool, you must prepare an existing `VirtualNodePoolId` under the current account. This operation only associates existing node pools and does not create virtual node pools.
+ * **A returned workstation ID does not indicate that the resource has been created.** If AutoPay is set to false and the order has not been paid, the returned WuyingServerIdList contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to OrderId first, and then call [ListWuyingServer](~~ListWuyingServer~~) to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+ * To associate the workstation with a virtual node pool, you must prepare an existing VirtualNodePoolId under the current account. This operation only associates the workstation with an existing node pool and does not create a virtual node pool.
  *
  * @param tmpReq CreateWuyingServerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1891,16 +1889,16 @@ CreateWuyingServerResponse Client::createWuyingServerWithOptions(const CreateWuy
  *
  * @description Creates one or more workstations.
  * ### Before you begin
- * 1. Determine the region where the workstation is located and specify `BizRegionId`. You can call [ListZones](~~ListZones~~) to query the zones in the region. This operation does not return the office network ID.
- * 2. Call [ListImage](~~ListImage~~) to query the images applicable to the target workstation and obtain the `ImageId`.
- * 3. Call [ListNodeInstanceType](~~ListNodeInstanceType~~) to query the workstation specifications available for purchase in the target region, obtain the `ServerInstanceType`, and confirm that the specification supports the selected billing method.
- * 4. To specify an office network, specify an available `OfficeSiteId` for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password `Password` that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
+ * 1. Determine the region for the workstation and specify BizRegionId. You can call [ListZones](~~ListZones~~) to query the zones in the region. This operation does not return the office network ID.
+ * 2. Call [ListImage](~~ListImage~~) to query the images applicable to the target workstation and obtain the ImageId.
+ * 3. Call [ListNodeInstanceType](~~ListNodeInstanceType~~) to query the workstation specifications available for purchase in the target region, obtain the ServerInstanceType, and confirm that the specification supports the selected billing method.
+ * 4. To specify an office network, specify an available OfficeSiteId for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password Password that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
  * ### Billing parameters
- * - To use the subscription billing method, set `ChargeType` to `PrePaid` and specify both `Period` and `PeriodUnit`. Set `SubPayType` to `prePaid`. If `SubPayType` is not specified, the corresponding value is selected based on the billing method.
- * - The combination of `Period` and `PeriodUnit` indicates the subscription duration. For example, `1` and `Month` indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.
+ * - To use the subscription billing method, set ChargeType to PrePaid and specify both Period and PeriodUnit. Set SubPayType to prePaid. If SubPayType is not specified, the system selects the corresponding value based on the billing type.
+ * - The combination of Period and PeriodUnit indicates the subscription duration. For example, 1 and Month indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.
  * ### Creation results and subsequent operations
- * **A returned workstation ID does not indicate that the resource has been created.** If `AutoPay` is set to `false` and the order is unpaid, the returned `WuyingServerIdList` contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to `OrderId` first, and then call [ListWuyingServer](~~ListWuyingServer~~) to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
- * To associate the workstation with a virtual node pool, you must prepare an existing `VirtualNodePoolId` under the current account. This operation only associates existing node pools and does not create virtual node pools.
+ * **A returned workstation ID does not indicate that the resource has been created.** If AutoPay is set to false and the order has not been paid, the returned WuyingServerIdList contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to OrderId first, and then call [ListWuyingServer](~~ListWuyingServer~~) to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+ * To associate the workstation with a virtual node pool, you must prepare an existing VirtualNodePoolId under the current account. This operation only associates the workstation with an existing node pool and does not create a virtual node pool.
  *
  * @param request CreateWuyingServerRequest
  * @return CreateWuyingServerResponse
@@ -2261,7 +2259,7 @@ DeleteLlmTemplateResponse Client::deleteLlmTemplate(const DeleteLlmTemplateReque
 /**
  * @summary Deletes a model provider template.
  *
- * @description You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
+ * @description You can delete a created model provider template under Model Templates in the Wuying Agent Management Center. Before deletion, ensure that the model provider is not the provider of the default model and is not a system preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
  * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
  *
  * @param request DeleteModelProviderTemplateRequest
@@ -2295,7 +2293,7 @@ DeleteModelProviderTemplateResponse Client::deleteModelProviderTemplateWithOptio
 /**
  * @summary Deletes a model provider template.
  *
- * @description You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
+ * @description You can delete a created model provider template under Model Templates in the Wuying Agent Management Center. Before deletion, ensure that the model provider is not the provider of the default model and is not a system preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
  * Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
  *
  * @param request DeleteModelProviderTemplateRequest
@@ -2364,6 +2362,10 @@ DeleteModelTemplateResponse Client::deleteModelTemplate(const DeleteModelTemplat
 DeleteWuyingServerResponse Client::deleteWuyingServerWithOptions(const DeleteWuyingServerRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json body = {};
+  if (!!request.hasProductType()) {
+    body["ProductType"] = request.getProductType();
+  }
+
   if (!!request.hasWuyingServerId()) {
     body["WuyingServerId"] = request.getWuyingServerId();
   }
@@ -6719,7 +6721,7 @@ ListModelProviderTemplatesResponse Client::listModelProviderTemplates(const List
 }
 
 /**
- * @summary Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.
+ * @summary Queries the available third-party model providers based on the routing scenario. You can use the returned provider code to call ListModelsForRouting and query candidate models for the provider.
  *
  * @param request ListModelProvidersForRoutingRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6750,7 +6752,7 @@ ListModelProvidersForRoutingResponse Client::listModelProvidersForRoutingWithOpt
 }
 
 /**
- * @summary Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.
+ * @summary Queries the available third-party model providers based on the routing scenario. You can use the returned provider code to call ListModelsForRouting and query candidate models for the provider.
  *
  * @param request ListModelProvidersForRoutingRequest
  * @return ListModelProvidersForRoutingResponse
@@ -7807,7 +7809,7 @@ ListTenantConfigResponse Client::listTenantConfig() {
 }
 
 /**
- * @summary Queries the list of workstations.
+ * @summary Queries a list of workstations.
  *
  * @description Retrieves the list of WUYING workstations.
  *
@@ -7928,7 +7930,7 @@ ListWuyingServerResponse Client::listWuyingServerWithOptions(const ListWuyingSer
 }
 
 /**
- * @summary Queries the list of workstations.
+ * @summary Queries a list of workstations.
  *
  * @description Retrieves the list of WUYING workstations.
  *
@@ -10035,7 +10037,7 @@ QueryUserUsageReportResponse Client::queryUserUsageReport(const QueryUserUsageRe
 }
 
 /**
- * @summary Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.
+ * @summary Removes a third-party integration configuration from the current model group. After the removal, the source configuration, models, and associations with other groups are retained. If the default model of the current group uses this configuration, change the default model first.
  *
  * @param request RemoveProviderTemplateFromModelTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10070,7 +10072,7 @@ RemoveProviderTemplateFromModelTemplateResponse Client::removeProviderTemplateFr
 }
 
 /**
- * @summary Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.
+ * @summary Removes a third-party integration configuration from the current model group. After the removal, the source configuration, models, and associations with other groups are retained. If the default model of the current group uses this configuration, change the default model first.
  *
  * @param request RemoveProviderTemplateFromModelTemplateRequest
  * @return RemoveProviderTemplateFromModelTemplateResponse
@@ -11211,7 +11213,7 @@ TagResourcesResponse Client::tagResources(const TagResourcesRequest &request) {
 }
 
 /**
- * @summary Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.
+ * @summary Tests whether the provider\\"s model list can be accessed by using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.
  *
  * @param request TestModelProviderConnectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11242,7 +11244,7 @@ TestModelProviderConnectionResponse Client::testModelProviderConnectionWithOptio
 }
 
 /**
- * @summary Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.
+ * @summary Tests whether the provider\\"s model list can be accessed by using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.
  *
  * @param request TestModelProviderConnectionRequest
  * @return TestModelProviderConnectionResponse

@@ -105,6 +105,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(ModelName, modelName_);
           DARABONBA_PTR_TO_JSON(ModelServiceInferenceStatus, modelServiceInferenceStatus_);
           DARABONBA_PTR_TO_JSON(OutputModalities, outputModalities_);
+          DARABONBA_ANY_TO_JSON(RunConfig, runConfig_);
           DARABONBA_PTR_TO_JSON(ServedModelName, servedModelName_);
         };
         friend void from_json(const Darabonba::Json& j, ServerModelInfo& obj) { 
@@ -117,6 +118,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(ModelName, modelName_);
           DARABONBA_PTR_FROM_JSON(ModelServiceInferenceStatus, modelServiceInferenceStatus_);
           DARABONBA_PTR_FROM_JSON(OutputModalities, outputModalities_);
+          DARABONBA_ANY_FROM_JSON(RunConfig, runConfig_);
           DARABONBA_PTR_FROM_JSON(ServedModelName, servedModelName_);
         };
         ServerModelInfo() = default ;
@@ -132,7 +134,7 @@ namespace Models
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->inferenceEngine_ == nullptr
         && this->inputModalities_ == nullptr && this->maxModelLen_ == nullptr && this->maxNumSeqs_ == nullptr && this->modelAccessMethod_ == nullptr && this->modelId_ == nullptr
-        && this->modelName_ == nullptr && this->modelServiceInferenceStatus_ == nullptr && this->outputModalities_ == nullptr && this->servedModelName_ == nullptr; };
+        && this->modelName_ == nullptr && this->modelServiceInferenceStatus_ == nullptr && this->outputModalities_ == nullptr && this->runConfig_ == nullptr && this->servedModelName_ == nullptr; };
         // inferenceEngine Field Functions 
         bool hasInferenceEngine() const { return this->inferenceEngine_ != nullptr;};
         void deleteInferenceEngine() { this->inferenceEngine_ = nullptr;};
@@ -200,6 +202,15 @@ namespace Models
         inline ServerModelInfo& setOutputModalities(vector<string> && outputModalities) { DARABONBA_PTR_SET_RVALUE(outputModalities_, outputModalities) };
 
 
+        // runConfig Field Functions 
+        bool hasRunConfig() const { return this->runConfig_ != nullptr;};
+        void deleteRunConfig() { this->runConfig_ = nullptr;};
+        inline         const Darabonba::Json & getRunConfig() const { DARABONBA_GET(runConfig_) };
+        Darabonba::Json & getRunConfig() { DARABONBA_GET(runConfig_) };
+        inline ServerModelInfo& setRunConfig(const Darabonba::Json & runConfig) { DARABONBA_SET_VALUE(runConfig_, runConfig) };
+        inline ServerModelInfo& setRunConfig(Darabonba::Json && runConfig) { DARABONBA_SET_RVALUE(runConfig_, runConfig) };
+
+
         // servedModelName Field Functions 
         bool hasServedModelName() const { return this->servedModelName_ != nullptr;};
         void deleteServedModelName() { this->servedModelName_ = nullptr;};
@@ -216,7 +227,9 @@ namespace Models
         shared_ptr<int64_t> maxModelLen_ {};
         // The maximum concurrency in the runtime configuration.
         shared_ptr<int32_t> maxNumSeqs_ {};
-        // The model access method. Valid values: Normal (standard access) and Lan (LAN access).
+        // The model access method. Valid values:
+        // - Normal: Standard access.
+        // - Lan: Local area network (LAN) access.
         shared_ptr<string> modelAccessMethod_ {};
         // The real model ID associated with the workstation.
         shared_ptr<string> modelId_ {};
@@ -226,7 +239,9 @@ namespace Models
         shared_ptr<string> modelServiceInferenceStatus_ {};
         // The list of output modalities for the model.
         shared_ptr<vector<string>> outputModalities_ {};
-        // The custom model ID used when integrating with the model service.
+        // The model runtime parameters saved when the workstation is created. The key names and JSON value types are returned based on the purchased specifications.
+        Darabonba::Json runConfig_ {};
+        // The custom model ID used when connecting to the model service.
         shared_ptr<string> servedModelName_ {};
       };
 
@@ -308,11 +323,11 @@ namespace Models
         shared_ptr<string> cpu_ {};
         // The number of GPUs, represented as a string.
         shared_ptr<string> gpu_ {};
-        // The GPU memory size of the instance type, in MB.
+        // The GPU memory size in MB.
         shared_ptr<int32_t> gpuMemory_ {};
         // The description of the GPU specifications.
         shared_ptr<string> gpuSpec_ {};
-        // The memory size. Unit: MB.
+        // The memory size in MB.
         shared_ptr<int32_t> memory_ {};
         // The instance type.
         shared_ptr<string> serverInstanceType_ {};
@@ -356,7 +371,9 @@ namespace Models
 
 
       protected:
-        // Specifies whether the IP address is the primary private IP address. A value of true indicates that the IP address is the primary private IP address. A value of false indicates that the IP address is a secondary private IP address.
+        // Indicates whether the IP address is the primary private IP address. Valid values:
+        // - true: The IP address is the primary private IP address.
+        // - false: The IP address is a secondary private IP address.
         shared_ptr<bool> primary_ {};
         // The private IP address.
         shared_ptr<string> privateIpAddress_ {};
@@ -535,11 +552,11 @@ namespace Models
       shared_ptr<string> bizRegionId_ {};
       // The billing method.
       shared_ptr<string> chargeType_ {};
-      // The creation time in the US English date and time format, using the 12-hour clock.
+      // The creation time, in the 12-hour US English date and time format.
       shared_ptr<string> createTime_ {};
       // The maximum number of private IP addresses per elastic network interface (ENI), including the primary IP address.
       shared_ptr<int32_t> eniPrivateIpAddressQuantity_ {};
-      // The expiration time in the US English date and time format, using the 12-hour clock.
+      // The expiration time, in the 12-hour US English date and time format.
       shared_ptr<string> expiredTime_ {};
       // The image ID.
       shared_ptr<string> imageId_ {};

@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The request ID of the connection test.
+    // The request ID for this connection test.
     shared_ptr<string> requestId_ {};
   };
 

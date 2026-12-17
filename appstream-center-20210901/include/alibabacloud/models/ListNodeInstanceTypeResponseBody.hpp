@@ -3,6 +3,7 @@
 #define ALIBABACLOUD_MODELS_LISTNODEINSTANCETYPERESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
 #include <vector>
+#include <map>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -84,6 +85,7 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const WuyingServerModelMetaInfo& obj) { 
           DARABONBA_PTR_TO_JSON(DefaultInferenceEngine, defaultInferenceEngine_);
           DARABONBA_PTR_TO_JSON(Description, description_);
+          DARABONBA_ANY_TO_JSON(DisplayProperties, displayProperties_);
           DARABONBA_PTR_TO_JSON(FirstTokenLatencySeconds, firstTokenLatencySeconds_);
           DARABONBA_PTR_TO_JSON(ImageId, imageId_);
           DARABONBA_PTR_TO_JSON(InputModalities, inputModalities_);
@@ -99,10 +101,13 @@ namespace Models
           DARABONBA_PTR_TO_JSON(OutputModalities, outputModalities_);
           DARABONBA_PTR_TO_JSON(Recommended, recommended_);
           DARABONBA_PTR_TO_JSON(RecommendedMaxNumSeqs, recommendedMaxNumSeqs_);
+          DARABONBA_ANY_TO_JSON(RunConfigDefaults, runConfigDefaults_);
+          DARABONBA_PTR_TO_JSON(RunConfigOptions, runConfigOptions_);
         };
         friend void from_json(const Darabonba::Json& j, WuyingServerModelMetaInfo& obj) { 
           DARABONBA_PTR_FROM_JSON(DefaultInferenceEngine, defaultInferenceEngine_);
           DARABONBA_PTR_FROM_JSON(Description, description_);
+          DARABONBA_ANY_FROM_JSON(DisplayProperties, displayProperties_);
           DARABONBA_PTR_FROM_JSON(FirstTokenLatencySeconds, firstTokenLatencySeconds_);
           DARABONBA_PTR_FROM_JSON(ImageId, imageId_);
           DARABONBA_PTR_FROM_JSON(InputModalities, inputModalities_);
@@ -118,6 +123,8 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(OutputModalities, outputModalities_);
           DARABONBA_PTR_FROM_JSON(Recommended, recommended_);
           DARABONBA_PTR_FROM_JSON(RecommendedMaxNumSeqs, recommendedMaxNumSeqs_);
+          DARABONBA_ANY_FROM_JSON(RunConfigDefaults, runConfigDefaults_);
+          DARABONBA_PTR_FROM_JSON(RunConfigOptions, runConfigOptions_);
         };
         WuyingServerModelMetaInfo() = default ;
         WuyingServerModelMetaInfo(const WuyingServerModelMetaInfo &) = default ;
@@ -131,10 +138,10 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->defaultInferenceEngine_ == nullptr
-        && this->description_ == nullptr && this->firstTokenLatencySeconds_ == nullptr && this->imageId_ == nullptr && this->inputModalities_ == nullptr && this->machineInputTokensPerSecond_ == nullptr
-        && this->machineOutputTokensPerSecond_ == nullptr && this->maxModelLen_ == nullptr && this->maxModelLenMax_ == nullptr && this->maxModelLenMin_ == nullptr && this->maxNumSeqsMax_ == nullptr
-        && this->maxNumSeqsMin_ == nullptr && this->modelId_ == nullptr && this->modelName_ == nullptr && this->outputModalities_ == nullptr && this->recommended_ == nullptr
-        && this->recommendedMaxNumSeqs_ == nullptr; };
+        && this->description_ == nullptr && this->displayProperties_ == nullptr && this->firstTokenLatencySeconds_ == nullptr && this->imageId_ == nullptr && this->inputModalities_ == nullptr
+        && this->machineInputTokensPerSecond_ == nullptr && this->machineOutputTokensPerSecond_ == nullptr && this->maxModelLen_ == nullptr && this->maxModelLenMax_ == nullptr && this->maxModelLenMin_ == nullptr
+        && this->maxNumSeqsMax_ == nullptr && this->maxNumSeqsMin_ == nullptr && this->modelId_ == nullptr && this->modelName_ == nullptr && this->outputModalities_ == nullptr
+        && this->recommended_ == nullptr && this->recommendedMaxNumSeqs_ == nullptr && this->runConfigDefaults_ == nullptr && this->runConfigOptions_ == nullptr; };
         // defaultInferenceEngine Field Functions 
         bool hasDefaultInferenceEngine() const { return this->defaultInferenceEngine_ != nullptr;};
         void deleteDefaultInferenceEngine() { this->defaultInferenceEngine_ = nullptr;};
@@ -147,6 +154,15 @@ namespace Models
         void deleteDescription() { this->description_ = nullptr;};
         inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
         inline WuyingServerModelMetaInfo& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+        // displayProperties Field Functions 
+        bool hasDisplayProperties() const { return this->displayProperties_ != nullptr;};
+        void deleteDisplayProperties() { this->displayProperties_ = nullptr;};
+        inline         const Darabonba::Json & getDisplayProperties() const { DARABONBA_GET(displayProperties_) };
+        Darabonba::Json & getDisplayProperties() { DARABONBA_GET(displayProperties_) };
+        inline WuyingServerModelMetaInfo& setDisplayProperties(const Darabonba::Json & displayProperties) { DARABONBA_SET_VALUE(displayProperties_, displayProperties) };
+        inline WuyingServerModelMetaInfo& setDisplayProperties(Darabonba::Json && displayProperties) { DARABONBA_SET_RVALUE(displayProperties_, displayProperties) };
 
 
         // firstTokenLatencySeconds Field Functions 
@@ -258,26 +274,46 @@ namespace Models
         inline WuyingServerModelMetaInfo& setRecommendedMaxNumSeqs(int32_t recommendedMaxNumSeqs) { DARABONBA_PTR_SET_VALUE(recommendedMaxNumSeqs_, recommendedMaxNumSeqs) };
 
 
+        // runConfigDefaults Field Functions 
+        bool hasRunConfigDefaults() const { return this->runConfigDefaults_ != nullptr;};
+        void deleteRunConfigDefaults() { this->runConfigDefaults_ = nullptr;};
+        inline         const Darabonba::Json & getRunConfigDefaults() const { DARABONBA_GET(runConfigDefaults_) };
+        Darabonba::Json & getRunConfigDefaults() { DARABONBA_GET(runConfigDefaults_) };
+        inline WuyingServerModelMetaInfo& setRunConfigDefaults(const Darabonba::Json & runConfigDefaults) { DARABONBA_SET_VALUE(runConfigDefaults_, runConfigDefaults) };
+        inline WuyingServerModelMetaInfo& setRunConfigDefaults(Darabonba::Json && runConfigDefaults) { DARABONBA_SET_RVALUE(runConfigDefaults_, runConfigDefaults) };
+
+
+        // runConfigOptions Field Functions 
+        bool hasRunConfigOptions() const { return this->runConfigOptions_ != nullptr;};
+        void deleteRunConfigOptions() { this->runConfigOptions_ = nullptr;};
+        inline const map<string, vector<Darabonba::Json>> & getRunConfigOptions() const { DARABONBA_PTR_GET_CONST(runConfigOptions_, map<string, vector<Darabonba::Json>>) };
+        inline map<string, vector<Darabonba::Json>> getRunConfigOptions() { DARABONBA_PTR_GET(runConfigOptions_, map<string, vector<Darabonba::Json>>) };
+        inline WuyingServerModelMetaInfo& setRunConfigOptions(const map<string, vector<Darabonba::Json>> & runConfigOptions) { DARABONBA_PTR_SET_VALUE(runConfigOptions_, runConfigOptions) };
+        inline WuyingServerModelMetaInfo& setRunConfigOptions(map<string, vector<Darabonba::Json>> && runConfigOptions) { DARABONBA_PTR_SET_RVALUE(runConfigOptions_, runConfigOptions) };
+
+
       protected:
-        // The default inference engine of the model for the current specification. This parameter is empty if it is not configured.
+        // The default inference engine for the model under the current specification. This parameter is empty if not configured.
         shared_ptr<string> defaultInferenceEngine_ {};
-        // The model description returned in the requested language. If the corresponding text is missing, the description falls back to zh-CN.
+        // The model description returned in the requested language. If the corresponding text is missing, it falls back to zh-CN.
         shared_ptr<string> description_ {};
-        // The reference first token latency, in seconds. This parameter is empty if it is not evaluated.
+        // The model display properties for the current specification, such as the output resolution and the reference time consumed for video generation.
+        Darabonba::Json displayProperties_ {};
+        // The reference first token latency, in seconds. This parameter is empty if not evaluated.
         shared_ptr<double> firstTokenLatencySeconds_ {};
         // The ID of the central image used by the model for the current specification.
         shared_ptr<string> imageId_ {};
         // The list of input modalities.
         shared_ptr<vector<string>> inputModalities_ {};
-        // The reference machine input processing speed, in tokens/s. This parameter is empty if it is not configured.
+        // The reference input processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
         shared_ptr<int64_t> machineInputTokensPerSecond_ {};
-        // The reference machine output processing speed, in tokens/s. This parameter is empty if it is not configured.
+        // The reference output processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
         shared_ptr<int64_t> machineOutputTokensPerSecond_ {};
         // The default maximum context, in tokens.
         shared_ptr<int64_t> maxModelLen_ {};
-        // The upper limit of the configurable maximum contextual length, in tokens, including the border.
+        // The upper limit of the configurable maximum contextual length, in tokens. The boundary value is included.
         shared_ptr<int64_t> maxModelLenMax_ {};
-        // The lower limit of the configurable maximum contextual length, in tokens, including the border.
+        // The lower limit of the configurable maximum contextual length, in tokens. The boundary value is included.
         shared_ptr<int64_t> maxModelLenMin_ {};
         // The upper limit of the configurable maximum concurrency. The boundary value is included.
         shared_ptr<int32_t> maxNumSeqsMax_ {};
@@ -289,10 +325,14 @@ namespace Models
         shared_ptr<string> modelName_ {};
         // The list of output modalities.
         shared_ptr<vector<string>> outputModalities_ {};
-        // Specifies whether the model is recommended to use the current specification. If this parameter is not configured, the value is false.
+        // Specifies whether the current specification is recommended for the model. The default value is false if not configured.
         shared_ptr<bool> recommended_ {};
         // The recommended maximum concurrency.
         shared_ptr<int32_t> recommendedMaxNumSeqs_ {};
+        // The model runtime parameters and their default values for the current specification.
+        Darabonba::Json runConfigDefaults_ {};
+        // The list of available values for each runtime parameter. Only parameters configured with enumerations are returned, and the JSON value types of the options are preserved.
+        shared_ptr<map<string, vector<Darabonba::Json>>> runConfigOptions_ {};
       };
 
       virtual bool empty() const override { return this->cpu_ == nullptr
@@ -388,15 +428,15 @@ namespace Models
     protected:
       // The number of vCPUs.
       shared_ptr<string> cpu_ {};
-      // The GPU memory capacity of a single full card, in MB. This parameter is empty if it is not configured.
+      // The GPU memory capacity of a single physical card, in MB. This parameter is empty if not configured.
       shared_ptr<int32_t> ecsGpuMemory_ {};
       // The number of GPUs.
       shared_ptr<string> gpu_ {};
       // The size of the GPU memory, in MB.
       shared_ptr<int64_t> gpuMemory_ {};
-      // The GPU model for model configuration specifications.
+      // The GPU model for specifications with optional models.
       shared_ptr<string> gpuSpec_ {};
-      // The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource at the same time. If too many sessions are connected at the same time, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
+      // The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource simultaneously. If too many sessions are connected simultaneously, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
       // 
       // - appstreaming.general.2c4g: 1.
       // - appstreaming.general.4c8g: 1 to 2.
@@ -425,7 +465,7 @@ namespace Models
       shared_ptr<string> nodeTypeName_ {};
       // The request ID.
       shared_ptr<string> requestId_ {};
-      // The deployment parameters of the selected model for the current specification. This parameter is returned when a model is configured.
+      // The deployment parameters of the selected model for the current specification. This parameter is returned when a model is selected.
       shared_ptr<NodeInstanceTypeModels::WuyingServerModelMetaInfo> wuyingServerModelMetaInfo_ {};
     };
 
@@ -471,7 +511,7 @@ namespace Models
   protected:
     // The list of resource specifications.
     shared_ptr<vector<ListNodeInstanceTypeResponseBody::NodeInstanceTypeModels>> nodeInstanceTypeModels_ {};
-    // The page number of the current query results.
+    // The current page number of the query results.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of query results per page.
     shared_ptr<int32_t> pageSize_ {};

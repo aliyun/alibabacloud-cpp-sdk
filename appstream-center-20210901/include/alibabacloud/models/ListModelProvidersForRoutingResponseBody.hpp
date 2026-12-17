@@ -100,7 +100,7 @@ namespace Models
       protected:
         // The display name of the provider.
         shared_ptr<string> name_ {};
-        // The provider code used to query candidate models.
+        // The provider code, which is used to query candidate models.
         shared_ptr<string> providerName_ {};
         // The type of the provider.
         shared_ptr<string> providerType_ {};
@@ -140,9 +140,9 @@ namespace Models
 
 
   protected:
-    // The candidate results of the current query.
+    // The candidate results for this query.
     shared_ptr<ListModelProvidersForRoutingResponseBody::Data> data_ {};
-    // The request ID, which uniquely identifies the request.
+    // The unique ID that identifies the request.
     shared_ptr<string> requestId_ {};
   };
 
