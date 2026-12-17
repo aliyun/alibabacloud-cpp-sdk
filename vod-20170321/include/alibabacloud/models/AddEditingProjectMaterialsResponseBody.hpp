@@ -230,19 +230,19 @@ namespace Models
       shared_ptr<string> materialId_ {};
       // The type of the media asset. Valid values:
       // 
-      // - **video**: video
-      // - **audio**: audio-only
-      // - **image**: image
+      // - **video**: video.
+      // - **audio**: audio-only.
+      // - **image**: image.
       shared_ptr<string> materialType_ {};
       // The time when the media asset was updated. The time follows the <i>yyyy-mm-dd</i>T<i>hh:mm:ss</i>Z format. The time is displayed in UTC.
       shared_ptr<string> modifyTime_ {};
       // The file size.
       shared_ptr<int64_t> size_ {};
-      // The array of snapshot URLs for the media asset.
+      // The URLs of the media asset snapshots.
       shared_ptr<vector<string>> snapshots_ {};
-      // The sprite configuration.
+      // The sprite configurations.
       shared_ptr<string> spriteConfig_ {};
-      // The array of sprite URLs for the media asset.
+      // The URLs of the media asset sprites.
       shared_ptr<vector<string>> sprites_ {};
       // The status of the media asset. Valid values:
       // 

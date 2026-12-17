@@ -19,6 +19,9 @@
 #include <alibabacloud/models/AddManifestEditTemplateRequest.hpp>
 #include <alibabacloud/models/AddManifestEditTemplateResponseBody.hpp>
 #include <alibabacloud/models/AddManifestEditTemplateResponse.hpp>
+#include <alibabacloud/models/AddMediaConvertTemplateGroupRequest.hpp>
+#include <alibabacloud/models/AddMediaConvertTemplateGroupResponseBody.hpp>
+#include <alibabacloud/models/AddMediaConvertTemplateGroupResponse.hpp>
 #include <alibabacloud/models/AddTranscodeTemplateGroupRequest.hpp>
 #include <alibabacloud/models/AddTranscodeTemplateGroupResponseBody.hpp>
 #include <alibabacloud/models/AddTranscodeTemplateGroupResponse.hpp>
@@ -103,6 +106,9 @@
 #include <alibabacloud/models/DeleteManifestEditTemplateRequest.hpp>
 #include <alibabacloud/models/DeleteManifestEditTemplateResponseBody.hpp>
 #include <alibabacloud/models/DeleteManifestEditTemplateResponse.hpp>
+#include <alibabacloud/models/DeleteMediaConvertTemplateGroupRequest.hpp>
+#include <alibabacloud/models/DeleteMediaConvertTemplateGroupResponseBody.hpp>
+#include <alibabacloud/models/DeleteMediaConvertTemplateGroupResponse.hpp>
 #include <alibabacloud/models/DeleteMessageCallbackRequest.hpp>
 #include <alibabacloud/models/DeleteMessageCallbackResponseBody.hpp>
 #include <alibabacloud/models/DeleteMessageCallbackResponse.hpp>
@@ -340,6 +346,9 @@
 #include <alibabacloud/models/GetMediaAuditResultTimelineRequest.hpp>
 #include <alibabacloud/models/GetMediaAuditResultTimelineResponseBody.hpp>
 #include <alibabacloud/models/GetMediaAuditResultTimelineResponse.hpp>
+#include <alibabacloud/models/GetMediaConvertTemplateGroupRequest.hpp>
+#include <alibabacloud/models/GetMediaConvertTemplateGroupResponseBody.hpp>
+#include <alibabacloud/models/GetMediaConvertTemplateGroupResponse.hpp>
 #include <alibabacloud/models/GetMediaDNAResultRequest.hpp>
 #include <alibabacloud/models/GetMediaDNAResultResponseBody.hpp>
 #include <alibabacloud/models/GetMediaDNAResultResponse.hpp>
@@ -421,6 +430,9 @@
 #include <alibabacloud/models/ListManifestEditTemplateRequest.hpp>
 #include <alibabacloud/models/ListManifestEditTemplateResponseBody.hpp>
 #include <alibabacloud/models/ListManifestEditTemplateResponse.hpp>
+#include <alibabacloud/models/ListMediaConvertTemplateGroupRequest.hpp>
+#include <alibabacloud/models/ListMediaConvertTemplateGroupResponseBody.hpp>
+#include <alibabacloud/models/ListMediaConvertTemplateGroupResponse.hpp>
 #include <alibabacloud/models/ListSnapshotsRequest.hpp>
 #include <alibabacloud/models/ListSnapshotsResponseBody.hpp>
 #include <alibabacloud/models/ListSnapshotsResponse.hpp>

@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The maximum number of entries to return per page. Default value: **30**. Valid values: **1** to **200**.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination cursor. You do not need to specify this parameter for the first call. The value is a string in the format of page_N, where N is the page number. Pass the NextToken value returned in the previous response to retrieve the next page. If no NextToken is returned in the response, all data has been retrieved.
+    // The pagination cursor. You do not need to specify this parameter for the first call. The value is a string in the format of page_N, where N is the page number. Pass the NextToken value returned from the previous response to retrieve the next page. If the response does not return a NextToken value, all data has been retrieved.
     shared_ptr<string> nextToken_ {};
   };
 

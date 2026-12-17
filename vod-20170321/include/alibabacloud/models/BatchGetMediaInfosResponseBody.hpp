@@ -331,50 +331,50 @@ namespace Models
 
 
       protected:
-        // The color depth. The value is an integer.
+        // The color bit depth. The value is an integer.
         shared_ptr<int32_t> bitDepth_ {};
         // The bitrate of the media stream. Unit: Kbps.
         shared_ptr<string> bitrate_ {};
-        // The short name of the codec.
+        // The short name of the codec format.
         shared_ptr<string> codecName_ {};
-        // The creation time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+        // The creation time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
         shared_ptr<string> creationTime_ {};
         // The definition of the video stream. Valid values:
         // 
-        // - **FD**: smooth
-        // - **LD**: standard definition
-        // - **SD**: high definition
-        // - **HD**: ultra-high definition
-        // - **OD**: original quality
-        // - **2K**: 2K
-        // - **4K**: 4K
-        // - **SQ**: standard audio quality
-        // - **HQ**: high audio quality
-        // - **AUTO**: adaptive bitrate
+        // - **FD**: Smooth.
+        // - **LD**: Standard definition.
+        // - **SD**: High definition.
+        // - **HD**: Ultra high definition.
+        // - **OD**: Original.
+        // - **2K**: 2K.
+        // - **4K**: 4K.
+        // - **SQ**: Standard sound quality.
+        // - **HQ**: High sound quality.
+        // - **AUTO**: Adaptive bitrate.
         shared_ptr<string> definition_ {};
         // The duration of the media stream. Unit: seconds.
         shared_ptr<string> duration_ {};
         // Specifies whether the media stream is encrypted. Valid values:
         // 
-        // - **0**: no
-        // - **1**: yes
+        // - **0**: No.
+        // - **1**: Yes.
         shared_ptr<int64_t> encrypt_ {};
         // The encryption mode of the media stream. Valid values:
         // 
-        // - **License**: local decryption mode
+        // - **License**: Local decryption mode.
         // 
-        // > If the encryption mode is **License**, the stream can only be played by using the ApsaraVideo Player SDK.
+        // > If the encryption mode is **License**, the video can be played only by using the ApsaraVideo Player SDK.
         shared_ptr<string> encryptMode_ {};
         // The encryption type of the media stream. Valid values:
         // 
-        // - **AliyunVoDEncryption**: Alibaba Cloud video encryption
-        // - **HLSEncryption**: HLS encryption
+        // - **AliyunVoDEncryption**: Alibaba Cloud video encryption.
+        // - **HLSEncryption**: HLS encryption.
         // 
-        // > If the encryption type is **AliyunVoDEncryption**, the stream can only be played by using the ApsaraVideo Player SDK.
+        // > If the encryption type is **AliyunVoDEncryption**, the video can be played only by using the ApsaraVideo Player SDK.
         shared_ptr<string> encryptType_ {};
-        // The format of the media stream.
-        // - If the media file is a video, valid values are **mp4** and **m3u8**.
-        // - If the media file is audio-only, the valid value is **mp3**.
+        // The format of the media stream. 
+        // - If the media file is a video, the value is **mp4** or **m3u8**.
+        // - If the media file is audio-only, the value is **mp3**.
         shared_ptr<string> format_ {};
         // The frame rate of the media stream. Unit: frames per second.
         shared_ptr<string> fps_ {};
@@ -386,37 +386,36 @@ namespace Models
         // - HDRVivid
         // - SDR+
         shared_ptr<string> HDRType_ {};
-        // The height of the media stream. Unit: pixels.
+        // The height of the media stream. Unit: px.
         shared_ptr<int64_t> height_ {};
-        // The custom watermark information for the copyright watermark. This field is returned only when `JobType` is set to `2`.
+        // The custom watermark information of the copyright watermark. This field is returned only when JobType is 2.
         shared_ptr<string> jobExt_ {};
         // The ID of the transcoding job for the media stream. This ID uniquely identifies the media stream.
         shared_ptr<string> jobId_ {};
         // The digital watermarking type. Valid values:
-        // - **1**: tracing watermark
-        // - **2**: copyright watermark
+        // - **1**: Tracing watermark.
+        // - **2**: Copyright watermark.
         shared_ptr<int32_t> jobType_ {};
-        // The update time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+        // The update time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
         shared_ptr<string> modificationTime_ {};
         // The transcoding type. Valid values:
         // 
-        // - **0**: standard transcoding
-        // - **1.0**: Narrowband HD 1.0 transcoding
-        // - **2.0**: Narrowband HD 2.0 transcoding
+        // - **0**: Standard transcoding.
+        // - **1.0**: Narrowband HD 1.0 transcoding.
+        // - **2.0**: Narrowband HD 2.0 transcoding.
         shared_ptr<string> narrowBandType_ {};
         // The playback URL of the video stream.
         shared_ptr<string> playURL_ {};
         // The size of the media stream. Unit: bytes.
         shared_ptr<int64_t> size_ {};
-        // The output specification of video transcoding. For more information about the valid values and descriptions, see [Output specifications: Specification](~~124671#section-6bv-l0g-opq~~).
+        // The output specification of the audio and video transcoding. For more information about the valid values and descriptions, see [Output specifications: Specification](~~124671#section-6bv-l0g-opq~~).
         shared_ptr<string> specification_ {};
         // The status of the media stream. Valid values:
         // 
         // - **Normal**: The stream is in the normal state. This state marks the latest transcoded stream for each definition and format.
-        // - **Invisible**: The stream is in the invisible state. If multiple transcoded streams exist for the same definition and format, only the latest stream is marked as Normal, and the other streams are marked as Invisible.
+        // - **Invisible**: The stream is in the invisible state. If multiple duplicate transcoded streams exist for the same definition and format, only the latest stream is marked as normal, and the other streams are marked as invisible.
         shared_ptr<string> status_ {};
-        // The type of the media stream.
-        // If the media stream is a video, the value is **video**. If the media stream is audio-only, the value is **audio**.
+        // The type of the media stream. If the media stream is a video, the value is **video**. If the media stream is audio-only, the value is **audio**.
         shared_ptr<string> streamType_ {};
         // The ID of the transcoding template group.
         shared_ptr<string> templateGroupId_ {};
@@ -424,7 +423,7 @@ namespace Models
         shared_ptr<string> templateId_ {};
         // The ID of the watermark template associated with the current media stream.
         shared_ptr<string> watermarkId_ {};
-        // The width of the media stream. Unit: pixels.
+        // The width of the media stream. Unit: px.
         shared_ptr<int64_t> width_ {};
       };
 
@@ -717,9 +716,9 @@ namespace Models
           shared_ptr<string> avgFPS_ {};
           // The bitrate of the file. Unit: Kbps.
           shared_ptr<string> bitrate_ {};
-          // The long name of the codec.
+          // The long name of the codec format.
           shared_ptr<string> codecLongName_ {};
-          // The short name of the codec.
+          // The short name of the codec format.
           shared_ptr<string> codecName_ {};
           // The codec tag.
           shared_ptr<string> codecTag_ {};
@@ -735,11 +734,11 @@ namespace Models
           shared_ptr<string> fps_ {};
           // The HDR type of the video stream.
           shared_ptr<string> HDRType_ {};
-          // Indicates whether the video contains B-frames.
+          // Specifies whether the video has B-frames.
           shared_ptr<string> hasBFrames_ {};
           // The height of the video.
           shared_ptr<string> height_ {};
-          // The index of the video stream, which indicates the position of the video stream in all media streams.
+          // The index of the video stream, which identifies the position of the video stream in all media streams.
           shared_ptr<string> index_ {};
           // The language.
           shared_ptr<string> lang_ {};
@@ -751,11 +750,11 @@ namespace Models
           shared_ptr<string> pixFmt_ {};
           // The codec profile.
           shared_ptr<string> profile_ {};
-          // The rotation angle of the video. Value range: [0, 360).
+          // The rotation angle of the video. Valid values: [0, 360).
           shared_ptr<string> rotate_ {};
           // The sample aspect ratio.
           shared_ptr<string> sar_ {};
-          // The start time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+          // The start time. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
           shared_ptr<string> startTime_ {};
           // The time base.
           shared_ptr<string> timebase_ {};
@@ -938,9 +937,9 @@ namespace Models
           shared_ptr<string> channelLayout_ {};
           // The number of sound channels.
           shared_ptr<string> channels_ {};
-          // The long name of the codec.
+          // The long name of the codec format.
           shared_ptr<string> codecLongName_ {};
-          // The short name of the codec.
+          // The short name of the codec format.
           shared_ptr<string> codecName_ {};
           // The codec tag.
           shared_ptr<string> codecTag_ {};
@@ -950,17 +949,17 @@ namespace Models
           shared_ptr<string> codecTimeBase_ {};
           // The duration.
           shared_ptr<string> duration_ {};
-          // The index of the audio stream, which indicates the position of the audio stream in all media streams.
+          // The index of the audio stream, which identifies the position of the audio stream in all media streams.
           shared_ptr<string> index_ {};
           // The language.
           shared_ptr<string> lang_ {};
           // The total number of frames.
           shared_ptr<string> numFrames_ {};
-          // The sampling format.
+          // The sample format.
           shared_ptr<string> sampleFmt_ {};
           // The sample rate.
           shared_ptr<string> sampleRate_ {};
-          // The start time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+          // The start time. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
           shared_ptr<string> startTime_ {};
           // The time base.
           shared_ptr<string> timebase_ {};
@@ -1077,17 +1076,17 @@ namespace Models
         shared_ptr<vector<MezzanineInfo::AudioStreamList>> audioStreamList_ {};
         // The bitrate of the file. Unit: Kbps.
         shared_ptr<string> bitrate_ {};
-        // The time when the file was created. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+        // The time when the file was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
         shared_ptr<string> creationTime_ {};
         // The duration of the file. Unit: seconds.
         shared_ptr<string> duration_ {};
-        // The MD5 hash value of the source file.
+        // The MD5 hash of the source file.
         shared_ptr<string> fileMD5_ {};
         // The file name.
         shared_ptr<string> fileName_ {};
         // The URL of the source file.
         shared_ptr<string> fileURL_ {};
-        // The frame rate of the file. Unit: frames per second.
+        // The frame rate of the file, in frames per second.
         shared_ptr<string> fps_ {};
         // The height of the file. Unit: pixels.
         shared_ptr<int64_t> height_ {};
@@ -1099,7 +1098,7 @@ namespace Models
         // 
         // - **Uploading**: The file is being uploaded. This is the initial status of the file.
         // - **Normal**: The file is uploaded.
-        // - **UploadFail**: The upload failed.
+        // - **UploadFail**: The file failed to be uploaded.
         // - **Deleted**: The file is deleted.
         shared_ptr<string> status_ {};
         // The information about the video streams.
@@ -1321,37 +1320,37 @@ namespace Models
         shared_ptr<string> cateName_ {};
         // The URL of the thumbnail for the audio or video file.
         shared_ptr<string> coverURL_ {};
-        // The time when the audio or video file was created. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+        // The time when the audio or video file was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
         shared_ptr<string> creationTime_ {};
         // The description of the audio or video file.
         shared_ptr<string> description_ {};
-        // The status of the offline download switch. After you enable the offline download feature, mobile users can use ApsaraVideo Player to cache videos to their local devices for offline viewing. For more information, see [Offline download](https://help.aliyun.com/document_detail/86107.html). Valid values:
+        // The status of the offline download switch. After you enable the offline download feature, mobile users can use ApsaraVideo Player to cache videos to their local devices for offline playback. For more information, see [Offline download](https://help.aliyun.com/document_detail/86107.html). Valid values:
         // 
-        // - **on**: The offline download feature is enabled.
-        // - **off**: The offline download feature is disabled.
+        // - **on**: Enabled. Offline download is allowed.
+        // - **off**: Disabled. Offline download is not allowed.
         shared_ptr<string> downloadSwitch_ {};
         // The media asset ID.
         shared_ptr<string> mediaId_ {};
-        // The time when the audio or video file was last updated. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+        // The time when the audio or video file was last updated. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
         shared_ptr<string> modificationTime_ {};
-        // The custom ID. The ID must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens (-), and underscores (_). The ID must be unique within the user dimension.
+        // The custom ID. The ID must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens (-), and underscores (_). The ID must be unique within a user.
         shared_ptr<string> referenceId_ {};
         // The expiration time of the restored media asset.
         shared_ptr<string> restoreExpiration_ {};
         // The restoration status of the media asset. Valid values:
         // - **Processing**: The media asset is being restored.
         // - **Success**: The media asset is restored.
-        // - **Failed**: The restoration failed.
+        // - **Failed**: The media asset failed to be restored.
         shared_ptr<string> restoreStatus_ {};
-        // The array of video snapshot URLs.
+        // The array of URLs for video snapshots.
         shared_ptr<vector<string>> snapshots_ {};
         // The video status. Valid values:
         // 
         // - **Uploading**: The video is being uploaded.
-        // - **UploadFail**: The upload failed.
-        // - **UploadSucc**: The upload is complete.
+        // - **UploadFail**: The video failed to be uploaded.
+        // - **UploadSucc**: The video is uploaded.
         // - **Transcoding**: The video is being transcoded.
-        // - **TranscodeFail**: The transcoding failed.
+        // - **TranscodeFail**: The video failed to be transcoded.
         // - **Blocked**: The video is blocked.
         // - **Normal**: The video is normal.
         shared_ptr<string> status_ {};
@@ -1471,7 +1470,7 @@ namespace Models
 
 
   protected:
-    // The list of media asset IDs for which operations are forbidden. This is typically caused by a lack of multi-application permissions. For more information, see [Multi-application](https://help.aliyun.com/document_detail/113600.html).
+    // The list of media asset IDs for which operations are forbidden. This is usually because you do not have the required permissions for the multi-application feature. For more information, see [Multi-application](https://help.aliyun.com/document_detail/113600.html).
     shared_ptr<vector<string>> forbiddenMediaIds_ {};
     // The list of media assets.
     shared_ptr<vector<BatchGetMediaInfosResponseBody::MediaInfos>> mediaInfos_ {};

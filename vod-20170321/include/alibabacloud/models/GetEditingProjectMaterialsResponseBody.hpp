@@ -350,7 +350,7 @@ namespace Models
 
   protected:
     shared_ptr<GetEditingProjectMaterialsResponseBody::MaterialList> materialList_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

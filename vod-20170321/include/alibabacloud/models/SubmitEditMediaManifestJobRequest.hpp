@@ -112,40 +112,40 @@ namespace Models
 
 
   protected:
-    // The list of audio tracks to be added. The value is a JSON string array. Each element contains the following fields:
+    // The list of audio tracks to add, specified as a JSON string array. Each element contains the following fields:
     // - **Language**: the language identifier of the audio track.
     // - **Name**: the display name of the track. If this field is not specified, the default value is audio-{Language}.
-    // - **AudioUrl**: the URL of the audio file, which is an OSS object URL.
+    // - **AudioUrl**: the URL of the audio file, which is an OSS file URL.
     shared_ptr<string> audioTracks_ {};
     // The job ID of the target AUTO stream.
     // 
     // This parameter is required.
     shared_ptr<string> autoStreamJobId_ {};
-    // The output configuration. The value is a JSON string. It contains the following fields:
-    // - **OutputDir**: the output directory. By default, this field is set to the same directory as the source manifest.
+    // The output configuration, specified as a JSON string. It contains the following fields:
+    // - **OutputDir**: the output directory. The default value is the same directory as the source manifest.
     // - **ManifestName**: the file name of the output master playlist. Default value: master. The .m3u8 extension is not allowed.
     shared_ptr<string> outputConfig_ {};
-    // The configuration of tracks to be removed. The value is a JSON string. It contains the following fields:
+    // The configuration of tracks to remove, specified as a JSON string. It contains the following fields:
     // - **AudioLanguages**: the list of audio language identifiers for which the entire audio tracks are to be removed.
     // - **SubtitleLanguages**: the list of subtitle language identifiers for which the entire subtitle tracks are to be removed.
     shared_ptr<string> removeTracks_ {};
-    // The list of subtitle tracks to be added. The value is a JSON string array. Each element contains the following fields:
+    // The list of subtitle tracks to add, specified as a JSON string array. Each element contains the following fields:
     // - **Language**: the language identifier of the subtitle track. If this field is not specified, the subtitle track is ignored.
-    // - **SubtitleUrl**: the URL of the subtitle file in WebVTT format, which is an OSS object URL.
+    // - **SubtitleUrl**: the URL of the subtitle file (WebVTT), which is an OSS file URL.
     shared_ptr<string> subtitles_ {};
-    // The manifest editing template ID, which is returned after the AddManifestEditTemplate operation is called. If this parameter is specified, the output tracks are orchestrated based on the fixed video, audio, and subtitle item configurations in the template.
+    // The ID of the manifest editing template, which is returned after the AddManifestEditTemplate operation is called. If this parameter is specified, the output tracks are orchestrated based on the fixed video, audio, and subtitle item configurations in the template.
     // 
     // This parameter is required.
     shared_ptr<string> templateId_ {};
     // The custom pass-through data.
     shared_ptr<string> userData_ {};
-    // **The target video ID**, used for authentication isolation and consistency verification.
+    // The **target video ID** used for authentication isolation and consistency verification.
     // 
     // This parameter is required.
     shared_ptr<string> videoId_ {};
-    // The list of video tracks to be added. The value is a JSON string array. Each element contains the following fields:
+    // The list of video tracks to add, specified as a JSON string array. Each element contains the following fields:
     // - **Name**: the display name of the track. If this field is not specified, the video track is ignored.
-    // - **VideoUrl**: the URL of the video stream manifest file, which is an OSS object URL.
+    // - **VideoUrl**: the URL of the video stream manifest file, which is an OSS file URL.
     shared_ptr<string> videoTracks_ {};
   };
 

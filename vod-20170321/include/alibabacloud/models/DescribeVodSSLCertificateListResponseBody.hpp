@@ -219,9 +219,9 @@ namespace Models
       shared_ptr<CertificateListModel::CertList> certList_ {};
       // The number of certificates.
       shared_ptr<int32_t> count_ {};
-      // The current page number. The start value is 1. Default value: 1.
+      // The current page number. Pages start from 1. Default value: 1.
       shared_ptr<int64_t> pageNumber_ {};
-      // The page size. Valid values: any integer from 1 to 1000.
+      // The number of entries per page. Valid values: any integer from 1 to 1000.
       shared_ptr<int64_t> pageSize_ {};
     };
 

@@ -61,6 +61,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
+    // The internal version control parameter.
     shared_ptr<string> heraApiAutoVersion_ {};
     shared_ptr<int64_t> ownerId_ {};
   };

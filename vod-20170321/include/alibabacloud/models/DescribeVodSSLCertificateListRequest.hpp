@@ -89,9 +89,9 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The page number. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The page size. Valid values: any integer from 1 to 1000.
+    // The number of entries per page. Valid values: any integer from 1 to 1000.
     shared_ptr<int64_t> pageSize_ {};
-    // The certificate name for fuzzy match.
+    // The keyword for fuzzy match of certificate names.
     shared_ptr<string> searchKeyword_ {};
     shared_ptr<string> securityToken_ {};
   };

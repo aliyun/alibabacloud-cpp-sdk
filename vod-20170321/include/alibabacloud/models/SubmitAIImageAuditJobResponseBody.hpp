@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The image review task ID.
+    // The ID of the image review task.
     shared_ptr<string> jobId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

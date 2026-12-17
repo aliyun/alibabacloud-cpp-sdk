@@ -331,7 +331,7 @@ namespace Models
         shared_ptr<string> avgFPS_ {};
         // The bitrate of the file. Unit: Kbps.
         shared_ptr<string> bitrate_ {};
-        // The long name of the codec format.
+        // The full name of the codec format.
         shared_ptr<string> codecLongName_ {};
         // The short name of the codec format.
         shared_ptr<string> codecName_ {};
@@ -369,7 +369,7 @@ namespace Models
         shared_ptr<string> rotate_ {};
         // The sample aspect ratio.
         shared_ptr<string> sar_ {};
-        // The start time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+        // The start time. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
         shared_ptr<string> startTime_ {};
         // The time base.
         shared_ptr<string> timebase_ {};
@@ -552,7 +552,7 @@ namespace Models
         shared_ptr<string> channelLayout_ {};
         // The number of sound channels.
         shared_ptr<string> channels_ {};
-        // The long name of the codec format.
+        // The full name of the codec format.
         shared_ptr<string> codecLongName_ {};
         // The short name of the codec format.
         shared_ptr<string> codecName_ {};
@@ -574,7 +574,7 @@ namespace Models
         shared_ptr<string> sampleFmt_ {};
         // The sample rate.
         shared_ptr<string> sampleRate_ {};
-        // The start time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+        // The start time. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
         shared_ptr<string> startTime_ {};
         // The time base.
         shared_ptr<string> timebase_ {};
@@ -727,7 +727,7 @@ namespace Models
       shared_ptr<vector<Mezzanine::AudioStreamList>> audioStreamList_ {};
       // The bitrate of the file. Unit: Kbps.
       shared_ptr<string> bitrate_ {};
-      // The time when the file was created. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+      // The time when the file was created. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
       shared_ptr<string> creationTime_ {};
       // The file duration. Unit: seconds.
       shared_ptr<string> duration_ {};
@@ -741,26 +741,26 @@ namespace Models
       shared_ptr<string> fps_ {};
       // The height of the file. Unit: pixels.
       shared_ptr<int64_t> height_ {};
-      // The output URL type. Valid values:
+      // The type of the output URL. Valid values:
       // 
       // - **oss**: the back-to-origin URL.
       // - **cdn** (default): the accelerated URL.
       // 
-      // > Only OSS URLs for MP4 playback are supported.
+      // > Only OSS URLs for MP4 files are supported.
       shared_ptr<string> outputType_ {};
       // The preprocessing status. Valid values:
       // 
-      // - **UnPreprocess**: Not preprocessed.
-      // - **Preprocessing**: Being preprocessed.
-      // - **PreprocessSucceed**: Preprocessed.
-      // - **PreprocessFailed**: Preprocessing failed.
+      // - **UnPreprocess**: The file is not preprocessed.
+      // - **Preprocessing**: The file is being preprocessed.
+      // - **PreprocessSucceed**: The file is preprocessed.
+      // - **PreprocessFailed**: The file fails to be preprocessed.
       shared_ptr<string> preprocessStatus_ {};
       // The expiration time of the media asset restoration.
       shared_ptr<string> restoreExpiration_ {};
-      // The media asset restoration status. Valid values:
+      // The restoration status of the media asset. Valid values:
       // - **Processing**: Restoring.
       // - **Success**: Restored.
-      // - **Failed**: Restoration failed.
+      // - **Failed**: The restoration failed.
       shared_ptr<string> restoreStatus_ {};
       // The file size. Unit: bytes.
       shared_ptr<int64_t> size_ {};
@@ -771,13 +771,13 @@ namespace Models
       // - **UploadFail**: The file fails to be uploaded.
       // - **Deleted**: The file is deleted.
       shared_ptr<string> status_ {};
-      // The media asset storage class. Valid values:
+      // The storage class of the media asset. Valid values:
       // 
       // - **Standard**: Standard.
-      // - **IA**: Infrequent Access for media assets.
+      // - **IA**: Infrequent access for media assets.
       // - **Archive**: Archive for media assets.
       // - **ColdArchive**: Cold Archive for media assets.
-      // - **SourceIA**: Infrequent Access for source files.
+      // - **SourceIA**: Infrequent access for source files.
       // - **SourceArchive**: Archive for source files.
       // - **SourceColdArchive**: Cold Archive for source files.
       // - **Changing**: The storage class of the media asset is being changed.

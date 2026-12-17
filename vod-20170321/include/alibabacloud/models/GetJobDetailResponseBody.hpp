@@ -169,7 +169,7 @@ namespace Models
         // - Inactive: The workflow is not activated.
         // - Deleted: The workflow is deleted.
         shared_ptr<string> status_ {};
-        // The workflow type. By default, this field is not populated.
+        // The workflow type. This field is not populated by default.
         shared_ptr<string> type_ {};
         // The workflow ID.
         shared_ptr<string> workflowId_ {};
@@ -252,7 +252,7 @@ namespace Models
       // - Canceled: The task is canceled.
       // - Skip: The task is skipped.
       shared_ptr<string> status_ {};
-      // The job ID.
+      // The task ID.
       shared_ptr<string> taskId_ {};
       // The media asset information.
       shared_ptr<string> taskInput_ {};
@@ -361,15 +361,15 @@ namespace Models
       shared_ptr<string> createTime_ {};
       // The definition.
       shared_ptr<string> definition_ {};
-      // The job ID.
+      // The task ID.
       shared_ptr<string> jobId_ {};
       // The task status. Valid values:
       // 
       // - Submitted: The task is submitted.
       // - Transcoding: The task is being transcoded.
-      // - TranscodeSuccess: Transcoding succeeded.
-      // - TranscodeFail: Transcoding failed.
-      // - TranscodeCancelled: Transcoding is canceled.
+      // - TranscodeSuccess: The task is transcoded.
+      // - TranscodeFail: The task failed to be transcoded.
+      // - TranscodeCancelled: The transcoding task is canceled.
       shared_ptr<string> status_ {};
       // The template ID.
       shared_ptr<string> templateId_ {};
@@ -485,7 +485,7 @@ namespace Models
       shared_ptr<string> completeTime_ {};
       // The time when the task was created. The time is displayed in UTC in the YYYY-MM-DDTHH:MM:SSZ format.
       shared_ptr<string> createTime_ {};
-      // The job ID.
+      // The task ID.
       shared_ptr<string> jobId_ {};
       // The normal snapshot configuration.
       shared_ptr<string> normalConfig_ {};
@@ -499,8 +499,8 @@ namespace Models
       shared_ptr<string> status_ {};
       // The trigger method. Valid values:
       // 
-      // - Auto: Automatically triggered by a workflow.
-      // - Manual: Manually submitted.
+      // - Auto: The task is automatically triggered by a workflow.
+      // - Manual: The task is manually submitted.
       shared_ptr<string> trigger_ {};
       // The ID of the user who initiated the task.
       shared_ptr<int64_t> userId_ {};
@@ -614,7 +614,7 @@ namespace Models
       shared_ptr<string> completeTime_ {};
       // The time when the task was created. The time is displayed in UTC in the YYYY-MM-DDTHH:MM:SSZ format.
       shared_ptr<string> createTime_ {};
-      // The job ID.
+      // The task ID.
       shared_ptr<string> jobId_ {};
       // The AI task type.
       shared_ptr<string> jobType_ {};
@@ -632,8 +632,8 @@ namespace Models
       shared_ptr<string> templateConfig_ {};
       // The trigger method. Valid values:
       // 
-      // - Auto: Automatically triggered by a workflow.
-      // - Manual: Manually submitted.
+      // - Auto: The task is automatically triggered by a workflow.
+      // - Manual: The task is manually submitted.
       shared_ptr<string> trigger_ {};
       // The ID of the user who initiated the task.
       shared_ptr<int64_t> userId_ {};
@@ -692,17 +692,17 @@ namespace Models
 
 
   protected:
-    // The details of the AI task. This field has a value only when TaskType is AI.
+    // The detailed information about the AI task. This field has a value only when TaskType is set to AI.
     shared_ptr<GetJobDetailResponseBody::AIJobDetail> AIJobDetail_ {};
     // The task type.
     shared_ptr<string> jobType_ {};
-    // The unique ID of the request.
+    // The unique identifier of the request.
     shared_ptr<string> requestId_ {};
-    // The details of the snapshot task. This field has a value only when JobType is Snapshot.
+    // The detailed information about the snapshot task. This field has a value only when JobType is set to Snapshot.
     shared_ptr<GetJobDetailResponseBody::SnapshotJobDetail> snapshotJobDetail_ {};
-    // The details of the transcoding task. This field has a value only when JobType is Transcode.
+    // The detailed information about the transcoding task. This field has a value only when JobType is set to Transcode.
     shared_ptr<GetJobDetailResponseBody::TranscodeJobDetail> transcodeJobDetail_ {};
-    // The details of the workflow task. This field has a value only when TaskType is Workflow.
+    // The detailed information about the workflow task. This field has a value only when TaskType is set to Workflow.
     shared_ptr<GetJobDetailResponseBody::WorkflowTaskDetail> workflowTaskDetail_ {};
   };
 

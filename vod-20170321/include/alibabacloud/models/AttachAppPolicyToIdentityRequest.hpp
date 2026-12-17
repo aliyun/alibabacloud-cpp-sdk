@@ -68,7 +68,7 @@ namespace Models
   protected:
     // The application ID. Default value: **app-1000000**. For more information, see [Multiple applications](https://help.aliyun.com/document_detail/113600.html).
     // 
-    // > If the policy name is VODAppAdministratorAccess, this parameter is optional. For other policies, this parameter is required.
+    // > If the policy name is VODAppAdministratorAccess, this field is optional. For other policies, this field is required.
     shared_ptr<string> appId_ {};
     // The identity name.
     // 
@@ -84,9 +84,9 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> identityType_ {};
     // The policy names. Separate multiple names with commas (,). Currently, only system policies are supported. Valid values:
-    // - **VODAppFullAccess**: the permissions to manage and operate all resources under the application.
-    // - **VODAppReadOnlyAccess**: the read-only permissions on all resources under the application.
-    // - **VODAppAdministratorAccess**: the application administrator permissions.
+    // - **VODAppFullAccess**: Permissions to manage and operate all resources in the application.
+    // - **VODAppReadOnlyAccess**: Read-only permissions for all resources in the application.
+    // - **VODAppAdministratorAccess**: Application administrator permissions.
     // 
     // This parameter is required.
     shared_ptr<string> policyNames_ {};

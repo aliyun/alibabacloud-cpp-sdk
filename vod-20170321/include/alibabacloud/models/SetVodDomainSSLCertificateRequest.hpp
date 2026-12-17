@@ -136,32 +136,32 @@ namespace Models
     shared_ptr<string> certName_ {};
     // The region of the certificate. Valid values:
     // - **ap-southeast-1** (Singapore)
-    // - **cn-hangzhou** (China (Hangzhou))
+    // - **cn-hangzhou** (Hangzhou)
     // 
     // Default value: **cn-hangzhou**.
     shared_ptr<string> certRegion_ {};
     // The type of the certificate. Valid values:
     // 
-    // - **upload**: Uploaded certificate.
-    // - **cas**: Certificate from SSL Certificates Service.
+    // - **upload**: an uploaded certificate.
+    // - **cas**: a certificate from SSL Certificates Service.
     shared_ptr<string> certType_ {};
     // The accelerated domain name for ApsaraVideo VOD.
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
-    // Specifies whether to deliver the certificate in a canary release. Valid values: **staging**: Delivers the certificate in a canary release. If this parameter is not specified or is set to any other value, the certificate is delivered in the production environment.
+    // Specifies whether to deliver the certificate in a canary release environment. Valid values: **staging**: delivers the certificate in a canary release environment. If you do not specify this parameter or specify any other value, the certificate is delivered in the production environment.
     shared_ptr<string> env_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The content of the private key. This parameter is not required if the certificate is disabled. If you configure a certificate, enter the private key content.
+    // The content of the private key. This parameter is not required if the certificate is disabled. If you configure a certificate, you must specify the private key content.
     shared_ptr<string> SSLPri_ {};
     // Specifies whether to enable the HTTPS certificate. Valid values:
     // 
-    // - **on**: Enabled.
-    // - **off**: Disabled.
+    // - **on**: enables the HTTPS certificate. When you set this parameter to on, you must also specify the certificate information. If you use your own certificate (CertType is set to **upload**), you must specify the certificate content in SSLPub, the private key in SSLPri, and the certificate name in CertName. If you use a certificate from SSL Certificates Service (CertType is set to **cas**), you must specify the certificate ID in CertId and the certificate name in CertName. If you enable the certificate but do not specify the certificate content, private key, or certificate name, the SSLPub.MissingParameter, SSLPri.MissingParameter, or CertName.MissingParameter error is returned.
+    // - **off**: disables the HTTPS certificate. When you set this parameter to off, you do not need to specify the certificate content.
     // 
     // This parameter is required.
     shared_ptr<string> SSLProtocol_ {};
-    // The content of the security certificate. This parameter is not required if the certificate is disabled. If you configure a certificate, enter the certificate content.
+    // The content of the security certificate. This parameter is not required if the certificate is disabled. If you configure a certificate, you must specify the certificate content.
     shared_ptr<string> SSLPub_ {};
     shared_ptr<string> securityToken_ {};
   };

@@ -226,9 +226,9 @@ namespace Models
               // - **weapon**: Weapon.
               // - **politics**: Political content.
               // - **violence**: Violence.
-              // - **crowd**: Crowd.
+              // - **crowd**: Crowd gathering.
               // - **parade**: Parade.
-              // - **carcrash**: Car crash.
+              // - **carcrash**: Car crash scene.
               // - **flag**: Flag.
               // - **location**: Landmark.
               // - **others**: Others.
@@ -290,9 +290,9 @@ namespace Models
               // - **weapon**: Weapon.
               // - **politics**: Political content.
               // - **violence**: Violence.
-              // - **crowd**: Crowd.
+              // - **crowd**: Crowd gathering.
               // - **parade**: Parade.
-              // - **carcrash**: Car crash.
+              // - **carcrash**: Car crash scene.
               // - **flag**: Flag.
               // - **location**: Landmark.
               // - **others**: Others.
@@ -362,9 +362,9 @@ namespace Models
             // - **weapon**: Weapon.
             // - **politics**: Political content.
             // - **violence**: Violence.
-            // - **crowd**: Crowd.
+            // - **crowd**: Crowd gathering.
             // - **parade**: Parade.
-            // - **carcrash**: Car crash.
+            // - **carcrash**: Car crash scene.
             // - **flag**: Flag.
             // - **location**: Landmark.
             // - **others**: Others.
@@ -374,10 +374,10 @@ namespace Models
             // The terrorist and political content review suggestion. Valid values:
             // 
             // - **block**: Violation.
-            // - **review**: Suspected violation.
+            // - **review**: Suspected.
             // - **pass**: Passed.
             shared_ptr<string> suggestion_ {};
-            // The information about the video snapshots with the highest scores for the hit label.
+            // The information about the video snapshots with the highest scores under the hit label.
             shared_ptr<vector<TerrorismResult::TopList>> topList_ {};
           };
 
@@ -466,7 +466,7 @@ namespace Models
 
 
             protected:
-              // The pornography detection result. Valid values:
+              // The pornography detection review result. Valid values:
               // 
               // - **porn**: Pornographic.
               // - **sexy**: Sexy.
@@ -520,7 +520,7 @@ namespace Models
             protected:
               // The number of video snapshots.
               shared_ptr<int32_t> count_ {};
-              // The pornography detection result. Valid values:
+              // The pornography detection review result. Valid values:
               // 
               // - **porn**: Pornographic.
               // - **sexy**: Sexy.
@@ -581,7 +581,7 @@ namespace Models
             shared_ptr<string> averageScore_ {};
             // The categories of the review results and the number of video snapshots for each category.
             shared_ptr<vector<PornResult::CounterList>> counterList_ {};
-            // The pornography detection result. Valid values:
+            // The pornography detection review result. Valid values:
             // 
             // - **porn**: Pornographic.
             // - **sexy**: Sexy.
@@ -589,13 +589,13 @@ namespace Models
             shared_ptr<string> label_ {};
             // The highest score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
             shared_ptr<string> maxScore_ {};
-            // The pornography detection suggestion. Valid values:
+            // The pornography detection review suggestion. Valid values:
             // 
             // - **block**: Violation.
-            // - **review**: Suspected violation.
+            // - **review**: Suspected.
             // - **pass**: Passed.
             shared_ptr<string> suggestion_ {};
-            // The information about the video snapshots with the highest scores for the hit label.
+            // The information about the video snapshots with the highest scores under the hit label.
             shared_ptr<vector<PornResult::TopList>> topList_ {};
           };
 
@@ -684,10 +684,10 @@ namespace Models
 
 
             protected:
-              // The logo moderation category. Valid values:
+              // The category of the logo moderation result. Valid values:
               // - **normal**: normal
-              // - **TV**: the image contains a regulated logo
-              // - **trademark**: the image contains a trademark
+              // - **TV**: contains a regulated logo
+              // - **trademark**: contains a trademark
               shared_ptr<string> label_ {};
               // The score of the video snapshot that hits the label.
               shared_ptr<string> score_ {};
@@ -737,10 +737,10 @@ namespace Models
             protected:
               // The number of video snapshots.
               shared_ptr<int32_t> count_ {};
-              // The logo moderation category. Valid values:
+              // The category of the logo moderation result. Valid values:
               // - **normal**: normal
-              // - **TV**: the image contains a regulated logo
-              // - **trademark**: the image contains a trademark
+              // - **TV**: contains a regulated logo
+              // - **trademark**: contains a trademark
               shared_ptr<string> label_ {};
             };
 
@@ -795,21 +795,21 @@ namespace Models
           protected:
             // The average score of the video snapshots that hit the label.
             shared_ptr<string> averageScore_ {};
-            // The moderation categories and the number of video snapshots for each category.
+            // The categories of the moderation result and the number of video snapshots for each category.
             shared_ptr<vector<LogoResult::CounterList>> counterList_ {};
-            // The logo moderation category. Valid values:
+            // The category of the logo moderation result. Valid values:
             // - **normal**: normal
-            // - **TV**: the image contains a regulated logo
-            // - **trademark**: the image contains a trademark
+            // - **TV**: contains a regulated logo
+            // - **trademark**: contains a trademark
             shared_ptr<string> label_ {};
             // The highest score of the video snapshots that hit the label.
             shared_ptr<string> maxScore_ {};
-            // The logo moderation suggestion. Valid values:
+            // The suggestion for the logo moderation. Valid values:
             // - **block**: The content violates regulations.
-            // - **review**: The content is suspected of violating regulations.
-            // - **pass**: The content passes the moderation.
+            // - **review**: The content is suspected of a violation.
+            // - **pass**: The content passed the moderation.
             shared_ptr<string> suggestion_ {};
-            // The information about the video snapshots with the highest scores for the hit label.
+            // The information about the video snapshots with the highest scores under the hit label.
             shared_ptr<vector<LogoResult::TopList>> topList_ {};
           };
 
@@ -898,12 +898,12 @@ namespace Models
 
 
             protected:
-              // The moderation category. Valid values:
+              // The category of the moderation result. Valid values:
               // - **normal**: normal
-              // - **meaningless**: the image contains no content, such as a black or white screen
+              // - **meaningless**: no content in the image, such as a black or white screen
               // - **PIP**: Picture-in-Picture (PiP)
               // - **smoking**: smoking
-              // - **drivelive**: live streaming inside a vehicle
+              // - **drivelive**: in-car live streaming
               shared_ptr<string> label_ {};
               // The score of the video snapshot that hits the label.
               shared_ptr<string> score_ {};
@@ -953,12 +953,12 @@ namespace Models
             protected:
               // The number of video snapshots.
               shared_ptr<int32_t> count_ {};
-              // The moderation category. Valid values:
+              // The category of the moderation result. Valid values:
               // - **normal**: normal
-              // - **meaningless**: the image contains no content, such as a black or white screen
+              // - **meaningless**: no content in the image, such as a black or white screen
               // - **PIP**: Picture-in-Picture (PiP)
               // - **smoking**: smoking
-              // - **drivelive**: live streaming inside a vehicle
+              // - **drivelive**: in-car live streaming
               shared_ptr<string> label_ {};
             };
 
@@ -1013,23 +1013,23 @@ namespace Models
           protected:
             // The average score of the moderation result.
             shared_ptr<string> averageScore_ {};
-            // The moderation categories and the number of video snapshots for each category.
+            // The categories of the moderation result and the number of video snapshots for each category.
             shared_ptr<vector<LiveResult::CounterList>> counterList_ {};
-            // The moderation category. Valid values:
+            // The category of the moderation result. Valid values:
             // - **normal**: normal
-            // - **meaningless**: the image contains no content, such as a black or white screen
+            // - **meaningless**: no content in the image, such as a black or white screen
             // - **PIP**: Picture-in-Picture (PiP)
             // - **smoking**: smoking
-            // - **drivelive**: live streaming inside a vehicle
+            // - **drivelive**: in-car live streaming
             shared_ptr<string> label_ {};
             // The highest review score.
             shared_ptr<string> maxScore_ {};
-            // The moderation suggestion. Valid values:
+            // The suggestion for the moderation result. Valid values:
             // - **block**: The content violates regulations.
-            // - **review**: The content is suspected of violating regulations.
-            // - **pass**: The content passes the moderation.
+            // - **review**: The content is suspected of a violation.
+            // - **pass**: The content passed the moderation.
             shared_ptr<string> suggestion_ {};
-            // The information about the video snapshots with the highest scores for the hit label.
+            // The information about the video snapshots with the highest scores under the hit label.
             shared_ptr<vector<LiveResult::TopList>> topList_ {};
           };
 
@@ -1118,9 +1118,9 @@ namespace Models
 
 
             protected:
-              // The moderation category.
+              // The category of the moderation result.
               shared_ptr<string> label_ {};
-              // The confidence score of the video snapshot that hits the label.
+              // The confidence score of the video snapshot that hit the label.
               shared_ptr<string> score_ {};
               // The position of the video snapshot in the video.
               shared_ptr<string> timestamp_ {};
@@ -1166,9 +1166,9 @@ namespace Models
 
 
             protected:
-              // The number of video frames that correspond to the label.
+              // The number of video frames for the corresponding tag.
               shared_ptr<int32_t> count_ {};
-              // The moderation result label.
+              // The category of the moderation result.
               shared_ptr<string> label_ {};
             };
 
@@ -1223,15 +1223,15 @@ namespace Models
           protected:
             // The average confidence score of the hit frames. This parameter is not returned if no frames are hit.
             shared_ptr<string> averageScore_ {};
-            // The aggregated count of violation labels, including Label (the Green label) and Count (the number of frames that hit the label).
+            // The aggregation of violation tag counts, including Label for the Green tag and Count for the number of hit frames for the tag.
             shared_ptr<vector<GreenEnhancedResult::CounterList>> counterList_ {};
-            // The union of hit Green native labels, separated by commas, such as pornographic_adultContent_tii. If no labels are hit, the value is normal.
+            // The union of the hit native Green tags, which are concatenated by commas, such as pornographic_adultContent_tii. If no tags are hit, the value is normal.
             shared_ptr<string> label_ {};
             // The highest confidence score of the hit frames. This parameter is not returned if no frames are hit.
             shared_ptr<string> maxScore_ {};
             // The image moderation conclusion, which is mapped from frameResult.riskLevel: high to block, medium or low to review, and none to pass.
             shared_ptr<string> suggestion_ {};
-            // The details of the hit frames, sorted in descending order of confidence score.
+            // The details of the hit frames, sorted by confidence score in descending order.
             shared_ptr<vector<GreenEnhancedResult::TopList>> topList_ {};
           };
 
@@ -1464,13 +1464,13 @@ namespace Models
             shared_ptr<string> label_ {};
             // The highest review score.
             shared_ptr<string> maxScore_ {};
-            // The review suggestion. Valid values:
+            // The review result suggestion. Valid values:
             // 
             // - **block**: Violation.
-            // - **review**: Suspected violation.
+            // - **review**: Suspected.
             // - **pass**: Passed.
             shared_ptr<string> suggestion_ {};
-            // The information about the video snapshots with the highest scores for the hit label.
+            // The information about the video snapshots with the highest scores under the hit label.
             shared_ptr<vector<AdResult::TopList>> topList_ {};
           };
 
@@ -1548,7 +1548,7 @@ namespace Models
         protected:
           // The ad review result.
           shared_ptr<VideoResult::AdResult> adResult_ {};
-          // The GreenEnhanced moderation result.
+          // The moderation result of the GreenEnhanced route.
           shared_ptr<VideoResult::GreenEnhancedResult> greenEnhancedResult_ {};
           // The review result category. Valid values:
           // - **porn**: Pornographic content.
@@ -1562,12 +1562,12 @@ namespace Models
           shared_ptr<VideoResult::LiveResult> liveResult_ {};
           // The logo moderation result.
           shared_ptr<VideoResult::LogoResult> logoResult_ {};
-          // The pornography detection result.
+          // The pornography detection review result.
           shared_ptr<VideoResult::PornResult> pornResult_ {};
-          // The video review suggestion. Valid values:
+          // The video review result suggestion. Valid values:
           // 
           // - **block**: Violation.
-          // - **review**: Suspected violation.
+          // - **review**: Suspected.
           // - **pass**: Passed.
           shared_ptr<string> suggestion_ {};
           // The terrorist and political content review result.
@@ -1654,7 +1654,7 @@ namespace Models
           // - **spam**: Spam content.
           // - **ad**: Ad.
           // - **abuse**: Abuse.
-          // - **flood**: Flooding.
+          // - **flood**: Spam flooding.
           // - **contraband**: Contraband.
           // - **meaningless**: Meaningless.
           // - **normal**: Normal.
@@ -1663,10 +1663,10 @@ namespace Models
           shared_ptr<string> scene_ {};
           // The score of the image that hits the label. Valid values: `[0, 100]`. The score indicates the probability that the image belongs to the corresponding label category. A higher score indicates higher accuracy.
           shared_ptr<string> score_ {};
-          // The review suggestion. Valid values:
+          // The review result suggestion. Valid values:
           // 
           // - **block**: Violation.
-          // - **review**: Suspected violation.
+          // - **review**: Suspected.
           // - **pass**: Passed.
           shared_ptr<string> suggestion_ {};
           // The text categorization. Valid value: **title** (title).
@@ -1774,9 +1774,9 @@ namespace Models
             // - **weapon**: Weapon.
             // - **politics**: Political content.
             // - **violence**: Violence.
-            // - **crowd**: Crowd.
+            // - **crowd**: Crowd gathering.
             // - **parade**: Parade.
-            // - **carcrash**: Car crash.
+            // - **carcrash**: Car crash scene.
             // - **flag**: Flag.
             // - **location**: Landmark.
             // - **others**: Others.
@@ -1804,7 +1804,7 @@ namespace Models
             // 
             // When the scene is **logo**, valid values:
             // - **normal**: Normal.
-            // - **TV**: Regulated logo included.
+            // - **TV**: Controlled logo included.
             // - **trademark**: Trademark included.
             shared_ptr<string> label_ {};
             // The review scene. Valid values:
@@ -1817,10 +1817,10 @@ namespace Models
             shared_ptr<string> scene_ {};
             // The score of the image that hits the label. Valid values: `[0, 100]`. The score indicates the probability that the image belongs to the corresponding label category. A higher score indicates higher accuracy.
             shared_ptr<string> score_ {};
-            // The review suggestion. Valid values:
+            // The review result suggestion. Valid values:
             // 
             // - **block**: Violation.
-            // - **review**: Suspected violation.
+            // - **review**: Suspected.
             // - **pass**: Passed.
             shared_ptr<string> suggestion_ {};
           };
@@ -1876,10 +1876,10 @@ namespace Models
           shared_ptr<string> label_ {};
           // The image review result details.
           shared_ptr<vector<ImageResult::Result>> result_ {};
-          // The review suggestion. Valid values:
+          // The review result suggestion. Valid values:
           // 
           // - **block**: Violation.
-          // - **review**: Suspected violation.
+          // - **review**: Suspected.
           // - **pass**: Passed.
           shared_ptr<string> suggestion_ {};
           // The image category. Valid value: **cover** (thumbnail).
@@ -1953,7 +1953,7 @@ namespace Models
           // - **terrorism**: Terrorist content.
           // - **abuse**: Abuse.
           // - **porn**: Pornographic content.
-          // - **flood**: Flooding.
+          // - **flood**: Spam flooding.
           // - **contraband**: Contraband.
           // - **meaningless**: Meaningless.
           shared_ptr<string> label_ {};
@@ -1961,10 +1961,10 @@ namespace Models
           shared_ptr<string> scene_ {};
           // The result score.
           shared_ptr<string> score_ {};
-          // The review suggestion. Valid values:
+          // The review result suggestion. Valid values:
           // 
           // - **block**: Violation.
-          // - **review**: Suspected violation.
+          // - **review**: Suspected.
           // - **pass**: Passed.
           shared_ptr<string> suggestion_ {};
         };
@@ -2050,10 +2050,10 @@ namespace Models
         // - **audio**: Audio anti-spam.
         // - **normal**: Normal.
         shared_ptr<string> label_ {};
-        // The review suggestion. Valid values:
+        // The review result suggestion. Valid values:
         // 
         // - **block**: Violation.
-        // - **review**: Suspected violation.
+        // - **review**: Suspected.
         // - **pass**: Passed.
         shared_ptr<string> suggestion_ {};
         // The text review result.
@@ -2131,7 +2131,7 @@ namespace Models
 
 
     protected:
-      // The job error code. Check this field when the job status is fail.
+      // The job error code. This field is applicable when the status is fail.
       shared_ptr<string> code_ {};
       // The end time of the job. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
       shared_ptr<string> completeTime_ {};
@@ -2143,12 +2143,12 @@ namespace Models
       shared_ptr<string> jobId_ {};
       // The video ID.
       shared_ptr<string> mediaId_ {};
-      // The job error message. Check this field when the job status is fail.
+      // The job error message. This field is applicable when the status is fail.
       shared_ptr<string> message_ {};
       // The job status. Valid values:
       // 
-      // - **success**: Succeeded.
-      // - **fail**: Failed.
+      // - **success**: Success.
+      // - **fail**: Failure.
       // - **init**: Initialized.
       // - **processing**: Processing.
       shared_ptr<string> status_ {};

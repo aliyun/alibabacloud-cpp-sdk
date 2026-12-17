@@ -61,12 +61,12 @@ namespace Models
     shared_ptr<string> appId_ {};
     // The identity name.
     // 
-    // - If IdentityType is set to RamUser, specify the Resource Access Management (RAM) user ID.
-    // - If IdentityType is set to RamRole, specify the role name.
+    // - If the type is RamUser, specify the RAM user ID.
+    // - If the type is RamRole, specify the role name.
     shared_ptr<string> identityName_ {};
     // The identity type. Valid values:
-    // - **RamUser**: Resource Access Management (RAM) user.
-    // - **RamRole**: RAM role.
+    // - **RamUser**: RAM user
+    // - **RamRole**: RAM role
     shared_ptr<string> identityType_ {};
   };
 

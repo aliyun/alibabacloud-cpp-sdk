@@ -114,15 +114,15 @@ namespace Models
     protected:
       // The application ID. Default value: **app-1000000**. For more information, see [Multiple applications](https://help.aliyun.com/document_detail/113600.html).
       shared_ptr<string> appId_ {};
-      // The creation time. The time follows the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+      // The creation time. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
       shared_ptr<string> creationTime_ {};
-      // The modification time. The time follows the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+      // The modification time. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
       shared_ptr<string> modifyTime_ {};
       // The name of the track template group.
       shared_ptr<string> name_ {};
-      // The template status. A value of **1** indicates enabled, and a value of **0** indicates disabled.
+      // The status of the template. Valid values: **1** (enabled) and **0** (disabled).
       shared_ptr<int32_t> status_ {};
-      // The ManifestEdit template ID.
+      // The ID of the ManifestEdit template.
       shared_ptr<string> templateId_ {};
     };
 
@@ -168,15 +168,15 @@ namespace Models
   protected:
     // The maximum number of entries returned for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The position returned by the current call. An empty value indicates that all data has been retrieved.
+    // The position to which the current call returns. An empty value indicates that all data has been retrieved.
     // 
     // This parameter is required.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The list of ManifestEdit templates.
     shared_ptr<vector<ListManifestEditTemplateResponseBody::TemplateList>> templateList_ {};
-    // The total number of entries that meet the current request conditions. This parameter is optional and is not returned by default.
+    // The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
     shared_ptr<int32_t> totalCount_ {};
   };
 

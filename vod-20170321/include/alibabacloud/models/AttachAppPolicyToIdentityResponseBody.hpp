@@ -62,7 +62,7 @@ namespace Models
 
 
   protected:
-    // The Policy Name of the failed policy.
+    // The failed policy names.
     shared_ptr<vector<string>> failedPolicyNames_ {};
     // The list of non-existent policy names.
     shared_ptr<vector<string>> nonExistPolicyNames_ {};

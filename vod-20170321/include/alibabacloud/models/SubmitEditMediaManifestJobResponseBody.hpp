@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The manifest editing task ID, which is the MediaConvert pipeline task ID.
+    // The ID of the manifest editing task, which is the task ID of the MediaConvert pipeline.
     shared_ptr<string> manifestEditJobId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -118,17 +118,17 @@ namespace Models
     protected:
       // The application ID.
       shared_ptr<string> appId_ {};
-      // The time when the application policy was granted to the role. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+      // The time when the application policy granted to the role was created. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
       shared_ptr<string> creationTime_ {};
       // The policy description.
       shared_ptr<string> description_ {};
-      // The time when the application policy granted to the role was last modified. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+      // The time when the application policy granted to the role was modified. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
       shared_ptr<string> modificationTime_ {};
       // The policy name.
       shared_ptr<string> policyName_ {};
       // The policy type. Valid values:
-      // - **System**: system policy.
-      // - **Custom**: user-defined policy.
+      // - **System**: system policy
+      // - **Custom**: custom policy
       shared_ptr<string> policyType_ {};
       // The policy value.
       shared_ptr<string> policyValue_ {};
