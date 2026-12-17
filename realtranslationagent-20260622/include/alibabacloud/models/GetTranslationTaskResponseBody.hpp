@@ -42,6 +42,9 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(AgentRequestId, agentRequestId_);
+        DARABONBA_PTR_TO_JSON(AgentSessionId, agentSessionId_);
+        DARABONBA_PTR_TO_JSON(AgentTraceId, agentTraceId_);
         DARABONBA_PTR_TO_JSON(BaseTaskId, baseTaskId_);
         DARABONBA_PTR_TO_JSON(Config, config_);
         DARABONBA_PTR_TO_JSON(CostCredits, costCredits_);
@@ -65,6 +68,9 @@ namespace Models
         DARABONBA_PTR_TO_JSON(WorkSpaceId, workSpaceId_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(AgentRequestId, agentRequestId_);
+        DARABONBA_PTR_FROM_JSON(AgentSessionId, agentSessionId_);
+        DARABONBA_PTR_FROM_JSON(AgentTraceId, agentTraceId_);
         DARABONBA_PTR_FROM_JSON(BaseTaskId, baseTaskId_);
         DARABONBA_PTR_FROM_JSON(Config, config_);
         DARABONBA_PTR_FROM_JSON(CostCredits, costCredits_);
@@ -138,7 +144,7 @@ namespace Models
       protected:
         // The source term.
         shared_ptr<string> sourceTerm_ {};
-        // The translated term.
+        // The target term.
         shared_ptr<string> targetTerm_ {};
       };
 
@@ -207,27 +213,49 @@ namespace Models
 
 
       protected:
-        // The security level.
+        // The confidentiality level. Valid values:
         // - public: Standard confidentiality.
         shared_ptr<string> securityLevel_ {};
-        // The source file language.
+        // The source language of the file.
         shared_ptr<string> sourceLanguage_ {};
-        // The translation style. This parameter takes effect only when the translation file is a PPT file.
-        // - normal: Standard. The original information is fully preserved.
-        // - minimal: More concise information with a more visually appealing layout.
+        // The translation style. This setting takes effect only when the translated file is a PPT file. Valid values:
+        // - normal: Standard. Complete original information is preserved.
+        // - minimal: Minimalist. Information is more concise and the layout is more visually appealing.
         shared_ptr<string> style_ {};
         // The target language.
         shared_ptr<string> targetLanguage_ {};
-        // The translation template.
-        // - common: General-purpose.
+        // The translation template. Valid values:
+        // - common: General.
         shared_ptr<string> template_ {};
       };
 
-      virtual bool empty() const override { return this->baseTaskId_ == nullptr
-        && this->config_ == nullptr && this->costCredits_ == nullptr && this->costTime_ == nullptr && this->errorMessage_ == nullptr && this->estimatedCostCredits_ == nullptr
-        && this->estimatedTime_ == nullptr && this->extractedTerms_ == nullptr && this->fileFormat_ == nullptr && this->fileName_ == nullptr && this->finishedAt_ == nullptr
-        && this->fonts_ == nullptr && this->orgId_ == nullptr && this->originalFileName_ == nullptr && this->pageCount_ == nullptr && this->progress_ == nullptr
-        && this->status_ == nullptr && this->taskId_ == nullptr && this->taskType_ == nullptr && this->wordCount_ == nullptr && this->workSpaceId_ == nullptr; };
+      virtual bool empty() const override { return this->agentRequestId_ == nullptr
+        && this->agentSessionId_ == nullptr && this->agentTraceId_ == nullptr && this->baseTaskId_ == nullptr && this->config_ == nullptr && this->costCredits_ == nullptr
+        && this->costTime_ == nullptr && this->errorMessage_ == nullptr && this->estimatedCostCredits_ == nullptr && this->estimatedTime_ == nullptr && this->extractedTerms_ == nullptr
+        && this->fileFormat_ == nullptr && this->fileName_ == nullptr && this->finishedAt_ == nullptr && this->fonts_ == nullptr && this->orgId_ == nullptr
+        && this->originalFileName_ == nullptr && this->pageCount_ == nullptr && this->progress_ == nullptr && this->status_ == nullptr && this->taskId_ == nullptr
+        && this->taskType_ == nullptr && this->wordCount_ == nullptr && this->workSpaceId_ == nullptr; };
+      // agentRequestId Field Functions 
+      bool hasAgentRequestId() const { return this->agentRequestId_ != nullptr;};
+      void deleteAgentRequestId() { this->agentRequestId_ = nullptr;};
+      inline string getAgentRequestId() const { DARABONBA_PTR_GET_DEFAULT(agentRequestId_, "") };
+      inline Data& setAgentRequestId(string agentRequestId) { DARABONBA_PTR_SET_VALUE(agentRequestId_, agentRequestId) };
+
+
+      // agentSessionId Field Functions 
+      bool hasAgentSessionId() const { return this->agentSessionId_ != nullptr;};
+      void deleteAgentSessionId() { this->agentSessionId_ = nullptr;};
+      inline string getAgentSessionId() const { DARABONBA_PTR_GET_DEFAULT(agentSessionId_, "") };
+      inline Data& setAgentSessionId(string agentSessionId) { DARABONBA_PTR_SET_VALUE(agentSessionId_, agentSessionId) };
+
+
+      // agentTraceId Field Functions 
+      bool hasAgentTraceId() const { return this->agentTraceId_ != nullptr;};
+      void deleteAgentTraceId() { this->agentTraceId_ = nullptr;};
+      inline string getAgentTraceId() const { DARABONBA_PTR_GET_DEFAULT(agentTraceId_, "") };
+      inline Data& setAgentTraceId(string agentTraceId) { DARABONBA_PTR_SET_VALUE(agentTraceId_, agentTraceId) };
+
+
       // baseTaskId Field Functions 
       bool hasBaseTaskId() const { return this->baseTaskId_ != nullptr;};
       void deleteBaseTaskId() { this->baseTaskId_ = nullptr;};
@@ -382,49 +410,54 @@ namespace Models
 
 
     protected:
-      // The translation task ID of a previously submitted task. This parameter is passed in when resubmitting a translation task.
+      // The request ID of the agent platform for document body translation. This field is empty if the ID is not obtained. This ID is different from the RequestId of the current query.
+      shared_ptr<string> agentRequestId_ {};
+      // The session ID of the agent used for document body translation. This field is empty if the ID is not obtained.
+      shared_ptr<string> agentSessionId_ {};
+      // The trace ID of the agent platform for document body translation. This field is empty if the ID is not obtained.
+      shared_ptr<string> agentTraceId_ {};
+      // The ID of the original translation task. This field is returned when a translation task is resubmitted.
       shared_ptr<string> baseTaskId_ {};
       // The translation configuration.
       shared_ptr<Data::Config> config_ {};
-      // The credits consumed by this task.
+      // The number of credits consumed by the task.
       shared_ptr<double> costCredits_ {};
       // The time consumed, in milliseconds.
       shared_ptr<int64_t> costTime_ {};
-      // The error message when the task fails.
+      // The error message returned when the task fails.
       shared_ptr<string> errorMessage_ {};
-      // The estimated credits to be consumed.
+      // The estimated number of credits to be consumed.
       shared_ptr<double> estimatedCostCredits_ {};
       // The estimated translation time, in **seconds**.
       shared_ptr<int64_t> estimatedTime_ {};
-      // The terms used in this task.
+      // The terms used in the task.
       shared_ptr<vector<Data::ExtractedTerms>> extractedTerms_ {};
       // The parsed file format.
       shared_ptr<string> fileFormat_ {};
-      // The file name.
+      // The name of the file.
       shared_ptr<string> fileName_ {};
-      // The task completion time, expressed as a 13-digit timestamp.
+      // The time when the task was completed. The value is a 13-digit timestamp.
       shared_ptr<string> finishedAt_ {};
-      // The languages that support font modification and the corresponding font lists. The key of the map identifies the language type. Currently supported languages include English, French, Indonesian, and Japanese.
+      // The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently, the supported languages are English, French, Indonesian, and Japanese.
       shared_ptr<map<string, vector<string>>> fonts_ {};
-      // The organization ID.
+      // The ID of the organization to which the task belongs.
       shared_ptr<string> orgId_ {};
-      // The source file address.
+      // The URL of the source file.
       shared_ptr<string> originalFileName_ {};
       // The page count of the uploaded file.
       shared_ptr<int64_t> pageCount_ {};
-      // The progress, expressed as a percentage number.
+      // The progress of the task, represented as a percentage.
       shared_ptr<int32_t> progress_ {};
-      // The task status.
+      // The status of the task.
       shared_ptr<string> status_ {};
-      // The translation task ID.
+      // The ID of the translation task.
       shared_ptr<string> taskId_ {};
-      // The task type.
-      // 
-      // - DOCUMENT: Document type.
+      // The type of the task. Valid values:
+      // - DOCUMENT: Document.
       shared_ptr<string> taskType_ {};
       // The word count of the uploaded document.
       shared_ptr<int64_t> wordCount_ {};
-      // The workspace ID.
+      // The ID of the workspace to which the task belongs.
       shared_ptr<string> workSpaceId_ {};
     };
 
