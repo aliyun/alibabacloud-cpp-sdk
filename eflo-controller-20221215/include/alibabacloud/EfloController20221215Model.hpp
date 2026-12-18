@@ -216,6 +216,10 @@
 #include <alibabacloud/models/UntagResourcesRequest.hpp>
 #include <alibabacloud/models/UntagResourcesResponseBody.hpp>
 #include <alibabacloud/models/UntagResourcesResponse.hpp>
+#include <alibabacloud/models/UpdateNodeAttributeRequest.hpp>
+#include <alibabacloud/models/UpdateNodeAttributeShrinkRequest.hpp>
+#include <alibabacloud/models/UpdateNodeAttributeResponseBody.hpp>
+#include <alibabacloud/models/UpdateNodeAttributeResponse.hpp>
 #include <alibabacloud/models/UpdateNodeGroupRequest.hpp>
 #include <alibabacloud/models/UpdateNodeGroupShrinkRequest.hpp>
 #include <alibabacloud/models/UpdateNodeGroupResponseBody.hpp>

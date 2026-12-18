@@ -41,7 +41,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Approves an O&M operation.
+ * @summary Approves O&M operations.
  *
  * @param request ApproveOperationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -76,7 +76,7 @@ ApproveOperationResponse Client::approveOperationWithOptions(const ApproveOperat
 }
 
 /**
- * @summary Approves an O&M operation.
+ * @summary Approves O&M operations.
  *
  * @param request ApproveOperationRequest
  * @return ApproveOperationResponse
@@ -1243,7 +1243,7 @@ DescribeNetTestResultResponse Client::describeNetTestResult(const DescribeNetTes
 /**
  * @summary Queries the list of nodes.
  *
- * @description Queries the details of a super node.
+ * @description Queries the details of supernodes.
  *
  * @param request DescribeNodeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1276,7 +1276,7 @@ DescribeNodeResponse Client::describeNodeWithOptions(const DescribeNodeRequest &
 /**
  * @summary Queries the list of nodes.
  *
- * @description Queries the details of a super node.
+ * @description Queries the details of supernodes.
  *
  * @param request DescribeNodeRequest
  * @return DescribeNodeResponse
@@ -3721,6 +3721,76 @@ UntagResourcesResponse Client::untagResources(const UntagResourcesRequest &reque
 }
 
 /**
+ * @summary Modifies the attributes of nodes.
+ *
+ * @param tmpReq UpdateNodeAttributeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateNodeAttributeResponse
+ */
+UpdateNodeAttributeResponse Client::updateNodeAttributeWithOptions(const UpdateNodeAttributeRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateNodeAttributeShrinkRequest request = UpdateNodeAttributeShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasNetworkOptions()) {
+    request.setNetworkOptionsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getNetworkOptions(), "NetworkOptions", "json"));
+  }
+
+  if (!!tmpReq.hasNodeIds()) {
+    request.setNodeIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getNodeIds(), "NodeIds", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasIgnoreFailedNodeTasks()) {
+    query["IgnoreFailedNodeTasks"] = request.getIgnoreFailedNodeTasks();
+  }
+
+  json body = {};
+  if (!!request.hasKeyPairName()) {
+    body["KeyPairName"] = request.getKeyPairName();
+  }
+
+  if (!!request.hasLoginPassword()) {
+    body["LoginPassword"] = request.getLoginPassword();
+  }
+
+  if (!!request.hasNetworkOptionsShrink()) {
+    body["NetworkOptions"] = request.getNetworkOptionsShrink();
+  }
+
+  if (!!request.hasNodeIdsShrink()) {
+    body["NodeIds"] = request.getNodeIdsShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateNodeAttribute"},
+    {"version" , "2022-12-15"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateNodeAttributeResponse>();
+}
+
+/**
+ * @summary Modifies the attributes of nodes.
+ *
+ * @param request UpdateNodeAttributeRequest
+ * @return UpdateNodeAttributeResponse
+ */
+UpdateNodeAttributeResponse Client::updateNodeAttribute(const UpdateNodeAttributeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateNodeAttributeWithOptions(request, runtime);
+}
+
+/**
  * @summary Updates a node group.
  *
  * @description Creates a session, returns the frontend endpoint, and starts a periodic task to track the session status.
@@ -3733,6 +3803,10 @@ UpdateNodeGroupResponse Client::updateNodeGroupWithOptions(const UpdateNodeGroup
   tmpReq.validate();
   UpdateNodeGroupShrinkRequest request = UpdateNodeGroupShrinkRequest();
   Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasNetworkOptions()) {
+    request.setNetworkOptionsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getNetworkOptions(), "NetworkOptions", "json"));
+  }
+
   if (!!tmpReq.hasSystemDisk()) {
     request.setSystemDiskShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSystemDisk(), "SystemDisk", "json"));
   }
@@ -3752,6 +3826,10 @@ UpdateNodeGroupResponse Client::updateNodeGroupWithOptions(const UpdateNodeGroup
 
   if (!!request.hasLoginPassword()) {
     body["LoginPassword"] = request.getLoginPassword();
+  }
+
+  if (!!request.hasNetworkOptionsShrink()) {
+    body["NetworkOptions"] = request.getNetworkOptionsShrink();
   }
 
   if (!!request.hasNewNodeGroupName()) {

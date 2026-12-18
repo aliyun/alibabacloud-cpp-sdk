@@ -26,6 +26,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ImageId, imageId_);
       DARABONBA_PTR_TO_JSON(ImageName, imageName_);
       DARABONBA_PTR_TO_JSON(MachineType, machineType_);
+      DARABONBA_PTR_TO_JSON(NetworkOptions, networkOptions_);
       DARABONBA_PTR_TO_JSON(Networks, networks_);
       DARABONBA_PTR_TO_JSON(NodeGroupId, nodeGroupId_);
       DARABONBA_PTR_TO_JSON(NodeGroupName, nodeGroupName_);
@@ -52,6 +53,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ImageId, imageId_);
       DARABONBA_PTR_FROM_JSON(ImageName, imageName_);
       DARABONBA_PTR_FROM_JSON(MachineType, machineType_);
+      DARABONBA_PTR_FROM_JSON(NetworkOptions, networkOptions_);
       DARABONBA_PTR_FROM_JSON(Networks, networks_);
       DARABONBA_PTR_FROM_JSON(NodeGroupId, nodeGroupId_);
       DARABONBA_PTR_FROM_JSON(NodeGroupName, nodeGroupName_);
@@ -150,9 +152,9 @@ namespace Models
 
 
     protected:
-      // The NIC port information.
+      // The network interface port information.
       shared_ptr<string> bondName_ {};
-      // The machine IP address.
+      // The IP address of the machine.
       shared_ptr<string> ip_ {};
       // The security group ID.
       shared_ptr<string> securityGroupId_ {};
@@ -162,6 +164,38 @@ namespace Models
       shared_ptr<string> vSwitchId_ {};
       // The cluster network ID.
       shared_ptr<string> vpdId_ {};
+    };
+
+    class NetworkOptions : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const NetworkOptions& obj) { 
+        DARABONBA_PTR_TO_JSON(EnableJumboFrame, enableJumboFrame_);
+      };
+      friend void from_json(const Darabonba::Json& j, NetworkOptions& obj) { 
+        DARABONBA_PTR_FROM_JSON(EnableJumboFrame, enableJumboFrame_);
+      };
+      NetworkOptions() = default ;
+      NetworkOptions(const NetworkOptions &) = default ;
+      NetworkOptions(NetworkOptions &&) = default ;
+      NetworkOptions(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~NetworkOptions() = default ;
+      NetworkOptions& operator=(const NetworkOptions &) = default ;
+      NetworkOptions& operator=(NetworkOptions &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->enableJumboFrame_ == nullptr; };
+      // enableJumboFrame Field Functions 
+      bool hasEnableJumboFrame() const { return this->enableJumboFrame_ != nullptr;};
+      void deleteEnableJumboFrame() { this->enableJumboFrame_ = nullptr;};
+      inline bool getEnableJumboFrame() const { DARABONBA_PTR_GET_DEFAULT(enableJumboFrame_, false) };
+      inline NetworkOptions& setEnableJumboFrame(bool enableJumboFrame) { DARABONBA_PTR_SET_VALUE(enableJumboFrame_, enableJumboFrame) };
+
+
+    protected:
+      // Indicates whether jumbo frames are enabled for the node. If the instance type supports jumbo frames, true or false is returned. If the instance type does not support jumbo frames, false is returned. You can call UpdateNodeAttribute to modify the jumbo frame settings of the node. When jumbo frames are enabled, the MTU of the node changes to 8500. When jumbo frames are disabled, the MTU reverts to 1500. Currently, only specific instance types support jumbo frames. You can call ListMachineNetworkInfo to query supported instance types.
+      shared_ptr<bool> enableJumboFrame_ {};
     };
 
     class Disks : public Darabonba::Model {
@@ -250,7 +284,7 @@ namespace Models
     protected:
       // The disk category. Valid values:
       // 
-      // - cloud_essd: ESSD.
+      // - cloud_essd: ESSD cloud disk.
       shared_ptr<string> category_ {};
       // The disk ID.
       shared_ptr<string> diskId_ {};
@@ -261,19 +295,19 @@ namespace Models
       // Default value: false.
       // 
       // 
-      // >Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must set the request parameter Encrypted to true for the cloud disk to ensure that the created cloud disk uses the key of the sharer.</notice>
+      // >Notice: When you create a cloud disk from an encrypted snapshot and use a shared encrypted image, you must specify the Encrypted request parameter as true for the cloud disk. This ensures that the created cloud disk uses the key of the user who receives the shared image.
       // 
-      // > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D or Singapore Zone A.
+      // > System cloud disk encryption during instance creation is not supported in active zones such as Hong Kong (China) Zone D and Singapore Zone A.
       shared_ptr<bool> encrypted_ {};
-      // The KMS key ID of the system cloud disk.
+      // The KMS key ID for the system cloud disk.
       // 
-      // If Encrypted is specified as true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-      // - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.
+      // If the Encrypted Settings parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+      // - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
       // - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
-      // - If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.
+      // - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
       // - In other cases, the service key is used by default.
       shared_ptr<string> KMSKeyId_ {};
-      // The performance level of the ESSD when it is used as the system cloud disk. Valid values:
+      // When you create an ESSD (standard SSD) cloud disk as the system cloud disk, set the performance level of the cloud disk. Valid values:
       // - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
       // - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
       shared_ptr<string> performanceLevel_ {};
@@ -289,9 +323,9 @@ namespace Models
     virtual bool empty() const override { return this->clusterId_ == nullptr
         && this->clusterName_ == nullptr && this->createTime_ == nullptr && this->disks_ == nullptr && this->expiredTime_ == nullptr && this->fileSystemMountEnabled_ == nullptr
         && this->hostname_ == nullptr && this->hpnZone_ == nullptr && this->hyperNodeId_ == nullptr && this->imageId_ == nullptr && this->imageName_ == nullptr
-        && this->machineType_ == nullptr && this->networks_ == nullptr && this->nodeGroupId_ == nullptr && this->nodeGroupName_ == nullptr && this->nodeId_ == nullptr
-        && this->nodeType_ == nullptr && this->operatingState_ == nullptr && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr && this->savingsPlanId_ == nullptr
-        && this->sn_ == nullptr && this->userData_ == nullptr && this->zoneId_ == nullptr; };
+        && this->machineType_ == nullptr && this->networkOptions_ == nullptr && this->networks_ == nullptr && this->nodeGroupId_ == nullptr && this->nodeGroupName_ == nullptr
+        && this->nodeId_ == nullptr && this->nodeType_ == nullptr && this->operatingState_ == nullptr && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr
+        && this->savingsPlanId_ == nullptr && this->sn_ == nullptr && this->userData_ == nullptr && this->zoneId_ == nullptr; };
     // clusterId Field Functions 
     bool hasClusterId() const { return this->clusterId_ != nullptr;};
     void deleteClusterId() { this->clusterId_ = nullptr;};
@@ -376,6 +410,15 @@ namespace Models
     void deleteMachineType() { this->machineType_ = nullptr;};
     inline string getMachineType() const { DARABONBA_PTR_GET_DEFAULT(machineType_, "") };
     inline DescribeNodeResponseBody& setMachineType(string machineType) { DARABONBA_PTR_SET_VALUE(machineType_, machineType) };
+
+
+    // networkOptions Field Functions 
+    bool hasNetworkOptions() const { return this->networkOptions_ != nullptr;};
+    void deleteNetworkOptions() { this->networkOptions_ = nullptr;};
+    inline const DescribeNodeResponseBody::NetworkOptions & getNetworkOptions() const { DARABONBA_PTR_GET_CONST(networkOptions_, DescribeNodeResponseBody::NetworkOptions) };
+    inline DescribeNodeResponseBody::NetworkOptions getNetworkOptions() { DARABONBA_PTR_GET(networkOptions_, DescribeNodeResponseBody::NetworkOptions) };
+    inline DescribeNodeResponseBody& setNetworkOptions(const DescribeNodeResponseBody::NetworkOptions & networkOptions) { DARABONBA_PTR_SET_VALUE(networkOptions_, networkOptions) };
+    inline DescribeNodeResponseBody& setNetworkOptions(DescribeNodeResponseBody::NetworkOptions && networkOptions) { DARABONBA_PTR_SET_RVALUE(networkOptions_, networkOptions) };
 
 
     // networks Field Functions 
@@ -469,11 +512,11 @@ namespace Models
     shared_ptr<string> clusterId_ {};
     // The cluster name.
     shared_ptr<string> clusterName_ {};
-    // The creation time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.
+    // The creation time. The time follows the ISO 8601 standard. The Z in the example indicates UTC.
     shared_ptr<string> createTime_ {};
-    // The disk information.
+    // The list of disk information.
     shared_ptr<vector<DescribeNodeResponseBody::Disks>> disks_ {};
-    // The expiration time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.
+    // The expiration time. The time follows the ISO 8601 standard. The Z in the example indicates UTC.
     shared_ptr<string> expiredTime_ {};
     // Specifies whether file storage mounting is supported.
     shared_ptr<bool> fileSystemMountEnabled_ {};
@@ -489,6 +532,8 @@ namespace Models
     shared_ptr<string> imageName_ {};
     // The machine type.
     shared_ptr<string> machineType_ {};
+    // The network property configuration.
+    shared_ptr<DescribeNodeResponseBody::NetworkOptions> networkOptions_ {};
     // The network information.
     shared_ptr<vector<DescribeNodeResponseBody::Networks>> networks_ {};
     // The node group ID.
@@ -505,20 +550,7 @@ namespace Models
     // - standard-v2
     // - standby-v2
     shared_ptr<string> nodeType_ {};
-    // The operating state of the node. Valid values:
-    // - Extending: scaling out
-    // - UnusedNodeStopped: unused node stopped
-    // - UnusedNodeStopping: stopping unused node
-    // - Unused: unused
-    // - Using: in use
-    // - ReleaseLocking: pending release
-    // - Operating: operating
-    // - ClusterNodeStopped: cluster node stopped
-    // - Cutting: scaling in
-    // - UnusedNodeRecovering: recovering unused node
-    // - ClusterNodeStopping: stopping cluster node
-    // - ClusterNodeRecovering: recovering cluster node
-    // - Replacing: replacing
+    // The operating state of the node.
     shared_ptr<string> operatingState_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
@@ -526,7 +558,7 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     // The savings plan ID.
     shared_ptr<string> savingsPlanId_ {};
-    // The unique identifier of the machine.
+    // The unique machine identifier.
     shared_ptr<string> sn_ {};
     // The user-defined script.
     shared_ptr<string> userData_ {};

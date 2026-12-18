@@ -25,6 +25,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(LoginType, loginType_);
       DARABONBA_PTR_TO_JSON(MachineType, machineType_);
       DARABONBA_PTR_TO_JSON(NetworkInterface, networkInterface_);
+      DARABONBA_PTR_TO_JSON(NetworkOptions, networkOptions_);
       DARABONBA_PTR_TO_JSON(NodeCount, nodeCount_);
       DARABONBA_PTR_TO_JSON(NodeGroupDescription, nodeGroupDescription_);
       DARABONBA_PTR_TO_JSON(NodeGroupId, nodeGroupId_);
@@ -48,6 +49,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(LoginType, loginType_);
       DARABONBA_PTR_FROM_JSON(MachineType, machineType_);
       DARABONBA_PTR_FROM_JSON(NetworkInterface, networkInterface_);
+      DARABONBA_PTR_FROM_JSON(NetworkOptions, networkOptions_);
       DARABONBA_PTR_FROM_JSON(NodeCount, nodeCount_);
       DARABONBA_PTR_FROM_JSON(NodeGroupDescription, nodeGroupDescription_);
       DARABONBA_PTR_FROM_JSON(NodeGroupId, nodeGroupId_);
@@ -135,34 +137,34 @@ namespace Models
 
 
     protected:
-      // The cloud disk category.
+      // The category of the cloud disk.
       shared_ptr<string> category_ {};
       // Specifies whether the system cloud disk is encrypted. Valid values:
-      // - true: The disk is encrypted.
-      // - false: The disk is not encrypted.
+      // - true: The system cloud disk is encrypted.
+      // - false: The system cloud disk is not encrypted.
       // 
       // Default value: false.
       // 
       // 
-      // >Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk is encrypted by using the key of the account that receives the shared image.
+      // >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk. This ensures that the created cloud disk uses the key of the recipient account.
       // 
-      // > System cloud disk encryption during instance creation is not supported in China (Hong Kong) Zone D and Singapore Zone A.
+      // > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.
       shared_ptr<bool> encrypted_ {};
       // The KMS key ID corresponding to the system cloud disk.
       // 
-      // If the Encrypted parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+      // If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
       // - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.
       // - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
       // - If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.
       // - In other cases, the service key is used by default.
       shared_ptr<string> KMSKeyId_ {};
-      // The performance level of the ESSD used as the system cloud disk. Valid values:
-      // - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
-      // - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
+      // The performance level settings when an ESSD is used as the system cloud disk. Valid values:
+      // - PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.
+      // - PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.
       shared_ptr<string> performanceLevel_ {};
       // The size of the system cloud disk. Unit: GiB. Valid values:
       // 
-      // - Basic cloud disk: 20 to 500.
+      // - Ultra disk: 20 to 500.
       // - ESSD:
       //   - PL0: 1 to 2048.
       //   - PL1: 20 to 2048.
@@ -171,8 +173,40 @@ namespace Models
       // - ESSD AutoPL: 1 to 2048.
       // - Other cloud disk types: 20 to 2048.
       // 
-      // Default value: the larger value between 20 and the size of the image specified by the ImageId parameter.
+      // Default value: the maximum value between 20 and the size of the image specified by the ImageId parameter.
       shared_ptr<int32_t> size_ {};
+    };
+
+    class NetworkOptions : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const NetworkOptions& obj) { 
+        DARABONBA_PTR_TO_JSON(EnableJumboFrame, enableJumboFrame_);
+      };
+      friend void from_json(const Darabonba::Json& j, NetworkOptions& obj) { 
+        DARABONBA_PTR_FROM_JSON(EnableJumboFrame, enableJumboFrame_);
+      };
+      NetworkOptions() = default ;
+      NetworkOptions(const NetworkOptions &) = default ;
+      NetworkOptions(NetworkOptions &&) = default ;
+      NetworkOptions(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~NetworkOptions() = default ;
+      NetworkOptions& operator=(const NetworkOptions &) = default ;
+      NetworkOptions& operator=(NetworkOptions &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->enableJumboFrame_ == nullptr; };
+      // enableJumboFrame Field Functions 
+      bool hasEnableJumboFrame() const { return this->enableJumboFrame_ != nullptr;};
+      void deleteEnableJumboFrame() { this->enableJumboFrame_ = nullptr;};
+      inline bool getEnableJumboFrame() const { DARABONBA_PTR_GET_DEFAULT(enableJumboFrame_, false) };
+      inline NetworkOptions& setEnableJumboFrame(bool enableJumboFrame) { DARABONBA_PTR_SET_VALUE(enableJumboFrame_, enableJumboFrame) };
+
+
+    protected:
+      // Specifies whether jumbo frames are enabled for the current group. If the machine type supports jumbo frames, the value is determined based on whether jumbo frames are enabled for the group. If jumbo frames are not configured for the group, the cluster configuration is returned. If the machine type does not support jumbo frames, false is returned.
+      shared_ptr<bool> enableJumboFrame_ {};
     };
 
     class NetworkInterface : public Darabonba::Model {
@@ -222,19 +256,20 @@ namespace Models
 
 
     protected:
-      // The communication mode of the elastic network interface (ENI). Valid values: Standard: uses the TCP communication mode. HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.
+      // The communication mode of the network interface. Valid values: Standard: uses the TCP communication mode. HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.
       shared_ptr<string> networkInterfaceTrafficMode_ {};
-      // The type of elastic network interfaces (ENIs). Currently, only Primary is supported, which indicates the primary network interface controller (NIC).
+      // The type of the elastic network interface (ENI). Valid value: Primary: primary ENI.
       shared_ptr<string> networkInterfaceType_ {};
-      // The number of queues for the RDMA network interface. If you want to attach multiple RDMA network interfaces to the instance, we recommend that you manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the planned number of network interfaces. Make sure that the total QueuePairNumber of all network interfaces does not exceed the maximum value allowed by the instance type. Call the DescribeNodeType operation to view the upper limit of the instance type.
+      // The number of queue pairs for the RDMA network interface. If you want to attach multiple RDMA network interfaces to the instance, we recommend that you manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the planned number of network interfaces. Ensure that the total number of queue pairs for all network interfaces does not exceed the maximum value allowed for the instance type. Call the DescribeNodeType operation to view the upper limit of the instance type.
       shared_ptr<int32_t> queuePairNumber_ {};
     };
 
     virtual bool empty() const override { return this->az_ == nullptr
         && this->clusterId_ == nullptr && this->clusterName_ == nullptr && this->createTime_ == nullptr && this->fileSystemMountEnabled_ == nullptr && this->imageId_ == nullptr
         && this->imageName_ == nullptr && this->keyPairName_ == nullptr && this->loginType_ == nullptr && this->machineType_ == nullptr && this->networkInterface_ == nullptr
-        && this->nodeCount_ == nullptr && this->nodeGroupDescription_ == nullptr && this->nodeGroupId_ == nullptr && this->nodeGroupName_ == nullptr && this->ramRoleName_ == nullptr
-        && this->requestId_ == nullptr && this->systemDisk_ == nullptr && this->updateTime_ == nullptr && this->userData_ == nullptr && this->virtualGpuEnabled_ == nullptr; };
+        && this->networkOptions_ == nullptr && this->nodeCount_ == nullptr && this->nodeGroupDescription_ == nullptr && this->nodeGroupId_ == nullptr && this->nodeGroupName_ == nullptr
+        && this->ramRoleName_ == nullptr && this->requestId_ == nullptr && this->systemDisk_ == nullptr && this->updateTime_ == nullptr && this->userData_ == nullptr
+        && this->virtualGpuEnabled_ == nullptr; };
     // az Field Functions 
     bool hasAz() const { return this->az_ != nullptr;};
     void deleteAz() { this->az_ = nullptr;};
@@ -314,6 +349,15 @@ namespace Models
     inline DescribeNodeGroupResponseBody& setNetworkInterface(vector<DescribeNodeGroupResponseBody::NetworkInterface> && networkInterface) { DARABONBA_PTR_SET_RVALUE(networkInterface_, networkInterface) };
 
 
+    // networkOptions Field Functions 
+    bool hasNetworkOptions() const { return this->networkOptions_ != nullptr;};
+    void deleteNetworkOptions() { this->networkOptions_ = nullptr;};
+    inline const DescribeNodeGroupResponseBody::NetworkOptions & getNetworkOptions() const { DARABONBA_PTR_GET_CONST(networkOptions_, DescribeNodeGroupResponseBody::NetworkOptions) };
+    inline DescribeNodeGroupResponseBody::NetworkOptions getNetworkOptions() { DARABONBA_PTR_GET(networkOptions_, DescribeNodeGroupResponseBody::NetworkOptions) };
+    inline DescribeNodeGroupResponseBody& setNetworkOptions(const DescribeNodeGroupResponseBody::NetworkOptions & networkOptions) { DARABONBA_PTR_SET_VALUE(networkOptions_, networkOptions) };
+    inline DescribeNodeGroupResponseBody& setNetworkOptions(DescribeNodeGroupResponseBody::NetworkOptions && networkOptions) { DARABONBA_PTR_SET_RVALUE(networkOptions_, networkOptions) };
+
+
     // nodeCount Field Functions 
     bool hasNodeCount() const { return this->nodeCount_ != nullptr;};
     void deleteNodeCount() { this->nodeCount_ = nullptr;};
@@ -389,17 +433,17 @@ namespace Models
   protected:
     // The zone.
     shared_ptr<string> az_ {};
-    // The cluster ID.
+    // The ID of the cluster.
     shared_ptr<string> clusterId_ {};
-    // The cluster name.
+    // The name of the cluster.
     shared_ptr<string> clusterName_ {};
-    // The creation time. The time is in ISO 8601 format.
+    // The creation time. The time follows the ISO 8601 standard.
     shared_ptr<string> createTime_ {};
     // Specifies whether file storage mounting is supported.
     shared_ptr<bool> fileSystemMountEnabled_ {};
-    // The image ID.
+    // The ID of the image.
     shared_ptr<string> imageId_ {};
-    // The image name.
+    // The name of the image.
     shared_ptr<string> imageName_ {};
     // The name of the key pair.
     shared_ptr<string> keyPairName_ {};
@@ -414,25 +458,27 @@ namespace Models
     shared_ptr<string> machineType_ {};
     // The network interface parameters.
     shared_ptr<vector<DescribeNodeGroupResponseBody::NetworkInterface>> networkInterface_ {};
+    // The network attribute configurations.
+    shared_ptr<DescribeNodeGroupResponseBody::NetworkOptions> networkOptions_ {};
     // The number of nodes.
     shared_ptr<string> nodeCount_ {};
-    // The node group description.
+    // The description of the node group.
     shared_ptr<string> nodeGroupDescription_ {};
-    // The node group ID.
+    // The ID of the node group.
     shared_ptr<string> nodeGroupId_ {};
-    // The node group name.
+    // The name of the node group.
     shared_ptr<string> nodeGroupName_ {};
-    // The name of the RAM role for the node. You can call the ListRoles operation of the RAM API to query the RAM roles that you have created.
+    // The name of the node RAM role. You can call the ListRoles operation of Resource Access Management (RAM) to query the node RAM roles that you have created.
     shared_ptr<string> ramRoleName_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
     // The system cloud disk information.
     shared_ptr<DescribeNodeGroupResponseBody::SystemDisk> systemDisk_ {};
-    // The update time. The time is in ISO 8601 format.
+    // The update time. The time follows the ISO 8601 standard.
     shared_ptr<string> updateTime_ {};
-    // The user-defined script.
+    // The custom user data script.
     shared_ptr<string> userData_ {};
-    // Specifies whether GPU virtualization splitting is supported.
+    // Specifies whether GPU virtualization and splitting are supported.
     shared_ptr<bool> virtualGpuEnabled_ {};
   };
 

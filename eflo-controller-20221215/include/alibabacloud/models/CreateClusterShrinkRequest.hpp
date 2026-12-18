@@ -187,17 +187,17 @@ namespace Models
 
 
   protected:
-    // The cluster description.
+    // The description of the cluster.
     shared_ptr<string> clusterDescription_ {};
-    // The cluster name.
+    // The name of the cluster.
     shared_ptr<string> clusterName_ {};
-    // The cluster type.
+    // The type of the cluster.
     shared_ptr<string> clusterType_ {};
     // The components, which are software instances.
     shared_ptr<string> componentsShrink_ {};
     // The cluster number.
     shared_ptr<string> hpnZone_ {};
-    // Specifies whether to skip failed nodes. Default value: false.
+    // Specifies whether to skip failed node tasks. Default value: false.
     shared_ptr<bool> ignoreFailedNodeTasks_ {};
     // The network information.
     shared_ptr<string> networksShrink_ {};

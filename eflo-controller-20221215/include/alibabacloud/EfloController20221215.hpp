@@ -21,7 +21,7 @@ namespace EfloController20221215
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Approves an O&M operation.
+       * @summary Approves O&M operations.
        *
        * @param request ApproveOperationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -30,7 +30,7 @@ namespace EfloController20221215
       Models::ApproveOperationResponse approveOperationWithOptions(const Models::ApproveOperationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Approves an O&M operation.
+       * @summary Approves O&M operations.
        *
        * @param request ApproveOperationRequest
        * @return ApproveOperationResponse
@@ -429,7 +429,7 @@ namespace EfloController20221215
       /**
        * @summary Queries the list of nodes.
        *
-       * @description Queries the details of a super node.
+       * @description Queries the details of supernodes.
        *
        * @param request DescribeNodeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -440,7 +440,7 @@ namespace EfloController20221215
       /**
        * @summary Queries the list of nodes.
        *
-       * @description Queries the details of a super node.
+       * @description Queries the details of supernodes.
        *
        * @param request DescribeNodeRequest
        * @return DescribeNodeResponse
@@ -1205,6 +1205,23 @@ namespace EfloController20221215
        * @return UntagResourcesResponse
        */
       Models::UntagResourcesResponse untagResources(const Models::UntagResourcesRequest &request);
+
+      /**
+       * @summary Modifies the attributes of nodes.
+       *
+       * @param tmpReq UpdateNodeAttributeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateNodeAttributeResponse
+       */
+      Models::UpdateNodeAttributeResponse updateNodeAttributeWithOptions(const Models::UpdateNodeAttributeRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the attributes of nodes.
+       *
+       * @param request UpdateNodeAttributeRequest
+       * @return UpdateNodeAttributeResponse
+       */
+      Models::UpdateNodeAttributeResponse updateNodeAttribute(const Models::UpdateNodeAttributeRequest &request);
 
       /**
        * @summary Updates a node group.

@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ImageId, imageId_);
       DARABONBA_PTR_TO_JSON(KeyPairName, keyPairName_);
       DARABONBA_PTR_TO_JSON(LoginPassword, loginPassword_);
+      DARABONBA_PTR_TO_JSON(NetworkOptions, networkOptions_);
       DARABONBA_PTR_TO_JSON(NewNodeGroupName, newNodeGroupName_);
       DARABONBA_PTR_TO_JSON(NodeGroupId, nodeGroupId_);
       DARABONBA_PTR_TO_JSON(RamRoleName, ramRoleName_);
@@ -28,6 +29,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ImageId, imageId_);
       DARABONBA_PTR_FROM_JSON(KeyPairName, keyPairName_);
       DARABONBA_PTR_FROM_JSON(LoginPassword, loginPassword_);
+      DARABONBA_PTR_FROM_JSON(NetworkOptions, networkOptions_);
       DARABONBA_PTR_FROM_JSON(NewNodeGroupName, newNodeGroupName_);
       DARABONBA_PTR_FROM_JSON(NodeGroupId, nodeGroupId_);
       DARABONBA_PTR_FROM_JSON(RamRoleName, ramRoleName_);
@@ -112,34 +114,66 @@ namespace Models
     protected:
       // The type of the system cloud disk.
       shared_ptr<string> category_ {};
-      // Specifies whether the system cloud disk is encrypted. Valid values:
-      // - true: Encrypted.
-      // - false: Not encrypted.
+      // Specifies whether to encrypt the system cloud disk. Valid values:
+      // - true: Encrypts the system cloud disk.
+      // - false: Does not encrypt the system cloud disk.
       // 
       // Default value: false.
       // 
       // 
-      // >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk uses the recipient\"s own key.
+      // >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the recipient account.
       // 
-      // > Encrypting the system cloud disk during instance creation is not supported in Hong Kong (China) Zone D or Singapore Zone A.
+      // > System cloud disk encryption during instance creation is not active in Hong Kong (China) Zone D and Singapore Zone A.
       shared_ptr<bool> encrypted_ {};
-      // The KMS key ID for the system cloud disk.
+      // The KMS key ID corresponding to the system cloud disk.
       // 
-      // If the Encrypted Settings is true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
-      // - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.
+      // If the Encrypted Settings is set to true but KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+      // - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.
       // - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
-      // - If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.
+      // - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
       // - In other cases, the service key is used by default.
       shared_ptr<string> KMSKeyId_ {};
-      // The performance level of the cloud disk.
+      // The performance level.
       shared_ptr<string> performanceLevel_ {};
-      // The size of the cloud disk.
+      // The size of the disk.
       shared_ptr<int64_t> size_ {};
     };
 
+    class NetworkOptions : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const NetworkOptions& obj) { 
+        DARABONBA_PTR_TO_JSON(EnableJumboFrame, enableJumboFrame_);
+      };
+      friend void from_json(const Darabonba::Json& j, NetworkOptions& obj) { 
+        DARABONBA_PTR_FROM_JSON(EnableJumboFrame, enableJumboFrame_);
+      };
+      NetworkOptions() = default ;
+      NetworkOptions(const NetworkOptions &) = default ;
+      NetworkOptions(NetworkOptions &&) = default ;
+      NetworkOptions(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~NetworkOptions() = default ;
+      NetworkOptions& operator=(const NetworkOptions &) = default ;
+      NetworkOptions& operator=(NetworkOptions &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->enableJumboFrame_ == nullptr; };
+      // enableJumboFrame Field Functions 
+      bool hasEnableJumboFrame() const { return this->enableJumboFrame_ != nullptr;};
+      void deleteEnableJumboFrame() { this->enableJumboFrame_ = nullptr;};
+      inline bool getEnableJumboFrame() const { DARABONBA_PTR_GET_DEFAULT(enableJumboFrame_, false) };
+      inline NetworkOptions& setEnableJumboFrame(bool enableJumboFrame) { DARABONBA_PTR_SET_VALUE(enableJumboFrame_, enableJumboFrame) };
+
+
+    protected:
+      // The group-level jumbo frame settings. If the instance type supports jumbo frames, you can enable or disable jumbo frames. If the instance type does not support jumbo frames, explicitly passing true or false is rejected and a 400 InvalidParameter error is returned. You can call ListMachineNetworkInfo to check whether the instance type supports jumbo frames. The modification takes effect only on nodes that are added to the group later. Existing nodes are not affected.
+      shared_ptr<bool> enableJumboFrame_ {};
+    };
+
     virtual bool empty() const override { return this->fileSystemMountEnabled_ == nullptr
-        && this->imageId_ == nullptr && this->keyPairName_ == nullptr && this->loginPassword_ == nullptr && this->newNodeGroupName_ == nullptr && this->nodeGroupId_ == nullptr
-        && this->ramRoleName_ == nullptr && this->systemDisk_ == nullptr && this->userData_ == nullptr; };
+        && this->imageId_ == nullptr && this->keyPairName_ == nullptr && this->loginPassword_ == nullptr && this->networkOptions_ == nullptr && this->newNodeGroupName_ == nullptr
+        && this->nodeGroupId_ == nullptr && this->ramRoleName_ == nullptr && this->systemDisk_ == nullptr && this->userData_ == nullptr; };
     // fileSystemMountEnabled Field Functions 
     bool hasFileSystemMountEnabled() const { return this->fileSystemMountEnabled_ != nullptr;};
     void deleteFileSystemMountEnabled() { this->fileSystemMountEnabled_ = nullptr;};
@@ -166,6 +200,15 @@ namespace Models
     void deleteLoginPassword() { this->loginPassword_ = nullptr;};
     inline string getLoginPassword() const { DARABONBA_PTR_GET_DEFAULT(loginPassword_, "") };
     inline UpdateNodeGroupRequest& setLoginPassword(string loginPassword) { DARABONBA_PTR_SET_VALUE(loginPassword_, loginPassword) };
+
+
+    // networkOptions Field Functions 
+    bool hasNetworkOptions() const { return this->networkOptions_ != nullptr;};
+    void deleteNetworkOptions() { this->networkOptions_ = nullptr;};
+    inline const UpdateNodeGroupRequest::NetworkOptions & getNetworkOptions() const { DARABONBA_PTR_GET_CONST(networkOptions_, UpdateNodeGroupRequest::NetworkOptions) };
+    inline UpdateNodeGroupRequest::NetworkOptions getNetworkOptions() { DARABONBA_PTR_GET(networkOptions_, UpdateNodeGroupRequest::NetworkOptions) };
+    inline UpdateNodeGroupRequest& setNetworkOptions(const UpdateNodeGroupRequest::NetworkOptions & networkOptions) { DARABONBA_PTR_SET_VALUE(networkOptions_, networkOptions) };
+    inline UpdateNodeGroupRequest& setNetworkOptions(UpdateNodeGroupRequest::NetworkOptions && networkOptions) { DARABONBA_PTR_SET_RVALUE(networkOptions_, networkOptions) };
 
 
     // newNodeGroupName Field Functions 
@@ -208,20 +251,22 @@ namespace Models
   protected:
     // Specifies whether file storage mounting is supported.
     shared_ptr<bool> fileSystemMountEnabled_ {};
-    // The ID of the default image for the node group. If you do not specify this parameter, the image remains unchanged.
+    // The default image ID of the node group. If you do not specify this parameter, the image ID remains unchanged.
     shared_ptr<string> imageId_ {};
     // The name of the key pair.
     shared_ptr<string> keyPairName_ {};
     // The logon password for the machines in the node group.
     shared_ptr<string> loginPassword_ {};
+    // The network property settings.
+    shared_ptr<UpdateNodeGroupRequest::NetworkOptions> networkOptions_ {};
     // The name of the node group.
     shared_ptr<string> newNodeGroupName_ {};
     // The ID of the node group.
     shared_ptr<string> nodeGroupId_ {};
-    // The name of the RAM role for the node. You can call the ListRoles operation of Resource Access Management (RAM) to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service.
+    // The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the role must be Lingjun Intelligent Computing.
     // <warning>Submitting an empty string "" clears the RAM role of the node group.</warning>
     shared_ptr<string> ramRoleName_ {};
-    // The configuration of the system cloud disk.
+    // The system cloud disk configuration.
     shared_ptr<UpdateNodeGroupRequest::SystemDisk> systemDisk_ {};
     // The custom executable shell script. The script must be Base64-encoded. The maximum size of the raw data is 16 KB.
     shared_ptr<string> userData_ {};
