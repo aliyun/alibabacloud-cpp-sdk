@@ -200,21 +200,21 @@ namespace Models
 
 
   protected:
-    // Ensures the idempotence of the request. Generate a parameter value from your client that is unique across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
     shared_ptr<string> clientToken_ {};
     // The snapshot replication information.
     shared_ptr<string> crossRegionCopyInfoShrink_ {};
     // The description.
     shared_ptr<string> desc_ {};
-    // The Policy Name.
+    // The policy name.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The region ID. You can call DescribeRegions to query the regions that support asynchronous replication.
+    // The region ID. You can call the DescribeRegions operation to query the regions that support asynchronous replication.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     // The retention rule.
     // 
@@ -226,14 +226,14 @@ namespace Models
     shared_ptr<string> scheduleShrink_ {};
     // The special retention rules.
     shared_ptr<string> specialRetainRulesShrink_ {};
-    // The status. Valid values:
+    // The state. Valid values:
     // 
     // - DISABLED
     // - ENABLED
     shared_ptr<string> state_ {};
     // The advanced snapshot feature.
     shared_ptr<string> storageRuleShrink_ {};
-    // The tag key-value pairs. Valid values of n: 1 to 20.
+    // The tag key-value pairs. Valid values of N: 1 to 20.
     shared_ptr<vector<CreateEnterpriseSnapshotPolicyShrinkRequest::Tag>> tag_ {};
     // The type. Valid values:
     // 

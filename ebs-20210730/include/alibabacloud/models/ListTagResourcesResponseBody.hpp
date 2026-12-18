@@ -90,13 +90,13 @@ namespace Models
 
 
     protected:
-      // The ID of the resource.
+      // The resource ID.
       shared_ptr<string> resourceId_ {};
-      // The type of the resource. Valid values:
+      // The resource type. Valid values:
       // 
-      // *   dedicatedblockstoragecluster: dedicated block storage cluster
-      // *   diskreplicapair: replication pair
-      // *   diskreplicagroup: replication pair-consistent group
+      // - dedicatedblockstoragecluster: dedicated block storage cluster.
+      // - diskreplicapair: asynchronous replication relationship.
+      // - diskreplicagroup: consistency replication group.
       shared_ptr<string> resourceType_ {};
       // The tag key of the resource.
       shared_ptr<string> tagKey_ {};
@@ -132,9 +132,9 @@ namespace Models
   protected:
     // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
-    // The ID of the request. The request ID is returned regardless of whether the call is successful.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Details about the resources and tags, including resource IDs, resource types, and tag key-value pairs.
+    // The collection of resources and their tags, which includes information such as the resource ID, resource type, and tag key-value pairs.
     shared_ptr<vector<ListTagResourcesResponseBody::TagResources>> tagResources_ {};
   };
 

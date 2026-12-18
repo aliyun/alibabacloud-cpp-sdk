@@ -59,7 +59,7 @@ namespace Models
   protected:
     // The order ID.
     shared_ptr<string> orderId_ {};
-    // The ID of the replication pair.
+    // The ID of the asynchronous replication relationship.
     shared_ptr<string> replicaPairId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

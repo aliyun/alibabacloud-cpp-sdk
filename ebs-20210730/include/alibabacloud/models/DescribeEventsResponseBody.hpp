@@ -168,22 +168,20 @@ namespace Models
     protected:
       // The event description.
       shared_ptr<string> description_ {};
-      // The end time of the event. This value is a timestamp in milliseconds.
+      // The end timestamp of the event, in milliseconds.
       shared_ptr<string> endTime_ {};
       // The event level. Valid values:
-      // 
       // 1. INFO
       // 2. WARN
       // 3. CRITICAL
       shared_ptr<string> eventLevel_ {};
       // The event name. Valid values:
-      // 
       // - NoSnapshot: data protection
-      // - BurstIOTriggered: burst I/O
+      // - BurstIOTriggered: I/O burst
       // - CostOptimizationNeeded: cost optimization
-      // - DiskSpecNotMatchedWithInstance: instance and disk specification mismatch
-      // - DiskIONo4kAligned: non-4K aligned read/write
-      // - DiskIOHang: disk IOHang occurred
+      // - DiskSpecNotMatchedWithInstance: mismatched instance and disk specifications
+      // - DiskIONo4kAligned: non-4K aligned read and write operations
+      // - DiskIOHang: disk I/O hang
       // - InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit
       // - InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit
       // - DiskIOPSExceedInstanceMaxLimit: disk IOPS reached the instance upper limit
@@ -196,16 +194,15 @@ namespace Models
       // 2. SystemException
       // 3. Alert
       shared_ptr<string> eventType_ {};
-      // The additional properties. Possible fields:
+      // The additional property. Possible fields:
       // 
-      // - EcsInstanceId: the ID of the ECS instance to which the cloud disk is attached.
+      // - EcsInstanceId: the ECS instance ID to which the cloud disk is mounted.
       // - Adapter: the mount point of the cloud disk.
       shared_ptr<string> extraAttributes_ {};
       // The recommended action after the event occurs. Valid values:
-      // 
-      // - ModifyDiskSpec: change disk specifications
+      // - ModifyDiskSpec: change specifications
       // - CreateSnapshot: create a snapshot
-      // - ResizeDisk: expand disk capacity
+      // - ResizeDisk: expand the capacity
       // - AdjustProvision: adjust provisioned performance
       // - ModifyInstanceSpec: change instance specifications
       shared_ptr<string> recommendAction_ {};
@@ -215,7 +212,7 @@ namespace Models
       shared_ptr<string> resourceId_ {};
       // The resource type.
       shared_ptr<string> resourceType_ {};
-      // The start time of the event. This value is a timestamp in milliseconds.
+      // The start timestamp of the event, in milliseconds.
       shared_ptr<string> startTime_ {};
       // The event status. Valid values:
       // 1. WillExecute: pending
@@ -260,7 +257,7 @@ namespace Models
 
 
   protected:
-    // The token for the next query. If NextToken is empty, no more results exist.
+    // The pagination token for the next query. If the NextToken parameter is empty, no more results are available.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

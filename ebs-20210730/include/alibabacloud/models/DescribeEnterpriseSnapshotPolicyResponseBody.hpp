@@ -233,11 +233,11 @@ namespace Models
 
 
         protected:
-          // The special period unit.
+          // The unit of the special period.
           shared_ptr<string> specialPeriodUnit_ {};
           // The time interval of the retention rule. The unit is specified by the TimeUnit parameter. The value must be greater than 1.
           shared_ptr<int32_t> timeInterval_ {};
-          // The retention time unit.
+          // The unit of the retention time.
           shared_ptr<string> timeUnit_ {};
         };
 
@@ -260,7 +260,7 @@ namespace Models
 
 
       protected:
-        // Indicates whether special retention is enabled.
+        // Indicates whether the special retention time is enabled.
         shared_ptr<bool> enabled_ {};
         // The special retention rules.
         shared_ptr<vector<SpecialRetainRules::Rules>> rules_ {};
@@ -294,7 +294,7 @@ namespace Models
 
 
       protected:
-        // The cron expression.
+        // The crontab expression.
         shared_ptr<string> cronExpression_ {};
       };
 
@@ -349,7 +349,7 @@ namespace Models
         shared_ptr<int32_t> number_ {};
         // The time interval of the retention rule. The unit is specified by the TimeUnit parameter. The value must be greater than 1.
         shared_ptr<int32_t> timeInterval_ {};
-        // The retention time unit.
+        // The unit of the retention time.
         shared_ptr<string> timeUnit_ {};
       };
 
@@ -412,9 +412,9 @@ namespace Models
 
 
         protected:
-          // The snapshot copy destination region.
+          // The destination region for the snapshot copy.
           shared_ptr<string> regionId_ {};
-          // The number of days to retain snapshots at the destination region.
+          // The number of days to retain snapshots in the destination region.
           shared_ptr<int32_t> retainDays_ {};
         };
 
@@ -437,7 +437,7 @@ namespace Models
 
 
       protected:
-        // Indicates whether cross-region copy is enabled.
+        // Indicates whether cross-region replication is enabled.
         shared_ptr<bool> enabled_ {};
         // The destination region information.
         shared_ptr<vector<CrossRegionCopyInfo::Regions>> regions_ {};
@@ -576,38 +576,38 @@ namespace Models
     protected:
       // The creation time in UTC ISO 8601 format.
       shared_ptr<string> createTime_ {};
-      // The snapshot cross-region copy information.
+      // The cross-region snapshot copy information.
       shared_ptr<Policies::CrossRegionCopyInfo> crossRegionCopyInfo_ {};
-      // The snapshot policy description.
+      // The description of the snapshot policy.
       shared_ptr<string> desc_ {};
-      // The list of bound cloud disk IDs.
+      // The list of bound cloud disks.
       shared_ptr<vector<string>> diskIds_ {};
-      // The snapshot managed status.
+      // The snapshot hosting status.
       shared_ptr<bool> managedForEcs_ {};
       // The snapshot policy name.
       shared_ptr<string> name_ {};
-      // The snapshot policy ID.
+      // The ID of the snapshot policy.
       shared_ptr<string> policyId_ {};
       // the resource group
       shared_ptr<string> resourceGroupId_ {};
-      // The snapshot policy retention rule.
+      // The retention rule of the snapshot policy.
       shared_ptr<Policies::RetainRule> retainRule_ {};
-      // The snapshot policy schedule rule.
+      // The scheduling rule of the snapshot policy.
       shared_ptr<Policies::Schedule> schedule_ {};
-      // The special retention rules for the snapshot policy.
+      // The special retention rules of the snapshot policy.
       shared_ptr<Policies::SpecialRetainRules> specialRetainRules_ {};
       // The status. Valid values:
       // 
       // - DISABLED
       // - ENABLED
       shared_ptr<string> state_ {};
-      // The snapshot policy storage rule.
+      // The storage rule of the snapshot policy.
       shared_ptr<Policies::StorageRule> storageRule_ {};
       // the pair tags
       shared_ptr<vector<Policies::Tags>> tags_ {};
       // The number of bound targets.
       shared_ptr<int32_t> targetCount_ {};
-      // The type. Valid values:
+      // The target type. Valid values:
       // 
       // - DISK
       shared_ptr<string> targetType_ {};
@@ -660,17 +660,17 @@ namespace Models
 
 
   protected:
-    // The pagination token (Token) returned for the next query.
+    // The query token. The value is the NextToken parameter value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
     // The page number for paged queries.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for paged queries.
+    // The number of records per page for paged queries.
     shared_ptr<int32_t> pageSize_ {};
-    // The list of policies.
+    // The policy list.
     shared_ptr<vector<DescribeEnterpriseSnapshotPolicyResponseBody::Policies>> policies_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries.
+    // The total count.
     shared_ptr<int64_t> totalCount_ {};
   };
 

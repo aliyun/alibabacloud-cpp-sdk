@@ -100,9 +100,9 @@ namespace Models
 
 
     protected:
-      // The key of the tag.
+      // The tag key of the asynchronous replication pair.
       shared_ptr<string> key_ {};
-      // The value of the tag.
+      // The tag value of the asynchronous replication pair.
       shared_ptr<string> value_ {};
     };
 
@@ -233,76 +233,71 @@ namespace Models
 
 
   protected:
-    // The bandwidth for asynchronous data replication between disks. The unit is Kbps. Valid values:
+    // The bandwidth for asynchronous data replication between cloud disks. Unit: Kbit/s. Valid values:
     // 
     // - 10240
-    // 
     // - 20480
-    // 
     // - 51200
-    // 
     // - 102400
     // 
     // Default value: 10240.
-    // When ChargeType is set to POSTPAY, you cannot specify this parameter. The system uses a value of 0, which means that the bandwidth is dynamically allocated based on data writes.
+    // When `ChargeType` is set to `POSTPAY`, you cannot specify this parameter. The system sets the value to 0, which indicates that the bandwidth is dynamically allocated based on data write changes during asynchronous replication of cloud disks.
     shared_ptr<int64_t> bandwidth_ {};
-    // The billing method of the replication pair. Valid values:
-    // 
+    // The billing method of the asynchronous replication relationship. Valid values:
     // - PREPAY: subscription.
-    // 
     // - POSTPAY: pay-as-you-go.
     // 
     // Default value: POSTPAY.
     shared_ptr<string> chargeType_ {};
-    // A client token to ensure the idempotence of the request. Generate a value from your client to make sure that the value is unique among different requests. The ClientToken parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
     shared_ptr<string> clientToken_ {};
-    // The description of the replication pair. The description must be 2 to 256 characters in length. It cannot start with `http://` or `https://`.
+    // The description of the asynchronous replication relationship. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
     shared_ptr<string> description_ {};
-    // The ID of the destination disk (secondary disk).
+    // The ID of the destination cloud disk (secondary disk).
     // 
     // This parameter is required.
     shared_ptr<string> destinationDiskId_ {};
-    // The region ID of the destination disk (secondary disk). You can call the [DescribeRegions](https://help.aliyun.com/document_detail/354276.html) operation to query the regions that support asynchronous replication.
+    // The region ID of the destination cloud disk (secondary disk). You can call the [DescribeRegions](https://help.aliyun.com/document_detail/354276.html) operation to query the regions supported by the asynchronous replication feature.
     // 
     // This parameter is required.
     shared_ptr<string> destinationRegionId_ {};
-    // The zone ID of the destination disk (secondary disk).
+    // The zone ID of the destination cloud disk (secondary disk).
     // 
     // This parameter is required.
     shared_ptr<string> destinationZoneId_ {};
-    // The ID of the source disk (primary disk).
+    // The ID of the source cloud disk (primary disk).
     // 
     // This parameter is required.
     shared_ptr<string> diskId_ {};
     // Specifies whether to enable replication time control (RTC). Valid values:
     // 
-    // - false: Disables RTC.
-    // 
-    // - true: Enables RTC.
+    // - false: disables RTC.
+    // - true: enables RTC.
     // 
     // Default value: false.
     // 
-    // > If the replication pair is added to a replication group, the setting of this parameter is the same as that of the replication group.
+    // > If the replication pair is added to a replication group, the property remains consistent with that of the replication group.
     shared_ptr<bool> enableRtc_ {};
-    // The name of the replication pair. The name must be 2 to 128 characters in length. It must start with a letter and cannot start with `http://` or `https://`. It can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
+    // The name of the asynchronous replication relationship. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
     shared_ptr<string> pairName_ {};
-    // The subscription duration of the replication pair. This parameter is required when `ChargeType` is set to PREPAY. The unit of the duration is specified by `PeriodUnit`. Valid values: 1, 2, 3, 6, 12, 24, 36, and 60.
+    // The subscription duration of the asynchronous replication relationship. This parameter is required when `ChargeType` is set to `PREPAY`. The unit of the duration is specified by `PeriodUnit`. Valid values: 1, 2, 3, 6, 12, 24, 36, and 60.
     shared_ptr<int64_t> period_ {};
-    // The unit of the subscription duration. Valid value: Month.
+    // The unit of the subscription duration of the asynchronous replication relationship. Currently, only Month is supported.
+    // Month: month.
     shared_ptr<string> periodUnit_ {};
-    // The recovery point objective (RPO) of the replication pair. The unit is seconds. Currently, only 900 is supported.
+    // The RPO value set for the cloud disk asynchronous replication relationship. Unit: seconds. Currently, only 900 seconds is supported.
     shared_ptr<int64_t> RPO_ {};
-    // The region ID of the replication pair.
+    // The region ID of the asynchronous replication relationship.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the resource group to which the replication pair belongs.
+    // The ID of the resource group to which the asynchronous replication pair belongs.
     shared_ptr<string> resourceGroupId_ {};
-    // The zone ID of the source disk (primary disk).
+    // The zone ID of the source cloud disk (primary disk).
     // 
     // This parameter is required.
     shared_ptr<string> sourceZoneId_ {};
-    // The list of tags. You can specify up to 20 tags.
+    // The list of tags. Up to 20 tags are supported.
     shared_ptr<vector<CreateDiskReplicaPairRequest::Tag>> tag_ {};
   };
 

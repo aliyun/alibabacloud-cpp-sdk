@@ -172,17 +172,17 @@ namespace Models
 
 
   protected:
-    // The zone ID of the dedicated block storage cluster. You can call [DescribeZones](https://help.aliyun.com/document_detail/25610.html) to query the zone list.
+    // The zone ID of the dedicated block storage cluster. You can call the [DescribeZones](https://help.aliyun.com/document_detail/25610.html) operation to query the zone list.
     // 
     // This parameter is required.
     shared_ptr<string> azone_ {};
-    // The capacity of the dedicated block storage cluster. Valid values: 61440 to 2334720 GiB (2280 TiB). Minimum increment: 12288 GiB.
+    // The capacity of the dedicated block storage cluster. Valid values: 61440 to 2334720 GiB (2280 TiB). The minimum increment is 12288 GiB.
     // 
-    // > When the capacity of the dedicated block storage cluster is less than 576 TiB, the maximum throughput per TiB does not exceed 52 MB/s. When the capacity of the dedicated block storage cluster is greater than 576 TiB, the maximum throughput per TiB does not exceed 26 MB/s.
+    // > If the capacity of the dedicated block storage cluster is less than 576 TiB, the maximum throughput performance supported per TiB does not exceed 52 MB/s. If the capacity of the dedicated block storage cluster is greater than 576 TiB, the maximum throughput performance supported per TiB does not exceed 26 MB/s.
     // 
     // This parameter is required.
     shared_ptr<int64_t> capacity_ {};
-    // This parameter is deprecated.
+    // **[Deprecated]** This parameter is deprecated.
     shared_ptr<string> dbscId_ {};
     // The name of the dedicated block storage cluster.
     // 
@@ -190,24 +190,24 @@ namespace Models
     shared_ptr<string> dbscName_ {};
     // The subscription duration of the instance. Valid values: 6, 7, 8, 9, 10, 11, 12, 24, and 36.
     shared_ptr<int32_t> period_ {};
-    // The unit of the subscription duration specified by the `Period` parameter. Only Month is supported.
+    // The unit of the subscription duration, which is the unit of the `Period` parameter. Only Month is supported.
     shared_ptr<string> periodUnit_ {};
-    // The region ID of the dedicated block storage cluster. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+    // The region ID of the dedicated block storage cluster. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     // The ID of the resource group to which the dedicated block storage cluster belongs.
     shared_ptr<string> resourceGroupId_ {};
-    // The list of tags. A maximum of 20 tags can be specified.
+    // The list of tags. You can add up to 20 tags.
     shared_ptr<vector<CreateDedicatedBlockStorageClusterRequest::Tag>> tag_ {};
     // The performance type of the dedicated block storage cluster. Valid values:
     // 
-    // - Standard: basic. You can create PL0 ESSDs in this type of dedicated block storage cluster.
-    // - Premium: performance. You can create PL1 ESSDs in this type of dedicated block storage cluster.
+    // - Standard: basic type. You can create PL0 ESSDs in this type of dedicated block storage cluster.
+    // - Premium: performance type. You can create PL1 ESSDs in this type of dedicated block storage cluster.
     // 
     // Default value: Premium.
     // 
-    // For more information about standard SSDs, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
+    // For more information about ESSDs, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

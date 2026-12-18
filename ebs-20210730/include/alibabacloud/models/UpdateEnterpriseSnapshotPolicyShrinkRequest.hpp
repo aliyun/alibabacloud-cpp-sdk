@@ -130,25 +130,25 @@ namespace Models
 
 
   protected:
-    // Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken value supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
     shared_ptr<string> clientToken_ {};
     // The cross-region copy destination information.
     shared_ptr<string> crossRegionCopyInfoShrink_ {};
     // The description of the snapshot policy.
     shared_ptr<string> desc_ {};
-    // The ID of the policy to modify.
+    // The Policy Name of the snapshot policy to be modified.
     shared_ptr<string> name_ {};
-    // The snapshot policy ID.
+    // The ID of the snapshot policy.
     // 
     // This parameter is required.
     shared_ptr<string> policyId_ {};
-    // The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     // The retention rule.
     shared_ptr<string> retainRuleShrink_ {};
-    // The schedule rule.
+    // The scheduling rule.
     shared_ptr<string> scheduleShrink_ {};
     // The special retention rules.
     shared_ptr<string> specialRetainRulesShrink_ {};
@@ -157,7 +157,7 @@ namespace Models
     // - ENABLED
     // - DISABLED
     shared_ptr<string> state_ {};
-    // The advanced snapshot feature.
+    // The advanced snapshot features.
     shared_ptr<string> storageRuleShrink_ {};
   };
 

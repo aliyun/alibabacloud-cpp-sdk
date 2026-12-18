@@ -431,84 +431,84 @@ namespace Models
 
 
       protected:
-        // The time when the cloud disk was last attached. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddThh:mmZ format. The time is displayed in UTC.
+        // The time when the cloud disk was last attached. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in UTC+0. Format: yyyy-MM-ddThh:mmZ.
         shared_ptr<string> attachedTime_ {};
-        // This parameter is in invitational preview and is not publicly available.
+        // This parameter is in invitational preview and is not available.
         shared_ptr<string> bdfId_ {};
-        // Indicates whether the burst (performance burst) feature is enabled. Valid values:
+        // Specifies whether to enable the burst feature. Valid values:
         // 
-        // - true: Enabled.
-        // - false: Disabled.
+        // - true: enabled
+        // - false: disabled
         // 
         // This parameter is supported only when `DiskCategory` is set to `cloud_auto`. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
         shared_ptr<bool> burstingEnabled_ {};
-        // The category of the cloud disk or local disk is cloud_essd, which indicates an ESSD.
+        // The category of the cloud disk or local disk. A value of cloud_essd indicates an ESSD cloud disk.
         shared_ptr<string> category_ {};
-        // Indicates whether automatic snapshots are deleted when the cloud disk is released. Valid values:
+        // Specifies whether to delete automatic snapshots when the cloud disk is released. Valid values:
         // 
-        // - true: Automatic snapshots are deleted when the cloud disk is released.
-        // - false: Automatic snapshots are retained when the cloud disk is released.
+        // - true: deletes the snapshots of the cloud disk
+        // - false: retains the snapshots of the cloud disk
         // 
-        // Snapshots created by calling [CreateSnapshot](https://help.aliyun.com/document_detail/25524.html) or by using the console are not affected by this parameter and are always retained.
+        // Snapshots created by calling the [CreateSnapshot](https://help.aliyun.com/document_detail/25524.html) operation or in the console are not affected by this parameter and are always retained.
         shared_ptr<bool> deleteAutoSnapshot_ {};
-        // Indicates whether the cloud disk is released when the instance is released. Valid values:
+        // Specifies whether to release the cloud disk when the instance is released. Valid values:
         // 
-        // - true: The cloud disk is released when the instance is released.
-        // - false: The cloud disk is retained when the instance is released.
+        // - true: releases the cloud disk when the instance is released
+        // - false: retains the cloud disk when the instance is released
         shared_ptr<bool> deleteWithInstance_ {};
-        // The cloud disk description.
+        // The description of the cloud disk.
         shared_ptr<string> description_ {};
-        // The time when the cloud disk was last detached.
+        // The time when the cloud disk was last detached. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in UTC+0. Format: yyyy-MM-ddTHH:mm:ssZ. Example: 2021-06-07T21:01:22Z.
         shared_ptr<string> detachedTime_ {};
-        // The device name of the instance to which the cloud disk is attached, such as /dev/xvdb. Note the following items:
+        // The device name of the instance to which the cloud disk is attached, such as /dev/xvdb. Take note of the following items:
         // 
-        // - This parameter has a value only when the `Status` parameter is set to `In_use`. This parameter is empty in other states.
+        // - This parameter has a value only when the `Status` parameter is set to `In_use`. Otherwise, it is empty.
         // 
-        // - For cloud disks with the multi-attach feature enabled, this value is always empty. You can view all attachment information of the cloud disk from the returned `Attachment` list.
+        // - For a cloud disk with the multi-attach feature enabled, this value is always empty. You can view all attachment information of the cloud disk from the list of returned `Attachment` objects.
         // 
-        // > This parameter will be deprecated. To ensure code compatibility, do not use this parameter.
+        // > **[Deprecated]** This parameter will be deprecated. To improve code compatibility, do not use this parameter.
         shared_ptr<string> device_ {};
         // The billing method of the cloud disk. Valid values:
         // 
-        // - PrePaid: subscription.
-        // - PostPaid: pay-as-you-go.
+        // - PrePaid: subscription
+        // - PostPaid: pay-as-you-go
         shared_ptr<string> diskChargeType_ {};
-        // The cloud disk ID.
+        // The ID of the cloud disk.
         shared_ptr<string> diskId_ {};
-        // The cloud disk name.
+        // The name of the cloud disk.
         shared_ptr<string> diskName_ {};
         // Indicates whether the automatic snapshot policy feature is enabled for the cloud disk.
         // 
-        // >This parameter is deprecated. After a cloud disk is created, the automatic snapshot policy feature is enabled by default. You only need to associate an automatic snapshot policy with the cloud disk.
+        // > **[Deprecated]** The automatic snapshot policy feature is enabled by default for created cloud disks. You only need to apply an automatic snapshot policy to the cloud disk to use it normally.
         shared_ptr<bool> enableAutoSnapshot_ {};
         // Indicates whether the cloud disk is encrypted.
         shared_ptr<bool> encrypted_ {};
-        // The maximum number of read/write (I/O) operations per second. Unit: operations/s.
+        // The maximum number of read and write (I/O) operations per second. Unit: operations per second.
         shared_ptr<int64_t> IOPS_ {};
-        // The ID of the image used to create the ECS instance. This parameter has a value only for cloud disks created from an image. Otherwise, this value is empty. This value remains unchanged throughout the lifecycle of the cloud disk.
+        // The ID of the image used to create the ECS instance. This parameter has a value only for cloud disks created from images. Otherwise, it is empty. This value remains unchanged throughout the lifecycle of the cloud disk.
         shared_ptr<string> imageId_ {};
-        // The instance ID of the instance to which the cloud disk is mounted. Note the following items:
+        // The ID of the instance to which the cloud disk is attached. Take note of the following items:
         // 
-        // - This parameter has a value only when the `Status` parameter is set to `In_use`. This parameter is empty in other states.
+        // - This parameter has a value only when the `Status` parameter is set to `In_use`. Otherwise, it is empty.
         // 
-        // - For cloud disks with the multi-attach attribute enabled, this value is always empty. You can view all mount information of the cloud disk from the returned `Attachment` list.
+        // - For a cloud disk with the multi-attach attribute enabled, this value is always empty. You can view all attachment information of the cloud disk from the list of returned `Attachment` objects.
         shared_ptr<string> instanceId_ {};
-        // The KMS key ID used by the cloud disk.
+        // The ID of the KMS key used by the cloud disk.
         shared_ptr<string> KMSKeyId_ {};
         // The number of instances to which the shared storage is attached.
         shared_ptr<int32_t> mountInstanceNum_ {};
         // Indicates whether the multi-attach feature is enabled for the cloud disk.
         shared_ptr<string> multiAttach_ {};
-        // The performance level of the ESSD. Valid values:
+        // The performance level of the ESSD cloud disk. Valid values:
         // 
-        // - PL0: a maximum of 10,000 random read/write IOPS per cloud disk.
-        // - PL1: a maximum of 50,000 random read/write IOPS per cloud disk.
-        // - PL2: a maximum of 100,000 random read/write IOPS per cloud disk.
-        // - PL3: a maximum of 1,000,000 random read/write IOPS per cloud disk.
+        // - PL0: up to 10,000 random read/write IOPS per disk
+        // - PL1: up to 50,000 random read/write IOPS per disk
+        // - PL2: up to 100,000 random read/write IOPS per disk
+        // - PL3: up to 1,000,000 random read/write IOPS per disk
         shared_ptr<string> performanceLevel_ {};
-        // Indicates whether the cloud disk is removable.
+        // Indicates whether the cloud disk is detachable.
         shared_ptr<bool> portable_ {};
-        // The provisioned read/write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50000, 1000 × Capacity - Baseline performance}.
+        // The provisioned read and write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline performance}.
         // 
         // Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
         // 
@@ -516,35 +516,35 @@ namespace Models
         shared_ptr<int64_t> provisionedIops_ {};
         // The region ID of the cloud disk.
         shared_ptr<string> regionId_ {};
-        // The cloud disk size. Unit: GiB.
+        // The size of the cloud disk. Unit: GiB.
         shared_ptr<int32_t> size_ {};
         // The ID of the snapshot used to create the cloud disk.
         // 
-        // If no snapshot was specified when the cloud disk was created, this value is empty. This value remains unchanged throughout the lifecycle of the cloud disk.
+        // If no snapshot is specified when the cloud disk is created, this parameter is empty. This value remains unchanged throughout the lifecycle of the cloud disk.
         shared_ptr<string> sourceSnapshotId_ {};
-        // The cloud disk status. For more information, see [Cloud disk status](https://help.aliyun.com/document_detail/25689.html). Valid values:
+        // The status of the cloud disk. For more information, see [Cloud disk status](https://help.aliyun.com/document_detail/25689.html). Valid values:
         // 
-        // -   In_use.
-        // -   Available.
-        // -   Attaching.
-        // -   Detaching.
-        // -   Creating.
-        // -   ReIniting.
+        // - In_use
+        // - Available
+        // - Attaching
+        // - Detaching
+        // - Creating
+        // - ReIniting
         shared_ptr<string> status_ {};
-        // The ID of the dedicated block storage cluster to which the cloud disk belongs. If the cloud disk belongs to a public cloud block storage cluster, this value is empty.
+        // The ID of the dedicated block storage cluster to which the cloud disk belongs. If your cloud disk is in a public cloud block storage cluster, this value is empty.
         shared_ptr<string> storageClusterId_ {};
-        // The storage set ID.
+        // The ID of the storage set.
         shared_ptr<string> storageSetId_ {};
         // The maximum number of partitions in the storage set.
         shared_ptr<int32_t> storageSetPartitionNumber_ {};
         // The tags of the cloud disk.
         shared_ptr<vector<Disk::Tags>> tags_ {};
-        // The amount of data that can be transferred per unit of time. Unit: MB/s.
+        // The amount of data successfully transferred per unit of time. Unit: MB/s.
         shared_ptr<int64_t> throughput_ {};
         // The type of the cloud disk. Valid values:
         // 
-        // - system: system cloud disk.
-        // - data: data cloud disk.
+        // - system: system cloud disk
+        // - data: data cloud disk
         shared_ptr<string> type_ {};
         // The zone ID of the cloud disk.
         shared_ptr<string> zoneId_ {};
@@ -593,7 +593,7 @@ namespace Models
   protected:
     // The collection of cloud disk information.
     shared_ptr<DescribeDedicatedBlockStorageClusterDisksResponseBody::Disks> disks_ {};
-    // The pagination token returned in this call.
+    // The query token returned by the current call.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

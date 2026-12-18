@@ -76,11 +76,11 @@ namespace Models
 
 
     protected:
-      // The key of tag N to add to the resource. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length and cannot contain `http://` or `https://`. It cannot start with `acs:` or `aliyun`.
+      // The tag key of the resource. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
       // 
       // This parameter is required.
       shared_ptr<string> key_ {};
-      // The value of tag N to add to the resource. Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot start with `acs:` or contain `http://` or `https://`.
+      // The tag value of the resource. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot start with `acs:`. It cannot contain `http://` or `https://`.
       // 
       // This parameter is required.
       shared_ptr<string> value_ {};
@@ -128,25 +128,25 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The **ClientToken** value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The **ClientToken** parameter can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
     shared_ptr<string> clientToken_ {};
     // The region ID of the resource. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID list of the resources. You can specify up to 50 IDs in each request.
+    // The resource IDs. A maximum of 50 items can be specified.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> resourceId_ {};
-    // The type of the resource. Valid values:
+    // The resource type. Valid values:
     // 
-    // *   dedicatedblockstoragecluster: dedicated block storage cluster
-    // *   diskreplicapair: replication pair
-    // *   diskreplicagroup: replication pair-consistent group
+    // - dedicatedblockstoragecluster: Dedicated Block Storage cluster.
+    // - diskreplicapair: Asynchronous replication relationship.
+    // - diskreplicagroup: Consistent replication group.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The resource tags. You can specify up to 20 tags.
+    // The list of tags. A maximum of 20 items can be specified.
     // 
     // This parameter is required.
     shared_ptr<vector<TagResourcesRequest::Tag>> tag_ {};

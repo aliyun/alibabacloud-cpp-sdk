@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the request. The request ID is returned regardless of whether the call is successful.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

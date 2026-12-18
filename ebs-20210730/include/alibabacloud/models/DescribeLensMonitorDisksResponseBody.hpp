@@ -250,61 +250,61 @@ namespace Models
 
 
     protected:
-      // The maximum data throughput for read/write (I/O) operations per second. Unit: MB/s.
+      // The maximum throughput for read and write operations. Unit: MB/s.
       shared_ptr<int32_t> bps_ {};
-      // Indicates whether burst (performance bursting) is enabled. Valid values:
+      // Specifies whether the burst feature is enabled. Valid values:
       // 
-      // - true: Enabled.
-      // - false: Disabled.
+      // - true: Yes.
+      // - false: No.
       // 
-      // This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL cloud disk](https://help.aliyun.com/document_detail/368372.html).
+      // This parameter is supported only when `DiskCategory` is set to `cloud_auto`. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
       shared_ptr<bool> burstingEnabled_ {};
-      // The cloud disk type. Valid values:
+      // The cloud disk category. Valid values:
       // 
-      // - cloud: basic cloud disk.
-      // - cloud_efficiency: ultra cloud disk.
-      // - cloud_ssd: standard SSD.
-      // - cloud_essd: Enterprise SSD (ESSD).
-      // - cloud_auto: ESSD AutoPL cloud disk.
-      // - cloud_essd_entry: ESSD Entry disk.
+      // - cloud: Basic cloud disk.
+      // - cloud_efficiency: Ultra disk.
+      // - cloud_ssd: Standard SSD.
+      // - cloud_essd: ESSD.
+      // - cloud_auto: ESSD AutoPL.
+      // - cloud_essd_entry: ESSD Entry.
       shared_ptr<string> diskCategory_ {};
       // The cloud disk ID.
       shared_ptr<string> diskId_ {};
       // The cloud disk name.
       shared_ptr<string> diskName_ {};
       // The cloud disk status. Valid values:
-      // - Available: in use.
-      // - Deleted: deleted.
+      // - Available: In use.
+      // - Deleted: Deleted.
       shared_ptr<string> diskStatus_ {};
       // The cloud disk type. Valid values:
       // 
-      // - system: system cloud disk.
-      // - data: data cloud disk.
+      // - system: System cloud disk.
+      // - data: Data cloud disk.
       shared_ptr<string> diskType_ {};
-      // The maximum number of read/write (I/O) operations per second. Unit: operations/s.
+      // The maximum number of input/output operations per second (IOPS). Unit: operations per second.
       shared_ptr<int32_t> iops_ {};
-      // The collection of event tags for the cloud disk. Event tags display events that occurred on the cloud disk within the last 24 hours, with a delay of up to 1 hour compared to the actual events.
+      // The event tags of the cloud disk. Event tags display the events that occurred on the cloud disk within the last 24 hours, with a delay of up to 1 hour compared to the actual events.
       shared_ptr<vector<string>> lensTags_ {};
-      // The performance level (PL) of the ESSD cloud disk. Valid values:
+      // The performance level (PL) of the ESSD. Valid values:
       // 
-      // - PL0: maximum random read/write IOPS of 10,000 per standard SSD.
-      // - PL1: maximum random read/write IOPS of 50,000 per standard SSD.
-      // - PL2: maximum random read/write IOPS of 100,000 per standard SSD.
-      // - PL3: maximum random read/write IOPS of 1,000,000 per standard SSD.
+      // - PL0: A single cloud disk can deliver up to 10,000 random read/write IOPS.
+      // - PL1: A single cloud disk can deliver up to 50,000 random read/write IOPS.
+      // - PL2: A single cloud disk can deliver up to 100,000 random read/write IOPS.
+      // - PL3: A single cloud disk can deliver up to 1,000,000 random read/write IOPS.
       shared_ptr<string> performanceLevel_ {};
-      // The provisioned read/write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline performance}.
+      // The provisioned read and write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50000, 1000 × Capacity - Baseline performance}.
       // 
       // Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
       // 
-      // This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL cloud disk](https://help.aliyun.com/document_detail/368372.html).
+      // This parameter is supported only when `DiskCategory` is set to `cloud_auto`. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
       shared_ptr<int32_t> provisionedIops_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // Indicates whether the cloud disk is a shared cloud disk.
+      // Specifies whether the cloud disk is shared.
       shared_ptr<string> sharingEnabled_ {};
-      // The cloud disk size. Unit: GiB.
+      // The size of the cloud disk. Unit: GiB.
       shared_ptr<int32_t> size_ {};
-      // The collection of tags for the cloud disk.
+      // The tags of the cloud disk.
       shared_ptr<vector<DiskInfos::Tags>> tags_ {};
       // The zone ID of the cloud disk.
       shared_ptr<string> zoneId_ {};
@@ -345,9 +345,9 @@ namespace Models
   protected:
     // The list of cloud disk information.
     shared_ptr<vector<DescribeLensMonitorDisksResponseBody::DiskInfos>> diskInfos_ {};
-    // The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+    // The pagination token. Set the value to the NextToken value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
-    // The request ID. A request ID is returned regardless of whether the API call succeeds.
+    // The request ID. This ID is returned regardless of whether the API call is successful.
     shared_ptr<string> requestId_ {};
     // The total number of entries returned.
     shared_ptr<int64_t> totalCount_ {};

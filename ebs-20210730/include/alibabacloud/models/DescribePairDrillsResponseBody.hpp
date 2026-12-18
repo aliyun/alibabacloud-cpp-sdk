@@ -124,32 +124,30 @@ namespace Models
 
 
     protected:
-      // The ID of the drill disk.
+      // The drill disk ID.
       shared_ptr<string> drillDiskId_ {};
-      // The status of the drill disk. Valid values:
+      // The drill disk status. Valid values:
+      // - created: The disk was created.
+      // - deleted: The disk was deleted.
+      // - creating: The disk is being created.
+      // - deleting: The disk is being deleted.
       // 
-      // *   created
-      // *   deleted
-      // *   creating
-      // *   deleting
-      // 
-      // >  This parameter can also display error code details if your drill disk fails to be created or deleted.
+      // > In addition to the drill disk status, the error code details for disk creation or deletion failures can also be displayed.
       shared_ptr<string> drillDiskStatus_ {};
-      // The ID of the drill.
+      // The drill ID.
       shared_ptr<string> drillId_ {};
-      // The recovery point of the drill. The value of this parameter is a timestamp. Unit: seconds.
+      // The recovery point for the drill. The value of this parameter is a timestamp. Unit: seconds.
       shared_ptr<int64_t> recoverPoint_ {};
-      // The beginning time of the drill. The value of this parameter is a timestamp. Unit: seconds.
+      // The start time of the drill. The value of this parameter is a timestamp. Unit: seconds.
       shared_ptr<int64_t> startAt_ {};
-      // The status of the drill. Valid values:
-      // 
-      // *   execute_failed
-      // *   executed
-      // *   executing
-      // *   clear_failed
-      // *   clearing
+      // The drill status. Valid values:
+      // - execute_failed: The execution failed.
+      // - executed: The drill was executed.
+      // - executing: The drill is being executed.
+      // - clear_failed: The cleanup failed.
+      // - clearing: The cleanup is in progress.
       shared_ptr<string> status_ {};
-      // The error message that was displayed if the drill failed to be executed.
+      // The error message for a task execution failure.
       shared_ptr<string> statusMessage_ {};
     };
 
@@ -200,17 +198,17 @@ namespace Models
 
 
   protected:
-    // The information of disaster recovery drills that were performed on the replication pair.
+    // The collection of information about disaster recovery drills for the replication pair.
     shared_ptr<vector<DescribePairDrillsResponseBody::Drills>> drills_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results.
+    // The query token returned by the current call.
     shared_ptr<string> nextToken_ {};
-    // The page number.
+    // The page number for paged queries.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of records per page for paged queries.
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries returned for a paged query.
     shared_ptr<int64_t> totalCount_ {};
   };
 

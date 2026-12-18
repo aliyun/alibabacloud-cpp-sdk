@@ -101,9 +101,9 @@ namespace Models
 
 
       protected:
-        // Available capacity size of the dedicated block storage cluster.
+        // The available capacity of the dedicated block storage cluster. Unit: GiB.
         shared_ptr<int64_t> availableSize_ {};
-        // Total capacity size of the dedicated block storage cluster.
+        // The total capacity of the dedicated block storage cluster. Unit: GiB.
         shared_ptr<int64_t> totalSize_ {};
       };
 
@@ -133,11 +133,11 @@ namespace Models
 
 
     protected:
-      // The returned metrics.
+      // The collection of monitoring metric values.
       shared_ptr<Data::MonitorItems> monitorItems_ {};
-      // The ID list of the resource.
+      // The ID of the resource.
       shared_ptr<string> resourceId_ {};
-      // The timestamp when the data is collected.
+      // The timestamp of the queried monitoring information.
       shared_ptr<string> timestamp_ {};
     };
 
@@ -188,19 +188,17 @@ namespace Models
 
 
   protected:
-    // The returned data.
+    // The monitoring data of cloud disks.
     shared_ptr<vector<QueryDedicatedBlockStorageClusterInventoryDataResponseBody::Data>> data_ {};
     // The ID of the dedicated block storage cluster.
     shared_ptr<string> dbscId_ {};
     // The name of the dedicated block storage cluster.
     shared_ptr<string> dbscName_ {};
-    // The type of the disk. Valid values:
-    // 
-    // *   cloud_essd: enhanced SSD (ESSD).
+    // The disk category.
     shared_ptr<string> diskCategory_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of queried data entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

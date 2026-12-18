@@ -269,29 +269,29 @@ namespace Models
 
 
       protected:
-        // The available capacity of the dedicated block storage cluster. Unit: GiB.
+        // The available capacity of the dedicated block storage cluster, in GiB.
         shared_ptr<int64_t> availableCapacity_ {};
-        // The total capacity of the dedicated block storage cluster that was delivered in disk creation orders. Unit: GB.
+        // The total allowed cloud disk creation capacity of the current cluster, which is the delivered order capacity, in GB.
         shared_ptr<int64_t> availableDeviceCapacity_ {};
-        // This parameter is displayed only if Thin Provision is enabled.
+        // This parameter is displayed after thin provisioning is enabled.
         shared_ptr<double> availableSpaceCapacity_ {};
-        // The capacity of the dedicated block storage cluster that was delivered in orders. Unit: GB.
+        // The delivered order capacity of the dedicated cluster, in GB.
         shared_ptr<int64_t> clusterAvailableCapacity_ {};
-        // The capacity of the dedicated block storage cluster that is to be delivered in orders. Unit: GB.
+        // The pending delivery order capacity of the dedicated cluster, in GB.
         shared_ptr<int64_t> clusterDeliveryCapacity_ {};
-        // The capacity to be delivered for the dedicated block storage cluster. Unit: GiB.
+        // The pending delivery capacity, in GiB.
         shared_ptr<int64_t> deliveryCapacity_ {};
-        // The total capacity of the dedicated block storage cluster. Unit: GiB.
+        // The total capacity of the dedicated block storage cluster, in GiB.
         shared_ptr<int64_t> totalCapacity_ {};
-        // The total capacity of the dedicated block storage cluster that is to be delivered in disk creation orders. Unit: GB.
+        // The total cloud disk creation capacity of the current cluster, which is the ordered capacity, in GB.
         shared_ptr<int64_t> totalDeviceCapacity_ {};
-        // This parameter is displayed only if Thin Provision is enabled.
+        // This parameter is displayed after thin provisioning is enabled.
         shared_ptr<int64_t> totalSpaceCapacity_ {};
-        // The used capacity of the dedicated block storage cluster. Unit: GiB.
+        // The used capacity of the current cluster, in GiB.
         shared_ptr<int64_t> usedCapacity_ {};
-        // The capacity of the dedicated block storage cluster that was used to create disks. Unit: GB.
+        // The actual cloud disk creation capacity, in GB.
         shared_ptr<int64_t> usedDeviceCapacity_ {};
-        // This parameter is displayed only if Thin Provision is enabled.
+        // This parameter is displayed after thin provisioning is enabled.
         shared_ptr<double> usedSpaceCapacity_ {};
       };
 
@@ -440,11 +440,11 @@ namespace Models
     protected:
       // The user ID.
       shared_ptr<string> aliUid_ {};
-      // The category of disks that can be created in the dedicated block storage cluster.
+      // The type of cloud disk that can be created in the dedicated block storage cluster.
       shared_ptr<string> category_ {};
-      // The time when the dedicated block storage cluster was created. The value is a UNIX timestamp. Unit: seconds.
+      // The time when the dedicated block storage cluster was created. The time is a UNIX timestamp in seconds.
       shared_ptr<string> createTime_ {};
-      // Details about the storage capacity of the dedicated block storage cluster.
+      // The storage capacity information of the dedicated block storage cluster.
       shared_ptr<DedicatedBlockStorageClusters::DedicatedBlockStorageClusterCapacity> dedicatedBlockStorageClusterCapacity_ {};
       // The ID of the dedicated block storage cluster.
       shared_ptr<string> dedicatedBlockStorageClusterId_ {};
@@ -452,42 +452,42 @@ namespace Models
       shared_ptr<string> dedicatedBlockStorageClusterName_ {};
       // The description of the dedicated block storage cluster.
       shared_ptr<string> description_ {};
-      // Indicates whether Thin Provision is enabled.
+      // Specifies whether thin provisioning is enabled.
       shared_ptr<bool> enableThinProvision_ {};
-      // The time when the dedicated block storage cluster expires. The value is a UNIX timestamp. Unit: seconds.
+      // The time when the dedicated block storage cluster expires. The time is a UNIX timestamp in seconds.
       shared_ptr<string> expiredTime_ {};
-      // The performance level of disks. Valid values:
+      // The performance level of the cloud disk. Valid values:
       // 
-      // *   PL0
-      // *   PL1
-      // *   PL2
-      // *   PL3
+      // - PL0
+      // - PL1
+      // - PL2
+      // - PL3
       // 
-      // >  This parameter is valid only when the SupportedCategory value is cloud_essd.
+      // > This parameter is valid only when SupportedCategory is set to cloud_essd.
       shared_ptr<string> performanceLevel_ {};
       // The region ID of the dedicated block storage cluster.
       shared_ptr<string> regionId_ {};
-      // The ID of the resource group to which the dedicated block storage cluster belongs. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to obtain the ID of the resource group.
+      // The ID of the enterprise resource group to which the dedicated block storage cluster belongs. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group IDs.
       shared_ptr<string> resourceGroupId_ {};
-      // The capacity oversold ratio.
+      // The capacity overselling ratio.
       shared_ptr<double> sizeOverSoldRatio_ {};
-      // The state of the dedicated block storage cluster. Valid values:
+      // The status of the dedicated block storage cluster. Valid values:
       // 
-      // *   Preparing
-      // *   Running
-      // *   Expired
-      // *   Offline
+      // - Preparing: Pending delivery.
+      // - Running: Running.
+      // - Expired: Expired.
+      // - Offline: Offline.
       shared_ptr<string> status_ {};
       // StorageDomain
       shared_ptr<string> storageDomain_ {};
       // This parameter is not supported.
       shared_ptr<string> supportedCategory_ {};
-      // The tags of the dedicated block storage cluster.
+      // The tags of the dedicated cluster.
       shared_ptr<vector<DedicatedBlockStorageClusters::Tags>> tags_ {};
-      // The type of the dedicated block storage cluster. Valid values:
+      // The performance type of the dedicated block storage cluster. Valid values:
       // 
-      // *   Standard: basic dedicated block storage cluster. ESSDs at performance level 0 (PL0 ESSDs) can be created in basic dedicated block storage clusters.
-      // *   Premium: performance dedicated block storage cluster. ESSDs at performance level 1 (PL1 ESSDs) can be created in performance dedicated block storage clusters.
+      // - Standard: Basic. You can create PL0 ESSDs in this type of dedicated block storage cluster.
+      // - Premium: Performance. You can create PL1 ESSDs in this type of dedicated block storage cluster.
       shared_ptr<string> type_ {};
       // The zone ID of the dedicated block storage cluster.
       shared_ptr<string> zoneId_ {};
@@ -540,9 +540,9 @@ namespace Models
 
 
   protected:
-    // Details about the dedicated block storage clusters.
+    // The array of dedicated block storage clusters.
     shared_ptr<vector<DescribeDedicatedBlockStorageClustersResponseBody::DedicatedBlockStorageClusters>> dedicatedBlockStorageClusters_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results.
+    // The query token returned by this call.
     shared_ptr<string> nextToken_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
@@ -550,7 +550,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries returned in a paged query.
     shared_ptr<int64_t> totalCount_ {};
   };
 

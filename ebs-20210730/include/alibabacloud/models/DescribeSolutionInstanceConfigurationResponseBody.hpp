@@ -51,7 +51,7 @@ namespace Models
 
 
   protected:
-    // The returned data.
+    // The result set.
     shared_ptr<vector<Darabonba::Json>> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -74,13 +74,15 @@ namespace Models
 
 
     protected:
-      // The key of the parameter.
+      // The name of the parameter defined in the template.
+      // 
+      // > Parameters is optional. If Parameters is specified, ParameterKey is required.
       // 
       // This parameter is required.
       shared_ptr<string> parameterKey_ {};
-      // The value of the parameter.
+      // The value of the parameter defined in the template.
       // 
-      // > The Parameters parameter is optional. If you specify Parameters, you must specify ParameterValue.
+      // > Parameters is optional. If Parameters is specified, ParameterValue is required.
       // 
       // This parameter is required.
       shared_ptr<string> parameterValue_ {};
@@ -119,15 +121,15 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotency of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+    // Ensures the idempotence of the request. You can generate the value on the client side and ensure that the value is unique across different requests. The ClientToken parameter only supports ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
     shared_ptr<string> clientToken_ {};
-    // The parameters.
+    // The configuration query parameters.
     shared_ptr<vector<DescribeSolutionInstanceConfigurationRequest::Parameters>> parameters_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the solution.
+    // The Solutions ID.
     // 
     // This parameter is required.
     shared_ptr<string> solutionId_ {};

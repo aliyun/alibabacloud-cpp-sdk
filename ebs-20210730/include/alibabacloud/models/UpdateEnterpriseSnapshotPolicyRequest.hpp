@@ -78,7 +78,7 @@ namespace Models
 
 
     protected:
-      // Specifies whether to enable instant access for snapshots. Valid values:
+      // Specifies whether to enable instant access to snapshots. Valid values:
       // 
       // - true
       // - false
@@ -153,7 +153,7 @@ namespace Models
 
 
       protected:
-        // The period unit for special retention snapshots. For example, if this parameter is set to WEEKS, the first snapshot of each week is given special retention. The retention duration is determined by the TimeUnit and TimeInterval parameters. Valid values:
+        // The period unit for specially retained snapshots. If this parameter is set to WEEKS, special retention is provided for the first snapshot of each week. The retention period is determined by the TimeUnit and TimeInterval parameters. Valid values:
         // 
         // - WEEKS
         // - MONTHS
@@ -161,7 +161,7 @@ namespace Models
         shared_ptr<string> specialPeriodUnit_ {};
         // The time interval of the retention rule. The unit is specified by the TimeUnit parameter. The value must be greater than 1.
         shared_ptr<int32_t> timeInterval_ {};
-        // The unit of the retention time for special snapshots. Valid values:
+        // The unit of the retention period for special snapshots. Valid values:
         // 
         // - DAYS
         // - WEEKS
@@ -224,9 +224,9 @@ namespace Models
 
 
     protected:
-      // The execution cycle and time of the policy. A cron expression is used.
+      // The cycle and time for policy execution. A cron expression is used.
       // 
-      // For example, `0 0 4 1/1 * ?` specifies that the snapshot operation is performed at 04:00 every day, starting from the first day of each month.
+      // For example, `0 0 4 1/1 * ?` indicates that the snapshot operation is performed at 04:00 every day, starting from the first day of each month.
       // 
       // This parameter is required.
       shared_ptr<string> cronExpression_ {};
@@ -279,11 +279,11 @@ namespace Models
 
 
     protected:
-      // The number of snapshots to retain. Valid values: 1 to 256.
+      // The number of retained snapshots. Valid values: 1 to 256.
       shared_ptr<int32_t> number_ {};
       // The time interval of the retention rule. The unit is specified by the TimeUnit parameter. The value must be greater than 1.
       shared_ptr<int32_t> timeInterval_ {};
-      // The unit of the retention time. Valid values:
+      // The unit of the retention period. Valid values:
       // 
       // - DAYS
       // - WEEKS
@@ -349,7 +349,7 @@ namespace Models
 
 
       protected:
-        // The destination region ID for snapshot replication. You can call [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) to query the region information of existing asynchronous replication relationships.
+        // The ID of the destination region for snapshot replication. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query the region information of existing asynchronous replication relationships.
         shared_ptr<string> regionId_ {};
         // The number of days to retain snapshots in the destination region. The value must be greater than 1.
         shared_ptr<int32_t> retainDays_ {};
@@ -474,25 +474,25 @@ namespace Models
 
 
   protected:
-    // Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken value supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
     shared_ptr<string> clientToken_ {};
     // The cross-region copy destination information.
     shared_ptr<UpdateEnterpriseSnapshotPolicyRequest::CrossRegionCopyInfo> crossRegionCopyInfo_ {};
     // The description of the snapshot policy.
     shared_ptr<string> desc_ {};
-    // The ID of the policy to modify.
+    // The Policy Name of the snapshot policy to be modified.
     shared_ptr<string> name_ {};
-    // The snapshot policy ID.
+    // The ID of the snapshot policy.
     // 
     // This parameter is required.
     shared_ptr<string> policyId_ {};
-    // The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     // The retention rule.
     shared_ptr<UpdateEnterpriseSnapshotPolicyRequest::RetainRule> retainRule_ {};
-    // The schedule rule.
+    // The scheduling rule.
     shared_ptr<UpdateEnterpriseSnapshotPolicyRequest::Schedule> schedule_ {};
     // The special retention rules.
     shared_ptr<UpdateEnterpriseSnapshotPolicyRequest::SpecialRetainRules> specialRetainRules_ {};
@@ -501,7 +501,7 @@ namespace Models
     // - ENABLED
     // - DISABLED
     shared_ptr<string> state_ {};
-    // The advanced snapshot feature.
+    // The advanced snapshot features.
     shared_ptr<UpdateEnterpriseSnapshotPolicyRequest::StorageRule> storageRule_ {};
   };
 

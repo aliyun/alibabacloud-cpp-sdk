@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the replication pair-consistent group.
+    // The ID of the consistent replication group.
     shared_ptr<string> replicaGroupId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

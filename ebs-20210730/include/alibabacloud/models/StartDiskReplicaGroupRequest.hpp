@@ -66,20 +66,22 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to immediately synchronize data once. Valid values:
+    // Specifies whether to immediately perform a single synchronization. Valid values:
     // 
-    // *   true: immediately synchronizes data once.
-    // *   false: synchronizes data based on the RPO of the replication pair-consistent group.
+    // - true: immediately starts data synchronization.
+    // 
+    // - false: starts data synchronization after the RPO period.
+    // 
     // 
     // Default value: false.
     shared_ptr<bool> oneShot_ {};
-    // The ID of the replication pair-consistent group.
+    // The region ID of the replication pair-consistent group.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the replication pair-consistent group. You can call the [DescribeDiskReplicaGroups](https://help.aliyun.com/document_detail/426614.html) operation to query the IDs of replication pair-consistent groups.
+    // The ID of the replication pair-consistent group.
     // 
     // This parameter is required.
     shared_ptr<string> replicaGroupId_ {};

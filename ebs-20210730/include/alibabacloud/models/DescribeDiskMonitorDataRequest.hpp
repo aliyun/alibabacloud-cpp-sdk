@@ -84,33 +84,35 @@ namespace Models
 
 
   protected:
-    // The ID of the disk.
+    // The cloud disk ID.
     // 
     // This parameter is required.
     shared_ptr<string> diskId_ {};
-    // The end of the time range during which you want to query the near real-time monitoring data of the disk. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+    // The end time to query the second-level monitoring data of the cloud disk. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+    // [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The interval at which the near real-time monitoring data is collected. Unit: seconds. Valid values:
+    // The time interval to query the second-level monitoring data of the cloud disk. Unit: seconds. Valid values:
     // 
-    // *   5
-    // *   60
+    // - 5
+    // - 60
     // 
     // Default value: 5.
     shared_ptr<int64_t> period_ {};
-    // The region ID of the disk.
+    // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The beginning of the time range during which you want to query the near real-time monitoring data of the disk. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+    // The start time to query the second-level monitoring data of the cloud disk. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+    // [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};
-    // The type of the monitoring data. Valid values:
+    // The type of cloud disk monitoring data. Valid values:
     // 
-    // *   basic: baseline performance data.
-    // *   pro: burst performance data, such as burst I/O operations.
+    // - basic: basic performance data
+    // - pro: burst I/O data
     shared_ptr<string> type_ {};
   };
 

@@ -70,11 +70,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> azone_ {};
-    // The maximum number of entries to return on each page. Valid values: 1 to 500. This parameter is not enabled.
+    // The maximum number of entries per page for a paged query. Valid values: 1 to 500. This parameter is not enabled.
     // 
     // Default value: 10.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to start the next query. Set this parameter to the value of NextToken that was returned by the last call. Do not set this parameter for the first call. If you set NextToken, PageSize and PageNumber are ignored. TotalCount is also invalid in the response. This parameter is not enabled.
+    // The query token. Set this parameter to the value of NextToken returned from the previous call. You do not need to specify this parameter for the first call. If you specify NextToken, the PageSize and PageNumber request parameters become invalid, and the TotalCount response parameter is invalid. This parameter is not enabled.
     shared_ptr<string> nextToken_ {};
     // The region ID.
     // 

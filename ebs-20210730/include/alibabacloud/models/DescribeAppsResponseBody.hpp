@@ -226,30 +226,29 @@ namespace Models
     protected:
       // The application ID.
       shared_ptr<string> appId_ {};
-      // The application name. This parameter takes effect only when ReportType is set to present.
+      // The application name. This parameter is optional and takes effect only when ReportType is set to present.
       shared_ptr<string> appName_ {};
-      // The tags contained in the user application.
+      // The tags associated with the application.
       shared_ptr<vector<AppInfos::AppTags>> appTags_ {};
       // The default time zone.
       shared_ptr<bool> default_ {};
       // The event description.
       shared_ptr<string> description_ {};
-      // Indicates whether delivery to EventBridge is enabled.
+      // Specifies whether to deliver events to EventBridge.
       shared_ptr<bool> eventBridgeSendEnabled_ {};
       // The modification time in UTC.
       shared_ptr<int64_t> modifyTime_ {};
-      // Indicates whether delivery to CloudMonitor is enabled.
+      // Specifies whether to deliver metrics to CloudMonitor.
       shared_ptr<bool> monitorSendEnabled_ {};
-      // Indicates whether report sending is enabled.
+      // Specifies whether to send reports.
       shared_ptr<bool> reportSendEnabled_ {};
-      // Indicates whether delivery to Simple Log Service (SLS) is enabled.
+      // Specifies whether to deliver logs to Simple Log Service.
       shared_ptr<bool> slsSendEnabled_ {};
       // The report subscription period.
       shared_ptr<string> subscribePeriod_ {};
       // The subscription status. Valid values:
-      // 
-      // - Subscribe: subscribed.
-      // - UnSubscribe: not subscribed.
+      // - Subscribe: Subscribed.
+      // - UnSubscribe: Unsubscribed.
       shared_ptr<string> subscribeStatus_ {};
     };
 
@@ -329,7 +328,7 @@ namespace Models
 
 
   protected:
-    // The details about the access denial.
+    // The detailed reasons for access denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The application information.
     shared_ptr<vector<DescribeAppsResponseBody::AppInfos>> appInfos_ {};
@@ -337,7 +336,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message, which is used to replace the %s variable in the ErrMessage error message.
+    // The dynamic error message, which is used to replace the %s placeholder in the ErrMessage response parameter.
     shared_ptr<string> dynamicMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
@@ -345,7 +344,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
     // The user error code.
     shared_ptr<string> userCode_ {};

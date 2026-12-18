@@ -78,7 +78,7 @@ namespace Models
 
 
     protected:
-      // A list of monitoring data. The list contains a series of consecutive second-level timestamps and the corresponding metric values.
+      // The list of monitoring data, which consists of a series of consecutive second-level timestamps and the corresponding metric values at the queried time.
       Darabonba::Json datapoints_ {};
       // The labels.
       Darabonba::Json labels_ {};
@@ -119,13 +119,13 @@ namespace Models
 
 
   protected:
-    // A collection of monitoring data for the disk.
+    // The collection of monitoring data for cloud disks.
     shared_ptr<vector<DescribeMetricDataResponseBody::DataList>> dataList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of data entries returned.
+    // The total number of queried data records.
     shared_ptr<int32_t> totalCount_ {};
-    // A list of warning messages.
+    // The list of warning messages.
     shared_ptr<vector<string>> warnings_ {};
   };
 

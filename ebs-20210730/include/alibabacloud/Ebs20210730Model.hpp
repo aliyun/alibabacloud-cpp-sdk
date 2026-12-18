@@ -30,6 +30,9 @@
 #include <alibabacloud/models/CreateDiagnoseReportRequest.hpp>
 #include <alibabacloud/models/CreateDiagnoseReportResponseBody.hpp>
 #include <alibabacloud/models/CreateDiagnoseReportResponse.hpp>
+#include <alibabacloud/models/CreateDiskPoolRequest.hpp>
+#include <alibabacloud/models/CreateDiskPoolResponseBody.hpp>
+#include <alibabacloud/models/CreateDiskPoolResponse.hpp>
 #include <alibabacloud/models/CreateDiskReplicaGroupRequest.hpp>
 #include <alibabacloud/models/CreateDiskReplicaGroupResponseBody.hpp>
 #include <alibabacloud/models/CreateDiskReplicaGroupResponse.hpp>
@@ -43,6 +46,9 @@
 #include <alibabacloud/models/DeleteAppRequest.hpp>
 #include <alibabacloud/models/DeleteAppResponseBody.hpp>
 #include <alibabacloud/models/DeleteAppResponse.hpp>
+#include <alibabacloud/models/DeleteDiskPoolRequest.hpp>
+#include <alibabacloud/models/DeleteDiskPoolResponseBody.hpp>
+#include <alibabacloud/models/DeleteDiskPoolResponse.hpp>
 #include <alibabacloud/models/DeleteDiskReplicaGroupRequest.hpp>
 #include <alibabacloud/models/DeleteDiskReplicaGroupResponseBody.hpp>
 #include <alibabacloud/models/DeleteDiskReplicaGroupResponse.hpp>
@@ -115,9 +121,15 @@
 #include <alibabacloud/models/FailoverDiskReplicaPairRequest.hpp>
 #include <alibabacloud/models/FailoverDiskReplicaPairResponseBody.hpp>
 #include <alibabacloud/models/FailoverDiskReplicaPairResponse.hpp>
+#include <alibabacloud/models/GetDiskPoolRequest.hpp>
+#include <alibabacloud/models/GetDiskPoolResponseBody.hpp>
+#include <alibabacloud/models/GetDiskPoolResponse.hpp>
 #include <alibabacloud/models/GetReportRequest.hpp>
 #include <alibabacloud/models/GetReportResponseBody.hpp>
 #include <alibabacloud/models/GetReportResponse.hpp>
+#include <alibabacloud/models/ListDiskPoolsRequest.hpp>
+#include <alibabacloud/models/ListDiskPoolsResponseBody.hpp>
+#include <alibabacloud/models/ListDiskPoolsResponse.hpp>
 #include <alibabacloud/models/ListReplicaEdgeSupportedRequest.hpp>
 #include <alibabacloud/models/ListReplicaEdgeSupportedResponseBody.hpp>
 #include <alibabacloud/models/ListReplicaEdgeSupportedResponse.hpp>
@@ -184,6 +196,9 @@
 #include <alibabacloud/models/UntagResourcesRequest.hpp>
 #include <alibabacloud/models/UntagResourcesResponseBody.hpp>
 #include <alibabacloud/models/UntagResourcesResponse.hpp>
+#include <alibabacloud/models/UpdateDiskPoolRequest.hpp>
+#include <alibabacloud/models/UpdateDiskPoolResponseBody.hpp>
+#include <alibabacloud/models/UpdateDiskPoolResponse.hpp>
 #include <alibabacloud/models/UpdateEnterpriseSnapshotPolicyRequest.hpp>
 #include <alibabacloud/models/UpdateEnterpriseSnapshotPolicyShrinkRequest.hpp>
 #include <alibabacloud/models/UpdateEnterpriseSnapshotPolicyResponseBody.hpp>

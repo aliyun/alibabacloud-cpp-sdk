@@ -108,45 +108,45 @@ namespace Models
 
 
   protected:
-    // The cloud disk type. Valid values:
+    // The cloud disk category. Valid values:
     // 
-    // - cloud: basic cloud disk.
-    // - cloud_efficiency: ultra cloud disk.
-    // - cloud_ssd: standard SSD.
-    // - cloud_essd: Enterprise SSD (ESSD).
-    // - cloud_auto: ESSD AutoPL cloud disk.
-    // - cloud_essd_entry: ESSD Entry disk.
+    // - cloud: Basic cloud disk.
+    // - cloud_efficiency: Ultra disk.
+    // - cloud_ssd: Standard SSD.
+    // - cloud_essd: ESSD.
+    // - cloud_auto: ESSD AutoPL.
+    // - cloud_essd_entry: ESSD Entry.
     shared_ptr<string> diskCategory_ {};
-    // The regular expression pattern used for fuzzy match filtering of cloud disk IDs.
+    // The regular expression used to fuzzy match and filter cloud disk IDs.
     shared_ptr<string> diskIdPattern_ {};
-    // The list of cloud disk IDs.
+    // The IDs of the cloud disks.
     shared_ptr<vector<string>> diskIds_ {};
     // The ECS instance ID.
     shared_ptr<string> ecsInstanceId_ {};
-    // The list of cloud disk event tags, used to filter cloud disks that have experienced these event types within the last 24 hours. Valid values:
-    // - NoSnapshot: data protection
-    // - BurstIOTriggered: burst I/O
-    // - CostOptimizationNeeded: cost optimization
-    // - DiskSpecNotMatchedWithInstance: instance and cloud disk specifications do not match
-    // - DiskIONo4kAligned: non-4K aligned read/write
-    // - DiskIOHang: I/O hang occurred on the cloud disk
-    // - InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit
-    // - InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit
-    // - DiskIOPSExceedInstanceMaxLimit: cloud disk IOPS reached the instance upper limit
-    // - DiskBPSExceedInstanceMaxLimit: cloud disk BPS reached the instance upper limit
-    // - DiskIOPSExceedDiskMaxLimit: cloud disk IOPS reached the disk upper limit
-    // - DiskBPSExceedDiskMaxLimit: cloud disk BPS reached the disk upper limit
+    // The list of cloud disk event tags, which are used to filter cloud disks that have experienced these event types within the last 24 hours. Valid values:
+    // - NoSnapshot: Data protection.
+    // - BurstIOTriggered: I/O burst.
+    // - CostOptimizationNeeded: Cost optimization.
+    // - DiskSpecNotMatchedWithInstance: Mismatch between instance and cloud disk specifications.
+    // - DiskIONo4kAligned: Non-4K aligned I/O.
+    // - DiskIOHang: I/O hang.
+    // - InstanceIOPSExceedInstanceMaxLimit: Instance IOPS reached the upper limit.
+    // - InstanceBPSExceedInstanceMaxLimit: Instance BPS reached the upper limit.
+    // - DiskIOPSExceedInstanceMaxLimit: Cloud disk IOPS reached the instance upper limit.
+    // - DiskBPSExceedInstanceMaxLimit: Cloud disk BPS reached the instance upper limit.
+    // - DiskIOPSExceedDiskMaxLimit: Cloud disk IOPS reached the cloud disk upper limit.
+    // - DiskBPSExceedDiskMaxLimit: Cloud disk BPS reached the cloud disk upper limit.
     shared_ptr<vector<string>> lensTags_ {};
     // The maximum number of entries per page for a paged query. Maximum value: 100.
     // Default value:
     // 
-    // - The default value is 10.
+    // - 10.
     // 
-    // - If the specified value is greater than 100, the default value of 100 is used.
+    // - 100 if the specified value is greater than 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+    // The pagination token. Set the value to the NextToken value returned from the previous API call.
     shared_ptr<string> nextToken_ {};
-    // The region ID. You can call DescribeRegions to query the list of regions supported by EBS Lens.
+    // The region ID. You can call the DescribeRegions operation to query the list of regions supported by EBS Lens.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

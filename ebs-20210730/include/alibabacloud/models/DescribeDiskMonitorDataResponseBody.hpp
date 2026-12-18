@@ -173,31 +173,32 @@ namespace Models
 
 
     protected:
-      // The percentage of BPS.
+      // The bandwidth usage percentage of the cloud disk. Unit: %.
       shared_ptr<int64_t> BPSPercent_ {};
-      // The number of burst I/O operations.
+      // The number of burst I/O operations for the cloud disk.
       shared_ptr<int64_t> burstIOCount_ {};
-      // The ID of the disk.
+      // The cloud disk ID.
       shared_ptr<string> diskId_ {};
-      // The percentage of IOPS.
+      // The IOPS usage percentage of the cloud disk. Unit: %.
       shared_ptr<int64_t> IOPSPercent_ {};
-      // The read bandwidth of the disk. Unit: MByte/s.
+      // The read bandwidth of the cloud disk. Unit: MBps.
       shared_ptr<int64_t> readBPS_ {};
-      // Read IO block size. Unit: Bytes
+      // The read I/O block size. Unit: bytes.
       shared_ptr<int64_t> readBlockSize_ {};
-      // The maximum number of read IOPS.
+      // The maximum number of read operations per second. Unit: operations/s.
       shared_ptr<int64_t> readIOPS_ {};
-      // Read IO latency. Unit:  microsecond
+      // The read latency. Unit: microseconds.
       shared_ptr<int64_t> readLatency_ {};
-      // The timestamp that is used to query the near real-time monitoring data of the disk. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+      // The timestamp of the second-level monitoring data for the cloud disk. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
+      // [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
       shared_ptr<string> timestamp_ {};
-      // The write bandwidth of the disk. Unit: MByte/s.
+      // The write bandwidth of the cloud disk. Unit: MBps.
       shared_ptr<int64_t> writeBPS_ {};
-      // Write IO block size. Unit: Bytes
+      // The write I/O block size. Unit: bytes.
       shared_ptr<int64_t> writeBlockSize_ {};
-      // The maximum number of write IOPS.
+      // The maximum number of write operations per second. Unit: operations/s.
       shared_ptr<int64_t> writeIOPS_ {};
-      // Write IO latency. Unit: microsecond
+      // The write latency. Unit: microseconds.
       shared_ptr<int64_t> writeLatency_ {};
     };
 
@@ -227,7 +228,7 @@ namespace Models
 
 
   protected:
-    // The near real-time monitoring data of the disk.
+    // The collection of second-level monitoring data for the cloud disk.
     shared_ptr<vector<DescribeDiskMonitorDataResponseBody::MonitorData>> monitorData_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

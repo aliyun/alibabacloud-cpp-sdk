@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The snapshot policy ID.
+    // The ID of the snapshot policy.
     shared_ptr<string> policyId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

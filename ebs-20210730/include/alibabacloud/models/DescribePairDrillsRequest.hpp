@@ -94,25 +94,25 @@ namespace Models
 
 
   protected:
-    // The ID of the drill.
+    // The drill ID.
     shared_ptr<string> drillId_ {};
-    // The maximum number of entries to be returned. You can use this parameter together with NextToken.
+    // The maximum number of entries to return in the current call. This parameter can be used together with the NextToken parameter.
     // 
     // Valid values: 1 to 500.
     // 
     // Default value: 10.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. Set the value to the NextToken value returned in the previous call to the DescribeDiskReplicaPairs operation. Leave this parameter empty the first time you call this operation. When you specify NextToken, the PageSize and PageNumber request parameters do not take effect and the TotalCount response parameter is invalid.
+    // The query token. The value is the NextToken parameter value returned by the previous call to this operation. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response data is invalid.
     shared_ptr<string> nextToken_ {};
-    // The page number.
+    // The page number for a paging query.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Valid values: 1 to 100.
+    // The number of rows per page for a paging query. Valid values: 1 to 100.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the replication pair. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query a list of asynchronous replication pairs, including replication pair IDs.
+    // The replication pair ID. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query the list of asynchronous replication pairs and obtain the replication pair ID.
     // 
     // This parameter is required.
     shared_ptr<string> pairId_ {};
-    // The region ID of the primary or secondary disk in the async replication pair. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/354276.html) operation to query the most recent list of regions in which async replication is supported.
+    // The region ID of the primary or secondary disk in the asynchronous replication pair. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/354276.html) operation to query the regions that support the asynchronous replication feature.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
