@@ -75,7 +75,7 @@ namespace Models
     shared_ptr<HttpApiOperationInfo> data_ {};
     // The response message.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

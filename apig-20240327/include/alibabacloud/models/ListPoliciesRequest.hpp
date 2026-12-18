@@ -103,10 +103,10 @@ namespace Models
 
 
   protected:
-    // The ID of the mount point.
+    // The ID of the mount point. This parameter filters policies by the mounted resource.
     shared_ptr<string> attachResourceId_ {};
-    // The type of mount points supported by the policy. Valid values:
-    // - HttpApi: HTTP API.
+    // The type of the mount point supported by the policy. Valid values:
+    // - HttpApi: HttpApi.
     // - Operation: The operation of the HTTP API.
     // - GatewayRoute: Gateway route.
     // - GatewayService: Gateway service.
@@ -114,9 +114,9 @@ namespace Models
     // - Domain: Gateway domain name.
     // - Gateway: Gateway.
     shared_ptr<string> attachResourceType_ {};
-    // The ID of the environment.
+    // The ID of the environment. This parameter filters policies by environment.
     shared_ptr<string> environmentId_ {};
-    // The ID of the gateway.
+    // The ID of the gateway. This parameter filters policies by gateway.
     shared_ptr<string> gatewayId_ {};
     // The page number. Pages start from 1.
     shared_ptr<int32_t> pageNumber_ {};

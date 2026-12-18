@@ -105,7 +105,7 @@ namespace Models
       shared_ptr<string> exposedUriPath_ {};
       // Specifies whether to enable MCP observability. Default value: false.
       shared_ptr<bool> mcpStatisticsEnable_ {};
-      // The service protocol. Valid values:
+      // The Terms of Service. Valid values:
       // - TCP.
       // - HTTP.
       // - DUBBO.
@@ -288,7 +288,7 @@ namespace Models
         shared_ptr<string> namespace_ {};
         // The service port. Do not specify this parameter for dynamic ports.
         shared_ptr<int32_t> port_ {};
-        // The service protocol. Valid values:
+        // The Terms of Service. Valid values:
         // - HTTP.
         // - HTTPS.
         shared_ptr<string> protocol_ {};
@@ -321,9 +321,9 @@ namespace Models
 
 
     protected:
-      // The backend service scenario. Valid values:
+      // The backend service scenario.
       // - SingleService: Single service.
-      // - MultiServiceByRatio: Canary release of multiple services by ratio.
+      // - MultiServiceByRatio: Canary release for multiple services by ratio.
       // - Mock: Mock service.
       // - Redirect: Redirect service.
       shared_ptr<string> scene_ {};
@@ -440,7 +440,7 @@ namespace Models
     shared_ptr<string> environmentId_ {};
     // The ID of the gateway. This parameter replaces the deprecated environment ID to specify the gateway to which the route belongs. If only this parameter is passed, the server uses the unique valid default environment of the gateway. If this parameter and environmentId are passed at the same time, the environment must belong to this gateway.
     shared_ptr<string> gatewayId_ {};
-    // The match rule of the route.
+    // The match rules of the route.
     shared_ptr<HttpRouteMatch> match_ {};
     // The MCP route configuration.
     shared_ptr<CreateHttpApiRouteRequest::McpRouteConfig> mcpRouteConfig_ {};

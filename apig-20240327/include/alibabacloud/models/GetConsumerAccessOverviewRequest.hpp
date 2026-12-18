@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The target AI gateway instance ID. Quotas and resources are isolated by instance.
+    // The instance ID of the target AI gateway. Quotas and resources are isolated by instance.
     // 
     // This parameter is required.
     shared_ptr<string> gatewayId_ {};
-    // Specifies whether to also query the model RPM limits. Default value: false. When set to true, modelRpmLimits is returned for dedicated instances.
+    // Specifies whether to also query the model RPM limits. Default value: false. If set to true, modelRpmLimits is returned for dedicated instances.
     shared_ptr<bool> includeModelRpm_ {};
-    // Specifies whether to also query the model TPM limits. Default value: false. When set to true, modelTpmLimits is returned for dedicated instances.
+    // Specifies whether to also query the model TPM limits. Default value: false. If set to true, modelTpmLimits is returned for dedicated instances.
     shared_ptr<bool> includeModelTpm_ {};
   };
 

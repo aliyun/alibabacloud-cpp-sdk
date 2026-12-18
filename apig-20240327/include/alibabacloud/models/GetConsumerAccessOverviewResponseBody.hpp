@@ -184,15 +184,15 @@ namespace Models
         protected:
           // The name of the consumer group that grants this authorization.
           shared_ptr<string> consumerGroupName_ {};
-          // The model identifier. A source model card ID is used for a standard model, and a vm- prefix identifier is used for a logical model endpoint.
+          // The model identifier. A standard model uses the source model card ID, and a logical model endpoint uses a vm- prefix.
           shared_ptr<string> modelCardId_ {};
-          // The model source ID, which is the modelSourceId returned by CreateAiModelSource.
+          // The model source ID. Use the modelSourceId returned by CreateAiModelSource.
           shared_ptr<string> modelSourceId_ {};
           // The display name of the model source.
           shared_ptr<string> modelSourceName_ {};
           // The model type. Valid values: Model and LogicalModel.
           shared_ptr<string> modelType_ {};
-          // The name of the consumer.
+          // The name of the model.
           shared_ptr<string> name_ {};
         };
 
@@ -297,15 +297,15 @@ namespace Models
           protected:
             // The name of the consumer group that grants this authorization.
             shared_ptr<string> consumerGroupName_ {};
-            // The model identifier. A source model card ID is used for a standard model, and a vm- prefix identifier is used for a logical model endpoint.
+            // The model identifier. A standard model uses the source model card ID, and a logical model endpoint uses a vm- prefix.
             shared_ptr<string> modelCardId_ {};
-            // The model source ID, which is the modelSourceId returned by CreateAiModelSource.
+            // The model source ID. Use the modelSourceId returned by CreateAiModelSource.
             shared_ptr<string> modelSourceId_ {};
             // The display name of the model source.
             shared_ptr<string> modelSourceName_ {};
             // The model type. Valid values: Model and LogicalModel.
             shared_ptr<string> modelType_ {};
-            // The name of the consumer.
+            // The name of the model.
             shared_ptr<string> name_ {};
           };
 
@@ -344,11 +344,11 @@ namespace Models
         protected:
           // The name of the consumer group that grants this authorization.
           shared_ptr<string> consumerGroupName_ {};
-          // The model group ID, which is the modelGroupId returned by CreateModelGroup.
+          // The model group ID. Use the modelGroupId returned by CreateModelGroup.
           shared_ptr<string> modelGroupId_ {};
           // The list of accessible model endpoints within the current resource scope.
           shared_ptr<vector<ModelGroups::Models>> models_ {};
-          // The name of the consumer.
+          // The name of the model group.
           shared_ptr<string> name_ {};
         };
 
@@ -509,19 +509,19 @@ namespace Models
       protected:
         // Specifies whether the authorization scope of the resource includes all models.
         shared_ptr<bool> allModels_ {};
-        // Specifies whether the authorization scope of the MCP resource includes all tools.
+        // Specifies whether the authorization scope of this MCP resource includes all tools.
         shared_ptr<bool> allTools_ {};
         // The name of the consumer group that grants this authorization.
         shared_ptr<string> consumerGroupName_ {};
-        // The desired and applied states of the model entitlement projection. Omitted when no state row exists.
+        // The existing desired or applied state of the model entitlement projection. Omitted when no state row exists.
         shared_ptr<Resources::EntitlementState> entitlementState_ {};
-        // Null for long-term authorizations. Formatted as RFC3339 for short-term authorizations that support lossless projection. Omitted when unknown.
+        // The expiration time. Null for long-term authorizations, RFC 3339 format for short-term authorizations with lossless projection, and omitted when unknown.
         shared_ptr<string> expireTime_ {};
         // The accessible model groups and their model collections.
         shared_ptr<vector<Resources::ModelGroups>> modelGroups_ {};
         // The list of accessible model endpoints within the current resource scope.
         shared_ptr<vector<Resources::Models>> models_ {};
-        // The name of the consumer.
+        // The name of the authorized resource.
         shared_ptr<string> name_ {};
         // The immutable identifier of the authorized resource.
         shared_ptr<string> resourceId_ {};
@@ -651,15 +651,15 @@ namespace Models
 
 
       protected:
-        // The quota limit for the current rule. The unit of measurement is the same as the unit field.
+        // The quota limit for the current rule, measured in the same unit as the unit field.
         shared_ptr<int64_t> limit_ {};
-        // The name of the consumer.
+        // The name of the quota rule.
         shared_ptr<string> name_ {};
         // The multiplier for the custom period.
         shared_ptr<int64_t> periodMultiplier_ {};
         // The type of the quota period. Valid values: day, week, and month.
         shared_ptr<string> periodType_ {};
-        // The ID of the quota rule.
+        // The ID of the FinOps quota rule.
         shared_ptr<string> ruleId_ {};
         // The ID of the subject to which the quota belongs.
         shared_ptr<string> subjectId_ {};
@@ -669,7 +669,7 @@ namespace Models
         shared_ptr<string> subjectType_ {};
         // The unit of measurement for the quota.
         shared_ptr<string> unit_ {};
-        // The used quota within the current period for the rule. The unit of measurement is the same as the unit field.
+        // The used quota within the current period for the rule, measured in the same unit as the unit field.
         shared_ptr<double> used_ {};
         // The alignment method for the period window. Valid values: calendar for natural periods and epoch for custom base periods.
         shared_ptr<string> windowAlignment_ {};
@@ -753,7 +753,7 @@ namespace Models
           shared_ptr<string> consumerGroupId_ {};
           // The current name of the consumer group.
           shared_ptr<string> name_ {};
-          // The maximum number of tokens per minute for each member of the group on this model.
+          // The tokens per minute (TPM) limit for each member of the group on this model.
           shared_ptr<int64_t> tpm_ {};
         };
 
@@ -797,13 +797,13 @@ namespace Models
 
 
       protected:
-        // The groups to which the consumer currently belongs and that have configured limits for the model.
+        // The consumer groups to which the current consumer belongs and that have configured limits for this model.
         shared_ptr<vector<ModelTpmLimits::ConsumerGroups>> consumerGroups_ {};
-        // The maximum number of tokens per minute that the current consumer can use for the model. Returned only when a rule is configured for the consumer.
+        // The maximum number of tokens per minute for the current consumer using this model. Returned only when a rule is configured for this consumer.
         shared_ptr<int64_t> consumerTpm_ {};
-        // The lowest tokens per minute limit among individual and effective group rules. The global model limit applies separately.
+        // The lowest tokens per minute (TPM) limit among individual and effective group rules. The global model limit applies separately.
         shared_ptr<int64_t> effectiveTpm_ {};
-        // The maximum number of tokens per minute shared by all consumers for the model within the instance. Returned only when a global limit is configured for the model.
+        // The maximum number of tokens per minute shared by all consumers for this model within the instance. Returned only when a global limit is configured for the model.
         shared_ptr<int64_t> globalTpm_ {};
         // The physical model card ID starting with msc- or the logical model ID starting with vm-.
         shared_ptr<string> modelId_ {};
@@ -887,7 +887,7 @@ namespace Models
           shared_ptr<string> consumerGroupId_ {};
           // The current name of the consumer group.
           shared_ptr<string> name_ {};
-          // The maximum requests per minute for each member of the group on this model.
+          // The requests per minute (RPM) limit for each member of the group on this model.
           shared_ptr<int64_t> rpm_ {};
         };
 
@@ -931,15 +931,15 @@ namespace Models
 
 
       protected:
-        // The groups to which the consumer currently belongs and that have configured limits for the model.
+        // The consumer groups to which the current consumer belongs and that have configured limits for this model.
         shared_ptr<vector<ModelRpmLimits::ConsumerGroups>> consumerGroups_ {};
-        // The maximum requests per minute for the current consumer using this model. This field is returned only when a rule is configured for this consumer.
+        // The requests per minute (RPM) limit for the current consumer to use this model. This field is returned only when a rule is configured for the consumer.
         shared_ptr<int64_t> consumerRpm_ {};
-        // The lowest requests per minute limit among individual and effective group rules. The global model limit applies separately.
+        // The lowest requests per minute (RPM) limit among individual and effective group rules. The global model limit applies separately.
         shared_ptr<int64_t> effectiveRpm_ {};
-        // The maximum requests per minute shared by all consumers for this model within the instance. This field is returned only when a global model limit is configured.
+        // The requests per minute (RPM) limit shared by all consumers for this model within the instance. This field is returned only when a global model limit is configured.
         shared_ptr<int64_t> globalRpm_ {};
-        // The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
+        // The actual model card ID, which starts with mc- or msc-, or the logical model ID, which starts with vm-.
         shared_ptr<string> modelId_ {};
       };
 
@@ -1006,7 +1006,7 @@ namespace Models
         protected:
           // The ID of the AI gateway instance to which the resource belongs.
           shared_ptr<string> gatewayId_ {};
-          // The name of the consumer.
+          // The name of the gateway instance.
           shared_ptr<string> name_ {};
         };
 
@@ -1057,7 +1057,7 @@ namespace Models
 
 
         protected:
-          // The number of agent APIs with configured authorizations.
+          // The number of Agent APIs with configured authorizations.
           shared_ptr<int32_t> agentApis_ {};
           // The number of MCP servers with configured authorizations.
           shared_ptr<int32_t> mcpServers_ {};
@@ -1095,7 +1095,7 @@ namespace Models
 
 
       protected:
-        // The number of authorization configurations grouped by resource type.
+        // The number of authorization configurations categorized by resource type.
         shared_ptr<Impacts::AuthorizationCounts> authorizationCounts_ {};
         // The identifier and name of the gateway in the current context.
         shared_ptr<Impacts::Gateway> gateway_ {};
@@ -1143,7 +1143,7 @@ namespace Models
       protected:
         // The ID of the AI gateway instance to which the resource belongs.
         shared_ptr<string> gatewayId_ {};
-        // The name of the consumer.
+        // The name of the gateway instance.
         shared_ptr<string> name_ {};
       };
 
@@ -1225,9 +1225,9 @@ namespace Models
       shared_ptr<Data::Gateway> gateway_ {};
       // The description text of the consumer.
       shared_ptr<string> identityDescription_ {};
-      // The impact of authorization configurations for the consumer in readable gateways within the local region.
+      // The impact of authorization configurations for this consumer in readable gateways within the local region.
       shared_ptr<vector<Data::Impacts>> impacts_ {};
-      // The list of models in the target dedicated instance that have a configured global limit or current consumer limit. Returned when includeModelRpm is set to true. An empty array is returned if no matching models are found.
+      // The list of models in the target dedicated instance that have a global limit or a current consumer limit configured. This list is returned when includeModelRpm is set to true in the request, and is an empty array if no matching models are found.
       shared_ptr<vector<Data::ModelRpmLimits>> modelRpmLimits_ {};
       // The list of models with configured global or consumer-specific TPM limits in the target dedicated instance. Returned when includeModelTpm is set to true. An empty array is returned if no matching models exist.
       shared_ptr<vector<Data::ModelTpmLimits>> modelTpmLimits_ {};
@@ -1270,13 +1270,13 @@ namespace Models
 
 
   protected:
-    // The response status code. Ok indicates a successful request, and a specific business error code indicates a failed request.
+    // The response status code. A value of Ok indicates success, and a specific business error code indicates failure.
     shared_ptr<string> code_ {};
     // The business result returned by the consumer operation.
     shared_ptr<GetConsumerAccessOverviewResponseBody::Data> data_ {};
     // The response message that describes the request processing result.
     shared_ptr<string> message_ {};
-    // The ID of the request.
+    // The request ID generated by the system to trace the call.
     shared_ptr<string> requestId_ {};
   };
 

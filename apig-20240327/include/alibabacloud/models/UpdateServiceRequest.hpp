@@ -107,11 +107,11 @@ namespace Models
 
 
     protected:
-      // The port name.
+      // The name of the service port.
       shared_ptr<string> name_ {};
-      // The port number.
+      // The port number listened to by the service.
       shared_ptr<int32_t> port_ {};
-      // The protocol.
+      // The protocol used by the port, such as TCP or UDP.
       shared_ptr<string> protocol_ {};
     };
 
@@ -180,18 +180,18 @@ namespace Models
 
 
     protected:
-      // The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where k starts at 1. The isolation time increases with each ejection (k increases by 1) and gradually decreases if consecutive health checks are normal (k decreases by 1).
+      // The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k * base_ejection_time, where the initial value of k is 1. The isolation time is extended each time the node is ejected by incrementing k by 1. If consecutive health checks are normal, the isolation time is gradually reduced by decrementing k by 1.
       shared_ptr<int32_t> baseEjectionTime_ {};
       // Specifies whether to enable outlier detection.
       shared_ptr<bool> enable_ {};
       // The panic threshold.
       // 
-      // When the proportion of healthy nodes in the service is greater than the panic threshold, health checks take effect normally. Requests are sent only to healthy nodes and not to ejected nodes.
-      // When the proportion of healthy nodes in the service is less than or equal to the panic threshold, health checks are effectively disabled. Requests are sent to all nodes, including ejected nodes.
+      // When the proportion of healthy nodes in the service is greater than the panic threshold, health checks take effect normally, and requests are sent only to healthy nodes, not to ejected nodes.
+      // When the proportion of healthy nodes in the service is less than or equal to the panic threshold, health checks are effectively disabled, and requests are sent to all nodes, including ejected nodes.
       shared_ptr<int32_t> failurePercentageMinimumHosts_ {};
-      // The failure rate threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.
+      // The failure percentage threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.
       shared_ptr<int32_t> failurePercentageThreshold_ {};
-      // The detection interval.
+      // The interval for outlier detection. Unit: seconds.
       shared_ptr<int32_t> interval_ {};
     };
 
@@ -301,7 +301,7 @@ namespace Models
     protected:
       // Specifies whether to enable health checks for the service.
       shared_ptr<bool> enable_ {};
-      // The list of normal HTTP status codes returned by requests. This parameter is required when the protocol is HTTP.
+      // The list of normal HTTP status codes returned in responses. This parameter is required when the protocol is HTTP.
       shared_ptr<vector<string>> expectedStatuses_ {};
       // The healthy threshold for health checks.
       shared_ptr<int32_t> healthyThreshold_ {};
@@ -311,7 +311,7 @@ namespace Models
       shared_ptr<string> httpPath_ {};
       // The health check interval. Unit: seconds.
       shared_ptr<int32_t> interval_ {};
-      // The protocol for health checks.
+      // The protocol used for health checks.
       shared_ptr<string> protocol_ {};
       // The response timeout period for health checks. Unit: seconds.
       shared_ptr<int32_t> timeout_ {};
@@ -451,29 +451,29 @@ namespace Models
     shared_ptr<vector<string>> addresses_ {};
     // The agent service configuration.
     shared_ptr<AgentServiceConfig> agentServiceConfig_ {};
-    // The AI service configuration.
+    // The configuration information of the AI service.
     shared_ptr<AiServiceConfig> aiServiceConfig_ {};
-    // Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision. The order of the remaining keys is preserved, and at least one key must be retained.
+    // The index of the custom upstream API key to remove from the current configuration. The index starts from 1. You must pass expectedConfigRevision. The order of the remaining keys is retained, and at least one key must be retained.
     shared_ptr<int32_t> apiKeyIndexToRemove_ {};
-    // The list of KMS reference names to append. This parameter is only available in Reference mode. KMS content is not read.
+    // The list of Key Management Service (KMS) reference names to append. This parameter is only available in Reference mode. The KMS content is not read.
     shared_ptr<vector<string>> apiKeyReferencesToAdd_ {};
-    // The list of API keys to append. This parameter is only available in Custom API Key mode for AI services. It must be used with fully masked apiKeys or omitted apiKeys. Existing keys are not read or returned.
+    // The list of API keys to append. This parameter is only available in the Custom API Key mode for AI services. It must be used with fully masked apiKeys or omitted apiKeys. Existing keys are not read or returned.
     shared_ptr<vector<string>> apiKeysToAdd_ {};
     // The DNS server addresses.
     shared_ptr<vector<string>> dnsServers_ {};
-    // The conditional update version for the AI service. If not specified, the call is compatible with earlier versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.
+    // The conditional update version for AI services. If this parameter is not passed, it is compatible with legacy calls. If the version changes, Conflict.ServiceConfigurationChanged is returned.
     shared_ptr<string> expectedConfigRevision_ {};
     // The health check configuration of the service.
     shared_ptr<UpdateServiceRequest::HealthCheckConfig> healthCheckConfig_ {};
-    // The health check threshold.
+    // The panic threshold for health checks. When the proportion of healthy nodes is higher than this threshold, requests are sent only to healthy nodes. When the proportion is lower than or equal to this threshold, health checks are effectively disabled, and requests are sent to all nodes.
     shared_ptr<float> healthyPanicThreshold_ {};
-    // The model provider ID.
+    // The ID of the model provider.
     shared_ptr<string> modelProviderId_ {};
     // The parameter settings for passive health checks.
     shared_ptr<UpdateServiceRequest::OutlierDetectionConfig> outlierDetectionConfig_ {};
-    // The port information.
+    // The list of ports listened to by the service.
     shared_ptr<vector<UpdateServiceRequest::Ports>> ports_ {};
-    // The protocol of the service.
+    // The protocol type of the service, such as HTTP.
     shared_ptr<string> protocol_ {};
     // Specifies whether to access backend services through a VPC. If omitted, the original setting is retained.
     shared_ptr<bool> useSocks5Proxy_ {};

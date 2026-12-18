@@ -140,9 +140,9 @@ namespace Models
 
 
       protected:
-        // The rule description.
+        // The description of the security group authorization rule.
         shared_ptr<string> description_ {};
-        // The list of port ranges.
+        // The list of port ranges for the security group rule.
         shared_ptr<vector<string>> portRanges_ {};
         // The security group ID.
         shared_ptr<string> securityGroupId_ {};
@@ -215,13 +215,13 @@ namespace Models
 
 
   protected:
-    // The gateway ID. Note: This parameter is required. If it is not provided, the API returns a 400 InvalidParameter.IsEmpty error.
+    // The gateway ID. Note: This parameter is required. If you do not provide this parameter, the API returns a 400 InvalidParameter.IsEmpty error.
     shared_ptr<string> gatewayId_ {};
     // The Container Service source configuration.
     shared_ptr<CreateSourceRequest::K8sSourceConfig> k8sSourceConfig_ {};
     // The MSE Nacos source configuration.
     shared_ptr<CreateSourceRequest::NacosSourceConfig> nacosSourceConfig_ {};
-    // The resource group ID.
+    // The ID of the resource group to which the source belongs.
     shared_ptr<string> resourceGroupId_ {};
     // The source type. Valid values:
     // - MSE_NACOS: MSE Nacos.

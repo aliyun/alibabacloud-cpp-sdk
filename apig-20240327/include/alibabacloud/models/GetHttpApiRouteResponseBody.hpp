@@ -71,7 +71,7 @@ namespace Models
   protected:
     // The response status code.
     shared_ptr<string> code_ {};
-    // The route details.
+    // The route details data.
     shared_ptr<HttpRoute> data_ {};
     // The response message.
     shared_ptr<string> message_ {};

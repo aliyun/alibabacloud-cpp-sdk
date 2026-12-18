@@ -97,9 +97,9 @@ namespace Models
 
 
       protected:
-        // The Codeup repository ID, which is a numeric string.
+        // The Codeup repository ID, represented as a numeric string.
         shared_ptr<string> repositoryId_ {};
-        // The repository name.
+        // The Codeup repository name.
         shared_ptr<string> repositoryName_ {};
       };
 
@@ -131,9 +131,9 @@ namespace Models
     protected:
       // The Codeup organization ID.
       shared_ptr<string> organizationId_ {};
-      // The organization name.
+      // The Codeup organization name.
       shared_ptr<string> organizationName_ {};
-      // The list of repositories under the organization.
+      // The repositories under the organization.
       shared_ptr<vector<Data::Repositories>> repositories_ {};
     };
 
@@ -170,13 +170,13 @@ namespace Models
 
 
   protected:
-    // The response status code.
+    // The response status code. The value Ok is returned if the request succeeds.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The list of Codeup organizations and repositories.
     shared_ptr<vector<ListPluginRepositoriesResponseBody::Data>> data_ {};
-    // The response message.
+    // The response message that describes the result of the request.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request ID used to track this API call.
     shared_ptr<string> requestId_ {};
   };
 

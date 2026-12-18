@@ -274,9 +274,9 @@ namespace Models
       shared_ptr<vector<Data::Items>> items_ {};
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries per page.
+      // The page size.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries.
+      // The total number of items.
       shared_ptr<string> totalSize_ {};
     };
 

@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The gateway ID.
+    // The ID of the gateway used to query the list of sources under the gateway.
     shared_ptr<string> gatewayId_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the resource group used for filtering and RAM authentication.
+    // The ID of the resource group used for filtering. This parameter is also used for RAM authentication.
     shared_ptr<string> resourceGroupId_ {};
-    // The source type.
+    // The source type used for querying.
     shared_ptr<string> type_ {};
   };
 

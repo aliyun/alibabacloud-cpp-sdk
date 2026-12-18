@@ -97,33 +97,32 @@ namespace Models
 
 
   protected:
-    // The list of mount point IDs.
+    // The IDs of the attachment points.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> attachResourceIds_ {};
-    // The mount point types supported by the policy. Valid values:
-    // - HttpApi: HTTP API
-    // - Operation: operation of the HTTP API
-    // - GatewayRoute: gateway route
-    // - GatewayService: gateway service
-    // - GatewayServicePort: gateway service port
-    // - Domain: gateway domain name
-    // - Gateway: gateway
+    // The types of attachment points supported by the policy. Valid values:
+    // - HttpApi: HTTP API.
+    // - Operation: Operation of an HTTP API.
+    // - GatewayRoute: Gateway route.
+    // - GatewayService: Gateway service.
+    // - GatewayServicePort: Gateway service port.
+    // - Domain: Gateway domain name.
+    // - Gateway: Gateway.
     // 
     // This parameter is required.
     shared_ptr<string> attachResourceType_ {};
-    // The configuration information.
-    // JSON string.
+    // The configuration information. The value is a JSON string.
     // 
     // This parameter is required.
     shared_ptr<string> config_ {};
-    // The policy description.
+    // The description of the policy.
     shared_ptr<string> description_ {};
-    // The environment ID.
+    // The ID of the environment to which the attachment point belongs.
     shared_ptr<string> environmentId_ {};
-    // The gateway ID.
+    // The ID of the gateway to which the attachment point belongs.
     shared_ptr<string> gatewayId_ {};
-    // The policy name.
+    // The name of the policy.
     shared_ptr<string> name_ {};
   };
 

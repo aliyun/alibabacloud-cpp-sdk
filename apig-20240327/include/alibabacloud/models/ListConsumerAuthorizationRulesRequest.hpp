@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> apiNameLike_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Default value: 10.
+    // The page size. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
   };
 

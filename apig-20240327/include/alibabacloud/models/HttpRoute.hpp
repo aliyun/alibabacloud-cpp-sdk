@@ -6,6 +6,7 @@
 #include <alibabacloud/models/Backend.hpp>
 #include <map>
 #include <alibabacloud/models/HttpRouteMatch.hpp>
+#include <alibabacloud/models/HttpApiPolicyConfigs.hpp>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -29,6 +30,8 @@ namespace Models
       DARABONBA_PTR_TO_JSON(match, match_);
       DARABONBA_PTR_TO_JSON(mcpServerInfo, mcpServerInfo_);
       DARABONBA_PTR_TO_JSON(name, name_);
+      DARABONBA_PTR_TO_JSON(policyConfigs, policyConfigs_);
+      DARABONBA_PTR_TO_JSON(policyRevision, policyRevision_);
       DARABONBA_PTR_TO_JSON(routeId, routeId_);
       DARABONBA_PTR_TO_JSON(updateTimestamp, updateTimestamp_);
     };
@@ -45,6 +48,8 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(match, match_);
       DARABONBA_PTR_FROM_JSON(mcpServerInfo, mcpServerInfo_);
       DARABONBA_PTR_FROM_JSON(name, name_);
+      DARABONBA_PTR_FROM_JSON(policyConfigs, policyConfigs_);
+      DARABONBA_PTR_FROM_JSON(policyRevision, policyRevision_);
       DARABONBA_PTR_FROM_JSON(routeId, routeId_);
       DARABONBA_PTR_FROM_JSON(updateTimestamp, updateTimestamp_);
     };
@@ -201,6 +206,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(gatewayInfo, gatewayInfo_);
         DARABONBA_PTR_TO_JSON(name, name_);
         DARABONBA_PTR_TO_JSON(subDomains, subDomains_);
+        DARABONBA_PTR_TO_JSON(subDomainsPublished, subDomainsPublished_);
       };
       friend void from_json(const Darabonba::Json& j, EnvironmentInfo& obj) { 
         DARABONBA_PTR_FROM_JSON(alias, alias_);
@@ -208,6 +214,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(gatewayInfo, gatewayInfo_);
         DARABONBA_PTR_FROM_JSON(name, name_);
         DARABONBA_PTR_FROM_JSON(subDomains, subDomains_);
+        DARABONBA_PTR_FROM_JSON(subDomainsPublished, subDomainsPublished_);
       };
       EnvironmentInfo() = default ;
       EnvironmentInfo(const EnvironmentInfo &) = default ;
@@ -342,7 +349,7 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->alias_ == nullptr
-        && this->environmentId_ == nullptr && this->gatewayInfo_ == nullptr && this->name_ == nullptr && this->subDomains_ == nullptr; };
+        && this->environmentId_ == nullptr && this->gatewayInfo_ == nullptr && this->name_ == nullptr && this->subDomains_ == nullptr && this->subDomainsPublished_ == nullptr; };
       // alias Field Functions 
       bool hasAlias() const { return this->alias_ != nullptr;};
       void deleteAlias() { this->alias_ = nullptr;};
@@ -382,6 +389,13 @@ namespace Models
       inline EnvironmentInfo& setSubDomains(vector<EnvironmentInfo::SubDomains> && subDomains) { DARABONBA_PTR_SET_RVALUE(subDomains_, subDomains) };
 
 
+      // subDomainsPublished Field Functions 
+      bool hasSubDomainsPublished() const { return this->subDomainsPublished_ != nullptr;};
+      void deleteSubDomainsPublished() { this->subDomainsPublished_ = nullptr;};
+      inline bool getSubDomainsPublished() const { DARABONBA_PTR_GET_DEFAULT(subDomainsPublished_, false) };
+      inline EnvironmentInfo& setSubDomainsPublished(bool subDomainsPublished) { DARABONBA_PTR_SET_VALUE(subDomainsPublished_, subDomainsPublished) };
+
+
     protected:
       // The alias of the environment name.
       shared_ptr<string> alias_ {};
@@ -391,8 +405,10 @@ namespace Models
       shared_ptr<EnvironmentInfo::GatewayInfo> gatewayInfo_ {};
       // The environment name.
       shared_ptr<string> name_ {};
-      // The list of default second-level domain names of the environment.
+      // The list of default second-level domain names for the environment.
       shared_ptr<vector<EnvironmentInfo::SubDomains>> subDomains_ {};
+      // Specifies whether to show only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+      shared_ptr<bool> subDomainsPublished_ {};
     };
 
     class DomainInfos : public Darabonba::Model {
@@ -485,7 +501,7 @@ namespace Models
     virtual bool empty() const override { return this->backend_ == nullptr
         && this->builtin_ == nullptr && this->createTimestamp_ == nullptr && this->deployStatus_ == nullptr && this->description_ == nullptr && this->dfpConfig_ == nullptr
         && this->domainInfos_ == nullptr && this->environmentInfo_ == nullptr && this->gatewayStatus_ == nullptr && this->match_ == nullptr && this->mcpServerInfo_ == nullptr
-        && this->name_ == nullptr && this->routeId_ == nullptr && this->updateTimestamp_ == nullptr; };
+        && this->name_ == nullptr && this->policyConfigs_ == nullptr && this->policyRevision_ == nullptr && this->routeId_ == nullptr && this->updateTimestamp_ == nullptr; };
     // backend Field Functions 
     bool hasBackend() const { return this->backend_ != nullptr;};
     void deleteBackend() { this->backend_ = nullptr;};
@@ -584,6 +600,22 @@ namespace Models
     inline HttpRoute& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+    // policyConfigs Field Functions 
+    bool hasPolicyConfigs() const { return this->policyConfigs_ != nullptr;};
+    void deletePolicyConfigs() { this->policyConfigs_ = nullptr;};
+    inline const vector<HttpApiPolicyConfigs> & getPolicyConfigs() const { DARABONBA_PTR_GET_CONST(policyConfigs_, vector<HttpApiPolicyConfigs>) };
+    inline vector<HttpApiPolicyConfigs> getPolicyConfigs() { DARABONBA_PTR_GET(policyConfigs_, vector<HttpApiPolicyConfigs>) };
+    inline HttpRoute& setPolicyConfigs(const vector<HttpApiPolicyConfigs> & policyConfigs) { DARABONBA_PTR_SET_VALUE(policyConfigs_, policyConfigs) };
+    inline HttpRoute& setPolicyConfigs(vector<HttpApiPolicyConfigs> && policyConfigs) { DARABONBA_PTR_SET_RVALUE(policyConfigs_, policyConfigs) };
+
+
+    // policyRevision Field Functions 
+    bool hasPolicyRevision() const { return this->policyRevision_ != nullptr;};
+    void deletePolicyRevision() { this->policyRevision_ = nullptr;};
+    inline string getPolicyRevision() const { DARABONBA_PTR_GET_DEFAULT(policyRevision_, "") };
+    inline HttpRoute& setPolicyRevision(string policyRevision) { DARABONBA_PTR_SET_VALUE(policyRevision_, policyRevision) };
+
+
     // routeId Field Functions 
     bool hasRouteId() const { return this->routeId_ != nullptr;};
     void deleteRouteId() { this->routeId_ = nullptr;};
@@ -603,29 +635,33 @@ namespace Models
     shared_ptr<Backend> backend_ {};
     // Specifies whether the route is a built-in system route.
     shared_ptr<string> builtin_ {};
-    // The creation time, in milliseconds.
+    // The creation time. Unit: milliseconds.
     shared_ptr<int64_t> createTimestamp_ {};
     // The deployment status.
     shared_ptr<string> deployStatus_ {};
     // The route description.
     shared_ptr<string> description_ {};
-    // The ExtProc service selection mounted for fixed dynamic forwarding routes. This field is not returned when no matching binding exists.
+    // The ExtProc service selection actually mounted for fixed dynamic forwarding routes. This field is not returned when there is no matching binding.
     shared_ptr<HttpRoute::DfpConfig> dfpConfig_ {};
-    // The domain name information list.
+    // The list of domain name information.
     shared_ptr<vector<HttpRoute::DomainInfos>> domainInfos_ {};
     // The environment context of the routing.
     shared_ptr<HttpRoute::EnvironmentInfo> environmentInfo_ {};
     // The route publish status.
     shared_ptr<map<string, string>> gatewayStatus_ {};
-    // The route matching rules.
+    // The matching rules for the route.
     shared_ptr<HttpRouteMatch> match_ {};
     // The MCP service information.
     shared_ptr<HttpRoute::McpServerInfo> mcpServerInfo_ {};
     // The route name.
     shared_ptr<string> name_ {};
+    // The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect upon the next successful publish.
+    shared_ptr<vector<HttpApiPolicyConfigs>> policyConfigs_ {};
+    // The version of the current policy list returned by GetHttpApiRoute. You can pass this value to expectedPolicyRevision when updating.
+    shared_ptr<string> policyRevision_ {};
     // The HTTP API route ID.
     shared_ptr<string> routeId_ {};
-    // The update time, in milliseconds.
+    // The update time. Unit: milliseconds.
     shared_ptr<int64_t> updateTimestamp_ {};
   };
 

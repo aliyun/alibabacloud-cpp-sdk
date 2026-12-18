@@ -63,7 +63,7 @@ namespace Models
 
 
     protected:
-      // The source ID.
+      // The ID of the newly created source.
       shared_ptr<string> sourceId_ {};
     };
 
@@ -100,13 +100,13 @@ namespace Models
 
 
   protected:
-    // The response status code.
+    // The response status code. A value of Ok is returned if the request is successful.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The response data that contains the ID of the newly created source.
     shared_ptr<CreateSourceResponseBody::Data> data_ {};
-    // The response message.
+    // The response message that describes the request processing result.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request ID used to track the call.
     shared_ptr<string> requestId_ {};
   };
 

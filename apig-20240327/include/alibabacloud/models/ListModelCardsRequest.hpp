@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The model provider identifier used to filter model cards by provider.
+    // The model provider identifier, used to filter model cards by model provider.
     shared_ptr<string> provider_ {};
   };
 

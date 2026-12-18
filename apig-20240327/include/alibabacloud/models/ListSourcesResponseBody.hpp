@@ -263,23 +263,23 @@ namespace Models
 
 
       protected:
-        // The reason for the association status
+        // The reason for the association status of the source.
         shared_ptr<string> associationReason_ {};
-        // The association status of the source
+        // The association status of the source.
         shared_ptr<string> associationStatus_ {};
         // The creation timestamp. Unit: milliseconds.
         shared_ptr<int64_t> createTimestamp_ {};
         // Specifies whether a force delete preview is supported for the ACK source.
         shared_ptr<bool> forceDeleteSupported_ {};
-        // The Container Service source information.
+        // The information about the Container Service source.
         shared_ptr<Items::K8sSourceInfo> k8sSourceInfo_ {};
-        // The MSE Nacos source information.
+        // The information about the MSE Nacos source.
         shared_ptr<Items::NacosSourceInfo> nacosSourceInfo_ {};
         // The name of the source. If the source type is Container Service, the name is the name of the Container Service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.
         shared_ptr<string> name_ {};
-        // The ID of the resource group.
+        // The ID of the resource group to which the source belongs.
         shared_ptr<string> resourceGroupId_ {};
-        // The source ID.
+        // The ID of the source, which uniquely identifies the source in the gateway.
         shared_ptr<string> sourceId_ {};
         // The update timestamp. Unit: milliseconds.
         shared_ptr<int64_t> updateTimestamp_ {};
@@ -318,13 +318,13 @@ namespace Models
 
 
     protected:
-      // The list of sources.
+      // The list of sources on the current page.
       shared_ptr<vector<Data::Items>> items_ {};
-      // The page number.
+      // The current page number. Pages start from 1.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries per page.
+      // The number of sources returned per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries.
+      // The total number of sources that meet the query conditions.
       shared_ptr<int32_t> totalSize_ {};
     };
 
@@ -361,13 +361,13 @@ namespace Models
 
 
   protected:
-    // The response status code.
+    // The response status code. Ok is returned when the request succeeds.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The response data, which includes pagination information and the list of sources.
     shared_ptr<ListSourcesResponseBody::Data> data_ {};
-    // The response message.
+    // The response message that describes the request processing result.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request used to track the call.
     shared_ptr<string> requestId_ {};
   };
 

@@ -215,15 +215,15 @@ namespace Models
     protected:
       // The environment context.
       shared_ptr<IngressInfo::EnvironmentInfo> environmentInfo_ {};
-      // The Ingress class to listen on.
+      // The Ingress class to listen to.
       shared_ptr<string> ingressClass_ {};
       // The Kubernetes cluster information.
       shared_ptr<IngressInfo::K8sClusterInfo> k8sClusterInfo_ {};
-      // Specifies whether to update the IP address in the Ingress status.
+      // Specifies whether to update the address in the Ingress status.
       shared_ptr<bool> overrideIngressIp_ {};
       // The source ID.
       shared_ptr<string> sourceId_ {};
-      // The namespace to watch.
+      // The watched namespace.
       shared_ptr<string> watchNamespace_ {};
     };
 
@@ -240,6 +240,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(name, name_);
         DARABONBA_PTR_TO_JSON(serviceConfigs, serviceConfigs_);
         DARABONBA_PTR_TO_JSON(subDomains, subDomains_);
+        DARABONBA_PTR_TO_JSON(subDomainsPublished, subDomainsPublished_);
       };
       friend void from_json(const Darabonba::Json& j, Environments& obj) { 
         DARABONBA_PTR_FROM_JSON(alias, alias_);
@@ -252,6 +253,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(name, name_);
         DARABONBA_PTR_FROM_JSON(serviceConfigs, serviceConfigs_);
         DARABONBA_PTR_FROM_JSON(subDomains, subDomains_);
+        DARABONBA_PTR_FROM_JSON(subDomainsPublished, subDomainsPublished_);
       };
       Environments() = default ;
       Environments(const Environments &) = default ;
@@ -500,7 +502,7 @@ namespace Models
 
       virtual bool empty() const override { return this->alias_ == nullptr
         && this->backendScene_ == nullptr && this->backendType_ == nullptr && this->customDomains_ == nullptr && this->deployStatus_ == nullptr && this->environmentId_ == nullptr
-        && this->gatewayInfo_ == nullptr && this->name_ == nullptr && this->serviceConfigs_ == nullptr && this->subDomains_ == nullptr; };
+        && this->gatewayInfo_ == nullptr && this->name_ == nullptr && this->serviceConfigs_ == nullptr && this->subDomains_ == nullptr && this->subDomainsPublished_ == nullptr; };
       // alias Field Functions 
       bool hasAlias() const { return this->alias_ != nullptr;};
       void deleteAlias() { this->alias_ = nullptr;};
@@ -579,27 +581,36 @@ namespace Models
       inline Environments& setSubDomains(vector<Environments::SubDomains> && subDomains) { DARABONBA_PTR_SET_RVALUE(subDomains_, subDomains) };
 
 
+      // subDomainsPublished Field Functions 
+      bool hasSubDomainsPublished() const { return this->subDomainsPublished_ != nullptr;};
+      void deleteSubDomainsPublished() { this->subDomainsPublished_ = nullptr;};
+      inline bool getSubDomainsPublished() const { DARABONBA_PTR_GET_DEFAULT(subDomainsPublished_, false) };
+      inline Environments& setSubDomainsPublished(bool subDomainsPublished) { DARABONBA_PTR_SET_VALUE(subDomainsPublished_, subDomainsPublished) };
+
+
     protected:
       // The environment alias.
       shared_ptr<string> alias_ {};
-      // The release scenario.
+      // The deployment scenario.
       shared_ptr<string> backendScene_ {};
       // The backend type.
       shared_ptr<string> backendType_ {};
-      // The published domain name information.
+      // The custom domain name information.
       shared_ptr<vector<HttpApiDomainInfo>> customDomains_ {};
       // The deployment status of the API in the current environment.
       shared_ptr<string> deployStatus_ {};
       // The environment ID.
       shared_ptr<string> environmentId_ {};
-      // The gateway instance information for the current environment.
+      // The information about the gateway instance to which the current environment belongs.
       shared_ptr<Environments::GatewayInfo> gatewayInfo_ {};
       // The environment name.
       shared_ptr<string> name_ {};
-      // The existing service configuration.
+      // The existing service configurations.
       shared_ptr<vector<Environments::ServiceConfigs>> serviceConfigs_ {};
-      // The default domain names for the environment.
+      // The list of default domain names for the environment.
       shared_ptr<vector<Environments::SubDomains>> subDomains_ {};
+      // Specifies whether to display only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry point has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+      shared_ptr<bool> subDomainsPublished_ {};
     };
 
     virtual bool empty() const override { return this->agentProtocols_ == nullptr
@@ -758,13 +769,13 @@ namespace Models
     shared_ptr<vector<string>> aiProtocols_ {};
     // The authentication configuration.
     shared_ptr<AuthConfig> authConfig_ {};
-    // The base path of the API.
+    // The API base path.
     shared_ptr<string> basePath_ {};
-    // The publish status of the API operation.
+    // The deployment status of API operations.
     shared_ptr<map<string, HttpApiApiInfoDeployCntMapValue>> deployCntMap_ {};
     // The list of API deployment configurations.
     shared_ptr<vector<HttpApiDeployConfig>> deployConfigs_ {};
-    // The description of the API.
+    // The API description.
     shared_ptr<string> description_ {};
     // Specifies whether to enable authentication.
     shared_ptr<bool> enableAuth_ {};
@@ -774,7 +785,7 @@ namespace Models
     shared_ptr<string> gatewayId_ {};
     // The ID of the HTTP API.
     shared_ptr<string> httpApiId_ {};
-    // The information of the HTTP Ingress API.
+    // The HTTP Ingress API information.
     shared_ptr<HttpApiApiInfo::IngressInfo> ingressInfo_ {};
     // The model category.
     shared_ptr<string> modelCategory_ {};
@@ -786,7 +797,7 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     // The API type.
     shared_ptr<string> type_ {};
-    // The versioning information of the API.
+    // The API versioning information.
     shared_ptr<HttpApiVersionInfo> versionInfo_ {};
   };
 

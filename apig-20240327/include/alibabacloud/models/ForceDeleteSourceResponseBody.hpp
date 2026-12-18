@@ -196,9 +196,9 @@ namespace Models
 
 
         protected:
-          // The name of the port.
+          // The name of the service port, such as http.
           shared_ptr<string> name_ {};
-          // The service port.
+          // The port number listened to by the service.
           shared_ptr<int32_t> port_ {};
           // The service protocol. Valid values: HTTP, HTTPS, TCP, UDP, GRPC, and DUBBO.
           shared_ptr<string> protocol_ {};
@@ -248,11 +248,11 @@ namespace Models
         shared_ptr<string> name_ {};
         // The namespace of the Kubernetes service.
         shared_ptr<string> namespace_ {};
-        // The list of service ports.
+        // The list of ports listened to by the service.
         shared_ptr<vector<Services::Ports>> ports_ {};
-        // Indicates whether a reference to the target source has been recorded. A value of false indicates that the service may be affected.
+        // Indicates whether a reference to the target source is recorded. A value of false indicates that the service may be affected.
         shared_ptr<bool> referencesSource_ {};
-        // The ID of the gateway service.
+        // The ID of the gateway service, which corresponds to the affected service to be verified.
         shared_ptr<string> serviceId_ {};
       };
 
@@ -344,15 +344,15 @@ namespace Models
       protected:
         // The deployment status. Valid values: NotDeployed, Deploying, Deployed, and DeployFailed.
         shared_ptr<string> deployStatus_ {};
-        // The ID of the environment where the route resides. This field is not returned when Kind is GatewayRoute.
+        // The ID of the environment where the route resides. This field is not returned when kind is GatewayRoute.
         shared_ptr<string> environmentId_ {};
-        // The ID of the HTTP API to which the route belongs. This field is not returned when Kind is GatewayRoute.
+        // The ID of the HTTP API to which the route belongs. This field is not returned when kind is GatewayRoute.
         shared_ptr<string> httpApiId_ {};
-        // The type of the route. Valid values: GatewayRoute, HttpApiRoute, HttpApiOperation, and HttpApiEnvironment.
+        // The route type. Valid values: GatewayRoute, HttpApiRoute, HttpApiOperation, and HttpApiEnvironment.
         shared_ptr<string> kind_ {};
-        // The name of the route.
+        // The name of the affected route.
         shared_ptr<string> name_ {};
-        // The ID of the route.
+        // The ID of the affected route or HTTP API published route. The specific type is indicated by the kind field.
         shared_ptr<string> routeId_ {};
         // The list of IDs of the affected services referenced by the route.
         shared_ptr<vector<string>> serviceIds_ {};
@@ -474,19 +474,19 @@ namespace Models
 
 
     protected:
-      // The business reason that blocks a force delete. The confirmation token is not returned when a blocker exists.
+      // The business reason that prevents a force delete. The confirmation token is not returned when a blocker exists.
       shared_ptr<string> blocker_ {};
-      // The short-term confirmation token for the user, source, and impact list.
+      // The short-lived confirmation token for the user, source, and impact list.
       shared_ptr<string> confirmationToken_ {};
-      // The other mounted ACK sources on the same gateway. A maximum of one item is returned for each cluster. You must verify whether these clusters can provide services with the same name, namespace, and port, and whether the backend instances are available.
+      // Other mounted ACK sources on the same gateway. A maximum of one item is returned for each cluster. You must verify whether these clusters can provide services with the same name, namespace, and port, and whether the backend instances are available.
       shared_ptr<vector<Data::RemainingSources>> remainingSources_ {};
-      // The routes or HTTP API deployment environments that reference the affected services, including saved or deployed backend references. serviceIds lists the IDs of the associated affected services.
+      // The routes or HTTP API publishing environments that reference the affected services, including saved or published backend references. The serviceIds field lists the IDs of the associated affected services.
       shared_ptr<vector<Data::Routes>> routes_ {};
-      // The gateway services to be verified, including services that have recorded references to the target source and Kubernetes services in the same gateway that may be affected. referencesSource indicates whether a reference to the target source has been recorded.
+      // The gateway services to be verified, including services that have recorded references to the target source and Kubernetes services that may be affected in the same gateway. The referencesSource field indicates whether a reference to the target source is recorded.
       shared_ptr<vector<Data::Services>> services_ {};
       // The target ACK source.
       shared_ptr<Data::Source> source_ {};
-      // The traffic interruption risks and items that you need to verify.
+      // The traffic interruption risks and the items to be verified by the user.
       shared_ptr<string> warning_ {};
     };
 
@@ -529,7 +529,7 @@ namespace Models
     shared_ptr<ForceDeleteSourceResponseBody::Data> data_ {};
     // The error message returned when the request fails. This field can be omitted when the request is successful.
     shared_ptr<string> message_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

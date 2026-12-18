@@ -85,11 +85,11 @@ namespace Models
 
 
     protected:
-      // The data basis.
+      // The statistical basis for the usage data, such as redis_period.
       shared_ptr<string> basis_ {};
-      // Indicates whether there is a next page.
+      // Indicates whether a next page of data exists.
       shared_ptr<bool> hasMore_ {};
-      // The cycle usage.
+      // The list of WebSocket usage records within the current metering period.
       shared_ptr<vector<Darabonba::Json>> items_ {};
     };
 
@@ -126,13 +126,13 @@ namespace Models
 
 
   protected:
-    // The business response code.
+    // The business response code. Ok is returned when the request is successful.
     shared_ptr<string> code_ {};
-    // The query result.
+    // The query result that contains the WebSocket usage records for the current period.
     shared_ptr<GetGatewayWebsocketUsageResponseBody::Data> data_ {};
-    // The error message.
+    // The error message. It can be omitted if the request is successful.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

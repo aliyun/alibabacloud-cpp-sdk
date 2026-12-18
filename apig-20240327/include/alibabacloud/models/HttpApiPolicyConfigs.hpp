@@ -11,6 +11,7 @@
 #include <alibabacloud/models/AiTokenRateLimitConfig.hpp>
 #include <alibabacloud/models/AiToolSelectionConfig.hpp>
 #include <alibabacloud/models/HttpApiPolicyReference.hpp>
+#include <alibabacloud/models/HttpRouteSystemParameters.hpp>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(enable, enable_);
       DARABONBA_PTR_TO_JSON(policyReference, policyReference_);
       DARABONBA_PTR_TO_JSON(semanticRouterConfig, semanticRouterConfig_);
+      DARABONBA_PTR_TO_JSON(systemParametersConfig, systemParametersConfig_);
       DARABONBA_PTR_TO_JSON(type, type_);
     };
     friend void from_json(const Darabonba::Json& j, HttpApiPolicyConfigs& obj) { 
@@ -47,6 +49,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(enable, enable_);
       DARABONBA_PTR_FROM_JSON(policyReference, policyReference_);
       DARABONBA_PTR_FROM_JSON(semanticRouterConfig, semanticRouterConfig_);
+      DARABONBA_PTR_FROM_JSON(systemParametersConfig, systemParametersConfig_);
       DARABONBA_PTR_FROM_JSON(type, type_);
     };
     HttpApiPolicyConfigs() = default ;
@@ -95,7 +98,7 @@ namespace Models
     virtual bool empty() const override { return this->aiBasicGuardrailConfig_ == nullptr
         && this->aiCacheConfig_ == nullptr && this->aiFallbackConfig_ == nullptr && this->aiNetworkSearchConfig_ == nullptr && this->aiSecurityGuardConfig_ == nullptr && this->aiStatisticsConfig_ == nullptr
         && this->aiTokenRateLimitConfig_ == nullptr && this->aiToolSelectionConfig_ == nullptr && this->enable_ == nullptr && this->policyReference_ == nullptr && this->semanticRouterConfig_ == nullptr
-        && this->type_ == nullptr; };
+        && this->systemParametersConfig_ == nullptr && this->type_ == nullptr; };
     // aiBasicGuardrailConfig Field Functions 
     bool hasAiBasicGuardrailConfig() const { return this->aiBasicGuardrailConfig_ != nullptr;};
     void deleteAiBasicGuardrailConfig() { this->aiBasicGuardrailConfig_ = nullptr;};
@@ -193,6 +196,15 @@ namespace Models
     inline HttpApiPolicyConfigs& setSemanticRouterConfig(HttpApiPolicyConfigs::SemanticRouterConfig && semanticRouterConfig) { DARABONBA_PTR_SET_RVALUE(semanticRouterConfig_, semanticRouterConfig) };
 
 
+    // systemParametersConfig Field Functions 
+    bool hasSystemParametersConfig() const { return this->systemParametersConfig_ != nullptr;};
+    void deleteSystemParametersConfig() { this->systemParametersConfig_ = nullptr;};
+    inline const HttpRouteSystemParameters & getSystemParametersConfig() const { DARABONBA_PTR_GET_CONST(systemParametersConfig_, HttpRouteSystemParameters) };
+    inline HttpRouteSystemParameters getSystemParametersConfig() { DARABONBA_PTR_GET(systemParametersConfig_, HttpRouteSystemParameters) };
+    inline HttpApiPolicyConfigs& setSystemParametersConfig(const HttpRouteSystemParameters & systemParametersConfig) { DARABONBA_PTR_SET_VALUE(systemParametersConfig_, systemParametersConfig) };
+    inline HttpApiPolicyConfigs& setSystemParametersConfig(HttpRouteSystemParameters && systemParametersConfig) { DARABONBA_PTR_SET_RVALUE(systemParametersConfig_, systemParametersConfig) };
+
+
     // type Field Functions 
     bool hasType() const { return this->type_ != nullptr;};
     void deleteType() { this->type_ = nullptr;};
@@ -201,7 +213,7 @@ namespace Models
 
 
   protected:
-    // The optional configuration object used exclusively for the AiBasicGuardrail policy, which is at the same level as the enable parameter of the policy item. The display field is a read-only display qualification. The responseEnabled field controls Detection and Response, and the responseMode field only processes async. If an update omits response fields or the configuration object, the saved values are retained. If no saved values exist, Detection and Response is enabled by default and no response pattern is declared. To only enable or disable protection, modify the outer enable parameter and retain other required API parameters. You do not need to resubmit this object.
+    // The optional configuration object used only for the AiBasicGuardrail policy. This object is at the same level as the enable field of the policy item. The display field indicates read-only display eligibility. The responseEnabled field controls response detection, and the responseMode field only processes asynchronous requests. If an update omits the response fields or the configuration object, the saved values are retained. If no saved values exist, Detection and Response is enabled by default and no response pattern is declared. To only enable or disable protection, modify the outer enable field and retain other required API parameters. You do not need to pass this object.
     shared_ptr<AiBasicGuardrailConfig> aiBasicGuardrailConfig_ {};
     // The AI cache configuration.
     shared_ptr<AiCacheConfig> aiCacheConfig_ {};
@@ -219,10 +231,12 @@ namespace Models
     shared_ptr<AiToolSelectionConfig> aiToolSelectionConfig_ {};
     // Specifies whether the policy is enabled.
     shared_ptr<bool> enable_ {};
-    // The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for ModelAPI AiTokenRateLimit. This reference must be stripped before persistence in the write path and is not used as a bind or unbind instruction.
+    // The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for ModelAPI AiTokenRateLimit. This reference must be removed before the write path is persisted and must not be used as a bind or unbind instruction.
     shared_ptr<HttpApiPolicyReference> policyReference_ {};
     // The semantic routing configuration.
     shared_ptr<HttpApiPolicyConfigs::SemanticRouterConfig> semanticRouterConfig_ {};
+    // The SystemParameters policy used only for standard HTTP routes of the dedicated gateway in the Professional Edition. You must provide the configuration object when the policy is enabled and can omit it when the policy is disabled. The policy takes effect when the route is published.
+    shared_ptr<HttpRouteSystemParameters> systemParametersConfig_ {};
     // The policy templatetype.
     shared_ptr<string> type_ {};
   };

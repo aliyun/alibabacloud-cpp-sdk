@@ -3,6 +3,7 @@
 #define ALIBABACLOUD_MODELS_GETGATEWAYRESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
 #include <vector>
+#include <alibabacloud/models/GatewayNetworkAccessOperation.hpp>
 #include <alibabacloud/models/SubDomainInfo.hpp>
 using namespace std;
 using json = nlohmann::json;
@@ -55,6 +56,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(maintenancePeriod, maintenancePeriod_);
         DARABONBA_PTR_TO_JSON(name, name_);
         DARABONBA_PTR_TO_JSON(networkAccessConfig, networkAccessConfig_);
+        DARABONBA_PTR_TO_JSON(networkAccessMutationEnabled, networkAccessMutationEnabled_);
+        DARABONBA_PTR_TO_JSON(networkAccessOperation, networkAccessOperation_);
         DARABONBA_PTR_TO_JSON(privateLink, privateLink_);
         DARABONBA_PTR_TO_JSON(replicas, replicas_);
         DARABONBA_PTR_TO_JSON(resourceGroupId, resourceGroupId_);
@@ -87,6 +90,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(maintenancePeriod, maintenancePeriod_);
         DARABONBA_PTR_FROM_JSON(name, name_);
         DARABONBA_PTR_FROM_JSON(networkAccessConfig, networkAccessConfig_);
+        DARABONBA_PTR_FROM_JSON(networkAccessMutationEnabled, networkAccessMutationEnabled_);
+        DARABONBA_PTR_FROM_JSON(networkAccessOperation, networkAccessOperation_);
         DARABONBA_PTR_FROM_JSON(privateLink, privateLink_);
         DARABONBA_PTR_FROM_JSON(replicas, replicas_);
         DARABONBA_PTR_FROM_JSON(resourceGroupId, resourceGroupId_);
@@ -175,9 +180,9 @@ namespace Models
 
 
         protected:
-          // The name of the vSwitch.
+          // The vSwitch name.
           shared_ptr<string> name_ {};
-          // The ID of the vSwitch.
+          // The vSwitch ID.
           shared_ptr<string> vSwitchId_ {};
         };
 
@@ -207,7 +212,7 @@ namespace Models
 
 
       protected:
-        // The name of the zone.
+        // The zone name.
         shared_ptr<string> name_ {};
         // The vSwitch.
         shared_ptr<Zones::VSwitch> vSwitch_ {};
@@ -253,9 +258,9 @@ namespace Models
 
 
       protected:
-        // The name of the VPC.
+        // The VPC name.
         shared_ptr<string> name_ {};
-        // The ID of the VPC.
+        // The VPC ID.
         shared_ptr<string> vpcId_ {};
       };
 
@@ -297,9 +302,9 @@ namespace Models
 
 
       protected:
-        // The name of the vSwitch.
+        // The vSwitch name.
         shared_ptr<string> name_ {};
-        // The ID of the vSwitch.
+        // The vSwitch ID.
         shared_ptr<string> vSwitchId_ {};
       };
 
@@ -385,9 +390,9 @@ namespace Models
 
 
       protected:
-        // The name of the security group.
+        // The security group name.
         shared_ptr<string> name_ {};
-        // The ID of the security group.
+        // The security group ID.
         shared_ptr<string> securityGroupId_ {};
       };
 
@@ -470,7 +475,7 @@ namespace Models
         protected:
           // The connection status of the private endpoint in the zone. A value of Connected indicates that the endpoint is connected.
           shared_ptr<string> status_ {};
-          // The zone ID of the private endpoint.
+          // The ID of the zone where the private endpoint resides.
           shared_ptr<string> zoneId_ {};
         };
 
@@ -557,23 +562,23 @@ namespace Models
 
 
       protected:
-        // The connection status between the internal endpoint and the endpoint service. A value of Connected indicates that the endpoint is connected.
+        // The connection status between the private endpoint and the endpoint service. A value of Connected indicates that the endpoint is connected.
         shared_ptr<string> connectionStatus_ {};
-        // The access domain name of the internal endpoint, which can be used to access the gateway from the user VPC.
+        // The access domain name of the private endpoint, which can be used to access the gateway from within the user VPC.
         shared_ptr<string> endpointDomain_ {};
-        // The internal endpoint ID.
+        // The ID of the private endpoint.
         shared_ptr<string> endpointId_ {};
-        // The ID of the security group configured for the internal endpoint.
+        // The ID of the security group configured for the private endpoint.
         shared_ptr<string> endpointSecurityGroupId_ {};
-        // The status of the internal endpoint. A value of Active indicates that the endpoint is available.
+        // The status of the private endpoint. A value of Active indicates that the endpoint is available.
         shared_ptr<string> endpointStatus_ {};
-        // The error code of the most recent fault that occurred during the creation or delete procedure of the private network ingress. This parameter is not returned if no error message is available.
+        // The error code of the most recent error that occurred during the process to create or delete the private access. This field is not returned if no error message is available.
         shared_ptr<string> lastErrorCode_ {};
-        // The description of the most recent fault that occurred during the creation or delete procedure of the private network ingress. You can use this description along with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.
+        // The description of the most recent error that occurred during the process to create or delete the private access. You can use this description together with the error code to locate the issue. This field is not returned if no error message is available.
         shared_ptr<string> lastErrorMessage_ {};
-        // The time when the system last retrieved the status of the private endpoint. The time is in RFC 3339 format. This parameter is not returned if the status has not been retrieved.
+        // The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format. This field is not returned if the status has not been obtained.
         shared_ptr<string> observedAt_ {};
-        // Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint is created and its release is not confirmed. A value of false indicates that no charge prompt is available. Actual charges are subject to the bill.
+        // Specifies whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. The actual charges are subject to the bill.
         shared_ptr<bool> resourceMayBeCharged_ {};
         // The current processing stage of the private endpoint. A value of Ready indicates that the private endpoint is ready.
         shared_ptr<string> stage_ {};
@@ -619,11 +624,11 @@ namespace Models
 
 
       protected:
-        // The ID of the security group configured for the internal endpoint. The security group belongs to the VPC selected by the user and is an unmanaged security group.
+        // The ID of the security group configured for the private endpoint. The security group belongs to the VPC selected by the user and is an unmanaged security group.
         shared_ptr<string> endpointSecurityGroupId_ {};
         // The access endpoint type of the gateway. Valid values:
-        // - Intranet: Internal endpoint only.
-        // - InternetAndIntranet: Internet and internal endpoints.
+        // - Intranet: Private endpoint only.
+        // - InternetAndIntranet: Public and private endpoints.
         shared_ptr<string> type_ {};
       };
 
@@ -665,9 +670,9 @@ namespace Models
 
 
       protected:
-        // The O&M end time in HH:mm format.
+        // The O&M end time in the HH:mm format.
         shared_ptr<string> endTime_ {};
-        // The O&M start time in HH:mm format.
+        // The O&M start time in the HH:mm format.
         shared_ptr<string> startTime_ {};
       };
 
@@ -751,8 +756,8 @@ namespace Models
           // The port number.
           shared_ptr<int32_t> port_ {};
           // The protocol. Valid values:
-          // - TCP: TCP.
-          // - UDP: UDP.
+          // - TCP
+          // - UDP
           shared_ptr<string> protocol_ {};
         };
 
@@ -853,7 +858,7 @@ namespace Models
         // - Internet: Internet.
         // - Intranet: Private network.
         shared_ptr<string> addressType_ {};
-        // Indicates whether the address is the default ingress address for the gateway.
+        // Indicates whether the ingress address is the default ingress address of the gateway.
         shared_ptr<bool> gatewayDefault_ {};
         // The list of IPv4 addresses.
         shared_ptr<vector<string>> ipv4Addresses_ {};
@@ -861,18 +866,18 @@ namespace Models
         shared_ptr<vector<string>> ipv6Addresses_ {};
         // The load balancing ID.
         shared_ptr<string> loadBalancerId_ {};
-        // The load balancing provisioning pattern for the gateway. Valid values:
+        // The load balancing provision mode of the gateway. Valid values:
         // - Managed: Managed by Cloud-native API Gateway.
         shared_ptr<string> mode_ {};
-        // The list of listened ports.
+        // The list of listener ports.
         shared_ptr<vector<LoadBalancers::Ports>> ports_ {};
-        // The status of the load balancing. Valid values:
+        // The load balancing status. Valid values:
         // - Ready: Active.
         // - NotCreate: Not associated with an instance.
         shared_ptr<string> status_ {};
         // The load balancing type. Valid values:
-        // - NLB: Network Load Balancer (NLB).
-        // - CLB: Classic Load Balancer.
+        // - NLB: Network Load Balancing.
+        // - CLB: Classic load balancing.
         shared_ptr<string> type_ {};
       };
 
@@ -934,10 +939,11 @@ namespace Models
       virtual bool empty() const override { return this->chargeType_ == nullptr
         && this->createFrom_ == nullptr && this->createTimestamp_ == nullptr && this->elasticEnabled_ == nullptr && this->environments_ == nullptr && this->expireTimestamp_ == nullptr
         && this->gatewayEdition_ == nullptr && this->gatewayId_ == nullptr && this->gatewayMode_ == nullptr && this->gatewayType_ == nullptr && this->isp_ == nullptr
-        && this->loadBalancers_ == nullptr && this->maintenancePeriod_ == nullptr && this->name_ == nullptr && this->networkAccessConfig_ == nullptr && this->privateLink_ == nullptr
-        && this->replicas_ == nullptr && this->resourceGroupId_ == nullptr && this->securityGroup_ == nullptr && this->spec_ == nullptr && this->status_ == nullptr
-        && this->subDomainInfos_ == nullptr && this->tags_ == nullptr && this->targetVersion_ == nullptr && this->tenantId_ == nullptr && this->updateTimestamp_ == nullptr
-        && this->vSwitch_ == nullptr && this->version_ == nullptr && this->vpc_ == nullptr && this->zones_ == nullptr; };
+        && this->loadBalancers_ == nullptr && this->maintenancePeriod_ == nullptr && this->name_ == nullptr && this->networkAccessConfig_ == nullptr && this->networkAccessMutationEnabled_ == nullptr
+        && this->networkAccessOperation_ == nullptr && this->privateLink_ == nullptr && this->replicas_ == nullptr && this->resourceGroupId_ == nullptr && this->securityGroup_ == nullptr
+        && this->spec_ == nullptr && this->status_ == nullptr && this->subDomainInfos_ == nullptr && this->tags_ == nullptr && this->targetVersion_ == nullptr
+        && this->tenantId_ == nullptr && this->updateTimestamp_ == nullptr && this->vSwitch_ == nullptr && this->version_ == nullptr && this->vpc_ == nullptr
+        && this->zones_ == nullptr; };
       // chargeType Field Functions 
       bool hasChargeType() const { return this->chargeType_ != nullptr;};
       void deleteChargeType() { this->chargeType_ = nullptr;};
@@ -1049,6 +1055,22 @@ namespace Models
       inline Data::NetworkAccessConfig getNetworkAccessConfig() { DARABONBA_PTR_GET(networkAccessConfig_, Data::NetworkAccessConfig) };
       inline Data& setNetworkAccessConfig(const Data::NetworkAccessConfig & networkAccessConfig) { DARABONBA_PTR_SET_VALUE(networkAccessConfig_, networkAccessConfig) };
       inline Data& setNetworkAccessConfig(Data::NetworkAccessConfig && networkAccessConfig) { DARABONBA_PTR_SET_RVALUE(networkAccessConfig_, networkAccessConfig) };
+
+
+      // networkAccessMutationEnabled Field Functions 
+      bool hasNetworkAccessMutationEnabled() const { return this->networkAccessMutationEnabled_ != nullptr;};
+      void deleteNetworkAccessMutationEnabled() { this->networkAccessMutationEnabled_ = nullptr;};
+      inline bool getNetworkAccessMutationEnabled() const { DARABONBA_PTR_GET_DEFAULT(networkAccessMutationEnabled_, false) };
+      inline Data& setNetworkAccessMutationEnabled(bool networkAccessMutationEnabled) { DARABONBA_PTR_SET_VALUE(networkAccessMutationEnabled_, networkAccessMutationEnabled) };
+
+
+      // networkAccessOperation Field Functions 
+      bool hasNetworkAccessOperation() const { return this->networkAccessOperation_ != nullptr;};
+      void deleteNetworkAccessOperation() { this->networkAccessOperation_ = nullptr;};
+      inline const GatewayNetworkAccessOperation & getNetworkAccessOperation() const { DARABONBA_PTR_GET_CONST(networkAccessOperation_, GatewayNetworkAccessOperation) };
+      inline GatewayNetworkAccessOperation getNetworkAccessOperation() { DARABONBA_PTR_GET(networkAccessOperation_, GatewayNetworkAccessOperation) };
+      inline Data& setNetworkAccessOperation(const GatewayNetworkAccessOperation & networkAccessOperation) { DARABONBA_PTR_SET_VALUE(networkAccessOperation_, networkAccessOperation) };
+      inline Data& setNetworkAccessOperation(GatewayNetworkAccessOperation && networkAccessOperation) { DARABONBA_PTR_SET_RVALUE(networkAccessOperation_, networkAccessOperation) };
 
 
       // privateLink Field Functions 
@@ -1172,27 +1194,29 @@ namespace Models
 
     protected:
       // The billing method. Valid values:
-      // - POSTPAY: Pay-as-you-go.
-      // - PREPAY: Subscription.
+      // - POSTPAY: pay-as-you-go.
+      // - PREPAY: subscription.
       shared_ptr<string> chargeType_ {};
       // The source from which the gateway was created. Valid values:
-      // - Console: The console.
+      // - Console: Alibaba Cloud Management Console.
       shared_ptr<string> createFrom_ {};
       // The creation timestamp. Unit: milliseconds.
       shared_ptr<int64_t> createTimestamp_ {};
-      // Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or a missing value indicates that the status is unknown. This parameter is for query and display purposes only.
+      // Specifies whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or an empty value indicates that the status is unknown. This field is for query and display purposes only.
       shared_ptr<bool> elasticEnabled_ {};
       // The list of environments associated with the gateway.
       shared_ptr<vector<Data::Environments>> environments_ {};
-      // The expiration timestamp for subscription instances. Unit: milliseconds.
+      // The expiration timestamp for subscription resources. Unit: milliseconds.
       shared_ptr<int64_t> expireTimestamp_ {};
-      // The gateway edition. Valid values:
+      // The gateway instance edition. Valid values:
+      // 
       // - Professional: Professional instance.
+      // 
       // - Serverless: Serverless instance.
       shared_ptr<string> gatewayEdition_ {};
-      // The gateway ID.
+      // The ID of the gateway.
       shared_ptr<string> gatewayId_ {};
-      // The AI multi-tenant V2 operation mode. The default value is ENTERPRISE. This parameter is allowed only for AI and MultiTenantServerless.
+      // The AI multi-tenant V2 running mode. Default value: ENTERPRISE. This parameter is allowed only for AI + MultiTenantServerless.
       shared_ptr<string> gatewayMode_ {};
       // The gateway type. Valid values:
       // - API: API gateway.
@@ -1200,14 +1224,18 @@ namespace Models
       shared_ptr<string> gatewayType_ {};
       // The network ISP type.
       shared_ptr<string> isp_ {};
-      // The list of ingress addresses for the gateway.
+      // The list of gateway ingress addresses.
       shared_ptr<vector<Data::LoadBalancers>> loadBalancers_ {};
       // The O&M window.
       shared_ptr<Data::MaintenancePeriod> maintenancePeriod_ {};
-      // The gateway name.
+      // The name of the gateway.
       shared_ptr<string> name_ {};
-      // The network access configuration of the gateway, including the access endpoint type and the security group used by the internal endpoint. This parameter is returned only when the gateway is configured with an internal endpoint.
+      // The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This field is returned only when a private endpoint is configured for the gateway.
       shared_ptr<Data::NetworkAccessConfig> networkAccessConfig_ {};
+      // Specifies whether new network access changes can be submitted for the current region and instance. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored by using the original identity.
+      shared_ptr<bool> networkAccessMutationEnabled_ {};
+      // The summary of the current or most recent network access change. This field is not returned if no changes have been executed.
+      shared_ptr<GatewayNetworkAccessOperation> networkAccessOperation_ {};
       // The PrivateLink information of the gateway, including the endpoint ID, access domain name, connection status, and zone information.
       shared_ptr<Data::PrivateLink> privateLink_ {};
       // The number of nodes in the gateway instance.
@@ -1219,7 +1247,7 @@ namespace Models
       // The gateway specifications. Valid values:
       // - apigw.small.x1: Small.
       shared_ptr<string> spec_ {};
-      // The gateway status. Valid values:
+      // The status of the gateway. Valid values:
       // - Running: The gateway is running.
       // - Creating: The gateway is being created.
       // - CreateFailed: The gateway failed to be created.
@@ -1234,7 +1262,7 @@ namespace Models
       shared_ptr<vector<SubDomainInfo>> subDomainInfos_ {};
       // The resource tags.
       shared_ptr<vector<Data::Tags>> tags_ {};
-      // The target version of the gateway. You can upgrade the gateway if this value is different from the current version.
+      // The target version of the gateway. If this value is different from the current version, you can upgrade the gateway.
       shared_ptr<string> targetVersion_ {};
       // The tenant ID returned in STANDARD mode.
       shared_ptr<string> tenantId_ {};

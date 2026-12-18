@@ -102,9 +102,9 @@ namespace Models
   protected:
     // Ok indicates that the transaction has been accepted. If the call fails, handle the error based on the HTTP status code and specific error code.
     shared_ptr<string> code_ {};
-    // Returned when the order ID can be determined, and contains the string orderId. Omitted when the transaction is accepted but the order ID cannot be determined.
+    // Returned when the order ID can be determined, containing the string orderId. Omitted when the transaction is accepted but the order ID cannot be determined.
     shared_ptr<ChangeGatewaySpecResponseBody::Data> data_ {};
-    // The specific cause returned when the call fails. This field is omitted in a successful response. The example shows the error description returned when the specified gateway does not exist.
+    // The specific reason returned when the call fails. This field is omitted in a successful response. The example shows the error description returned when the specified gateway does not exist.
     shared_ptr<string> message_ {};
     // The unique identifier for this API call. You can provide this ID when troubleshooting request issues.
     shared_ptr<string> requestId_ {};

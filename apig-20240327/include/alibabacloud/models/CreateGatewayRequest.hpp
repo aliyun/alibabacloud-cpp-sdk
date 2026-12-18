@@ -113,9 +113,9 @@ namespace Models
 
 
       protected:
-        // The ID of the vSwitch.
+        // The vSwitch ID.
         shared_ptr<string> vSwitchId_ {};
-        // The zone ID.
+        // The zone ID, such as cn-hangzhou-j.
         shared_ptr<string> zoneId_ {};
       };
 
@@ -145,9 +145,9 @@ namespace Models
 
 
     protected:
-      // The zone option.
+      // The zone selection method, such as Manual.
       shared_ptr<string> selectOption_ {};
-      // The ID of the vSwitch.
+      // The vSwitch ID.
       shared_ptr<string> vSwitchId_ {};
       // The list of supported zones. At least two zones are required.
       shared_ptr<vector<ZoneConfig::Zones>> zones_ {};
@@ -191,9 +191,9 @@ namespace Models
 
 
     protected:
-      // The tag key.
+      // The key of the tag.
       shared_ptr<string> key_ {};
-      // The tag value.
+      // The value of the tag.
       shared_ptr<string> value_ {};
     };
 
@@ -235,9 +235,9 @@ namespace Models
 
 
     protected:
-      // The ID of the endpoint security group. This parameter is required when a multi-tenant API gateway or multi-tenant AI gateway Enterprise Edition selects private network or dual-entry access. It must be an unmanaged security group in the user VPC. Do not pass this parameter for public network requests.
+      // The endpoint security group ID. This parameter is required when a multi-tenant API gateway or multi-tenant AI gateway Enterprise Edition uses private network or dual-entry access. It must be an unmanaged security group in the user VPC. Do not pass this parameter for public network requests.
       shared_ptr<string> endpointSecurityGroupId_ {};
-      // The network access type.
+      // The network access type, such as Internet.
       shared_ptr<string> type_ {};
     };
 
@@ -288,7 +288,7 @@ namespace Models
 
 
       protected:
-        // Specifies whether to enable SLS.
+        // Specifies whether to enable SLS log collection.
         shared_ptr<bool> enable_ {};
       };
 
@@ -404,37 +404,37 @@ namespace Models
 
 
   protected:
-    // The billing method. This parameter is required for the Serverless edition and must be set to POSTPAY.
+    // The billing method. This parameter is required for Serverless instances and must be set to POSTPAY.
     shared_ptr<string> chargeType_ {};
-    // The gateway instance edition:
+    // The gateway instance edition. Valid values:
     // 
-    // - Standard instance: Professional
+    // - Professional: Standard instance.
     // 
-    // - Serverless: Serverless
+    // - Serverless: Serverless instance.
     // 
-    // - Multi-tenant Serverless: MultiTenantServerless
+    // - MultiTenantServerless: Multi-tenant Serverless instance.
     // 
-    // - Unknown: Unknown
+    // - Unknown: Unknown.
     shared_ptr<string> gatewayEdition_ {};
-    // The operation mode for AI multi-tenant V2. The default value is ENTERPRISE. This parameter is only allowed for AI and MultiTenantServerless.
+    // The running mode for AI multi-tenant V2. The default value is ENTERPRISE. This parameter is only allowed for AI and MultiTenantServerless gateways.
     shared_ptr<string> gatewayMode_ {};
     // The gateway type. This parameter must be explicitly set to AI for AI Serverless or multi-tenant gateways.
     shared_ptr<string> gatewayType_ {};
-    // The log configuration for the gateway.
+    // The log configuration of the gateway.
     shared_ptr<CreateGatewayRequest::LogConfig> logConfig_ {};
-    // The name of the gateway. This parameter is required for all editions.
+    // The name of the gateway. This parameter is required for all instance types.
     shared_ptr<string> name_ {};
-    // The network access configuration. This parameter is actually required. If it is not provided, the service returns InvalidParameter.IsEmpty (400).
+    // The network access configuration. This parameter is required. If it is not provided, the service returns an InvalidParameter.IsEmpty (400) error.
     shared_ptr<CreateGatewayRequest::NetworkAccessConfig> networkAccessConfig_ {};
-    // The ID of the resource group.
+    // The ID of the resource group to which the gateway belongs.
     shared_ptr<string> resourceGroupId_ {};
-    // The node specifications. This parameter is required for the Serverless edition.
+    // The node specifications. This parameter is required for Serverless instances.
     shared_ptr<string> spec_ {};
-    // The list of tags.
+    // The list of tags for the gateway.
     shared_ptr<vector<CreateGatewayRequest::Tag>> tag_ {};
-    // The ID of the VPC. This parameter is required for all editions.
+    // The VPC ID. This parameter is required for all instance types.
     shared_ptr<string> vpcId_ {};
-    // The zone configuration. This parameter is required for all editions.
+    // The zone configuration. This parameter is required for all instance types.
     shared_ptr<CreateGatewayRequest::ZoneConfig> zoneConfig_ {};
   };
 

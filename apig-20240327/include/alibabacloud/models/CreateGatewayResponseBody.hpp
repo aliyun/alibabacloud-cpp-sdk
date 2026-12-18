@@ -63,7 +63,7 @@ namespace Models
 
 
     protected:
-      // The ID of the gateway.
+      // The ID of the newly created gateway.
       shared_ptr<string> gatewayId_ {};
     };
 
@@ -100,13 +100,13 @@ namespace Models
 
 
   protected:
-    // The response status code.
+    // The response status code. Ok is returned when the request is successful.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The response data, which contains the ID of the newly created gateway.
     shared_ptr<CreateGatewayResponseBody::Data> data_ {};
-    // The response message.
+    // The response message, which describes the request processing result.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request ID, which is used to track the current call.
     shared_ptr<string> requestId_ {};
   };
 

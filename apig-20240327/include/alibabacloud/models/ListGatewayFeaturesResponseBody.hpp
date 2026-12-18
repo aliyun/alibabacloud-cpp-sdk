@@ -165,9 +165,9 @@ namespace Models
 
 
           protected:
-            // The key used to pass the parameter.
+            // The value passed for the option, which is the actual submitted value.
             shared_ptr<string> key_ {};
-            // The display value.
+            // The display name of the option.
             shared_ptr<string> label_ {};
           };
 
@@ -283,11 +283,11 @@ namespace Models
 
 
         protected:
-          // The default value.
+          // The default value of the parameter.
           shared_ptr<string> defaultValue_ {};
-          // The parameter description.
+          // The functional description of the parameter.
           shared_ptr<string> description_ {};
-          // The display name of the parameter.
+          // The display name of the parameter, such as EnableGzip.
           shared_ptr<string> displayName_ {};
           // The parameter group. Valid values:
           // - Telemetry: Observability parameters.
@@ -295,23 +295,23 @@ namespace Models
           shared_ptr<string> group_ {};
           // The input type of the parameter. Valid values:
           // - Trigger: Switch.
-          // - Input: Input field.
+          // - Input: Text input.
           // - SingleSelect: Single selection.
           // - MultiSelect: Multiple selection.
           shared_ptr<string> inputType_ {};
-          // The maximum length supported for the parameter value. This parameter is valid only when the value type is string.
+          // The maximum length supported for the parameter value. This field is valid only when the value type is string.
           shared_ptr<int32_t> maxLength_ {};
-          // The maximum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.
+          // The maximum value supported for the parameter. This field is valid only when the value type is int32, int64, or float.
           shared_ptr<string> maxValue_ {};
-          // The minimum length supported for the parameter value. This parameter is valid only when the value type is string.
+          // The minimum length supported for the parameter value. This field is valid only when the value type is string.
           shared_ptr<int32_t> minLength_ {};
-          // The minimum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.
+          // The minimum value supported for the parameter. This field is valid only when the value type is int32, int64, or float.
           shared_ptr<string> minValue_ {};
-          // The parameter name.
+          // The name of the parameter, such as enable-gzip.
           shared_ptr<string> name_ {};
-          // Indicates whether the parameter is read-only.
+          // Specifies whether the parameter is read-only.
           shared_ptr<bool> readOnly_ {};
-          // The regular expression that the parameter value must match. This parameter is valid only when the value type is string.
+          // The regular expression that the parameter value must match. This field is valid only when the value type is string.
           shared_ptr<string> regex_ {};
           // The list of supported options for the parameter value.
           shared_ptr<vector<Definition::ValueOptions>> valueOptions_ {};
@@ -324,7 +324,7 @@ namespace Models
           // - array: JSON array format.
           // - float: Floating-point number.
           shared_ptr<string> valueType_ {};
-          // The unit.
+          // The unit of the parameter value, such as byte.
           shared_ptr<string> valueUnit_ {};
         };
 
@@ -356,7 +356,7 @@ namespace Models
 
 
         protected:
-          // The maximum collection size limit for a single body in bytes. This field is returned based on the managed mode of the gateway deployment cluster and is returned only for log-request-response.
+          // The maximum size limit for a single body collection, in bytes. This field is returned based on the managed mode of the gateway deployment cluster and is returned only for log-request-response.
           shared_ptr<int32_t> bodyMaxSizeLimit_ {};
         };
 
@@ -395,13 +395,13 @@ namespace Models
 
 
       protected:
-        // The runtime constraints calculated based on the current gateway form. This field is returned only for specific features.
+        // The runtime constraints calculated based on the current gateway deployment mode. This field is returned only for specific features.
         shared_ptr<Items::Constraints> constraints_ {};
-        // The parameter definition.
+        // The definition of the feature parameter, including the name, type, and value constraints.
         shared_ptr<Items::Definition> definition_ {};
-        // The parameter value.
+        // The current configuration value of the parameter.
         shared_ptr<string> value_ {};
-        // The current value state. This field is returned only for the client address preservation parameter of managed Internet-facing NLB instances. Determined indicates that the value is true or false. Undetermined indicates that the value is undetermined and omitted, and the existing configuration is retained. This field is omitted for other parameters.
+        // The current value state. This field is returned only for the client address preservation parameter of a managed Internet-facing NLB. A value of Determined indicates that the value is true or false. A value of Undetermined indicates that the value is undetermined and omitted, and the existing configuration is retained. This field is omitted for other parameters.
         shared_ptr<string> valueState_ {};
       };
 
@@ -416,7 +416,7 @@ namespace Models
 
 
     protected:
-      // The list of parameter settings.
+      // The list of feature parameter configurations for the gateway.
       shared_ptr<vector<Data::Items>> items_ {};
     };
 
@@ -453,13 +453,13 @@ namespace Models
 
 
   protected:
-    // The response status code.
+    // The response status code. A value of Ok indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The response data, which contains the list of feature parameter configurations for the gateway.
     shared_ptr<ListGatewayFeaturesResponseBody::Data> data_ {};
-    // The response message.
+    // The response message, which describes the result of the request.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request ID, which is used to track the API call.
     shared_ptr<string> requestId_ {};
   };
 

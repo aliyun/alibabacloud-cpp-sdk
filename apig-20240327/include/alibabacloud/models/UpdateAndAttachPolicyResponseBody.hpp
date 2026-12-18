@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The response code.
+    // The response code. Ok is returned if the request succeeds.
     shared_ptr<string> code_ {};
-    // The response message.
+    // The response message, which describes the request processing result.
     shared_ptr<string> message_ {};
     // The request ID used to trace the API call chain.
     shared_ptr<string> requestId_ {};

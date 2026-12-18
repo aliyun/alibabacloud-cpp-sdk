@@ -95,13 +95,13 @@ namespace Models
 
 
     protected:
-      // The API list.
+      // The list of API operations on the current page.
       shared_ptr<vector<HttpApiOperationInfo>> items_ {};
-      // The page number.
+      // The current page number. Pages start from 1.
       shared_ptr<int32_t> pageNumber_ {};
-      // The page size.
+      // The number of API operations returned per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total count.
+      // The total number of API operations that meet the filter conditions.
       shared_ptr<int32_t> totalSize_ {};
     };
 
@@ -138,13 +138,13 @@ namespace Models
 
 
   protected:
-    // The response status code.
+    // The response status code. Ok is returned if the request is successful.
     shared_ptr<string> code_ {};
-    // The API list.
+    // The list of API operations, including pagination information and API operation entries.
     shared_ptr<ListHttpApiOperationsResponseBody::Data> data_ {};
-    // The response message.
+    // The response message, which describes the request processing result.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The request ID, which is used to track the call.
     shared_ptr<string> requestId_ {};
   };
 

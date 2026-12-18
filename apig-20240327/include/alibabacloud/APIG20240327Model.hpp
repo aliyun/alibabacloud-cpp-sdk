@@ -39,6 +39,7 @@
 #include <alibabacloud/models/SubDomainInfo.hpp>
 #include <alibabacloud/models/EnvironmentInfo.hpp>
 #include <alibabacloud/models/GatewayLogConfig.hpp>
+#include <alibabacloud/models/GatewayNetworkAccessOperation.hpp>
 #include <alibabacloud/models/HiMarketAgentConfig.hpp>
 #include <alibabacloud/models/HiMarketApiKeyConfig.hpp>
 #include <alibabacloud/models/HiMarketAuthCodeConfig.hpp>
@@ -63,6 +64,8 @@
 #include <alibabacloud/models/HttpApiApiInfoDeployCntMapValue.hpp>
 #include <alibabacloud/models/HttpApiMockContract.hpp>
 #include <alibabacloud/models/HttpApiPolicyReference.hpp>
+#include <alibabacloud/models/HttpRouteSystemParameterMapping.hpp>
+#include <alibabacloud/models/HttpRouteSystemParameters.hpp>
 #include <alibabacloud/models/HttpApiPolicyConfigs.hpp>
 #include <alibabacloud/models/HttpApiDeployConfig.hpp>
 #include <alibabacloud/models/HttpApiVersionInfo.hpp>

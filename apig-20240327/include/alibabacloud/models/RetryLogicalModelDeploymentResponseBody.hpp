@@ -139,17 +139,17 @@ namespace Models
 
 
       protected:
-        // The semantic version of the target configuration. This version is used only for delivery recovery and does not record the API release time.
+        // The semantic version of the target configuration. It is used only for delivery recovery and does not record the API release time.
         shared_ptr<string> configRevision_ {};
-        // The associated configuration environment.
+        // The related configuration environment.
         shared_ptr<string> environmentId_ {};
         // The configuration error summary.
         shared_ptr<string> error_ {};
-        // The associated API configuration target.
+        // The related API configuration target.
         shared_ptr<string> httpApiId_ {};
         // The plugin stage results.
         Darabonba::Json stages_ {};
-        // The status of the configuration target.
+        // The configuration target status.
         shared_ptr<string> status_ {};
       };
 
@@ -238,7 +238,7 @@ namespace Models
 
 
   protected:
-    // The response status code. Returns Ok upon success and a specific business error code upon failure.
+    // The response status code. Returns Ok on success and a specific business error code on failure.
     shared_ptr<string> code_ {};
     // The business result returned by the logical model operation.
     shared_ptr<RetryLogicalModelDeploymentResponseBody::Data> data_ {};

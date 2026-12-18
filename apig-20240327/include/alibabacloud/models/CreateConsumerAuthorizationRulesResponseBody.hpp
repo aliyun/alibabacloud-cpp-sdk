@@ -103,13 +103,13 @@ namespace Models
 
 
   protected:
-    // The response status code.
+    // The response status code. If the request is successful, Ok is returned.
     shared_ptr<string> code_ {};
-    // The response data.
+    // The response data, which contains the list of IDs of the newly created consumer authorization rules.
     shared_ptr<CreateConsumerAuthorizationRulesResponseBody::Data> data_ {};
-    // The response message.
+    // The response message, which describes the request processing result.
     shared_ptr<string> message_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

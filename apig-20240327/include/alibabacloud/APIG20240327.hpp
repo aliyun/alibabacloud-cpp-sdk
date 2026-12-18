@@ -269,9 +269,10 @@ namespace APIG20240327
       Models::BatchUpdateHttpApiOperationResponse batchUpdateHttpApiOperation(const string &httpApiId, const Models::BatchUpdateHttpApiOperationRequest &request);
 
       /**
-       * @summary Modifies the specifications of a gateway.
+       * @summary Submits an upgrade or downgrade order for a dedicated API gateway.
        *
-       * @description Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\\n\\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.
+       * @description Submits an order to upgrade or downgrade a running dedicated API gateway. Both pay-as-you-go and subscription billing methods are supported. Before you call this operation, make sure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to subsequent unit prices.
+       * Each call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order in the Order Center by gateway instance and submission time first, and retry only after confirming that no order was generated. Call GetGateway until the target specification is returned and the gateway status is Running to confirm that the specification change has taken effect.
        *
        * @param request ChangeGatewaySpecRequest
        * @param headers map
@@ -281,9 +282,10 @@ namespace APIG20240327
       Models::ChangeGatewaySpecResponse changeGatewaySpecWithOptions(const string &gatewayId, const Models::ChangeGatewaySpecRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the specifications of a gateway.
+       * @summary Submits an upgrade or downgrade order for a dedicated API gateway.
        *
-       * @description Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\\n\\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.
+       * @description Submits an order to upgrade or downgrade a running dedicated API gateway. Both pay-as-you-go and subscription billing methods are supported. Before you call this operation, make sure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to subsequent unit prices.
+       * Each call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order in the Order Center by gateway instance and submission time first, and retry only after confirming that no order was generated. Call GetGateway until the target specification is returned and the gateway status is Running to confirm that the specification change has taken effect.
        *
        * @param request ChangeGatewaySpecRequest
        * @return ChangeGatewaySpecResponse
@@ -481,11 +483,11 @@ namespace APIG20240327
       /**
        * @summary Creates a consumer authorization rule.
        *
-       * @description Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+       * @description Prerequisites: Before creating a consumer authorization rule, you must prepare resources according to the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
        * Gateway instance (CreateGateway → gatewayId, gw- prefix)
        * Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
        * HTTP API (CreateHttpApi → httpApiId, api- prefix)
-       * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+       * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3; then call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
        * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)
        *
        * @param request CreateConsumerAuthorizationRulesRequest
@@ -498,11 +500,11 @@ namespace APIG20240327
       /**
        * @summary Creates a consumer authorization rule.
        *
-       * @description Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+       * @description Prerequisites: Before creating a consumer authorization rule, you must prepare resources according to the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
        * Gateway instance (CreateGateway → gatewayId, gw- prefix)
        * Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
        * HTTP API (CreateHttpApi → httpApiId, api- prefix)
-       * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+       * Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3; then call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
        * Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)
        *
        * @param request CreateConsumerAuthorizationRulesRequest
@@ -589,6 +591,8 @@ namespace APIG20240327
       /**
        * @summary Creates a cloud-native gateway.
        *
+       * @description Creates a cloud-native API gateway instance. You can specify the instance edition, gateway type, node specifications, network access configuration, zones, and log configuration.
+       *
        * @param request CreateGatewayRequest
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -598,6 +602,8 @@ namespace APIG20240327
 
       /**
        * @summary Creates a cloud-native gateway.
+       *
+       * @description Creates a cloud-native API gateway instance. You can specify the instance edition, gateway type, node specifications, network access configuration, zones, and log configuration.
        *
        * @param request CreateGatewayRequest
        * @return CreateGatewayResponse
@@ -1075,7 +1081,7 @@ namespace APIG20240327
       /**
        * @summary Creates a source.
        *
-       * @description Before creating a source, you must prepare the dependent resources for the source. For the K8S type, an existing ACK container service cluster is required. You can invoke ListK8sClusterSources to query active clusters. For the MSE_NACOS type, an existing MSE Nacos instance is required. You can invoke ListMseNacosSources to query active instances.
+       * @description Before you create a source, prepare the dependent resources for the source. For the K8S type, an existing Container Service for Kubernetes (ACK) cluster is required. You can call ListK8sClusterSources to query available clusters. For the MSE_NACOS type, an existing Microservices Engine (MSE) Nacos instance is required. You can call ListMseNacosSources to query available instances.
        *
        * @param request CreateSourceRequest
        * @param headers map
@@ -1087,7 +1093,7 @@ namespace APIG20240327
       /**
        * @summary Creates a source.
        *
-       * @description Before creating a source, you must prepare the dependent resources for the source. For the K8S type, an existing ACK container service cluster is required. You can invoke ListK8sClusterSources to query active clusters. For the MSE_NACOS type, an existing MSE Nacos instance is required. You can invoke ListMseNacosSources to query active instances.
+       * @description Before you create a source, prepare the dependent resources for the source. For the K8S type, an existing Container Service for Kubernetes (ACK) cluster is required. You can call ListK8sClusterSources to query available clusters. For the MSE_NACOS type, an existing Microservices Engine (MSE) Nacos instance is required. You can call ListMseNacosSources to query available instances.
        *
        * @param request CreateSourceRequest
        * @return CreateSourceResponse
@@ -1319,6 +1325,8 @@ namespace APIG20240327
       /**
        * @summary Deletes a specified HTTP API.
        *
+       * @description Deletes a specified HTTP API. You can use the dryRun parameter to perform a dry run for deletion admission and use the clientToken parameter to ensure idempotence.
+       *
        * @param request DeleteHttpApiRequest
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -1328,6 +1336,8 @@ namespace APIG20240327
 
       /**
        * @summary Deletes a specified HTTP API.
+       *
+       * @description Deletes a specified HTTP API. You can use the dryRun parameter to perform a dry run for deletion admission and use the clientToken parameter to ensure idempotence.
        *
        * @param request DeleteHttpApiRequest
        * @return DeleteHttpApiResponse
@@ -1789,7 +1799,7 @@ namespace APIG20240327
       /**
        * @summary Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.
        *
-       * @description First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.
+       * @description First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. To invoke this operation, you must have the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.
        *
        * @param request ForceDeleteSourceRequest
        * @param headers map
@@ -1801,7 +1811,7 @@ namespace APIG20240327
       /**
        * @summary Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.
        *
-       * @description First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.
+       * @description First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. To invoke this operation, you must have the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.
        *
        * @param request ForceDeleteSourceRequest
        * @return ForceDeleteSourceResponse
@@ -1845,7 +1855,9 @@ namespace APIG20240327
       Models::GetAiModelProviderResponse getAiModelProvider(const string &modelProviderId, const Models::GetAiModelProviderRequest &request);
 
       /**
-       * @summary Queries a standalone AI model source.
+       * @summary Queries an independent AI model source.
+       *
+       * @description Queries the details of a specified AI model source, including the associated gateway, model provider, call name prefix, and number of models.
        *
        * @param request GetAiModelSourceRequest
        * @param headers map
@@ -1855,7 +1867,9 @@ namespace APIG20240327
       Models::GetAiModelSourceResponse getAiModelSourceWithOptions(const string &modelSourceId, const Models::GetAiModelSourceRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a standalone AI model source.
+       * @summary Queries an independent AI model source.
+       *
+       * @description Queries the details of a specified AI model source, including the associated gateway, model provider, call name prefix, and number of models.
        *
        * @param request GetAiModelSourceRequest
        * @return GetAiModelSourceResponse
@@ -1973,6 +1987,8 @@ namespace APIG20240327
       /**
        * @summary Retrieves a consumer.
        *
+       * @description Queries the details of a specified consumer, including the name, description, enabled status, validity period, identity authentication configuration, and associated consumer groups.
+       *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
        * @return GetConsumerResponse
@@ -1982,12 +1998,16 @@ namespace APIG20240327
       /**
        * @summary Retrieves a consumer.
        *
+       * @description Queries the details of a specified consumer, including the name, description, enabled status, validity period, identity authentication configuration, and associated consumer groups.
+       *
        * @return GetConsumerResponse
        */
       Models::GetConsumerResponse getConsumer(const string &consumerId);
 
       /**
-       * @summary Queries the consumer access overview.
+       * @summary Queries the access overview of a consumer.
+       *
+       * @description Queries the access overview of a specified consumer, including access details across dimensions such as gateways, resources, models, and quotas.
        *
        * @param request GetConsumerAccessOverviewRequest
        * @param headers map
@@ -1997,7 +2017,9 @@ namespace APIG20240327
       Models::GetConsumerAccessOverviewResponse getConsumerAccessOverviewWithOptions(const string &consumerId, const Models::GetConsumerAccessOverviewRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the consumer access overview.
+       * @summary Queries the access overview of a consumer.
+       *
+       * @description Queries the access overview of a specified consumer, including access details across dimensions such as gateways, resources, models, and quotas.
        *
        * @param request GetConsumerAccessOverviewRequest
        * @return GetConsumerAccessOverviewResponse
@@ -2007,7 +2029,7 @@ namespace APIG20240327
       /**
        * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
        *
-       * @summary Retrieves a consumer authorization rule.
+       * @summary Retrieves consumer authorization rules.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -2018,7 +2040,7 @@ namespace APIG20240327
       /**
        * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
        *
-       * @summary Retrieves a consumer authorization rule.
+       * @summary Retrieves consumer authorization rules.
        *
        * @return GetConsumerAuthorizationRuleResponse
        */
@@ -2153,7 +2175,7 @@ namespace APIG20240327
       Models::GetEnvironmentResponse getEnvironment(const string &environmentId, const Models::GetEnvironmentRequest &request);
 
       /**
-       * @summary Retrieves the basic information of a gateway, such as the associated VPC, vSwitch, and gateway ingress.
+       * @summary Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -2162,7 +2184,7 @@ namespace APIG20240327
       Models::GetGatewayResponse getGatewayWithOptions(const string &gatewayId, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the basic information of a gateway, such as the associated VPC, vSwitch, and gateway ingress.
+       * @summary Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.
        *
        * @return GetGatewayResponse
        */
@@ -2319,9 +2341,9 @@ namespace APIG20240327
       Models::GetGatewayResourceQuotaUsageResponse getGatewayResourceQuotaUsage(const string &gatewayId, const Models::GetGatewayResourceQuotaUsageRequest &request);
 
       /**
-       * @summary Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
+       * @summary Retrieves the current period usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if periodic metering is not configured, and does not pad with zeros when no period data is available.
        *
-       * @description Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
+       * @description Retrieves the Redis summary for the current half-open period of the configured metering policy for the dedicated Professional AI gateway of the current user. Only the total number of instances is supported. Time ranges, models, connections, or SLS destination filters are not accepted. A value of false for data_present indicates that no period data is available, and the value is not padded with zeros.
        *
        * @param request GetGatewayWebsocketUsageRequest
        * @param headers map
@@ -2331,9 +2353,9 @@ namespace APIG20240327
       Models::GetGatewayWebsocketUsageResponse getGatewayWebsocketUsageWithOptions(const string &gatewayId, const Models::GetGatewayWebsocketUsageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
+       * @summary Retrieves the current period usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if periodic metering is not configured, and does not pad with zeros when no period data is available.
        *
-       * @description Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
+       * @description Retrieves the Redis summary for the current half-open period of the configured metering policy for the dedicated Professional AI gateway of the current user. Only the total number of instances is supported. Time ranges, models, connections, or SLS destination filters are not accepted. A value of false for data_present indicates that no period data is available, and the value is not padded with zeros.
        *
        * @param request GetGatewayWebsocketUsageRequest
        * @return GetGatewayWebsocketUsageResponse
@@ -2377,7 +2399,9 @@ namespace APIG20240327
       Models::GetHiMarketConsumerCredentialResponse getHiMarketConsumerCredential(const string &consumerId, const Models::GetHiMarketConsumerCredentialRequest &request);
 
       /**
-       * @summary Retrieves HTTP API information.
+       * @summary Retrieves the HTTP API information.
+       *
+       * @description Retrieves the details of a specified HTTP API, including basic information and configurations.
        *
        * @param request GetHttpApiRequest
        * @param headers map
@@ -2387,7 +2411,9 @@ namespace APIG20240327
       Models::GetHttpApiResponse getHttpApiWithOptions(const string &httpApiId, const Models::GetHttpApiRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves HTTP API information.
+       * @summary Retrieves the HTTP API information.
+       *
+       * @description Retrieves the details of a specified HTTP API, including basic information and configurations.
        *
        * @param request GetHttpApiRequest
        * @return GetHttpApiResponse
@@ -2395,7 +2421,7 @@ namespace APIG20240327
       Models::GetHttpApiResponse getHttpApi(const string &httpApiId, const Models::GetHttpApiRequest &request);
 
       /**
-       * @summary Retrieves API operation information.
+       * @summary Retrieves the API operation information.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -2404,14 +2430,14 @@ namespace APIG20240327
       Models::GetHttpApiOperationResponse getHttpApiOperationWithOptions(const string &httpApiId, const string &operationId, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves API operation information.
+       * @summary Retrieves the API operation information.
        *
        * @return GetHttpApiOperationResponse
        */
       Models::GetHttpApiOperationResponse getHttpApiOperation(const string &httpApiId, const string &operationId);
 
       /**
-       * @summary Retrieves the details of a route for an HTTP API.
+       * @summary Retrieves the route details of an HTTP API.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -2420,7 +2446,7 @@ namespace APIG20240327
       Models::GetHttpApiRouteResponse getHttpApiRouteWithOptions(const string &httpApiId, const string &routeId, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a route for an HTTP API.
+       * @summary Retrieves the route details of an HTTP API.
        *
        * @return GetHttpApiRouteResponse
        */
@@ -2895,7 +2921,7 @@ namespace APIG20240327
       Models::HandleOidcCallbackResponse handleOidcCallback(const Models::HandleOidcCallbackRequest &request);
 
       /**
-       * @summary Imports an HTTP API and supports importing OpenAPI 2.0 and OpenAPI 3.0.x definition files as REST APIs.
+       * @summary Imports an HTTP API. This operation supports importing OpenAPI 2.0 and OpenAPI 3.0.x definition files as REST APIs.
        *
        * @param request ImportHttpApiRequest
        * @param headers map
@@ -2905,7 +2931,7 @@ namespace APIG20240327
       Models::ImportHttpApiResponse importHttpApiWithOptions(const Models::ImportHttpApiRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Imports an HTTP API and supports importing OpenAPI 2.0 and OpenAPI 3.0.x definition files as REST APIs.
+       * @summary Imports an HTTP API. This operation supports importing OpenAPI 2.0 and OpenAPI 3.0.x definition files as REST APIs.
        *
        * @param request ImportHttpApiRequest
        * @return ImportHttpApiResponse
@@ -3123,7 +3149,7 @@ namespace APIG20240327
       /**
        * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated
        *
-       * @summary Retrieves a list of consumer authorization rules.
+       * @summary Retrieves the list of consumer authorization rules.
        *
        * @param request ListConsumerAuthorizationRulesRequest
        * @param headers map
@@ -3135,7 +3161,7 @@ namespace APIG20240327
       /**
        * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated
        *
-       * @summary Retrieves a list of consumer authorization rules.
+       * @summary Retrieves the list of consumer authorization rules.
        *
        * @param request ListConsumerAuthorizationRulesRequest
        * @return ListConsumerAuthorizationRulesResponse
@@ -3407,7 +3433,9 @@ namespace APIG20240327
       Models::ListGatewayErrorAccessLogsResponse listGatewayErrorAccessLogs(const string &gatewayId, const Models::ListGatewayErrorAccessLogsRequest &request);
 
       /**
-       * @summary Queries the list of gateway attribute parameter settings.
+       * @summary Queries the attribute parameter settings of a gateway.
+       *
+       * @description Queries the attribute parameter settings of a specified gateway and returns the configuration information of each parameter, such as the name, type, current value, and value range.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -3416,7 +3444,9 @@ namespace APIG20240327
       Models::ListGatewayFeaturesResponse listGatewayFeaturesWithOptions(const string &gatewayId, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of gateway attribute parameter settings.
+       * @summary Queries the attribute parameter settings of a gateway.
+       *
+       * @description Queries the attribute parameter settings of a specified gateway and returns the configuration information of each parameter, such as the name, type, current value, and value range.
        *
        * @return ListGatewayFeaturesResponse
        */
@@ -3557,7 +3587,9 @@ namespace APIG20240327
       Models::ListHiMarketConsumersResponse listHiMarketConsumers(const Models::ListHiMarketConsumersRequest &request);
 
       /**
-       * @summary Retrieves a list of APIs.
+       * @summary Retrieves a list of API operations.
+       *
+       * @description Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
        *
        * @param request ListHttpApiOperationsRequest
        * @param headers map
@@ -3567,7 +3599,9 @@ namespace APIG20240327
       Models::ListHttpApiOperationsResponse listHttpApiOperationsWithOptions(const string &httpApiId, const Models::ListHttpApiOperationsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of APIs.
+       * @summary Retrieves a list of API operations.
+       *
+       * @description Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
        *
        * @param request ListHttpApiOperationsRequest
        * @return ListHttpApiOperationsResponse
@@ -3593,7 +3627,7 @@ namespace APIG20240327
       Models::ListHttpApiRoutesResponse listHttpApiRoutes(const string &httpApiId, const Models::ListHttpApiRoutesRequest &request);
 
       /**
-       * @summary Retrieves the list of HTTP APIs.
+       * @summary Retrieves a list of HTTP APIs.
        *
        * @param request ListHttpApisRequest
        * @param headers map
@@ -3603,7 +3637,7 @@ namespace APIG20240327
       Models::ListHttpApisResponse listHttpApisWithOptions(const Models::ListHttpApisRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of HTTP APIs.
+       * @summary Retrieves a list of HTTP APIs.
        *
        * @param request ListHttpApisRequest
        * @return ListHttpApisResponse
@@ -3741,7 +3775,7 @@ namespace APIG20240327
       Models::ListModelApisResponse listModelApis(const Models::ListModelApisRequest &request);
 
       /**
-       * @summary Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with its features, pricing, metadata, available paths, and snapshots. The only request parameter is the provider identifier.
+       * @summary Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
        *
        * @param request ListModelCardsRequest
        * @param headers map
@@ -3751,7 +3785,7 @@ namespace APIG20240327
       Models::ListModelCardsResponse listModelCardsWithOptions(const Models::ListModelCardsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with its features, pricing, metadata, available paths, and snapshots. The only request parameter is the provider identifier.
+       * @summary Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
        *
        * @param request ListModelCardsRequest
        * @return ListModelCardsResponse
@@ -3835,7 +3869,9 @@ namespace APIG20240327
       Models::ListPluginClassesResponse listPluginClasses(const Models::ListPluginClassesRequest &request);
 
       /**
-       * @summary Queries the list of repositories and organization information for custom plug-ins hosted on Codeup. Before calling this operation, enable code hosting, create an organization and a repository in Codeup, and authorize APIG to access your Codeup account.
+       * @summary Queries the repositories and organization information hosted on Yunxiao for custom plug-ins. Before calling this operation, you must enable code hosting on Yunxiao (Codeup), create an organization and a repository, and authorize APIG to access the Codeup account.
+       *
+       * @description Queries the list of Codeup organizations and the repositories under each organization for the current user, allowing custom plug-ins to select a hosted repository.
        *
        * @param request ListPluginRepositoriesRequest
        * @param headers map
@@ -3845,7 +3881,9 @@ namespace APIG20240327
       Models::ListPluginRepositoriesResponse listPluginRepositoriesWithOptions(const Models::ListPluginRepositoriesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of repositories and organization information for custom plug-ins hosted on Codeup. Before calling this operation, enable code hosting, create an organization and a repository in Codeup, and authorize APIG to access your Codeup account.
+       * @summary Queries the repositories and organization information hosted on Yunxiao for custom plug-ins. Before calling this operation, you must enable code hosting on Yunxiao (Codeup), create an organization and a repository, and authorize APIG to access the Codeup account.
+       *
+       * @description Queries the list of Codeup organizations and the repositories under each organization for the current user, allowing custom plug-ins to select a hosted repository.
        *
        * @param request ListPluginRepositoriesRequest
        * @return ListPluginRepositoriesResponse
@@ -3889,7 +3927,9 @@ namespace APIG20240327
       Models::ListPluginsResponse listPlugins(const Models::ListPluginsRequest &request);
 
       /**
-       * @summary Queries the list of policies.
+       * @summary Queries a list of policies.
+       *
+       * @description Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. The response includes pagination information.
        *
        * @param request ListPoliciesRequest
        * @param headers map
@@ -3899,7 +3939,9 @@ namespace APIG20240327
       Models::ListPoliciesResponse listPoliciesWithOptions(const Models::ListPoliciesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of policies.
+       * @summary Queries a list of policies.
+       *
+       * @description Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. The response includes pagination information.
        *
        * @param request ListPoliciesRequest
        * @return ListPoliciesResponse
@@ -4153,7 +4195,9 @@ namespace APIG20240327
       Models::ListServicesResponse listServices(const Models::ListServicesRequest &request);
 
       /**
-       * @summary Retrieves a list of sources.
+       * @summary Retrieves the list of sources.
+       *
+       * @description Queries the list of sources under a specified gateway. Supports filtering by source type and resource group, and returns pagination information and the association status of the sources.
        *
        * @param request ListSourcesRequest
        * @param headers map
@@ -4163,7 +4207,9 @@ namespace APIG20240327
       Models::ListSourcesResponse listSourcesWithOptions(const Models::ListSourcesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of sources.
+       * @summary Retrieves the list of sources.
+       *
+       * @description Queries the list of sources under a specified gateway. Supports filtering by source type and resource group, and returns pagination information and the association status of the sources.
        *
        * @param request ListSourcesRequest
        * @return ListSourcesResponse
@@ -4723,7 +4769,9 @@ namespace APIG20240327
       Models::UpdateAiModelSourceModelResponse updateAiModelSourceModel(const string &modelCardId, const Models::UpdateAiModelSourceModelRequest &request);
 
       /**
-       * @summary Updates and mounts a policy.
+       * @summary Updates and attaches a policy.
+       *
+       * @description Updates the name, description, and configuration of a specified policy, and attaches the policy to specified resources.
        *
        * @param request UpdateAndAttachPolicyRequest
        * @param headers map
@@ -4733,7 +4781,9 @@ namespace APIG20240327
       Models::UpdateAndAttachPolicyResponse updateAndAttachPolicyWithOptions(const string &policyId, const Models::UpdateAndAttachPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates and mounts a policy.
+       * @summary Updates and attaches a policy.
+       *
+       * @description Updates the name, description, and configuration of a specified policy, and attaches the policy to specified resources.
        *
        * @param request UpdateAndAttachPolicyRequest
        * @return UpdateAndAttachPolicyResponse
@@ -5093,7 +5143,9 @@ namespace APIG20240327
       Models::UpdateHttpApiOperationResponse updateHttpApiOperation(const string &httpApiId, const string &operationId, const Models::UpdateHttpApiOperationRequest &request);
 
       /**
-       * @summary Updates a route of an HTTP API.
+       * @summary Updates the route of an HTTP API.
+       *
+       * @description Updates the configurations of a specified HTTP API route, such as matching rules, backend services, domain names, and route-level policies.
        *
        * @param request UpdateHttpApiRouteRequest
        * @param headers map
@@ -5103,7 +5155,9 @@ namespace APIG20240327
       Models::UpdateHttpApiRouteResponse updateHttpApiRouteWithOptions(const string &httpApiId, const string &routeId, const Models::UpdateHttpApiRouteRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a route of an HTTP API.
+       * @summary Updates the route of an HTTP API.
+       *
+       * @description Updates the configurations of a specified HTTP API route, such as matching rules, backend services, domain names, and route-level policies.
        *
        * @param request UpdateHttpApiRouteRequest
        * @return UpdateHttpApiRouteResponse
@@ -5171,6 +5225,8 @@ namespace APIG20240327
       /**
        * @summary Updates a model API.
        *
+       * @description Updates the configuration of a specified model API, including the name, description, access prefix, domain names, inline policies, and model selection.
+       *
        * @param request UpdateModelApiRequest
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -5180,6 +5236,8 @@ namespace APIG20240327
 
       /**
        * @summary Updates a model API.
+       *
+       * @description Updates the configuration of a specified model API, including the name, description, access prefix, domain names, inline policies, and model selection.
        *
        * @param request UpdateModelApiRequest
        * @return UpdateModelApiResponse
@@ -5391,6 +5449,8 @@ namespace APIG20240327
       /**
        * @summary Updates a service. Supports updating the health check configuration, DNS domain names, and static address configurations of the service.
        *
+       * @description Updates the configuration of a specified service. Supports updating the service protocol, ports, health check configuration, AI service configuration, and upstream addresses.
+       *
        * @param request UpdateServiceRequest
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -5400,6 +5460,8 @@ namespace APIG20240327
 
       /**
        * @summary Updates a service. Supports updating the health check configuration, DNS domain names, and static address configurations of the service.
+       *
+       * @description Updates the configuration of a specified service. Supports updating the service protocol, ports, health check configuration, AI service configuration, and upstream addresses.
        *
        * @param request UpdateServiceRequest
        * @return UpdateServiceResponse
