@@ -144,11 +144,11 @@ namespace Models
     protected:
       // The time when the task was created.
       // 
-      // The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
+      // The time is displayed in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
       shared_ptr<string> createTime_ {};
       // The total number of files read during the execution of the data retrieval task.
       shared_ptr<int64_t> discoveredFileCount_ {};
-      // The ID of the file system.
+      // The file system ID.
       shared_ptr<string> fileSystemId_ {};
       // The ID of the data retrieval task.
       shared_ptr<string> jobId_ {};
@@ -168,7 +168,7 @@ namespace Models
       shared_ptr<string> storageType_ {};
       // The time when the task was updated.
       // 
-      // The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
+      // The time is displayed in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
       shared_ptr<string> updateTime_ {};
     };
 
@@ -212,7 +212,7 @@ namespace Models
 
 
   protected:
-    // The collection of data retrieval task information.
+    // The collection of data retrieval tasks.
     shared_ptr<vector<ListLifecycleRetrieveJobsResponseBody::LifecycleRetrieveJobs>> lifecycleRetrieveJobs_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};

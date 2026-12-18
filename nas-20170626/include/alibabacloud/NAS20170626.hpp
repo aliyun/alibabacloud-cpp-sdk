@@ -371,7 +371,7 @@ namespace NAS20170626
       /**
        * @summary Cancels a data retrieval task that is in the active state.
        *
-       * @description Only general-purpose NAS file systems support this feature.
+       * @description Only General-purpose NAS file systems support this feature.
        *
        * @param request CancelLifecycleRetrieveJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -382,7 +382,7 @@ namespace NAS20170626
       /**
        * @summary Cancels a data retrieval task that is in the active state.
        *
-       * @description Only general-purpose NAS file systems support this feature.
+       * @description Only General-purpose NAS file systems support this feature.
        *
        * @param request CancelLifecycleRetrieveJobRequest
        * @return CancelLifecycleRetrieveJobResponse
@@ -1602,6 +1602,23 @@ namespace NAS20170626
        * @return DeleteLifecyclePolicyResponse
        */
       Models::DeleteLifecyclePolicyResponse deleteLifecyclePolicy(const Models::DeleteLifecyclePolicyRequest &request);
+
+      /**
+       * @summary Deletes a data retrieval task.
+       *
+       * @param request DeleteLifecycleRetrieveJobRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteLifecycleRetrieveJobResponse
+       */
+      Models::DeleteLifecycleRetrieveJobResponse deleteLifecycleRetrieveJobWithOptions(const Models::DeleteLifecycleRetrieveJobRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a data retrieval task.
+       *
+       * @param request DeleteLifecycleRetrieveJobRequest
+       * @return DeleteLifecycleRetrieveJobResponse
+       */
+      Models::DeleteLifecycleRetrieveJobResponse deleteLifecycleRetrieveJob(const Models::DeleteLifecycleRetrieveJobRequest &request);
 
       /**
        * @summary Stops log analysis for a General-purpose NAS file system.
@@ -2908,7 +2925,7 @@ namespace NAS20170626
       Models::ListDirectoriesAndFilesResponse listDirectoriesAndFiles(const Models::ListDirectoriesAndFilesRequest &request);
 
       /**
-       * @summary Retrieves a list of created data retrieval tasks.
+       * @summary Queries a list of created data retrieval tasks.
        *
        * @description Only General-purpose NAS file systems support this feature.
        *
@@ -2919,7 +2936,7 @@ namespace NAS20170626
       Models::ListLifecycleRetrieveJobsResponse listLifecycleRetrieveJobsWithOptions(const Models::ListLifecycleRetrieveJobsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of created data retrieval tasks.
+       * @summary Queries a list of created data retrieval tasks.
        *
        * @description Only General-purpose NAS file systems support this feature.
        *
@@ -3765,7 +3782,7 @@ namespace NAS20170626
       Models::TagResourcesResponse tagResources(const Models::TagResourcesRequest &request);
 
       /**
-       * @summary Deletes the specified resource tags.
+       * @summary Deletes the tags of a specified resource.
        *
        * @param request UntagResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3774,7 +3791,7 @@ namespace NAS20170626
       Models::UntagResourcesResponse untagResourcesWithOptions(const Models::UntagResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes the specified resource tags.
+       * @summary Deletes the tags of a specified resource.
        *
        * @param request UntagResourcesRequest
        * @return UntagResourcesResponse

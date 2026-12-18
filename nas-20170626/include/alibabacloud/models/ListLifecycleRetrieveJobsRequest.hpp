@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The ID of the file system.
+    // The file system ID.
     shared_ptr<string> fileSystemId_ {};
     // The page number.
     // 
@@ -96,7 +96,6 @@ namespace Models
     // The tiered storage type. Valid values:
     // - InfrequentAccess: IA storage class.
     // - Archive: Archive storage class.
-    // 
     // > If StorageType is not specified, data retrieval tasks of all storage types are returned.
     shared_ptr<string> storageType_ {};
   };

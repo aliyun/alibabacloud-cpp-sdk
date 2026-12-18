@@ -143,6 +143,9 @@
 #include <alibabacloud/models/DeleteLifecyclePolicyRequest.hpp>
 #include <alibabacloud/models/DeleteLifecyclePolicyResponseBody.hpp>
 #include <alibabacloud/models/DeleteLifecyclePolicyResponse.hpp>
+#include <alibabacloud/models/DeleteLifecycleRetrieveJobRequest.hpp>
+#include <alibabacloud/models/DeleteLifecycleRetrieveJobResponseBody.hpp>
+#include <alibabacloud/models/DeleteLifecycleRetrieveJobResponse.hpp>
 #include <alibabacloud/models/DeleteLogAnalysisRequest.hpp>
 #include <alibabacloud/models/DeleteLogAnalysisResponseBody.hpp>
 #include <alibabacloud/models/DeleteLogAnalysisResponse.hpp>

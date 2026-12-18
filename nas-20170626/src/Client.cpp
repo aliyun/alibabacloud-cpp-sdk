@@ -799,7 +799,7 @@ CancelFilesetQuotaResponse Client::cancelFilesetQuota(const CancelFilesetQuotaRe
 /**
  * @summary Cancels a data retrieval task that is in the active state.
  *
- * @description Only general-purpose NAS file systems support this feature.
+ * @description Only General-purpose NAS file systems support this feature.
  *
  * @param request CancelLifecycleRetrieveJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -836,7 +836,7 @@ CancelLifecycleRetrieveJobResponse Client::cancelLifecycleRetrieveJobWithOptions
 /**
  * @summary Cancels a data retrieval task that is in the active state.
  *
- * @description Only general-purpose NAS file systems support this feature.
+ * @description Only General-purpose NAS file systems support this feature.
  *
  * @param request CancelLifecycleRetrieveJobRequest
  * @return CancelLifecycleRetrieveJobResponse
@@ -3630,6 +3630,52 @@ DeleteLifecyclePolicyResponse Client::deleteLifecyclePolicyWithOptions(const Del
 DeleteLifecyclePolicyResponse Client::deleteLifecyclePolicy(const DeleteLifecyclePolicyRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteLifecyclePolicyWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a data retrieval task.
+ *
+ * @param request DeleteLifecycleRetrieveJobRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteLifecycleRetrieveJobResponse
+ */
+DeleteLifecycleRetrieveJobResponse Client::deleteLifecycleRetrieveJobWithOptions(const DeleteLifecycleRetrieveJobRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasFileSystemId()) {
+    query["FileSystemId"] = request.getFileSystemId();
+  }
+
+  if (!!request.hasJobId()) {
+    query["JobId"] = request.getJobId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteLifecycleRetrieveJob"},
+    {"version" , "2017-06-26"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteLifecycleRetrieveJobResponse>();
+}
+
+/**
+ * @summary Deletes a data retrieval task.
+ *
+ * @param request DeleteLifecycleRetrieveJobRequest
+ * @return DeleteLifecycleRetrieveJobResponse
+ */
+DeleteLifecycleRetrieveJobResponse Client::deleteLifecycleRetrieveJob(const DeleteLifecycleRetrieveJobRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteLifecycleRetrieveJobWithOptions(request, runtime);
 }
 
 /**
@@ -6939,7 +6985,7 @@ ListDirectoriesAndFilesResponse Client::listDirectoriesAndFiles(const ListDirect
 }
 
 /**
- * @summary Retrieves a list of created data retrieval tasks.
+ * @summary Queries a list of created data retrieval tasks.
  *
  * @description Only General-purpose NAS file systems support this feature.
  *
@@ -6988,7 +7034,7 @@ ListLifecycleRetrieveJobsResponse Client::listLifecycleRetrieveJobsWithOptions(c
 }
 
 /**
- * @summary Retrieves a list of created data retrieval tasks.
+ * @summary Queries a list of created data retrieval tasks.
  *
  * @description Only General-purpose NAS file systems support this feature.
  *
@@ -9059,7 +9105,7 @@ TagResourcesResponse Client::tagResources(const TagResourcesRequest &request) {
 }
 
 /**
- * @summary Deletes the specified resource tags.
+ * @summary Deletes the tags of a specified resource.
  *
  * @param request UntagResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9102,7 +9148,7 @@ UntagResourcesResponse Client::untagResourcesWithOptions(const UntagResourcesReq
 }
 
 /**
- * @summary Deletes the specified resource tags.
+ * @summary Deletes the tags of a specified resource.
  *
  * @param request UntagResourcesRequest
  * @return UntagResourcesResponse
