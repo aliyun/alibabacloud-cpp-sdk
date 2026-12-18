@@ -36,7 +36,9 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const ChannelInfos& obj) { 
         DARABONBA_PTR_TO_JSON(ChannelName, channelName_);
+        DARABONBA_PTR_TO_JSON(ChannelStatus, channelStatus_);
         DARABONBA_PTR_TO_JSON(DBClusterId, DBClusterId_);
+        DARABONBA_PTR_TO_JSON(EndpointId, endpointId_);
         DARABONBA_PTR_TO_JSON(EniId, eniId_);
         DARABONBA_PTR_TO_JSON(Notes, notes_);
         DARABONBA_PTR_TO_JSON(RegionId, regionId_);
@@ -48,7 +50,9 @@ namespace Models
       };
       friend void from_json(const Darabonba::Json& j, ChannelInfos& obj) { 
         DARABONBA_PTR_FROM_JSON(ChannelName, channelName_);
+        DARABONBA_PTR_FROM_JSON(ChannelStatus, channelStatus_);
         DARABONBA_PTR_FROM_JSON(DBClusterId, DBClusterId_);
+        DARABONBA_PTR_FROM_JSON(EndpointId, endpointId_);
         DARABONBA_PTR_FROM_JSON(EniId, eniId_);
         DARABONBA_PTR_FROM_JSON(Notes, notes_);
         DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
@@ -70,8 +74,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->channelName_ == nullptr
-        && this->DBClusterId_ == nullptr && this->eniId_ == nullptr && this->notes_ == nullptr && this->regionId_ == nullptr && this->targetDBClusterId_ == nullptr
-        && this->targetIp_ == nullptr && this->targetPort_ == nullptr && this->targetType_ == nullptr && this->vpcId_ == nullptr; };
+        && this->channelStatus_ == nullptr && this->DBClusterId_ == nullptr && this->endpointId_ == nullptr && this->eniId_ == nullptr && this->notes_ == nullptr
+        && this->regionId_ == nullptr && this->targetDBClusterId_ == nullptr && this->targetIp_ == nullptr && this->targetPort_ == nullptr && this->targetType_ == nullptr
+        && this->vpcId_ == nullptr; };
       // channelName Field Functions 
       bool hasChannelName() const { return this->channelName_ != nullptr;};
       void deleteChannelName() { this->channelName_ = nullptr;};
@@ -79,11 +84,25 @@ namespace Models
       inline ChannelInfos& setChannelName(string channelName) { DARABONBA_PTR_SET_VALUE(channelName_, channelName) };
 
 
+      // channelStatus Field Functions 
+      bool hasChannelStatus() const { return this->channelStatus_ != nullptr;};
+      void deleteChannelStatus() { this->channelStatus_ = nullptr;};
+      inline string getChannelStatus() const { DARABONBA_PTR_GET_DEFAULT(channelStatus_, "") };
+      inline ChannelInfos& setChannelStatus(string channelStatus) { DARABONBA_PTR_SET_VALUE(channelStatus_, channelStatus) };
+
+
       // DBClusterId Field Functions 
       bool hasDBClusterId() const { return this->DBClusterId_ != nullptr;};
       void deleteDBClusterId() { this->DBClusterId_ = nullptr;};
       inline string getDBClusterId() const { DARABONBA_PTR_GET_DEFAULT(DBClusterId_, "") };
       inline ChannelInfos& setDBClusterId(string DBClusterId) { DARABONBA_PTR_SET_VALUE(DBClusterId_, DBClusterId) };
+
+
+      // endpointId Field Functions 
+      bool hasEndpointId() const { return this->endpointId_ != nullptr;};
+      void deleteEndpointId() { this->endpointId_ = nullptr;};
+      inline string getEndpointId() const { DARABONBA_PTR_GET_DEFAULT(endpointId_, "") };
+      inline ChannelInfos& setEndpointId(string endpointId) { DARABONBA_PTR_SET_VALUE(endpointId_, endpointId) };
 
 
       // eniId Field Functions 
@@ -145,15 +164,21 @@ namespace Models
     protected:
       // The channel name.
       shared_ptr<string> channelName_ {};
-      // The source instance name.
+      // The channel status. Valid values:
+      // - Active: Available.
+      // - NeedRebuild: The channel is currently unavailable and needs to be rebuilt. Solution: Call CreateNetworkChannel with the same name and set RebuildIfExists to true to rebuild the channel in place. If the channel cannot be rebuilt in place, delete the channel and recreate it with all parameters.
+      shared_ptr<string> channelStatus_ {};
+      // The name of the source instance.
       shared_ptr<string> DBClusterId_ {};
-      // The ID of the elastic network interfaces (ENIs) used by the reverse access link of the network channel. The network interface controller (NIC) is used for the connection.
+      // The ID of the reverse endpoint anchored by the reverse access link of the network channel.
+      shared_ptr<string> endpointId_ {};
+      // The ID of the elastic network interface controller (NIC) used by the reverse access link of the network channel.
       shared_ptr<string> eniId_ {};
       // The remarks.
       shared_ptr<string> notes_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The target instance name.
+      // The name of the target instance.
       shared_ptr<string> targetDBClusterId_ {};
       // The IP address of the target instance.
       shared_ptr<string> targetIp_ {};

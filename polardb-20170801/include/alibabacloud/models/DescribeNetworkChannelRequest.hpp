@@ -123,9 +123,9 @@ namespace Models
   protected:
     // The channel name.
     shared_ptr<string> channelName_ {};
-    // The client token that is used to ensure the idempotence of the request. The client generates the token and ensures that it is unique across requests. The token is case-sensitive and can contain up to 64 ASCII characters.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.
     shared_ptr<string> clientToken_ {};
-    // The source instance name.
+    // The name of the source instance.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};

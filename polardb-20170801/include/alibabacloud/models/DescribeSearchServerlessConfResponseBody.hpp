@@ -123,23 +123,23 @@ namespace Models
   protected:
     // The ID of the PolarDB primary cluster to which the Search cluster belongs. This corresponds to the DBClusterId parameter in the request.
     shared_ptr<string> DBClusterId_ {};
-    // The ID of the Search cluster queried through the associated PolarDB primary cluster.
+    // The ID of the Search cluster queried through the association with the PolarDB primary cluster.
     shared_ptr<string> DBSearchClusterId_ {};
     // The unique identifier of the request, which is used to locate the request. This is not a background task ID.
     shared_ptr<string> requestId_ {};
-    // The unit is PCU, excluding defined specifications. When the feature is enabled, this value indicates the current saved upper limit of additional elastic PCUs. When the feature is disabled, this value indicates the maximum allowed additional elastic PCUs for the instance, which serves as a reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Use TraditionalScaleMaxThreshold to validate the maximum settings during modification.
+    // The upper limit of additional elastic PCUs per node, in PCUs. This value does not include defined specifications. If the feature is enabled, this value indicates the current saved upper limit of additional elastic PCUs. If the feature is disabled, this value indicates the maximum allowed additional elastic PCUs for the instance, which serves as a reference for enabling the feature. A non-zero value does not indicate that the feature is enabled. Use TraditionalScaleMaxThreshold to validate the upper limit setting during modification.
     shared_ptr<string> scaleMax_ {};
-    // The unit is PCU, excluding defined specifications. When the feature is enabled, this value indicates the current saved lower limit of additional elastic PCUs. When the feature is disabled, this value is 0. You cannot determine whether the feature is enabled based solely on this value.
+    // The lower limit of additional elastic PCUs per node, in PCUs. This value does not include defined specifications. If the feature is enabled, this value indicates the current saved lower limit of additional elastic PCUs. If the feature is disabled, this value is 0. You cannot determine whether the feature is enabled based solely on this value.
     shared_ptr<string> scaleMin_ {};
-    // The current saved CPU scale-up threshold for Search, in percentage. This field may not be returned when the feature is disabled.
+    // The current saved CPU scale-up threshold of Search, in percentage. This field may not be returned if the feature is disabled.
     shared_ptr<int32_t> serverlessRuleCpuEnlargeThreshold_ {};
-    // The current saved CPU scale-down threshold for Search, in percentage. This field may not be returned when the feature is disabled.
+    // The current saved CPU scale-down threshold of Search, in percentage. This field may not be returned if the feature is disabled.
     shared_ptr<int32_t> serverlessRuleCpuShrinkThreshold_ {};
-    // The current saved elastic sensitivity for Search. Valid values: normal: standard. flexible: sensitive. This field may not be returned when the feature is disabled.
+    // The current saved elastic sensitivity of Search. Valid values: normal: Standard. flexible: Sensitive. This field may not be returned if the feature is disabled.
     shared_ptr<string> serverlessRuleMode_ {};
     // The enabling status of Search Serverless. A value of 1 indicates that the feature is enabled. A value of 0 indicates that the feature is disabled or not enabled. This field does not indicate the current PCU usage or the execution status of background tasks.
     shared_ptr<string> switchs_ {};
-    // The maximum allowed additional elastic PCUs for the current instance, in PCUs, excluding defined specifications. This value is returned regardless of whether the feature is enabled or disabled. It is used to validate ScaleMax and does not represent the current settings or actual usage. The value is dynamically determined by global configurations, customer UID policy, and instance configurations, with instance configurations having the highest priority.
+    // The maximum allowed additional elastic PCUs for the current instance, in PCUs. This value does not include defined specifications. This value is returned regardless of whether the feature is enabled or disabled. It is used to validate ScaleMax and does not represent the current configuration value or actual usage. The value is dynamically determined based on global configurations, customer UID policies, and instance configurations. Instance configurations have the highest priority.
     shared_ptr<string> traditionalScaleMaxThreshold_ {};
   };
 

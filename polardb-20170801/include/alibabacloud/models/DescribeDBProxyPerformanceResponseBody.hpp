@@ -269,18 +269,18 @@ namespace Models
 
 
   protected:
-    // The ID of the cluster.
+    // The ID of the database cluster.
     shared_ptr<string> DBClusterId_ {};
-    // The type of the database engine.
+    // The compatible database type.
     shared_ptr<string> DBType_ {};
-    // The version of the database engine.
+    // The compatible database version.
     shared_ptr<string> DBVersion_ {};
-    // The end time of the query. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+    // The end time of the query. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format and displayed in UTC.
     shared_ptr<string> endTime_ {};
     shared_ptr<DescribeDBProxyPerformanceResponseBody::PerformanceKeys> performanceKeys_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The start time of the query. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+    // The start time of the query. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format and displayed in UTC.
     shared_ptr<string> startTime_ {};
   };
 

@@ -16,9 +16,11 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ChannelName, channelName_);
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(DBClusterId, DBClusterId_);
+      DARABONBA_PTR_TO_JSON(EndpointId, endpointId_);
       DARABONBA_PTR_TO_JSON(Notes, notes_);
       DARABONBA_PTR_TO_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_TO_JSON(OwnerId, ownerId_);
+      DARABONBA_PTR_TO_JSON(RebuildIfExists, rebuildIfExists_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
@@ -33,9 +35,11 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ChannelName, channelName_);
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(DBClusterId, DBClusterId_);
+      DARABONBA_PTR_FROM_JSON(EndpointId, endpointId_);
       DARABONBA_PTR_FROM_JSON(Notes, notes_);
       DARABONBA_PTR_FROM_JSON(OwnerAccount, ownerAccount_);
       DARABONBA_PTR_FROM_JSON(OwnerId, ownerId_);
+      DARABONBA_PTR_FROM_JSON(RebuildIfExists, rebuildIfExists_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerAccount, resourceOwnerAccount_);
@@ -58,9 +62,10 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->channelName_ == nullptr
-        && this->clientToken_ == nullptr && this->DBClusterId_ == nullptr && this->notes_ == nullptr && this->ownerAccount_ == nullptr && this->ownerId_ == nullptr
-        && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->securityGroupId_ == nullptr
-        && this->targetDBClusterId_ == nullptr && this->targetIp_ == nullptr && this->targetPort_ == nullptr && this->vpcId_ == nullptr; };
+        && this->clientToken_ == nullptr && this->DBClusterId_ == nullptr && this->endpointId_ == nullptr && this->notes_ == nullptr && this->ownerAccount_ == nullptr
+        && this->ownerId_ == nullptr && this->rebuildIfExists_ == nullptr && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->resourceOwnerAccount_ == nullptr
+        && this->resourceOwnerId_ == nullptr && this->securityGroupId_ == nullptr && this->targetDBClusterId_ == nullptr && this->targetIp_ == nullptr && this->targetPort_ == nullptr
+        && this->vpcId_ == nullptr; };
     // channelName Field Functions 
     bool hasChannelName() const { return this->channelName_ != nullptr;};
     void deleteChannelName() { this->channelName_ = nullptr;};
@@ -82,6 +87,13 @@ namespace Models
     inline CreateNetworkChannelRequest& setDBClusterId(string DBClusterId) { DARABONBA_PTR_SET_VALUE(DBClusterId_, DBClusterId) };
 
 
+    // endpointId Field Functions 
+    bool hasEndpointId() const { return this->endpointId_ != nullptr;};
+    void deleteEndpointId() { this->endpointId_ = nullptr;};
+    inline string getEndpointId() const { DARABONBA_PTR_GET_DEFAULT(endpointId_, "") };
+    inline CreateNetworkChannelRequest& setEndpointId(string endpointId) { DARABONBA_PTR_SET_VALUE(endpointId_, endpointId) };
+
+
     // notes Field Functions 
     bool hasNotes() const { return this->notes_ != nullptr;};
     void deleteNotes() { this->notes_ = nullptr;};
@@ -101,6 +113,13 @@ namespace Models
     void deleteOwnerId() { this->ownerId_ = nullptr;};
     inline int64_t getOwnerId() const { DARABONBA_PTR_GET_DEFAULT(ownerId_, 0L) };
     inline CreateNetworkChannelRequest& setOwnerId(int64_t ownerId) { DARABONBA_PTR_SET_VALUE(ownerId_, ownerId) };
+
+
+    // rebuildIfExists Field Functions 
+    bool hasRebuildIfExists() const { return this->rebuildIfExists_ != nullptr;};
+    void deleteRebuildIfExists() { this->rebuildIfExists_ = nullptr;};
+    inline bool getRebuildIfExists() const { DARABONBA_PTR_GET_DEFAULT(rebuildIfExists_, false) };
+    inline CreateNetworkChannelRequest& setRebuildIfExists(bool rebuildIfExists) { DARABONBA_PTR_SET_VALUE(rebuildIfExists_, rebuildIfExists) };
 
 
     // regionId Field Functions 
@@ -167,35 +186,39 @@ namespace Models
 
 
   protected:
-    // The name of the network channel. The name can contain lowercase letters, digits, and underscores (_). It must start and end with a letter or digit, and cannot exceed 64 characters.
+    // The name of the network channel. The name can contain lowercase letters, digits, and underscores (_). It must start and end with a letter or a digit, and can be up to 64 characters in length.
     // 
     // This parameter is required.
     shared_ptr<string> channelName_ {};
-    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. The token is generated by the client and must be unique across requests. It is case-sensitive and cannot exceed 64 ASCII characters.
+    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the token on the client side. The token must be unique across different requests and is case-sensitive. The token can contain up to 64 ASCII characters.
     shared_ptr<string> clientToken_ {};
-    // The source instance name.
+    // The name of the source instance.
     // 
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
-    // The remarks.
+    // The managed reverse endpoint. This parameter is used only in reverse access scenarios for self-managed ECS instances.
+    shared_ptr<string> endpointId_ {};
+    // The description.
     shared_ptr<string> notes_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
+    // Specifies whether to rebuild an existing channel in place if a channel with the same name already exists. Default value: false. If a channel with the same name already exists and this parameter is set to false, the InvalidChannelName.Existed error is returned. If this parameter is set to true, the existing channel is rebuilt in place. The rebuild retains the existing type and destination configurations of the channel, and no destination-related parameters are accepted.
+    shared_ptr<bool> rebuildIfExists_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The security group associated when creating a reverse endpoint for the first time in the VPC.
+    // The security group that is associated when the first reverse endpoint is created in the VPC.
     shared_ptr<string> securityGroupId_ {};
-    // The target instance name.
+    // The name of the target instance.
     shared_ptr<string> targetDBClusterId_ {};
     // The IP address of the target instance.
     shared_ptr<string> targetIp_ {};
     // The port of the target instance.
     shared_ptr<string> targetPort_ {};
-    // The ID of the VPC where the access endpoint resides.
+    // The ID of the VPC to which the endpoint belongs.
     shared_ptr<string> vpcId_ {};
   };
 
