@@ -35,6 +35,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(JobType, jobType_);
       DARABONBA_PTR_TO_JSON(Options, options_);
       DARABONBA_PTR_TO_JSON(Priority, priority_);
+      DARABONBA_PTR_TO_JSON(ProfileSpec, profileSpec_);
       DARABONBA_PTR_TO_JSON(ResourceId, resourceId_);
       DARABONBA_PTR_TO_JSON(SchedulingStrategy, schedulingStrategy_);
       DARABONBA_PTR_TO_JSON(Settings, settings_);
@@ -64,6 +65,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(JobType, jobType_);
       DARABONBA_PTR_FROM_JSON(Options, options_);
       DARABONBA_PTR_FROM_JSON(Priority, priority_);
+      DARABONBA_PTR_FROM_JSON(ProfileSpec, profileSpec_);
       DARABONBA_PTR_FROM_JSON(ResourceId, resourceId_);
       DARABONBA_PTR_FROM_JSON(SchedulingStrategy, schedulingStrategy_);
       DARABONBA_PTR_FROM_JSON(Settings, settings_);
@@ -155,12 +157,12 @@ namespace Models
 
     protected:
       // The default routing. Valid values:
-      // - eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.
-      // - eth1: uses elastic network interfaces (ENIs) to access external networks through the private gateway. For more information about the configuration method, see [Configure a DSW instance to access the Internet through a dedicated public gateway](https://help.aliyun.com/document_detail/2525343.html).
+      // - eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
+      // - eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway. For more information about the configuration method, see [Configure a DSW instance to access the Internet through a dedicated public gateway](https://help.aliyun.com/document_detail/2525343.html).
       shared_ptr<string> defaultRoute_ {};
       // The extended CIDR blocks.
       // - If the vSwitch ID is empty, this parameter is optional and the system automatically retrieves all CIDR blocks under the VPC.
-      // - If the vSwitch ID is not empty, this parameter is required. Specify all CIDR blocks under the VPC.
+      // - If the vSwitch ID is not empty, this parameter is required. We recommend that you specify all CIDR blocks under the VPC.
       shared_ptr<vector<string>> extendedCIDRs_ {};
       // The ID of the user security group.
       shared_ptr<string> securityGroupId_ {};
@@ -170,6 +172,142 @@ namespace Models
       shared_ptr<string> switchId_ {};
       // The ID of the user VPC.
       shared_ptr<string> vpcId_ {};
+    };
+
+    class ProfileSpec : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const ProfileSpec& obj) { 
+        DARABONBA_PTR_TO_JSON(Modules, modules_);
+        DARABONBA_PTR_TO_JSON(WindowSeconds, windowSeconds_);
+      };
+      friend void from_json(const Darabonba::Json& j, ProfileSpec& obj) { 
+        DARABONBA_PTR_FROM_JSON(Modules, modules_);
+        DARABONBA_PTR_FROM_JSON(WindowSeconds, windowSeconds_);
+      };
+      ProfileSpec() = default ;
+      ProfileSpec(const ProfileSpec &) = default ;
+      ProfileSpec(ProfileSpec &&) = default ;
+      ProfileSpec(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~ProfileSpec() = default ;
+      ProfileSpec& operator=(const ProfileSpec &) = default ;
+      ProfileSpec& operator=(ProfileSpec &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class Modules : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Modules& obj) { 
+          DARABONBA_PTR_TO_JSON(Name, name_);
+          DARABONBA_PTR_TO_JSON(Params, params_);
+        };
+        friend void from_json(const Darabonba::Json& j, Modules& obj) { 
+          DARABONBA_PTR_FROM_JSON(Name, name_);
+          DARABONBA_PTR_FROM_JSON(Params, params_);
+        };
+        Modules() = default ;
+        Modules(const Modules &) = default ;
+        Modules(Modules &&) = default ;
+        Modules(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Modules() = default ;
+        Modules& operator=(const Modules &) = default ;
+        Modules& operator=(Modules &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class Params : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Params& obj) { 
+            DARABONBA_PTR_TO_JSON(Key, key_);
+            DARABONBA_PTR_TO_JSON(Value, value_);
+          };
+          friend void from_json(const Darabonba::Json& j, Params& obj) { 
+            DARABONBA_PTR_FROM_JSON(Key, key_);
+            DARABONBA_PTR_FROM_JSON(Value, value_);
+          };
+          Params() = default ;
+          Params(const Params &) = default ;
+          Params(Params &&) = default ;
+          Params(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Params() = default ;
+          Params& operator=(const Params &) = default ;
+          Params& operator=(Params &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->key_ == nullptr
+        && this->value_ == nullptr; };
+          // key Field Functions 
+          bool hasKey() const { return this->key_ != nullptr;};
+          void deleteKey() { this->key_ = nullptr;};
+          inline string getKey() const { DARABONBA_PTR_GET_DEFAULT(key_, "") };
+          inline Params& setKey(string key) { DARABONBA_PTR_SET_VALUE(key_, key) };
+
+
+          // value Field Functions 
+          bool hasValue() const { return this->value_ != nullptr;};
+          void deleteValue() { this->value_ = nullptr;};
+          inline string getValue() const { DARABONBA_PTR_GET_DEFAULT(value_, "") };
+          inline Params& setValue(string value) { DARABONBA_PTR_SET_VALUE(value_, value) };
+
+
+        protected:
+          // The name of the module parameter. The name must be unique within the same module.
+          shared_ptr<string> key_ {};
+          // The value of the module parameter that corresponds to the key. The value constraints for the collection configuration are validated by DLC Service.
+          shared_ptr<string> value_ {};
+        };
+
+        virtual bool empty() const override { return this->name_ == nullptr
+        && this->params_ == nullptr; };
+        // name Field Functions 
+        bool hasName() const { return this->name_ != nullptr;};
+        void deleteName() { this->name_ = nullptr;};
+        inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+        inline Modules& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+        // params Field Functions 
+        bool hasParams() const { return this->params_ != nullptr;};
+        void deleteParams() { this->params_ = nullptr;};
+        inline const vector<Modules::Params> & getParams() const { DARABONBA_PTR_GET_CONST(params_, vector<Modules::Params>) };
+        inline vector<Modules::Params> getParams() { DARABONBA_PTR_GET(params_, vector<Modules::Params>) };
+        inline Modules& setParams(const vector<Modules::Params> & params) { DARABONBA_PTR_SET_VALUE(params_, params) };
+        inline Modules& setParams(vector<Modules::Params> && params) { DARABONBA_PTR_SET_RVALUE(params_, params) };
+
+
+      protected:
+        // The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
+        shared_ptr<string> name_ {};
+        // The list of module parameters. You can configure module parameters for gpu-kernel.
+        shared_ptr<vector<Modules::Params>> params_ {};
+      };
+
+      virtual bool empty() const override { return this->modules_ == nullptr
+        && this->windowSeconds_ == nullptr; };
+      // modules Field Functions 
+      bool hasModules() const { return this->modules_ != nullptr;};
+      void deleteModules() { this->modules_ = nullptr;};
+      inline const vector<ProfileSpec::Modules> & getModules() const { DARABONBA_PTR_GET_CONST(modules_, vector<ProfileSpec::Modules>) };
+      inline vector<ProfileSpec::Modules> getModules() { DARABONBA_PTR_GET(modules_, vector<ProfileSpec::Modules>) };
+      inline ProfileSpec& setModules(const vector<ProfileSpec::Modules> & modules) { DARABONBA_PTR_SET_VALUE(modules_, modules) };
+      inline ProfileSpec& setModules(vector<ProfileSpec::Modules> && modules) { DARABONBA_PTR_SET_RVALUE(modules_, modules) };
+
+
+      // windowSeconds Field Functions 
+      bool hasWindowSeconds() const { return this->windowSeconds_ != nullptr;};
+      void deleteWindowSeconds() { this->windowSeconds_ = nullptr;};
+      inline int32_t getWindowSeconds() const { DARABONBA_PTR_GET_DEFAULT(windowSeconds_, 0) };
+      inline ProfileSpec& setWindowSeconds(int32_t windowSeconds) { DARABONBA_PTR_SET_VALUE(windowSeconds_, windowSeconds) };
+
+
+    protected:
+      // The list of collection modules. If omitted, cpu-stack and gpu-kernel are used. When specifying a module, you must provide Name. When specifying parameters, you must provide both Key and Value.
+      shared_ptr<vector<ProfileSpec::Modules>> modules_ {};
+      // The capture window for Continuous, in seconds. Valid values: 5 to 300. Default value: 30.
+      shared_ptr<int32_t> windowSeconds_ {};
     };
 
     class DataSources : public Darabonba::Model {
@@ -287,23 +425,23 @@ namespace Models
       shared_ptr<string> accessPointId_ {};
       // The ID of the data source. <props="china">For more information about how to view the data source ID, see [ListDatasets](https://help.aliyun.com/document_detail/457222.html).
       shared_ptr<string> dataSourceId_ {};
-      // The dataset version.
+      // The version of the dataset.
       shared_ptr<string> dataSourceVersion_ {};
-      // Specifies whether to enable the cache service for this data source. This parameter takes effect only when the cluster supports it and a resource group is configured.
+      // Specifies whether to enable the cache service for this data source. This parameter takes effect only when the cluster supports the cache service and a resource group is configured.
       shared_ptr<bool> enableCache_ {};
-      // The permissions when the dataset is mounted. Valid values:
-      // - RO: read-only mount.
-      // - RW: read/write mount.
+      // The access permissions when the dataset is mounted. Valid values:
+      // - RO: Read-only.
+      // - RW: Read and write.
       shared_ptr<string> mountAccess_ {};
-      // The path to be mounted for this job. This parameter is optional. By default, the mount path in the data source is used.
+      // The path to be mounted for this job. This parameter is optional. By default, the mount path in the data source configuration is used.
       shared_ptr<string> mountPath_ {};
-      // The custom dataset mount property. Currently, only OSS is supported.
+      // The mount property of the custom dataset. Currently, only OSS is supported.
       shared_ptr<string> options_ {};
-      // The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication is enabled.
+      // The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication are enabled.
       shared_ptr<string> roleArn_ {};
-      // The role chain, which is a JSON-formatted string. Example: [{"roleType":"service","roleArn":"acs:ram::cloud product resource account UID:role/xxxtodlcrole","assumeRoleFor":"cloud product resource account UID"},{"roleType":"user","roleArn":"acs:ram::cloud product service account UID:role/roletoassumecustomerrole"},{"roleType":"service","roleArn":"acs:ram::end user UID:role/use-bmcpfs-access-ap-role","assumeRoleFor":"end user UID"}]
+      // The role chain. The value is a JSON-formatted string. Example: [{"roleType":"service","roleArn":"acs:ram::Cloud service resource account UID:role/xxxtodlcrole","assumeRoleFor":"Cloud service resource account UID"},{"roleType":"user","roleArn":"acs:ram::Cloud service account UID:role/roletoassumecustomerrole"},{"roleType":"service","roleArn":"acs:ram::End user UID:role/use-bmcpfs-access-ap-role","assumeRoleFor":"End user UID"}]
       shared_ptr<string> roleChain_ {};
-      // The path of the data source.
+      // The URI of the data source.
       shared_ptr<string> uri_ {};
     };
 
@@ -358,7 +496,7 @@ namespace Models
       shared_ptr<string> key_ {};
       // The value of the environment variable.
       shared_ptr<string> value_ {};
-      // The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.
+      // The visibility of the environment variable. Valid values: public and private.
       shared_ptr<string> visible_ {};
     };
 
@@ -433,7 +571,7 @@ namespace Models
       shared_ptr<string> codeSourceId_ {};
       // The commit ID of the code to be downloaded for this job. This parameter is optional. By default, the commit ID configured in the code source is used.
       shared_ptr<string> commit_ {};
-      // Specifies whether the MountPath configured in access code source is a shared cloud storage path. If this parameter is set to true, the system enables code clone optimization. In multi-node job scenarios, the clone operation is performed on only one node, and other nodes can directly access access code through the shared cloud storage path.
+      // Specifies whether the MountPath configured in CodeSource is a shared cloud storage path. If the value is true, the backend enables code clone optimization. In multi-node job scenarios, the clone operation is executed on only one node, and other nodes can directly access the code through the shared cloud storage path.
       shared_ptr<bool> isSharedMountPath_ {};
       // The path to be mounted for this job. This parameter is optional. By default, the mount path configured in the code source is used.
       shared_ptr<string> mountPath_ {};
@@ -443,9 +581,9 @@ namespace Models
         && this->codeSource_ == nullptr && this->credentialConfig_ == nullptr && this->customEnvs_ == nullptr && this->dataSources_ == nullptr && this->debuggerConfigContent_ == nullptr
         && this->description_ == nullptr && this->displayName_ == nullptr && this->dryRun_ == nullptr && this->elasticSpec_ == nullptr && this->envs_ == nullptr
         && this->jobMaxRunningTimeMinutes_ == nullptr && this->jobSpecs_ == nullptr && this->jobType_ == nullptr && this->options_ == nullptr && this->priority_ == nullptr
-        && this->resourceId_ == nullptr && this->schedulingStrategy_ == nullptr && this->settings_ == nullptr && this->successPolicy_ == nullptr && this->templateId_ == nullptr
-        && this->templateVersion_ == nullptr && this->thirdpartyLibDir_ == nullptr && this->thirdpartyLibs_ == nullptr && this->userCommand_ == nullptr && this->userVpc_ == nullptr
-        && this->workspaceId_ == nullptr; };
+        && this->profileSpec_ == nullptr && this->resourceId_ == nullptr && this->schedulingStrategy_ == nullptr && this->settings_ == nullptr && this->successPolicy_ == nullptr
+        && this->templateId_ == nullptr && this->templateVersion_ == nullptr && this->thirdpartyLibDir_ == nullptr && this->thirdpartyLibs_ == nullptr && this->userCommand_ == nullptr
+        && this->userVpc_ == nullptr && this->workspaceId_ == nullptr; };
     // accessibility Field Functions 
     bool hasAccessibility() const { return this->accessibility_ != nullptr;};
     void deleteAccessibility() { this->accessibility_ = nullptr;};
@@ -572,6 +710,15 @@ namespace Models
     inline CreateJobRequest& setPriority(int32_t priority) { DARABONBA_PTR_SET_VALUE(priority_, priority) };
 
 
+    // profileSpec Field Functions 
+    bool hasProfileSpec() const { return this->profileSpec_ != nullptr;};
+    void deleteProfileSpec() { this->profileSpec_ = nullptr;};
+    inline const CreateJobRequest::ProfileSpec & getProfileSpec() const { DARABONBA_PTR_GET_CONST(profileSpec_, CreateJobRequest::ProfileSpec) };
+    inline CreateJobRequest::ProfileSpec getProfileSpec() { DARABONBA_PTR_GET(profileSpec_, CreateJobRequest::ProfileSpec) };
+    inline CreateJobRequest& setProfileSpec(const CreateJobRequest::ProfileSpec & profileSpec) { DARABONBA_PTR_SET_VALUE(profileSpec_, profileSpec) };
+    inline CreateJobRequest& setProfileSpec(CreateJobRequest::ProfileSpec && profileSpec) { DARABONBA_PTR_SET_RVALUE(profileSpec_, profileSpec) };
+
+
     // resourceId Field Functions 
     bool hasResourceId() const { return this->resourceId_ != nullptr;};
     void deleteResourceId() { this->resourceId_ = nullptr;};
@@ -657,10 +804,10 @@ namespace Models
 
   protected:
     // The visibility of the job. Valid values:
-    // - PUBLIC: Visible to all users in the workspace.
-    // - PRIVATE: Visible only to you and administrators in the workspace.
+    // - PUBLIC: The job is visible to all users in the workspace.
+    // - PRIVATE: The job is visible only to you and administrators in the workspace.
     shared_ptr<string> accessibility_ {};
-    // The code source used by this job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to the local directory of the container.
+    // The code source used by this job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to a local directory in the container.
     shared_ptr<CreateJobRequest::CodeSource> codeSource_ {};
     // The access credential configuration.
     shared_ptr<CredentialConfig> credentialConfig_ {};
@@ -668,11 +815,11 @@ namespace Models
     shared_ptr<vector<CreateJobRequest::CustomEnvs>> customEnvs_ {};
     // The list of data sources used for job execution.
     shared_ptr<vector<CreateJobRequest::DataSources>> dataSources_ {};
-    // This parameter is not supported. Ignore this parameter.
+    // This parameter is not supported and can be ignored.
     shared_ptr<string> debuggerConfigContent_ {};
-    // The description of the task.
+    // The description of the job.
     shared_ptr<string> description_ {};
-    // The name of the job. The naming conventions are as follows:
+    // The name of the job. The name must meet the following requirements:
     // - The name can be up to 256 characters in length.
     // - The name can contain digits, letters, underscores (_), periods (.), and hyphens (-).
     // 
@@ -680,7 +827,7 @@ namespace Models
     shared_ptr<string> displayName_ {};
     // Specifies whether to enable dry run mode.
     shared_ptr<bool> dryRun_ {};
-    // This parameter is not supported. Ignore this parameter.
+    // This parameter is not supported and can be ignored.
     shared_ptr<JobElasticSpec> elasticSpec_ {};
     // The environment variable configuration.
     shared_ptr<map<string, string>> envs_ {};
@@ -705,28 +852,29 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> jobType_ {};
-    // The additional configuration for this node. You can use this parameter to adjust the behavior of mounted data sources. For example, if the node mounts an OSS data source, you can set this parameter to `fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16` to overwrite the default parameter settings of JindoFS.
+    // The additional parameter settings for the node. You can use this parameter to adjust the behavior of mounted data sources. For example, if the node mounts an OSS data source, you can set this parameter to `fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16` to overwrite the default JindoFS parameters.
     shared_ptr<string> options_ {};
     // The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.
-    // 
-    // - 1: the lowest priority.
-    // - 9: the highest priority.
+    // - 1: The lowest priority.
+    // - 9: The highest priority.
     shared_ptr<int32_t> priority_ {};
+    // Enables GPU profiling. If an empty object is passed, the default continuous collection configuration is used.
+    shared_ptr<CreateJobRequest::ProfileSpec> profileSpec_ {};
     // The ID of the resource group. This parameter is optional.
     // - If this parameter is left empty, the job is submitted to the public resource group.
-    // - If the current workspace is attached to a resource quota, you can specify the corresponding resource quota ID here. For details on how to query the resource quota ID, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
+    // - If a resource quota is bound to the current workspace, you can specify the corresponding resource quota ID here. For more information about how to query the resource quota ID, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
     shared_ptr<string> resourceId_ {};
     // The scheduling strategy.
     shared_ptr<string> schedulingStrategy_ {};
     // The additional parameter settings for the job.
     shared_ptr<JobSettings> settings_ {};
     // The success policy for distributed multi-node jobs. Currently, only multi-node TensorFlow jobs are supported. Valid values:
-    // - ChiefWorker: the entire job is considered successful as long as the chief pod ends successfully.
-    // - AllWorkers (default): the entire job is considered successful only when all worker pods succeed.
+    // - ChiefWorker: The job is considered successful when the chief pod finishes successfully.
+    // - AllWorkers: The job is considered successful only when all worker pods finish successfully. This is the default value.
     shared_ptr<string> successPolicy_ {};
-    // The ID of the task template.
+    // The ID of the job template.
     shared_ptr<string> templateId_ {};
-    // The version of the task template.
+    // The version of the job template.
     shared_ptr<int32_t> templateVersion_ {};
     // The name of the folder where the Python third-party library file (requirements.txt) is located. Before each node runs the specified UserCommand, PAI-DLC retrieves the requirements.txt file from the specified folder and runs the `pip install -r` command to install the libraries.
     shared_ptr<string> thirdpartyLibDir_ {};
@@ -736,7 +884,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> userCommand_ {};
-    // The user VPC configuration.
+    // The VPC configuration of the user.
     shared_ptr<CreateJobRequest::UserVpc> userVpc_ {};
     // The ID of the workspace. <props="china">For more information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
     shared_ptr<string> workspaceId_ {};

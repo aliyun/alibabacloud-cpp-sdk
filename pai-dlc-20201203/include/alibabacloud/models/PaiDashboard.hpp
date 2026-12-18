@@ -28,6 +28,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ImportStatus, importStatus_);
       DARABONBA_PTR_TO_JSON(NasDataSourceId, nasDataSourceId_);
       DARABONBA_PTR_TO_JSON(NasPath, nasPath_);
+      DARABONBA_PTR_TO_JSON(NasUri, nasUri_);
       DARABONBA_PTR_TO_JSON(PodResources, podResources_);
       DARABONBA_PTR_TO_JSON(Priority, priority_);
       DARABONBA_PTR_TO_JSON(PrivateIp, privateIp_);
@@ -66,6 +67,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ImportStatus, importStatus_);
       DARABONBA_PTR_FROM_JSON(NasDataSourceId, nasDataSourceId_);
       DARABONBA_PTR_FROM_JSON(NasPath, nasPath_);
+      DARABONBA_PTR_FROM_JSON(NasUri, nasUri_);
       DARABONBA_PTR_FROM_JSON(PodResources, podResources_);
       DARABONBA_PTR_FROM_JSON(Priority, priority_);
       DARABONBA_PTR_FROM_JSON(PrivateIp, privateIp_);
@@ -106,11 +108,12 @@ namespace Models
     virtual bool empty() const override { return this->dashboardId_ == nullptr
         && this->displayName_ == nullptr && this->enablePublicIngest_ == nullptr && this->failureReason_ == nullptr && this->importAllowlist_ == nullptr && this->importFailureReason_ == nullptr
         && this->importMountSummary_ == nullptr && this->importMounts_ == nullptr && this->importStatus_ == nullptr && this->nasDataSourceId_ == nullptr && this->nasPath_ == nullptr
-        && this->podResources_ == nullptr && this->priority_ == nullptr && this->privateIp_ == nullptr && this->publicEipId_ == nullptr && this->publicGatewayId_ == nullptr
-        && this->publicGatewayType_ == nullptr && this->publicIngestEndpoint_ == nullptr && this->publicIngestPort_ == nullptr && this->publicIngestReason_ == nullptr && this->publicIngestStatus_ == nullptr
-        && this->publicIngestUrl_ == nullptr && this->publicPort_ == nullptr && this->quotaId_ == nullptr && this->revision_ == nullptr && this->sdkPort_ == nullptr
-        && this->sdkServiceName_ == nullptr && this->securityGroupId_ == nullptr && this->status_ == nullptr && this->vSwitchId_ == nullptr && this->vpcDomainIngestUrl_ == nullptr
-        && this->vpcId_ == nullptr && this->vpcIngestUrl_ == nullptr && this->webPort_ == nullptr && this->webUrl_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->nasUri_ == nullptr && this->podResources_ == nullptr && this->priority_ == nullptr && this->privateIp_ == nullptr && this->publicEipId_ == nullptr
+        && this->publicGatewayId_ == nullptr && this->publicGatewayType_ == nullptr && this->publicIngestEndpoint_ == nullptr && this->publicIngestPort_ == nullptr && this->publicIngestReason_ == nullptr
+        && this->publicIngestStatus_ == nullptr && this->publicIngestUrl_ == nullptr && this->publicPort_ == nullptr && this->quotaId_ == nullptr && this->revision_ == nullptr
+        && this->sdkPort_ == nullptr && this->sdkServiceName_ == nullptr && this->securityGroupId_ == nullptr && this->status_ == nullptr && this->vSwitchId_ == nullptr
+        && this->vpcDomainIngestUrl_ == nullptr && this->vpcId_ == nullptr && this->vpcIngestUrl_ == nullptr && this->webPort_ == nullptr && this->webUrl_ == nullptr
+        && this->workspaceId_ == nullptr; };
     // dashboardId Field Functions 
     bool hasDashboardId() const { return this->dashboardId_ != nullptr;};
     void deleteDashboardId() { this->dashboardId_ = nullptr;};
@@ -192,6 +195,13 @@ namespace Models
     void deleteNasPath() { this->nasPath_ = nullptr;};
     inline string getNasPath() const { DARABONBA_PTR_GET_DEFAULT(nasPath_, "") };
     inline PaiDashboard& setNasPath(string nasPath) { DARABONBA_PTR_SET_VALUE(nasPath_, nasPath) };
+
+
+    // nasUri Field Functions 
+    bool hasNasUri() const { return this->nasUri_ != nullptr;};
+    void deleteNasUri() { this->nasUri_ = nullptr;};
+    inline string getNasUri() const { DARABONBA_PTR_GET_DEFAULT(nasUri_, "") };
+    inline PaiDashboard& setNasUri(string nasUri) { DARABONBA_PTR_SET_VALUE(nasUri_, nasUri) };
 
 
     // podResources Field Functions 
@@ -376,47 +386,49 @@ namespace Models
     shared_ptr<string> dashboardId_ {};
     // The user-specified name of the instance.
     shared_ptr<string> displayName_ {};
-    // Specifies whether to request to enable public network write access. This does not mean that the public network ingress is ready.
+    // Specifies whether to request enabling public network write access. This does not mean that the public network endpoint is ready.
     shared_ptr<bool> enablePublicIngest_ {};
-    // The reason for the failure of the instance operation or resource preparation. This parameter is returned only when a failure occurs.
+    // The reason for the instance operation or resource preparation failure. This is returned only when a failure occurs.
     shared_ptr<string> failureReason_ {};
-    // The server-side import path whitelist. Only the GetPaiDashboard operation returns the whitelist details. An empty array disables path import.
+    // The server-side import path whitelist. Whitelist details are returned only by GetPaiDashboard. An empty array disables path import.
     shared_ptr<vector<string>> importAllowlist_ {};
-    // The reason why the import configuration is not completed or has been rolled back.
+    // The reason why the import configuration is incomplete or rolled back.
     shared_ptr<string> importFailureReason_ {};
-    // The summary of import mounts, including the count, dataset type, and publish status.
+    // The import mount summary, including the count, storage type, and publish status.
     shared_ptr<PaiDashboardImportMountSummary> importMountSummary_ {};
-    // The read-only mounts and container paths. Only the GetPaiDashboard operation returns the mount details.
+    // The read-only mounts and container paths. Mount details are returned only by GetPaiDashboard.
     shared_ptr<vector<PaiDashboardImportMount>> importMounts_ {};
-    // The status of the import configuration. A value of Published indicates that the configuration has been published to the workload.
+    // The import configuration status. A value of Published indicates that the configuration has been published to the workload.
     shared_ptr<string> importStatus_ {};
-    // The ID of the Network Attached Storage (NAS) data source used for persistence within the workspace.
+    // The ID of the NAS data source used for persistence in the workspace.
     shared_ptr<string> nasDataSourceId_ {};
     // The absolute subdirectory in NAS dedicated to the instance.
     shared_ptr<string> nasPath_ {};
+    // The direct mount URI for the home directory. This is returned by GetPaiDashboard when URI direct mounting is used.
+    shared_ptr<string> nasUri_ {};
     // The resource configuration for a single pod.
     shared_ptr<PaiDashboardPodResources> podResources_ {};
-    // The priority of the quota queue for the Dashboard. Valid values: 1 to 9. If not specified, the default value is 9.
+    // The quota queue priority of the Dashboard. Valid values: 1 to 9. Default value: 9.
     shared_ptr<int32_t> priority_ {};
-    // The private IP address of the network interface for the current instance in the user VPC. This IP address may change when the pod is rebuilt.
+    // The private IP address of the current instance in the user VPC. This may change when the pod is rebuilt.
     shared_ptr<string> privateIp_ {};
     // The ID of the elastic IP address (EIP) in NAT mode.
     shared_ptr<string> publicEipId_ {};
-    // The ID of the configured NAT gateway or public Network Load Balancer (NLB).
+    // The ID of the configured NAT gateway or public NLB.
     shared_ptr<string> publicGatewayId_ {};
     // The public network access method, which can be NAT or NLB. Default value: NLB.
     shared_ptr<string> publicGatewayType_ {};
-    // The verified public network forwarding endpoint, which can be a NAT public IP address or an NLB domain name. This parameter is used for troubleshooting.
+    // The verified public network forwarding endpoint, which can be the public IP address of the NAT gateway or the NLB domain name. This is used for troubleshooting.
     shared_ptr<string> publicIngestEndpoint_ {};
-    // The effective public network access port, including the result of automatic allocation.
+    // The effective public network access port, including the automatically allocated port.
     shared_ptr<int32_t> publicIngestPort_ {};
-    // The supplementary description of the public network write status, which can be used to troubleshoot the cause of the unready state.
+    // The supplementary description of the public network write status, which can be used to troubleshoot the cause of the not-ready state.
     shared_ptr<string> publicIngestReason_ {};
     // The public network write status. Valid values: Disabled, Pending, Invalid, and Ready.
     shared_ptr<string> publicIngestStatus_ {};
-    // The full HTTPS URL for public network access. This parameter is returned only when the public network listener, certificate, source restriction, and routing are all ready.
+    // The full HTTPS URL for public network access. This is returned only when the public network listener, certificate, source restrictions, and routing are all ready.
     shared_ptr<string> publicIngestUrl_ {};
-    // The public port requested in the configuration. A value of 0 indicates automatic allocation.
+    // The requested public port in the configuration. A value of 0 indicates automatic allocation.
     shared_ptr<int32_t> publicPort_ {};
     // The ID of the quota used by the instance.
     shared_ptr<string> quotaId_ {};
@@ -432,15 +444,15 @@ namespace Models
     shared_ptr<string> status_ {};
     // The ID of the vSwitch used by the instance.
     shared_ptr<string> vSwitchId_ {};
-    // The private DNS write URL for the Dashboard SDK. This parameter is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.
+    // The private DNS write URL for the Dashboard SDK. This is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.
     shared_ptr<string> vpcDomainIngestUrl_ {};
     // The ID of the virtual private cloud (VPC) to which the instance belongs.
     shared_ptr<string> vpcId_ {};
-    // The full HTTPS URL for VPC SDK write operations.
+    // The full HTTPS URL for VPC SDK write access.
     shared_ptr<string> vpcIngestUrl_ {};
-    // The backend port of the Platform for AI (PAI) web proxy, which is not exposed to the training client.
+    // The backend port of the PAI web proxy, which is not exposed to training clients.
     shared_ptr<int32_t> webPort_ {};
-    // The web URL that requires Platform for AI (PAI) logon and workspace authorization.
+    // The web URL that requires PAI logon and workspace authorization.
     shared_ptr<string> webUrl_ {};
     // The ID of the workspace to which the instance belongs.
     shared_ptr<string> workspaceId_ {};

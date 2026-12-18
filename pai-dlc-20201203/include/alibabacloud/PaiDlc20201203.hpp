@@ -21,10 +21,10 @@ namespace PaiDlc20201203
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.
+       * @summary Creates a job to run in a cluster. You can specify configurations such as data source configurations, code sources, startup commands, and compute resources for each node where the job runs.
        *
        * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
-       * >Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+       * >Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request CreateJobRequest
        * @param headers map
@@ -34,10 +34,10 @@ namespace PaiDlc20201203
       Models::CreateJobResponse createJobWithOptions(const Models::CreateJobRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.
+       * @summary Creates a job to run in a cluster. You can specify configurations such as data source configurations, code sources, startup commands, and compute resources for each node where the job runs.
        *
        * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
-       * >Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+       * >Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request CreateJobRequest
        * @return CreateJobResponse
@@ -893,7 +893,7 @@ namespace PaiDlc20201203
       Models::ListRayHistoryServersResponse listRayHistoryServers(const Models::ListRayHistoryServersRequest &request);
 
       /**
-       * @summary Queries all signal records of a specified job.
+       * @summary Queries all signal records for a specified job.
        *
        * @description ## Request description
        * You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.
@@ -906,7 +906,7 @@ namespace PaiDlc20201203
       Models::ListSignalsResponse listSignalsWithOptions(const string &JobId, const Models::ListSignalsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries all signal records of a specified job.
+       * @summary Queries all signal records for a specified job.
        *
        * @description ## Request description
        * You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.

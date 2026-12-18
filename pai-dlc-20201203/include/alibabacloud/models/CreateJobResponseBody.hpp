@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the job created by this request.
+    // The ID of the job created by this call.
     shared_ptr<string> jobId_ {};
-    // The ID of the request, which is used for diagnostics and troubleshooting.
+    // The ID of the request, which can be used for troubleshooting and support.
     shared_ptr<string> requestId_ {};
   };
 

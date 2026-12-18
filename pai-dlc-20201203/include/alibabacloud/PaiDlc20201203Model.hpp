@@ -73,6 +73,7 @@
 #include <alibabacloud/models/PaiDashboard.hpp>
 #include <alibabacloud/models/PaiDashboardImportMountInput.hpp>
 #include <alibabacloud/models/PodMetric.hpp>
+#include <alibabacloud/models/ProfileSpec.hpp>
 #include <alibabacloud/models/QuotaConfig.hpp>
 #include <alibabacloud/models/QuotaDetail.hpp>
 #include <alibabacloud/models/Quota.hpp>

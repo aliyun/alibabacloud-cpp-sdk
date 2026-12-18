@@ -16,13 +16,17 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DataSourceId, dataSourceId_);
       DARABONBA_PTR_TO_JSON(DataSourceVersion, dataSourceVersion_);
       DARABONBA_PTR_TO_JSON(Id, id_);
+      DARABONBA_PTR_TO_JSON(RoleArn, roleArn_);
       DARABONBA_PTR_TO_JSON(SourceSubPath, sourceSubPath_);
+      DARABONBA_PTR_TO_JSON(Uri, uri_);
     };
     friend void from_json(const Darabonba::Json& j, PaiDashboardImportMountInput& obj) { 
       DARABONBA_PTR_FROM_JSON(DataSourceId, dataSourceId_);
       DARABONBA_PTR_FROM_JSON(DataSourceVersion, dataSourceVersion_);
       DARABONBA_PTR_FROM_JSON(Id, id_);
+      DARABONBA_PTR_FROM_JSON(RoleArn, roleArn_);
       DARABONBA_PTR_FROM_JSON(SourceSubPath, sourceSubPath_);
+      DARABONBA_PTR_FROM_JSON(Uri, uri_);
     };
     PaiDashboardImportMountInput() = default ;
     PaiDashboardImportMountInput(const PaiDashboardImportMountInput &) = default ;
@@ -36,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->dataSourceId_ == nullptr
-        && this->dataSourceVersion_ == nullptr && this->id_ == nullptr && this->sourceSubPath_ == nullptr; };
+        && this->dataSourceVersion_ == nullptr && this->id_ == nullptr && this->roleArn_ == nullptr && this->sourceSubPath_ == nullptr && this->uri_ == nullptr; };
     // dataSourceId Field Functions 
     bool hasDataSourceId() const { return this->dataSourceId_ != nullptr;};
     void deleteDataSourceId() { this->dataSourceId_ = nullptr;};
@@ -58,6 +62,13 @@ namespace Models
     inline PaiDashboardImportMountInput& setId(string id) { DARABONBA_PTR_SET_VALUE(id_, id) };
 
 
+    // roleArn Field Functions 
+    bool hasRoleArn() const { return this->roleArn_ != nullptr;};
+    void deleteRoleArn() { this->roleArn_ = nullptr;};
+    inline string getRoleArn() const { DARABONBA_PTR_GET_DEFAULT(roleArn_, "") };
+    inline PaiDashboardImportMountInput& setRoleArn(string roleArn) { DARABONBA_PTR_SET_VALUE(roleArn_, roleArn) };
+
+
     // sourceSubPath Field Functions 
     bool hasSourceSubPath() const { return this->sourceSubPath_ != nullptr;};
     void deleteSourceSubPath() { this->sourceSubPath_ = nullptr;};
@@ -65,17 +76,26 @@ namespace Models
     inline PaiDashboardImportMountInput& setSourceSubPath(string sourceSubPath) { DARABONBA_PTR_SET_VALUE(sourceSubPath_, sourceSubPath) };
 
 
+    // uri Field Functions 
+    bool hasUri() const { return this->uri_ != nullptr;};
+    void deleteUri() { this->uri_ = nullptr;};
+    inline string getUri() const { DARABONBA_PTR_GET_DEFAULT(uri_, "") };
+    inline PaiDashboardImportMountInput& setUri(string uri) { DARABONBA_PTR_SET_VALUE(uri_, uri) };
+
+
   protected:
-    // The dataset ID of the current workspace.
-    // 
-    // This parameter is required.
+    // This parameter is mutually exclusive with Uri.
     shared_ptr<string> dataSourceId_ {};
-    // The dataset version.
+    // This parameter applies only to DataSourceId.
     shared_ptr<string> dataSourceVersion_ {};
-    // A 12-character lowercase hexadecimal string. It can be omitted. Use a new identifier when changing the dataset, version, or subdirectory.
+    // The 12-character lowercase hexadecimal string. This parameter is optional. Use a new identifier when you change the source, version, subdirectory, or role.
     shared_ptr<string> id_ {};
-    // If omitted, the entire dataset directory is mounted.
+    // This parameter applies only to OSS dataset IDs or oss:// inline mount addresses. Specify an authorized role within the same account. This parameter is required if the workspace policy requires you to specify a role.
+    shared_ptr<string> roleArn_ {};
+    // This parameter applies only to DataSourceId. If this parameter is omitted, the entire dataset directory is mounted.
     shared_ptr<string> sourceSubPath_ {};
+    // This parameter is mutually exclusive with DataSourceId. Supported URI schemes include nas://, oss://, cpfs://, and bmcpfs://. Include the directory in the URI. Do not include keys, signatures, or query parameters.
+    shared_ptr<string> uri_ {};
   };
 
   } // namespace Models
