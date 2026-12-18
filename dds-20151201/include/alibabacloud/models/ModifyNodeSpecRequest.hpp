@@ -241,37 +241,37 @@ namespace Models
 
 
   protected:
-    // Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true (aligned).
+    // Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is reduced. Default value: true (aligned).
     shared_ptr<bool> alignPrimaryZone_ {};
     // Specifies whether to enable automatic payment. Valid values:
-    // - **true** (default): Enables automatic payment. Make sure that your account has sufficient balance.
-    // - **false**: Disables automatic payment and requires manual payment.
+    // - **true**: enables automatic payment. Make sure that your account has sufficient balance. This is the default value.
+    // - **false**: disables automatic payment. You must manually pay the order.
     shared_ptr<bool> autoPay_ {};
-    // The additional parameter that contains business information.
+    // The additional parameter for business information.
     shared_ptr<string> businessInfo_ {};
-    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests and contains a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.
+    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
     // Specifies whether to use a coupon. Valid values:
-    // - **default** or **null** (default): Uses a coupon.
-    // - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
+    // - **default** or **null**: uses a coupon. This is the default value.
+    // - **youhuiquan_promotion_option_id_for_blank**: does not use a coupon.
     shared_ptr<string> couponNo_ {};
     // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
     // Specifies whether to perform a dry run on the request. Valid values:
-    // - true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
-    // - false (default): Sends the normal request and directly performs the operation after the request passes the check.
+    // - true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+    // - false: sends a normal request. If the request passes the check, the operation is directly performed. This is the default value.
     shared_ptr<bool> dryRun_ {};
     // The effective period of the configuration change. Valid values: 
-    // - **Immediately** (default): The configuration change takes effect immediately.
+    // - **Immediately**: The configuration change immediately takes effect. This is the default value.
     // - **MaintainTime**: The configuration change takes effect within the maintenance window of the instance.
     shared_ptr<string> effectiveTime_ {};
     // The source of the request. Valid values:
-    // - **OpenApi**: The request is sent from OpenAPI.
+    // - **OpenApi**: The request is sent from OpenAPI Explorer.
     // - **mongo_buy**: The request is sent from the console.
     shared_ptr<string> fromApp_ {};
-    // The specifications of the shard or mongos node. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
+    // The specifications of the shard or mongos node. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
     shared_ptr<string> nodeClass_ {};
     // The ID of the shard or mongos node in the sharded cluster instance. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to query the node ID.
     // 
@@ -279,14 +279,14 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> nodeId_ {};
-    // The storage space of the shard node. The step size is 10. Unit: GB.
+    // The storage capacity of the shard node. The step size is 10 GB. Unit: GB.
     // 
-    // - Local SSD: **10** to **2000**.
-    // - PL1 ESSD: **20** to **16000**.
+    // - For local SSDs, valid values are **10** to **2000**.
+    // - For PL1 ESSDs, valid values are **20** to **16000**.
     shared_ptr<int32_t> nodeStorage_ {};
     // The order type. Valid values:
-    // - **UPGRADE**: Upgrade.
-    // - **DOWNGRADE**: Downgrade.
+    // - **UPGRADE**: upgrade.
+    // - **DOWNGRADE**: downgrade.
     shared_ptr<string> orderType_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
@@ -300,16 +300,16 @@ namespace Models
     // > **[Deprecated]** This parameter is deprecated. Use the EffectiveTime parameter instead.
     shared_ptr<string> switchTime_ {};
     // The destination hidden zone for zone migration.
-    // >Notice: Only cloud disk instances are supported.</notice>
+    // >Notice: This parameter is supported only for cloud disk instances.</notice>
     shared_ptr<string> targetHiddenZoneId_ {};
     // The destination secondary zone for zone migration.
-    // >Notice: Only cloud disk instances are supported.</notice>
+    // >Notice: This parameter is supported only for cloud disk instances.</notice>
     shared_ptr<string> targetSecondaryZoneId_ {};
-    // The ID of the destination vSwitch for zone migration.
-    // >Notice: Only cloud disk instances are supported.</notice>
+    // The destination vSwitch ID for zone migration.
+    // >Notice: This parameter is supported only for cloud disk instances.</notice>
     shared_ptr<string> targetVswitchId_ {};
     // The destination primary zone for zone migration.
-    // >Notice: Only cloud disk instances are supported.</notice>
+    // >Notice: This parameter is supported only for cloud disk instances.</notice>
     shared_ptr<string> targetZoneId_ {};
   };
 

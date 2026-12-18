@@ -105,15 +105,15 @@ namespace Models
   protected:
     // The account name.
     shared_ptr<string> accountName_ {};
-    // The account type.
+    // The account type. For replica set instances, the value is normal. For sharded cluster instances, the value is cs or db.
     shared_ptr<string> characterType_ {};
     // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The filter condition for the database to which the account belongs. If this parameter is left empty, all accounts are returned. If this parameter is specified, only the accounts in the specified database are returned.
+    // The filter condition for the database to which the account belongs. If this parameter is left empty, all accounts are returned. If this parameter is specified, only accounts in the specified database are returned.
     // 
-    // > - Rule: When this parameter is not empty, the value must be 1 to 63 characters in length. It cannot contain `/`, `\`, `.`, spaces, `"`, or `$`, and the value cannot be `local`. Otherwise, the `InvalidParameter` error is reported.
+    // > - Rule: If this parameter is not empty, it must be 1 to 63 characters in length. It cannot contain `/`, `\`, `.`, spaces, `"`, or `$`, and the value cannot be `local`. Otherwise, the `InvalidParameter` error is returned.
     shared_ptr<string> DBName_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};

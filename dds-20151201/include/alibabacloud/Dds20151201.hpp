@@ -172,11 +172,10 @@ namespace Dds20151201
       /**
        * @summary Creates a database account for a specified ApsaraDB for MongoDB instance and grants one or more database role permissions to the account.
        *
-       * @description - Supports **cloud disk** and **local disk** instances, and supports **replica set** and **sharded cluster** architectures.
-       * - Accounts use a non-persistent architecture, and account information is read from the instance in real time. During the transition period before an account is created, the account does not appear in the DescribeAccounts list. After the account is created, it directly appears in the Available state.
-       * - The combination of account name and database name (DBName) must be unique within the same instance. Creating a duplicate account is rejected.
-       * - The account name cannot use the system reserved name root (case-insensitive) or the reserved prefix __cloud.
-       * - The requirement for Roles depends on the instance architecture: it is **required** for replica set and sharded cluster ConfigServer (cs) accounts. It is **prohibited** for sharded cluster Shard direct connection (db) accounts (passing it returns InvalidRoles.NotSupported).
+       * @description - Supports **cloud disk** and **local disk** instances. Architecturally, it supports **replica set** and **sharded cluster** instances.
+       * - The combination of the account name and the database name (DBName) must be unique within the same instance. Attempts to create duplicate accounts are rejected.
+       * - The account name cannot be the system-reserved name `root` (case-insensitive) or start with the reserved prefix `__cloud`.
+       * - The requirement for the `Roles` parameter depends on the instance architecture: it is **required** for replica set instances and ConfigServer (cs) accounts of sharded cluster instances. It **must not be specified** for Shard direct connection (db) accounts of sharded cluster instances. If specified, the `InvalidRoles.NotSupported` error is returned.
        *
        * @param request CreateAccountRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -187,11 +186,10 @@ namespace Dds20151201
       /**
        * @summary Creates a database account for a specified ApsaraDB for MongoDB instance and grants one or more database role permissions to the account.
        *
-       * @description - Supports **cloud disk** and **local disk** instances, and supports **replica set** and **sharded cluster** architectures.
-       * - Accounts use a non-persistent architecture, and account information is read from the instance in real time. During the transition period before an account is created, the account does not appear in the DescribeAccounts list. After the account is created, it directly appears in the Available state.
-       * - The combination of account name and database name (DBName) must be unique within the same instance. Creating a duplicate account is rejected.
-       * - The account name cannot use the system reserved name root (case-insensitive) or the reserved prefix __cloud.
-       * - The requirement for Roles depends on the instance architecture: it is **required** for replica set and sharded cluster ConfigServer (cs) accounts. It is **prohibited** for sharded cluster Shard direct connection (db) accounts (passing it returns InvalidRoles.NotSupported).
+       * @description - Supports **cloud disk** and **local disk** instances. Architecturally, it supports **replica set** and **sharded cluster** instances.
+       * - The combination of the account name and the database name (DBName) must be unique within the same instance. Attempts to create duplicate accounts are rejected.
+       * - The account name cannot be the system-reserved name `root` (case-insensitive) or start with the reserved prefix `__cloud`.
+       * - The requirement for the `Roles` parameter depends on the instance architecture: it is **required** for replica set instances and ConfigServer (cs) accounts of sharded cluster instances. It **must not be specified** for Shard direct connection (db) accounts of sharded cluster instances. If specified, the `InvalidRoles.NotSupported` error is returned.
        *
        * @param request CreateAccountRequest
        * @return CreateAccountResponse
@@ -448,7 +446,9 @@ namespace Dds20151201
       Models::DeleteNodeResponse deleteNode(const Models::DeleteNodeRequest &request);
 
       /**
-       * @summary Queries the defined roles, including role names and definition databases, on a specified ApsaraDB for MongoDB instance. This serves as a data source for role selection when creating accounts or modifying account permissions.
+       * @summary Queries the defined roles (role names and definition databases) on a specified ApsaraDB for MongoDB instance as a data source for role selection when creating accounts or modifying account permissions.
+       *
+       * @description The control plane uses a short-lived cache. Repeated calls within a short period may not return real-time results.
        *
        * @param request DescribeAccountRolesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -457,7 +457,9 @@ namespace Dds20151201
       Models::DescribeAccountRolesResponse describeAccountRolesWithOptions(const Models::DescribeAccountRolesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the defined roles, including role names and definition databases, on a specified ApsaraDB for MongoDB instance. This serves as a data source for role selection when creating accounts or modifying account permissions.
+       * @summary Queries the defined roles (role names and definition databases) on a specified ApsaraDB for MongoDB instance as a data source for role selection when creating accounts or modifying account permissions.
+       *
+       * @description The control plane uses a short-lived cache. Repeated calls within a short period may not return real-time results.
        *
        * @param request DescribeAccountRolesRequest
        * @return DescribeAccountRolesResponse
@@ -465,10 +467,9 @@ namespace Dds20151201
       Models::DescribeAccountRolesResponse describeAccountRoles(const Models::DescribeAccountRolesRequest &request);
 
       /**
-       * @summary Queries the accounts of a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, associated database, and assigned role permissions.
+       * @summary Queries the list of accounts for a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, database, and role permissions.
        *
-       * @description - Accounts use an architecture where information is not stored in a central database, and account information is read from the instance in real time. External accounts (not stored in the central database) are returned through direct connection queries to the instance and displayed in the same way as internal accounts. The response includes the system account `root`.
-       * - If `DBName` is specified, only the accounts under this database are returned (filtered by the database to which the account belongs).
+       * @description The control plane uses a short-lived cache, so repeated calls within a short period may not return real-time data.
        *
        * @param request DescribeAccountsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -477,10 +478,9 @@ namespace Dds20151201
       Models::DescribeAccountsResponse describeAccountsWithOptions(const Models::DescribeAccountsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the accounts of a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, associated database, and assigned role permissions.
+       * @summary Queries the list of accounts for a specified ApsaraDB for MongoDB instance, including the account name, account status, description, account type, database, and role permissions.
        *
-       * @description - Accounts use an architecture where information is not stored in a central database, and account information is read from the instance in real time. External accounts (not stored in the central database) are returned through direct connection queries to the instance and displayed in the same way as internal accounts. The response includes the system account `root`.
-       * - If `DBName` is specified, only the accounts under this database are returned (filtered by the database to which the account belongs).
+       * @description The control plane uses a short-lived cache, so repeated calls within a short period may not return real-time data.
        *
        * @param request DescribeAccountsRequest
        * @return DescribeAccountsResponse
@@ -938,7 +938,7 @@ namespace Dds20151201
       Models::DescribeClusterRecoverTimeResponse describeClusterRecoverTime(const Models::DescribeClusterRecoverTimeRequest &request);
 
       /**
-       * @summary Queries the information of ApsaraDB for MongoDB instances.
+       * @summary Queries the details of an ApsaraDB for MongoDB instance.
        *
        * @param request DescribeDBInstanceAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -947,7 +947,7 @@ namespace Dds20151201
       Models::DescribeDBInstanceAttributeResponse describeDBInstanceAttributeWithOptions(const Models::DescribeDBInstanceAttributeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information of ApsaraDB for MongoDB instances.
+       * @summary Queries the details of an ApsaraDB for MongoDB instance.
        *
        * @param request DescribeDBInstanceAttributeRequest
        * @return DescribeDBInstanceAttributeResponse
@@ -1158,10 +1158,8 @@ namespace Dds20151201
       /**
        * @summary Queries the names of all existing databases on a specified ApsaraDB for MongoDB instance.
        *
-       * @description - **Read-only API operation with synchronous responses** (not processed asynchronously).
-       * - The data source is a direct connection to the instance (`listDatabases`), and no metadata is persisted. The response includes the system databases `admin`, `local`, and `config`, which are returned as-is without filtering. The control plane uses a short-term cache, so repeated calls within a short period may not return real-time results.
-       * - Supports cloud disk and local disk instances.
-       * - If the `DBName` (the database to which the account belongs) field in the account creation form is implemented as a drop-down list, this API operation serves as the data source. The `local` database must be filtered out from the drop-down list because the backend prohibits creating accounts in the `local` database, whereas the `admin` database can be retained.
+       * @description - The control plane uses a short-term cache. Repeated calls within a short period may not return real-time results.
+       * - Cloud disk and local disk instances are supported.
        *
        * @param request DescribeDatabasesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1172,10 +1170,8 @@ namespace Dds20151201
       /**
        * @summary Queries the names of all existing databases on a specified ApsaraDB for MongoDB instance.
        *
-       * @description - **Read-only API operation with synchronous responses** (not processed asynchronously).
-       * - The data source is a direct connection to the instance (`listDatabases`), and no metadata is persisted. The response includes the system databases `admin`, `local`, and `config`, which are returned as-is without filtering. The control plane uses a short-term cache, so repeated calls within a short period may not return real-time results.
-       * - Supports cloud disk and local disk instances.
-       * - If the `DBName` (the database to which the account belongs) field in the account creation form is implemented as a drop-down list, this API operation serves as the data source. The `local` database must be filtered out from the drop-down list because the backend prohibits creating accounts in the `local` database, whereas the `admin` database can be retained.
+       * @description - The control plane uses a short-term cache. Repeated calls within a short period may not return real-time results.
+       * - Cloud disk and local disk instances are supported.
        *
        * @param request DescribeDatabasesRequest
        * @return DescribeDatabasesResponse
@@ -1892,10 +1888,6 @@ namespace Dds20151201
       /**
        * @summary Modifies the description of an account in a specified ApsaraDB for MongoDB instance.
        *
-       * @description - **Asynchronous operation**: Returns `RequestId` to indicate that the request is accepted.
-       * - System account handling: The description of the `root` account can be modified (it is a database account, and the accounts table is updated, which is a standard online capability). The descriptions of system accounts with prefixes such as `__cloud` cannot be modified, and the `InvalidAccountName.Malformed` error is returned.
-       * - If the account does not exist or the `DBName` does not match, the `InvalidAccountName.NotFound` error is returned.
-       *
        * @param request ModifyAccountDescriptionRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ModifyAccountDescriptionResponse
@@ -1904,10 +1896,6 @@ namespace Dds20151201
 
       /**
        * @summary Modifies the description of an account in a specified ApsaraDB for MongoDB instance.
-       *
-       * @description - **Asynchronous operation**: Returns `RequestId` to indicate that the request is accepted.
-       * - System account handling: The description of the `root` account can be modified (it is a database account, and the accounts table is updated, which is a standard online capability). The descriptions of system accounts with prefixes such as `__cloud` cannot be modified, and the `InvalidAccountName.Malformed` error is returned.
-       * - If the account does not exist or the `DBName` does not match, the `InvalidAccountName.NotFound` error is returned.
        *
        * @param request ModifyAccountDescriptionRequest
        * @return ModifyAccountDescriptionResponse
@@ -2060,7 +2048,7 @@ namespace Dds20151201
       /**
        * @summary Modifies the backup policy of a MongoDB instance.
        *
-       * @description Cross-region backup is applicable only to replica set and sharded cluster instances that use cloud disks.
+       * @description Cross-region backup is supported only for replica set and sharded cluster instances that use cloud disks.
        *
        * @param request ModifyBackupPolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2071,7 +2059,7 @@ namespace Dds20151201
       /**
        * @summary Modifies the backup policy of a MongoDB instance.
        *
-       * @description Cross-region backup is applicable only to replica set and sharded cluster instances that use cloud disks.
+       * @description Cross-region backup is supported only for replica set and sharded cluster instances that use cloud disks.
        *
        * @param request ModifyBackupPolicyRequest
        * @return ModifyBackupPolicyResponse
@@ -2470,10 +2458,10 @@ namespace Dds20151201
       Models::ModifyInstanceVpcAuthModeResponse modifyInstanceVpcAuthMode(const Models::ModifyInstanceVpcAuthModeRequest &request);
 
       /**
-       * @summary Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.
+       * @summary Modifies the specifications and storage capacity of nodes in an ApsaraDB for MongoDB sharded cluster instance.
        *
-       * @description Before calling this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
-       * > This operation is applicable only to sharded cluster instances.
+       * @description Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
+       * > This operation applies only to sharded cluster instances.
        *
        * @param request ModifyNodeSpecRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2482,10 +2470,10 @@ namespace Dds20151201
       Models::ModifyNodeSpecResponse modifyNodeSpecWithOptions(const Models::ModifyNodeSpecRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the specifications and storage space of nodes in an ApsaraDB for MongoDB sharded cluster instance.
+       * @summary Modifies the specifications and storage capacity of nodes in an ApsaraDB for MongoDB sharded cluster instance.
        *
-       * @description Before calling this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
-       * > This operation is applicable only to sharded cluster instances.
+       * @description Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/mongodb/detail)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/apsaradb-for-mongodb/pricing) of ApsaraDB for MongoDB.
+       * > This operation applies only to sharded cluster instances.
        *
        * @param request ModifyNodeSpecRequest
        * @return ModifyNodeSpecResponse
@@ -2562,9 +2550,9 @@ namespace Dds20151201
       Models::ModifyResourceGroupResponse modifyResourceGroup(const Models::ModifyResourceGroupRequest &request);
 
       /**
-       * @summary Modifies the ECS security group bound to an ApsaraDB for MongoDB instance.
+       * @summary Modifies the ECS security groups associated with a MongoDB instance.
        *
-       * @description > For a sharded cluster instance, the bound ECS security group takes effect only for mongos nodes.
+       * @description > For sharded cluster instances, the associated ECS security groups apply only to Mongos nodes.
        *
        * @param request ModifySecurityGroupConfigurationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2573,9 +2561,9 @@ namespace Dds20151201
       Models::ModifySecurityGroupConfigurationResponse modifySecurityGroupConfigurationWithOptions(const Models::ModifySecurityGroupConfigurationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the ECS security group bound to an ApsaraDB for MongoDB instance.
+       * @summary Modifies the ECS security groups associated with a MongoDB instance.
        *
-       * @description > For a sharded cluster instance, the bound ECS security group takes effect only for mongos nodes.
+       * @description > For sharded cluster instances, the associated ECS security groups apply only to Mongos nodes.
        *
        * @param request ModifySecurityGroupConfigurationRequest
        * @return ModifySecurityGroupConfigurationResponse
@@ -2709,12 +2697,7 @@ namespace Dds20151201
       Models::RenewDBInstanceResponse renewDBInstance(const Models::RenewDBInstanceRequest &request);
 
       /**
-       * @summary Resets the password of a database account in an ApsaraDB for MongoDB instance.
-       *
-       * @description - **Asynchronous operation**: Returns a `RequestId` to indicate that the request is accepted.
-       * - The backend verifies whether the account exists. For accounts in the database, the system queries the accounts table. For accounts outside the database, the system queries the instance directly by using a fail-closed mechanism. If the account does not exist or the `DBName` does not match the actual database where the account resides, `InvalidAccountName.NotFound` is returned.
-       * - System account handling: The password of the `root` account can be reset. This is a standard feature, and accounts in the database follow the original path. In scenarios outside the database, requests to reset the password of the `root` account or accounts with the `__cloud` prefix are rejected, and `IncorrectDBInstanceAccountMode` is returned.
-       * - For sharded cluster instances, `CharacterType` is **required** and must be set to `db` or `cs`. If you set this parameter to `normal` or leave it empty, `InvalidCharacterType` is returned.
+       * @summary Resets the password of a database account in a MongoDB instance.
        *
        * @param request ResetAccountPasswordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2723,12 +2706,7 @@ namespace Dds20151201
       Models::ResetAccountPasswordResponse resetAccountPasswordWithOptions(const Models::ResetAccountPasswordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Resets the password of a database account in an ApsaraDB for MongoDB instance.
-       *
-       * @description - **Asynchronous operation**: Returns a `RequestId` to indicate that the request is accepted.
-       * - The backend verifies whether the account exists. For accounts in the database, the system queries the accounts table. For accounts outside the database, the system queries the instance directly by using a fail-closed mechanism. If the account does not exist or the `DBName` does not match the actual database where the account resides, `InvalidAccountName.NotFound` is returned.
-       * - System account handling: The password of the `root` account can be reset. This is a standard feature, and accounts in the database follow the original path. In scenarios outside the database, requests to reset the password of the `root` account or accounts with the `__cloud` prefix are rejected, and `IncorrectDBInstanceAccountMode` is returned.
-       * - For sharded cluster instances, `CharacterType` is **required** and must be set to `db` or `cs`. If you set this parameter to `normal` or leave it empty, `InvalidCharacterType` is returned.
+       * @summary Resets the password of a database account in a MongoDB instance.
        *
        * @param request ResetAccountPasswordRequest
        * @return ResetAccountPasswordResponse

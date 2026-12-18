@@ -1828,7 +1828,7 @@ namespace Models
           shared_ptr<int64_t> activityId_ {};
           // The activity name.
           shared_ptr<string> activityName_ {};
-          // The final price after the discount.
+          // The amount after discount.
           shared_ptr<double> finalFee_ {};
           // The total discount amount.
           shared_ptr<double> finalPromFee_ {};
@@ -1925,9 +1925,9 @@ namespace Models
         shared_ptr<double> differential_ {};
         // The name of the price difference discount.
         shared_ptr<string> differentialName_ {};
-        // Indicates whether a contract discount is applied.
+        // Specifies whether a contract discount is applied.
         shared_ptr<bool> isContractActivity_ {};
-        // Specifies whether to display the price reduction margin.
+        // Specifies whether to display the price reduction percentage.
         shared_ptr<string> isShow_ {};
         // The list price.
         shared_ptr<double> listPrice_ {};
@@ -2263,7 +2263,7 @@ namespace Models
     protected:
       // The order code.
       shared_ptr<string> code_ {};
-      // Indicates whether a contract discount is applied.
+      // Specifies whether a contract discount is applied.
       shared_ptr<bool> contractActivity_ {};
       shared_ptr<Order::Coupons> coupons_ {};
       // The currency.
@@ -2272,9 +2272,9 @@ namespace Models
       shared_ptr<Order::DepreciateInfo> depreciateInfo_ {};
       // The discount amount of the order.
       shared_ptr<string> discountAmount_ {};
-      // Indicates whether a contract discount is applied.
+      // Specifies whether a contract discount is applied.
       shared_ptr<bool> isContractActivity_ {};
-      // The order message.
+      // The order information.
       shared_ptr<string> message_ {};
       // The list of promotion activity information.
       shared_ptr<string> optionalPromotions_ {};
@@ -2346,10 +2346,10 @@ namespace Models
 
 
   protected:
-    // The order information list.
+    // The list of order information.
     shared_ptr<DescribePriceResponseBody::Order> order_ {};
     // The order parameters.
-    // > This parameter is returned only when the **OrderParamOut** parameter is set to **true**.
+    // >This parameter is returned only when the **OrderParamOut** parameter is set to **true**.
     shared_ptr<string> orderParams_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

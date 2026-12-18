@@ -259,36 +259,35 @@ namespace Models
 
 
   protected:
-    // The high-frequency backup frequency. Valid values:
+    // The backup frequency of high-frequency backups. Valid values:
     // 
-    // - **-1**: Disables high-frequency backups.
-    // - **30**: Every 30 minutes.
-    // - **60**: Every 1 hour.
-    // - **120**: Every 2 hours.
-    // - **180**: Every 3 hours.
-    // - **240**: Every 4 hours.
-    // - **360**: Every 6 hours.
-    // - **480**: Every 8 hours.
-    // - **720**: Every 12 hours.
+    // - **-1**: disables high-frequency backup.
+    // - **30**: every 30 minutes.
+    // - **60**: every 1 hour.
+    // - **120**: every 2 hours.
+    // - **180**: every 3 hours.
+    // - **240**: every 4 hours.
+    // - **360**: every 6 hours.
+    // - **480**: every 8 hours.
+    // - **720**: every 12 hours.
     // 
-    // > - If **SnapshotBackupType** is set to **Standard**, this parameter must be set to **-1**.
-    // > - If **SnapshotBackupType** is set to **Flash** and this parameter is set to a value greater than 0, high-frequency backups take effect.
+    // >- If **SnapshotBackupType** is set to **Standard**, this parameter must be set to **-1**.
+    // >- If **SnapshotBackupType** is set to **Flash** and this parameter is set to a value greater than 0, high-frequency backup takes effect.
     shared_ptr<string> backupInterval_ {};
     // The number of days for which full backups are retained.
     // 
-    // > - For users who created instances before September 10, 2021, the default retention period is 7 days.
-    // > - For new users who created instances on or after September 10, 2021, the default retention period is 30 days.
+    // > - For users who registered before September 10, 2021, the default retention period is 7 days.
+    // > - For users who registered on or after September 10, 2021, the default retention period is 30 days.
     shared_ptr<int64_t> backupRetentionPeriod_ {};
-    // The backup data retention policy. Valid values:
+    // The data retention policy for backups. Valid values:
     // 
-    // - 0: Deletes all backup sets of the instance immediately when the instance is released.
+    // - **0**: deletes all backup sets of the instance immediately after the instance is released.
+    // - **1**: automatically creates a backup when the instance is released and retains the backup set for long-term retention (LTR).
+    // - **2**: automatically creates a backup when the instance is released and retains all backup sets of the cluster for long-term retention (LTR).
     // 
-    // - 1: An automatic backup is performed when the instance is released, and the backup set is retained for long-term retention (LTR).
-    // - 2: An automatic backup is performed when the instance is released, and all backup sets of the cluster are retained for long-term retention (LTR).
-    // 
-    // For more information, see [Long-term retention backups](https://help.aliyun.com/document_detail/2779111.html).
+    // For more information, see [Long-term retention backup](https://help.aliyun.com/document_detail/2779111.html).
     shared_ptr<int32_t> backupRetentionPolicyOnClusterDeletion_ {};
-    // The days of the week when cross-region backup is performed. Valid values:
+    // The backup cycle for cross-region backup. Valid values:
     // 
     // 1. Monday: Monday.
     // 2. Tuesday: Tuesday.
@@ -299,33 +298,32 @@ namespace Models
     // 7. Sunday: Sunday.
     // 
     // > This parameter is required for cross-region backup.
-    // > - If you specify multiple values, separate them with commas (,).
-    // > - When the backup settings are set to standard backup, the value must be a subset of the PreferredBackupPeriod backup epoch.
+    // > - Separate multiple values with commas (,).
+    // > - If the backup is set to standard backup, this value must be a subset of the backup cycle specified by PreferredBackupPeriod.
     shared_ptr<string> crossBackupPeriod_ {};
     // The operation policy for cross-region backup. Valid values:
     // 
-    // - update: Modifies the cross-region backup policy.
-    // - delete: Deletes the cross-region backup policy.
+    // - **update**: modifies the cross-region backup policy.
+    // - **delete**: deletes the cross-region backup policy.
     // 
     // > This parameter is required for cross-region backup.
     shared_ptr<string> crossBackupType_ {};
-    // The retention type for cross-region log backup. Valid values:
+    // The retention type for cross-region log backups. Valid values:
     // 
-    // - delay: Retains backups for a specified period.
-    // - never: Never expires.
+    // - **delay**: retains backups for a specified period.
+    // - **never**: never expires.
     // 
     // > This parameter is required for cross-region backup.
     shared_ptr<string> crossLogRetentionType_ {};
-    // The retention period for cross-region log backup. Valid values: 3 to 1825 days. The value must be less than or equal to the value of CrossRetentionValue.
+    // The retention period for cross-region log backups. Valid values: 3 to 1825 days. The value must be less than or equal to the value of CrossRetentionValue.
     // 
     // 
     // > This parameter is required for cross-region backup.
     shared_ptr<int32_t> crossLogRetentionValue_ {};
     // The retention type for cross-region backup. Valid values:
     // 
-    // - delay: Retains backups for a specified period.
-    // 
-    // - never: Never expires.
+    // - **delay**: retains backups for a specified period.
+    // - **never**: never expires.
     // 
     // > This parameter is required for cross-region backup.
     shared_ptr<string> crossRetentionType_ {};
@@ -345,25 +343,25 @@ namespace Models
     // > This parameter is required for cross-region backup.
     shared_ptr<string> destRegion_ {};
     // Specifies whether to enable log backup. Valid values:
-    // - **0**: Disables log backup. This is the default value.
+    // - **0**: disables log backup. This is the default value.
     // 
-    // - **1**: Enables log backup.
-    // >Notice: Sharded cluster instances do not support disabling log backup.</notice>
+    // - **1**: enables log backup.
+    // >Notice: You cannot disable log backup for sharded cluster instances.
     shared_ptr<int64_t> enableBackupLog_ {};
     // Specifies whether to enable cross-region log backup.
     // 
     // > This parameter is required for cross-region backup.
-    // > - 1: Enables cross-region log backup. This value is required for sharded cluster instances. For replica set instances, this value is required if you want to support cross-region point-in-time recovery.
-    // > - 0: Disables cross-region log backup.
+    // > - 1: enables cross-region log backup. For sharded cluster instances, this parameter must be set to 1. For replica set instances, this parameter must be set to 1 if you want to support cross-region point-in-time recovery.
+    // > - 0: disables cross-region log backup.
     shared_ptr<int32_t> enableCrossLogBackup_ {};
     // The number of days for which high-frequency backups are retained. Before you use this parameter, make sure that the BackupInterval parameter is specified. Default value: 1.
     shared_ptr<int64_t> highFrequencyBackupRetention_ {};
     // The instance type. Valid values:
-    // - replicate 
-    // - sharding
+    // - **replicate**: replica set instance.
+    // - **sharding**: sharded cluster instance.
     // 
-    // > - This parameter is required when the backup recovery type is set to rebuilding a deleted instance.
-    // > - This parameter is required when the backup recovery type is set to cloning an instance from cross-region backup.
+    // >- This parameter is required when the backup recovery type is set to rebuilding a deleted instance.
+    // >- This parameter is required when the backup recovery type is set to cloning from a cross-region backup.
     shared_ptr<string> instanceType_ {};
     // The number of days for which log backups are retained. Default value: 7.
     // 
@@ -380,16 +378,18 @@ namespace Models
     // - **Saturday**: Saturday.
     // - **Sunday**: Sunday.
     // 
-    // >Notice: To ensure data security, back up your MongoDB data at least twice a week.</notice>
+    // >Notice: To ensure data security, back up your MongoDB instance at least twice a week.
     // 
-    // > If you specify multiple values, separate them with commas (,).
+    // 
+    // > Separate multiple values with commas (,).
     shared_ptr<string> preferredBackupPeriod_ {};
     // The time period during which backups are performed. The format is <i>HH:mm</i>Z-<i>HH:mm</i>Z (UTC).
-    // > The time period is limited to 1 hour.
+    // 
+    // > The time window is limited to 1 hour.
     shared_ptr<string> preferredBackupTime_ {};
     // Specifies whether to enable hourly sparse backup. Valid values:
     // 
-    // - true: If the backup frequency is set to minutes, all snapshots taken within 1 hour from the current time are retained. For snapshots taken more than 1 hour but within 24 hours from the current time, only the first snapshot taken after the hour is retained.
+    // - true: If the backup frequency is set to minutes, all snapshots taken within 1 hour before the current time are retained. For snapshots taken more than 1 hour but within 24 hours before the current time, only the first snapshot taken after each hour is retained.
     // 
     // - false: All snapshots taken within the high-frequency backup retention period are retained.
     shared_ptr<bool> preserveOneEachHour_ {};
@@ -397,13 +397,13 @@ namespace Models
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The snapshot backup type. Valid values:
     // 
-    // - **Flash**: Backup within seconds.
-    // - **Standard**: Standard backup. This is the default value.
+    // - **Flash**: backup within seconds.
+    // - **Standard**: standard backup. This is the default value.
     shared_ptr<string> snapshotBackupType_ {};
-    // The region where the instance is deployed.
+    // The region where the instance resides.
     // 
     // > 
-    // > - This parameter is required to recover deleted instances.
+    // > - This parameter is required to recover a deleted instance.
     // > - This parameter is required for cross-region backup.
     shared_ptr<string> srcRegion_ {};
   };
