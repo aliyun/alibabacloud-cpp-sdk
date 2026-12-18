@@ -1,0 +1,73 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_LISTDASHBOARDVERSIONSREQUEST_HPP_
+#define ALIBABACLOUD_MODELS_LISTDASHBOARDVERSIONSREQUEST_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace Ada20260701
+{
+namespace Models
+{
+  class ListDashboardVersionsRequest : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const ListDashboardVersionsRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(DashboardId, dashboardId_);
+      DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
+      DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
+    };
+    friend void from_json(const Darabonba::Json& j, ListDashboardVersionsRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(DashboardId, dashboardId_);
+      DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
+      DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
+    };
+    ListDashboardVersionsRequest() = default ;
+    ListDashboardVersionsRequest(const ListDashboardVersionsRequest &) = default ;
+    ListDashboardVersionsRequest(ListDashboardVersionsRequest &&) = default ;
+    ListDashboardVersionsRequest(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~ListDashboardVersionsRequest() = default ;
+    ListDashboardVersionsRequest& operator=(const ListDashboardVersionsRequest &) = default ;
+    ListDashboardVersionsRequest& operator=(ListDashboardVersionsRequest &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->dashboardId_ == nullptr
+        && this->maxResults_ == nullptr && this->nextToken_ == nullptr; };
+    // dashboardId Field Functions 
+    bool hasDashboardId() const { return this->dashboardId_ != nullptr;};
+    void deleteDashboardId() { this->dashboardId_ = nullptr;};
+    inline string getDashboardId() const { DARABONBA_PTR_GET_DEFAULT(dashboardId_, "") };
+    inline ListDashboardVersionsRequest& setDashboardId(string dashboardId) { DARABONBA_PTR_SET_VALUE(dashboardId_, dashboardId) };
+
+
+    // maxResults Field Functions 
+    bool hasMaxResults() const { return this->maxResults_ != nullptr;};
+    void deleteMaxResults() { this->maxResults_ = nullptr;};
+    inline int32_t getMaxResults() const { DARABONBA_PTR_GET_DEFAULT(maxResults_, 0) };
+    inline ListDashboardVersionsRequest& setMaxResults(int32_t maxResults) { DARABONBA_PTR_SET_VALUE(maxResults_, maxResults) };
+
+
+    // nextToken Field Functions 
+    bool hasNextToken() const { return this->nextToken_ != nullptr;};
+    void deleteNextToken() { this->nextToken_ = nullptr;};
+    inline string getNextToken() const { DARABONBA_PTR_GET_DEFAULT(nextToken_, "") };
+    inline ListDashboardVersionsRequest& setNextToken(string nextToken) { DARABONBA_PTR_SET_VALUE(nextToken_, nextToken) };
+
+
+  protected:
+    // The unique identifier of the target dashboard.
+    // 
+    // This parameter is required.
+    shared_ptr<string> dashboardId_ {};
+    // The maximum number of versions to return per page. Valid values: 1 to 100. Default value: 20.
+    shared_ptr<int32_t> maxResults_ {};
+    // The pagination token returned from the previous page. This opaque token is used to retrieve earlier versions. Do not specify this parameter when querying the first page.
+    shared_ptr<string> nextToken_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace Ada20260701
+#endif
