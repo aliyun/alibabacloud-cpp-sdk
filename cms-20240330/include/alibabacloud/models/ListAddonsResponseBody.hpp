@@ -115,6 +115,7 @@ namespace Models
         public:
           friend void to_json(Darabonba::Json& j, const Policies& obj) { 
             DARABONBA_PTR_TO_JSON(alertDefaultStatus, alertDefaultStatus_);
+            DARABONBA_PTR_TO_JSON(bindEntity, bindEntity_);
             DARABONBA_PTR_TO_JSON(defaultInstall, defaultInstall_);
             DARABONBA_PTR_TO_JSON(enableServiceAccount, enableServiceAccount_);
             DARABONBA_PTR_TO_JSON(metricCheckRule, metricCheckRule_);
@@ -124,6 +125,7 @@ namespace Models
           };
           friend void from_json(const Darabonba::Json& j, Policies& obj) { 
             DARABONBA_PTR_FROM_JSON(alertDefaultStatus, alertDefaultStatus_);
+            DARABONBA_PTR_FROM_JSON(bindEntity, bindEntity_);
             DARABONBA_PTR_FROM_JSON(defaultInstall, defaultInstall_);
             DARABONBA_PTR_FROM_JSON(enableServiceAccount, enableServiceAccount_);
             DARABONBA_PTR_FROM_JSON(metricCheckRule, metricCheckRule_);
@@ -200,7 +202,7 @@ namespace Models
           protected:
             // The protocol description.
             shared_ptr<string> description_ {};
-            // The URL of the icon.
+            // The icon URL.
             shared_ptr<string> icon_ {};
             // The display name of the protocol.
             shared_ptr<string> label_ {};
@@ -242,14 +244,89 @@ namespace Models
             shared_ptr<vector<string>> promQL_ {};
           };
 
+          class BindEntity : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const BindEntity& obj) { 
+              DARABONBA_PTR_TO_JSON(entityGroupMode, entityGroupMode_);
+              DARABONBA_PTR_TO_JSON(entityType, entityType_);
+              DARABONBA_PTR_TO_JSON(singleEntityMode, singleEntityMode_);
+              DARABONBA_PTR_TO_JSON(vpcIdFieldKey, vpcIdFieldKey_);
+            };
+            friend void from_json(const Darabonba::Json& j, BindEntity& obj) { 
+              DARABONBA_PTR_FROM_JSON(entityGroupMode, entityGroupMode_);
+              DARABONBA_PTR_FROM_JSON(entityType, entityType_);
+              DARABONBA_PTR_FROM_JSON(singleEntityMode, singleEntityMode_);
+              DARABONBA_PTR_FROM_JSON(vpcIdFieldKey, vpcIdFieldKey_);
+            };
+            BindEntity() = default ;
+            BindEntity(const BindEntity &) = default ;
+            BindEntity(BindEntity &&) = default ;
+            BindEntity(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~BindEntity() = default ;
+            BindEntity& operator=(const BindEntity &) = default ;
+            BindEntity& operator=(BindEntity &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->entityGroupMode_ == nullptr
+        && this->entityType_ == nullptr && this->singleEntityMode_ == nullptr && this->vpcIdFieldKey_ == nullptr; };
+            // entityGroupMode Field Functions 
+            bool hasEntityGroupMode() const { return this->entityGroupMode_ != nullptr;};
+            void deleteEntityGroupMode() { this->entityGroupMode_ = nullptr;};
+            inline bool getEntityGroupMode() const { DARABONBA_PTR_GET_DEFAULT(entityGroupMode_, false) };
+            inline BindEntity& setEntityGroupMode(bool entityGroupMode) { DARABONBA_PTR_SET_VALUE(entityGroupMode_, entityGroupMode) };
+
+
+            // entityType Field Functions 
+            bool hasEntityType() const { return this->entityType_ != nullptr;};
+            void deleteEntityType() { this->entityType_ = nullptr;};
+            inline string getEntityType() const { DARABONBA_PTR_GET_DEFAULT(entityType_, "") };
+            inline BindEntity& setEntityType(string entityType) { DARABONBA_PTR_SET_VALUE(entityType_, entityType) };
+
+
+            // singleEntityMode Field Functions 
+            bool hasSingleEntityMode() const { return this->singleEntityMode_ != nullptr;};
+            void deleteSingleEntityMode() { this->singleEntityMode_ = nullptr;};
+            inline bool getSingleEntityMode() const { DARABONBA_PTR_GET_DEFAULT(singleEntityMode_, false) };
+            inline BindEntity& setSingleEntityMode(bool singleEntityMode) { DARABONBA_PTR_SET_VALUE(singleEntityMode_, singleEntityMode) };
+
+
+            // vpcIdFieldKey Field Functions 
+            bool hasVpcIdFieldKey() const { return this->vpcIdFieldKey_ != nullptr;};
+            void deleteVpcIdFieldKey() { this->vpcIdFieldKey_ = nullptr;};
+            inline string getVpcIdFieldKey() const { DARABONBA_PTR_GET_DEFAULT(vpcIdFieldKey_, "") };
+            inline BindEntity& setVpcIdFieldKey(string vpcIdFieldKey) { DARABONBA_PTR_SET_VALUE(vpcIdFieldKey_, vpcIdFieldKey) };
+
+
+          protected:
+            // If this parameter is set to true, the integration is performed by entity group, and the policy associated with the EntityGroup is written. If the entity type is not configured, it does not represent a specific Alibaba Cloud service.
+            shared_ptr<bool> entityGroupMode_ {};
+            // The type of the bound entity. In the Cloud environment, this is used to categorize the add-on into an Alibaba Cloud service.
+            shared_ptr<string> entityType_ {};
+            // If this parameter is set to true, the integration is performed by single entity. If vpcIdFieldKey is specified, the entity is integrated into the policy corresponding to the VPC of the entity. Otherwise, the entity is integrated into the default policy of the Alibaba Cloud service.
+            shared_ptr<bool> singleEntityMode_ {};
+            // The name of the field that represents the VPC ID on the entity. After this field is specified, a single entity is integrated into the policy associated with this VPC.
+            shared_ptr<string> vpcIdFieldKey_ {};
+          };
+
           virtual bool empty() const override { return this->alertDefaultStatus_ == nullptr
-        && this->defaultInstall_ == nullptr && this->enableServiceAccount_ == nullptr && this->metricCheckRule_ == nullptr && this->needRestartAfterIntegration_ == nullptr && this->protocols_ == nullptr
-        && this->targetAddonName_ == nullptr; };
+        && this->bindEntity_ == nullptr && this->defaultInstall_ == nullptr && this->enableServiceAccount_ == nullptr && this->metricCheckRule_ == nullptr && this->needRestartAfterIntegration_ == nullptr
+        && this->protocols_ == nullptr && this->targetAddonName_ == nullptr; };
           // alertDefaultStatus Field Functions 
           bool hasAlertDefaultStatus() const { return this->alertDefaultStatus_ != nullptr;};
           void deleteAlertDefaultStatus() { this->alertDefaultStatus_ = nullptr;};
           inline string getAlertDefaultStatus() const { DARABONBA_PTR_GET_DEFAULT(alertDefaultStatus_, "") };
           inline Policies& setAlertDefaultStatus(string alertDefaultStatus) { DARABONBA_PTR_SET_VALUE(alertDefaultStatus_, alertDefaultStatus) };
+
+
+          // bindEntity Field Functions 
+          bool hasBindEntity() const { return this->bindEntity_ != nullptr;};
+          void deleteBindEntity() { this->bindEntity_ = nullptr;};
+          inline const Policies::BindEntity & getBindEntity() const { DARABONBA_PTR_GET_CONST(bindEntity_, Policies::BindEntity) };
+          inline Policies::BindEntity getBindEntity() { DARABONBA_PTR_GET(bindEntity_, Policies::BindEntity) };
+          inline Policies& setBindEntity(const Policies::BindEntity & bindEntity) { DARABONBA_PTR_SET_VALUE(bindEntity_, bindEntity) };
+          inline Policies& setBindEntity(Policies::BindEntity && bindEntity) { DARABONBA_PTR_SET_RVALUE(bindEntity_, bindEntity) };
 
 
           // defaultInstall Field Functions 
@@ -301,13 +378,15 @@ namespace Models
         protected:
           // The enabling status of the default policy for alert rules.
           shared_ptr<string> alertDefaultStatus_ {};
-          // Specifies whether the add-on is installed by default.
+          // The policy for binding entities in this environment. This is used to determine the Alibaba Cloud service corresponding to the add-on, and whether to integrate by entity group or single entity.
+          shared_ptr<Policies::BindEntity> bindEntity_ {};
+          // Specifies whether to install the add-on by default.
           shared_ptr<bool> defaultInstall_ {};
           // Specifies whether to assign a service account for communication with the console API.
           shared_ptr<bool> enableServiceAccount_ {};
-          // The metric check rule.
+          // The metric check rules.
           shared_ptr<Policies::MetricCheckRule> metricCheckRule_ {};
-          // Specifies whether to trigger the pod restart process immediately after the plug-in is installed during integration.
+          // Specifies whether to initiate a pod restart guide immediately after the plug-in is installed during integration.
           shared_ptr<bool> needRestartAfterIntegration_ {};
           // The supported protocol types in the configuration.
           shared_ptr<vector<Policies::Protocols>> protocols_ {};
@@ -488,7 +567,7 @@ namespace Models
       protected:
         // The list of associated common schemas.
         shared_ptr<vector<Environments::CommonSchemaRefs>> commonSchemaRefs_ {};
-        // The list of dependencies for the integration component.
+        // The list of dependencies for the add-on.
         shared_ptr<Environments::Dependencies> dependencies_ {};
         // The description of the integration policy type.
         shared_ptr<string> description_ {};
@@ -551,9 +630,9 @@ namespace Models
 
 
       protected:
-        // The description of the dashboard.
+        // The dashboard description.
         shared_ptr<string> description_ {};
-        // The name of the dashboard.
+        // The dashboard name.
         shared_ptr<string> name_ {};
         // The URL of the dashboard preview image.
         shared_ptr<string> url_ {};
@@ -670,9 +749,9 @@ namespace Models
 
 
     protected:
-      // The alias of the integration component.
+      // The alias of the add-on.
       shared_ptr<string> alias_ {};
-      // The list of categories for the integration component.
+      // The list of tags for the add-on.
       shared_ptr<vector<string>> categories_ {};
       // The list of dashboards.
       shared_ptr<vector<Addons::Dashboards>> dashboards_ {};
@@ -680,23 +759,23 @@ namespace Models
       shared_ptr<string> description_ {};
       // The list of supported integration policy types.
       shared_ptr<vector<Addons::Environments>> environments_ {};
-      // The URL of the icon.
+      // The icon URL.
       shared_ptr<string> icon_ {};
       // The list of keywords.
       shared_ptr<vector<string>> keywords_ {};
       // The language.
       shared_ptr<string> language_ {};
-      // The time of the latest release. The time follows the ISO 8601 standard and includes a UTC identifier or time zone offset.
+      // The latest creation time. The time follows the ISO 8601 standard and includes a UTC identifier or time zone offset.
       shared_ptr<string> latestReleaseCreateTime_ {};
-      // The name of the integration component.
+      // The name of the add-on.
       shared_ptr<string> name_ {};
       // Specifies whether the add-on can be installed only once.
       shared_ptr<bool> once_ {};
-      // The component scenario.
+      // The add-on scenario.
       shared_ptr<string> scene_ {};
-      // The component version.
+      // The add-on version.
       shared_ptr<string> version_ {};
-      // The display weight of the integration component.
+      // The display weight of the add-on.
       shared_ptr<string> weight_ {};
     };
 
@@ -719,7 +798,7 @@ namespace Models
 
 
   protected:
-    // The list of available integration components.
+    // The list of available add-ons.
     shared_ptr<vector<ListAddonsResponseBody::Addons>> addons_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

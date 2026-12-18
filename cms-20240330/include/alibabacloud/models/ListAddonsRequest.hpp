@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The locale. Valid values: zh and en. Default value: zh.
+    // The language. Valid values: zh and en. Default value: zh.
     shared_ptr<string> aliyunLang_ {};
     // The add-on catalog version. Valid values: v1 and v2. Default value: v2. If you specify v1, the add-ons in the v1 catalog are listed.
     shared_ptr<string> apiVersion_ {};
-    // The category filter.
+    // The tag filter.
     shared_ptr<string> category_ {};
-    // Specifies whether to use regular expression matching for the query field. Default value: false.
+    // Specifies whether to use regular expression matching for query fields. Default value: false.
     shared_ptr<bool> regexp_ {};
-    // The search keyword. You can search by add-on name, description, or keyword.
+    // The add-on name, description, or keyword used for the query.
     shared_ptr<string> search_ {};
   };
 
