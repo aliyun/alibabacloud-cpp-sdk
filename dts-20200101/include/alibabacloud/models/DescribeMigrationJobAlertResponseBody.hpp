@@ -132,31 +132,31 @@ namespace Models
   protected:
     // The mobile phone number of the contact for latency alerts.
     shared_ptr<string> delayAlertPhone_ {};
-    // Indicates whether latency status monitoring is enabled. Valid values:
+    // Indicates whether the latency status is monitored. Valid values:
     // 
-    // - **enable**: Enabled.
-    // - **disable**: Disabled.
+    // - **enable**: Yes.
+    // - **disable**: No.
     shared_ptr<string> delayAlertStatus_ {};
-    // The threshold that triggers a latency alert. Unit: seconds.
+    // The threshold for triggering a latency alert. Unit: seconds.
     shared_ptr<string> delayOverSeconds_ {};
-    // The error code returned when the call fails.
+    // The error code returned if the call fails.
     shared_ptr<string> errCode_ {};
-    // The error message returned when the call fails.
+    // The error message returned if the call fails.
     shared_ptr<string> errMessage_ {};
     // The mobile phone number of the contact for error alerts.
     shared_ptr<string> errorAlertPhone_ {};
-    // Indicates whether error status monitoring is enabled. Valid values:
+    // Indicates whether the abnormal status is monitored. Valid values:
     // 
-    // - **enable**: Enabled.
-    // - **disable**: Disabled.
+    // - **enable**: Yes.
+    // - **disable**: No.
     shared_ptr<string> errorAlertStatus_ {};
     // The ID of the data migration instance.
     shared_ptr<string> migrationJobId_ {};
     // The name of the data migration task.
     shared_ptr<string> migrationJobName_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<string> success_ {};
   };
 

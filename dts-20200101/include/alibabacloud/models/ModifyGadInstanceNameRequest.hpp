@@ -75,12 +75,12 @@ namespace Models
 
 
   protected:
-    // The instance ID of the active-active instance group.
+    // The instance ID of the active geo-redundancy instance group.
     shared_ptr<string> instanceId_ {};
-    // The name of the active-active instance group.
+    // The instance name of the active geo-redundancy instance group.
     shared_ptr<string> instanceName_ {};
     shared_ptr<string> ownerId_ {};
-    // The ID of the region where the task resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+    // The ID of the region to which the task belongs. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
     shared_ptr<string> regionId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};

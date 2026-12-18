@@ -130,53 +130,49 @@ namespace Models
 
 
   protected:
-    // The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.
+    // The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
     shared_ptr<string> accountId_ {};
     // The mobile phone numbers of the contacts to receive latency alerts. Separate multiple mobile phone numbers with commas (,).
     // 
-    // Note
-    // This parameter is currently only supported on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
-    // The international site does not support SMS alerts. You can only configure alert rules for DTS tasks by using CloudMonitor.
+    // Note: This parameter is supported only on the China site and accepts only mobile phone numbers from the Chinese mainland. You can specify up to 10 mobile phone numbers. The international site does not support SMS alerts. To configure alert rules for DTS tasks on the international site, use CloudMonitor.
     shared_ptr<string> delayAlertPhone_ {};
     // Specifies whether to monitor the latency status. Valid values:
     // 
-    // - **enable**: yes
-    // - **disable**: no
+    // - **enable**: yes.
+    // - **disable**: no.
     // 
     // > - Default value: **enable**.
     // - You must specify at least one of this parameter and the **ErrorAlertStatus** parameter.
     shared_ptr<string> delayAlertStatus_ {};
-    // The threshold for triggering a latency alert. Unit: seconds. The value must be an integer. You can set the threshold based on your business requirements. Set the threshold to 10 seconds or more to avoid latency fluctuations caused by network issues or database loads.
+    // The threshold that triggers a latency alert. The value must be an integer in seconds. Configure the threshold based on your business requirements. Set the value to 10 seconds or more to avoid alert fluctuations caused by network or database load.
     // > This parameter is required when the **DelayAlertStatus** parameter is set to **enable**.
     shared_ptr<string> delayOverSeconds_ {};
     // The mobile phone numbers of the contacts to receive abnormal status alerts. Separate multiple mobile phone numbers with commas (,).
     // 
-    // Note
-    // This parameter is currently only supported on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
-    // The international site does not support SMS alerts. You can only configure alert rules for DTS tasks by using CloudMonitor.
+    // Note: This parameter is supported only on the China site and accepts only mobile phone numbers from the Chinese mainland. You can specify up to 10 mobile phone numbers. The international site does not support SMS alerts. To configure alert rules for DTS tasks on the international site, use CloudMonitor.
     shared_ptr<string> errorAlertPhone_ {};
     // Specifies whether to monitor the abnormal status. Valid values:
     // 
-    // - **enable**: yes
-    // - **disable**: no
+    // - **enable**: yes.
+    // - **disable**: no.
     // 
     // > - Default value: **enable**.
     // - You must specify at least one of this parameter and the **DelayAlertStatus** parameter.
-    // - After the abnormal status monitoring feature is enabled, an alert is triggered if an exception is detected.
+    // - After you enable the abnormal status monitoring feature, an alert is triggered if an exception is detected.
     shared_ptr<string> errorAlertStatus_ {};
     shared_ptr<string> ownerId_ {};
-    // The region ID. Specify this parameter to indicate the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+    // The region ID. Specify this parameter to set the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
     shared_ptr<string> regionId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     // The synchronization direction. Valid values:
     // 
-    // - **Forward**: forward
-    // - **Reverse**: reverse
+    // - **Forward**: forward synchronization.
+    // - **Reverse**: reverse synchronization.
     // 
     // > Default value: **Forward**.
     shared_ptr<string> synchronizationDirection_ {};
-    // Instance ID of the data synchronization instance. You can query instance ID by calling the DescribeSynchronizationJobs operation.
+    // Instance ID of the data synchronization instance. You can call the DescribeSynchronizationJobs operation to query instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> synchronizationJobId_ {};

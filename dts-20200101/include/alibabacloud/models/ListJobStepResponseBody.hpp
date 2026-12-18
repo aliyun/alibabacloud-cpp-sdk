@@ -46,6 +46,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(BootTime, bootTime_);
         DARABONBA_PTR_TO_JSON(Code, code_);
         DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
+        DARABONBA_PTR_TO_JSON(DestConnForUser, destConnForUser_);
         DARABONBA_PTR_TO_JSON(ErrMsg, errMsg_);
         DARABONBA_PTR_TO_JSON(ErrorDetails, errorDetails_);
         DARABONBA_PTR_TO_JSON(FinishTime, finishTime_);
@@ -57,6 +58,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(NeedAcceleration, needAcceleration_);
         DARABONBA_PTR_TO_JSON(Progress, progress_);
         DARABONBA_PTR_TO_JSON(Serial, serial_);
+        DARABONBA_PTR_TO_JSON(SrcConnForUser, srcConnForUser_);
         DARABONBA_PTR_TO_JSON(State, state_);
         DARABONBA_PTR_TO_JSON(SubJobCount, subJobCount_);
         DARABONBA_PTR_TO_JSON(SubJobSteps, subJobSteps_);
@@ -66,6 +68,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(BootTime, bootTime_);
         DARABONBA_PTR_FROM_JSON(Code, code_);
         DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
+        DARABONBA_PTR_FROM_JSON(DestConnForUser, destConnForUser_);
         DARABONBA_PTR_FROM_JSON(ErrMsg, errMsg_);
         DARABONBA_PTR_FROM_JSON(ErrorDetails, errorDetails_);
         DARABONBA_PTR_FROM_JSON(FinishTime, finishTime_);
@@ -77,6 +80,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(NeedAcceleration, needAcceleration_);
         DARABONBA_PTR_FROM_JSON(Progress, progress_);
         DARABONBA_PTR_FROM_JSON(Serial, serial_);
+        DARABONBA_PTR_FROM_JSON(SrcConnForUser, srcConnForUser_);
         DARABONBA_PTR_FROM_JSON(State, state_);
         DARABONBA_PTR_FROM_JSON(SubJobCount, subJobCount_);
         DARABONBA_PTR_FROM_JSON(SubJobSteps, subJobSteps_);
@@ -296,35 +300,35 @@ namespace Models
 
 
       protected:
-        // The time when the subtask was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        // The time when the subtask was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
         shared_ptr<string> bootTime_ {};
         // The identifier of the subtask step.
         shared_ptr<string> code_ {};
-        // The time when the subtask was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        // The time when the subtask was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
         shared_ptr<string> createTime_ {};
         // The error message.
         shared_ptr<string> errMsg_ {};
         // The fault information.
         shared_ptr<vector<SubJobSteps::ErrorDetails>> errorDetails_ {};
-        // The time when the subtask was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        // The time when the subtask was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
         shared_ptr<string> finishTime_ {};
-        // The incremental data latency, in milliseconds.
+        // The latency of incremental data, in milliseconds.
         shared_ptr<string> incLatencyMilliseconds_ {};
-        // The incremental data latency, in seconds.
+        // The latency of incremental data, in seconds.
         shared_ptr<int64_t> incLatencySeconds_ {};
-        // The ID of the job step.
+        // The ID of the task.
         shared_ptr<string> jobStepId_ {};
-        // The subtask step information. Valid values:
+        // The name of the subtask step. Valid values:
         // 
-        // - Precheck: The precheck phase.
-        // - Incremental data service: The incremental data collection phase.
-        // - dts.step.struct.load: The schema migration phase.
-        // - dts.step.data.load: The full data migration phase.
-        // - etl-check: The ETL phase.
-        // - Consistency check: The data validation phase.
-        // - Synchronization: The incremental synchronization phase.
+        // - Precheck: the precheck phase.
+        // - Incremental data service: the incremental data collection phase.
+        // - dts.step.struct.load: the schema migration phase.
+        // - dts.step.data.load: the full data migration phase.
+        // - etl-check: the ETL phase.
+        // - Consistency check: the data validation phase.
+        // - Synchronization: the incremental data synchronization phase.
         shared_ptr<string> jobStepName_ {};
-        // The time when the subtask was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        // The time when the subtask was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
         shared_ptr<string> modifyTime_ {};
         // Indicates whether the acceleration feature is required.
         shared_ptr<bool> needAcceleration_ {};
@@ -333,14 +337,46 @@ namespace Models
         // The sequence number of the subtask step. A smaller value indicates an earlier execution order.
         shared_ptr<int32_t> serial_ {};
         // The status of the subtask step. Valid values:
-        // - Failed: Failed.
-        // - Pause: Paused.
-        // - Schedule: Scheduled.
-        // - Init: Initialized.
-        // - Running: Synchronizing.
-        // - Catched: Waiting for synchronization.
-        // - Finished: Finished.
+        // - Failed: The subtask failed.
+        // - Pause: The subtask is paused.
+        // - Schedule: The subtask is scheduled.
+        // - Init: The subtask is initialized.
+        // - Running: The subtask is running.
+        // - Catched: The subtask is waiting for synchronization.
+        // - Finished: The subtask is finished.
         shared_ptr<string> state_ {};
+      };
+
+      class SrcConnForUser : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const SrcConnForUser& obj) { 
+          DARABONBA_PTR_TO_JSON(EniIp, eniIp_);
+        };
+        friend void from_json(const Darabonba::Json& j, SrcConnForUser& obj) { 
+          DARABONBA_PTR_FROM_JSON(EniIp, eniIp_);
+        };
+        SrcConnForUser() = default ;
+        SrcConnForUser(const SrcConnForUser &) = default ;
+        SrcConnForUser(SrcConnForUser &&) = default ;
+        SrcConnForUser(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~SrcConnForUser() = default ;
+        SrcConnForUser& operator=(const SrcConnForUser &) = default ;
+        SrcConnForUser& operator=(SrcConnForUser &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->eniIp_ == nullptr; };
+        // eniIp Field Functions 
+        bool hasEniIp() const { return this->eniIp_ != nullptr;};
+        void deleteEniIp() { this->eniIp_ = nullptr;};
+        inline string getEniIp() const { DARABONBA_PTR_GET_DEFAULT(eniIp_, "") };
+        inline SrcConnForUser& setEniIp(string eniIp) { DARABONBA_PTR_SET_VALUE(eniIp_, eniIp) };
+
+
+      protected:
+        // The IP address of the elastic network interface controller (NIC) used for the source connection.
+        shared_ptr<string> eniIp_ {};
       };
 
       class ErrorDetails : public Darabonba::Model {
@@ -387,11 +423,43 @@ namespace Models
         shared_ptr<string> helpUrl_ {};
       };
 
+      class DestConnForUser : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const DestConnForUser& obj) { 
+          DARABONBA_PTR_TO_JSON(EniIp, eniIp_);
+        };
+        friend void from_json(const Darabonba::Json& j, DestConnForUser& obj) { 
+          DARABONBA_PTR_FROM_JSON(EniIp, eniIp_);
+        };
+        DestConnForUser() = default ;
+        DestConnForUser(const DestConnForUser &) = default ;
+        DestConnForUser(DestConnForUser &&) = default ;
+        DestConnForUser(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~DestConnForUser() = default ;
+        DestConnForUser& operator=(const DestConnForUser &) = default ;
+        DestConnForUser& operator=(DestConnForUser &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->eniIp_ == nullptr; };
+        // eniIp Field Functions 
+        bool hasEniIp() const { return this->eniIp_ != nullptr;};
+        void deleteEniIp() { this->eniIp_ = nullptr;};
+        inline string getEniIp() const { DARABONBA_PTR_GET_DEFAULT(eniIp_, "") };
+        inline DestConnForUser& setEniIp(string eniIp) { DARABONBA_PTR_SET_VALUE(eniIp_, eniIp) };
+
+
+      protected:
+        // The IP address of the elastic network interface controller (NIC) used for the destination connection.
+        shared_ptr<string> eniIp_ {};
+      };
+
       virtual bool empty() const override { return this->bootTime_ == nullptr
-        && this->code_ == nullptr && this->createTime_ == nullptr && this->errMsg_ == nullptr && this->errorDetails_ == nullptr && this->finishTime_ == nullptr
-        && this->incLatencyMilliseconds_ == nullptr && this->incLatencySeconds_ == nullptr && this->jobStepId_ == nullptr && this->jobStepName_ == nullptr && this->modifyTime_ == nullptr
-        && this->needAcceleration_ == nullptr && this->progress_ == nullptr && this->serial_ == nullptr && this->state_ == nullptr && this->subJobCount_ == nullptr
-        && this->subJobSteps_ == nullptr && this->redisPhaseType_ == nullptr; };
+        && this->code_ == nullptr && this->createTime_ == nullptr && this->destConnForUser_ == nullptr && this->errMsg_ == nullptr && this->errorDetails_ == nullptr
+        && this->finishTime_ == nullptr && this->incLatencyMilliseconds_ == nullptr && this->incLatencySeconds_ == nullptr && this->jobStepId_ == nullptr && this->jobStepName_ == nullptr
+        && this->modifyTime_ == nullptr && this->needAcceleration_ == nullptr && this->progress_ == nullptr && this->serial_ == nullptr && this->srcConnForUser_ == nullptr
+        && this->state_ == nullptr && this->subJobCount_ == nullptr && this->subJobSteps_ == nullptr && this->redisPhaseType_ == nullptr; };
       // bootTime Field Functions 
       bool hasBootTime() const { return this->bootTime_ != nullptr;};
       void deleteBootTime() { this->bootTime_ = nullptr;};
@@ -411,6 +479,15 @@ namespace Models
       void deleteCreateTime() { this->createTime_ = nullptr;};
       inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
       inline JobSteps& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
+      // destConnForUser Field Functions 
+      bool hasDestConnForUser() const { return this->destConnForUser_ != nullptr;};
+      void deleteDestConnForUser() { this->destConnForUser_ = nullptr;};
+      inline const vector<JobSteps::DestConnForUser> & getDestConnForUser() const { DARABONBA_PTR_GET_CONST(destConnForUser_, vector<JobSteps::DestConnForUser>) };
+      inline vector<JobSteps::DestConnForUser> getDestConnForUser() { DARABONBA_PTR_GET(destConnForUser_, vector<JobSteps::DestConnForUser>) };
+      inline JobSteps& setDestConnForUser(const vector<JobSteps::DestConnForUser> & destConnForUser) { DARABONBA_PTR_SET_VALUE(destConnForUser_, destConnForUser) };
+      inline JobSteps& setDestConnForUser(vector<JobSteps::DestConnForUser> && destConnForUser) { DARABONBA_PTR_SET_RVALUE(destConnForUser_, destConnForUser) };
 
 
       // errMsg Field Functions 
@@ -492,6 +569,15 @@ namespace Models
       inline JobSteps& setSerial(int32_t serial) { DARABONBA_PTR_SET_VALUE(serial_, serial) };
 
 
+      // srcConnForUser Field Functions 
+      bool hasSrcConnForUser() const { return this->srcConnForUser_ != nullptr;};
+      void deleteSrcConnForUser() { this->srcConnForUser_ = nullptr;};
+      inline const vector<JobSteps::SrcConnForUser> & getSrcConnForUser() const { DARABONBA_PTR_GET_CONST(srcConnForUser_, vector<JobSteps::SrcConnForUser>) };
+      inline vector<JobSteps::SrcConnForUser> getSrcConnForUser() { DARABONBA_PTR_GET(srcConnForUser_, vector<JobSteps::SrcConnForUser>) };
+      inline JobSteps& setSrcConnForUser(const vector<JobSteps::SrcConnForUser> & srcConnForUser) { DARABONBA_PTR_SET_VALUE(srcConnForUser_, srcConnForUser) };
+      inline JobSteps& setSrcConnForUser(vector<JobSteps::SrcConnForUser> && srcConnForUser) { DARABONBA_PTR_SET_RVALUE(srcConnForUser_, srcConnForUser) };
+
+
       // state Field Functions 
       bool hasState() const { return this->state_ != nullptr;};
       void deleteState() { this->state_ = nullptr;};
@@ -523,35 +609,37 @@ namespace Models
 
 
     protected:
-      // The time when the task was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+      // The time when the task was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
       shared_ptr<string> bootTime_ {};
       // The identifier of the task step.
       shared_ptr<string> code_ {};
-      // The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+      // The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
       shared_ptr<string> createTime_ {};
+      // The destination connection information.
+      shared_ptr<vector<JobSteps::DestConnForUser>> destConnForUser_ {};
       // The error message.
       shared_ptr<string> errMsg_ {};
       // The fault information.
       shared_ptr<vector<JobSteps::ErrorDetails>> errorDetails_ {};
-      // The time when the task was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+      // The time when the task was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
       shared_ptr<string> finishTime_ {};
-      // The incremental data latency, in milliseconds.
+      // The latency of incremental data, in milliseconds.
       shared_ptr<int64_t> incLatencyMilliseconds_ {};
-      // The incremental data latency, in seconds.
+      // The latency of incremental data, in seconds.
       shared_ptr<int64_t> incLatencySeconds_ {};
       // The ID of the task step.
       shared_ptr<string> jobStepId_ {};
-      // The task step information. Valid values:
+      // The name of the task step. Valid values:
       // 
-      // - Precheck: The precheck phase.
-      // - Incremental data service: The incremental data collection phase.
-      // - dts.step.struct.load: The schema migration phase.
-      // - dts.step.data.load: The full data migration phase.
-      // - etl-check: The ETL phase.
-      // - Consistency check: The data validation phase.
-      // - Synchronization: The incremental synchronization phase.
+      // - Precheck: the precheck phase.
+      // - Incremental data service: the incremental data collection phase.
+      // - dts.step.struct.load: the schema migration phase.
+      // - dts.step.data.load: the full data migration phase.
+      // - etl-check: the ETL phase.
+      // - Consistency check: the data validation phase.
+      // - Synchronization: the incremental data synchronization phase.
       shared_ptr<string> jobStepName_ {};
-      // The time when the task was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+      // The time when the task was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
       shared_ptr<string> modifyTime_ {};
       // Indicates whether the acceleration feature is required.
       shared_ptr<bool> needAcceleration_ {};
@@ -559,6 +647,8 @@ namespace Models
       shared_ptr<int32_t> progress_ {};
       // The sequence number of the task step. A smaller value indicates an earlier execution order.
       shared_ptr<int32_t> serial_ {};
+      // The source connection information.
+      shared_ptr<vector<JobSteps::SrcConnForUser>> srcConnForUser_ {};
       // The status of the task step.
       shared_ptr<string> state_ {};
       // The number of subtasks.
@@ -566,8 +656,8 @@ namespace Models
       // The step information of the subtask.
       shared_ptr<vector<JobSteps::SubJobSteps>> subJobSteps_ {};
       // The phase type used to distinguish between the full data and incremental data phases for Redis. Valid values:
-      // - full: The full data phase.
-      // - inc: The incremental data phase.
+      // - full: the full data phase.
+      // - inc: the incremental data phase.
       shared_ptr<string> redisPhaseType_ {};
     };
 

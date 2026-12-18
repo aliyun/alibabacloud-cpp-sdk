@@ -149,22 +149,22 @@ namespace Models
 
 
   protected:
-    // The time when the task was created, in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+    // The creation time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createTime_ {};
-    // The dynamic error code associated with this request.
+    // The dynamic error code associated with the request.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message used to replace the **%s** placeholder in the **ErrMessage** response parameter.
-    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the request parameter **DtsJobId** is invalid.
+    // The dynamic error message, which is used to replace **%s** in the **ErrMessage** response parameter.
+    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
     shared_ptr<string> dynamicMessage_ {};
-    // The error code returned if the call failed.
+    // The error code returned if the call fails.
     shared_ptr<string> errCode_ {};
-    // The error message returned if the call failed.
+    // The error message returned if the call fails.
     shared_ptr<string> errMessage_ {};
     // The HTTP status code.
     shared_ptr<string> httpStatusCode_ {};
-    // The instance ID of the active geo-redundancy instance group.
+    // The instance ID of the global active geo-redundancy instance group.
     shared_ptr<string> instanceId_ {};
-    // The name of the active geo-redundancy instance group.
+    // The name of the global active geo-redundancy instance group.
     shared_ptr<string> instanceName_ {};
     // The region ID. Specify this parameter to indicate the region where the instance resides. For more information, see the list of supported regions.
     shared_ptr<string> regionId_ {};
@@ -172,10 +172,10 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The instance ID of the secondary role.
+    // The instance ID of the secondary instance.
     shared_ptr<string> slaveDbInstanceId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // - **true**: The request was successful.
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
     // - **false**: The request failed.
     shared_ptr<string> success_ {};
   };

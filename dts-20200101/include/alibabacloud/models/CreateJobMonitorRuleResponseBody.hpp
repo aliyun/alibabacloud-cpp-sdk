@@ -103,7 +103,7 @@ namespace Models
 
 
   protected:
-    // The error code. This parameter is scheduled for deprecation.
+    // The error code. This parameter will be deprecated.
     shared_ptr<string> code_ {};
     // The ID of the data migration, data synchronization, or change tracking task.
     shared_ptr<string> dtsJobId_ {};
@@ -118,9 +118,9 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
-    // - **true**: The request is successful.
-    // - **false**: The request fails.
+    // Indicates whether the request was successful. Valid values:
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

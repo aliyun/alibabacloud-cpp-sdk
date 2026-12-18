@@ -374,19 +374,19 @@ namespace Models
 
   protected:
     shared_ptr<ListDedicatedClusterResponseBody::DedicatedClusterStatusList> dedicatedClusterStatusList_ {};
-    // The error code returned if the request fails.
+    // The error code returned when the call fails.
     shared_ptr<string> errCode_ {};
-    // The error message returned if the request fails.
+    // The error message returned when the call fails.
     shared_ptr<string> errMessage_ {};
     // The HTTP status code.
     shared_ptr<string> httpStatusCode_ {};
-    // The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
+    // The page number. The value must be greater than 0 and not exceed the maximum value of the Integer data type. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The maximum number of entries that can be displayed on the current page.
+    // The maximum number of records that can be displayed on the current page.
     shared_ptr<int32_t> pageRecordCount_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request was successful.
     shared_ptr<string> success_ {};
     // The total number of clusters that meet the query conditions.
     shared_ptr<int32_t> totalRecordCount_ {};

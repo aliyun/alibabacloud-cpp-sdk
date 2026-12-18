@@ -140,30 +140,30 @@ namespace Models
 
 
   protected:
-    // The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+    // The creation time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createTime_ {};
-    // The dynamic error code. This parameter will be deprecated.
+    // The dynamic error code. This parameter is deprecated and will be removed in a future release.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message, which is used to replace **%s** in the **ErrMessage** parameter.
-    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified request parameter **DtsJobId** is invalid.
+    // The dynamic error message, which is used to replace **%s** in the error message of the **ErrMessage** parameter.
+    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
     shared_ptr<string> dynamicMessage_ {};
-    // The error code returned if the call fails.
+    // The error code returned if the request fails.
     shared_ptr<string> errCode_ {};
-    // The error message returned if the call fails.
+    // The error message returned if the request fails.
     shared_ptr<string> errMessage_ {};
     // The HTTP status code.
     shared_ptr<string> httpStatusCode_ {};
-    // The ID of the active-active instance group.
+    // The ID of the active geo-redundancy instance group.
     shared_ptr<string> instanceId_ {};
     // The name of the instance.
     shared_ptr<string> instanceName_ {};
-    // The ID of the region where the instance resides. For more information, see the supported regions.
+    // The ID of the region where the instance resides. For more information, see the list of supported regions.
     shared_ptr<string> regionId_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request was successful.
     shared_ptr<string> success_ {};
   };
 

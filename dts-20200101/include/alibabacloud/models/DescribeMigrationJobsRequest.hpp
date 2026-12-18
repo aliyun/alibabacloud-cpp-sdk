@@ -84,14 +84,14 @@ namespace Models
     protected:
       // The tag key. You can call the [ListTagResources](https://help.aliyun.com/document_detail/191187.html) operation to query the tag key.
       // 
-      // > - N specifies the sequence number of the tag key. For example, Tag.1.Key specifies the key of the first tag, and Tag.2.Key specifies the key of the second tag. You can specify 1 to 20 tag keys at a time.
-      // - You cannot specify an empty string for this parameter.
+      // > - N indicates the sequence number of the tag key. For example, Tag.1.Key indicates the key of the first tag, and Tag.2.Key indicates the key of the second tag. You can specify 1 to 20 tag keys at a time.
+      // - You cannot specify an empty string as the value of this parameter.
       // 
       // This parameter is required.
       shared_ptr<string> key_ {};
       // The tag value. You can call the [ListTagResources](https://help.aliyun.com/document_detail/191187.html) operation to query the tag value.
-      // > - N specifies the sequence number of the tag value. For example, Tag.1.Value specifies the value of the first tag, and Tag.2.Value specifies the value of the second tag. You can specify 1 to 20 tag values at a time.
-      // - You can specify an empty string for this parameter.
+      // > - N indicates the sequence number of the tag value. For example, Tag.1.Value indicates the value of the first tag, and Tag.2.Value indicates the value of the second tag. You can specify 1 to 20 tag values at a time.
+      // - You can specify an empty string as the value of this parameter.
       shared_ptr<string> value_ {};
     };
 
@@ -159,18 +159,19 @@ namespace Models
   protected:
     // The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated.
     shared_ptr<string> accountId_ {};
-    // The name of the data migration instance. Fuzzy match is supported.
+    // The name of the data migration instance.
+    // > Fuzzy match is supported.
     shared_ptr<string> migrationJobName_ {};
     shared_ptr<string> ownerId_ {};
     // The page number. Valid values: an integer greater than **0** and up to the maximum value of the Integer data type. Default value: **1**.
     shared_ptr<int32_t> pageNum_ {};
-    // The number of data migration instance records to return on each page. Valid values: **10**, **20**, and **30**. Default value: **30**. Maximum value: **30**.
+    // The number of data migration instances to return on each page. Valid values: **30**, **50**, and **100**. Default value: **30**.
     shared_ptr<int32_t> pageSize_ {};
-    // The region ID of the data migration instances. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+    // The ID of the region where the data migration instances reside. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
     shared_ptr<string> regionId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The tags of the data migration instances used as a filter. If this parameter is specified, only instances with the specified tags are returned.
+    // The tags of the data migration instances. This parameter is used as a filter. If this parameter is specified, only instances that have the specified tags are returned.
     shared_ptr<vector<DescribeMigrationJobsRequest::Tag>> tag_ {};
   };
 

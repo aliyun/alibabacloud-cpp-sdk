@@ -121,7 +121,7 @@ namespace Models
 
 
   protected:
-    // The IP address whitelist adapted for the destination VPC NAT gateway.
+    // The IP whitelist for the destination VPC NAT gateway.
     shared_ptr<string> destIpList_ {};
     // The dynamic error code. This parameter will be deprecated.
     shared_ptr<string> dynamicCode_ {};
@@ -137,11 +137,11 @@ namespace Models
     shared_ptr<string> ipList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The IP address whitelist adapted for the source VPC NAT gateway.
+    // The IP whitelist for the source VPC NAT gateway.
     shared_ptr<string> srcIpList_ {};
-    // Indicates whether the request was successful. Valid values:
-    // - **true**: The request was successful.
-    // - **false**: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

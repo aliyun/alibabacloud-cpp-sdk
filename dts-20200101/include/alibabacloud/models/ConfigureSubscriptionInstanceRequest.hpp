@@ -133,14 +133,14 @@ namespace Models
 
 
     protected:
-      // Specifies whether to track data definition language (DDL) operations. Valid values:
+      // Specifies whether to track data definition language (DDL) statements. Valid values:
       // 
       // - **true**: yes. This is the default value.
       // - **false**: no.
       // 
       // This parameter is required.
       shared_ptr<bool> DDL_ {};
-      // Specifies whether to track data manipulation language (DML) operations. Valid values:
+      // Specifies whether to track data manipulation language (DML) statements. Valid values:
       // - **true**: yes. This is the default value.
       // - **false**: no.
       // 
@@ -264,11 +264,11 @@ namespace Models
       // The endpoint of the source database.
       // > This parameter is available and required only when the source database is a self-managed database.
       shared_ptr<string> IP_ {};
-      // The instance ID of the source instance.
-      // > This parameter is available and required only when the source database is an ApsaraDB RDS for MySQL instance, a PolarDB-X 1.0 instance, or a PolarDB for MySQL cluster.
+      // The source instance ID.
+      // > This parameter is available and required only when the instance type of the source database is RDS MySQL, PolarDB-X 1.0, or PolarDB for MySQL.
       shared_ptr<string> instanceID_ {};
       // The instance type of the source database. Valid values:
-      // - **RDS**: ApsaraDB RDS for MySQL.
+      // - **RDS**: RDS MySQL.
       // - **PolarDB**: PolarDB for MySQL.
       // - **LocalInstance**: a self-managed database with a public IP address.
       // - **ECS**: a self-managed database hosted on an ECS instance.
@@ -276,21 +276,21 @@ namespace Models
       // - **CEN**: a self-managed database connected over a Cloud Enterprise Network (CEN) instance.
       // - **dg**: a self-managed database connected over a database gateway.
       // 
-      // > Self-managed MySQL and Oracle databases are supported. You must call the [CreateSubscriptionInstance](https://help.aliyun.com/document_detail/49436.html) operation to configure the database type in advance.
+      // > The supported database types for self-managed databases are MySQL and Oracle. You must specify the database type in advance by calling the [CreateSubscriptionInstance](https://help.aliyun.com/document_detail/49436.html) operation.
       shared_ptr<string> instanceType_ {};
       // The system ID (SID) of the Oracle database.
       // > This parameter is available and required only when the source database is a self-managed Oracle database and the Oracle database is not a Real Application Clusters (RAC) instance.
       shared_ptr<string> oracleSID_ {};
-      // The Alibaba Cloud account ID of the source instance.
+      // The Alibaba Cloud account ID to which the source instance belongs.
       // > This parameter is available and required only when you configure change tracking across Alibaba Cloud accounts.
       shared_ptr<string> ownerID_ {};
       // The password of the database account of the source instance.
       shared_ptr<string> password_ {};
-      // The service port number of the source database.
+      // The service port of the source database.
       // > This parameter is available and required only when the source database is a self-managed database.
       shared_ptr<string> port_ {};
-      // The RAM role that is authorized to access the source instance. If the source instance and the change tracking task belong to different Alibaba Cloud accounts, you must specify this parameter to authorize the Alibaba Cloud account that owns the change tracking task to access the source instance.
-      // > For more information about the required permissions and authorization methods for the RAM role, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
+      // The authorized role of the source instance. If the source instance and the change tracking task belong to different Alibaba Cloud accounts, you must specify this parameter to authorize the Alibaba Cloud account that owns the change tracking task to access the source instance.
+      // > For more information about the required permissions and authorization methods, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
       shared_ptr<string> role_ {};
       // The database account of the source instance.
       // > The required permissions vary based on the database to be tracked. For more information, see the corresponding configuration examples in [Overview of DTS change tracking solutions](https://help.aliyun.com/document_detail/145715.html).
@@ -387,11 +387,11 @@ namespace Models
     shared_ptr<ConfigureSubscriptionInstanceRequest::SourceEndpoint> sourceEndpoint_ {};
     shared_ptr<ConfigureSubscriptionInstanceRequest::SubscriptionDataType> subscriptionDataType_ {};
     shared_ptr<ConfigureSubscriptionInstanceRequest::SubscriptionInstance> subscriptionInstance_ {};
-    // The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
+    // The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter is about to be deprecated.
     shared_ptr<string> accountId_ {};
     shared_ptr<string> ownerId_ {};
     // The ID of the region where the change tracking instance resides. For more information, see
-    // [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+    // [Supported regions](https://help.aliyun.com/document_detail/141033.html)
     shared_ptr<string> regionId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
@@ -400,9 +400,9 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> subscriptionInstanceId_ {};
     // The name of the change tracking instance.
-    // > Specify a descriptive name for easy identification. The name does not need to be unique.
+    // > Specify a descriptive name that reflects the business purpose to facilitate subsequent identification. The name does not need to be unique.
     shared_ptr<string> subscriptionInstanceName_ {};
-    // The network type of the change tracking instance. Set the value to **vpc**, which specifies a virtual private cloud (VPC).
+    // The network type of the change tracking instance. Only **vpc** is supported, which indicates a virtual private cloud (VPC).
     // 
     // > - If you specify this parameter, the change tracking instance is defined as a new version instance, and you must also correctly set the **SubscriptionInstance.VPCId** and **SubscriptionInstance.VSwitchID** parameters. If you do not specify this parameter, the change tracking instance is defined as a legacy instance.
     // - Legacy change tracking instances support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, and DRDS instances. New version change tracking instances support tracking data from self-managed MySQL databases, ApsaraDB RDS for MySQL instances, PolarDB for MySQL clusters, and Oracle databases.

@@ -132,13 +132,13 @@ namespace Models
     // - **desc**: Descending order.
     shared_ptr<string> orderDirection_ {};
     shared_ptr<string> ownerId_ {};
-    // The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: **1**.
+    // The page number. The value must be greater than 0 and not exceed the maximum value of the Integer data type. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of clusters to return on each page.
     shared_ptr<int32_t> pageSize_ {};
     // The specific content of the query condition.
     // 
-    // > You must specify **Type** to define the query key.
+    // > You must specify **Type** in advance to define the query condition.
     shared_ptr<string> params_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
@@ -161,7 +161,7 @@ namespace Models
     // - **INSTANCE**: The cluster instance ID.
     // - **DEDICATEDCLUSTERID**: The dedicated cluster ID.
     // 
-    // > You must specify **Params** to define the query condition.
+    // > You must specify **Params** to define the specific content of the query condition.
     shared_ptr<string> type_ {};
   };
 

@@ -136,19 +136,19 @@ namespace Models
     shared_ptr<string> chargeType_ {};
     // The error code.
     shared_ptr<string> code_ {};
-    // The ID of the data migration or data synchronization task.
+    // The ID of the data migration or synchronization task.
     shared_ptr<string> dtsJobId_ {};
-    // The dynamic error message, which is used to replace the %**s** variable in the **ErrMessage** parameter.
+    // The dynamic error message, which is used to replace **%s** in the error message returned in the **ErrMessage** parameter.
     // 
-    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the value of the request parameter **DtsJobId** is invalid.
+    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
     shared_ptr<string> dynamicMessage_ {};
     // The time when the instance expires.
     // 
-    // > This parameter is returned only when ChargeType is set to **PREPAY**.
+    // > This parameter is returned only when the ChargeType parameter is set to **PREPAY**.
     shared_ptr<string> endTime_ {};
-    // The error code returned if the call failed.
+    // The error code returned if the request fails.
     shared_ptr<string> errCode_ {};
-    // The error message returned if the call failed.
+    // The error message returned if the request fails.
     shared_ptr<string> errMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};

@@ -121,13 +121,13 @@ namespace Models
 
 
   protected:
-    // The threshold that triggers an alert.
+    // The threshold that triggers the alert.
     // 
-    // - If **Type** is set to **delay**, the unit is seconds and the value must be an integer. You can set the threshold based on your business requirements. We recommend that you set the threshold to 10 seconds or more to prevent alerts triggered by latency fluctuations caused by network conditions or database loads.
+    // - If **Type** is set to **delay**, the unit is seconds and the value must be an integer. You can set the threshold based on your business requirements. We recommend that you set the value to 10 or greater to avoid alerts triggered by latency fluctuations caused by network issues or database loads.
     // 
     // - If **Type** is set to **full_timeout**, the unit is hours and the value must be an integer.
     // 
-    // > You must specify this parameter when **Type** is set to **delay** or **full_timeout** and **State** is set to **Y**.
+    // > This parameter is required when **Type** is set to **delay** or **full_timeout** and **State** is set to **Y**.
     shared_ptr<int64_t> delayRuleTime_ {};
     // The ID of the data migration, data synchronization, or change tracking task. You can call the [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) operation to query the task ID.
     // 
@@ -139,9 +139,9 @@ namespace Models
     // 
     // > Valid values: 1, 5, 10, and 30.
     shared_ptr<int32_t> period_ {};
-    // The mobile phone numbers of the contacts to receive alert notifications. Separate multiple mobile phone numbers with commas (,).
+    // The mobile phone numbers of the alert contacts. Separate multiple mobile phone numbers with commas (,).
     // > - This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
-    // > - The Alibaba Cloud International site does not support mobile phone alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
+    // - The Alibaba Cloud International site does not support SMS alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
     shared_ptr<string> phone_ {};
     // The region where the DTS instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
     shared_ptr<string> regionId_ {};
@@ -149,19 +149,19 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     // Specifies whether to enable the alert rule. Valid values:
     // 
-    // - **Y**: Enables the alert rule.
-    // - **N**: Disables the alert rule.
+    // - **Y**: Enabled.
+    // - **N**: Disabled.
     // 
     // Default value: **Y**.
     shared_ptr<string> state_ {};
     // The number of periods for the incremental data verification task.
     shared_ptr<int32_t> times_ {};
     // The type of the monitoring metric. Valid values:
-    // - **delay**: **Latency**.
-    // - **error**: **Migration status**.
-    // - **full_timeout**: **Full run duration**.
+    // - **delay**: the **latency** metric.
+    // - **error**: the **migration status** metric.
+    // - **full_timeout**: the **full migration duration** metric.
     // 
-    // Default value: **error**. You must manually specify this parameter.
+    // Default value: **error**. You must manually specify this value.
     shared_ptr<string> type_ {};
   };
 

@@ -134,16 +134,16 @@ namespace Models
     // - **PrePaid**: subscription.
     // - **PostPaid**: pay-as-you-go.
     shared_ptr<string> chargeType_ {};
-    // The error code. This parameter will be deprecated.
+    // The error code. This parameter is about to be deprecated.
     shared_ptr<string> code_ {};
-    // The task ID.
+    // The ID of the task.
     shared_ptr<string> dtsJobId_ {};
-    // The dynamic error message, which is used to replace **%s** in the error message returned in the **ErrMessage** parameter.
-    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified request parameter **DtsJobId** is invalid.
+    // The dynamic error message. This parameter is used to replace **%s** in the **ErrMessage** parameter.
+    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified **DtsJobId** request parameter is invalid.
     shared_ptr<string> dynamicMessage_ {};
-    // The time when the subscription instance expires. The value is a UNIX timestamp.
-    // > - If the modified instance is a pay-as-you-go instance, this value is null.
-    // - You can obtain a UNIX timestamp conversion tool by using a search engine.
+    // The expiration time of the subscription instance. The value is a UNIX timestamp.
+    // > - If the modified instance is a pay-as-you-go instance, this value is empty.
+    // - You can use a search engine to obtain a UNIX timestamp conversion tool.
     shared_ptr<string> endTime_ {};
     // The error code returned if the call fails.
     shared_ptr<string> errCode_ {};
@@ -153,7 +153,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
     // - **true**: The request was successful.

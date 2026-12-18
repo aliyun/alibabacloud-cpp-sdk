@@ -646,7 +646,7 @@ namespace Models
     // The ID of the request.
     shared_ptr<string> requestId_ {};
     shared_ptr<DescribeMigrationJobDetailResponseBody::StructureInitializationDetailList> structureInitializationDetailList_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request was successful.
     shared_ptr<string> success_ {};
     // The total number of entries.
     shared_ptr<int64_t> totalRecordCount_ {};

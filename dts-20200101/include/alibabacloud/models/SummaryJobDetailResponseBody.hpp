@@ -155,7 +155,7 @@ namespace Models
     // The ID of the migration or synchronization task.
     shared_ptr<string> jobId_ {};
     // The returned information about the array of migrated objects.
-    // > The array is returned in the following format: [{"key":"Function","state":5,"totalCount":22},{"key":"Procedure","state":5,"totalCount":26},{"key":"Table","state":0,"totalCount":68},{"key":"View","state":5,"totalCount":100}\\].
+    // > The array is returned in the following format: [{"key":"Function","state":5,"totalCount":22},{"key":"Procedure","state":5,"totalCount":26},{"key":"Table","state":0,"totalCount":68},{"key":"View","state":5,"totalCount":100}\].
     shared_ptr<vector<SummaryJobDetailResponseBody::ProgressSummaryDetails>> progressSummaryDetails_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

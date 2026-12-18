@@ -94,20 +94,20 @@ namespace Models
     protected:
       // Specifies whether to query the details of full data migration. Valid values:
       // 
-      // - **true**: yes.
-      // - **false**: no.
+      // - **true**: Yes.
+      // - **false**: No.
       // > Default value: **false**.
       shared_ptr<bool> dataInitialization_ {};
       // Specifies whether to query the details of incremental data migration. Valid values:
       // 
-      // - **true**: yes.
-      // - **false**: no.
+      // - **true**: Yes.
+      // - **false**: No.
       // > Default value: **false**.
       shared_ptr<bool> dataSynchronization_ {};
       // Specifies whether to query the details of schema migration. Valid values:
       // 
-      // - **true**: yes.
-      // - **false**: no.
+      // - **true**: Yes.
+      // - **false**: No.
       // > Default value: **false**.
       shared_ptr<bool> structureInitialization_ {};
     };
@@ -182,11 +182,11 @@ namespace Models
 
   protected:
     shared_ptr<DescribeMigrationJobDetailRequest::MigrationMode> migrationMode_ {};
-    // The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated.
+    // The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.
     shared_ptr<string> accountId_ {};
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The **ClientToken** parameter can only contain ASCII characters and cannot exceed 64 characters in length.
+    // Ensures the idempotence of the request. You can generate the value from your client to ensure that the value is unique across different requests. The **ClientToken** parameter supports only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // The ID of the data migration instance. You can call the **DescribeMigrationJobs** operation to query the instance ID.
+    // Instance ID of the data migration instance. You can call the **DescribeMigrationJobs** operation to query instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> migrationJobId_ {};

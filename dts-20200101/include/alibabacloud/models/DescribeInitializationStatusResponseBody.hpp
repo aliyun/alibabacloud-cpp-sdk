@@ -159,23 +159,23 @@ namespace Models
 
 
       protected:
-        // The name of the database to which the object to be synchronized belongs in the destination instance.
+        // The name of the database to which the synchronized object in the destination instance belongs.
         shared_ptr<string> destinationOwnerDBName_ {};
         // The error message returned if the constraint creation fails.
         shared_ptr<string> errorMessage_ {};
         // The schema syntax definition for creating the constraint.
         shared_ptr<string> objectDefinition_ {};
-        // The name of the object to be synchronized.
+        // The name of the synchronized object.
         shared_ptr<string> objectName_ {};
-        // The type of the object to be synchronized. The value is fixed as **Table**.
+        // The type of the synchronized object. The value is fixed as **Table**.
         shared_ptr<string> objectType_ {};
-        // The name of the database to which the object to be synchronized belongs in the source instance.
+        // The name of the database to which the synchronized object in the source instance belongs.
         shared_ptr<string> sourceOwnerDBName_ {};
         // The creation status of the constraint. Valid values:
-        // - **NotStarted**: The creation is not started.
-        // - **Migrating**: The creation is in progress.
-        // - **Failed**: The creation failed.
-        // - **Finished**: The creation is complete.
+        // - **NotStarted**: Not started.
+        // - **Migrating**: Creating.
+        // - **Failed**: Creation failed.
+        // - **Finished**: Creation completed.
         shared_ptr<string> status_ {};
       };
 
@@ -241,27 +241,27 @@ namespace Models
 
 
     protected:
-      // The constraints corresponding to the object to be synchronized, such as indexes and foreign keys.
-      // > This parameter is returned only when **ObjectType** is **Table** and the object to be synchronized has constraints.
+      // The constraints corresponding to the synchronized object, such as indexes and foreign keys.
+      // > This parameter is returned only when **ObjectType** is set to **Table** and the synchronized object has constraints.
       shared_ptr<vector<StructureInitializationDetails::Constraints>> constraints_ {};
-      // The name of the database to which the object to be synchronized belongs in the destination instance.
+      // The name of the database to which the synchronized object in the destination instance belongs.
       shared_ptr<string> destinationOwnerDBName_ {};
-      // The error message returned if the initial schema synchronization fails.
+      // The error message returned if initial schema synchronization fails.
       shared_ptr<string> errorMessage_ {};
-      // The schema syntax definition of the object to be synchronized.
+      // The schema syntax definition of the synchronized object.
       shared_ptr<string> objectDefinition_ {};
-      // The name of the object to be synchronized.
+      // The name of the synchronized object.
       shared_ptr<string> objectName_ {};
-      // The type of the object to be synchronized. Valid values:
+      // The type of the synchronized object. Valid values:
       // **Table** (table), **Constraint** (constraint), **Index** (index), **View** (view), **Materialize View** (materialized view), **Type** (custom type), **Synonym** (synonym), **Trigger** (trigger), **Function** (function), **Procedure** (stored procedure), **Package** (package), **Default** (default value), **Rule** (rule), **PlanGuide** (execution plan), and **Sequence** (sequence).
       shared_ptr<string> objectType_ {};
-      // The name of the database to which the object to be synchronized belongs in the source instance.
+      // The name of the database to which the synchronized object in the source instance belongs.
       shared_ptr<string> sourceOwnerDBName_ {};
       // The status of initial schema synchronization. Valid values:
-      // - **NotStarted**: The initialization is not started.
-      // - **Migrating**: The initialization is in progress.
-      // - **Failed**: The initialization failed.
-      // - **Finished**: The initialization is complete.
+      // - **NotStarted**: Not started.
+      // - **Migrating**: Initializing.
+      // - **Failed**: Initialization failed.
+      // - **Finished**: Initialization completed.
       shared_ptr<string> status_ {};
     };
 
@@ -330,19 +330,19 @@ namespace Models
 
 
     protected:
-      // The name of the database to which the object to be synchronized belongs in the destination instance.
+      // The name of the database to which the synchronized object in the destination instance belongs.
       shared_ptr<string> destinationOwnerDBName_ {};
-      // The error message returned if the incremental data synchronization fails.
+      // The error message returned if incremental data synchronization fails.
       shared_ptr<string> errorMessage_ {};
-      // The name of the database to which the object to be synchronized belongs in the source instance.
+      // The name of the database to which the synchronized object in the source instance belongs.
       shared_ptr<string> sourceOwnerDBName_ {};
       // The status of incremental data synchronization. Valid values:
-      // - **NotStarted**: The synchronization is not started.
-      // - **Migrating**: The synchronization is in progress.
-      // - **Failed**: The synchronization failed.
-      // - **Finished**: The synchronization is complete.
+      // - **NotStarted**: Not started.
+      // - **Migrating**: Synchronizing.
+      // - **Failed**: Synchronization failed.
+      // - **Finished**: Synchronization completed.
       shared_ptr<string> status_ {};
-      // The name of the table to be synchronized.
+      // The table name of the synchronized object.
       shared_ptr<string> tableName_ {};
     };
 
@@ -439,27 +439,27 @@ namespace Models
 
 
     protected:
-      // The name of the database to which the object to be synchronized belongs in the destination instance.
+      // The name of the database to which the synchronized object in the destination instance belongs.
       shared_ptr<string> destinationOwnerDBName_ {};
-      // The error message returned if the initial full data synchronization fails.
+      // The error message returned if initial full data synchronization fails.
       shared_ptr<string> errorMessage_ {};
       // The number of rows that have been synchronized.
-      // > This parameter indicates the actual total number of synchronized rows. The value of the **TotalRowNum** parameter is obtained from the system tables of the source database before the synchronization starts. Due to the time difference during synchronization, the values of the two parameters may differ.
+      // > This parameter indicates the actual total number of synchronized rows. The value of the **TotalRowNum** parameter is obtained from the system tables of the source database before synchronization starts. Due to the time difference during synchronization, the values of the two parameters may differ.
       shared_ptr<string> finishRowNum_ {};
-      // The name of the database to which the object to be synchronized belongs in the source instance.
+      // The name of the database to which the synchronized object in the source instance belongs.
       shared_ptr<string> sourceOwnerDBName_ {};
       // The status of initial full data synchronization. Valid values:
-      // - **NotStarted**: The initialization is not started.
-      // - **Migrating**: The initialization is in progress.
-      // - **Failed**: The initialization failed.
-      // - **Finished**: The initialization is complete.
+      // - **NotStarted**: Not started.
+      // - **Migrating**: Initializing.
+      // - **Failed**: Initialization failed.
+      // - **Finished**: Initialization completed.
       shared_ptr<string> status_ {};
-      // The name of the table to be synchronized.
+      // The table name of the synchronized object.
       shared_ptr<string> tableName_ {};
       // The total number of rows to be synchronized.
-      // > The value of this parameter is obtained from the system tables of the source database before the synchronization starts. The **FinishRowNum** parameter indicates the actual total number of synchronized rows. Due to the time difference during synchronization, the values of the two parameters may differ.
+      // > The value of this parameter is obtained from the system tables of the source database before synchronization starts. The **FinishRowNum** parameter indicates the actual total number of synchronized rows. Due to the time difference during synchronization, the values of the two parameters may differ.
       shared_ptr<string> totalRowNum_ {};
-      // The duration of the full data initialization.
+      // The time consumed for the full data initialization.
       shared_ptr<string> usedTime_ {};
     };
 
@@ -525,7 +525,7 @@ namespace Models
     // The details of initial full data synchronization.
     shared_ptr<vector<DescribeInitializationStatusResponseBody::DataInitializationDetails>> dataInitializationDetails_ {};
     // The details of incremental data synchronization.
-    // > This parameter collection and its contained response parameters will be deprecated soon.
+    // > This parameter collection and its included response parameters will be deprecated soon.
     shared_ptr<vector<DescribeInitializationStatusResponseBody::DataSynchronizationDetails>> dataSynchronizationDetails_ {};
     // The error code returned if the call fails.
     shared_ptr<string> errCode_ {};

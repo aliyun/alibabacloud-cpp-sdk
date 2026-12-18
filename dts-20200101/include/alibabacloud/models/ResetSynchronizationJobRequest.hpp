@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
+    // The Alibaba Cloud account ID. You do not need to specify this parameter. This parameter is scheduled for deprecation.
     shared_ptr<string> accountId_ {};
     shared_ptr<string> ownerId_ {};
-    // The region ID. You can specify this parameter to indicate the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+    // The region ID. You can set this parameter to specify the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
     shared_ptr<string> regionId_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     // The synchronization direction. Valid values:
     // 
-    // - **Forward**: Forward.
-    // - **Reverse**: Reverse.
+    // - **Forward**: Forward synchronization.
+    // - **Reverse**: Reverse synchronization.
     // 
     // > - Default value: **Forward**.
     // - You can set this parameter to **Reverse** to clear the reverse synchronization link only when the synchronization topology of the data synchronization instance is two-way.

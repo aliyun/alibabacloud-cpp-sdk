@@ -70,11 +70,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> dtsJobId_ {};
-    // The region ID of the DTS instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+    // The region where the DTS instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
     shared_ptr<string> regionId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:
+    // Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:
     // - **true**: Yes.
     // - **false**: No.
     shared_ptr<bool> zeroEtlJob_ {};

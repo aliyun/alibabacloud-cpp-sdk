@@ -144,13 +144,18 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // The name of the primary database.
     shared_ptr<string> masterDatabaseName_ {};
+    // The architecture type of the primary database. Valid values:
+    // - 1: replica set
+    // - 2: sharded cluster
     shared_ptr<string> masterEngineArchType_ {};
+    // The shard account of the primary database.
     shared_ptr<string> masterShardAccountName_ {};
+    // The password of the shard account for the primary database.
     shared_ptr<string> masterShardAccountPassword_ {};
     shared_ptr<string> ownerId_ {};
     // The region where the DTS instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
     shared_ptr<string> regionId_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
     // The name of the secondary database.
     shared_ptr<string> slaveDatabaseName_ {};

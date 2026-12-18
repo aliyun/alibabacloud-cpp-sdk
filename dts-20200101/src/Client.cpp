@@ -2,6 +2,7 @@
 #include <alibabacloud/Dts20200101.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 #include <darabonba/policy/Retry.hpp>
@@ -16,6 +17,7 @@ using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
 using namespace Darabonba::Http;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::OpenApi::Exceptions;
 using namespace AlibabaCloud::Dts20200101::Models;
@@ -28,6 +30,9 @@ namespace Dts20200101
 {
 
 AlibabaCloud::Dts20200101::Client::Client(AlibabaCloud::OpenApi::Utils::Models::Config &config): OpenApiClient(config){
+  this->_productId = "Dts";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   this->_endpointMap = json({
     {"cn-qingdao" , "dts.aliyuncs.com"},
@@ -187,8 +192,8 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 /**
  * @summary Configures a data migration or synchronization task.
  *
- * @description - You can preconfigure the task in the console based on your requirements and then preview the OpenAPI parameters for the configuration to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
- * - Tasks in dedicated clusters only support the configure-then-purchase mode and do not support cross-region tasks.
+ * @description - You can preconfigure settings in the console based on your requirements and then preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+ * - Tasks in dedicated clusters only support the configure-before-purchase mode and do not support cross-region tasks.
  *
  * @param request ConfigureDtsJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -479,8 +484,8 @@ ConfigureDtsJobResponse Client::configureDtsJobWithOptions(const ConfigureDtsJob
 /**
  * @summary Configures a data migration or synchronization task.
  *
- * @description - You can preconfigure the task in the console based on your requirements and then preview the OpenAPI parameters for the configuration to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
- * - Tasks in dedicated clusters only support the configure-then-purchase mode and do not support cross-region tasks.
+ * @description - You can preconfigure settings in the console based on your requirements and then preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+ * - Tasks in dedicated clusters only support the configure-before-purchase mode and do not support cross-region tasks.
  *
  * @param request ConfigureDtsJobRequest
  * @return ConfigureDtsJobResponse
@@ -560,7 +565,7 @@ ConfigureDtsJobResponse Client::configureDtsJobAdvance(const ConfigureDtsJobAdva
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -568,7 +573,7 @@ ConfigureDtsJobResponse Client::configureDtsJobAdvance(const ConfigureDtsJobAdva
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     configureDtsJobReq.setFileOssUrl(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -665,7 +670,7 @@ ConfigureMigrationJobResponse Client::configureMigrationJob(const ConfigureMigra
 }
 
 /**
- * @summary Configures monitoring alerts for the latency and abnormal status of a migration task.
+ * @summary Configures alert rules to monitor the latency and abnormal status of a data migration task.
  *
  * @param request ConfigureMigrationJobAlertRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -732,7 +737,7 @@ ConfigureMigrationJobAlertResponse Client::configureMigrationJobAlertWithOptions
 }
 
 /**
- * @summary Configures monitoring alerts for the latency and abnormal status of a migration task.
+ * @summary Configures alert rules to monitor the latency and abnormal status of a data migration task.
  *
  * @param request ConfigureMigrationJobAlertRequest
  * @return ConfigureMigrationJobAlertResponse
@@ -743,9 +748,9 @@ ConfigureMigrationJobAlertResponse Client::configureMigrationJobAlert(const Conf
 }
 
 /**
- * @summary Configures a DTS change tracking task.
+ * @summary Configures a Data Transmission Service (DTS) change tracking task.
  *
- * @description > You can preconfigure settings in the console as needed and then preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+ * @description > You can preconfigure settings in the console as needed and preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
  *
  * @param request ConfigureSubscriptionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -928,9 +933,9 @@ ConfigureSubscriptionResponse Client::configureSubscriptionWithOptions(const Con
 }
 
 /**
- * @summary Configures a DTS change tracking task.
+ * @summary Configures a Data Transmission Service (DTS) change tracking task.
  *
- * @description > You can preconfigure settings in the console as needed and then preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+ * @description > You can preconfigure settings in the console as needed and preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
  *
  * @param request ConfigureSubscriptionRequest
  * @return ConfigureSubscriptionResponse
@@ -1031,7 +1036,7 @@ ConfigureSubscriptionInstanceResponse Client::configureSubscriptionInstance(cons
 }
 
 /**
- * @summary Configures monitoring alerts to monitor the latency and abnormal status of a change tracking channel.
+ * @summary Configures alert rules to monitor the latency and abnormal states of a change tracking channel.
  *
  * @param request ConfigureSubscriptionInstanceAlertRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1098,7 +1103,7 @@ ConfigureSubscriptionInstanceAlertResponse Client::configureSubscriptionInstance
 }
 
 /**
- * @summary Configures monitoring alerts to monitor the latency and abnormal status of a change tracking channel.
+ * @summary Configures alert rules to monitor the latency and abnormal states of a change tracking channel.
  *
  * @param request ConfigureSubscriptionInstanceAlertRequest
  * @return ConfigureSubscriptionInstanceAlertResponse
@@ -1112,7 +1117,7 @@ ConfigureSubscriptionInstanceAlertResponse Client::configureSubscriptionInstance
  * @summary Configures a legacy data synchronization task.
  *
  * @description Before you call this operation, you must call the [CreateSynchronizationJob](https://help.aliyun.com/document_detail/49446.html) operation to create a data synchronization instance.
- * > - After this operation is called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
+ * > - After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
  * - If the data synchronization instance fails to start, the precheck may have failed. You can call the [DescribeSynchronizationJobStatus](https://help.aliyun.com/document_detail/49453.html) operation to query the status of the data synchronization instance, obtain the error message for the precheck failure, and adjust the parameters. After the adjustment, you can call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to restart the data synchronization instance.
  *
  * @param request ConfigureSynchronizationJobRequest
@@ -1205,7 +1210,7 @@ ConfigureSynchronizationJobResponse Client::configureSynchronizationJobWithOptio
  * @summary Configures a legacy data synchronization task.
  *
  * @description Before you call this operation, you must call the [CreateSynchronizationJob](https://help.aliyun.com/document_detail/49446.html) operation to create a data synchronization instance.
- * > - After this operation is called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
+ * > - After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
  * - If the data synchronization instance fails to start, the precheck may have failed. You can call the [DescribeSynchronizationJobStatus](https://help.aliyun.com/document_detail/49453.html) operation to query the status of the data synchronization instance, obtain the error message for the precheck failure, and adjust the parameters. After the adjustment, you can call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to restart the data synchronization instance.
  *
  * @param request ConfigureSynchronizationJobRequest
@@ -1217,7 +1222,7 @@ ConfigureSynchronizationJobResponse Client::configureSynchronizationJob(const Co
 }
 
 /**
- * @summary Configures alert rules to monitor the latency and abnormal status of a data synchronization task.
+ * @summary Configures monitoring alerts for the latency and abnormal status of a synchronization task.
  *
  * @param request ConfigureSynchronizationJobAlertRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1288,7 +1293,7 @@ ConfigureSynchronizationJobAlertResponse Client::configureSynchronizationJobAler
 }
 
 /**
- * @summary Configures alert rules to monitor the latency and abnormal status of a data synchronization task.
+ * @summary Configures monitoring alerts for the latency and abnormal status of a synchronization task.
  *
  * @param request ConfigureSynchronizationJobAlertRequest
  * @return ConfigureSynchronizationJobAlertResponse
@@ -1729,7 +1734,7 @@ CreateDedicatedClusterMonitorRuleResponse Client::createDedicatedClusterMonitorR
 /**
  * @summary Creates a document parsing task.
  *
- * @description Creates a document parsing task and returns a task ID (DtsJobId).
+ * @description Calling this operation creates a document parsing task and returns a task ID (DtsJobId).
  * > - This operation relies on Object Storage Service (OSS) for file transfer. Use an SDK to call this operation. Calling the CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.
  * > - After you obtain the DtsJobId response parameter, you can call the DescribeDocParserJobStatus operation to query the execution status of the document parsing task and call the DescribeDocParserJobResult operation to obtain the document parsing results.
  *
@@ -1784,7 +1789,7 @@ CreateDocParserJobResponse Client::createDocParserJobWithOptions(const CreateDoc
 /**
  * @summary Creates a document parsing task.
  *
- * @description Creates a document parsing task and returns a task ID (DtsJobId).
+ * @description Calling this operation creates a document parsing task and returns a task ID (DtsJobId).
  * > - This operation relies on Object Storage Service (OSS) for file transfer. Use an SDK to call this operation. Calling the CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.
  * > - After you obtain the DtsJobId response parameter, you can call the DescribeDocParserJobStatus operation to query the execution status of the document parsing task and call the DescribeDocParserJobResult operation to obtain the document parsing results.
  *
@@ -1866,7 +1871,7 @@ CreateDocParserJobResponse Client::createDocParserJobAdvance(const CreateDocPars
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -1874,7 +1879,7 @@ CreateDocParserJobResponse Client::createDocParserJobAdvance(const CreateDocPars
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     createDocParserJobReq.setFileUrl(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -1886,9 +1891,9 @@ CreateDocParserJobResponse Client::createDocParserJobAdvance(const CreateDocPars
  * @summary Purchases a DTS instance.
  *
  * @description <props="china">
- * - Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of the cloud database DTS product.
+ * - Before you invoke this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of the Data Transmission Service (DTS) database.
  * <props="intl">
- * - Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/product/data-transmission-service/pricing) of the cloud database DTS product.
+ * - Before you invoke this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/product/data-transmission-service/pricing) of the Data Transmission Service (DTS) database.
  * - For nodes in a dedicated cluster, you must configure the node before you purchase the instance. You can invoke the [ConfigureDtsJob](https://help.aliyun.com/document_detail/208399.html) operation to configure the node.
  *
  * @param request CreateDtsInstanceRequest
@@ -2015,9 +2020,9 @@ CreateDtsInstanceResponse Client::createDtsInstanceWithOptions(const CreateDtsIn
  * @summary Purchases a DTS instance.
  *
  * @description <props="china">
- * - Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of the cloud database DTS product.
+ * - Before you invoke this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of the Data Transmission Service (DTS) database.
  * <props="intl">
- * - Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/product/data-transmission-service/pricing) of the cloud database DTS product.
+ * - Before you invoke this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/product/data-transmission-service/pricing) of the Data Transmission Service (DTS) database.
  * - For nodes in a dedicated cluster, you must configure the node before you purchase the instance. You can invoke the [ConfigureDtsJob](https://help.aliyun.com/document_detail/208399.html) operation to configure the node.
  *
  * @param request CreateDtsInstanceRequest
@@ -2103,7 +2108,7 @@ CreateGadInstanceResponse Client::createGadInstance(const CreateGadInstanceReque
 }
 
 /**
- * @summary Creates a globally active database (GAD) instance group for ApsaraDB RDS.
+ * @summary Creates an ApsaraDB RDS globally active database (GAD) instance group.
  *
  * @description When NeedCreateSlave is set to true, the following additional parameters are required: DbInstanceClass, DbInstanceStorage, DbInstanceStorageType, ZoneId, ZoneIdSlave1, ZoneIdSlave2, VpcId, VSwitchId, SecurityIPList, PayType, Port, Amount, AutoRenew, Period, UsedTime, Category, EngineVersion, DbInstanceDescription, and AutoCreateProxy. These parameters have the same meanings as those in the CreateDBInstance operation.
  *
@@ -2462,7 +2467,7 @@ CreateGadOrderResponse Client::createGadOrderWithOptions(const CreateGadOrderReq
 }
 
 /**
- * @summary Creates a globally active database (GAD) instance group for ApsaraDB RDS.
+ * @summary Creates an ApsaraDB RDS globally active database (GAD) instance group.
  *
  * @description When NeedCreateSlave is set to true, the following additional parameters are required: DbInstanceClass, DbInstanceStorage, DbInstanceStorageType, ZoneId, ZoneIdSlave1, ZoneIdSlave2, VpcId, VSwitchId, SecurityIPList, PayType, Port, Amount, AutoRenew, Period, UsedTime, Category, EngineVersion, DbInstanceDescription, and AutoCreateProxy. These parameters have the same meanings as those in the CreateDBInstance operation.
  *
@@ -2475,12 +2480,12 @@ CreateGadOrderResponse Client::createGadOrder(const CreateGadOrderRequest &reque
 }
 
 /**
- * @summary Creates or modifies an alert rule for a task.
+ * @summary Creates or modifies an alert rule for a DTS task.
  *
- * @description Data Transmission Service (DTS) currently supports the following monitoring metrics: **latency**, **migration status**, and **full run duration**:
- * - **Latency**: Monitors the latency of incremental data migration. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds.
- * - **Migration status**: Monitors the status of the task. An alert is triggered when the task status is **Abnormal** or **Recovered**.
- * - **Full run duration**: Monitors the duration of the full run. An alert is triggered when the duration exceeds the specified threshold in hours.
+ * @description DTS currently supports the following monitoring metrics: **latency**, **migration status**, and **full migration duration**:
+ * - **Latency**: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.
+ * - **Migration status**: Monitors the status of the task. If the task status is **Abnormal** or **Recovered**, the alert rule is triggered.
+ * - **Full migration duration**: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.
  *
  * @param request CreateJobMonitorRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2547,12 +2552,12 @@ CreateJobMonitorRuleResponse Client::createJobMonitorRuleWithOptions(const Creat
 }
 
 /**
- * @summary Creates or modifies an alert rule for a task.
+ * @summary Creates or modifies an alert rule for a DTS task.
  *
- * @description Data Transmission Service (DTS) currently supports the following monitoring metrics: **latency**, **migration status**, and **full run duration**:
- * - **Latency**: Monitors the latency of incremental data migration. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds.
- * - **Migration status**: Monitors the status of the task. An alert is triggered when the task status is **Abnormal** or **Recovered**.
- * - **Full run duration**: Monitors the duration of the full run. An alert is triggered when the duration exceeds the specified threshold in hours.
+ * @description DTS currently supports the following monitoring metrics: **latency**, **migration status**, and **full migration duration**:
+ * - **Latency**: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.
+ * - **Migration status**: Monitors the status of the task. If the task status is **Abnormal** or **Recovered**, the alert rule is triggered.
+ * - **Full migration duration**: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.
  *
  * @param request CreateJobMonitorRuleRequest
  * @return CreateJobMonitorRuleResponse
@@ -2927,7 +2932,7 @@ DeleteConsumerChannelResponse Client::deleteConsumerChannel(const DeleteConsumer
 }
 
 /**
- * @summary Deletes a consumer group from a change tracking channel.
+ * @summary Deletes a consumer group in a change tracking channel.
  *
  * @param request DeleteConsumerGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2978,7 +2983,7 @@ DeleteConsumerGroupResponse Client::deleteConsumerGroupWithOptions(const DeleteC
 }
 
 /**
- * @summary Deletes a consumer group from a change tracking channel.
+ * @summary Deletes a consumer group in a change tracking channel.
  *
  * @param request DeleteConsumerGroupRequest
  * @return DeleteConsumerGroupResponse
@@ -3411,7 +3416,7 @@ DescribeChannelAccountResponse Client::describeChannelAccount(const DescribeChan
 }
 
 /**
- * @summary Queries the verification tasks associated with data migration tasks and data synchronization tasks.
+ * @summary Queries the verification tasks associated with migration tasks and synchronization tasks.
  *
  * @param request DescribeCheckJobsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3466,7 +3471,7 @@ DescribeCheckJobsResponse Client::describeCheckJobsWithOptions(const DescribeChe
 }
 
 /**
- * @summary Queries the verification tasks associated with data migration tasks and data synchronization tasks.
+ * @summary Queries the verification tasks associated with migration tasks and synchronization tasks.
  *
  * @param request DescribeCheckJobsRequest
  * @return DescribeCheckJobsResponse
@@ -3903,7 +3908,7 @@ DescribeConsumerGroupResponse Client::describeConsumerGroup(const DescribeConsum
 }
 
 /**
- * @summary Queries the DTS IP addresses that must be added to the whitelists of both the source and destination databases.
+ * @summary Retrieves the DTS IP addresses that must be added to the whitelists of the source and destination databases.
  *
  * @param request DescribeDTSIPRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3946,7 +3951,7 @@ DescribeDTSIPResponse Client::describeDTSIPWithOptions(const DescribeDTSIPReques
 }
 
 /**
- * @summary Queries the DTS IP addresses that must be added to the whitelists of both the source and destination databases.
+ * @summary Retrieves the DTS IP addresses that must be added to the whitelists of the source and destination databases.
  *
  * @param request DescribeDTSIPRequest
  * @return DescribeDTSIPResponse
@@ -4323,7 +4328,7 @@ DescribeDocParserJobResultResponse Client::describeDocParserJobResult(const Desc
 /**
  * @summary Queries the execution status of a document parsing task.
  *
- * @description This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
+ * @description This API operation has a limit on the number of calls. Calls that exceed the limit are rejected.
  * - The cumulative call threshold for a single region is 200 calls per second.
  * - The call threshold for a single account in a single region is 20 calls per second.
  *
@@ -4370,7 +4375,7 @@ DescribeDocParserJobStatusResponse Client::describeDocParserJobStatusWithOptions
 /**
  * @summary Queries the execution status of a document parsing task.
  *
- * @description This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
+ * @description This API operation has a limit on the number of calls. Calls that exceed the limit are rejected.
  * - The cumulative call threshold for a single region is 200 calls per second.
  * - The call threshold for a single account in a single region is 20 calls per second.
  *
@@ -4509,9 +4514,9 @@ DescribeDtsJobConfigResponse Client::describeDtsJobConfig(const DescribeDtsJobCo
 /**
  * @summary Queries the details of a DTS task.
  *
- * @description This operation has limits on the number of calls. Calls that exceed the limits are rejected.
- * - The cumulative threshold for calls allowed in a single region is 160 calls per second.
- * - The threshold for calls allowed per account in a single region is 40 calls per second.
+ * @description This operation is subject to rate limits. Calls that exceed the limits are rejected.
+ * - The overall rate limit for a single region is 160 calls per second.
+ * - The rate limit for a single account in a single region is 40 calls per second.
  *
  * @param request DescribeDtsJobDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4572,9 +4577,9 @@ DescribeDtsJobDetailResponse Client::describeDtsJobDetailWithOptions(const Descr
 /**
  * @summary Queries the details of a DTS task.
  *
- * @description This operation has limits on the number of calls. Calls that exceed the limits are rejected.
- * - The cumulative threshold for calls allowed in a single region is 160 calls per second.
- * - The threshold for calls allowed per account in a single region is 40 calls per second.
+ * @description This operation is subject to rate limits. Calls that exceed the limits are rejected.
+ * - The overall rate limit for a single region is 160 calls per second.
+ * - The rate limit for a single account in a single region is 40 calls per second.
  *
  * @param request DescribeDtsJobDetailRequest
  * @return DescribeDtsJobDetailResponse
@@ -4587,9 +4592,9 @@ DescribeDtsJobDetailResponse Client::describeDtsJobDetail(const DescribeDtsJobDe
 /**
  * @summary Queries the list of DTS tasks and the execution details of each task.
  *
- * @description This operation has rate limits. Calls that exceed the limits are rejected.
- * - The cumulative threshold for calls in a single region is 200 calls per second.
- * - The threshold for calls by a single account in a single region is 20 calls per second.
+ * @description This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
+ * - The cumulative threshold for a single region is 200 calls per second.
+ * - The threshold for a single account in a single region is 20 calls per second.
  *
  * @param request DescribeDtsJobsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4714,9 +4719,9 @@ DescribeDtsJobsResponse Client::describeDtsJobsWithOptions(const DescribeDtsJobs
 /**
  * @summary Queries the list of DTS tasks and the execution details of each task.
  *
- * @description This operation has rate limits. Calls that exceed the limits are rejected.
- * - The cumulative threshold for calls in a single region is 200 calls per second.
- * - The threshold for calls by a single account in a single region is 20 calls per second.
+ * @description This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
+ * - The cumulative threshold for a single region is 200 calls per second.
+ * - The threshold for a single account in a single region is 20 calls per second.
  *
  * @param request DescribeDtsJobsRequest
  * @return DescribeDtsJobsResponse
@@ -4975,7 +4980,7 @@ DescribeFullProcessListResponse Client::describeFullProcessList(const DescribeFu
 }
 
 /**
- * @summary Queries the database instances of a GAD instance.
+ * @summary Queries the list of database instances in a GAD instance.
  *
  * @param request DescribeGadInstanceDbMembersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5018,7 +5023,7 @@ DescribeGadInstanceDbMembersResponse Client::describeGadInstanceDbMembersWithOpt
 }
 
 /**
- * @summary Queries the database instances of a GAD instance.
+ * @summary Queries the list of database instances in a GAD instance.
  *
  * @param request DescribeGadInstanceDbMembersRequest
  * @return DescribeGadInstanceDbMembersResponse
@@ -5083,7 +5088,7 @@ DescribeGadInstanceDetailResponse Client::describeGadInstanceDetail(const Descri
 }
 
 /**
- * @summary Queries the list of DTS tasks for a GAD instance.
+ * @summary Queries the DTS tasks for a GAD instance.
  *
  * @param request DescribeGadInstanceDtsMembersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5126,7 +5131,7 @@ DescribeGadInstanceDtsMembersResponse Client::describeGadInstanceDtsMembersWithO
 }
 
 /**
- * @summary Queries the list of DTS tasks for a GAD instance.
+ * @summary Queries the DTS tasks for a GAD instance.
  *
  * @param request DescribeGadInstanceDtsMembersRequest
  * @return DescribeGadInstanceDtsMembersResponse
@@ -5137,7 +5142,7 @@ DescribeGadInstanceDtsMembersResponse Client::describeGadInstanceDtsMembers(cons
 }
 
 /**
- * @summary Queries a list of GAD instances.
+ * @summary Queries GAD instances.
  *
  * @param request DescribeGadInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5200,7 +5205,7 @@ DescribeGadInstancesResponse Client::describeGadInstancesWithOptions(const Descr
 }
 
 /**
- * @summary Queries a list of GAD instances.
+ * @summary Queries GAD instances.
  *
  * @param request DescribeGadInstancesRequest
  * @return DescribeGadInstancesResponse
@@ -5211,7 +5216,7 @@ DescribeGadInstancesResponse Client::describeGadInstances(const DescribeGadInsta
 }
 
 /**
- * @summary Queries the initialization status of the legacy version.
+ * @summary Retrieves the initialization status of the legacy version.
  *
  * @param request DescribeInitializationStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5266,7 +5271,7 @@ DescribeInitializationStatusResponse Client::describeInitializationStatusWithOpt
 }
 
 /**
- * @summary Queries the initialization status of the legacy version.
+ * @summary Retrieves the initialization status of the legacy version.
  *
  * @param request DescribeInitializationStatusRequest
  * @return DescribeInitializationStatusResponse
@@ -5324,6 +5329,76 @@ DescribeJobMonitorRuleResponse Client::describeJobMonitorRuleWithOptions(const D
 DescribeJobMonitorRuleResponse Client::describeJobMonitorRule(const DescribeJobMonitorRuleRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeJobMonitorRuleWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the performance charts for full and incremental data.
+ *
+ * @param request DescribeJobPerformanceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeJobPerformanceResponse
+ */
+DescribeJobPerformanceResponse Client::describeJobPerformanceWithOptions(const DescribeJobPerformanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDtsJobId()) {
+    query["DtsJobId"] = request.getDtsJobId();
+  }
+
+  if (!!request.hasEndTime()) {
+    query["EndTime"] = request.getEndTime();
+  }
+
+  if (!!request.hasFields()) {
+    query["Fields"] = request.getFields();
+  }
+
+  if (!!request.hasJobId()) {
+    query["JobId"] = request.getJobId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasResourceGroupId()) {
+    query["ResourceGroupId"] = request.getResourceGroupId();
+  }
+
+  if (!!request.hasStartTime()) {
+    query["StartTime"] = request.getStartTime();
+  }
+
+  if (!!request.hasZeroEtlJob()) {
+    query["ZeroEtlJob"] = request.getZeroEtlJob();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeJobPerformance"},
+    {"version" , "2020-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeJobPerformanceResponse>();
+}
+
+/**
+ * @summary Queries the performance charts for full and incremental data.
+ *
+ * @param request DescribeJobPerformanceRequest
+ * @return DescribeJobPerformanceResponse
+ */
+DescribeJobPerformanceResponse Client::describeJobPerformance(const DescribeJobPerformanceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeJobPerformanceWithOptions(request, runtime);
 }
 
 /**
@@ -5415,7 +5490,7 @@ DescribeMetricListResponse Client::describeMetricList(const DescribeMetricListRe
 }
 
 /**
- * @summary Queries the monitoring and alert settings of a data migration task.
+ * @summary Queries the monitoring and alerting settings of a data migration task.
  *
  * @param request DescribeMigrationJobAlertRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5466,7 +5541,7 @@ DescribeMigrationJobAlertResponse Client::describeMigrationJobAlertWithOptions(c
 }
 
 /**
- * @summary Queries the monitoring and alert settings of a data migration task.
+ * @summary Queries the monitoring and alerting settings of a data migration task.
  *
  * @param request DescribeMigrationJobAlertRequest
  * @return DescribeMigrationJobAlertResponse
@@ -5477,7 +5552,7 @@ DescribeMigrationJobAlertResponse Client::describeMigrationJobAlert(const Descri
 }
 
 /**
- * @summary Queries the execution details of a legacy data migration task.
+ * @summary Retrieves the execution details of a legacy data migration task.
  *
  * @param request DescribeMigrationJobDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5540,7 +5615,7 @@ DescribeMigrationJobDetailResponse Client::describeMigrationJobDetailWithOptions
 }
 
 /**
- * @summary Queries the execution details of a legacy data migration task.
+ * @summary Retrieves the execution details of a legacy data migration task.
  *
  * @param request DescribeMigrationJobDetailRequest
  * @return DescribeMigrationJobDetailResponse
@@ -5741,7 +5816,7 @@ DescribePreCheckCreateGadOrderResultResponse Client::describePreCheckCreateGadOr
 }
 
 /**
- * @summary Queries the execution details of subtasks for a DTS task, including the precheck, schema migration or initial schema synchronization, full data migration or initial full data synchronization, and incremental data migration or synchronization.
+ * @summary Queries the execution details of subtasks in a DTS task, including precheck, schema migration or initialization, full data migration or initialization, and incremental data migration or synchronization.
  *
  * @param request DescribePreCheckStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5808,7 +5883,7 @@ DescribePreCheckStatusResponse Client::describePreCheckStatusWithOptions(const D
 }
 
 /**
- * @summary Queries the execution details of subtasks for a DTS task, including the precheck, schema migration or initial schema synchronization, full data migration or initial full data synchronization, and incremental data migration or synchronization.
+ * @summary Queries the execution details of subtasks in a DTS task, including precheck, schema migration or initialization, full data migration or initialization, and incremental data migration or synchronization.
  *
  * @param request DescribePreCheckStatusRequest
  * @return DescribePreCheckStatusResponse
@@ -6157,7 +6232,7 @@ DescribeSyncStatusResponse Client::describeSyncStatus(const DescribeSyncStatusRe
 }
 
 /**
- * @summary Queries the details of the monitoring and alerting settings for a synchronization task.
+ * @summary Queries the details of the monitoring and alerting settings for a data synchronization task.
  *
  * @param request DescribeSynchronizationJobAlertRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6212,7 +6287,7 @@ DescribeSynchronizationJobAlertResponse Client::describeSynchronizationJobAlertW
 }
 
 /**
- * @summary Queries the details of the monitoring and alerting settings for a synchronization task.
+ * @summary Queries the details of the monitoring and alerting settings for a data synchronization task.
  *
  * @param request DescribeSynchronizationJobAlertRequest
  * @return DescribeSynchronizationJobAlertResponse
@@ -6223,7 +6298,7 @@ DescribeSynchronizationJobAlertResponse Client::describeSynchronizationJobAlert(
 }
 
 /**
- * @summary Retrieves the current image matching switch configuration. This is a legacy operation.
+ * @summary Retrieves the current image matching switch configuration in the legacy version.
  *
  * @param request DescribeSynchronizationJobReplicatorCompareRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6278,7 +6353,7 @@ DescribeSynchronizationJobReplicatorCompareResponse Client::describeSynchronizat
 }
 
 /**
- * @summary Retrieves the current image matching switch configuration. This is a legacy operation.
+ * @summary Retrieves the current image matching switch configuration in the legacy version.
  *
  * @param request DescribeSynchronizationJobReplicatorCompareRequest
  * @return DescribeSynchronizationJobReplicatorCompareResponse
@@ -6491,7 +6566,7 @@ DescribeSynchronizationJobsResponse Client::describeSynchronizationJobs(const De
 }
 
 /**
- * @summary Queries the execution status of a task that modifies synchronization objects. This is a legacy operation.
+ * @summary Queries the execution status of a legacy task that modifies synchronization objects.
  *
  * @param request DescribeSynchronizationObjectModifyStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6542,7 +6617,7 @@ DescribeSynchronizationObjectModifyStatusResponse Client::describeSynchronizatio
 }
 
 /**
- * @summary Queries the execution status of a task that modifies synchronization objects. This is a legacy operation.
+ * @summary Queries the execution status of a legacy task that modifies synchronization objects.
  *
  * @param request DescribeSynchronizationObjectModifyStatusRequest
  * @return DescribeSynchronizationObjectModifyStatusResponse
@@ -6689,7 +6764,7 @@ DescribeTagValuesResponse Client::describeTagValues(const DescribeTagValuesReque
 }
 
 /**
- * @summary Removes a secondary role.
+ * @summary Removes the secondary role.
  *
  * @param request DetachGadInstanceDbMemberRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6736,7 +6811,7 @@ DetachGadInstanceDbMemberResponse Client::detachGadInstanceDbMemberWithOptions(c
 }
 
 /**
- * @summary Removes a secondary role.
+ * @summary Removes the secondary role.
  *
  * @param request DetachGadInstanceDbMemberRequest
  * @return DetachGadInstanceDbMemberResponse
@@ -6819,7 +6894,7 @@ InitDtsRdsInstanceResponse Client::initDtsRdsInstance(const InitDtsRdsInstanceRe
 }
 
 /**
- * @summary Queries all clusters created by the current user, or filters specific clusters based on specified conditions.
+ * @summary Queries all dedicated clusters created by the current user, or filters specific clusters based on specified conditions.
  *
  * @param request ListDedicatedClusterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6886,7 +6961,7 @@ ListDedicatedClusterResponse Client::listDedicatedClusterWithOptions(const ListD
 }
 
 /**
- * @summary Queries all clusters created by the current user, or filters specific clusters based on specified conditions.
+ * @summary Queries all dedicated clusters created by the current user, or filters specific clusters based on specified conditions.
  *
  * @param request ListDedicatedClusterRequest
  * @return ListDedicatedClusterResponse
@@ -6897,7 +6972,7 @@ ListDedicatedClusterResponse Client::listDedicatedCluster(const ListDedicatedClu
 }
 
 /**
- * @summary Queries the list of job steps.
+ * @summary Queries the list of task steps for a DTS migration or synchronization node.
  *
  * @param request ListJobStepRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6940,7 +7015,7 @@ ListJobStepResponse Client::listJobStepWithOptions(const ListJobStepRequest &req
 }
 
 /**
- * @summary Queries the list of job steps.
+ * @summary Queries the list of task steps for a DTS migration or synchronization node.
  *
  * @param request ListJobStepRequest
  * @return ListJobStepResponse
@@ -7165,7 +7240,7 @@ ModifyConsumerGroupPasswordResponse Client::modifyConsumerGroupPassword(const Mo
 }
 
 /**
- * @summary Modifies the consumption checkpoint of a change tracking instance channel.
+ * @summary Modifies the consumption checkpoint of a channel for a change tracking instance.
  *
  * @param request ModifyConsumptionTimestampRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7216,7 +7291,7 @@ ModifyConsumptionTimestampResponse Client::modifyConsumptionTimestampWithOptions
 }
 
 /**
- * @summary Modifies the consumption checkpoint of a change tracking instance channel.
+ * @summary Modifies the consumption checkpoint of a channel for a change tracking instance.
  *
  * @param request ModifyConsumptionTimestampRequest
  * @return ModifyConsumptionTimestampResponse
@@ -7338,6 +7413,18 @@ ModifyDtsJobResponse Client::modifyDtsJobWithOptions(const ModifyDtsJobRequest &
     query["FileOssUrl"] = request.getFileOssUrl();
   }
 
+  if (!!request.hasNeedRestart()) {
+    query["NeedRestart"] = request.getNeedRestart();
+  }
+
+  if (!!request.hasOnlineDdlShadowTableRule()) {
+    query["OnlineDdlShadowTableRule"] = request.getOnlineDdlShadowTableRule();
+  }
+
+  if (!!request.hasOnlineDdlTrashTableRule()) {
+    query["OnlineDdlTrashTableRule"] = request.getOnlineDdlTrashTableRule();
+  }
+
   if (!!request.hasRegionId()) {
     query["RegionId"] = request.getRegionId();
   }
@@ -7346,12 +7433,28 @@ ModifyDtsJobResponse Client::modifyDtsJobWithOptions(const ModifyDtsJobRequest &
     query["ResourceGroupId"] = request.getResourceGroupId();
   }
 
+  if (!!request.hasSqlparserDmsOriginalDdl()) {
+    query["SqlparserDmsOriginalDdl"] = request.getSqlparserDmsOriginalDdl();
+  }
+
+  if (!!request.hasSqlparserGhostOriginalDdl()) {
+    query["SqlparserGhostOriginalDdl"] = request.getSqlparserGhostOriginalDdl();
+  }
+
   if (!!request.hasStructureInitialization()) {
     query["StructureInitialization"] = request.getStructureInitialization();
   }
 
   if (!!request.hasSynchronizationDirection()) {
     query["SynchronizationDirection"] = request.getSynchronizationDirection();
+  }
+
+  if (!!request.hasWhitelistDmsOnlineDdlEnable()) {
+    query["WhitelistDmsOnlineDdlEnable"] = request.getWhitelistDmsOnlineDdlEnable();
+  }
+
+  if (!!request.hasWhitelistGhostOnlineDdlEnable()) {
+    query["WhitelistGhostOnlineDdlEnable"] = request.getWhitelistGhostOnlineDdlEnable();
   }
 
   if (!!request.hasZeroEtlJob()) {
@@ -7480,7 +7583,7 @@ ModifyDtsJobResponse Client::modifyDtsJobAdvance(const ModifyDtsJobAdvanceReques
       {"contentType" , ""}
     }));
     ossHeader = json({
-      {"host" , Utils::Utils::getEndpoint(authResponseBody.at("Endpoint"), useAccelerate, _endpointType)},
+      {"host" , authResponseBody.at("Endpoint")},
       {"OSSAccessKeyId" , authResponseBody.at("AccessKeyId")},
       {"policy" , authResponseBody.at("EncodedPolicy")},
       {"Signature" , authResponseBody.at("Signature")},
@@ -7488,7 +7591,7 @@ ModifyDtsJobResponse Client::modifyDtsJobAdvance(const ModifyDtsJobAdvanceReques
       {"file" , fileObj},
       {"success_action_status" , "201"}
     });
-    _postOSSObject(authResponseBody.at("Bucket"), ossHeader, runtime);
+    _uploadOSSObject(authResponseBody.at("Bucket"), ossHeader, useAccelerate, runtime);
     modifyDtsJobReq.setFileOssUrl(DARA_STRING_TEMPLATE("http://" , authResponseBody.at("Bucket") , "." , authResponseBody.at("Endpoint") , "/" , authResponseBody.at("ObjectKey")));
   }
 
@@ -8129,9 +8232,9 @@ ModifyJobStepCheckpointResponse Client::modifyJobStepCheckpoint(const ModifyJobS
 }
 
 /**
- * @summary Modifies a change tracking task.
+ * @summary Modifies the subscription objects and data types of a DTS change tracking task.
  *
- * @description > You can preconfigure settings in the console as needed and preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+ * @description > You can preconfigure settings in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
  *
  * @param request ModifySubscriptionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8194,9 +8297,9 @@ ModifySubscriptionResponse Client::modifySubscriptionWithOptions(const ModifySub
 }
 
 /**
- * @summary Modifies a change tracking task.
+ * @summary Modifies the subscription objects and data types of a DTS change tracking task.
  *
- * @description > You can preconfigure settings in the console as needed and preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+ * @description > You can preconfigure settings in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
  *
  * @param request ModifySubscriptionRequest
  * @return ModifySubscriptionResponse
@@ -8207,7 +8310,7 @@ ModifySubscriptionResponse Client::modifySubscription(const ModifySubscriptionRe
 }
 
 /**
- * @summary Modifies the subscription objects of a legacy change tracking instance.
+ * @summary Modifies the change tracking objects of a legacy change tracking task.
  *
  * @param request ModifySubscriptionObjectRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8258,7 +8361,7 @@ ModifySubscriptionObjectResponse Client::modifySubscriptionObjectWithOptions(con
 }
 
 /**
- * @summary Modifies the subscription objects of a legacy change tracking instance.
+ * @summary Modifies the change tracking objects of a legacy change tracking task.
  *
  * @param request ModifySubscriptionObjectRequest
  * @return ModifySubscriptionObjectResponse
@@ -8605,9 +8708,9 @@ ResetDtsJobResponse Client::resetDtsJob(const ResetDtsJobRequest &request) {
 }
 
 /**
- * @summary Clears the configuration of a data synchronization task.
+ * @summary Clears the configurations of a data synchronization task.
  *
- * @description > After you clear the configuration of a data synchronization task, the original synchronization task is released. To start the task again, you must call the **ConfigureSynchronizationJob** operation to reconfigure the synchronization task.
+ * @description > After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the **ConfigureSynchronizationJob** operation to reconfigure the synchronization task.
  *
  * @param request ResetSynchronizationJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8658,9 +8761,9 @@ ResetSynchronizationJobResponse Client::resetSynchronizationJobWithOptions(const
 }
 
 /**
- * @summary Clears the configuration of a data synchronization task.
+ * @summary Clears the configurations of a data synchronization task.
  *
- * @description > After you clear the configuration of a data synchronization task, the original synchronization task is released. To start the task again, you must call the **ConfigureSynchronizationJob** operation to reconfigure the synchronization task.
+ * @description > After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the **ConfigureSynchronizationJob** operation to reconfigure the synchronization task.
  *
  * @param request ResetSynchronizationJobRequest
  * @return ResetSynchronizationJobResponse
@@ -8725,7 +8828,7 @@ ReverseTwoWayDirectionResponse Client::reverseTwoWayDirection(const ReverseTwoWa
 }
 
 /**
- * @summary Masks precheck items.
+ * @summary Skips precheck items in the legacy version.
  *
  * @param request ShieldPrecheckRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8768,7 +8871,7 @@ ShieldPrecheckResponse Client::shieldPrecheckWithOptions(const ShieldPrecheckReq
 }
 
 /**
- * @summary Masks precheck items.
+ * @summary Skips precheck items in the legacy version.
  *
  * @param request ShieldPrecheckRequest
  * @return ShieldPrecheckResponse
@@ -9681,7 +9784,7 @@ SuspendDtsJobsResponse Client::suspendDtsJobs(const SuspendDtsJobsRequest &reque
 }
 
 /**
- * @summary Suspends a data migration task that is in progress.
+ * @summary Pauses a data migration task that is in the migrating state.
  *
  * @param request SuspendMigrationJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9732,7 +9835,7 @@ SuspendMigrationJobResponse Client::suspendMigrationJobWithOptions(const Suspend
 }
 
 /**
- * @summary Suspends a data migration task that is in progress.
+ * @summary Pauses a data migration task that is in the migrating state.
  *
  * @param request SuspendMigrationJobRequest
  * @return SuspendMigrationJobResponse
@@ -10013,10 +10116,10 @@ TagResourcesResponse Client::tagResources(const TagResourcesRequest &request) {
 }
 
 /**
- * @summary Upgrades or downgrades the specifications of a DTS instance.
+ * @summary Upgrades the specifications of a DTS instance.
  *
  * @description > - Downgrading DTS instance specifications is no longer supported.
- * - If the source of a DTS instance is Redis 6.0 and incremental data updates exist, do not perform an upgrade. Otherwise, the DTS instance may fail and cannot be recovered. You must reconfigure the instance after a failure.
+ * - If the source of the DTS instance is Redis 6.0 and incremental data updates exist, do not perform the upgrade operation. Otherwise, the DTS instance may fail and cannot be recovered. If the instance fails, you must reconfigure it.
  *
  * @param request TransferInstanceClassRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10067,10 +10170,10 @@ TransferInstanceClassResponse Client::transferInstanceClassWithOptions(const Tra
 }
 
 /**
- * @summary Upgrades or downgrades the specifications of a DTS instance.
+ * @summary Upgrades the specifications of a DTS instance.
  *
  * @description > - Downgrading DTS instance specifications is no longer supported.
- * - If the source of a DTS instance is Redis 6.0 and incremental data updates exist, do not perform an upgrade. Otherwise, the DTS instance may fail and cannot be recovered. You must reconfigure the instance after a failure.
+ * - If the source of the DTS instance is Redis 6.0 and incremental data updates exist, do not perform the upgrade operation. Otherwise, the DTS instance may fail and cannot be recovered. If the instance fails, you must reconfigure it.
  *
  * @param request TransferInstanceClassRequest
  * @return TransferInstanceClassResponse
@@ -10081,14 +10184,14 @@ TransferInstanceClassResponse Client::transferInstanceClass(const TransferInstan
 }
 
 /**
- * @summary Changes the billing method.
+ * @summary Modifies the billing method of a Data Transmission Service (DTS) instance.
  *
- * @description <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of Data Transmission Service (DTS).
- * <props="intl">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/data-transmission-service/pricing) of Data Transmission Service (DTS).
- * - To prevent resource waste, confirm the billing method change before you proceed.
- * - Data migration instances support only the pay-as-you-go billing method and do not require billing method changes.
+ * @description <props="china">Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of Data Transmission Service (DTS) before you call this operation.
+ * <props="intl">Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/data-transmission-service/pricing) of Data Transmission Service (DTS) before you call this operation.
+ * - To avoid resource waste, confirm the operation before you change the billing method of an instance.
+ * - Data migration instances support only the pay-as-you-go billing method and do not require a billing method change.
  * <props="china">
- * - Serverless instances do not support billing method changes.
+ * - You cannot change the billing method of serverless instances.
  *
  * @param request TransferPayTypeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10155,14 +10258,14 @@ TransferPayTypeResponse Client::transferPayTypeWithOptions(const TransferPayType
 }
 
 /**
- * @summary Changes the billing method.
+ * @summary Modifies the billing method of a Data Transmission Service (DTS) instance.
  *
- * @description <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of Data Transmission Service (DTS).
- * <props="intl">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/data-transmission-service/pricing) of Data Transmission Service (DTS).
- * - To prevent resource waste, confirm the billing method change before you proceed.
- * - Data migration instances support only the pay-as-you-go billing method and do not require billing method changes.
+ * @description <props="china">Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of Data Transmission Service (DTS) before you call this operation.
+ * <props="intl">Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/data-transmission-service/pricing) of Data Transmission Service (DTS) before you call this operation.
+ * - To avoid resource waste, confirm the operation before you change the billing method of an instance.
+ * - Data migration instances support only the pay-as-you-go billing method and do not require a billing method change.
  * <props="china">
- * - Serverless instances do not support billing method changes.
+ * - You cannot change the billing method of serverless instances.
  *
  * @param request TransferPayTypeRequest
  * @return TransferPayTypeResponse
@@ -10311,8 +10414,8 @@ UpgradeTwoWayResponse Client::upgradeTwoWay(const UpgradeTwoWayRequest &request)
 /**
  * @summary Queries the IP addresses of Data Transmission Service (DTS) servers.
  *
- * @description <props="china">If the **source or destination instance** is a **self-managed database** or a **third-party cloud database**, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see [IP address whitelist required when you migrate, synchronize, or subscribe to a local database](https://help.aliyun.com/document_detail/84900.html).
- * <props="intl">If the **source or destination instance** is a **self-managed database** or a **third-party cloud database**, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see [Add the CIDR blocks of DTS servers to the IP address whitelist of a self-managed database](https://help.aliyun.com/document_detail/176627.html).
+ * @description <props="china">If the **source or destination instance** is a **self-managed database** or a **third-party ApsaraDB**, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see [IP whitelists to add for migration, synchronization, or to subscribe to a self-managed database](https://help.aliyun.com/document_detail/84900.html).
+ * <props="intl">If the **source or destination instance** is a **self-managed database** or a **third-party ApsaraDB**, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see [Add the CIDR blocks of DTS servers to the IP whitelist of a self-managed database](https://help.aliyun.com/document_detail/176627.html).
  * > If the **source or destination database** is an **Alibaba Cloud database instance** (such as ApsaraDB RDS or MongoDB) or a **self-managed database on an ECS instance**, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you configure the source or destination instance information and click **Authorize Whitelist and Proceed to Next Step**. You do not need to manually add the IP addresses.
  *
  * @param request WhiteIpListRequest
@@ -10406,8 +10509,8 @@ WhiteIpListResponse Client::whiteIpListWithOptions(const WhiteIpListRequest &req
 /**
  * @summary Queries the IP addresses of Data Transmission Service (DTS) servers.
  *
- * @description <props="china">If the **source or destination instance** is a **self-managed database** or a **third-party cloud database**, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see [IP address whitelist required when you migrate, synchronize, or subscribe to a local database](https://help.aliyun.com/document_detail/84900.html).
- * <props="intl">If the **source or destination instance** is a **self-managed database** or a **third-party cloud database**, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see [Add the CIDR blocks of DTS servers to the IP address whitelist of a self-managed database](https://help.aliyun.com/document_detail/176627.html).
+ * @description <props="china">If the **source or destination instance** is a **self-managed database** or a **third-party ApsaraDB**, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see [IP whitelists to add for migration, synchronization, or to subscribe to a self-managed database](https://help.aliyun.com/document_detail/84900.html).
+ * <props="intl">If the **source or destination instance** is a **self-managed database** or a **third-party ApsaraDB**, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see [Add the CIDR blocks of DTS servers to the IP whitelist of a self-managed database](https://help.aliyun.com/document_detail/176627.html).
  * > If the **source or destination database** is an **Alibaba Cloud database instance** (such as ApsaraDB RDS or MongoDB) or a **self-managed database on an ECS instance**, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you configure the source or destination instance information and click **Authorize Whitelist and Proceed to Next Step**. You do not need to manually add the IP addresses.
  *
  * @param request WhiteIpListRequest
@@ -10416,6 +10519,16 @@ WhiteIpListResponse Client::whiteIpListWithOptions(const WhiteIpListRequest &req
 WhiteIpListResponse Client::whiteIpList(const WhiteIpListRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return whiteIpListWithOptions(request, runtime);
+}
+
+Darabonba::Json Client::_uploadOSSObject(const string &bucketName, const Darabonba::Json &form, const bool &useAccelerate, const Darabonba::RuntimeOptions &runtime) {
+  string ossPrivateUrl = getOSSPrivateUrl(runtime);
+  if (!Darabonba::isNull(ossPrivateUrl) && ossPrivateUrl != "") {
+    return postOSSObjectWithURL(ossPrivateUrl, bucketName, form, runtime);
+  }
+
+  form["host"] = Utils::Utils::getEndpoint(Darabonba::Convert::stringVal(form.value("host", Darabonba::Json())), useAccelerate, _endpointType);
+  return _postOSSObject(bucketName, form, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace Dts20200101

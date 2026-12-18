@@ -70,11 +70,11 @@ namespace Models
     shared_ptr<string> errCode_ {};
     // The error message returned if the call fails.
     shared_ptr<string> errMessage_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
-    // - **true**: The request is successful.
-    // - **false**: The request fails.
+    // Indicates whether the request was successful. Valid values:
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<string> success_ {};
   };
 

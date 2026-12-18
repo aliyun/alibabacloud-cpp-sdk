@@ -144,8 +144,8 @@ namespace Models
     shared_ptr<string> delayAlertPhone_ {};
     // Indicates whether the latency status is monitored. Valid values:
     // 
-    // - **enable**: Yes.
-    // - **disable**: No.
+    // - **enable**: yes.
+    // - **disable**: no.
     shared_ptr<string> delayAlertStatus_ {};
     // The threshold for triggering a latency alert. Unit: seconds.
     shared_ptr<string> delayOverSeconds_ {};
@@ -157,8 +157,8 @@ namespace Models
     shared_ptr<string> errorAlertPhone_ {};
     // Indicates whether the abnormal status is monitored. Valid values:
     // 
-    // - **enable**: Yes.
-    // - **disable**: No.
+    // - **enable**: yes.
+    // - **disable**: no.
     shared_ptr<string> errorAlertStatus_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
@@ -166,8 +166,8 @@ namespace Models
     shared_ptr<string> success_ {};
     // The synchronization direction. Valid values:
     // 
-    // - **Forward**: Forward.
-    // - **Reverse**: Reverse.
+    // - **Forward**: forward.
+    // - **Reverse**: reverse.
     // 
     // > Default value: **Forward**.
     shared_ptr<string> synchronizationDirection_ {};

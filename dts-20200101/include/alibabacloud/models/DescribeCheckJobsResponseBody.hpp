@@ -217,44 +217,42 @@ namespace Models
 
     protected:
       // The billing method. Valid values:
-      // 
-      // - **POSTPAY**: pay-as-you-go.
-      // - **PREPAY**: subscription.
+      // - **POSTPAY**: pay-as-you-go
+      // - **PREPAY**: subscription
       shared_ptr<string> chargeType_ {};
       // The checkpoint.
       shared_ptr<int64_t> checkPoint_ {};
       // The data validation method. Valid values:
       // 
-      // - **1**: Full data validation.
-      // - **2**: Incremental data validation.
+      // - **1**: full validation
+      // - **2**: incremental validation
       shared_ptr<int32_t> checkType_ {};
       // The number of rows with data inconsistency.
       shared_ptr<int64_t> diffCount_ {};
       // The progress of initial synchronization, in percentage.
       shared_ptr<int64_t> diffSum_ {};
-      // The ID of the data migration, synchronization, or change tracking instance.
+      // The ID of the migration, synchronization, or change tracking instance.
       shared_ptr<string> dtsInstanceID_ {};
-      // The ID of the data migration, synchronization, or change tracking task.
+      // The ID of the migration, synchronization, or change tracking task.
       shared_ptr<string> dtsJobId_ {};
       // The number of verified data rows in the table.
       shared_ptr<int64_t> finishCount_ {};
       // The ID of the DTS task.
       // > In most cases, you do not need to specify this parameter.
       shared_ptr<string> groupId_ {};
-      // The instance specifications.
+      // The instance type.
       shared_ptr<string> instanceClass_ {};
       // The name of the verification task.
       shared_ptr<string> jobName_ {};
-      // The ID of the task.
+      // The ID of the task step.
       shared_ptr<string> jobStepId_ {};
-      // This parameter will be deprecated.
+      // This parameter will be deprecated soon.
       shared_ptr<string> parentJobType_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
       // The verification result. Valid values:
-      // 
-      // - **0**: Passed.
-      // - **1**: Failed.
+      // - **0**: The verification passed.
+      // - **1**: The verification failed.
       shared_ptr<int32_t> status_ {};
       // The total number of verified data rows.
       shared_ptr<int64_t> totalCount_ {};
@@ -343,11 +341,11 @@ namespace Models
 
 
   protected:
-    // The information about the verification tasks.
+    // The verification task information.
     shared_ptr<vector<DescribeCheckJobsResponseBody::CheckJobs>> checkJobs_ {};
-    // The dynamic error code. This parameter will be deprecated.
+    // The dynamic error code. This parameter will be deprecated soon.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message, which is used to replace **%s** in the error message of the **ErrMessage** parameter. > If **ErrMessage** returns **The value of input parameter %s is not valid** and **DynamicMessage** returns **[1,2,3]**, it indicates that the **DtsJobId** request parameter is invalid.
+    // The dynamic error message, which is used to replace **%s** in the error message of the **ErrMessage** parameter. > If **ErrMessage** returns **thevalueofinputparameter%sisnotvalid** and **DynamicMessage** returns **[1,2,3]**, it indicates that the **DtsJobId** request parameter is invalid.
     shared_ptr<string> dynamicMessage_ {};
     // The error code returned if the call fails.
     shared_ptr<string> errCode_ {};

@@ -112,10 +112,11 @@ namespace Models
 
 
   protected:
-    // The list of database engine types. Separate multiple types with commas (,).
+    // The database engine types. Separate multiple types with commas (,).
     shared_ptr<string> dbEngineTypes_ {};
     // The name of the active geo-redundancy instance group.
     shared_ptr<string> instanceName_ {};
+    // The ID of the primary database instance. This parameter is used to filter global active instances by the primary instance.
     shared_ptr<string> masterDbInstanceId_ {};
     shared_ptr<string> ownerId_ {};
     // The page number.

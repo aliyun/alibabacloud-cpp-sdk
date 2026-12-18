@@ -121,8 +121,11 @@ namespace Models
 
 
   protected:
+    // Specifies whether to enable auto-renewal upon expiration. Valid values:
+    // - **false**: no. This is the default value.
+    // - **true**: yes.
     shared_ptr<bool> autoPay_ {};
-    // The subscription duration.
+    // The subscription duration of the instance.
     // - If **Period** is set to **Year**, valid values are **1** to **5**.
     // - If **Period** is set to **Month**, valid values are **1** to **60**.
     // 
@@ -140,6 +143,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> dtsJobId_ {};
+    // The instance type. Valid values: **large**, **medium**, **micro**, and **small**.
+    // 
+    // > For more information about the performance of different instance types, see [Specifications of data synchronization links](https://help.aliyun.com/document_detail/26605.html).
     shared_ptr<string> instanceClass_ {};
     // The maximum number of DUs for the Serverless instance. Valid values: 2, 4, 8, and 16.
     // <props="intl">
@@ -160,7 +166,7 @@ namespace Models
     // 
     // > This parameter is valid and required only when **ChargeType** is set to **PrePaid** (subscription).
     shared_ptr<string> period_ {};
-    // The region ID of the instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+    // The region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
     shared_ptr<string> regionId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};

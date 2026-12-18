@@ -82,7 +82,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The instance ID of the secondary role.
+    // The instance ID of the secondary instance.
     shared_ptr<string> slaveDbInstanceId_ {};
   };
 

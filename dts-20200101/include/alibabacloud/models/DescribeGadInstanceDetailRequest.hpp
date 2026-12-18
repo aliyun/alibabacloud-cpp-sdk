@@ -71,7 +71,7 @@ namespace Models
     shared_ptr<string> ownerId_ {};
     // The region ID of the task. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
     shared_ptr<string> regionId_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
   };
 

@@ -105,19 +105,19 @@ namespace Models
   protected:
     // The ID of the document parsing task.
     shared_ptr<string> dtsJobId_ {};
-    // The dynamic error code. This parameter will be deprecated soon.
+    // The dynamic error code. This parameter will be deprecated.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message, which is used to replace %s in the **ErrMessage** response parameter.
+    // The dynamic error message, which is used to replace %s in the error message of the **ErrMessage** response parameter.
     shared_ptr<string> dynamicMessage_ {};
-    // The error code returned when the call fails.
+    // The error code returned if the call fails.
     shared_ptr<string> errCode_ {};
-    // The error message returned when the call fails.
+    // The error message returned if the call fails.
     shared_ptr<string> errMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
   };
 

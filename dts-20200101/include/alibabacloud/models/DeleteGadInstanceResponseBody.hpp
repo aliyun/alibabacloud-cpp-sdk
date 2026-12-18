@@ -96,11 +96,11 @@ namespace Models
   protected:
     // The dynamic error code. This parameter will be deprecated soon.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message. It is used to replace **%s** in the error message returned in the **ErrMessage** response parameter.
+    // The dynamic error message, which is used to replace **%s** in the error message returned in the **ErrMessage** parameter.
     // 
     // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **Type**, it indicates that the **Type** request parameter is invalid.
     shared_ptr<string> dynamicMessage_ {};
-    // The error code returned when an error occurs during the call.
+    // The error code returned if the call fails.
     shared_ptr<string> errCode_ {};
     // The error message.
     shared_ptr<string> errMessage_ {};

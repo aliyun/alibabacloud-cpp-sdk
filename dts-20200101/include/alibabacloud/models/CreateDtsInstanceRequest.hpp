@@ -258,22 +258,23 @@ namespace Models
     // - **false**: no. This is the default value.
     // - **true**: yes.
     // 
-    // > This parameter takes effect only when a valid task ID is specified for the **JobId** parameter and this parameter is set to **true**.
+    // > This parameter takes effect only when it is set to **true** and a valid task ID is specified for the **JobId** parameter.
     shared_ptr<bool> autoStart_ {};
-    // The specifications of the ETL node. Unit: compute unit (CU). 1 CU equals 1 vCPU and 4 GB of memory. The value must be an integer greater than or equal to 2.
+    // The specifications of the ETL task. Unit: compute unit (CU). 1 CU equals 1 vCPU and 4 GB of memory. The value must be an integer greater than or equal to 2.
     // <props="china">
     // > If you specify this parameter, the [ETL feature](https://help.aliyun.com/document_detail/212324.html) is enabled to perform data cleaning and transformation.
     shared_ptr<int32_t> computeUnit_ {};
-    // The number of private custom ApsaraDB RDS instances in PolarDB-X. Default value: **1**.
-    // > This parameter is required only when the **SourceEndpointEngineName** parameter is set to **drds**.
+    // The number of private custom ApsaraDB RDS instances under PolarDB-X. Default value: **1**.
+    // > This parameter is required only when **SourceEndpointEngineName** is set to **drds**.
     shared_ptr<int32_t> databaseCount_ {};
     // The database engine type of the destination instance. Valid values:
     // - **MySQL**: MySQL database, including ApsaraDB RDS for MySQL and self-managed MySQL databases.
-    // - **PolarDB**: PolarDB for MySQL.
-    // - **polardb_o**: PolarDB O DPI engine.
-    // - **polardb_pg**: PolarDB for PostgreSQL.
-    // - **Redis**: Redis database, including Tair (Redis OSS-Compatible) and self-managed Redis databases.
-    // - **DRDS**: cloud-native distributed database PolarDB-X 1.0 and 2.0.
+    // - **PolarDB**: PolarDB for MySQL cluster.
+    // - **polardb_o**: PolarDB O engine.
+    // - **polardb_pg**: PolarDB for PostgreSQL cluster.
+    // - **Redis**: Redis database, including Tair (Redis® OSS-Compatible) and self-managed Redis databases.
+    // - **DRDS**: cloud-native distributed database PolarDB-X 1.0.
+    // - **PolarDBX20**: cloud-native distributed database PolarDB-X 2.0.
     // - **PostgreSQL**: self-managed PostgreSQL database.
     // - **odps**: MaxCompute.
     // - **oracle**: self-managed Oracle database.
@@ -283,7 +284,7 @@ namespace Models
     // - **ADB30**: cloud-native data warehouse AnalyticDB MySQL 3.0.
     // - **Greenplum**: cloud-native data warehouse AnalyticDB PostgreSQL.
     // - **MSSQL**: SQL Server database, including ApsaraDB RDS for SQL Server and self-managed SQL Server databases.
-    // - **kafka**: Kafka database, including MSMQ Kafka Edition and self-managed Kafka clusters.
+    // - **kafka**: Kafka database, including MSMQ for Apache Kafka and self-managed Kafka clusters.
     // - **DataHub**: DataHub.
     // - **DB2**: self-managed Db2 for LUW database.
     // - **as400**: AS/400.
@@ -291,32 +292,34 @@ namespace Models
     // 
     // > - Default value: **MySQL**.
     // - For more information about the supported source and destination databases, see [Supported databases, initial synchronization types, and synchronization topology](https://help.aliyun.com/document_detail/130744.html) and [Supported databases and migration types](https://help.aliyun.com/document_detail/26618.html).
-    // - You must specify this parameter or the **JobId** parameter.
+    // - You must specify this parameter or **JobId**.
     shared_ptr<string> destinationEndpointEngineName_ {};
     // The region of the destination instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
-    // > You must specify this parameter or the **JobId** parameter.
+    // > You must specify this parameter or **JobId**.
     shared_ptr<string> destinationRegion_ {};
-    // The region to which the instance belongs. The value must be the same as the value of the **RegionId** parameter.
+    // The region to which the instance belongs. The value must be the same as the value of **RegionId**.
     shared_ptr<string> dtsRegion_ {};
-    // The number of DUs allocated to the DTS task in the dedicated DTS cluster. Valid values: **1** to **100**.
+    // The number of DU resources allocated to the DTS task in the dedicated DTS cluster. Valid values: **1** to **100**.
     // 
-    // >- The specified value must not exceed the number of available DUs in the dedicated DTS cluster.
+    // > - The specified value must be within the range of available DUs in the dedicated DTS cluster.
     // - For more information about dedicated DTS clusters, see [What is a dedicated DTS cluster?](https://help.aliyun.com/document_detail/417481.html).
     shared_ptr<int32_t> du_ {};
-    // The billing type for change tracking. Valid values:
-    // - **ONLY_CONFIGURATION_FEE**: Only configuration fees are charged, and data traffic fees are waived.
-    // - **CONFIGURATION_FEE_AND_DATA_FEE**: Data traffic fees are charged in addition to configuration fees.
+    // The billing type for change tracking. Valid values: **ONLY_CONFIGURATION_FEE** (only the configuration fee is charged and the data traffic fee is waived) and **CONFIGURATION_FEE_AND_DATA_FEE** (the data traffic fee is charged in addition to the configuration fee).
     shared_ptr<string> feeType_ {};
+    // Specifies whether to enable the DTS Insight intelligent O&M module for the newly created DTS instance. For task types that support DTS Insight, enabling this module adds the Insight component to the purchase request. Valid values:
+    // 
+    // - true: yes.
+    // - false: no.
     shared_ptr<bool> insightModule_ {};
     // The specifications of the data migration or data synchronization instance.
     // 
-    // - Valid values for data migration instances: **xxlarge**, **xlarge**, **large**, **medium**, and **small**.
-    // - Valid values for data synchronization instances: **large**, **medium**, **small**, and **micro**.
+    // - Supported specifications for data migration instances: **xxlarge**, **xlarge**, **large**, **medium**, and **small**.
+    // - Supported specifications for data synchronization instances: **large**, **medium**, **small**, and **micro**.
     // 
-    // > For more information about the performance of different specifications, see [Specifications of data migration links](https://help.aliyun.com/document_detail/26606.html) and [Specifications of data synchronization links](https://help.aliyun.com/document_detail/26605.html).
+    // > For more information about the performance of different specifications, see [Specifications of data migration instances](https://help.aliyun.com/document_detail/26606.html) and [Specifications of data synchronization instances](https://help.aliyun.com/document_detail/26605.html).
     shared_ptr<string> instanceClass_ {};
     // The task ID (**DtsJobId**) returned by the **ConfigureDtsJob** operation.
-    // > If you specify this parameter, you do not need to specify the **SourceRegion**, **DestinationRegion**, **Type**, **SourceEndpointEngineName**, or **DestinationEndpointEngineName** parameters. Even if you specify them, the configurations in the **JobId** parameter prevail.
+    // > If you specify this parameter, you do not need to specify the **SourceRegion**, **DestinationRegion**, **Type**, **SourceEndpointEngineName**, or **DestinationEndpointEngineName** parameters. Even if you specify them, the configurations in **JobId** prevail.
     shared_ptr<string> jobId_ {};
     // The maximum number of DUs.
     // 
@@ -332,8 +335,8 @@ namespace Models
     // 
     // > Note: This parameter is required.
     shared_ptr<string> payType_ {};
-    // The billing method for a subscription instance. Valid values: **Year** and **Month**.
-    // > This parameter is valid and required only when the **PayType** parameter is set to **PrePaid** (upfront).
+    // The billing method of the subscription instance. Valid values: **Year** and **Month**.
+    // > This parameter is valid and required only when **PayType** is set to **PrePaid** (subscription).
     shared_ptr<string> period_ {};
     // The number of instances that you want to purchase.
     // > You can purchase only one instance in a single call.
@@ -344,11 +347,12 @@ namespace Models
     shared_ptr<string> resourceGroupId_ {};
     // The database engine type of the source instance. Valid values:
     // - **MySQL**: MySQL database, including ApsaraDB RDS for MySQL and self-managed MySQL databases.
-    // - **PolarDB**: PolarDB for MySQL.
-    // - **polardb_o**: PolarDB O DPI engine.
-    // - **polardb_pg**: PolarDB for PostgreSQL.
-    // - **Redis**: Redis database, including Tair (Redis OSS-Compatible) and self-managed Redis databases.
-    // - **DRDS**: cloud-native distributed database PolarDB-X 1.0 and 2.0.
+    // - **PolarDB**: PolarDB for MySQL cluster.
+    // - **polardb_o**: PolarDB O engine.
+    // - **polardb_pg**: PolarDB for PostgreSQL cluster.
+    // - **Redis**: Redis database, including Tair (Redis® OSS-Compatible) and self-managed Redis databases.
+    // - **DRDS**: cloud-native distributed database PolarDB-X 1.0.
+    // - **PolarDBX20**: cloud-native distributed database PolarDB-X 2.0.
     // - **PostgreSQL**: self-managed PostgreSQL database.
     // - **odps**: MaxCompute.
     // - **oracle**: self-managed Oracle database.
@@ -358,19 +362,19 @@ namespace Models
     // - **ADB30**: cloud-native data warehouse AnalyticDB MySQL 3.0.
     // - **Greenplum**: cloud-native data warehouse AnalyticDB PostgreSQL.
     // - **MSSQL**: SQL Server database, including ApsaraDB RDS for SQL Server and self-managed SQL Server databases.
-    // - **kafka**: Kafka database, including MSMQ Kafka Edition and self-managed Kafka clusters.
+    // - **kafka**: Kafka database, including MSMQ for Apache Kafka and self-managed Kafka clusters.
     // - **DataHub**: DataHub.
     // - **DB2**: self-managed Db2 for LUW database.
     // - **as400**: AS/400.
     // - **Tablestore**: Tablestore.
-    // - **OceanBase**: OceanBase (MySQL mode). Only data migration instances are supported.
+    // - **OceanBase**: OceanBase (MySQL mode). This engine is supported only for data migration instances.
     // 
     // > - Default value: **MySQL**.
     // - For more information about the supported source and destination databases, see [Supported databases, initial synchronization types, and synchronization topology](https://help.aliyun.com/document_detail/130744.html) and [Supported databases and migration types](https://help.aliyun.com/document_detail/26618.html).
-    // - You must specify this parameter or the **JobId** parameter.
+    // - You must specify this parameter or **JobId**.
     shared_ptr<string> sourceEndpointEngineName_ {};
     // The region of the source instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
-    // > You must specify this parameter or the **JobId** parameter.
+    // > You must specify this parameter or **JobId**.
     shared_ptr<string> sourceRegion_ {};
     // The synchronization topology. Valid values:
     // 
@@ -382,13 +386,13 @@ namespace Models
     // - **MIGRATION**: data migration.
     // - **SYNC**: data synchronization.
     // - **SUBSCRIBE**: change tracking.
-    // > You must specify this parameter or the **JobId** parameter.
+    // > You must specify this parameter or **JobId**.
     shared_ptr<string> type_ {};
-    // The subscription duration of the instance.
-    // - Valid values when the **Period** parameter is set to **Month**: 1, 2, 3, 4, 5, 6, 7, 8, and 9.
-    // - Valid values when the **Period** parameter is set to **Year**: 1, 2, 3, and 5.
-    // > - This parameter is valid and required only when the **PayType** parameter is set to **PrePaid** (upfront).
-    // - You can specify the billing method for the subscription instance in the **Period** parameter.
+    // The purchase duration of the subscription instance.
+    // - Valid values when **Period** is set to **Month**: 1, 2, 3, 4, 5, 6, 7, 8, and 9.
+    // - Valid values when **Period** is set to **Year**: 1, 2, 3, and 5.
+    // > - This parameter is valid and required only when **PayType** is set to **PrePaid** (subscription).
+    // - You can specify the billing method of the subscription instance in the **Period** parameter.
     shared_ptr<int32_t> usedTime_ {};
   };
 

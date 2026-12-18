@@ -103,14 +103,14 @@ namespace Models
 
 
   protected:
-    // The dynamic error code. This parameter will be deprecated.
+    // The dynamic error code. This parameter will be deprecated soon.
     shared_ptr<string> dynamicCode_ {};
     // The dynamic error message, which is used to replace **%s** in the **ErrMessage** error message.
-    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the **DtsJobId** request parameter is invalid.
+    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, the specified request parameter **DtsJobId** is invalid.
     shared_ptr<string> dynamicMessage_ {};
-    // The error code returned when an error occurs.
+    // The error code returned when an error occurs during the call.
     shared_ptr<string> errCode_ {};
-    // The error message returned when an error occurs.
+    // The error message returned when an error occurs during the call.
     shared_ptr<string> errMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
@@ -119,10 +119,10 @@ namespace Models
     // The status of the DTS document parsing task. Valid values:
     // 
     // - **NotStarted**: Not started.
-    // - **Running**: Parsing documents.
-    // - **Suspending**: Suspending.
-    // - **Failed**: Document parsing failed.
-    // - **Finished**: Document parsing completed.
+    // - **Running**: The document is being parsed.
+    // - **Suspending**: The task is being suspended.
+    // - **Failed**: The document parsing failed.
+    // - **Finished**: The document parsing is complete.
     shared_ptr<string> status_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

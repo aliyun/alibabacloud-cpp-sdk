@@ -127,7 +127,7 @@ namespace Models
     shared_ptr<string> ownerId_ {};
     // The region of the primary instance.
     shared_ptr<string> regionId_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
   };
 

@@ -105,24 +105,24 @@ namespace Models
   protected:
     // The output type of the migration object information.
     shared_ptr<string> dbObjectOutputType_ {};
-    // The data migration, data synchronization, or subscribe instance ID.
+    // The migration, synchronization, or subscribe instance ID.
     shared_ptr<string> dtsInstanceID_ {};
-    // The ID of the data migration, data synchronization, or change tracking task.
+    // The ID of the migration, synchronization, or change tracking task.
     shared_ptr<string> dtsJobId_ {};
     // The region ID of the task. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
     shared_ptr<string> regionId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // Specifies whether to return the information about all synchronization subtasks. Default value: **false**. If this parameter is set to false, only the information about the ongoing or most recently executed synchronization subtask is returned.
+    // Specifies whether to return the information about all synchronization subtasks. Default value: **false**. If this parameter is set to false, only the ongoing or most recently executed synchronization subtasks are returned.
     shared_ptr<bool> syncSubJobHistory_ {};
     // The synchronization direction. Valid values:
     // - **Forward**: forward.
     // - **Reverse**: reverse.
     // 
     // > - Default value: **Forward**.
-    // - This parameter takes effect only when you set it to **Reverse** and the synchronization topology of the data synchronization instance is two-way synchronization.
+    // - The value **Reverse** takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization.
     shared_ptr<string> synchronizationDirection_ {};
-    // Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:
+    // Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:
     // - **true**: yes.
     // - **false**: no.
     shared_ptr<bool> zeroEtlJob_ {};

@@ -86,16 +86,17 @@ namespace Models
   protected:
     // The name of the document to be parsed.
     // 
-    // > The name must include the file name extension. Only .pdf is supported.
+    // > The name must include the file name extension. Only the .pdf extension is supported.
     shared_ptr<string> fileName_ {};
     // The OSS URL of the document to be parsed.
     // 
-    // > This parameter is automatically populated when you use an SDK to call this operation.
+    // > This parameter is automatically populated when you use an SDK to call the operation.
     shared_ptr<Darabonba::IStream> fileUrlObject_ {};
+    // The instance ID of DTS RagFlow.
     shared_ptr<string> ragInstanceId_ {};
-    // The region ID of the document parsing task. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+    // The ID of the region where the document parsing task resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
     shared_ptr<string> regionId_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     // The format of the output result after the parsing task is completed. Valid values:
     // 

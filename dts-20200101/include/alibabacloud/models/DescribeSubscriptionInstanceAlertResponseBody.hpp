@@ -137,7 +137,7 @@ namespace Models
     // - **enable**: Yes.
     // - **disable**: No.
     shared_ptr<string> delayAlertStatus_ {};
-    // The threshold for triggering a latency alert. Unit: seconds. The value must be an integer. Recommended value: 10.
+    // The threshold for triggering a latency alert. Unit: seconds. The value must be an integer. The recommended value is 10.
     shared_ptr<string> delayOverSeconds_ {};
     // The error code returned if the call fails.
     shared_ptr<string> errCode_ {};

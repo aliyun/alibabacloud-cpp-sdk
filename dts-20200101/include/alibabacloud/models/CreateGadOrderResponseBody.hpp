@@ -105,12 +105,12 @@ namespace Models
   protected:
     // The dynamic error code. This parameter is scheduled to be deprecated.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message, which is used to replace the **%s** placeholder in the error message of the **ErrMessage** parameter.
-    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **Type**, it indicates that the value of the **Type** request parameter is invalid.
+    // The dynamic error message, which is used to replace the **%s** placeholder in the **ErrMessage** parameter.
+    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **Type**, it indicates that the **Type** request parameter is invalid.
     shared_ptr<string> dynamicMessage_ {};
-    // The error code returned when the call fails.
+    // The error code returned if the call fails.
     shared_ptr<string> errCode_ {};
-    // The error message returned when the call fails.
+    // The error message returned if the call fails.
     shared_ptr<string> errMessage_ {};
     // The HTTP status code.
     shared_ptr<string> httpStatusCode_ {};
@@ -120,7 +120,7 @@ namespace Models
     // - **true**: The request is successful.
     // - **false**: The request fails.
     shared_ptr<string> success_ {};
-    // The task ID generated for the order.
+    // The ID of the task generated for the order.
     shared_ptr<string> taskId_ {};
   };
 

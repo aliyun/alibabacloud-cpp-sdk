@@ -112,28 +112,29 @@ namespace Models
 
 
   protected:
-    // The modified objects for change tracking, in the format of a JSON string. For detailed definitions, see [Description of migration, synchronization, or change tracking objects](https://help.aliyun.com/document_detail/209545.html).
-    // > - The original DbList is overwritten by the newly passed DbList. Make sure that the newly passed DbList contains all the objects that you want to track. Otherwise, tracked objects may be lost. Proceed with caution.
-    // - To query the original objects for change tracking, call the [DescribeDtsJobDetail](https://help.aliyun.com/document_detail/208925.html) operation.
+    // The modified subscription objects. The value is a JSON string. For more information, see [Objects to migrate, synchronize, or track](https://help.aliyun.com/document_detail/209545.html).
+    // > - The original DbList is overwritten by the new DbList. Make sure that the new DbList contains all the objects that you want to track. Otherwise, subscription objects may be lost. Proceed with caution.
+    // - To query the original subscription objects, you can call the [DescribeDtsJobDetail](https://help.aliyun.com/document_detail/208925.html) operation.
     shared_ptr<string> dbList_ {};
     // The ID of the change tracking instance. You can call the [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) operation to query the instance ID.
     shared_ptr<string> dtsInstanceId_ {};
     // The ID of the change tracking task. You can call the [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) operation to query the task ID.
     shared_ptr<string> dtsJobId_ {};
+    // The modification type. A value of update_dbList indicates that the subscription objects are modified. A value of update_reserved indicates that the extended configuration of the change tracking task is updated.
     shared_ptr<string> modifyType_ {};
     // The region where the DTS instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
     shared_ptr<string> regionId_ {};
+    // The extended configuration of the change tracking task. The value is a JSON object string. This parameter is used to update the extended configuration when ModifyType is set to update_reserved.
     shared_ptr<string> reserved_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // Specifies whether the modified task tracks DDL data. Valid values:
-    // 
-    // - **true**: yes.
-    // - **false**: no.
+    // Specifies whether the modified task tracks DDL statements. Valid values:
+    // - **true**: Yes.
+    // - **false**: No.
     shared_ptr<bool> subscriptionDataTypeDDL_ {};
-    // Specifies whether the modified task tracks DML data. Valid values:
-    // - **true**: yes.
-    // - **false**: no.
+    // Specifies whether the modified task tracks DML statements. Valid values:
+    // - **true**: Yes.
+    // - **false**: No.
     shared_ptr<bool> subscriptionDataTypeDML_ {};
   };
 

@@ -185,6 +185,9 @@
 #include <alibabacloud/models/DescribeJobMonitorRuleRequest.hpp>
 #include <alibabacloud/models/DescribeJobMonitorRuleResponseBody.hpp>
 #include <alibabacloud/models/DescribeJobMonitorRuleResponse.hpp>
+#include <alibabacloud/models/DescribeJobPerformanceRequest.hpp>
+#include <alibabacloud/models/DescribeJobPerformanceResponseBody.hpp>
+#include <alibabacloud/models/DescribeJobPerformanceResponse.hpp>
 #include <alibabacloud/models/DescribeMetricListRequest.hpp>
 #include <alibabacloud/models/DescribeMetricListResponseBody.hpp>
 #include <alibabacloud/models/DescribeMetricListResponse.hpp>

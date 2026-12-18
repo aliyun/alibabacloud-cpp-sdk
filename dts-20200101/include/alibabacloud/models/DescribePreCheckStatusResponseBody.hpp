@@ -412,31 +412,32 @@ namespace Models
 
 
       protected:
-        // The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+        // The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
         shared_ptr<string> bootTime_ {};
         // Indicates whether DTS supports skipping the item after it fails. Valid values:
-        // * **true**: Yes.
-        // * **false**: No.
+        // * **true**: yes.
+        // * **false**: no.
         shared_ptr<bool> canSkip_ {};
         // The number of currently running subtasks.
         shared_ptr<string> current_ {};
         // The executed DDL operation.
         shared_ptr<string> ddlSql_ {};
-        // The incremental data migration or synchronization latency.
+        // The incremental data migration latency or synchronization latency.
         shared_ptr<int32_t> delaySeconds_ {};
         // The name of the database to which the migrated object belongs in the destination instance.
         shared_ptr<string> destSchema_ {};
-        // This parameter will be deprecated soon.
+        // **[Deprecated]** This parameter will be deprecated soon.
         shared_ptr<int64_t> diffRow_ {};
         // The error details when the specific item fails.
         shared_ptr<string> errDetail_ {};
         // The error message when the specific item fails.
         shared_ptr<string> errMsg_ {};
-        // The completion time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+        // The completion time. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
         shared_ptr<string> finishTime_ {};
         // The ID of the record in the metadatabase.
         shared_ptr<string> id_ {};
-        // Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+        // Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
+        // 
         // - **N**: No.
         // - **Y**: Yes.
         shared_ptr<string> ignoreFlag_ {};
@@ -448,25 +449,26 @@ namespace Models
         shared_ptr<vector<JobProgress::Logs>> logs_ {};
         // The name of the specific item.
         shared_ptr<string> names_ {};
-        // The item number.
+        // The serial number of the item.
         shared_ptr<int32_t> orderNum_ {};
-        // This parameter will be deprecated soon.
+        // **[Deprecated]** This parameter will be deprecated soon.
         shared_ptr<string> parentObj_ {};
-        // The solution to a precheck failure.
+        // The repair method used when the precheck fails.
         shared_ptr<string> repairMethod_ {};
         // Indicates whether the task is skipped. Valid values:
-        // - **true**: Yes.
-        // - **false**: No.
+        // - **true**: yes.
+        // - **false**: no.
         shared_ptr<bool> skip_ {};
         // The name of the database to which the migrated object belongs in the source instance.
         shared_ptr<string> sourceSchema_ {};
         // The execution status of the subtask. Valid values:
+        // 
         // - **NotStarted**: Not started.
         // - **Suspending**: Suspending.
         // - **Checking**: Checking.
         // - **Migrating**: Migrating.
         // - **Failed**: Failed.
-        // - **Catched**: Incremental migration or synchronization in progress.
+        // - **Catched**: Incremental data migration or synchronization in progress.
         // - **Finished**: Finished.
         shared_ptr<string> state_ {};
         // The progress of the sub-items of the specific item.
@@ -535,10 +537,10 @@ namespace Models
     protected:
       // The task code, which indicates the type of the queried subtask. Valid values:
       // 
-      // - **01**: Precheck.
-      // - **02**: Schema migration or initial schema synchronization.
-      // - **03**: Full data migration or initial full data synchronization.
-      // - **04**: Incremental data migration or incremental data synchronization.
+      // - **01**: precheck.
+      // - **02**: schema migration or initial schema synchronization.
+      // - **03**: full data migration or initial full data synchronization.
+      // - **04**: incremental data migration or incremental data synchronization.
       shared_ptr<string> code_ {};
       // The number of failed tasks.
       shared_ptr<int32_t> errorItem_ {};
@@ -549,12 +551,13 @@ namespace Models
       // The list of specific items and the execution progress of each item for the subtask.
       shared_ptr<vector<SubDistributedJobStatus::JobProgress>> jobProgress_ {};
       // The execution status of the subtask. Valid values:
+      // 
       // - **NotStarted**: Not started.
       // - **Suspending**: Suspending.
       // - **Checking**: Checking.
       // - **Migrating**: Migrating.
       // - **Failed**: Failed.
-      // - **Catched**: Incremental migration or synchronization in progress.
+      // - **Catched**: Incremental data migration or synchronization in progress.
       // - **Finished**: Finished.
       shared_ptr<string> state_ {};
       // The total number of returned records.
@@ -647,7 +650,7 @@ namespace Models
 
 
       protected:
-        // The documentation URL for the China site.
+        // The documentation URL for China.
         shared_ptr<string> cnDocUrl_ {};
         // The diagnosis code.
         shared_ptr<string> code_ {};
@@ -1004,29 +1007,30 @@ namespace Models
 
 
     protected:
-      // The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+      // The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
       shared_ptr<string> bootTime_ {};
-      // Indicates whether DTS supports skipping the specific item after it fails.
+      // Specifies whether DTS supports skipping the specific item after it fails.
       shared_ptr<bool> canSkip_ {};
       // The number of currently running subtasks.
       shared_ptr<string> current_ {};
       // The executed DDL operation.
       shared_ptr<string> ddlSql_ {};
-      // The incremental migration or synchronization latency.
+      // The incremental data migration or synchronization latency.
       shared_ptr<int32_t> delaySeconds_ {};
       // The name of the database to which the migrated object belongs in the destination instance.
       shared_ptr<string> destSchema_ {};
-      // This parameter will be deprecated soon.
+      // **[Deprecated]** This parameter will be deprecated soon.
       shared_ptr<int64_t> diffRow_ {};
       // The error details when the specific item fails.
       shared_ptr<string> errDetail_ {};
       // The error message when the specific item fails.
       shared_ptr<string> errMsg_ {};
-      // The completion time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>ZZ format (UTC).
+      // The time when the specific item was completed. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>ZZ format in UTC.
       shared_ptr<string> finishTime_ {};
-      // The ID recorded in the metadatabase.
+      // The ID of the record in the metadatabase.
       shared_ptr<string> id_ {};
-      // Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+      // Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
+      // 
       // - **N**: No.
       // - **Y**: Yes.
       shared_ptr<string> ignoreFlag_ {};
@@ -1038,19 +1042,20 @@ namespace Models
       shared_ptr<vector<JobProgress::Logs>> logs_ {};
       // The name of the specific item.
       shared_ptr<string> names_ {};
-      // The item number.
+      // The serial number of the item.
       shared_ptr<int32_t> orderNum_ {};
-      // This parameter will be deprecated soon.
+      // **[Deprecated]** This parameter will be deprecated soon.
       shared_ptr<string> parentObj_ {};
-      // The solution if the specific item fails.
+      // The repair method corresponding to the failure of the specific item.
       shared_ptr<string> repairMethod_ {};
-      // Indicates whether the specific item is configured to be skipped after it fails. Valid values:
-      // - **true**: Yes.
-      // - **false**: No.
+      // Specifies whether to skip the specific item after it fails. Valid values:
+      // * **true**: Yes.
+      // * **false**: No.
       shared_ptr<bool> skip_ {};
       // The name of the database to which the migrated object belongs in the source instance.
       shared_ptr<string> sourceSchema_ {};
       // The execution progress status of the specific item. Valid values:
+      // 
       // - **NotStarted**: Not started.
       // - **Checking**: Checking.
       // - **Migrating**: Migrating.
@@ -1429,31 +1434,32 @@ namespace Models
 
 
       protected:
-        // The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+        // The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
         shared_ptr<string> bootTime_ {};
         // Indicates whether DTS supports skipping the item after it fails. Valid values:
-        // * **true**: Yes.
-        // * **false**: No.
+        // * **true**: yes.
+        // * **false**: no.
         shared_ptr<bool> canSkip_ {};
         // The number of currently running tasks.
         shared_ptr<string> current_ {};
         // The executed DDL operation.
         shared_ptr<string> ddlSql_ {};
-        // The task latency.
+        // The latency of the task.
         shared_ptr<int32_t> delaySeconds_ {};
         // The name of the database to which the migrated object belongs in the destination instance.
         shared_ptr<string> destSchema_ {};
-        // This parameter will be deprecated soon.
+        // **[Deprecated]** This parameter will be deprecated soon.
         shared_ptr<int64_t> diffRow_ {};
         // The error details when the specific item fails.
         shared_ptr<string> errDetail_ {};
         // The error message when the specific item fails.
         shared_ptr<string> errMsg_ {};
-        // The task completion time. The time follows the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        // The completion time of the task. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
         shared_ptr<string> finishTime_ {};
         // The ID of the record in the metadatabase.
         shared_ptr<string> id_ {};
-        // Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+        // Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
+        // 
         // - **N**: No.
         // - **Y**: Yes.
         shared_ptr<string> ignoreFlag_ {};
@@ -1465,21 +1471,21 @@ namespace Models
         shared_ptr<vector<JobProgress::Logs>> logs_ {};
         // The name of the specific item.
         shared_ptr<string> names_ {};
-        // The item number.
+        // The serial number of the item.
         shared_ptr<int32_t> orderNum_ {};
-        // This parameter will be deprecated soon.
+        // **[Deprecated]** This parameter will be deprecated soon.
         shared_ptr<string> parentObj_ {};
-        // The solution to a precheck failure.
+        // The repair method used when the precheck fails.
         shared_ptr<string> repairMethod_ {};
-        // Indicates whether the specific item is configured to be skipped after it fails. Valid values:
-        // - **true**: Yes.
-        // - **false**: No.
+        // Specifies whether to skip the specific item after it fails. Valid values:
+        // * **true**: Yes.
+        // * **false**: No.
         shared_ptr<bool> skip_ {};
         // The name of the database to which the migrated object belongs in the source instance.
         shared_ptr<string> sourceSchema_ {};
         // The check result. Valid values:
-        // - **Failed**: The check failed.
-        // - **Success**: The check succeeded.
+        // - **Failed**: failed.
+        // - **Success**: succeeded.
         shared_ptr<string> state_ {};
         // The progress of the sub-items of the specific item.
         // > If <b>[]</b> is returned, no sub-items exist.
@@ -1601,10 +1607,10 @@ namespace Models
       shared_ptr<string> destRegion_ {};
       // The destination CIDR block.
       shared_ptr<string> destRegionCidr_ {};
-      // The connection method of the destination instance. Valid values:
+      // The connection type of the destination instance. Valid values:
       // - **ALIYUN**: Alibaba Cloud instance.
-      // - **OTHER**: Public IP address.
-      // - **ECS**: Self-managed database hosted on ECS.
+      // - **OTHER**: public IP address.
+      // - **ECS**: self-managed database hosted on ECS.
       // - **EXPRESS**: Express Connect circuit, VPN gateway, or Smart Access Gateway.
       // - **CEN**: Cloud Enterprise Network (CEN).
       // - **DG**: Database Gateway.
@@ -1619,10 +1625,10 @@ namespace Models
       shared_ptr<string> jobName_ {};
       // The list of specific items and the execution progress of each item for the task.
       shared_ptr<vector<FullNetCheckJobStatus::JobProgress>> jobProgress_ {};
-      // The connection method of the source instance. Valid values:
+      // The connection type of the source instance. Valid values:
       // - **ALIYUN**: Alibaba Cloud instance.
-      // - **OTHER**: Public IP address.
-      // - **ECS**: Self-managed database hosted on ECS.
+      // - **OTHER**: public IP address.
+      // - **ECS**: self-managed database hosted on ECS.
       // - **EXPRESS**: Express Connect circuit, VPN gateway, or Smart Access Gateway.
       // - **CEN**: Cloud Enterprise Network (CEN).
       // - **DG**: Database Gateway.
@@ -1632,8 +1638,8 @@ namespace Models
       // The source CIDR block.
       shared_ptr<string> srcRegionCidr_ {};
       // The check result. Valid values:
-      // - **Failed**: The check failed.
-      // - **Success**: The check succeeded.
+      // - **Failed**: failed.
+      // - **Success**: succeeded.
       shared_ptr<string> state_ {};
       // The total number of items.
       shared_ptr<int32_t> total_ {};
@@ -1956,29 +1962,30 @@ namespace Models
 
 
     protected:
-      // The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+      // The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
       shared_ptr<string> bootTime_ {};
-      // Indicates whether the sub-item can be skipped.
+      // Specifies whether skipping the sub-item is supported.
       shared_ptr<bool> canSkip_ {};
       // The number of currently running subtasks.
       shared_ptr<string> current_ {};
       // The executed DDL operation.
       shared_ptr<string> ddlSql_ {};
-      // The task latency.
+      // The latency of the task.
       shared_ptr<int32_t> delaySeconds_ {};
       // The name of the database to which the migrated object belongs in the destination instance.
       shared_ptr<string> destSchema_ {};
-      // This parameter will be deprecated soon.
+      // **[Deprecated]** This parameter will be deprecated soon.
       shared_ptr<int64_t> diffRow_ {};
       // The error details when the item fails.
       shared_ptr<string> errDetail_ {};
       // The specific error message.
       shared_ptr<string> errMsg_ {};
-      // The end time of the evaluation task, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+      // The end time of the evaluation task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
       shared_ptr<string> finishTime_ {};
       // The ID of the evaluation item in the database.
       shared_ptr<string> id_ {};
-      // Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+      // Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
+      // 
       // - **N**: No.
       // - **Y**: Yes.
       shared_ptr<string> ignoreFlag_ {};
@@ -1990,15 +1997,15 @@ namespace Models
       shared_ptr<vector<AnalysisJobProgress::Logs>> logs_ {};
       // The name of the evaluation item.
       shared_ptr<string> names_ {};
-      // The number of the evaluation item.
+      // The serial number of the evaluation item.
       shared_ptr<int32_t> orderNum_ {};
-      // This parameter will be deprecated soon.
+      // **[Deprecated]** This parameter will be deprecated soon.
       shared_ptr<string> parentObj_ {};
-      // The solution for the evaluation item.
+      // The repair method for the evaluation item.
       shared_ptr<string> repairMethod_ {};
-      // Indicates whether the evaluation item is configured to be skipped after it fails. Valid values:
-      // - **true**: Yes.
-      // - **false**: No.
+      // Specifies whether to skip the evaluation item after it fails. Valid values:
+      // * **true**: Yes.
+      // * **false**: No.
       shared_ptr<bool> skip_ {};
       // The name of the database to which the migrated object belongs in the source instance.
       shared_ptr<string> sourceSchema_ {};
@@ -2157,13 +2164,14 @@ namespace Models
 
 
   protected:
-    // The list of evaluation tasks.
+    // The display list of the evaluation task.
     shared_ptr<vector<DescribePreCheckStatusResponseBody::AnalysisJobProgress>> analysisJobProgress_ {};
-    // The task code, which represents the queried subtask. Valid values:
+    // The task code that represents the queried subtask. Valid values:
+    // 
     // - **01**: Precheck.
-    // - **02**: Schema migration or initialization.
-    // - **03**: Full data migration or initialization.
-    // - **04**: Incremental migration or synchronization.
+    // - **02**: Schema migration or initial schema synchronization.
+    // - **03**: Full data migration or initial full data synchronization.
+    // - **04**: Incremental data migration or synchronization.
     shared_ptr<string> code_ {};
     // The number of items that failed the evaluation.
     shared_ptr<int32_t> errorAnalysisItem_ {};
@@ -2188,12 +2196,13 @@ namespace Models
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The execution status of the subtask. Valid values:
+    // 
     // - **NotStarted**: Not started.
     // - **Suspending**: Suspending.
     // - **Checking**: Checking.
     // - **Migrating**: Migrating.
     // - **Failed**: Failed.
-    // - **Catched**: Incremental migration or synchronization in progress.
+    // - **Catched**: Incremental data migration or synchronization in progress.
     // - **Finished**: Finished.
     shared_ptr<string> state_ {};
     // The details of the distributed subtask.

@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The instance ID of the active-active instance group.
+    // The instance ID of the GAD instance group.
     shared_ptr<string> instanceId_ {};
     shared_ptr<string> ownerId_ {};
     // The region where the DTS instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).

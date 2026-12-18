@@ -336,21 +336,21 @@ namespace Models
     shared_ptr<string> dbEngineType_ {};
     // The database list mode in disaster recovery scenarios.
     shared_ptr<int32_t> dbListMode_ {};
-    // The dynamic error code. This parameter will be deprecated soon.
+    // The dynamic error code. This parameter will be deprecated.
     shared_ptr<string> dynamicCode_ {};
     // The dynamic error message related to the request.
     shared_ptr<string> dynamicMessage_ {};
-    // The error code returned when an error occurs during the call.
+    // The error code returned if the call fails.
     shared_ptr<string> errCode_ {};
-    // The error message returned when an error occurs during the call.
+    // The error message returned if the call fails.
     shared_ptr<string> errMessage_ {};
     // The HTTP status code.
     shared_ptr<string> httpStatusCode_ {};
-    // The ID of the global active instance group.
+    // The ID of the GAD instance group.
     shared_ptr<string> instanceId_ {};
-    // The name of the global active instance group.
+    // The name of the GAD instance group.
     shared_ptr<string> instanceName_ {};
-    // The GAD instance type.
+    // The type of the GAD instance.
     shared_ptr<string> instanceType_ {};
     // The instance ID of the primary instance.
     shared_ptr<string> masterDbInstanceId_ {};
@@ -358,20 +358,20 @@ namespace Models
     shared_ptr<string> masterDbInstanceRegion_ {};
     // The zone of the primary instance.
     shared_ptr<string> masterDblnstanceZoneld_ {};
-    // The architecture type of the primary MongoDB instance. This parameter is specific to MongoDB. Valid values:
-    // - 1: replica set
-    // - 2: sharded cluster
+    // The architecture type of the primary MongoDB database. This parameter is specific to MongoDB. Valid values:
+    // - 1: Replica set.
+    // - 2: Sharded cluster.
     shared_ptr<int32_t> masterEngineArchType_ {};
-    // The region ID. You can specify this parameter to indicate the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+    // The region ID of the instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
     shared_ptr<string> regionId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     shared_ptr<DescribeGadInstanceDetailResponseBody::SlaveDbInstances> slaveDbInstances_ {};
-    // The status of the global active instance group.
+    // The status of the GAD instance group.
     shared_ptr<string> status_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<string> success_ {};
   };
 

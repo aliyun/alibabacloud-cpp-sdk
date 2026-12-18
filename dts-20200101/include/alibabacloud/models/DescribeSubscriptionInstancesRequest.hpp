@@ -167,7 +167,7 @@ namespace Models
   protected:
     // The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
     shared_ptr<string> accountId_ {};
-    // The client token that is used to ensure the idempotence of the request. You can generate the value from your client. Make sure that the value is unique across different requests. **ClientToken** supports only ASCII characters and can be up to 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. You can generate the value from your client. Make sure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
     shared_ptr<string> clientToken_ {};
     shared_ptr<string> ownerId_ {};
     // The page number. The value must be greater than **0** and no more than the maximum value of the Integer data type. Default value: **1**.
@@ -179,9 +179,9 @@ namespace Models
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     // The name of the change tracking instance.
-    // > If you specify this parameter, DTS returns the change tracking instances whose names contain the specified value.
+    // > If you specify this parameter, DTS returns the change tracking instances whose names contain the specified value in the response.
     shared_ptr<string> subscriptionInstanceName_ {};
-    // The tags of the data migration instances. This parameter is used as a filter. If this parameter is specified, only instances that have the specified tags are returned.
+    // The tags of the data migration instance. These tags are used as filter conditions. If you specify this parameter, only instances that have the specified tags are returned.
     shared_ptr<vector<DescribeSubscriptionInstancesRequest::Tag>> tag_ {};
   };
 

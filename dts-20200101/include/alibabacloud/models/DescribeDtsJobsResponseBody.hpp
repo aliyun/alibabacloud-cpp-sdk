@@ -179,9 +179,9 @@ namespace Models
 
 
       protected:
-        // The tag key.
+        // The key of the tag.
         shared_ptr<string> tagKey_ {};
-        // The tag value.
+        // The value of the tag.
         shared_ptr<string> tagValue_ {};
       };
 
@@ -241,18 +241,18 @@ namespace Models
 
 
       protected:
-        // The error message returned when schema migration or initial schema synchronization fails.
+        // The error message returned when schema migration or initial schema synchronization for databases and tables fails.
         shared_ptr<string> errorMessage_ {};
-        // The progress of schema migration or initial schema synchronization, in percentage.
+        // The progress of schema migration or initial schema synchronization for databases and tables, in percentage.
         shared_ptr<string> percent_ {};
-        // The number of tables for which schema migration or initial schema synchronization has been completed.
+        // The number of tables for which schema migration or initial schema synchronization is completed.
         shared_ptr<string> progress_ {};
-        // The status of schema migration or initial schema synchronization. Valid values:
+        // The status of schema migration or initial schema synchronization for databases and tables. Valid values:
         // 
-        // - **NotStarted**: not started.
-        // - **Migrating**: migrating or initializing.
-        // - **Failed**: migration or initialization failed.
-        // - **Finished**: migration or initialization completed.
+        // - **NotStarted**: Not started.
+        // - **Migrating**: Migrating or initializing.
+        // - **Failed**: Migration or initialization failed.
+        // - **Finished**: Migration or initialization completed.
         shared_ptr<string> status_ {};
       };
 
@@ -367,30 +367,29 @@ namespace Models
 
 
       protected:
-        // The name of the database to which the migration objects belong in the source instance.
+        // The name of the database to which the migrated objects belong in the source instance.
         shared_ptr<string> databaseName_ {};
         // The database engine of the source instance.
-        // [_single.resp.200.
         shared_ptr<string> engineName_ {};
-        // The ID of the source instance.
+        // The source instance ID.
         shared_ptr<string> instanceID_ {};
         // The type of the source instance.
         shared_ptr<string> instanceType_ {};
         // The endpoint of the source instance.
         shared_ptr<string> ip_ {};
         // The SID of the Oracle database.
-        // > This parameter is returned only when **EngineName** of the source instance is **Oracle** and the Oracle database is a non-RAC instance.
+        // > This parameter is returned only when the **EngineName** parameter of the source instance is set to **Oracle** and the Oracle database is a non-Real Application Cluster instance.
         shared_ptr<string> oracleSID_ {};
         // The database service port of the source instance.
         shared_ptr<string> port_ {};
-        // The region in which the source instance resides. For more information, see [List of supported regions](https://help.aliyun.com/document_detail/141033.html).
+        // The region where the source instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         shared_ptr<string> region_ {};
-        // Indicates whether an SSL connection is used. Valid values:
+        // Indicates whether to use an SSL-encrypted connection. Valid values:
         // 
-        // - **DISABLE**: SSL is not used.
-        // - **ENABLE_WITH_CERTIFICATE**: SSL is used with a CA certificate uploaded.
-        // - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL is used to connect to AWS MongoDB Atlas.
-        // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+        // - **DISABLE**: Do not use an SSL-encrypted connection.
+        // - **ENABLE_WITH_CERTIFICATE**: Use an SSL-encrypted connection and upload a CA certificate.
+        // - **ENABLE_ONLY_4_MONGODB_ALTAS**: Use an SSL-encrypted connection to connect to AWS MongoDB Atlas.
+        // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Use SCRAM-SHA-256 to connect to Kafka.
         shared_ptr<string> sslSolutionEnum_ {};
         // The database account of the source instance.
         shared_ptr<string> userName_ {};
@@ -515,18 +514,18 @@ namespace Models
 
 
         protected:
-          // The error message returned when initial schema synchronization fails.
+          // The error message returned when initial schema synchronization for databases and tables fails.
           shared_ptr<string> errorMessage_ {};
-          // The progress of initial schema synchronization, in percentage.
+          // The progress of initial schema synchronization for databases and tables, in percentage.
           shared_ptr<string> percent_ {};
-          // The number of tables for which initial schema synchronization has been completed.
+          // The number of tables for which initial schema synchronization is completed.
           shared_ptr<string> progress_ {};
-          // The status of initial schema synchronization. Valid values:
+          // The status of initial schema synchronization for databases and tables. Valid values:
           // 
-          // - **NotStarted**: not started.
-          // - **Migrating**: initializing.
-          // - **Failed**: initialization failed.
-          // - **Finished**: initialization completed.
+          // - **NotStarted**: Not started.
+          // - **Migrating**: Initializing.
+          // - **Failed**: Initialization failed.
+          // - **Finished**: Initialization completed.
           shared_ptr<string> status_ {};
         };
 
@@ -641,30 +640,29 @@ namespace Models
 
 
         protected:
-          // The name of the database to which the migration objects belong in the source instance.
+          // The name of the database to which the migrated objects belong in the source instance.
           shared_ptr<string> databaseName_ {};
           // The database engine of the source instance.
-          // [_single.resp.200.
           shared_ptr<string> engineName_ {};
-          // The ID of the source instance.
+          // The source instance ID.
           shared_ptr<string> instanceID_ {};
           // The type of the source instance.
           shared_ptr<string> instanceType_ {};
           // The endpoint of the source instance.
           shared_ptr<string> ip_ {};
           // The SID of the Oracle database.
-          // > This parameter is returned only when **EngineName** of the source instance is **Oracle** and the Oracle database is a non-RAC instance.
+          // > This parameter is returned only when the **EngineName** parameter of the source instance is set to **Oracle** and the Oracle database is a non-Real Application Cluster instance.
           shared_ptr<string> oracleSID_ {};
           // The database service port of the source instance.
           shared_ptr<string> port_ {};
-          // The region in which the source instance resides. For more information, see [List of supported regions](https://help.aliyun.com/document_detail/141033.html).
+          // The region where the source instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
           shared_ptr<string> region_ {};
-          // Indicates whether an SSL connection is used. Valid values:
+          // Indicates whether to use an SSL-encrypted connection. Valid values:
           // 
-          // - **DISABLE**: SSL is not used.
-          // - **ENABLE_WITH_CERTIFICATE**: SSL is used with a CA certificate uploaded.
-          // - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL is used to connect to AWS MongoDB Atlas.
-          // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+          // - **DISABLE**: Do not use an SSL-encrypted connection.
+          // - **ENABLE_WITH_CERTIFICATE**: Use an SSL-encrypted connection and upload a CA certificate.
+          // - **ENABLE_ONLY_4_MONGODB_ALTAS**: Use an SSL-encrypted connection to connect to AWS MongoDB Atlas.
+          // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Use SCRAM-SHA-256 to connect to Kafka.
           shared_ptr<string> sslSolutionEnum_ {};
           // The database account of the source instance.
           shared_ptr<string> userName_ {};
@@ -765,14 +763,14 @@ namespace Models
             // The description of the precheck item.
             shared_ptr<string> checkItemDescription_ {};
             // The check result. Valid values:
-            // - **Success**: The check item passed.
-            // - **Failed**: The check item did not pass.
+            // - **Success**: The item passed the check.
+            // - **Failed**: The item failed the check.
             shared_ptr<string> checkResult_ {};
-            // The error message returned when the precheck does not pass.
-            // > This parameter is returned only when the value of **CheckResult** is **Failed**.
+            // The error message returned when the precheck fails.
+            // > This parameter is returned only when the **CheckResult** parameter is set to **Failed**.
             shared_ptr<string> failedReason_ {};
-            // The repair method when the precheck does not pass.
-            // > This parameter is returned only when the value of **CheckResult** is **Failed**.
+            // The repair method used when the precheck fails.
+            // > This parameter is returned only when the **CheckResult** parameter is set to **Failed**.
             shared_ptr<string> repairMethod_ {};
           };
 
@@ -809,19 +807,19 @@ namespace Models
 
 
         protected:
-          // The execution details of each precheck item.
+          // The execution status of each precheck item.
           shared_ptr<vector<PrecheckStatus::Detail>> detail_ {};
           // The error message returned when the precheck fails.
           shared_ptr<string> errorMessage_ {};
-          // The overall progress of the precheck, in percentage.
+          // The overall progress of the precheck. Unit: %.
           shared_ptr<string> percent_ {};
           // The precheck status. Valid values:
           // 
-          // - **NotStarted**: not started.
-          // - **Suspending**: paused.
-          // - **Checking**: running a precheck.
-          // - **Failed**: precheck failed.
-          // - **Finished**: precheck completed.
+          // - **NotStarted**: Not started.
+          // - **Suspending**: Suspending.
+          // - **Checking**: Checking.
+          // - **Failed**: Precheck failed.
+          // - **Finished**: Precheck completed.
           shared_ptr<string> status_ {};
         };
 
@@ -863,9 +861,9 @@ namespace Models
 
 
         protected:
-          // The volume of data migrated or synchronized per second. Unit: MB/s.
+          // The amount of data migrated or synchronized per second. Unit: MB/s.
           shared_ptr<string> flow_ {};
-          // The number of SQL statements migrated or synchronized per second, including BEGIN, COMMIT, DML statements (INSERT, DELETE, UPDATE), and DDL statements.
+          // The number of SQL statements migrated or synchronized per second, including BEGIN, COMMIT, DML (INSERT, DELETE, and UPDATE), and DDL statements.
           shared_ptr<string> rps_ {};
         };
 
@@ -916,15 +914,15 @@ namespace Models
 
 
         protected:
-          // Indicates whether full data migration or initial full data synchronization is performed. Valid values:
+          // Indicates whether to perform full data migration or initial full data synchronization. Valid values:
           // - **true**: Yes.
           // - **false**: No.
           shared_ptr<bool> dataInitialization_ {};
-          // Indicates whether incremental data migration or synchronization is performed. Valid values:
+          // Indicates whether to perform incremental data migration or synchronization. Valid values:
           // - **true**: Yes.
           // - **false**: No.
           shared_ptr<bool> dataSynchronization_ {};
-          // Indicates whether schema migration or initial schema synchronization is performed. Valid values:
+          // Indicates whether to perform schema migration or initial schema synchronization. Valid values:
           // - **true**: Yes.
           // - **false**: No.
           shared_ptr<bool> structureInitialization_ {};
@@ -1041,29 +1039,29 @@ namespace Models
 
 
         protected:
-          // The name of the database to which the synchronization objects belong in the destination instance.
+          // The name of the database to which the synchronized objects belong in the destination instance.
           shared_ptr<string> databaseName_ {};
           // The database engine of the destination instance.
           shared_ptr<string> engineName_ {};
-          // The ID of the destination instance.
+          // The instance ID of the destination instance.
           shared_ptr<string> instanceID_ {};
-          // The type of the destination instance.
+          // The destination instance type.
           shared_ptr<string> instanceType_ {};
           // The endpoint of the destination instance.
           shared_ptr<string> ip_ {};
           // The SID of the Oracle database.
-          // > This parameter is returned only when **EngineName** of the destination instance is **Oracle** and the Oracle database is a non-RAC instance.
+          // > This parameter is returned only when the **EngineName** parameter of the destination instance is set to **Oracle** and the Oracle database is a non-RAC instance.
           shared_ptr<string> oracleSID_ {};
           // The database service port of the destination instance.
           shared_ptr<string> port_ {};
-          // The region in which the destination instance resides. For more information, see [List of supported regions](https://help.aliyun.com/document_detail/141033.html).
+          // The region where the destination instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
           shared_ptr<string> region_ {};
-          // Indicates whether an SSL connection is used. Valid values:
+          // Indicates whether to use an SSL-encrypted connection. Valid values:
           // 
-          // - **DISABLE**: SSL is not used.
-          // - **ENABLE_WITH_CERTIFICATE**: SSL is used with a CA certificate uploaded.
-          // - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL is used to connect to AWS MongoDB Atlas.
-          // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+          // - **DISABLE**: Do not use an SSL-encrypted connection.
+          // - **ENABLE_WITH_CERTIFICATE**: Use an SSL-encrypted connection and upload a CA certificate.
+          // - **ENABLE_ONLY_4_MONGODB_ALTAS**: Use an SSL-encrypted connection to connect to AWS MongoDB Atlas.
+          // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Use SCRAM-SHA-256 to connect to Kafka.
           shared_ptr<string> sslSolutionEnum_ {};
           // The database account of the destination instance.
           shared_ptr<string> userName_ {};
@@ -1136,12 +1134,12 @@ namespace Models
         protected:
           // The error message returned when incremental data synchronization fails.
           shared_ptr<string> errorMessage_ {};
-          // Indicates whether the instance specification needs to be upgraded. Valid values:
+          // Indicates whether the instance specifications need to be upgraded. Valid values:
           // 
-          // - **true**: The specification needs to be upgraded.
-          // - **false**: The specification does not need to be upgraded.
+          // - **true**: Yes.
+          // - **false**: No.
           // 
-          // > To upgrade the instance specification, call [TransferInstanceClass](https://help.aliyun.com/document_detail/281093.html).
+          // > To upgrade the instance specifications, call the [TransferInstanceClass](https://help.aliyun.com/document_detail/281093.html) operation.
           shared_ptr<bool> needUpgrade_ {};
           // The progress of incremental data synchronization, in percentage.
           shared_ptr<string> percent_ {};
@@ -1215,10 +1213,10 @@ namespace Models
           shared_ptr<string> progress_ {};
           // The status of initial full data synchronization. Valid values:
           // 
-          // - **NotStarted**: not started.
-          // - **Migrating**: initializing.
-          // - **Failed**: initialization failed.
-          // - **Finished**: initialization completed.
+          // - **NotStarted**: The task is not started.
+          // - **Migrating**: Initial synchronization is in progress.
+          // - **Failed**: Initial synchronization failed.
+          // - **Finished**: Initial synchronization is completed.
           shared_ptr<string> status_ {};
         };
 
@@ -1406,24 +1404,24 @@ namespace Models
 
 
       protected:
-        // The synchronization checkpoint of incremental data synchronization, in the format of a Unix timestamp. Unit: seconds.
+        // The checkpoint of incremental data synchronization. The value is a UNIX timestamp, in seconds.
         shared_ptr<string> checkpoint_ {};
-        // The task creation time in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+        // The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
         shared_ptr<string> createTime_ {};
         // The status of initial full data synchronization.
         shared_ptr<ReverseJob::DataInitializationStatus> dataInitializationStatus_ {};
         // The status of incremental data synchronization.
         shared_ptr<ReverseJob::DataSynchronizationStatus> dataSynchronizationStatus_ {};
-        // The schema definition of the synchronization objects in JSON format, which supports certain regular expressions. For more information and examples, see [Objects for data migration, data synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
+        // The schema definition of the synchronization objects. The value is a JSON string and supports certain regular expressions. For more information and examples, see [Configure objects for data migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
         shared_ptr<string> dbObject_ {};
-        // The latency of incremental data synchronization. Unit: seconds.
+        // The latency of incremental data synchronization, in seconds.
         shared_ptr<int64_t> delay_ {};
         // The connection information of the destination instance.
         shared_ptr<ReverseJob::DestinationEndpoint> destinationEndpoint_ {};
-        // The ID of the data synchronization instance.
+        // The instance ID of the data synchronization instance.
         shared_ptr<string> dtsInstanceID_ {};
-        // The specification of the data transmission link.
-        // > For more information about link specifications and performance test results, see [Specifications of data synchronization links](https://help.aliyun.com/document_detail/26605.html).
+        // The link specification.
+        // > For more information about link specifications and performance test results, see [Data synchronization link specifications](https://help.aliyun.com/document_detail/26605.html).
         shared_ptr<string> dtsJobClass_ {};
         // The synchronization direction. The value is fixed as **Reverse**.
         shared_ptr<string> dtsJobDirection_ {};
@@ -1435,10 +1433,10 @@ namespace Models
         shared_ptr<string> errorMessage_ {};
         // The safe checkpoint of the ETL task.
         shared_ptr<string> etlSafeCheckpoint_ {};
-        // The expiration time of the instance in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
-        // > This parameter is returned only when the value of **PayType** is **PrePaid**.
+        // The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        // > This parameter is returned only when the **PayType** parameter is set to **PrePaid**.
         shared_ptr<string> expireTime_ {};
-        // The migration type or synchronization initialization type.
+        // The migration type or initial synchronization type.
         shared_ptr<ReverseJob::MigrationMode> migrationMode_ {};
         // The billing method of the instance. Valid values:
         // 
@@ -1449,29 +1447,29 @@ namespace Models
         shared_ptr<ReverseJob::Performance> performance_ {};
         // The precheck status.
         shared_ptr<ReverseJob::PrecheckStatus> precheckStatus_ {};
-        // The reserved parameter of DTS in JSON format. You can specify this parameter to meet special requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
+        // The reserved parameter for DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved metric description](https://help.aliyun.com/document_detail/176470.html).
         shared_ptr<string> reserved_ {};
         // The connection information of the source instance.
         shared_ptr<ReverseJob::SourceEndpoint> sourceEndpoint_ {};
         // The status of the reverse synchronization task. Valid values:
         // 
-        // - **NotStarted**: not started.
-        // - **Prechecking**: running a precheck.
-        // - **PrecheckFailed**: precheck failed.
-        // - **PreCheckPass**: precheck passed.
-        // - **NotConfigured**: not configured.
-        // - **Initializing**: performing initial synchronization.
-        // - **InitializeFailed**: initial synchronization failed.
-        // - **Synchronizing**: synchronizing.
-        // - **Failed**: synchronization failed.
-        // - **Suspending**: paused.
-        // - **Modifying**: modifying synchronization objects.
-        // - **ModifyFailed**: failed to modify synchronization objects.
-        // - **Finished**: completed.
-        // - **Retrying**: retrying.
-        // - **Upgrade**: upgrading.
-        // - **Locked**: locked.
-        // - **Downgrade**: downgrading.
+        // - **NotStarted**: The task is not started.
+        // - **Prechecking**: The task is being prechecked.
+        // - **PrecheckFailed**: The precheck failed.
+        // - **PreCheckPass**: The precheck passed.
+        // - **NotConfigured**: The task is not configured.
+        // - **Initializing**: Initial synchronization is in progress.
+        // - **InitializeFailed**: Initial synchronization failed.
+        // - **Synchronizing**: The task is being synchronized.
+        // - **Failed**: The synchronization failed.
+        // - **Suspending**: The task is being suspended.
+        // - **Modifying**: The synchronization objects are being modified.
+        // - **ModifyFailed**: The synchronization objects failed to be modified.
+        // - **Finished**: The task is completed.
+        // - **Retrying**: The task is being retried.
+        // - **Upgrade**: The task is being upgraded.
+        // - **Locked**: The task is locked.
+        // - **Downgrade**: The task is being downgraded.
         shared_ptr<string> status_ {};
         // The status of initial schema synchronization.
         shared_ptr<ReverseJob::StructureInitializationStatus> structureInitializationStatus_ {};
@@ -1570,25 +1568,25 @@ namespace Models
 
 
       protected:
-        // The error message returned when the retry fails.
+        // The error message returned when a retry fails.
         shared_ptr<string> errMessage_ {};
         // The task ID.
         shared_ptr<string> jobId_ {};
-        // The maximum retry duration. Unit: seconds.
+        // The maximum retry time, in seconds.
         shared_ptr<int32_t> maxRetryTime_ {};
         // The instance progress.
         shared_ptr<string> module_ {};
-        // The number of retries that have been performed.
+        // The number of retries.
         shared_ptr<int32_t> retryCount_ {};
         // The retry target. Valid values:
         // 
-        // - **srcDB**: the source database.
-        // - **destDB**: the destination database.
-        // - **inner_module**: a DTS internal module.
+        // - **srcDB**: Source database.
+        // - **destDB**: Destination database.
+        // - **inner_module**: DTS internal module.
         shared_ptr<string> retryTarget_ {};
-        // The time that has been spent on retries. Unit: seconds.
+        // The elapsed retry time, in seconds.
         shared_ptr<int32_t> retryTime_ {};
-        // Indicates whether the task is being retried. Valid values:
+        // Specifies whether the task is being retried. Valid values:
         // - **true**: Yes.
         // - **false**: No.
         shared_ptr<bool> retrying_ {};
@@ -1689,14 +1687,14 @@ namespace Models
           // The description of the precheck item.
           shared_ptr<string> checkItemDescription_ {};
           // The check result. Valid values:
-          // - **Success**: The check item passed.
-          // - **Failed**: The check item did not pass.
+          // - **Success**: The item passed the check.
+          // - **Failed**: The item failed the check.
           shared_ptr<string> checkResult_ {};
-          // The error message returned when the precheck does not pass.
-          // > This parameter is returned only when the value of **CheckResult** is **Failed**.
+          // The error message returned when the precheck fails.
+          // > This parameter is returned only when the **CheckResult** parameter is set to **Failed**.
           shared_ptr<string> failedReason_ {};
-          // The repair method when the precheck does not pass.
-          // > This parameter is returned only when the value of **CheckResult** is **Failed**.
+          // The repair method used when the precheck fails.
+          // > This parameter is returned only when the **CheckResult** parameter is set to **Failed**.
           shared_ptr<string> repairMethod_ {};
         };
 
@@ -1733,19 +1731,19 @@ namespace Models
 
 
       protected:
-        // The execution details of each precheck item.
+        // The execution status of each precheck item.
         shared_ptr<vector<PrecheckStatus::Detail>> detail_ {};
         // The error message returned when the precheck fails.
         shared_ptr<string> errorMessage_ {};
-        // The overall progress of the precheck, in percentage.
+        // The overall progress of the precheck. Unit: %.
         shared_ptr<string> percent_ {};
         // The precheck status. Valid values:
         // 
-        // - **NotStarted**: not started.
-        // - **Suspending**: paused.
-        // - **Checking**: running a precheck.
-        // - **Failed**: precheck failed.
-        // - **Finished**: precheck completed.
+        // - **NotStarted**: Not started.
+        // - **Suspending**: Suspending.
+        // - **Checking**: Checking.
+        // - **Failed**: Precheck failed.
+        // - **Finished**: Precheck completed.
         shared_ptr<string> status_ {};
       };
 
@@ -1787,9 +1785,9 @@ namespace Models
 
 
       protected:
-        // The volume of data migrated or synchronized per second. Unit: MB/s.
+        // The amount of data migrated or synchronized per second. Unit: MB/s.
         shared_ptr<string> flow_ {};
-        // The number of SQL statements migrated or synchronized per second, including BEGIN, COMMIT, DML statements (INSERT, DELETE, UPDATE), and DDL statements.
+        // The number of SQL statements migrated or synchronized per second, including BEGIN, COMMIT, DML (INSERT, DELETE, and UPDATE), and DDL statements.
         shared_ptr<string> rps_ {};
       };
 
@@ -1840,15 +1838,15 @@ namespace Models
 
 
       protected:
-        // Indicates whether full data migration or initial full data synchronization is performed. Valid values:
+        // Indicates whether to perform full data migration or initial full data synchronization. Valid values:
         // - **true**: Yes.
         // - **false**: No.
         shared_ptr<bool> dataInitialization_ {};
-        // Indicates whether incremental data migration or synchronization is performed. Valid values:
+        // Indicates whether to perform incremental data migration or synchronization. Valid values:
         // - **true**: Yes.
         // - **false**: No.
         shared_ptr<bool> dataSynchronization_ {};
-        // Indicates whether schema migration or initial schema synchronization is performed. Valid values:
+        // Indicates whether to perform schema migration or initial schema synchronization. Valid values:
         // - **true**: Yes.
         // - **false**: No.
         shared_ptr<bool> structureInitialization_ {};
@@ -1965,29 +1963,29 @@ namespace Models
 
 
       protected:
-        // The name of the database to which the migration objects belong in the destination instance.
+        // The name of the database to which the migrated objects belong in the destination instance.
         shared_ptr<string> databaseName_ {};
         // The database engine of the destination instance.
         shared_ptr<string> engineName_ {};
-        // The ID of the destination instance.
+        // The instance ID of the destination instance.
         shared_ptr<string> instanceID_ {};
-        // The type of the destination instance.
+        // The destination instance type.
         shared_ptr<string> instanceType_ {};
         // The endpoint of the destination instance.
         shared_ptr<string> ip_ {};
         // The SID of the Oracle database.
-        // > This parameter is returned only when **EngineName** of the destination instance is **Oracle** and the Oracle database is a non-RAC instance.
+        // > This parameter is returned only when the **EngineName** parameter of the destination instance is set to **Oracle** and the Oracle database is a non-RAC instance.
         shared_ptr<string> oracleSID_ {};
         // The database service port of the destination instance.
         shared_ptr<string> port_ {};
-        // The region in which the destination instance resides. For more information, see [List of supported regions](https://help.aliyun.com/document_detail/141033.html).
+        // The region where the destination instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         shared_ptr<string> region_ {};
-        // Indicates whether an SSL connection is used. Valid values:
+        // Indicates whether to use an SSL-encrypted connection. Valid values:
         // 
-        // - **DISABLE**: SSL is not used.
-        // - **ENABLE_WITH_CERTIFICATE**: SSL is used with a CA certificate uploaded.
-        // - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL is used to connect to AWS MongoDB Atlas.
-        // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+        // - **DISABLE**: Do not use an SSL-encrypted connection.
+        // - **ENABLE_WITH_CERTIFICATE**: Use an SSL-encrypted connection and upload a CA certificate.
+        // - **ENABLE_ONLY_4_MONGODB_ALTAS**: Use an SSL-encrypted connection to connect to AWS MongoDB Atlas.
+        // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Use SCRAM-SHA-256 to connect to Kafka.
         shared_ptr<string> sslSolutionEnum_ {};
         // The database account of the destination instance.
         shared_ptr<string> userName_ {};
@@ -2060,24 +2058,24 @@ namespace Models
       protected:
         // The error message returned when incremental data migration or synchronization fails.
         shared_ptr<string> errorMessage_ {};
-        // Indicates whether the instance specification needs to be upgraded. Valid values:
+        // Indicates whether the instance specifications need to be upgraded. Valid values:
         // 
-        // - **true**: The specification needs to be upgraded.
-        // - **false**: The specification does not need to be upgraded.
+        // - **true**: Yes.
+        // - **false**: No.
         // 
-        // > To upgrade the instance specification, call [TransferInstanceClass](https://help.aliyun.com/document_detail/281093.html).
+        // > To upgrade the instance specifications, call the [TransferInstanceClass](https://help.aliyun.com/document_detail/281093.html) operation.
         shared_ptr<bool> needUpgrade_ {};
-        // The progress of incremental data migration or synchronization, in percentage.
+        // The progress of incremental data migration or synchronization. Unit: %.
         shared_ptr<string> percent_ {};
         // The number of records that have been migrated or synchronized during incremental data migration or synchronization.
         shared_ptr<string> progress_ {};
         // The status of incremental data migration or synchronization. Valid values:
         // 
-        // - **NotStarted**: not started.
-        // - **Migrating**: migrating or synchronizing.
-        // - **Failed**: migration or synchronization failed.
-        // - **Finished**: migration or synchronization completed.
-        // - **Catched**: no latency.
+        // - **NotStarted**: Not started.
+        // - **Migrating**: Migrating or synchronizing.
+        // - **Failed**: Migration or synchronization failed.
+        // - **Finished**: Migration or synchronization completed.
+        // - **Catched**: No latency.
         shared_ptr<string> status_ {};
       };
 
@@ -2139,16 +2137,16 @@ namespace Models
       protected:
         // The error message returned when full data migration or initial full data synchronization fails.
         shared_ptr<string> errorMessage_ {};
-        // The progress of full data migration or initial full data synchronization, in percentage.
+        // The progress of full data migration or initial full data synchronization. Unit: %.
         shared_ptr<string> percent_ {};
         // The number of records that have been migrated or initialized during full data migration or initial full data synchronization.
         shared_ptr<string> progress_ {};
         // The status of full data migration or initial full data synchronization. Valid values:
         // 
-        // - **NotStarted**: not started.
-        // - **Migrating**: migrating or initializing.
-        // - **Failed**: migration or initialization failed.
-        // - **Finished**: migration or initialization completed.
+        // - **NotStarted**: Not started.
+        // - **Migrating**: Migrating or initializing.
+        // - **Failed**: Migration or initialization failed.
+        // - **Finished**: Migration or initialization completed.
         shared_ptr<string> status_ {};
       };
 
@@ -2210,17 +2208,17 @@ namespace Models
       protected:
         // The error message returned when the ETL task fails.
         shared_ptr<string> errorMessage_ {};
-        // The progress of the ETL task, in percentage.
+        // The progress of the ETL task. Unit: %.
         shared_ptr<string> percent_ {};
         // The number of records that have been processed by the ETL task.
         shared_ptr<string> progress_ {};
         // The status of the ETL task. Valid values:
         // 
-        // - **NotStarted**: not started.
-        // - **Migrating**: running.
-        // - **Failed**: execution failed.
-        // - **Finished**: completed.
-        // - **Catched**: no latency.
+        // - **NotStarted**: Not started.
+        // - **Migrating**: Running.
+        // - **Failed**: Execution failed.
+        // - **Finished**: Completed.
+        // - **Catched**: No latency.
         shared_ptr<string> status_ {};
       };
 
@@ -2509,65 +2507,65 @@ namespace Models
 
 
     protected:
-      // Indicates whether the instance uses the new version of change tracking. The value **new** indicates the new version.
+      // Indicates whether the change tracking instance is of the new version. A value of **new** indicates a new-version change tracking instance.
       // > This parameter is returned only for new-version change tracking instances.
       shared_ptr<string> appName_ {};
-      // The beginning of the timestamp range for data stored in the change tracking instance in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+      // The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
       shared_ptr<string> beginTimestamp_ {};
-      // The start checkpoint of incremental data migration or the synchronization checkpoint, in the format of a Unix timestamp. Unit: seconds.
+      // The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.
       shared_ptr<string> checkpoint_ {};
-      // The consumption checkpoint of the downstream consumer for the change tracking instance in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+      // The consumption checkpoint of the downstream consumer for the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
       shared_ptr<string> consumptionCheckpoint_ {};
-      // The downstream consumer client information, which consists of an IP address and a random number generated by DTS.
+      // The information about the downstream consumer client, which consists of the IP address and a random number generated by DTS.
       shared_ptr<string> consumptionClient_ {};
-      // The task creation time in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+      // The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
       shared_ptr<string> createTime_ {};
       // The status of the ETL task.
-      // > This parameter set is returned only after an ETL task is configured.
+      // > This parameter is returned only after an ETL task is configured.
       shared_ptr<EtlDemoList::DataEtlStatus> dataEtlStatus_ {};
       // The status of full data migration or initial full data synchronization.
       shared_ptr<EtlDemoList::DataInitializationStatus> dataInitializationStatus_ {};
       // The status of incremental data migration or synchronization.
       shared_ptr<EtlDemoList::DataSynchronizationStatus> dataSynchronizationStatus_ {};
-      // The objects for data migration, data synchronization, or change tracking. For more information, see [Objects for data migration, data synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
+      // The objects to be migrated, synchronized, or tracked. For more information, see [Objects to be migrated, synchronized, or tracked](https://help.aliyun.com/document_detail/209545.html).
       shared_ptr<string> dbObject_ {};
       // The latency of incremental data migration or synchronization.
-      // > For data migration tasks, the unit is milliseconds. For data synchronization tasks, the unit is seconds.
+      // > If you query a data migration task, the unit of this parameter is milliseconds. If you query a data synchronization task, the unit of this parameter is seconds.
       shared_ptr<int64_t> delay_ {};
       // The connection information of the destination instance.
       shared_ptr<EtlDemoList::DestinationEndpoint> destinationEndpoint_ {};
-      // The ID of the data migration, data synchronization, or change tracking instance.
+      // The instance ID of the data migration, data synchronization, or change tracking instance.
       shared_ptr<string> dtsInstanceID_ {};
-      // The specification of the data transmission link.
-      // > For more information about link specifications and performance test results, see [Specifications of data migration links](https://help.aliyun.com/document_detail/26606.html) and [Specifications of data synchronization links](https://help.aliyun.com/document_detail/26605.html).
+      // The link specifications.
+      // > For more information about the specifications and performance test results of each link, see [Data migration link specifications](https://help.aliyun.com/document_detail/26606.html) and [Data synchronization link specifications](https://help.aliyun.com/document_detail/26605.html).
       shared_ptr<string> dtsJobClass_ {};
       // The synchronization direction. Valid values:
       // - **Forward**: forward.
       // - **Reverse**: reverse.
       // 
-      // > This parameter is returned only when the topology of the data synchronization instance is two-way synchronization.
+      // > This parameter is returned only when the synchronization topology of the data synchronization instance is two-way.
       shared_ptr<string> dtsJobDirection_ {};
       // The ID of the data migration, data synchronization, or change tracking task.
       shared_ptr<string> dtsJobId_ {};
       // The name of the data migration, data synchronization, or change tracking task.
       shared_ptr<string> dtsJobName_ {};
-      // The end of the timestamp range for data stored in the change tracking instance in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+      // The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
       shared_ptr<string> endTimestamp_ {};
       // The error message returned when the task fails.
       shared_ptr<string> errorMessage_ {};
       // The safe checkpoint of the ETL task.
       shared_ptr<string> etlSafeCheckpoint_ {};
-      // The expiration time of the instance in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
-      // > This parameter is returned only when the value of **PayType** is **PrePaid**.
+      // The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+      // > This parameter is returned only when the **PayType** parameter is set to **PrePaid**.
       shared_ptr<string> expireTime_ {};
-      // The type of the DTS task. Valid values:
-      // - **online**: data migration.
-      // - **sync**: data synchronization.
-      // - **subscribe**: change tracking.
+      // The task type of the DTS instance. Valid values:
+      // - **online**: Migration.
+      // - **sync**: Synchronization.
+      // - **subscribe**: Change tracking.
       shared_ptr<string> jobType_ {};
-      // The migration type or synchronization initialization type.
+      // The migration type or initial synchronization type.
       shared_ptr<EtlDemoList::MigrationMode> migrationMode_ {};
-      // The task source:
+      // The source of the task. Valid values:
       // 
       // - **PTS task**
       // - **DMS task**
@@ -2582,72 +2580,72 @@ namespace Models
       shared_ptr<EtlDemoList::Performance> performance_ {};
       // The precheck status.
       shared_ptr<EtlDemoList::PrecheckStatus> precheckStatus_ {};
-      // The reserved parameter of DTS in JSON format. You can specify this parameter to meet special requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
+      // The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as specifying whether to automatically start the precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
       shared_ptr<string> reserved_ {};
       // The name of the resource group.
       shared_ptr<string> resourceGroupDisplayName_ {};
-      // The resource group ID.
+      // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
-      // The retry state. DTS is retrying because the task encountered an exception.
+      // The retry state of DTS due to a task exception.
       shared_ptr<EtlDemoList::RetryState> retryState_ {};
       // The execution details of the reverse synchronization task.
-      // > This parameter set is returned only when the task is a data synchronization task with a two-way synchronization topology.
+      // > This parameter collection is returned only when the task is a data synchronization task and the topology type is two-way.
       shared_ptr<EtlDemoList::ReverseJob> reverseJob_ {};
       // The connection information of the source instance.
       shared_ptr<EtlDemoList::SourceEndpoint> sourceEndpoint_ {};
-      // The instance status of the DTS instance. Valid values:
+      // The DTS instance status. Valid values:
       // 
       // Data migration task statuses:
-      // - **NotStarted**: not started.
-      // - **Prechecking**: running a precheck.
-      // - **PrecheckFailed**: precheck failed.
-      // - **PreCheckPass**: precheck passed.
-      // - **NotConfigured**: not configured.
-      // - **Migrating**: migrating.
-      // - **Suspending**: paused.
-      // - **MigrationFailed**: migration failed.
-      // - **Finished**: completed.
-      // - **Retrying**: retrying.
-      // - **Upgrade**: upgrading.
-      // - **Locked**: locked.
-      // - **Downgrade**: downgrading.
+      // - **NotStarted**: Not started.
+      // - **Prechecking**: Prechecking.
+      // - **PrecheckFailed**: Precheck failed.
+      // - **PreCheckPass**: Precheck passed.
+      // - **NotConfigured**: Not configured.
+      // - **Migrating**: Migrating.
+      // - **Suspending**: Pause in progress.
+      // - **MigrationFailed**: Migration failed.
+      // - **Finished**: Finished.
+      // - **Retrying**: Retrying.
+      // - **Upgrade**: Upgrading.
+      // - **Locked**: Locked.
+      // - **Downgrade**: Downgrading.
       // 
       // Data synchronization task statuses:
-      // - **NotStarted**: not started.
-      // - **Prechecking**: running a precheck.
-      // - **PrecheckFailed**: precheck failed.
-      // - **PreCheckPass**: precheck passed.
-      // - **NotConfigured**: not configured.
-      // - **Initializing**: performing initial synchronization.
-      // - **InitializeFailed**: initial synchronization failed.
-      // - **Synchronizing**: synchronizing.
-      // - **Failed**: synchronization failed.
-      // - **Suspending**: paused.
-      // - **Modifying**: modifying synchronization objects.
-      // - **ModifyFailed**: failed to modify synchronization objects.
-      // - **Finished**: completed.
-      // - **Retrying**: retrying.
-      // - **Upgrade**: upgrading.
-      // - **Locked**: locked.
-      // - **Downgrade**: downgrading.
+      // - **NotStarted**: Not started.
+      // - **Prechecking**: Prechecking.
+      // - **PrecheckFailed**: Precheck failed.
+      // - **PreCheckPass**: Precheck passed.
+      // - **NotConfigured**: Not configured.
+      // - **Initializing**: Initial synchronization in progress.
+      // - **InitializeFailed**: Initial synchronization failed.
+      // - **Synchronizing**: Synchronizing.
+      // - **Failed**: Failed.
+      // - **Suspending**: Pause in progress.
+      // - **Modifying**: Modifying synchronization objects.
+      // - **ModifyFailed**: Failed to modify synchronization objects.
+      // - **Finished**: Finished.
+      // - **Retrying**: Retrying.
+      // - **Upgrade**: Upgrading.
+      // - **Locked**: Locked.
+      // - **Downgrade**: Downgrading.
       // 
       // Change tracking task statuses:
-      // - **NotConfigured**: not configured.
-      // - **NotStarted**: not started.
-      // - **Prechecking**: running a precheck.
-      // - **PrecheckFailed**: precheck failed.
-      // - **PreCheckPass**: precheck passed.
-      // - **Starting**: starting.
-      // - **Normal**: normal.
-      // - **Retrying**: retrying.
-      // - **Abnormal**: abnormal.
-      // - **Upgrade**: upgrading.
-      // - **Locked**: locked.
-      // - **Downgrade**: downgrading.
+      // - **NotConfigured**: Not configured.
+      // - **NotStarted**: Not started.
+      // - **Prechecking**: Prechecking.
+      // - **PrecheckFailed**: Precheck failed.
+      // - **PreCheckPass**: Precheck passed.
+      // - **Starting**: Starting.
+      // - **Normal**: Normal.
+      // - **Retrying**: Retrying.
+      // - **Abnormal**: Abnormal.
+      // - **Upgrade**: Upgrading.
+      // - **Locked**: Locked.
+      // - **Downgrade**: Downgrading.
       shared_ptr<string> status_ {};
-      // The status of schema migration or initial schema synchronization.
+      // The status of schema migration or initial schema synchronization for databases and tables.
       shared_ptr<EtlDemoList::StructureInitializationStatus> structureInitializationStatus_ {};
-      // The tag collection.
+      // The list of tags.
       shared_ptr<vector<EtlDemoList::TagList>> tagList_ {};
     };
 
@@ -2838,9 +2836,20 @@ namespace Models
 
 
       protected:
+        // The error message.
         shared_ptr<string> errorMessage_ {};
+        // The progress of the task, in percentage.
         shared_ptr<string> percent_ {};
+        // The current progress.
         shared_ptr<string> progress_ {};
+        // The task status. Valid values:
+        // 
+        // - **NotStarted**: Not started.
+        // - **Checking**: Checking.
+        // - **Suspending**: Suspending.
+        // - **Failed**: Failed.
+        // - **Finished**: Finished, with no inconsistencies.
+        // - **Inconsistency**: Data inconsistency.
         shared_ptr<string> status_ {};
       };
 
@@ -2882,9 +2891,9 @@ namespace Models
 
 
       protected:
-        // The tag key.
+        // The key of the tag.
         shared_ptr<string> tagKey_ {};
-        // The tag value.
+        // The value of the tag.
         shared_ptr<string> tagValue_ {};
       };
 
@@ -2944,18 +2953,18 @@ namespace Models
 
 
       protected:
-        // The error message returned when schema migration or initial schema synchronization fails.
+        // The error message returned when schema migration or initial schema synchronization for databases and tables fails.
         shared_ptr<string> errorMessage_ {};
-        // The progress of schema migration or initial schema synchronization, in percentage.
+        // The progress of schema migration or initial schema synchronization for databases and tables, in percentage.
         shared_ptr<string> percent_ {};
-        // The number of tables for which schema migration or initial schema synchronization has been completed.
+        // The number of tables for which schema migration or initial schema synchronization is completed.
         shared_ptr<string> progress_ {};
-        // The status of schema migration or initial schema synchronization. Valid values:
+        // The status of schema migration or initial schema synchronization for databases and tables. Valid values:
         // 
-        // - **NotStarted**: not started.
-        // - **Migrating**: migrating or initializing.
-        // - **Failed**: migration or initialization failed.
-        // - **Finished**: migration or initialization completed.
+        // - **NotStarted**: Not started.
+        // - **Migrating**: Migrating or initializing.
+        // - **Failed**: Migration or initialization failed.
+        // - **Finished**: Migration or initialization completed.
         shared_ptr<string> status_ {};
       };
 
@@ -3019,15 +3028,15 @@ namespace Models
         shared_ptr<string> errorMessage_ {};
         // The progress of the schema verification task, in percentage.
         shared_ptr<string> percent_ {};
-        // The number of objects for which schema verification has been completed.
+        // The number of objects for which schema verification is completed.
         shared_ptr<string> progress_ {};
         // The status of the schema verification task. Valid values:
         // 
-        // - **NotStarted**: not started.
-        // - **Checking**: verifying.
-        // - **Failed**: verification failed.
-        // - **Finished**: verification completed.
-        // - **Inconsistency**: the task completed but inconsistent data exists.
+        // - **NotStarted**: Not started.
+        // - **Checking**: Checking.
+        // - **Failed**: Verification failed.
+        // - **Finished**: Verification completed.
+        // - **Inconsistency**: Inconsistent data exists.
         shared_ptr<string> status_ {};
       };
 
@@ -3142,30 +3151,29 @@ namespace Models
 
 
       protected:
-        // The name of the database to which the migration objects belong in the source instance.
+        // The name of the database to which the migrated objects belong in the source instance.
         shared_ptr<string> databaseName_ {};
         // The database engine of the source instance.
-        // [_single.resp.200.
         shared_ptr<string> engineName_ {};
-        // The ID of the source instance.
+        // The instance ID of the source instance.
         shared_ptr<string> instanceID_ {};
         // The type of the source instance.
         shared_ptr<string> instanceType_ {};
         // The endpoint of the source instance.
         shared_ptr<string> ip_ {};
         // The SID of the Oracle database.
-        // > This parameter is returned only when **EngineName** of the source instance is **Oracle** and the Oracle database is a non-RAC instance.
+        // > This parameter is returned only when the **EngineName** parameter of the source instance is set to **Oracle** and the Oracle database is a non-Real Application Cluster instance.
         shared_ptr<string> oracleSID_ {};
         // The database service port of the source instance.
         shared_ptr<string> port_ {};
-        // The region in which the source instance resides. For more information, see [List of supported regions](https://help.aliyun.com/document_detail/141033.html).
+        // The region where the source instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         shared_ptr<string> region_ {};
-        // Indicates whether an SSL connection is used. Valid values:
+        // Indicates whether to use an SSL-encrypted connection. Valid values:
         // 
-        // - **DISABLE**: SSL is not used.
-        // - **ENABLE_WITH_CERTIFICATE**: SSL is used with a CA certificate uploaded.
-        // - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL is used to connect to AWS MongoDB Atlas.
-        // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+        // - **DISABLE**: Do not use an SSL-encrypted connection.
+        // - **ENABLE_WITH_CERTIFICATE**: Use an SSL-encrypted connection and upload a CA certificate.
+        // - **ENABLE_ONLY_4_MONGODB_ALTAS**: Use an SSL-encrypted connection to connect to AWS MongoDB Atlas.
+        // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Use SCRAM-SHA-256 to connect to Kafka.
         shared_ptr<string> sslSolutionEnum_ {};
         // The database account of the source instance.
         shared_ptr<string> userName_ {};
@@ -3310,18 +3318,18 @@ namespace Models
 
 
         protected:
-          // The error message returned when initial schema synchronization fails.
+          // The error message returned when initial schema synchronization for databases and tables fails.
           shared_ptr<string> errorMessage_ {};
-          // The progress of initial schema synchronization, in percentage.
+          // The progress of initial schema synchronization for databases and tables, in percentage.
           shared_ptr<string> percent_ {};
-          // The number of tables for which initial schema synchronization has been completed.
+          // The number of tables for which initial schema synchronization is completed.
           shared_ptr<string> progress_ {};
-          // The status of initial schema synchronization. Valid values:
+          // The status of initial schema synchronization for databases and tables. Valid values:
           // 
-          // - **NotStarted**: not started.
-          // - **Migrating**: initializing.
-          // - **Failed**: initialization failed.
-          // - **Finished**: initialization completed.
+          // - **NotStarted**: Not started.
+          // - **Migrating**: Initializing.
+          // - **Failed**: Initialization failed.
+          // - **Finished**: Initialization completed.
           shared_ptr<string> status_ {};
         };
 
@@ -3385,15 +3393,15 @@ namespace Models
           shared_ptr<string> errorMessage_ {};
           // The progress of the schema verification task, in percentage.
           shared_ptr<string> percent_ {};
-          // The number of objects for which schema verification has been completed.
+          // The number of objects for which schema verification is completed.
           shared_ptr<string> progress_ {};
           // The status of the schema verification task. Valid values:
           // 
-          // - **NotStarted**: not started.
-          // - **Checking**: verifying.
-          // - **Failed**: verification failed.
-          // - **Finished**: verification completed.
-          // - **Inconsistency**: the task completed but inconsistent data exists.
+          // - **NotStarted**: Not started.
+          // - **Checking**: Checking.
+          // - **Failed**: Verification failed.
+          // - **Finished**: Verification completed.
+          // - **Inconsistency**: Inconsistent data exists.
           shared_ptr<string> status_ {};
         };
 
@@ -3508,30 +3516,29 @@ namespace Models
 
 
         protected:
-          // The name of the database to which the migration objects belong in the source instance.
+          // The name of the database to which the migrated objects belong in the source instance.
           shared_ptr<string> databaseName_ {};
           // The database engine of the source instance.
-          // [_single.resp.200.
           shared_ptr<string> engineName_ {};
-          // The ID of the source instance.
+          // The instance ID of the source instance.
           shared_ptr<string> instanceID_ {};
           // The type of the source instance.
           shared_ptr<string> instanceType_ {};
           // The endpoint of the source instance.
           shared_ptr<string> ip_ {};
           // The SID of the Oracle database.
-          // > This parameter is returned only when **EngineName** of the source instance is **Oracle** and the Oracle database is a non-RAC instance.
+          // > This parameter is returned only when the **EngineName** parameter of the source instance is set to **Oracle** and the Oracle database is a non-Real Application Cluster instance.
           shared_ptr<string> oracleSID_ {};
           // The database service port of the source instance.
           shared_ptr<string> port_ {};
-          // The region in which the source instance resides. For more information, see [List of supported regions](https://help.aliyun.com/document_detail/141033.html).
+          // The region where the source instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
           shared_ptr<string> region_ {};
-          // Indicates whether an SSL connection is used. Valid values:
+          // Indicates whether to use an SSL-encrypted connection. Valid values:
           // 
-          // - **DISABLE**: SSL is not used.
-          // - **ENABLE_WITH_CERTIFICATE**: SSL is used with a CA certificate uploaded.
-          // - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL is used to connect to AWS MongoDB Atlas.
-          // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+          // - **DISABLE**: Do not use an SSL-encrypted connection.
+          // - **ENABLE_WITH_CERTIFICATE**: Use an SSL-encrypted connection and upload a CA certificate.
+          // - **ENABLE_ONLY_4_MONGODB_ALTAS**: Use an SSL-encrypted connection to connect to AWS MongoDB Atlas.
+          // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Use SCRAM-SHA-256 to connect to Kafka.
           shared_ptr<string> sslSolutionEnum_ {};
           // The database account of the source instance.
           shared_ptr<string> userName_ {};
@@ -3632,12 +3639,12 @@ namespace Models
             // The description of the precheck item.
             shared_ptr<string> checkItemDescription_ {};
             // The check result. Valid values:
-            // - **Success**: The check item passed.
-            // - **Failed**: The check item did not pass.
+            // - **Success**: The item passed the check.
+            // - **Failed**: The item failed the check.
             shared_ptr<string> checkResult_ {};
-            // The error message returned when the precheck does not pass.
+            // The error message returned when the precheck fails.
             shared_ptr<string> failedReason_ {};
-            // The repair method when the precheck does not pass.
+            // The repair method used when the precheck fails.
             shared_ptr<string> repairMethod_ {};
           };
 
@@ -3674,19 +3681,19 @@ namespace Models
 
 
         protected:
-          // The execution details of each precheck item.
+          // The execution status of each precheck item.
           shared_ptr<vector<PrecheckStatus::Detail>> detail_ {};
           // The error message returned when the precheck fails.
           shared_ptr<string> errorMessage_ {};
-          // The overall progress of the precheck, in percentage.
+          // The overall progress of the precheck. Unit: %.
           shared_ptr<string> percent_ {};
           // The precheck status. Valid values:
           // 
-          // - **NotStarted**: not started.
-          // - **Suspending**: paused.
-          // - **Checking**: running a precheck.
-          // - **Failed**: precheck failed.
-          // - **Finished**: precheck completed.
+          // - **NotStarted**: Not started.
+          // - **Suspending**: Suspending.
+          // - **Checking**: Checking.
+          // - **Failed**: Precheck failed.
+          // - **Finished**: Precheck completed.
           shared_ptr<string> status_ {};
         };
 
@@ -3728,9 +3735,9 @@ namespace Models
 
 
         protected:
-          // The volume of data synchronized per second. Unit: MB/s.
+          // The amount of data synchronized per second, in MB/s.
           shared_ptr<string> flow_ {};
-          // The number of SQL statements synchronized per second, including BEGIN, COMMIT, DML statements (INSERT, DELETE, UPDATE), and DDL statements.
+          // The number of SQL statements synchronized per second, including BEGIN, COMMIT, DML statements (INSERT, DELETE, and UPDATE), and DDL statements.
           shared_ptr<string> rps_ {};
         };
 
@@ -3818,30 +3825,31 @@ namespace Models
 
 
         protected:
-          // Indicates whether initial full data synchronization is performed. Valid values:
+          // Specifies whether to perform initial full data synchronization. Valid values:
           // - **true**: Yes.
           // - **false**: No.
           shared_ptr<bool> dataInitialization_ {};
-          // Indicates whether incremental data synchronization is performed. Valid values:
+          // Specifies whether to perform incremental data synchronization. Valid values:
           // - **true**: Yes.
           // - **false**: No.
           shared_ptr<bool> dataSynchronization_ {};
-          // Indicates whether full data verification is performed. Valid values:
+          // Specifies whether full data validation is performed. Valid values:
           // - **true**: Yes.
           // - **false**: No.
           shared_ptr<bool> fullDataCheck_ {};
-          // Indicates whether incremental data verification is performed. Valid values:
+          // Specifies whether incremental data validation is performed. Valid values:
           // - **true**: Yes.
           // - **false**: No.
           shared_ptr<bool> incDataCheck_ {};
-          // Indicates whether schema verification is performed. Valid values:
+          // Indicates whether to perform schema verification. Valid values:
           // - **true**: Yes.
           // - **false**: No.
           shared_ptr<bool> structureDataCheck_ {};
-          // Indicates whether initial schema synchronization is performed. Valid values:
+          // Specifies whether to perform initial schema synchronization. Valid values:
           // - **true**: Yes.
           // - **false**: No.
           shared_ptr<bool> structureInitialization_ {};
+          // Specifies whether a time window check step is included.
           shared_ptr<bool> timeWindowCheck_ {};
         };
 
@@ -3905,14 +3913,14 @@ namespace Models
           shared_ptr<string> errorMessage_ {};
           // The progress of the incremental data verification task, in percentage.
           shared_ptr<string> percent_ {};
-          // The progress of the incremental data verification task.
+          // The progress details of the incremental data verification task.
           shared_ptr<string> progress_ {};
           // The status of the incremental data verification task. Valid values:
-          // - **Catched**: no latency.
-          // - **NotStarted**: not started.
-          // - **Checking**: verifying.
-          // - **Failed**: verification failed.
-          // - **Inconsistency**: the task completed but inconsistent data exists.
+          // - **Catched**: No latency.
+          // - **NotStarted**: Not started.
+          // - **Checking**: Checking.
+          // - **Failed**: Verification failed.
+          // - **Inconsistency**: Inconsistent data exists.
           shared_ptr<string> status_ {};
         };
 
@@ -3981,7 +3989,7 @@ namespace Models
 
 
         protected:
-          // Indicates whether migration switchover can be performed. Valid values:
+          // Specifies whether migration switchover can be performed. Valid values:
           // - **true**: Yes.
           // - **false**: No.
           // 
@@ -3991,15 +3999,15 @@ namespace Models
           shared_ptr<string> errorMessage_ {};
           // The progress of the full data verification task, in percentage.
           shared_ptr<string> percent_ {};
-          // The progress of the full data verification task.
+          // The progress details of the full data verification task.
           shared_ptr<string> progress_ {};
           // The status of the full data verification task. Valid values:
           // 
-          // - **NotStarted**: not started.
-          // - **Checking**: verifying.
-          // - **Failed**: verification failed.
-          // - **Finished**: verification completed.
-          // - **Inconsistency**: the task completed but inconsistent data exists.
+          // - **NotStarted**: Not started.
+          // - **Checking**: Checking.
+          // - **Failed**: Verification failed.
+          // - **Finished**: Verification completed.
+          // - **Inconsistency**: Inconsistent data exists.
           shared_ptr<string> status_ {};
         };
 
@@ -4043,7 +4051,7 @@ namespace Models
         protected:
           // The error code.
           shared_ptr<string> errorCode_ {};
-          // The URL of the help documentation.
+          // The URL of the help document.
           shared_ptr<string> helpUrl_ {};
         };
 
@@ -4158,29 +4166,29 @@ namespace Models
 
 
         protected:
-          // The name of the database to which the synchronization objects belong in the destination instance.
+          // The name of the database to which the synchronized objects belong in the destination instance.
           shared_ptr<string> databaseName_ {};
           // The database engine of the destination instance.
           shared_ptr<string> engineName_ {};
-          // The ID of the destination instance.
+          // The instance ID of the destination instance.
           shared_ptr<string> instanceID_ {};
-          // The type of the destination instance.
+          // The destination instance type.
           shared_ptr<string> instanceType_ {};
           // The endpoint of the destination instance.
           shared_ptr<string> ip_ {};
           // The SID of the Oracle database.
-          // > This parameter is returned only when **EngineName** of the destination instance is **Oracle** and the Oracle database is a non-RAC instance.
+          // > This parameter is returned only when the **EngineName** parameter of the destination instance is set to **Oracle** and the Oracle database is a non-RAC instance.
           shared_ptr<string> oracleSID_ {};
           // The database service port of the destination instance.
           shared_ptr<string> port_ {};
-          // The region in which the destination instance resides. For more information, see [List of supported regions](https://help.aliyun.com/document_detail/141033.html).
+          // The region where the destination instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
           shared_ptr<string> region_ {};
-          // Indicates whether an SSL connection is used. Valid values:
+          // Indicates whether to use an SSL-encrypted connection. Valid values:
           // 
-          // - **DISABLE**: SSL is not used.
-          // - **ENABLE_WITH_CERTIFICATE**: SSL is used with a CA certificate uploaded.
-          // - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL is used to connect to AWS MongoDB Atlas.
-          // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+          // - **DISABLE**: Do not use an SSL-encrypted connection.
+          // - **ENABLE_WITH_CERTIFICATE**: Use an SSL-encrypted connection and upload a CA certificate.
+          // - **ENABLE_ONLY_4_MONGODB_ALTAS**: Use an SSL-encrypted connection to connect to AWS MongoDB Atlas.
+          // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Use SCRAM-SHA-256 to connect to Kafka.
           shared_ptr<string> sslSolutionEnum_ {};
           // The database account of the destination instance.
           shared_ptr<string> userName_ {};
@@ -4253,12 +4261,12 @@ namespace Models
         protected:
           // The error message returned when incremental data synchronization fails.
           shared_ptr<string> errorMessage_ {};
-          // Indicates whether the instance specification needs to be upgraded. Valid values:
+          // Indicates whether the instance specifications need to be upgraded. Valid values:
           // 
-          // - **true**: The specification needs to be upgraded.
-          // - **false**: The specification does not need to be upgraded.
+          // - **true**: Yes.
+          // - **false**: No.
           // 
-          // > To upgrade the instance specification, call [TransferInstanceClass](https://help.aliyun.com/document_detail/281093.html).
+          // > To upgrade the instance specifications, call the [TransferInstanceClass](https://help.aliyun.com/document_detail/281093.html) operation.
           shared_ptr<bool> needUpgrade_ {};
           // The progress of incremental data synchronization, in percentage.
           shared_ptr<string> percent_ {};
@@ -4332,10 +4340,10 @@ namespace Models
           shared_ptr<string> progress_ {};
           // The status of initial full data synchronization. Valid values:
           // 
-          // - **NotStarted**: not started.
-          // - **Migrating**: initializing.
-          // - **Failed**: initialization failed.
-          // - **Finished**: initialization completed.
+          // - **NotStarted**: The task is not started.
+          // - **Migrating**: Initial synchronization is in progress.
+          // - **Failed**: Initial synchronization failed.
+          // - **Finished**: Initial synchronization is completed.
           shared_ptr<string> status_ {};
         };
 
@@ -4603,28 +4611,28 @@ namespace Models
 
 
       protected:
-        // The synchronization checkpoint of incremental data synchronization, in the format of a Unix timestamp. Unit: seconds.
+        // The checkpoint of incremental data synchronization. The value is a UNIX timestamp, in seconds.
         shared_ptr<string> checkpoint_ {};
-        // The current CPU utilization of the instance. Unit: %.
+        // The current CPU utilization of the instance, in percentage.
         shared_ptr<string> cpuUsage_ {};
-        // The task creation time in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+        // The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
         shared_ptr<string> createTime_ {};
         // The status of initial full data synchronization.
         shared_ptr<ReverseJob::DataInitializationStatus> dataInitializationStatus_ {};
         // The status of incremental data synchronization.
         shared_ptr<ReverseJob::DataSynchronizationStatus> dataSynchronizationStatus_ {};
-        // The schema definition of the synchronization objects in JSON format, which supports certain regular expressions. For more information and examples, see the description of migration, synchronization, or change tracking object configuration.
+        // The schema definition of the synchronized objects. The value is a JSON string and supports specific regular expressions. For more information and examples, see the configuration guide for migration, synchronization, or change tracking objects.
         shared_ptr<string> dbObject_ {};
         // The ID of the DTS dedicated cluster.
         shared_ptr<string> dedicatedClusterId_ {};
-        // The latency of incremental data synchronization. Unit: seconds.
+        // The latency of incremental data synchronization, in seconds.
         shared_ptr<int64_t> delay_ {};
         // The connection information of the destination instance.
         shared_ptr<ReverseJob::DestinationEndpoint> destinationEndpoint_ {};
-        // The instance ID of the data synchronization instance.
+        // The instance ID of the synchronization instance.
         shared_ptr<string> dtsInstanceID_ {};
-        // The specification of the data transmission link.
-        // > For more information about link specifications and performance test results, see [Specifications of data synchronization links](https://help.aliyun.com/document_detail/26605.html).
+        // The link specification.
+        // > For more information about link specifications and performance test results, see [Data synchronization link specifications](https://help.aliyun.com/document_detail/26605.html).
         shared_ptr<string> dtsJobClass_ {};
         // The synchronization direction. The value is fixed as **Reverse**.
         shared_ptr<string> dtsJobDirection_ {};
@@ -4632,7 +4640,7 @@ namespace Models
         shared_ptr<string> dtsJobId_ {};
         // The name of the synchronization task.
         shared_ptr<string> dtsJobName_ {};
-        // The DTS dedicated cluster resources that have been used. Unit: DU.
+        // The amount of DTS dedicated cluster resources used, in DUs.
         shared_ptr<int64_t> duUsage_ {};
         // The error details.
         shared_ptr<vector<ReverseJob::ErrorDetails>> errorDetails_ {};
@@ -4640,8 +4648,8 @@ namespace Models
         shared_ptr<string> errorMessage_ {};
         // The safe checkpoint of the ETL task.
         shared_ptr<string> etlSafeCheckpoint_ {};
-        // The expiration time of the instance in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
-        // > This parameter is returned only when the value of **PayType** is **PrePaid**.
+        // The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+        // > This parameter is returned only when the **PayType** parameter is set to **PrePaid**.
         shared_ptr<string> expireTime_ {};
         // The status information of full data verification.
         shared_ptr<ReverseJob::FullDataCheckStatus> fullDataCheckStatus_ {};
@@ -4649,9 +4657,9 @@ namespace Models
         shared_ptr<ReverseJob::IncDataCheckStatus> incDataCheckStatus_ {};
         // The maximum number of DUs for the serverless instance.
         shared_ptr<double> maxDu_ {};
-        // The memory that has been used. Unit: MB.
+        // The amount of memory used, in MB.
         shared_ptr<string> memUsage_ {};
-        // The synchronization initialization type.
+        // The type of initial synchronization.
         shared_ptr<ReverseJob::MigrationMode> migrationMode_ {};
         // The minimum number of DUs for the serverless instance.
         shared_ptr<double> minDu_ {};
@@ -4664,29 +4672,29 @@ namespace Models
         shared_ptr<ReverseJob::Performance> performance_ {};
         // The precheck status.
         shared_ptr<ReverseJob::PrecheckStatus> precheckStatus_ {};
-        // The reserved parameter of DTS in JSON format. You can specify this parameter to meet special requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
+        // The reserved parameter of DTS. The value is a JSON string. You can set this parameter to meet special requirements, such as specifying whether to automatically start the precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
         shared_ptr<string> reserved_ {};
         // The connection information of the source instance.
         shared_ptr<ReverseJob::SourceEndpoint> sourceEndpoint_ {};
         // The status of the reverse synchronization task. Valid values:
         // 
-        // - **NotStarted**: not started.
-        // - **Prechecking**: running a precheck.
-        // - **PrecheckFailed**: precheck failed.
-        // - **PreCheckPass**: precheck passed.
-        // - **NotConfigured**: not configured.
-        // - **Initializing**: performing initial synchronization.
-        // - **InitializeFailed**: initial synchronization failed.
-        // - **Synchronizing**: synchronizing.
-        // - **Failed**: synchronization failed.
-        // - **Suspending**: paused.
-        // - **Modifying**: modifying synchronization objects.
-        // - **ModifyFailed**: failed to modify synchronization objects.
-        // - **Finished**: completed.
-        // - **Retrying**: retrying.
-        // - **Upgrade**: upgrading.
-        // - **Locked**: locked.
-        // - **Downgrade**: downgrading.
+        // - **NotStarted**: The task is not started.
+        // - **Prechecking**: The task is being prechecked.
+        // - **PrecheckFailed**: The precheck failed.
+        // - **PreCheckPass**: The precheck passed.
+        // - **NotConfigured**: The task is not configured.
+        // - **Initializing**: Initial synchronization is in progress.
+        // - **InitializeFailed**: Initial synchronization failed.
+        // - **Synchronizing**: The task is being synchronized.
+        // - **Failed**: The synchronization failed.
+        // - **Suspending**: The task is being suspended.
+        // - **Modifying**: The synchronization objects are being modified.
+        // - **ModifyFailed**: The synchronization objects failed to be modified.
+        // - **Finished**: The task is completed.
+        // - **Retrying**: The task is being retried.
+        // - **Upgrade**: The task is being upgraded.
+        // - **Locked**: The task is locked.
+        // - **Downgrade**: The task is being downgraded.
         shared_ptr<string> status_ {};
         // The status information of schema verification.
         shared_ptr<ReverseJob::StructureDataCheckStatus> structureDataCheckStatus_ {};
@@ -4842,37 +4850,37 @@ namespace Models
 
 
       protected:
-        // The error message returned when the retry fails.
+        // The error message returned when a retry fails.
         shared_ptr<string> errMessage_ {};
         // The task ID.
         shared_ptr<string> jobId_ {};
-        // The maximum retry duration. Unit: seconds.
+        // The maximum retry time, in seconds.
         shared_ptr<int32_t> maxRetryTime_ {};
         // The error code.
         shared_ptr<string> migrationErrCode_ {};
-        // The ID of the help documentation for the error code.
+        // The ID of the help document for the error code.
         shared_ptr<string> migrationErrHelpDocId_ {};
-        // The key of the help documentation for the error code.
+        // The key of the help document for the error code.
         shared_ptr<string> migrationErrHelpDocKey_ {};
         // The error message.
         shared_ptr<string> migrationErrMsg_ {};
         // The type of the error code.
         shared_ptr<string> migrationErrType_ {};
-        // The workaround for the error.
+        // The solution to the error.
         shared_ptr<string> migrationErrWorkaround_ {};
         // The instance progress.
         shared_ptr<string> module_ {};
-        // The number of retries that have been performed.
+        // The number of retries.
         shared_ptr<int32_t> retryCount_ {};
         // The retry target. Valid values:
         // 
-        // - **srcDB**: the source database.
-        // - **destDB**: the destination database.
-        // - **inner_module**: a DTS internal module.
+        // - **srcDB**: Source database.
+        // - **destDB**: Destination database.
+        // - **inner_module**: DTS internal module.
         shared_ptr<string> retryTarget_ {};
-        // The time that has been spent on retries. Unit: seconds.
+        // The elapsed retry time, in seconds.
         shared_ptr<int32_t> retryTime_ {};
-        // Indicates whether the task is being retried. Valid values:
+        // Specifies whether the task is being retried. Valid values:
         // - **true**: Yes.
         // - **false**: No.
         shared_ptr<bool> retrying_ {};
@@ -4973,14 +4981,14 @@ namespace Models
           // The description of the precheck item.
           shared_ptr<string> checkItemDescription_ {};
           // The check result. Valid values:
-          // - **Success**: The check item passed.
-          // - **Failed**: The check item did not pass.
+          // - **Success**: The item passed the check.
+          // - **Failed**: The item failed the check.
           shared_ptr<string> checkResult_ {};
-          // The error message returned when the precheck does not pass.
-          // > This parameter is returned only when the value of **CheckResult** is **Failed**.
+          // The error message returned when the precheck fails.
+          // > This parameter is returned only when the **CheckResult** parameter is set to **Failed**.
           shared_ptr<string> failedReason_ {};
-          // The repair method when the precheck does not pass.
-          // > This parameter is returned only when the value of **CheckResult** is **Failed**.
+          // The repair method used when the precheck fails.
+          // > This parameter is returned only when the **CheckResult** parameter is set to **Failed**.
           shared_ptr<string> repairMethod_ {};
         };
 
@@ -5017,19 +5025,19 @@ namespace Models
 
 
       protected:
-        // The execution details of each precheck item.
+        // The execution status of each precheck item.
         shared_ptr<vector<PrecheckStatus::Detail>> detail_ {};
         // The error message returned when the precheck fails.
         shared_ptr<string> errorMessage_ {};
-        // The overall progress of the precheck, in percentage.
+        // The overall progress of the precheck. Unit: %.
         shared_ptr<string> percent_ {};
         // The precheck status. Valid values:
         // 
-        // - **NotStarted**: not started.
-        // - **Suspending**: paused.
-        // - **Checking**: running a precheck.
-        // - **Failed**: precheck failed.
-        // - **Finished**: precheck completed.
+        // - **NotStarted**: Not started.
+        // - **Suspending**: Suspending.
+        // - **Checking**: Checking.
+        // - **Failed**: Precheck failed.
+        // - **Finished**: Precheck completed.
         shared_ptr<string> status_ {};
       };
 
@@ -5071,9 +5079,9 @@ namespace Models
 
 
       protected:
-        // The volume of data migrated or synchronized per second. Unit: MB/s.
+        // The amount of data migrated or synchronized per second. Unit: MB/s.
         shared_ptr<string> flow_ {};
-        // The number of SQL statements migrated or synchronized per second, including BEGIN, COMMIT, DML statements (INSERT, DELETE, UPDATE), and DDL statements.
+        // The number of SQL statements migrated or synchronized per second, including BEGIN, COMMIT, DML (INSERT, DELETE, and UPDATE), and DDL statements.
         shared_ptr<string> rps_ {};
       };
 
@@ -5161,30 +5169,31 @@ namespace Models
 
 
       protected:
-        // Indicates whether full data migration or initial full data synchronization is performed. Valid values:
+        // Indicates whether to perform full data migration or initial full data synchronization. Valid values:
         // - **true**: Yes.
         // - **false**: No.
         shared_ptr<bool> dataInitialization_ {};
-        // Indicates whether incremental data migration or synchronization is performed. Valid values:
+        // Indicates whether to perform incremental data migration or synchronization. Valid values:
         // - **true**: Yes.
         // - **false**: No.
         shared_ptr<bool> dataSynchronization_ {};
-        // Indicates whether full data validation is performed. Valid values:
+        // Specifies whether full data validation is performed. Valid values:
         // - **true**: Yes.
         // - **false**: No.
         shared_ptr<bool> fullDataCheck_ {};
-        // Indicates whether incremental data validation is performed. Valid values:
+        // Specifies whether incremental data validation is performed. Valid values:
         // - **true**: Yes.
         // - **false**: No.
         shared_ptr<bool> incDataCheck_ {};
-        // Indicates whether schema verification is performed. Valid values:
+        // Indicates whether to perform schema verification. Valid values:
         // - **true**: Yes.
         // - **false**: No.
         shared_ptr<bool> structureDataCheck_ {};
-        // Indicates whether schema migration or initial schema synchronization is performed. Valid values:
+        // Indicates whether to perform schema migration or initial schema synchronization. Valid values:
         // - **true**: Yes.
         // - **false**: No.
         shared_ptr<bool> structureInitialization_ {};
+        // Indicates whether the time window verification module is available.
         shared_ptr<bool> timeWindowCheck_ {};
       };
 
@@ -5248,13 +5257,13 @@ namespace Models
         shared_ptr<string> errorMessage_ {};
         // The progress of the incremental data verification task, in percentage.
         shared_ptr<string> percent_ {};
-        // The progress of the incremental data verification task.
+        // The progress details of the incremental data verification task.
         shared_ptr<string> progress_ {};
-        // The status of the incremental data verification task. Valid values:
-        // - **Catched**: no latency.
-        // - **NotStarted**: not started.
-        // - **Checking**: verifying.
-        // - **Failed**: verification failed.
+        // The status of the incremental data check task. Valid values:
+        // - **Catched**: No latency.
+        // - **NotStarted**: Not started.
+        // - **Checking**: Checking.
+        // - **Failed**: Failed.
         shared_ptr<string> status_ {};
       };
 
@@ -5323,7 +5332,7 @@ namespace Models
 
 
       protected:
-        // Indicates whether migration switchover can be performed. Valid values:
+        // Specifies whether migration switchover can be performed. Valid values:
         // - **true**: Yes.
         // - **false**: No.
         // 
@@ -5333,14 +5342,14 @@ namespace Models
         shared_ptr<string> errorMessage_ {};
         // The progress of the full data verification task, in percentage.
         shared_ptr<string> percent_ {};
-        // The progress of the full data verification task.
+        // The progress details of the full data verification task.
         shared_ptr<string> progress_ {};
-        // The status of the full data verification task. Valid values:
+        // The status of the full data check task. Valid values:
         // 
-        // - **NotStarted**: not started.
-        // - **Checking**: verifying.
-        // - **Failed**: verification failed.
-        // - **Finished**: verification completed.
+        // - **NotStarted**: Not started.
+        // - **Checking**: Checking.
+        // - **Failed**: Failed.
+        // - **Finished**: Finished.
         shared_ptr<string> status_ {};
       };
 
@@ -5384,7 +5393,7 @@ namespace Models
       protected:
         // The error code.
         shared_ptr<string> errorCode_ {};
-        // The URL of the help documentation.
+        // The URL of the help document.
         shared_ptr<string> helpUrl_ {};
       };
 
@@ -5499,29 +5508,29 @@ namespace Models
 
 
       protected:
-        // The name of the database to which the migration objects belong in the destination instance.
+        // The name of the database to which the migrated objects belong in the destination instance.
         shared_ptr<string> databaseName_ {};
         // The database engine of the destination instance.
         shared_ptr<string> engineName_ {};
         // The instance ID of the destination instance.
         shared_ptr<string> instanceID_ {};
-        // The type of the destination instance.
+        // The destination instance type.
         shared_ptr<string> instanceType_ {};
         // The endpoint of the destination instance.
         shared_ptr<string> ip_ {};
         // The SID of the Oracle database.
-        // > This parameter is returned only when **EngineName** of the destination instance is **Oracle** and the Oracle database is a non-RAC instance.
+        // > This parameter is returned only when the **EngineName** parameter of the destination instance is set to **Oracle** and the Oracle database is a non-RAC instance.
         shared_ptr<string> oracleSID_ {};
         // The database service port of the destination instance.
         shared_ptr<string> port_ {};
-        // The region in which the destination instance resides. For more information, see [List of supported regions](https://help.aliyun.com/document_detail/141033.html).
+        // The region where the destination instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
         shared_ptr<string> region_ {};
-        // Indicates whether an SSL connection is used. Valid values:
+        // Indicates whether to use an SSL-encrypted connection. Valid values:
         // 
-        // - **DISABLE**: SSL is not used.
-        // - **ENABLE_WITH_CERTIFICATE**: SSL is used with a CA certificate uploaded.
-        // - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL is used to connect to AWS MongoDB Atlas.
-        // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+        // - **DISABLE**: Do not use an SSL-encrypted connection.
+        // - **ENABLE_WITH_CERTIFICATE**: Use an SSL-encrypted connection and upload a CA certificate.
+        // - **ENABLE_ONLY_4_MONGODB_ALTAS**: Use an SSL-encrypted connection to connect to AWS MongoDB Atlas.
+        // - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Use SCRAM-SHA-256 to connect to Kafka.
         shared_ptr<string> sslSolutionEnum_ {};
         // The database account of the destination instance.
         shared_ptr<string> userName_ {};
@@ -5594,24 +5603,24 @@ namespace Models
       protected:
         // The error message returned when incremental data migration or synchronization fails.
         shared_ptr<string> errorMessage_ {};
-        // Indicates whether the instance specification needs to be upgraded. Valid values:
+        // Indicates whether the instance specifications need to be upgraded. Valid values:
         // 
-        // - **true**: The specification needs to be upgraded.
-        // - **false**: The specification does not need to be upgraded.
+        // - **true**: Yes.
+        // - **false**: No.
         // 
-        // > To upgrade the instance specification, call [TransferInstanceClass](https://help.aliyun.com/document_detail/281093.html).
+        // > To upgrade the instance specifications, call the [TransferInstanceClass](https://help.aliyun.com/document_detail/281093.html) operation.
         shared_ptr<bool> needUpgrade_ {};
-        // The progress of incremental data migration or synchronization, in percentage.
+        // The progress of incremental data migration or synchronization. Unit: %.
         shared_ptr<string> percent_ {};
         // The number of records that have been migrated or synchronized during incremental data migration or synchronization.
         shared_ptr<string> progress_ {};
         // The status of incremental data migration or synchronization. Valid values:
         // 
-        // - **NotStarted**: not started.
-        // - **Migrating**: migrating or synchronizing.
-        // - **Failed**: migration or synchronization failed.
-        // - **Finished**: migration or synchronization completed.
-        // - **Catched**: no latency.
+        // - **NotStarted**: Not started.
+        // - **Migrating**: Migrating or synchronizing.
+        // - **Failed**: Migration or synchronization failed.
+        // - **Finished**: Migration or synchronization completed.
+        // - **Catched**: No latency.
         shared_ptr<string> status_ {};
       };
 
@@ -5673,16 +5682,16 @@ namespace Models
       protected:
         // The error message returned when full data migration or initial full data synchronization fails.
         shared_ptr<string> errorMessage_ {};
-        // The progress of full data migration or initial full data synchronization, in percentage.
+        // The progress of full data migration or initial full data synchronization. Unit: %.
         shared_ptr<string> percent_ {};
         // The number of records that have been migrated or initialized during full data migration or initial full data synchronization.
         shared_ptr<string> progress_ {};
         // The status of full data migration or initial full data synchronization. Valid values:
         // 
-        // - **NotStarted**: not started.
-        // - **Migrating**: migrating or initializing.
-        // - **Failed**: migration or initialization failed.
-        // - **Finished**: migration or initialization completed.
+        // - **NotStarted**: Not started.
+        // - **Migrating**: Migrating or initializing.
+        // - **Failed**: Migration or initialization failed.
+        // - **Finished**: Migration or initialization completed.
         shared_ptr<string> status_ {};
       };
 
@@ -5744,17 +5753,17 @@ namespace Models
       protected:
         // The error message returned when the ETL task fails.
         shared_ptr<string> errorMessage_ {};
-        // The progress of the ETL task, in percentage.
+        // The progress of the ETL task. Unit: %.
         shared_ptr<string> percent_ {};
         // The number of records that have been processed by the ETL task.
         shared_ptr<string> progress_ {};
         // The status of the ETL task. Valid values:
         // 
-        // - **NotStarted**: not started.
-        // - **Migrating**: running.
-        // - **Failed**: execution failed.
-        // - **Finished**: completed.
-        // - **Catched**: no latency.
+        // - **NotStarted**: Not started.
+        // - **Migrating**: Running.
+        // - **Failed**: Execution failed.
+        // - **Finished**: Completed.
+        // - **Catched**: No latency.
         shared_ptr<string> status_ {};
       };
 
@@ -5825,12 +5834,12 @@ namespace Models
       protected:
         // The error message returned when the task fails.
         shared_ptr<string> errorMessage_ {};
-        // Indicates whether the instance specification needs to be upgraded. Valid values:
+        // Specifies whether the instance specifications need to be upgraded. Valid values:
         // 
-        // - **true**: The specification needs to be upgraded.
-        // - **false**: The specification does not need to be upgraded.
+        // - **true**: Yes.
+        // - **false**: No.
         shared_ptr<bool> needUpgrade_ {};
-        // The task progress, in percentage.
+        // The progress of the task, in percentage.
         shared_ptr<string> percent_ {};
         // The number of tables that have been migrated.
         shared_ptr<string> progress_ {};
@@ -6287,54 +6296,54 @@ namespace Models
 
 
     protected:
-      // Indicates whether the instance uses the new version of change tracking. The value **new** indicates the new version.
+      // Indicates whether the change tracking instance is of the new version. A value of **new** indicates a new-version change tracking instance.
       // > This parameter is returned only for new-version change tracking instances.
       shared_ptr<string> appName_ {};
-      // The beginning of the timestamp range for data stored in the change tracking instance in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+      // The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
       shared_ptr<string> beginTimestamp_ {};
-      // The start checkpoint of incremental data migration or the synchronization checkpoint, in the format of a Unix timestamp. Unit: seconds.
+      // The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.
       shared_ptr<string> checkpoint_ {};
-      // The consumption checkpoint of the downstream consumer for the change tracking instance in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+      // The consumption checkpoint of the downstream consumer for the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
       shared_ptr<string> consumptionCheckpoint_ {};
-      // The downstream consumer client information, which consists of an IP address and a random number generated by DTS.
+      // The information about the downstream consumer client, which consists of the IP address and a random number generated by DTS.
       shared_ptr<string> consumptionClient_ {};
-      // The current CPU utilization of the instance. Unit: %.
+      // The current CPU utilization of the instance, in percentage.
       shared_ptr<string> cpuUsage_ {};
-      // The task creation time in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+      // The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
       shared_ptr<string> createTime_ {};
-      // The task progress status of physical migration to the cloud.
+      // The task process status of physical migration to the cloud.
       shared_ptr<DtsJobList::DataCloudStatus> dataCloudStatus_ {};
       // The status of the ETL task.
-      // > This parameter set is returned only after an ETL task is configured.
+      // > This parameter is returned only after an ETL task is configured.
       shared_ptr<DtsJobList::DataEtlStatus> dataEtlStatus_ {};
       // The status of full data migration or initial full data synchronization.
       shared_ptr<DtsJobList::DataInitializationStatus> dataInitializationStatus_ {};
       // The status of incremental data migration or synchronization.
       shared_ptr<DtsJobList::DataSynchronizationStatus> dataSynchronizationStatus_ {};
-      // The objects for data migration, data synchronization, or change tracking. For more information, see [Objects for data migration, data synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
+      // The objects to be migrated, synchronized, or tracked. For more information, see [Objects to be migrated, synchronized, or tracked](https://help.aliyun.com/document_detail/209545.html).
       shared_ptr<string> dbObject_ {};
       // The ID of the DTS dedicated cluster.
       shared_ptr<string> dedicatedClusterId_ {};
       // The latency of incremental data migration or synchronization.
-      // > For data migration tasks, the unit is milliseconds. For data synchronization tasks, the unit is seconds.
+      // > If you query a data migration task, the unit of this parameter is milliseconds. If you query a data synchronization task, the unit of this parameter is seconds.
       shared_ptr<int64_t> delay_ {};
       // The connection information of the destination instance.
       shared_ptr<DtsJobList::DestinationEndpoint> destinationEndpoint_ {};
       // The environment label of the DTS instance. Valid values:
       // 
-      // - **normal**: normal
-      // - **online**: online
+      // - **normal**: **Normal**
+      // - **online**: **Online**
       shared_ptr<string> dtsBisLabel_ {};
-      // The ID of the data migration, data synchronization, or change tracking instance.
+      // The instance ID of the data migration, data synchronization, or change tracking instance.
       shared_ptr<string> dtsInstanceID_ {};
-      // The specification of the data transmission link.
-      // > For more information about link specifications and performance test results, see [Specifications of data migration links](https://help.aliyun.com/document_detail/26606.html) and [Specifications of data synchronization links](https://help.aliyun.com/document_detail/26605.html).
+      // The link specifications.
+      // > For more information about the specifications and performance test results of each link, see [Data migration link specifications](https://help.aliyun.com/document_detail/26606.html) and [Data synchronization link specifications](https://help.aliyun.com/document_detail/26605.html).
       shared_ptr<string> dtsJobClass_ {};
       // The synchronization direction. Valid values:
       // - **Forward**: forward.
       // - **Reverse**: reverse.
       // 
-      // > This parameter is returned only when the topology of the data synchronization instance is two-way synchronization.
+      // > This parameter is returned only when the synchronization topology of the data synchronization instance is two-way.
       shared_ptr<string> dtsJobDirection_ {};
       // The ID of the data migration, data synchronization, or change tracking task.
       shared_ptr<string> dtsJobId_ {};
@@ -6342,9 +6351,9 @@ namespace Models
       shared_ptr<string> dtsJobName_ {};
       // The DU usage of the dedicated cluster task.
       shared_ptr<string> duRealUsage_ {};
-      // The DTS dedicated cluster resources that have been used. Unit: DU.
+      // The amount of DTS dedicated cluster resources used, in DUs.
       shared_ptr<int64_t> duUsage_ {};
-      // The end of the timestamp range for data stored in the change tracking instance in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+      // The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
       shared_ptr<string> endTimestamp_ {};
       // The error details.
       shared_ptr<vector<DtsJobList::ErrorDetails>> errorDetails_ {};
@@ -6352,40 +6361,41 @@ namespace Models
       shared_ptr<string> errorMessage_ {};
       // The safe checkpoint of the ETL task.
       shared_ptr<string> etlSafeCheckpoint_ {};
-      // The expiration time of the instance in the format of <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
-      // > This parameter is returned only when the value of **PayType** is **PrePaid**.
+      // The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+      // > This parameter is returned only when the **PayType** parameter is set to **PrePaid**.
       shared_ptr<string> expireTime_ {};
       // The status information of full data verification.
       shared_ptr<DtsJobList::FullDataCheckStatus> fullDataCheckStatus_ {};
       // The status information of incremental data verification.
       shared_ptr<DtsJobList::IncDataCheckStatus> incDataCheckStatus_ {};
+      // The information about the DTS Insight intelligent O&M assistant.
       shared_ptr<bool> insightModule_ {};
       // The type of the DTS task. Valid values:
-      // - **online**: data migration.
-      // - **sync**: data synchronization.
-      // - **subscribe**: change tracking.
+      // - **online**: Migration.
+      // - **sync**: Synchronization.
+      // - **subscribe**: Change tracking.
       shared_ptr<string> jobType_ {};
       // The maximum number of DUs for the serverless instance.
       shared_ptr<double> maxDu_ {};
-      // The memory that has been used. Unit: MB.
+      // The amount of memory used, in MB.
       shared_ptr<string> memUsage_ {};
       // The error code.
       shared_ptr<string> migrationErrCode_ {};
-      // The ID of the help documentation for the error code.
+      // The ID of the help document for the error code.
       shared_ptr<string> migrationErrHelpDocId_ {};
-      // The key of the help documentation for the error code.
+      // The key of the help document for the error code.
       shared_ptr<string> migrationErrHelpDocKey_ {};
       // The error message.
       shared_ptr<string> migrationErrMsg_ {};
       // The type of the error code.
       shared_ptr<string> migrationErrType_ {};
-      // The workaround for the error.
+      // The solution to the error.
       shared_ptr<string> migrationErrWorkaround_ {};
-      // The migration type or synchronization initialization type.
+      // The migration type or initialization type.
       shared_ptr<DtsJobList::MigrationMode> migrationMode_ {};
       // The minimum number of DUs for the serverless instance.
       shared_ptr<double> minDu_ {};
-      // The task source:
+      // The source of the task. Valid values:
       // 
       // - **PTS task**
       // - **DMS task**
@@ -6400,75 +6410,76 @@ namespace Models
       shared_ptr<DtsJobList::Performance> performance_ {};
       // The precheck status.
       shared_ptr<DtsJobList::PrecheckStatus> precheckStatus_ {};
-      // The reserved parameter of DTS in JSON format. You can specify this parameter to meet special requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
+      // The reserved parameters of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as specifying whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
       shared_ptr<string> reserved_ {};
       // The name of the resource group.
       shared_ptr<string> resourceGroupDisplayName_ {};
-      // The resource group ID.
+      // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
-      // The retry state. DTS is retrying because the task encountered an exception.
+      // The retry state of DTS due to a task exception.
       shared_ptr<DtsJobList::RetryState> retryState_ {};
       // The execution details of the reverse synchronization task.
-      // > This parameter set is returned only when the task is a data synchronization task with a two-way synchronization topology.
+      // > This parameter collection is returned only when the task is a data synchronization task and the topology type is two-way.
       shared_ptr<DtsJobList::ReverseJob> reverseJob_ {};
       // The connection information of the source instance.
       shared_ptr<DtsJobList::SourceEndpoint> sourceEndpoint_ {};
-      // The instance status of the DTS instance. Valid values:
+      // The status of the DTS instance. Valid values:
       // 
-      // Data migration task statuses:
-      // - **NotStarted**: not started.
-      // - **Prechecking**: running a precheck.
-      // - **PrecheckFailed**: precheck failed.
-      // - **PreCheckPass**: precheck passed.
-      // - **NotConfigured**: not configured.
-      // - **Migrating**: migrating.
-      // - **Suspending**: paused.
-      // - **MigrationFailed**: migration failed.
-      // - **Finished**: completed.
-      // - **Retrying**: retrying.
-      // - **Upgrade**: upgrading.
-      // - **Locked**: locked.
-      // - **Downgrade**: downgrading.
+      // Migration task statuses:
+      // - **NotStarted**: Not started.
+      // - **Prechecking**: Prechecking.
+      // - **PrecheckFailed**: Precheck failed.
+      // - **PreCheckPass**: Precheck passed.
+      // - **NotConfigured**: Not configured.
+      // - **Migrating**: Migrating.
+      // - **Suspending**: Pausing.
+      // - **MigrationFailed**: Migration failed.
+      // - **Finished**: Completed.
+      // - **Retrying**: Retrying.
+      // - **Upgrade**: Upgrading.
+      // - **Locked**: Locked.
+      // - **Downgrade**: Downgrading.
       // 
-      // Data synchronization task statuses:
-      // - **NotStarted**: not started.
-      // - **Prechecking**: running a precheck.
-      // - **PrecheckFailed**: precheck failed.
-      // - **PreCheckPass**: precheck passed.
-      // - **NotConfigured**: not configured.
-      // - **Initializing**: performing initial synchronization.
-      // - **InitializeFailed**: initial synchronization failed.
-      // - **Synchronizing**: synchronizing.
-      // - **Failed**: synchronization failed.
-      // - **Suspending**: paused.
-      // - **Modifying**: modifying synchronization objects.
-      // - **ModifyFailed**: failed to modify synchronization objects.
-      // - **Finished**: completed.
-      // - **Retrying**: retrying.
-      // - **Upgrade**: upgrading.
-      // - **Locked**: locked.
-      // - **Downgrade**: downgrading.
+      // Synchronization task statuses:
+      // - **NotStarted**: Not started.
+      // - **Prechecking**: Prechecking.
+      // - **PrecheckFailed**: Precheck failed.
+      // - **PreCheckPass**: Precheck passed.
+      // - **NotConfigured**: Not configured.
+      // - **Initializing**: Initializing.
+      // - **InitializeFailed**: Initialization failed.
+      // - **Synchronizing**: Synchronizing.
+      // - **Failed**: Failed.
+      // - **Suspending**: Pausing.
+      // - **Modifying**: Modifying synchronization objects.
+      // - **ModifyFailed**: Failed to modify synchronization objects.
+      // - **Finished**: Completed.
+      // - **Retrying**: Retrying.
+      // - **Upgrade**: Upgrading.
+      // - **Locked**: Locked.
+      // - **Downgrade**: Downgrading.
       // 
       // Change tracking task statuses:
-      // - **NotConfigured**: not configured.
-      // - **NotStarted**: not started.
-      // - **Prechecking**: running a precheck.
-      // - **PrecheckFailed**: precheck failed.
-      // - **PreCheckPass**: precheck passed.
-      // - **Starting**: starting.
-      // - **Normal**: normal.
-      // - **Retrying**: retrying.
-      // - **Abnormal**: abnormal.
-      // - **Upgrade**: upgrading.
-      // - **Locked**: locked.
-      // - **Downgrade**: downgrading.
+      // - **NotConfigured**: Not configured.
+      // - **NotStarted**: Not started.
+      // - **Prechecking**: Prechecking.
+      // - **PrecheckFailed**: Precheck failed.
+      // - **PreCheckPass**: Precheck passed.
+      // - **Starting**: Starting.
+      // - **Normal**: Normal.
+      // - **Retrying**: Retrying.
+      // - **Abnormal**: Abnormal.
+      // - **Upgrade**: Upgrading.
+      // - **Locked**: Locked.
+      // - **Downgrade**: Downgrading.
       shared_ptr<string> status_ {};
       // The status information of schema verification.
       shared_ptr<DtsJobList::StructureDataCheckStatus> structureDataCheckStatus_ {};
-      // The status of schema migration or initial schema synchronization.
+      // The status of schema migration or initial schema synchronization for databases and tables.
       shared_ptr<DtsJobList::StructureInitializationStatus> structureInitializationStatus_ {};
-      // The tag collection.
+      // The list of tags.
       shared_ptr<vector<DtsJobList::TagList>> tagList_ {};
+      // The time window data check.
       shared_ptr<DtsJobList::TimeWindowDataCheckStatus> timeWindowDataCheckStatus_ {};
     };
 
@@ -6565,18 +6576,18 @@ namespace Models
 
 
   protected:
-    // The task list and execution details of each task.
+    // The list of tasks and the execution details of each task.
     shared_ptr<vector<DescribeDtsJobsResponseBody::DtsJobList>> dtsJobList_ {};
-    // The dynamic error code. This parameter will be deprecated.
+    // The dynamic error code. This parameter is being deprecated.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message used to replace the **%s** placeholder in the **ErrMessage** response parameter.
-    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **Type**, the request parameter **Type** is invalid.
+    // The dynamic error message, which is used to replace the **%s** variable in the **ErrMessage** parameter.
+    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **Type**, the specified request parameter **Type** is invalid.
     shared_ptr<string> dynamicMessage_ {};
     // The error code returned if the call fails.
     shared_ptr<string> errCode_ {};
     // The error message returned if the call fails.
     shared_ptr<string> errMessage_ {};
-    // The task list and execution details of each task.
+    // The list of tasks and the execution details of each task.
     shared_ptr<vector<DescribeDtsJobsResponseBody::EtlDemoList>> etlDemoList_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};

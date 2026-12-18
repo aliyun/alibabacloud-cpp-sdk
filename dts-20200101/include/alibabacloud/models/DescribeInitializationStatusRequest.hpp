@@ -94,10 +94,10 @@ namespace Models
 
 
   protected:
-    // The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.
+    // The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
     shared_ptr<string> accountId_ {};
     shared_ptr<string> ownerId_ {};
-    // The page number. Valid values: any integer greater than **0** and less than or equal to the maximum value of the Integer data type. Default value: **1**.
+    // The page number. The value must be greater than **0** and cannot exceed the maximum value of the Integer data type. Default value: **1**.
     shared_ptr<int32_t> pageNum_ {};
     // The number of entries per page. Valid values: **1** to **100**. Default value: **30**.
     shared_ptr<int32_t> pageSize_ {};

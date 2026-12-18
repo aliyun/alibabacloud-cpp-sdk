@@ -79,11 +79,11 @@ namespace Models
     shared_ptr<string> errCode_ {};
     // The error message returned if the call fails.
     shared_ptr<string> errMessage_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<string> success_ {};
-    // The ID of the task. This parameter will be deprecated soon.
+    // The ID of the task. This parameter will be deprecated.
     shared_ptr<string> taskId_ {};
   };
 

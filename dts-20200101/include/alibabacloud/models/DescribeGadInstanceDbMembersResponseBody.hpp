@@ -280,8 +280,8 @@ namespace Models
     shared_ptr<string> dbEngineType_ {};
     // The dynamic error code associated with the request.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message, which is used to replace the **%s** placeholder in the **ErrMessage** error message.
-    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **Type**, it indicates that the **Type** request parameter is invalid.
+    // The dynamic error message, which is used to replace **%s** in the **ErrMessage** response parameter.
+    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **Type**, the **Type** request parameter is invalid.
     shared_ptr<string> dynamicMessage_ {};
     // The error code returned if the call fails.
     shared_ptr<string> errCode_ {};
@@ -304,9 +304,10 @@ namespace Models
     shared_ptr<DescribeGadInstanceDbMembersResponseBody::SlaveDbInstances> slaveDbInstances_ {};
     // The status of the active geo-redundancy instance group.
     shared_ptr<string> status_ {};
-    // Indicates whether the request was successful. Valid values:
-    // - **true**: The request was successful.
-    // - **false**: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // 
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<string> success_ {};
   };
 

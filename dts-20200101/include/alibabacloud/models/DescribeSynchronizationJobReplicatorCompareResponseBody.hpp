@@ -75,18 +75,17 @@ namespace Models
 
 
   protected:
-    // The error code returned if the call failed.
+    // The error code returned if the call fails.
     shared_ptr<string> errCode_ {};
-    // The error message returned if the call failed.
+    // The error message returned if the call fails.
     shared_ptr<string> errMessage_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<string> success_ {};
-    // The full image switch. Valid values:
-    // 
-    // - **true**: enabled.
-    // - **false**: disabled.
+    // Indicates whether the full image matching switch is enabled. Valid values:
+    // - **true**: Enabled.
+    // - **false**: Disabled.
     shared_ptr<bool> synchronizationReplicatorCompareEnable_ {};
   };
 

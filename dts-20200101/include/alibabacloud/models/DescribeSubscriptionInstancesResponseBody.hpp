@@ -688,7 +688,7 @@ namespace Models
     shared_ptr<DescribeSubscriptionInstancesResponseBody::SubscriptionInstances> subscriptionInstances_ {};
     // Indicates whether the request is successful.
     shared_ptr<string> success_ {};
-    // The total number of change tracking instances that meet the query conditions under the Alibaba Cloud account.
+    // The total number of change tracking instances that meet the specified conditions under the Alibaba Cloud account.
     shared_ptr<int64_t> totalRecordCount_ {};
   };
 

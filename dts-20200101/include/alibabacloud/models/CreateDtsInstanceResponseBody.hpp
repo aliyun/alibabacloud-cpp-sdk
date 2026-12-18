@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The error code returned if the call fails.
+    // The error code returned when the call fails.
     shared_ptr<string> errCode_ {};
-    // The error message returned if the call fails.
+    // The error message returned when the call fails.
     shared_ptr<string> errMessage_ {};
     // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The task ID.
+    // The ID of the task.
     shared_ptr<string> jobId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request was successful.
     shared_ptr<string> success_ {};
   };
 

@@ -104,13 +104,17 @@ namespace Models
 
 
     protected:
-      // The error message returned when initial schema synchronization failed.
+      // The error message returned if initial schema synchronization fails.
       shared_ptr<string> errorMessage_ {};
-      // The progress of initial schema synchronization, in percentage.
+      // The progress of initial schema synchronization. Unit: %.
       shared_ptr<string> percent_ {};
-      // The number of tables for which initial schema synchronization has been completed.
+      // The number of tables for which initial schema synchronization is completed.
       shared_ptr<string> progress_ {};
-      // The initial schema synchronization status. Valid values: NotStarted: not started. Migrating: initializing. Failed: initialization failed. Finished: initialization completed.
+      // The status of initial schema synchronization. Valid values:
+      // - NotStarted: The task is not started.
+      // - Migrating: The initial schema synchronization is in progress.
+      // - Failed: The initial schema synchronization failed.
+      // - Finished: The initial schema synchronization is completed.
       shared_ptr<string> status_ {};
     };
 
@@ -195,15 +199,15 @@ namespace Models
       protected:
         // The check result. Valid values:
         // 
-        // - Success: The precheck item was passed.
-        // - Failed: The precheck item was not passed.
+        // - Success: The item passed the check.
+        // - Failed: The item failed the check.
         shared_ptr<string> checkStatus_ {};
-        // The error message returned when the precheck item was not passed.
+        // The error message returned if the precheck fails.
         shared_ptr<string> errorMessage_ {};
         // The precheck item.
         shared_ptr<string> itemName_ {};
-        // The method to fix the precheck failure.
-        // > This parameter is returned only when the value of the **CheckStatus** parameter is Failed.
+        // The troubleshooting method for a failed precheck.
+        // > This parameter is returned only when the **CheckStatus** parameter is set to Failed.
         shared_ptr<string> repairMethod_ {};
       };
 
@@ -233,9 +237,9 @@ namespace Models
 
 
     protected:
-      // The execution details of each precheck item.
+      // The execution status of each precheck item.
       shared_ptr<vector<PrecheckStatus::Detail>> detail_ {};
-      // The precheck progress, in percentage.
+      // The precheck progress. Unit: %.
       shared_ptr<string> percent_ {};
       // The precheck status.
       shared_ptr<string> status_ {};
@@ -297,20 +301,20 @@ namespace Models
 
 
     protected:
-      // The synchronization latency of incremental data synchronization, in seconds.
+      // The latency of incremental data synchronization. Unit: seconds.
       shared_ptr<string> delay_ {};
-      // The error message returned when incremental data synchronization failed.
+      // The error message returned if incremental data synchronization fails.
       shared_ptr<string> errorMessage_ {};
-      // The progress of incremental data synchronization, in percentage.
+      // The progress of incremental data synchronization. Unit: %.
       shared_ptr<string> percent_ {};
-      // The status of the synchronization object change. Valid values:
+      // The status of the synchronization object modification. Valid values:
       // 
-      // - **NotStarted**: not started.
-      // - **Prechecking**: running the precheck.
-      // - **PrecheckFailed**: the precheck failed.
-      // - **Migrating**: synchronizing.
-      // - **Failed**: synchronization failed.
-      // - **Finished**: synchronization completed.
+      // - **NotStarted**: The task is not started.
+      // - **Prechecking**: The precheck is in progress.
+      // - **PrecheckFailed**: The precheck failed.
+      // - **Migrating**: The synchronization is in progress.
+      // - **Failed**: The synchronization failed.
+      // - **Finished**: The synchronization is completed.
       shared_ptr<string> status_ {};
     };
 
@@ -370,13 +374,17 @@ namespace Models
 
 
     protected:
-      // The error message returned when initial full data synchronization failed.
+      // The error message returned if initial full data synchronization fails.
       shared_ptr<string> errorMessage_ {};
-      // The progress of initial full data synchronization, in percentage.
+      // The progress of initial full data synchronization. Unit: %.
       shared_ptr<string> percent_ {};
       // The number of records that have been synchronized during initial full data synchronization.
       shared_ptr<string> progress_ {};
-      // The status of the synchronization object change. Valid values: -**notstarted**: not started. -**migrating**: synchronizing. -**failed**: synchronization failed. -**finaciallocked**: financial lock.
+      // The status of the synchronization object modification. Valid values:
+      // - **notstarted**: The task is not started.
+      // - **migrating**: The synchronization is in progress.
+      // - **failed**: The synchronization failed.
+      // - **finaciallocked**: Financial lock due to overdue payment.
       shared_ptr<string> status_ {};
     };
 
@@ -462,33 +470,33 @@ namespace Models
 
 
   protected:
-    // The initial full data synchronization status.
+    // The status of initial full data synchronization.
     shared_ptr<DescribeSynchronizationObjectModifyStatusResponseBody::DataInitializationStatus> dataInitializationStatus_ {};
-    // The incremental data synchronization status.
-    // > This parameter set and its response parameters will be discontinued.
+    // The status of incremental data synchronization.
+    // > This parameter collection and its included response parameters will be deprecated soon.
     shared_ptr<DescribeSynchronizationObjectModifyStatusResponseBody::DataSynchronizationStatus> dataSynchronizationStatus_ {};
-    // The error code returned when the call failed.
+    // The error code returned if the call fails.
     shared_ptr<string> errCode_ {};
-    // The error message returned when the call failed.
+    // The error message returned if the call fails.
     shared_ptr<string> errMessage_ {};
-    // The error message returned when the task to modify synchronization objects failed.
+    // The error message returned if the task that modifies synchronization objects fails.
     shared_ptr<string> errorMessage_ {};
     // The precheck status.
     shared_ptr<DescribeSynchronizationObjectModifyStatusResponseBody::PrecheckStatus> precheckStatus_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The status of the synchronization object change. Valid values:
+    // The status of the synchronization object modification. Valid values:
     // 
-    // - **NotStarted**: not started.
-    // - **Prechecking**: running the precheck.
-    // - **PrecheckFailed**: the precheck failed.
-    // - **Migrating**: synchronizing.
-    // - **Failed**: synchronization failed.
-    // - **Finished**: synchronization completed.
+    // - **NotStarted**: The task is not started.
+    // - **Prechecking**: The precheck is in progress.
+    // - **PrecheckFailed**: The precheck failed.
+    // - **Migrating**: The synchronization is in progress.
+    // - **Failed**: The synchronization failed.
+    // - **Finished**: The synchronization is completed.
     shared_ptr<string> status_ {};
-    // The initial schema synchronization status.
+    // The status of initial schema synchronization.
     shared_ptr<DescribeSynchronizationObjectModifyStatusResponseBody::StructureInitializationStatus> structureInitializationStatus_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<string> success_ {};
   };
 

@@ -103,7 +103,7 @@ namespace Models
 
 
   protected:
-    // The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated.
+    // The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
     shared_ptr<string> accountId_ {};
     // The name of the consumer group. The name can be up to 128 characters in length. Specify a descriptive name for easy identification.
     // 
@@ -118,7 +118,7 @@ namespace Models
     shared_ptr<string> consumerGroupPassword_ {};
     // The username of the consumer group.
     // 
-    // The username can contain uppercase letters, lowercase letters, digits, and underscores (_).
+    // The username can contain uppercase letters, lowercase letters, digits, and underscores.
     // The username can be up to 16 characters in length.
     // 
     // This parameter is required.
