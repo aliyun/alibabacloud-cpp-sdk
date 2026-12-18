@@ -20,6 +20,10 @@
 #include <alibabacloud/models/AppService.hpp>
 #include <alibabacloud/models/BrandKnowledgeCompetitor.hpp>
 #include <alibabacloud/models/BrandKnowledgeFaq.hpp>
+#include <alibabacloud/models/BrandKnowledgeClaim.hpp>
+#include <alibabacloud/models/BrandKnowledgeConflict.hpp>
+#include <alibabacloud/models/BrandKnowledgeMissing.hpp>
+#include <alibabacloud/models/BrandKnowledgeGaps.hpp>
 #include <alibabacloud/models/BrandKnowledgeProfile.hpp>
 #include <alibabacloud/models/BrandKnowledgeQuestion.hpp>
 #include <alibabacloud/models/BrandKnowledgeBase.hpp>
@@ -318,6 +322,9 @@
 #include <alibabacloud/models/GetAppTemplateResponse.hpp>
 #include <alibabacloud/models/GetAppTokenServiceResponseBody.hpp>
 #include <alibabacloud/models/GetAppTokenServiceResponse.hpp>
+#include <alibabacloud/models/GetAppTranslateConfigRequest.hpp>
+#include <alibabacloud/models/GetAppTranslateConfigResponseBody.hpp>
+#include <alibabacloud/models/GetAppTranslateConfigResponse.hpp>
 #include <alibabacloud/models/GetAppWebsiteRequirementAnalysisForPartnerRequest.hpp>
 #include <alibabacloud/models/GetAppWebsiteRequirementAnalysisForPartnerResponseBody.hpp>
 #include <alibabacloud/models/GetAppWebsiteRequirementAnalysisForPartnerResponse.hpp>
@@ -684,6 +691,10 @@
 #include <alibabacloud/models/UpdateAppSupabaseSecretRequest.hpp>
 #include <alibabacloud/models/UpdateAppSupabaseSecretResponseBody.hpp>
 #include <alibabacloud/models/UpdateAppSupabaseSecretResponse.hpp>
+#include <alibabacloud/models/UpdateAppTranslateConfigRequest.hpp>
+#include <alibabacloud/models/UpdateAppTranslateConfigShrinkRequest.hpp>
+#include <alibabacloud/models/UpdateAppTranslateConfigResponseBody.hpp>
+#include <alibabacloud/models/UpdateAppTranslateConfigResponse.hpp>
 #include <alibabacloud/models/UpdateMiniAppBindingRequest.hpp>
 #include <alibabacloud/models/UpdateMiniAppBindingResponseBody.hpp>
 #include <alibabacloud/models/UpdateMiniAppBindingResponse.hpp>

@@ -5,6 +5,7 @@
 #include <vector>
 #include <alibabacloud/models/BrandKnowledgeProfileEvidence.hpp>
 #include <alibabacloud/models/BrandKnowledgeProfileFaq.hpp>
+#include <alibabacloud/models/BrandKnowledgeProfile.hpp>
 #include <alibabacloud/models/BrandKnowledgeQuestion.hpp>
 using namespace std;
 using json = nlohmann::json;
@@ -23,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Evidence, evidence_);
       DARABONBA_PTR_TO_JSON(ExcludedMaterials, excludedMaterials_);
       DARABONBA_PTR_TO_JSON(Faqs, faqs_);
+      DARABONBA_PTR_TO_JSON(Impression, impression_);
       DARABONBA_PTR_TO_JSON(Keywords, keywords_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(Positioning, positioning_);
@@ -42,6 +44,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Evidence, evidence_);
       DARABONBA_PTR_FROM_JSON(ExcludedMaterials, excludedMaterials_);
       DARABONBA_PTR_FROM_JSON(Faqs, faqs_);
+      DARABONBA_PTR_FROM_JSON(Impression, impression_);
       DARABONBA_PTR_FROM_JSON(Keywords, keywords_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(Positioning, positioning_);
@@ -67,9 +70,9 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->advantages_ == nullptr
         && this->baseVersion_ == nullptr && this->description_ == nullptr && this->evidence_ == nullptr && this->excludedMaterials_ == nullptr && this->faqs_ == nullptr
-        && this->keywords_ == nullptr && this->name_ == nullptr && this->positioning_ == nullptr && this->products_ == nullptr && this->questions_ == nullptr
-        && this->readPageIds_ == nullptr && this->sourceDocumentIds_ == nullptr && this->targetAudience_ == nullptr && this->taskId_ == nullptr && this->unreadPageIds_ == nullptr
-        && this->writingTone_ == nullptr; };
+        && this->impression_ == nullptr && this->keywords_ == nullptr && this->name_ == nullptr && this->positioning_ == nullptr && this->products_ == nullptr
+        && this->questions_ == nullptr && this->readPageIds_ == nullptr && this->sourceDocumentIds_ == nullptr && this->targetAudience_ == nullptr && this->taskId_ == nullptr
+        && this->unreadPageIds_ == nullptr && this->writingTone_ == nullptr; };
     // advantages Field Functions 
     bool hasAdvantages() const { return this->advantages_ != nullptr;};
     void deleteAdvantages() { this->advantages_ = nullptr;};
@@ -116,6 +119,15 @@ namespace Models
     inline vector<BrandKnowledgeProfileFaq> getFaqs() { DARABONBA_PTR_GET(faqs_, vector<BrandKnowledgeProfileFaq>) };
     inline BrandKnowledgeProfileAnalysis& setFaqs(const vector<BrandKnowledgeProfileFaq> & faqs) { DARABONBA_PTR_SET_VALUE(faqs_, faqs) };
     inline BrandKnowledgeProfileAnalysis& setFaqs(vector<BrandKnowledgeProfileFaq> && faqs) { DARABONBA_PTR_SET_RVALUE(faqs_, faqs) };
+
+
+    // impression Field Functions 
+    bool hasImpression() const { return this->impression_ != nullptr;};
+    void deleteImpression() { this->impression_ = nullptr;};
+    inline const BrandKnowledgeProfile & getImpression() const { DARABONBA_PTR_GET_CONST(impression_, BrandKnowledgeProfile) };
+    inline BrandKnowledgeProfile getImpression() { DARABONBA_PTR_GET(impression_, BrandKnowledgeProfile) };
+    inline BrandKnowledgeProfileAnalysis& setImpression(const BrandKnowledgeProfile & impression) { DARABONBA_PTR_SET_VALUE(impression_, impression) };
+    inline BrandKnowledgeProfileAnalysis& setImpression(BrandKnowledgeProfile && impression) { DARABONBA_PTR_SET_RVALUE(impression_, impression) };
 
 
     // keywords Field Functions 
@@ -206,27 +218,29 @@ namespace Models
 
 
   protected:
-    // The differentiation advantages of the brand.
+    // The differentiating advantages of the brand.
     shared_ptr<string> advantages_ {};
     // The knowledge base version at the start of the analysis.
     shared_ptr<int64_t> baseVersion_ {};
-    // The profile of the brand or collection object.
+    // The profile of the brand or collected object.
     shared_ptr<string> description_ {};
-    // The list of source evidence supporting the analysis results.
+    // The list of source evidence used to support the analysis results.
     shared_ptr<vector<BrandKnowledgeProfileEvidence>> evidence_ {};
-    // The unread materials and reasons for this analysis.
+    // The materials not read during this analysis and the corresponding reasons.
     shared_ptr<vector<string>> excludedMaterials_ {};
     // The list of brand FAQs with answers.
     shared_ptr<vector<BrandKnowledgeProfileFaq>> faqs_ {};
+    // The independent brand impression, saved after a successful analysis.
+    shared_ptr<BrandKnowledgeProfile> impression_ {};
     // The list of core brand keywords.
     shared_ptr<vector<string>> keywords_ {};
     // The brand name.
     shared_ptr<string> name_ {};
-    // The one-sentence positioning of the brand.
+    // The one-sentence positioning statement of the brand.
     shared_ptr<string> positioning_ {};
     // The main products and services of the brand.
     shared_ptr<string> products_ {};
-    // The list of recommended questions for GEO monitoring.
+    // The list of suggested questions for GEO monitoring.
     shared_ptr<vector<BrandKnowledgeQuestion>> questions_ {};
     // The list of web page IDs successfully read during the analysis.
     shared_ptr<vector<string>> readPageIds_ {};
@@ -236,9 +250,9 @@ namespace Models
     shared_ptr<string> targetAudience_ {};
     // The brand analysis batch ID.
     shared_ptr<string> taskId_ {};
-    // The list of web page IDs where body text was not read during the analysis.
+    // The list of web page IDs from which the main content was not read during the analysis.
     shared_ptr<vector<string>> unreadPageIds_ {};
-    // The tone used in content creation.
+    // The writing tone used for content creation.
     shared_ptr<string> writingTone_ {};
   };
 

@@ -5,6 +5,7 @@
 #include <vector>
 #include <alibabacloud/models/BrandKnowledgeCompetitor.hpp>
 #include <alibabacloud/models/BrandKnowledgeFaq.hpp>
+#include <alibabacloud/models/BrandKnowledgeGaps.hpp>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -18,9 +19,14 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const BrandKnowledgeProfile& obj) { 
       DARABONBA_PTR_TO_JSON(Advantages, advantages_);
       DARABONBA_PTR_TO_JSON(Competitors, competitors_);
+      DARABONBA_PTR_TO_JSON(Customers, customers_);
       DARABONBA_PTR_TO_JSON(Faqs, faqs_);
+      DARABONBA_PTR_TO_JSON(Gaps, gaps_);
       DARABONBA_PTR_TO_JSON(IdentifierList, identifierList_);
+      DARABONBA_PTR_TO_JSON(Identity, identity_);
       DARABONBA_PTR_TO_JSON(Keywords, keywords_);
+      DARABONBA_PTR_TO_JSON(Offerings, offerings_);
+      DARABONBA_PTR_TO_JSON(Perception, perception_);
       DARABONBA_PTR_TO_JSON(Positioning, positioning_);
       DARABONBA_PTR_TO_JSON(Products, products_);
       DARABONBA_PTR_TO_JSON(TargetAudience, targetAudience_);
@@ -29,9 +35,14 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, BrandKnowledgeProfile& obj) { 
       DARABONBA_PTR_FROM_JSON(Advantages, advantages_);
       DARABONBA_PTR_FROM_JSON(Competitors, competitors_);
+      DARABONBA_PTR_FROM_JSON(Customers, customers_);
       DARABONBA_PTR_FROM_JSON(Faqs, faqs_);
+      DARABONBA_PTR_FROM_JSON(Gaps, gaps_);
       DARABONBA_PTR_FROM_JSON(IdentifierList, identifierList_);
+      DARABONBA_PTR_FROM_JSON(Identity, identity_);
       DARABONBA_PTR_FROM_JSON(Keywords, keywords_);
+      DARABONBA_PTR_FROM_JSON(Offerings, offerings_);
+      DARABONBA_PTR_FROM_JSON(Perception, perception_);
       DARABONBA_PTR_FROM_JSON(Positioning, positioning_);
       DARABONBA_PTR_FROM_JSON(Products, products_);
       DARABONBA_PTR_FROM_JSON(TargetAudience, targetAudience_);
@@ -49,7 +60,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->advantages_ == nullptr
-        && this->competitors_ == nullptr && this->faqs_ == nullptr && this->identifierList_ == nullptr && this->keywords_ == nullptr && this->positioning_ == nullptr
+        && this->competitors_ == nullptr && this->customers_ == nullptr && this->faqs_ == nullptr && this->gaps_ == nullptr && this->identifierList_ == nullptr
+        && this->identity_ == nullptr && this->keywords_ == nullptr && this->offerings_ == nullptr && this->perception_ == nullptr && this->positioning_ == nullptr
         && this->products_ == nullptr && this->targetAudience_ == nullptr && this->writingTone_ == nullptr; };
     // advantages Field Functions 
     bool hasAdvantages() const { return this->advantages_ != nullptr;};
@@ -67,6 +79,13 @@ namespace Models
     inline BrandKnowledgeProfile& setCompetitors(vector<BrandKnowledgeCompetitor> && competitors) { DARABONBA_PTR_SET_RVALUE(competitors_, competitors) };
 
 
+    // customers Field Functions 
+    bool hasCustomers() const { return this->customers_ != nullptr;};
+    void deleteCustomers() { this->customers_ = nullptr;};
+    inline string getCustomers() const { DARABONBA_PTR_GET_DEFAULT(customers_, "") };
+    inline BrandKnowledgeProfile& setCustomers(string customers) { DARABONBA_PTR_SET_VALUE(customers_, customers) };
+
+
     // faqs Field Functions 
     bool hasFaqs() const { return this->faqs_ != nullptr;};
     void deleteFaqs() { this->faqs_ = nullptr;};
@@ -74,6 +93,15 @@ namespace Models
     inline vector<BrandKnowledgeFaq> getFaqs() { DARABONBA_PTR_GET(faqs_, vector<BrandKnowledgeFaq>) };
     inline BrandKnowledgeProfile& setFaqs(const vector<BrandKnowledgeFaq> & faqs) { DARABONBA_PTR_SET_VALUE(faqs_, faqs) };
     inline BrandKnowledgeProfile& setFaqs(vector<BrandKnowledgeFaq> && faqs) { DARABONBA_PTR_SET_RVALUE(faqs_, faqs) };
+
+
+    // gaps Field Functions 
+    bool hasGaps() const { return this->gaps_ != nullptr;};
+    void deleteGaps() { this->gaps_ = nullptr;};
+    inline const BrandKnowledgeGaps & getGaps() const { DARABONBA_PTR_GET_CONST(gaps_, BrandKnowledgeGaps) };
+    inline BrandKnowledgeGaps getGaps() { DARABONBA_PTR_GET(gaps_, BrandKnowledgeGaps) };
+    inline BrandKnowledgeProfile& setGaps(const BrandKnowledgeGaps & gaps) { DARABONBA_PTR_SET_VALUE(gaps_, gaps) };
+    inline BrandKnowledgeProfile& setGaps(BrandKnowledgeGaps && gaps) { DARABONBA_PTR_SET_RVALUE(gaps_, gaps) };
 
 
     // identifierList Field Functions 
@@ -85,6 +113,13 @@ namespace Models
     inline BrandKnowledgeProfile& setIdentifierList(vector<string> && identifierList) { DARABONBA_PTR_SET_RVALUE(identifierList_, identifierList) };
 
 
+    // identity Field Functions 
+    bool hasIdentity() const { return this->identity_ != nullptr;};
+    void deleteIdentity() { this->identity_ = nullptr;};
+    inline string getIdentity() const { DARABONBA_PTR_GET_DEFAULT(identity_, "") };
+    inline BrandKnowledgeProfile& setIdentity(string identity) { DARABONBA_PTR_SET_VALUE(identity_, identity) };
+
+
     // keywords Field Functions 
     bool hasKeywords() const { return this->keywords_ != nullptr;};
     void deleteKeywords() { this->keywords_ = nullptr;};
@@ -92,6 +127,20 @@ namespace Models
     inline vector<string> getKeywords() { DARABONBA_PTR_GET(keywords_, vector<string>) };
     inline BrandKnowledgeProfile& setKeywords(const vector<string> & keywords) { DARABONBA_PTR_SET_VALUE(keywords_, keywords) };
     inline BrandKnowledgeProfile& setKeywords(vector<string> && keywords) { DARABONBA_PTR_SET_RVALUE(keywords_, keywords) };
+
+
+    // offerings Field Functions 
+    bool hasOfferings() const { return this->offerings_ != nullptr;};
+    void deleteOfferings() { this->offerings_ = nullptr;};
+    inline string getOfferings() const { DARABONBA_PTR_GET_DEFAULT(offerings_, "") };
+    inline BrandKnowledgeProfile& setOfferings(string offerings) { DARABONBA_PTR_SET_VALUE(offerings_, offerings) };
+
+
+    // perception Field Functions 
+    bool hasPerception() const { return this->perception_ != nullptr;};
+    void deletePerception() { this->perception_ = nullptr;};
+    inline string getPerception() const { DARABONBA_PTR_GET_DEFAULT(perception_, "") };
+    inline BrandKnowledgeProfile& setPerception(string perception) { DARABONBA_PTR_SET_VALUE(perception_, perception) };
 
 
     // positioning Field Functions 
@@ -123,23 +172,33 @@ namespace Models
 
 
   protected:
-    // The differentiating advantages of the brand.
+    // The differentiated advantages of the brand.
     shared_ptr<string> advantages_ {};
     // The confirmed competitors.
     shared_ptr<vector<BrandKnowledgeCompetitor>> competitors_ {};
+    // The target customer description.
+    shared_ptr<string> customers_ {};
     // The list of brand FAQs with answers.
     shared_ptr<vector<BrandKnowledgeFaq>> faqs_ {};
+    // The profile gaps and obvious conflicts.
+    shared_ptr<BrandKnowledgeGaps> gaps_ {};
     // The confirmed brand aliases.
     shared_ptr<vector<string>> identifierList_ {};
+    // The brand identity description.
+    shared_ptr<string> identity_ {};
     // The list of core brand keywords.
     shared_ptr<vector<string>> keywords_ {};
-    // The one-sentence brand positioning statement.
+    // The products and services description.
+    shared_ptr<string> offerings_ {};
+    // The brand perception based on the profile.
+    shared_ptr<string> perception_ {};
+    // The one-sentence brand positioning.
     shared_ptr<string> positioning_ {};
-    // The core products and services of the brand.
+    // The main brand products and services.
     shared_ptr<string> products_ {};
     // The target audience of the brand.
     shared_ptr<string> targetAudience_ {};
-    // The writing tone used for content creation.
+    // The writing tone for content creation.
     shared_ptr<string> writingTone_ {};
   };
 

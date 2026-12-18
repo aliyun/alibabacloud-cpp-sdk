@@ -4751,6 +4751,52 @@ GetAppTokenServiceResponse Client::getAppTokenService() {
 }
 
 /**
+ * @summary Queries the intelligent translation configuration of an application.
+ *
+ * @description Queries the AutoTranslate configuration of a website. Returns the translation switch, source language, list of target languages, frontend switcher display mode, translation billing pre-check information, and the catalog of 105 supported languages from the backend single source of truth. The caller must be the account that owns the application instance corresponding to the BizId.
+ *
+ * @param request GetAppTranslateConfigRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAppTranslateConfigResponse
+ */
+GetAppTranslateConfigResponse Client::getAppTranslateConfigWithOptions(const GetAppTranslateConfigRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAppTranslateConfig"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAppTranslateConfigResponse>();
+}
+
+/**
+ * @summary Queries the intelligent translation configuration of an application.
+ *
+ * @description Queries the AutoTranslate configuration of a website. Returns the translation switch, source language, list of target languages, frontend switcher display mode, translation billing pre-check information, and the catalog of 105 supported languages from the backend single source of truth. The caller must be the account that owns the application instance corresponding to the BizId.
+ *
+ * @param request GetAppTranslateConfigRequest
+ * @return GetAppTranslateConfigResponse
+ */
+GetAppTranslateConfigResponse Client::getAppTranslateConfig(const GetAppTranslateConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getAppTranslateConfigWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the details of website requirement analysis.
  *
  * @param request GetAppWebsiteRequirementAnalysisForPartnerRequest
@@ -11965,6 +12011,82 @@ UpdateAppSupabaseSecretResponse Client::updateAppSupabaseSecretWithOptions(const
 UpdateAppSupabaseSecretResponse Client::updateAppSupabaseSecret(const UpdateAppSupabaseSecretRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateAppSupabaseSecretWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the intelligent translation configuration for an application.
+ *
+ * @description Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+ *
+ * @param tmpReq UpdateAppTranslateConfigRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateAppTranslateConfigResponse
+ */
+UpdateAppTranslateConfigResponse Client::updateAppTranslateConfigWithOptions(const UpdateAppTranslateConfigRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateAppTranslateConfigShrinkRequest request = UpdateAppTranslateConfigShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasTargetLanguages()) {
+    request.setTargetLanguagesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getTargetLanguages(), "TargetLanguages", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizId()) {
+    query["BizId"] = request.getBizId();
+  }
+
+  if (!!request.hasDisplayMode()) {
+    query["DisplayMode"] = request.getDisplayMode();
+  }
+
+  if (!!request.hasEnabled()) {
+    query["Enabled"] = request.getEnabled();
+  }
+
+  if (!!request.hasSkipBotTranslate()) {
+    query["SkipBotTranslate"] = request.getSkipBotTranslate();
+  }
+
+  if (!!request.hasSourceLanguage()) {
+    query["SourceLanguage"] = request.getSourceLanguage();
+  }
+
+  if (!!request.hasTargetLanguagesShrink()) {
+    query["TargetLanguages"] = request.getTargetLanguagesShrink();
+  }
+
+  if (!!request.hasTargetSelector()) {
+    query["TargetSelector"] = request.getTargetSelector();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateAppTranslateConfig"},
+    {"version" , "2025-04-29"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateAppTranslateConfigResponse>();
+}
+
+/**
+ * @summary Updates the intelligent translation configuration for an application.
+ *
+ * @description Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+ *
+ * @param request UpdateAppTranslateConfigRequest
+ * @return UpdateAppTranslateConfigResponse
+ */
+UpdateAppTranslateConfigResponse Client::updateAppTranslateConfig(const UpdateAppTranslateConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateAppTranslateConfigWithOptions(request, runtime);
 }
 
 /**

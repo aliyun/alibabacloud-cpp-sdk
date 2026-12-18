@@ -1683,6 +1683,27 @@ namespace WebsiteBuild20250429
       Models::GetAppTokenServiceResponse getAppTokenService();
 
       /**
+       * @summary Queries the intelligent translation configuration of an application.
+       *
+       * @description Queries the AutoTranslate configuration of a website. Returns the translation switch, source language, list of target languages, frontend switcher display mode, translation billing pre-check information, and the catalog of 105 supported languages from the backend single source of truth. The caller must be the account that owns the application instance corresponding to the BizId.
+       *
+       * @param request GetAppTranslateConfigRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAppTranslateConfigResponse
+       */
+      Models::GetAppTranslateConfigResponse getAppTranslateConfigWithOptions(const Models::GetAppTranslateConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the intelligent translation configuration of an application.
+       *
+       * @description Queries the AutoTranslate configuration of a website. Returns the translation switch, source language, list of target languages, frontend switcher display mode, translation billing pre-check information, and the catalog of 105 supported languages from the backend single source of truth. The caller must be the account that owns the application instance corresponding to the BizId.
+       *
+       * @param request GetAppTranslateConfigRequest
+       * @return GetAppTranslateConfigResponse
+       */
+      Models::GetAppTranslateConfigResponse getAppTranslateConfig(const Models::GetAppTranslateConfigRequest &request);
+
+      /**
        * @summary Queries the details of website requirement analysis.
        *
        * @param request GetAppWebsiteRequirementAnalysisForPartnerRequest
@@ -4022,6 +4043,27 @@ namespace WebsiteBuild20250429
        * @return UpdateAppSupabaseSecretResponse
        */
       Models::UpdateAppSupabaseSecretResponse updateAppSupabaseSecret(const Models::UpdateAppSupabaseSecretRequest &request);
+
+      /**
+       * @summary Updates the intelligent translation configuration for an application.
+       *
+       * @description Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+       *
+       * @param tmpReq UpdateAppTranslateConfigRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateAppTranslateConfigResponse
+       */
+      Models::UpdateAppTranslateConfigResponse updateAppTranslateConfigWithOptions(const Models::UpdateAppTranslateConfigRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the intelligent translation configuration for an application.
+       *
+       * @description Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+       *
+       * @param request UpdateAppTranslateConfigRequest
+       * @return UpdateAppTranslateConfigResponse
+       */
+      Models::UpdateAppTranslateConfigResponse updateAppTranslateConfig(const Models::UpdateAppTranslateConfigRequest &request);
 
       /**
        * @summary Updates the binding information of a mini program.
