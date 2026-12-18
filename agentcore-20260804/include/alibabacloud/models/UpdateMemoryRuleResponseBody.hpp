@@ -49,6 +49,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(name, name_);
         DARABONBA_PTR_TO_JSON(ruleId, ruleId_);
         DARABONBA_PTR_TO_JSON(strategy, strategy_);
+        DARABONBA_PTR_TO_JSON(trigger, trigger_);
         DARABONBA_PTR_TO_JSON(updatedAt, updatedAt_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
@@ -59,6 +60,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(name, name_);
         DARABONBA_PTR_FROM_JSON(ruleId, ruleId_);
         DARABONBA_PTR_FROM_JSON(strategy, strategy_);
+        DARABONBA_PTR_FROM_JSON(trigger, trigger_);
         DARABONBA_PTR_FROM_JSON(updatedAt, updatedAt_);
       };
       Data() = default ;
@@ -72,6 +74,61 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class Trigger : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Trigger& obj) { 
+          DARABONBA_PTR_TO_JSON(intervalSeconds, intervalSeconds_);
+          DARABONBA_PTR_TO_JSON(messageCount, messageCount_);
+          DARABONBA_PTR_TO_JSON(tokenCount, tokenCount_);
+        };
+        friend void from_json(const Darabonba::Json& j, Trigger& obj) { 
+          DARABONBA_PTR_FROM_JSON(intervalSeconds, intervalSeconds_);
+          DARABONBA_PTR_FROM_JSON(messageCount, messageCount_);
+          DARABONBA_PTR_FROM_JSON(tokenCount, tokenCount_);
+        };
+        Trigger() = default ;
+        Trigger(const Trigger &) = default ;
+        Trigger(Trigger &&) = default ;
+        Trigger(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Trigger() = default ;
+        Trigger& operator=(const Trigger &) = default ;
+        Trigger& operator=(Trigger &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->intervalSeconds_ == nullptr
+        && this->messageCount_ == nullptr && this->tokenCount_ == nullptr; };
+        // intervalSeconds Field Functions 
+        bool hasIntervalSeconds() const { return this->intervalSeconds_ != nullptr;};
+        void deleteIntervalSeconds() { this->intervalSeconds_ = nullptr;};
+        inline int32_t getIntervalSeconds() const { DARABONBA_PTR_GET_DEFAULT(intervalSeconds_, 0) };
+        inline Trigger& setIntervalSeconds(int32_t intervalSeconds) { DARABONBA_PTR_SET_VALUE(intervalSeconds_, intervalSeconds) };
+
+
+        // messageCount Field Functions 
+        bool hasMessageCount() const { return this->messageCount_ != nullptr;};
+        void deleteMessageCount() { this->messageCount_ = nullptr;};
+        inline int32_t getMessageCount() const { DARABONBA_PTR_GET_DEFAULT(messageCount_, 0) };
+        inline Trigger& setMessageCount(int32_t messageCount) { DARABONBA_PTR_SET_VALUE(messageCount_, messageCount) };
+
+
+        // tokenCount Field Functions 
+        bool hasTokenCount() const { return this->tokenCount_ != nullptr;};
+        void deleteTokenCount() { this->tokenCount_ = nullptr;};
+        inline int32_t getTokenCount() const { DARABONBA_PTR_GET_DEFAULT(tokenCount_, 0) };
+        inline Trigger& setTokenCount(int32_t tokenCount) { DARABONBA_PTR_SET_VALUE(tokenCount_, tokenCount) };
+
+
+      protected:
+        // The time interval after which extraction is triggered. Timing starts when the server receives the earliest message to be extracted in the same session. Subsequent messages do not reset the timer. Extraction is not triggered if there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.
+        shared_ptr<int32_t> intervalSeconds_ {};
+        // The threshold for the cumulative number of messages to be extracted in the same session. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.
+        shared_ptr<int32_t> messageCount_ {};
+        // The threshold for the cumulative number of tokens in the text of messages to be extracted in the same session. Valid values: 100 to 500,000. Default value: 5,000.
+        shared_ptr<int32_t> tokenCount_ {};
+      };
+
       class Strategy : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Strategy& obj) { 
@@ -110,9 +167,9 @@ namespace Models
 
 
       protected:
-        // The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
+        // The custom extraction requirements used to limit the content to be retained. If a conflict occurs with the memory store extraction instruction, this rule takes precedence. Non-empty instructions are not supported for the auto type.
         shared_ptr<string> instruction_ {};
-        // type
+        // The type of the memory extraction strategy. Valid values: auto (automatic extraction, which currently generates semantic memories), semantic (semantic memory), skill (skill memory), user_profile (user preference), and session_summary (session summary).
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
@@ -120,7 +177,7 @@ namespace Models
 
       virtual bool empty() const override { return this->createdAt_ == nullptr
         && this->description_ == nullptr && this->enabled_ == nullptr && this->memoryStoreId_ == nullptr && this->name_ == nullptr && this->ruleId_ == nullptr
-        && this->strategy_ == nullptr && this->updatedAt_ == nullptr; };
+        && this->strategy_ == nullptr && this->trigger_ == nullptr && this->updatedAt_ == nullptr; };
       // createdAt Field Functions 
       bool hasCreatedAt() const { return this->createdAt_ != nullptr;};
       void deleteCreatedAt() { this->createdAt_ = nullptr;};
@@ -172,6 +229,15 @@ namespace Models
       inline Data& setStrategy(Data::Strategy && strategy) { DARABONBA_PTR_SET_RVALUE(strategy_, strategy) };
 
 
+      // trigger Field Functions 
+      bool hasTrigger() const { return this->trigger_ != nullptr;};
+      void deleteTrigger() { this->trigger_ = nullptr;};
+      inline const Data::Trigger & getTrigger() const { DARABONBA_PTR_GET_CONST(trigger_, Data::Trigger) };
+      inline Data::Trigger getTrigger() { DARABONBA_PTR_GET(trigger_, Data::Trigger) };
+      inline Data& setTrigger(const Data::Trigger & trigger) { DARABONBA_PTR_SET_VALUE(trigger_, trigger) };
+      inline Data& setTrigger(Data::Trigger && trigger) { DARABONBA_PTR_SET_RVALUE(trigger_, trigger) };
+
+
       // updatedAt Field Functions 
       bool hasUpdatedAt() const { return this->updatedAt_ != nullptr;};
       void deleteUpdatedAt() { this->updatedAt_ = nullptr;};
@@ -180,33 +246,35 @@ namespace Models
 
 
     protected:
-      // createdAt
+      // The creation time in RFC 3339 format with a time zone.
       // 
       // This parameter is required.
       shared_ptr<string> createdAt_ {};
-      // description
+      // The description of the memory rule. The description can be up to 1,024 characters in length.
       shared_ptr<string> description_ {};
-      // enabled
+      // Specifies whether the rule is enabled.
       // 
       // This parameter is required.
       shared_ptr<bool> enabled_ {};
-      // memoryStoreId
+      // The unique identifier of the memory store.
       // 
       // This parameter is required.
       shared_ptr<string> memoryStoreId_ {};
-      // name
+      // The name of the memory rule. The name must be 1 to 128 characters in length.
       // 
       // This parameter is required.
       shared_ptr<string> name_ {};
-      // ruleId
+      // The unique ID of the memory rule.
       // 
       // This parameter is required.
       shared_ptr<string> ruleId_ {};
-      // strategy
+      // The memory extraction strategy, including the strategy type and custom extraction requirements.
       // 
       // This parameter is required.
       shared_ptr<Data::Strategy> strategy_ {};
-      // updatedAt
+      // The custom conditions returned after default values are populated. Extraction is triggered when any condition is met. This field is not returned when the system default policy is used.
+      shared_ptr<Data::Trigger> trigger_ {};
+      // The last update time in RFC 3339 format with a time zone.
       // 
       // This parameter is required.
       shared_ptr<string> updatedAt_ {};
@@ -259,17 +327,17 @@ namespace Models
 
 
   protected:
-    // code
+    // The code returned for the request.
     shared_ptr<string> code_ {};
-    // data
+    // The processing result of the request.
     shared_ptr<UpdateMemoryRuleResponseBody::Data> data_ {};
-    // httpStatusCode
+    // The HTTP status code returned for the request.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // message
+    // The description of the request processing result.
     shared_ptr<string> message_ {};
-    // requestId
+    // The unique identifier of the request. Provide this value when troubleshooting API call issues.
     shared_ptr<string> requestId_ {};
-    // success
+    // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
   };
 

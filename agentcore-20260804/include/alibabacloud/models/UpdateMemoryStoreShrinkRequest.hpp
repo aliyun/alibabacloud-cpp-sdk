@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The update memory store request.
+    // The request to update a memory store.
     // 
     // This parameter is required.
     shared_ptr<string> bodyShrink_ {};

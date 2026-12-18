@@ -133,9 +133,9 @@ namespace Models
 
 
       protected:
-        // When set to SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When set to AllAuthorized, pass an empty array or omit this field.
+        // When set to SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When set to AllAuthorized, pass an empty array or omit this parameter.
         shared_ptr<vector<string>> departmentIds_ {};
-        // AllAuthorized: the full authorized scope, limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. A valid mode must be provided and verified by the backend when explicitly submitting syncScope.
+        // AllAuthorized: the full authorization scope, limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. A valid mode must be provided and verified by the backend when syncScope is explicitly submitted.
         shared_ptr<string> mode_ {};
       };
 
@@ -197,13 +197,13 @@ namespace Models
 
 
       protected:
-        // The SAML binding type, such as HTTP-Redirect or HTTP-POST. This parameter is required for manual configuration. The query returns the short name.
+        // Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual input. Queries return the short name.
         shared_ptr<string> bindingType_ {};
-        // Required when manually filled in. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
+        // Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
         shared_ptr<string> entityId_ {};
-        // Required when manually filled in. It must be an absolute HTTPS URL without user credentials and fragments.
+        // Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.
         shared_ptr<string> loginUrl_ {};
-        // The list of IdP signing certificates. A non-empty array is required for manual configuration. Use PEM X.509 certificate text. The system validates the current validity period. A maximum of two unique certificates are allowed.
+        // A non-empty array is required for manual input. Use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
         shared_ptr<vector<string>> x509Certificates_ {};
       };
 
@@ -329,33 +329,34 @@ namespace Models
 
 
       protected:
-        // The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        // The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
         shared_ptr<string> authorizationEndpoint_ {};
-        // The client authentication method. Default value: client_secret_post. If the value is none, PKCE must be enabled.
+        // Default value: client_secret_post. If the value is none, PKCE must be enabled.
         shared_ptr<string> clientAuthMethod_ {};
         // The client identifier registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.
         shared_ptr<string> clientId_ {};
-        // The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually specified endpoints.
+        // The absolute HTTPS discovery endpoint. This is mutually exclusive with manually entered endpoints.
         shared_ptr<string> discoveryEndpoint_ {};
         // The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.
         shared_ptr<string> issuer_ {};
-        // The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        // The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
         shared_ptr<string> jwksUri_ {};
-        // Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.
+        // Default value: true. This parameter must be set to true when no client authentication is used.
         shared_ptr<bool> pkceRequired_ {};
-        // The array of scopes. The array must contain openid. Default values: openid, profile, and email.
+        // An array of strings that must include openid. Default values: openid, profile, and email.
         shared_ptr<vector<string>> scopes_ {};
-        // The claim name in the ID token used to match the SCIM externalId. If omitted during initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. In query results, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.
+        // The name of the claim in the ID token used to match the SCIM externalId. If omitted during initial configuration, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. The value must be non-empty and cannot contain whitespace characters. In queries, the oidc field returns the saved value, and the oidcConfiguration field returns the actual upstream value, which may be empty.
         shared_ptr<string> ssoMappingClaim_ {};
-        // The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.
+        // The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
         shared_ptr<string> tokenEndpoint_ {};
-        // The optional absolute HTTPS URL in manual mode. Do not specify this parameter in discovery mode.
+        // The absolute HTTPS URL optional for manual mode. Do not specify this parameter in discovery mode.
         shared_ptr<string> userinfoEndpoint_ {};
       };
 
       class Metadata : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Metadata& obj) { 
+          DARABONBA_PTR_TO_JSON(agentId, agentId_);
           DARABONBA_PTR_TO_JSON(appId, appId_);
           DARABONBA_PTR_TO_JSON(appKey, appKey_);
           DARABONBA_PTR_TO_JSON(binding, binding_);
@@ -363,8 +364,10 @@ namespace Models
           DARABONBA_PTR_TO_JSON(corpId, corpId_);
           DARABONBA_PTR_TO_JSON(entityId, entityId_);
           DARABONBA_PTR_TO_JSON(loginUrl, loginUrl_);
+          DARABONBA_PTR_TO_JSON(proxyUrl, proxyUrl_);
         };
         friend void from_json(const Darabonba::Json& j, Metadata& obj) { 
+          DARABONBA_PTR_FROM_JSON(agentId, agentId_);
           DARABONBA_PTR_FROM_JSON(appId, appId_);
           DARABONBA_PTR_FROM_JSON(appKey, appKey_);
           DARABONBA_PTR_FROM_JSON(binding, binding_);
@@ -372,6 +375,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(corpId, corpId_);
           DARABONBA_PTR_FROM_JSON(entityId, entityId_);
           DARABONBA_PTR_FROM_JSON(loginUrl, loginUrl_);
+          DARABONBA_PTR_FROM_JSON(proxyUrl, proxyUrl_);
         };
         Metadata() = default ;
         Metadata(const Metadata &) = default ;
@@ -384,9 +388,16 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->appId_ == nullptr
-        && this->appKey_ == nullptr && this->binding_ == nullptr && this->certificates_ == nullptr && this->corpId_ == nullptr && this->entityId_ == nullptr
-        && this->loginUrl_ == nullptr; };
+        virtual bool empty() const override { return this->agentId_ == nullptr
+        && this->appId_ == nullptr && this->appKey_ == nullptr && this->binding_ == nullptr && this->certificates_ == nullptr && this->corpId_ == nullptr
+        && this->entityId_ == nullptr && this->loginUrl_ == nullptr && this->proxyUrl_ == nullptr; };
+        // agentId Field Functions 
+        bool hasAgentId() const { return this->agentId_ != nullptr;};
+        void deleteAgentId() { this->agentId_ = nullptr;};
+        inline string getAgentId() const { DARABONBA_PTR_GET_DEFAULT(agentId_, "") };
+        inline Metadata& setAgentId(string agentId) { DARABONBA_PTR_SET_VALUE(agentId_, agentId) };
+
+
         // appId Field Functions 
         bool hasAppId() const { return this->appId_ != nullptr;};
         void deleteAppId() { this->appId_ = nullptr;};
@@ -436,7 +447,16 @@ namespace Models
         inline Metadata& setLoginUrl(string loginUrl) { DARABONBA_PTR_SET_VALUE(loginUrl_, loginUrl) };
 
 
+        // proxyUrl Field Functions 
+        bool hasProxyUrl() const { return this->proxyUrl_ != nullptr;};
+        void deleteProxyUrl() { this->proxyUrl_ = nullptr;};
+        inline string getProxyUrl() const { DARABONBA_PTR_GET_DEFAULT(proxyUrl_, "") };
+        inline Metadata& setProxyUrl(string proxyUrl) { DARABONBA_PTR_SET_VALUE(proxyUrl_, proxyUrl) };
+
+
       protected:
+        // The identifier of the self-built application used by WeCom.
+        shared_ptr<string> agentId_ {};
         // The App ID of the Lark application. Required when the binding type is Feishu.
         shared_ptr<string> appId_ {};
         // The AppKey of the DingTalk application. Required when the binding type is DingTalk.
@@ -447,10 +467,12 @@ namespace Models
         shared_ptr<string> certificates_ {};
         // The CorpId of the DingTalk enterprise. Required when the binding type is DingTalk.
         shared_ptr<string> corpId_ {};
-        // Required when manually filled in. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
+        // Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
         shared_ptr<string> entityId_ {};
-        // Required when manually filled in. It must be an absolute HTTPS URL without user credentials and fragments.
+        // Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.
         shared_ptr<string> loginUrl_ {};
+        // The HTTP or HTTPS address of the customer\"s self-built proxy, used to call WeCom APIs.
+        shared_ptr<string> proxyUrl_ {};
       };
 
       class Configuration : public Darabonba::Model {
@@ -509,13 +531,13 @@ namespace Models
 
 
       protected:
-        // The SAML binding type, such as HTTP-Redirect or HTTP-POST. This parameter is required for manual configuration. The query returns the short name.
+        // Valid values: HTTP-Redirect and HTTP-POST. This field is required for manual input. Queries return the short name.
         shared_ptr<string> bindingType_ {};
-        // Required when manually filled in. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
+        // Required when manually entered. It must be non-empty and no more than 2048 characters. Existing configurations do not support replacement. It is different from our Entity ID queried by the SP.
         shared_ptr<string> entityId_ {};
-        // Required when manually filled in. It must be an absolute HTTPS URL without user credentials and fragments.
+        // Required when manually entered. It must be an absolute HTTPS URL without user credentials and fragments.
         shared_ptr<string> loginUrl_ {};
-        // The actual SSO logon status of AgentIdentity. The actual switch value is Enabled or Disabled, which is not equivalent to the expected loginEnabled value saved in AC.
+        // The actual switch value. Valid values: Enabled and Disabled. This value is not equivalent to the expected loginEnabled value saved in AC.
         shared_ptr<string> ssoStatus_ {};
       };
 
@@ -639,33 +661,33 @@ namespace Models
 
 
     protected:
-      // The actual upstream configuration. The actual SAML configuration is read on demand only in GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
+      // The actual SAML configuration is read back on demand only by GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
       shared_ptr<Items::Configuration> configuration_ {};
-      // The creation time in UTC format based on RFC 3339.
+      // The creation time in UTC format compliant with RFC 3339.
       shared_ptr<string> createdAt_ {};
       // The event subscription callback URL. You must configure this URL in the application of the external identity provider to receive organization change events. An empty string is returned when the user pool is not activated.
       shared_ptr<string> eventSubscriptionCallbackUrl_ {};
       // The type of the external identity provider. Valid values: DingTalk and Feishu.
       shared_ptr<string> identityProviderType_ {};
-      // The logon callback URL. You must configure this URL in the application of the external identity provider. An empty string is returned when the user pool is not activated.
+      // The login callback URL. You must configure this URL in the application of the external identity provider. An empty string is returned when the user pool is not activated.
       shared_ptr<string> loginCallbackUrl_ {};
       // Specifies whether workspace users are allowed to log on through this external identity provider.
       shared_ptr<bool> loginEnabled_ {};
       // The application configuration of the external identity provider. Application secret configurations are not returned.
       shared_ptr<Items::Metadata> metadata_ {};
-      // The security summary of the expected configuration. It does not contain credentials. The original SAML fields and meanings are retained.
+      // The security summary of the expected configuration. Credentials are not included. The original SAML fields and meanings are retained.
       shared_ptr<Items::Oidc> oidc_ {};
       // Currently, only SAML is supported. It may not be returned when no valid configuration is saved. OIDC placeholder initialization is not supported.
       shared_ptr<string> protocol_ {};
-      // The input supports either XML or complete manual entry. The query returns the standardized configuration and does not echo the original XML. It can be omitted when not configured.
+      // Supports either XML input or complete manual input. Queries return the standardized configuration and do not echo the original XML. This field can be omitted if not configured.
       shared_ptr<Items::Saml> saml_ {};
-      // The binding status. Valid values: CONFIGURED (the configuration is accepted, waiting for the user pool to be activated), SYNCING (synchronizing organization members), SYNCED (organization member synchronization is completed), READY (the binding is in effect), SYNC_FAILED (organization member synchronization failed), UPDATING (updating the configuration), UPDATE_FAILED (configuration update failed), DISCONNECTING (disconnecting), and DISCONNECT_FAILED (disconnection failed).
+      // The binding status. Valid values: CONFIGURED (the configuration is accepted and waiting for the user pool to be activated), SYNCING (synchronizing organization members), SYNCED (organization member synchronization is completed), READY (the binding is in effect), SYNC_FAILED (organization member synchronization failed), UPDATING (updating the configuration), UPDATE_FAILED (configuration update failed), DISCONNECTING (disconnecting), and DISCONNECT_FAILED (disconnection failed).
       shared_ptr<string> status_ {};
-      // Specifies whether organization member synchronization is enabled. When enabled, organization members are synchronized as workspace users from this external identity provider.
+      // Specifies whether organization member synchronization is enabled. When enabled, organization members are synchronized as workspace users by this external identity provider.
       shared_ptr<bool> syncEnabled_ {};
-      // Follows the department-based sync scope definition. If omitted during creation, it defaults to AllAuthorized, and the first vendor sync is determined by syncOnBind. If omitted or null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full sync.
+      // Follows the department-based sync scope definition. If omitted during creation, it defaults to AllAuthorized, and the first vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger full synchronization.
       shared_ptr<Items::SyncScope> syncScope_ {};
-      // The time of the last modification in UTC format based on RFC 3339.
+      // The time of the last modification in UTC format compliant with RFC 3339.
       shared_ptr<string> updatedAt_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};
@@ -746,11 +768,11 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The list of external identity providers.
     shared_ptr<vector<ListIdentityProvidersResponseBody::Items>> items_ {};
-    // The maximum number of records per page for this query.
+    // The maximum number of records per page that takes effect in this query.
     shared_ptr<int32_t> maxResults_ {};
     // The response message. Returns an error description when the request fails.
     shared_ptr<string> message_ {};
-    // The token for the next page. Empty if there is no next page.
+    // The cursor for the next page. Empty when there is no next page.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -56,6 +56,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(name, name_);
         DARABONBA_PTR_TO_JSON(ruleId, ruleId_);
         DARABONBA_PTR_TO_JSON(strategy, strategy_);
+        DARABONBA_PTR_TO_JSON(trigger, trigger_);
         DARABONBA_PTR_TO_JSON(updatedAt, updatedAt_);
       };
       friend void from_json(const Darabonba::Json& j, Items& obj) { 
@@ -66,6 +67,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(name, name_);
         DARABONBA_PTR_FROM_JSON(ruleId, ruleId_);
         DARABONBA_PTR_FROM_JSON(strategy, strategy_);
+        DARABONBA_PTR_FROM_JSON(trigger, trigger_);
         DARABONBA_PTR_FROM_JSON(updatedAt, updatedAt_);
       };
       Items() = default ;
@@ -79,6 +81,61 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class Trigger : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Trigger& obj) { 
+          DARABONBA_PTR_TO_JSON(intervalSeconds, intervalSeconds_);
+          DARABONBA_PTR_TO_JSON(messageCount, messageCount_);
+          DARABONBA_PTR_TO_JSON(tokenCount, tokenCount_);
+        };
+        friend void from_json(const Darabonba::Json& j, Trigger& obj) { 
+          DARABONBA_PTR_FROM_JSON(intervalSeconds, intervalSeconds_);
+          DARABONBA_PTR_FROM_JSON(messageCount, messageCount_);
+          DARABONBA_PTR_FROM_JSON(tokenCount, tokenCount_);
+        };
+        Trigger() = default ;
+        Trigger(const Trigger &) = default ;
+        Trigger(Trigger &&) = default ;
+        Trigger(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Trigger() = default ;
+        Trigger& operator=(const Trigger &) = default ;
+        Trigger& operator=(Trigger &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->intervalSeconds_ == nullptr
+        && this->messageCount_ == nullptr && this->tokenCount_ == nullptr; };
+        // intervalSeconds Field Functions 
+        bool hasIntervalSeconds() const { return this->intervalSeconds_ != nullptr;};
+        void deleteIntervalSeconds() { this->intervalSeconds_ = nullptr;};
+        inline int32_t getIntervalSeconds() const { DARABONBA_PTR_GET_DEFAULT(intervalSeconds_, 0) };
+        inline Trigger& setIntervalSeconds(int32_t intervalSeconds) { DARABONBA_PTR_SET_VALUE(intervalSeconds_, intervalSeconds) };
+
+
+        // messageCount Field Functions 
+        bool hasMessageCount() const { return this->messageCount_ != nullptr;};
+        void deleteMessageCount() { this->messageCount_ = nullptr;};
+        inline int32_t getMessageCount() const { DARABONBA_PTR_GET_DEFAULT(messageCount_, 0) };
+        inline Trigger& setMessageCount(int32_t messageCount) { DARABONBA_PTR_SET_VALUE(messageCount_, messageCount) };
+
+
+        // tokenCount Field Functions 
+        bool hasTokenCount() const { return this->tokenCount_ != nullptr;};
+        void deleteTokenCount() { this->tokenCount_ = nullptr;};
+        inline int32_t getTokenCount() const { DARABONBA_PTR_GET_DEFAULT(tokenCount_, 0) };
+        inline Trigger& setTokenCount(int32_t tokenCount) { DARABONBA_PTR_SET_VALUE(tokenCount_, tokenCount) };
+
+
+      protected:
+        // The time interval for triggering extraction. Timing starts when the server receives the earliest message to be extracted in the same session, and extraction is triggered when the specified interval is reached. Subsequent messages do not reset the timer. Extraction is not triggered when there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value for custom settings: 20.
+        shared_ptr<int32_t> intervalSeconds_ {};
+        // The threshold for the number of messages to be extracted in the same session. Extraction is triggered when the cumulative number of messages reaches this value. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value for custom settings: 6.
+        shared_ptr<int32_t> messageCount_ {};
+        // The threshold for the number of tokens in the text of messages to be extracted in the same session. Extraction is triggered when the cumulative number of tokens reaches this value. Valid values: 100 to 500,000. Default value for custom settings: 5,000.
+        shared_ptr<int32_t> tokenCount_ {};
+      };
+
       class Strategy : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Strategy& obj) { 
@@ -117,9 +174,14 @@ namespace Models
 
 
       protected:
-        // The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
+        // The custom extraction requirements used to restrict the content to be retained. If a conflict occurs with the memory store extraction instruction, the settings of this rule prevail. The auto type does not support non-empty instructions.
         shared_ptr<string> instruction_ {};
-        // type
+        // The type of the memory extraction strategy. Valid values:
+        // - auto: Automatic extraction, which currently generates semantic memories.
+        // - semantic: Semantic memory.
+        // - skill: Skill memory.
+        // - user_profile: User preference.
+        // - session_summary: Session summary.
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
@@ -127,7 +189,7 @@ namespace Models
 
       virtual bool empty() const override { return this->createdAt_ == nullptr
         && this->description_ == nullptr && this->enabled_ == nullptr && this->memoryStoreId_ == nullptr && this->name_ == nullptr && this->ruleId_ == nullptr
-        && this->strategy_ == nullptr && this->updatedAt_ == nullptr; };
+        && this->strategy_ == nullptr && this->trigger_ == nullptr && this->updatedAt_ == nullptr; };
       // createdAt Field Functions 
       bool hasCreatedAt() const { return this->createdAt_ != nullptr;};
       void deleteCreatedAt() { this->createdAt_ = nullptr;};
@@ -179,6 +241,15 @@ namespace Models
       inline Items& setStrategy(Items::Strategy && strategy) { DARABONBA_PTR_SET_RVALUE(strategy_, strategy) };
 
 
+      // trigger Field Functions 
+      bool hasTrigger() const { return this->trigger_ != nullptr;};
+      void deleteTrigger() { this->trigger_ = nullptr;};
+      inline const Items::Trigger & getTrigger() const { DARABONBA_PTR_GET_CONST(trigger_, Items::Trigger) };
+      inline Items::Trigger getTrigger() { DARABONBA_PTR_GET(trigger_, Items::Trigger) };
+      inline Items& setTrigger(const Items::Trigger & trigger) { DARABONBA_PTR_SET_VALUE(trigger_, trigger) };
+      inline Items& setTrigger(Items::Trigger && trigger) { DARABONBA_PTR_SET_RVALUE(trigger_, trigger) };
+
+
       // updatedAt Field Functions 
       bool hasUpdatedAt() const { return this->updatedAt_ != nullptr;};
       void deleteUpdatedAt() { this->updatedAt_ = nullptr;};
@@ -187,33 +258,35 @@ namespace Models
 
 
     protected:
-      // createdAt
+      // The time when the rule was created. The time is displayed in the RFC 3339 format with a time zone.
       // 
       // This parameter is required.
       shared_ptr<string> createdAt_ {};
-      // description
+      // The description of the memory rule. The description can be up to 1,024 characters in length.
       shared_ptr<string> description_ {};
-      // enabled
+      // Specifies whether the rule is enabled.
       // 
       // This parameter is required.
       shared_ptr<bool> enabled_ {};
-      // memoryStoreId
+      // The unique ID of the memory store.
       // 
       // This parameter is required.
       shared_ptr<string> memoryStoreId_ {};
-      // name
+      // The name of the memory rule. The name must be 1 to 128 characters in length.
       // 
       // This parameter is required.
       shared_ptr<string> name_ {};
-      // ruleId
+      // The unique ID of the memory rule.
       // 
       // This parameter is required.
       shared_ptr<string> ruleId_ {};
-      // strategy
+      // The memory extraction strategy, including the strategy type and custom extraction requirements.
       // 
       // This parameter is required.
       shared_ptr<Items::Strategy> strategy_ {};
-      // updatedAt
+      // The custom conditions with default values filled in. Extraction is triggered when any condition is met. This field is not returned when the system default strategy is used.
+      shared_ptr<Items::Trigger> trigger_ {};
+      // The time when the rule was last updated. The time is displayed in the RFC 3339 format with a time zone.
       // 
       // This parameter is required.
       shared_ptr<string> updatedAt_ {};
@@ -288,23 +361,23 @@ namespace Models
 
 
   protected:
-    // code
+    // The result code of the request.
     shared_ptr<string> code_ {};
-    // httpStatusCode
+    // The HTTP status code corresponding to the request processing result.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // items
+    // The records on the current page.
     shared_ptr<vector<ListMemoryRulesResponseBody::Items>> items_ {};
-    // maxResults
+    // The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.
     shared_ptr<int32_t> maxResults_ {};
-    // message
+    // The description of the request processing result.
     shared_ptr<string> message_ {};
-    // nextToken
+    // The token for the next page. If this parameter is not returned, no more results exist.
     shared_ptr<string> nextToken_ {};
-    // requestId
+    // The unique ID of the request. You can provide this value when troubleshooting call issues.
     shared_ptr<string> requestId_ {};
-    // success
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // totalCount
+    // The total number of records that meet the filter conditions. This field may be empty if statistics are not provided.
     shared_ptr<int64_t> totalCount_ {};
   };
 

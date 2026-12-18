@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The JSON request body.
+    // The request body for this operation.
     // 
     // This parameter is required.
     shared_ptr<string> bodyShrink_ {};

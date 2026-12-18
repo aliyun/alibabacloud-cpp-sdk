@@ -99,28 +99,38 @@ namespace Models
 
 
       protected:
-        // When set to SelectedDepartments, it must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When set to AllAuthorized, pass an empty array or omit this parameter.
+        // When the mode is SelectedDepartments, the list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
         shared_ptr<vector<string>> departmentIds_ {};
-        // AllAuthorized: the full authorized scope, subject to the application address book authorization limits. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, a valid mode must be provided and is verified by the backend.
+        // AllAuthorized: the full authorized scope, which is limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
         shared_ptr<string> mode_ {};
       };
 
       class Metadata : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Metadata& obj) { 
+          DARABONBA_PTR_TO_JSON(agentId, agentId_);
           DARABONBA_PTR_TO_JSON(appId, appId_);
           DARABONBA_PTR_TO_JSON(appKey, appKey_);
           DARABONBA_PTR_TO_JSON(appSecret, appSecret_);
+          DARABONBA_PTR_TO_JSON(callbackToken, callbackToken_);
+          DARABONBA_PTR_TO_JSON(contactSyncSecret, contactSyncSecret_);
           DARABONBA_PTR_TO_JSON(corpId, corpId_);
+          DARABONBA_PTR_TO_JSON(encodingAesKey, encodingAesKey_);
           DARABONBA_PTR_TO_JSON(encryptKey, encryptKey_);
+          DARABONBA_PTR_TO_JSON(proxyUrl, proxyUrl_);
           DARABONBA_PTR_TO_JSON(verificationToken, verificationToken_);
         };
         friend void from_json(const Darabonba::Json& j, Metadata& obj) { 
+          DARABONBA_PTR_FROM_JSON(agentId, agentId_);
           DARABONBA_PTR_FROM_JSON(appId, appId_);
           DARABONBA_PTR_FROM_JSON(appKey, appKey_);
           DARABONBA_PTR_FROM_JSON(appSecret, appSecret_);
+          DARABONBA_PTR_FROM_JSON(callbackToken, callbackToken_);
+          DARABONBA_PTR_FROM_JSON(contactSyncSecret, contactSyncSecret_);
           DARABONBA_PTR_FROM_JSON(corpId, corpId_);
+          DARABONBA_PTR_FROM_JSON(encodingAesKey, encodingAesKey_);
           DARABONBA_PTR_FROM_JSON(encryptKey, encryptKey_);
+          DARABONBA_PTR_FROM_JSON(proxyUrl, proxyUrl_);
           DARABONBA_PTR_FROM_JSON(verificationToken, verificationToken_);
         };
         Metadata() = default ;
@@ -134,8 +144,16 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->appId_ == nullptr
-        && this->appKey_ == nullptr && this->appSecret_ == nullptr && this->corpId_ == nullptr && this->encryptKey_ == nullptr && this->verificationToken_ == nullptr; };
+        virtual bool empty() const override { return this->agentId_ == nullptr
+        && this->appId_ == nullptr && this->appKey_ == nullptr && this->appSecret_ == nullptr && this->callbackToken_ == nullptr && this->contactSyncSecret_ == nullptr
+        && this->corpId_ == nullptr && this->encodingAesKey_ == nullptr && this->encryptKey_ == nullptr && this->proxyUrl_ == nullptr && this->verificationToken_ == nullptr; };
+        // agentId Field Functions 
+        bool hasAgentId() const { return this->agentId_ != nullptr;};
+        void deleteAgentId() { this->agentId_ = nullptr;};
+        inline string getAgentId() const { DARABONBA_PTR_GET_DEFAULT(agentId_, "") };
+        inline Metadata& setAgentId(string agentId) { DARABONBA_PTR_SET_VALUE(agentId_, agentId) };
+
+
         // appId Field Functions 
         bool hasAppId() const { return this->appId_ != nullptr;};
         void deleteAppId() { this->appId_ = nullptr;};
@@ -157,6 +175,20 @@ namespace Models
         inline Metadata& setAppSecret(string appSecret) { DARABONBA_PTR_SET_VALUE(appSecret_, appSecret) };
 
 
+        // callbackToken Field Functions 
+        bool hasCallbackToken() const { return this->callbackToken_ != nullptr;};
+        void deleteCallbackToken() { this->callbackToken_ = nullptr;};
+        inline string getCallbackToken() const { DARABONBA_PTR_GET_DEFAULT(callbackToken_, "") };
+        inline Metadata& setCallbackToken(string callbackToken) { DARABONBA_PTR_SET_VALUE(callbackToken_, callbackToken) };
+
+
+        // contactSyncSecret Field Functions 
+        bool hasContactSyncSecret() const { return this->contactSyncSecret_ != nullptr;};
+        void deleteContactSyncSecret() { this->contactSyncSecret_ = nullptr;};
+        inline string getContactSyncSecret() const { DARABONBA_PTR_GET_DEFAULT(contactSyncSecret_, "") };
+        inline Metadata& setContactSyncSecret(string contactSyncSecret) { DARABONBA_PTR_SET_VALUE(contactSyncSecret_, contactSyncSecret) };
+
+
         // corpId Field Functions 
         bool hasCorpId() const { return this->corpId_ != nullptr;};
         void deleteCorpId() { this->corpId_ = nullptr;};
@@ -164,11 +196,25 @@ namespace Models
         inline Metadata& setCorpId(string corpId) { DARABONBA_PTR_SET_VALUE(corpId_, corpId) };
 
 
+        // encodingAesKey Field Functions 
+        bool hasEncodingAesKey() const { return this->encodingAesKey_ != nullptr;};
+        void deleteEncodingAesKey() { this->encodingAesKey_ = nullptr;};
+        inline string getEncodingAesKey() const { DARABONBA_PTR_GET_DEFAULT(encodingAesKey_, "") };
+        inline Metadata& setEncodingAesKey(string encodingAesKey) { DARABONBA_PTR_SET_VALUE(encodingAesKey_, encodingAesKey) };
+
+
         // encryptKey Field Functions 
         bool hasEncryptKey() const { return this->encryptKey_ != nullptr;};
         void deleteEncryptKey() { this->encryptKey_ = nullptr;};
         inline string getEncryptKey() const { DARABONBA_PTR_GET_DEFAULT(encryptKey_, "") };
         inline Metadata& setEncryptKey(string encryptKey) { DARABONBA_PTR_SET_VALUE(encryptKey_, encryptKey) };
+
+
+        // proxyUrl Field Functions 
+        bool hasProxyUrl() const { return this->proxyUrl_ != nullptr;};
+        void deleteProxyUrl() { this->proxyUrl_ = nullptr;};
+        inline string getProxyUrl() const { DARABONBA_PTR_GET_DEFAULT(proxyUrl_, "") };
+        inline Metadata& setProxyUrl(string proxyUrl) { DARABONBA_PTR_SET_VALUE(proxyUrl_, proxyUrl) };
 
 
         // verificationToken Field Functions 
@@ -179,17 +225,27 @@ namespace Models
 
 
       protected:
-        // The App ID of the Lark application. Required when the binding type is Feishu.
+        // The identifier of the custom application used by WeCom. This parameter is required when creating a WeCom binding.
+        shared_ptr<string> agentId_ {};
+        // The App ID of the Lark application. This parameter is required when the binding type is Feishu.
         shared_ptr<string> appId_ {};
-        // The AppKey of the DingTalk application. Required when the binding type is DingTalk.
+        // The AppKey of the DingTalk application. This parameter is required when the binding type is DingTalk.
         shared_ptr<string> appKey_ {};
-        // Required. The secret of the external identity provider application. Used only for writing. This field is not returned by query operations.
+        // Required. The secret of the external identity provider application. This parameter is used only for writing and is not returned by query operations.
         shared_ptr<string> appSecret_ {};
-        // The CorpId of the DingTalk enterprise. Required when the binding type is DingTalk.
+        // The signature verification token for the WeCom address book event server. This parameter is required when WeCom incremental synchronization is enabled. This is a sensitive input and is not echoed in the response.
+        shared_ptr<string> callbackToken_ {};
+        // The secret for WeCom address book synchronization. This parameter is required when creating a WeCom binding. This is a sensitive input and is not echoed in the response.
+        shared_ptr<string> contactSyncSecret_ {};
+        // The CorpId of the DingTalk enterprise. This parameter is required when the binding type is DingTalk.
         shared_ptr<string> corpId_ {};
-        // The data encryption key for event subscription. The value must be the same as that configured in the external identity provider application. Used only for writing. This field is not returned by query operations.
+        // The 43-character message encryption key for the WeCom address book event server. This parameter is required when WeCom incremental synchronization is enabled. This is a sensitive input and is not echoed in the response.
+        shared_ptr<string> encodingAesKey_ {};
+        // The data encryption key for event subscription. The value must be consistent with the configuration in the external identity provider application. This parameter is used only for writing and is not returned by query operations.
         shared_ptr<string> encryptKey_ {};
-        // The verification token for event subscription. The value must be the same as that configured in the external identity provider application. Used only for writing. This field is not returned by query operations.
+        // The HTTP or HTTPS address of the customer-built proxy used to call the WeCom API. This parameter is required when creating a WeCom binding.
+        shared_ptr<string> proxyUrl_ {};
+        // The verification token for event subscription. The value must be consistent with the configuration in the external identity provider application. This parameter is used only for writing and is not returned by query operations.
         shared_ptr<string> verificationToken_ {};
       };
 
@@ -246,15 +302,15 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> identityProviderType_ {};
-      // Specifies whether to allow workspace users to log on through this external identity provider.
+      // Specifies whether to allow workspace users to log on through the external identity provider.
       shared_ptr<bool> loginEnabled_ {};
       // The application configuration of the external identity provider. When binding DingTalk, you must provide appKey, appSecret, and corpId. When binding Lark, you must provide appId and appSecret.
       shared_ptr<Body::Metadata> metadata_ {};
-      // Specifies whether to enable organization member synchronization. When enabled, organization members are synchronized as workspace users by this external identity provider.
+      // Specifies whether to enable organization member synchronization. When enabled, organization members are synchronized as workspace users by the external identity provider.
       shared_ptr<bool> syncEnabled_ {};
-      // Controls the initial synchronization when binding DingTalk or Lark. If omitted or set to null, the default value is true. If set to false, only the configuration is saved, and synchronization is explicitly triggered later. CustomSSO does not use the vendor pull pipeline.
+      // Controls the initial synchronization when DingTalk or Lark is bound. If omitted or set to null, the default value is true. If set to false, only the configuration is saved, and synchronization is explicitly triggered later. CustomSSO does not use the vendor pull channel.
       shared_ptr<bool> syncOnBind_ {};
-      // Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized, and the initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically perform full synchronization.
+      // Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.
       shared_ptr<Body::SyncScope> syncScope_ {};
     };
 
@@ -269,7 +325,7 @@ namespace Models
 
 
   protected:
-    // The request content for binding an external identity provider.
+    // The request body for binding an external identity provider.
     shared_ptr<CreateIdentityProviderRequest::Body> body_ {};
   };
 

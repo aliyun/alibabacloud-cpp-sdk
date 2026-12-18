@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // Filters the rules by enabled status.
+    // Specifies whether the rule is enabled.
     shared_ptr<bool> enabled_ {};
-    // The maximum number of records per page.
+    // The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.
     shared_ptr<int32_t> maxResults_ {};
-    // nameLike
+    // The keyword used for fuzzy filtering by name.
     shared_ptr<string> nameLike_ {};
-    // The pagination token returned for the same resource and filter conditions.
+    // The token for the next page. Omit this parameter for the first query. To query the next page, use the value returned in the previous response and keep other filter conditions unchanged.
     shared_ptr<string> nextToken_ {};
   };
 

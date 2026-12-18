@@ -129,7 +129,7 @@ namespace Models
 
 
       protected:
-        // HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.
+        // The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. Required for manual entry. Queries return the short name.
         shared_ptr<string> bindingType_ {};
         // Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. Existing configurations cannot be replaced. This is different from the local entity ID queried by the service provider (SP).
         shared_ptr<string> entityId_ {};
@@ -261,9 +261,9 @@ namespace Models
 
 
       protected:
-        // The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+        // The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.
         shared_ptr<string> authorizationEndpoint_ {};
-        // The default value is client_secret_post. If the value is none, PKCE must be enabled.
+        // The client authentication method. Default value: client_secret_post. If the value is none, PKCE must be enabled.
         shared_ptr<string> clientAuthMethod_ {};
         // The client ID registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.
         shared_ptr<string> clientId_ {};
@@ -271,17 +271,17 @@ namespace Models
         shared_ptr<string> discoveryEndpoint_ {};
         // The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.
         shared_ptr<string> issuer_ {};
-        // The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+        // The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.
         shared_ptr<string> jwksUri_ {};
-        // Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.
+        // Specifies whether PKCE is enabled. Default value: true. It must be set to true when no client authentication is used.
         shared_ptr<bool> pkceRequired_ {};
-        // The string array, which must contain openid. Default values: openid, profile, and email.
+        // The string array. It must contain openid. Default values: openid, profile, and email.
         shared_ptr<vector<string>> scopes_ {};
-        // The claim name in the ID token used to match the SCIM externalId. If omitted during the initial creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. It must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.
+        // The claim name in the ID token used to match the SCIM externalId. If omitted during initial creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. It must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.
         shared_ptr<string> ssoMappingClaim_ {};
-        // The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+        // The absolute HTTPS URL required in manual entry mode. Do not specify this parameter in discovery mode.
         shared_ptr<string> tokenEndpoint_ {};
-        // The optional absolute HTTPS URL for manual mode. Do not specify this parameter in discovery mode.
+        // The optional absolute HTTPS URL in manual entry mode. Do not specify this parameter in discovery mode.
         shared_ptr<string> userinfoEndpoint_ {};
       };
 
@@ -341,13 +341,13 @@ namespace Models
 
 
       protected:
-        // HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.
+        // The SAML binding type. Valid values: HTTP-Redirect and HTTP-POST. Required for manual entry. Queries return the short name.
         shared_ptr<string> bindingType_ {};
         // Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. Existing configurations cannot be replaced. This is different from the local entity ID queried by the service provider (SP).
         shared_ptr<string> entityId_ {};
         // Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
         shared_ptr<string> loginUrl_ {};
-        // The actual switch value, which is Enabled or Disabled. This is not equivalent to the expected loginEnabled value saved in the access configuration (AC).
+        // The actual switch value. Valid values: Enabled and Disabled. This is not equivalent to the expected loginEnabled value saved in the access configuration (AC).
         shared_ptr<string> ssoStatus_ {};
       };
 
@@ -412,24 +412,24 @@ namespace Models
     protected:
       // The actual SAML configuration is read back on demand only in GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
       shared_ptr<Data::Configuration> configuration_ {};
-      // The type of the external identity provider. Valid values: DingTalk and Feishu.
+      // The external identity provider type. Valid values: DingTalk and Feishu.
       shared_ptr<string> identityProviderType_ {};
       // The security summary of the expected configuration. It does not contain credentials. The original SAML fields and meanings are retained.
       shared_ptr<Data::Oidc> oidc_ {};
-      // Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. Initialization with an OIDC placeholder is not supported.
+      // Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. OIDC placeholder initialization is not supported.
       shared_ptr<string> protocol_ {};
       // The input supports either XML or full manual entry. Queries return the standardized configuration and do not echo the original XML. This field can be omitted if it is not configured.
       shared_ptr<Data::Saml> saml_ {};
       // The status. Valid values:
-      // - CONFIGURED: The configuration is accepted and the system is waiting to activate the user pool.
+      // - CONFIGURED: The configuration is accepted and waiting for the user pool to be activated.
       // - SYNCING: Organization members are being synchronized.
-      // - SYNCED: The synchronization of organization members is complete.
+      // - SYNCED: Organization member synchronization is complete.
       // - READY: The binding is in effect.
-      // - SYNC_FAILED: The synchronization of organization members failed.
+      // - SYNC_FAILED: Organization member synchronization failed.
       // - UPDATING: The configuration is being updated.
-      // - UPDATE_FAILED: The configuration update failed.
-      // - DISCONNECTING: The unbinding is in progress.
-      // - DISCONNECT_FAILED: The unbinding failed.
+      // - UPDATE_FAILED: Configuration update failed.
+      // - DISCONNECTING: The binding is being disconnected.
+      // - DISCONNECT_FAILED: Disconnection failed.
       shared_ptr<string> status_ {};
       // The workspace ID.
       shared_ptr<string> workspaceId_ {};

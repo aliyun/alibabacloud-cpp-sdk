@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // code
+    // The result code of the request.
     shared_ptr<string> code_ {};
-    // httpStatusCode
+    // The HTTP status code of the request result.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // message
+    // The description of the request result.
     shared_ptr<string> message_ {};
-    // requestId
+    // The unique ID of the request. You can provide this value to troubleshoot call issues.
     shared_ptr<string> requestId_ {};
-    // success
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

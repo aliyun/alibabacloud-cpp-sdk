@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_UPDATEMEMORYSTORERESPONSEBODY_HPP_
 #define ALIBABACLOUD_MODELS_UPDATEMEMORYSTORERESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -47,9 +48,11 @@ namespace Models
         DARABONBA_PTR_TO_JSON(encryption, encryption_);
         DARABONBA_PTR_TO_JSON(eventCount, eventCount_);
         DARABONBA_PTR_TO_JSON(extractInstructions, extractInstructions_);
+        DARABONBA_PTR_TO_JSON(importProgress, importProgress_);
         DARABONBA_PTR_TO_JSON(memoryCount, memoryCount_);
         DARABONBA_PTR_TO_JSON(memoryStoreId, memoryStoreId_);
         DARABONBA_PTR_TO_JSON(memoryStoreName, memoryStoreName_);
+        DARABONBA_PTR_TO_JSON(source, source_);
         DARABONBA_PTR_TO_JSON(status, status_);
         DARABONBA_PTR_TO_JSON(updatedAt, updatedAt_);
         DARABONBA_PTR_TO_JSON(workspaceId, workspaceId_);
@@ -60,9 +63,11 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(encryption, encryption_);
         DARABONBA_PTR_FROM_JSON(eventCount, eventCount_);
         DARABONBA_PTR_FROM_JSON(extractInstructions, extractInstructions_);
+        DARABONBA_PTR_FROM_JSON(importProgress, importProgress_);
         DARABONBA_PTR_FROM_JSON(memoryCount, memoryCount_);
         DARABONBA_PTR_FROM_JSON(memoryStoreId, memoryStoreId_);
         DARABONBA_PTR_FROM_JSON(memoryStoreName, memoryStoreName_);
+        DARABONBA_PTR_FROM_JSON(source, source_);
         DARABONBA_PTR_FROM_JSON(status, status_);
         DARABONBA_PTR_FROM_JSON(updatedAt, updatedAt_);
         DARABONBA_PTR_FROM_JSON(workspaceId, workspaceId_);
@@ -78,6 +83,178 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class Source : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Source& obj) { 
+          DARABONBA_PTR_TO_JSON(resource, resource_);
+          DARABONBA_PTR_TO_JSON(type, type_);
+        };
+        friend void from_json(const Darabonba::Json& j, Source& obj) { 
+          DARABONBA_PTR_FROM_JSON(resource, resource_);
+          DARABONBA_PTR_FROM_JSON(type, type_);
+        };
+        Source() = default ;
+        Source(const Source &) = default ;
+        Source(Source &&) = default ;
+        Source(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Source() = default ;
+        Source& operator=(const Source &) = default ;
+        Source& operator=(Source &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class Resource : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Resource& obj) { 
+            DARABONBA_PTR_TO_JSON(agentIds, agentIds_);
+            DARABONBA_PTR_TO_JSON(agentNames, agentNames_);
+            DARABONBA_PTR_TO_JSON(agentSpace, agentSpace_);
+            DARABONBA_PTR_TO_JSON(beginTime, beginTime_);
+            DARABONBA_PTR_TO_JSON(minStepCount, minStepCount_);
+            DARABONBA_PTR_TO_JSON(serviceNames, serviceNames_);
+          };
+          friend void from_json(const Darabonba::Json& j, Resource& obj) { 
+            DARABONBA_PTR_FROM_JSON(agentIds, agentIds_);
+            DARABONBA_PTR_FROM_JSON(agentNames, agentNames_);
+            DARABONBA_PTR_FROM_JSON(agentSpace, agentSpace_);
+            DARABONBA_PTR_FROM_JSON(beginTime, beginTime_);
+            DARABONBA_PTR_FROM_JSON(minStepCount, minStepCount_);
+            DARABONBA_PTR_FROM_JSON(serviceNames, serviceNames_);
+          };
+          Resource() = default ;
+          Resource(const Resource &) = default ;
+          Resource(Resource &&) = default ;
+          Resource(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Resource() = default ;
+          Resource& operator=(const Resource &) = default ;
+          Resource& operator=(Resource &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->agentIds_ == nullptr
+        && this->agentNames_ == nullptr && this->agentSpace_ == nullptr && this->beginTime_ == nullptr && this->minStepCount_ == nullptr && this->serviceNames_ == nullptr; };
+          // agentIds Field Functions 
+          bool hasAgentIds() const { return this->agentIds_ != nullptr;};
+          void deleteAgentIds() { this->agentIds_ = nullptr;};
+          inline const vector<string> & getAgentIds() const { DARABONBA_PTR_GET_CONST(agentIds_, vector<string>) };
+          inline vector<string> getAgentIds() { DARABONBA_PTR_GET(agentIds_, vector<string>) };
+          inline Resource& setAgentIds(const vector<string> & agentIds) { DARABONBA_PTR_SET_VALUE(agentIds_, agentIds) };
+          inline Resource& setAgentIds(vector<string> && agentIds) { DARABONBA_PTR_SET_RVALUE(agentIds_, agentIds) };
+
+
+          // agentNames Field Functions 
+          bool hasAgentNames() const { return this->agentNames_ != nullptr;};
+          void deleteAgentNames() { this->agentNames_ = nullptr;};
+          inline const vector<string> & getAgentNames() const { DARABONBA_PTR_GET_CONST(agentNames_, vector<string>) };
+          inline vector<string> getAgentNames() { DARABONBA_PTR_GET(agentNames_, vector<string>) };
+          inline Resource& setAgentNames(const vector<string> & agentNames) { DARABONBA_PTR_SET_VALUE(agentNames_, agentNames) };
+          inline Resource& setAgentNames(vector<string> && agentNames) { DARABONBA_PTR_SET_RVALUE(agentNames_, agentNames) };
+
+
+          // agentSpace Field Functions 
+          bool hasAgentSpace() const { return this->agentSpace_ != nullptr;};
+          void deleteAgentSpace() { this->agentSpace_ = nullptr;};
+          inline string getAgentSpace() const { DARABONBA_PTR_GET_DEFAULT(agentSpace_, "") };
+          inline Resource& setAgentSpace(string agentSpace) { DARABONBA_PTR_SET_VALUE(agentSpace_, agentSpace) };
+
+
+          // beginTime Field Functions 
+          bool hasBeginTime() const { return this->beginTime_ != nullptr;};
+          void deleteBeginTime() { this->beginTime_ = nullptr;};
+          inline string getBeginTime() const { DARABONBA_PTR_GET_DEFAULT(beginTime_, "") };
+          inline Resource& setBeginTime(string beginTime) { DARABONBA_PTR_SET_VALUE(beginTime_, beginTime) };
+
+
+          // minStepCount Field Functions 
+          bool hasMinStepCount() const { return this->minStepCount_ != nullptr;};
+          void deleteMinStepCount() { this->minStepCount_ = nullptr;};
+          inline int32_t getMinStepCount() const { DARABONBA_PTR_GET_DEFAULT(minStepCount_, 0) };
+          inline Resource& setMinStepCount(int32_t minStepCount) { DARABONBA_PTR_SET_VALUE(minStepCount_, minStepCount) };
+
+
+          // serviceNames Field Functions 
+          bool hasServiceNames() const { return this->serviceNames_ != nullptr;};
+          void deleteServiceNames() { this->serviceNames_ = nullptr;};
+          inline const vector<string> & getServiceNames() const { DARABONBA_PTR_GET_CONST(serviceNames_, vector<string>) };
+          inline vector<string> getServiceNames() { DARABONBA_PTR_GET(serviceNames_, vector<string>) };
+          inline Resource& setServiceNames(const vector<string> & serviceNames) { DARABONBA_PTR_SET_VALUE(serviceNames_, serviceNames) };
+          inline Resource& setServiceNames(vector<string> && serviceNames) { DARABONBA_PTR_SET_RVALUE(serviceNames_, serviceNames) };
+
+
+        protected:
+          // Exact match of the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.
+          shared_ptr<vector<string>> agentIds_ {};
+          // Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.
+          shared_ptr<vector<string>> agentNames_ {};
+          // Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. It must be in the same region as the workspace to which the memory store belongs. The backend parses the trajectory storage location.
+          shared_ptr<string> agentSpace_ {};
+          // Read by trajectory reception time in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory store.
+          shared_ptr<string> beginTime_ {};
+          // A non-negative integer. If this parameter is omitted, no limit is applied.
+          shared_ptr<int32_t> minStepCount_ {};
+          // Matches any service name. A single asterisk at the end of the name is supported. If this parameter is omitted or an empty array is passed, all services are matched.
+          shared_ptr<vector<string>> serviceNames_ {};
+        };
+
+        virtual bool empty() const override { return this->resource_ == nullptr
+        && this->type_ == nullptr; };
+        // resource Field Functions 
+        bool hasResource() const { return this->resource_ != nullptr;};
+        void deleteResource() { this->resource_ = nullptr;};
+        inline const Source::Resource & getResource() const { DARABONBA_PTR_GET_CONST(resource_, Source::Resource) };
+        inline Source::Resource getResource() { DARABONBA_PTR_GET(resource_, Source::Resource) };
+        inline Source& setResource(const Source::Resource & resource) { DARABONBA_PTR_SET_VALUE(resource_, resource) };
+        inline Source& setResource(Source::Resource && resource) { DARABONBA_PTR_SET_RVALUE(resource_, resource) };
+
+
+        // type Field Functions 
+        bool hasType() const { return this->type_ != nullptr;};
+        void deleteType() { this->type_ = nullptr;};
+        inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+        inline Source& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
+      protected:
+        // Required when source is specified. Select the AgentLoop AgentSpace and trajectory filter conditions.
+        shared_ptr<Source::Resource> resource_ {};
+        // Required when source is specified. Valid value: TRAJECTORY, which indicates importing AgentLoop trajectories.
+        shared_ptr<string> type_ {};
+      };
+
+      class ImportProgress : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const ImportProgress& obj) { 
+          DARABONBA_PTR_TO_JSON(status, status_);
+        };
+        friend void from_json(const Darabonba::Json& j, ImportProgress& obj) { 
+          DARABONBA_PTR_FROM_JSON(status, status_);
+        };
+        ImportProgress() = default ;
+        ImportProgress(const ImportProgress &) = default ;
+        ImportProgress(ImportProgress &&) = default ;
+        ImportProgress(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~ImportProgress() = default ;
+        ImportProgress& operator=(const ImportProgress &) = default ;
+        ImportProgress& operator=(ImportProgress &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->status_ == nullptr; };
+        // status Field Functions 
+        bool hasStatus() const { return this->status_ != nullptr;};
+        void deleteStatus() { this->status_ = nullptr;};
+        inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+        inline ImportProgress& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
+      protected:
+        // The import phase. Valid values: PENDING (waiting for initialization), BACKFILLING (backfilling in progress), FOLLOWING (historical data has transitioned to incremental consumption), and RETRYING (retrying due to dependency errors).
+        shared_ptr<string> status_ {};
+      };
+
       class Encryption : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Encryption& obj) { 
@@ -147,17 +324,18 @@ namespace Models
         shared_ptr<string> coverageVersion_ {};
         // The authorization and availability status of the customer key. Refer to the details for the real-time status.
         shared_ptr<string> keyStatus_ {};
-        // The masked ID of the customer-managed key.
+        // The masked identifier of the customer-managed key.
         shared_ptr<string> maskedKeyId_ {};
         // The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).
         shared_ptr<string> mode_ {};
-        // The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables are verified) and UNVERIFIED (coverage is pending verification).
+        // The verified coverage. This field is omitted when the mode is NONE. Valid values: OTS_BASE_TABLES (independent base tables are verified) and UNVERIFIED (coverage is pending verification).
         shared_ptr<string> scope_ {};
       };
 
       virtual bool empty() const override { return this->createdAt_ == nullptr
-        && this->description_ == nullptr && this->encryption_ == nullptr && this->eventCount_ == nullptr && this->extractInstructions_ == nullptr && this->memoryCount_ == nullptr
-        && this->memoryStoreId_ == nullptr && this->memoryStoreName_ == nullptr && this->status_ == nullptr && this->updatedAt_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->description_ == nullptr && this->encryption_ == nullptr && this->eventCount_ == nullptr && this->extractInstructions_ == nullptr && this->importProgress_ == nullptr
+        && this->memoryCount_ == nullptr && this->memoryStoreId_ == nullptr && this->memoryStoreName_ == nullptr && this->source_ == nullptr && this->status_ == nullptr
+        && this->updatedAt_ == nullptr && this->workspaceId_ == nullptr; };
       // createdAt Field Functions 
       bool hasCreatedAt() const { return this->createdAt_ != nullptr;};
       void deleteCreatedAt() { this->createdAt_ = nullptr;};
@@ -195,6 +373,15 @@ namespace Models
       inline Data& setExtractInstructions(string extractInstructions) { DARABONBA_PTR_SET_VALUE(extractInstructions_, extractInstructions) };
 
 
+      // importProgress Field Functions 
+      bool hasImportProgress() const { return this->importProgress_ != nullptr;};
+      void deleteImportProgress() { this->importProgress_ = nullptr;};
+      inline const Data::ImportProgress & getImportProgress() const { DARABONBA_PTR_GET_CONST(importProgress_, Data::ImportProgress) };
+      inline Data::ImportProgress getImportProgress() { DARABONBA_PTR_GET(importProgress_, Data::ImportProgress) };
+      inline Data& setImportProgress(const Data::ImportProgress & importProgress) { DARABONBA_PTR_SET_VALUE(importProgress_, importProgress) };
+      inline Data& setImportProgress(Data::ImportProgress && importProgress) { DARABONBA_PTR_SET_RVALUE(importProgress_, importProgress) };
+
+
       // memoryCount Field Functions 
       bool hasMemoryCount() const { return this->memoryCount_ != nullptr;};
       void deleteMemoryCount() { this->memoryCount_ = nullptr;};
@@ -214,6 +401,15 @@ namespace Models
       void deleteMemoryStoreName() { this->memoryStoreName_ = nullptr;};
       inline string getMemoryStoreName() const { DARABONBA_PTR_GET_DEFAULT(memoryStoreName_, "") };
       inline Data& setMemoryStoreName(string memoryStoreName) { DARABONBA_PTR_SET_VALUE(memoryStoreName_, memoryStoreName) };
+
+
+      // source Field Functions 
+      bool hasSource() const { return this->source_ != nullptr;};
+      void deleteSource() { this->source_ = nullptr;};
+      inline const Data::Source & getSource() const { DARABONBA_PTR_GET_CONST(source_, Data::Source) };
+      inline Data::Source getSource() { DARABONBA_PTR_GET(source_, Data::Source) };
+      inline Data& setSource(const Data::Source & source) { DARABONBA_PTR_SET_VALUE(source_, source) };
+      inline Data& setSource(Data::Source && source) { DARABONBA_PTR_SET_RVALUE(source_, source) };
 
 
       // status Field Functions 
@@ -240,21 +436,25 @@ namespace Models
     protected:
       // The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
       shared_ptr<string> createdAt_ {};
-      // The description of the memory store.
+      // The MemoryStore description.
       shared_ptr<string> description_ {};
       // The encryption mode and verified coverage of the current memory store.
       shared_ptr<Data::Encryption> encryption_ {};
-      // The number of events. You can query this by calling the GetMemoryStore operation.
+      // The number of events. You can query this by calling GetMemoryStore.
       shared_ptr<int64_t> eventCount_ {};
-      // Custom extraction instructions.
+      // The custom extraction instructions.
       shared_ptr<string> extractInstructions_ {};
-      // The number of valid memories. You can query this by calling the GetMemoryStore operation.
+      // The progress of historical backfill and incremental consumption returned when an SLS source is bound.
+      shared_ptr<Data::ImportProgress> importProgress_ {};
+      // The number of valid memories. You can query this by calling GetMemoryStore.
       shared_ptr<int64_t> memoryCount_ {};
-      // The ID of the memory store.
+      // The MemoryStore ID.
       shared_ptr<string> memoryStoreId_ {};
-      // The name of the memory store. It cannot be modified after creation.
+      // The MemoryStore name. It cannot be modified after creation.
       shared_ptr<string> memoryStoreName_ {};
-      // The lifecycle status of the memory store.
+      // The automatic import source bound during creation. This field is returned only for memory stores configured with external imports.
+      shared_ptr<Data::Source> source_ {};
+      // The lifecycle state of the MemoryStore.
       shared_ptr<string> status_ {};
       // The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
       shared_ptr<string> updatedAt_ {};
@@ -311,7 +511,7 @@ namespace Models
   protected:
     // The business status code.
     shared_ptr<string> code_ {};
-    // The memory store details.
+    // The MemoryStore details.
     shared_ptr<UpdateMemoryStoreResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};

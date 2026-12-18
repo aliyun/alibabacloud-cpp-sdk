@@ -113,17 +113,17 @@ namespace Models
 
 
     protected:
-      // The current execution phase of the AgentCore asynchronous task. This may not be returned if the task has not started.
+      // The current execution stage of the AgentCore asynchronous task. This field may not be returned if the task has not started.
       shared_ptr<string> currentStep_ {};
-      // The failure summary of the asynchronous task. This is not returned when no failure information is available. You can use this in combination with taskId and requestId for troubleshooting.
+      // The failure summary of the asynchronous task. This field is not returned if no failure information is available. You can use this field together with taskId and requestId for troubleshooting.
       shared_ptr<string> failureReason_ {};
-      // The status of the synchronization task. Valid values: PENDING: to be executed; RUNNING: executing; PAUSED: paused; SUCCESS: successful; FAILED: failed; CANCELED: canceled. The first three are non-terminal states, and the last three are terminal states. Poll the status until it reaches a terminal state to determine the result.
+      // The status of the synchronization task. Valid values: PENDING: To be executed. RUNNING: In progress. PAUSED: Paused. SUCCESS: Successful. FAILED: Failed. CANCELED: Canceled. The first three values represent non-terminal states, and the last three represent terminal states. Query the status until a terminal state is reached to determine the result.
       shared_ptr<string> status_ {};
-      // The number of user entries that have been locally read and written or updated, including existing users. This does not represent the number of newly added users or the synchronization percentage. This is not returned when no statistics are available.
+      // The number of user entries that have been locally read and written or updated, including existing users. This does not represent the number of newly added users or the synchronization percentage. This field is not returned when no statistics are available.
       shared_ptr<int32_t> syncedUserCount_ {};
-      // The downstream AgentIdentity synchronization task ID. This is not returned if the task has not been created. You cannot use this ID instead of taskId to call GetIdentityProviderSyncJob.
+      // The downstream AgentIdentity synchronization task ID. This field is not returned if the task has not been created. You cannot use this ID in place of taskId to call GetIdentityProviderSyncJob.
       shared_ptr<string> synchronizationJobId_ {};
-      // The local AgentCore task ID returned by CreateIdentityProviderSyncJob. This is not the synchronizationJobId of AgentIdentity. You must use the same workspace and identity source when querying.
+      // The local AgentCore task ID returned by CreateIdentityProviderSyncJob. This is not the synchronizationJobId of AgentIdentity. You must use the same workspace and identity provider when querying.
       shared_ptr<string> taskId_ {};
     };
 
@@ -182,7 +182,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The response message for the current API request.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request. Provide this value when you troubleshoot issues.
+    // The unique identifier of the request. Provide this value when troubleshooting issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the current API request is successful. To determine whether the asynchronous task is complete, query the task status.
     shared_ptr<bool> success_ {};
