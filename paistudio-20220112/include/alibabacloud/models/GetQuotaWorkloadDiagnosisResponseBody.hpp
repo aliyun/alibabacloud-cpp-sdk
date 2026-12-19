@@ -124,10 +124,12 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Diagnosis& obj) { 
         DARABONBA_PTR_TO_JSON(ResourceDiagnosis, resourceDiagnosis_);
+        DARABONBA_PTR_TO_JSON(SchedulingDiagnosis, schedulingDiagnosis_);
         DARABONBA_PTR_TO_JSON(WorkloadId, workloadId_);
       };
       friend void from_json(const Darabonba::Json& j, Diagnosis& obj) { 
         DARABONBA_PTR_FROM_JSON(ResourceDiagnosis, resourceDiagnosis_);
+        DARABONBA_PTR_FROM_JSON(SchedulingDiagnosis, schedulingDiagnosis_);
         DARABONBA_PTR_FROM_JSON(WorkloadId, workloadId_);
       };
       Diagnosis() = default ;
@@ -141,6 +143,84 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class SchedulingDiagnosis : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const SchedulingDiagnosis& obj) { 
+          DARABONBA_PTR_TO_JSON(AvailableNodeNames, availableNodeNames_);
+          DARABONBA_PTR_TO_JSON(SchedulableNum, schedulableNum_);
+          DARABONBA_PTR_TO_JSON(TaskNum, taskNum_);
+          DARABONBA_PTR_TO_JSON(TotalNodes, totalNodes_);
+          DARABONBA_PTR_TO_JSON(UnschedulableNodes, unschedulableNodes_);
+        };
+        friend void from_json(const Darabonba::Json& j, SchedulingDiagnosis& obj) { 
+          DARABONBA_PTR_FROM_JSON(AvailableNodeNames, availableNodeNames_);
+          DARABONBA_PTR_FROM_JSON(SchedulableNum, schedulableNum_);
+          DARABONBA_PTR_FROM_JSON(TaskNum, taskNum_);
+          DARABONBA_PTR_FROM_JSON(TotalNodes, totalNodes_);
+          DARABONBA_PTR_FROM_JSON(UnschedulableNodes, unschedulableNodes_);
+        };
+        SchedulingDiagnosis() = default ;
+        SchedulingDiagnosis(const SchedulingDiagnosis &) = default ;
+        SchedulingDiagnosis(SchedulingDiagnosis &&) = default ;
+        SchedulingDiagnosis(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~SchedulingDiagnosis() = default ;
+        SchedulingDiagnosis& operator=(const SchedulingDiagnosis &) = default ;
+        SchedulingDiagnosis& operator=(SchedulingDiagnosis &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->availableNodeNames_ == nullptr
+        && this->schedulableNum_ == nullptr && this->taskNum_ == nullptr && this->totalNodes_ == nullptr && this->unschedulableNodes_ == nullptr; };
+        // availableNodeNames Field Functions 
+        bool hasAvailableNodeNames() const { return this->availableNodeNames_ != nullptr;};
+        void deleteAvailableNodeNames() { this->availableNodeNames_ = nullptr;};
+        inline const vector<string> & getAvailableNodeNames() const { DARABONBA_PTR_GET_CONST(availableNodeNames_, vector<string>) };
+        inline vector<string> getAvailableNodeNames() { DARABONBA_PTR_GET(availableNodeNames_, vector<string>) };
+        inline SchedulingDiagnosis& setAvailableNodeNames(const vector<string> & availableNodeNames) { DARABONBA_PTR_SET_VALUE(availableNodeNames_, availableNodeNames) };
+        inline SchedulingDiagnosis& setAvailableNodeNames(vector<string> && availableNodeNames) { DARABONBA_PTR_SET_RVALUE(availableNodeNames_, availableNodeNames) };
+
+
+        // schedulableNum Field Functions 
+        bool hasSchedulableNum() const { return this->schedulableNum_ != nullptr;};
+        void deleteSchedulableNum() { this->schedulableNum_ = nullptr;};
+        inline int32_t getSchedulableNum() const { DARABONBA_PTR_GET_DEFAULT(schedulableNum_, 0) };
+        inline SchedulingDiagnosis& setSchedulableNum(int32_t schedulableNum) { DARABONBA_PTR_SET_VALUE(schedulableNum_, schedulableNum) };
+
+
+        // taskNum Field Functions 
+        bool hasTaskNum() const { return this->taskNum_ != nullptr;};
+        void deleteTaskNum() { this->taskNum_ = nullptr;};
+        inline int32_t getTaskNum() const { DARABONBA_PTR_GET_DEFAULT(taskNum_, 0) };
+        inline SchedulingDiagnosis& setTaskNum(int32_t taskNum) { DARABONBA_PTR_SET_VALUE(taskNum_, taskNum) };
+
+
+        // totalNodes Field Functions 
+        bool hasTotalNodes() const { return this->totalNodes_ != nullptr;};
+        void deleteTotalNodes() { this->totalNodes_ = nullptr;};
+        inline const vector<NodeSnapshot> & getTotalNodes() const { DARABONBA_PTR_GET_CONST(totalNodes_, vector<NodeSnapshot>) };
+        inline vector<NodeSnapshot> getTotalNodes() { DARABONBA_PTR_GET(totalNodes_, vector<NodeSnapshot>) };
+        inline SchedulingDiagnosis& setTotalNodes(const vector<NodeSnapshot> & totalNodes) { DARABONBA_PTR_SET_VALUE(totalNodes_, totalNodes) };
+        inline SchedulingDiagnosis& setTotalNodes(vector<NodeSnapshot> && totalNodes) { DARABONBA_PTR_SET_RVALUE(totalNodes_, totalNodes) };
+
+
+        // unschedulableNodes Field Functions 
+        bool hasUnschedulableNodes() const { return this->unschedulableNodes_ != nullptr;};
+        void deleteUnschedulableNodes() { this->unschedulableNodes_ = nullptr;};
+        inline const vector<UnschedulableNodeDetail> & getUnschedulableNodes() const { DARABONBA_PTR_GET_CONST(unschedulableNodes_, vector<UnschedulableNodeDetail>) };
+        inline vector<UnschedulableNodeDetail> getUnschedulableNodes() { DARABONBA_PTR_GET(unschedulableNodes_, vector<UnschedulableNodeDetail>) };
+        inline SchedulingDiagnosis& setUnschedulableNodes(const vector<UnschedulableNodeDetail> & unschedulableNodes) { DARABONBA_PTR_SET_VALUE(unschedulableNodes_, unschedulableNodes) };
+        inline SchedulingDiagnosis& setUnschedulableNodes(vector<UnschedulableNodeDetail> && unschedulableNodes) { DARABONBA_PTR_SET_RVALUE(unschedulableNodes_, unschedulableNodes) };
+
+
+      protected:
+        shared_ptr<vector<string>> availableNodeNames_ {};
+        shared_ptr<int32_t> schedulableNum_ {};
+        shared_ptr<int32_t> taskNum_ {};
+        shared_ptr<vector<NodeSnapshot>> totalNodes_ {};
+        shared_ptr<vector<UnschedulableNodeDetail>> unschedulableNodes_ {};
+      };
+
       class ResourceDiagnosis : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const ResourceDiagnosis& obj) { 
@@ -212,7 +292,7 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->resourceDiagnosis_ == nullptr
-        && this->workloadId_ == nullptr; };
+        && this->schedulingDiagnosis_ == nullptr && this->workloadId_ == nullptr; };
       // resourceDiagnosis Field Functions 
       bool hasResourceDiagnosis() const { return this->resourceDiagnosis_ != nullptr;};
       void deleteResourceDiagnosis() { this->resourceDiagnosis_ = nullptr;};
@@ -220,6 +300,15 @@ namespace Models
       inline Diagnosis::ResourceDiagnosis getResourceDiagnosis() { DARABONBA_PTR_GET(resourceDiagnosis_, Diagnosis::ResourceDiagnosis) };
       inline Diagnosis& setResourceDiagnosis(const Diagnosis::ResourceDiagnosis & resourceDiagnosis) { DARABONBA_PTR_SET_VALUE(resourceDiagnosis_, resourceDiagnosis) };
       inline Diagnosis& setResourceDiagnosis(Diagnosis::ResourceDiagnosis && resourceDiagnosis) { DARABONBA_PTR_SET_RVALUE(resourceDiagnosis_, resourceDiagnosis) };
+
+
+      // schedulingDiagnosis Field Functions 
+      bool hasSchedulingDiagnosis() const { return this->schedulingDiagnosis_ != nullptr;};
+      void deleteSchedulingDiagnosis() { this->schedulingDiagnosis_ = nullptr;};
+      inline const Diagnosis::SchedulingDiagnosis & getSchedulingDiagnosis() const { DARABONBA_PTR_GET_CONST(schedulingDiagnosis_, Diagnosis::SchedulingDiagnosis) };
+      inline Diagnosis::SchedulingDiagnosis getSchedulingDiagnosis() { DARABONBA_PTR_GET(schedulingDiagnosis_, Diagnosis::SchedulingDiagnosis) };
+      inline Diagnosis& setSchedulingDiagnosis(const Diagnosis::SchedulingDiagnosis & schedulingDiagnosis) { DARABONBA_PTR_SET_VALUE(schedulingDiagnosis_, schedulingDiagnosis) };
+      inline Diagnosis& setSchedulingDiagnosis(Diagnosis::SchedulingDiagnosis && schedulingDiagnosis) { DARABONBA_PTR_SET_RVALUE(schedulingDiagnosis_, schedulingDiagnosis) };
 
 
       // workloadId Field Functions 
@@ -232,6 +321,7 @@ namespace Models
     protected:
       // The resource diagnostic information.
       shared_ptr<Diagnosis::ResourceDiagnosis> resourceDiagnosis_ {};
+      shared_ptr<Diagnosis::SchedulingDiagnosis> schedulingDiagnosis_ {};
       // The workload ID.
       shared_ptr<string> workloadId_ {};
     };

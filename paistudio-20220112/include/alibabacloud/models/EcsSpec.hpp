@@ -210,14 +210,15 @@ namespace Models
     shared_ptr<int32_t> cpu_ {};
     // The ECS image ID.
     shared_ptr<string> ecsImageId_ {};
-    // The number of Elastic RDMA Interface (ERI) network interface controllers.
+    // The number of ERIs.
     shared_ptr<int32_t> eriQuantity_ {};
     // The number of GPUs.
     shared_ptr<int32_t> gpu_ {};
-    // The GPU computing unit specifications.
+    // The GPU compute unit specification.
     shared_ptr<string> gpuGUSpec_ {};
     // The GPU memory size.
     shared_ptr<int32_t> gpuMemory_ {};
+    // The GPU model.
     shared_ptr<string> gpuType_ {};
     // The GPU type alias.
     shared_ptr<string> gpuTypeAlias_ {};
@@ -225,7 +226,7 @@ namespace Models
     shared_ptr<string> instanceType_ {};
     // The machine model.
     shared_ptr<string> machineModel_ {};
-    // The memory resources.
+    // The amount of memory resources.
     shared_ptr<int32_t> memory_ {};
     // The network mode.
     shared_ptr<string> networkMode_ {};
@@ -237,8 +238,9 @@ namespace Models
     shared_ptr<string> resourceType_ {};
     // Specifies whether GPU sharing is supported.
     shared_ptr<bool> supportGPUShare_ {};
+    // Specifies whether RDMA is supported.
     shared_ptr<bool> supportRDMA_ {};
-    // Specifies whether setting the network interface controller index is supported.
+    // Specifies whether the network card index can be set.
     shared_ptr<bool> supportSetNetworkCardIndex_ {};
   };
 

@@ -60,6 +60,7 @@
 #include <alibabacloud/models/NodeType.hpp>
 #include <alibabacloud/models/NodeTypeStatistic.hpp>
 #include <alibabacloud/models/NodeViewMetric.hpp>
+#include <alibabacloud/models/NonBlockingScheduleConfig.hpp>
 #include <alibabacloud/models/OversoldUsageConfig.hpp>
 #include <alibabacloud/models/Permission.hpp>
 #include <alibabacloud/models/QueueInfo.hpp>

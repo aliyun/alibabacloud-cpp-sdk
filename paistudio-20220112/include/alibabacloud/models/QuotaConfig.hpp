@@ -4,8 +4,9 @@
 #include <darabonba/Core.hpp>
 #include <alibabacloud/models/ACS.hpp>
 #include <alibabacloud/models/EniCacheConfig.hpp>
-#include <alibabacloud/models/OversoldUsageConfig.hpp>
 #include <vector>
+#include <alibabacloud/models/NonBlockingScheduleConfig.hpp>
+#include <alibabacloud/models/OversoldUsageConfig.hpp>
 #include <alibabacloud/models/WorkspaceSpecs.hpp>
 #include <alibabacloud/models/SandboxCacheConfig.hpp>
 #include <alibabacloud/models/SelfQuotaPreemptionConfig.hpp>
@@ -32,6 +33,8 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EnableSubQuotaPreemption, enableSubQuotaPreemption_);
       DARABONBA_PTR_TO_JSON(EniCacheConfig, eniCacheConfig_);
       DARABONBA_PTR_TO_JSON(IsEncryptedResource, isEncryptedResource_);
+      DARABONBA_PTR_TO_JSON(NodeBindingModes, nodeBindingModes_);
+      DARABONBA_PTR_TO_JSON(NonBlockingScheduleConfig, nonBlockingScheduleConfig_);
       DARABONBA_PTR_TO_JSON(OversoldUsageConfig, oversoldUsageConfig_);
       DARABONBA_PTR_TO_JSON(ResourceSpecs, resourceSpecs_);
       DARABONBA_PTR_TO_JSON(SandboxCacheConfig, sandboxCacheConfig_);
@@ -54,6 +57,8 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EnableSubQuotaPreemption, enableSubQuotaPreemption_);
       DARABONBA_PTR_FROM_JSON(EniCacheConfig, eniCacheConfig_);
       DARABONBA_PTR_FROM_JSON(IsEncryptedResource, isEncryptedResource_);
+      DARABONBA_PTR_FROM_JSON(NodeBindingModes, nodeBindingModes_);
+      DARABONBA_PTR_FROM_JSON(NonBlockingScheduleConfig, nonBlockingScheduleConfig_);
       DARABONBA_PTR_FROM_JSON(OversoldUsageConfig, oversoldUsageConfig_);
       DARABONBA_PTR_FROM_JSON(ResourceSpecs, resourceSpecs_);
       DARABONBA_PTR_FROM_JSON(SandboxCacheConfig, sandboxCacheConfig_);
@@ -78,9 +83,10 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->ACS_ == nullptr
         && this->clusterId_ == nullptr && this->controlPlaneClusterId_ == nullptr && this->defaultGPUDriver_ == nullptr && this->enableGPUShare_ == nullptr && this->enablePreemptSubquotaWorkloads_ == nullptr
-        && this->enableSelfQuotaPreemption_ == nullptr && this->enableSubQuotaPreemption_ == nullptr && this->eniCacheConfig_ == nullptr && this->isEncryptedResource_ == nullptr && this->oversoldUsageConfig_ == nullptr
-        && this->resourceSpecs_ == nullptr && this->sandboxCacheConfig_ == nullptr && this->selfQuotaPreemptionConfig_ == nullptr && this->subQuotaPreemptionConfig_ == nullptr && this->supportGPUDrivers_ == nullptr
-        && this->supportRDMA_ == nullptr && this->useCase_ == nullptr && this->userVpc_ == nullptr && this->workloadTypes_ == nullptr; };
+        && this->enableSelfQuotaPreemption_ == nullptr && this->enableSubQuotaPreemption_ == nullptr && this->eniCacheConfig_ == nullptr && this->isEncryptedResource_ == nullptr && this->nodeBindingModes_ == nullptr
+        && this->nonBlockingScheduleConfig_ == nullptr && this->oversoldUsageConfig_ == nullptr && this->resourceSpecs_ == nullptr && this->sandboxCacheConfig_ == nullptr && this->selfQuotaPreemptionConfig_ == nullptr
+        && this->subQuotaPreemptionConfig_ == nullptr && this->supportGPUDrivers_ == nullptr && this->supportRDMA_ == nullptr && this->useCase_ == nullptr && this->userVpc_ == nullptr
+        && this->workloadTypes_ == nullptr; };
     // ACS Field Functions 
     bool hasACS() const { return this->ACS_ != nullptr;};
     void deleteACS() { this->ACS_ = nullptr;};
@@ -153,6 +159,24 @@ namespace Models
     void deleteIsEncryptedResource() { this->isEncryptedResource_ = nullptr;};
     inline bool getIsEncryptedResource() const { DARABONBA_PTR_GET_DEFAULT(isEncryptedResource_, false) };
     inline QuotaConfig& setIsEncryptedResource(bool isEncryptedResource) { DARABONBA_PTR_SET_VALUE(isEncryptedResource_, isEncryptedResource) };
+
+
+    // nodeBindingModes Field Functions 
+    bool hasNodeBindingModes() const { return this->nodeBindingModes_ != nullptr;};
+    void deleteNodeBindingModes() { this->nodeBindingModes_ = nullptr;};
+    inline const vector<string> & getNodeBindingModes() const { DARABONBA_PTR_GET_CONST(nodeBindingModes_, vector<string>) };
+    inline vector<string> getNodeBindingModes() { DARABONBA_PTR_GET(nodeBindingModes_, vector<string>) };
+    inline QuotaConfig& setNodeBindingModes(const vector<string> & nodeBindingModes) { DARABONBA_PTR_SET_VALUE(nodeBindingModes_, nodeBindingModes) };
+    inline QuotaConfig& setNodeBindingModes(vector<string> && nodeBindingModes) { DARABONBA_PTR_SET_RVALUE(nodeBindingModes_, nodeBindingModes) };
+
+
+    // nonBlockingScheduleConfig Field Functions 
+    bool hasNonBlockingScheduleConfig() const { return this->nonBlockingScheduleConfig_ != nullptr;};
+    void deleteNonBlockingScheduleConfig() { this->nonBlockingScheduleConfig_ = nullptr;};
+    inline const NonBlockingScheduleConfig & getNonBlockingScheduleConfig() const { DARABONBA_PTR_GET_CONST(nonBlockingScheduleConfig_, NonBlockingScheduleConfig) };
+    inline NonBlockingScheduleConfig getNonBlockingScheduleConfig() { DARABONBA_PTR_GET(nonBlockingScheduleConfig_, NonBlockingScheduleConfig) };
+    inline QuotaConfig& setNonBlockingScheduleConfig(const NonBlockingScheduleConfig & nonBlockingScheduleConfig) { DARABONBA_PTR_SET_VALUE(nonBlockingScheduleConfig_, nonBlockingScheduleConfig) };
+    inline QuotaConfig& setNonBlockingScheduleConfig(NonBlockingScheduleConfig && nonBlockingScheduleConfig) { DARABONBA_PTR_SET_RVALUE(nonBlockingScheduleConfig_, nonBlockingScheduleConfig) };
 
 
     // oversoldUsageConfig Field Functions 
@@ -262,6 +286,8 @@ namespace Models
     shared_ptr<EniCacheConfig> eniCacheConfig_ {};
     // Specifies whether the resource is encrypted.
     shared_ptr<bool> isEncryptedResource_ {};
+    shared_ptr<vector<string>> nodeBindingModes_ {};
+    shared_ptr<NonBlockingScheduleConfig> nonBlockingScheduleConfig_ {};
     // The oversold resource usage configuration.
     shared_ptr<OversoldUsageConfig> oversoldUsageConfig_ {};
     // The resource specification templates.

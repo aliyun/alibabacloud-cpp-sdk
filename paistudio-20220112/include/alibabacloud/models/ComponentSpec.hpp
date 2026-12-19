@@ -132,27 +132,27 @@ namespace Models
   protected:
     // The code directory configuration.
     shared_ptr<Location> codeDir_ {};
-    // The command used for submit the job.
+    // The command used to submit the job.
     // 
     // This parameter is required.
     shared_ptr<string> command_ {};
-    // The hype parameter used by the algorithm.
+    // The list of hyperparameter settings.
     shared_ptr<vector<HyperParameterDefinition>> hyperParameters_ {};
-    // The docker image used by the job of this algorithm.
+    // The Docker image used to run the algorithm job.
     // 
     // This parameter is required.
     shared_ptr<string> image_ {};
-    // The input for the algorithm.
+    // The list of input data channel configurations.
     shared_ptr<vector<Channel>> inputChannels_ {};
-    // Job type of the training job while running the algorithm.
+    // The type of training job used when running the algorithm.
     // 
     // This parameter is required.
     shared_ptr<string> jobType_ {};
-    // The output metrics of the algorithm.
+    // The list of metric definitions.
     shared_ptr<vector<MetricDefinition>> metricDefinitions_ {};
-    // The outputs of the algorithm.
+    // The list of output data channel configurations.
     shared_ptr<vector<Channel>> outputChannels_ {};
-    // Resource requirements.
+    // The list of resource requirement configurations.
     shared_ptr<vector<ConditionExpression>> resourceRequirements_ {};
   };
 
