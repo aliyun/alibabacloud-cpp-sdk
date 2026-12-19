@@ -94,11 +94,11 @@ namespace Models
 
 
   protected:
-    // The end time of the query. The time is a UNIX timestamp in seconds.
+    // The end time of the query. The value is a UNIX timestamp in seconds.
     shared_ptr<string> endTime_ {};
     // The field used for sorting.
     shared_ptr<string> orderColumn_ {};
-    // The sort order. Valid values: ASC and DESC.
+    // The sort order. Valid values: ASC, DESC.
     shared_ptr<string> orderType_ {};
     // The page number. Default value: 1.
     shared_ptr<int32_t> pageNum_ {};

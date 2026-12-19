@@ -159,9 +159,9 @@ namespace Models
 
 
       protected:
-        // The number of consumed inspiration points.
+        // The amount of consumed inspiration credits.
         shared_ptr<int64_t> amount_ {};
-        // The exact number of consumed inspiration points. The value is a string that supports decimal display.
+        // The exact amount of consumed inspiration credits. The value is a string that supports decimal display.
         shared_ptr<string> amountStr_ {};
         // The consumption time. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> consumeTime_ {};
@@ -178,20 +178,26 @@ namespace Models
         friend void to_json(Darabonba::Json& j, const Data& obj) { 
           DARABONBA_PTR_TO_JSON(Amount, amount_);
           DARABONBA_PTR_TO_JSON(AmountStr, amountStr_);
+          DARABONBA_PTR_TO_JSON(AttributionType, attributionType_);
           DARABONBA_PTR_TO_JSON(ConsumeTime, consumeTime_);
           DARABONBA_PTR_TO_JSON(ConsumeType, consumeType_);
           DARABONBA_PTR_TO_JSON(MetaData, metaData_);
           DARABONBA_PTR_TO_JSON(RecordKey, recordKey_);
           DARABONBA_PTR_TO_JSON(SceneName, sceneName_);
+          DARABONBA_PTR_TO_JSON(SiteId, siteId_);
+          DARABONBA_PTR_TO_JSON(SourceEventId, sourceEventId_);
         };
         friend void from_json(const Darabonba::Json& j, Data& obj) { 
           DARABONBA_PTR_FROM_JSON(Amount, amount_);
           DARABONBA_PTR_FROM_JSON(AmountStr, amountStr_);
+          DARABONBA_PTR_FROM_JSON(AttributionType, attributionType_);
           DARABONBA_PTR_FROM_JSON(ConsumeTime, consumeTime_);
           DARABONBA_PTR_FROM_JSON(ConsumeType, consumeType_);
           DARABONBA_PTR_FROM_JSON(MetaData, metaData_);
           DARABONBA_PTR_FROM_JSON(RecordKey, recordKey_);
           DARABONBA_PTR_FROM_JSON(SceneName, sceneName_);
+          DARABONBA_PTR_FROM_JSON(SiteId, siteId_);
+          DARABONBA_PTR_FROM_JSON(SourceEventId, sourceEventId_);
         };
         Data() = default ;
         Data(const Data &) = default ;
@@ -205,8 +211,8 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->amount_ == nullptr
-        && this->amountStr_ == nullptr && this->consumeTime_ == nullptr && this->consumeType_ == nullptr && this->metaData_ == nullptr && this->recordKey_ == nullptr
-        && this->sceneName_ == nullptr; };
+        && this->amountStr_ == nullptr && this->attributionType_ == nullptr && this->consumeTime_ == nullptr && this->consumeType_ == nullptr && this->metaData_ == nullptr
+        && this->recordKey_ == nullptr && this->sceneName_ == nullptr && this->siteId_ == nullptr && this->sourceEventId_ == nullptr; };
         // amount Field Functions 
         bool hasAmount() const { return this->amount_ != nullptr;};
         void deleteAmount() { this->amount_ = nullptr;};
@@ -219,6 +225,13 @@ namespace Models
         void deleteAmountStr() { this->amountStr_ = nullptr;};
         inline string getAmountStr() const { DARABONBA_PTR_GET_DEFAULT(amountStr_, "") };
         inline Data& setAmountStr(string amountStr) { DARABONBA_PTR_SET_VALUE(amountStr_, amountStr) };
+
+
+        // attributionType Field Functions 
+        bool hasAttributionType() const { return this->attributionType_ != nullptr;};
+        void deleteAttributionType() { this->attributionType_ = nullptr;};
+        inline string getAttributionType() const { DARABONBA_PTR_GET_DEFAULT(attributionType_, "") };
+        inline Data& setAttributionType(string attributionType) { DARABONBA_PTR_SET_VALUE(attributionType_, attributionType) };
 
 
         // consumeTime Field Functions 
@@ -256,11 +269,27 @@ namespace Models
         inline Data& setSceneName(string sceneName) { DARABONBA_PTR_SET_VALUE(sceneName_, sceneName) };
 
 
+        // siteId Field Functions 
+        bool hasSiteId() const { return this->siteId_ != nullptr;};
+        void deleteSiteId() { this->siteId_ = nullptr;};
+        inline string getSiteId() const { DARABONBA_PTR_GET_DEFAULT(siteId_, "") };
+        inline Data& setSiteId(string siteId) { DARABONBA_PTR_SET_VALUE(siteId_, siteId) };
+
+
+        // sourceEventId Field Functions 
+        bool hasSourceEventId() const { return this->sourceEventId_ != nullptr;};
+        void deleteSourceEventId() { this->sourceEventId_ = nullptr;};
+        inline string getSourceEventId() const { DARABONBA_PTR_GET_DEFAULT(sourceEventId_, "") };
+        inline Data& setSourceEventId(string sourceEventId) { DARABONBA_PTR_SET_VALUE(sourceEventId_, sourceEventId) };
+
+
       protected:
-        // The number of consumed inspiration points.
+        // The amount of consumed inspiration credits.
         shared_ptr<int64_t> amount_ {};
-        // The exact number of consumed inspiration points. The value is a string that supports decimal display.
+        // The exact amount of consumed inspiration credits. The value is a string that supports decimal display.
         shared_ptr<string> amountStr_ {};
+        // The attribution type. A value of SITE indicates a site, ACCOUNT indicates public consumption of the account, and UNRESOLVED indicates to be verified. This parameter may be empty for legacy records.
+        shared_ptr<string> attributionType_ {};
         // The consumption time. The time is in the YYYY-MM-DD HH:mm:ss format.
         shared_ptr<string> consumeTime_ {};
         // The consumption type.
@@ -271,6 +300,10 @@ namespace Models
         shared_ptr<string> recordKey_ {};
         // The name of the consumption scenario, such as AI application development, AI creative image generation, AI video creation, and AI content creation.
         shared_ptr<string> sceneName_ {};
+        // The verified site instance ID. This parameter is returned only for site consumption.
+        shared_ptr<string> siteId_ {};
+        // The metering event ID under the same primary payment account. This parameter may be empty for legacy records.
+        shared_ptr<string> sourceEventId_ {};
       };
 
       virtual bool empty() const override { return this->currentPageNum_ == nullptr
@@ -356,7 +389,7 @@ namespace Models
       shared_ptr<int32_t> pageSize_ {};
       // Indicates whether a previous page exists.
       shared_ptr<bool> prePage_ {};
-      // In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. Narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
+      // In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit** is **true**. In this case, narrow the time range and search again. Otherwise, **ResultLimit** is **false**.
       shared_ptr<bool> resultLimit_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalItemNum_ {};
@@ -449,9 +482,9 @@ namespace Models
 
 
   protected:
-    // The detailed cause of the access denial.
+    // The detailed reason why access is denied.
     shared_ptr<string> accessDeniedDetail_ {};
-    // Indicates whether retries are allowed.
+    // Specifies whether retries are allowed.
     shared_ptr<bool> allowRetry_ {};
     // The name of the application to query.
     shared_ptr<string> appName_ {};
@@ -461,7 +494,7 @@ namespace Models
     shared_ptr<string> dynamicMessage_ {};
     // The returned error parameters.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
-    // Indicates whether the deletion is successful.
+    // Indicates whether the deletion was successful.
     shared_ptr<QueryInspirationConsumeRecordsResponseBody::Module> module_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

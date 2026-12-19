@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(MeasureData, measureData_);
       DARABONBA_PTR_TO_JSON(MetaData, metaData_);
       DARABONBA_PTR_TO_JSON(ResourceCode, resourceCode_);
+      DARABONBA_PTR_TO_JSON(UsageKey, usageKey_);
       DARABONBA_PTR_TO_JSON(UseTime, useTime_);
       DARABONBA_PTR_TO_JSON(UseType, useType_);
     };
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(MeasureData, measureData_);
       DARABONBA_PTR_FROM_JSON(MetaData, metaData_);
       DARABONBA_PTR_FROM_JSON(ResourceCode, resourceCode_);
+      DARABONBA_PTR_FROM_JSON(UsageKey, usageKey_);
       DARABONBA_PTR_FROM_JSON(UseTime, useTime_);
       DARABONBA_PTR_FROM_JSON(UseType, useType_);
     };
@@ -47,7 +49,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->amount_ == nullptr
         && this->belongId_ == nullptr && this->belongIdType_ == nullptr && this->bizId_ == nullptr && this->measureData_ == nullptr && this->metaData_ == nullptr
-        && this->resourceCode_ == nullptr && this->useTime_ == nullptr && this->useType_ == nullptr; };
+        && this->resourceCode_ == nullptr && this->usageKey_ == nullptr && this->useTime_ == nullptr && this->useType_ == nullptr; };
     // amount Field Functions 
     bool hasAmount() const { return this->amount_ != nullptr;};
     void deleteAmount() { this->amount_ = nullptr;};
@@ -97,6 +99,13 @@ namespace Models
     inline PushResourceMeasureRequest& setResourceCode(string resourceCode) { DARABONBA_PTR_SET_VALUE(resourceCode_, resourceCode) };
 
 
+    // usageKey Field Functions 
+    bool hasUsageKey() const { return this->usageKey_ != nullptr;};
+    void deleteUsageKey() { this->usageKey_ = nullptr;};
+    inline string getUsageKey() const { DARABONBA_PTR_GET_DEFAULT(usageKey_, "") };
+    inline PushResourceMeasureRequest& setUsageKey(string usageKey) { DARABONBA_PTR_SET_VALUE(usageKey_, usageKey) };
+
+
     // useTime Field Functions 
     bool hasUseTime() const { return this->useTime_ != nullptr;};
     void deleteUseTime() { this->useTime_ = nullptr;};
@@ -118,14 +127,16 @@ namespace Models
     shared_ptr<string> belongId_ {};
     // The type of the owner ID, such as siteId or uid.
     shared_ptr<string> belongIdType_ {};
-    // The business ID associated with this push, such as the session ID, task ID, or file ID.
+    // The business ID associated with the current push, such as a session ID, task ID, or file ID.
     shared_ptr<string> bizId_ {};
-    // The metering data. The value must be a JSON string and is used to flexibly push multiple metrics such as model call counts and token usage.
+    // The metering data used to flexibly push multiple metrics such as the number of model invocations and token usage. The value must be a JSON string.
     shared_ptr<string> measureData_ {};
     // The business extension metadata. The value must be a JSON string in map format.
     shared_ptr<string> metaData_ {};
     // The resource identifier.
     shared_ptr<string> resourceCode_ {};
+    // The optional idempotency key for the metering event. This key must be reused for retries of the same business operation. Legacy callers can leave this parameter empty.
+    shared_ptr<string> usageKey_ {};
     // The usage time. Format: yyyy-MM-dd HH:mm:ss.
     shared_ptr<string> useTime_ {};
     // The usage type.

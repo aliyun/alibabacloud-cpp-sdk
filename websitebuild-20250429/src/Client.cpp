@@ -8372,6 +8372,10 @@ PushResourceMeasureResponse Client::pushResourceMeasureWithOptions(const PushRes
     query["ResourceCode"] = request.getResourceCode();
   }
 
+  if (!!request.hasUsageKey()) {
+    query["UsageKey"] = request.getUsageKey();
+  }
+
   if (!!request.hasUseTime()) {
     query["UseTime"] = request.getUseTime();
   }
@@ -8677,9 +8681,9 @@ QueryInspirationBalanceForPartnerResponse Client::queryInspirationBalanceForPart
 }
 
 /**
- * @summary Queries the consumption details of inspiration points.
+ * @summary Queries the consumption details of inspiration credits.
  *
- * @description Retrieves the configuration information of the code generation plugin.
+ * @description Retrieves the configuration information of the code generation plug-in.
  *
  * @param request QueryInspirationConsumeRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8734,9 +8738,9 @@ QueryInspirationConsumeRecordsResponse Client::queryInspirationConsumeRecordsWit
 }
 
 /**
- * @summary Queries the consumption details of inspiration points.
+ * @summary Queries the consumption details of inspiration credits.
  *
- * @description Retrieves the configuration information of the code generation plugin.
+ * @description Retrieves the configuration information of the code generation plug-in.
  *
  * @param request QueryInspirationConsumeRecordsRequest
  * @return QueryInspirationConsumeRecordsResponse

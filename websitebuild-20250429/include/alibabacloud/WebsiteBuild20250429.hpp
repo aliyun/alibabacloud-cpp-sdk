@@ -2977,9 +2977,9 @@ namespace WebsiteBuild20250429
       Models::QueryInspirationBalanceForPartnerResponse queryInspirationBalanceForPartner(const Models::QueryInspirationBalanceForPartnerRequest &request);
 
       /**
-       * @summary Queries the consumption details of inspiration points.
+       * @summary Queries the consumption details of inspiration credits.
        *
-       * @description Retrieves the configuration information of the code generation plugin.
+       * @description Retrieves the configuration information of the code generation plug-in.
        *
        * @param request QueryInspirationConsumeRecordsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2988,9 +2988,9 @@ namespace WebsiteBuild20250429
       Models::QueryInspirationConsumeRecordsResponse queryInspirationConsumeRecordsWithOptions(const Models::QueryInspirationConsumeRecordsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the consumption details of inspiration points.
+       * @summary Queries the consumption details of inspiration credits.
        *
-       * @description Retrieves the configuration information of the code generation plugin.
+       * @description Retrieves the configuration information of the code generation plug-in.
        *
        * @param request QueryInspirationConsumeRecordsRequest
        * @return QueryInspirationConsumeRecordsResponse
