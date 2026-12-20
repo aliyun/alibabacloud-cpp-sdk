@@ -179,6 +179,10 @@
 #include <alibabacloud/models/OperateThirdAppSecretsRequest.hpp>
 #include <alibabacloud/models/OperateThirdAppSecretsResponseBody.hpp>
 #include <alibabacloud/models/OperateThirdAppSecretsResponse.hpp>
+#include <alibabacloud/models/PrepareMcpAuthorizationRequest.hpp>
+#include <alibabacloud/models/PrepareMcpAuthorizationShrinkRequest.hpp>
+#include <alibabacloud/models/PrepareMcpAuthorizationResponseBody.hpp>
+#include <alibabacloud/models/PrepareMcpAuthorizationResponse.hpp>
 #include <alibabacloud/models/QuerySyncStatusByAliUidRequest.hpp>
 #include <alibabacloud/models/QuerySyncStatusByAliUidResponseBody.hpp>
 #include <alibabacloud/models/QuerySyncStatusByAliUidResponse.hpp>

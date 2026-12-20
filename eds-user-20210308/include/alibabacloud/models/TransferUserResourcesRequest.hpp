@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The channel.
     shared_ptr<string> businessChannel_ {};
-    // The identifier of the user from whom resources are transferred.
+    // The identifier of the user transferring the resources.
     shared_ptr<string> sourceUser_ {};
-    // The identifier of the user who accepts the resources.
+    // The identifier of the user accepting the resources.
     shared_ptr<string> targetUser_ {};
   };
 

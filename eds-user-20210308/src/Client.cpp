@@ -1633,7 +1633,7 @@ DescribeUserLoginPoliciesResponse Client::describeUserLoginPolicies(const Descri
 }
 
 /**
- * @summary Queries the information of convenience users, such as usernames, email addresses, and remarks.
+ * @summary Queries the information about convenience accounts, such as usernames, email addresses, and remarks.
  *
  * @param tmpReq DescribeUsersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1748,7 +1748,7 @@ DescribeUsersResponse Client::describeUsersWithOptions(const DescribeUsersReques
 }
 
 /**
- * @summary Queries the information of convenience users, such as usernames, email addresses, and remarks.
+ * @summary Queries the information about convenience accounts, such as usernames, email addresses, and remarks.
  *
  * @param request DescribeUsersRequest
  * @return DescribeUsersResponse
@@ -3133,7 +3133,7 @@ MoveUserOrgResponse Client::moveUserOrg(const MoveUserOrgRequest &request) {
 }
 
 /**
- * @summary Processes a third-party application key.
+ * @summary Processes keys.
  *
  * @param request OperateThirdAppSecretsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3168,7 +3168,7 @@ OperateThirdAppSecretsResponse Client::operateThirdAppSecretsWithOptions(const O
 }
 
 /**
- * @summary Processes a third-party application key.
+ * @summary Processes keys.
  *
  * @param request OperateThirdAppSecretsRequest
  * @return OperateThirdAppSecretsResponse
@@ -3176,6 +3176,66 @@ OperateThirdAppSecretsResponse Client::operateThirdAppSecretsWithOptions(const O
 OperateThirdAppSecretsResponse Client::operateThirdAppSecrets(const OperateThirdAppSecretsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return operateThirdAppSecretsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.
+ *
+ * @param tmpReq PrepareMcpAuthorizationRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return PrepareMcpAuthorizationResponse
+ */
+PrepareMcpAuthorizationResponse Client::prepareMcpAuthorizationWithOptions(const PrepareMcpAuthorizationRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  PrepareMcpAuthorizationShrinkRequest request = PrepareMcpAuthorizationShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasResource()) {
+    request.setResourceShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getResource(), "Resource", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasBusinessChannel()) {
+    body["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  if (!!request.hasEndUserId()) {
+    body["EndUserId"] = request.getEndUserId();
+  }
+
+  if (!!request.hasExpiration()) {
+    body["Expiration"] = request.getExpiration();
+  }
+
+  if (!!request.hasResourceShrink()) {
+    body["Resource"] = request.getResourceShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "PrepareMcpAuthorization"},
+    {"version" , "2021-03-08"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<PrepareMcpAuthorizationResponse>();
+}
+
+/**
+ * @summary Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.
+ *
+ * @param request PrepareMcpAuthorizationRequest
+ * @return PrepareMcpAuthorizationResponse
+ */
+PrepareMcpAuthorizationResponse Client::prepareMcpAuthorization(const PrepareMcpAuthorizationRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return prepareMcpAuthorizationWithOptions(request, runtime);
 }
 
 /**

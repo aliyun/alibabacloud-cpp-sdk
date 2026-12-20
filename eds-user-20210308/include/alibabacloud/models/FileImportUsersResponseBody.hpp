@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The batch number of this user import.
+    // The batch number of the current user import.
     shared_ptr<int64_t> batchNo_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

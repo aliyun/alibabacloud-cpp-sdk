@@ -192,9 +192,9 @@ namespace Models
 
 
       protected:
-        // The department ID.
+        // The ID of the department.
         shared_ptr<string> orgId_ {};
-        // The department name.
+        // The name of the department.
         shared_ptr<string> orgName_ {};
         // The name path from the root organization to the current organization.
         shared_ptr<string> orgNamePath_ {};
@@ -238,9 +238,9 @@ namespace Models
 
 
       protected:
-        // The user group ID.
+        // The ID of the user group.
         shared_ptr<string> groupId_ {};
-        // The user group name.
+        // The name of the user group.
         shared_ptr<string> groupName_ {};
       };
 
@@ -303,9 +303,9 @@ namespace Models
 
 
         protected:
-          // The resource policy ID.
+          // The ID of the resource policy.
           shared_ptr<string> policyId_ {};
-          // The resource policy name.
+          // The Policy Name of the resource policy.
           shared_ptr<string> policyName_ {};
         };
 
@@ -529,15 +529,17 @@ namespace Models
       shared_ptr<bool> enableAdminAccess_ {};
       // The username.
       shared_ptr<string> endUserId_ {};
-      // The name of the externally imported user. This field is not publicly available.
+      // The name of the externally imported user.
+      // 
+      // > This field is not yet available for public use.
       shared_ptr<string> externalName_ {};
       // The extended information of the user.
       shared_ptr<Users::Extras> extras_ {};
-      // The collection of user groups to which the convenience user belongs.
+      // The collection of user groups to which the convenience account belongs.
       shared_ptr<vector<Users::Groups>> groups_ {};
-      // The convenience user ID.
+      // The ID of the convenience account.
       shared_ptr<int64_t> id_ {};
-      // Indicates whether the user is a tenant administrator. If the convenience user is activated by an administrator, you must specify a tenant administrator. Notifications, such as password reset requests from end users through the client, are sent to the email address or mobile phone number of the tenant administrator. For more information, see [Create a convenience user](https://help.aliyun.com/document_detail/214472.html).
+      // Indicates whether the user is a user administrator. If the convenience user is created with the administrator activation type, you must specify a user administrator. Notifications, such as password resets initiated by end users through the client, are sent to the email address or mobile phone number of the user administrator. For more information, see [Create a convenience user](https://help.aliyun.com/document_detail/214472.html).
       shared_ptr<bool> isTenantManager_ {};
       // The employee ID of the user.
       shared_ptr<string> jobNumber_ {};
@@ -546,13 +548,15 @@ namespace Models
       // - Remark
       // - EndUserId
       shared_ptr<string> nickName_ {};
-      // **[Deprecated]** The ID of the department to which the convenience user belongs.
+      // The ID of the department to which the convenience account belongs.
+      // > **[Deprecated]** This parameter will be deprecated soon.
       shared_ptr<string> orgId_ {};
-      // The collection of departments to which the convenience user belongs.
+      // The collection of departments to which the convenience account belongs.
       shared_ptr<vector<Users::Orgs>> orgs_ {};
-      // The convenience user type. Valid values:
-      // - Administrator-activated: The administrator sets the username and password. User notifications such as password reset notifications are sent to the email address or mobile phone number of the administrator.
-      // - User-activated: The administrator sets the username and the email address or mobile phone number for receiving notifications. User notifications such as the cloud computer activation notification that contains the initial password are sent to the email address or mobile phone number of the user.
+      // The convenience account type. Valid values:
+      // 
+      // * Administrator-activated: The administrator sets the username and password. User notifications, such as password reset notifications, are sent to the email address or mobile phone number of the administrator.
+      // * User-activated: The administrator sets the username and the email address or mobile phone number for receiving notifications. User notifications, such as cloud desktop activation notifications that contain the initial password, are sent to the email address or mobile phone number of the user.
       shared_ptr<string> ownerType_ {};
       // The password validity period, in days. Valid values: 30 to 365. By default, the password is permanently valid.
       shared_ptr<int32_t> passwordExpireDays_ {};
@@ -564,13 +568,13 @@ namespace Models
       shared_ptr<vector<Users::Properties>> properties_ {};
       // The display name of the user.
       shared_ptr<string> realNickName_ {};
-      // The remark of the convenience user.
+      // The remark of the convenience account.
       shared_ptr<string> remark_ {};
       // The status.
       shared_ptr<int64_t> status_ {};
-      // The enterprise identity source type of the user source. The backend determines whether to query this field based on the display and hide configurations of the custom columns for the enterprise identity source. Valid values: DINGDING (DingTalk), FEISHU (Lark), WECHAT (WeCom), and ENTRA_ID (Microsoft Entra ID). This field is empty if the column is hidden, not configured, or not associated with an enterprise identity source.
+      // The enterprise identity source type of the user.
       shared_ptr<string> userSource_ {};
-      // The globally unique ID of the convenience user.
+      // The globally unique ID of the convenience account.
       shared_ptr<string> wyId_ {};
     };
 
@@ -613,7 +617,7 @@ namespace Models
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The collection of convenience user information.
+    // The collection of convenience account information.
     shared_ptr<vector<DescribeUsersResponseBody::Users>> users_ {};
   };
 

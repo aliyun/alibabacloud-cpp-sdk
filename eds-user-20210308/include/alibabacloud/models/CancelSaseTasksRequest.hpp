@@ -53,7 +53,7 @@ namespace Models
   protected:
     // The business channel.
     shared_ptr<string> businessChannel_ {};
-    // The IDs of the SASE tasks to cancel.
+    // The list of SASE task IDs to cancel.
     shared_ptr<vector<string>> taskIds_ {};
   };
 

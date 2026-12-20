@@ -538,7 +538,7 @@ namespace EdsUser20210308
       Models::DescribeUserLoginPoliciesResponse describeUserLoginPolicies(const Models::DescribeUserLoginPoliciesRequest &request);
 
       /**
-       * @summary Queries the information of convenience users, such as usernames, email addresses, and remarks.
+       * @summary Queries the information about convenience accounts, such as usernames, email addresses, and remarks.
        *
        * @param tmpReq DescribeUsersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -547,7 +547,7 @@ namespace EdsUser20210308
       Models::DescribeUsersResponse describeUsersWithOptions(const Models::DescribeUsersRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information of convenience users, such as usernames, email addresses, and remarks.
+       * @summary Queries the information about convenience accounts, such as usernames, email addresses, and remarks.
        *
        * @param request DescribeUsersRequest
        * @return DescribeUsersResponse
@@ -1019,7 +1019,7 @@ namespace EdsUser20210308
       Models::MoveUserOrgResponse moveUserOrg(const Models::MoveUserOrgRequest &request);
 
       /**
-       * @summary Processes a third-party application key.
+       * @summary Processes keys.
        *
        * @param request OperateThirdAppSecretsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1028,12 +1028,29 @@ namespace EdsUser20210308
       Models::OperateThirdAppSecretsResponse operateThirdAppSecretsWithOptions(const Models::OperateThirdAppSecretsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Processes a third-party application key.
+       * @summary Processes keys.
        *
        * @param request OperateThirdAppSecretsRequest
        * @return OperateThirdAppSecretsResponse
        */
       Models::OperateThirdAppSecretsResponse operateThirdAppSecrets(const Models::OperateThirdAppSecretsRequest &request);
+
+      /**
+       * @summary Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.
+       *
+       * @param tmpReq PrepareMcpAuthorizationRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return PrepareMcpAuthorizationResponse
+       */
+      Models::PrepareMcpAuthorizationResponse prepareMcpAuthorizationWithOptions(const Models::PrepareMcpAuthorizationRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.
+       *
+       * @param request PrepareMcpAuthorizationRequest
+       * @return PrepareMcpAuthorizationResponse
+       */
+      Models::PrepareMcpAuthorizationResponse prepareMcpAuthorization(const Models::PrepareMcpAuthorizationRequest &request);
 
       /**
        * @summary Queries the user synchronization status.
