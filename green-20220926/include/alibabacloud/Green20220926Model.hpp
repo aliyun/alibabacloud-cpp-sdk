@@ -282,6 +282,9 @@
 #include <alibabacloud/models/ListCallbackRequest.hpp>
 #include <alibabacloud/models/ListCallbackResponseBody.hpp>
 #include <alibabacloud/models/ListCallbackResponse.hpp>
+#include <alibabacloud/models/ListGuardAccessRequest.hpp>
+#include <alibabacloud/models/ListGuardAccessResponseBody.hpp>
+#include <alibabacloud/models/ListGuardAccessResponse.hpp>
 #include <alibabacloud/models/ListImageLibRequest.hpp>
 #include <alibabacloud/models/ListImageLibResponseBody.hpp>
 #include <alibabacloud/models/ListImageLibResponse.hpp>

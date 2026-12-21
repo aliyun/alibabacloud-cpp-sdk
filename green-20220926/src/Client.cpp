@@ -5183,6 +5183,56 @@ ListCallbackResponse Client::listCallback(const ListCallbackRequest &request) {
 }
 
 /**
+ * @summary Queries a list of provisioning configurations without returning the config details.
+ *
+ * @param request ListGuardAccessRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListGuardAccessResponse
+ */
+ListGuardAccessResponse Client::listGuardAccessWithOptions(const ListGuardAccessRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasChannel()) {
+    query["Channel"] = request.getChannel();
+  }
+
+  if (!!request.hasProtocol()) {
+    query["Protocol"] = request.getProtocol();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListGuardAccess"},
+    {"version" , "2022-09-26"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListGuardAccessResponse>();
+}
+
+/**
+ * @summary Queries a list of provisioning configurations without returning the config details.
+ *
+ * @param request ListGuardAccessRequest
+ * @return ListGuardAccessResponse
+ */
+ListGuardAccessResponse Client::listGuardAccess(const ListGuardAccessRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listGuardAccessWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries a list of image libraries.
  *
  * @param request ListImageLibRequest

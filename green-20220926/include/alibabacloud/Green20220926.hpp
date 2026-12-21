@@ -1566,6 +1566,23 @@ namespace Green20220926
       Models::ListCallbackResponse listCallback(const Models::ListCallbackRequest &request);
 
       /**
+       * @summary Queries a list of provisioning configurations without returning the config details.
+       *
+       * @param request ListGuardAccessRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListGuardAccessResponse
+       */
+      Models::ListGuardAccessResponse listGuardAccessWithOptions(const Models::ListGuardAccessRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries a list of provisioning configurations without returning the config details.
+       *
+       * @param request ListGuardAccessRequest
+       * @return ListGuardAccessResponse
+       */
+      Models::ListGuardAccessResponse listGuardAccess(const Models::ListGuardAccessRequest &request);
+
+      /**
        * @summary Queries a list of image libraries.
        *
        * @param request ListImageLibRequest
