@@ -87,11 +87,11 @@ namespace Models
 
 
     protected:
-      // 服务返回字符串错误码。AUTHENTICATION_ERROR 表示鉴权失败，INVALID_REQUEST_ERROR 表示请求或会话状态无效，PERMISSION_ERROR 表示权限不足，QUOTA_EXCEED_ERROR 表示触及限额，SERVER_ERROR 表示服务异常。请按 code 判断，勿匹配 message 文案。
+      // The business error code for the client to identify the failure type.
       Darabonba::Json code_ {};
-      // 业务错误的说明文本。
+      // The descriptive text of the business error.
       shared_ptr<string> message_ {};
-      // 失败调用的业务请求关联号，用于定位问题。
+      // The request ID of the failed call, used to troubleshoot issues.
       shared_ptr<string> requestId_ {};
     };
 
@@ -219,11 +219,11 @@ namespace Models
 
 
           protected:
-            // 可选，结构随卡片类型变化。图文卡片可含资源列表。
+            // The card content.
             Darabonba::Json content_ {};
-            // 与正文中的卡片引用关联。相同标识代表同一卡片。
+            // The card reference identifier.
             shared_ptr<string> sourceSeq_ {};
-            // 按类型选择卡片展示组件。
+            // The card type.
             shared_ptr<string> type_ {};
           };
 
@@ -269,15 +269,15 @@ namespace Models
 
 
         protected:
-          // 用于展示当前过程的上下文标题。处理状态见对应消息的 status。
+          // The display title of the process module.
           shared_ptr<string> barTitle_ {};
-          // 数据结构随模块类型变化。bar/progress 中，思考过程使用 body，工具和结束提示使用 title，过程中检索资料或图片分别使用 docs、images。完整键和示例见接入说明。
+          // The complete content snapshot of the process module.
           Darabonba::Json content_ {};
-          // 与正文关联的结构化内容列表，例如图文卡片，按消息类型返回。
+          // The list of structured content associated with the body, such as image-text cards, returned by message type.
           shared_ptr<vector<MetaData::MultiLoad>> multiLoad_ {};
-          // 按本次请求和 sourceSeq 关联同一模块的更新。新的完整快照替换旧快照。
+          // The process module identifier within this request.
           shared_ptr<string> sourceSeq_ {};
-          // 例如 bar_thinking、bar_tool、bar_think_finish、bar_ref_source_inline 或 bar_image_inline。按实际类型选择展示组件。
+          // The process module type.
           shared_ptr<string> type_ {};
         };
 
@@ -316,13 +316,13 @@ namespace Models
 
 
       protected:
-        // 可选多态内容，按 mimeType 解析。multi_load/iframe 常为累计文本快照；后帧更新当前内容。过程、卡片按各自类型处理，不把任意 content 强转字符串。
+        // The text or content of the corresponding message type.
         Darabonba::Json content_ {};
-        // 可选、可扩展的消息元数据。正文消息可通过 multiLoad 提供卡片；过程消息可按类型包含 sourceSeq、type、barTitle、content，用于关联和展示相应内容。
+        // The extended metadata associated with this message.
         shared_ptr<Messages::MetaData> metaData_ {};
-        // 消息类型，按此值解析正文、进度及可选信号和追问。常见类型见接入说明。
+        // The message type.
         shared_ptr<string> mimeType_ {};
-        // 可选消息状态，如 processing、complete；complete 只结束该消息，不替代 SSE event:complete。HTTP200 或单条消息complete都不足以判定整次流成功。
+        // The business message status.
         shared_ptr<string> status_ {};
       };
 
@@ -410,15 +410,15 @@ namespace Models
 
 
         protected:
-          // 从零开始，按原始 content 数组计数，包含文本块。
+          // The position of the original content block.
           shared_ptr<int32_t> contentIndex_ {};
-          // 有文件名时返回。
+          // The file name of the input resource.
           shared_ptr<string> fileName_ {};
-          // 本轮输入资源的标识，用于关联对应资源。
+          // The input resource ID.
           shared_ptr<string> resourceId_ {};
-          // 原始内容块对应的资源类型。
+          // The input resource type.
           shared_ptr<string> type_ {};
-          // 本轮输入资源的可访问地址。
+          // The accessible URL of the input resource.
           shared_ptr<string> url_ {};
         };
 
@@ -433,7 +433,7 @@ namespace Models
 
 
       protected:
-        // 仅在响应提供本轮输入资源处理结果时返回。
+        // The processing results of the input resources for this round.
         shared_ptr<vector<ExtraInfo::InputResources>> inputResources_ {};
       };
 
@@ -467,11 +467,11 @@ namespace Models
 
 
     protected:
-      // 可选业务调试信息，可省略或为 null。在支持的联调场景中可能包含 intentLabel；具体结构和返回时机按实际响应读取。
+      // The optional public diagnostic information.
       Darabonba::Json debug_ {};
-      // 业务响应附带的可选扩展信息。inputResources 是本轮输入资源的处理结果数组，元素可含 contentIndex、type、resourceId、url 和 fileName。contentIndex 是原始消息 content 数组的零起始下标，文本块也计数。
+      // The business extended information, which may include inputResources.
       shared_ptr<Data::ExtraInfo> extraInfo_ {};
-      // 可选数组，可能含多条正文、过程或卡片消息。multi_load/iframe 文本为累计快照，不将每帧全文重复拼接；不要固定只取 messages[0]。
+      // The list of messages returned in this business response or the current streaming response frame.
       shared_ptr<vector<Data::Messages>> messages_ {};
     };
 
@@ -522,11 +522,11 @@ namespace Models
 
 
     protected:
-      // 当前响应所属的业务请求 ID，返回时与请求中的 communication.requestId 一致。
+      // The same as the business request ID when present.
       shared_ptr<string> requestId_ {};
-      // 可选整数，业务响应帧标识；网关多帧聚合可为0。不代表可对所有网络帧排序的序列号，也不是会话或请求ID。
+      // The business response frame identifier.
       shared_ptr<int64_t> responseId_ {};
-      // 当前响应所属的会话 ID。
+      // The session ID.
       shared_ptr<string> sessionId_ {};
     };
 
@@ -604,17 +604,17 @@ namespace Models
 
 
     protected:
-      // 音频失败帧（type 为 error）的错误码，与该帧 error.code 一致。正常音频帧不返回此字段。
+      // The error code.
       shared_ptr<string> code_ {};
-      // 音频帧的 Base64 数据。末帧的值可以为空字符串。
+      // The encoded audio data.
       shared_ptr<string> data_ {};
-      // true 表示本路音频的最后一帧。
+      // Specifies whether this is the last audio frame.
       shared_ptr<bool> last_ {};
-      // 音频处理失败时按实际错误返回。
+      // The error description.
       shared_ptr<string> message_ {};
-      // 用于关联音频错误与本次业务请求。
+      // The business request correlation ID.
       shared_ptr<string> requestId_ {};
-      // audio 表示音频，error 表示处理失败。
+      // The audio or error frame type.
       shared_ptr<string> type_ {};
     };
 
@@ -664,15 +664,15 @@ namespace Models
 
 
   protected:
-    // 开通 HTTP 音频输出后，完整 JSON 可在 audioFrames 中返回音频帧。type 为 audio 时，data 为 Base64 音频数据，last 为布尔末帧标识。type 为 error 时可含 code、requestId 和 message。无音频时可为空或省略。
+    // The optional list of audio frames in the response. This list can be empty or omitted when no audio is present.
     shared_ptr<vector<ChatResponseBody::AudioFrames>> audioFrames_ {};
-    // 用于关联响应帧与原业务请求和会话的信息。
+    // The information used to associate the response frame with the original business request and session.
     shared_ptr<ChatResponseBody::Communication> communication_ {};
-    // 可选业务对象，字段按实际响应出现。单帧 HTTP 音频响应的 data 也可能直接为 Base64 字符串；多态音频完整形状见接口说明。客户端不得假定固定字段全部存在。
+    // The business data returned in this response, including messages and optional extended information.
     shared_ptr<ChatResponseBody::Data> data_ {};
-    // 业务调用失败时返回。先检查 HTTP 状态和 error 对象。SSE 已开始时，HTTP 状态可保持 200，收到 event:error 即按失败处理。
+    // The error details returned when a business call fails.
     shared_ptr<ChatResponseBody::Error> error_ {};
-    // 响应顶层可选的业务请求关联号。POP 请求号由响应头 x-acs-request-id 提供。
+    // The optional business request correlation ID. For the POP request ID, see x-acs-request-id.
     shared_ptr<string> requestId_ {};
   };
 
