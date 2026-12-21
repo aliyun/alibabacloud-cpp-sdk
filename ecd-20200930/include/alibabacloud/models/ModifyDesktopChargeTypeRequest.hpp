@@ -115,7 +115,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether to automatically pay for the order when you change the billing method to subscription.
+    // Specifies whether automatic payment is enabled for the order fees when you change to the subscription billing method.
     shared_ptr<bool> autoPay_ {};
     // The target billing method.
     shared_ptr<string> chargeType_ {};
@@ -123,23 +123,23 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> desktopId_ {};
-    // The subscription duration of the cloud desktop when you change the billing method to subscription. The unit is specified by PeriodUnit. This parameter takes effect and is required only when ChargeType is set to PrePaid.
+    // The subscription duration of the cloud desktop when you change to the subscription billing method. The unit is specified by PeriodUnit. This parameter takes effect and is required only when ChargeType is set to PrePaid.
     // 
     // - If PeriodUnit is set to Week, the valid value is 1.
-    // - If PeriodUnit is set to Month, valid values for this parameter are 1, 2, 3, and 6.
-    // - If PeriodUnit is set to Year, valid values for this parameter are 1, 2, 3, 4, and 5.
+    // - If PeriodUnit is set to Month, valid values are 1, 2, 3, and 6.
+    // - If PeriodUnit is set to Year, valid values are 1, 2, 3, 4, and 5.
     shared_ptr<int32_t> period_ {};
-    // The unit of the subscription duration when you change the billing method to subscription.
+    // The unit of the subscription duration when you change to the subscription billing method.
     shared_ptr<string> periodUnit_ {};
-    // The ID of the promotion.
+    // The promotion ID.
     shared_ptr<string> promotionId_ {};
     // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the regions supported by WUYING Workspace.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The user ID for resource ownership in the reseller mode. You do not need to specify this parameter in the non-reseller mode.
+    // The user ID of the resource owner in reseller mode. You do not need to specify this parameter if you are not in reseller mode.
     shared_ptr<int64_t> resellerOwnerUid_ {};
-    // > This parameter is in closed beta and is not publicly available.
+    // > This parameter is in invitational preview and is not available to the public.
     shared_ptr<int32_t> useDuration_ {};
   };
 

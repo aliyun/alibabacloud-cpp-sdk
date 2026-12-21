@@ -77,12 +77,12 @@ namespace Models
   protected:
     // The alias of the vulnerability.
     shared_ptr<string> aliasName_ {};
-    // The language of the request and response. Valid values:
+    // The language of the request and response messages. Valid values:
     // 
-    // - zh: Chinese
-    // - en: English
+    // - zh: Chinese.
+    // - en: English.
     shared_ptr<string> lang_ {};
-    // The RPM name. You can call [DescribeVulList](https://help.aliyun.com/document_detail/223907.html) to obtain this value.
+    // The RPM name.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
@@ -92,8 +92,8 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The vulnerability type. Valid values:
     // 
-    // - cve: Linux software vulnerability
-    // - sys: Windows system vulnerability
+    // - cve: Linux software vulnerability.
+    // - sys: Windows system vulnerability.
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

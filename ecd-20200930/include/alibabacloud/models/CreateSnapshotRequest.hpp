@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(DesktopId, desktopId_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_PTR_TO_JSON(RetentionDays, retentionDays_);
       DARABONBA_PTR_TO_JSON(SnapshotName, snapshotName_);
       DARABONBA_PTR_TO_JSON(SourceDiskType, sourceDiskType_);
     };
@@ -23,6 +24,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(DesktopId, desktopId_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_PTR_FROM_JSON(RetentionDays, retentionDays_);
       DARABONBA_PTR_FROM_JSON(SnapshotName, snapshotName_);
       DARABONBA_PTR_FROM_JSON(SourceDiskType, sourceDiskType_);
     };
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->description_ == nullptr
-        && this->desktopId_ == nullptr && this->regionId_ == nullptr && this->snapshotName_ == nullptr && this->sourceDiskType_ == nullptr; };
+        && this->desktopId_ == nullptr && this->regionId_ == nullptr && this->retentionDays_ == nullptr && this->snapshotName_ == nullptr && this->sourceDiskType_ == nullptr; };
     // description Field Functions 
     bool hasDescription() const { return this->description_ != nullptr;};
     void deleteDescription() { this->description_ = nullptr;};
@@ -60,6 +62,13 @@ namespace Models
     inline CreateSnapshotRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+    // retentionDays Field Functions 
+    bool hasRetentionDays() const { return this->retentionDays_ != nullptr;};
+    void deleteRetentionDays() { this->retentionDays_ = nullptr;};
+    inline int32_t getRetentionDays() const { DARABONBA_PTR_GET_DEFAULT(retentionDays_, 0) };
+    inline CreateSnapshotRequest& setRetentionDays(int32_t retentionDays) { DARABONBA_PTR_SET_VALUE(retentionDays_, retentionDays) };
+
+
     // snapshotName Field Functions 
     bool hasSnapshotName() const { return this->snapshotName_ != nullptr;};
     void deleteSnapshotName() { this->snapshotName_ = nullptr;};
@@ -77,37 +86,21 @@ namespace Models
   protected:
     // The description of the snapshot. The description can be up to 128 characters in length.
     shared_ptr<string> description_ {};
-    // The ID of the cloud computer.
+    // The ID of the cloud desktop.
     // 
     // This parameter is required.
     shared_ptr<string> desktopId_ {};
-    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the most recent region list.
+    // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by Elastic Desktop Service.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The name of the snapshot. The name must be 2 to 127 characters in length. The name must start with a letter. The name can contain letters, digits, underscores (_), and hyphens (-). The name cannot start with `auto` because snapshots whose names start with auto are recognized as automatic snapshots.
+    // The number of days for which the snapshot is retained. Valid values: 1 to 180. If you do not specify this parameter, the original retention behavior applies.
+    shared_ptr<int32_t> retentionDays_ {};
+    // The display name of the snapshot. The name must be 2 to 127 characters in length and start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-). To prevent name conflicts with automatic snapshots, the name cannot start with `auto`.
     // 
     // This parameter is required.
     shared_ptr<string> snapshotName_ {};
     // The type of the disk for which you want to create a snapshot.
-    // 
-    // Valid values:
-    // 
-    // - system: system disk
-    // 
-    //   <!-- -->
-    // 
-    //   <!-- -->
-    // 
-    //   <!-- -->
-    // 
-    // - data: data disk
-    // 
-    //   <!-- -->
-    // 
-    //   <!-- -->
-    // 
-    //   <!-- -->
     // 
     // This parameter is required.
     shared_ptr<string> sourceDiskType_ {};

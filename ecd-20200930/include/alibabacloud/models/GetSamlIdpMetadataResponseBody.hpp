@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The queried SAML IdP metadata.
     shared_ptr<string> data_ {};
-    // The unique identifier of the request.
+    // The unique identifier of the API request.
     shared_ptr<string> requestId_ {};
   };
 

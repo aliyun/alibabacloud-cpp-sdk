@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the region.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The ID of the snapshot.
     shared_ptr<string> snapshotId_ {};

@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The short-lived P2P token, which is valid for 10 minutes.
+    // The short-lived P2P credential, which is valid for 10 minutes.
     shared_ptr<string> p2PToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

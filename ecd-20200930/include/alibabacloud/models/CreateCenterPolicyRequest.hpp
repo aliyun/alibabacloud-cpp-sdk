@@ -20,6 +20,9 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AdminKeyboardOnWindows, adminKeyboardOnWindows_);
       DARABONBA_PTR_TO_JSON(AppContentProtection, appContentProtection_);
       DARABONBA_PTR_TO_JSON(AppScreenshotBuckets, appScreenshotBuckets_);
+      DARABONBA_PTR_TO_JSON(AppScreenshotNoticeColor, appScreenshotNoticeColor_);
+      DARABONBA_PTR_TO_JSON(AppScreenshotNoticeEn, appScreenshotNoticeEn_);
+      DARABONBA_PTR_TO_JSON(AppScreenshotNoticeZh, appScreenshotNoticeZh_);
       DARABONBA_PTR_TO_JSON(AuthorizeAccessPolicyRule, authorizeAccessPolicyRule_);
       DARABONBA_PTR_TO_JSON(AuthorizeSecurityPolicyRule, authorizeSecurityPolicyRule_);
       DARABONBA_PTR_TO_JSON(AutoReconnect, autoReconnect_);
@@ -82,6 +85,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(MemoryRateLimit, memoryRateLimit_);
       DARABONBA_PTR_TO_JSON(MemorySampleDuration, memorySampleDuration_);
       DARABONBA_PTR_TO_JSON(MemorySingleRateLimit, memorySingleRateLimit_);
+      DARABONBA_PTR_TO_JSON(MindCenterConfig, mindCenterConfig_);
       DARABONBA_PTR_TO_JSON(MobileRestart, mobileRestart_);
       DARABONBA_PTR_TO_JSON(MobileSafeMenu, mobileSafeMenu_);
       DARABONBA_PTR_TO_JSON(MobileShutdown, mobileShutdown_);
@@ -168,6 +172,9 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AdminKeyboardOnWindows, adminKeyboardOnWindows_);
       DARABONBA_PTR_FROM_JSON(AppContentProtection, appContentProtection_);
       DARABONBA_PTR_FROM_JSON(AppScreenshotBuckets, appScreenshotBuckets_);
+      DARABONBA_PTR_FROM_JSON(AppScreenshotNoticeColor, appScreenshotNoticeColor_);
+      DARABONBA_PTR_FROM_JSON(AppScreenshotNoticeEn, appScreenshotNoticeEn_);
+      DARABONBA_PTR_FROM_JSON(AppScreenshotNoticeZh, appScreenshotNoticeZh_);
       DARABONBA_PTR_FROM_JSON(AuthorizeAccessPolicyRule, authorizeAccessPolicyRule_);
       DARABONBA_PTR_FROM_JSON(AuthorizeSecurityPolicyRule, authorizeSecurityPolicyRule_);
       DARABONBA_PTR_FROM_JSON(AutoReconnect, autoReconnect_);
@@ -230,6 +237,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(MemoryRateLimit, memoryRateLimit_);
       DARABONBA_PTR_FROM_JSON(MemorySampleDuration, memorySampleDuration_);
       DARABONBA_PTR_FROM_JSON(MemorySingleRateLimit, memorySingleRateLimit_);
+      DARABONBA_PTR_FROM_JSON(MindCenterConfig, mindCenterConfig_);
       DARABONBA_PTR_FROM_JSON(MobileRestart, mobileRestart_);
       DARABONBA_PTR_FROM_JSON(MobileSafeMenu, mobileSafeMenu_);
       DARABONBA_PTR_FROM_JSON(MobileShutdown, mobileShutdown_);
@@ -1059,34 +1067,35 @@ namespace Models
 
     virtual bool empty() const override { return this->academicProxy_ == nullptr
         && this->adminAccess_ == nullptr && this->adminKeyboardOnFullScreen_ == nullptr && this->adminKeyboardOnWindows_ == nullptr && this->appContentProtection_ == nullptr && this->appScreenshotBuckets_ == nullptr
-        && this->authorizeAccessPolicyRule_ == nullptr && this->authorizeSecurityPolicyRule_ == nullptr && this->autoReconnect_ == nullptr && this->autoSaveAppScreenshot_ == nullptr && this->businessChannel_ == nullptr
-        && this->businessType_ == nullptr && this->cameraRedirect_ == nullptr && this->clientControlMenu_ == nullptr && this->clientCreateSnapshot_ == nullptr && this->clientType_ == nullptr
-        && this->clipboard_ == nullptr && this->clipboardGraineds_ == nullptr && this->clipboardScope_ == nullptr && this->colorEnhancement_ == nullptr && this->cpdDriveClipboard_ == nullptr
-        && this->cpuDownGradeDuration_ == nullptr && this->cpuOverload_ == nullptr && this->cpuProcessors_ == nullptr && this->cpuProtectedMode_ == nullptr && this->cpuRateLimit_ == nullptr
-        && this->cpuSampleDuration_ == nullptr && this->cpuSingleRateLimit_ == nullptr && this->description_ == nullptr && this->deviceConnectHint_ == nullptr && this->deviceRedirects_ == nullptr
-        && this->deviceRules_ == nullptr && this->disconnectKeepSession_ == nullptr && this->disconnectKeepSessionTime_ == nullptr && this->diskOverload_ == nullptr && this->displayMode_ == nullptr
-        && this->domainResolveRule_ == nullptr && this->domainResolveRuleType_ == nullptr && this->enableSessionRateLimiting_ == nullptr && this->endUserApplyAdminCoordinate_ == nullptr && this->endUserGroupCoordinate_ == nullptr
-        && this->externalDrive_ == nullptr && this->fileMigrate_ == nullptr && this->fileTransferAddress_ == nullptr && this->fileTransferInSize_ == nullptr && this->fileTransferInUnit_ == nullptr
-        && this->fileTransferOutSize_ == nullptr && this->fileTransferOutUnit_ == nullptr && this->fileTransferSizeLimit_ == nullptr && this->fileTransferSpeed_ == nullptr && this->fileTransferSpeedLocation_ == nullptr
-        && this->folderSync_ == nullptr && this->gpuAcceleration_ == nullptr && this->hoverConfigMsg_ == nullptr && this->html5FileTransfer_ == nullptr && this->internetCommunicationProtocol_ == nullptr
-        && this->internetPrinter_ == nullptr && this->keyboardControl_ == nullptr && this->localDrive_ == nullptr && this->maxReconnectTime_ == nullptr && this->mcpService_ == nullptr
-        && this->memoryDownGradeDuration_ == nullptr && this->memoryOverload_ == nullptr && this->memoryProcessors_ == nullptr && this->memoryProtectedMode_ == nullptr && this->memoryRateLimit_ == nullptr
-        && this->memorySampleDuration_ == nullptr && this->memorySingleRateLimit_ == nullptr && this->mobileRestart_ == nullptr && this->mobileSafeMenu_ == nullptr && this->mobileShutdown_ == nullptr
-        && this->mobileWuyingKeeper_ == nullptr && this->mobileWyAssistant_ == nullptr && this->modelLibrary_ == nullptr && this->multiScreen_ == nullptr && this->name_ == nullptr
-        && this->netRedirect_ == nullptr && this->netRedirectRule_ == nullptr && this->noOperationDisconnect_ == nullptr && this->noOperationDisconnectTime_ == nullptr && this->portProxy_ == nullptr
-        && this->printerAlert_ == nullptr && this->printerAlertContent_ == nullptr && this->printerAlertTitle_ == nullptr && this->printerRedirect_ == nullptr && this->qualityEnhancement_ == nullptr
-        && this->recordEventDuration_ == nullptr && this->recordEventFileExts_ == nullptr && this->recordEventFilePaths_ == nullptr && this->recordEventLevels_ == nullptr && this->recordEventRegisters_ == nullptr
-        && this->recordEvents_ == nullptr && this->recording_ == nullptr && this->recordingAudio_ == nullptr && this->recordingDuration_ == nullptr && this->recordingEndTime_ == nullptr
-        && this->recordingExpires_ == nullptr && this->recordingFps_ == nullptr && this->recordingStartTime_ == nullptr && this->recordingUserNotify_ == nullptr && this->recordingUserNotifyMessage_ == nullptr
-        && this->regionId_ == nullptr && this->remoteCoordinate_ == nullptr && this->resetDesktop_ == nullptr && this->resolutionDpi_ == nullptr && this->resolutionHeight_ == nullptr
-        && this->resolutionModel_ == nullptr && this->resolutionWidth_ == nullptr && this->resourceType_ == nullptr && this->safeMenu_ == nullptr && this->scope_ == nullptr
-        && this->scopeValue_ == nullptr && this->screenDisplayMode_ == nullptr && this->sessionMaxRateKbps_ == nullptr && this->smoothEnhancement_ == nullptr && this->statusMonitor_ == nullptr
-        && this->streamingMode_ == nullptr && this->targetFps_ == nullptr && this->taskbar_ == nullptr && this->threeScreen_ == nullptr && this->usbRedirect_ == nullptr
-        && this->usbSupplyRedirectRule_ == nullptr && this->useTime_ == nullptr && this->videoEncAvgKbps_ == nullptr && this->videoEncMaxQP_ == nullptr && this->videoEncMinQP_ == nullptr
-        && this->videoEncPeakKbps_ == nullptr && this->videoEncPolicy_ == nullptr && this->videoRedirect_ == nullptr && this->visualQuality_ == nullptr && this->watermark_ == nullptr
-        && this->watermarkAntiCam_ == nullptr && this->watermarkColor_ == nullptr && this->watermarkColumnAmount_ == nullptr && this->watermarkCustomText_ == nullptr && this->watermarkDegree_ == nullptr
-        && this->watermarkFontSize_ == nullptr && this->watermarkFontStyle_ == nullptr && this->watermarkPower_ == nullptr && this->watermarkRowAmount_ == nullptr && this->watermarkSecurity_ == nullptr
-        && this->watermarkShadow_ == nullptr && this->watermarkTransparencyValue_ == nullptr && this->watermarkType_ == nullptr && this->wuyingKeeper_ == nullptr && this->wyAssistant_ == nullptr; };
+        && this->appScreenshotNoticeColor_ == nullptr && this->appScreenshotNoticeEn_ == nullptr && this->appScreenshotNoticeZh_ == nullptr && this->authorizeAccessPolicyRule_ == nullptr && this->authorizeSecurityPolicyRule_ == nullptr
+        && this->autoReconnect_ == nullptr && this->autoSaveAppScreenshot_ == nullptr && this->businessChannel_ == nullptr && this->businessType_ == nullptr && this->cameraRedirect_ == nullptr
+        && this->clientControlMenu_ == nullptr && this->clientCreateSnapshot_ == nullptr && this->clientType_ == nullptr && this->clipboard_ == nullptr && this->clipboardGraineds_ == nullptr
+        && this->clipboardScope_ == nullptr && this->colorEnhancement_ == nullptr && this->cpdDriveClipboard_ == nullptr && this->cpuDownGradeDuration_ == nullptr && this->cpuOverload_ == nullptr
+        && this->cpuProcessors_ == nullptr && this->cpuProtectedMode_ == nullptr && this->cpuRateLimit_ == nullptr && this->cpuSampleDuration_ == nullptr && this->cpuSingleRateLimit_ == nullptr
+        && this->description_ == nullptr && this->deviceConnectHint_ == nullptr && this->deviceRedirects_ == nullptr && this->deviceRules_ == nullptr && this->disconnectKeepSession_ == nullptr
+        && this->disconnectKeepSessionTime_ == nullptr && this->diskOverload_ == nullptr && this->displayMode_ == nullptr && this->domainResolveRule_ == nullptr && this->domainResolveRuleType_ == nullptr
+        && this->enableSessionRateLimiting_ == nullptr && this->endUserApplyAdminCoordinate_ == nullptr && this->endUserGroupCoordinate_ == nullptr && this->externalDrive_ == nullptr && this->fileMigrate_ == nullptr
+        && this->fileTransferAddress_ == nullptr && this->fileTransferInSize_ == nullptr && this->fileTransferInUnit_ == nullptr && this->fileTransferOutSize_ == nullptr && this->fileTransferOutUnit_ == nullptr
+        && this->fileTransferSizeLimit_ == nullptr && this->fileTransferSpeed_ == nullptr && this->fileTransferSpeedLocation_ == nullptr && this->folderSync_ == nullptr && this->gpuAcceleration_ == nullptr
+        && this->hoverConfigMsg_ == nullptr && this->html5FileTransfer_ == nullptr && this->internetCommunicationProtocol_ == nullptr && this->internetPrinter_ == nullptr && this->keyboardControl_ == nullptr
+        && this->localDrive_ == nullptr && this->maxReconnectTime_ == nullptr && this->mcpService_ == nullptr && this->memoryDownGradeDuration_ == nullptr && this->memoryOverload_ == nullptr
+        && this->memoryProcessors_ == nullptr && this->memoryProtectedMode_ == nullptr && this->memoryRateLimit_ == nullptr && this->memorySampleDuration_ == nullptr && this->memorySingleRateLimit_ == nullptr
+        && this->mindCenterConfig_ == nullptr && this->mobileRestart_ == nullptr && this->mobileSafeMenu_ == nullptr && this->mobileShutdown_ == nullptr && this->mobileWuyingKeeper_ == nullptr
+        && this->mobileWyAssistant_ == nullptr && this->modelLibrary_ == nullptr && this->multiScreen_ == nullptr && this->name_ == nullptr && this->netRedirect_ == nullptr
+        && this->netRedirectRule_ == nullptr && this->noOperationDisconnect_ == nullptr && this->noOperationDisconnectTime_ == nullptr && this->portProxy_ == nullptr && this->printerAlert_ == nullptr
+        && this->printerAlertContent_ == nullptr && this->printerAlertTitle_ == nullptr && this->printerRedirect_ == nullptr && this->qualityEnhancement_ == nullptr && this->recordEventDuration_ == nullptr
+        && this->recordEventFileExts_ == nullptr && this->recordEventFilePaths_ == nullptr && this->recordEventLevels_ == nullptr && this->recordEventRegisters_ == nullptr && this->recordEvents_ == nullptr
+        && this->recording_ == nullptr && this->recordingAudio_ == nullptr && this->recordingDuration_ == nullptr && this->recordingEndTime_ == nullptr && this->recordingExpires_ == nullptr
+        && this->recordingFps_ == nullptr && this->recordingStartTime_ == nullptr && this->recordingUserNotify_ == nullptr && this->recordingUserNotifyMessage_ == nullptr && this->regionId_ == nullptr
+        && this->remoteCoordinate_ == nullptr && this->resetDesktop_ == nullptr && this->resolutionDpi_ == nullptr && this->resolutionHeight_ == nullptr && this->resolutionModel_ == nullptr
+        && this->resolutionWidth_ == nullptr && this->resourceType_ == nullptr && this->safeMenu_ == nullptr && this->scope_ == nullptr && this->scopeValue_ == nullptr
+        && this->screenDisplayMode_ == nullptr && this->sessionMaxRateKbps_ == nullptr && this->smoothEnhancement_ == nullptr && this->statusMonitor_ == nullptr && this->streamingMode_ == nullptr
+        && this->targetFps_ == nullptr && this->taskbar_ == nullptr && this->threeScreen_ == nullptr && this->usbRedirect_ == nullptr && this->usbSupplyRedirectRule_ == nullptr
+        && this->useTime_ == nullptr && this->videoEncAvgKbps_ == nullptr && this->videoEncMaxQP_ == nullptr && this->videoEncMinQP_ == nullptr && this->videoEncPeakKbps_ == nullptr
+        && this->videoEncPolicy_ == nullptr && this->videoRedirect_ == nullptr && this->visualQuality_ == nullptr && this->watermark_ == nullptr && this->watermarkAntiCam_ == nullptr
+        && this->watermarkColor_ == nullptr && this->watermarkColumnAmount_ == nullptr && this->watermarkCustomText_ == nullptr && this->watermarkDegree_ == nullptr && this->watermarkFontSize_ == nullptr
+        && this->watermarkFontStyle_ == nullptr && this->watermarkPower_ == nullptr && this->watermarkRowAmount_ == nullptr && this->watermarkSecurity_ == nullptr && this->watermarkShadow_ == nullptr
+        && this->watermarkTransparencyValue_ == nullptr && this->watermarkType_ == nullptr && this->wuyingKeeper_ == nullptr && this->wyAssistant_ == nullptr; };
     // academicProxy Field Functions 
     bool hasAcademicProxy() const { return this->academicProxy_ != nullptr;};
     void deleteAcademicProxy() { this->academicProxy_ = nullptr;};
@@ -1129,6 +1138,27 @@ namespace Models
     inline vector<CreateCenterPolicyRequest::AppScreenshotBuckets> getAppScreenshotBuckets() { DARABONBA_PTR_GET(appScreenshotBuckets_, vector<CreateCenterPolicyRequest::AppScreenshotBuckets>) };
     inline CreateCenterPolicyRequest& setAppScreenshotBuckets(const vector<CreateCenterPolicyRequest::AppScreenshotBuckets> & appScreenshotBuckets) { DARABONBA_PTR_SET_VALUE(appScreenshotBuckets_, appScreenshotBuckets) };
     inline CreateCenterPolicyRequest& setAppScreenshotBuckets(vector<CreateCenterPolicyRequest::AppScreenshotBuckets> && appScreenshotBuckets) { DARABONBA_PTR_SET_RVALUE(appScreenshotBuckets_, appScreenshotBuckets) };
+
+
+    // appScreenshotNoticeColor Field Functions 
+    bool hasAppScreenshotNoticeColor() const { return this->appScreenshotNoticeColor_ != nullptr;};
+    void deleteAppScreenshotNoticeColor() { this->appScreenshotNoticeColor_ = nullptr;};
+    inline string getAppScreenshotNoticeColor() const { DARABONBA_PTR_GET_DEFAULT(appScreenshotNoticeColor_, "") };
+    inline CreateCenterPolicyRequest& setAppScreenshotNoticeColor(string appScreenshotNoticeColor) { DARABONBA_PTR_SET_VALUE(appScreenshotNoticeColor_, appScreenshotNoticeColor) };
+
+
+    // appScreenshotNoticeEn Field Functions 
+    bool hasAppScreenshotNoticeEn() const { return this->appScreenshotNoticeEn_ != nullptr;};
+    void deleteAppScreenshotNoticeEn() { this->appScreenshotNoticeEn_ = nullptr;};
+    inline string getAppScreenshotNoticeEn() const { DARABONBA_PTR_GET_DEFAULT(appScreenshotNoticeEn_, "") };
+    inline CreateCenterPolicyRequest& setAppScreenshotNoticeEn(string appScreenshotNoticeEn) { DARABONBA_PTR_SET_VALUE(appScreenshotNoticeEn_, appScreenshotNoticeEn) };
+
+
+    // appScreenshotNoticeZh Field Functions 
+    bool hasAppScreenshotNoticeZh() const { return this->appScreenshotNoticeZh_ != nullptr;};
+    void deleteAppScreenshotNoticeZh() { this->appScreenshotNoticeZh_ = nullptr;};
+    inline string getAppScreenshotNoticeZh() const { DARABONBA_PTR_GET_DEFAULT(appScreenshotNoticeZh_, "") };
+    inline CreateCenterPolicyRequest& setAppScreenshotNoticeZh(string appScreenshotNoticeZh) { DARABONBA_PTR_SET_VALUE(appScreenshotNoticeZh_, appScreenshotNoticeZh) };
 
 
     // authorizeAccessPolicyRule Field Functions 
@@ -1581,6 +1611,13 @@ namespace Models
     void deleteMemorySingleRateLimit() { this->memorySingleRateLimit_ = nullptr;};
     inline int32_t getMemorySingleRateLimit() const { DARABONBA_PTR_GET_DEFAULT(memorySingleRateLimit_, 0) };
     inline CreateCenterPolicyRequest& setMemorySingleRateLimit(int32_t memorySingleRateLimit) { DARABONBA_PTR_SET_VALUE(memorySingleRateLimit_, memorySingleRateLimit) };
+
+
+    // mindCenterConfig Field Functions 
+    bool hasMindCenterConfig() const { return this->mindCenterConfig_ != nullptr;};
+    void deleteMindCenterConfig() { this->mindCenterConfig_ = nullptr;};
+    inline string getMindCenterConfig() const { DARABONBA_PTR_GET_DEFAULT(mindCenterConfig_, "") };
+    inline CreateCenterPolicyRequest& setMindCenterConfig(string mindCenterConfig) { DARABONBA_PTR_SET_VALUE(mindCenterConfig_, mindCenterConfig) };
 
 
     // mobileRestart Field Functions 
@@ -2165,6 +2202,12 @@ namespace Models
     shared_ptr<string> appContentProtection_ {};
     // The list of custom OSS buckets for mobile screenshots in the screen capture prevention feature.
     shared_ptr<vector<CreateCenterPolicyRequest::AppScreenshotBuckets>> appScreenshotBuckets_ {};
+    // The color of the mobile screenshot reminder prompt text in hexadecimal format.
+    shared_ptr<string> appScreenshotNoticeColor_ {};
+    // The English prompt text for mobile screenshot reminders.
+    shared_ptr<string> appScreenshotNoticeEn_ {};
+    // The Chinese prompt text for mobile screenshot reminders.
+    shared_ptr<string> appScreenshotNoticeZh_ {};
     // The client IP address whitelist. After this parameter is configured, only IP addresses in the whitelisted CIDR blocks can access the cloud desktop.
     shared_ptr<vector<CreateCenterPolicyRequest::AuthorizeAccessPolicyRule>> authorizeAccessPolicyRule_ {};
     // The list of security group control rules.
@@ -2324,6 +2367,8 @@ namespace Models
     shared_ptr<int32_t> memorySampleDuration_ {};
     // The memory usage percentage of a single process. Valid values: 30 to 60.
     shared_ptr<int32_t> memorySingleRateLimit_ {};
+    // The MindCenter policy configuration.
+    shared_ptr<string> mindCenterConfig_ {};
     // Specifies whether to provide a restart button in the floating ball of the cloud computer when you connect to the cloud computer from a mobile client (Android client<props="china"> and iOS client).
     // 
     // > This parameter applies only to mobile clients of V7.4 or later.

@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The OSS path associated with the current user by Elastic Desktop Service.
+    // The OSS path associated with the current user by Wuying Workspace.
     shared_ptr<string> ossPath_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
