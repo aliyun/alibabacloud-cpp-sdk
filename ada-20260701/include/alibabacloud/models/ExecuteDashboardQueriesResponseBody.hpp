@@ -79,11 +79,11 @@ namespace Models
 
 
     protected:
-      // The query execution ID generated or reused for this submission. It is used to query the progress, read the results, or cancel the execution.
+      // The query execution ID generated or reused for this submission. This ID is used to query the progress, read the results, or cancel the execution.
       shared_ptr<string> executionId_ {};
       // The target logical query ID.
       shared_ptr<string> queryId_ {};
-      // The status of the submission receipt. Valid values: `QUEUED` (queued for execution) and `REUSED` (reuses an existing successful result, no waiting required).
+      // The status of the submission receipt. Valid values: QUEUED (queued for execution) and REUSED (reused an existing successful result, no waiting required).
       shared_ptr<string> status_ {};
     };
 
@@ -108,7 +108,7 @@ namespace Models
   protected:
     // The list of execution receipts corresponding to each target query.
     shared_ptr<vector<ExecuteDashboardQueriesResponseBody::Executions>> executions_ {};
-    // The unique identity of the request. It is used for Tracing Analysis and troubleshooting.
+    // The unique identity of this request, used for Tracing Analysis and troubleshooting.
     shared_ptr<string> requestId_ {};
   };
 

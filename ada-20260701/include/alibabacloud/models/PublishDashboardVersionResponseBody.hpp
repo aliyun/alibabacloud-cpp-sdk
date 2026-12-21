@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The unique identity of the request. This ID is used for Tracing Analysis and troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The incremented dashboard Revision after a successful publish. Use this value as ExpectedRevision in subsequent write operations.
+    // The incremented Revision of the dashboard after a successful publish. Pass this value as ExpectedRevision in subsequent write operations.
     shared_ptr<string> revision_ {};
   };
 

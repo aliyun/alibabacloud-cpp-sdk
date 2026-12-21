@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // The commit message for the initial version. It can be up to 1,024 characters in length.
+    // The commit message for the initial version. The length cannot exceed 1,024 characters.
     shared_ptr<string> commitMessage_ {};
-    // The description of the dashboard. It can be up to 2,000 characters in length.
+    // The description of the dashboard. The length cannot exceed 2,000 characters.
     shared_ptr<string> description_ {};
-    // The initially confirmed filter value mapping as a JSON object string, where the key is `filterId`. The size cannot exceed 2 MiB. If not provided, the default filter values are used. Do not provide this parameter if it is already included in the uploaded envelope.
+    // The initially confirmed filter value mapping as a JSON object string, where the key is `filterId`. The size cannot exceed 2 MiB. If not provided, the default filter values are used. If already provided through the uploaded envelope, it must not be passed again.
     shared_ptr<string> filterValues_ {};
-    // The URL name of the dashboard, which must be unique within the current tenant. It supports only lowercase letters, digits, underscores (`_`), and hyphens (`-`), and must be 1 to 128 characters in length. If not provided, the server-generated `DashboardId` is used by default.
+    // The URL name of the dashboard, which must be unique within the current tenant. Only lowercase letters, digits, underscores (`_`), and hyphens (`-`) are supported. The length must be 1 to 128 characters. If not provided, the server-generated `DashboardId` is used by default.
     shared_ptr<string> name_ {};
-    // The inline JSON string of the dashboard author source. The size cannot exceed 2 MiB. You must specify either this parameter or `SourceUploadId`, but not both. For specific fields, refer to the supplementary description of request parameters.
+    // The inline dashboard author source JSON string. The size cannot exceed 2 MiB. You must specify either this parameter or `SourceUploadId`, but not both. For specific fields, refer to the supplementary description of request parameters.
     shared_ptr<string> source_ {};
-    // The ID of the ticket obtained through `CreateDashboardSourceUpload` after the upload is completed. You must specify either this parameter or `Source`, but not both. Repeated calls using the same ticket are idempotent and return the created dashboard.
+    // The ID of the ticket obtained and uploaded through `CreateDashboardSourceUpload`. You must specify either this parameter or `Source`, but not both. Repeated calls using the same ticket are idempotent and return the created dashboard.
     shared_ptr<string> sourceUploadId_ {};
-    // The display title of the dashboard. It must be 1 to 128 characters in length and cannot contain only whitespace characters.
+    // The display title of the dashboard. The length must be 1 to 128 characters, and it cannot contain only whitespace characters.
     // 
     // This parameter is required.
     shared_ptr<string> title_ {};

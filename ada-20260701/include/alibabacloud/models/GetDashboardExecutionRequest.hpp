@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> dashboardId_ {};
-    // The query execution ID returned by `ExecuteDashboardQueries`.
+    // The ID of the query execution returned by `ExecuteDashboardQueries`.
     // 
     // This parameter is required.
     shared_ptr<string> executionId_ {};

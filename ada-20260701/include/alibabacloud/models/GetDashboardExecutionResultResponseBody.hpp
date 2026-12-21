@@ -133,13 +133,13 @@ namespace Models
 
 
   protected:
-    // An ordered array of column metadata for the result set, including `Name`, `Type`, and `Nullable`. The order matches the cell order in each row of `Rows`.
+    // The ordered array of column metadata for the result set, including `Name`, `Type`, and `Nullable`. The order matches the cell order in each row of `Rows`.
     shared_ptr<vector<GetDashboardExecutionResultResponseBody::Columns>> columns_ {};
     // The opaque pagination token for the next page. This parameter is empty or not returned when all rows have been read.
     shared_ptr<string> nextToken_ {};
     // The unique identity of the request, used for Tracing Analysis and troubleshooting.
     shared_ptr<string> requestId_ {};
-    // A serialized two-dimensional JSON array string of the result rows for the current page. Each cell is a string, number, boolean, or `null`. `DECIMAL` values are uniformly output as strings.
+    // The serialized two-dimensional JSON array string of the result rows for the current page. Each cell is a string, number, Boolean, or `null`. `DECIMAL` values are uniformly output as strings.
     shared_ptr<string> rows_ {};
     // The total number of rows in the result set for this query.
     shared_ptr<int64_t> totalCount_ {};

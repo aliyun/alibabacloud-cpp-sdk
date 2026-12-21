@@ -107,9 +107,9 @@ namespace Models
       shared_ptr<string> code_ {};
       // The human-readable description of the failure cause.
       shared_ptr<string> message_ {};
-      // Indicates whether the error is a retryable fault. A value of `true` indicates that the error is retryable. A value of `false` indicates that the query or configuration must be corrected.
+      // Indicates whether the error is a retryable fault. A value of `true` indicates that the error is retryable. A value of `false` indicates that you must modify the query or configuration.
       shared_ptr<bool> retryable_ {};
-      // The raw error code from the upstream.
+      // The raw error code from the upstream service.
       shared_ptr<string> upstreamCode_ {};
     };
 
@@ -189,25 +189,25 @@ namespace Models
 
 
   protected:
-    // This field is returned only when the execution is submitted with `AutoPin=true` (strictly read-only computation). Valid values: `PENDING`, `PINNED`, `SUPERSEDED`, and `FAILED`.
+    // This parameter is returned only when the execution is submitted with `AutoPin=true` (strictly read-only computation). Valid values: `PENDING`, `PINNED`, `SUPERSEDED`, and `FAILED`.
     shared_ptr<string> autoPinStatus_ {};
-    // The latest time by which the execution is allowed to complete (UNIX timestamp, in milliseconds). If the execution is not completed within the timeout period, the status is `EXPIRED`.
+    // The latest time by which the execution must be completed. The value is a UNIX timestamp in milliseconds. If the execution is not completed within this time limit, the status is `EXPIRED`.
     shared_ptr<int64_t> deadlineAt_ {};
-    // The error details when the execution fails, is cancelled, or times out. This field is empty or not returned when no error occurs.
+    // The error details when the execution fails, is canceled, or times out. This parameter is empty or not returned if no error occurs.
     shared_ptr<GetDashboardExecutionResponseBody::Error> error_ {};
     // The unique identifier of the query execution.
     shared_ptr<string> executionId_ {};
-    // The time when the execution reaches a terminal state (UNIX timestamp, in milliseconds). This field is empty or not returned if the execution is not completed.
+    // The time when the execution reaches a terminal state. The value is a UNIX timestamp in milliseconds. This parameter is empty or not returned if the execution is not completed.
     shared_ptr<int64_t> finishedAt_ {};
-    // The time when the execution record is created (UNIX timestamp, in milliseconds).
+    // The time when the execution record was created. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> gmtCreate_ {};
-    // The logical query ID corresponding to the execution.
+    // The ID of the logical query that corresponds to the execution.
     shared_ptr<string> queryId_ {};
-    // The unique identity of the request, which is used for Tracing Analysis and troubleshooting.
+    // The unique identity of the request. It is used for Tracing Analysis and troubleshooting.
     shared_ptr<string> requestId_ {};
     // The current execution status. Valid values: `QUEUED`, `RUNNING`, `SUCCEEDED`, `FAILED`, `CANCELLED`, and `EXPIRED`.
     shared_ptr<string> status_ {};
-    // The dashboard version number specified when the execution is submitted.
+    // The dashboard version number specified when the execution was submitted.
     shared_ptr<string> version_ {};
   };
 

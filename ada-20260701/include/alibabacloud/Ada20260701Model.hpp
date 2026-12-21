@@ -9,6 +9,9 @@
 #include <alibabacloud/models/CancelDashboardExecutionRequest.hpp>
 #include <alibabacloud/models/CancelDashboardExecutionResponseBody.hpp>
 #include <alibabacloud/models/CancelDashboardExecutionResponse.hpp>
+#include <alibabacloud/models/CancelEmbodiedOperatorTaskRequest.hpp>
+#include <alibabacloud/models/CancelEmbodiedOperatorTaskResponseBody.hpp>
+#include <alibabacloud/models/CancelEmbodiedOperatorTaskResponse.hpp>
 #include <alibabacloud/models/CreateAgentRequest.hpp>
 #include <alibabacloud/models/CreateAgentResponseBody.hpp>
 #include <alibabacloud/models/CreateAgentResponse.hpp>
@@ -65,6 +68,9 @@
 #include <alibabacloud/models/GetDashboardExecutionResultRequest.hpp>
 #include <alibabacloud/models/GetDashboardExecutionResultResponseBody.hpp>
 #include <alibabacloud/models/GetDashboardExecutionResultResponse.hpp>
+#include <alibabacloud/models/GetEmbodiedOperatorTaskRequest.hpp>
+#include <alibabacloud/models/GetEmbodiedOperatorTaskResponseBody.hpp>
+#include <alibabacloud/models/GetEmbodiedOperatorTaskResponse.hpp>
 #include <alibabacloud/models/GetSkillRequest.hpp>
 #include <alibabacloud/models/GetSkillResponseBody.hpp>
 #include <alibabacloud/models/GetSkillResponse.hpp>
@@ -87,6 +93,9 @@
 #include <alibabacloud/models/ListDashboardsRequest.hpp>
 #include <alibabacloud/models/ListDashboardsResponseBody.hpp>
 #include <alibabacloud/models/ListDashboardsResponse.hpp>
+#include <alibabacloud/models/ListEmbodiedOperatorTasksRequest.hpp>
+#include <alibabacloud/models/ListEmbodiedOperatorTasksResponseBody.hpp>
+#include <alibabacloud/models/ListEmbodiedOperatorTasksResponse.hpp>
 #include <alibabacloud/models/ListModelsRequest.hpp>
 #include <alibabacloud/models/ListModelsResponseBody.hpp>
 #include <alibabacloud/models/ListModelsResponse.hpp>
@@ -118,6 +127,10 @@
 #include <alibabacloud/models/SetAgentSessionModelShrinkRequest.hpp>
 #include <alibabacloud/models/SetAgentSessionModelResponseBody.hpp>
 #include <alibabacloud/models/SetAgentSessionModelResponse.hpp>
+#include <alibabacloud/models/SubmitEmbodiedOperatorTaskRequest.hpp>
+#include <alibabacloud/models/SubmitEmbodiedOperatorTaskShrinkRequest.hpp>
+#include <alibabacloud/models/SubmitEmbodiedOperatorTaskResponseBody.hpp>
+#include <alibabacloud/models/SubmitEmbodiedOperatorTaskResponse.hpp>
 #include <alibabacloud/models/UpdateAgentRequest.hpp>
 #include <alibabacloud/models/UpdateAgentResponseBody.hpp>
 #include <alibabacloud/models/UpdateAgentResponse.hpp>

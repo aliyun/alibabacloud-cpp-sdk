@@ -45,13 +45,13 @@ namespace Ada20260701
        * @summary Cancels a running dashboard query job.
        *
        * @description - Permission rules:
-       *   - Callers with `OWNER` or `EDIT` permissions can cancel queries that execute under this dashboard.
-       *   - Callers with only `READ` permissions can only cancel queries that they initiated to execute in the current published version (`PublishedVersion`). Querying or canceling execution records of other users or non-published versions returns `404 Execution.NotFound`.
-       *   - If the caller does not have access permissions for the dashboard, `403 Forbidden.Dashboard` is returned.
+       *   - Users who invoke this operation with `OWNER` or `EDIT` permissions can cancel the query execute for this dashboard.
+       *   - Users who invoke this operation with only `READ` permissions can only cancel the query execute that they initiated in the current published version (`PublishedVersion`). Querying or canceling the execute records of other users or non-published versions returns `404 Execution.NotFound`.
+       *   - Returns `403 Forbidden.Dashboard` if the user has no access permissions to the dashboard.
        * - Cancellation results:
-       *   - A returned `Status: "CANCELLED"` indicates that the job is still in the queue and has been directly marked as canceled locally.
-       *   - A returned `Status: "CANCELLING"` indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke `GetDashboardExecution` to check the final status.
-       *   - A returned `Status: "ALREADY_FINISHED"` indicates that the job reached a desired state (succeeded or failed) before the cancellation.
+       *   - Returns `Status: "CANCELLED"` if the job is still in the queue and has been directly marked as canceled locally.
+       *   - Returns `Status: "CANCELLING"` if the cancellation request is accepted but the stop is not yet confirmed. This includes cases where a cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can use `GetDashboardExecution` to check the final status.
+       *   - Returns `Status: "ALREADY_FINISHED"` if the job reached a desired state (succeeded or failed) before cancellation.
        *
        * @param request CancelDashboardExecutionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -63,18 +63,47 @@ namespace Ada20260701
        * @summary Cancels a running dashboard query job.
        *
        * @description - Permission rules:
-       *   - Callers with `OWNER` or `EDIT` permissions can cancel queries that execute under this dashboard.
-       *   - Callers with only `READ` permissions can only cancel queries that they initiated to execute in the current published version (`PublishedVersion`). Querying or canceling execution records of other users or non-published versions returns `404 Execution.NotFound`.
-       *   - If the caller does not have access permissions for the dashboard, `403 Forbidden.Dashboard` is returned.
+       *   - Users who invoke this operation with `OWNER` or `EDIT` permissions can cancel the query execute for this dashboard.
+       *   - Users who invoke this operation with only `READ` permissions can only cancel the query execute that they initiated in the current published version (`PublishedVersion`). Querying or canceling the execute records of other users or non-published versions returns `404 Execution.NotFound`.
+       *   - Returns `403 Forbidden.Dashboard` if the user has no access permissions to the dashboard.
        * - Cancellation results:
-       *   - A returned `Status: "CANCELLED"` indicates that the job is still in the queue and has been directly marked as canceled locally.
-       *   - A returned `Status: "CANCELLING"` indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke `GetDashboardExecution` to check the final status.
-       *   - A returned `Status: "ALREADY_FINISHED"` indicates that the job reached a desired state (succeeded or failed) before the cancellation.
+       *   - Returns `Status: "CANCELLED"` if the job is still in the queue and has been directly marked as canceled locally.
+       *   - Returns `Status: "CANCELLING"` if the cancellation request is accepted but the stop is not yet confirmed. This includes cases where a cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can use `GetDashboardExecution` to check the final status.
+       *   - Returns `Status: "ALREADY_FINISHED"` if the job reached a desired state (succeeded or failed) before cancellation.
        *
        * @param request CancelDashboardExecutionRequest
        * @return CancelDashboardExecutionResponse
        */
       Models::CancelDashboardExecutionResponse cancelDashboardExecution(const Models::CancelDashboardExecutionRequest &request);
+
+      /**
+       * @summary Cancels an operator task.
+       *
+       * @description - Cancels fully managed embodied operator tasks that have not reached the desired state for the current tenant.
+       * - Strictly enforces tenant isolation. Returns `404 ResourceNotFound` if the task does not exist or does not belong to the current Alibaba Cloud account.
+       * - Tasks in the desired state (`succeeded`, `failed`, or `cancelled`) cannot be canceled. The API returns `409 EmbodiedOperator.OperationConflict`.
+       * - When a cancellation is initiated for an active task, the API returns `CancelRequested: true`. The `State` typically changes to `cancelling`, which only indicates that the cancellation request is accepted and does not mean that the remote execution has stopped immediately. Poll `GetEmbodiedOperatorTask` to confirm the desired state.
+       * - Repeated cancellation calls for a task already in the `cancelling` state are idempotent and return the current state.
+       *
+       * @param request CancelEmbodiedOperatorTaskRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CancelEmbodiedOperatorTaskResponse
+       */
+      Models::CancelEmbodiedOperatorTaskResponse cancelEmbodiedOperatorTaskWithOptions(const Models::CancelEmbodiedOperatorTaskRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Cancels an operator task.
+       *
+       * @description - Cancels fully managed embodied operator tasks that have not reached the desired state for the current tenant.
+       * - Strictly enforces tenant isolation. Returns `404 ResourceNotFound` if the task does not exist or does not belong to the current Alibaba Cloud account.
+       * - Tasks in the desired state (`succeeded`, `failed`, or `cancelled`) cannot be canceled. The API returns `409 EmbodiedOperator.OperationConflict`.
+       * - When a cancellation is initiated for an active task, the API returns `CancelRequested: true`. The `State` typically changes to `cancelling`, which only indicates that the cancellation request is accepted and does not mean that the remote execution has stopped immediately. Poll `GetEmbodiedOperatorTask` to confirm the desired state.
+       * - Repeated cancellation calls for a task already in the `cancelling` state are idempotent and return the current state.
+       *
+       * @param request CancelEmbodiedOperatorTaskRequest
+       * @return CancelEmbodiedOperatorTaskResponse
+       */
+      Models::CancelEmbodiedOperatorTaskResponse cancelEmbodiedOperatorTask(const Models::CancelEmbodiedOperatorTaskRequest &request);
 
       /**
        * @summary Creates an agent.
@@ -126,11 +155,11 @@ namespace Ada20260701
        * @summary Creates a dashboard and saves the initial version.
        *
        * @description - You must specify either `Source` or `SourceUploadId`, but not both. To use the upload method, first call `CreateDashboardSourceUpload` to obtain a ticket and upload the envelope JSON (`{"source": {...}, "filterValues"?: {...}}`), and then pass the `SourceUploadId`.
-       * - If the uploaded envelope already contains `filterValues`, do not pass `FilterValues` again in the request. If `FilterValues` is omitted, the server automatically populates it with the default filter values from the descriptor object.
-       * - `Title` and `Description` are persisted in the dashboard body and overwrite the fields with the same names in `Source.descriptor.metadata`. `CommitMessage` similarly overwrites `descriptor.commitMessage`. To modify metadata later, call `UpdateDashboard`.
-       * - `Name` must be unique within the current tenant. If `Name` is not provided, the server uses the generated `DashboardId` by default.
+       * - If the uploaded envelope already contains `filterValues`, do not pass `FilterValues` again in the request. If `FilterValues` is omitted, the server automatically populates it with the default filter values from the descriptor.
+       * - `Title` and `Description` are persisted in the dashboard body and override the fields with the same names in `Source.descriptor.metadata`. `CommitMessage` similarly overrides `descriptor.commitMessage`. To modify metadata later, call `UpdateDashboard`.
+       * - `Name` must be unique within the current tenant. If `Name` is not provided, the server defaults to the generated `DashboardId`.
        * - Repeated calls using the same `SourceUploadId` are idempotent and return the same dashboard and initial version.
-       * - Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling `ExecuteDashboardQueries(AutoPin=true)` and polling `GetDashboardExecution` until `Status=SUCCEEDED` and `AutoPinStatus=PINNED`, and then call `PublishDashboardVersion`.
+       * - Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (`ExecuteDashboardQueries(AutoPin=true)` → poll `GetDashboardExecution` until `Status=SUCCEEDED` and `AutoPinStatus=PINNED`), and then call `PublishDashboardVersion`.
        *
        * @param request CreateDashboardRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -142,11 +171,11 @@ namespace Ada20260701
        * @summary Creates a dashboard and saves the initial version.
        *
        * @description - You must specify either `Source` or `SourceUploadId`, but not both. To use the upload method, first call `CreateDashboardSourceUpload` to obtain a ticket and upload the envelope JSON (`{"source": {...}, "filterValues"?: {...}}`), and then pass the `SourceUploadId`.
-       * - If the uploaded envelope already contains `filterValues`, do not pass `FilterValues` again in the request. If `FilterValues` is omitted, the server automatically populates it with the default filter values from the descriptor object.
-       * - `Title` and `Description` are persisted in the dashboard body and overwrite the fields with the same names in `Source.descriptor.metadata`. `CommitMessage` similarly overwrites `descriptor.commitMessage`. To modify metadata later, call `UpdateDashboard`.
-       * - `Name` must be unique within the current tenant. If `Name` is not provided, the server uses the generated `DashboardId` by default.
+       * - If the uploaded envelope already contains `filterValues`, do not pass `FilterValues` again in the request. If `FilterValues` is omitted, the server automatically populates it with the default filter values from the descriptor.
+       * - `Title` and `Description` are persisted in the dashboard body and override the fields with the same names in `Source.descriptor.metadata`. `CommitMessage` similarly overrides `descriptor.commitMessage`. To modify metadata later, call `UpdateDashboard`.
+       * - `Name` must be unique within the current tenant. If `Name` is not provided, the server defaults to the generated `DashboardId`.
        * - Repeated calls using the same `SourceUploadId` are idempotent and return the same dashboard and initial version.
-       * - Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling `ExecuteDashboardQueries(AutoPin=true)` and polling `GetDashboardExecution` until `Status=SUCCEEDED` and `AutoPinStatus=PINNED`, and then call `PublishDashboardVersion`.
+       * - Creation does not automatically publish or execute queries. To publish externally, first execute and auto-pin the required query results (`ExecuteDashboardQueries(AutoPin=true)` → poll `GetDashboardExecution` until `Status=SUCCEEDED` and `AutoPinStatus=PINNED`), and then call `PublishDashboardVersion`.
        *
        * @param request CreateDashboardRequest
        * @return CreateDashboardResponse
@@ -154,11 +183,11 @@ namespace Ada20260701
       Models::CreateDashboardResponse createDashboard(const Models::CreateDashboardRequest &request);
 
       /**
-       * @summary Creates a temporary upload ticket for the dashboard authoring source.
+       * @summary Creates a temporary upload ticket for the dashboard author source.
        *
-       * @description - When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP `POST` request with `multipart/form-data` to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.
-       * - The uploaded file content must be a UTF-8 encoded JSON object envelope: `{"source": {...}, "filterValues"?: {...}}`. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).
-       * - UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.
+       * @description - If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP `POST` request with `multipart/form-data` to upload the envelope JSON file according to the returned `FormFields` and `UploadUrl`. Finally, pass the `UploadId` to the `SourceUploadId` parameter of `CreateDashboard` or `UpdateDashboard`.
+       * - The uploaded file content must be a UTF-8 encoded JSON object envelope: `{"source": {...}, "filterValues"?: {...}}`. The actual byte length must strictly match the `SizeBytes` value passed in the request (1 byte to 2 MiB).
+       * - `UploadUrl`, `FormFields`, and `UploadId` contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.
        *
        * @param request CreateDashboardSourceUploadRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -167,11 +196,11 @@ namespace Ada20260701
       Models::CreateDashboardSourceUploadResponse createDashboardSourceUploadWithOptions(const Models::CreateDashboardSourceUploadRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a temporary upload ticket for the dashboard authoring source.
+       * @summary Creates a temporary upload ticket for the dashboard author source.
        *
-       * @description - When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP `POST` request with `multipart/form-data` to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.
-       * - The uploaded file content must be a UTF-8 encoded JSON object envelope: `{"source": {...}, "filterValues"?: {...}}`. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).
-       * - UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.
+       * @description - If the dashboard author source is large or requires relay upload through Object Storage Service (OSS), call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP `POST` request with `multipart/form-data` to upload the envelope JSON file according to the returned `FormFields` and `UploadUrl`. Finally, pass the `UploadId` to the `SourceUploadId` parameter of `CreateDashboard` or `UpdateDashboard`.
+       * - The uploaded file content must be a UTF-8 encoded JSON object envelope: `{"source": {...}, "filterValues"?: {...}}`. The actual byte length must strictly match the `SizeBytes` value passed in the request (1 byte to 2 MiB).
+       * - `UploadUrl`, `FormFields`, and `UploadId` contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.
        *
        * @param request CreateDashboardSourceUploadRequest
        * @return CreateDashboardSourceUploadResponse
@@ -299,8 +328,8 @@ namespace Ada20260701
       /**
        * @summary Deletes a specified dashboard.
        *
-       * @description - Only the dashboard owner (`OWNER`) can delete the dashboard. Callers with `EDIT` or `READ` permissions, or without permissions, receive a `403 Forbidden.Dashboard` error.
-       * - After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.
+       * @description - Only the dashboard owner (`OWNER`) can delete the dashboard. Callers with `EDIT` or `READ` permissions, or those without permissions, receive a `403 Forbidden.Dashboard` error.
+       * - After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused for new dashboards.
        * - Uses `ExpectedRevision` for optimistic concurrency control. If the dashboard has been modified by another request, a `409 Conflict.ResourceVersion` error is returned.
        *
        * @param request DeleteDashboardRequest
@@ -312,8 +341,8 @@ namespace Ada20260701
       /**
        * @summary Deletes a specified dashboard.
        *
-       * @description - Only the dashboard owner (`OWNER`) can delete the dashboard. Callers with `EDIT` or `READ` permissions, or without permissions, receive a `403 Forbidden.Dashboard` error.
-       * - After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.
+       * @description - Only the dashboard owner (`OWNER`) can delete the dashboard. Callers with `EDIT` or `READ` permissions, or those without permissions, receive a `403 Forbidden.Dashboard` error.
+       * - After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused for new dashboards.
        * - Uses `ExpectedRevision` for optimistic concurrency control. If the dashboard has been modified by another request, a `409 Conflict.ResourceVersion` error is returned.
        *
        * @param request DeleteDashboardRequest
@@ -356,15 +385,15 @@ namespace Ada20260701
        * @summary Asynchronously triggers the execution of one or more queries for a specified version of a dashboard.
        *
        * @description - Permissions:
-       *   - `OWNER` or `EDIT` can execute queries on any saved version and can set `AutoPin=true`.
-       *   - `READ` can only trigger query execution on the `PublishedVersion` (for real-time queries or filter switching by readers). Setting `AutoPin=true` and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns `429 Throttling.Dashboard`.
-       * - Write operations and `AutoPin` semantics (RAM authorization is required for write operations):
-       *   - `AutoPin=true` indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the `Revision`, and the current `FilterValues` are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. `AutoPin=true` is only allowed for the current latest version or a published version. Calls to other historical versions return `409 Conflict.VersionNotPinnable`.
-       *   - If `AutoPin=true` and `FilterValues` change, `QueryIds` must cover all queries affected by the changed filters. Otherwise, the submission phase returns `400 InvalidParameter`.
-       *   - `ReuseSucceededResults=true` only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous `AutoPin=true` failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.
-       *   - When `AutoPin=true` and all queries in the batch hit `REUSED`, the server synchronously completes pinning with a new batch and returns the original `ExecutionId`. Because the original execution belongs to the old batch, subsequent polling of `GetDashboardExecution` may observe `AutoPinStatus: "SUPERSEDED"`. In this case, call `GetDashboard` with `IncludeContent=true` to verify the version binding results.
-       * - If `QueryIds` is omitted, all queries declared in the target version are executed. If `QueryIds` is provided, only the specified queries (1 to 50, no duplicates) are executed.
-       * - This operation asynchronously returns an execution receipt (`ExecutionId`). Poll `GetDashboardExecution` (strictly read-only, including `AutoPinStatus`) until the status changes to `SUCCEEDED`, and then call `GetDashboardExecutionResult` to read the data.
+       *   - Users with the OWNER or EDIT role can execute queries on any saved version and set AutoPin=true.
+       *   - Users with the READ role can only trigger query execution on the PublishedVersion for real-time queries or filter switching. They are strictly prohibited from setting AutoPin=true and cannot reuse author results. This role is subject to per-user concurrency and per-minute rate limits. Exceeding these limits returns a 429 Throttling.Dashboard error.
+       * - Write operations and AutoPin semantics (RAM authorization is required for write operations):
+       *   - AutoPin=true indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the Revision. It also confirms the current FilterValues as the default filter values for the version. If the target version is published, the data visible to readers is updated immediately. AutoPin=true is only allowed for the current latest version or the published version. Calls to other historical versions return a 409 Conflict.VersionNotPinnable error.
+       *   - If AutoPin=true and FilterValues change, QueryIds must cover all queries affected by the changed filters. Otherwise, a 400 InvalidParameter error is returned during the submission phase.
+       *   - ReuseSucceededResults=true only reuses valid, pinned results from the current version with identical inputs. It does not reuse unpinned executions. If a previous AutoPin=true operation failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.
+       *   - When AutoPin=true and all queries in the batch hit REUSED, the server synchronously completes pinning with a new batch and returns the original ExecutionId. Because the original execution belongs to the old batch, subsequent polling of GetDashboardExecution may show AutoPinStatus: "SUPERSEDED". In this case, call GetDashboard with IncludeContent=true to verify the version binding results.
+       * - If QueryIds is omitted, all queries declared in the target version are executed. If QueryIds is provided, only the specified queries are executed. You can specify 1 to 50 unique query IDs.
+       * - This operation asynchronously returns an execution receipt containing the ExecutionId. Poll GetDashboardExecution, which is strictly read-only and includes AutoPinStatus, until the status changes to SUCCEEDED. Then, call GetDashboardExecutionResult to read the data.
        *
        * @param tmpReq ExecuteDashboardQueriesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -376,15 +405,15 @@ namespace Ada20260701
        * @summary Asynchronously triggers the execution of one or more queries for a specified version of a dashboard.
        *
        * @description - Permissions:
-       *   - `OWNER` or `EDIT` can execute queries on any saved version and can set `AutoPin=true`.
-       *   - `READ` can only trigger query execution on the `PublishedVersion` (for real-time queries or filter switching by readers). Setting `AutoPin=true` and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns `429 Throttling.Dashboard`.
-       * - Write operations and `AutoPin` semantics (RAM authorization is required for write operations):
-       *   - `AutoPin=true` indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the `Revision`, and the current `FilterValues` are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. `AutoPin=true` is only allowed for the current latest version or a published version. Calls to other historical versions return `409 Conflict.VersionNotPinnable`.
-       *   - If `AutoPin=true` and `FilterValues` change, `QueryIds` must cover all queries affected by the changed filters. Otherwise, the submission phase returns `400 InvalidParameter`.
-       *   - `ReuseSucceededResults=true` only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous `AutoPin=true` failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.
-       *   - When `AutoPin=true` and all queries in the batch hit `REUSED`, the server synchronously completes pinning with a new batch and returns the original `ExecutionId`. Because the original execution belongs to the old batch, subsequent polling of `GetDashboardExecution` may observe `AutoPinStatus: "SUPERSEDED"`. In this case, call `GetDashboard` with `IncludeContent=true` to verify the version binding results.
-       * - If `QueryIds` is omitted, all queries declared in the target version are executed. If `QueryIds` is provided, only the specified queries (1 to 50, no duplicates) are executed.
-       * - This operation asynchronously returns an execution receipt (`ExecutionId`). Poll `GetDashboardExecution` (strictly read-only, including `AutoPinStatus`) until the status changes to `SUCCEEDED`, and then call `GetDashboardExecutionResult` to read the data.
+       *   - Users with the OWNER or EDIT role can execute queries on any saved version and set AutoPin=true.
+       *   - Users with the READ role can only trigger query execution on the PublishedVersion for real-time queries or filter switching. They are strictly prohibited from setting AutoPin=true and cannot reuse author results. This role is subject to per-user concurrency and per-minute rate limits. Exceeding these limits returns a 429 Throttling.Dashboard error.
+       * - Write operations and AutoPin semantics (RAM authorization is required for write operations):
+       *   - AutoPin=true indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the Revision. It also confirms the current FilterValues as the default filter values for the version. If the target version is published, the data visible to readers is updated immediately. AutoPin=true is only allowed for the current latest version or the published version. Calls to other historical versions return a 409 Conflict.VersionNotPinnable error.
+       *   - If AutoPin=true and FilterValues change, QueryIds must cover all queries affected by the changed filters. Otherwise, a 400 InvalidParameter error is returned during the submission phase.
+       *   - ReuseSucceededResults=true only reuses valid, pinned results from the current version with identical inputs. It does not reuse unpinned executions. If a previous AutoPin=true operation failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.
+       *   - When AutoPin=true and all queries in the batch hit REUSED, the server synchronously completes pinning with a new batch and returns the original ExecutionId. Because the original execution belongs to the old batch, subsequent polling of GetDashboardExecution may show AutoPinStatus: "SUPERSEDED". In this case, call GetDashboard with IncludeContent=true to verify the version binding results.
+       * - If QueryIds is omitted, all queries declared in the target version are executed. If QueryIds is provided, only the specified queries are executed. You can specify 1 to 50 unique query IDs.
+       * - This operation asynchronously returns an execution receipt containing the ExecutionId. Poll GetDashboardExecution, which is strictly read-only and includes AutoPinStatus, until the status changes to SUCCEEDED. Then, call GetDashboardExecutionResult to read the data.
        *
        * @param request ExecuteDashboardQueriesRequest
        * @return ExecuteDashboardQueriesResponse
@@ -463,12 +492,12 @@ namespace Ada20260701
       /**
        * @summary Retrieves the metadata or unified version content of a single dashboard.
        *
-       * @description - You can query by `DashboardId` or `Name`. Specify only one of these parameters. If `IncludeContent` is not specified or is set to `false`, only the lightweight `Dashboard` metadata is returned.
-       * - When `IncludeContent` is set to `true`, the response parameters are filtered based on the caller\\"s permissions:
-       *   - All authorized roles (`READ`, `EDIT`, and `OWNER`) return the server-compiled secure runtime `Content`, host configurations (`ViewMode`, `RefreshPolicy`, `RefreshIntervalSeconds`, `TimeZone`, `Filters`, `InsightSlots`, `HasUnpublishedChanges`, `PublishedVersion`, and `DataUpdateTime`), and the binding and pinned result references for each query.
-       *   - Only the `EDIT` and `OWNER` roles return edit-mode fields (`Source`, `FilterValues`, `CommitMessage`, `ChangeOrigin`, `RestoredFromVersion`, and `GmtCreate`, as well as `ConnectorId`, `Sql`, `Dialect`, and `ExecutionConfig` for each query). These fields are strictly excluded for the `READ` role, and `HasUnpublishedChanges` is always `false`.
-       * - Callers with only `READ` permissions can only read the `PublishedVersion`. A `403 Forbidden.Dashboard` error is uniformly returned for unpublished versions, unauthorized access, non-existent `Name` values, or when a non-published `DashboardVersion` is specified.
-       * - Data reading loop: When `ViewMode` is `SNAPSHOT`, the system preferentially calls `GetDashboardExecutionResult` by `Queries[].PinnedExecutionId` to read pinned data in pages. When `ViewMode` is `LIVE`, the reader switches filters, or the pinned results have expired, the system calls `ExecuteDashboardQueries` for asynchronous execution, polls `GetDashboardExecution` until the status is `SUCCEEDED`, and then calls `GetDashboardExecutionResult` to read the data.
+       * @description - Supports querying by `DashboardId` or `Name`. Specify only one of these parameters. If `IncludeContent` is not specified or is set to `false`, only the lightweight metadata `Dashboard` is returned.
+       * - When `IncludeContent` is set to `true`, the response parameters are filtered based on the permissions of the caller:
+       *   - All authorized roles (`READ`, `EDIT`, and `OWNER`) return the server-compiled secure runtime content `Content`, dashboard configurations (`ViewMode`, `RefreshPolicy`, `RefreshIntervalSeconds`, `TimeZone`, `Filters`, `InsightSlots`, `HasUnpublishedChanges`, `PublishedVersion`, and `DataUpdateTime`), and the binding and pinned result references for each query.
+       *   - Only the `EDIT` and `OWNER` roles return edit-mode fields (`Source`, `FilterValues`, `CommitMessage`, `ChangeOrigin`, `RestoredFromVersion`, `GmtCreate`, and `ConnectorId`, `Sql`, `Dialect`, and `ExecutionConfig` for each query). These fields are excluded for the `READ` role, and `HasUnpublishedChanges` is always `false`.
+       * - Callers with only `READ` permissions can only read `PublishedVersion`. A `403 Forbidden.Dashboard` error is returned for unpublished versions, unauthorized access, non-existent `Name` values, or when an unpublished `DashboardVersion` is specified.
+       * - Data retrieval workflow: When `ViewMode` is `SNAPSHOT`, the system preferentially calls `GetDashboardExecutionResult` by `Queries[].PinnedExecutionId` to read pinned data in pages. When `ViewMode` is `LIVE`, the reader switches filters, or the pinned results have expired, the system calls `ExecuteDashboardQueries` for asynchronous execution, polls `GetDashboardExecution` until the status is `SUCCEEDED`, and then calls `GetDashboardExecutionResult` to read the data.
        *
        * @param request GetDashboardRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -479,12 +508,12 @@ namespace Ada20260701
       /**
        * @summary Retrieves the metadata or unified version content of a single dashboard.
        *
-       * @description - You can query by `DashboardId` or `Name`. Specify only one of these parameters. If `IncludeContent` is not specified or is set to `false`, only the lightweight `Dashboard` metadata is returned.
-       * - When `IncludeContent` is set to `true`, the response parameters are filtered based on the caller\\"s permissions:
-       *   - All authorized roles (`READ`, `EDIT`, and `OWNER`) return the server-compiled secure runtime `Content`, host configurations (`ViewMode`, `RefreshPolicy`, `RefreshIntervalSeconds`, `TimeZone`, `Filters`, `InsightSlots`, `HasUnpublishedChanges`, `PublishedVersion`, and `DataUpdateTime`), and the binding and pinned result references for each query.
-       *   - Only the `EDIT` and `OWNER` roles return edit-mode fields (`Source`, `FilterValues`, `CommitMessage`, `ChangeOrigin`, `RestoredFromVersion`, and `GmtCreate`, as well as `ConnectorId`, `Sql`, `Dialect`, and `ExecutionConfig` for each query). These fields are strictly excluded for the `READ` role, and `HasUnpublishedChanges` is always `false`.
-       * - Callers with only `READ` permissions can only read the `PublishedVersion`. A `403 Forbidden.Dashboard` error is uniformly returned for unpublished versions, unauthorized access, non-existent `Name` values, or when a non-published `DashboardVersion` is specified.
-       * - Data reading loop: When `ViewMode` is `SNAPSHOT`, the system preferentially calls `GetDashboardExecutionResult` by `Queries[].PinnedExecutionId` to read pinned data in pages. When `ViewMode` is `LIVE`, the reader switches filters, or the pinned results have expired, the system calls `ExecuteDashboardQueries` for asynchronous execution, polls `GetDashboardExecution` until the status is `SUCCEEDED`, and then calls `GetDashboardExecutionResult` to read the data.
+       * @description - Supports querying by `DashboardId` or `Name`. Specify only one of these parameters. If `IncludeContent` is not specified or is set to `false`, only the lightweight metadata `Dashboard` is returned.
+       * - When `IncludeContent` is set to `true`, the response parameters are filtered based on the permissions of the caller:
+       *   - All authorized roles (`READ`, `EDIT`, and `OWNER`) return the server-compiled secure runtime content `Content`, dashboard configurations (`ViewMode`, `RefreshPolicy`, `RefreshIntervalSeconds`, `TimeZone`, `Filters`, `InsightSlots`, `HasUnpublishedChanges`, `PublishedVersion`, and `DataUpdateTime`), and the binding and pinned result references for each query.
+       *   - Only the `EDIT` and `OWNER` roles return edit-mode fields (`Source`, `FilterValues`, `CommitMessage`, `ChangeOrigin`, `RestoredFromVersion`, `GmtCreate`, and `ConnectorId`, `Sql`, `Dialect`, and `ExecutionConfig` for each query). These fields are excluded for the `READ` role, and `HasUnpublishedChanges` is always `false`.
+       * - Callers with only `READ` permissions can only read `PublishedVersion`. A `403 Forbidden.Dashboard` error is returned for unpublished versions, unauthorized access, non-existent `Name` values, or when an unpublished `DashboardVersion` is specified.
+       * - Data retrieval workflow: When `ViewMode` is `SNAPSHOT`, the system preferentially calls `GetDashboardExecutionResult` by `Queries[].PinnedExecutionId` to read pinned data in pages. When `ViewMode` is `LIVE`, the reader switches filters, or the pinned results have expired, the system calls `ExecuteDashboardQueries` for asynchronous execution, polls `GetDashboardExecution` until the status is `SUCCEEDED`, and then calls `GetDashboardExecutionResult` to read the data.
        *
        * @param request GetDashboardRequest
        * @return GetDashboardResponse
@@ -494,13 +523,13 @@ namespace Ada20260701
       /**
        * @summary Queries the latest status and diagnostic information of a single dashboard query execution.
        *
-       * @description - This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.
-       * - Users with `OWNER` or `EDIT` permissions can query the query executions under the dashboard. Users with `READ` permissions can only query the execution records initiated by themselves in the current `PublishedVersion`.
-       * - `Status` state machine:
-       *   - Non-terminal states: `QUEUED` (queued) and `RUNNING` (executing or writing results). The caller can continue polling.
-       *   - Terminal states: `SUCCEEDED` (execution succeeded, and you can call `GetDashboardExecutionResult` to read the results), `FAILED` (execution failed, see `Error` for details), `CANCELLED` (cancelled), and `EXPIRED` (the execution deadline `DeadlineAt` is exceeded, and you must call `ExecuteDashboardQueries` again).
-       * - When the execution is initiated by `ExecuteDashboardQueries(AutoPin=true)`, `AutoPinStatus` is additionally returned: `PENDING` (waiting for the entire batch to complete pinning), `PINNED` (the current batch is pinned), `SUPERSEDED` (overwritten by a newer batch), and `FAILED` (failures or timeouts exist in the batch, or pinning validation fails).
-       * - The `Error` object is returned only in non-success terminal states or when a failure occurs. You can use `Error.Retryable` to determine whether a retry is recommended.
+       * @description - This is a strictly read-only API operation and does not trigger any write or retroactive pinning operations.
+       * - Users with the `OWNER` or `EDIT` role can query the execution records of queries in the dashboard. Users with the `READ` role can only query the execution records that they initiated in the current `PublishedVersion`.
+       * - `Status` state machine description:
+       *   - Non-terminal states: `QUEUED` (queued) and `RUNNING` (executing or writing results). The caller can continue to poll.
+       *   - Terminal states: `SUCCEEDED` (execution succeeded, and you can call `GetDashboardExecutionResult` to read the results), `FAILED` (execution failed, see `Error` for details), `CANCELLED` (canceled), and `EXPIRED` (the execution deadline `DeadlineAt` is exceeded, and you must call `ExecuteDashboardQueries` again).
+       * - If the execution is initiated by `ExecuteDashboardQueries(AutoPin=true)`, the `AutoPinStatus` parameter is additionally returned. Valid values: `PENDING` (waiting for the entire batch to complete pinning), `PINNED` (the current batch is pinned), `SUPERSEDED` (overwritten by a newer batch), and `FAILED` (a failure or timeout occurred in the batch, or the pinning validation failed).
+       * - The `Error` object is returned only when the execution reaches a non-success terminal state or fails. You can use `Error.Retryable` to determine whether a retry is recommended.
        *
        * @param request GetDashboardExecutionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -511,13 +540,13 @@ namespace Ada20260701
       /**
        * @summary Queries the latest status and diagnostic information of a single dashboard query execution.
        *
-       * @description - This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.
-       * - Users with `OWNER` or `EDIT` permissions can query the query executions under the dashboard. Users with `READ` permissions can only query the execution records initiated by themselves in the current `PublishedVersion`.
-       * - `Status` state machine:
-       *   - Non-terminal states: `QUEUED` (queued) and `RUNNING` (executing or writing results). The caller can continue polling.
-       *   - Terminal states: `SUCCEEDED` (execution succeeded, and you can call `GetDashboardExecutionResult` to read the results), `FAILED` (execution failed, see `Error` for details), `CANCELLED` (cancelled), and `EXPIRED` (the execution deadline `DeadlineAt` is exceeded, and you must call `ExecuteDashboardQueries` again).
-       * - When the execution is initiated by `ExecuteDashboardQueries(AutoPin=true)`, `AutoPinStatus` is additionally returned: `PENDING` (waiting for the entire batch to complete pinning), `PINNED` (the current batch is pinned), `SUPERSEDED` (overwritten by a newer batch), and `FAILED` (failures or timeouts exist in the batch, or pinning validation fails).
-       * - The `Error` object is returned only in non-success terminal states or when a failure occurs. You can use `Error.Retryable` to determine whether a retry is recommended.
+       * @description - This is a strictly read-only API operation and does not trigger any write or retroactive pinning operations.
+       * - Users with the `OWNER` or `EDIT` role can query the execution records of queries in the dashboard. Users with the `READ` role can only query the execution records that they initiated in the current `PublishedVersion`.
+       * - `Status` state machine description:
+       *   - Non-terminal states: `QUEUED` (queued) and `RUNNING` (executing or writing results). The caller can continue to poll.
+       *   - Terminal states: `SUCCEEDED` (execution succeeded, and you can call `GetDashboardExecutionResult` to read the results), `FAILED` (execution failed, see `Error` for details), `CANCELLED` (canceled), and `EXPIRED` (the execution deadline `DeadlineAt` is exceeded, and you must call `ExecuteDashboardQueries` again).
+       * - If the execution is initiated by `ExecuteDashboardQueries(AutoPin=true)`, the `AutoPinStatus` parameter is additionally returned. Valid values: `PENDING` (waiting for the entire batch to complete pinning), `PINNED` (the current batch is pinned), `SUPERSEDED` (overwritten by a newer batch), and `FAILED` (a failure or timeout occurred in the batch, or the pinning validation failed).
+       * - The `Error` object is returned only when the execution reaches a non-success terminal state or fails. You can use `Error.Retryable` to determine whether a retry is recommended.
        *
        * @param request GetDashboardExecutionRequest
        * @return GetDashboardExecutionResponse
@@ -525,14 +554,14 @@ namespace Ada20260701
       Models::GetDashboardExecutionResponse getDashboardExecution(const Models::GetDashboardExecutionRequest &request);
 
       /**
-       * @summary Retrieves paginated tabular result data for a dashboard query execution.
+       * @summary Retrieves the paginated tabular result data of a dashboard query execution.
        *
        * @description - Permission rules:
        *   - Callers with only `READ` permissions can read the execution results pinned to the current published version (`PinnedExecutionId`), as well as the real-time or filter-switching query results they initiated in the current published version. Querying other execution IDs returns `404 Execution.NotFound`.
        *   - Callers with `OWNER` or `EDIT` permissions can read published results and successful trial run results that are not yet pinned.
-       * - Only execution results with a status of `SUCCEEDED` are readable. If the execution is not finished, `409 Execution.NotFinished` is returned. If the result has expired, `409 Execution.ResultExpired` is returned.
-       * - `Rows` is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in `Columns`. Cell types can be string, number, boolean, or `null`. `DECIMAL` values are uniformly output as strings, and `DATETIME` values are uniformly output in ISO 8601 UTC format.
-       * - Use `NextToken` (an opaque pagination token returned by the server) and `MaxResults` (1 to 500 rows per page, default 100) for pagination. Do not pass `NextToken` for the first page query. When there are no more rows, `NextToken` is empty or not returned.
+       * - Only execution results with the `SUCCEEDED` status are readable. If the execution is not finished, `409 Execution.NotFinished` is returned. If the result has expired, `409 Execution.ResultExpired` is returned.
+       * - `Rows` is a JSON string of a two-dimensional array. The elements in each row correspond one-to-one with the column order in `Columns`. Cell types can be string, number, Boolean, or `null`. `DECIMAL` values are uniformly output as strings, and `DATETIME` values are uniformly output in ISO 8601 UTC format.
+       * - Use `NextToken` (an opaque pagination token returned by the server) and `MaxResults` (1 to 500 rows per page, default 100) for pagination. Do not pass `NextToken` when querying the first page. `NextToken` is empty or not returned when there are no more rows.
        *
        * @param request GetDashboardExecutionResultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -541,19 +570,50 @@ namespace Ada20260701
       Models::GetDashboardExecutionResultResponse getDashboardExecutionResultWithOptions(const Models::GetDashboardExecutionResultRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves paginated tabular result data for a dashboard query execution.
+       * @summary Retrieves the paginated tabular result data of a dashboard query execution.
        *
        * @description - Permission rules:
        *   - Callers with only `READ` permissions can read the execution results pinned to the current published version (`PinnedExecutionId`), as well as the real-time or filter-switching query results they initiated in the current published version. Querying other execution IDs returns `404 Execution.NotFound`.
        *   - Callers with `OWNER` or `EDIT` permissions can read published results and successful trial run results that are not yet pinned.
-       * - Only execution results with a status of `SUCCEEDED` are readable. If the execution is not finished, `409 Execution.NotFinished` is returned. If the result has expired, `409 Execution.ResultExpired` is returned.
-       * - `Rows` is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in `Columns`. Cell types can be string, number, boolean, or `null`. `DECIMAL` values are uniformly output as strings, and `DATETIME` values are uniformly output in ISO 8601 UTC format.
-       * - Use `NextToken` (an opaque pagination token returned by the server) and `MaxResults` (1 to 500 rows per page, default 100) for pagination. Do not pass `NextToken` for the first page query. When there are no more rows, `NextToken` is empty or not returned.
+       * - Only execution results with the `SUCCEEDED` status are readable. If the execution is not finished, `409 Execution.NotFinished` is returned. If the result has expired, `409 Execution.ResultExpired` is returned.
+       * - `Rows` is a JSON string of a two-dimensional array. The elements in each row correspond one-to-one with the column order in `Columns`. Cell types can be string, number, Boolean, or `null`. `DECIMAL` values are uniformly output as strings, and `DATETIME` values are uniformly output in ISO 8601 UTC format.
+       * - Use `NextToken` (an opaque pagination token returned by the server) and `MaxResults` (1 to 500 rows per page, default 100) for pagination. Do not pass `NextToken` when querying the first page. `NextToken` is empty or not returned when there are no more rows.
        *
        * @param request GetDashboardExecutionResultRequest
        * @return GetDashboardExecutionResultResponse
        */
       Models::GetDashboardExecutionResultResponse getDashboardExecutionResult(const Models::GetDashboardExecutionResultRequest &request);
+
+      /**
+       * @summary Queries the details of an operator task.
+       *
+       * @description - Queries the details of a fully managed embodied operator node under the current tenant by TaskId, including the execute status, normalized freeze input, effective business parameters, progress counts, error message, and the customer-accessible result folder.
+       * - Enforces strict tenant isolation: returns 404 ResourceNotFound if the node does not exist or does not belong to the current primary account.
+       * - When OutputUri is explicitly specified for a single-video quality inspection node, the report is written to this folder with the file name <TaskId>.json. When querying node details, OutputUri returns the folder where the report is located. If no folder is specified or batch input is used, refer to the actual result folder returned. This field is not returned for nodes that use platform-managed storage.
+       * - Signed query parameters and platform-managed paths in Input are desensitized or omitted. If VersionId is omitted when committing in DATASET_VERSION pattern, the actual freeze version identity during the acceptance phase is echoed here.
+       * - Progress is returned only for embodied_precheck_mc after the logical detailed list is freeze and verified. It is omitted for other operators or when the checklist is not ready.
+       * - ResultStatus and ResultErrorCode independently reflect the artifact archiving status and do not override the node execute status State and the node failed code ErrorCode. If Name is not specified during creation, TaskId is returned.
+       *
+       * @param request GetEmbodiedOperatorTaskRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetEmbodiedOperatorTaskResponse
+       */
+      Models::GetEmbodiedOperatorTaskResponse getEmbodiedOperatorTaskWithOptions(const Models::GetEmbodiedOperatorTaskRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of an operator task.
+       *
+       * @description - Queries the details of a fully managed embodied operator node under the current tenant by TaskId, including the execute status, normalized freeze input, effective business parameters, progress counts, error message, and the customer-accessible result folder.
+       * - Enforces strict tenant isolation: returns 404 ResourceNotFound if the node does not exist or does not belong to the current primary account.
+       * - When OutputUri is explicitly specified for a single-video quality inspection node, the report is written to this folder with the file name <TaskId>.json. When querying node details, OutputUri returns the folder where the report is located. If no folder is specified or batch input is used, refer to the actual result folder returned. This field is not returned for nodes that use platform-managed storage.
+       * - Signed query parameters and platform-managed paths in Input are desensitized or omitted. If VersionId is omitted when committing in DATASET_VERSION pattern, the actual freeze version identity during the acceptance phase is echoed here.
+       * - Progress is returned only for embodied_precheck_mc after the logical detailed list is freeze and verified. It is omitted for other operators or when the checklist is not ready.
+       * - ResultStatus and ResultErrorCode independently reflect the artifact archiving status and do not override the node execute status State and the node failed code ErrorCode. If Name is not specified during creation, TaskId is returned.
+       *
+       * @param request GetEmbodiedOperatorTaskRequest
+       * @return GetEmbodiedOperatorTaskResponse
+       */
+      Models::GetEmbodiedOperatorTaskResponse getEmbodiedOperatorTask(const Models::GetEmbodiedOperatorTaskRequest &request);
 
       /**
        * @summary Queries the skills visible to the current caller by name.
@@ -699,7 +759,7 @@ namespace Ada20260701
        *
        * @description - Only callers with `OWNER` or `EDIT` permissions can query the version history. Callers with `READ` or no permissions will receive a `403 Forbidden.Dashboard` error.
        * - Versions are returned in descending order of version number, with the latest version first.
-       * - Cursor-based pagination is used. If the response returns a non-empty `NextToken`, use it as the `NextToken` in the next request to retrieve more results. If no more results are available, `NextToken` is empty or not returned.
+       * - Cursor-based pagination is used. If the response returns a non-empty `NextToken`, use it as the `NextToken` for the next request to retrieve more results. If no more results are available, `NextToken` is empty or not returned.
        *
        * @param request ListDashboardVersionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -712,7 +772,7 @@ namespace Ada20260701
        *
        * @description - Only callers with `OWNER` or `EDIT` permissions can query the version history. Callers with `READ` or no permissions will receive a `403 Forbidden.Dashboard` error.
        * - Versions are returned in descending order of version number, with the latest version first.
-       * - Cursor-based pagination is used. If the response returns a non-empty `NextToken`, use it as the `NextToken` in the next request to retrieve more results. If no more results are available, `NextToken` is empty or not returned.
+       * - Cursor-based pagination is used. If the response returns a non-empty `NextToken`, use it as the `NextToken` for the next request to retrieve more results. If no more results are available, `NextToken` is empty or not returned.
        *
        * @param request ListDashboardVersionsRequest
        * @return ListDashboardVersionsResponse
@@ -720,11 +780,11 @@ namespace Ada20260701
       Models::ListDashboardVersionsResponse listDashboardVersions(const Models::ListDashboardVersionsRequest &request);
 
       /**
-       * @summary Lists the dashboards accessible to the current caller by using paging.
+       * @summary Performs a paged query to list the dashboards accessible to the current invoker with paging support.
        *
-       * @description - Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.
-       * - Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.
-       * - Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.
+       * @description - Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.
+       * - Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.
+       * - Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.
        *
        * @param request ListDashboardsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -733,16 +793,45 @@ namespace Ada20260701
       Models::ListDashboardsResponse listDashboardsWithOptions(const Models::ListDashboardsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the dashboards accessible to the current caller by using paging.
+       * @summary Performs a paged query to list the dashboards accessible to the current invoker with paging support.
        *
-       * @description - Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.
-       * - Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.
-       * - Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.
+       * @description - Returns only dashboards that the current caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.
+       * - Supports exact match by Name, substring match by Keyword on the display title (or URL name if no title is set), and sorting by update time or creation time.
+       * - Uses cursor-based pagination. If the response returns a non-empty NextToken, use it as the NextToken in the next request to retrieve more data. If no more results are available, NextToken is empty or not returned.
        *
        * @param request ListDashboardsRequest
        * @return ListDashboardsResponse
        */
       Models::ListDashboardsResponse listDashboards(const Models::ListDashboardsRequest &request);
+
+      /**
+       * @summary Queries the list of operator tasks.
+       *
+       * @description - Performs a paged query for the summary of embodied operator nodes under the current tenant. The results are sorted in descending order by acceptance time.
+       * - Supports combined filtering by `OperatorId`, `Keyword`, and `Statuses`. All filters are applied before paging. Omit the corresponding parameters if filtering is not required.
+       * - The `NextToken` is attached to the current invoke operation and the set of filter conditions. You can adjust `MaxResults` when fetching the next page, but changing any filter condition invalidates the original token and returns a `400 InvalidNextToken` error.
+       * - The default value of `MaxResults` is `20`. If you pass `0`, the default value is used. If you pass a value greater than `100`, it is processed as `100`.
+       * - If undeclared or duplicate query parameters are passed, a `400 InvalidParameter` error is returned.
+       *
+       * @param request ListEmbodiedOperatorTasksRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListEmbodiedOperatorTasksResponse
+       */
+      Models::ListEmbodiedOperatorTasksResponse listEmbodiedOperatorTasksWithOptions(const Models::ListEmbodiedOperatorTasksRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the list of operator tasks.
+       *
+       * @description - Performs a paged query for the summary of embodied operator nodes under the current tenant. The results are sorted in descending order by acceptance time.
+       * - Supports combined filtering by `OperatorId`, `Keyword`, and `Statuses`. All filters are applied before paging. Omit the corresponding parameters if filtering is not required.
+       * - The `NextToken` is attached to the current invoke operation and the set of filter conditions. You can adjust `MaxResults` when fetching the next page, but changing any filter condition invalidates the original token and returns a `400 InvalidNextToken` error.
+       * - The default value of `MaxResults` is `20`. If you pass `0`, the default value is used. If you pass a value greater than `100`, it is processed as `100`.
+       * - If undeclared or duplicate query parameters are passed, a `400 InvalidParameter` error is returned.
+       *
+       * @param request ListEmbodiedOperatorTasksRequest
+       * @return ListEmbodiedOperatorTasksResponse
+       */
+      Models::ListEmbodiedOperatorTasksResponse listEmbodiedOperatorTasks(const Models::ListEmbodiedOperatorTasksRequest &request);
 
       /**
        * @summary Queries the text models visible to the current caller for selection when setting a session model.
@@ -888,13 +977,13 @@ namespace Ada20260701
       Models::PromptAgentSessionResponse promptAgentSession(const Models::PromptAgentSessionRequest &request);
 
       /**
-       * @summary Publishes a specified version of a dashboard as an externally visible version.
+       * @summary Publishes a specified version of a dashboard as a publicly visible version.
        *
-       * @description - Requires `OWNER` or `EDIT` permissions. Returns `403 Forbidden.Dashboard` if you lack the required permissions.
-       * - When the target version is in snapshot pattern (`viewMode: "snapshot"`), all queries in the version must have been executed by using `ExecuteDashboardQueries` (Settings `AutoPin=true`) to automatically pin valid results. The results must meet the output contract and budget limits. Returns `409 Dashboard.ResultsNotPinned` if any query lacks pinned valid results. Returns `400 InvalidParameter` if the pinned results do not meet the output contract or budget limits. The real-time mode (`viewMode: "live"`) does not require pre-pinned query results.
-       * - Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns `409 Conflict`.
-       * - Uses `ExpectedRevision` for optimistic concurrent control. Returns `409 Conflict.ResourceVersion` if the dashboard has been modified by another request.
-       * - After the version is published, callers with only `READ` permissions can retrieve the published version and its compiled runtime content by calling `GetDashboard` (Settings `IncludeContent=true`).
+       * @description - Requires OWNER or EDIT permissions. Returns 403 Forbidden.Dashboard if you lack the required permissions.
+       * - When the target version is in snapshot pattern (viewMode: "snapshot"), all queries in the version must have been executed by using ExecuteDashboardQueries (Settings: AutoPin=true) and their valid results must be automatically pinned. The results must also meet the output contract and budget limits. Returns 409 Dashboard.ResultsNotPinned if any query lacks pinned valid results, and returns 400 InvalidParameter if the pinned results do not meet the output contract or budget limits. In real-time mode (viewMode: "live"), query results do not need to be pinned in advance.
+       * - Blank HTML dashboards (with no valid display content and no query definitions) cannot be published. The invoke returns 409 Conflict.
+       * - Uses ExpectedRevision for optimistic concurrent control. Returns 409 Conflict.ResourceVersion if the dashboard has been modified by another request.
+       * - After a successful publish, invokers with only READ permissions can read the published version and its compiled runtime content by using GetDashboard (Settings: IncludeContent=true).
        *
        * @param request PublishDashboardVersionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -903,13 +992,13 @@ namespace Ada20260701
       Models::PublishDashboardVersionResponse publishDashboardVersionWithOptions(const Models::PublishDashboardVersionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Publishes a specified version of a dashboard as an externally visible version.
+       * @summary Publishes a specified version of a dashboard as a publicly visible version.
        *
-       * @description - Requires `OWNER` or `EDIT` permissions. Returns `403 Forbidden.Dashboard` if you lack the required permissions.
-       * - When the target version is in snapshot pattern (`viewMode: "snapshot"`), all queries in the version must have been executed by using `ExecuteDashboardQueries` (Settings `AutoPin=true`) to automatically pin valid results. The results must meet the output contract and budget limits. Returns `409 Dashboard.ResultsNotPinned` if any query lacks pinned valid results. Returns `400 InvalidParameter` if the pinned results do not meet the output contract or budget limits. The real-time mode (`viewMode: "live"`) does not require pre-pinned query results.
-       * - Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns `409 Conflict`.
-       * - Uses `ExpectedRevision` for optimistic concurrent control. Returns `409 Conflict.ResourceVersion` if the dashboard has been modified by another request.
-       * - After the version is published, callers with only `READ` permissions can retrieve the published version and its compiled runtime content by calling `GetDashboard` (Settings `IncludeContent=true`).
+       * @description - Requires OWNER or EDIT permissions. Returns 403 Forbidden.Dashboard if you lack the required permissions.
+       * - When the target version is in snapshot pattern (viewMode: "snapshot"), all queries in the version must have been executed by using ExecuteDashboardQueries (Settings: AutoPin=true) and their valid results must be automatically pinned. The results must also meet the output contract and budget limits. Returns 409 Dashboard.ResultsNotPinned if any query lacks pinned valid results, and returns 400 InvalidParameter if the pinned results do not meet the output contract or budget limits. In real-time mode (viewMode: "live"), query results do not need to be pinned in advance.
+       * - Blank HTML dashboards (with no valid display content and no query definitions) cannot be published. The invoke returns 409 Conflict.
+       * - Uses ExpectedRevision for optimistic concurrent control. Returns 409 Conflict.ResourceVersion if the dashboard has been modified by another request.
+       * - After a successful publish, invokers with only READ permissions can read the published version and its compiled runtime content by using GetDashboard (Settings: IncludeContent=true).
        *
        * @param request PublishDashboardVersionRequest
        * @return PublishDashboardVersionResponse
@@ -944,9 +1033,9 @@ namespace Ada20260701
       /**
        * @summary Restores a dashboard to a specified historical version and generates a new version.
        *
-       * @description - The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the `ChangeOrigin` of the new version as `MANUAL` and the `RestoredFromVersion` as the source version number.
-       * - You must have `OWNER` or `EDIT` permissions. If you lack the required permissions, a `403 Forbidden.Dashboard` error is returned.
-       * - Uses `ExpectedRevision` for optimistic concurrency control. If the dashboard has been modified by another request, a `409 Conflict.ResourceVersion` error is returned.
+       * @description - The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version. The `ChangeOrigin` of the new version is recorded as `MANUAL`, and the `RestoredFromVersion` is recorded as the source version number.
+       * - You must have `OWNER` or `EDIT` permissions. If you do not have the required permissions, a `403 Forbidden.Dashboard` error is returned.
+       * - Optimistic concurrency control is implemented by using `ExpectedRevision`. If the dashboard has been modified by another request, a `409 Conflict.ResourceVersion` error is returned.
        * - The new version generated by the restoration is not automatically published. To make it take effect, call `PublishDashboardVersion`.
        *
        * @param request RestoreDashboardVersionRequest
@@ -958,9 +1047,9 @@ namespace Ada20260701
       /**
        * @summary Restores a dashboard to a specified historical version and generates a new version.
        *
-       * @description - The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the `ChangeOrigin` of the new version as `MANUAL` and the `RestoredFromVersion` as the source version number.
-       * - You must have `OWNER` or `EDIT` permissions. If you lack the required permissions, a `403 Forbidden.Dashboard` error is returned.
-       * - Uses `ExpectedRevision` for optimistic concurrency control. If the dashboard has been modified by another request, a `409 Conflict.ResourceVersion` error is returned.
+       * @description - The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version. The `ChangeOrigin` of the new version is recorded as `MANUAL`, and the `RestoredFromVersion` is recorded as the source version number.
+       * - You must have `OWNER` or `EDIT` permissions. If you do not have the required permissions, a `403 Forbidden.Dashboard` error is returned.
+       * - Optimistic concurrency control is implemented by using `ExpectedRevision`. If the dashboard has been modified by another request, a `409 Conflict.ResourceVersion` error is returned.
        * - The new version generated by the restoration is not automatically published. To make it take effect, call `PublishDashboardVersion`.
        *
        * @param request RestoreDashboardVersionRequest
@@ -1017,6 +1106,39 @@ namespace Ada20260701
       Models::SetAgentSessionModelResponse setAgentSessionModel(const Models::SetAgentSessionModelRequest &request);
 
       /**
+       * @summary Submits an operator task.
+       *
+       * @description - Submits a fully managed embodied operator task. Currently, `embodied_precheck_mc` (post-collection video quality check, default version `v1.0.0`) is publicly available.
+       * - A successful acceptance only indicates that the task has been created and a `TaskId` and an initial `State` (typically `accepted`) are returned. It does not mean that the remote execution is complete. Use `GetEmbodiedOperatorTask` to query the execution status, progress, and actual result directory.
+       * - `ClientToken` provides idempotency protection at the main account and caller dimension. Replaying a request with the same business parameters returns the original task. Reusing the same token with different business parameters returns `409 EmbodiedOperator.IdempotencyConflict`.
+       * - The task creation operation verifies the operator access permissions for the main account. If the account is not in the whitelist, `403 EmbodiedOperator.AccessDenied` is returned. The system also verifies the commercial activation and readiness status of the MaxCompute operator in the current region. If the operator is not activated, suspended, or not ready, `409 McOperatorProductNotOpened`, `McOperatorProductInactive`, or `EmbodiedOperator.McProductNotReady` is returned, respectively.
+       * - `TargetSourceId` is only allowed for native OSS HTTPS signed videos (`OSS_VIDEO` without `SourceId`) or read-only public datasets (`DATASET_VERSION`) of `embodied_precheck_mc`. It is used to write outputs to a writable OSS data source owned by the customer. Passing this parameter for other input patterns returns `400 InvalidParameter`. For the preceding two input types, if only the customer `OutputUri` is specified without `TargetSourceId`, `403 Forbidden` is returned. After `TargetSourceId` is specified, the platform also stages the input video to the target customer OSS. Evaluate the storage usage and write permissions accordingly.
+       * - For a single-video quality check task (`OSS_VIDEO`), if `OutputUri` is explicitly specified, the report is written to this directory with the file name `<TaskId>.json`. If no directory is specified or batch input (`OSS_PATH` or `DATASET_VERSION`) is used, refer to the actual result directory returned by `GetEmbodiedOperatorTask`. `OutputUri` must be within the scope of an authorized writable data source and must not overlap with the input path or a registered dataset directory.
+       * - In `DATASET_VERSION` mode, if `VersionId` is omitted or an empty string is passed, the system automatically parses and freezes the latest published version during the acceptance phase. Subsequent retries with the same `ClientToken` will not drift due to the release of a new version.
+       *
+       * @param tmpReq SubmitEmbodiedOperatorTaskRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SubmitEmbodiedOperatorTaskResponse
+       */
+      Models::SubmitEmbodiedOperatorTaskResponse submitEmbodiedOperatorTaskWithOptions(const Models::SubmitEmbodiedOperatorTaskRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Submits an operator task.
+       *
+       * @description - Submits a fully managed embodied operator task. Currently, `embodied_precheck_mc` (post-collection video quality check, default version `v1.0.0`) is publicly available.
+       * - A successful acceptance only indicates that the task has been created and a `TaskId` and an initial `State` (typically `accepted`) are returned. It does not mean that the remote execution is complete. Use `GetEmbodiedOperatorTask` to query the execution status, progress, and actual result directory.
+       * - `ClientToken` provides idempotency protection at the main account and caller dimension. Replaying a request with the same business parameters returns the original task. Reusing the same token with different business parameters returns `409 EmbodiedOperator.IdempotencyConflict`.
+       * - The task creation operation verifies the operator access permissions for the main account. If the account is not in the whitelist, `403 EmbodiedOperator.AccessDenied` is returned. The system also verifies the commercial activation and readiness status of the MaxCompute operator in the current region. If the operator is not activated, suspended, or not ready, `409 McOperatorProductNotOpened`, `McOperatorProductInactive`, or `EmbodiedOperator.McProductNotReady` is returned, respectively.
+       * - `TargetSourceId` is only allowed for native OSS HTTPS signed videos (`OSS_VIDEO` without `SourceId`) or read-only public datasets (`DATASET_VERSION`) of `embodied_precheck_mc`. It is used to write outputs to a writable OSS data source owned by the customer. Passing this parameter for other input patterns returns `400 InvalidParameter`. For the preceding two input types, if only the customer `OutputUri` is specified without `TargetSourceId`, `403 Forbidden` is returned. After `TargetSourceId` is specified, the platform also stages the input video to the target customer OSS. Evaluate the storage usage and write permissions accordingly.
+       * - For a single-video quality check task (`OSS_VIDEO`), if `OutputUri` is explicitly specified, the report is written to this directory with the file name `<TaskId>.json`. If no directory is specified or batch input (`OSS_PATH` or `DATASET_VERSION`) is used, refer to the actual result directory returned by `GetEmbodiedOperatorTask`. `OutputUri` must be within the scope of an authorized writable data source and must not overlap with the input path or a registered dataset directory.
+       * - In `DATASET_VERSION` mode, if `VersionId` is omitted or an empty string is passed, the system automatically parses and freezes the latest published version during the acceptance phase. Subsequent retries with the same `ClientToken` will not drift due to the release of a new version.
+       *
+       * @param request SubmitEmbodiedOperatorTaskRequest
+       * @return SubmitEmbodiedOperatorTaskResponse
+       */
+      Models::SubmitEmbodiedOperatorTaskResponse submitEmbodiedOperatorTask(const Models::SubmitEmbodiedOperatorTaskRequest &request);
+
+      /**
        * @summary Updates the configuration of an agent.
        *
        * @description - `Name` is used only to locate the agent and cannot be modified after creation.
@@ -1044,11 +1166,11 @@ namespace Ada20260701
       /**
        * @summary Updates dashboard metadata or creates a new version based on source code or a partial patch.
        *
-       * @description - Supports two types of updates. Both types are protected by the `ExpectedRevision` optimistic concurrency lock:
-       *   - **Metadata-only update**: Pass only `Name`, `Title`, or `Description`. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass `FilterValues` or `CommitMessage` alone.
-       *   - **Content version update**: Pass `Source`, `SourceUploadId`, or `Patch`. Choose one of these parameters. You can also pass it with `Name`, `Title`, `Description`, `FilterValues`, or `CommitMessage`. After the server performs static compilation and security validation, a new version is created. The `Version` and the latest `Revision` are returned. The `Patch` parameter is limited to 64 KiB and only allows partial merging of `meta`, `filters`, and `queries`. Direct modification of HTML is not supported.
-       * - Requires `OWNER` or `EDIT` permissions for the dashboard. If you do not have the required permissions, a `403 Forbidden.Dashboard` error is returned.
-       * - An optimistic concurrency conflict returns a `409 Conflict.ResourceVersion` error. Call `GetDashboard` again to obtain the latest `Revision` and then retry.
+       * @description - Supports two types of updates (both protected by the `ExpectedRevision` optimistic concurrency lock):
+       *   - **Metadata-only update**: Pass only `Name`, `Title`, or `Description` (at least one is required). This does not create a new version or change the currently published version number. `FilterValues` or `CommitMessage` cannot be passed alone.
+       *   - **Content version update**: Pass `Source`, `SourceUploadId`, or `Patch` (choose one; can be passed along with `Name`, `Title`, `Description`, `FilterValues`, or `CommitMessage`). After static compilation and security validation on the server side, a new version is created and the `Version` and latest `Revision` are returned. `Patch` is limited to 64 KiB and only allows partial merging of `meta`, `filters`, and `queries` (direct modification of HTML is not supported).
+       * - Requires `OWNER` or `EDIT` permissions for the dashboard. If you do not have permissions, a `403 Forbidden.Dashboard` error is returned.
+       * - An optimistic concurrency conflict returns `409 Conflict.ResourceVersion`. The caller should call `GetDashboard` again to obtain the latest `Revision` and then retry.
        *
        * @param request UpdateDashboardRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1059,11 +1181,11 @@ namespace Ada20260701
       /**
        * @summary Updates dashboard metadata or creates a new version based on source code or a partial patch.
        *
-       * @description - Supports two types of updates. Both types are protected by the `ExpectedRevision` optimistic concurrency lock:
-       *   - **Metadata-only update**: Pass only `Name`, `Title`, or `Description`. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass `FilterValues` or `CommitMessage` alone.
-       *   - **Content version update**: Pass `Source`, `SourceUploadId`, or `Patch`. Choose one of these parameters. You can also pass it with `Name`, `Title`, `Description`, `FilterValues`, or `CommitMessage`. After the server performs static compilation and security validation, a new version is created. The `Version` and the latest `Revision` are returned. The `Patch` parameter is limited to 64 KiB and only allows partial merging of `meta`, `filters`, and `queries`. Direct modification of HTML is not supported.
-       * - Requires `OWNER` or `EDIT` permissions for the dashboard. If you do not have the required permissions, a `403 Forbidden.Dashboard` error is returned.
-       * - An optimistic concurrency conflict returns a `409 Conflict.ResourceVersion` error. Call `GetDashboard` again to obtain the latest `Revision` and then retry.
+       * @description - Supports two types of updates (both protected by the `ExpectedRevision` optimistic concurrency lock):
+       *   - **Metadata-only update**: Pass only `Name`, `Title`, or `Description` (at least one is required). This does not create a new version or change the currently published version number. `FilterValues` or `CommitMessage` cannot be passed alone.
+       *   - **Content version update**: Pass `Source`, `SourceUploadId`, or `Patch` (choose one; can be passed along with `Name`, `Title`, `Description`, `FilterValues`, or `CommitMessage`). After static compilation and security validation on the server side, a new version is created and the `Version` and latest `Revision` are returned. `Patch` is limited to 64 KiB and only allows partial merging of `meta`, `filters`, and `queries` (direct modification of HTML is not supported).
+       * - Requires `OWNER` or `EDIT` permissions for the dashboard. If you do not have permissions, a `403 Forbidden.Dashboard` error is returned.
+       * - An optimistic concurrency conflict returns `409 Conflict.ResourceVersion`. The caller should call `GetDashboard` again to obtain the latest `Revision` and then retry.
        *
        * @param request UpdateDashboardRequest
        * @return UpdateDashboardResponse

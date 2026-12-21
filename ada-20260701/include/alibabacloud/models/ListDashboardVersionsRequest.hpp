@@ -63,7 +63,7 @@ namespace Models
     shared_ptr<string> dashboardId_ {};
     // The maximum number of versions to return per page. Valid values: 1 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token returned from the previous page. This opaque token is used to retrieve earlier versions. Do not specify this parameter when querying the first page.
+    // The `NextToken` (opaque pagination token) returned from the previous page, used to retrieve earlier versions. Do not pass this parameter when querying the first page.
     shared_ptr<string> nextToken_ {};
   };
 

@@ -162,7 +162,7 @@ namespace Models
       shared_ptr<string> permission_ {};
       // The published version number.
       shared_ptr<string> publishedVersion_ {};
-      // The concurrency control version.
+      // The concurrency control version number.
       shared_ptr<string> revision_ {};
       // The display title.
       shared_ptr<string> title_ {};
@@ -205,7 +205,7 @@ namespace Models
     shared_ptr<UpdateDashboardResponseBody::Dashboard> dashboard_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The updated concurrency control version.
+    // The updated concurrency control version number.
     shared_ptr<string> revision_ {};
     // The new version number.
     shared_ptr<string> version_ {};

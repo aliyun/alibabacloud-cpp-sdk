@@ -78,13 +78,13 @@ namespace Models
 
 
   protected:
-    // The expiration time of the upload ticket and signed form, represented as a UNIX timestamp in milliseconds. The ticket is valid for 15 minutes from creation. Submissions after expiration will return a 410 SourceUpload.Expired error.
+    // The expiration time of the upload ticket and signed form, represented as a UNIX timestamp in milliseconds. The ticket is valid for 15 minutes from creation. Submissions after expiration return `410 SourceUpload.Expired`.
     shared_ptr<int64_t> expiresAt_ {};
-    // The key-value pairs of signed fields required for form upload. When submitting the upload request, these fields must be placed before the file field. Keep them secure to prevent leakage.
+    // The key-value pairs of signed fields required for form upload. When submitting the upload request, these fields must be placed before the `file` field. Keep them secure to prevent leakage.
     shared_ptr<map<string, string>> formFields_ {};
     // The unique identity of the request, used for Tracing Analysis and troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The ID of the signed temporary upload ticket. After the upload is complete, pass this value as is to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.
+    // The ID of the signed temporary upload ticket. After the upload is complete, pass this ID as is to the `SourceUploadId` parameter of `CreateDashboard` or `UpdateDashboard`.
     shared_ptr<string> uploadId_ {};
     // The Object Storage Service (OSS) URL that receives the `multipart/form-data` POST upload.
     shared_ptr<string> uploadUrl_ {};

@@ -66,17 +66,17 @@ namespace Models
 
 
   protected:
-    // The unique identifier of the associated dashboard.
+    // The unique identifier of the dashboard.
     // 
     // This parameter is required.
     shared_ptr<string> dashboardId_ {};
-    // The query execution ID. This can be obtained from the `PinnedExecutionId` returned by `GetDashboard` when `IncludeContent=true`, or the `ExecutionId` returned by `ExecuteDashboardQueries`.
+    // The query execution ID. This can be the `PinnedExecutionId` returned by `GetDashboard` when `IncludeContent=true`, or the `ExecutionId` returned by `ExecuteDashboardQueries`.
     // 
     // This parameter is required.
     shared_ptr<string> executionId_ {};
     // The maximum number of result rows to return per page. Valid values: 1 to 500. Default value: 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The `NextToken` (opaque pagination token) returned from the previous page. Do not specify this parameter for the first page query.
+    // The `NextToken` (opaque pagination token) returned from the previous page. Do not pass this parameter when querying the first page.
     shared_ptr<string> nextToken_ {};
   };
 
