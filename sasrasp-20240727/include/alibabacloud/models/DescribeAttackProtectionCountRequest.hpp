@@ -57,9 +57,14 @@ namespace Models
 
 
   protected:
+    // The type of agent to retrieve.
     shared_ptr<string> agentType_ {};
+    // The end time of the query, specified as a UNIX timestamp in seconds.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> endTimestamp_ {};
+    // The start time of the query, specified as a UNIX timestamp in seconds.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> startTimestamp_ {};
   };

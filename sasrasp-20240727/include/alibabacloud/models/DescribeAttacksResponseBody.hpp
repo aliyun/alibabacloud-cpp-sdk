@@ -190,8 +190,11 @@ namespace Models
 
 
       protected:
+        // The processed key.
         shared_ptr<string> processedKey_ {};
+        // The original key.
         shared_ptr<string> rawKey_ {};
+        // The value.
         shared_ptr<string> value_ {};
       };
 
@@ -532,52 +535,104 @@ namespace Models
 
 
     protected:
+      // The application directory.
       shared_ptr<string> appDir_ {};
+      // The application ID.
       shared_ptr<string> appId_ {};
+      // The application name.
       shared_ptr<string> appName_ {};
+      // The virtual device.
       shared_ptr<string> avd_ {};
+      // The process command line.
       shared_ptr<string> cmdline_ {};
+      // The confidence level.
       shared_ptr<string> confidence_ {};
+      // The detected content.
       shared_ptr<string> content_ {};
+      // The content length.
       shared_ptr<int64_t> contentLength_ {};
+      // The total number of entries.
       shared_ptr<int64_t> count_ {};
+      // The returned data.
       shared_ptr<string> data_ {};
+      // The alert handling status.
       shared_ptr<int32_t> handleStatus_ {};
+      // The alert handling time.
       shared_ptr<int64_t> handleTimestamp_ {};
+      // The header name.
       shared_ptr<string> headers_ {};
+      // The host ID.
       shared_ptr<string> hostId_ {};
+      // The hostname.
       shared_ptr<string> hostname_ {};
+      // The list of input parameter items.
       shared_ptr<vector<Attacks::InputParamItemList>> inputParamItemList_ {};
+      // The installation method. Valid values:
+      // 
+      // - 1: Static installation.
+      // - 2: Dynamic installation.
+      // - 3: ACK installation.
       shared_ptr<int64_t> installType_ {};
+      // The IP address information.
       shared_ptr<string> ip_ {};
+      // The JDK version.
       shared_ptr<string> jdk_ {};
+      // The language.
       shared_ptr<string> language_ {};
+      // The language version of the application descriptor.
       shared_ptr<string> languageVersion_ {};
+      // Indicates whether the attack involves large language model assets.
       shared_ptr<bool> llmAsset_ {};
+      // The timestamp of the earliest message currently stored in the topic.
       shared_ptr<int64_t> maxTimestamp_ {};
+      // The attack information.
       shared_ptr<string> message_ {};
+      // The request method.
       shared_ptr<string> method_ {};
+      // The middleware instance ID.
       shared_ptr<string> middlewareInstanceId_ {};
+      // The timestamp of the latest message currently stored in the topic.
       shared_ptr<int64_t> minTimestamp_ {};
+      // The operating system type of the server.
       shared_ptr<string> os_ {};
+      // The system architecture.
       shared_ptr<string> osArch_ {};
+      // The model name.
       shared_ptr<string> osVersion_ {};
+      // The database information.
       shared_ptr<string> param_ {};
+      // The response body.
       shared_ptr<string> payload_ {};
+      // The minimum packet length.
       shared_ptr<int64_t> payloadLength_ {};
+      // The process.
       shared_ptr<string> pid_ {};
+      // The RASP version.
       shared_ptr<string> raspVersion_ {};
+      // The geographical information.
       shared_ptr<string> region_ {};
+      // The IP address of the attacker.
       shared_ptr<string> remote_ {};
+      // The subject alternative name of the certificate.
       shared_ptr<string> result_ {};
+      // The defense status.
       shared_ptr<string> ruleResult_ {};
+      // The severity level of the attack. Valid values:
+      // - low: Low.
+      // - medium: Medium.
+      // - high: High.
       shared_ptr<string> severity_ {};
+      // The list of stack traces.
       shared_ptr<vector<string>> stacktrace_ {};
+      // The latest occurrence time. The value is a UNIX timestamp in seconds.
       shared_ptr<string> time_ {};
+      // The timestamp.
       shared_ptr<int64_t> timestamp_ {};
+      // The attack type.
       shared_ptr<string> type_ {};
-      // unionId。
+      // The union ID.
       shared_ptr<string> unionId_ {};
+      // The request URL.
       shared_ptr<string> url_ {};
     };
 
@@ -607,8 +662,11 @@ namespace Models
 
 
   protected:
+    // The list of attack data.
     shared_ptr<vector<DescribeAttacksResponseBody::Attacks>> attacks_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

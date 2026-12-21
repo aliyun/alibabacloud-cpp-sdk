@@ -213,27 +213,89 @@ namespace Models
 
 
   protected:
+    // The type of the agent to retrieve. Only sas is supported.
     shared_ptr<string> agentType_ {};
+    // The application ID.
+    // > You can call the [DescribeSasApplications](~~DescribeSasApplications~~) operation to obtain this parameter.
     shared_ptr<string> applicationId_ {};
+    // The ID of the attacked host.
     shared_ptr<string> attackHostId_ {};
+    // The attack type. Valid values:
+    // - file_read: Arbitrary file read.
+    // - sql: SQL injection.
+    // - xxe: XML external entity (XXE) injection.
+    // - ssrf: Malicious outbound connection.
+    // - rce: Command execute.
+    // - file: Malicious file read and write.
+    // - thread_inject: Thread injection.
+    // - file_upload: Malicious file upload.
+    // - file_list: Folder traverse.
+    // - memory_shell: In-memory webshell injection.
+    // - jni: JNI injection.
+    // - dns: Malicious DNS query.
+    // - reflect: Malicious reflection invoke.
+    // - file_delete: Arbitrary file deletion.
+    // - jndi: JNDI injection.
+    // - read_object: Deserialize sequence attack.
+    // - dangerous_protocol: Dangerous protocol usage.
+    // - attach: Malicious attach.
+    // - expression: Expression injection.
+    // - engine: DPI engine injection.
+    // - beans: Malicious beans binding.
+    // - classloader: Malicious class loading.
+    // - jstl: JSTL arbitrary file inclusion.
+    // - callable: Callback function execute.
+    // - unserialize: Deserialize sequence.
+    // - include: Malicious file inclusion.
+    // - eval: Arbitrary code execute.
     shared_ptr<string> attackType_ {};
+    // The request URL.
     shared_ptr<string> attackUrl_ {};
+    // The end time. The value is a UNIX timestamp in milliseconds.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> endTimestamp_ {};
+    // The handling status. Valid values:
+    // 
+    // - 0: Unhandled.
+    // - 1: Handled.
     shared_ptr<int32_t> handleStatus_ {};
+    // The handling method. Valid values:
+    // - monitor: Monitor.
+    // - block: Block.
     shared_ptr<string> handlerType_ {};
+    // The hostname.
     shared_ptr<string> hostname_ {};
+    // The IP address in the alert event.
     shared_ptr<string> ip_ {};
+    // The language type of the request and response messages. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
+    // The page number. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
+    // The number of entries per page. Default value: 10.
     shared_ptr<int64_t> pageSize_ {};
+    // The process ID.
     shared_ptr<string> pid_ {};
+    // The application language. Valid values:
+    // - java: Java.
+    // - php: PHP.
     shared_ptr<string> raspType_ {};
+    // The region. Only cn-hangzhou is supported.
     shared_ptr<string> region_ {};
+    // The IP address of the attacker.
     shared_ptr<string> remote_ {};
+    // The severity level of the attack. Valid values:
+    // - low: Low.
+    // - medium: Medium.
+    // - high: High.
     shared_ptr<string> severity_ {};
+    // The start time. The value is a UNIX timestamp in milliseconds.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> startTimestamp_ {};
+    // The unionId (employee ID) of the creator.
     shared_ptr<string> unionId_ {};
   };
 

@@ -103,13 +103,21 @@ namespace Models
 
 
   protected:
+    // The number of blocked high-risk alerts.
     shared_ptr<int64_t> blockHighCount_ {};
+    // The number of blocked low-risk alerts.
     shared_ptr<int64_t> blockLowCount_ {};
+    // The number of blocked medium-risk alerts.
     shared_ptr<int64_t> blockMediumCount_ {};
+    // The number of monitored high-risk alerts.
     shared_ptr<int64_t> monitorHighCount_ {};
+    // The number of monitored low-risk alerts.
     shared_ptr<int64_t> monitorLowCount_ {};
+    // The number of monitored medium-risk alerts.
     shared_ptr<int64_t> monitorMediumCount_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // The total number of requests.
     shared_ptr<int64_t> totalRequestCount_ {};
   };
 
