@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The list of allowed countries and regions. Only PHL (Philippines) is supported.
     shared_ptr<string> allowedCountry_ {};
+    // The device token collected by the client SDK.
     shared_ptr<string> deviceToken_ {};
+    // The product solution to be integrated. Valid values: ADD_VERIFY_PRO.
     shared_ptr<string> productCode_ {};
   };
 

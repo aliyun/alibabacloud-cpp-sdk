@@ -95,7 +95,7 @@ namespace Models
       shared_ptr<string> clientCfg_ {};
       // The standard encryption protocol for authentication.
       // 
-      // > This field is required when integrating H5 web pages by using an embedded iframe.
+      // > This field is required when you integrate an H5 web page by using an embedded iframe.
       shared_ptr<string> protocol_ {};
       // The unique identifier of the authentication request.
       shared_ptr<string> transactionId_ {};
@@ -138,11 +138,11 @@ namespace Models
   protected:
     // The return code.
     shared_ptr<string> code_ {};
-    // The response message.
+    // The return message.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The result.
+    // The return result.
     shared_ptr<InitializeV2ResponseBody::Result> result_ {};
   };
 

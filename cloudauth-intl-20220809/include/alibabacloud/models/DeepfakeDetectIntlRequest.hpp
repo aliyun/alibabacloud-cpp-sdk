@@ -84,23 +84,23 @@ namespace Models
 
 
   protected:
-    // The Base64-encoded string of the face image.
+    // The Base64-encoded string of the facial image.
     // > You must specify either FaceUrl or FaceBase64.
     shared_ptr<string> faceBase64_ {};
-    // The face input type. Valid value: **IMAGE**, which indicates a face image.
+    // The input type of the face. Set the value to **IMAGE**, which indicates a facial image.
     shared_ptr<string> faceInputType_ {};
-    // The URL of the face image.
+    // The URL of the facial image.
     // > You must specify either FaceUrl or FaceBase64.
     shared_ptr<string> faceUrl_ {};
-    // The unique identifier of the merchant request. The value is a 32-character alphanumeric string. The first few characters consist of a custom merchant abbreviation, the middle part can contain a time period, and the latter part can be a random or incremental sequence.
+    // The unique identifier of the merchant request. The value must be a 32-character alphanumeric string. The first few characters consist of a custom merchant abbreviation, the middle part can contain a time period, and the last part can be a random or incremental sequence.
     // 
     // This parameter is required.
     shared_ptr<string> merchantBizId_ {};
-    // The product solution to access. Valid value: **FACE_DEEPFAKE**.
+    // The product solution to integrate. Valid values: **FACE_DEEPFAKE**.
     // 
     // This parameter is required.
     shared_ptr<string> productCode_ {};
-    // The custom authentication scene ID. You can use this ID to query related records in the console. The value can be up to 10 characters in length and can contain letters, digits, and underscores.
+    // The custom authentication scenario ID. You can use this ID to query related records in the console. The ID must be 10 characters in length and can contain letters, digits, and underscores.
     shared_ptr<string> sceneCode_ {};
   };
 

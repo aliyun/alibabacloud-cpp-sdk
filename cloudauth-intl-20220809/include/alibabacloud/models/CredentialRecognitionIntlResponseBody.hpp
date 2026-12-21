@@ -87,8 +87,8 @@ namespace Models
       // The description of the authentication result.
       shared_ptr<string> subCode_ {};
       // The extraction result. Valid values:
-      // - S: success.
-      // - F: failure.
+      // - S: Success.
+      // - F: Failure.
       shared_ptr<string> success_ {};
     };
 

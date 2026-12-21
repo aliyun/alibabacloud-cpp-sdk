@@ -151,9 +151,9 @@ namespace Models
   protected:
     // The field validation rule configuration, which is a JSON string.
     shared_ptr<string> checkRuleConfig_ {};
-    // The Base64-encoded image. If you choose this method to upload the image, check the image size and do not upload an excessively large image.
+    // The Base64-encoded image. If you choose to pass the photo in this way, check the photo size and do not pass an excessively large photo.
     shared_ptr<string> credentialOcrPictureBase64_ {};
-    // The image URL, which must be a publicly accessible HTTP or HTTPS link.
+    // The image URL, which must be an HTTP or HTTPS link accessible over the Internet.
     shared_ptr<string> credentialOcrPictureUrl_ {};
     // The credential type. Valid values:
     // - 02: Vehicle registration certificate.
@@ -172,9 +172,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> fraudCheck_ {};
-    // Specifies whether to enable quality detection. Valid values: Y: Enabled. N: Disabled.
+    // Specifies whether to enable quality check. Valid values:
+    // - Y: Enabled.
+    // - N: Disabled.
     shared_ptr<string> idQuality_ {};
-    // The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. The identifier can be up to 32 characters in length and can contain letters and digits. Make sure that the identifier is unique.
+    // The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. The value can be up to 32 characters in length and can contain letters and digits. Make sure that the value is unique.
     // 
     // This parameter is required.
     shared_ptr<string> merchantBizId_ {};
@@ -184,15 +186,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> ocrArea_ {};
-    // Specifies whether to enable translation. Valid values: 0: Disabled. 1: Enabled.
+    // Specifies whether to enable translation. Valid values:
+    // - 0: Disabled.
+    // - 1: Enabled.
     shared_ptr<string> ocrTranslation_ {};
-    // Specifies whether to enable OCR result standardization. Valid values: 0: Disabled. 1: Enabled.
+    // Specifies whether to enable OCR result standardization. Valid values:
+    // - 0: Disabled.
+    // - 1: Enabled.
     shared_ptr<string> ocrValueStandard_ {};
     // The product solution to be integrated. Valid value: CREDENTIAL_RECOGNITION.
     // 
     // This parameter is required.
     shared_ptr<string> productCode_ {};
-    // The custom authentication scene ID, which is used to query related records in the console. The ID can be up to 10 characters in length and can contain letters, digits, and underscores (_).
+    // The custom authentication scene ID, which is used to query related records by entering this scene ID in the console. The value can be up to 10 characters in length and can contain letters, digits, and underscores.
     // 
     // This parameter is required.
     shared_ptr<string> sceneCode_ {};

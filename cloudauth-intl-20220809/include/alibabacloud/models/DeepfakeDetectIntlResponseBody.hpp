@@ -108,9 +108,10 @@ namespace Models
       // - **SuspectPSFace**: Suspected synthetic attack.  
       // - **SuspectWarterMark**: Suspected watermark.  
       // - **SuspectTemple**: Suspected template attack.  
-      // - **SuspectAIGCFace**: Suspected AIGC-generated face.  
+      // - **SuspectAIGCFace**: Suspected AI-generated face.  
       // - **SuspectRemake**: Suspected recaptured face.
       shared_ptr<string> riskTag_ {};
+      // The unique identifier of the authentication request.
       shared_ptr<string> transactionId_ {};
     };
 
@@ -153,7 +154,7 @@ namespace Models
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The returned result information.
+    // The returned result.
     shared_ptr<DeepfakeDetectIntlResponseBody::ResultObject> resultObject_ {};
   };
 

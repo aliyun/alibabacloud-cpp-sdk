@@ -172,13 +172,13 @@ namespace Models
     protected:
       // The related result information.
       shared_ptr<Result::ExtFaceInfo> extFaceInfo_ {};
-      // Indicates whether the verification is passed. Valid values:
+      // Indicates whether the authentication is passed. Valid values:
       // - Y: Passed.
       // - N: Failed.
       shared_ptr<string> passed_ {};
-      // The description of the verification result.
+      // The description of the authentication result.
       shared_ptr<string> subCode_ {};
-      // The unique identifier of the verification request.
+      // The unique identifier of the authentication request.
       shared_ptr<string> transactionId_ {};
     };
 
@@ -217,11 +217,11 @@ namespace Models
   protected:
     // The return code.
     shared_ptr<string> code_ {};
-    // The return message.
+    // The returned message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The return result.
+    // The returned result.
     shared_ptr<FaceQualityCheckResponseBody::Result> result_ {};
   };
 

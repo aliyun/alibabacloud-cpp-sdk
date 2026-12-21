@@ -132,28 +132,28 @@ namespace Models
   protected:
     // The field validation rule configuration. The value is a JSON string.
     shared_ptr<string> checkRuleConfig_ {};
-    // The Base64-encoded image. If you use the IdOcrPictureBase64 parameter to pass the Base64-encoded photo, check the photo size and do not pass oversized photos.
+    // The Base64-encoded image. If you use IdOcrPictureBase64 to pass the photo, check the photo size and do not upload excessively large photos.
     shared_ptr<string> credentialOcrPictureBase64_ {};
-    // The URL of the image. The URL must be a publicly accessible HTTP or HTTPS link.
+    // The image URL. The URL must be a publicly accessible HTTP or HTTPS link.
     shared_ptr<string> credentialOcrPictureUrl_ {};
     // The credential type. Valid values:
-    // - 01: transaction credentials, including electronic bills for utilities such as water, electricity, and gas, as well as credit card statements.
+    // - 01: transaction credential, including electronic bill images for utilities and credit cards
     // 
     // This parameter is required.
     shared_ptr<string> docType_ {};
     // The material input type. Valid values:
-    // - IMAGE: image. This is the default value.
+    // - IMAGE: Image. This is the default value.
     // - PDF: PDF format.
     shared_ptr<string> fileInputType_ {};
-    // Specifies whether to enable tampering detection. Valid values:
-    // - true: enabled.
-    // - false: disabled.
+    // Specifies whether to enable tamper detection. Valid values:
+    // - true: Enabled.
+    // - false: Disabled.
     // 
     // This parameter is required.
     shared_ptr<string> fraudCheck_ {};
     // Specifies whether to enable the quality check. Valid values:
-    // - Y: enabled.
-    // - N: disabled.
+    // - Y: Enabled.
+    // - N: Disabled.
     shared_ptr<string> idQuality_ {};
     // The extraction type. Valid values:
     // - 0101: electronic bill address and name module. The address and name are extracted through intelligent analysis.
@@ -161,14 +161,14 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> ocrArea_ {};
     // Specifies whether to enable translation. Valid values:
-    // - 0: disabled.
-    // - 1: enabled.
+    // - 0: Disabled.
+    // - 1: Enabled.
     shared_ptr<string> ocrTranslation_ {};
     // Specifies whether to enable OCR result standardization. Valid values:
-    // - 0: disabled.
-    // - 1: enabled.
+    // - 0: Disabled.
+    // - 1: Enabled.
     shared_ptr<string> ocrValueStandard_ {};
-    // The product solution to be integrated. Valid value: CREDENTIAL_RECOGNITION.
+    // The product solution to be integrated. Valid values: CREDENTIAL_RECOGNITION.
     // 
     // This parameter is required.
     shared_ptr<string> productCode_ {};

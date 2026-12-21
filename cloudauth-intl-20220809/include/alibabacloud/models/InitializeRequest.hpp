@@ -596,32 +596,32 @@ namespace Models
     // <warning>This feature is not supported by the **Web SDK**. To use this feature, refer to the App SDK integration guide.</warning>
     // 
     // Specifies whether to enable strict face quality detection. Valid values:
-    // - Y: Enable. This is the default value.
+    // - Y: Enable (default).
     // - N: Disable.
     shared_ptr<string> appQualityCheck_ {};
-    // Specifies whether to enable authoritative identity verification. This parameter is currently applicable only to second-generation ID cards in the Chinese mainland and is used for IDV products.
+    // Specifies whether to enable authoritative identity verification. Currently, this feature applies only to second-generation ID cards in the Chinese mainland. This parameter is an input parameter for IDV products.
     shared_ptr<string> authorize_ {};
-    // The automatic document page classification configuration. This parameter takes effect only when DocType is set to a country or region code. You can specify the pages to be captured based on the specific document type code. For documents that are not configured, only the front page is captured.
+    // The automatic document page classification configuration. This configuration takes effect only when DocType is a country or region code. You can specify the capture pages based on the specific document type code. For documents that are not configured, only the front side is captured.
     shared_ptr<string> autoDocPageConfig_ {};
     // Specifies whether to enable automatic registration.
     shared_ptr<string> autoRegistration_ {};
     // The security token used for anti-replay and anti-tampering verification. If this parameter is passed, the CallbackToken field is displayed in the callback URL.
     shared_ptr<string> callbackToken_ {};
-    // The callback URL for authentication result notifications. The default callback request method is GET, and the callback URL must start with https. After the authentication is completed, the platform calls back this URL and automatically adds the transactionId, passed, and subcode fields.
+    // The callback notification URL for authentication results. The default callback request method is GET, and the callback URL must start with https. After the authentication is completed, the platform calls back this URL and automatically adds the transactionId, passed, and subcode fields.
     shared_ptr<string> callbackUrl_ {};
     // Specifies whether to enable the adaptive color-changing window border. Valid values:
     // - **Y**: Enable.
     // - **N**: Disable.
     shared_ptr<string> chameleonFrameEnable_ {};
-    // Specifies whether to crop the image. This parameter is applicable to IDV products.
+    // Specifies whether to crop the image. This parameter is an input parameter for IDV products.
     shared_ptr<string> crop_ {};
     // The date of birth on the document, in the format of YYMMDD (6 digits).
     // 
-    // This parameter is required when **MRTDInput** is set to **2**.
+    // Required when **MRTDInput = 2**.
     shared_ptr<string> dateOfBirth_ {};
     // The expiration date on the document, in the format of YYMMDD (6 digits).
     // 
-    // This parameter is required when **MRTDInput** is set to **2**.
+    // Required when **MRTDInput = 2**.
     shared_ptr<string> dateOfExpiry_ {};
     // The real name of the user.
     shared_ptr<string> docName_ {};
@@ -632,30 +632,30 @@ namespace Models
     // The photo capture mode for document collection. Valid values:
     // 
     // - manual: Manual capture.
-    // - auto: Automatic capture. This is the default value.
+    // - auto: Automatic capture (default).
     shared_ptr<string> docScanMode_ {};
-    // The type of the identity document.
+    // The document type.
     // >For the eKYC_PRO and ID_OCR_MAX solutions, see the official documentation: https://www.alibabacloud.com/help/zh/ekyc/latest/certificate-code-table?spm=a2c63.p38356.help-menu-445633.d_2_8_2_0.279147abwKAWbr
     // 
-    // >For the ID_OCR, eKYC, and eYKC_MIN solutions, see the identity document type list in the official documentation: https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7
+    // >For the ID_OCR, eKYC, and eYKC_MIN solutions, see the document type list in the official documentation: https://www.alibabacloud.com/help/zh/ekyc/latest/gnhekqy05ni51m4c?spm=a2c63.p38356.help-menu-445633.d_2_3_1_0_0_0.6243244777KoZ7
     shared_ptr<string> docType_ {};
-    // Specifies whether to store a video for evidence. Valid values:
+    // Specifies whether to store the evidence video. Valid values:
     // 
-    // - N: Not required. This is the default value.
+    // - N: Not required (default).
     // 
     // - Y: A video of the user\"s face scanning process (a 1 to 2-second video file) is captured during the authentication process and returned through the query API.
     // 
-    // > Because video files are large, the system discards video files when the network is unstable to prioritize the transmission of images required for authentication.
+    // > Because video files are large, the system drops video files when the network is unstable to prioritize the transmission of images required for authentication.
     shared_ptr<string> docVideo_ {};
     // The document number.
     // 
-    // This parameter is required when **MRTDInput** is set to **2**.
+    // Required when **MRTDInput = 2**.
     shared_ptr<string> documentNumber_ {};
     // Specifies whether the recognition result page is editable during the document OCR recognition phase. Valid values:
     // 
     // - **0**: Not editable.
     // 
-    // - **1**: Editable. This is the default value.
+    // - **1** (default): Editable.
     shared_ptr<string> editOcrResult_ {};
     // The Indonesian email address. This field takes effect only when Authorize is set to T.
     // 
@@ -664,38 +664,36 @@ namespace Models
     shared_ptr<string> email_ {};
     // The experience code.
     shared_ptr<string> experienceCode_ {};
-    // Specifies whether to return additional face attribute information. Valid values:
-    // - N: Do not return. This is the default value.
-    // - Y: Return. The result is located in Result.ExtFaceInfo.FaceAttributeInfo.
+    // Specifies whether to return additional face attribute information. Valid values: N: Do not return (default). Y: Return. The result is located in Result.ExtFaceInfo.FaceAttributeInfo.
     shared_ptr<string> faceAttributeCheck_ {};
-    // The face databases to be compared.
+    // The face databases for comparison.
     shared_ptr<string> faceGroupCodes_ {};
-    // The Base64-encoded string of the photo. If you choose to pass the face photo by using the FacePictureBase64 parameter, check the photo size and do not pass an oversized photo.
+    // The Base64-encoded photo. If you choose to pass the face photo by using FacePictureBase64, check the photo size and do not pass an oversized photo.
     shared_ptr<string> facePictureBase64_ {};
     // The URL of the face photo. The URL must be a publicly accessible HTTP or HTTPS link.
     shared_ptr<string> facePictureUrl_ {};
     // The face database for registration.
     shared_ptr<string> faceRegisterGroupCode_ {};
-    // The threshold for face verification.
+    // The face verification threshold.
     shared_ptr<string> faceVerifyThreshold_ {};
-    // The quality of the face image. This parameter is applicable to IDV products.
+    // The quality of the face image. This parameter is an input parameter for IDV products.
     shared_ptr<string> idFaceQuality_ {};
-    // Specifies whether to enable document anti-spoofing detection. This parameter is applicable to IDV products.
+    // Specifies whether to enable document anti-spoofing detection. This parameter is an input parameter for IDV products.
     shared_ptr<string> idSpoof_ {};
-    // The custom threshold mode for OCR quality detection. Valid values:
+    // The custom OCR quality detection threshold mode. Valid values:
     // - **0**: Standard mode.
     // - **1**: Strict mode.
     // - **2**: Loose mode.
-    // - **3**: Quality detection disabled. This is the default value.
+    // - **3** (default): Disable quality detection.
     shared_ptr<string> idThreshold_ {};
     // The forced centering configuration. Specifies whether to intercept when an off-center face is detected on the client. Valid values:
     // 
     // - Y: Intercept. The client prompts the user to scan their face again.
-    // - N: Do not intercept. This is the default value. The largest face in the scanning screen is sent to the server for security detection.
+    // - N (default): Do not intercept. The largest face in the scanning frame is sent to the server for security detection.
     shared_ptr<string> isForceFaceCentered_ {};
-    // The language configuration. This parameter is applicable to IDV products.
+    // The language configuration. This parameter is an input parameter for IDV products.
     shared_ptr<string> languageConfig_ {};
-    // The input source of the MRTD verification parameter. This parameter is required to decrypt information when NFC reads the document chip information. Valid values:
+    // The input source for MRTD verification parameters. This parameter is required to decrypt information when NFC reads the document chip information. Valid values:
     // 
     // - **0**: User input.
     // 
@@ -703,20 +701,20 @@ namespace Models
     // 
     // - **2**: API input.
     shared_ptr<string> MRTDInput_ {};
-    // The custom unique business identifier on the merchant side, used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Ensure that the value is unique.
+    // The custom unique business identifier on the merchant side, used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure the value is unique.
     shared_ptr<string> merchantBizId_ {};
-    // The custom user ID or another identifier that can identify a specific user, such as a mobile phone number or email address. It is highly recommended to desensitize the value of this field in advance, for example, by hashing the value.
+    // A custom user ID or another identifier that can identify a specific user, such as a phone number or email address. Desensitize the value of this field in advance, such as by hashing the value.
     shared_ptr<string> merchantUserId_ {};
     // The MetaInfo environment parameter, which must be obtained through the client SDK.
     shared_ptr<string> metaInfo_ {};
-    // The Indonesian phone number. The format must be verified, starting with +62 followed by 9 to 11 digits. This field takes effect only when Authorize is set to T.
+    // The Indonesian phone number. The format must be verified (starting with +62, followed by 9 to 11 digits). This field takes effect only when Authorize is set to T.
     // 
     // > 
     // > - This field is required only when the Indonesian data source is enabled.
     shared_ptr<string> mobile_ {};
-    // The type of liveness detection to be performed. Valid values:
+    // The type of liveness detection to perform. Valid values:
     // 
-    // - **LIVENESS**: Blink liveness detection. This is the default value.
+    // - **LIVENESS** (default): Blink liveness detection.
     // 
     // - **PHOTINUS_LIVENESS**: Dual detection of blink liveness and photinus liveness.
     // 
@@ -727,41 +725,41 @@ namespace Models
     // Specifies whether to intercept when multiple faces are detected on the client. Valid values:
     // 
     // - Y: Intercept. The client prompts the user to scan their face again.
-    // - N: Do not intercept. This is the default value. The largest face in the scanning screen is sent to the server for security detection.
+    // - N (default): Do not intercept. The largest face in the scanning frame is sent to the server for security detection.
     shared_ptr<string> needMultiFaceCheck_ {};
-    // Specifies whether to enable OCR. This parameter is applicable to IDV products.
+    // Specifies whether to enable OCR. This parameter is an input parameter for IDV products.
     shared_ptr<string> ocr_ {};
     // Specifies whether to return additional standardized format fields for OCR recognition. Valid values:
     // 
-    // - 0: No. This is the default value.
+    // - 0: No (default).
     // 
     // - 1: Yes.
     shared_ptr<string> ocrValueStandard_ {};
-    // The configuration of the pages to be captured. Separate multiple pages with commas (,). Valid values:
-    // - **01**: The portrait side of the identity document.
+    // The capture page configuration. Separate multiple pages with commas. Valid values:
+    // - **01**: The portrait side of the document.
     // 
-    // - **01,02**: The portrait side and the back side of the identity document.
+    // - **01,02**: The portrait side and the back side of the document.
     // 
-    // > When this value is set to 01,02, only Chinese ID cards and Vietnamese ID cards are supported.
+    // > When this value is set to 01,02, only Chinese ID cards and Vietnamese ID cards are currently supported.
     shared_ptr<string> pages_ {};
     // Specifies whether to allow degraded processing when compatibility issues occur during mobile H5 authentication. Valid values:
     // 
-    // - **url**: Degradation supported. This is the default value. The page displays the authentication URL, and the user can copy the URL to open it or switch browsers to continue the authentication flow.
+    // - **url** (default): Degradation is supported. The page displays the authentication URL. Users can copy the URL to open it or switch browsers to continue authentication.
     // 
-    // - **keep**: Degradation not supported. The error cause is directly returned, and the authentication flow ends.
+    // - **keep**: Degradation is not supported. The system directly returns the error cause and ends the authentication flow.
     // 
     // 
     // > 
     // > - This switch is not supported on the PC client.
-    // > - If the business application scenario is to complete authentication in a web page embedded in an app, we recommend that you set this parameter to keep to disable URL degradation.
+    // > - If the business scenario uses an embedded web page in an app for authentication, set this parameter to keep to disable URL degradation.
     shared_ptr<string> procedurePriority_ {};
     // The product solution to be integrated.
     // >For more information, see the official documentation: https://www.alibabacloud.com/help/zh/ekyc/latest/product-introduction?spm=a2c63.p38356.0.i1
     shared_ptr<string> productCode_ {};
-    // The sequence of document and face verification. Valid values:
+    // The sequence orchestration for document and face verification. Valid values:
     // 
-    // - DOC_FACE: Document first, then face. This is the default value.
-    // - FACE_DOC: Face first, then document.
+    // - DOC_FACE (default)
+    // - FACE_DOC
     // 
     // Note: This parameter is required only when ProductCode is set to KYC_GLOBAL.
     shared_ptr<string> productFlow_ {};
@@ -769,40 +767,43 @@ namespace Models
     shared_ptr<string> returnFaces_ {};
     // The client-side callback URL.
     shared_ptr<string> returnUrl_ {};
-    // Specifies whether to save the face photo.
+    // Specifies whether to save the face picture.
     shared_ptr<string> saveFacePicture_ {};
-    // The scene code. This parameter is applicable to IDV products.
+    // The scenario code. This parameter is an input parameter for IDV products.
     shared_ptr<string> sceneCode_ {};
     // The pattern that represents different security levels of the authentication flow. Valid values:
     // 
-    // - 01: Normal pattern. This is the default value.
-    // - 02: safe mode. This is a relatively strict pattern and is active in high-risk scenarios. This parameter is applicable to IDV products.
+    // - 01: Normal pattern (default).
+    // - 02: safe mode. A relatively strict pattern that is active in high-risk scenarios. This parameter is an input parameter for IDV products.
     shared_ptr<string> securityLevel_ {};
     // Specifies whether to display the album upload entry during the document OCR recognition phase. Valid values:
     // 
-    // - **1**: Display. This is the default value.
+    // - **1**: Display (default).
     // 
     // - **0**: Do not display.
     shared_ptr<string> showAlbumIcon_ {};
     // Specifies whether to display the guide page. Valid values:
     // 
-    // - **1**: Display. This is the default value.
+    // - **1**: Display (default).
     // 
     // - **0**: Do not display.
     shared_ptr<string> showGuidePage_ {};
     // Specifies whether to display the recognition result page during the document OCR recognition phase. Valid values:
     // 
-    // - **1**: Display. This is the default value.
+    // - **1**: Display (default).
     // 
     // - **0**: Do not display.
     shared_ptr<string> showOcrResult_ {};
-    // The custom UI configuration. Convert your custom UI configuration into a JSON string based on the configuration template and pass it through this parameter. For more information, see [Customize IDV UI styles](https://www.alibabacloud.com/help/zh/ekyc/latest/idv-kyc-custom-skin?spm=a2c63.p38356.0.i60).
+    // The custom UI configuration. Convert your custom UI configuration into a JSON string based on the configuration template, and pass it through this API. For more information, see [Customize IDV UI styles](https://www.alibabacloud.com/help/zh/ekyc/latest/idv-kyc-custom-skin?spm=a2c63.p38356.0.i60).
     shared_ptr<string> styleConfig_ {};
-    // The Base64-encoded string of the portrait photo.
+    // The Base64-encoded portrait photo.
     shared_ptr<string> targetFacePicture_ {};
     // The URL of the portrait photo. The URL must be a publicly accessible HTTP or HTTPS link.
     shared_ptr<string> targetFacePictureUrl_ {};
-    // The custom action pool configuration for liveness detection. This parameter is required when Model is set to TEMPLATE. Configuration rules: Separate multiple action codes with commas (,). Best Practices: Include at least one frontal face action (such as blinking), and the total number of actions should not exceed 3. Action code lookup table:
+    // The custom action pool configuration for liveness detection.
+    // This parameter is required when Model is set to TEMPLATE.
+    // Configuration rules: Separate multiple action codes with commas. Best Practices: Include at least one frontal face action (such as blinking), and keep the total number of actions to a maximum of 3.
+    // Action code lookup table:
     // 
     // - Blink: 01
     // - Open Mouth: 02
@@ -812,15 +813,14 @@ namespace Models
     // - Move Closer: 06
     // - Photinus: 07
     shared_ptr<string> templateConfig_ {};
-    // **[Deprecated]** The random mode is no longer recommended, and this field is deprecated.
+    // **[Deprecated]** Random mode is no longer recommended. This field is deprecated.
     shared_ptr<string> templateRanCount_ {};
-    // The execution sequence of liveness detection actions in TemplateConfig. This parameter is required when Model is set to TEMPLATE. Valid values:
+    // The execution sequence of liveness detection actions in TemplateConfig.
+    // This parameter is required when Model is set to TEMPLATE.
     // 
     // - Seq: Execute from left to right in the sequence configured in TemplateConfig.
     shared_ptr<string> templateType_ {};
-    // Specifies whether to use the current face to overwrite the existing face when MerchantUserId already exists during automatic registration. Valid values:
-    // - Y: Overwrite.
-    // - N: Do not overwrite and return that the UserId already exists.
+    // Specifies whether to use the current face to overwrite the existing face when MerchantUserId already exists during automatic registration. Valid values: Y: Overwrite. N: Do not overwrite and return that the UserId already exists.
     shared_ptr<string> updateFaceIfUserExists_ {};
     // Specifies whether to enable NFC verification when **DocType** is set to 01000000 (global passport). Valid values:
     // - **Y**: Enable.

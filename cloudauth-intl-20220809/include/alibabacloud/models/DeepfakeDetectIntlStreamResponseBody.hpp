@@ -95,13 +95,15 @@ namespace Models
 
     protected:
       // The risk result. Valid values:
+      // 
       // - **0**: low risk.
       // - **1**: high risk.
       // - **2**: suspicious.
       shared_ptr<string> result_ {};
       // The risk score map.
       shared_ptr<map<string, string>> riskScore_ {};
-      // The risk tags. Multiple tags are separated by commas (,). Valid values:
+      // The risk tags. Multiple tags are separated by commas (,), including:
+      // 
       // - SuspectDeepForgery: suspected deepfake.
       // - SuspectPSFace: suspected synthetic attack.
       // - SuspectTemple: suspected template attack.
@@ -144,13 +146,13 @@ namespace Models
 
 
   protected:
-    // The return code.
+    // The response code.
     shared_ptr<string> code_ {};
-    // The return message.
+    // The response message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The result information.
+    // The returned result information.
     shared_ptr<DeepfakeDetectIntlStreamResponseBody::ResultObject> resultObject_ {};
   };
 

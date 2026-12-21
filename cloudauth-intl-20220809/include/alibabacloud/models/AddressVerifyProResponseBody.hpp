@@ -73,7 +73,12 @@ namespace Models
 
 
     protected:
+      // The verification result. Valid values:
+      // - 1: Passed.
+      // - 2: Failed (the device is located in a prohibited area). 
+      // - 3: Unable to determine.
       shared_ptr<string> bizCode_ {};
+      // The unique identifier of the authentication request.
       shared_ptr<string> transactionId_ {};
     };
 
@@ -110,9 +115,13 @@ namespace Models
 
 
   protected:
+    // The return code.
     shared_ptr<string> code_ {};
+    // The return message.
     shared_ptr<string> message_ {};
+    // Id of the request
     shared_ptr<string> requestId_ {};
+    // The return result.
     shared_ptr<AddressVerifyProResponseBody::Result> result_ {};
   };
 

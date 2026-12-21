@@ -181,19 +181,19 @@ namespace Models
     protected:
       // The duplicate face search result. This parameter is returned when a similar face is retrieved.
       // 
-      // The following fields are returned:
+      // The returned fields are defined as follows:
       // 
-      // - faceGroupCode: the code of the face database to which the similar face belongs.
+      // - faceGroupCode: the code of the face library to which the similar face belongs.
       // - faceId: the ID of the similar face.
       // - merchantUserId: the unique user ID of the similar face.
       // - score: the similarity score of the similar face.
       shared_ptr<string> duplicateFace_ {};
       // The related result information.
       shared_ptr<Result::ExtFaceInfo> extFaceInfo_ {};
-      // Indicates whether the authentication is passed. Valid values:
+      // Indicates whether the authentication is passed.
       // 
-      // - Y: passed
-      // - N: failed
+      // - Y: passed.
+      // - N: not passed.
       shared_ptr<string> passed_ {};
       // The description of the authentication result.
       shared_ptr<string> subCode_ {};

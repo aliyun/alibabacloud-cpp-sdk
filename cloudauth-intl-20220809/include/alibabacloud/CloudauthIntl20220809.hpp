@@ -88,9 +88,9 @@ namespace CloudauthIntl20220809
       Models::AddressVerifyIntlResponse addressVerifyIntl(const Models::AddressVerifyIntlRequest &request);
 
       /**
-       * @summary 地址核验
+       * @summary Verifies the device address.
        *
-       * @description 基于设备相关信息判断当前设备是否位于允许的国家
+       * @description Determines whether the current device is located in an allowed country based on device-related information.
        *
        * @param request AddressVerifyProRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -99,9 +99,9 @@ namespace CloudauthIntl20220809
       Models::AddressVerifyProResponse addressVerifyProWithOptions(const Models::AddressVerifyProRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 地址核验
+       * @summary Verifies the device address.
        *
-       * @description 基于设备相关信息判断当前设备是否位于允许的国家
+       * @description Determines whether the current device is located in an allowed country based on device-related information.
        *
        * @param request AddressVerifyProRequest
        * @return AddressVerifyProResponse
@@ -168,7 +168,7 @@ namespace CloudauthIntl20220809
       Models::CardOcrResponse cardOcr(const Models::CardOcrRequest &request);
 
       /**
-       * @summary Queries the detailed results of an authentication transaction. This API operation is part of the SDK integration solution and must be used in conjunction with the client SDK. Calling this operation alone cannot complete identity verification. (Product solutions: eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO). After the client completes authentication, your server calls this operation by using the TransactionId to query Alibaba Cloud for the detailed results of the authentication. This operation only queries the results and does not trigger or perform verification.
+       * @summary Queries the detailed results of an authentication transaction. This operation is part of the SDK integration solution and must be used with the client SDK. Calling this operation alone cannot complete identity verification. (Product solutions: eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO). Purpose: After client-side authentication is completed, your server calls this operation by using the TransactionId to query the detailed authentication results from Alibaba Cloud. This operation only queries the results and does not trigger or perform verification.
        *
        * @param request CheckResultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -177,7 +177,7 @@ namespace CloudauthIntl20220809
       Models::CheckResultResponse checkResultWithOptions(const Models::CheckResultRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the detailed results of an authentication transaction. This API operation is part of the SDK integration solution and must be used in conjunction with the client SDK. Calling this operation alone cannot complete identity verification. (Product solutions: eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO). After the client completes authentication, your server calls this operation by using the TransactionId to query Alibaba Cloud for the detailed results of the authentication. This operation only queries the results and does not trigger or perform verification.
+       * @summary Queries the detailed results of an authentication transaction. This operation is part of the SDK integration solution and must be used with the client SDK. Calling this operation alone cannot complete identity verification. (Product solutions: eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO). Purpose: After client-side authentication is completed, your server calls this operation by using the TransactionId to query the detailed authentication results from Alibaba Cloud. This operation only queries the results and does not trigger or perform verification.
        *
        * @param request CheckResultRequest
        * @return CheckResultResponse
@@ -223,9 +223,9 @@ namespace CloudauthIntl20220809
       Models::CredentialGetResultIntlResponse credentialGetResultIntl(const Models::CredentialGetResultIntlRequest &request);
 
       /**
-       * @summary Uploads credential images, including utility bills and credit card statements, and uses Qwen-VL to intelligently fetch billing addresses and names through this API operation.
+       * @summary Uploads credential images, such as utility and credit card bills, and uses Qwen-VL to intelligently fetch the billing address and name through this API operation.
        *
-       * @description Uses AI technology to detect whether credential documents, such as electronic utility bills and credit card statements, are forged, and extracts key information from the documents.
+       * @description Uses AI technology to detect whether credentials, such as electronic utility and credit card bills, are forged, and extracts key information from the credentials.
        *
        * @param request CredentialRecognitionIntlRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -234,9 +234,9 @@ namespace CloudauthIntl20220809
       Models::CredentialRecognitionIntlResponse credentialRecognitionIntlWithOptions(const Models::CredentialRecognitionIntlRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Uploads credential images, including utility bills and credit card statements, and uses Qwen-VL to intelligently fetch billing addresses and names through this API operation.
+       * @summary Uploads credential images, such as utility and credit card bills, and uses Qwen-VL to intelligently fetch the billing address and name through this API operation.
        *
-       * @description Uses AI technology to detect whether credential documents, such as electronic utility bills and credit card statements, are forged, and extracts key information from the documents.
+       * @description Uses AI technology to detect whether credentials, such as electronic utility and credit card bills, are forged, and extracts key information from the credentials.
        *
        * @param request CredentialRecognitionIntlRequest
        * @return CredentialRecognitionIntlResponse
@@ -269,7 +269,7 @@ namespace CloudauthIntl20220809
       /**
        * @summary Submits credential recognition information.
        *
-       * @description Initializes the credential recognition OCR process and retrieves a transaction ID.
+       * @description Initializes the credential recognition OCR operation to obtain a transactionId.
        *
        * @param request CredentialSubmitIntlRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -280,7 +280,7 @@ namespace CloudauthIntl20220809
       /**
        * @summary Submits credential recognition information.
        *
-       * @description Initializes the credential recognition OCR process and retrieves a transaction ID.
+       * @description Initializes the credential recognition OCR operation to obtain a transactionId.
        *
        * @param request CredentialSubmitIntlRequest
        * @return CredentialSubmitIntlResponse
@@ -334,9 +334,9 @@ namespace CloudauthIntl20220809
       Models::CredentialVerifyIntlResponse credentialVerifyIntlAdvance(const Models::CredentialVerifyIntlAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Provides the API for the face deepfake detection service.
+       * @summary Detects deepfake risks in facial images.
        *
-       * @description Accepts face images and uses algorithms to detect deepfake risks. Covers risk scenarios such as AIGC-generated faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.
+       * @description Detects deepfake risks in facial images by using algorithms. It covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.
        *
        * @param request DeepfakeDetectIntlRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -345,9 +345,9 @@ namespace CloudauthIntl20220809
       Models::DeepfakeDetectIntlResponse deepfakeDetectIntlWithOptions(const Models::DeepfakeDetectIntlRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Provides the API for the face deepfake detection service.
+       * @summary Detects deepfake risks in facial images.
        *
-       * @description Accepts face images and uses algorithms to detect deepfake risks. Covers risk scenarios such as AIGC-generated faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.
+       * @description Detects deepfake risks in facial images by using algorithms. It covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.
        *
        * @param request DeepfakeDetectIntlRequest
        * @return DeepfakeDetectIntlResponse
@@ -355,9 +355,9 @@ namespace CloudauthIntl20220809
       Models::DeepfakeDetectIntlResponse deepfakeDetectIntl(const Models::DeepfakeDetectIntlRequest &request);
 
       /**
-       * @summary Provides face deepfake detection capabilities for ID Verification, which can be integrated independently through API operations.
+       * @summary Provides face deepfake detection capabilities for ID Verification, which can be independently integrated through API operations.
        *
-       * @description Detects deepfake risks in face images by using algorithms. Covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence levels.
+       * @description Uploads a face image and uses algorithms to detect deepfake risks. This operation covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.
        *
        * @param request DeepfakeDetectIntlStreamRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -366,9 +366,9 @@ namespace CloudauthIntl20220809
       Models::DeepfakeDetectIntlStreamResponse deepfakeDetectIntlStreamWithOptions(const Models::DeepfakeDetectIntlStreamRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Provides face deepfake detection capabilities for ID Verification, which can be integrated independently through API operations.
+       * @summary Provides face deepfake detection capabilities for ID Verification, which can be independently integrated through API operations.
        *
-       * @description Detects deepfake risks in face images by using algorithms. Covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence levels.
+       * @description Uploads a face image and uses algorithms to detect deepfake risks. This operation covers risk scenarios such as AI-generated content (AIGC) faces, deepfake face swaps, template faces, and recaptured faces, and outputs risk tags and confidence scores.
        *
        * @param request DeepfakeDetectIntlStreamRequest
        * @return DeepfakeDetectIntlStreamResponse
@@ -535,6 +535,29 @@ namespace CloudauthIntl20220809
       Models::DownloadVerifyRecordIntlResponse downloadVerifyRecordIntl(const Models::DownloadVerifyRecordIntlRequest &request);
 
       /**
+       * @summary Performs server-side eKYC authentication.
+       *
+       * @description Submits the portrait-side photo of an ID document and a face photo to synchronously perform ID OCR recognition, ID quality and anti-spoofing checks, passive liveness detection, and face comparison on the server. This operation also supports optional verification against authoritative data sources and returns the authentication result in a single response. No SDK or H5 page integration is required.
+       *
+       * @param request EkycMinVerifyRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return EkycMinVerifyResponse
+       */
+      Models::EkycMinVerifyResponse ekycMinVerifyWithOptions(const Models::EkycMinVerifyRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs server-side eKYC authentication.
+       *
+       * @description Submits the portrait-side photo of an ID document and a face photo to synchronously perform ID OCR recognition, ID quality and anti-spoofing checks, passive liveness detection, and face comparison on the server. This operation also supports optional verification against authoritative data sources and returns the authentication result in a single response. No SDK or H5 page integration is required.
+       *
+       * @param request EkycMinVerifyRequest
+       * @return EkycMinVerifyResponse
+       */
+      Models::EkycMinVerifyResponse ekycMinVerify(const Models::EkycMinVerifyRequest &request);
+
+      Models::EkycMinVerifyResponse ekycMinVerifyAdvance(const Models::EkycMinVerifyAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
        * @summary Provides a server-side-only API for the eKYC solution.
        *
        * @param request EkycVerifyRequest
@@ -573,7 +596,7 @@ namespace CloudauthIntl20220809
       /**
        * @summary Checks face attributes.
        *
-       * @description Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.
+       * @description Accepts a face image and returns the attribute fields of the primary face. The primary face is the one closest to the camera, with the largest facial area, and clearly visible.
        *
        * @param request FaceAttributeCheckRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -584,7 +607,7 @@ namespace CloudauthIntl20220809
       /**
        * @summary Checks face attributes.
        *
-       * @description Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.
+       * @description Accepts a face image and returns the attribute fields of the primary face. The primary face is the one closest to the camera, with the largest facial area, and clearly visible.
        *
        * @param request FaceAttributeCheckRequest
        * @return FaceAttributeCheckResponse
@@ -630,7 +653,7 @@ namespace CloudauthIntl20220809
       Models::FaceCompareV2Response faceCompareV2Advance(const Models::FaceCompareV2AdvanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs cross-comparison of faces.
+       * @summary Performs a cross-comparison of faces.
        *
        * @param request FaceCrossCompareIntlRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -639,7 +662,7 @@ namespace CloudauthIntl20220809
       Models::FaceCrossCompareIntlResponse faceCrossCompareIntlWithOptions(const Models::FaceCrossCompareIntlRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs cross-comparison of faces.
+       * @summary Performs a cross-comparison of faces.
        *
        * @param request FaceCrossCompareIntlRequest
        * @return FaceCrossCompareIntlResponse
@@ -721,9 +744,9 @@ namespace CloudauthIntl20220809
       Models::FaceLivenessV2Response faceLivenessV2Advance(const Models::FaceLivenessV2AdvanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Checks the quality of a face.
+       * @summary Checks the quality of a face image.
        *
-       * @description Submits a face image and returns the quality score and qualification result.
+       * @description Submits a face image and returns a quality score and a pass or fail result.
        *
        * @param request FaceQualityCheckRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -732,9 +755,9 @@ namespace CloudauthIntl20220809
       Models::FaceQualityCheckResponse faceQualityCheckWithOptions(const Models::FaceQualityCheckRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Checks the quality of a face.
+       * @summary Checks the quality of a face image.
        *
-       * @description Submits a face image and returns the quality score and qualification result.
+       * @description Submits a face image and returns a quality score and a pass or fail result.
        *
        * @param request FaceQualityCheckRequest
        * @return FaceQualityCheckResponse
@@ -746,7 +769,7 @@ namespace CloudauthIntl20220809
       /**
        * @summary Searches for a face.
        *
-       * @description Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.
+       * @description Submits a face image to perform a 1:N search in a specified face library and checks whether the person already exists.
        *
        * @param request FaceSearchRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -757,7 +780,7 @@ namespace CloudauthIntl20220809
       /**
        * @summary Searches for a face.
        *
-       * @description Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.
+       * @description Submits a face image to perform a 1:N search in a specified face library and checks whether the person already exists.
        *
        * @param request FaceSearchRequest
        * @return FaceSearchResponse
@@ -881,7 +904,7 @@ namespace CloudauthIntl20220809
       Models::InitializeResponse initialize(const Models::InitializeRequest &request);
 
       /**
-       * @summary Creates an authentication session for SDK integration. This operation must be used in conjunction with a client SDK and cannot complete identity verification if called independently. Supported product editions include eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO. Before the client initiates authentication, your server calls this operation to create an authentication session and returns a TransactionId. You must deliver this TransactionId to the client to launch the SDK and complete the authentication. This operation only creates the session and does not perform verification.
+       * @summary Creates an authentication session for SDK integration. This operation must be used in conjunction with a client SDK and cannot complete identity verification if called independently. Supported product solutions include eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO. Before the client initiates authentication, your server calls this operation to create an authentication session and returns a TransactionId. You must deliver this TransactionId to the client to invoke the SDK and complete the authentication. This operation only creates the session and does not perform verification.
        *
        * @param tmpReq InitializeV2Request
        * @param runtime runtime options for this request RuntimeOptions
@@ -890,7 +913,7 @@ namespace CloudauthIntl20220809
       Models::InitializeV2Response initializeV2WithOptions(const Models::InitializeV2Request &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an authentication session for SDK integration. This operation must be used in conjunction with a client SDK and cannot complete identity verification if called independently. Supported product editions include eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO. Before the client initiates authentication, your server calls this operation to create an authentication session and returns a TransactionId. You must deliver this TransactionId to the client to launch the SDK and complete the authentication. This operation only creates the session and does not perform verification.
+       * @summary Creates an authentication session for SDK integration. This operation must be used in conjunction with a client SDK and cannot complete identity verification if called independently. Supported product solutions include eKYC_PRO, eKYC, eKYC_NDI, FACE_IDU, FACE_VERIFY, FACE_LIVENESS_PRO, and ID_OCR_PRO. Before the client initiates authentication, your server calls this operation to create an authentication session and returns a TransactionId. You must deliver this TransactionId to the client to invoke the SDK and complete the authentication. This operation only creates the session and does not perform verification.
        *
        * @param request InitializeV2Request
        * @return InitializeV2Response

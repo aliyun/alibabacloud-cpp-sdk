@@ -87,6 +87,10 @@
 #include <alibabacloud/models/DownloadVerifyRecordIntlRequest.hpp>
 #include <alibabacloud/models/DownloadVerifyRecordIntlResponseBody.hpp>
 #include <alibabacloud/models/DownloadVerifyRecordIntlResponse.hpp>
+#include <alibabacloud/models/EkycMinVerifyRequest.hpp>
+#include <alibabacloud/models/EkycMinVerifyAdvanceRequest.hpp>
+#include <alibabacloud/models/EkycMinVerifyResponseBody.hpp>
+#include <alibabacloud/models/EkycMinVerifyResponse.hpp>
 #include <alibabacloud/models/EkycVerifyRequest.hpp>
 #include <alibabacloud/models/EkycVerifyResponseBody.hpp>
 #include <alibabacloud/models/EkycVerifyResponse.hpp>

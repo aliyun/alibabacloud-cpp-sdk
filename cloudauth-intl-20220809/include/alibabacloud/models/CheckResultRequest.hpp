@@ -81,7 +81,7 @@ namespace Models
     // - Y: Returns images.
     // - N: Does not return images.
     shared_ptr<string> isReturnImage_ {};
-    // The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure that the identifier is unique.
+    // The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Make sure that the value is unique.
     shared_ptr<string> merchantBizId_ {};
     // Specifies whether to return the anti-spoofing detection results.
     shared_ptr<string> returnFiveCategorySpoofResult_ {};

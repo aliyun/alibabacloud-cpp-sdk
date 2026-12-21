@@ -111,7 +111,7 @@ namespace Models
     protected:
       // The AccessKey ID of the temporary credential for file upload.
       shared_ptr<string> accessKeyId_ {};
-      // The AccessKey Secret of the temporary credential.
+      // The temporary authorization secret.
       shared_ptr<string> accessKeySecret_ {};
       // The name of the bucket.
       shared_ptr<string> bucketName_ {};
