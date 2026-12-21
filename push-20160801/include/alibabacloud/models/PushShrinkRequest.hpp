@@ -1704,7 +1704,7 @@ namespace Models
     // The thread ID used to group iOS remote notifications and mark the identifier of the collapsed group.
     // This parameter is supported only in iOS 12.0 and later.
     shared_ptr<string> iOSNotificationThreadId_ {};
-    // The relevance score for summary highlighting. Valid values: floating-point numbers in the range of [0,1\\].
+    // The relevance score for summary highlighting. Valid values: floating-point numbers in the range of [0,1\].
     shared_ptr<double> iOSRelevanceScore_ {};
     // Specifies whether to convert a message into a notification and deliver it through the APNs channel when the device is offline (the persistent connection channel to the Mobile Push server is disconnected) during a message push.
     // 
