@@ -135,14 +135,14 @@ namespace Models
 
 
     protected:
-      // Indicates whether you can continue to create scan tasks. Valid values:
+      // Specifies whether you can continue to create scan tasks. Valid values:
       // 
       // - **true**: You can continue to create scan tasks.
       // - **false**: You cannot continue to create scan tasks.
       shared_ptr<bool> canCreate_ {};
-      // The timestamp when image information was collected. Unit: milliseconds.
+      // The timestamp when the image information was collected. Unit: milliseconds.
       shared_ptr<int64_t> collectTime_ {};
-      // The timestamp when the scan task started running. Unit: milliseconds.
+      // The timestamp when the scan task started to run. Unit: milliseconds.
       shared_ptr<int64_t> execTime_ {};
       // The number of containers that have been scanned.
       shared_ptr<int32_t> finishCount_ {};
@@ -150,21 +150,21 @@ namespace Models
       shared_ptr<int32_t> progress_ {};
       // The execution result of the scan task. Valid values:
       // 
-      // - **SUCCESS**: The scan task was executed successfully.
+      // - **SUCCESS**: The scan task is executed successfully.
       // - **TASK_NOT_SUPPORT_REGION**: The image is in a region that does not support scanning.
       // 
-      // > For the regions that support image security scanning, see the table of supported regions after the response parameters table in this topic.
+      // > For the regions supported by image security scanning, refer to the table of regions supported by image security scanning after the response parameter table in this topic.
       shared_ptr<string> result_ {};
       // The status of the scan task. Valid values:
       // 
-      // - **INIT**: Initializing.
-      // - **PRE_ANALYZER**: Pre-analyzing.
-      // - **SUCCESS**: Succeeded.
-      // - **FAIL**: Failed.
+      // - **INIT**: Initializing
+      // - **PRE_ANALYZER**: Pre-analyzing
+      // - **SUCCESS**: Succeeded
+      // - **FAIL**: Failed
       shared_ptr<string> status_ {};
       // The ID of the scan task.
       shared_ptr<string> taskId_ {};
-      // The total number of containers to scan.
+      // The total number of containers to be scanned.
       shared_ptr<int32_t> totalCount_ {};
     };
 

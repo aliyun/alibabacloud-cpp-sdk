@@ -320,7 +320,7 @@ namespace Sas20181203
       /**
        * @summary Creates an upgrade release batch for Security Center.
        *
-       * @description Before calling this operation, call GetCurrentVersionPublish to check account eligibility. You can call this operation only if the returned BigCustomer value is true, which indicates that the account has key account eligibility.
+       * @description Before calling this operation, call GetCurrentVersionPublish to check the account qualification. You can call this operation only if the returned BigCustomer value is true, which indicates that the account is qualified as a key customer.
        *
        * @param request AddPublishBatchRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -331,7 +331,7 @@ namespace Sas20181203
       /**
        * @summary Creates an upgrade release batch for Security Center.
        *
-       * @description Before calling this operation, call GetCurrentVersionPublish to check account eligibility. You can call this operation only if the returned BigCustomer value is true, which indicates that the account has key account eligibility.
+       * @description Before calling this operation, call GetCurrentVersionPublish to check the account qualification. You can call this operation only if the returned BigCustomer value is true, which indicates that the account is qualified as a key customer.
        *
        * @param request AddPublishBatchRequest
        * @return AddPublishBatchResponse
@@ -1022,9 +1022,9 @@ namespace Sas20181203
       Models::CreateContainerScanTaskResponse createContainerScanTask(const Models::CreateContainerScanTaskRequest &request);
 
       /**
-       * @summary Creates a container runtime scan task in the appNames dimension.
+       * @summary Creates a container runtime scan task for the specified application names.
        *
-       * @description Before calling this operation, make sure that your current Security Center edition supports container runtime scanning. Call [DescribeVersionConfig](~~DescribeVersionConfig~~) and verify that the response parameter IsNewContainerVersion is true, which indicates that container runtime scanning is available. If the value is false, upgrade your Security Center edition before calling this operation.
+       * @description Before you call this operation, make sure that your Security Center edition supports container runtime scanning. Call the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation and check whether the IsNewContainerVersion response parameter is set to true. A value of true indicates that you are authorized to perform container runtime scanning. If the value is false, upgrade your Security Center edition before you call this operation.
        *
        * @param request CreateContainerScanTaskByAppNameRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1033,9 +1033,9 @@ namespace Sas20181203
       Models::CreateContainerScanTaskByAppNameResponse createContainerScanTaskByAppNameWithOptions(const Models::CreateContainerScanTaskByAppNameRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a container runtime scan task in the appNames dimension.
+       * @summary Creates a container runtime scan task for the specified application names.
        *
-       * @description Before calling this operation, make sure that your current Security Center edition supports container runtime scanning. Call [DescribeVersionConfig](~~DescribeVersionConfig~~) and verify that the response parameter IsNewContainerVersion is true, which indicates that container runtime scanning is available. If the value is false, upgrade your Security Center edition before calling this operation.
+       * @description Before you call this operation, make sure that your Security Center edition supports container runtime scanning. Call the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation and check whether the IsNewContainerVersion response parameter is set to true. A value of true indicates that you are authorized to perform container runtime scanning. If the value is false, upgrade your Security Center edition before you call this operation.
        *
        * @param request CreateContainerScanTaskByAppNameRequest
        * @return CreateContainerScanTaskByAppNameResponse
@@ -1675,14 +1675,14 @@ namespace Sas20181203
       Models::CreateOrUpdateDingTalkResponse createOrUpdateDingTalk(const Models::CreateOrUpdateDingTalkRequest &request);
 
       /**
-       * @summary Creates a bucket scan task.
+       * @summary Creates a bucket detection task.
        *
-       * @description Before calling this operation to create an OSS bucket malicious file scan task, complete the following prerequisites in order:
-       * 1. The OSS malicious file detection feature is activated for the Security Center instance.
+       * @description Before calling this operation to create a malicious file detection task for an Object Storage Service (OSS) bucket, complete the following prerequisites in sequence:
+       * 1. The malicious file detection feature for OSS is enabled for your Security Center instance.
        * 2. The service-linked role AliyunServiceRoleForSas is created.
        * 3. The OSS bucket to be scanned is created.
        * 4. The RefreshOssBucketScanInfo operation is called to synchronize the OSS bucket information to Security Center.
-       * After completing the preceding steps, you can call this operation to create a scan task.
+       * After completing these steps, you can call this operation to create a detection task.
        *
        * @param request CreateOssBucketScanTaskRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1691,14 +1691,14 @@ namespace Sas20181203
       Models::CreateOssBucketScanTaskResponse createOssBucketScanTaskWithOptions(const Models::CreateOssBucketScanTaskRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a bucket scan task.
+       * @summary Creates a bucket detection task.
        *
-       * @description Before calling this operation to create an OSS bucket malicious file scan task, complete the following prerequisites in order:
-       * 1. The OSS malicious file detection feature is activated for the Security Center instance.
+       * @description Before calling this operation to create a malicious file detection task for an Object Storage Service (OSS) bucket, complete the following prerequisites in sequence:
+       * 1. The malicious file detection feature for OSS is enabled for your Security Center instance.
        * 2. The service-linked role AliyunServiceRoleForSas is created.
        * 3. The OSS bucket to be scanned is created.
        * 4. The RefreshOssBucketScanInfo operation is called to synchronize the OSS bucket information to Security Center.
-       * After completing the preceding steps, you can call this operation to create a scan task.
+       * After completing these steps, you can call this operation to create a detection task.
        *
        * @param request CreateOssBucketScanTaskRequest
        * @return CreateOssBucketScanTaskResponse
@@ -1893,10 +1893,10 @@ namespace Sas20181203
       Models::CreateSuspEventNoteResponse createSuspEventNote(const Models::CreateSuspEventNoteRequest &request);
 
       /**
-       * @summary Creates a database anti-ransomware policy.
+       * @summary Creates a database ransomware mitigation policy.
        *
-       * @description Before calling this operation, choose one of the following paths:
-       * - If DatabaseAddByUser is not set to true, install the Security Center agent on the ECS instance first, call StartDiscoverDatabaseTask to initiate database discovery, and then call DescribeUniBackupDatabase to confirm that the target database has been discovered.
+       * @description Before you call this operation, you can choose one of the following paths:
+       * - If DatabaseAddByUser is not set to true, you must first install the Security Center agent on the ECS instance, call StartDiscoverDatabaseTask to initiate database discovery, and then call DescribeUniBackupDatabase to confirm that the target database has been discovered.
        * - If DatabaseAddByUser is set to true, you can manually register the database.
        *
        * @param tmpReq CreateUniBackupPolicyRequest
@@ -1906,10 +1906,10 @@ namespace Sas20181203
       Models::CreateUniBackupPolicyResponse createUniBackupPolicyWithOptions(const Models::CreateUniBackupPolicyRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a database anti-ransomware policy.
+       * @summary Creates a database ransomware mitigation policy.
        *
-       * @description Before calling this operation, choose one of the following paths:
-       * - If DatabaseAddByUser is not set to true, install the Security Center agent on the ECS instance first, call StartDiscoverDatabaseTask to initiate database discovery, and then call DescribeUniBackupDatabase to confirm that the target database has been discovered.
+       * @description Before you call this operation, you can choose one of the following paths:
+       * - If DatabaseAddByUser is not set to true, you must first install the Security Center agent on the ECS instance, call StartDiscoverDatabaseTask to initiate database discovery, and then call DescribeUniBackupDatabase to confirm that the target database has been discovered.
        * - If DatabaseAddByUser is set to true, you can manually register the database.
        *
        * @param request CreateUniBackupPolicyRequest
@@ -2996,7 +2996,7 @@ namespace Sas20181203
       Models::DeleteTagWithUuidResponse deleteTagWithUuid(const Models::DeleteTagWithUuidRequest &request);
 
       /**
-       * @summary Deletes anti-ransomware policies that are created for databases.
+       * @summary Deletes a database anti-ransomware policy.
        *
        * @param request DeleteUniBackupPolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3005,7 +3005,7 @@ namespace Sas20181203
       Models::DeleteUniBackupPolicyResponse deleteUniBackupPolicyWithOptions(const Models::DeleteUniBackupPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes anti-ransomware policies that are created for databases.
+       * @summary Deletes a database anti-ransomware policy.
        *
        * @param request DeleteUniBackupPolicyRequest
        * @return DeleteUniBackupPolicyResponse
@@ -3047,7 +3047,7 @@ namespace Sas20181203
       Models::DeleteUnknownThreatDetectStrategyResponse deleteUnknownThreatDetectStrategy(const Models::DeleteUnknownThreatDetectStrategyRequest &request);
 
       /**
-       * @summary Deletes a specified SasClaw instance of the current user. Locates the instance that belongs to the current account by using the ClawId, calls an internal API to delete the instance resources, and sets the instance status to DELETING. After the server polls and confirms the deletion, the status changes to DELETED. Returns the ID of the deleted instance.
+       * @summary Deletes a specified SasClaw instance of the current user. Locates the instance that belongs to the current account by ClawId, calls an internal API to delete the instance resources, and sets the instance status to DELETING. After the server polls and confirms the deletion, the status changes to DELETED. Returns the ID of the deleted instance.
        *
        * @param request DeleteUserClawRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3056,7 +3056,7 @@ namespace Sas20181203
       Models::DeleteUserClawResponse deleteUserClawWithOptions(const Models::DeleteUserClawRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a specified SasClaw instance of the current user. Locates the instance that belongs to the current account by using the ClawId, calls an internal API to delete the instance resources, and sets the instance status to DELETING. After the server polls and confirms the deletion, the status changes to DELETED. Returns the ID of the deleted instance.
+       * @summary Deletes a specified SasClaw instance of the current user. Locates the instance that belongs to the current account by ClawId, calls an internal API to delete the instance resources, and sets the instance status to DELETING. After the server polls and confirms the deletion, the status changes to DELETED. Returns the ID of the deleted instance.
        *
        * @param request DeleteUserClawRequest
        * @return DeleteUserClawResponse
@@ -3594,7 +3594,7 @@ namespace Sas20181203
       Models::DescribeAutoFixConfigResponse describeAutoFixConfig(const Models::DescribeAutoFixConfigRequest &request);
 
       /**
-       * @summary Queries the list of Linux software vulnerability (CVE) records that automatic fix batches overwrite for a specified server. If the Uuid parameter is empty, an empty list is directly returned (equivalent to a required parameter). You can optionally filter the results by the automatic fix node ID (TaskId). If this parameter is not specified, all automatic fix batches for the server are queried. The server first queries the fix batch table to obtain the vulnerability ID set, and then queries the vulnerability records. Only vulnerabilities with a status of 1 (Unfixed), 2 (Fix failed), 4 (Fixing), 6 (authenticate), 7 (Fixed), or 8 (Fixed and pending restart) are returned. The server uses paging to return vulnerability details (fix progress, fix necessity, extension information, and server information). If no matching batch is found, an empty list is returned.
+       * @summary Queries the Linux software vulnerabilities (CVEs) covered by the automatic fix batches for a specified server. If the Uuid parameter is empty, an empty list is returned. This parameter is effectively required. You can optionally filter the results by the automatic fix task ID (TaskId). If TaskId is not specified, all automatic fix batches for the server are queried. The server first queries the fix batch table to obtain the vulnerability IDs and then queries the vulnerability records. Only vulnerabilities with a status of 1 (unfixed), 2 (fix failed), 4 (fixing), 6 (verifying), 7 (fixed), or 8 (fixed and pending restart) are returned. The vulnerability details, including fix progress, fix necessity, extended information, and server information, are returned in a paginated list. If no matching batches are found, an empty list is returned.
        *
        * @param request DescribeAutoFixVulListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3603,7 +3603,7 @@ namespace Sas20181203
       Models::DescribeAutoFixVulListResponse describeAutoFixVulListWithOptions(const Models::DescribeAutoFixVulListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of Linux software vulnerability (CVE) records that automatic fix batches overwrite for a specified server. If the Uuid parameter is empty, an empty list is directly returned (equivalent to a required parameter). You can optionally filter the results by the automatic fix node ID (TaskId). If this parameter is not specified, all automatic fix batches for the server are queried. The server first queries the fix batch table to obtain the vulnerability ID set, and then queries the vulnerability records. Only vulnerabilities with a status of 1 (Unfixed), 2 (Fix failed), 4 (Fixing), 6 (authenticate), 7 (Fixed), or 8 (Fixed and pending restart) are returned. The server uses paging to return vulnerability details (fix progress, fix necessity, extension information, and server information). If no matching batch is found, an empty list is returned.
+       * @summary Queries the Linux software vulnerabilities (CVEs) covered by the automatic fix batches for a specified server. If the Uuid parameter is empty, an empty list is returned. This parameter is effectively required. You can optionally filter the results by the automatic fix task ID (TaskId). If TaskId is not specified, all automatic fix batches for the server are queried. The server first queries the fix batch table to obtain the vulnerability IDs and then queries the vulnerability records. Only vulnerabilities with a status of 1 (unfixed), 2 (fix failed), 4 (fixing), 6 (verifying), 7 (fixed), or 8 (fixed and pending restart) are returned. The vulnerability details, including fix progress, fix necessity, extended information, and server information, are returned in a paginated list. If no matching batches are found, an empty list is returned.
        *
        * @param request DescribeAutoFixVulListRequest
        * @return DescribeAutoFixVulListResponse
@@ -4487,9 +4487,9 @@ namespace Sas20181203
       Models::DescribeContainerScanConfigResponse describeContainerScanConfig(const Models::DescribeContainerScanConfigRequest &request);
 
       /**
-       * @summary Queries the Kritis status of a Container Service for Kubernetes cluster.
+       * @summary Queries the Kritis status of a container service K8s cluster.
        *
-       * @description 调用前需确保当前账号已开通容器服务 ACK 且目标集群已接入云安全中心；未开通 ACK 时本接口返回 AckFailure。
+       * @description Before you call this operation, ensure that Container Service for Kubernetes (ACK) is activated for the current account and the target cluster is connected to Security Center. If ACK is not activated, this operation returns AckFailure.
        *
        * @param request DescribeContainerServiceK8sClusterKritisStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4498,9 +4498,9 @@ namespace Sas20181203
       Models::DescribeContainerServiceK8sClusterKritisStatusResponse describeContainerServiceK8sClusterKritisStatusWithOptions(const Models::DescribeContainerServiceK8sClusterKritisStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the Kritis status of a Container Service for Kubernetes cluster.
+       * @summary Queries the Kritis status of a container service K8s cluster.
        *
-       * @description 调用前需确保当前账号已开通容器服务 ACK 且目标集群已接入云安全中心；未开通 ACK 时本接口返回 AckFailure。
+       * @description Before you call this operation, ensure that Container Service for Kubernetes (ACK) is activated for the current account and the target cluster is connected to Security Center. If ACK is not activated, this operation returns AckFailure.
        *
        * @param request DescribeContainerServiceK8sClusterKritisStatusRequest
        * @return DescribeContainerServiceK8sClusterKritisStatusResponse
@@ -4856,9 +4856,9 @@ namespace Sas20181203
       Models::DescribeDomainCountResponse describeDomainCount(const Models::DescribeDomainCountRequest &request);
 
       /**
-       * @summary Queries the details of your domain assets.
+       * @summary Queries the details of your domain name assets.
        *
-       * @description DomainName 需为已接入云安全中心的域名资产，可通过 DescribeDomainList 查询当前账号的域名资产；资产列表中不存在的域名无法查询到详情。
+       * @description The DomainName parameter must specify a domain name asset that is added to Security Center. You can invoke the DescribeDomainList operation to query the domain name assets of the current account. You cannot query the details of a domain name that does not exist in the asset list. Security Center automatically discovers domain name assets from services such as Alibaba Cloud DNS (Alidns), Content Delivery Network (CDN), and Web Application Firewall (WAF). Security Center does not provide an API operation to directly create domain name assets. If the DescribeDomainList operation returns an empty result, you must first create a domain name in one of the preceding services, wait for automatic synchronization by Security Center, and then invoke this operation.
        *
        * @param request DescribeDomainDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4867,9 +4867,9 @@ namespace Sas20181203
       Models::DescribeDomainDetailResponse describeDomainDetailWithOptions(const Models::DescribeDomainDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of your domain assets.
+       * @summary Queries the details of your domain name assets.
        *
-       * @description DomainName 需为已接入云安全中心的域名资产，可通过 DescribeDomainList 查询当前账号的域名资产；资产列表中不存在的域名无法查询到详情。
+       * @description The DomainName parameter must specify a domain name asset that is added to Security Center. You can invoke the DescribeDomainList operation to query the domain name assets of the current account. You cannot query the details of a domain name that does not exist in the asset list. Security Center automatically discovers domain name assets from services such as Alibaba Cloud DNS (Alidns), Content Delivery Network (CDN), and Web Application Firewall (WAF). Security Center does not provide an API operation to directly create domain name assets. If the DescribeDomainList operation returns an empty result, you must first create a domain name in one of the preceding services, wait for automatic synchronization by Security Center, and then invoke this operation.
        *
        * @param request DescribeDomainDetailRequest
        * @return DescribeDomainDetailResponse
@@ -5480,7 +5480,7 @@ namespace Sas20181203
       Models::DescribeHybridProxyClusterListResponse describeHybridProxyClusterList(const Models::DescribeHybridProxyClusterListRequest &request);
 
       /**
-       * @summary Queries the list of clients connected to a specified hybrid cloud proxy by using paging. This API operation is part of the hybrid cloud proxy feature.
+       * @summary Queries the list of clients connected to a specified hybrid cloud proxy. This operation is part of the hybrid cloud proxy feature and supports paging for a paged query.
        *
        * @param request DescribeHybridProxyLinkedClientListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5489,7 +5489,7 @@ namespace Sas20181203
       Models::DescribeHybridProxyLinkedClientListResponse describeHybridProxyLinkedClientListWithOptions(const Models::DescribeHybridProxyLinkedClientListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of clients connected to a specified hybrid cloud proxy by using paging. This API operation is part of the hybrid cloud proxy feature.
+       * @summary Queries the list of clients connected to a specified hybrid cloud proxy. This operation is part of the hybrid cloud proxy feature and supports paging for a paged query.
        *
        * @param request DescribeHybridProxyLinkedClientListRequest
        * @return DescribeHybridProxyLinkedClientListResponse
@@ -5875,7 +5875,7 @@ namespace Sas20181203
       Models::DescribeImageLatestScanTaskResponse describeImageLatestScanTask(const Models::DescribeImageLatestScanTaskRequest &request);
 
       /**
-       * @summary Performs a paged query to retrieve the container image asset list of the current account. This operation supports paging, filtering by repository name and risk status, and returns basic image information, vulnerability and alerting statistics, and risk status. Container asset security information is asynchronously refreshed before the query.
+       * @summary Performs a paging query on the list of container image assets for the current account. This operation supports filtering by repository name and risk status, and returns basic image information, vulnerability and alert statistics, and risk status. Container asset security information is asynchronously refreshed before the query.
        *
        * @param request DescribeImageListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5884,7 +5884,7 @@ namespace Sas20181203
       Models::DescribeImageListResponse describeImageListWithOptions(const Models::DescribeImageListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paged query to retrieve the container image asset list of the current account. This operation supports paging, filtering by repository name and risk status, and returns basic image information, vulnerability and alerting statistics, and risk status. Container asset security information is asynchronously refreshed before the query.
+       * @summary Performs a paging query on the list of container image assets for the current account. This operation supports filtering by repository name and risk status, and returns basic image information, vulnerability and alert statistics, and risk status. Container asset security information is asynchronously refreshed before the query.
        *
        * @param request DescribeImageListRequest
        * @return DescribeImageListResponse
@@ -6887,7 +6887,7 @@ namespace Sas20181203
       Models::DescribePropertyUserItemResponse describePropertyUserItem(const Models::DescribePropertyUserItemRequest &request);
 
       /**
-       * @summary Queries the download information of a quarantined file for a security alert.
+       * @summary Queries the download information of the quarantined file for security alerting.
        *
        * @param request DescribeQuaraFileDownloadInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6896,7 +6896,7 @@ namespace Sas20181203
       Models::DescribeQuaraFileDownloadInfoResponse describeQuaraFileDownloadInfoWithOptions(const Models::DescribeQuaraFileDownloadInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the download information of a quarantined file for a security alert.
+       * @summary Queries the download information of the quarantined file for security alerting.
        *
        * @param request DescribeQuaraFileDownloadInfoRequest
        * @return DescribeQuaraFileDownloadInfoResponse
@@ -6921,7 +6921,7 @@ namespace Sas20181203
       Models::DescribeRdGlobalConfigResponse describeRdGlobalConfig(const Models::DescribeRdGlobalConfigRequest &request);
 
       /**
-       * @summary 查看地域对应的endpoint
+       * @summary Queries the management center and API endpoint information for Security Center regions, including shared and VPC endpoints, with support for filtering by region and business type.
        *
        * @param request DescribeRegionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6930,7 +6930,7 @@ namespace Sas20181203
       Models::DescribeRegionsResponse describeRegionsWithOptions(const Models::DescribeRegionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查看地域对应的endpoint
+       * @summary Queries the management center and API endpoint information for Security Center regions, including shared and VPC endpoints, with support for filtering by region and business type.
        *
        * @param request DescribeRegionsRequest
        * @return DescribeRegionsResponse
@@ -7171,9 +7171,7 @@ namespace Sas20181203
       Models::DescribeRisksResponse describeRisks(const Models::DescribeRisksRequest &request);
 
       /**
-       * @summary Queries asset details based on the displayed columns on the Server(s) tab. The detailed information includes the server information, tag, VPC, operating system, and region.
-       *
-       * @description The ID of the request.
+       * @summary Queries the asset information displayed in the columns of the server list in the asset center, including server information, tags, VPCs, operating systems, and regions.
        *
        * @param request DescribeSasAssetStatisticsColumnRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -7182,9 +7180,7 @@ namespace Sas20181203
       Models::DescribeSasAssetStatisticsColumnResponse describeSasAssetStatisticsColumnWithOptions(const Models::DescribeSasAssetStatisticsColumnRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries asset details based on the displayed columns on the Server(s) tab. The detailed information includes the server information, tag, VPC, operating system, and region.
-       *
-       * @description The ID of the request.
+       * @summary Queries the asset information displayed in the columns of the server list in the asset center, including server information, tags, VPCs, operating systems, and regions.
        *
        * @param request DescribeSasAssetStatisticsColumnRequest
        * @return DescribeSasAssetStatisticsColumnResponse
@@ -8341,7 +8337,7 @@ namespace Sas20181203
       Models::DescribeVulAiAssessmentResultsResponse describeVulAiAssessmentResults(const Models::DescribeVulAiAssessmentResultsRequest &request);
 
       /**
-       * @summary Queries the status of a vulnerability scanning node for a specified server.
+       * @summary Queries the status of vulnerability scanning nodes for a specified server.
        *
        * @param request DescribeVulCheckTaskStatusDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -8350,7 +8346,7 @@ namespace Sas20181203
       Models::DescribeVulCheckTaskStatusDetailResponse describeVulCheckTaskStatusDetailWithOptions(const Models::DescribeVulCheckTaskStatusDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the status of a vulnerability scanning node for a specified server.
+       * @summary Queries the status of vulnerability scanning nodes for a specified server.
        *
        * @param request DescribeVulCheckTaskStatusDetailRequest
        * @return DescribeVulCheckTaskStatusDetailResponse
@@ -9141,15 +9137,15 @@ namespace Sas20181203
       Models::ExecStrategyResponse execStrategy(const Models::ExecStrategyRequest &request);
 
       /**
-       * @summary Exports a specified Cloud Security Posture Management (CSPM) AI report as a PDF file. The report must be successfully generated (Status=SUCCESS). This operation preferentially reuses unexpired export records. If the download URL expires but the file still exists, a new Object Storage Service (OSS) signed URL is generated. Otherwise, a new export record is created. This operation returns the export task ID, export status, signed download URL, and URL expiration time. You can call the GetCspmAiReportExportInfo operation to query the export status.
+       * @summary Exports a specified Cloud Security Posture Management (CSPM) AI report as a PDF file. The report must be successfully generated (Status=SUCCESS). The operation preferentially reuses unexpired export records. If the download URL expires but the file still exists, a new Object Storage Service (OSS) signed URL is generated. Otherwise, a new export record is created. Returns the export task ID, export status, signed download URL, and URL expiration time. You can call GetCspmAiReportExportInfo to query the export status.
        *
        * @description ## Request description
-       * - `ReportId` is a required parameter used to specify the task ID of the CSPM AI report to be exported.
-       * - `ExportType` is an optional parameter. The default value is `PDF`. The current version only supports exporting to PDF format.
-       * - `Force` is an optional Boolean parameter. The default value is `false`. If set to `true`, the report is forcibly regenerated even if it has been successfully exported before.
-       * - `IdempotentKey` is an optional parameter used to ensure the idempotence of the request and prevent duplicate submissions of the same request from causing the same operation to be executed multiple times.
-       * - When the report is being exported, the `DownloadUrl` in the response is `null` until the export is complete and the download link is provided.
-       * - When an existing export record is successfully reused, the previous download link and its validity period are directly returned.
+       * - `ReportId` is a required parameter that specifies the task ID of the CSPM AI report to be exported.
+       * - `ExportType` is an optional parameter. The default value is `PDF`. The current version supports only the PDF format.
+       * - `Force` is an optional Boolean parameter. The default value is `false`. If you set this parameter to `true`, the report is forcibly regenerated even if it was successfully exported before.
+       * - `IdempotentKey` is an optional parameter used to ensure the idempotence of the request and prevent duplicate submissions of the same request from triggering multiple executions of the same operation.
+       * - When the report is being exported, the `DownloadUrl` in the response is `null`. The download link is provided only after the export is complete.
+       * - If an existing export record is successfully reused, the previous download link and its validity period are directly returned.
        *
        * @param request ExportCspmAiReportRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9158,15 +9154,15 @@ namespace Sas20181203
       Models::ExportCspmAiReportResponse exportCspmAiReportWithOptions(const Models::ExportCspmAiReportRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Exports a specified Cloud Security Posture Management (CSPM) AI report as a PDF file. The report must be successfully generated (Status=SUCCESS). This operation preferentially reuses unexpired export records. If the download URL expires but the file still exists, a new Object Storage Service (OSS) signed URL is generated. Otherwise, a new export record is created. This operation returns the export task ID, export status, signed download URL, and URL expiration time. You can call the GetCspmAiReportExportInfo operation to query the export status.
+       * @summary Exports a specified Cloud Security Posture Management (CSPM) AI report as a PDF file. The report must be successfully generated (Status=SUCCESS). The operation preferentially reuses unexpired export records. If the download URL expires but the file still exists, a new Object Storage Service (OSS) signed URL is generated. Otherwise, a new export record is created. Returns the export task ID, export status, signed download URL, and URL expiration time. You can call GetCspmAiReportExportInfo to query the export status.
        *
        * @description ## Request description
-       * - `ReportId` is a required parameter used to specify the task ID of the CSPM AI report to be exported.
-       * - `ExportType` is an optional parameter. The default value is `PDF`. The current version only supports exporting to PDF format.
-       * - `Force` is an optional Boolean parameter. The default value is `false`. If set to `true`, the report is forcibly regenerated even if it has been successfully exported before.
-       * - `IdempotentKey` is an optional parameter used to ensure the idempotence of the request and prevent duplicate submissions of the same request from causing the same operation to be executed multiple times.
-       * - When the report is being exported, the `DownloadUrl` in the response is `null` until the export is complete and the download link is provided.
-       * - When an existing export record is successfully reused, the previous download link and its validity period are directly returned.
+       * - `ReportId` is a required parameter that specifies the task ID of the CSPM AI report to be exported.
+       * - `ExportType` is an optional parameter. The default value is `PDF`. The current version supports only the PDF format.
+       * - `Force` is an optional Boolean parameter. The default value is `false`. If you set this parameter to `true`, the report is forcibly regenerated even if it was successfully exported before.
+       * - `IdempotentKey` is an optional parameter used to ensure the idempotence of the request and prevent duplicate submissions of the same request from triggering multiple executions of the same operation.
+       * - When the report is being exported, the `DownloadUrl` in the response is `null`. The download link is provided only after the export is complete.
+       * - If an existing export record is successfully reused, the previous download link and its validity period are directly returned.
        *
        * @param request ExportCspmAiReportRequest
        * @return ExportCspmAiReportResponse
@@ -9332,9 +9328,9 @@ namespace Sas20181203
       Models::FixCheckWarningsResponse fixCheckWarnings(const Models::FixCheckWarningsRequest &request);
 
       /**
-       * @summary Generate K8s cluster scan access configuration.
+       * @summary Generates the access configuration for the Kubernetes cluster scan component.
        *
-       * @description 调用前需已开通容器服务 ACK 并存在可用的 ACK 集群，可通过 DescribeContainerServiceK8sClusters 查询 ACK 集群的 ClusterId。
+       * @description Before you call this operation, you must activate Container Service for Kubernetes (ACK) and have an available ACK cluster. You can call the DescribeContainerServiceK8sClusters operation to query the ClusterId of the ACK cluster.
        *
        * @param request GenerateClusterScannerWebhookYamlRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9343,9 +9339,9 @@ namespace Sas20181203
       Models::GenerateClusterScannerWebhookYamlResponse generateClusterScannerWebhookYamlWithOptions(const Models::GenerateClusterScannerWebhookYamlRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Generate K8s cluster scan access configuration.
+       * @summary Generates the access configuration for the Kubernetes cluster scan component.
        *
-       * @description 调用前需已开通容器服务 ACK 并存在可用的 ACK 集群，可通过 DescribeContainerServiceK8sClusters 查询 ACK 集群的 ClusterId。
+       * @description Before you call this operation, you must activate Container Service for Kubernetes (ACK) and have an available ACK cluster. You can call the DescribeContainerServiceK8sClusters operation to query the ClusterId of the ACK cluster.
        *
        * @param request GenerateClusterScannerWebhookYamlRequest
        * @return GenerateClusterScannerWebhookYamlResponse
@@ -10486,7 +10482,7 @@ namespace Sas20181203
       Models::GetFileDetectApiInvokeInfoResponse getFileDetectApiInvokeInfo(const Models::GetFileDetectApiInvokeInfoRequest &request);
 
       /**
-       * @summary Queries the cloud sandbox check results of malicious files.
+       * @summary Retrieves the detailed cloud sandbox detection report for a malicious file.
        *
        * @param request GetFileDetectReportRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -10495,7 +10491,7 @@ namespace Sas20181203
       Models::GetFileDetectReportResponse getFileDetectReportWithOptions(const Models::GetFileDetectReportRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the cloud sandbox check results of malicious files.
+       * @summary Retrieves the detailed cloud sandbox detection report for a malicious file.
        *
        * @param request GetFileDetectReportRequest
        * @return GetFileDetectReportResponse
@@ -11115,7 +11111,7 @@ namespace Sas20181203
       Models::GetModuleTrialAuthInfoResponse getModuleTrialAuthInfo(const Models::GetModuleTrialAuthInfoRequest &request);
 
       /**
-       * @summary Retrieves the details of an alert event that is generated for a malicious object.
+       * @summary Retrieves malicious file alert information.
        *
        * @param request GetObjectScanEventRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -11124,7 +11120,7 @@ namespace Sas20181203
       Models::GetObjectScanEventResponse getObjectScanEventWithOptions(const Models::GetObjectScanEventRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of an alert event that is generated for a malicious object.
+       * @summary Retrieves malicious file alert information.
        *
        * @param request GetObjectScanEventRequest
        * @return GetObjectScanEventResponse
@@ -11268,7 +11264,7 @@ namespace Sas20181203
       Models::GetOpaStrategyTemplateSummaryResponse getOpaStrategyTemplateSummary(const Models::GetOpaStrategyTemplateSummaryRequest &request);
 
       /**
-       * @summary Retrieves OSS scan statistics.
+       * @summary Retrieves OSS detection statistics.
        *
        * @param request GetOssBucketScanStatisticRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -11277,7 +11273,7 @@ namespace Sas20181203
       Models::GetOssBucketScanStatisticResponse getOssBucketScanStatisticWithOptions(const Models::GetOssBucketScanStatisticRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves OSS scan statistics.
+       * @summary Retrieves OSS detection statistics.
        *
        * @param request GetOssBucketScanStatisticRequest
        * @return GetOssBucketScanStatisticResponse
@@ -11425,7 +11421,7 @@ namespace Sas20181203
       Models::GetSasContainerWebDefenseRuleResponse getSasContainerWebDefenseRule(const Models::GetSasContainerWebDefenseRuleRequest &request);
 
       /**
-       * @summary Retrieves the list of applications for container file defense configurations.
+       * @summary Retrieves the list of applications configured for container file defense.
        *
        * @param request GetSasContainerWebDefenseRuleApplicationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -11434,7 +11430,7 @@ namespace Sas20181203
       Models::GetSasContainerWebDefenseRuleApplicationResponse getSasContainerWebDefenseRuleApplicationWithOptions(const Models::GetSasContainerWebDefenseRuleApplicationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of applications for container file defense configurations.
+       * @summary Retrieves the list of applications configured for container file defense.
        *
        * @param request GetSasContainerWebDefenseRuleApplicationRequest
        * @return GetSasContainerWebDefenseRuleApplicationResponse
@@ -11680,7 +11676,7 @@ namespace Sas20181203
       Models::GetValidDeductInstancesResponse getValidDeductInstances(const Models::GetValidDeductInstancesRequest &request);
 
       /**
-       * @summary Queries the module permission information required for cloud vendor authorization. Returns a list of role names required to authorize each permission module (such as HOST for servers and SIEM for threat detection and response) for a specified cloud vendor based on the vendor identity. This information is used to configure vendor-side authorization based on the least privilege principle when you connect multi-cloud assets. The permission data is dynamically configured on the server. If the Vendor value is invalid, -101 (InvalidParameter) is returned. If no permission information is configured for the vendor, Data is empty.
+       * @summary Queries the module permission information required for cloud provider authorization. Returns a list of role names required to authorize each permission module, such as HOST (host) and SIEM (threat analysis and response), for a specified cloud provider based on the vendor identity. This is used to configure provider-side authorization based on the least privilege principle when connecting multi-cloud assets. The permission data is dynamically configured on the server. If the Vendor value is invalid, the error code -101 (InvalidParameter) is returned. If no permission information is configured for the provider, the Data parameter is empty.
        *
        * @param request GetVendorModulesPermissionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -11689,7 +11685,7 @@ namespace Sas20181203
       Models::GetVendorModulesPermissionResponse getVendorModulesPermissionWithOptions(const Models::GetVendorModulesPermissionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the module permission information required for cloud vendor authorization. Returns a list of role names required to authorize each permission module (such as HOST for servers and SIEM for threat detection and response) for a specified cloud vendor based on the vendor identity. This information is used to configure vendor-side authorization based on the least privilege principle when you connect multi-cloud assets. The permission data is dynamically configured on the server. If the Vendor value is invalid, -101 (InvalidParameter) is returned. If no permission information is configured for the vendor, Data is empty.
+       * @summary Queries the module permission information required for cloud provider authorization. Returns a list of role names required to authorize each permission module, such as HOST (host) and SIEM (threat analysis and response), for a specified cloud provider based on the vendor identity. This is used to configure provider-side authorization based on the least privilege principle when connecting multi-cloud assets. The permission data is dynamically configured on the server. If the Vendor value is invalid, the error code -101 (InvalidParameter) is returned. If no permission information is configured for the provider, the Data parameter is empty.
        *
        * @param request GetVendorModulesPermissionRequest
        * @return GetVendorModulesPermissionResponse
@@ -12038,9 +12034,9 @@ namespace Sas20181203
       Models::InstallCloudMonitorResponse installCloudMonitor(const Models::InstallCloudMonitorRequest &request);
 
       /**
-       * @summary Installs the Security Center agent on a proxy server in a hybrid cloud.
+       * @summary Installs the hybrid cloud proxy client.
        *
-       * @description 调用前需完成以下准备：(1) 通过 CreateHybridProxyCluster 创建混合云代理集群，或通过 DescribeHybridProxyClusterList 查询已有集群，得到 ClusterName；(2) 确认目标机器已安装云安全中心客户端，并通过 DescribeCloudCenterInstances 获取机器 UUID 列表；(3) 通过 DescribeInstallCode 获取客户端安装码。
+       * @description Before you call this operation, complete the following preparations: (1) Create a hybrid cloud proxy cluster by calling CreateHybridProxyCluster, or query existing clusters by calling DescribeHybridProxyClusterList to obtain the ClusterName. (2) Ensure that the Security Center agent is installed on the target machines, and obtain the UUID list of the machines by calling DescribeCloudCenterInstances. (3) Obtain the client installation code by calling DescribeInstallCode.
        *
        * @param request InstallHybridProxyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -12049,9 +12045,9 @@ namespace Sas20181203
       Models::InstallHybridProxyResponse installHybridProxyWithOptions(const Models::InstallHybridProxyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Installs the Security Center agent on a proxy server in a hybrid cloud.
+       * @summary Installs the hybrid cloud proxy client.
        *
-       * @description 调用前需完成以下准备：(1) 通过 CreateHybridProxyCluster 创建混合云代理集群，或通过 DescribeHybridProxyClusterList 查询已有集群，得到 ClusterName；(2) 确认目标机器已安装云安全中心客户端，并通过 DescribeCloudCenterInstances 获取机器 UUID 列表；(3) 通过 DescribeInstallCode 获取客户端安装码。
+       * @description Before you call this operation, complete the following preparations: (1) Create a hybrid cloud proxy cluster by calling CreateHybridProxyCluster, or query existing clusters by calling DescribeHybridProxyClusterList to obtain the ClusterName. (2) Ensure that the Security Center agent is installed on the target machines, and obtain the UUID list of the machines by calling DescribeCloudCenterInstances. (3) Obtain the client installation code by calling DescribeInstallCode.
        *
        * @param request InstallHybridProxyRequest
        * @return InstallHybridProxyResponse
@@ -12093,7 +12089,7 @@ namespace Sas20181203
       Models::InstallUniBackupAgentResponse installUniBackupAgent(const Models::InstallUniBackupAgentRequest &request);
 
       /**
-       * @summary Adds processes to the process whitelist of web tamper proofing.
+       * @summary Adds a tamper-proofing process whitelist.
        *
        * @param request JoinWebLockProcessWhiteListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -12102,7 +12098,7 @@ namespace Sas20181203
       Models::JoinWebLockProcessWhiteListResponse joinWebLockProcessWhiteListWithOptions(const Models::JoinWebLockProcessWhiteListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds processes to the process whitelist of web tamper proofing.
+       * @summary Adds a tamper-proofing process whitelist.
        *
        * @param request JoinWebLockProcessWhiteListRequest
        * @return JoinWebLockProcessWhiteListResponse
@@ -14230,7 +14226,7 @@ namespace Sas20181203
       Models::ListTargetByBatchResponse listTargetByBatch(const Models::ListTargetByBatchRequest &request);
 
       /**
-       * @summary Queries the list of incomplete tasks by task type.
+       * @summary Queries the list of unfinished tasks by task type.
        *
        * @param request ListUnfinishedOnceTaskRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -14239,7 +14235,7 @@ namespace Sas20181203
       Models::ListUnfinishedOnceTaskResponse listUnfinishedOnceTaskWithOptions(const Models::ListUnfinishedOnceTaskRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of incomplete tasks by task type.
+       * @summary Queries the list of unfinished tasks by task type.
        *
        * @param request ListUnfinishedOnceTaskRequest
        * @return ListUnfinishedOnceTaskResponse
@@ -14349,7 +14345,7 @@ namespace Sas20181203
       Models::ListUnknownThreatDetectStrategyResponse listUnknownThreatDetectStrategy(const Models::ListUnknownThreatDetectStrategyRequest &request);
 
       /**
-       * @summary Queries the list of SasClaw instances for the current user and returns information such as the instance ID, model, status, access URL, masked API key, and token. Only instances that are not deleted and are in the current deployment region are returned. Note: The server does not currently paginate the list. The PageSize and CurrentPage parameters are only echoed back.
+       * @summary Queries the SasClaw instances of the current user and returns information such as the instance ID, model, status, access URL, masked API key, and token. Only instances that are not deleted and are deployed in the current region are returned. Note: The server does not currently paginate the list. The PageSize and CurrentPage parameters are only echoed back.
        *
        * @param request ListUserClawInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -14358,7 +14354,7 @@ namespace Sas20181203
       Models::ListUserClawInstanceResponse listUserClawInstanceWithOptions(const Models::ListUserClawInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of SasClaw instances for the current user and returns information such as the instance ID, model, status, access URL, masked API key, and token. Only instances that are not deleted and are in the current deployment region are returned. Note: The server does not currently paginate the list. The PageSize and CurrentPage parameters are only echoed back.
+       * @summary Queries the SasClaw instances of the current user and returns information such as the instance ID, model, status, access URL, masked API key, and token. Only instances that are not deleted and are deployed in the current region are returned. Note: The server does not currently paginate the list. The PageSize and CurrentPage parameters are only echoed back.
        *
        * @param request ListUserClawInstanceRequest
        * @return ListUserClawInstanceResponse
@@ -14502,10 +14498,10 @@ namespace Sas20181203
       Models::ListVulGlobalConfigResponse listVulGlobalConfig(const Models::ListVulGlobalConfigRequest &request);
 
       /**
-       * @summary Tags member accounts in multi-account management by marking selected member accounts as key accounts, which are prioritized in the drop-down list above the left-side navigation pane in the Security Center console.
+       * @summary Marks selected member accounts as key accounts in multi-account management. Key accounts are displayed first in the drop-down list above the left-side navigation pane in the Security Center console.
        *
-       * @description Before you call this operation, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory, and ensure that the accounts specified in AccountIds exist in the resource directory. You can call ListAccountsInResourceDirectory to query the IDs of member accounts.
-       * Only the management account or delegated administrator account of a resource directory can call EnableServiceAccessResourceDirectory. Otherwise, the ManageOnly error is returned. The accounts specified in AccountIds must be added to the monitored account list of the resource directory. Otherwise, the AccountIdNotInResourceDirectory error is returned.
+       * @description Before you call this operation, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory. Make sure that the accounts specified in AccountIds exist in the resource directory. You can call ListAccountsInResourceDirectory to query the IDs of member accounts.
+       * Only the management account or a delegated administrator account of the resource directory can call EnableServiceAccessResourceDirectory. Otherwise, the ManageOnly error is returned. The accounts specified in AccountIds must be added to the monitored account list of the resource directory. Otherwise, the AccountIdNotInResourceDirectory error is returned.
        *
        * @param request MarkMonitorAccountsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -14514,10 +14510,10 @@ namespace Sas20181203
       Models::MarkMonitorAccountsResponse markMonitorAccountsWithOptions(const Models::MarkMonitorAccountsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Tags member accounts in multi-account management by marking selected member accounts as key accounts, which are prioritized in the drop-down list above the left-side navigation pane in the Security Center console.
+       * @summary Marks selected member accounts as key accounts in multi-account management. Key accounts are displayed first in the drop-down list above the left-side navigation pane in the Security Center console.
        *
-       * @description Before you call this operation, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory, and ensure that the accounts specified in AccountIds exist in the resource directory. You can call ListAccountsInResourceDirectory to query the IDs of member accounts.
-       * Only the management account or delegated administrator account of a resource directory can call EnableServiceAccessResourceDirectory. Otherwise, the ManageOnly error is returned. The accounts specified in AccountIds must be added to the monitored account list of the resource directory. Otherwise, the AccountIdNotInResourceDirectory error is returned.
+       * @description Before you call this operation, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory. Make sure that the accounts specified in AccountIds exist in the resource directory. You can call ListAccountsInResourceDirectory to query the IDs of member accounts.
+       * Only the management account or a delegated administrator account of the resource directory can call EnableServiceAccessResourceDirectory. Otherwise, the ManageOnly error is returned. The accounts specified in AccountIds must be added to the monitored account list of the resource directory. Otherwise, the AccountIdNotInResourceDirectory error is returned.
        *
        * @param request MarkMonitorAccountsRequest
        * @return MarkMonitorAccountsResponse
@@ -14527,7 +14523,7 @@ namespace Sas20181203
       /**
        * @summary Processes AccessKey leak records.
        *
-       * @description An HTTP 200 status code only indicates that the request was accepted and does not mean that the records were actually modified. Call DescribeAccesskeyLeakList to query and verify the operation results.
+       * @description An HTTP 200 status code only indicates that the request is accepted and does not mean that the records are actually modified. Call DescribeAccesskeyLeakList to query and verify the operation results.
        *
        * @param request ModifyAccessKeyLeakDealRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -14538,7 +14534,7 @@ namespace Sas20181203
       /**
        * @summary Processes AccessKey leak records.
        *
-       * @description An HTTP 200 status code only indicates that the request was accepted and does not mean that the records were actually modified. Call DescribeAccesskeyLeakList to query and verify the operation results.
+       * @description An HTTP 200 status code only indicates that the request is accepted and does not mean that the records are actually modified. Call DescribeAccesskeyLeakList to query and verify the operation results.
        *
        * @param request ModifyAccessKeyLeakDealRequest
        * @return ModifyAccessKeyLeakDealResponse
@@ -14970,7 +14966,7 @@ namespace Sas20181203
       Models::ModifyCreateVulWhitelistResponse modifyCreateVulWhitelist(const Models::ModifyCreateVulWhitelistRequest &request);
 
       /**
-       * @summary Modifies custom IP blocking rule records.
+       * @summary Modifies the record of a custom IP blocking rule.
        *
        * @param request ModifyCustomBlockRecordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -14979,7 +14975,7 @@ namespace Sas20181203
       Models::ModifyCustomBlockRecordResponse modifyCustomBlockRecordWithOptions(const Models::ModifyCustomBlockRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies custom IP blocking rule records.
+       * @summary Modifies the record of a custom IP blocking rule.
        *
        * @param request ModifyCustomBlockRecordRequest
        * @return ModifyCustomBlockRecordResponse
@@ -15280,7 +15276,7 @@ namespace Sas20181203
       Models::ModifyLoginSwitchConfigResponse modifyLoginSwitchConfig(const Models::ModifyLoginSwitchConfigRequest &request);
 
       /**
-       * @summary Modifies the configuration of the client (Agent) module. Enables the scheduled Webshell scan feature for specified assets based on the UuidList parameter and disables the feature for all other assets within the account. This is a legacy Server Guard operation. The current implementation does not differentiate configurations by ModuleName or ConfigName.
+       * @summary Modifies the configurations of the client (Agent) module. Enables the scheduled Webshell scan switch for specified assets based on UuidList, and disables the switch for the remaining assets under the account. This operation is a legacy operation of Server Guard. The current implementation does not distinguish configurations by ModuleName or ConfigName.
        *
        * @param request ModifyModuleConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -15289,7 +15285,7 @@ namespace Sas20181203
       Models::ModifyModuleConfigResponse modifyModuleConfigWithOptions(const Models::ModifyModuleConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the configuration of the client (Agent) module. Enables the scheduled Webshell scan feature for specified assets based on the UuidList parameter and disables the feature for all other assets within the account. This is a legacy Server Guard operation. The current implementation does not differentiate configurations by ModuleName or ConfigName.
+       * @summary Modifies the configurations of the client (Agent) module. Enables the scheduled Webshell scan switch for specified assets based on UuidList, and disables the switch for the remaining assets under the account. This operation is a legacy operation of Server Guard. The current implementation does not distinguish configurations by ModuleName or ConfigName.
        *
        * @param request ModifyModuleConfigRequest
        * @return ModifyModuleConfigResponse
@@ -15297,7 +15293,7 @@ namespace Sas20181203
       Models::ModifyModuleConfigResponse modifyModuleConfig(const Models::ModifyModuleConfigRequest &request);
 
       /**
-       * @summary Modifies the policy mode of managed member accounts in multi-account management. Sets the policy mode in batches for a comma-separated list of member account IDs, where 0 indicates custom and 1 indicates inherited. The accounts must be in the managed list of the calling account or its Resource Directory management account. Otherwise, AccountIdNotInResourceDirectory is returned. If the mode is invalid, IllegalAccountMode is returned. The calling account can be a Resource Directory management account or a delegated administrator account.
+       * @summary Modifies the policy mode of managed member accounts in multi-account management. Sets the policy mode in batches for a comma-separated list of member account IDs, where 0 indicates custom mode and 1 indicates inherited mode. The accounts must be in the managed list of the calling account or its Resource Directory management account. Otherwise, AccountIdNotInResourceDirectory is returned. If the mode is invalid, IllegalAccountMode is returned. The calling account can be a Resource Directory management account or a delegated administrator account.
        *
        * @param request ModifyMonitorAccountsModeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -15306,7 +15302,7 @@ namespace Sas20181203
       Models::ModifyMonitorAccountsModeResponse modifyMonitorAccountsModeWithOptions(const Models::ModifyMonitorAccountsModeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the policy mode of managed member accounts in multi-account management. Sets the policy mode in batches for a comma-separated list of member account IDs, where 0 indicates custom and 1 indicates inherited. The accounts must be in the managed list of the calling account or its Resource Directory management account. Otherwise, AccountIdNotInResourceDirectory is returned. If the mode is invalid, IllegalAccountMode is returned. The calling account can be a Resource Directory management account or a delegated administrator account.
+       * @summary Modifies the policy mode of managed member accounts in multi-account management. Sets the policy mode in batches for a comma-separated list of member account IDs, where 0 indicates custom mode and 1 indicates inherited mode. The accounts must be in the managed list of the calling account or its Resource Directory management account. Otherwise, AccountIdNotInResourceDirectory is returned. If the mode is invalid, IllegalAccountMode is returned. The calling account can be a Resource Directory management account or a delegated administrator account.
        *
        * @param request ModifyMonitorAccountsModeRequest
        * @return ModifyMonitorAccountsModeResponse
@@ -15483,7 +15479,7 @@ namespace Sas20181203
       Models::ModifyRefreshProcessInfoResponse modifyRefreshProcessInfo(const Models::ModifyRefreshProcessInfoRequest &request);
 
       /**
-       * @summary Modifies a container file defense rule.
+       * @summary Modifies container file defense rules.
        *
        * @param request ModifySasContainerWebDefenseRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -15492,7 +15488,7 @@ namespace Sas20181203
       Models::ModifySasContainerWebDefenseRuleResponse modifySasContainerWebDefenseRuleWithOptions(const Models::ModifySasContainerWebDefenseRuleRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies a container file defense rule.
+       * @summary Modifies container file defense rules.
        *
        * @param request ModifySasContainerWebDefenseRuleRequest
        * @return ModifySasContainerWebDefenseRuleResponse
@@ -15942,7 +15938,7 @@ namespace Sas20181203
       Models::ModifyWebPathResponse modifyWebPath(const Models::ModifyWebPathRequest &request);
 
       /**
-       * @summary Enables the one-click configuration of anti-ransomware backup policies for servers in the managed anti-ransomware service. You can call this operation only after you purchase the managed anti-ransomware service.
+       * @summary Enables one-click configuration of anti-ransomware server backup policies for the managed anti-ransomware service. This operation is supported only after you purchase the managed anti-ransomware service.
        *
        * @param request OpenBackupAutoConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -15951,7 +15947,7 @@ namespace Sas20181203
       Models::OpenBackupAutoConfigResponse openBackupAutoConfigWithOptions(const Models::OpenBackupAutoConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables the one-click configuration of anti-ransomware backup policies for servers in the managed anti-ransomware service. You can call this operation only after you purchase the managed anti-ransomware service.
+       * @summary Enables one-click configuration of anti-ransomware server backup policies for the managed anti-ransomware service. This operation is supported only after you purchase the managed anti-ransomware service.
        *
        * @param request OpenBackupAutoConfigRequest
        * @return OpenBackupAutoConfigResponse
@@ -16179,7 +16175,7 @@ namespace Sas20181203
       /**
        * @summary Modifies the status of a container file defense rule.
        *
-       * @description Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. Defense rules are created by the system after you purchase the Ultimate Edition for containers (SAS_CONTAINER_EDITION). This operation only enables or disables existing rules. The RuleId parameter must be an existing rule ID. If it is not provided, the ILLEGAL_PARAM error is returned. Valid values for the Status parameter: on (enabled) and off (disabled).
+       * @description Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. Defense rules are created by the system after you purchase the Container Ultimate Edition (SAS_CONTAINER_EDITION). This operation only enables or disables existing rules. The RuleId parameter must be the ID of an existing rule. If it is not provided, ILLEGAL_PARAM is returned. Valid values for the Status parameter: on (enabled) and off (disabled). Before you invoke this operation, you can invoke the DescribeVersionConfig operation and check the Version field to confirm that you have purchased the Container Ultimate Edition. A value of 7 indicates the Container Ultimate Edition (SAS_CONTAINER_EDITION). If you have not purchased this edition, activate it first. Otherwise, the backend purchase verification fails. You can also check the IsNewContainerVersion field in the DescribeVersionConfig response to confirm that the container file defense module is activated. If it is not activated, this operation returns fault code -103.
        *
        * @param request OperateSwitchStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -16190,7 +16186,7 @@ namespace Sas20181203
       /**
        * @summary Modifies the status of a container file defense rule.
        *
-       * @description Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. Defense rules are created by the system after you purchase the Ultimate Edition for containers (SAS_CONTAINER_EDITION). This operation only enables or disables existing rules. The RuleId parameter must be an existing rule ID. If it is not provided, the ILLEGAL_PARAM error is returned. Valid values for the Status parameter: on (enabled) and off (disabled).
+       * @description Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. Defense rules are created by the system after you purchase the Container Ultimate Edition (SAS_CONTAINER_EDITION). This operation only enables or disables existing rules. The RuleId parameter must be the ID of an existing rule. If it is not provided, ILLEGAL_PARAM is returned. Valid values for the Status parameter: on (enabled) and off (disabled). Before you invoke this operation, you can invoke the DescribeVersionConfig operation and check the Version field to confirm that you have purchased the Container Ultimate Edition. A value of 7 indicates the Container Ultimate Edition (SAS_CONTAINER_EDITION). If you have not purchased this edition, activate it first. Otherwise, the backend purchase verification fails. You can also check the IsNewContainerVersion field in the DescribeVersionConfig response to confirm that the container file defense module is activated. If it is not activated, this operation returns fault code -103.
        *
        * @param request OperateSwitchStatusRequest
        * @return OperateSwitchStatusResponse
@@ -16543,7 +16539,7 @@ namespace Sas20181203
       Models::QueryJenkinsImageRegistryPersistenceDayResponse queryJenkinsImageRegistryPersistenceDay(const Models::QueryJenkinsImageRegistryPersistenceDayRequest &request);
 
       /**
-       * @summary Queries the result of a database pre-check node.
+       * @summary Queries the task result of a database dry run node.
        *
        * @param request QueryPreCheckDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -16552,7 +16548,7 @@ namespace Sas20181203
       Models::QueryPreCheckDatabaseResponse queryPreCheckDatabaseWithOptions(const Models::QueryPreCheckDatabaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the result of a database pre-check node.
+       * @summary Queries the task result of a database dry run node.
        *
        * @param request QueryPreCheckDatabaseRequest
        * @return QueryPreCheckDatabaseResponse
@@ -17103,9 +17099,9 @@ namespace Sas20181203
       Models::StartHoneypotResponse startHoneypot(const Models::StartHoneypotRequest &request);
 
       /**
-       * @summary Starts an IDC scan task.
+       * @summary Starts an IDC probe scan task.
        *
-       * @description 调用前需已通过 AddIdcProbe 创建 IDC 探针配置；可通过 DescribeIdcProbeList 查询已有的探针配置列表。
+       * @description Before calling this operation, you must create an IDC probe configuration by calling AddIdcProbe. You can call DescribeIdcProbeList to query existing probe configurations.
        *
        * @param request StartIdcProbeScanRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -17114,9 +17110,9 @@ namespace Sas20181203
       Models::StartIdcProbeScanResponse startIdcProbeScanWithOptions(const Models::StartIdcProbeScanRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Starts an IDC scan task.
+       * @summary Starts an IDC probe scan task.
        *
-       * @description 调用前需已通过 AddIdcProbe 创建 IDC 探针配置；可通过 DescribeIdcProbeList 查询已有的探针配置列表。
+       * @description Before calling this operation, you must create an IDC probe configuration by calling AddIdcProbe. You can call DescribeIdcProbeList to query existing probe configurations.
        *
        * @param request StartIdcProbeScanRequest
        * @return StartIdcProbeScanResponse
@@ -17200,7 +17196,7 @@ namespace Sas20181203
       Models::SubmitCheckResponse submitCheck(const Models::SubmitCheckRequest &request);
 
       /**
-       * @summary Submits a Cloud Security Posture Management (CSPM) AI intelligent report generation task. Currently, only the HISTORY_DATA mode is supported. After validating the cloud vendors, time range, and check item scope, the system creates a report task. The server asynchronously performs AI aggregation, PDF rendering, and uploading, and then returns the report ID and the initial status (PROCESSING). After the report is generated, you can call the ExportCspmAiReport operation to export and download it.
+       * @summary Submits a Cloud Security Posture Management (CSPM) AI intelligent report generation task. Currently, only the HISTORY_DATA (historical check data) mode is supported. After validating the cloud vendors, time range, and check item scope, the system creates a report task. The server asynchronously performs AI aggregation, PDF rendering, and uploading, and then returns the report ID and the initial status (PROCESSING). After the report is generated, you can call the ExportCspmAiReport operation to export and download it.
        *
        * @description ## Request description
        * - The Mode parameter specifies the report generation mode. Valid values: HISTORY_DATA and SCAN_AND_REPORT.
@@ -17217,7 +17213,7 @@ namespace Sas20181203
       Models::SubmitCspmAiReportResponse submitCspmAiReportWithOptions(const Models::SubmitCspmAiReportRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits a Cloud Security Posture Management (CSPM) AI intelligent report generation task. Currently, only the HISTORY_DATA mode is supported. After validating the cloud vendors, time range, and check item scope, the system creates a report task. The server asynchronously performs AI aggregation, PDF rendering, and uploading, and then returns the report ID and the initial status (PROCESSING). After the report is generated, you can call the ExportCspmAiReport operation to export and download it.
+       * @summary Submits a Cloud Security Posture Management (CSPM) AI intelligent report generation task. Currently, only the HISTORY_DATA (historical check data) mode is supported. After validating the cloud vendors, time range, and check item scope, the system creates a report task. The server asynchronously performs AI aggregation, PDF rendering, and uploading, and then returns the report ID and the initial status (PROCESSING). After the report is generated, you can call the ExportCspmAiReport operation to export and download it.
        *
        * @description ## Request description
        * - The Mode parameter specifies the report generation mode. Valid values: HISTORY_DATA and SCAN_AND_REPORT.
@@ -17316,9 +17312,9 @@ namespace Sas20181203
       Models::UnBindHybridProxyResponse unBindHybridProxy(const Models::UnBindHybridProxyRequest &request);
 
       /**
-       * @summary Cancels the tagging of member accounts, removes the focus on the accounts, and prevents them from being prioritized in the drop-down list above the left-side navigation pane in the Security Center console.
+       * @summary Unmarks member accounts, which removes the focus on the accounts and prevents them from being prioritized in the drop-down list at the top of the left-side navigation pane in the Security Center console.
        *
-       * @description You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. The accounts specified in AccountIds must exist in the resource directory. You can call ListAccountsInResourceDirectory to query the accounts. Before using this operation for the first time, you must call EnableServiceAccessResourceDirectory to enable the multi-account management feature.
+       * @description You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center. The accounts specified in AccountIds must already exist in the resource directory. You can call the ListAccountsInResourceDirectory operation to query the accounts. Before you use this operation for the first time, you must call the EnableServiceAccessResourceDirectory operation to enable the multi-account management feature.
        *
        * @param request UnMarkMonitorAccountsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -17327,9 +17323,9 @@ namespace Sas20181203
       Models::UnMarkMonitorAccountsResponse unMarkMonitorAccountsWithOptions(const Models::UnMarkMonitorAccountsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Cancels the tagging of member accounts, removes the focus on the accounts, and prevents them from being prioritized in the drop-down list above the left-side navigation pane in the Security Center console.
+       * @summary Unmarks member accounts, which removes the focus on the accounts and prevents them from being prioritized in the drop-down list at the top of the left-side navigation pane in the Security Center console.
        *
-       * @description You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. The accounts specified in AccountIds must exist in the resource directory. You can call ListAccountsInResourceDirectory to query the accounts. Before using this operation for the first time, you must call EnableServiceAccessResourceDirectory to enable the multi-account management feature.
+       * @description You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center. The accounts specified in AccountIds must already exist in the resource directory. You can call the ListAccountsInResourceDirectory operation to query the accounts. Before you use this operation for the first time, you must call the EnableServiceAccessResourceDirectory operation to enable the multi-account management feature.
        *
        * @param request UnMarkMonitorAccountsRequest
        * @return UnMarkMonitorAccountsResponse
@@ -17638,7 +17634,7 @@ namespace Sas20181203
       Models::UpdateCustomizeReportStatusResponse updateCustomizeReportStatus(const Models::UpdateCustomizeReportStatusRequest &request);
 
       /**
-       * @summary Updates the status of a file protection event.
+       * @summary Updates the status of file protection events.
        *
        * @param request UpdateFileProtectClientEventRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -17647,7 +17643,7 @@ namespace Sas20181203
       Models::UpdateFileProtectClientEventResponse updateFileProtectClientEventWithOptions(const Models::UpdateFileProtectClientEventRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the status of a file protection event.
+       * @summary Updates the status of file protection events.
        *
        * @param request UpdateFileProtectClientEventRequest
        * @return UpdateFileProtectClientEventResponse
@@ -18181,7 +18177,7 @@ namespace Sas20181203
       Models::UpdateUnknownThreatDetectStrategyResponse updateUnknownThreatDetectStrategy(const Models::UpdateUnknownThreatDetectStrategyRequest &request);
 
       /**
-       * @summary Updates the configuration of a specified SasClaw instance for the current user. You can modify the ApiKey, Model, WhiteIp, and Description parameters. Unspecified parameters retain their original values. The ClawId parameter is required. The instance must belong to the current account and be in the RUNNING state. An updated ApiKey parameter is encrypted and stored. Changes to the ApiKey or Model parameter are pushed to running instances to take effect. Changes to the WhiteIp parameter synchronously update the security group whitelist rules of the instance. The operation returns the instance ID.
+       * @summary Updates the configuration of a specified SasClaw instance for the current user. You can modify the ApiKey, Model, WhiteIp, and Description parameters. Unspecified parameters retain their original values. The ClawId parameter is required. The instance must belong to the current account and be in the RUNNING state. Updated API keys are encrypted and stored. Changes to the API key or model are pushed to running instances to take effect. Changes to the whitelist IP addresses are synchronized to update the security group whitelist rules of the instance. Returns the instance ID.
        *
        * @param request UpdateUserClawRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -18190,7 +18186,7 @@ namespace Sas20181203
       Models::UpdateUserClawResponse updateUserClawWithOptions(const Models::UpdateUserClawRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the configuration of a specified SasClaw instance for the current user. You can modify the ApiKey, Model, WhiteIp, and Description parameters. Unspecified parameters retain their original values. The ClawId parameter is required. The instance must belong to the current account and be in the RUNNING state. An updated ApiKey parameter is encrypted and stored. Changes to the ApiKey or Model parameter are pushed to running instances to take effect. Changes to the WhiteIp parameter synchronously update the security group whitelist rules of the instance. The operation returns the instance ID.
+       * @summary Updates the configuration of a specified SasClaw instance for the current user. You can modify the ApiKey, Model, WhiteIp, and Description parameters. Unspecified parameters retain their original values. The ClawId parameter is required. The instance must belong to the current account and be in the RUNNING state. Updated API keys are encrypted and stored. Changes to the API key or model are pushed to running instances to take effect. Changes to the whitelist IP addresses are synchronized to update the security group whitelist rules of the instance. Returns the instance ID.
        *
        * @param request UpdateUserClawRequest
        * @return UpdateUserClawResponse
@@ -18198,7 +18194,7 @@ namespace Sas20181203
       Models::UpdateUserClawResponse updateUserClaw(const Models::UpdateUserClawRequest &request);
 
       /**
-       * @summary Updates the IP address whitelist of an image registry.
+       * @summary Updates the IP whitelist for an image registry.
        *
        * @param request UpdateWhiteListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -18207,7 +18203,7 @@ namespace Sas20181203
       Models::UpdateWhiteListResponse updateWhiteListWithOptions(const Models::UpdateWhiteListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the IP address whitelist of an image registry.
+       * @summary Updates the IP whitelist for an image registry.
        *
        * @param request UpdateWhiteListRequest
        * @return UpdateWhiteListResponse

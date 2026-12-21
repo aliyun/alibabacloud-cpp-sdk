@@ -240,29 +240,29 @@ namespace Models
       protected:
         // The application name.
         shared_ptr<string> appName_ {};
-        // The cluster ID.
+        // The ID of the cluster.
         shared_ptr<string> clusterId_ {};
-        // The cluster name. This parameter is required to query the instance list of a specific cluster under the service.
+        // The parameter required to query the list of instances in a cluster under the service.
         shared_ptr<string> clusterName_ {};
         // The image digest.
         shared_ptr<string> digest_ {};
         // The container image.
         shared_ptr<string> image_ {};
-        // The node instance ID.
+        // The instance ID of the node.
         shared_ptr<string> nodeInstanceId_ {};
-        // The node IP address.
+        // The IP address of the node.
         shared_ptr<string> nodeIp_ {};
-        // The node name.
+        // The name of the node.
         shared_ptr<string> nodeName_ {};
-        // The image pod information.
+        // The pod information of the image.
         shared_ptr<string> pod_ {};
-        // The region where the server image resides.
+        // The region where the server image is located.
         shared_ptr<string> regionId_ {};
-        // The image repository ID.
+        // The ID of the image repository.
         shared_ptr<string> repoId_ {};
-        // The image repository name.
+        // The name of the image repository.
         shared_ptr<string> repoName_ {};
-        // The image namespace.
+        // The namespace of the image.
         shared_ptr<string> repoNamespace_ {};
         // The region ID of the image repository.
         shared_ptr<string> repoRegionId_ {};
@@ -391,13 +391,13 @@ namespace Models
     protected:
       // The end time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> endTime_ {};
-      // Indicates whether the task is completed.
+      // Indicates whether the task is completed. Valid values:
       // - **0**: Not completed.
       // - **1**: Completed.
       shared_ptr<int32_t> finish_ {};
       // The number of completed records.
       shared_ptr<int32_t> finishCount_ {};
-      // The export progress percentage (%).
+      // The export progress in percentage.
       shared_ptr<int64_t> progress_ {};
       // The task execution time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> realRunTime_ {};
@@ -415,19 +415,19 @@ namespace Models
       shared_ptr<string> statusText_ {};
       // The task target.
       shared_ptr<string> target_ {};
-      // The scan object type. Valid values:
+      // The scanned object type. Valid values:
       // - **IMAGE_REPO**: Image repository.
       // - **IMAGE**: Image.
       shared_ptr<string> targetType_ {};
       // The task ID.
       shared_ptr<string> taskId_ {};
-      // The image scan information.
+      // The information related to the image scan.
       shared_ptr<OnceTasks::TaskImageInfo> taskImageInfo_ {};
       // The task name.
       shared_ptr<string> taskName_ {};
       // The task type.
       shared_ptr<string> taskType_ {};
-      // The total count. This parameter takes effect during paged query with paging.
+      // The total count. This parameter takes effect during paging in a paged query.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -452,7 +452,7 @@ namespace Models
   protected:
     // The list of task details.
     shared_ptr<vector<ListUnfinishedOnceTaskResponseBody::OnceTasks>> onceTasks_ {};
-    // The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The page number of the current page. Pages start from 1. Default value: 1.
+    // The page number of the page to return. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
     // The number of entries to return on each page. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The name of the image repository. This parameter supports exact match filtering. If you do not specify this parameter, no filter is applied.
+    // The name of the image repository. Exact match filtering is applied. If you do not specify this parameter, no filter is applied.
     shared_ptr<string> repoName_ {};
     // The risk status of the image for exact match filtering. Valid values:
-    // - **YES**: Risks exist.
-    // - **NO**: No risks exist.
+    // - **YES**: The image has risks.
+    // - **NO**: The image has no risks.
     shared_ptr<string> riskStatus_ {};
   };
 

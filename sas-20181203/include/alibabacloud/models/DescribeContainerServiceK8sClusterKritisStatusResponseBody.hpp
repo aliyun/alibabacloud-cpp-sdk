@@ -84,7 +84,7 @@ namespace Models
 
 
   protected:
-    // The Kritis status information of the Container Service for Kubernetes cluster.
+    // The Kritis status information of the ACK cluster.
     shared_ptr<DescribeContainerServiceK8sClusterKritisStatusResponseBody::KritisStatus> kritisStatus_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

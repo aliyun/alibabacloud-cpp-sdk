@@ -76,8 +76,8 @@ namespace Models
     shared_ptr<int32_t> interval_ {};
     // The asset selection dimension. Valid values:
     // 
-    // - **0**: machine instance
-    // - **1**: machine group
+    // - **0**: server instance
+    // - **1**: server group
     // - **2**: VPC-connected instance ID
     shared_ptr<int32_t> operationBase_ {};
     // Specifies the target upgrade version.

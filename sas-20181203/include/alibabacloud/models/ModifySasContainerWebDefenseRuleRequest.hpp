@@ -216,7 +216,7 @@ namespace Models
 
 
   protected:
-    // The list of defense paths for the rule.
+    // The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns an HTTP 400 error with the error code -101.
     shared_ptr<vector<ModifySasContainerWebDefenseRuleRequest::PathConfDTOList>> pathConfDTOList_ {};
     // The rule ID.
     // 

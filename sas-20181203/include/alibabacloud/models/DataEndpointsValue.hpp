@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The shared public network access endpoint domain name, which is used to call the service API of the management center over the Internet.
     shared_ptr<string> shareEndpoint_ {};
+    // The VPC internal network access endpoint domain name, which is used to call the service API of the management center from the VPC internal network. This endpoint is paired with the ShareEndpoint.
     shared_ptr<string> vpcEndpoint_ {};
   };
 

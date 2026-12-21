@@ -94,6 +94,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(AiDetect, aiDetect_);
         DARABONBA_PTR_TO_JSON(BucketName, bucketName_);
+        DARABONBA_PTR_TO_JSON(DeepAnalyzeStatus, deepAnalyzeStatus_);
         DARABONBA_PTR_TO_JSON(Details, details_);
         DARABONBA_PTR_TO_JSON(DisplaySandboxResult, displaySandboxResult_);
         DARABONBA_PTR_TO_JSON(ErrorMsg, errorMsg_);
@@ -117,6 +118,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(AiDetect, aiDetect_);
         DARABONBA_PTR_FROM_JSON(BucketName, bucketName_);
+        DARABONBA_PTR_FROM_JSON(DeepAnalyzeStatus, deepAnalyzeStatus_);
         DARABONBA_PTR_FROM_JSON(Details, details_);
         DARABONBA_PTR_FROM_JSON(DisplaySandboxResult, displaySandboxResult_);
         DARABONBA_PTR_FROM_JSON(ErrorMsg, errorMsg_);
@@ -221,15 +223,16 @@ namespace Models
         shared_ptr<string> type_ {};
         // The value of the detail item.
         shared_ptr<string> value_ {};
-        // The display value of the detail item.
+        // The displayed value of the detail item.
         shared_ptr<string> valueDisplay_ {};
       };
 
       virtual bool empty() const override { return this->aiDetect_ == nullptr
-        && this->bucketName_ == nullptr && this->details_ == nullptr && this->displaySandboxResult_ == nullptr && this->errorMsg_ == nullptr && this->eventId_ == nullptr
-        && this->eventName_ == nullptr && this->filePath_ == nullptr && this->firstTime_ == nullptr && this->hasSubEvent_ == nullptr && this->lastTime_ == nullptr
-        && this->matchedWhiteListRuleI18nStr_ == nullptr && this->md5_ == nullptr && this->operateResult_ == nullptr && this->ossKey_ == nullptr && this->remark_ == nullptr
-        && this->riskLevel_ == nullptr && this->sha1_ == nullptr && this->sha256_ == nullptr && this->source_ == nullptr && this->status_ == nullptr; };
+        && this->bucketName_ == nullptr && this->deepAnalyzeStatus_ == nullptr && this->details_ == nullptr && this->displaySandboxResult_ == nullptr && this->errorMsg_ == nullptr
+        && this->eventId_ == nullptr && this->eventName_ == nullptr && this->filePath_ == nullptr && this->firstTime_ == nullptr && this->hasSubEvent_ == nullptr
+        && this->lastTime_ == nullptr && this->matchedWhiteListRuleI18nStr_ == nullptr && this->md5_ == nullptr && this->operateResult_ == nullptr && this->ossKey_ == nullptr
+        && this->remark_ == nullptr && this->riskLevel_ == nullptr && this->sha1_ == nullptr && this->sha256_ == nullptr && this->source_ == nullptr
+        && this->status_ == nullptr; };
       // aiDetect Field Functions 
       bool hasAiDetect() const { return this->aiDetect_ != nullptr;};
       void deleteAiDetect() { this->aiDetect_ = nullptr;};
@@ -242,6 +245,13 @@ namespace Models
       void deleteBucketName() { this->bucketName_ = nullptr;};
       inline string getBucketName() const { DARABONBA_PTR_GET_DEFAULT(bucketName_, "") };
       inline Data& setBucketName(string bucketName) { DARABONBA_PTR_SET_VALUE(bucketName_, bucketName) };
+
+
+      // deepAnalyzeStatus Field Functions 
+      bool hasDeepAnalyzeStatus() const { return this->deepAnalyzeStatus_ != nullptr;};
+      void deleteDeepAnalyzeStatus() { this->deepAnalyzeStatus_ = nullptr;};
+      inline string getDeepAnalyzeStatus() const { DARABONBA_PTR_GET_DEFAULT(deepAnalyzeStatus_, "") };
+      inline Data& setDeepAnalyzeStatus(string deepAnalyzeStatus) { DARABONBA_PTR_SET_VALUE(deepAnalyzeStatus_, deepAnalyzeStatus) };
 
 
       // details Field Functions 
@@ -380,66 +390,68 @@ namespace Models
 
 
     protected:
-      // Specifies whether the alert was detected by AI. Valid values:
-      // - true: The alert was detected by AI.
-      // - false: The alert was not detected by AI.
+      // Specifies whether AI detection is used. Valid values:
+      // - true: yes
+      // - false: no
       shared_ptr<bool> aiDetect_ {};
-      // The bucket name.
+      // The name of the bucket.
       shared_ptr<string> bucketName_ {};
-      // The detailed information of the check item.
+      // The deep analysis status of the file, subject to the Chinese report. Valid values: NONE (no accepted analysis), ANALYZING (analysis in progress), ANALYSIS_FAILED (analysis failed), EXPORTING (report generation in progress), EXPORT_FAILED (report generation failed), and READY (the report is ready).
+      shared_ptr<string> deepAnalyzeStatus_ {};
+      // The detailed information about the check items.
       shared_ptr<vector<Data::Details>> details_ {};
-      // Indicates whether cloud sandbox detection is supported. Valid values:
+      // Specifies whether cloud sandbox detection is supported. Valid values:
       // 
-      // - **true**: Supported.
-      // - **false**: Not supported.
+      // - **true**: supported.
+      // - **false**: not supported.
       shared_ptr<string> displaySandboxResult_ {};
       // The error message.
       shared_ptr<string> errorMsg_ {};
       // The event ID.
       shared_ptr<int64_t> eventId_ {};
-      // The alert name.
+      // The name of the alert item.
       shared_ptr<string> eventName_ {};
       // The file path.
       shared_ptr<string> filePath_ {};
-      // The timestamp when the alert first occurred.
+      // The timestamp of the first occurrence.
       shared_ptr<int64_t> firstTime_ {};
-      // Indicates whether alerts exist for sub-files within a compressed archive. Valid values:
-      // - **true**: Yes. You can obtain the corresponding **EventId** value and call this operation again with the **EventId** value passed to **ParentEventId** to view the alert events for the sub-files within the compressed archive.
-      // - **false**: No.
+      // Specifies whether alert events exist for subfiles in the compressed package. Valid values:
+      // - **true**: yes. You can view the corresponding **EventId** value, call this operation again, and pass the **EventId** value to **ParentEventId** to view the alert events for the subfiles in the compressed package.
+      // - **false**: no.
       shared_ptr<bool> hasSubEvent_ {};
-      // The timestamp when the alert was last detected.
+      // The timestamp of the latest discovery.
       shared_ptr<int64_t> lastTime_ {};
       // The information about the matched whitelist rule.
       shared_ptr<string> matchedWhiteListRuleI18nStr_ {};
-      // The MD5 hash of the file.
+      // The MD5 hash value of the file.
       shared_ptr<string> md5_ {};
       // The alert handling result.
       shared_ptr<string> operateResult_ {};
       // The storage key of the file in the OSS bucket.
       shared_ptr<string> ossKey_ {};
-      // The remarks.
+      // The remark.
       shared_ptr<string> remark_ {};
       // The risk level of the detected alert. Valid values:
       // 
-      // - **high**: High risk.
-      // - **medium**: Medium risk.
-      // - **low**: Low risk.
+      // - **high**: high risk.
+      // - **medium**: medium risk.
+      // - **low**: low risk.
       shared_ptr<string> riskLevel_ {};
-      // The SHA-1 hash of the file.
+      // The SHA-1 hash value of the file.
       shared_ptr<string> sha1_ {};
-      // The SHA-256 hash of the file.
+      // The SHA-256 hash value of the file.
       shared_ptr<string> sha256_ {};
       // The data source. Valid values:
-      // - **API**: API-based detection.
-      // - **OSS**: OSS-based detection.
+      // - **API**: API detection
+      // - **OSS**: OSS detection
       shared_ptr<string> source_ {};
-      // The event status. Valid values:
+      // The status of the event. Valid values:
       // 
-      // - 0: Unhandled. 
-      // - 1: Manually handled.
-      // - 2: Whitelisted.
-      // - 3: Ignored.
-      // - 4: Access blocked.
+      // - 0: unhandled 
+      // - 1: manually handled
+      // - 2: whitelisted
+      // - 3: ignored
+      // - 4: access denied
       shared_ptr<int32_t> status_ {};
     };
 
@@ -473,9 +485,9 @@ namespace Models
   protected:
     // The data details.
     shared_ptr<vector<ListObjectScanEventResponseBody::Data>> data_ {};
-    // The paging information for the paging query.
+    // The page information for a paging query.
     shared_ptr<ListObjectScanEventResponseBody::PageInfo> pageInfo_ {};
-    // The request ID, which is a unique identifier generated by Alibaba Cloud for this request. You can use it to troubleshoot issues.
+    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
   };
 

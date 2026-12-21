@@ -57,17 +57,17 @@ namespace Models
 
 
   protected:
-    // The unique identifier of the server database backup client.
+    // The unique identifier of the database backup client on the server.
     // > You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to obtain this parameter.
     // 
     // You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with error code -106.
     shared_ptr<string> instanceUuid_ {};
-    // The ID of the database pre-check task.
+    // The ID of the database precheck task.
     // > You can call the [StartPreCheckDatabase](~~StartPreCheckDatabase~~) operation to obtain this parameter.
     // 
     // You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with error code -106.
     // 
-    // Call DescribeUniBackupDatabase to obtain the InstanceUuid, and then pass it to StartPreCheckDatabase. The CreateMark returned by StartPreCheckDatabase is the TaskId required by this operation.
+    // Call DescribeUniBackupDatabase to obtain InstanceUuid, and then pass it to StartPreCheckDatabase. The CreateMark returned by StartPreCheckDatabase is the TaskId required for this operation.
     shared_ptr<string> taskId_ {};
     // The region ID of the database server.
     // 

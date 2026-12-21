@@ -60,11 +60,17 @@ namespace Models
 
 
   protected:
-    // The cluster name.
+    // The name of the cluster.
+    // 
+    // This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.
     shared_ptr<string> clusterName_ {};
-    // The installation code.
+    // The client installation code.
+    // 
+    // This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.
     shared_ptr<string> installCode_ {};
-    // The UUIDs of the proxy servers.
+    // The list of UUIDs for the proxy machines.
+    // 
+    // This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.
     shared_ptr<vector<string>> yundunUuids_ {};
   };
 

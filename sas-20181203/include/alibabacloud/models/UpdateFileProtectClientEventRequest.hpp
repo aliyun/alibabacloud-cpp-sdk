@@ -206,11 +206,11 @@ namespace Models
   protected:
     // The list of alert notification levels.
     shared_ptr<vector<int32_t>> alertLevels_ {};
-    // The timestamp of the end time.
+    // The end time. The value is a UNIX timestamp.
     shared_ptr<int64_t> endTime_ {};
     // The list of excluded event IDs.
     shared_ptr<vector<int64_t>> excludeIdList_ {};
-    // The file path.
+    // The path of the file.
     shared_ptr<string> filePath_ {};
     // The list of event IDs.
     shared_ptr<vector<int64_t>> idList_ {};
@@ -223,6 +223,7 @@ namespace Models
     // The internal IP address.
     shared_ptr<string> intranetIp_ {};
     // The new status. Valid values:
+    // 
     // - **0**: Unhandled.
     // - **1**: Handled.
     // - **2**: Whitelisted.
@@ -231,9 +232,11 @@ namespace Models
     shared_ptr<int32_t> newStatus_ {};
     // The type of the current operation.
     shared_ptr<string> operation_ {};
-    // The process path.
+    // The path of the process.
     shared_ptr<string> procPath_ {};
-    // The remark. This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.
+    // The remark.
+    // 
+    // This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.
     shared_ptr<vector<string>> remark_ {};
     // The name of the rule.
     shared_ptr<string> ruleName_ {};

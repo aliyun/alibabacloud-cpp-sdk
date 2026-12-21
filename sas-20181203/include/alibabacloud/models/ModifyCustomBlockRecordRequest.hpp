@@ -79,7 +79,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> blockIp_ {};
-    // The direction of the IP address blocked by the server policy to prevent brute-force attacks. Valid values:
+    // The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:
     // - **in**: Inbound.
     // - **out**: Outbound.
     // 

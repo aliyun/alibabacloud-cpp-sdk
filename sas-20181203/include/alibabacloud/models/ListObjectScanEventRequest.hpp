@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(BatchType, batchType_);
       DARABONBA_PTR_TO_JSON(BucketName, bucketName_);
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
+      DARABONBA_PTR_TO_JSON(DeepAnalyzeStatus, deepAnalyzeStatus_);
       DARABONBA_PTR_TO_JSON(EventId, eventId_);
       DARABONBA_PTR_TO_JSON(EventName, eventName_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(BatchType, batchType_);
       DARABONBA_PTR_FROM_JSON(BucketName, bucketName_);
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
+      DARABONBA_PTR_FROM_JSON(DeepAnalyzeStatus, deepAnalyzeStatus_);
       DARABONBA_PTR_FROM_JSON(EventId, eventId_);
       DARABONBA_PTR_FROM_JSON(EventName, eventName_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
@@ -60,9 +62,10 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->aiDetect_ == nullptr
-        && this->batchType_ == nullptr && this->bucketName_ == nullptr && this->currentPage_ == nullptr && this->eventId_ == nullptr && this->eventName_ == nullptr
-        && this->lang_ == nullptr && this->md5_ == nullptr && this->ossKey_ == nullptr && this->pageSize_ == nullptr && this->parentEventId_ == nullptr
-        && this->riskLevel_ == nullptr && this->source_ == nullptr && this->status_ == nullptr && this->timeEnd_ == nullptr && this->timeStart_ == nullptr; };
+        && this->batchType_ == nullptr && this->bucketName_ == nullptr && this->currentPage_ == nullptr && this->deepAnalyzeStatus_ == nullptr && this->eventId_ == nullptr
+        && this->eventName_ == nullptr && this->lang_ == nullptr && this->md5_ == nullptr && this->ossKey_ == nullptr && this->pageSize_ == nullptr
+        && this->parentEventId_ == nullptr && this->riskLevel_ == nullptr && this->source_ == nullptr && this->status_ == nullptr && this->timeEnd_ == nullptr
+        && this->timeStart_ == nullptr; };
     // aiDetect Field Functions 
     bool hasAiDetect() const { return this->aiDetect_ != nullptr;};
     void deleteAiDetect() { this->aiDetect_ = nullptr;};
@@ -89,6 +92,13 @@ namespace Models
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
     inline int32_t getCurrentPage() const { DARABONBA_PTR_GET_DEFAULT(currentPage_, 0) };
     inline ListObjectScanEventRequest& setCurrentPage(int32_t currentPage) { DARABONBA_PTR_SET_VALUE(currentPage_, currentPage) };
+
+
+    // deepAnalyzeStatus Field Functions 
+    bool hasDeepAnalyzeStatus() const { return this->deepAnalyzeStatus_ != nullptr;};
+    void deleteDeepAnalyzeStatus() { this->deepAnalyzeStatus_ = nullptr;};
+    inline string getDeepAnalyzeStatus() const { DARABONBA_PTR_GET_DEFAULT(deepAnalyzeStatus_, "") };
+    inline ListObjectScanEventRequest& setDeepAnalyzeStatus(string deepAnalyzeStatus) { DARABONBA_PTR_SET_VALUE(deepAnalyzeStatus_, deepAnalyzeStatus) };
 
 
     // eventId Field Functions 
@@ -176,31 +186,33 @@ namespace Models
 
 
   protected:
-    // Specifies whether the alert was detected by AI. Valid values:
-    // - true: The alert was detected by AI.
-    // - false: The alert was not detected by AI.
+    // Specifies whether AI detection is used. Valid values:
+    // - true: yes
+    // - false: no
     shared_ptr<bool> aiDetect_ {};
-    // The batch operation type. Valid values:
+    // The type of batch operation. Valid values:
     // 
-    // - **sha256**: same file content.
+    // - **sha256**: same file content
     // 
-    // - **eventName**: same alerting type.
+    // - **eventName**: same alerting type
     shared_ptr<string> batchType_ {};
-    // The bucket name.
+    // The name of the bucket.
     shared_ptr<string> bucketName_ {};
     // The page number of the current page in a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
+    // The deep analysis status of the file, subject to the Chinese report. Valid values: NONE (no accepted analysis), ANALYZING (analysis in progress), ANALYSIS_FAILED (analysis failed), EXPORTING (report generation in progress), EXPORT_FAILED (report generation failed), and READY (the report is ready). If this parameter is not specified, no filter is applied. To filter for reports analyzed by the agent, set this parameter to READY.
+    shared_ptr<string> deepAnalyzeStatus_ {};
     // The event ID.
     shared_ptr<int64_t> eventId_ {};
-    // The alert name.
+    // The name of the alert.
     shared_ptr<string> eventName_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The MD5 hash of the file.
+    // The MD5 hash value of the file.
     shared_ptr<string> md5_ {};
     // The storage key of the file in the OSS bucket.
     shared_ptr<string> ossKey_ {};
@@ -208,36 +220,36 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // If the file is a sub-file within a compressed archive, **ParentEventId** specifies the event ID of the alert for the compressed archive itself.
+    // If the file is a subfile in a compressed package, **ParentEventId** indicates the event ID of the alert for the compressed package itself.
     // 
-    // To retrieve and query alert events for sub-files within a compressed archive:
+    // Procedure to obtain and query alert events for subfiles in a compressed package:
     // 
-    // 1. Call this operation and check the **HasSubEvent** response parameter. If the value is **true**, the corresponding **EventId** is the event ID of the alert for the compressed archive itself.
-    // 2. Call this operation again and pass the **EventId** value to **ParentEventId** to view the alert events for the sub-files within the compressed archive.
+    // 1. Call this operation first and check the **HasSubEvent** response parameter. If the value is **true**, the corresponding **EventId** is the event ID of the alert for the compressed package itself.
+    // 2. Call this operation again and pass the **EventId** value to **ParentEventId** to view the alert events for the subfiles in the compressed package.
     shared_ptr<int64_t> parentEventId_ {};
     // The risk level. Valid values:
     // 
-    // - **high**: High risk.
+    // - **high**: high risk
     // 
-    // - **medium**: Medium risk.
+    // - **medium**: medium risk
     // 
-    // - **low**: Low risk.
+    // - **low**: low risk
     shared_ptr<string> riskLevel_ {};
     // The data source. Valid values:
-    // - **API**: API-based detection.
-    // - **OSS**: OSS-based detection.
+    // - **API**: API detection
+    // - **OSS**: OSS detection
     shared_ptr<string> source_ {};
-    // The event status. Valid values:
+    // The status of the event. Valid values:
     // 
-    // - 0: Unhandled. 
-    // - 1: Manually handled.
-    // - 2: Whitelisted.
-    // - 3: Ignored.
-    // - 4: Access blocked.
+    // - 0: unhandled 
+    // - 1: manually handled
+    // - 2: whitelisted
+    // - 3: ignored
+    // - 4: access denied
     shared_ptr<int32_t> status_ {};
-    // The end time of the time range during which the anomalous event occurred.
+    // The end time of the anomalous event. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> timeEnd_ {};
-    // The start time of the time range during which the anomalous event occurred.
+    // The start time of the anomalous event. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> timeStart_ {};
   };
 

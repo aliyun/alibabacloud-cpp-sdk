@@ -92,9 +92,9 @@ namespace Models
     protected:
       // The number of entries returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The current page number of the returned result.
+      // The current page number.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries returned per page in a paging query.
+      // The maximum number of entries returned per page during paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -188,25 +188,25 @@ namespace Models
       protected:
         // The type of the matching item. Valid values:
         // 
-        // - **MD5**: The MD5 hash of the file.
+        // - **MD5**: file MD5 hash
         // 
-        // - **SHA256**: The SHA-256 hash of the file.
+        // - **SHA256**: file SHA-256 hash
         // 
-        // - **PATH**: The file path.
+        // - **PATH**: file path
         shared_ptr<string> itemType_ {};
         // The value of the matching item.
         shared_ptr<string> itemValue_ {};
         // The matching operator. Valid values:
         // 
-        // - **str_equal**: Equal to.
+        // - **str_equal**: string equal
         // 
-        // - **str_not_equal**: Not equal to.
+        // - **str_not_equal**: string not equal
         // 
-        // - **contains**: Contains.
+        // - **contains**: contains
         // 
-        // - **not_contains**: Does not contain.
+        // - **not_contains**: not contains
         // 
-        // - **regex**: Regular expression match.
+        // - **regex**: regular expression match
         shared_ptr<string> operator_ {};
       };
 
@@ -297,9 +297,9 @@ namespace Models
     protected:
       // The selected asset scope. Valid values:
       // 
-      // - **all_bucket**: All buckets.
+      // - **all_bucket**: all buckets
       shared_ptr<string> assetSelectionFlag_ {};
-      // The list of buckets where the rule takes effect.
+      // The list of buckets to which the rule applies.
       shared_ptr<vector<string>> bucketList_ {};
       // The description.
       shared_ptr<string> description_ {};
@@ -313,22 +313,24 @@ namespace Models
       shared_ptr<string> remark_ {};
       // The risk level. Valid values:
       // 
-      // - **high**: High-risk.
-      // - **medium**: Medium-risk.
-      // - **low**: Low-risk.
+      // - **high**: high risk
+      // 
+      // - **medium**: medium risk
+      // 
+      // - **low**: low risk
       shared_ptr<string> riskLevel_ {};
       // The rule content.
       shared_ptr<vector<Data::RuleContent>> ruleContent_ {};
       // The product type for which the rule takes effect. Valid values:
-      // - **OSS**: Object Storage Service (OSS).
-      // - **NAS**: File Storage NAS.
+      // - **OSS**: Object Storage Service (OSS)
+      // - **NAS**: File Storage NAS
       // This parameter may be empty for historical rules.
       shared_ptr<string> source_ {};
-      // The status of the rule. Valid values:
+      // The rule status. Valid values:
       // 
-      // - **0**: Disabled.
+      // - **0**: disabled
       // 
-      // - **1**: Enabled.
+      // - **1**: enabled
       shared_ptr<int32_t> status_ {};
     };
 

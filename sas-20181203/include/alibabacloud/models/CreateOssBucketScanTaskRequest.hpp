@@ -143,35 +143,35 @@ namespace Models
   protected:
     // Specifies whether to match all prefixes. If this parameter is set to true, the KeyPrefixList parameter does not take effect.
     shared_ptr<bool> allKeyPrefix_ {};
-    // The list of bucket names. The specified buckets must already exist in OSS and must have been synchronized to Security Center by calling the RefreshOssBucketScanInfo operation. You can call the ListOssBucket operation to obtain the list of managed buckets.
+    // The list of bucket names. The specified buckets must exist in OSS and must be synchronized to Security Center by calling the RefreshOssBucketScanInfo operation. You can call the ListOssBucket operation to obtain the list of managed buckets.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> bucketNameList_ {};
-    // The maximum number of files to decompress. The minimum value is 1 and the maximum value is 1000. When the maximum number of decompressed files is exceeded, the decompression operation stops immediately. The scanning of files that have already been decompressed is not affected.
+    // The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds the maximum value, the decompression operation stops, but the detection of the decompressed files is not affected.
     shared_ptr<int32_t> decompressMaxFileCount_ {};
-    // The maximum number of decompression layers when multiple levels of nested compressed files exist. The minimum value is 1 and the maximum value is 5. When the maximum number of decompression layers is exceeded, the decompression operation stops immediately. The scanning of files that have already been decompressed is not affected.
+    // The maximum number of decompression layers for nested compressed files. Minimum value: 1. Maximum value: 5. If the number of layers exceeds the maximum value, the decompression operation stops, but the detection of the decompressed files is not affected.
     shared_ptr<int32_t> decompressMaxLayer_ {};
     // The list of decryption types.
     shared_ptr<vector<string>> decryptionList_ {};
-    // The list of file suffixes to exclude from scanning.
+    // The list of file name extensions to exclude from detection.
     shared_ptr<vector<string>> excludeKeySuffixList_ {};
-    // The prefix list of files.
+    // The file prefix list.
     shared_ptr<vector<string>> keyPrefixList_ {};
-    // The list of file suffixes.
+    // The list of file name extensions.
     shared_ptr<vector<string>> keySuffixList_ {};
-    // Specifies that only files whose last modification time is after the specified timestamp are scanned. Unit: milliseconds.
+    // The start time used to filter files whose last modification time is later than the specified timestamp. Unit: milliseconds.
     shared_ptr<int64_t> lastModifiedStartTime_ {};
-    // The scan mode. Valid values:
+    // The detection mode. Valid values:
     // 
-    // - **1**: Full file scan.
+    // - **1**: full file detection
     // 
-    // - **2**: Incremental file scan.
+    // - **2**: incremental file detection
     // 
     // This parameter is required.
     shared_ptr<int32_t> scanMode_ {};
     // The business source. Valid values:
-    // - **OSS**: OSS.
-    // - **NAS**: NAS.
+    // - **OSS**: OSS
+    // - **NAS**: NAS
     shared_ptr<string> source_ {};
   };
 

@@ -104,7 +104,7 @@ namespace Models
       protected:
         // The failure code.
         shared_ptr<string> code_ {};
-        // The check completion status. Valid values:
+        // The completion status of the check. Valid values:
         // 
         // - **0**: Unprocessed.
         // - **1**: Collecting.
@@ -113,10 +113,10 @@ namespace Models
         // - **4**: Completed.
         shared_ptr<string> status_ {};
         // The vulnerability type. Valid values:
-        // - **cve**: Linux software vulnerability
-        // - **sys**: Windows system vulnerability
-        // - **cms**: Web-CMS vulnerability
-        // - **sca**: SCA vulnerability
+        // - **cve**: Linux software vulnerability.
+        // - **sys**: Windows system vulnerability.
+        // - **cms**: Web-CMS vulnerability.
+        // - **sca**: SCA vulnerability.
         shared_ptr<string> type_ {};
       };
 
@@ -175,7 +175,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The list of vulnerability task statuses for the server.
     shared_ptr<vector<DescribeVulCheckTaskStatusDetailResponseBody::TaskStatuses>> taskStatuses_ {};
-    // The total number of vulnerability subtasks for the server.
+    // The total number of vulnerability subtasks corresponding to the server.
     shared_ptr<int32_t> totalCount_ {};
   };
 

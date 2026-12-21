@@ -97,7 +97,7 @@ namespace Models
 
 
   protected:
-    // The current page number. Default value: 1.
+    // The page number. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
     // The name of the threat tag.
     shared_ptr<string> eventName_ {};
@@ -107,22 +107,22 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The risk level. Valid values:
     // 
-    // - **high**: High-risk.
+    // - **high**: high risk
     // 
-    // - **medium**: Medium-risk.
+    // - **medium**: medium risk
     // 
-    // - **low**: Low-risk.
+    // - **low**: low risk
     shared_ptr<string> riskLevel_ {};
     // The product type for which the rule takes effect. Valid values:
-    // - **OSS**: Object Storage Service (OSS) file detection.
-    // - **NAS**: File Storage NAS file detection.
-    // If this parameter is not specified, rules are not filtered by product.
+    // - **OSS**: Object Storage Service (OSS) file detection
+    // - **NAS**: File Storage NAS file detection
+    // If you do not specify this parameter, the rules are not filtered by product type.
     shared_ptr<string> source_ {};
     // The enabling status. Valid values:
     // 
-    // - **0**: Disabled.
+    // - **0**: disabled
     // 
-    // - **1**: Enabled.
+    // - **1**: enabled
     shared_ptr<int32_t> status_ {};
   };
 

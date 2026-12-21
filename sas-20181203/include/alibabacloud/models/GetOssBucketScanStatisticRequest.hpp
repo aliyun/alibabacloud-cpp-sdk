@@ -54,8 +54,8 @@ namespace Models
     // The list of bucket names.
     shared_ptr<vector<string>> bucketNameList_ {};
     // The data source. Valid values:
-    // - **API**: API-based scan.
-    // - **OSS**: OSS-based scan.
+    // - **API**: API detection.
+    // - **OSS**: OSS detection.
     shared_ptr<string> source_ {};
   };
 

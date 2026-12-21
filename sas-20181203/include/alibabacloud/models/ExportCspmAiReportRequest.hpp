@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // **Specifies whether to forcibly re-export.** Default value: `false`.
+    // Specifies whether to forcibly re-export the report. Default value: `false`.
     shared_ptr<bool> force_ {};
-    // **The idempotency key.**
+    // The idempotency key.
     shared_ptr<string> idempotentKey_ {};
-    // **The CSPM AI report task ID.**
+    // The task ID of the CSPM AI report.
     // 
     // This parameter is required.
     shared_ptr<string> reportId_ {};

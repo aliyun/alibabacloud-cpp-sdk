@@ -112,16 +112,16 @@ namespace Models
 
 
   protected:
-    // The signed OSS download URL of the report PDF file. This is the value saved in the export record and points to the cspm-ai-report/{aliUid}/{reportId}.pdf object. This URL is available when ExportStatus is set to SUCCESS. If the export fails, an empty string is returned. This operation does not regenerate the URL. If the URL expires, you must call ExportCspmAiReport again.
+    // The signed OSS download URL of the report PDF file. This is the value saved in the export record and points to the cspm-ai-report/{aliUid}/{reportId}.pdf object. This parameter is available when ExportStatus is set to SUCCESS. If the export fails, an empty string is returned. This operation does not regenerate the URL. If the URL expires, you must call ExportCspmAiReport again.
     shared_ptr<string> downloadUrl_ {};
     // A reserved field. The server does not return this field in the current version. The value is always empty.
     shared_ptr<string> exportDate_ {};
-    // The ID of the export task. The value is a 32-character hexadecimal string. This value is the same as the ExportId in the request.
+    // The ID of the export task. The value is a 32-character hexadecimal string and echoes the ExportId in the request.
     shared_ptr<string> exportId_ {};
     // The export status. Valid values:
     // - **PENDING**: Pending. This is a reserved value and is not returned in the current version.
     // - **PROCESSING**: Processing. This is a reserved value and is not returned in the current version.
-    // - **SUCCESS**: The export is successful and the report is available for download.
+    // - **SUCCESS**: The export succeeded and the report is available for download.
     // - **FAILED**: The export failed.
     // The current export process is synchronous. Only SUCCESS or FAILED is returned.
     shared_ptr<string> exportStatus_ {};
@@ -129,11 +129,11 @@ namespace Models
     shared_ptr<string> fileName_ {};
     // The prompt message. This is a reserved field. The server does not return this field in the current version. The value is always empty. If a call fails, the error message is located in the top-level Message parameter of the response, not in this field.
     shared_ptr<string> message_ {};
-    // The ID of the associated report. The value is a 32-character hexadecimal string. Obtain the value from the ReportId parameter returned by the SubmitCspmAiReport operation or from the ListCspmAiReportHistory list.
+    // The ID of the associated report. The value is a 32-character hexadecimal string and is the same as the ReportId parameter returned by the SubmitCspmAiReport operation or included in the ListCspmAiReportHistory response.
     shared_ptr<string> reportId_ {};
     // **The request ID.**
     shared_ptr<string> requestId_ {};
-    // The expiration time of the download URL. The value is a UNIX timestamp in milliseconds. This corresponds to the url_expire_time field in the export record, which is calculated by adding the validity period in seconds × 1,000 to the time when the signature is generated. For example, the validity period can be configured as 3,600 seconds. If the URL expires, you must call ExportCspmAiReport again to refresh the download URL.
+    // The expiration time of the download URL. The value is a UNIX timestamp in milliseconds. This corresponds to the url_expire_time field in the export record, which is calculated by adding the validity period in seconds multiplied by 1,000 to the time when the signature is generated. For example, the validity period can be configured as 3,600 seconds. If the URL expires, you must call ExportCspmAiReport again to refresh the download URL.
     shared_ptr<int64_t> urlExpiredTime_ {};
   };
 

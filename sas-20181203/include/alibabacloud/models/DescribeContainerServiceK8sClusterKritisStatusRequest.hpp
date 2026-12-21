@@ -58,6 +58,7 @@ namespace Models
 
   protected:
     // The cluster ID.
+    // > Note: This parameter is actually required. If it is not provided, the operation returns InvalidParam (HTTP 400) with the error message The parameter ClusterId should not be empty.
     shared_ptr<string> clusterId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The source IP address.

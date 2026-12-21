@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The container application names.
+    // The names of the container applications.
     shared_ptr<string> appNames_ {};
     // The cluster ID.
     shared_ptr<string> clusterId_ {};

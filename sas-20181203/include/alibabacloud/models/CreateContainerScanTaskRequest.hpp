@@ -58,13 +58,13 @@ namespace Models
 
   protected:
     // The ID of the container cluster.
-    // > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain this parameter.
+    // > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain the value of this parameter.
     shared_ptr<string> clusterId_ {};
-    // The container IDs.
+    // The IDs of the containers.
     // 
-    // This parameter is required. A scan task cannot be created if no container ID is provided.
+    // This parameter is actually required. If you do not specify container IDs, the scan task cannot be created.
     shared_ptr<string> containerIds_ {};
-    // Specifies the language of the request and response. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};

@@ -321,27 +321,27 @@ namespace Models
 
 
           protected:
-            // The container name, which is an extended key reported by the collection agent and is common in application or component vulnerability scenarios. This key is usually not output for CVE records in this API.
+            // The container name. This is an extended key reported by the collection agent and is common in application and component vulnerability scenarios. This key is typically not output for CVE records in this API.
             shared_ptr<string> containerName_ {};
-            // The extended information of the vulnerable package, which is a JSON string containing component detection tags reported by the collection agent, such as log4j detection items. This key is usually not output for CVE records in this API.
+            // The extended information of the vulnerable package. This is a JSON string containing component detection flags reported by the collection agent, such as log4j check items. This key is typically not output for CVE records in this API.
             shared_ptr<string> extendField_ {};
-            // The full version number of the package, including the release number, such as the el7 suffix.
+            // The full version number of the package, including the release number such as the el7 suffix.
             shared_ptr<string> fullVersion_ {};
-            // The image name, which is an extended key reported by the collection agent and is common in container or image scanning scenarios. This key is usually not output for CVE records in this API.
+            // The image name. This is an extended key reported by the collection agent and is common in container and image scanning scenarios. This key is typically not output for CVE records in this API.
             shared_ptr<string> imageName_ {};
             // The detailed information about the vulnerability hit, which is the description text of the version comparison hit.
             shared_ptr<string> matchDetail_ {};
-            // The list of rule hits (a deduplicated set of character strings).
+            // The list of rule hits, which is a deduplicated set of character strings.
             shared_ptr<vector<string>> matchList_ {};
             // The name of the RPM package.
             shared_ptr<string> name_ {};
             // The path where the vulnerable software is located.
             shared_ptr<string> path_ {};
-            // The process ID, which is an extended key reported by the collection agent and is common in application or component vulnerability scenarios. This key is usually not output for CVE records in this API.
+            // The process ID. This is an extended key reported by the collection agent and is common in application and component vulnerability scenarios. This key is typically not output for CVE records in this API.
             shared_ptr<string> pid_ {};
-            // The fix command, which is the package upgrade command in the format of yum update package_name. For Ubuntu systems with tag=oval, the server regenerates this command when the switch is enabled.
+            // The fix command, which is the package upgrade command. The format is similar to yum update <package_name>. For Ubuntu systems with tag=oval, the server regenerates this command when the switch is enabled.
             shared_ptr<string> updateCmd_ {};
-            // The version number of the vulnerable package, which is the major version and differs from the full version in FullVersion.
+            // The version number of the vulnerable package. This is the major version, which is different from the full version in FullVersion.
             shared_ptr<string> version_ {};
           };
 
@@ -434,9 +434,9 @@ namespace Models
             // - **1.0**: General asset. This is the default value.
             // - **1.5**: Important asset.
             shared_ptr<string> assetsFactor_ {};
-            // The CVSS factor, which is the CVSS3 base score (0 to 10) of the associated CVE that participates in the maximum product calculation. The CVE that maximizes the product of the CVSS3 score and the disclosure decay factor is selected.
+            // The CVSS factor. This is the CVSS3 base score (0 to 10) of the associated CVE that participates in the maximum product calculation. The CVE that maximizes the product of the CVSS3 score and the disclosure decay factor is selected.
             shared_ptr<string> cvssFactor_ {};
-            // The environment factor. Default value: 1.0. The value is 1.5 if the machine has Internet connections (the number of connections is greater than 0).
+            // The environment factor. Default value: 1.0. The value is 1.5 if the server has Internet connections (the number of connections is greater than 0).
             shared_ptr<string> enviromentFactor_ {};
             // Indicates whether the vulnerability fix recommendation score has been calculated. Valid values:
             // - **0**: Not calculated.
@@ -448,9 +448,9 @@ namespace Models
             // - **normal**: Normal. The score is calculated.
             // - **miss**: Score data is missing.
             shared_ptr<string> status_ {};
-            // The disclosure decay factor of the vulnerability. It is calculated based on the number of days from the vulnerability disclosure date and the PoC publication date to the current date, using a combination of sigmoid and Weibull formulas. If both dates are available, the average is used. If only one date is available, the single value is used. If neither is available, no calculation is performed.
+            // The disclosure decay factor of the vulnerability. This factor is calculated based on the number of days from the vulnerability disclosure date and the PoC publication date to the current date. A combined sigmoid and Weibull formula is used. If both dates are available, the average is used. If only one date is available, the single value is used. If neither date is available, no calculation is performed.
             shared_ptr<string> timeFactor_ {};
-            // The urgency score for fixing the vulnerability, calculated as max(CVSS3 score × disclosure decay factor) × environment factor × asset importance factor. Grading: If the score is greater than or equal to the high threshold, the level is asap (high, fix as soon as possible). If the score is greater than or equal to the low threshold, the level is later (medium, can be delayed). Otherwise, the level is nntf (low, not required for now). The thresholds can be adjusted by server configuration. When the score is stored in the database, it is multiplied by 100 for actual risk determination. A score of 1350 or higher, which corresponds to 13.5, indicates an actual risk.
+            // The urgency score for fixing the vulnerability. The score is calculated as follows: max(CVSS3 score × disclosure decay factor) × environment factor × asset importance factor. Grading: If the score is greater than or equal to the high threshold, the priority is asap (high-priority vulnerability). If the score is greater than or equal to the low threshold, the priority is later (medium-priority vulnerability). Otherwise, the priority is nntf (low-priority vulnerability). The thresholds can be adjusted through server configurations. When the score is stored in the database, it is multiplied by 100 for actual risk determination. A score of 1350 or higher, which corresponds to 13.5, indicates an actual risk.
             shared_ptr<string> totalScore_ {};
           };
 
@@ -570,35 +570,35 @@ namespace Models
 
 
         protected:
-          // The absolute path of the package or file related to the vulnerability, which is used for Web-CMS or application vulnerability fix records. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.
+          // The absolute path of the package or file related to the vulnerability. This is used for Web-CMS and application vulnerability fix records. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.
           shared_ptr<string> absolutePath_ {};
-          // The name or alias of the vulnerability in the extended information. The semantics are the same as VulRecords.AliasName. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.
+          // The name or alias of the vulnerability within the extended information. The semantics are the same as those of VulRecords.AliasName. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.
           shared_ptr<string> aliasName_ {};
-          // The list of CVE IDs associated with the vulnerability, which are used as input for calculating the fix necessity.
+          // The list of CVE IDs associated with the vulnerability. These are the CVE inputs used to calculate the fix necessity.
           shared_ptr<vector<string>> cveList_ {};
-          // The description text of the vulnerability, such as the kernel version description. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.
+          // The description text of the vulnerability, such as the kernel version description. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.
           shared_ptr<string> description_ {};
-          // The verification signature or PoC echo text for emergency vulnerabilities. Shared schema key for emergency or application vulnerability scenarios: This key is usually not output for CVE records in this API.
+          // The verification signature or PoC echo text for emergency vulnerabilities. Shared schema key for emergency and application vulnerability scenarios: This key is typically not output for CVE records in this API.
           shared_ptr<string> emgProof_ {};
-          // The public IP address of the asset associated with the vulnerability, which is the original IP address reported by the collection agent. Shared schema key for application vulnerability scenarios: This key is usually not output for CVE records in this API.
+          // The public IP address of the asset associated with the vulnerability, which is the original IP address reported by the collection agent. Shared schema key for application vulnerability scenarios: This key is typically not output for CVE records in this API.
           shared_ptr<string> ip_ {};
-          // The timestamp when the vulnerability was last detected. This is a redundant field in the extended information, and the semantics are the same as VulRecords.LastTs. Unit: milliseconds. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.
+          // The timestamp when the vulnerability was last detected. This is a redundant field within the extended information, and the semantics are the same as those of VulRecords.LastTs. The value is in milliseconds. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.
           shared_ptr<int64_t> lastTs_ {};
-          // The score factor object for the vulnerability fix necessity. The total score is calculated as TotalScore = max(CVSS3 score × disclosure decay factor) × environment factor × asset importance factor.
+          // The score factor object for the vulnerability fix necessity. The total score is calculated as follows: TotalScore = max(CVSS3 score × disclosure decay factor) × environment factor × asset importance factor.
           shared_ptr<ExtendContentJson::Necessity> necessity_ {};
           // The name of the operating system. Valid values: debian, ubuntu, asia, rhel, redhat, centos, ali, neokylin, suse, aliyun, and alpine.
           shared_ptr<string> os_ {};
           // The description of the operating system version, such as CentOS major version 7.
           shared_ptr<string> osRelease_ {};
-          // The ID of the vulnerability record, which is the redundant primary key in the extended information. The semantics are the same as VulRecords.PrimaryId. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.
+          // The ID of the vulnerability record, which is a redundant primary key within the extended information. The semantics are the same as those of VulRecords.PrimaryId. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.
           shared_ptr<int64_t> primaryId_ {};
           // The list of vulnerable RPM packages. Each item includes the package name, version, path, hit details, and fix command.
           shared_ptr<vector<ExtendContentJson::RpmEntityList>> rpmEntityList_ {};
-          // The vulnerability status in string format. The enumeration semantics are the same as VulRecords.Status. Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.
+          // The vulnerability status in string format. The enumeration semantics are the same as those of VulRecords.Status. Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.
           shared_ptr<string> status_ {};
-          // The vulnerability tag in the extended information. The semantics are the same as VulRecords.Tag (oval or custom). Shared schema key: This key is usually not output for CVE records in this API. The example is provided only for reference of the field format.
+          // The vulnerability tag within the extended information. The semantics are the same as those of VulRecords.Tag (oval or custom). Shared schema key: This key is typically not output for CVE records in this API. The example is provided only for reference of the field format.
           shared_ptr<string> tag_ {};
-          // The vulnerability address, which is the target URL for application vulnerabilities. Shared schema key for application vulnerability scenarios: This key is usually not output for CVE records in this API.
+          // The vulnerability address, which is the target URL for application vulnerabilities. Shared schema key for application vulnerability scenarios: This key is typically not output for CVE records in this API.
           shared_ptr<string> target_ {};
         };
 
@@ -887,21 +887,21 @@ namespace Models
 
 
       protected:
-        // The alias of the vulnerability (title of the Security notices). If the requested language is Chinese (zh) and a Chinese risk description exists, the Chinese description overwrites this field. If no notice is available, the backoff is the "CVE ID: title" format.
+        // The alias of the vulnerability, which is the title of the Security notices. If the requested language is Chinese (zh) and a Chinese risk description exists, the Chinese description overwrites this field. If no advisory is available, the value backoffs to the "CVE ID: title" format.
         shared_ptr<string> aliasName_ {};
-        // The Security Center authorization version bound to the asset. Valid values:
+        // The Security Center authorization edition bound to the asset. Valid values:
         // - **1**: Free Edition.
         // - **6**: Anti-virus Edition.
-        // - **5**: Advanced Edition.
+        // - **5**: Premium Edition.
         // - **3**: Enterprise Edition.
         // - **7**: Ultimate Edition.
         // - **8**: Multi-edition.
-        // - **10**: Value-added service edition (purchased separately).
+        // - **10**: Value-added Service Edition.
         // - **33**: Free Enterprise Edition.
         shared_ptr<string> authVersion_ {};
         // Indicates whether the asset is bound to an authorization. Valid values:
         // - **true**: Bound.
-        // - **false**: Not bound. The authorization is not purchased.
+        // - **false**: Unbound. The authorization is not purchased.
         shared_ptr<bool> bind_ {};
         // The extended information object of the vulnerability, which is parsed from the extended content string of the vulnerability record. For CVE records, the content includes the list of CVE IDs (CveList), the list of vulnerable RPM packages (RpmEntityList), operating system information, and the fix necessity score factors (Necessity).
         shared_ptr<VulRecords::ExtendContentJson> extendContentJson_ {};
@@ -909,7 +909,7 @@ namespace Models
         shared_ptr<int64_t> firstTs_ {};
         // The ID of the group to which the asset belongs.
         shared_ptr<int32_t> groupId_ {};
-        // The image information (image repository address:tag). This field is not populated and remains empty for the CVE (host Linux software vulnerability) path of this API. The example is provided only for reference of the field format.
+        // The image information in the format of image repository address:tag. This field is not populated for the CVE (host Linux software vulnerability) path of this API and is always empty. The example is provided only for reference of the field format.
         shared_ptr<string> image_ {};
         // The ID of the asset instance, which is the ECS instance ID.
         shared_ptr<string> instanceId_ {};
@@ -933,20 +933,20 @@ namespace Models
         shared_ptr<int64_t> lastTs_ {};
         // The timestamp when the vulnerability status was modified. The value is a UNIX timestamp in milliseconds.
         shared_ptr<int64_t> modifyTs_ {};
-        // The vulnerability name, which is the OVAL definition ID, in the format of oval:com.redhat.rhsa:def:YYYYNNNN.
+        // The vulnerability name, which is the OVAL definition ID. The format is similar to oval:com.redhat.rhsa:def:YYYYNNNN.
         shared_ptr<string> name_ {};
-        // The namespace (image or Kubernetes module vulnerability scenarios). This field is not populated and remains empty for the CVE (host Linux software vulnerability) path of this API. The example is provided only for reference of the field format.
+        // The namespace in image or Kubernetes module vulnerability scenarios. This field is not populated for the CVE (host Linux software vulnerability) path of this API and is always empty. The example is provided only for reference of the field format.
         shared_ptr<string> namespace_ {};
         // The necessity level for fixing the vulnerability. Valid values:
-        // - **asap**: High. Fix the vulnerability as soon as possible.
-        // - **later**: Medium. The fix can be delayed.
-        // - **nntf**: Low. The fix is not required for now.
+        // - **asap**: High-priority vulnerability.
+        // - **later**: Medium-priority vulnerability.
+        // - **nntf**: Low-priority vulnerability.
         shared_ptr<string> necessity_ {};
         // Indicates whether the Security Center agent on the asset is online. Valid values:
         // - **true**: Online.
         // - **false**: Offline.
         shared_ptr<bool> online_ {};
-        // The name of the operating system of the asset, such as CentOS 7.2 64-bit.
+        // The name of the asset operating system, such as CentOS 7.2 64-bit.
         shared_ptr<string> osName_ {};
         // The operating system type of the asset. Note that the field name may be misleading, as it represents the system type rather than the version number. Valid values:
         // - **linux**: Linux.
@@ -954,19 +954,19 @@ namespace Models
         shared_ptr<string> osVersion_ {};
         // The ID of the vulnerability record, which is the primary key of the vulnerability record table.
         shared_ptr<int64_t> primaryId_ {};
-        // The percentage of the vulnerability fix progress. Valid values: 0 to 100. The value is 0 when the status is Fixing or Verifying (status 4 or 6) and an active fix batch exists. Otherwise, the value increases linearly from 0 to 99 in 8-minute windows starting from the time the status was modified. The value is always 100 for other statuses.
+        // The percentage of the vulnerability fix progress. Valid values range from 0 to 100. The value is 0 when the status is Fixing or Verifying (status 4 or 6) and an active fix batch exists. Otherwise, the value increases linearly from 0 to 99 in 8-minute windows starting from the time the status was modified. The value is always 100 for other statuses.
         shared_ptr<int32_t> progress_ {};
         // Specifies whether the vulnerability rule supports Runtime Application Self-Protection (RASP) real-time protection. Valid values:
         // - **1**: Supported.
         // - **0**: Not supported.
         // This field is not populated for the CVE vulnerability path in this API and is always the default value 0.
         shared_ptr<int32_t> raspDefend_ {};
-        // The real-time Defense mode pattern of the RASP client. Valid values:
+        // The real-time Defense mode of the RASP client. Valid values:
         // - **0**: Unprotected.
-        // - **1**: monitoring.
+        // - **1**: Monitoring.
         // - **2**: Block.
         // - **3**: Disabled.
-        // This field has no padding for the CVE (host Linux software vulnerability) path in this API and is always empty. The example is provided only for reference of the field format.
+        // No padding is applied to this field for the CVE (host Linux software vulnerability) path in this API, and it is always empty. The example is provided only for reference of the field pattern.
         shared_ptr<int32_t> raspStatus_ {};
         // Indicates whether the vulnerability poses a real risk. Valid values:
         // - **true**: Yes. The vulnerability is not an image vulnerability and the fix priority score is greater than or equal to 13.5.
@@ -976,13 +976,13 @@ namespace Models
         shared_ptr<string> regionId_ {};
         // The list of CVE IDs associated with the vulnerability. Multiple IDs are separated by commas (,).
         shared_ptr<string> related_ {};
-        // The timestamp when the vulnerability was fixed. The value is a UNIX timestamp in milliseconds. This field is available only when the fix is initiated from the console.
+        // The timestamp when the vulnerability was fixed. The value is a UNIX timestamp in milliseconds. This field is populated only when the fix is initiated from the console.
         shared_ptr<int64_t> repairTs_ {};
-        // The return code of the fix operation. A value of **0** indicates a successful fix. A non-zero value indicates a failure code. Known failure codes: 202 (check timeout), 8038 or 9003 (version mismatch), 9000 (incomplete fix information), 9001 (package not ready), 9002 (execution timeout), 9004 (communication failure), 9005 (system version too low), 9006 (fix exception), 9007 (retry timeout), and 9008 (RPM collection timeout). The pre-check success code is 8888. The pre_ prefix is removed during display.
+        // The return code of the fix operation. A value of **0** indicates a successful fix. A non-zero value indicates a failure code. Known failure codes include: 202 (check timeout), 8038 or 9003 (version mismatch), 9000 (incomplete fix information), 9001 (package not ready), 9002 (execution timeout), 9004 (communication failure), 9005 (system version too low), 9006 (fix exception), 9007 (retry timeout), and 9008 (RPM collection timeout). The pre-check success code is 8888. The pre_ prefix is removed during display.
         shared_ptr<string> resultCode_ {};
-        // The return message of the fix operation, which corresponds to ResultCode, such as timeout.
+        // The return message of the fix operation, which corresponds to the ResultCode. Example: timeout.
         shared_ptr<string> resultMessage_ {};
-        // The vulnerability rule tag, such as **AI** (AI component vulnerabilities). This field is not populated and remains empty for the CVE (host Linux software vulnerability) path of this API. The example is provided only for reference of the field format.
+        // The vulnerability rule tag, such as **AI** (AI component vulnerabilities). This field is not populated for the CVE (host Linux software vulnerability) path of this API and is always empty. The example is provided only for reference of the field format.
         shared_ptr<string> ruleTag_ {};
         // The vulnerability status. This API returns only the following valid values:
         // - **1**: Unfixed.
@@ -992,12 +992,12 @@ namespace Models
         // - **7**: Fixed.
         // - **8**: Fixed and pending restart.
         shared_ptr<int32_t> status_ {};
-        // The vulnerability label (source of the matching pattern). Valid values:
-        // - **oval**: system vulnerability matched by the OVAL pattern.
-        // - **custom**: Vulnerabilities matched by the custom pattern.
-        // This field can be empty for other sources or historical data.
+        // The vulnerability label, which indicates the source of the matching pattern. Valid values:
+        // - **oval**: system vulnerability matched by using the OVAL pattern.
+        // - **custom**: Vulnerabilities matched by using the custom pattern.
+        // This field can be empty for vulnerabilities from other sources or historical data.
         shared_ptr<string> tag_ {};
-        // The vulnerability type. This API always returns **cve** (Linux software vulnerability).
+        // The vulnerability type. This value is fixed as **cve** (Linux software vulnerability) for this API.
         shared_ptr<string> type_ {};
         // The UUID of the asset instance (server), which is the same as the Uuid request parameter.
         shared_ptr<string> uuid_ {};
@@ -1070,11 +1070,11 @@ namespace Models
       protected:
         // The actual number of vulnerability entries returned on the current page.
         shared_ptr<int32_t> count_ {};
-        // The page number of the current page. Pages start from 1. Default value: 1. The value is 0 in scenarios with empty results, such as no matching vulnerability IDs.
+        // The page number of the current page. Pages start from 1. Default value: 1. The value is 0 in empty result scenarios, such as when no matching vulnerability IDs are found.
         shared_ptr<int32_t> currentPage_ {};
-        // The token for the next page. It is returned when the current page is full and is the DES-encrypted ciphertext (in hexadecimal format) of the ID (PrimaryId) of the last vulnerability record on the current page. An empty value is returned if the page is not full or the list is empty. Note: The NextToken request parameter of this API is reserved and not consumed. This output value cannot be used for further pagination in this API. Use CurrentPage and PageSize for pagination.
+        // The token for the next page. This token is returned when the current page is full and is the DES-encrypted ciphertext (in hexadecimal format) of the ID (PrimaryId) of the last vulnerability record on the current page. An empty value is returned if the page is not full or the list is empty. Note: The NextToken request parameter for this API is reserved and not consumed. This output value cannot be used for further pagination in this API. Use CurrentPage and PageSize for pagination.
         shared_ptr<string> nextToken_ {};
-        // The number of vulnerability entries displayed per page during paging in a paged query. Default value: 20. Maximum value: 1000.
+        // The number of vulnerability entries displayed per page during a paging query. Default value: 20. Maximum value: 1000.
         shared_ptr<int32_t> pageSize_ {};
         // The total number of vulnerabilities that meet the query conditions.
         shared_ptr<int32_t> totalCount_ {};
@@ -1101,9 +1101,9 @@ namespace Models
 
 
     protected:
-      // The pagination information object. Fields may be empty in scenarios with empty results, such as no matching batches or an empty Uuid.
+      // The pagination information object. Fields may be empty in scenarios with no results, such as when no matching batches are found or the Uuid is empty.
       shared_ptr<Data::PageInfo> pageInfo_ {};
-      // The list of vulnerability records. Each item represents a CVE (Linux software) vulnerability record for the server, including the status, fix progress, fix necessity, extended information, and machine and container information. It only includes vulnerabilities covered by automatic fix batches and with a status of 1, 2, 4, 6, 7, or 8.
+      // The list of vulnerability records. Each item represents a CVE (Linux software) vulnerability record for the server, including the status, fix progress, fix necessity, extended information, and server and container information. This list includes only vulnerabilities covered by automatic fix batches and with a status of 1, 2, 4, 6, 7, or 8.
       shared_ptr<vector<Data::VulRecords>> vulRecords_ {};
     };
 
@@ -1140,11 +1140,11 @@ namespace Models
 
 
   protected:
-    // The result code. A value of **200** indicates success, and any other value indicates failure. You can use this field to determine the cause of the failure.
+    // The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
     shared_ptr<string> code_ {};
-    // The returned data object, which contains pagination information (PageInfo) and a list of vulnerability records (VulRecords).
+    // The data object returned in the response, which includes pagination information (PageInfo) and a list of vulnerability records (VulRecords).
     shared_ptr<DescribeAutoFixVulListResponseBody::Data> data_ {};
-    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
+    // The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the API call is successful. Valid values:
     // - **true**: The API call is successful.

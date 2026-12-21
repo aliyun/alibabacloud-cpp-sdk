@@ -71,8 +71,8 @@ namespace Models
 
 
   protected:
-    // The Alibaba Cloud account ID of the member accounts in the resource folder.
-    // >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    // The ID of the Alibaba Cloud account to which the member accounts of the resource folder belong.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of task IDs.
     shared_ptr<vector<string>> taskIds_ {};
@@ -80,7 +80,7 @@ namespace Models
     shared_ptr<vector<string>> types_ {};
     // The UUID of the server to query.
     // 
-    // This parameter is required. If this parameter is not specified, the API returns HTTP 503 with the error code ServiceUnavailable.
+    // This parameter is required. If this parameter is not provided, the API returns HTTP 503 with the error code ServiceUnavailable.
     shared_ptr<string> uuid_ {};
   };
 

@@ -38,10 +38,7 @@ namespace Models
 
 
   protected:
-    // ```
-    // http(s)://[Endpoint]/?Action=DescribeSasAssetStatisticsColumn
-    // &<Common request parameters>
-    // ```
+    // The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves it.
     shared_ptr<string> sourceIp_ {};
   };
 

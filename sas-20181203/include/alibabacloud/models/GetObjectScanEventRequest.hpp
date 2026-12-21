@@ -48,12 +48,11 @@ namespace Models
 
 
   protected:
-    // The ID of the alert event.
+    // The event ID.
     shared_ptr<string> eventId_ {};
-    // The language of the content in the request and response. Default value: **zh**. Valid values:
+    // Specifies the language for the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese.
-    // 
     // - **en**: English.
     shared_ptr<string> lang_ {};
   };

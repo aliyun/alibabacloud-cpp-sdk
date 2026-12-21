@@ -75,13 +75,13 @@ namespace Models
 
 
   protected:
-    // The instance ID used for exact match filtering. If you do not specify this parameter, all matched instances are returned.
+    // The instance ID for exact filtering. If you do not specify this parameter, all matched instances are returned.
     shared_ptr<string> clawId_ {};
-    // The current page number. Default value: 1. Note: The server currently only echoes this value and does not actually paginate the list.
+    // The page number. Default value: 1. Note: The server currently only echoes this value and does not actually paginate the list.
     shared_ptr<int32_t> currentPage_ {};
-    // A reserved parameter. The server does not use this parameter in the current version, and specifying it does not take effect.
+    // A reserved parameter. The current version of the server does not use this parameter. Specifying this parameter does not take effect.
     shared_ptr<string> lang_ {};
-    // The number of entries per page. Default value: 20. Note: The server currently only echoes this value and does not actually paginate the list. All matched instances are returned.
+    // The number of entries to return on each page. Default value: 20. Note: The server currently only echoes this value and does not actually paginate the list. All matched instances are returned.
     shared_ptr<int32_t> pageSize_ {};
     // The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves it.
     shared_ptr<string> sourceIp_ {};
