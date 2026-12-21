@@ -246,15 +246,15 @@ namespace Models
 
 
         protected:
-          // The UID of the source account.
+          // The UID of the log source account.
           shared_ptr<int64_t> accountId_ {};
-          // The name of the member account.
+          // The name of the member accounts.
           shared_ptr<string> accountName_ {};
-          // Indicates whether the account is a delegated administrator (DA) or the main account.
+          // Indicates whether the account is a delegated administrator (DA) or the primary account.
           shared_ptr<bool> isDaAccount_ {};
           // The status of the delivery switch: enable or disable.
           shared_ptr<string> logDeliveryStatus_ {};
-          // The last update time of the delivery status.
+          // The time when the account delivery status was last updated. The time is in ISO 8601 format. For example, the Z in 2026-10-19T14:00:00Z indicates UTC.
           // 
           // Use the UTC time format: yyyy-MM-ddTHH:mmZ
           shared_ptr<string> logDeliveryUpdateTime_ {};
@@ -358,9 +358,9 @@ namespace Models
 
 
       protected:
-        // The multi-account SAS log delivery details.
+        // The details of multi-account Security Center log delivery.
         shared_ptr<vector<SasLogStores::AccountDeliveries>> accountDeliveries_ {};
-        // The status of the automatic index discovery switch for the Logstore. This parameter is queried only when the WithAutoKeyDetect request parameter is set to true. If it cannot be read, null is returned.
+        // The status of the automatic index discovery switch for the Logstore. This parameter is queried only when the WithAutoKeyDetect request parameter is set to true. If the value cannot be read, null is returned.
         shared_ptr<bool> autoKeyDetect_ {};
         // The log code.
         shared_ptr<string> logCode_ {};
@@ -368,19 +368,19 @@ namespace Models
         // - host: Host logs.
         // - security: Security logs.
         shared_ptr<string> logDeliveryGroup_ {};
-        // Specifies whether you are allowed to toggle the log delivery switch. Delivery is unavailable if the service is not purchased. Valid values:
+        // Specifies whether you are allowed to operate the log delivery switch. Log delivery is unavailable if the service is not purchased. Valid values:
         // - allow: Allowed.
         // - deny: Not allowed.
         shared_ptr<string> logDeliveryPermission_ {};
         // The log delivery status. Valid values:
-        // - enable: Delivery is enabled for the log.
-        // - disable: Delivery is disabled for the log.
+        // - enable: Log delivery is enabled.
+        // - disable: Log delivery is disabled.
         shared_ptr<string> logDeliveryStatus_ {};
         // The time of the last log delivery operation. The format is YYYY-MM-DDTHH:mm:ss.
         shared_ptr<string> logDeliveryUpdateTime_ {};
-        // The log name.
+        // The name of the log.
         shared_ptr<string> logName_ {};
-        // The default log query conditions. When multiple logs are stored in a single Logstore, you must use log query conditions to query a specific log.
+        // The default log query conditions. When multiple logs are stored in the same Logstore, you must use query conditions to perform a single log query.
         shared_ptr<string> logSearchConditions_ {};
         // Indicates whether the Logstore where the log is stored exists. Valid values:
         // - true: Exists.
@@ -552,7 +552,7 @@ namespace Models
         shared_ptr<int32_t> detectionRuleReferenceCount_ {};
         // The list of products that reference the normalized dataset in the Threat Analysis integration center.
         shared_ptr<vector<string>> detectionRuleReferenceProductIds_ {};
-        // The query statement used to query log types in the normalized dataset.
+        // The query statement for querying log types in the normalized dataset.
         shared_ptr<string> logSearchConditions_ {};
         // The Logstore in Threat Analysis that stores normalized logs.
         shared_ptr<string> logStoreName_ {};
@@ -629,13 +629,13 @@ namespace Models
 
 
       protected:
-        // The status of the automatic index discovery switch for the Logstore. This parameter is queried only when the WithAutoKeyDetect request parameter is set to true. If it cannot be read, null is returned.
+        // The status of the automatic index discovery switch for the Logstore. This parameter is queried only when the WithAutoKeyDetect request parameter is set to true. If the value cannot be read, null is returned.
         shared_ptr<bool> autoKeyDetect_ {};
         // Indicates whether the normalized Logstore exists.
         shared_ptr<bool> logStoreExisted_ {};
         // The name of the Logstore that stores normalized data.
         shared_ptr<string> logStoreName_ {};
-        // The storage duration for normalized data.
+        // The storage duration of normalized data.
         shared_ptr<int32_t> logStoreTtl_ {};
         // The used capacity of hot storage.
         shared_ptr<double> usedCapacity_ {};
@@ -765,7 +765,7 @@ namespace Models
             shared_ptr<string> accountId_ {};
             // A reserved field. The cause of historical delivery failures is not returned.
             shared_ptr<string> errorCode_ {};
-            // The last successfully saved log delivery status of the source account. RUNNING indicates running, and STOPPED indicates stopped. This status does not represent the real-time arrival of current logs.
+            // The last successfully saved log delivery status of the source account. RUNNING indicates that the delivery is running, and STOPPED indicates that the delivery is stopped. This status does not represent the real-time arrival of current logs.
             shared_ptr<string> status_ {};
             // The update time of the last successfully saved delivery status for the source account. The value is a UNIX timestamp in milliseconds.
             shared_ptr<int64_t> updateTime_ {};
@@ -806,7 +806,7 @@ namespace Models
 
 
         protected:
-          // Specifies whether to automatically include newly managed accounts in the delivery scope of this log type.
+          // Specifies whether to automatically include newly managed accounts in the delivery scope for this log type.
           shared_ptr<bool> autoIncludeNewAccounts_ {};
           // The list of delivery statuses returned by source account for this log type.
           shared_ptr<vector<Types::Executions>> executions_ {};
@@ -981,9 +981,9 @@ namespace Models
         shared_ptr<bool> initialized_ {};
         // Indicates whether the prerequisite for account management required for multi-account delivery is enabled.
         shared_ptr<bool> prerequisiteEnabled_ {};
-        // The destination Simple Log Service project for multi-account log delivery.
+        // The target Simple Log Service project for multi-account log delivery.
         shared_ptr<string> targetProject_ {};
-        // The destination region ID for multi-account log delivery.
+        // The target region ID for multi-account log delivery.
         shared_ptr<string> targetRegion_ {};
         // The list of delivery scopes and delivery statuses configured by log type.
         shared_ptr<vector<DeliverySettings::Types>> types_ {};
@@ -1130,39 +1130,39 @@ namespace Models
     protected:
       // The amount of cold storage used for user logs.
       shared_ptr<double> coldStorageUsedCapacity_ {};
-      // The storage region for user-side logs.
+      // The storage region of user-side logs.
       shared_ptr<string> dataStorageRegionId_ {};
-      // Specifies whether the storage region can be modified. By default, the region cannot be modified. To reset the region, contact the product manager. The region can be reset only once. Valid values:
+      // Specifies whether the storage region can be modified. By default, the region cannot be modified. Contact the product manager to reset the region. The region can be reset only once. Valid values:
       // - allow: The region can be modified.
       // - deny: The region cannot be modified.
       shared_ptr<string> dataStorageRegionPermission_ {};
-      // The storage capacity purchased in subscription scenarios.
+      // The purchased storage capacity in subscription scenarios.
       shared_ptr<int64_t> dataStorageTotalCapacity_ {};
       // The storage capacity used in user log management.
       shared_ptr<double> dataStorageUsedCapacity_ {};
-      // The storage usage details for the log management user.
+      // The details of storage used by the log management user.
       shared_ptr<string> dataStorageUsedCapacityDetail_ {};
       // The multi-account delivery settings for Security Center native logs and the delivery status of each source account.
       shared_ptr<Data::DeliverySettings> deliverySettings_ {};
-      // The cause of the failure to read the multi-account delivery settings.
+      // The reason why the multi-account delivery settings failed to be read.
       shared_ptr<string> deliverySettingsError_ {};
       // The name of the Simple Log Service project that stores user logs.
       shared_ptr<string> logProject_ {};
       // The status of the log project.
       shared_ptr<string> logProjectState_ {};
-      // Indicates whether the status of the log project can be changed.
+      // Specifies whether the log project status can be changed.
       shared_ptr<bool> logProjectStateChangeAllowed_ {};
       // Indicates whether Simple Log Service is disabled.
       shared_ptr<bool> logServiceDisabled_ {};
-      // The Logstore details for normalized data.
+      // The Logstore details of normalized data.
       shared_ptr<vector<Data::NormalizationLogStores>> normalizationLogStores_ {};
       // The details of normalized datasets.
       shared_ptr<vector<Data::NormalizationLogViews>> normalizationLogViews_ {};
       // The list of record Logstores.
       shared_ptr<vector<Data::RecordLogStores>> recordLogStores_ {};
-      // The storage details of raw logs in Security Center.
+      // The storage details of raw logs from Security Center.
       shared_ptr<vector<Data::SasLogStores>> sasLogStores_ {};
-      // The list of SIEM V1 legacy Logstores.
+      // The list of legacy SIEM V1 Logstores.
       shared_ptr<vector<Data::UnusedLogStores>> unusedLogStores_ {};
     };
 

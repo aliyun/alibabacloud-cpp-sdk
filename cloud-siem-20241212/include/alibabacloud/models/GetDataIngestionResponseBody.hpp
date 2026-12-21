@@ -244,16 +244,16 @@ namespace Models
       shared_ptr<string> dataIngestionId_ {};
       // The data ingestion mode. Valid values:
       // - realtime
-      // - scan.
+      // - scan
       shared_ptr<string> dataIngestionMode_ {};
       // Specifies whether the data ingestion mode can be edited.
       shared_ptr<bool> dataIngestionModeEditable_ {};
       // The data ingestion state. Valid values:
       // - ingested
       // - uningested
-      // - abnormal.
+      // - abnormal
       shared_ptr<string> dataIngestionState_ {};
-      // The status code for the abnormal data ingestion state.
+      // The state code for the abnormal data ingestion.
       shared_ptr<string> dataIngestionStateCode_ {};
       // The accessed state of the data ingestion. Valid values:
       // - enabled: Enabled.
@@ -263,7 +263,7 @@ namespace Models
       shared_ptr<string> dataIngestionTemplateId_ {};
       // The data ingestion type. Valid values:
       // - preset
-      // - custom.
+      // - custom
       shared_ptr<string> dataIngestionType_ {};
       // Specifies whether the data source can be edited.
       shared_ptr<bool> dataSourceEditable_ {};

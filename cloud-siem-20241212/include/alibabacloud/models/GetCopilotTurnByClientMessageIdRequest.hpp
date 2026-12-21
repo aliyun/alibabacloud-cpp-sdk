@@ -83,7 +83,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> conversationId_ {};
-    // The language of the returned message. Valid values:
+    // The language of the response message. Valid values:
     // - **zh** (default): Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};

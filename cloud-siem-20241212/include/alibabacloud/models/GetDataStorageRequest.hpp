@@ -70,15 +70,15 @@ namespace Models
     // - **zh** (default): Chinese.
     // - **en**: English.
     // 
-    // Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
+    // Note: This parameter is required in actual calls. If it is not provided, the service returns a 400 error "The specified Lang can not be empty.". Explicitly pass the language code.
     shared_ptr<string> lang_ {};
-    // The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are deployed. Valid values:
-    // - cn-hangzhou: Assets are located in the Chinese mainland.
-    // - ap-southeast-1: Assets are located outside China.
+    // The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: The assets are located in the Chinese mainland.
+    // - ap-southeast-1: The assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The ID of the user whose perspective the administrator switches to.
+    // The ID of the user whose perspective the administrator assumes.
     shared_ptr<int64_t> roleFor_ {};
-    // Specifies whether to query the status of the automatic discovery index switch for the Logstore. By default, the switch is not queried. If this parameter is set to true, the system queries the switch status for Security Center native logs and standardized Logstores.
+    // Specifies whether to query the status of the automatic discovery index for the Logstore. By default, this is not queried. If set to true, the switch status of Security Center native logs and standardized Logstores is queried.
     shared_ptr<bool> withAutoKeyDetect_ {};
   };
 

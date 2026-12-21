@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the data connector.
+    // The ID of the collector.
     shared_ptr<string> dataConnectorId_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

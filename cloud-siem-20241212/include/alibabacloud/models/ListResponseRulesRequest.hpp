@@ -18,8 +18,11 @@ namespace Models
       DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ReadOnly, readOnly_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(ResponseActionType, responseActionType_);
+      DARABONBA_PTR_TO_JSON(ResponseExecutionMode, responseExecutionMode_);
+      DARABONBA_PTR_TO_JSON(ResponseRuleId, responseRuleId_);
       DARABONBA_PTR_TO_JSON(ResponseRuleName, responseRuleName_);
       DARABONBA_PTR_TO_JSON(ResponseRuleStatus, responseRuleStatus_);
       DARABONBA_PTR_TO_JSON(ResponseRuleType, responseRuleType_);
@@ -33,8 +36,11 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ReadOnly, readOnly_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(ResponseActionType, responseActionType_);
+      DARABONBA_PTR_FROM_JSON(ResponseExecutionMode, responseExecutionMode_);
+      DARABONBA_PTR_FROM_JSON(ResponseRuleId, responseRuleId_);
       DARABONBA_PTR_FROM_JSON(ResponseRuleName, responseRuleName_);
       DARABONBA_PTR_FROM_JSON(ResponseRuleStatus, responseRuleStatus_);
       DARABONBA_PTR_FROM_JSON(ResponseRuleType, responseRuleType_);
@@ -54,9 +60,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->lang_ == nullptr
-        && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->regionId_ == nullptr
-        && this->responseActionType_ == nullptr && this->responseRuleName_ == nullptr && this->responseRuleStatus_ == nullptr && this->responseRuleType_ == nullptr && this->responseTriggerType_ == nullptr
-        && this->roleFor_ == nullptr && this->roleType_ == nullptr; };
+        && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->readOnly_ == nullptr
+        && this->regionId_ == nullptr && this->responseActionType_ == nullptr && this->responseExecutionMode_ == nullptr && this->responseRuleId_ == nullptr && this->responseRuleName_ == nullptr
+        && this->responseRuleStatus_ == nullptr && this->responseRuleType_ == nullptr && this->responseTriggerType_ == nullptr && this->roleFor_ == nullptr && this->roleType_ == nullptr; };
     // lang Field Functions 
     bool hasLang() const { return this->lang_ != nullptr;};
     void deleteLang() { this->lang_ = nullptr;};
@@ -92,6 +98,13 @@ namespace Models
     inline ListResponseRulesRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // readOnly Field Functions 
+    bool hasReadOnly() const { return this->readOnly_ != nullptr;};
+    void deleteReadOnly() { this->readOnly_ = nullptr;};
+    inline bool getReadOnly() const { DARABONBA_PTR_GET_DEFAULT(readOnly_, false) };
+    inline ListResponseRulesRequest& setReadOnly(bool readOnly) { DARABONBA_PTR_SET_VALUE(readOnly_, readOnly) };
+
+
     // regionId Field Functions 
     bool hasRegionId() const { return this->regionId_ != nullptr;};
     void deleteRegionId() { this->regionId_ = nullptr;};
@@ -104,6 +117,20 @@ namespace Models
     void deleteResponseActionType() { this->responseActionType_ = nullptr;};
     inline string getResponseActionType() const { DARABONBA_PTR_GET_DEFAULT(responseActionType_, "") };
     inline ListResponseRulesRequest& setResponseActionType(string responseActionType) { DARABONBA_PTR_SET_VALUE(responseActionType_, responseActionType) };
+
+
+    // responseExecutionMode Field Functions 
+    bool hasResponseExecutionMode() const { return this->responseExecutionMode_ != nullptr;};
+    void deleteResponseExecutionMode() { this->responseExecutionMode_ = nullptr;};
+    inline string getResponseExecutionMode() const { DARABONBA_PTR_GET_DEFAULT(responseExecutionMode_, "") };
+    inline ListResponseRulesRequest& setResponseExecutionMode(string responseExecutionMode) { DARABONBA_PTR_SET_VALUE(responseExecutionMode_, responseExecutionMode) };
+
+
+    // responseRuleId Field Functions 
+    bool hasResponseRuleId() const { return this->responseRuleId_ != nullptr;};
+    void deleteResponseRuleId() { this->responseRuleId_ = nullptr;};
+    inline int64_t getResponseRuleId() const { DARABONBA_PTR_GET_DEFAULT(responseRuleId_, 0L) };
+    inline ListResponseRulesRequest& setResponseRuleId(int64_t responseRuleId) { DARABONBA_PTR_SET_VALUE(responseRuleId_, responseRuleId) };
 
 
     // responseRuleName Field Functions 
@@ -167,6 +194,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // Specifies whether to query only saved response rules. A value of true indicates a read-only query that does not trigger the initialization of preset rules. A value of false indicates a regular query. Default value: false. If you specify ResponseRuleId, you must set this parameter to true.
+    shared_ptr<bool> readOnly_ {};
     // The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
     // - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
     // - ap-southeast-1: Assets are located outside the Chinese mainland.
@@ -179,6 +208,10 @@ namespace Models
     // - deleteEventTag: Delete an event tag.
     // - alertWhitelist: Add an alert to the whitelist.
     shared_ptr<string> responseActionType_ {};
+    // Filters response rules by execution mode. EXECUTE indicates formal execution and includes legacy rules that do not have an execution mode configured. WATCH indicates observation only. If this parameter is not specified, response rules are not filtered by execution mode.
+    shared_ptr<string> responseExecutionMode_ {};
+    // The ID of the auto-response rule to query. The value must be a positive integer. If you specify this parameter, you must also set the ReadOnly Settings to true. If you do not specify this parameter, a paged query is performed based on other filter conditions by using paging.
+    shared_ptr<int64_t> responseRuleId_ {};
     // The name of the automatic response rule.
     shared_ptr<string> responseRuleName_ {};
     // The status of the automatic response rule. Valid values:

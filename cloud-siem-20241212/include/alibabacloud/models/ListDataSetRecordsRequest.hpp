@@ -146,32 +146,32 @@ namespace Models
     shared_ptr<string> dataSetId_ {};
     // The ID of the dataset record.
     shared_ptr<string> dataSetRecordId_ {};
-    // The fuzzy match filter for fields. The value is a JSON string. Example:
+    // The fuzzy match condition for fields, specified as a JSON string. Example:
     // {"field1":"value1","field2":"value2"}
     shared_ptr<string> filter_ {};
     // The language of the response message. Valid values:
     // - **zh** (default): Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of results to return per query when you use the NextToken parameter. Valid values: 1 to 100. Default value: 50.
+    // The maximum number of results to return for each query when the NextToken parameter is used. Valid values: 1 to 100. Default value: 50.
     shared_ptr<int32_t> maxResults_ {};
     // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
-    // The sort direction. Valid values:
-    // - desc (default)
-    // - asc
+    // The sort order. Valid values:
+    // - desc (default): Descending order.
+    // - asc: Ascending order.
     shared_ptr<string> order_ {};
     // The field by which to sort the results. Valid values:
-    // - updatetime (default)
-    // - createtime
+    // - updatetime (default): Update time.
+    // - createtime: Creation time.
     shared_ptr<string> orderField_ {};
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
-    // The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
-    // - cn-hangzhou: Assets are located in the Chinese mainland.
-    // - ap-southeast-1: Assets are located outside China.
+    // The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are deployed. Valid values:
+    // - cn-hangzhou: The assets are located in the Chinese mainland.
+    // - ap-southeast-1: The assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
     // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};

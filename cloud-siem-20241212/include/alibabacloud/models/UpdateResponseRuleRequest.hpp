@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ResponseActionConfig, responseActionConfig_);
       DARABONBA_PTR_TO_JSON(ResponseActionType, responseActionType_);
       DARABONBA_PTR_TO_JSON(ResponseExecutionCondition, responseExecutionCondition_);
+      DARABONBA_PTR_TO_JSON(ResponseExecutionMode, responseExecutionMode_);
       DARABONBA_PTR_TO_JSON(ResponseRuleId, responseRuleId_);
       DARABONBA_PTR_TO_JSON(ResponseRuleName, responseRuleName_);
       DARABONBA_PTR_TO_JSON(ResponseRulePriority, responseRulePriority_);
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ResponseActionConfig, responseActionConfig_);
       DARABONBA_PTR_FROM_JSON(ResponseActionType, responseActionType_);
       DARABONBA_PTR_FROM_JSON(ResponseExecutionCondition, responseExecutionCondition_);
+      DARABONBA_PTR_FROM_JSON(ResponseExecutionMode, responseExecutionMode_);
       DARABONBA_PTR_FROM_JSON(ResponseRuleId, responseRuleId_);
       DARABONBA_PTR_FROM_JSON(ResponseRuleName, responseRuleName_);
       DARABONBA_PTR_FROM_JSON(ResponseRulePriority, responseRulePriority_);
@@ -55,8 +57,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->lang_ == nullptr
         && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->regionId_ == nullptr && this->responseActionConfig_ == nullptr && this->responseActionType_ == nullptr
-        && this->responseExecutionCondition_ == nullptr && this->responseRuleId_ == nullptr && this->responseRuleName_ == nullptr && this->responseRulePriority_ == nullptr && this->responseRuleRemark_ == nullptr
-        && this->responseRuleStatus_ == nullptr && this->responseTriggerType_ == nullptr; };
+        && this->responseExecutionCondition_ == nullptr && this->responseExecutionMode_ == nullptr && this->responseRuleId_ == nullptr && this->responseRuleName_ == nullptr && this->responseRulePriority_ == nullptr
+        && this->responseRuleRemark_ == nullptr && this->responseRuleStatus_ == nullptr && this->responseTriggerType_ == nullptr; };
     // lang Field Functions 
     bool hasLang() const { return this->lang_ != nullptr;};
     void deleteLang() { this->lang_ = nullptr;};
@@ -104,6 +106,13 @@ namespace Models
     void deleteResponseExecutionCondition() { this->responseExecutionCondition_ = nullptr;};
     inline string getResponseExecutionCondition() const { DARABONBA_PTR_GET_DEFAULT(responseExecutionCondition_, "") };
     inline UpdateResponseRuleRequest& setResponseExecutionCondition(string responseExecutionCondition) { DARABONBA_PTR_SET_VALUE(responseExecutionCondition_, responseExecutionCondition) };
+
+
+    // responseExecutionMode Field Functions 
+    bool hasResponseExecutionMode() const { return this->responseExecutionMode_ != nullptr;};
+    void deleteResponseExecutionMode() { this->responseExecutionMode_ = nullptr;};
+    inline string getResponseExecutionMode() const { DARABONBA_PTR_GET_DEFAULT(responseExecutionMode_, "") };
+    inline UpdateResponseRuleRequest& setResponseExecutionMode(string responseExecutionMode) { DARABONBA_PTR_SET_VALUE(responseExecutionMode_, responseExecutionMode) };
 
 
     // responseRuleId Field Functions 
@@ -173,6 +182,8 @@ namespace Models
     shared_ptr<string> responseActionType_ {};
     // The trigger condition configuration of the rule.
     shared_ptr<string> responseExecutionCondition_ {};
+    // The execution mode of the response rule. EXECUTE indicates that the rule is executed. WATCH indicates that only matching results are recorded and no actions are executed. If this parameter is not specified, the original execution mode is retained. Disable the rule before you modify the rule content.
+    shared_ptr<string> responseExecutionMode_ {};
     // The ID of the automated response rule.
     shared_ptr<string> responseRuleId_ {};
     // The name of the automated response rule.

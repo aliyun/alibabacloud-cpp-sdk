@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The primary key value of the created record.
     shared_ptr<string> data_ {};
-    // The unique identifier of the request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

@@ -42,9 +42,9 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Cancels a specified conversation turn of the security operations agent and returns the status of the turn after the cancellation request is processed.
+ * @summary Cancels a specified conversation turn of the security operations agent and returns the turn status after the cancellation request is processed.
  *
- * @description Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId, and then call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.
+ * @description Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId. Then, call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.
  *
  * @param request CancelCopilotTurnRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -91,9 +91,9 @@ CancelCopilotTurnResponse Client::cancelCopilotTurnWithOptions(const CancelCopil
 }
 
 /**
- * @summary Cancels a specified conversation turn of the security operations agent and returns the status of the turn after the cancellation request is processed.
+ * @summary Cancels a specified conversation turn of the security operations agent and returns the turn status after the cancellation request is processed.
  *
- * @description Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId, and then call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.
+ * @description Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId. Then, call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.
  *
  * @param request CancelCopilotTurnRequest
  * @return CancelCopilotTurnResponse
@@ -523,10 +523,9 @@ CreateCopilotConversationResponse Client::createCopilotConversation(const Create
 }
 
 /**
- * @summary Creates a data connector.
+ * @summary Creates a collector.
  *
- * @description Notifications are subject to frequency and time limits.
- * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+ * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
  *
  * @param request CreateDataConnectorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -609,10 +608,9 @@ CreateDataConnectorResponse Client::createDataConnectorWithOptions(const CreateD
 }
 
 /**
- * @summary Creates a data connector.
+ * @summary Creates a collector.
  *
- * @description Notifications are subject to frequency and time limits.
- * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+ * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
  *
  * @param request CreateDataConnectorRequest
  * @return CreateDataConnectorResponse
@@ -1638,6 +1636,10 @@ CreateResponseRuleResponse Client::createResponseRuleWithOptions(const CreateRes
 
   if (!!request.hasResponseExecutionCondition()) {
     body["ResponseExecutionCondition"] = request.getResponseExecutionCondition();
+  }
+
+  if (!!request.hasResponseExecutionMode()) {
+    body["ResponseExecutionMode"] = request.getResponseExecutionMode();
   }
 
   if (!!request.hasResponseRuleName()) {
@@ -3037,9 +3039,9 @@ GetCopilotConversationResponse Client::getCopilotConversation(const GetCopilotCo
 }
 
 /**
- * @summary Retrieves the conversation turn status of the Security Operations agent.
+ * @summary Retrieves the status of a security operations agent conversation turn.
  *
- * @description Queries a specified Security Operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.
+ * @description Queries a specified security operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.
  *
  * @param request GetCopilotTurnRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3086,9 +3088,9 @@ GetCopilotTurnResponse Client::getCopilotTurnWithOptions(const GetCopilotTurnReq
 }
 
 /**
- * @summary Retrieves the conversation turn status of the Security Operations agent.
+ * @summary Retrieves the status of a security operations agent conversation turn.
  *
- * @description Queries a specified Security Operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.
+ * @description Queries a specified security operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.
  *
  * @param request GetCopilotTurnRequest
  * @return GetCopilotTurnResponse
@@ -3101,7 +3103,7 @@ GetCopilotTurnResponse Client::getCopilotTurn(const GetCopilotTurnRequest &reque
 /**
  * @summary Queries the details of the security operations agent conversation turn based on the conversation ID and client message ID.
  *
- * @description Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate a conversation. The ClientMessageId is specified by the client when initiating the conversation.
+ * @description Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate the conversation. The ClientMessageId is specified by the client when initiating the conversation.
  *
  * @param request GetCopilotTurnByClientMessageIdRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3150,7 +3152,7 @@ GetCopilotTurnByClientMessageIdResponse Client::getCopilotTurnByClientMessageIdW
 /**
  * @summary Queries the details of the security operations agent conversation turn based on the conversation ID and client message ID.
  *
- * @description Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate a conversation. The ClientMessageId is specified by the client when initiating the conversation.
+ * @description Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate the conversation. The ClientMessageId is specified by the client when initiating the conversation.
  *
  * @param request GetCopilotTurnByClientMessageIdRequest
  * @return GetCopilotTurnByClientMessageIdResponse
@@ -3217,7 +3219,7 @@ GetDataBatchIngestionResponse Client::getDataBatchIngestion(const GetDataBatchIn
 /**
  * @summary Retrieves the details of a data connector.
  *
- * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+ * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
  *
  * @param request GetDataConnectorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3266,7 +3268,7 @@ GetDataConnectorResponse Client::getDataConnectorWithOptions(const GetDataConnec
 /**
  * @summary Retrieves the details of a data connector.
  *
- * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+ * @description Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
  *
  * @param request GetDataConnectorRequest
  * @return GetDataConnectorResponse
@@ -3277,9 +3279,9 @@ GetDataConnectorResponse Client::getDataConnector(const GetDataConnectorRequest 
 }
 
 /**
- * @summary Queries data ingestion details.
+ * @summary Queries the details of a data ingestion.
  *
- * @description Queries data ingestion details based on the data ingestion ID.
+ * @description Queries the details of a data ingestion based on the data ingestion ID.
  *
  * @param request GetDataIngestionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3322,9 +3324,9 @@ GetDataIngestionResponse Client::getDataIngestionWithOptions(const GetDataIngest
 }
 
 /**
- * @summary Queries data ingestion details.
+ * @summary Queries the details of a data ingestion.
  *
- * @description Queries data ingestion details based on the data ingestion ID.
+ * @description Queries the details of a data ingestion based on the data ingestion ID.
  *
  * @param request GetDataIngestionRequest
  * @return GetDataIngestionResponse
@@ -3335,9 +3337,9 @@ GetDataIngestionResponse Client::getDataIngestion(const GetDataIngestionRequest 
 }
 
 /**
- * @summary Queries the details of user logs in Log Management.
+ * @summary Retrieves the details of user logs in log management.
  *
- * @description Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.
+ * @description Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API as is. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is a string. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.
  *
  * @param request GetDataStorageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3380,9 +3382,9 @@ GetDataStorageResponse Client::getDataStorageWithOptions(const GetDataStorageReq
 }
 
 /**
- * @summary Queries the details of user logs in Log Management.
+ * @summary Retrieves the details of user logs in log management.
  *
- * @description Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.
+ * @description Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API as is. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is a string. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.
  *
  * @param request GetDataStorageRequest
  * @return GetDataStorageResponse
@@ -6302,12 +6304,24 @@ ListResponseRulesResponse Client::listResponseRulesWithOptions(const ListRespons
     body["PageSize"] = request.getPageSize();
   }
 
+  if (!!request.hasReadOnly()) {
+    body["ReadOnly"] = request.getReadOnly();
+  }
+
   if (!!request.hasRegionId()) {
     body["RegionId"] = request.getRegionId();
   }
 
   if (!!request.hasResponseActionType()) {
     body["ResponseActionType"] = request.getResponseActionType();
+  }
+
+  if (!!request.hasResponseExecutionMode()) {
+    body["ResponseExecutionMode"] = request.getResponseExecutionMode();
+  }
+
+  if (!!request.hasResponseRuleId()) {
+    body["ResponseRuleId"] = request.getResponseRuleId();
   }
 
   if (!!request.hasResponseRuleName()) {
@@ -8539,6 +8553,10 @@ UpdateResponseRuleResponse Client::updateResponseRuleWithOptions(const UpdateRes
 
   if (!!request.hasResponseExecutionCondition()) {
     body["ResponseExecutionCondition"] = request.getResponseExecutionCondition();
+  }
+
+  if (!!request.hasResponseExecutionMode()) {
+    body["ResponseExecutionMode"] = request.getResponseExecutionMode();
   }
 
   if (!!request.hasResponseRuleId()) {

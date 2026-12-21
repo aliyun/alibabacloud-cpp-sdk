@@ -157,7 +157,7 @@ namespace Models
       shared_ptr<string> clientMessageId_ {};
       // The conversation ID.
       shared_ptr<string> conversationId_ {};
-      // The creation time in ISO 8601 format and the UTC time zone.
+      // The creation time in ISO 8601 format in the UTC time zone.
       shared_ptr<string> createdAt_ {};
       // The returned conversation information.
       shared_ptr<int64_t> feedback_ {};
@@ -169,7 +169,7 @@ namespace Models
       shared_ptr<int64_t> outputTokens_ {};
       // The number of reasoning tokens used on the current day.
       shared_ptr<int64_t> reasoningTokens_ {};
-      // Specifies whether retries are allowed.
+      // Indicates whether retries are allowed.
       shared_ptr<bool> retryAllowed_ {};
       // The status.
       shared_ptr<string> status_ {};
@@ -203,7 +203,7 @@ namespace Models
 
 
   protected:
-    // The API version number, which is "1.0.0".
+    // The API version, which is "1.0.0".
     shared_ptr<string> apiVersion_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

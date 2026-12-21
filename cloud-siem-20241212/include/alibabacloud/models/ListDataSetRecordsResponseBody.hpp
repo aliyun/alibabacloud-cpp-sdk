@@ -187,7 +187,7 @@ namespace Models
   protected:
     // The list of dataset records.
     shared_ptr<vector<ListDataSetRecordsResponseBody::DataSetRecords>> dataSetRecords_ {};
-    // The maximum number of results to return per query when you use the NextToken parameter. Valid values: 1 to 100. Default value: 50.
+    // The maximum number of results to return for each query when the NextToken parameter is used. Valid values: 1 to 100. Default value: 50.
     shared_ptr<int32_t> maxResults_ {};
     // The token used to start the next query.
     shared_ptr<string> nextToken_ {};

@@ -45,10 +45,12 @@ namespace Models
     class ResponseRules : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const ResponseRules& obj) { 
+        DARABONBA_PTR_TO_JSON(ContentHash, contentHash_);
         DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
         DARABONBA_PTR_TO_JSON(ResponseActionConfig, responseActionConfig_);
         DARABONBA_PTR_TO_JSON(ResponseActionType, responseActionType_);
         DARABONBA_PTR_TO_JSON(ResponseExecutionCondition, responseExecutionCondition_);
+        DARABONBA_PTR_TO_JSON(ResponseExecutionMode, responseExecutionMode_);
         DARABONBA_PTR_TO_JSON(ResponseRuleId, responseRuleId_);
         DARABONBA_PTR_TO_JSON(ResponseRuleName, responseRuleName_);
         DARABONBA_PTR_TO_JSON(ResponseRulePriority, responseRulePriority_);
@@ -59,10 +61,12 @@ namespace Models
         DARABONBA_PTR_TO_JSON(UpdateTime, updateTime_);
       };
       friend void from_json(const Darabonba::Json& j, ResponseRules& obj) { 
+        DARABONBA_PTR_FROM_JSON(ContentHash, contentHash_);
         DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
         DARABONBA_PTR_FROM_JSON(ResponseActionConfig, responseActionConfig_);
         DARABONBA_PTR_FROM_JSON(ResponseActionType, responseActionType_);
         DARABONBA_PTR_FROM_JSON(ResponseExecutionCondition, responseExecutionCondition_);
+        DARABONBA_PTR_FROM_JSON(ResponseExecutionMode, responseExecutionMode_);
         DARABONBA_PTR_FROM_JSON(ResponseRuleId, responseRuleId_);
         DARABONBA_PTR_FROM_JSON(ResponseRuleName, responseRuleName_);
         DARABONBA_PTR_FROM_JSON(ResponseRulePriority, responseRulePriority_);
@@ -83,10 +87,17 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->createTime_ == nullptr
-        && this->responseActionConfig_ == nullptr && this->responseActionType_ == nullptr && this->responseExecutionCondition_ == nullptr && this->responseRuleId_ == nullptr && this->responseRuleName_ == nullptr
-        && this->responseRulePriority_ == nullptr && this->responseRuleRemark_ == nullptr && this->responseRuleStatus_ == nullptr && this->responseRuleType_ == nullptr && this->responseTriggerType_ == nullptr
-        && this->updateTime_ == nullptr; };
+      virtual bool empty() const override { return this->contentHash_ == nullptr
+        && this->createTime_ == nullptr && this->responseActionConfig_ == nullptr && this->responseActionType_ == nullptr && this->responseExecutionCondition_ == nullptr && this->responseExecutionMode_ == nullptr
+        && this->responseRuleId_ == nullptr && this->responseRuleName_ == nullptr && this->responseRulePriority_ == nullptr && this->responseRuleRemark_ == nullptr && this->responseRuleStatus_ == nullptr
+        && this->responseRuleType_ == nullptr && this->responseTriggerType_ == nullptr && this->updateTime_ == nullptr; };
+      // contentHash Field Functions 
+      bool hasContentHash() const { return this->contentHash_ != nullptr;};
+      void deleteContentHash() { this->contentHash_ = nullptr;};
+      inline string getContentHash() const { DARABONBA_PTR_GET_DEFAULT(contentHash_, "") };
+      inline ResponseRules& setContentHash(string contentHash) { DARABONBA_PTR_SET_VALUE(contentHash_, contentHash) };
+
+
       // createTime Field Functions 
       bool hasCreateTime() const { return this->createTime_ != nullptr;};
       void deleteCreateTime() { this->createTime_ = nullptr;};
@@ -113,6 +124,13 @@ namespace Models
       void deleteResponseExecutionCondition() { this->responseExecutionCondition_ = nullptr;};
       inline string getResponseExecutionCondition() const { DARABONBA_PTR_GET_DEFAULT(responseExecutionCondition_, "") };
       inline ResponseRules& setResponseExecutionCondition(string responseExecutionCondition) { DARABONBA_PTR_SET_VALUE(responseExecutionCondition_, responseExecutionCondition) };
+
+
+      // responseExecutionMode Field Functions 
+      bool hasResponseExecutionMode() const { return this->responseExecutionMode_ != nullptr;};
+      void deleteResponseExecutionMode() { this->responseExecutionMode_ = nullptr;};
+      inline string getResponseExecutionMode() const { DARABONBA_PTR_GET_DEFAULT(responseExecutionMode_, "") };
+      inline ResponseRules& setResponseExecutionMode(string responseExecutionMode) { DARABONBA_PTR_SET_VALUE(responseExecutionMode_, responseExecutionMode) };
 
 
       // responseRuleId Field Functions 
@@ -172,6 +190,8 @@ namespace Models
 
 
     protected:
+      // The SHA-256 digest of the current version of the response rule, represented as a 64-character hexadecimal string. This value can be used to determine whether the rule configuration or status has changed.
+      shared_ptr<string> contentHash_ {};
       // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
       // The action configuration of the automatic response rule.
@@ -186,6 +206,8 @@ namespace Models
       shared_ptr<string> responseActionType_ {};
       // The trigger condition configuration of the rule.
       shared_ptr<string> responseExecutionCondition_ {};
+      // The execution mode of the response rule. EXECUTE indicates formal execution, and configured actions are executed when a match occurs. WATCH indicates observation only, where match results are recorded but no actions are executed. Legacy rules without a configured execution mode return EXECUTE.
+      shared_ptr<string> responseExecutionMode_ {};
       // The ID of the automatic response rule.
       shared_ptr<string> responseRuleId_ {};
       // The name of the automatic response rule.

@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // An optional request token. This operation checks for duplicate records based on the primary key of the dataset.
+    // The optional request token. This operation detects duplicate records based on the primary key of the dataset.
     shared_ptr<string> clientToken_ {};
     // The ID of the dataset to which the record is written.
     // 
     // This parameter is required.
     shared_ptr<string> dataSetId_ {};
-    // The JSON object string, which must contain the primary key field of the dataset and its value.
+    // The JSON object string that must contain the primary key field of the dataset and its value.
     // 
     // This parameter is required.
     shared_ptr<string> dataSetRecordValues_ {};

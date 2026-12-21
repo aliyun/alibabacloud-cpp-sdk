@@ -158,26 +158,26 @@ namespace Models
 
 
   protected:
-    // The ID of the configuration item for the Kafka or S3 instance connected to the data connector in the multi-cloud configuration.
+    // The ID of the configuration item for the Kafka or S3 instance connected to the collector in the multi-cloud configuration.
     shared_ptr<string> authConfigId_ {};
     // The cloud service to which the authentication configuration belongs.
     shared_ptr<string> authConfigProduct_ {};
     // The name of the authentication vendor.
     shared_ptr<string> authConfigVendor_ {};
-    // The configuration information of the data connector.
+    // The configuration information of the collector.
     // 
     // This parameter is required.
     shared_ptr<string> dataConnectorConfig_ {};
-    // The enabling status. Valid values:
-    // - "enabled"
-    // - "disabled"
+    // The enabled status. Valid values:
+    // - enabled
+    // - disabled
     // 
-    // Default value: "enabled".
+    // Default value: enabled.
     shared_ptr<string> dataConnectorStatus_ {};
-    // The type of the data connector. Valid values:
-    // ● "oss"
-    // ● "s3"
-    // ● "kafka"
+    // The type of the collector. Valid values:
+    // - oss
+    // - s3
+    // - kafka
     // 
     // This parameter is required.
     shared_ptr<string> dataConnectorType_ {};
@@ -201,16 +201,16 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> logStoreName_ {};
-    // The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
-    // - cn-hangzhou: The assets are located in the Chinese mainland.
-    // - ap-southeast-1: The assets are located outside the Chinese mainland.
+    // The region of the data management center for threat analysis. You must select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: Assets are located in the Chinese mainland.
+    // - ap-southeast-1: Assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
     // The ID of the user whose perspective the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
     // The type of the source data source. Examples:
-    // - "oss"
-    // - "kafka"
-    // - "s3"
+    // - oss
+    // - kafka
+    // - s3
     // 
     // This parameter is required.
     shared_ptr<string> srcDataType_ {};

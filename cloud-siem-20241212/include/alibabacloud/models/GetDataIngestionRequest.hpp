@@ -66,15 +66,17 @@ namespace Models
 
 
   protected:
-    // The ID of the data ingestion to query.
+    // The ID of the data ingestion that you want to query.
     // 
     // This parameter is required.
     shared_ptr<string> dataIngestionId_ {};
-    // The display language of the response. Valid values: zh: Chinese. en: English.
+    // The display language of the returned content. Valid values:
+    // - zh: Chinese.
+    // - en: English.
     shared_ptr<string> lang_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
-    // The user ID of the member.
+    // The user ID for the member perspective.
     shared_ptr<int64_t> roleFor_ {};
   };
 
