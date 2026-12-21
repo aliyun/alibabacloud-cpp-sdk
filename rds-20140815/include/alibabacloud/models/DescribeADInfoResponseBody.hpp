@@ -97,7 +97,7 @@ namespace Models
     shared_ptr<string> abnormalReason_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The username for the AD domain.
+    // The username of the AD domain.
     shared_ptr<string> userName_ {};
   };
 

@@ -140,7 +140,7 @@ namespace Models
 
 
   protected:
-    // The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
+    // The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
@@ -155,7 +155,7 @@ namespace Models
     shared_ptr<string> nodeId_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number. Valid values: any positive integer up to the maximum value of the Integer data type.
+    // The page number. Valid values: any positive integer up to the maximum value of the Integer type.
     // 
     // > Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
@@ -165,7 +165,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The unique identifier of the SQL statement in the slow query log statistics. You can use this identifier to query the slow query log details of the SQL statement.
+    // The unique identifier of the SQL statement in the slow query log statistics. You can use this identifier to query the details of the slow query log for the SQL statement.
     shared_ptr<string> SQLHASH_ {};
     // The start time of the query. The start time cannot be more than 30 days earlier than the current time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
     // 

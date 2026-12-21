@@ -130,28 +130,29 @@ namespace Models
 
 
   protected:
-    // The instance ID. You can call the DescribeDBInstances operation to query the ID.
+    // The instance ID. You can call the DescribeDBInstances operation to obtain the ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
-    // The reserved parameter. You do not need to configure this parameter.
+    // A reserved parameter. No configuration is required.
     shared_ptr<string> DBProxyEngineType_ {};
     // The type of the database proxy instance. Valid values:
     // - common: general-purpose database proxy
     // - exclusive: dedicated database proxy
     shared_ptr<string> DBProxyInstanceType_ {};
-    // The aggregation dimension. Valid values:
-    // - service: aggregates monitoring metrics by proxy endpoint.
-    // - node: aggregates monitoring metrics by proxy node.
-    // - server: aggregates monitoring metrics by database node.
+    // The aggregation dimension. You cannot specify both service and server at the same time. Valid values:
     // 
-    // You cannot specify both service and server at the same time.
+    // - service: aggregates monitoring metrics by proxy endpoint.
+    // 
+    // - node: aggregates monitoring metrics by proxy node.
+    // 
+    // - server: aggregates monitoring metrics by database node.
     shared_ptr<string> dimension_ {};
     // The end time of the query. The end time must be later than or equal to the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
-    // The performance metric.
+    // The performance metrics.
     // 
     // ApsaraDB RDS for MySQL supports only **Maxscale_CpuUsage**: CPU utilization.
     // 
@@ -170,7 +171,7 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> metricsName_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The region ID. You can call the DescribeRegions operation to query the ID.
+    // The region ID. You can call the DescribeRegions operation to obtain the region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

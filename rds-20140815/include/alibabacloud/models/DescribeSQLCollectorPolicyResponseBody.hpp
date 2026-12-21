@@ -60,10 +60,10 @@ namespace Models
     // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The status of the SQL Explorer (SQL Audit) feature. Valid values:
-    // * **Enable**: Enabled.
-    // * **Disabled**: Disabled.
+    // * **Enable**: The feature is enabled.
+    // * **Disabled**: The feature is disabled.
     shared_ptr<string> SQLCollectorStatus_ {};
-    // A reserved parameter.
+    // The reserved parameter.
     shared_ptr<int32_t> storagePeriod_ {};
   };
 

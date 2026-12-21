@@ -450,12 +450,12 @@ namespace Models
 
 
   protected:
-    // The instance ID.
+    // The ID of the instance.
     shared_ptr<string> DBInstanceId_ {};
     shared_ptr<DescribeModifyPGHbaConfigLogResponseBody::HbaLogItems> hbaLogItems_ {};
     // The number of history records.
     shared_ptr<int32_t> logItemCount_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

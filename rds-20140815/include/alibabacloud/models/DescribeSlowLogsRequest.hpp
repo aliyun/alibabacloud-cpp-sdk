@@ -130,21 +130,21 @@ namespace Models
 
 
   protected:
-    // The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
+    // Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> DBInstanceId_ {};
     // The name of the database.
     shared_ptr<string> DBName_ {};
-    // The end date of the query. The end date cannot be earlier than the start date, and the interval between the start date and the end date cannot exceed 31 days. Format: <i>yyyy-MM-dd</i>Z (UTC).
+    // The end date of the query. The end date cannot be earlier than the start date, and the interval between the start date and the end date cannot exceed 31 days. Format: <i>yyyy-MM-dd</i>Z (UTC time).
     // 
-    // > If the end date is the same as the start date, the query starts from 08:00 on the start date by default, and slow query log statistics for up to 24 hours are queried.
+    // > If the end date is the same as the start date, the query starts from 08:00 on the start date by default, and slow query log statistics for a maximum of 24 hours are queried.
     // 
     // This parameter is required.
     shared_ptr<string> endTime_ {};
     shared_ptr<string> ownerAccount_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The page number. Valid values: any positive integer up to the maximum value of the Integer type.
+    // The page number. Valid values: greater than 0 and less than or equal to the maximum value of the Integer type.
     // 
     // Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
@@ -153,14 +153,14 @@ namespace Models
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The sorting criterion. Valid values:
-    // * **TotalExecutionCounts**: total number of executions
-    // * **TotalQueryTimes**: total execution time
-    // * **TotalLogicalReads**: total number of logical reads
-    // * **TotalPhysicalReads**: total number of physical reads
+    // * **TotalExecutionCounts**: Most total executions.
+    // * **TotalQueryTimes**: Most total execution time.
+    // * **TotalLogicalReads**: Most total logical reads.
+    // * **TotalPhysicalReads**: Most total physical reads.
     // 
     // > This parameter is supported only for ApsaraDB RDS for SQL Server 2008 R2 instances.
     shared_ptr<string> sortKey_ {};
-    // The start date of the query. Format: <i>yyyy-MM-dd</i>Z (UTC).
+    // The start date of the query. Format: <i>yyyy-MM-dd</i>Z (UTC time).
     // 
     // This parameter is required.
     shared_ptr<string> startTime_ {};

@@ -609,9 +609,9 @@ namespace Models
     shared_ptr<DescribeDBProxyResponseBody::DBProxyInstanceMinorVersions> DBProxyInstanceMinorVersions_ {};
     // The name of the proxy instance.
     shared_ptr<string> DBProxyInstanceName_ {};
-    // The number of proxy instances that are enabled.
+    // The number of enabled proxy instances.
     shared_ptr<int32_t> DBProxyInstanceNum_ {};
-    // This parameter is supported only by ApsaraDB RDS for PostgreSQL. The actual specifications of the proxy instance.
+    // This parameter is supported only by ApsaraDB RDS for PostgreSQL. It indicates the actual specifications of the proxy instance.
     // 
     // Format: `CPU cores/Memory`.
     // 
@@ -624,26 +624,26 @@ namespace Models
     // - Deleting: The instance is being deleted.
     shared_ptr<string> DBProxyInstanceStatus_ {};
     // The type of the proxy service. Valid values:
-    // - 1: Shared proxy.
-    // - 2: Dedicated proxy.
-    // - 3: General-purpose database proxy.
+    // - 1: shared database proxy
+    // - 2: dedicated database proxy
+    // - 3: general-purpose database proxy
     // 
-    // > ApsaraDB RDS for PostgreSQL does not support shared proxies.
+    // > ApsaraDB RDS for PostgreSQL does not support shared database proxies.
     shared_ptr<string> DBProxyInstanceType_ {};
     // An internal parameter. You can ignore this parameter.
     shared_ptr<string> DBProxyKindCode_ {};
     shared_ptr<DescribeDBProxyResponseBody::DBProxyNodes> DBProxyNodes_ {};
     // The connection keep-alive status. Valid values:
-    // - **Enabled**: Enabled.
-    // - **Disabled**: Disabled.
-    // - **Unsupported**: The instance does not support connection keep-alive.
+    // - **Enabled**: The feature is enabled.
+    // - **Disabled**: The feature is disabled.
+    // - **Unsupported**: The instance does not support the connection keep-alive feature.
     shared_ptr<string> DBProxyPersistentConnectionStatus_ {};
     // The status of the database proxy feature. Valid values:
-    // - Shutdown: Disabled.
-    // - Startup: Enabled.
+    // - Shutdown: The feature is disabled.
+    // - Startup: The feature is enabled.
     shared_ptr<string> DBProxyServiceStatus_ {};
     shared_ptr<DescribeDBProxyResponseBody::DbProxyEndpointItems> dbProxyEndpointItems_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
