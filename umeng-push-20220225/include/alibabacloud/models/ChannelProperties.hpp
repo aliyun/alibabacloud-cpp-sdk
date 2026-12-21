@@ -22,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(mainActivity, mainActivity_);
       DARABONBA_PTR_TO_JSON(oppoCategory, oppoCategory_);
       DARABONBA_PTR_TO_JSON(oppoChannelId, oppoChannelId_);
+      DARABONBA_ANY_TO_JSON(oppoMsgTemplate, oppoMsgTemplate_);
       DARABONBA_PTR_TO_JSON(oppoNotifyLevel, oppoNotifyLevel_);
       DARABONBA_PTR_TO_JSON(useHuaweiMessage, useHuaweiMessage_);
       DARABONBA_PTR_TO_JSON(useHuaweiPlainMessage, useHuaweiPlainMessage_);
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(vivoTemplateId, vivoTemplateId_);
       DARABONBA_ANY_TO_JSON(vivoTemplateParams, vivoTemplateParams_);
       DARABONBA_PTR_TO_JSON(xiaomiChannelId, xiaomiChannelId_);
+      DARABONBA_ANY_TO_JSON(xiaomiExtraProperties, xiaomiExtraProperties_);
     };
     friend void from_json(const Darabonba::Json& j, ChannelProperties& obj) { 
       DARABONBA_PTR_FROM_JSON(channelActivity, channelActivity_);
@@ -42,6 +44,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(mainActivity, mainActivity_);
       DARABONBA_PTR_FROM_JSON(oppoCategory, oppoCategory_);
       DARABONBA_PTR_FROM_JSON(oppoChannelId, oppoChannelId_);
+      DARABONBA_ANY_FROM_JSON(oppoMsgTemplate, oppoMsgTemplate_);
       DARABONBA_PTR_FROM_JSON(oppoNotifyLevel, oppoNotifyLevel_);
       DARABONBA_PTR_FROM_JSON(useHuaweiMessage, useHuaweiMessage_);
       DARABONBA_PTR_FROM_JSON(useHuaweiPlainMessage, useHuaweiPlainMessage_);
@@ -51,6 +54,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(vivoTemplateId, vivoTemplateId_);
       DARABONBA_ANY_FROM_JSON(vivoTemplateParams, vivoTemplateParams_);
       DARABONBA_PTR_FROM_JSON(xiaomiChannelId, xiaomiChannelId_);
+      DARABONBA_ANY_FROM_JSON(xiaomiExtraProperties, xiaomiExtraProperties_);
     };
     ChannelProperties() = default ;
     ChannelProperties(const ChannelProperties &) = default ;
@@ -65,9 +69,9 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->channelActivity_ == nullptr
         && this->channelFcm_ == nullptr && this->harmonyChannelCategory_ == nullptr && this->huaweiChannelCategory_ == nullptr && this->huaweiChannelImportance_ == nullptr && this->huaweiMessageUrgency_ == nullptr
-        && this->mainActivity_ == nullptr && this->oppoCategory_ == nullptr && this->oppoChannelId_ == nullptr && this->oppoNotifyLevel_ == nullptr && this->useHuaweiMessage_ == nullptr
-        && this->useHuaweiPlainMessage_ == nullptr && this->vivoAddBadge_ == nullptr && this->vivoCategory_ == nullptr && this->vivoPushMode_ == nullptr && this->vivoTemplateId_ == nullptr
-        && this->vivoTemplateParams_ == nullptr && this->xiaomiChannelId_ == nullptr; };
+        && this->mainActivity_ == nullptr && this->oppoCategory_ == nullptr && this->oppoChannelId_ == nullptr && this->oppoMsgTemplate_ == nullptr && this->oppoNotifyLevel_ == nullptr
+        && this->useHuaweiMessage_ == nullptr && this->useHuaweiPlainMessage_ == nullptr && this->vivoAddBadge_ == nullptr && this->vivoCategory_ == nullptr && this->vivoPushMode_ == nullptr
+        && this->vivoTemplateId_ == nullptr && this->vivoTemplateParams_ == nullptr && this->xiaomiChannelId_ == nullptr && this->xiaomiExtraProperties_ == nullptr; };
     // channelActivity Field Functions 
     bool hasChannelActivity() const { return this->channelActivity_ != nullptr;};
     void deleteChannelActivity() { this->channelActivity_ = nullptr;};
@@ -129,6 +133,15 @@ namespace Models
     void deleteOppoChannelId() { this->oppoChannelId_ = nullptr;};
     inline string getOppoChannelId() const { DARABONBA_PTR_GET_DEFAULT(oppoChannelId_, "") };
     inline ChannelProperties& setOppoChannelId(string oppoChannelId) { DARABONBA_PTR_SET_VALUE(oppoChannelId_, oppoChannelId) };
+
+
+    // oppoMsgTemplate Field Functions 
+    bool hasOppoMsgTemplate() const { return this->oppoMsgTemplate_ != nullptr;};
+    void deleteOppoMsgTemplate() { this->oppoMsgTemplate_ = nullptr;};
+    inline     const Darabonba::Json & getOppoMsgTemplate() const { DARABONBA_GET(oppoMsgTemplate_) };
+    Darabonba::Json & getOppoMsgTemplate() { DARABONBA_GET(oppoMsgTemplate_) };
+    inline ChannelProperties& setOppoMsgTemplate(const Darabonba::Json & oppoMsgTemplate) { DARABONBA_SET_VALUE(oppoMsgTemplate_, oppoMsgTemplate) };
+    inline ChannelProperties& setOppoMsgTemplate(Darabonba::Json && oppoMsgTemplate) { DARABONBA_SET_RVALUE(oppoMsgTemplate_, oppoMsgTemplate) };
 
 
     // oppoNotifyLevel Field Functions 
@@ -196,6 +209,15 @@ namespace Models
     inline ChannelProperties& setXiaomiChannelId(string xiaomiChannelId) { DARABONBA_PTR_SET_VALUE(xiaomiChannelId_, xiaomiChannelId) };
 
 
+    // xiaomiExtraProperties Field Functions 
+    bool hasXiaomiExtraProperties() const { return this->xiaomiExtraProperties_ != nullptr;};
+    void deleteXiaomiExtraProperties() { this->xiaomiExtraProperties_ = nullptr;};
+    inline     const Darabonba::Json & getXiaomiExtraProperties() const { DARABONBA_GET(xiaomiExtraProperties_) };
+    Darabonba::Json & getXiaomiExtraProperties() { DARABONBA_GET(xiaomiExtraProperties_) };
+    inline ChannelProperties& setXiaomiExtraProperties(const Darabonba::Json & xiaomiExtraProperties) { DARABONBA_SET_VALUE(xiaomiExtraProperties_, xiaomiExtraProperties) };
+    inline ChannelProperties& setXiaomiExtraProperties(Darabonba::Json && xiaomiExtraProperties) { DARABONBA_SET_RVALUE(xiaomiExtraProperties_, xiaomiExtraProperties) };
+
+
   protected:
     shared_ptr<string> channelActivity_ {};
     shared_ptr<string> channelFcm_ {};
@@ -206,6 +228,7 @@ namespace Models
     shared_ptr<string> mainActivity_ {};
     shared_ptr<string> oppoCategory_ {};
     shared_ptr<string> oppoChannelId_ {};
+    Darabonba::Json oppoMsgTemplate_ {};
     shared_ptr<string> oppoNotifyLevel_ {};
     shared_ptr<string> useHuaweiMessage_ {};
     shared_ptr<string> useHuaweiPlainMessage_ {};
@@ -215,6 +238,7 @@ namespace Models
     shared_ptr<string> vivoTemplateId_ {};
     Darabonba::Json vivoTemplateParams_ {};
     shared_ptr<string> xiaomiChannelId_ {};
+    Darabonba::Json xiaomiExtraProperties_ {};
   };
 
   } // namespace Models
