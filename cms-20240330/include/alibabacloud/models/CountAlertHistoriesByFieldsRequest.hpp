@@ -185,39 +185,38 @@ namespace Models
 
 
   protected:
-    // The ID of the alert rule used to filter the alert history.
+    // The ID of the alert rule used to filter alert history records.
     shared_ptr<string> alertRuleId_ {};
-    // The business source, such as CI--CloudInsight.
+    // The business source, such as CI for CloudInsight.
     shared_ptr<string> bizSource_ {};
     // The keyword in the display name of the alert rule.
     shared_ptr<string> displayNameKeyWord_ {};
     // The names of the fields used for aggregation. Supported fields:
     // maxLevel, latestLevel, bizSource, status, and workspace.
     shared_ptr<vector<string>> fieldList_ {};
-    // The unique identifier of the alert object.
+    // The unique identifier of the alerted object.
     shared_ptr<string> instanceKey_ {};
     // The label filter conditions.
     shared_ptr<AlertRuleLabelFilter> labelFilter_ {};
-    // The latest alert level of the alert record.
+    // The latest alert level of the alert history records.
     shared_ptr<string> latestLevel_ {};
-    // The maximum alert level of the alert record.
+    // The maximum alert level of the alert history records.
     shared_ptr<string> maxLevel_ {};
-    // Filters the alert rule list. Only rules that contain at least one notification recipient specified in notifyTargets are included in the result list.
+    // The notification filter used to filter the alert rule list. Only rules that contain at least one Notification Recipient specified in notifyTargets are included in the result list.
     shared_ptr<AlertRuleNotificationFilter> notificationFilter_ {};
-    // Specifies whether to filter the alert history by the global monitoring scope. Valid values:
-    // - true: Counts only the alert history within the global monitoring scope and ignores observeResourceInstanceId.
-    // - false: Filters by instance. You must also specify observeResourceInstanceId.
-    // You must explicitly specify this parameter when specifying an instance ID.
+    // Specifies whether to filter alert history records based on the global monitoring scope. Valid values:
+    // - true: Counts only alert history records within the global monitoring scope and ignores observeResourceInstanceId.
+    // - false: Filters by instance. You must also specify observeResourceInstanceId. When you specify an instance ID, you must explicitly pass this parameter.
     shared_ptr<bool> observeResourceGlobalScope_ {};
-    // The IDs of the resource instances used to filter the alert history. Separate multiple IDs with commas (,). When you specify this parameter, you must explicitly specify observeResourceGlobalScope. If observeResourceGlobalScope is set to false, the alert history is filtered by instance. If observeResourceGlobalScope is set to true, this parameter is ignored.
+    // The IDs of the resource instances used to filter alert history records. Separate multiple IDs with commas (,). When you specify this parameter, you must explicitly specify observeResourceGlobalScope. If observeResourceGlobalScope is set to false, the records are filtered by instance. If observeResourceGlobalScope is set to true, this parameter is ignored.
     shared_ptr<string> observeResourceInstanceId_ {};
-    // The observable resource type used to filter the alert history. For example, apm.service indicates the application monitoring service.
+    // The type of the observable resource used to filter alert history records. For example, apm.service indicates the application monitoring service.
     shared_ptr<string> observeResourceType_ {};
-    // The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is 30 days ago.
+    // The start timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is 30 days ago.
     shared_ptr<int64_t> startTimeFrom_ {};
-    // The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If not specified, the default value is the current time.
+    // The end timestamp of the alert start time range, in milliseconds. Example: 1739866071668. If you do not specify this parameter, the default value is the current time.
     shared_ptr<int64_t> startTimeTo_ {};
-    // The status used to filter the alert history.
+    // The status used to filter alert history records.
     shared_ptr<string> status_ {};
     // The name of the workspace.
     shared_ptr<string> workspace_ {};

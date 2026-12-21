@@ -94,7 +94,7 @@ namespace Models
     protected:
       // Indicates whether the artifact entry is a directory.
       shared_ptr<bool> isDirectory_ {};
-      // The last modification time of the current artifact entry.
+      // The last modified time of the current artifact entry.
       shared_ptr<string> lastModified_ {};
       // The path of the current artifact entry.
       shared_ptr<string> path_ {};
@@ -137,7 +137,7 @@ namespace Models
   protected:
     // The list of artifacts returned by this query.
     shared_ptr<vector<ListArtifactsResponseBody::Artifacts>> artifacts_ {};
-    // The maximum number of results used in this paging query.
+    // The maximum number of results used in this paged query.
     shared_ptr<int32_t> maxResults_ {};
     // The token used to query the next page.
     shared_ptr<string> nextToken_ {};

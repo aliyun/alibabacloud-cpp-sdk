@@ -90,7 +90,7 @@ namespace Models
     shared_ptr<string> group_ {};
     // Specifies whether to include detail fields such as exprTemplate, params, and filters.
     shared_ptr<bool> includeDetails_ {};
-    // Specifies the language for the alert metric text. If you pass `en` (case-insensitive), English metric data is used. If you omit this parameter or pass other values, the default metric data is used.
+    // Specifies the language for the alert metric text. If you pass `en` (case-insensitive), the English metric data is used. If you omit this parameter or pass other values, the default metric data is used.
     shared_ptr<string> lang_ {};
     // The maximum number of results to return.
     shared_ptr<int32_t> maxResults_ {};

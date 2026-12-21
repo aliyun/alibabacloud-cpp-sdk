@@ -93,7 +93,7 @@ namespace Cms20240330
       Models::ChangeResourceGroupResponse changeResourceGroup(const Models::ChangeResourceGroupRequest &request);
 
       /**
-       * @summary Counts the number of alert history records grouped by field values.
+       * @summary Counts the number of alert history records grouped by specified field values.
        *
        * @param tmpReq CountAlertHistoriesByFieldsRequest
        * @param headers map
@@ -103,7 +103,7 @@ namespace Cms20240330
       Models::CountAlertHistoriesByFieldsResponse countAlertHistoriesByFieldsWithOptions(const Models::CountAlertHistoriesByFieldsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Counts the number of alert history records grouped by field values.
+       * @summary Counts the number of alert history records grouped by specified field values.
        *
        * @param request CountAlertHistoriesByFieldsRequest
        * @return CountAlertHistoriesByFieldsResponse
@@ -167,6 +167,28 @@ namespace Cms20240330
        * @return CreateAlertActionResponse
        */
       Models::CreateAlertActionResponse createAlertAction(const Models::CreateAlertActionRequest &request);
+
+      /**
+       * @summary Creates an integration.
+       *
+       * @description This operation creates an event integration.
+       *
+       * @param request CreateAlertEventIntegrationPolicyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateAlertEventIntegrationPolicyResponse
+       */
+      Models::CreateAlertEventIntegrationPolicyResponse createAlertEventIntegrationPolicyWithOptions(const Models::CreateAlertEventIntegrationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates an integration.
+       *
+       * @description This operation creates an event integration.
+       *
+       * @param request CreateAlertEventIntegrationPolicyRequest
+       * @return CreateAlertEventIntegrationPolicyResponse
+       */
+      Models::CreateAlertEventIntegrationPolicyResponse createAlertEventIntegrationPolicy(const Models::CreateAlertEventIntegrationPolicyRequest &request);
 
       /**
        * @summary Creates a notification template.
@@ -1137,9 +1159,9 @@ namespace Cms20240330
       Models::DeleteContextsResponse deleteContexts(const string &workspace, const string &contextStoreName, const Models::DeleteContextsRequest &request);
 
       /**
-       * @summary Deletes a DataPipeline.
+       * @summary Deletes a data pipeline.
        *
-       * @description Deletes a data pipeline from a specified workspace.
+       * @description Deletes a data pipeline in a specified workspace.
        *
        * @param request DeleteDataPipelineRequest
        * @param headers map
@@ -1149,9 +1171,9 @@ namespace Cms20240330
       Models::DeleteDataPipelineResponse deleteDataPipelineWithOptions(const string &workspace, const string &pipelineName, const Models::DeleteDataPipelineRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a DataPipeline.
+       * @summary Deletes a data pipeline.
        *
-       * @description Deletes a data pipeline from a specified workspace.
+       * @description Deletes a data pipeline in a specified workspace.
        *
        * @param request DeleteDataPipelineRequest
        * @return DeleteDataPipelineResponse
@@ -1239,9 +1261,9 @@ namespace Cms20240330
       Models::DeleteDigitalEmployeeSkillResponse deleteDigitalEmployeeSkill(const string &name, const string &skillName, const Models::DeleteDigitalEmployeeSkillRequest &request);
 
       /**
-       * @summary Deletes an architecture document from the entity portrait.
+       * @summary Deletes an architecture document from the entity profile.
        *
-       * @description Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+       * @description Deletes an architecture document by cognitive dimension and document name, and refreshes the profile summary for the dimension.
        *
        * @param request DeleteEntityPortraitRequest
        * @param headers map
@@ -1251,9 +1273,9 @@ namespace Cms20240330
       Models::DeleteEntityPortraitResponse deleteEntityPortraitWithOptions(const string &workspace, const string &entityType, const string &entityId, const string &dimension, const string &docSlug, const Models::DeleteEntityPortraitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an architecture document from the entity portrait.
+       * @summary Deletes an architecture document from the entity profile.
        *
-       * @description Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+       * @description Deletes an architecture document by cognitive dimension and document name, and refreshes the profile summary for the dimension.
        *
        * @param request DeleteEntityPortraitRequest
        * @return DeleteEntityPortraitResponse
@@ -1319,9 +1341,9 @@ namespace Cms20240330
       Models::DeleteMaintainWindowResponse deleteMaintainWindow(const string &maintainWindowId, const Models::DeleteMaintainWindowRequest &request);
 
       /**
-       * @summary Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+       * @summary Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.
        *
-       * @description Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+       * @description Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.
        *
        * @param request DeleteManagedCollectorRequest
        * @param headers map
@@ -1331,9 +1353,9 @@ namespace Cms20240330
       Models::DeleteManagedCollectorResponse deleteManagedCollectorWithOptions(const string &workspace, const string &collectorId, const Models::DeleteManagedCollectorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+       * @summary Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.
        *
-       * @description Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+       * @description Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.
        *
        * @param request DeleteManagedCollectorRequest
        * @return DeleteManagedCollectorResponse
@@ -1519,7 +1541,7 @@ namespace Cms20240330
       Models::DeletePrometheusVirtualInstanceResponse deletePrometheusVirtualInstance(const string &prometheusInstanceId, const Models::DeletePrometheusVirtualInstanceRequest &request);
 
       /**
-       * @summary Deletes the RUM symbol files.
+       * @summary Deletes RUM symbol files.
        *
        * @param request DeleteRumSymbolFilesRequest
        * @param headers map
@@ -1529,7 +1551,7 @@ namespace Cms20240330
       Models::DeleteRumSymbolFilesResponse deleteRumSymbolFilesWithOptions(const Models::DeleteRumSymbolFilesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes the RUM symbol files.
+       * @summary Deletes RUM symbol files.
        *
        * @param request DeleteRumSymbolFilesRequest
        * @return DeleteRumSymbolFilesResponse
@@ -2421,9 +2443,9 @@ namespace Cms20240330
       Models::GetDigitalEmployeeSkillResponse getDigitalEmployeeSkill(const string &name, const string &skillName, const Models::GetDigitalEmployeeSkillRequest &request);
 
       /**
-       * @summary Retrieves the profile of an entity.
+       * @summary Retrieves the cognitive profile of an entity.
        *
-       * @description Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
+       * @description Reads the cognitive profile of an entity. The results provide the architecture source text, extraction progress, and summary by dimension. Inspection source text is not included in the profile sections.
        *
        * @param request GetEntityPortraitRequest
        * @param headers map
@@ -2433,9 +2455,9 @@ namespace Cms20240330
       Models::GetEntityPortraitResponse getEntityPortraitWithOptions(const string &workspace, const string &entityType, const string &entityId, const Models::GetEntityPortraitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the profile of an entity.
+       * @summary Retrieves the cognitive profile of an entity.
        *
-       * @description Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
+       * @description Reads the cognitive profile of an entity. The results provide the architecture source text, extraction progress, and summary by dimension. Inspection source text is not included in the profile sections.
        *
        * @param request GetEntityPortraitRequest
        * @return GetEntityPortraitResponse
@@ -2443,9 +2465,9 @@ namespace Cms20240330
       Models::GetEntityPortraitResponse getEntityPortrait(const string &workspace, const string &entityType, const string &entityId, const Models::GetEntityPortraitRequest &request);
 
       /**
-       * @summary Retrieves the fact graph of an entity profile.
+       * @summary Retrieves the fact graph for an entity portrait.
        *
-       * @description Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+       * @description Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
        *
        * @param request GetEntityPortraitGraphRequest
        * @param headers map
@@ -2455,9 +2477,9 @@ namespace Cms20240330
       Models::GetEntityPortraitGraphResponse getEntityPortraitGraphWithOptions(const string &workspace, const string &entityType, const string &entityId, const Models::GetEntityPortraitGraphRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the fact graph of an entity profile.
+       * @summary Retrieves the fact graph for an entity portrait.
        *
-       * @description Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+       * @description Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
        *
        * @param request GetEntityPortraitGraphRequest
        * @return GetEntityPortraitGraphResponse
@@ -2467,7 +2489,7 @@ namespace Cms20240330
       /**
        * @summary Retrieves the status of an entity portrait.
        *
-       * @description Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.
+       * @description Checks whether an entity portrait is initialized and tracks the refresh progress of facts, documents, and dimensions.
        *
        * @param request GetEntityPortraitStatusRequest
        * @param headers map
@@ -2479,7 +2501,7 @@ namespace Cms20240330
       /**
        * @summary Retrieves the status of an entity portrait.
        *
-       * @description Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.
+       * @description Checks whether an entity portrait is initialized and tracks the refresh progress of facts, documents, and dimensions.
        *
        * @param request GetEntityPortraitStatusRequest
        * @return GetEntityPortraitStatusResponse
@@ -2607,9 +2629,9 @@ namespace Cms20240330
       Models::GetMaintainWindowResponse getMaintainWindow(const string &maintainWindowId, const Models::GetMaintainWindowRequest &request);
 
       /**
-       * @summary Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+       * @summary Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.
        *
-       * @description Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+       * @description Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.
        *
        * @param request GetManagedCollectorRequest
        * @param headers map
@@ -2619,9 +2641,9 @@ namespace Cms20240330
       Models::GetManagedCollectorResponse getManagedCollectorWithOptions(const string &workspace, const string &collectorId, const Models::GetManagedCollectorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+       * @summary Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.
        *
-       * @description Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+       * @description Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.
        *
        * @param request GetManagedCollectorRequest
        * @return GetManagedCollectorResponse
@@ -3247,7 +3269,7 @@ namespace Cms20240330
       Models::ListAlertHistoriesResponse listAlertHistories(const Models::ListAlertHistoriesRequest &request);
 
       /**
-       * @summary Queries the alert metric groups of CloudMonitor 2.0.
+       * @summary Queries the alert metric groups in CloudMonitor 2.0.
        *
        * @param request ListAlertMetricGroupsRequest
        * @param headers map
@@ -3257,7 +3279,7 @@ namespace Cms20240330
       Models::ListAlertMetricGroupsResponse listAlertMetricGroupsWithOptions(const Models::ListAlertMetricGroupsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the alert metric groups of CloudMonitor 2.0.
+       * @summary Queries the alert metric groups in CloudMonitor 2.0.
        *
        * @param request ListAlertMetricGroupsRequest
        * @return ListAlertMetricGroupsResponse
@@ -3265,7 +3287,7 @@ namespace Cms20240330
       Models::ListAlertMetricGroupsResponse listAlertMetricGroups(const Models::ListAlertMetricGroupsRequest &request);
 
       /**
-       * @summary Queries the alert metrics for CloudMonitor 2.0.
+       * @summary Queries the list of alert metrics for CloudMonitor 2.0.
        *
        * @param request ListAlertMetricsRequest
        * @param headers map
@@ -3275,7 +3297,7 @@ namespace Cms20240330
       Models::ListAlertMetricsResponse listAlertMetricsWithOptions(const Models::ListAlertMetricsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the alert metrics for CloudMonitor 2.0.
+       * @summary Queries the list of alert metrics for CloudMonitor 2.0.
        *
        * @param request ListAlertMetricsRequest
        * @return ListAlertMetricsResponse
@@ -3465,7 +3487,7 @@ namespace Cms20240330
       Models::ListContextStoresResponse listContextStores(const string &workspace, const Models::ListContextStoresRequest &request);
 
       /**
-       * @summary Queries the list of DataPipelines.
+       * @summary Queries the list of data pipelines.
        *
        * @description Queries data pipelines in a specified workspace by using paging.
        *
@@ -3477,7 +3499,7 @@ namespace Cms20240330
       Models::ListDataPipelinesResponse listDataPipelinesWithOptions(const string &workspace, const Models::ListDataPipelinesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of DataPipelines.
+       * @summary Queries the list of data pipelines.
        *
        * @description Queries data pipelines in a specified workspace by using paging.
        *
@@ -3749,6 +3771,24 @@ namespace Cms20240330
       Models::ListIntegrationPolicyPodMonitorsResponse listIntegrationPolicyPodMonitors(const string &policyId, const Models::ListIntegrationPolicyPodMonitorsRequest &request);
 
       /**
+       * @summary Retrieves the resource information of the access center policy.
+       *
+       * @param tmpReq ListIntegrationPolicyResourcesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListIntegrationPolicyResourcesResponse
+       */
+      Models::ListIntegrationPolicyResourcesResponse listIntegrationPolicyResourcesWithOptions(const string &policyId, const Models::ListIntegrationPolicyResourcesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the resource information of the access center policy.
+       *
+       * @param request ListIntegrationPolicyResourcesRequest
+       * @return ListIntegrationPolicyResourcesResponse
+       */
+      Models::ListIntegrationPolicyResourcesResponse listIntegrationPolicyResources(const string &policyId, const Models::ListIntegrationPolicyResourcesRequest &request);
+
+      /**
        * @summary Retrieves the ServiceMonitor information of an Integration Center policy.
        *
        * @param request ListIntegrationPolicyServiceMonitorsRequest
@@ -3813,9 +3853,9 @@ namespace Cms20240330
       Models::ListMaintainWindowsResponse listMaintainWindows(const Models::ListMaintainWindowsRequest &request);
 
       /**
-       * @summary Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+       * @summary Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.
        *
-       * @description Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+       * @description Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.
        *
        * @param request ListManagedCollectorRuntimeVersionsRequest
        * @param headers map
@@ -3825,9 +3865,9 @@ namespace Cms20240330
       Models::ListManagedCollectorRuntimeVersionsResponse listManagedCollectorRuntimeVersionsWithOptions(const string &workspace, const Models::ListManagedCollectorRuntimeVersionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+       * @summary Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.
        *
-       * @description Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+       * @description Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.
        *
        * @param request ListManagedCollectorRuntimeVersionsRequest
        * @return ListManagedCollectorRuntimeVersionsResponse
@@ -3835,9 +3875,9 @@ namespace Cms20240330
       Models::ListManagedCollectorRuntimeVersionsResponse listManagedCollectorRuntimeVersions(const string &workspace, const Models::ListManagedCollectorRuntimeVersionsRequest &request);
 
       /**
-       * @summary Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.
+       * @summary Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.
        *
-       * @description Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.
+       * @description Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.
        *
        * @param request ListManagedCollectorsRequest
        * @param headers map
@@ -3847,9 +3887,9 @@ namespace Cms20240330
       Models::ListManagedCollectorsResponse listManagedCollectorsWithOptions(const string &workspace, const Models::ListManagedCollectorsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.
+       * @summary Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.
        *
-       * @description Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.
+       * @description Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.
        *
        * @param request ListManagedCollectorsRequest
        * @return ListManagedCollectorsResponse
@@ -4199,7 +4239,7 @@ namespace Cms20240330
       Models::ListUserNotifyHistoriesResponse listUserNotifyHistories(const Models::ListUserNotifyHistoriesRequest &request);
 
       /**
-       * @summary Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
+       * @summary Queries the releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
        *
        * @description Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
        *
@@ -4211,7 +4251,7 @@ namespace Cms20240330
       Models::ListWorkspaceAddonReleasesResponse listWorkspaceAddonReleasesWithOptions(const string &workspace, const Models::ListWorkspaceAddonReleasesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
+       * @summary Queries the releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
        *
        * @description Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
        *
@@ -4277,7 +4317,7 @@ namespace Cms20240330
       /**
        * @summary Previews a data pipeline.
        *
-       * @description Compiles candidate configurations and queries read-only samples grouped by dataset within a specified time window.
+       * @description Compiles the candidate configuration and queries read-only samples grouped by dataset within a specified time window.
        *
        * @param request PreviewDataPipelineRequest
        * @param headers map
@@ -4289,7 +4329,7 @@ namespace Cms20240330
       /**
        * @summary Previews a data pipeline.
        *
-       * @description Compiles candidate configurations and queries read-only samples grouped by dataset within a specified time window.
+       * @description Compiles the candidate configuration and queries read-only samples grouped by dataset within a specified time window.
        *
        * @param request PreviewDataPipelineRequest
        * @return PreviewDataPipelineResponse
@@ -4361,7 +4401,7 @@ namespace Cms20240330
       /**
        * @summary Queries evidence for an entity profile.
        *
-       * @description Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+       * @description Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the cognitive dimension and time range.
        *
        * @param request QueryEntityPortraitRequest
        * @param headers map
@@ -4373,7 +4413,7 @@ namespace Cms20240330
       /**
        * @summary Queries evidence for an entity profile.
        *
-       * @description Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+       * @description Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the cognitive dimension and time range.
        *
        * @param request QueryEntityPortraitRequest
        * @return QueryEntityPortraitResponse
@@ -4381,9 +4421,9 @@ namespace Cms20240330
       Models::QueryEntityPortraitResponse queryEntityPortrait(const string &workspace, const string &entityType, const string &entityId, const Models::QueryEntityPortraitRequest &request);
 
       /**
-       * @summary Performs inference based on an entity profile.
+       * @summary Performs inference based on an entity portrait.
        *
-       * @description Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.
+       * @description Answers a question based on an entity portrait and returns the facts, portraits, and behavioral directives cited in the answer.
        *
        * @param request ReflectEntityPortraitRequest
        * @param headers map
@@ -4393,9 +4433,9 @@ namespace Cms20240330
       Models::ReflectEntityPortraitResponse reflectEntityPortraitWithOptions(const string &workspace, const string &entityType, const string &entityId, const Models::ReflectEntityPortraitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs inference based on an entity profile.
+       * @summary Performs inference based on an entity portrait.
        *
-       * @description Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.
+       * @description Answers a question based on an entity portrait and returns the facts, portraits, and behavioral directives cited in the answer.
        *
        * @param request ReflectEntityPortraitRequest
        * @return ReflectEntityPortraitResponse
@@ -4807,7 +4847,7 @@ namespace Cms20240330
       /**
        * @summary Updates a data pipeline.
        *
-       * @description Updates the specified data pipeline with the full candidate configuration.
+       * @description Modifies the specified data pipeline by using a full candidate configuration.
        *
        * @param request UpdateDataPipelineRequest
        * @param headers map
@@ -4819,7 +4859,7 @@ namespace Cms20240330
       /**
        * @summary Updates a data pipeline.
        *
-       * @description Updates the specified data pipeline with the full candidate configuration.
+       * @description Modifies the specified data pipeline by using a full candidate configuration.
        *
        * @param request UpdateDataPipelineRequest
        * @return UpdateDataPipelineResponse
@@ -4927,9 +4967,9 @@ namespace Cms20240330
       Models::UpdateMaintainWindowResponse updateMaintainWindow(const string &maintainWindowId, const Models::UpdateMaintainWindowRequest &request);
 
       /**
-       * @summary Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
+       * @summary Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
        *
-       * @description Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
+       * @description Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
        *
        * @param request UpdateManagedCollectorRequest
        * @param headers map
@@ -4939,9 +4979,9 @@ namespace Cms20240330
       Models::UpdateManagedCollectorResponse updateManagedCollectorWithOptions(const string &workspace, const string &collectorId, const Models::UpdateManagedCollectorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
+       * @summary Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
        *
-       * @description Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
+       * @description Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
        *
        * @param request UpdateManagedCollectorRequest
        * @return UpdateManagedCollectorResponse
@@ -5203,7 +5243,7 @@ namespace Cms20240330
       Models::UpdateTransformerResponse updateTransformer(const string &transformerId, const Models::UpdateTransformerRequest &request);
 
       /**
-       * @summary Adjusts the execution order of event processing flows.
+       * @summary Modifies the execution order of an event processing flow.
        *
        * @param request UpdateTransformerSortIdRequest
        * @param headers map
@@ -5213,7 +5253,7 @@ namespace Cms20240330
       Models::UpdateTransformerSortIdResponse updateTransformerSortIdWithOptions(const string &transformerId, const Models::UpdateTransformerSortIdRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adjusts the execution order of event processing flows.
+       * @summary Modifies the execution order of an event processing flow.
        *
        * @param request UpdateTransformerSortIdRequest
        * @return UpdateTransformerSortIdResponse
@@ -5301,9 +5341,9 @@ namespace Cms20240330
       Models::ViewOncallScheduleResponse viewOncallSchedule(const string &oncallScheduleId, const Models::ViewOncallScheduleRequest &request);
 
       /**
-       * @summary Writes entity profile materials.
+       * @summary Writes materials to an entity profile.
        *
-       * @description Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.
+       * @description Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before this call returns, and summary refresh starts immediately.
        *
        * @param request WriteEntityPortraitRequest
        * @param headers map
@@ -5313,9 +5353,9 @@ namespace Cms20240330
       Models::WriteEntityPortraitResponse writeEntityPortraitWithOptions(const string &workspace, const string &entityType, const string &entityId, const Models::WriteEntityPortraitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Writes entity profile materials.
+       * @summary Writes materials to an entity profile.
        *
-       * @description Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.
+       * @description Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before this call returns, and summary refresh starts immediately.
        *
        * @param request WriteEntityPortraitRequest
        * @return WriteEntityPortraitResponse

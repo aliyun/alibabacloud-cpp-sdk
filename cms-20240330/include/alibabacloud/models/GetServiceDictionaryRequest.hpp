@@ -52,7 +52,7 @@ namespace Models
   protected:
     // The metadata dictionary codes to query. The key of the object is the application ID (PID), and the value is a list of dictionary code strings to query for the application.
     Darabonba::Json metaKeys_ {};
-    // The type of the dictionary to query. Valid values: `exception` (exception), `exceptionType` (exception type), `exceptionMessage` (exception message), `sql` (SQL), and `api` (API).
+    // The type of the dictionary to query. Valid values: `exception` (exception), `exceptionType` (exception type), `exceptionMessage` (exception message), `sql` (SQL statement), and `api` (API operation).
     // 
     // This parameter is required.
     shared_ptr<string> metaType_ {};

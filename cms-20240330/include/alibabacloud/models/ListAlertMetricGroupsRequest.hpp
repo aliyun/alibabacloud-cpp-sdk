@@ -96,13 +96,13 @@ namespace Models
   protected:
     // The ID of the alert metric group.
     shared_ptr<string> alertMetricGroupId_ {};
-    // Filters alert metric groups by the prefix of the group ID. If a non-empty value is specified, only groups whose IDs start with this value are returned.
+    // Filters the results by the prefix of the alert metric group ID. If a non-empty value is specified, only groups whose IDs start with this value are returned.
     shared_ptr<string> alertMetricGroupIdPrefix_ {};
     // The data source type used to filter alert metric groups that support a specific data source type.
     shared_ptr<string> datasourceType_ {};
     // Specifies whether to include configuration details such as params and filters.
     shared_ptr<bool> includeDetails_ {};
-    // Specifies the display language for the alert metric group content. If `en` is specified, the English version of the group content is queried. The value `en` is case-insensitive.
+    // Specifies the display language for the alert metric group content. If you specify `en`, the English version of the group content is queried. The value `en` is case-insensitive.
     shared_ptr<string> lang_ {};
     // The maximum number of results to return.
     shared_ptr<int32_t> maxResults_ {};

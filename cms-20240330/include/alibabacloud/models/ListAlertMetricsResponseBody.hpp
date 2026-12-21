@@ -291,16 +291,15 @@ namespace Models
       shared_ptr<int64_t> duration_ {};
       // The query statement template.
       shared_ptr<Data::ExprTemplate> exprTemplate_ {};
-      // The extended properties related to business scenarios:
-      // - previewPromContent: Used to generate preview charts. The PromQL for the preview chart can differ from the PromQL executed by the actual rule.
-      // - previewPromLabel: Used to generate label filter options in the preview chart.
+      // Contains extended properties related to business scenarios:
+      // - previewPromContent: used to generate preview charts. The PromQL for the preview chart can differ from the PromQL executed by the actual rule.
+      // - previewPromLabel: used to generate label filter options in the preview chart.
       shared_ptr<map<string, string>> extInfo_ {};
       // The shared filter conditions for metrics under the group. Metrics automatically inherit these filter conditions without the need for redundant definitions at the metric level.
       shared_ptr<vector<AlertRuleAlertMetricFilterDef>> filters_ {};
       // The key of the group to which the metric belongs.
       shared_ptr<string> group_ {};
-      // The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text type parameters can be defined at the group level.
-      // - If a parameter value references other parameters, the referenced parameters must be defined first.
+      // The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text type parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.
       shared_ptr<vector<AlertRuleAlertMetricParamDef>> params_ {};
       // The Chinese unit of the metric.
       shared_ptr<string> unitCn_ {};
@@ -350,7 +349,7 @@ namespace Models
   protected:
     // The list of alert metrics.
     shared_ptr<vector<ListAlertMetricsResponseBody::Data>> data_ {};
-    // The maximum number of results to return.
+    // The maximum number of results returned.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token.
     shared_ptr<string> nextToken_ {};

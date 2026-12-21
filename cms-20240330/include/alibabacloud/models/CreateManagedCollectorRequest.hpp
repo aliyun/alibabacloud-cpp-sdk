@@ -91,7 +91,7 @@ namespace Models
       shared_ptr<bool> enabled_ {};
       // The name of the destination SLS project for customer self-monitoring logs and metrics. When delivery is enabled, use an existing and authorized project under the current account.
       shared_ptr<string> project_ {};
-      // The region ID of the destination SLS project for self-monitoring. The region ID must be the same as the actual region of the specified project.
+      // The region ID of the destination SLS project for self-monitoring. It must match the actual region of the specified project.
       shared_ptr<string> regionId_ {};
     };
 
@@ -194,17 +194,17 @@ namespace Models
 
 
       protected:
-        // The set of enabled OTLP receiver protocols. Valid values include grpc and http, which correspond to ports 4317 and 4318, respectively.
+        // The set of enabled OTLP receiving protocols. It can include grpc and http, which correspond to ports 4317 and 4318, respectively.
         shared_ptr<vector<string>> protocols_ {};
-        // The resource specifications for running the Collector. Currently, only standard is supported. If this parameter is omitted, the platform standard specifications are used.
+        // The resource specifications for running the Collector. Currently, standard is supported. If omitted, the platform standard specifications are used.
         shared_ptr<string> resourceProfile_ {};
-        // The ID of the security group in the customer VPC. The security group must belong to the specified vpcId. Configure appropriate network rules based on the receiver protocols and access sources.
+        // The ID of the security group in the customer VPC. It must belong to the specified vpcId, and the corresponding network rules must be configured based on the receiving protocols and access sources.
         shared_ptr<string> securityGroupId_ {};
         // The reference name of the authorized mutual TLS credentials for the OTLP receiver. Use a reference that can be resolved by the platform. Do not submit the certificate or private key content in this parameter.
         shared_ptr<string> tlsSecretRef_ {};
-        // The ID of the vSwitch in the customer VPC. The vSwitch is used to allocate the IP address of the elastic network interface (ENI) that connects to the customer network. The vSwitch must belong to the specified vpcId.
+        // The ID of the vSwitch in the customer VPC, which is used to allocate the elastic network interface (ENI) address for accessing the customer network. It must belong to the specified vpcId.
         shared_ptr<string> vSwitchId_ {};
-        // The ID of the customer VPC. The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the instance region.
+        // The ID of the customer VPC. It must belong to the same VPC as the vSwitch and security group, and the region must match the instance region.
         shared_ptr<string> vpcId_ {};
       };
 
@@ -234,11 +234,11 @@ namespace Models
 
 
     protected:
-      // The open source version number of the Collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When you switch versions, you must also submit a complete configYaml that matches the target version.
+      // The open-source version number of the Collector. Valid values are returned by ListManagedCollectorRuntimeVersions in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.
       shared_ptr<string> collectorVersion_ {};
-      // The complete native YAML string used by this version of the Collector. The UTF-8 encoded string cannot exceed 256 KiB in size. The OTLP receiver protocol must be consistent with the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.
+      // The complete native YAML string used by this version of the Collector. The UTF-8 encoded size must not exceed 256 KiB. The OTLP receiver protocol must match the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.
       shared_ptr<string> configYaml_ {};
-      // The customer VPC, vSwitch, security group, OTLP receiver protocols, and TLS credential references used by the instance.
+      // The customer VPC, vSwitch, security group, OTLP receiving protocols, and TLS credential references used by the instance.
       shared_ptr<Spec::Network> network_ {};
     };
 
@@ -284,18 +284,18 @@ namespace Models
 
 
   protected:
-    // The idempotency token. This parameter is required for create and update requests that are not dry runs. The token must be 1 to 64 characters in length and can contain only printable ASCII characters. Use the same token when you retry the same request, and use a new token for different configuration changes.
+    // The idempotency token. It is required for create and update requests that are not dry runs. The length must be 1 to 64 visible ASCII characters. Use the original value when retrying the same request, and use a new value for different configuration changes.
     shared_ptr<string> clientToken_ {};
     // Specifies whether to perform only a control plane dry run. Valid values:
-    // - true: Only the dry run result is returned. The instance is not created or updated.
-    // - false: The actual changes are processed.
+    // - true: Returns only the dry run result without creating or updating the instance.
+    // - false: Processes the actual changes.
     // Default value: false.
     shared_ptr<bool> dryRun_ {};
     // The name of the managed Collector instance.
     shared_ptr<string> name_ {};
     // The initial runtime version, complete native YAML, and customer network configuration of the instance.
     shared_ptr<CreateManagedCollectorRequest::Spec> spec_ {};
-    // The configuration or result of delivering Collector self-monitoring logs and metrics to a customer Simple Log Service (SLS) project.
+    // The configuration or result of delivering Collector self-monitoring logs and metrics to the customer Simple Log Service (SLS) project.
     shared_ptr<CreateManagedCollectorRequest::Telemetry> telemetry_ {};
   };
 

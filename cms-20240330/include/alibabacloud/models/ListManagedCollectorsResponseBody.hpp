@@ -165,13 +165,13 @@ namespace Models
 
 
         protected:
-          // The self-monitoring delivery status. Valid values: Disabled, Pending, Active, and Failed. The time of the latest successful delivery is separately indicated by lastDeliveredAt.
+          // The self-monitoring delivery status. Valid values: Disabled (not enabled), Pending (processing), Active (ready), and Failed (failed). The time of the latest successful delivery is separately indicated by lastDeliveredAt.
           shared_ptr<string> deliveryStatus_ {};
           // The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This field can be empty if no successful delivery has been observed.
           shared_ptr<string> lastDeliveredAt_ {};
-          // The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
+          // The desensitized reason why the self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
           shared_ptr<string> reason_ {};
-          // The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual value returned prevails.
+          // The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual return value prevails.
           shared_ptr<string> store_ {};
         };
 
@@ -231,13 +231,13 @@ namespace Models
 
 
         protected:
-          // The self-monitoring delivery status. Valid values: Disabled, Pending, Active, and Failed. The time of the latest successful delivery is separately indicated by lastDeliveredAt.
+          // The self-monitoring delivery status. Valid values: Disabled (not enabled), Pending (processing), Active (ready), and Failed (failed). The time of the latest successful delivery is separately indicated by lastDeliveredAt.
           shared_ptr<string> deliveryStatus_ {};
           // The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This field can be empty if no successful delivery has been observed.
           shared_ptr<string> lastDeliveredAt_ {};
-          // The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
+          // The desensitized reason why the self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
           shared_ptr<string> reason_ {};
-          // The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual value returned prevails.
+          // The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual return value prevails.
           shared_ptr<string> store_ {};
         };
 
@@ -283,15 +283,15 @@ namespace Models
 
 
       protected:
-        // Specifies whether to deliver Collector self-monitoring logs and metrics to the specified customer SLS project. A value of true indicates that the delivery is enabled. A value of false indicates that the delivery is disabled.
+        // Specifies whether to deliver collector self-monitoring logs and metrics to the specified customer SLS project. A value of true indicates that the delivery is enabled. A value of false indicates that the delivery is disabled.
         shared_ptr<bool> enabled_ {};
         // The target storage, status, success time, and diagnostic reason for self-monitoring log delivery.
         shared_ptr<Telemetry::Logs> logs_ {};
-        // The target storage, status, success time, and diagnostic reason for the delivery of monitoring metrics for self-monitoring.
+        // The target storage, status, success time, and diagnostic reason for the delivery of self-monitoring metrics.
         shared_ptr<Telemetry::Metrics> metrics_ {};
         // The name of the target SLS project for customer self-monitoring logs and metrics. When delivery is enabled, use an existing and authorized project under the current account.
         shared_ptr<string> project_ {};
-        // The region ID of the target SLS project for self-monitoring. This must match the actual region of the specified project.
+        // The region ID of the target SLS project for self-monitoring. This must be consistent with the actual region of the specified project.
         shared_ptr<string> regionId_ {};
       };
 
@@ -371,17 +371,17 @@ namespace Models
 
 
       protected:
-        // The set of enabled OTLP receiving protocols. Valid values include grpc and http, which correspond to ports 4317 and 4318, respectively.
+        // The set of enabled OTLP receiving protocols. The set can include grpc and http, which correspond to ports 4317 and 4318, respectively.
         shared_ptr<vector<string>> protocols_ {};
-        // The resource profile for running the Collector. Currently, only standard is supported. If omitted, the platform standard profile is used.
+        // The resource profile for running the collector. Currently, standard is supported. If omitted, the platform standard profile is used.
         shared_ptr<string> resourceProfile_ {};
-        // The ID of the security group in the customer VPC. It must belong to the specified vpcId and have appropriate network rules configured based on the receiving protocols and access sources.
+        // The ID of the security group in the customer VPC. The security group must belong to the specified vpcId and have appropriate network rules configured based on the receiving protocols and access sources.
         shared_ptr<string> securityGroupId_ {};
         // The reference name of the authorized mutual TLS credentials for the OTLP receiver. Use a reference that can be resolved by the platform. Do not submit the certificate or private key content in this parameter.
         shared_ptr<string> tlsSecretRef_ {};
-        // The ID of the vSwitch in the customer VPC. This vSwitch is used to allocate network interface addresses for accessing the customer network. It must belong to the specified vpcId.
+        // The ID of the vSwitch in the customer VPC, which is used to allocate the ENI address for accessing the customer network. The vSwitch must belong to the specified vpcId.
         shared_ptr<string> vSwitchId_ {};
-        // The ID of the virtual private cloud (VPC). The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the region of the instance.
+        // The ID of the virtual private cloud (VPC). The VPC must be the same as that of the vSwitch and security group, and the region must match the instance region.
         shared_ptr<string> vpcId_ {};
       };
 
@@ -432,11 +432,11 @@ namespace Models
 
 
       protected:
-        // The reason for the result or the desensitized diagnostic information. This field can be empty if no diagnostic reason is available.
+        // The reason for the result or the desensitized diagnostic information. This field can be empty if there is no diagnostic reason.
         shared_ptr<string> reason_ {};
-        // The result of the latest runtime configuration change. Valid values: Pending, Succeeded, and Failed. If the instance has rolled back to the previous version and continues to run, the result of the failed change remains Failed.
+        // The result of the latest runtime configuration change. Valid values: Pending (processing), Succeeded (successful), and Failed (failed). If the instance has rolled back to the previous version and continues to run, the result of the failed change remains Failed.
         shared_ptr<string> result_ {};
-        // The instance revision number, which indicates the revision of instance changes accepted by the control plane. When updating the instance, pass the current value obtained from a query to expectedVersion.
+        // The instance revision number, which indicates the instance change revision accepted by the control plane. When updating the instance, pass the current value obtained from the query to expectedVersion.
         shared_ptr<int64_t> revision_ {};
       };
 
@@ -489,11 +489,11 @@ namespace Models
 
 
       protected:
-        // The private OTLP access address of the instance, which can be a private IP address or a domain name. The client uses this value and the protocol ports in ports to establish a connection. The actual address is subject to the value returned by the instance.
+        // The private OTLP access address of the instance, which can be a private IP address or a domain name. The client uses this return value and the protocol ports in ports to connect. The actual address is subject to the value returned by the instance.
         shared_ptr<string> host_ {};
-        // The mapping from enabled OTLP protocols to TCP port numbers. The grpc protocol corresponds to port 4317, and the http protocol corresponds to port 4318.
+        // The mapping from enabled OTLP protocols to TCP port numbers. The grpc protocol corresponds to 4317, and the http protocol corresponds to 4318.
         shared_ptr<map<string, int64_t>> ports_ {};
-        // The server name used by the client to validate the TLS certificate of the receiver. This is used in conjunction with the private access address.
+        // The server name used by the client to verify the TLS certificate of the receiver. This is used in conjunction with the private access address.
         shared_ptr<string> tlsServerName_ {};
       };
 
@@ -608,33 +608,33 @@ namespace Models
 
 
     protected:
-      // Indicates whether the current active configuration references and enables the platform ARMS trace exporter. A value of true indicates that the exporter is enabled. A value of false indicates that the exporter is disabled. This value does not indicate whether the target workspace has successfully received and stored the data.
+      // Indicates whether the current effective configuration references and enables the platform ARMS trace exporter. A value of true indicates that the exporter is enabled. A value of false indicates that the exporter is disabled. This value does not indicate whether the target workspace has successfully received and stored the data.
       shared_ptr<bool> armsExportEnabled_ {};
-      // The identity of the managed Collector instance. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.
+      // The instance identity of the managed collector. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.
       shared_ptr<string> collectorId_ {};
-      // The open-source version number of the Collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.
+      // The open-source version number of the collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.
       shared_ptr<string> collectorVersion_ {};
-      // The active native YAML configuration provided by the customer. This is returned only by the GetManagedCollector operation when includeConfig is set to true and an active configuration exists. List queries do not return the configuration content.
+      // The effective native customer YAML. This is returned only by the GetManagedCollector operation when includeConfig is set to true and an effective configuration exists. List queries do not return the configuration content.
       shared_ptr<string> configYaml_ {};
-      // The private access address, protocol ports, and TLS server name provided by the instance to the customer VPC.
+      // The private access endpoint, protocol ports, and TLS server name provided by the instance to the customer VPC.
       shared_ptr<Items::Endpoint> endpoint_ {};
-      // The accepted revision, processing result, and desensitized reason for the latest runtime configuration change.
+      // The accepted revision, processing result, and desensitized reason of the latest runtime configuration change.
       shared_ptr<Items::LastChange> lastChange_ {};
-      // The name of the managed Collector instance.
+      // The name of the managed collector instance.
       shared_ptr<string> name_ {};
       // The customer VPC, vSwitch, security group, OTLP receiving protocols, and TLS credential references used by the instance.
       shared_ptr<Items::Network> network_ {};
       // The Alibaba Cloud region ID.
       shared_ptr<string> regionId_ {};
-      // The instance revision number, which indicates the revision of instance changes accepted by the control plane. When updating the instance, pass the current value obtained from a query to expectedVersion.
+      // The instance revision number, which indicates the instance change revision accepted by the control plane. When updating the instance, pass the current value obtained from the query to expectedVersion.
       shared_ptr<int64_t> revision_ {};
-      // Instance status of the instance. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. Instance status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.
+      // The instance status. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. The status returned after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.
       shared_ptr<string> status_ {};
-      // The configuration or result of delivering Collector self-monitoring logs and metrics to the customer Simple Log Service (SLS) project.
+      // The configuration or result of delivering collector self-monitoring logs and metrics to the customer Simple Log Service (SLS) project.
       shared_ptr<Items::Telemetry> telemetry_ {};
-      // The ID of the virtual private cloud (VPC). The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the region of the instance.
+      // The ID of the virtual private cloud (VPC). The VPC must be the same as that of the vSwitch and security group, and the region must match the instance region.
       shared_ptr<string> vpcId_ {};
-      // The name of the workspace. The workspace must exist in the current account and the requested region. To use the default workspace, set this parameter to default.
+      // The name of the workspace. The workspace must exist within the current account and the requested region. To use the default workspace, set this parameter to default.
       shared_ptr<string> workspace_ {};
     };
 
@@ -673,11 +673,11 @@ namespace Models
   protected:
     // The query results on the current page. To query the next page, use the nextToken value in the response.
     shared_ptr<vector<ListManagedCollectorsResponseBody::Items>> items_ {};
-    // The actual page size used. If omitted or set to 0, the default value 20 is used. The maximum value is 100.
+    // The actual page size used. If omitted or set to 0, the default value is 20. The maximum value is 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token. Do not specify this parameter in the first request. For subsequent requests, use the nextToken value returned from the previous response. Make sure that the account, region, workspace, and filter conditions remain the same. An empty response indicates that no more pages exist. The example only demonstrates the encoding format. Do not manually construct the token for actual requests.
+    // The pagination token. Do not specify this parameter in the first request. For subsequent requests, use the pagination token returned from the previous response, and keep the account, region, workspace, and filter conditions unchanged. An empty response indicates that no more pages exist. The example only demonstrates the encoding format. Do not construct the token in actual requests.
     shared_ptr<string> nextToken_ {};
-    // The unique identifier of the request. This ID is used to locate server-side requests and troubleshoot issues.
+    // The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

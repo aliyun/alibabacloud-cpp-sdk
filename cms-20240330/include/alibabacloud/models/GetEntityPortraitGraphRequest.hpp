@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // Filters facts by a specific cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
+    // Filters facts within a specific cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
     shared_ptr<string> dimension_ {};
     // The fact type. Valid values: world, experience, and observation.
     shared_ptr<string> factType_ {};
     // The maximum number of fact nodes to return. Default value: 1000. Maximum value: 1000. Edges exist only between the returned nodes. You cannot use offset for pagination.
     shared_ptr<int32_t> limit_ {};
-    // The text used to filter facts.
+    // Filters facts by text.
     shared_ptr<string> q_ {};
   };
 

@@ -91,11 +91,11 @@ namespace Models
 
 
     protected:
-      // The names of the cited directives.
+      // The cited behavioral directives.
       shared_ptr<vector<string>> directiveNames_ {};
       // The IDs of the cited facts.
       shared_ptr<vector<string>> memoryIds_ {};
-      // The IDs of the cited mental models.
+      // The IDs of the cited portraits.
       shared_ptr<vector<string>> mentalModelIds_ {};
     };
 
@@ -145,9 +145,9 @@ namespace Models
     shared_ptr<string> answer_ {};
     // The evidence cited in the answer.
     shared_ptr<ReflectEntityPortraitResponseBody::Citations> citations_ {};
-    // The structured answer parsed according to the JSON Schema. This value is null if no structured answer is available.
+    // The structured answer parsed based on the JSON Schema. The value is null if no structured answer is available.
     Darabonba::Json structuredOutput_ {};
-    // Indicates whether the answer lacks supporting evidence.
+    // Indicates whether the answer lacks evidence support.
     shared_ptr<bool> ungroundedWarning_ {};
     // The workspace.
     shared_ptr<string> workspace_ {};

@@ -208,11 +208,11 @@ namespace Models
           shared_ptr<string> instanceId_ {};
           // The public network access endpoint of the storage instance.
           shared_ptr<string> interURL_ {};
-          // The internal network access endpoint of the storage instance.
+          // The internal access endpoint of the storage instance.
           shared_ptr<string> intraURL_ {};
           // The name of the storage status record.
           shared_ptr<string> name_ {};
-          // The actual project to which data is written.
+          // The project to which data is actually written.
           shared_ptr<string> project_ {};
           // The name of the Prometheus metric store. This field is empty for non-Prometheus storage.
           shared_ptr<string> promMetricStore_ {};
@@ -484,9 +484,9 @@ namespace Models
 
 
       protected:
-        // The cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
+        // The Alibaba Cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
         shared_ptr<string> entityType_ {};
-        // The Search Processing Language (SPL) query for this entity type. Filter conditions are retained in this statement.
+        // The SPL query for this entity type. Filter conditions are retained in this statement.
         shared_ptr<string> spl_ {};
       };
 
@@ -583,7 +583,7 @@ namespace Models
       shared_ptr<vector<Releases::EntityQueries>> entityQueries_ {};
       // The environment type to which this release belongs, which is the same as the envType in the request.
       shared_ptr<string> envType_ {};
-      // The ID of the integration policy used to install this release.
+      // The ID of the access policy used to install this release.
       shared_ptr<string> policyId_ {};
       // The region where the release resides, which is the same as the endpoint region of this request.
       shared_ptr<string> regionId_ {};
@@ -591,7 +591,7 @@ namespace Models
       shared_ptr<string> releaseId_ {};
       // The name of the add-on release.
       shared_ptr<string> releaseName_ {};
-      // The installation result. Ready indicates that the release is ready. NotReady indicates that the release is not ready.
+      // The installation result. A value of Ready indicates that the release is ready. A value of NotReady indicates that the release is not ready.
       shared_ptr<string> status_ {};
       // The storage instances associated with this release.
       shared_ptr<vector<Releases::Storages>> storages_ {};

@@ -81,7 +81,7 @@ namespace Models
   protected:
     // The maximum number of entries returned in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token used to query the next page. To query the next page, pass this value as the `nextToken` parameter in the next request. If an empty string is returned, no more pages are available.
+    // The pagination token used to query the next page. To query the next page, pass this value as the nextToken parameter in the next request. If an empty string is returned, no more pages are available.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

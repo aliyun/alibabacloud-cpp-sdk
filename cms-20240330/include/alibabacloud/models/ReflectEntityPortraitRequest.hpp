@@ -68,7 +68,7 @@ namespace Models
 
 
   protected:
-    // Performs inference based on a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, observability.
+    // Specifies the cognitive dimension for inference. Only one dimension can be specified. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
     shared_ptr<string> dimension_ {};
     // The maximum number of tokens for the answer. Default value: 3000.
     shared_ptr<int32_t> maxTokens_ {};
@@ -76,7 +76,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> question_ {};
-    // The required JSON Schema for the answer.
+    // The JSON Schema that the answer is required to conform to.
     Darabonba::Json responseSchema_ {};
   };
 

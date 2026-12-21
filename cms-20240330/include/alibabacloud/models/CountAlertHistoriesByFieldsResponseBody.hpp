@@ -60,7 +60,7 @@ namespace Models
 
 
   protected:
-    // The aggregation data. The key is the name of the field used for grouping.
+    // The key is the name of the field used for grouping.
     shared_ptr<map<string, Darabonba::Json>> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

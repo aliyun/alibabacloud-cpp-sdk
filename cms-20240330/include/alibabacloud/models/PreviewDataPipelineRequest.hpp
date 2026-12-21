@@ -390,7 +390,7 @@ namespace Models
 
 
         protected:
-          // The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+          // The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
           shared_ptr<string> licenseKey_ {};
           // The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
           shared_ptr<string> regionId_ {};
@@ -792,9 +792,9 @@ namespace Models
 
 
         protected:
-          // The length of the retained prefix.
+          // The length of the prefix to retain.
           shared_ptr<int32_t> keepPrefix_ {};
-          // The length of the retained suffix.
+          // The length of the suffix to retain.
           shared_ptr<int32_t> keepSuffix_ {};
           // The sensitive keywords.
           shared_ptr<vector<string>> keys_ {};
@@ -802,7 +802,7 @@ namespace Models
           shared_ptr<string> maskChar_ {};
           // The data masking mode.
           shared_ptr<string> mode_ {};
-          // The built-in sensitive types.
+          // The built-in sensitive data types.
           shared_ptr<vector<string>> types_ {};
         };
 
@@ -1190,7 +1190,7 @@ namespace Models
 
 
           protected:
-            // The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+            // The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
             shared_ptr<string> licenseKey_ {};
             // The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
             shared_ptr<string> regionId_ {};
@@ -1592,9 +1592,9 @@ namespace Models
 
 
           protected:
-            // The length of the retained prefix.
+            // The length of the prefix to retain.
             shared_ptr<int32_t> keepPrefix_ {};
-            // The length of the retained suffix.
+            // The length of the suffix to retain.
             shared_ptr<int32_t> keepSuffix_ {};
             // The sensitive keywords.
             shared_ptr<vector<string>> keys_ {};
@@ -1602,7 +1602,7 @@ namespace Models
             shared_ptr<string> maskChar_ {};
             // The data masking mode.
             shared_ptr<string> mode_ {};
-            // The built-in sensitive types.
+            // The built-in sensitive data types.
             shared_ptr<vector<string>> types_ {};
           };
 

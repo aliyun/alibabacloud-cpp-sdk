@@ -146,7 +146,7 @@ namespace Models
 
 
     protected:
-      // The unique ID of the alert metric group. You can use a period (.) as a separator to distinguish the hierarchical structure.
+      // The unique ID of the alert metric group. You can use a period (.) as a separator to distinguish the structure.
       shared_ptr<string> alertMetricGroupId_ {};
       // The list of supported data source types.
       shared_ptr<string> datasourceTypes_ {};
@@ -162,7 +162,7 @@ namespace Models
       shared_ptr<vector<AlertRuleAlertMetricFilterDef>> filters_ {};
       // The sort priority. A larger value indicates a higher priority among items at the same level.
       shared_ptr<int32_t> orderIndex_ {};
-      // The shared parameters for the group, which are automatically inherited by all metrics. Only read-only text parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.
+      // The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.
       shared_ptr<vector<AlertRuleAlertMetricParamDef>> params_ {};
     };
 

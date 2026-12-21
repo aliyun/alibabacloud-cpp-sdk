@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries to return per page. If you do not specify this parameter or specify a value less than or equal to 0, the default value 20 is used. If you specify a value greater than 100, the value 100 is used.
+    // The maximum number of entries to return per page. If you do not specify this parameter or specify a value less than or equal to 0, the default value 20 is used. If you specify a value greater than 100, the value is processed as 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The search keyword for the subscription and notification policy name. Fuzzy matching is supported.
+    // The search keyword for the subscription and notification policy name. Fuzzy match is supported.
     shared_ptr<string> name_ {};
-    // The pagination token. This parameter is optional when you query the first page. To query the next page, pass the `nextToken` value returned in the previous response.
+    // The pagination token. You can leave this parameter empty when you query the first page. To query the next page, pass the nextToken value returned in the previous response.
     shared_ptr<string> nextToken_ {};
-    // The field used to sort the results. `createTime` sorts the results by creation time, and `updateTime` sorts the results by update time. If this parameter is not specified, the results are sorted by creation time.
+    // The field used for sorting. createTime sorts by creation time, and updateTime sorts by update time. If you do not specify this parameter, the entries are sorted by creation time.
     shared_ptr<string> orderBy_ {};
-    // The sort order. `asc` indicates ascending order, and `desc` indicates descending order. If this parameter is not specified, the results are sorted in descending order.
+    // The sort order. asc indicates ascending order, and desc indicates descending order. If you do not specify this parameter, the entries are sorted in descending order.
     shared_ptr<string> orderDesc_ {};
-    // The identifier of the workspace.
+    // The ID of the workspace to query.
     // 
     // This parameter is required.
     shared_ptr<string> workspace_ {};

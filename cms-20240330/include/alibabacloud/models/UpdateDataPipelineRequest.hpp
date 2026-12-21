@@ -158,7 +158,7 @@ namespace Models
       protected:
         // The run mode.
         shared_ptr<string> runMode_ {};
-        // The read start point.
+        // The start position.
         shared_ptr<string> startFrom_ {};
         // The backfill time range.
         shared_ptr<Config::TimeRange> timeRange_ {};
@@ -386,11 +386,11 @@ namespace Models
 
 
         protected:
-          // The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+          // The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
           shared_ptr<string> licenseKey_ {};
-          // The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+          // The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
           shared_ptr<string> regionId_ {};
-          // The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+          // The UID of the target account for cross-account export. Specify this parameter along with the licenseKey parameter. Omit this parameter for same-account export.
           shared_ptr<string> userId_ {};
           // The target workspace.
           shared_ptr<string> workspace_ {};
@@ -493,7 +493,7 @@ namespace Models
 
 
           protected:
-            // The match type.
+            // The matching method.
             shared_ptr<string> matchType_ {};
             // The match values.
             shared_ptr<vector<string>> values_ {};
@@ -539,7 +539,7 @@ namespace Models
 
 
           protected:
-            // The match type.
+            // The matching method.
             shared_ptr<string> matchType_ {};
             // The metric name.
             shared_ptr<vector<string>> values_ {};
@@ -666,7 +666,7 @@ namespace Models
           protected:
             // The field reference.
             shared_ptr<Conditions::Field> field_ {};
-            // The match type.
+            // The matching method.
             shared_ptr<string> matchType_ {};
             // The match values.
             shared_ptr<vector<string>> values_ {};
@@ -704,7 +704,7 @@ namespace Models
         protected:
           // The additional field conditions.
           shared_ptr<vector<Scope::Conditions>> conditions_ {};
-          // The scope of the metric name.
+          // The scope of metric names.
           shared_ptr<Scope::MetricName> metricName_ {};
           // The service name scope.
           shared_ptr<Scope::ServiceName> serviceName_ {};
@@ -1186,11 +1186,11 @@ namespace Models
 
 
           protected:
-            // The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+            // The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
             shared_ptr<string> licenseKey_ {};
-            // The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+            // The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
             shared_ptr<string> regionId_ {};
-            // The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+            // The UID of the target account for cross-account export. Specify this parameter along with the licenseKey parameter. Omit this parameter for same-account export.
             shared_ptr<string> userId_ {};
             // The target workspace.
             shared_ptr<string> workspace_ {};
@@ -1293,7 +1293,7 @@ namespace Models
 
 
             protected:
-              // The match type.
+              // The matching method.
               shared_ptr<string> matchType_ {};
               // The match values.
               shared_ptr<vector<string>> values_ {};
@@ -1339,7 +1339,7 @@ namespace Models
 
 
             protected:
-              // The match type.
+              // The matching method.
               shared_ptr<string> matchType_ {};
               // The metric name.
               shared_ptr<vector<string>> values_ {};
@@ -1466,7 +1466,7 @@ namespace Models
             protected:
               // The field reference.
               shared_ptr<Conditions::Field> field_ {};
-              // The match type.
+              // The matching method.
               shared_ptr<string> matchType_ {};
               // The match values.
               shared_ptr<vector<string>> values_ {};
@@ -1504,7 +1504,7 @@ namespace Models
           protected:
             // The additional field conditions.
             shared_ptr<vector<Scope::Conditions>> conditions_ {};
-            // The scope of the metric name.
+            // The scope of metric names.
             shared_ptr<Scope::MetricName> metricName_ {};
             // The service name scope.
             shared_ptr<Scope::ServiceName> serviceName_ {};
@@ -1803,7 +1803,7 @@ namespace Models
           shared_ptr<vector<Config::Projections>> projections_ {};
           // The list of data masking rules.
           shared_ptr<vector<Config::Rules>> rules_ {};
-          // The scope of pipeline processing.
+          // The effective scope of pipeline processing.
           shared_ptr<Config::Scope> scope_ {};
           // The SPL script.
           shared_ptr<string> script_ {};
@@ -1943,7 +1943,7 @@ namespace Models
     shared_ptr<vector<UpdateDataPipelineRequest::Outputs>> outputs_ {};
     // The common processors.
     shared_ptr<vector<UpdateDataPipelineRequest::Processors>> processors_ {};
-    // The output destination.
+    // The output destinations.
     shared_ptr<vector<UpdateDataPipelineRequest::Sinks>> sinks_ {};
     // The data source.
     shared_ptr<UpdateDataPipelineRequest::Source> source_ {};

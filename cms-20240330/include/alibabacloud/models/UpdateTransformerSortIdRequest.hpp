@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The execution sort order.
+    // The execution sort ID.
     shared_ptr<int32_t> sortId_ {};
     // The name of the workspace.
     shared_ptr<string> workspace_ {};

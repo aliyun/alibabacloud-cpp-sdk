@@ -197,9 +197,9 @@ namespace Models
         protected:
           // The run mode.
           shared_ptr<string> runMode_ {};
-          // The start point for reading.
+          // The read start point.
           shared_ptr<string> startFrom_ {};
-          // The time range for backfilling.
+          // The backfill time range.
           shared_ptr<Config::TimeRange> timeRange_ {};
         };
 
@@ -425,11 +425,11 @@ namespace Models
 
 
           protected:
-            // The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+            // The LicenseKey of the target workspace. Specify this parameter together with userId. If omitted, the system configures the credentials for the same account.
             shared_ptr<string> licenseKey_ {};
-            // The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+            // The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
             shared_ptr<string> regionId_ {};
-            // The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.
+            // The UID of the target account. Specify this parameter and licenseKey when exporting data across accounts. Omit this parameter when exporting data within the same account.
             shared_ptr<string> userId_ {};
             // The target workspace.
             shared_ptr<string> workspace_ {};
@@ -837,7 +837,7 @@ namespace Models
             shared_ptr<string> maskChar_ {};
             // The data masking mode.
             shared_ptr<string> mode_ {};
-            // The built-in sensitive data types.
+            // The built-in sensitive types.
             shared_ptr<vector<string>> types_ {};
           };
 
@@ -1078,7 +1078,7 @@ namespace Models
 
 
       protected:
-        // The configuration of the processor.
+        // The processor configuration.
         shared_ptr<Processors::Config> config_ {};
         // The name of the processor.
         shared_ptr<string> name_ {};
@@ -1225,11 +1225,11 @@ namespace Models
 
 
             protected:
-              // The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+              // The LicenseKey of the target workspace. Specify this parameter together with userId. If omitted, the system configures the credentials for the same account.
               shared_ptr<string> licenseKey_ {};
-              // The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+              // The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
               shared_ptr<string> regionId_ {};
-              // The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.
+              // The UID of the target account. Specify this parameter and licenseKey when exporting data across accounts. Omit this parameter when exporting data within the same account.
               shared_ptr<string> userId_ {};
               // The target workspace.
               shared_ptr<string> workspace_ {};
@@ -1637,7 +1637,7 @@ namespace Models
               shared_ptr<string> maskChar_ {};
               // The data masking mode.
               shared_ptr<string> mode_ {};
-              // The built-in sensitive data types.
+              // The built-in sensitive types.
               shared_ptr<vector<string>> types_ {};
             };
 
@@ -1842,7 +1842,7 @@ namespace Models
             shared_ptr<vector<Config::Projections>> projections_ {};
             // The list of data masking rules.
             shared_ptr<vector<Config::Rules>> rules_ {};
-            // The effective scope of pipeline processing.
+            // The effective scope of the pipeline processing.
             shared_ptr<Config::Scope> scope_ {};
             // The SPL script.
             shared_ptr<string> script_ {};
@@ -1878,7 +1878,7 @@ namespace Models
 
 
         protected:
-          // The configuration of the processor.
+          // The processor configuration.
           shared_ptr<Processors::Config> config_ {};
           // The name of the processor.
           shared_ptr<string> name_ {};
@@ -2015,7 +2015,7 @@ namespace Models
 
 
     protected:
-      // The creation time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.
+      // The creation time in UTC that follows the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.
       // 
       // This parameter is required.
       // 
@@ -2057,7 +2057,7 @@ namespace Models
       shared_ptr<string> status_ {};
       // The status message.
       shared_ptr<string> statusMessage_ {};
-      // The update time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.
+      // The update time in UTC that follows the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.
       // 
       // This parameter is required.
       // 
@@ -2109,9 +2109,9 @@ namespace Models
 
 
   protected:
-    // The maximum number of results per page.
+    // The maximum number of items per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The next page token.
+    // The token for the next page.
     shared_ptr<string> nextToken_ {};
     // The list of data pipelines.
     shared_ptr<vector<ListDataPipelinesResponseBody::Pipelines>> pipelines_ {};

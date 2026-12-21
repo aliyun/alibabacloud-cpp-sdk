@@ -172,11 +172,11 @@ namespace Models
     protected:
       // The context.
       shared_ptr<string> context_ {};
-      // The time when the fact was written. This value is null if the write time is not available.
+      // The time when the fact was written in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ). This value is null if the write time is not available.
       shared_ptr<string> createdAt_ {};
       // The entities.
       shared_ptr<string> entities_ {};
-      // The event date of the fact. This value is null if the event date is not available.
+      // The event date of the fact in the YYYY-MM-DD HH:mm format. This value is null if the event date is not available.
       shared_ptr<string> eventDate_ {};
       // The fact type. This value is null if the node does not have a type.
       shared_ptr<string> factType_ {};
@@ -184,7 +184,7 @@ namespace Models
       shared_ptr<string> id_ {};
       // The node label.
       shared_ptr<string> label_ {};
-      // The time when the fact was mentioned. This value is null if the mentioned time is not available.
+      // The time when the fact was mentioned. This value is null if the mention time is not available.
       shared_ptr<string> mentionedAt_ {};
       // The time when the fact occurrence ended. This value is null if the end time is not available.
       shared_ptr<string> occurredEnd_ {};
@@ -328,7 +328,7 @@ namespace Models
   protected:
     // The edges between facts. These edges connect only the nodes returned in the current request.
     shared_ptr<vector<GetEntityPortraitGraphResponseBody::Edges>> edges_ {};
-    // The maximum number of nodes actually returned in the current request.
+    // The actual maximum number of nodes returned in the current request.
     shared_ptr<int32_t> limit_ {};
     // The fact nodes.
     shared_ptr<vector<GetEntityPortraitGraphResponseBody::Nodes>> nodes_ {};

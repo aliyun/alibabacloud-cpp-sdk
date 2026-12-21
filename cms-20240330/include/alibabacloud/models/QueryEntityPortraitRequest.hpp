@@ -84,15 +84,15 @@ namespace Models
 
 
   protected:
-    // Specifies the cognitive dimension to restrict the search. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
+    // Restricts retrieval to a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
     shared_ptr<string> dimension_ {};
     // The number of days to look back. Default value: 90.
     shared_ptr<int32_t> lookbackDays_ {};
     // Specifies whether to return raw evidence chunks.
     shared_ptr<bool> needRawEvidence_ {};
-    // Specifies whether to truncate results by time. If set to true, results are truncated by time. By default, only time-based sorting and weighting are applied.
+    // Specifies whether to truncate results by time. If set to true, results are truncated by time. By default, results are only weighted by time sorting.
     shared_ptr<bool> strictTimeFilter_ {};
-    // The observed anomaly or issue to verify.
+    // The observed anomaly or issue to investigate.
     // 
     // This parameter is required.
     shared_ptr<string> symptom_ {};

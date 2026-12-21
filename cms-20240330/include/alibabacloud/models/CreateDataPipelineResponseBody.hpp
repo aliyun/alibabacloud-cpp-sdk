@@ -419,11 +419,11 @@ namespace Models
 
 
           protected:
-            // The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+            // The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
             shared_ptr<string> licenseKey_ {};
             // The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
             shared_ptr<string> regionId_ {};
-            // The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+            // The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.
             shared_ptr<string> userId_ {};
             // The target workspace.
             shared_ptr<string> workspace_ {};
@@ -821,9 +821,9 @@ namespace Models
 
 
           protected:
-            // The length of the prefix to retain.
+            // The length of the retained prefix.
             shared_ptr<int32_t> keepPrefix_ {};
-            // The length of the suffix to retain.
+            // The length of the retained suffix.
             shared_ptr<int32_t> keepSuffix_ {};
             // The sensitive keywords.
             shared_ptr<vector<string>> keys_ {};
@@ -1219,11 +1219,11 @@ namespace Models
 
 
             protected:
-              // The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+              // The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
               shared_ptr<string> licenseKey_ {};
               // The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
               shared_ptr<string> regionId_ {};
-              // The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+              // The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.
               shared_ptr<string> userId_ {};
               // The target workspace.
               shared_ptr<string> workspace_ {};
@@ -1621,9 +1621,9 @@ namespace Models
 
 
             protected:
-              // The length of the prefix to retain.
+              // The length of the retained prefix.
               shared_ptr<int32_t> keepPrefix_ {};
-              // The length of the suffix to retain.
+              // The length of the retained suffix.
               shared_ptr<int32_t> keepSuffix_ {};
               // The sensitive keywords.
               shared_ptr<vector<string>> keys_ {};
@@ -1899,7 +1899,7 @@ namespace Models
 
 
       protected:
-        // The name of the output.
+        // The output name.
         shared_ptr<string> name_ {};
         // The branch processors.
         shared_ptr<vector<Outputs::Processors>> processors_ {};
@@ -2009,7 +2009,7 @@ namespace Models
 
 
     protected:
-      // The creation time in ISO 8601 format in UTC, such as 2026-08-10T05:00:00Z.
+      // The creation time in UTC format based on the ISO 8601 standard, such as 2026-08-10T05:00:00Z.
       // 
       // This parameter is required.
       // 
@@ -2051,7 +2051,7 @@ namespace Models
       shared_ptr<string> status_ {};
       // The status message.
       shared_ptr<string> statusMessage_ {};
-      // The update time in ISO 8601 format in UTC, such as 2026-08-10T05:10:00Z.
+      // The update time in UTC format based on the ISO 8601 standard, such as 2026-08-10T05:10:00Z.
       // 
       // This parameter is required.
       // 

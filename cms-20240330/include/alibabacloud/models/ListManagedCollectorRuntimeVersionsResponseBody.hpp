@@ -94,13 +94,13 @@ namespace Models
 
 
     protected:
-      // The open-source version number of the Collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When you switch versions, you must also submit a complete configYaml that matches the target version.
+      // The open-source version number of the Collector. The available values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When you switch versions, you must also submit a complete configYaml that matches the target version.
       shared_ptr<string> collectorVersion_ {};
       // The list of component names supported by the current Collector version.
       shared_ptr<vector<string>> components_ {};
-      // The initial native YAML example for this version. Before creating an instance, adjust the example based on the actual receiving protocol and data processing requirements, and submit it as configYaml.
+      // The initial native YAML example for this version. Before you create an instance, adjust the example based on the actual receiving protocol and data processing requirements, and submit it as configYaml.
       shared_ptr<string> exampleYaml_ {};
-      // Specifies whether the Collector version is recommended in the current region. A value of true indicates that the version is recommended. A value of false indicates other available versions.
+      // Specifies whether the Collector version is recommended in the current region. A value of true indicates that the version is recommended. A value of false indicates that the version is available but not recommended.
       shared_ptr<bool> recommended_ {};
     };
 
@@ -137,13 +137,13 @@ namespace Models
 
 
   protected:
-    // The query results on the current page. To query the next page, use the nextToken value in the response.
+    // The query results on the current page. To query the next page, use the nextToken value returned in the response.
     shared_ptr<vector<ListManagedCollectorRuntimeVersionsResponseBody::Items>> items_ {};
     // The actual page size used. If this parameter is omitted or set to 0, the default value 20 is used. The maximum value is 100.
     shared_ptr<int32_t> maxResults_ {};
-    // An empty value indicates that no more pages are available.
+    // The pagination token for the next page. An empty value indicates that no more pages are available.
     shared_ptr<string> nextToken_ {};
-    // The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.
+    // The unique identifier of the request. You can use this ID to locate the request on the server and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

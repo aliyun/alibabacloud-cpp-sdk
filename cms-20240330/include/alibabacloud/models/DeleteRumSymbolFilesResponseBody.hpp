@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The number of objects that are successfully deleted.
+    // The number of objects that were successfully deleted.
     shared_ptr<int32_t> deletedObjectCount_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The number of file paths requested for deletion.
     shared_ptr<int32_t> requestedFileCount_ {};
     // The total number of deduplicated objects to be deleted.
     shared_ptr<int32_t> requestedObjectCount_ {};
-    // Indicates whether all deletion operations are successful. Returns true only when all deduplicated objects to be deleted are successfully deleted. If partial deletion fails or an exception occurs, the API directly returns an error.
+    // Indicates whether all delete operations are successful. A value of true is returned only when all deduplicated objects to be deleted are successfully deleted. If a partial deletion fails or an exception occurs, the API directly returns an error.
     shared_ptr<bool> success_ {};
   };
 

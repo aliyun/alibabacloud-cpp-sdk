@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The maximum number of versions to return on the current page. Default value: 20. If the value is 0, the default value is used. If the value is greater than 100, a maximum of 100 versions are returned.
+    // The maximum number of versions to return on the current page. Default value: 20. If you set this parameter to 0, the default value is used. If you set this parameter to a value greater than 100, a maximum of 100 versions are returned.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination token returned from the previous page. Do not specify this parameter for the first query.
     shared_ptr<string> nextToken_ {};

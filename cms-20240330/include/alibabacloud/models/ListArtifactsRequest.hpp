@@ -63,7 +63,7 @@ namespace Models
     shared_ptr<string> artifactPath_ {};
     // The maximum number of artifact entries to return per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The token used to query the next page. Use the nextToken value from the previous response.
+    // The token used to query the next page. Use the `nextToken` value from the previous response.
     shared_ptr<string> nextToken_ {};
   };
 

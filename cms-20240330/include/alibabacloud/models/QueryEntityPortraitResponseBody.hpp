@@ -124,7 +124,7 @@ namespace Models
       shared_ptr<vector<string>> tags_ {};
       // The evidence text.
       shared_ptr<string> text_ {};
-      // The fact timestamp. This value is null if the evidence has no timestamp.
+      // The fact time in ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ). This value is null if the evidence has no time.
       shared_ptr<string> timestamp_ {};
     };
 
@@ -167,7 +167,7 @@ namespace Models
   protected:
     // The evidence.
     shared_ptr<vector<QueryEntityPortraitResponseBody::Items>> items_ {};
-    // The raw evidence chunks. This field is empty if need_raw_evidence is set to false.
+    // The raw evidence chunks. This field is empty if needRawEvidence is set to false.
     Darabonba::Json rawChunks_ {};
     // The source facts corresponding to the evidence.
     Darabonba::Json sourceFacts_ {};

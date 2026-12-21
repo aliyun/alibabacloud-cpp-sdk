@@ -253,6 +253,9 @@
 #include <alibabacloud/models/CreateAlertActionRequest.hpp>
 #include <alibabacloud/models/CreateAlertActionResponseBody.hpp>
 #include <alibabacloud/models/CreateAlertActionResponse.hpp>
+#include <alibabacloud/models/CreateAlertEventIntegrationPolicyRequest.hpp>
+#include <alibabacloud/models/CreateAlertEventIntegrationPolicyResponseBody.hpp>
+#include <alibabacloud/models/CreateAlertEventIntegrationPolicyResponse.hpp>
 #include <alibabacloud/models/CreateAlertNotifyTemplateRequest.hpp>
 #include <alibabacloud/models/CreateAlertNotifyTemplateResponseBody.hpp>
 #include <alibabacloud/models/CreateAlertNotifyTemplateResponse.hpp>
@@ -802,6 +805,10 @@
 #include <alibabacloud/models/ListIntegrationPolicyPodMonitorsRequest.hpp>
 #include <alibabacloud/models/ListIntegrationPolicyPodMonitorsResponseBody.hpp>
 #include <alibabacloud/models/ListIntegrationPolicyPodMonitorsResponse.hpp>
+#include <alibabacloud/models/ListIntegrationPolicyResourcesRequest.hpp>
+#include <alibabacloud/models/ListIntegrationPolicyResourcesShrinkRequest.hpp>
+#include <alibabacloud/models/ListIntegrationPolicyResourcesResponseBody.hpp>
+#include <alibabacloud/models/ListIntegrationPolicyResourcesResponse.hpp>
 #include <alibabacloud/models/ListIntegrationPolicyServiceMonitorsRequest.hpp>
 #include <alibabacloud/models/ListIntegrationPolicyServiceMonitorsResponseBody.hpp>
 #include <alibabacloud/models/ListIntegrationPolicyServiceMonitorsResponse.hpp>

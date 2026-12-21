@@ -419,11 +419,11 @@ namespace Models
 
 
           protected:
-            // The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+            // The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures same-account credentials.
             shared_ptr<string> licenseKey_ {};
             // The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
             shared_ptr<string> regionId_ {};
-            // The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+            // The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export, and omit it for same-account export.
             shared_ptr<string> userId_ {};
             // The target workspace.
             shared_ptr<string> workspace_ {};
@@ -1036,7 +1036,7 @@ namespace Models
           shared_ptr<vector<Config::Projections>> projections_ {};
           // The data masking rule list.
           shared_ptr<vector<Config::Rules>> rules_ {};
-          // The effective scope of the pipeline processing.
+          // The effective scope of pipeline processing.
           shared_ptr<Config::Scope> scope_ {};
           // The SPL script.
           shared_ptr<string> script_ {};
@@ -1219,11 +1219,11 @@ namespace Models
 
 
             protected:
-              // The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+              // The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures same-account credentials.
               shared_ptr<string> licenseKey_ {};
               // The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
               shared_ptr<string> regionId_ {};
-              // The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+              // The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export, and omit it for same-account export.
               shared_ptr<string> userId_ {};
               // The target workspace.
               shared_ptr<string> workspace_ {};
@@ -2009,7 +2009,7 @@ namespace Models
 
 
     protected:
-      // The creation time in ISO 8601 format in UTC, for example, 2026-08-10T05:00:00Z.
+      // The creation time in UTC format compliant with ISO 8601, such as 2026-08-10T05:00:00Z.
       // 
       // This parameter is required.
       // 
@@ -2037,7 +2037,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> signalType_ {};
-      // The output destinations.
+      // The output destination.
       // 
       // This parameter is required.
       shared_ptr<vector<Pipeline::Sinks>> sinks_ {};
@@ -2051,7 +2051,7 @@ namespace Models
       shared_ptr<string> status_ {};
       // The status message.
       shared_ptr<string> statusMessage_ {};
-      // The update time in ISO 8601 format in UTC, for example, 2026-08-10T05:10:00Z.
+      // The update time in UTC format compliant with ISO 8601, such as 2026-08-10T05:10:00Z.
       // 
       // This parameter is required.
       // 

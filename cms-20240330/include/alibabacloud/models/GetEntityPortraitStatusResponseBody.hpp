@@ -104,13 +104,13 @@ namespace Models
 
 
     protected:
-      // The dimension ID.
+      // The dimension identifier.
       shared_ptr<string> dimension_ {};
-      // Indicates whether the portrait is stale.
+      // Specifies whether the portrait is stale.
       shared_ptr<bool> isStale_ {};
-      // The last refresh failure time. This value is null if there are no failure records.
+      // The time of the last refresh failure. The value is null if there are no failure records.
       shared_ptr<string> lastRefreshFailedAt_ {};
-      // The last refresh time. This value is null if the portrait has not been refreshed.
+      // The time of the last refresh. The value is null if the portrait has not been refreshed.
       shared_ptr<string> lastRefreshedAt_ {};
     };
 
@@ -194,9 +194,9 @@ namespace Models
     shared_ptr<vector<GetEntityPortraitStatusResponseBody::Dimensions>> dimensions_ {};
     // The number of failed operations.
     shared_ptr<int32_t> failedOperations_ {};
-    // Indicates whether a refresh failure alert exists.
+    // Specifies whether a refresh failure alert exists.
     shared_ptr<bool> hasRefreshAlert_ {};
-    // Indicates whether the portrait template is ready.
+    // Specifies whether the portrait template is ready.
     shared_ptr<bool> initialized_ {};
     // The number of portraits with paused refresh.
     shared_ptr<int32_t> pausedMentalModels_ {};

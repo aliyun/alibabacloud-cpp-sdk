@@ -137,13 +137,13 @@ namespace Models
 
 
       protected:
-        // The original architecture text at the time of writing.
+        // The original text of the architecture document at the time of writing.
         shared_ptr<string> content_ {};
         // The stable name of the architecture document within the dimension.
         shared_ptr<string> docSlug_ {};
-        // The source of the architecture document. This is null if no source is provided.
+        // The source of the architecture document. If no source is provided, this parameter is null.
         shared_ptr<string> source_ {};
-        // The title of the architecture document. This is null if no title is provided.
+        // The title of the architecture document. If no title is provided, this parameter is null.
         shared_ptr<string> title_ {};
       };
 
@@ -260,34 +260,29 @@ namespace Models
 
 
     protected:
-      // The profile content, which is the same text as the context.
+      // The main profile text, which is identical to the context.
       shared_ptr<string> content_ {};
-      // The profile context after extraction and summarization. This is an empty string if the summary has not been generated.
+      // The profile context after summary extraction. If the summary has not been generated, this parameter is an empty string.
       shared_ptr<string> context_ {};
-      // The dimension identifier.
+      // The dimension ID.
       shared_ptr<string> dimension_ {};
-      // The extraction progress. Valid values:
-      // - none: No original architecture text is available.
-      // - pending: The original text is saved, but fact extraction is not complete.
-      // - extracting: Facts are extracted, but the summary is not up to date.
-      // - ready: The summary is up to date.
-      // - failed: The most recent summary refresh failed.
+      // The extraction progress. Valid values: none (no architecture source text is available), pending (the source text is saved but fact extraction is incomplete), extracting (facts are extracted but the summary is not up to date), ready (the summary is up to date), and failed (the most recent summary refresh failed).
       shared_ptr<string> extractionStatus_ {};
-      // The fact types read for this dimension.
+      // The types of facts read for this dimension.
       shared_ptr<vector<string>> factTypes_ {};
-      // Specifies whether the profile is stale.
+      // Indicates whether the profile is stale.
       shared_ptr<bool> isStale_ {};
-      // The memory watermark read by the profile. This is null if the profile has not been refreshed.
+      // The memory watermark read by the profile. If the profile has not been refreshed, this parameter is null.
       shared_ptr<string> lastMemorySeenAt_ {};
-      // The time of the last refresh. This is null if the profile has not been refreshed.
+      // The time of the most recent refresh. If the profile has not been refreshed, this parameter is null.
       shared_ptr<string> lastRefreshedAt_ {};
       // The dimension name.
       shared_ptr<string> name_ {};
-      // Specifies whether the profile refresh is paused.
+      // Indicates whether the profile refresh is paused.
       shared_ptr<bool> refreshPaused_ {};
-      // The original architecture documents written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.
+      // The architecture source documents written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.
       shared_ptr<vector<Sections::SourceDocuments>> sourceDocuments_ {};
-      // The structured output. This is null if no structured results are available.
+      // The structured output. If no structured result is available, this parameter is null.
       Darabonba::Json structuredOutput_ {};
       // The mental model tags, such as layer:arch and dim:security.
       shared_ptr<vector<string>> tags_ {};
@@ -328,11 +323,11 @@ namespace Models
 
 
   protected:
-    // The entity identifier.
+    // The entity ID.
     shared_ptr<string> entityId_ {};
     // The entity type.
     shared_ptr<string> entityType_ {};
-    // The profile sections returned by cognitive dimension. Each section includes the original architecture text, extraction progress, and summary context. The original inspection text is not included here and can be obtained by querying evidence or reasoning.
+    // The profile sections grouped by cognitive dimension. Each section includes the architecture source text, extraction progress, and summary context. Inspection source text is not included here and can be obtained by querying evidence or reasoning.
     shared_ptr<vector<GetEntityPortraitResponseBody::Sections>> sections_ {};
     // The workspace.
     shared_ptr<string> workspace_ {};

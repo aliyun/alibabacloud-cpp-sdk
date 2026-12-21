@@ -193,7 +193,7 @@ namespace Models
     shared_ptr<int32_t> queryIndex_ {};
     // The start timestamp of the query.
     shared_ptr<int64_t> startTime_ {};
-    // The playback threshold.
+    // The replay threshold.
     shared_ptr<double> threshold_ {};
     // The workspace.
     shared_ptr<string> workspace_ {};

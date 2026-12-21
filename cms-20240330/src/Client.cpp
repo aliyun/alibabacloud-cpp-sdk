@@ -327,7 +327,7 @@ ChangeResourceGroupResponse Client::changeResourceGroup(const ChangeResourceGrou
 }
 
 /**
- * @summary Counts the number of alert history records grouped by field values.
+ * @summary Counts the number of alert history records grouped by specified field values.
  *
  * @param tmpReq CountAlertHistoriesByFieldsRequest
  * @param headers map
@@ -434,7 +434,7 @@ CountAlertHistoriesByFieldsResponse Client::countAlertHistoriesByFieldsWithOptio
 }
 
 /**
- * @summary Counts the number of alert history records grouped by field values.
+ * @summary Counts the number of alert history records grouped by specified field values.
  *
  * @param request CountAlertHistoriesByFieldsRequest
  * @return CountAlertHistoriesByFieldsResponse
@@ -728,6 +728,56 @@ CreateAlertActionResponse Client::createAlertAction(const CreateAlertActionReque
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return createAlertActionWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Creates an integration.
+ *
+ * @description This operation creates an event integration.
+ *
+ * @param request CreateAlertEventIntegrationPolicyRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateAlertEventIntegrationPolicyResponse
+ */
+CreateAlertEventIntegrationPolicyResponse Client::createAlertEventIntegrationPolicyWithOptions(const CreateAlertEventIntegrationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasWorkspace()) {
+    query["workspace"] = request.getWorkspace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(request.getBody())}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateAlertEventIntegrationPolicy"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/alertEventIntegrationPolicies")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateAlertEventIntegrationPolicyResponse>();
+}
+
+/**
+ * @summary Creates an integration.
+ *
+ * @description This operation creates an event integration.
+ *
+ * @param request CreateAlertEventIntegrationPolicyRequest
+ * @return CreateAlertEventIntegrationPolicyResponse
+ */
+CreateAlertEventIntegrationPolicyResponse Client::createAlertEventIntegrationPolicy(const CreateAlertEventIntegrationPolicyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createAlertEventIntegrationPolicyWithOptions(request, headers, runtime);
 }
 
 /**
@@ -3598,9 +3648,9 @@ DeleteContextsResponse Client::deleteContexts(const string &workspace, const str
 }
 
 /**
- * @summary Deletes a DataPipeline.
+ * @summary Deletes a data pipeline.
  *
- * @description Deletes a data pipeline from a specified workspace.
+ * @description Deletes a data pipeline in a specified workspace.
  *
  * @param request DeleteDataPipelineRequest
  * @param headers map
@@ -3627,9 +3677,9 @@ DeleteDataPipelineResponse Client::deleteDataPipelineWithOptions(const string &w
 }
 
 /**
- * @summary Deletes a DataPipeline.
+ * @summary Deletes a data pipeline.
  *
- * @description Deletes a data pipeline from a specified workspace.
+ * @description Deletes a data pipeline in a specified workspace.
  *
  * @param request DeleteDataPipelineRequest
  * @return DeleteDataPipelineResponse
@@ -3805,9 +3855,9 @@ DeleteDigitalEmployeeSkillResponse Client::deleteDigitalEmployeeSkill(const stri
 }
 
 /**
- * @summary Deletes an architecture document from the entity portrait.
+ * @summary Deletes an architecture document from the entity profile.
  *
- * @description Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+ * @description Deletes an architecture document by cognitive dimension and document name, and refreshes the profile summary for the dimension.
  *
  * @param request DeleteEntityPortraitRequest
  * @param headers map
@@ -3834,9 +3884,9 @@ DeleteEntityPortraitResponse Client::deleteEntityPortraitWithOptions(const strin
 }
 
 /**
- * @summary Deletes an architecture document from the entity portrait.
+ * @summary Deletes an architecture document from the entity profile.
  *
- * @description Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+ * @description Deletes an architecture document by cognitive dimension and document name, and refreshes the profile summary for the dimension.
  *
  * @param request DeleteEntityPortraitRequest
  * @return DeleteEntityPortraitResponse
@@ -3981,9 +4031,9 @@ DeleteMaintainWindowResponse Client::deleteMaintainWindow(const string &maintain
 }
 
 /**
- * @summary Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+ * @summary Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.
  *
- * @description Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+ * @description Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.
  *
  * @param request DeleteManagedCollectorRequest
  * @param headers map
@@ -4010,9 +4060,9 @@ DeleteManagedCollectorResponse Client::deleteManagedCollectorWithOptions(const s
 }
 
 /**
- * @summary Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+ * @summary Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.
  *
- * @description Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+ * @description Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.
  *
  * @param request DeleteManagedCollectorRequest
  * @return DeleteManagedCollectorResponse
@@ -4431,7 +4481,7 @@ DeletePrometheusVirtualInstanceResponse Client::deletePrometheusVirtualInstance(
 }
 
 /**
- * @summary Deletes the RUM symbol files.
+ * @summary Deletes RUM symbol files.
  *
  * @param request DeleteRumSymbolFilesRequest
  * @param headers map
@@ -4472,7 +4522,7 @@ DeleteRumSymbolFilesResponse Client::deleteRumSymbolFilesWithOptions(const Delet
 }
 
 /**
- * @summary Deletes the RUM symbol files.
+ * @summary Deletes RUM symbol files.
  *
  * @param request DeleteRumSymbolFilesRequest
  * @return DeleteRumSymbolFilesResponse
@@ -6612,9 +6662,9 @@ GetDigitalEmployeeSkillResponse Client::getDigitalEmployeeSkill(const string &na
 }
 
 /**
- * @summary Retrieves the profile of an entity.
+ * @summary Retrieves the cognitive profile of an entity.
  *
- * @description Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
+ * @description Reads the cognitive profile of an entity. The results provide the architecture source text, extraction progress, and summary by dimension. Inspection source text is not included in the profile sections.
  *
  * @param request GetEntityPortraitRequest
  * @param headers map
@@ -6647,9 +6697,9 @@ GetEntityPortraitResponse Client::getEntityPortraitWithOptions(const string &wor
 }
 
 /**
- * @summary Retrieves the profile of an entity.
+ * @summary Retrieves the cognitive profile of an entity.
  *
- * @description Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
+ * @description Reads the cognitive profile of an entity. The results provide the architecture source text, extraction progress, and summary by dimension. Inspection source text is not included in the profile sections.
  *
  * @param request GetEntityPortraitRequest
  * @return GetEntityPortraitResponse
@@ -6661,9 +6711,9 @@ GetEntityPortraitResponse Client::getEntityPortrait(const string &workspace, con
 }
 
 /**
- * @summary Retrieves the fact graph of an entity profile.
+ * @summary Retrieves the fact graph for an entity portrait.
  *
- * @description Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+ * @description Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
  *
  * @param request GetEntityPortraitGraphRequest
  * @param headers map
@@ -6708,9 +6758,9 @@ GetEntityPortraitGraphResponse Client::getEntityPortraitGraphWithOptions(const s
 }
 
 /**
- * @summary Retrieves the fact graph of an entity profile.
+ * @summary Retrieves the fact graph for an entity portrait.
  *
- * @description Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+ * @description Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
  *
  * @param request GetEntityPortraitGraphRequest
  * @return GetEntityPortraitGraphResponse
@@ -6724,7 +6774,7 @@ GetEntityPortraitGraphResponse Client::getEntityPortraitGraph(const string &work
 /**
  * @summary Retrieves the status of an entity portrait.
  *
- * @description Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.
+ * @description Checks whether an entity portrait is initialized and tracks the refresh progress of facts, documents, and dimensions.
  *
  * @param request GetEntityPortraitStatusRequest
  * @param headers map
@@ -6753,7 +6803,7 @@ GetEntityPortraitStatusResponse Client::getEntityPortraitStatusWithOptions(const
 /**
  * @summary Retrieves the status of an entity portrait.
  *
- * @description Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.
+ * @description Checks whether an entity portrait is initialized and tracks the refresh progress of facts, documents, and dimensions.
  *
  * @param request GetEntityPortraitStatusRequest
  * @return GetEntityPortraitStatusResponse
@@ -7056,9 +7106,9 @@ GetMaintainWindowResponse Client::getMaintainWindow(const string &maintainWindow
 }
 
 /**
- * @summary Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+ * @summary Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.
  *
- * @description Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+ * @description Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.
  *
  * @param request GetManagedCollectorRequest
  * @param headers map
@@ -7091,9 +7141,9 @@ GetManagedCollectorResponse Client::getManagedCollectorWithOptions(const string 
 }
 
 /**
- * @summary Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+ * @summary Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.
  *
- * @description Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+ * @description Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.
  *
  * @param request GetManagedCollectorRequest
  * @return GetManagedCollectorResponse
@@ -8848,7 +8898,7 @@ ListAlertHistoriesResponse Client::listAlertHistories(const ListAlertHistoriesRe
 }
 
 /**
- * @summary Queries the alert metric groups of CloudMonitor 2.0.
+ * @summary Queries the alert metric groups in CloudMonitor 2.0.
  *
  * @param request ListAlertMetricGroupsRequest
  * @param headers map
@@ -8905,7 +8955,7 @@ ListAlertMetricGroupsResponse Client::listAlertMetricGroupsWithOptions(const Lis
 }
 
 /**
- * @summary Queries the alert metric groups of CloudMonitor 2.0.
+ * @summary Queries the alert metric groups in CloudMonitor 2.0.
  *
  * @param request ListAlertMetricGroupsRequest
  * @return ListAlertMetricGroupsResponse
@@ -8917,7 +8967,7 @@ ListAlertMetricGroupsResponse Client::listAlertMetricGroups(const ListAlertMetri
 }
 
 /**
- * @summary Queries the alert metrics for CloudMonitor 2.0.
+ * @summary Queries the list of alert metrics for CloudMonitor 2.0.
  *
  * @param request ListAlertMetricsRequest
  * @param headers map
@@ -8970,7 +9020,7 @@ ListAlertMetricsResponse Client::listAlertMetricsWithOptions(const ListAlertMetr
 }
 
 /**
- * @summary Queries the alert metrics for CloudMonitor 2.0.
+ * @summary Queries the list of alert metrics for CloudMonitor 2.0.
  *
  * @param request ListAlertMetricsRequest
  * @return ListAlertMetricsResponse
@@ -9577,7 +9627,7 @@ ListContextStoresResponse Client::listContextStores(const string &workspace, con
 }
 
 /**
- * @summary Queries the list of DataPipelines.
+ * @summary Queries the list of data pipelines.
  *
  * @description Queries data pipelines in a specified workspace by using paging.
  *
@@ -9616,7 +9666,7 @@ ListDataPipelinesResponse Client::listDataPipelinesWithOptions(const string &wor
 }
 
 /**
- * @summary Queries the list of DataPipelines.
+ * @summary Queries the list of data pipelines.
  *
  * @description Queries data pipelines in a specified workspace by using paging.
  *
@@ -10475,6 +10525,65 @@ ListIntegrationPolicyPodMonitorsResponse Client::listIntegrationPolicyPodMonitor
 }
 
 /**
+ * @summary Retrieves the resource information of the access center policy.
+ *
+ * @param tmpReq ListIntegrationPolicyResourcesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListIntegrationPolicyResourcesResponse
+ */
+ListIntegrationPolicyResourcesResponse Client::listIntegrationPolicyResourcesWithOptions(const string &policyId, const ListIntegrationPolicyResourcesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListIntegrationPolicyResourcesShrinkRequest request = ListIntegrationPolicyResourcesShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasLabelSelectors()) {
+    request.setLabelSelectorsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getLabelSelectors(), "labelSelectors", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasKind()) {
+    query["kind"] = request.getKind();
+  }
+
+  if (!!request.hasLabelSelectorsShrink()) {
+    query["labelSelectors"] = request.getLabelSelectorsShrink();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["namespace"] = request.getNamespace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListIntegrationPolicyResources"},
+    {"version" , "2024-03-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/integration-policies/" , Darabonba::Encode::Encoder::percentEncode(policyId) , "/resources")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListIntegrationPolicyResourcesResponse>();
+}
+
+/**
+ * @summary Retrieves the resource information of the access center policy.
+ *
+ * @param request ListIntegrationPolicyResourcesRequest
+ * @return ListIntegrationPolicyResourcesResponse
+ */
+ListIntegrationPolicyResourcesResponse Client::listIntegrationPolicyResources(const string &policyId, const ListIntegrationPolicyResourcesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listIntegrationPolicyResourcesWithOptions(policyId, request, headers, runtime);
+}
+
+/**
  * @summary Retrieves the ServiceMonitor information of an Integration Center policy.
  *
  * @param request ListIntegrationPolicyServiceMonitorsRequest
@@ -10668,9 +10777,9 @@ ListMaintainWindowsResponse Client::listMaintainWindows(const ListMaintainWindow
 }
 
 /**
- * @summary Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+ * @summary Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.
  *
- * @description Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+ * @description Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.
  *
  * @param request ListManagedCollectorRuntimeVersionsRequest
  * @param headers map
@@ -10707,9 +10816,9 @@ ListManagedCollectorRuntimeVersionsResponse Client::listManagedCollectorRuntimeV
 }
 
 /**
- * @summary Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+ * @summary Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.
  *
- * @description Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+ * @description Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.
  *
  * @param request ListManagedCollectorRuntimeVersionsRequest
  * @return ListManagedCollectorRuntimeVersionsResponse
@@ -10721,9 +10830,9 @@ ListManagedCollectorRuntimeVersionsResponse Client::listManagedCollectorRuntimeV
 }
 
 /**
- * @summary Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.
+ * @summary Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.
  *
- * @description Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.
+ * @description Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.
  *
  * @param request ListManagedCollectorsRequest
  * @param headers map
@@ -10772,9 +10881,9 @@ ListManagedCollectorsResponse Client::listManagedCollectorsWithOptions(const str
 }
 
 /**
- * @summary Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.
+ * @summary Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.
  *
- * @description Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.
+ * @description Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.
  *
  * @param request ListManagedCollectorsRequest
  * @return ListManagedCollectorsResponse
@@ -12005,7 +12114,7 @@ ListUserNotifyHistoriesResponse Client::listUserNotifyHistories(const ListUserNo
 }
 
 /**
- * @summary Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
+ * @summary Queries the releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
  *
  * @description Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
  *
@@ -12058,7 +12167,7 @@ ListWorkspaceAddonReleasesResponse Client::listWorkspaceAddonReleasesWithOptions
 }
 
 /**
- * @summary Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
+ * @summary Queries the releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
  *
  * @description Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
  *
@@ -12253,7 +12362,7 @@ OpenCmsServiceResponse Client::openCmsService(const OpenCmsServiceRequest &reque
 /**
  * @summary Previews a data pipeline.
  *
- * @description Compiles candidate configurations and queries read-only samples grouped by dataset within a specified time window.
+ * @description Compiles the candidate configuration and queries read-only samples grouped by dataset within a specified time window.
  *
  * @param request PreviewDataPipelineRequest
  * @param headers map
@@ -12320,7 +12429,7 @@ PreviewDataPipelineResponse Client::previewDataPipelineWithOptions(const string 
 /**
  * @summary Previews a data pipeline.
  *
- * @description Compiles candidate configurations and queries read-only samples grouped by dataset within a specified time window.
+ * @description Compiles the candidate configuration and queries read-only samples grouped by dataset within a specified time window.
  *
  * @param request PreviewDataPipelineRequest
  * @return PreviewDataPipelineResponse
@@ -12527,7 +12636,7 @@ QueryAlertRulesResponse Client::queryAlertRules(const QueryAlertRulesRequest &re
 /**
  * @summary Queries evidence for an entity profile.
  *
- * @description Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+ * @description Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the cognitive dimension and time range.
  *
  * @param request QueryEntityPortraitRequest
  * @param headers map
@@ -12582,7 +12691,7 @@ QueryEntityPortraitResponse Client::queryEntityPortraitWithOptions(const string 
 /**
  * @summary Queries evidence for an entity profile.
  *
- * @description Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+ * @description Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the cognitive dimension and time range.
  *
  * @param request QueryEntityPortraitRequest
  * @return QueryEntityPortraitResponse
@@ -12594,9 +12703,9 @@ QueryEntityPortraitResponse Client::queryEntityPortrait(const string &workspace,
 }
 
 /**
- * @summary Performs inference based on an entity profile.
+ * @summary Performs inference based on an entity portrait.
  *
- * @description Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.
+ * @description Answers a question based on an entity portrait and returns the facts, portraits, and behavioral directives cited in the answer.
  *
  * @param request ReflectEntityPortraitRequest
  * @param headers map
@@ -12641,9 +12750,9 @@ ReflectEntityPortraitResponse Client::reflectEntityPortraitWithOptions(const str
 }
 
 /**
- * @summary Performs inference based on an entity profile.
+ * @summary Performs inference based on an entity portrait.
  *
- * @description Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.
+ * @description Answers a question based on an entity portrait and returns the facts, portraits, and behavioral directives cited in the answer.
  *
  * @param request ReflectEntityPortraitRequest
  * @return ReflectEntityPortraitResponse
@@ -13965,7 +14074,7 @@ UpdateContextStoreResponse Client::updateContextStore(const string &workspace, c
 /**
  * @summary Updates a data pipeline.
  *
- * @description Updates the specified data pipeline with the full candidate configuration.
+ * @description Modifies the specified data pipeline by using a full candidate configuration.
  *
  * @param request UpdateDataPipelineRequest
  * @param headers map
@@ -14024,7 +14133,7 @@ UpdateDataPipelineResponse Client::updateDataPipelineWithOptions(const string &w
 /**
  * @summary Updates a data pipeline.
  *
- * @description Updates the specified data pipeline with the full candidate configuration.
+ * @description Modifies the specified data pipeline by using a full candidate configuration.
  *
  * @param request UpdateDataPipelineRequest
  * @return UpdateDataPipelineResponse
@@ -14332,9 +14441,9 @@ UpdateMaintainWindowResponse Client::updateMaintainWindow(const string &maintain
 }
 
 /**
- * @summary Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
+ * @summary Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
  *
- * @description Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
+ * @description Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
  *
  * @param request UpdateManagedCollectorRequest
  * @param headers map
@@ -14399,9 +14508,9 @@ UpdateManagedCollectorResponse Client::updateManagedCollectorWithOptions(const s
 }
 
 /**
- * @summary Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
+ * @summary Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
  *
- * @description Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
+ * @description Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
  *
  * @param request UpdateManagedCollectorRequest
  * @return UpdateManagedCollectorResponse
@@ -15160,7 +15269,7 @@ UpdateTransformerResponse Client::updateTransformer(const string &transformerId,
 }
 
 /**
- * @summary Adjusts the execution order of event processing flows.
+ * @summary Modifies the execution order of an event processing flow.
  *
  * @param request UpdateTransformerSortIdRequest
  * @param headers map
@@ -15197,7 +15306,7 @@ UpdateTransformerSortIdResponse Client::updateTransformerSortIdWithOptions(const
 }
 
 /**
- * @summary Adjusts the execution order of event processing flows.
+ * @summary Modifies the execution order of an event processing flow.
  *
  * @param request UpdateTransformerSortIdRequest
  * @return UpdateTransformerSortIdResponse
@@ -15419,9 +15528,9 @@ ViewOncallScheduleResponse Client::viewOncallSchedule(const string &oncallSchedu
 }
 
 /**
- * @summary Writes entity profile materials.
+ * @summary Writes materials to an entity profile.
  *
- * @description Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.
+ * @description Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before this call returns, and summary refresh starts immediately.
  *
  * @param request WriteEntityPortraitRequest
  * @param headers map
@@ -15482,9 +15591,9 @@ WriteEntityPortraitResponse Client::writeEntityPortraitWithOptions(const string 
 }
 
 /**
- * @summary Writes entity profile materials.
+ * @summary Writes materials to an entity profile.
  *
- * @description Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.
+ * @description Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before this call returns, and summary refresh starts immediately.
  *
  * @param request WriteEntityPortraitRequest
  * @return WriteEntityPortraitResponse
