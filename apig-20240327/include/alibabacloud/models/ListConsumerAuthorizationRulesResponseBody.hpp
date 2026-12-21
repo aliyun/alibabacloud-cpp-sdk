@@ -221,7 +221,7 @@ namespace Models
         shared_ptr<string> deployStatus_ {};
         // The environment context.
         shared_ptr<EnvironmentInfo> environmentInfo_ {};
-        // The expiration mode. Valid values: LongTerm, ShortTerm.
+        // The expiration mode. Valid values: LongTerm and ShortTerm.
         shared_ptr<string> expireMode_ {};
         // The expiration status.
         shared_ptr<string> expireStatus_ {};
@@ -276,7 +276,7 @@ namespace Models
       shared_ptr<int32_t> pageNumber_ {};
       // The page size.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of items.
+      // The total number of entries.
       shared_ptr<string> totalSize_ {};
     };
 

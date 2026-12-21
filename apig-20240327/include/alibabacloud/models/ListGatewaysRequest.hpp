@@ -159,19 +159,19 @@ namespace Models
 
 
   protected:
-    // The gateway ID for exact match.
+    // The gateway ID for exact match queries.
     shared_ptr<string> gatewayId_ {};
     // The gateway type.
     shared_ptr<string> gatewayType_ {};
-    // The keyword for exact match search. The search is case-insensitive.
+    // The keyword for case-insensitive full match searches.
     shared_ptr<string> keyword_ {};
-    // The gateway name for exact match.
+    // The gateway name for exact match queries.
     shared_ptr<string> name_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
     // The page size.
     shared_ptr<int32_t> pageSize_ {};
-    // The resource group.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     // The list of tags.
     shared_ptr<vector<ListGatewaysRequest::Tag>> tag_ {};

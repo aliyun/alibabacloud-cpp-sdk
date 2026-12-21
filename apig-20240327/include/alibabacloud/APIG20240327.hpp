@@ -463,6 +463,8 @@ namespace APIG20240327
        *
        * @summary Creates a consumer authorization rule.
        *
+       * @description **[Deprecated]** This operation is deprecated. To create consumer authorization rules, use CreateConsumerAuthorizationRules (POST /v1/authorization-rules) instead. Move the consumerId from the original path to the authorizationRules array element in the request body, and specify the resourceType and resourceIdentifier for each authorized resource. Even if you create only one rule, you must pass an array containing a single element. After the rules are created, read the list of authorization rule IDs from data.consumerAuthorizationRuleIds.
+       *
        * @param request CreateConsumerAuthorizationRuleRequest
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -474,6 +476,8 @@ namespace APIG20240327
        * @deprecated OpenAPI CreateConsumerAuthorizationRule is deprecated
        *
        * @summary Creates a consumer authorization rule.
+       *
+       * @description **[Deprecated]** This operation is deprecated. To create consumer authorization rules, use CreateConsumerAuthorizationRules (POST /v1/authorization-rules) instead. Move the consumerId from the original path to the authorizationRules array element in the request body, and specify the resourceType and resourceIdentifier for each authorized resource. Even if you create only one rule, you must pass an array containing a single element. After the rules are created, read the list of authorization rule IDs from data.consumerAuthorizationRuleIds.
        *
        * @param request CreateConsumerAuthorizationRuleRequest
        * @return CreateConsumerAuthorizationRuleResponse
@@ -2029,7 +2033,9 @@ namespace APIG20240327
       /**
        * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
        *
-       * @summary Retrieves consumer authorization rules.
+       * @summary Retrieves a consumer authorization rule.
+       *
+       * @description **[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -2040,7 +2046,9 @@ namespace APIG20240327
       /**
        * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
        *
-       * @summary Retrieves consumer authorization rules.
+       * @summary Retrieves a consumer authorization rule.
+       *
+       * @description **[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.
        *
        * @return GetConsumerAuthorizationRuleResponse
        */
@@ -2175,7 +2183,7 @@ namespace APIG20240327
       Models::GetEnvironmentResponse getEnvironment(const string &environmentId, const Models::GetEnvironmentRequest &request);
 
       /**
-       * @summary Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.
+       * @summary Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.
        *
        * @param headers map
        * @param runtime runtime options for this request RuntimeOptions
@@ -2184,7 +2192,7 @@ namespace APIG20240327
       Models::GetGatewayResponse getGatewayWithOptions(const string &gatewayId, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.
+       * @summary Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.
        *
        * @return GetGatewayResponse
        */
@@ -2565,6 +2573,24 @@ namespace APIG20240327
        * @return GetModelApiResponse
        */
       Models::GetModelApiResponse getModelApi(const string &httpApiId, const Models::GetModelApiRequest &request);
+
+      /**
+       * @summary Queries the concurrency throttling rules for a model.
+       *
+       * @param request GetModelConcurrencyLimitRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetModelConcurrencyLimitResponse
+       */
+      Models::GetModelConcurrencyLimitResponse getModelConcurrencyLimitWithOptions(const string &gatewayId, const string &modelId, const Models::GetModelConcurrencyLimitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the concurrency throttling rules for a model.
+       *
+       * @param request GetModelConcurrencyLimitRequest
+       * @return GetModelConcurrencyLimitResponse
+       */
+      Models::GetModelConcurrencyLimitResponse getModelConcurrencyLimit(const string &gatewayId, const string &modelId, const Models::GetModelConcurrencyLimitRequest &request);
 
       /**
        * @summary Queries the configuration, entitlement status, and the summary of the latest configuration deployment for a specified model group.
@@ -3149,7 +3175,9 @@ namespace APIG20240327
       /**
        * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated
        *
-       * @summary Retrieves the list of consumer authorization rules.
+       * @summary Retrieves a list of consumer authorization rules.
+       *
+       * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
        *
        * @param request ListConsumerAuthorizationRulesRequest
        * @param headers map
@@ -3161,7 +3189,9 @@ namespace APIG20240327
       /**
        * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated
        *
-       * @summary Retrieves the list of consumer authorization rules.
+       * @summary Retrieves a list of consumer authorization rules.
+       *
+       * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
        *
        * @param request ListConsumerAuthorizationRulesRequest
        * @return ListConsumerAuthorizationRulesResponse
@@ -4969,7 +4999,7 @@ namespace APIG20240327
       Models::UpdateGatewayElasticPolicyResponse updateGatewayElasticPolicy(const string &gatewayId, const Models::UpdateGatewayElasticPolicyRequest &request);
 
       /**
-       * @summary Updates the attribute parameters of a gateway.
+       * @summary Updates the feature parameters of a gateway.
        *
        * @param request UpdateGatewayFeatureRequest
        * @param headers map
@@ -4979,7 +5009,7 @@ namespace APIG20240327
       Models::UpdateGatewayFeatureResponse updateGatewayFeatureWithOptions(const string &gatewayId, const string &name, const Models::UpdateGatewayFeatureRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the attribute parameters of a gateway.
+       * @summary Updates the feature parameters of a gateway.
        *
        * @param request UpdateGatewayFeatureRequest
        * @return UpdateGatewayFeatureResponse
@@ -5243,6 +5273,24 @@ namespace APIG20240327
        * @return UpdateModelApiResponse
        */
       Models::UpdateModelApiResponse updateModelApi(const string &httpApiId, const Models::UpdateModelApiRequest &request);
+
+      /**
+       * @summary Modifies the concurrency throttling rules for a model.
+       *
+       * @param request UpdateModelConcurrencyLimitRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateModelConcurrencyLimitResponse
+       */
+      Models::UpdateModelConcurrencyLimitResponse updateModelConcurrencyLimitWithOptions(const string &gatewayId, const string &modelId, const Models::UpdateModelConcurrencyLimitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the concurrency throttling rules for a model.
+       *
+       * @param request UpdateModelConcurrencyLimitRequest
+       * @return UpdateModelConcurrencyLimitResponse
+       */
+      Models::UpdateModelConcurrencyLimitResponse updateModelConcurrencyLimit(const string &gatewayId, const string &modelId, const Models::UpdateModelConcurrencyLimitRequest &request);
 
       /**
        * @summary Updates a model group.

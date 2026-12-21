@@ -1405,6 +1405,8 @@ CreateConsumerResponse Client::createConsumer(const CreateConsumerRequest &reque
  *
  * @summary Creates a consumer authorization rule.
  *
+ * @description **[Deprecated]** This operation is deprecated. To create consumer authorization rules, use CreateConsumerAuthorizationRules (POST /v1/authorization-rules) instead. Move the consumerId from the original path to the authorizationRules array element in the request body, and specify the resourceType and resourceIdentifier for each authorized resource. Even if you create only one rule, you must pass an array containing a single element. After the rules are created, read the list of authorization rule IDs from data.consumerAuthorizationRuleIds.
+ *
  * @param request CreateConsumerAuthorizationRuleRequest
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -1455,6 +1457,8 @@ CreateConsumerAuthorizationRuleResponse Client::createConsumerAuthorizationRuleW
  * @deprecated OpenAPI CreateConsumerAuthorizationRule is deprecated
  *
  * @summary Creates a consumer authorization rule.
+ *
+ * @description **[Deprecated]** This operation is deprecated. To create consumer authorization rules, use CreateConsumerAuthorizationRules (POST /v1/authorization-rules) instead. Move the consumerId from the original path to the authorizationRules array element in the request body, and specify the resourceType and resourceIdentifier for each authorized resource. Even if you create only one rule, you must pass an array containing a single element. After the rules are created, read the list of authorization rule IDs from data.consumerAuthorizationRuleIds.
  *
  * @param request CreateConsumerAuthorizationRuleRequest
  * @return CreateConsumerAuthorizationRuleResponse
@@ -5614,6 +5618,10 @@ GetConsumerAccessOverviewResponse Client::getConsumerAccessOverviewWithOptions(c
     query["gatewayId"] = request.getGatewayId();
   }
 
+  if (!!request.hasIncludeModelConcurrency()) {
+    query["includeModelConcurrency"] = request.getIncludeModelConcurrency();
+  }
+
   if (!!request.hasIncludeModelRpm()) {
     query["includeModelRpm"] = request.getIncludeModelRpm();
   }
@@ -5657,7 +5665,9 @@ GetConsumerAccessOverviewResponse Client::getConsumerAccessOverview(const string
 /**
  * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
  *
- * @summary Retrieves consumer authorization rules.
+ * @summary Retrieves a consumer authorization rule.
+ *
+ * @description **[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -5684,7 +5694,9 @@ GetConsumerAuthorizationRuleResponse Client::getConsumerAuthorizationRuleWithOpt
 /**
  * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
  *
- * @summary Retrieves consumer authorization rules.
+ * @summary Retrieves a consumer authorization rule.
+ *
+ * @description **[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.
  *
  * @return GetConsumerAuthorizationRuleResponse
  */
@@ -6015,7 +6027,7 @@ GetEnvironmentResponse Client::getEnvironment(const string &environmentId, const
 }
 
 /**
- * @summary Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.
+ * @summary Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.
  *
  * @param headers map
  * @param runtime runtime options for this request RuntimeOptions
@@ -6040,7 +6052,7 @@ GetGatewayResponse Client::getGatewayWithOptions(const string &gatewayId, const 
 }
 
 /**
- * @summary Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.
+ * @summary Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.
  *
  * @return GetGatewayResponse
  */
@@ -6845,6 +6857,45 @@ GetModelApiResponse Client::getModelApi(const string &httpApiId, const GetModelA
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return getModelApiWithOptions(httpApiId, request, headers, runtime);
+}
+
+/**
+ * @summary Queries the concurrency throttling rules for a model.
+ *
+ * @param request GetModelConcurrencyLimitRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetModelConcurrencyLimitResponse
+ */
+GetModelConcurrencyLimitResponse Client::getModelConcurrencyLimitWithOptions(const string &gatewayId, const string &modelId, const GetModelConcurrencyLimitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetModelConcurrencyLimit"},
+    {"version" , "2024-03-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/v1/gateways/" , Darabonba::Encode::Encoder::percentEncode(gatewayId) , "/model-concurrency/" , Darabonba::Encode::Encoder::percentEncode(modelId))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetModelConcurrencyLimitResponse>();
+}
+
+/**
+ * @summary Queries the concurrency throttling rules for a model.
+ *
+ * @param request GetModelConcurrencyLimitRequest
+ * @return GetModelConcurrencyLimitResponse
+ */
+GetModelConcurrencyLimitResponse Client::getModelConcurrencyLimit(const string &gatewayId, const string &modelId, const GetModelConcurrencyLimitRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getModelConcurrencyLimitWithOptions(gatewayId, modelId, request, headers, runtime);
 }
 
 /**
@@ -8452,7 +8503,9 @@ ListChatSessionsResponse Client::listChatSessions(const ListChatSessionsRequest 
 /**
  * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated
  *
- * @summary Retrieves the list of consumer authorization rules.
+ * @summary Retrieves a list of consumer authorization rules.
+ *
+ * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
  *
  * @param request ListConsumerAuthorizationRulesRequest
  * @param headers map
@@ -8495,7 +8548,9 @@ ListConsumerAuthorizationRulesResponse Client::listConsumerAuthorizationRulesWit
 /**
  * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated
  *
- * @summary Retrieves the list of consumer authorization rules.
+ * @summary Retrieves a list of consumer authorization rules.
+ *
+ * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
  *
  * @param request ListConsumerAuthorizationRulesRequest
  * @return ListConsumerAuthorizationRulesResponse
@@ -14176,7 +14231,7 @@ UpdateGatewayElasticPolicyResponse Client::updateGatewayElasticPolicy(const stri
 }
 
 /**
- * @summary Updates the attribute parameters of a gateway.
+ * @summary Updates the feature parameters of a gateway.
  *
  * @param request UpdateGatewayFeatureRequest
  * @param headers map
@@ -14209,7 +14264,7 @@ UpdateGatewayFeatureResponse Client::updateGatewayFeatureWithOptions(const strin
 }
 
 /**
- * @summary Updates the attribute parameters of a gateway.
+ * @summary Updates the feature parameters of a gateway.
  *
  * @param request UpdateGatewayFeatureRequest
  * @return UpdateGatewayFeatureResponse
@@ -15080,6 +15135,63 @@ UpdateModelApiResponse Client::updateModelApi(const string &httpApiId, const Upd
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return updateModelApiWithOptions(httpApiId, request, headers, runtime);
+}
+
+/**
+ * @summary Modifies the concurrency throttling rules for a model.
+ *
+ * @param request UpdateModelConcurrencyLimitRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateModelConcurrencyLimitResponse
+ */
+UpdateModelConcurrencyLimitResponse Client::updateModelConcurrencyLimitWithOptions(const string &gatewayId, const string &modelId, const UpdateModelConcurrencyLimitRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasConsumerGroups()) {
+    body["consumerGroups"] = request.getConsumerGroups();
+  }
+
+  if (!!request.hasConsumers()) {
+    body["consumers"] = request.getConsumers();
+  }
+
+  if (!!request.hasExpectedRevision()) {
+    body["expectedRevision"] = request.getExpectedRevision();
+  }
+
+  if (!!request.hasGlobalConcurrency()) {
+    body["globalConcurrency"] = request.getGlobalConcurrency();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateModelConcurrencyLimit"},
+    {"version" , "2024-03-27"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/v1/gateways/" , Darabonba::Encode::Encoder::percentEncode(gatewayId) , "/model-concurrency/" , Darabonba::Encode::Encoder::percentEncode(modelId))},
+    {"method" , "PUT"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateModelConcurrencyLimitResponse>();
+}
+
+/**
+ * @summary Modifies the concurrency throttling rules for a model.
+ *
+ * @param request UpdateModelConcurrencyLimitRequest
+ * @return UpdateModelConcurrencyLimitResponse
+ */
+UpdateModelConcurrencyLimitResponse Client::updateModelConcurrencyLimit(const string &gatewayId, const string &modelId, const UpdateModelConcurrencyLimitRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateModelConcurrencyLimitWithOptions(gatewayId, modelId, request, headers, runtime);
 }
 
 /**

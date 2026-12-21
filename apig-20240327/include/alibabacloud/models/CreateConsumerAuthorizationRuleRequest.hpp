@@ -81,9 +81,9 @@ namespace Models
   protected:
     // The list of resource authorization information.
     shared_ptr<vector<AuthorizationResourceInfo>> authorizationResourceInfos_ {};
-    // The expiration mode. Valid values: LongTerm, ShortTerm.
+    // The expiration mode. Valid values: LongTerm and ShortTerm.
     shared_ptr<string> expireMode_ {};
-    // The expiration timestamp.
+    // The expiration time.
     shared_ptr<int64_t> expireTimestamp_ {};
     // The parent resource type.
     shared_ptr<string> parentResourceType_ {};

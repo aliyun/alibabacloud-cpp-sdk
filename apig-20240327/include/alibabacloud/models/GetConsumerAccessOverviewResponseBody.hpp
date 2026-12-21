@@ -43,6 +43,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(gateway, gateway_);
         DARABONBA_PTR_TO_JSON(identityDescription, identityDescription_);
         DARABONBA_PTR_TO_JSON(impacts, impacts_);
+        DARABONBA_PTR_TO_JSON(modelConcurrencyLimits, modelConcurrencyLimits_);
         DARABONBA_PTR_TO_JSON(modelRpmLimits, modelRpmLimits_);
         DARABONBA_PTR_TO_JSON(modelTpmLimits, modelTpmLimits_);
         DARABONBA_PTR_TO_JSON(quotas, quotas_);
@@ -53,6 +54,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(gateway, gateway_);
         DARABONBA_PTR_FROM_JSON(identityDescription, identityDescription_);
         DARABONBA_PTR_FROM_JSON(impacts, impacts_);
+        DARABONBA_PTR_FROM_JSON(modelConcurrencyLimits, modelConcurrencyLimits_);
         DARABONBA_PTR_FROM_JSON(modelRpmLimits, modelRpmLimits_);
         DARABONBA_PTR_FROM_JSON(modelTpmLimits, modelTpmLimits_);
         DARABONBA_PTR_FROM_JSON(quotas, quotas_);
@@ -943,6 +945,151 @@ namespace Models
         shared_ptr<string> modelId_ {};
       };
 
+      class ModelConcurrencyLimits : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const ModelConcurrencyLimits& obj) { 
+          DARABONBA_PTR_TO_JSON(consumerConcurrency, consumerConcurrency_);
+          DARABONBA_PTR_TO_JSON(consumerGroups, consumerGroups_);
+          DARABONBA_PTR_TO_JSON(effectiveConcurrency, effectiveConcurrency_);
+          DARABONBA_PTR_TO_JSON(globalConcurrency, globalConcurrency_);
+          DARABONBA_PTR_TO_JSON(modelId, modelId_);
+          DARABONBA_PTR_TO_JSON(pending, pending_);
+        };
+        friend void from_json(const Darabonba::Json& j, ModelConcurrencyLimits& obj) { 
+          DARABONBA_PTR_FROM_JSON(consumerConcurrency, consumerConcurrency_);
+          DARABONBA_PTR_FROM_JSON(consumerGroups, consumerGroups_);
+          DARABONBA_PTR_FROM_JSON(effectiveConcurrency, effectiveConcurrency_);
+          DARABONBA_PTR_FROM_JSON(globalConcurrency, globalConcurrency_);
+          DARABONBA_PTR_FROM_JSON(modelId, modelId_);
+          DARABONBA_PTR_FROM_JSON(pending, pending_);
+        };
+        ModelConcurrencyLimits() = default ;
+        ModelConcurrencyLimits(const ModelConcurrencyLimits &) = default ;
+        ModelConcurrencyLimits(ModelConcurrencyLimits &&) = default ;
+        ModelConcurrencyLimits(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~ModelConcurrencyLimits() = default ;
+        ModelConcurrencyLimits& operator=(const ModelConcurrencyLimits &) = default ;
+        ModelConcurrencyLimits& operator=(ModelConcurrencyLimits &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class ConsumerGroups : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const ConsumerGroups& obj) { 
+            DARABONBA_PTR_TO_JSON(concurrency, concurrency_);
+            DARABONBA_PTR_TO_JSON(consumerGroupId, consumerGroupId_);
+            DARABONBA_PTR_TO_JSON(name, name_);
+          };
+          friend void from_json(const Darabonba::Json& j, ConsumerGroups& obj) { 
+            DARABONBA_PTR_FROM_JSON(concurrency, concurrency_);
+            DARABONBA_PTR_FROM_JSON(consumerGroupId, consumerGroupId_);
+            DARABONBA_PTR_FROM_JSON(name, name_);
+          };
+          ConsumerGroups() = default ;
+          ConsumerGroups(const ConsumerGroups &) = default ;
+          ConsumerGroups(ConsumerGroups &&) = default ;
+          ConsumerGroups(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~ConsumerGroups() = default ;
+          ConsumerGroups& operator=(const ConsumerGroups &) = default ;
+          ConsumerGroups& operator=(ConsumerGroups &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->concurrency_ == nullptr
+        && this->consumerGroupId_ == nullptr && this->name_ == nullptr; };
+          // concurrency Field Functions 
+          bool hasConcurrency() const { return this->concurrency_ != nullptr;};
+          void deleteConcurrency() { this->concurrency_ = nullptr;};
+          inline int64_t getConcurrency() const { DARABONBA_PTR_GET_DEFAULT(concurrency_, 0L) };
+          inline ConsumerGroups& setConcurrency(int64_t concurrency) { DARABONBA_PTR_SET_VALUE(concurrency_, concurrency) };
+
+
+          // consumerGroupId Field Functions 
+          bool hasConsumerGroupId() const { return this->consumerGroupId_ != nullptr;};
+          void deleteConsumerGroupId() { this->consumerGroupId_ = nullptr;};
+          inline string getConsumerGroupId() const { DARABONBA_PTR_GET_DEFAULT(consumerGroupId_, "") };
+          inline ConsumerGroups& setConsumerGroupId(string consumerGroupId) { DARABONBA_PTR_SET_VALUE(consumerGroupId_, consumerGroupId) };
+
+
+          // name Field Functions 
+          bool hasName() const { return this->name_ != nullptr;};
+          void deleteName() { this->name_ = nullptr;};
+          inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+          inline ConsumerGroups& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+        protected:
+          // The maximum number of concurrent requests on this model for each member of the group.
+          shared_ptr<int64_t> concurrency_ {};
+          // The stable consumer group ID corresponding to the inherited rule.
+          shared_ptr<string> consumerGroupId_ {};
+          // The current name of the consumer group.
+          shared_ptr<string> name_ {};
+        };
+
+        virtual bool empty() const override { return this->consumerConcurrency_ == nullptr
+        && this->consumerGroups_ == nullptr && this->effectiveConcurrency_ == nullptr && this->globalConcurrency_ == nullptr && this->modelId_ == nullptr && this->pending_ == nullptr; };
+        // consumerConcurrency Field Functions 
+        bool hasConsumerConcurrency() const { return this->consumerConcurrency_ != nullptr;};
+        void deleteConsumerConcurrency() { this->consumerConcurrency_ = nullptr;};
+        inline int64_t getConsumerConcurrency() const { DARABONBA_PTR_GET_DEFAULT(consumerConcurrency_, 0L) };
+        inline ModelConcurrencyLimits& setConsumerConcurrency(int64_t consumerConcurrency) { DARABONBA_PTR_SET_VALUE(consumerConcurrency_, consumerConcurrency) };
+
+
+        // consumerGroups Field Functions 
+        bool hasConsumerGroups() const { return this->consumerGroups_ != nullptr;};
+        void deleteConsumerGroups() { this->consumerGroups_ = nullptr;};
+        inline const vector<ModelConcurrencyLimits::ConsumerGroups> & getConsumerGroups() const { DARABONBA_PTR_GET_CONST(consumerGroups_, vector<ModelConcurrencyLimits::ConsumerGroups>) };
+        inline vector<ModelConcurrencyLimits::ConsumerGroups> getConsumerGroups() { DARABONBA_PTR_GET(consumerGroups_, vector<ModelConcurrencyLimits::ConsumerGroups>) };
+        inline ModelConcurrencyLimits& setConsumerGroups(const vector<ModelConcurrencyLimits::ConsumerGroups> & consumerGroups) { DARABONBA_PTR_SET_VALUE(consumerGroups_, consumerGroups) };
+        inline ModelConcurrencyLimits& setConsumerGroups(vector<ModelConcurrencyLimits::ConsumerGroups> && consumerGroups) { DARABONBA_PTR_SET_RVALUE(consumerGroups_, consumerGroups) };
+
+
+        // effectiveConcurrency Field Functions 
+        bool hasEffectiveConcurrency() const { return this->effectiveConcurrency_ != nullptr;};
+        void deleteEffectiveConcurrency() { this->effectiveConcurrency_ = nullptr;};
+        inline int64_t getEffectiveConcurrency() const { DARABONBA_PTR_GET_DEFAULT(effectiveConcurrency_, 0L) };
+        inline ModelConcurrencyLimits& setEffectiveConcurrency(int64_t effectiveConcurrency) { DARABONBA_PTR_SET_VALUE(effectiveConcurrency_, effectiveConcurrency) };
+
+
+        // globalConcurrency Field Functions 
+        bool hasGlobalConcurrency() const { return this->globalConcurrency_ != nullptr;};
+        void deleteGlobalConcurrency() { this->globalConcurrency_ = nullptr;};
+        inline int64_t getGlobalConcurrency() const { DARABONBA_PTR_GET_DEFAULT(globalConcurrency_, 0L) };
+        inline ModelConcurrencyLimits& setGlobalConcurrency(int64_t globalConcurrency) { DARABONBA_PTR_SET_VALUE(globalConcurrency_, globalConcurrency) };
+
+
+        // modelId Field Functions 
+        bool hasModelId() const { return this->modelId_ != nullptr;};
+        void deleteModelId() { this->modelId_ = nullptr;};
+        inline string getModelId() const { DARABONBA_PTR_GET_DEFAULT(modelId_, "") };
+        inline ModelConcurrencyLimits& setModelId(string modelId) { DARABONBA_PTR_SET_VALUE(modelId_, modelId) };
+
+
+        // pending Field Functions 
+        bool hasPending() const { return this->pending_ != nullptr;};
+        void deletePending() { this->pending_ = nullptr;};
+        inline bool getPending() const { DARABONBA_PTR_GET_DEFAULT(pending_, false) };
+        inline ModelConcurrencyLimits& setPending(bool pending) { DARABONBA_PTR_SET_VALUE(pending_, pending) };
+
+
+      protected:
+        // The maximum number of concurrent requests for the current consumer to use this model. Returned only when a rule is configured for this consumer.
+        shared_ptr<int64_t> consumerConcurrency_ {};
+        // The groups to which the current consumer belongs and that have configured limits on this model.
+        shared_ptr<vector<ModelConcurrencyLimits::ConsumerGroups>> consumerGroups_ {};
+        // The lowest concurrency limit among the individual and effective group rules. The global model limit takes effect independently.
+        shared_ptr<int64_t> effectiveConcurrency_ {};
+        // The maximum number of concurrent requests shared by all consumers for this model within the instance. Returned only when a global limit is configured for the model.
+        shared_ptr<int64_t> globalConcurrency_ {};
+        // The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
+        shared_ptr<string> modelId_ {};
+        // Specifies whether the concurrency rules for this model are pending deployment. When true, only the model ID and this flag are returned, including cases where rules are cleared but not yet deployed. Omitted when deployment is confirmed.
+        shared_ptr<bool> pending_ {};
+      };
+
       class Impacts : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Impacts& obj) { 
@@ -1148,8 +1295,8 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->complete_ == nullptr
-        && this->gateway_ == nullptr && this->identityDescription_ == nullptr && this->impacts_ == nullptr && this->modelRpmLimits_ == nullptr && this->modelTpmLimits_ == nullptr
-        && this->quotas_ == nullptr && this->resources_ == nullptr; };
+        && this->gateway_ == nullptr && this->identityDescription_ == nullptr && this->impacts_ == nullptr && this->modelConcurrencyLimits_ == nullptr && this->modelRpmLimits_ == nullptr
+        && this->modelTpmLimits_ == nullptr && this->quotas_ == nullptr && this->resources_ == nullptr; };
       // complete Field Functions 
       bool hasComplete() const { return this->complete_ != nullptr;};
       void deleteComplete() { this->complete_ = nullptr;};
@@ -1180,6 +1327,15 @@ namespace Models
       inline vector<Data::Impacts> getImpacts() { DARABONBA_PTR_GET(impacts_, vector<Data::Impacts>) };
       inline Data& setImpacts(const vector<Data::Impacts> & impacts) { DARABONBA_PTR_SET_VALUE(impacts_, impacts) };
       inline Data& setImpacts(vector<Data::Impacts> && impacts) { DARABONBA_PTR_SET_RVALUE(impacts_, impacts) };
+
+
+      // modelConcurrencyLimits Field Functions 
+      bool hasModelConcurrencyLimits() const { return this->modelConcurrencyLimits_ != nullptr;};
+      void deleteModelConcurrencyLimits() { this->modelConcurrencyLimits_ = nullptr;};
+      inline const vector<Data::ModelConcurrencyLimits> & getModelConcurrencyLimits() const { DARABONBA_PTR_GET_CONST(modelConcurrencyLimits_, vector<Data::ModelConcurrencyLimits>) };
+      inline vector<Data::ModelConcurrencyLimits> getModelConcurrencyLimits() { DARABONBA_PTR_GET(modelConcurrencyLimits_, vector<Data::ModelConcurrencyLimits>) };
+      inline Data& setModelConcurrencyLimits(const vector<Data::ModelConcurrencyLimits> & modelConcurrencyLimits) { DARABONBA_PTR_SET_VALUE(modelConcurrencyLimits_, modelConcurrencyLimits) };
+      inline Data& setModelConcurrencyLimits(vector<Data::ModelConcurrencyLimits> && modelConcurrencyLimits) { DARABONBA_PTR_SET_RVALUE(modelConcurrencyLimits_, modelConcurrencyLimits) };
 
 
       // modelRpmLimits Field Functions 
@@ -1227,6 +1383,8 @@ namespace Models
       shared_ptr<string> identityDescription_ {};
       // The impact of authorization configurations for this consumer in readable gateways within the local region.
       shared_ptr<vector<Data::Impacts>> impacts_ {};
+      // The list of models in the target dedicated instance that have a configured global limit, consumer limit, or pending concurrency rules. Returned when includeModelConcurrency=true is requested. An empty array is returned if no matching models are found.
+      shared_ptr<vector<Data::ModelConcurrencyLimits>> modelConcurrencyLimits_ {};
       // The list of models in the target dedicated instance that have a global limit or a current consumer limit configured. This list is returned when includeModelRpm is set to true in the request, and is an empty array if no matching models are found.
       shared_ptr<vector<Data::ModelRpmLimits>> modelRpmLimits_ {};
       // The list of models with configured global or consumer-specific TPM limits in the target dedicated instance. Returned when includeModelTpm is set to true. An empty array is returned if no matching models exist.

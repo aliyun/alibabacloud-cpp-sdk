@@ -118,6 +118,7 @@
 #include <alibabacloud/models/DataResultsValue.hpp>
 #include <alibabacloud/models/DataPathConfigsFieldPathsValue.hpp>
 #include <alibabacloud/models/DataFieldPathsValue.hpp>
+#include <alibabacloud/models/DataPricingPerMillionTokensValue.hpp>
 #include <alibabacloud/models/AddGatewayQuotaRuleRequest.hpp>
 #include <alibabacloud/models/AddGatewayQuotaRuleResponseBody.hpp>
 #include <alibabacloud/models/AddGatewayQuotaRuleResponse.hpp>
@@ -484,6 +485,9 @@
 #include <alibabacloud/models/GetModelApiRequest.hpp>
 #include <alibabacloud/models/GetModelApiResponseBody.hpp>
 #include <alibabacloud/models/GetModelApiResponse.hpp>
+#include <alibabacloud/models/GetModelConcurrencyLimitRequest.hpp>
+#include <alibabacloud/models/GetModelConcurrencyLimitResponseBody.hpp>
+#include <alibabacloud/models/GetModelConcurrencyLimitResponse.hpp>
 #include <alibabacloud/models/GetModelGroupRequest.hpp>
 #include <alibabacloud/models/GetModelGroupResponseBody.hpp>
 #include <alibabacloud/models/GetModelGroupResponse.hpp>
@@ -895,6 +899,9 @@
 #include <alibabacloud/models/UpdateModelApiRequest.hpp>
 #include <alibabacloud/models/UpdateModelApiResponseBody.hpp>
 #include <alibabacloud/models/UpdateModelApiResponse.hpp>
+#include <alibabacloud/models/UpdateModelConcurrencyLimitRequest.hpp>
+#include <alibabacloud/models/UpdateModelConcurrencyLimitResponseBody.hpp>
+#include <alibabacloud/models/UpdateModelConcurrencyLimitResponse.hpp>
 #include <alibabacloud/models/UpdateModelGroupRequest.hpp>
 #include <alibabacloud/models/UpdateModelGroupResponseBody.hpp>
 #include <alibabacloud/models/UpdateModelGroupResponse.hpp>

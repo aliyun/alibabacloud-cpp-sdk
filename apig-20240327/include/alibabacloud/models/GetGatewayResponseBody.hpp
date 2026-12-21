@@ -54,6 +54,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(isp, isp_);
         DARABONBA_PTR_TO_JSON(loadBalancers, loadBalancers_);
         DARABONBA_PTR_TO_JSON(maintenancePeriod, maintenancePeriod_);
+        DARABONBA_PTR_TO_JSON(modelCardDefaultCurrency, modelCardDefaultCurrency_);
+        DARABONBA_PTR_TO_JSON(modelCardDualCurrencyPricingEnabled, modelCardDualCurrencyPricingEnabled_);
         DARABONBA_PTR_TO_JSON(name, name_);
         DARABONBA_PTR_TO_JSON(networkAccessConfig, networkAccessConfig_);
         DARABONBA_PTR_TO_JSON(networkAccessMutationEnabled, networkAccessMutationEnabled_);
@@ -88,6 +90,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(isp, isp_);
         DARABONBA_PTR_FROM_JSON(loadBalancers, loadBalancers_);
         DARABONBA_PTR_FROM_JSON(maintenancePeriod, maintenancePeriod_);
+        DARABONBA_PTR_FROM_JSON(modelCardDefaultCurrency, modelCardDefaultCurrency_);
+        DARABONBA_PTR_FROM_JSON(modelCardDualCurrencyPricingEnabled, modelCardDualCurrencyPricingEnabled_);
         DARABONBA_PTR_FROM_JSON(name, name_);
         DARABONBA_PTR_FROM_JSON(networkAccessConfig, networkAccessConfig_);
         DARABONBA_PTR_FROM_JSON(networkAccessMutationEnabled, networkAccessMutationEnabled_);
@@ -572,13 +576,13 @@ namespace Models
         shared_ptr<string> endpointSecurityGroupId_ {};
         // The status of the private endpoint. A value of Active indicates that the endpoint is available.
         shared_ptr<string> endpointStatus_ {};
-        // The error code of the most recent error that occurred during the process to create or delete the private access. This field is not returned if no error message is available.
+        // The error code of the most recent fault that occurred during the creation or delete procedure of the private network access. This parameter is not returned if no error message is available.
         shared_ptr<string> lastErrorCode_ {};
-        // The description of the most recent error that occurred during the process to create or delete the private access. You can use this description together with the error code to locate the issue. This field is not returned if no error message is available.
+        // The description of the most recent fault that occurred during the creation or delete procedure of the private network access. You can use this description along with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.
         shared_ptr<string> lastErrorMessage_ {};
-        // The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format. This field is not returned if the status has not been obtained.
+        // The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format. This parameter is not returned if the status has not been obtained.
         shared_ptr<string> observedAt_ {};
-        // Specifies whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. The actual charges are subject to the bill.
+        // Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no charge prompt. Actual charges are subject to the bill.
         shared_ptr<bool> resourceMayBeCharged_ {};
         // The current processing stage of the private endpoint. A value of Ready indicates that the private endpoint is ready.
         shared_ptr<string> stage_ {};
@@ -627,8 +631,8 @@ namespace Models
         // The ID of the security group configured for the private endpoint. The security group belongs to the VPC selected by the user and is an unmanaged security group.
         shared_ptr<string> endpointSecurityGroupId_ {};
         // The access endpoint type of the gateway. Valid values:
-        // - Intranet: Private endpoint only.
-        // - InternetAndIntranet: Public and private endpoints.
+        // - Intranet: private endpoint only.
+        // - InternetAndIntranet: public and private endpoints.
         shared_ptr<string> type_ {};
       };
 
@@ -855,7 +859,7 @@ namespace Models
         // - ipv6: IPv6.
         shared_ptr<string> addressIpVersion_ {};
         // The load balancing address type. Valid values:
-        // - Internet: Internet.
+        // - Internet: Public network.
         // - Intranet: Private network.
         shared_ptr<string> addressType_ {};
         // Indicates whether the ingress address is the default ingress address of the gateway.
@@ -866,8 +870,8 @@ namespace Models
         shared_ptr<vector<string>> ipv6Addresses_ {};
         // The load balancing ID.
         shared_ptr<string> loadBalancerId_ {};
-        // The load balancing provision mode of the gateway. Valid values:
-        // - Managed: Managed by Cloud-native API Gateway.
+        // The load balancing provisioning pattern for the gateway. Valid values:
+        // - Managed: Managed by the cloud-native API gateway.
         shared_ptr<string> mode_ {};
         // The list of listener ports.
         shared_ptr<vector<LoadBalancers::Ports>> ports_ {};
@@ -876,8 +880,8 @@ namespace Models
         // - NotCreate: Not associated with an instance.
         shared_ptr<string> status_ {};
         // The load balancing type. Valid values:
-        // - NLB: Network Load Balancing.
-        // - CLB: Classic load balancing.
+        // - NLB: Network Load Balancer (NLB).
+        // - CLB: Classic Load Balancer (CLB).
         shared_ptr<string> type_ {};
       };
 
@@ -939,11 +943,11 @@ namespace Models
       virtual bool empty() const override { return this->chargeType_ == nullptr
         && this->createFrom_ == nullptr && this->createTimestamp_ == nullptr && this->elasticEnabled_ == nullptr && this->environments_ == nullptr && this->expireTimestamp_ == nullptr
         && this->gatewayEdition_ == nullptr && this->gatewayId_ == nullptr && this->gatewayMode_ == nullptr && this->gatewayType_ == nullptr && this->isp_ == nullptr
-        && this->loadBalancers_ == nullptr && this->maintenancePeriod_ == nullptr && this->name_ == nullptr && this->networkAccessConfig_ == nullptr && this->networkAccessMutationEnabled_ == nullptr
-        && this->networkAccessOperation_ == nullptr && this->privateLink_ == nullptr && this->replicas_ == nullptr && this->resourceGroupId_ == nullptr && this->securityGroup_ == nullptr
-        && this->spec_ == nullptr && this->status_ == nullptr && this->subDomainInfos_ == nullptr && this->tags_ == nullptr && this->targetVersion_ == nullptr
-        && this->tenantId_ == nullptr && this->updateTimestamp_ == nullptr && this->vSwitch_ == nullptr && this->version_ == nullptr && this->vpc_ == nullptr
-        && this->zones_ == nullptr; };
+        && this->loadBalancers_ == nullptr && this->maintenancePeriod_ == nullptr && this->modelCardDefaultCurrency_ == nullptr && this->modelCardDualCurrencyPricingEnabled_ == nullptr && this->name_ == nullptr
+        && this->networkAccessConfig_ == nullptr && this->networkAccessMutationEnabled_ == nullptr && this->networkAccessOperation_ == nullptr && this->privateLink_ == nullptr && this->replicas_ == nullptr
+        && this->resourceGroupId_ == nullptr && this->securityGroup_ == nullptr && this->spec_ == nullptr && this->status_ == nullptr && this->subDomainInfos_ == nullptr
+        && this->tags_ == nullptr && this->targetVersion_ == nullptr && this->tenantId_ == nullptr && this->updateTimestamp_ == nullptr && this->vSwitch_ == nullptr
+        && this->version_ == nullptr && this->vpc_ == nullptr && this->zones_ == nullptr; };
       // chargeType Field Functions 
       bool hasChargeType() const { return this->chargeType_ != nullptr;};
       void deleteChargeType() { this->chargeType_ = nullptr;};
@@ -1039,6 +1043,20 @@ namespace Models
       inline Data::MaintenancePeriod getMaintenancePeriod() { DARABONBA_PTR_GET(maintenancePeriod_, Data::MaintenancePeriod) };
       inline Data& setMaintenancePeriod(const Data::MaintenancePeriod & maintenancePeriod) { DARABONBA_PTR_SET_VALUE(maintenancePeriod_, maintenancePeriod) };
       inline Data& setMaintenancePeriod(Data::MaintenancePeriod && maintenancePeriod) { DARABONBA_PTR_SET_RVALUE(maintenancePeriod_, maintenancePeriod) };
+
+
+      // modelCardDefaultCurrency Field Functions 
+      bool hasModelCardDefaultCurrency() const { return this->modelCardDefaultCurrency_ != nullptr;};
+      void deleteModelCardDefaultCurrency() { this->modelCardDefaultCurrency_ = nullptr;};
+      inline string getModelCardDefaultCurrency() const { DARABONBA_PTR_GET_DEFAULT(modelCardDefaultCurrency_, "") };
+      inline Data& setModelCardDefaultCurrency(string modelCardDefaultCurrency) { DARABONBA_PTR_SET_VALUE(modelCardDefaultCurrency_, modelCardDefaultCurrency) };
+
+
+      // modelCardDualCurrencyPricingEnabled Field Functions 
+      bool hasModelCardDualCurrencyPricingEnabled() const { return this->modelCardDualCurrencyPricingEnabled_ != nullptr;};
+      void deleteModelCardDualCurrencyPricingEnabled() { this->modelCardDualCurrencyPricingEnabled_ = nullptr;};
+      inline bool getModelCardDualCurrencyPricingEnabled() const { DARABONBA_PTR_GET_DEFAULT(modelCardDualCurrencyPricingEnabled_, false) };
+      inline Data& setModelCardDualCurrencyPricingEnabled(bool modelCardDualCurrencyPricingEnabled) { DARABONBA_PTR_SET_VALUE(modelCardDualCurrencyPricingEnabled_, modelCardDualCurrencyPricingEnabled) };
 
 
       // name Field Functions 
@@ -1202,21 +1220,19 @@ namespace Models
       shared_ptr<string> createFrom_ {};
       // The creation timestamp. Unit: milliseconds.
       shared_ptr<int64_t> createTimestamp_ {};
-      // Specifies whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or an empty value indicates that the status is unknown. This field is for query and display purposes only.
+      // Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or a missing value indicates that the status is unknown. This parameter is for query and display purposes only.
       shared_ptr<bool> elasticEnabled_ {};
       // The list of environments associated with the gateway.
       shared_ptr<vector<Data::Environments>> environments_ {};
       // The expiration timestamp for subscription resources. Unit: milliseconds.
       shared_ptr<int64_t> expireTimestamp_ {};
       // The gateway instance edition. Valid values:
-      // 
       // - Professional: Professional instance.
-      // 
       // - Serverless: Serverless instance.
       shared_ptr<string> gatewayEdition_ {};
       // The ID of the gateway.
       shared_ptr<string> gatewayId_ {};
-      // The AI multi-tenant V2 running mode. Default value: ENTERPRISE. This parameter is allowed only for AI + MultiTenantServerless.
+      // The AI multi-tenant V2 running mode. Default value: ENTERPRISE. This parameter is supported only for AI + MultiTenantServerless.
       shared_ptr<string> gatewayMode_ {};
       // The gateway type. Valid values:
       // - API: API gateway.
@@ -1224,19 +1240,23 @@ namespace Models
       shared_ptr<string> gatewayType_ {};
       // The network ISP type.
       shared_ptr<string> isp_ {};
-      // The list of gateway ingress addresses.
+      // The list of ingress addresses for the gateway.
       shared_ptr<vector<Data::LoadBalancers>> loadBalancers_ {};
       // The O&M window.
       shared_ptr<Data::MaintenancePeriod> maintenancePeriod_ {};
+      // The default reference currency for new model cards. Valid values: CNY and USD. This parameter only affects cards created after the setting is applied. This parameter is not returned when the currency cannot be determined.
+      shared_ptr<string> modelCardDefaultCurrency_ {};
+      // Indicates whether dual-currency model card pricing is enabled in the current region. When this parameter is set to true, the unit price for new cards is displayed in the reference currency of the instance, and the currency can be modified.
+      shared_ptr<bool> modelCardDualCurrencyPricingEnabled_ {};
       // The name of the gateway.
       shared_ptr<string> name_ {};
-      // The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This field is returned only when a private endpoint is configured for the gateway.
+      // The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This parameter is returned only when a private endpoint is configured for the gateway.
       shared_ptr<Data::NetworkAccessConfig> networkAccessConfig_ {};
-      // Specifies whether new network access changes can be submitted for the current region and instance. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored by using the original identity.
+      // Indicates whether new network access changes can be submitted for the current region and instance. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored to their original state.
       shared_ptr<bool> networkAccessMutationEnabled_ {};
-      // The summary of the current or most recent network access change. This field is not returned if no changes have been executed.
+      // The summary of the current or most recent network access change. This parameter is not returned if no changes have been performed.
       shared_ptr<GatewayNetworkAccessOperation> networkAccessOperation_ {};
-      // The PrivateLink information of the gateway, including the endpoint ID, access domain name, connection status, and zone information.
+      // The private connection information of the gateway, including the endpoint ID, access domain name, connection status, and zone information.
       shared_ptr<Data::PrivateLink> privateLink_ {};
       // The number of nodes in the gateway instance.
       shared_ptr<string> replicas_ {};
@@ -1245,7 +1265,7 @@ namespace Models
       // The security group of the gateway.
       shared_ptr<Data::SecurityGroup> securityGroup_ {};
       // The gateway specifications. Valid values:
-      // - apigw.small.x1: Small.
+      // - apigw.small.x1: Small specifications.
       shared_ptr<string> spec_ {};
       // The status of the gateway. Valid values:
       // - Running: The gateway is running.
