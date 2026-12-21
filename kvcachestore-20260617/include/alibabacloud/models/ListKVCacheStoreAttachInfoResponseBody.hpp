@@ -179,11 +179,11 @@ namespace Models
 
 
     protected:
-      // The time of the last mount operation in ISO 8601 format. If the instance is not mounted, the value is null.
+      // The time of the last mount operation. The time follows the ISO 8601 standard. If the instance is not mounted, null is returned.
       shared_ptr<string> attachedAt_ {};
       // The capacity of the file system. Unit: GiB.
       shared_ptr<int64_t> capacity_ {};
-      // The SN of the NVMe controller. This parameter is returned only when Protocol is set to nvme.
+      // The NVMe controller SN. This parameter is returned only when protocol is set to nvme.
       shared_ptr<string> controlSn_ {};
       // The compute-side instance ID.
       shared_ptr<string> instanceId_ {};
@@ -191,17 +191,17 @@ namespace Models
       shared_ptr<string> kvcsId_ {};
       // The ID of the file system-level mount point.
       shared_ptr<string> mountPointId_ {};
-      // The NGUID of the NVMe channel device. This parameter is returned only when Protocol is set to nvme.
+      // The NGUID of the NVMe channel device. This parameter is returned only when protocol is set to nvme.
       shared_ptr<string> nguid_ {};
       // The access channel protocol. Valid values: vsc and nvme.
       shared_ptr<string> protocol_ {};
       // The region where the instance is deployed.
       shared_ptr<string> regionId_ {};
-      // The mount status. Valid values: Attaching, Attached, and Detaching. After the instance is unmounted, the record is deleted and not returned.
+      // The mount status. Valid values: Attaching, Attached, and Detaching. The record is deleted and not returned after the unmount operation is completed.
       shared_ptr<string> status_ {};
       // The instance type. Valid value: kvcs.
       shared_ptr<string> type_ {};
-      // The ID of the compute-side VSC.
+      // The compute-side VSC ID.
       shared_ptr<string> vscId_ {};
       // The zone where the instance is deployed.
       shared_ptr<string> zoneId_ {};
@@ -256,7 +256,7 @@ namespace Models
   protected:
     // The list of mount information.
     shared_ptr<vector<ListKVCacheStoreAttachInfoResponseBody::AttachInfos>> attachInfos_ {};
-    // The query token, which is used to query the next batch of data.
+    // The query token. This token is used to query the next batch of data.
     shared_ptr<string> nextToken_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
@@ -264,7 +264,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID. This ID is returned regardless of whether the call is successful.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned for paging in a paged query.
+    // The total number of entries returned for paging.
     shared_ptr<int64_t> totalCount_ {};
   };
 

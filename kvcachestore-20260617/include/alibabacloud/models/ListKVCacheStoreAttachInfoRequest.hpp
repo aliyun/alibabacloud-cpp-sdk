@@ -14,6 +14,7 @@ namespace Models
   class ListKVCacheStoreAttachInfoRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ListKVCacheStoreAttachInfoRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(KvcsIds, kvcsIds_);
       DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
@@ -23,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(VscId, vscId_);
     };
     friend void from_json(const Darabonba::Json& j, ListKVCacheStoreAttachInfoRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(KvcsIds, kvcsIds_);
       DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
@@ -42,9 +44,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->kvcsIds_ == nullptr
-        && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->regionId_ == nullptr
-        && this->vscId_ == nullptr; };
+    virtual bool empty() const override { return this->instanceId_ == nullptr
+        && this->kvcsIds_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr
+        && this->regionId_ == nullptr && this->vscId_ == nullptr; };
+    // instanceId Field Functions 
+    bool hasInstanceId() const { return this->instanceId_ != nullptr;};
+    void deleteInstanceId() { this->instanceId_ = nullptr;};
+    inline string getInstanceId() const { DARABONBA_PTR_GET_DEFAULT(instanceId_, "") };
+    inline ListKVCacheStoreAttachInfoRequest& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
+
+
     // kvcsIds Field Functions 
     bool hasKvcsIds() const { return this->kvcsIds_ != nullptr;};
     void deleteKvcsIds() { this->kvcsIds_ = nullptr;};
@@ -97,7 +106,9 @@ namespace Models
 
 
   protected:
-    // The list of KvcsIds of the KVCacheStores to query. You can specify up to 100 KvcsIds.
+    // The compute instance ID.
+    shared_ptr<string> instanceId_ {};
+    // The list of KVCacheStore KvcsIds to query. You can specify up to 100 IDs.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> kvcsIds_ {};
@@ -105,17 +116,17 @@ namespace Models
     // 
     // Default value: 10.
     shared_ptr<int64_t> maxResults_ {};
-    // The query token. Set the value to the NextToken value returned from the previous call. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response is invalid.
+    // The query token. Set the value to the NextToken value returned in the last call to this operation. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response is invalid.
     shared_ptr<string> nextToken_ {};
-    // The page number for paging. This parameter is used together with PageSize for a paged query. If the specified page number exceeds the total number of pages, the last page is returned.
+    // The page number for paging. This parameter is used together with PageSize. If the specified page number exceeds the total number of pages, the last page is returned.
     shared_ptr<int32_t> pageNumber_ {};
-    // The settings for the number of entries per page for paging in a paged query.
+    // The settings for the number of entries per page in paging.
     shared_ptr<int32_t> pageSize_ {};
-    // The region ID, such as cn-hangzhou.
+    // The region ID. Example: cn-hangzhou.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the compute-side VSC. If you specify this parameter, the mount records are filtered by the specified VSC.
+    // The compute-side VSC ID. If you specify this parameter, the mount records are filtered by the specified VSC.
     shared_ptr<string> vscId_ {};
   };
 
