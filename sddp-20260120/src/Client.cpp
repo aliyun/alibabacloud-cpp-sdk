@@ -115,6 +115,10 @@ CheckDataMaskingInstanceResponse Client::checkDataMaskingInstance(const CheckDat
 CreateAuditRuleResponse Client::createAuditRuleWithOptions(const CreateAuditRuleRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasAggConfig()) {
+    query["AggConfig"] = request.getAggConfig();
+  }
+
   if (!!request.hasCategory()) {
     query["Category"] = request.getCategory();
   }
@@ -217,6 +221,64 @@ CreateAuditRuleResponse Client::createAuditRuleWithOptions(const CreateAuditRule
 CreateAuditRuleResponse Client::createAuditRule(const CreateAuditRuleRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createAuditRuleWithOptions(request, runtime);
+}
+
+/**
+ * @summary Grants authorization for sensitive data detection, data auditing, data detection and response, and configuration risk features for specified data assets in batches.
+ *
+ * @description You can include multiple assets in a single request and specify the features to configure for each asset. Before enabling a feature, the service verifies whether the asset exists, whether the feature is supported, and the available authorization quota. If you need to manually connect to a database, specify the account, password, and database name based on the asset type.
+ * After the request passes the verification, the service processes the authorization asynchronously. A returned `RequestId` indicates that the request is accepted. You can call `ListDataAssets` to query the feature status of the assets.
+ *
+ * @param tmpReq CreateDataAssetRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateDataAssetResponse
+ */
+CreateDataAssetResponse Client::createDataAssetWithOptions(const CreateDataAssetRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateDataAssetShrinkRequest request = CreateDataAssetShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasDataAssetList()) {
+    request.setDataAssetListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getDataAssetList(), "DataAssetList", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasDataAssetListShrink()) {
+    query["DataAssetList"] = request.getDataAssetListShrink();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateDataAsset"},
+    {"version" , "2026-01-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateDataAssetResponse>();
+}
+
+/**
+ * @summary Grants authorization for sensitive data detection, data auditing, data detection and response, and configuration risk features for specified data assets in batches.
+ *
+ * @description You can include multiple assets in a single request and specify the features to configure for each asset. Before enabling a feature, the service verifies whether the asset exists, whether the feature is supported, and the available authorization quota. If you need to manually connect to a database, specify the account, password, and database name based on the asset type.
+ * After the request passes the verification, the service processes the authorization asynchronously. A returned `RequestId` indicates that the request is accepted. You can call `ListDataAssets` to query the feature status of the assets.
+ *
+ * @param request CreateDataAssetRequest
+ * @return CreateDataAssetResponse
+ */
+CreateDataAssetResponse Client::createDataAsset(const CreateDataAssetRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createDataAssetWithOptions(request, runtime);
 }
 
 /**
@@ -1098,12 +1160,12 @@ ListDataMaskingEncryptionAlgorithmsResponse Client::listDataMaskingEncryptionAlg
 }
 
 /**
- * @summary Queries instances with column encryption.
+ * @summary Queries column-encrypted instances.
  *
- * @description Performs a paged query for instances with column encryption, and supports conditions such as product, detect template, and database, table, and column. The scope of instance-level status filtering differs from column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing instances that are partially encrypted.
- * When exact filtering by EngineType is required, you should read all candidate pages completely through paging and then filter by the returned values. Some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. For precise positioning, verify the complete instance identity returned.
- * The parameter examples are for format illustration only. When you invoke the API, replace them with the region, resource identities, and configuration values obtained from the current account.
- * Use the service registration endpoint of the region where the target asset is located, and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.
+ * @description Performs a paged query for column encryption instances and supports conditions such as product, detection template, database, table, and column. The scope of instance-level status filtering differs from that of column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing partially encrypted instances.
+ * When exact filtering by EngineType is required, you must use paging to read all candidates and filter by the returned values because some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. Verify the complete instance identity returned for exact positioning.
+ * Parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained from the current account when you invoke the operation.
+ * Use the service registration endpoint of the region where the target asset is located and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.
  *
  * @param request ListDataMaskingInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1134,6 +1196,10 @@ ListDataMaskingInstancesResponse Client::listDataMaskingInstancesWithOptions(con
 
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasManagedAccount()) {
+    query["ManagedAccount"] = request.getManagedAccount();
   }
 
   if (!!request.hasMaskingStatus()) {
@@ -1198,12 +1264,12 @@ ListDataMaskingInstancesResponse Client::listDataMaskingInstancesWithOptions(con
 }
 
 /**
- * @summary Queries instances with column encryption.
+ * @summary Queries column-encrypted instances.
  *
- * @description Performs a paged query for instances with column encryption, and supports conditions such as product, detect template, and database, table, and column. The scope of instance-level status filtering differs from column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing instances that are partially encrypted.
- * When exact filtering by EngineType is required, you should read all candidate pages completely through paging and then filter by the returned values. Some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. For precise positioning, verify the complete instance identity returned.
- * The parameter examples are for format illustration only. When you invoke the API, replace them with the region, resource identities, and configuration values obtained from the current account.
- * Use the service registration endpoint of the region where the target asset is located, and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.
+ * @description Performs a paged query for column encryption instances and supports conditions such as product, detection template, database, table, and column. The scope of instance-level status filtering differs from that of column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing partially encrypted instances.
+ * When exact filtering by EngineType is required, you must use paging to read all candidates and filter by the returned values because some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. Verify the complete instance identity returned for exact positioning.
+ * Parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained from the current account when you invoke the operation.
+ * Use the service registration endpoint of the region where the target asset is located and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.
  *
  * @param request ListDataMaskingInstancesRequest
  * @return ListDataMaskingInstancesResponse

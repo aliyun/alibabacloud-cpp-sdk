@@ -8,6 +8,10 @@
 #include <alibabacloud/models/CreateAuditRuleRequest.hpp>
 #include <alibabacloud/models/CreateAuditRuleResponseBody.hpp>
 #include <alibabacloud/models/CreateAuditRuleResponse.hpp>
+#include <alibabacloud/models/CreateDataAssetRequest.hpp>
+#include <alibabacloud/models/CreateDataAssetShrinkRequest.hpp>
+#include <alibabacloud/models/CreateDataAssetResponseBody.hpp>
+#include <alibabacloud/models/CreateDataAssetResponse.hpp>
 #include <alibabacloud/models/CreateDataMaskingRuleRequest.hpp>
 #include <alibabacloud/models/CreateDataMaskingRuleShrinkRequest.hpp>
 #include <alibabacloud/models/CreateDataMaskingRuleResponseBody.hpp>

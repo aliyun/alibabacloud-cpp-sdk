@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The unique ID of the saved sensitive data detection rule.
     shared_ptr<int32_t> id_ {};
-    // The request ID. You can use this ID to locate and troubleshoot request issues.
+    // The request ID, which is used to locate and troubleshoot request issues.
     shared_ptr<string> requestId_ {};
   };
 

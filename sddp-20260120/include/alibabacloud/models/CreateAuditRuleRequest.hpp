@@ -13,6 +13,7 @@ namespace Models
   class CreateAuditRuleRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const CreateAuditRuleRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(AggConfig, aggConfig_);
       DARABONBA_PTR_TO_JSON(Category, category_);
       DARABONBA_PTR_TO_JSON(Content, content_);
       DARABONBA_PTR_TO_JSON(ContentCategory, contentCategory_);
@@ -34,6 +35,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(WarnLevel, warnLevel_);
     };
     friend void from_json(const Darabonba::Json& j, CreateAuditRuleRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(AggConfig, aggConfig_);
       DARABONBA_PTR_FROM_JSON(Category, category_);
       DARABONBA_PTR_FROM_JSON(Content, content_);
       DARABONBA_PTR_FROM_JSON(ContentCategory, contentCategory_);
@@ -65,11 +67,18 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->category_ == nullptr
-        && this->content_ == nullptr && this->contentCategory_ == nullptr && this->description_ == nullptr && this->lang_ == nullptr && this->matchType_ == nullptr
-        && this->modelRuleIds_ == nullptr && this->name_ == nullptr && this->productCode_ == nullptr && this->productId_ == nullptr && this->riskLevelId_ == nullptr
-        && this->ruleType_ == nullptr && this->sourceIp_ == nullptr && this->statExpress_ == nullptr && this->status_ == nullptr && this->supportForm_ == nullptr
-        && this->target_ == nullptr && this->templateRuleIds_ == nullptr && this->warnLevel_ == nullptr; };
+    virtual bool empty() const override { return this->aggConfig_ == nullptr
+        && this->category_ == nullptr && this->content_ == nullptr && this->contentCategory_ == nullptr && this->description_ == nullptr && this->lang_ == nullptr
+        && this->matchType_ == nullptr && this->modelRuleIds_ == nullptr && this->name_ == nullptr && this->productCode_ == nullptr && this->productId_ == nullptr
+        && this->riskLevelId_ == nullptr && this->ruleType_ == nullptr && this->sourceIp_ == nullptr && this->statExpress_ == nullptr && this->status_ == nullptr
+        && this->supportForm_ == nullptr && this->target_ == nullptr && this->templateRuleIds_ == nullptr && this->warnLevel_ == nullptr; };
+    // aggConfig Field Functions 
+    bool hasAggConfig() const { return this->aggConfig_ != nullptr;};
+    void deleteAggConfig() { this->aggConfig_ = nullptr;};
+    inline string getAggConfig() const { DARABONBA_PTR_GET_DEFAULT(aggConfig_, "") };
+    inline CreateAuditRuleRequest& setAggConfig(string aggConfig) { DARABONBA_PTR_SET_VALUE(aggConfig_, aggConfig) };
+
+
     // category Field Functions 
     bool hasCategory() const { return this->category_ != nullptr;};
     void deleteCategory() { this->category_ = nullptr;};
@@ -204,39 +213,40 @@ namespace Models
 
 
   protected:
+    // The aggregation configuration of the custom audit rule, which is a JSON character string.
+    shared_ptr<string> aggConfig_ {};
     // The type of the content in the sensitive data detection rule. Valid values:
-    // - **0**: Keyword.
-    // - **2**: Regular expression.
+    // - **0**: keyword
+    // - **2**: regular expression
     shared_ptr<int32_t> category_ {};
-    // The content of the sensitive data detection rule. Regular expressions or keywords are supported to match fields or text of sensitive data.
+    // The content of the sensitive data detection rule. Regular expressions or keywords are supported and used to match fields or text of sensitive data.
     // 
     // This parameter is required.
     shared_ptr<string> content_ {};
     // The content type. Valid values:
-    // 
-    // - **1**: SQL injection exploitation attempt.
-    // - **2**: SQL injection bypass attempt.
-    // - **3**: Stored procedure abuse.
-    // - **4**: Buffer overflow.
-    // - **5**: Error-based SQL injection.
+    // - **1**: SQL injection exploitation attempt
+    // - **2**: SQL injection bypass attempt
+    // - **3**: stored procedure abuse
+    // - **4**: buffer overflow
+    // - **5**: error-based SQL injection
     shared_ptr<int32_t> contentCategory_ {};
     // The description of the rule.
     shared_ptr<string> description_ {};
     // The language of the data asset. Valid values:
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
     // The match type. Valid values:
-    // - **1**: Rule match.
-    // - **2**: Dictionary match.
+    // - **1**: rule match
+    // - **2**: dictionary match
     shared_ptr<int32_t> matchType_ {};
-    // The IDs of the models corresponding to the sensitive data audit.
+    // The IDs of the models for sensitive data auditing.
     shared_ptr<string> modelRuleIds_ {};
     // The name of the sensitive data detection rule. Fuzzy match is supported.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The name of the product to which the column data in the data asset table belongs. Valid values: **MaxCompute**, **OSS**, **ADS**, **OTS**, and **RDS**.
+    // The name of the product to which the column data in the data asset table belongs. Valid values: **MaxCompute**, **OSS**, **ADS**, **OTS**, and **RDS**
     shared_ptr<string> productCode_ {};
     // The ID of the product to which the data asset belongs. Valid values:
     // - **1**: MaxCompute
@@ -246,40 +256,40 @@ namespace Models
     // - **5**: RDS
     // - **6**: SELF_DB
     shared_ptr<int64_t> productId_ {};
-    // The ID of the sensitivity level for the sensitive data detection rule. Valid values:
-    // - **1**: N/A: No sensitive data is detected.
-    // - **2**: S1: Level 1 sensitive data.
-    // - **3**: S2: Level 2 sensitive data.
-    // - **4**: S3: Level 3 sensitive data.
-    // - **5**: S4: Level 4 sensitive data.
+    // The sensitivity level ID of the sensitive data detection rule. Valid values:
+    // - **1**: N/A: no sensitive data detected
+    // - **2**: S1: level 1 sensitive data
+    // - **3**: S2: level 2 sensitive data
+    // - **4**: S3: level 3 sensitive data
+    // - **5**: S4: level 4 sensitive data
     shared_ptr<int64_t> riskLevelId_ {};
     // The feature type of the rule. Valid values:
-    // - **1**: Data detection rule.
-    // - **2**: Audit policy.
-    // - **3**: Outlier detection rule.
-    // - **99**: Custom rule.
+    // - **1**: data detection rule.
+    // - **2**: audit rule.
+    // - **3**: outlier detection rule.
+    // - **99**: custom rule.
     shared_ptr<int32_t> ruleType_ {};
-    // **[Deprecated]**
+    // **[Deprecated]** This parameter is deprecated.
     shared_ptr<string> sourceIp_ {};
     // The statistical expression.
     shared_ptr<string> statExpress_ {};
     // Specifies whether to enable or disable the detection feature of the sensitive data detection rule. Valid values:
-    // - **0**: Disabled.  
-    // - **1**: Enabled.
+    // - **0**: disabled  
+    // - **1**: enabled
     shared_ptr<int32_t> status_ {};
     // The type of assets supported by the rule. Valid values:
-    // - **0**: All assets.
-    // - **1**: Structured assets.
-    // - **2**: Unstructured assets.
+    // - **0**: all assets
+    // - **1**: structured assets
+    // - **2**: unstructured assets
     shared_ptr<int32_t> supportForm_ {};
-    // The code of the target product. Valid values: **MaxCompute**, **OSS**, **ADS**, **OTS**, and **RDS**.
+    // The code of the target product. Valid values: **MaxCompute**, **OSS**, **ADS**, **OTS**, and **RDS**
     shared_ptr<string> target_ {};
-    // The IDs of the templates corresponding to the sensitive data audit.
+    // The IDs of the templates for sensitive data auditing.
     shared_ptr<string> templateRuleIds_ {};
     // The risk level. Valid values:
-    // - **1**: Low-risk.
-    // - **2**: Medium-risk.
-    // - **3**: High-risk.
+    // - **1**: low risk
+    // - **2**: medium risk
+    // - **3**: high risk
     shared_ptr<int32_t> warnLevel_ {};
   };
 

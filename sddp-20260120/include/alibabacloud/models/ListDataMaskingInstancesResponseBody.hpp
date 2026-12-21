@@ -47,6 +47,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(EngineType, engineType_);
         DARABONBA_PTR_TO_JSON(FullAccessAccountCount, fullAccessAccountCount_);
         DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
+        DARABONBA_PTR_TO_JSON(MemberAccount, memberAccount_);
         DARABONBA_PTR_TO_JSON(ProductCode, productCode_);
         DARABONBA_PTR_TO_JSON(ProductId, productId_);
         DARABONBA_PTR_TO_JSON(RegionId, regionId_);
@@ -59,6 +60,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(EngineType, engineType_);
         DARABONBA_PTR_FROM_JSON(FullAccessAccountCount, fullAccessAccountCount_);
         DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
+        DARABONBA_PTR_FROM_JSON(MemberAccount, memberAccount_);
         DARABONBA_PTR_FROM_JSON(ProductCode, productCode_);
         DARABONBA_PTR_FROM_JSON(ProductId, productId_);
         DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
@@ -77,7 +79,7 @@ namespace Models
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->description_ == nullptr
         && this->encryptionAlgorithm_ == nullptr && this->encryptionKeyId_ == nullptr && this->engineType_ == nullptr && this->fullAccessAccountCount_ == nullptr && this->instanceId_ == nullptr
-        && this->productCode_ == nullptr && this->productId_ == nullptr && this->regionId_ == nullptr && this->regionName_ == nullptr; };
+        && this->memberAccount_ == nullptr && this->productCode_ == nullptr && this->productId_ == nullptr && this->regionId_ == nullptr && this->regionName_ == nullptr; };
       // description Field Functions 
       bool hasDescription() const { return this->description_ != nullptr;};
       void deleteDescription() { this->description_ = nullptr;};
@@ -120,6 +122,13 @@ namespace Models
       inline Items& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
 
 
+      // memberAccount Field Functions 
+      bool hasMemberAccount() const { return this->memberAccount_ != nullptr;};
+      void deleteMemberAccount() { this->memberAccount_ = nullptr;};
+      inline int64_t getMemberAccount() const { DARABONBA_PTR_GET_DEFAULT(memberAccount_, 0L) };
+      inline Items& setMemberAccount(int64_t memberAccount) { DARABONBA_PTR_SET_VALUE(memberAccount_, memberAccount) };
+
+
       // productCode Field Functions 
       bool hasProductCode() const { return this->productCode_ != nullptr;};
       void deleteProductCode() { this->productCode_ = nullptr;};
@@ -153,7 +162,7 @@ namespace Models
       shared_ptr<string> description_ {};
       // The current column encryption algorithm of the instance.
       shared_ptr<string> encryptionAlgorithm_ {};
-      // The ID of the KMS key used by the instance. This parameter may not be returned in local key scenarios.
+      // The ID of the Key Management Service (KMS) key used by the instance. This parameter may not be returned in local key scenarios.
       shared_ptr<string> encryptionKeyId_ {};
       // The type of the database engine.
       shared_ptr<string> engineType_ {};
@@ -161,9 +170,14 @@ namespace Models
       shared_ptr<int32_t> fullAccessAccountCount_ {};
       // The database instance identity.
       shared_ptr<string> instanceId_ {};
+      // The member accounts.
+      shared_ptr<int64_t> memberAccount_ {};
       // The code of the cloud service.
       shared_ptr<string> productCode_ {};
-      // The ID of the cloud service type. Valid values: 5 (RDS), 8 (PolarDB), and 27 (PolarDB-X 2.0).
+      // The ID of the cloud service type. Valid values:
+      // - 5: RDS.
+      // - 8: POLARDB.
+      // - 27: PolarDBX2.
       shared_ptr<int64_t> productId_ {};
       // The ID of the region where the asset is located.
       shared_ptr<string> regionId_ {};
@@ -213,11 +227,11 @@ namespace Models
   protected:
     // The page number of the returned data.
     shared_ptr<int32_t> currentPage_ {};
-    // The list of records returned in this query.
+    // The list of records returned in the current query.
     shared_ptr<vector<ListDataMaskingInstancesResponseBody::Items>> items_ {};
-    // The number of entries returned per page in this query.
+    // The number of entries returned per page in the current query.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID. You can use the ID to locate this API call.
+    // The ID of the request. You can use the ID to locate the API call.
     shared_ptr<string> requestId_ {};
     // The total number of entries that meet the current statistics or query scope.
     shared_ptr<int32_t> totalCount_ {};

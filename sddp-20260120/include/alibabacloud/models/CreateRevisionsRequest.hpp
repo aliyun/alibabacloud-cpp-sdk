@@ -156,23 +156,23 @@ namespace Models
     protected:
       // The name of the column.
       shared_ptr<string> columnName_ {};
-      // The data source ID of the asset to be corrected. Specify the DataAssetSourceId from the detection result.
+      // The data source ID of the asset to be corrected. Specify the DataAssetSourceId from the detection results.
       shared_ptr<string> dataAssetSourceId_ {};
       // The name of the database.
       shared_ptr<string> dataSourceName_ {};
       // The ID of the data asset instance.
       shared_ptr<string> instanceId_ {};
-      // The product code.
+      // The product name.
       shared_ptr<string> productCode_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
       // The ID of the risk level after correction. If not specified, the system determines the risk level based on the correction rule.
       shared_ptr<int64_t> revisionRiskLevelId_ {};
-      // The ID of the detection rule used after correction.
+      // The ID of the detection rule to be used after correction.
       shared_ptr<int64_t> revisionRuleId_ {};
       // The name of the table.
       shared_ptr<string> tableName_ {};
-      // The ID of the task that generated the detection result to be corrected.
+      // The ID of the task that generated the detection results to be corrected.
       shared_ptr<int64_t> taskId_ {};
       // The ID of the detection template used for correction. If not specified, the primary detection template of the current account is used.
       shared_ptr<int64_t> templateId_ {};
@@ -208,7 +208,7 @@ namespace Models
     shared_ptr<string> clientToken_ {};
     // Specifies whether to synchronize the changes to associated read-only instances. Default value: false.
     shared_ptr<bool> isSyncReadOnlyResult_ {};
-    // The list of detection results to be corrected. Each item corresponds to a column to be corrected. No correction records are created if the list is empty.
+    // The list of detection results to be corrected. Each item corresponds to a column to be corrected. If the list is empty, no correction records are created.
     shared_ptr<vector<CreateRevisionsRequest::RevisionList>> revisionList_ {};
   };
 
