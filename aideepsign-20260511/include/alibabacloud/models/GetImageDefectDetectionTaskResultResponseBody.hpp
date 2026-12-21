@@ -130,26 +130,26 @@ namespace Models
 
 
   protected:
-    // **The image abnormality reason.** This parameter is returned only when `Status` is `succeeded`.
+    // **The image abnormality reason.** This parameter is returned only when Status is set to succeeded.
     shared_ptr<string> abnormalityReason_ {};
-    // **The image abnormality score.** Valid values: 0 to 1. A higher value indicates a more severe image abnormality. This parameter is returned only when `Status` is `succeeded`.
+    // **The image abnormality score.** Valid values: 0 to 1. A higher value indicates a more severe image abnormality. This parameter is returned only when Status is set to succeeded.
     shared_ptr<float> abnormalityScore_ {};
-    // **Business error code.** "OK" is returned if the request is successful.
+    // **The business error code.** OK is returned if the request is successful.
     shared_ptr<string> code_ {};
-    // **HTTP status code.** The value 200 is returned if the request is successful.
+    // **The HTTP status code.** 200 is returned if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The failure reason when the task fails. This parameter is returned only when `Status` is `failed`.
+    // The failure cause of the task. This parameter is returned only when Status is set to failed.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The original downstream detection result as a JSON string. `AbnormalityScore` and `AbnormalityReason` are parsed from this original result. The original result is retained for troubleshooting and to pass through new fields added by the upstream service.
+    // The original downstream detection result in JSON string format. The AbnormalityScore and AbnormalityReason parameters are parsed from this original result. The original result is retained for troubleshooting and to pass through new upstream fields.
     shared_ptr<string> result_ {};
-    // The risk code. **[Deprecated]** This field is deprecated and meaningless. To determine whether an abnormality exists, check fields such as AbnormalityScore, AbnormalityReason, and Result.
+    // The risk code. **This field is deprecated and meaningless**. To determine whether an abnormality exists, check the AbnormalityScore, AbnormalityReason, and Result fields.
     shared_ptr<string> riskCode_ {};
     // **The task status.** Valid values:
-    // - `running`: The task is running.
-    // - `succeeded`: The task is completed.
-    // - `failed`: The task failed.
+    // - running: The task is running.
+    // - succeeded: The task is completed.
+    // - failed: The task failed.
     shared_ptr<string> status_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

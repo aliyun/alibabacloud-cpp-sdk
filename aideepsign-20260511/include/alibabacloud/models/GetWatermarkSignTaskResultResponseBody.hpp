@@ -144,7 +144,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The error code of the task. This parameter is returned when Status is FAILED.
     shared_ptr<string> errorCode_ {};
-    // The error message of the task. The return condition is the same as that of ErrorCode.
+    // The error message of the task. This parameter is returned under the same conditions as ErrorCode.
     shared_ptr<string> errorMessage_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
@@ -156,13 +156,19 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The temporary download URL of the signed file. This parameter is returned when the task succeeds in internal bucket mode.
     shared_ptr<string> signedFileUrl_ {};
-    // The current processing stage. Valid values: WATERMARK (invisible watermark embedding) and SIGNING (C2PA signing).
+    // The current processing stage. Valid values:
+    // - WATERMARK: The invisible watermark embedding stage.
+    // - SIGNING: The C2PA signing stage.
     shared_ptr<string> stage_ {};
-    // The task status. Valid values: PROCESSING (processing), SUCCEEDED (succeeded), FAILED (failed), and CANCELED (canceled). SUCCEEDED, FAILED, and CANCELED are final states.
+    // The status of the task. Valid values:
+    // - PROCESSING: The task is being processed.
+    // - SUCCEEDED: The task succeeded. This is a terminal state.
+    // - FAILED: The task failed. This is a terminal state.
+    // - CANCELED: The task is canceled. This is a terminal state.
     shared_ptr<string> status_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request succeeded.
     shared_ptr<bool> success_ {};
-    // The ID of the merged task.
+    // The ID of the combined task.
     shared_ptr<string> taskId_ {};
   };
 

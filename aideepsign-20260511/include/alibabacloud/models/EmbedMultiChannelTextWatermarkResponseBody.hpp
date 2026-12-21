@@ -130,9 +130,9 @@ namespace Models
 
 
   protected:
-    // The business error code. "OK" is returned if the request is successful.
+    // The business error code. A value of "OK" is returned if the request is successful.
     shared_ptr<string> code_ {};
-    // The embedded content channel, which is Base64-encoded UTF-8 text. Decode it before publishing.
+    // The watermarked content channel. The text is Base64-encoded UTF-8 and must be decoded before publishing.
     shared_ptr<string> content_ {};
     // The number of committed bytes in the content channel.
     shared_ptr<int64_t> contentCommittedBytes_ {};
@@ -140,17 +140,17 @@ namespace Models
     shared_ptr<bool> contentWatermarked_ {};
     // The HTTP status code. A value of 200 is returned if the request is successful.
     shared_ptr<string> httpStatusCode_ {};
-    // The request-level message or error cause. For extraction operations, this field provides the determination details upon success.
+    // The request-level description or error cause. For extraction operations, this provides the determination description upon success.
     shared_ptr<string> message_ {};
     // The number of committed bytes in the reasoning channel.
     shared_ptr<int64_t> reasoningCommittedBytes_ {};
-    // The embedded reasoning channel, which is Base64-encoded UTF-8 text.
+    // The watermarked reasoning channel. The text is Base64-encoded UTF-8.
     shared_ptr<string> reasoningContent_ {};
     // Indicates whether the reasoning channel was actually watermarked.
     shared_ptr<bool> reasoningWatermarked_ {};
     // The **request ID**.
     shared_ptr<string> requestId_ {};
-    // **Indicates whether the request is successful**.
+    // **Indicates whether the request was successful**.
     shared_ptr<bool> success_ {};
   };
 

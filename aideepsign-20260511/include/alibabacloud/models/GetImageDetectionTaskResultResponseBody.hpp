@@ -157,7 +157,7 @@ namespace Models
           shared_ptr<string> desc_ {};
           // The recapture/copy dimension risk label.
           shared_ptr<string> risk_ {};
-          // **Recapture/copy detection score**. Valid values: 0 to 1. A higher value indicates a higher probability of recapture or copying.
+          // **Recapture/copy detection score**. Valid values: 0 to 1. A higher value indicates a higher probability of recapture or copy.
           shared_ptr<float> score_ {};
         };
 
@@ -224,7 +224,7 @@ namespace Models
           protected:
             // The bounding box coordinates of the tampered region, in the format of [x1, y1, x2, y2].
             shared_ptr<vector<float>> bbox_ {};
-            // The tampering confidence of the region. Valid values: 0 to 1.
+            // The tampering confidence level of the region. Valid values: 0 to 1.
             shared_ptr<float> score_ {};
           };
 
@@ -415,7 +415,7 @@ namespace Models
         shared_ptr<BaseResults::Aips> aips_ {};
         // The image type.
         shared_ptr<string> imgType_ {};
-        // The PS tampering localization results.
+        // The PS tampering localization result.
         shared_ptr<BaseResults::PsLoc> psLoc_ {};
         // **Recapture/copy detection**.
         shared_ptr<BaseResults::Recap> recap_ {};
@@ -478,15 +478,15 @@ namespace Models
     protected:
       // The AI visible watermark. This parameter is generated only in large model mode and is empty in small model mode.
       shared_ptr<string> aiWatermark_ {};
-      // **Basic algorithm detection results**, which include multi-dimensional detection scores and risk labels.
+      // **Basic algorithm detection results**, including multi-dimensional detection scores and risk labels.
       shared_ptr<Tamper::BaseResults> baseResults_ {};
       // The final conclusion.
       shared_ptr<string> finalConclusion_ {};
-      // The comprehensive analysis results of the large model.
+      // The comprehensive analysis result of the large language model.
       shared_ptr<string> llmResult_ {};
-      // The metadata AI flag. This parameter is always returned.
+      // The metadata AI identifier. This parameter is always returned.
       shared_ptr<string> metadataAiFlag_ {};
-      // The source of the metadata AI flag. This parameter is generated only in large model mode and is empty in small model mode.
+      // The source of the metadata AI identifier. This parameter is generated only in large model mode and is empty in small model mode.
       shared_ptr<string> metadataAiSource_ {};
       // **Determination result**. This parameter is always returned.
       shared_ptr<string> riskLevel_ {};
@@ -619,21 +619,22 @@ namespace Models
     // The actual detection mode executed. Valid values:
     // - aigc: AIGC detection only.
     // - tamper: Tampering detection.
+    // 
     // This parameter is returned only when Status is succeeded.
     shared_ptr<string> detectMode_ {};
     // **HTTP status code**. If the request is successful, 200 is returned.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The list of detection result labels. This parameter is returned only when Status is succeeded and AIGC detection is included. The label values and confidence ranges vary based on DetectMode. In aigc mode, AIGC generation identification labels are returned. In tamper mode, aigc or aips labels are returned with a confidence range of 0 to 1.
+    // The list of detection result labels. This parameter is returned only when Status is succeeded and AIGC detection is included. The label values and confidence ranges vary based on DetectMode. In aigc mode, AIGC generation identification labels are returned (see the following table). In tamper mode, aigc or aips labels are returned with a confidence range of 0 to 1.
     shared_ptr<vector<GetImageDetectionTaskResultResponseBody::Labels>> labels_ {};
     // **Additional information**. If the request is successful, success is returned. If the task fails, the error message is returned. This parameter is returned only when Status is failed.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The task status. Valid values:
-    // - pending: The task is waiting.
-    // - running: The task is running.
-    // - succeeded: The task is completed.
-    // - failed: The task failed.
+    // - pending: Waiting.
+    // - running: Running.
+    // - succeeded: Completed.
+    // - failed: Failed.
     shared_ptr<string> status_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

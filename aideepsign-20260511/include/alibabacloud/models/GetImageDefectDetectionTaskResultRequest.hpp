@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The idempotency parameter.
     shared_ptr<string> clientToken_ {};
-    // The task ID returned by `CreateImageDefectDetectionTask`.
+    // The task ID returned by CreateImageDefectDetectionTask.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};

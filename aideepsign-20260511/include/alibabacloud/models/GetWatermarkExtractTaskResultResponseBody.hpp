@@ -129,14 +129,18 @@ namespace Models
     shared_ptr<bool> detected_ {};
     // The HTTP status code. A value of 200 is returned if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The cause of the task failure. This parameter is returned only when Status is failed.
+    // The cause of the failure when the task fails. This parameter is returned only when Status is failed.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
     // The task status. Valid values:
+    // - queueing: The task is queued.
+    // - submitting: The task is being submitted.
     // - running: The task is running.
-    // - succeeded: The task is completed.
-    // - failed: The task failed.
+    // - succeeded: The task is successful. This is a **final state**.
+    // - failed: The task fails. This is a **final state**.
+    // 
+    // The normal lifecycle of a task: queueing -> submitting -> running -> succeeded.
     shared_ptr<string> status_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The idempotency parameter.
+    // The idempotency token.
     shared_ptr<string> clientToken_ {};
-    // The ID of the merged task returned by the CreateWatermarkSignTask operation.
+    // The ID of the combined task returned by the CreateWatermarkSignTask operation.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};

@@ -20,8 +20,6 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ExtractionVersion, extractionVersion_);
       DARABONBA_PTR_TO_JSON(HttpStatusCode, httpStatusCode_);
       DARABONBA_PTR_TO_JSON(Message, message_);
-      DARABONBA_PTR_TO_JSON(PointSummary, pointSummary_);
-      DARABONBA_PTR_TO_JSON(PointsDetailJson, pointsDetailJson_);
       DARABONBA_PTR_TO_JSON(PossibleWatermarkProbability, possibleWatermarkProbability_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
       DARABONBA_PTR_TO_JSON(Scope, scope_);
@@ -35,8 +33,6 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ExtractionVersion, extractionVersion_);
       DARABONBA_PTR_FROM_JSON(HttpStatusCode, httpStatusCode_);
       DARABONBA_PTR_FROM_JSON(Message, message_);
-      DARABONBA_PTR_FROM_JSON(PointSummary, pointSummary_);
-      DARABONBA_PTR_FROM_JSON(PointsDetailJson, pointsDetailJson_);
       DARABONBA_PTR_FROM_JSON(PossibleWatermarkProbability, possibleWatermarkProbability_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
       DARABONBA_PTR_FROM_JSON(Scope, scope_);
@@ -54,65 +50,9 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    class PointSummary : public Darabonba::Model {
-    public:
-      friend void to_json(Darabonba::Json& j, const PointSummary& obj) { 
-        DARABONBA_PTR_TO_JSON(Detected, detected_);
-        DARABONBA_PTR_TO_JSON(Layer, layer_);
-        DARABONBA_PTR_TO_JSON(Matched, matched_);
-      };
-      friend void from_json(const Darabonba::Json& j, PointSummary& obj) { 
-        DARABONBA_PTR_FROM_JSON(Detected, detected_);
-        DARABONBA_PTR_FROM_JSON(Layer, layer_);
-        DARABONBA_PTR_FROM_JSON(Matched, matched_);
-      };
-      PointSummary() = default ;
-      PointSummary(const PointSummary &) = default ;
-      PointSummary(PointSummary &&) = default ;
-      PointSummary(const Darabonba::Json & obj) { from_json(obj, *this); };
-      virtual ~PointSummary() = default ;
-      PointSummary& operator=(const PointSummary &) = default ;
-      PointSummary& operator=(PointSummary &&) = default ;
-      virtual void validate() const override {
-      };
-      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
-      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->detected_ == nullptr
-        && this->layer_ == nullptr && this->matched_ == nullptr; };
-      // detected Field Functions 
-      bool hasDetected() const { return this->detected_ != nullptr;};
-      void deleteDetected() { this->detected_ = nullptr;};
-      inline int32_t getDetected() const { DARABONBA_PTR_GET_DEFAULT(detected_, 0) };
-      inline PointSummary& setDetected(int32_t detected) { DARABONBA_PTR_SET_VALUE(detected_, detected) };
-
-
-      // layer Field Functions 
-      bool hasLayer() const { return this->layer_ != nullptr;};
-      void deleteLayer() { this->layer_ = nullptr;};
-      inline string getLayer() const { DARABONBA_PTR_GET_DEFAULT(layer_, "") };
-      inline PointSummary& setLayer(string layer) { DARABONBA_PTR_SET_VALUE(layer_, layer) };
-
-
-      // matched Field Functions 
-      bool hasMatched() const { return this->matched_ != nullptr;};
-      void deleteMatched() { this->matched_ = nullptr;};
-      inline int32_t getMatched() const { DARABONBA_PTR_GET_DEFAULT(matched_, 0) };
-      inline PointSummary& setMatched(int32_t matched) { DARABONBA_PTR_SET_VALUE(matched_, matched) };
-
-
-    protected:
-      // The number of candidate points in the layer.
-      shared_ptr<int32_t> detected_ {};
-      // The watermark layer identifier.
-      shared_ptr<string> layer_ {};
-      // The number of matched points in the layer.
-      shared_ptr<int32_t> matched_ {};
-    };
-
     virtual bool empty() const override { return this->code_ == nullptr
         && this->decisionCode_ == nullptr && this->detected_ == nullptr && this->extractionVersion_ == nullptr && this->httpStatusCode_ == nullptr && this->message_ == nullptr
-        && this->pointSummary_ == nullptr && this->pointsDetailJson_ == nullptr && this->possibleWatermarkProbability_ == nullptr && this->requestId_ == nullptr && this->scope_ == nullptr
-        && this->success_ == nullptr && this->warnings_ == nullptr; };
+        && this->possibleWatermarkProbability_ == nullptr && this->requestId_ == nullptr && this->scope_ == nullptr && this->success_ == nullptr && this->warnings_ == nullptr; };
     // code Field Functions 
     bool hasCode() const { return this->code_ != nullptr;};
     void deleteCode() { this->code_ = nullptr;};
@@ -155,22 +95,6 @@ namespace Models
     inline ExtractTextWatermarkResponseBody& setMessage(string message) { DARABONBA_PTR_SET_VALUE(message_, message) };
 
 
-    // pointSummary Field Functions 
-    bool hasPointSummary() const { return this->pointSummary_ != nullptr;};
-    void deletePointSummary() { this->pointSummary_ = nullptr;};
-    inline const vector<ExtractTextWatermarkResponseBody::PointSummary> & getPointSummary() const { DARABONBA_PTR_GET_CONST(pointSummary_, vector<ExtractTextWatermarkResponseBody::PointSummary>) };
-    inline vector<ExtractTextWatermarkResponseBody::PointSummary> getPointSummary() { DARABONBA_PTR_GET(pointSummary_, vector<ExtractTextWatermarkResponseBody::PointSummary>) };
-    inline ExtractTextWatermarkResponseBody& setPointSummary(const vector<ExtractTextWatermarkResponseBody::PointSummary> & pointSummary) { DARABONBA_PTR_SET_VALUE(pointSummary_, pointSummary) };
-    inline ExtractTextWatermarkResponseBody& setPointSummary(vector<ExtractTextWatermarkResponseBody::PointSummary> && pointSummary) { DARABONBA_PTR_SET_RVALUE(pointSummary_, pointSummary) };
-
-
-    // pointsDetailJson Field Functions 
-    bool hasPointsDetailJson() const { return this->pointsDetailJson_ != nullptr;};
-    void deletePointsDetailJson() { this->pointsDetailJson_ = nullptr;};
-    inline string getPointsDetailJson() const { DARABONBA_PTR_GET_DEFAULT(pointsDetailJson_, "") };
-    inline ExtractTextWatermarkResponseBody& setPointsDetailJson(string pointsDetailJson) { DARABONBA_PTR_SET_VALUE(pointsDetailJson_, pointsDetailJson) };
-
-
     // possibleWatermarkProbability Field Functions 
     bool hasPossibleWatermarkProbability() const { return this->possibleWatermarkProbability_ != nullptr;};
     void deletePossibleWatermarkProbability() { this->possibleWatermarkProbability_ = nullptr;};
@@ -211,7 +135,7 @@ namespace Models
   protected:
     // Indicates whether the request is successful. "OK" is returned if the request is successful.
     shared_ptr<string> code_ {};
-    // The decision code. Valid values: 100: A watermark with the specified key is detected. 10: Insufficient evidence to draw a conclusion.
+    // The decision code. A value of 100 indicates that a watermark with the specified key is detected. A value of 10 indicates insufficient evidence to draw a conclusion.
     shared_ptr<int32_t> decisionCode_ {};
     // Indicates whether a watermark is detected.
     shared_ptr<bool> detected_ {};
@@ -221,11 +145,7 @@ namespace Models
     shared_ptr<string> httpStatusCode_ {};
     // The request-level description or error cause. For extraction operations, this is the decision description when the request is successful.
     shared_ptr<string> message_ {};
-    // The hierarchical hit statistics. Each element contains `Layer` (the watermark layer identifier), `Detected` (the number of candidate points in the layer), and `Matched` (the number of matched points in the layer).
-    shared_ptr<vector<ExtractTextWatermarkResponseBody::PointSummary>> pointSummary_ {};
-    // The hit point details in JSON format. This parameter is returned when `IncludePoints` is set to `true`. The size of the returned data may be large.
-    shared_ptr<string> pointsDetailJson_ {};
-    // The probability of a suspected watermark. This parameter is returned only when the watermark is suspected.
+    // The probability of a possible watermark. This parameter is returned only when the decision code is 10.
     shared_ptr<double> possibleWatermarkProbability_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

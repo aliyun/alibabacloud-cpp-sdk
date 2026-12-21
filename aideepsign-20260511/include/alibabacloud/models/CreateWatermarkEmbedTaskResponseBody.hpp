@@ -84,9 +84,9 @@ namespace Models
 
 
   protected:
-    // The **business error code**. "OK" is returned if the request is successful.
+    // The **business error code**. If the request is successful, "OK" is returned.
     shared_ptr<string> code_ {};
-    // The **HTTP status code**. 200 is returned if the request is successful.
+    // The **HTTP status code**. If the request is successful, 200 is returned.
     shared_ptr<string> httpStatusCode_ {};
     // The returned message.
     shared_ptr<string> message_ {};
@@ -94,7 +94,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The ID of the invisible watermark embedding task, which is used to call the GetWatermarkEmbedTaskResult operation to query the result.
+    // The ID of the invisible watermark embedding task. You can use this ID to call the GetWatermarkEmbedTaskResult operation to query the result.
     shared_ptr<string> taskId_ {};
   };
 

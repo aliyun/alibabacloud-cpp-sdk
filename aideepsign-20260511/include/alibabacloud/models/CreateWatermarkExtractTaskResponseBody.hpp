@@ -94,7 +94,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The ID of the invisible watermark extraction task. You can use this ID to call GetWatermarkExtractTaskResult to query the result.
+    // The ID of the invisible watermark extraction task. You can use this ID to call GetWatermarkExtractTaskResult to query the results.
     shared_ptr<string> taskId_ {};
   };
 

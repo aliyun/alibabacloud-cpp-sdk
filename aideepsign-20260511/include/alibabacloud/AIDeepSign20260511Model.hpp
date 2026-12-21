@@ -86,6 +86,9 @@
 #include <alibabacloud/models/GetWatermarkSignTaskResultRequest.hpp>
 #include <alibabacloud/models/GetWatermarkSignTaskResultResponseBody.hpp>
 #include <alibabacloud/models/GetWatermarkSignTaskResultResponse.hpp>
+#include <alibabacloud/models/ListOssObjectRequest.hpp>
+#include <alibabacloud/models/ListOssObjectResponseBody.hpp>
+#include <alibabacloud/models/ListOssObjectResponse.hpp>
 #include <alibabacloud/models/PauseC2paBucketSignTaskRequest.hpp>
 #include <alibabacloud/models/PauseC2paBucketSignTaskResponseBody.hpp>
 #include <alibabacloud/models/PauseC2paBucketSignTaskResponse.hpp>

@@ -103,21 +103,29 @@ namespace Models
 
 
   protected:
-    // **The business error code.** OK is returned if the request is successful.
+    // **The business error code.** A value of "OK" is returned if the request is successful.
     shared_ptr<string> code_ {};
-    // **The HTTP status code.** 200 is returned if the request is successful.
+    // **The HTTP status code.** A value of 200 is returned if the request is successful.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The cause of the task failure. This parameter is returned only when Status is failed.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The task status. Valid values: pending, running, succeeded, and failed. The processing time is approximately equal to the media duration.
+    // The task status. Valid values:
+    // - queueing: The task is queued.
+    // - submitting: The task is being submitted.
+    // - running: The task is running.
+    // - succeeded: **desired state**, successful.
+    // - failed: **desired state**, failed.
+    // 
+    // Normal lifecycle of a task:
+    // queueing -> submitting -> running -> succeeded
     shared_ptr<string> status_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
     // The ID of the invisible watermark embedding task.
     shared_ptr<string> taskId_ {};
-    // The pre-signed URL of the watermarked file. This parameter is returned only when Status is succeeded.
+    // The pre-signed URL used to access the watermarked file. This parameter is returned only when Status is succeeded.
     shared_ptr<string> url_ {};
   };
 

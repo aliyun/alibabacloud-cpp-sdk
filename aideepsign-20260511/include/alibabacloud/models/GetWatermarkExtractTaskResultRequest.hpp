@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The reserved idempotency field. This field is not supported. Passing this field does not cause an error, but it does not provide idempotency.
+    // The reserved idempotency field. This field is not supported. Passing this field does not cause an error, but it does not produce an idempotency effect.
     shared_ptr<string> clientToken_ {};
-    // The ID of the invisible watermark task. This ID is returned by the CreateWatermarkExtractTask operation.
+    // The ID of the invisible watermark task, which is returned by the CreateWatermarkExtractTask operation.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};
