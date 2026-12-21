@@ -147,9 +147,9 @@ namespace Models
 
 
           protected:
-            // Used only for display. The candidate value is used when the runtime does not provide a name.
+            // Used only for display. The candidate value is used if the runtime does not provide a name.
             shared_ptr<string> name_ {};
-            // Pass this value to the corresponding Mode or ReasoningEffort field when configuring.
+            // Pass this value to the corresponding Mode or ReasoningEffort field during configuration.
             shared_ptr<string> value_ {};
           };
 
@@ -193,13 +193,13 @@ namespace Models
 
 
         protected:
-          // mode indicates the execution mode, and thought_level indicates the reasoning effort. Used only for display grouping.
+          // The value `mode` indicates execution mode, and `thought_level` indicates reasoning effort. This field is used only to group options for display.
           shared_ptr<string> category_ {};
-          // Consistent with the corresponding active field in the same response.
+          // Matches the corresponding active setting in the same response.
           shared_ptr<string> currentValue_ {};
           // mode corresponds to Mode, and reasoningEffort corresponds to ReasoningEffort. Unrecognized IDs are ignored.
           shared_ptr<string> id_ {};
-          // Returned in runtime order. The server still validates the values during actual configuration.
+          // Options are returned in runtime order. The server validates the value when you apply a setting.
           shared_ptr<vector<ConfigOptions::Options>> options_ {};
           // select indicates a single selection from candidate values.
           shared_ptr<string> type_ {};
@@ -238,13 +238,13 @@ namespace Models
 
 
       protected:
-        // The execution modes and reasoning effort levels that the current runtime reports and the API supports. The options vary by model. The response omits any option without a complete set of values and omits this field if no options remain. Use the latest response to refresh the options. To list available models, call `ListAgentModels`.
+        // The execution modes and reasoning effort levels reported by the current runtime and supported by the API. These options vary by model. If no complete options are available for a category, the corresponding item is omitted. If all items are absent, this field is omitted. Use the latest response to refresh these options each time. To list available models, call `ListAgentModels`.
         shared_ptr<vector<Result::ConfigOptions>> configOptions_ {};
-        // Omitted when the runtime does not provide this value.
+        // Omitted if the runtime does not provide this value.
         shared_ptr<string> mode_ {};
         // Corresponds to the ModelId returned by ListAgentModels. When specifying a model in InitialConfigOptions, set the Model field to this value.
         shared_ptr<string> modelId_ {};
-        // Omitted when the runtime does not provide this value.
+        // Omitted if the runtime does not provide this value.
         shared_ptr<string> reasoningEffort_ {};
       };
 
@@ -281,13 +281,13 @@ namespace Models
 
 
     protected:
-      // The request ID of the caller.
+      // The ID of the caller request.
       shared_ptr<string> id_ {};
       // The JSON-RPC version.
       shared_ptr<string> jsonrpc_ {};
-      // The current configuration of the session.
+      // The current session configuration.
       shared_ptr<JsonRpcResponse::Result> result_ {};
-      // The UNIX timestamp in milliseconds.
+      // The Unix timestamp in milliseconds.
       shared_ptr<int64_t> timestamp_ {};
     };
 

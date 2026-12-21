@@ -308,9 +308,32 @@ namespace DataworksPublic20240518
       Models::BatchDeleteMetaEntitiesResponse batchDeleteMetaEntities(const Models::BatchDeleteMetaEntitiesRequest &request);
 
       /**
-       * @summary Applies incremental updates to multiple nodes.
+       * @summary 批量查询数据源的表详情
        *
-       * @description This operation requires DataWorks Basic Edition or a higher edition.
+       * @description ## 请求说明
+       * - **Filter** 参数是必需的，且必须为 JSON 格式字符串，至少包含 `table` 字段来指定要查询的表名。
+       *
+       * @param tmpReq BatchGetDataSourceTablesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return BatchGetDataSourceTablesResponse
+       */
+      Models::BatchGetDataSourceTablesResponse batchGetDataSourceTablesWithOptions(const Models::BatchGetDataSourceTablesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 批量查询数据源的表详情
+       *
+       * @description ## 请求说明
+       * - **Filter** 参数是必需的，且必须为 JSON 格式字符串，至少包含 `table` 字段来指定要查询的表名。
+       *
+       * @param request BatchGetDataSourceTablesRequest
+       * @return BatchGetDataSourceTablesResponse
+       */
+      Models::BatchGetDataSourceTablesResponse batchGetDataSourceTables(const Models::BatchGetDataSourceTablesRequest &request);
+
+      /**
+       * @summary Applies incremental updates to multiple tasks in a batch.
+       *
+       * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
        *
        * @param tmpReq BatchUpdateTasksRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -319,9 +342,9 @@ namespace DataworksPublic20240518
       Models::BatchUpdateTasksResponse batchUpdateTasksWithOptions(const Models::BatchUpdateTasksRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Applies incremental updates to multiple nodes.
+       * @summary Applies incremental updates to multiple tasks in a batch.
        *
-       * @description This operation requires DataWorks Basic Edition or a higher edition.
+       * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
        *
        * @param request BatchUpdateTasksRequest
        * @return BatchUpdateTasksResponse
@@ -1021,6 +1044,23 @@ namespace DataworksPublic20240518
        * @return CreateDataSourceSharedRuleResponse
        */
       Models::CreateDataSourceSharedRuleResponse createDataSourceSharedRule(const Models::CreateDataSourceSharedRuleRequest &request);
+
+      /**
+       * @summary 指定数据源建表
+       *
+       * @param request CreateDataSourceTableRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateDataSourceTableResponse
+       */
+      Models::CreateDataSourceTableResponse createDataSourceTableWithOptions(const Models::CreateDataSourceTableRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 指定数据源建表
+       *
+       * @param request CreateDataSourceTableRequest
+       * @return CreateDataSourceTableResponse
+       */
+      Models::CreateDataSourceTableResponse createDataSourceTable(const Models::CreateDataSourceTableRequest &request);
 
       /**
        * @summary Creates a dataset. Datasets can only be created in workspaces that you have joined. Currently, only DataWorks datasets are supported. The maximum number of datasets per tenant is 2,000.
@@ -3203,6 +3243,43 @@ namespace DataworksPublic20240518
       Models::DisableProcessDefinitionResponse disableProcessDefinition(const Models::DisableProcessDefinitionRequest &request);
 
       /**
+       * @summary Dissociates a specified workspace from a workspace-level extension.
+       *
+       * @description Before using a custom extension, confirm that the target region supports this feature and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the `dataworks:DisableProjectExtension` operation permission is also required.
+       * **Confirm the impact scope before disabling.** Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.
+       * 1. Call ListEnabledExtensionsForProject to query the target workspace and events, and record the `ExtensionCode` of the extension to be disabled.
+       * 2. Pass in `ProjectId` and `ExtensionCode`. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.
+       * 3. After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned `Extensions` no longer contains the target `ExtensionCode`. If multiple events are bound, check them separately.
+       * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
+       * **Common issues and solutions**
+       * - If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.
+       * - If the request times out, query the result by using the same workspace and event first to avoid repeated operations.
+       *
+       * @param request DisableProjectExtensionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DisableProjectExtensionResponse
+       */
+      Models::DisableProjectExtensionResponse disableProjectExtensionWithOptions(const Models::DisableProjectExtensionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Dissociates a specified workspace from a workspace-level extension.
+       *
+       * @description Before using a custom extension, confirm that the target region supports this feature and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the `dataworks:DisableProjectExtension` operation permission is also required.
+       * **Confirm the impact scope before disabling.** Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.
+       * 1. Call ListEnabledExtensionsForProject to query the target workspace and events, and record the `ExtensionCode` of the extension to be disabled.
+       * 2. Pass in `ProjectId` and `ExtensionCode`. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.
+       * 3. After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned `Extensions` no longer contains the target `ExtensionCode`. If multiple events are bound, check them separately.
+       * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
+       * **Common issues and solutions**
+       * - If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.
+       * - If the request times out, query the result by using the same workspace and event first to avoid repeated operations.
+       *
+       * @param request DisableProjectExtensionRequest
+       * @return DisableProjectExtensionResponse
+       */
+      Models::DisableProjectExtensionResponse disableProjectExtension(const Models::DisableProjectExtensionRequest &request);
+
+      /**
        * @summary Dissociates an image from a workspace.
        *
        * @description 1. DataWorks Basic Edition or a higher edition is required.
@@ -3353,6 +3430,43 @@ namespace DataworksPublic20240518
        * @return EnableProcessDefinitionResponse
        */
       Models::EnableProcessDefinitionResponse enableProcessDefinition(const Models::EnableProcessDefinitionRequest &request);
+
+      /**
+       * @summary Enables a workspace-level extension for a specified workspace.
+       *
+       * @description Before you use a custom extension program, confirm that the target region supports this feature and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the `dataworks:EnableProjectExtension` permission.
+       * 1. Call ListExtensions to obtain the `ExtensionCode` of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.
+       * 2. Specify `ProjectId` and `ExtensionCode`. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.
+       * 3. After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as `commit-file`. If file type restrictions are configured, also specify `FileType`. Even if the request is successful, check whether the returned `Extensions` for the event contains the target `ExtensionCode`.
+       * An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
+       * You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+       * **FAQ and troubleshooting**
+       * - If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.
+       * - If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.
+       *
+       * @param request EnableProjectExtensionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return EnableProjectExtensionResponse
+       */
+      Models::EnableProjectExtensionResponse enableProjectExtensionWithOptions(const Models::EnableProjectExtensionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Enables a workspace-level extension for a specified workspace.
+       *
+       * @description Before you use a custom extension program, confirm that the target region supports this feature and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the `dataworks:EnableProjectExtension` permission.
+       * 1. Call ListExtensions to obtain the `ExtensionCode` of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.
+       * 2. Specify `ProjectId` and `ExtensionCode`. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.
+       * 3. After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as `commit-file`. If file type restrictions are configured, also specify `FileType`. Even if the request is successful, check whether the returned `Extensions` for the event contains the target `ExtensionCode`.
+       * An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
+       * You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+       * **FAQ and troubleshooting**
+       * - If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.
+       * - If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.
+       *
+       * @param request EnableProjectExtensionRequest
+       * @return EnableProjectExtensionResponse
+       */
+      Models::EnableProjectExtensionResponse enableProjectExtension(const Models::EnableProjectExtensionRequest &request);
 
       /**
        * @summary Imports a table to a workflow. This operation is equivalent to right-clicking a workflow on the DataStudio page and selecting Import Table.
@@ -3564,7 +3678,7 @@ namespace DataworksPublic20240518
       /**
        * @summary Queries the active model, execution mode, and reasoning effort of a ready agent session.
        *
-       * @description Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.
+       * @description Retrieves the active model, execution mode, and reasoning effort of a ready session. If a session was created asynchronously, you can query it after the initial runtime binding is complete. The query does not load history or start an instance.
        *
        * @param tmpReq GetAgentSessionConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3575,7 +3689,7 @@ namespace DataworksPublic20240518
       /**
        * @summary Queries the active model, execution mode, and reasoning effort of a ready agent session.
        *
-       * @description Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.
+       * @description Retrieves the active model, execution mode, and reasoning effort of a ready session. If a session was created asynchronously, you can query it after the initial runtime binding is complete. The query does not load history or start an instance.
        *
        * @param request GetAgentSessionConfigRequest
        * @return GetAgentSessionConfigResponse
@@ -4023,7 +4137,7 @@ namespace DataworksPublic20240518
       Models::GetCrossCloudExportPipelineRunResponse getCrossCloudExportPipelineRun(const Models::GetCrossCloudExportPipelineRunRequest &request);
 
       /**
-       * @summary Queries the import pipeline run for a cross-cloud deployment package.
+       * @summary Queries the import process of a cross-cloud release package.
        *
        * @param request GetCrossCloudImportPipelineRunRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4032,7 +4146,7 @@ namespace DataworksPublic20240518
       Models::GetCrossCloudImportPipelineRunResponse getCrossCloudImportPipelineRunWithOptions(const Models::GetCrossCloudImportPipelineRunRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the import pipeline run for a cross-cloud deployment package.
+       * @summary Queries the import process of a cross-cloud release package.
        *
        * @param request GetCrossCloudImportPipelineRunRequest
        * @return GetCrossCloudImportPipelineRunResponse
@@ -4074,9 +4188,9 @@ namespace DataworksPublic20240518
       Models::GetCustomAttributeResponse getCustomAttribute(const Models::GetCustomAttributeRequest &request);
 
       /**
-       * @summary Queries a data integration task.
+       * @summary Queries a Data Integration task.
        *
-       * @description You must purchase DataWorks Basic Edition or higher to use this feature.
+       * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
        *
        * @param request GetDIJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4085,9 +4199,9 @@ namespace DataworksPublic20240518
       Models::GetDIJobResponse getDIJobWithOptions(const Models::GetDIJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a data integration task.
+       * @summary Queries a Data Integration task.
        *
-       * @description You must purchase DataWorks Basic Edition or higher to use this feature.
+       * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
        *
        * @param request GetDIJobRequest
        * @return GetDIJobResponse
@@ -4422,6 +4536,37 @@ namespace DataworksPublic20240518
        * @return GetDeploymentPackageResponse
        */
       Models::GetDeploymentPackageResponse getDeploymentPackage(const Models::GetDeploymentPackageRequest &request);
+
+      /**
+       * @summary Queries the status, test workspace, bound events, and configurations of an extension based on the extension code.
+       *
+       * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated.
+       * You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
+       * Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+       * **FAQ and troubleshooting**
+       * - If MissingExtensionCode is returned, check whether ExtensionCode is passed.
+       * - If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.
+       *
+       * @param request GetExtensionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetExtensionResponse
+       */
+      Models::GetExtensionResponse getExtensionWithOptions(const Models::GetExtensionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the status, test workspace, bound events, and configurations of an extension based on the extension code.
+       *
+       * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated.
+       * You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
+       * Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+       * **FAQ and troubleshooting**
+       * - If MissingExtensionCode is returned, check whether ExtensionCode is passed.
+       * - If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.
+       *
+       * @param request GetExtensionRequest
+       * @return GetExtensionResponse
+       */
+      Models::GetExtensionResponse getExtension(const Models::GetExtensionRequest &request);
 
       /**
        * @summary Retrieves the details of a file.
@@ -5720,9 +5865,9 @@ namespace DataworksPublic20240518
       Models::KillSemanticJobResponse killSemanticJob(const Models::KillSemanticJobRequest &request);
 
       /**
-       * @summary Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.
+       * @summary Lists the agent models available to the current caller in the specified region, with their supported reasoning effort levels. The results are paginated.
        *
-       * @description Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.
+       * @description Returns the available models, the platform-recommended default model, the default Fast flag from the governance directory, and reasoning capabilities for the current caller, tenant, and region. Use `NextToken` to retrieve the next page. The response omits `NextToken` on the last page.
        *
        * @param request ListAgentModelsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5731,9 +5876,9 @@ namespace DataworksPublic20240518
       Models::ListAgentModelsResponse listAgentModelsWithOptions(const Models::ListAgentModelsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.
+       * @summary Lists the agent models available to the current caller in the specified region, with their supported reasoning effort levels. The results are paginated.
        *
-       * @description Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.
+       * @description Returns the available models, the platform-recommended default model, the default Fast flag from the governance directory, and reasoning capabilities for the current caller, tenant, and region. Use `NextToken` to retrieve the next page. The response omits `NextToken` on the last page.
        *
        * @param request ListAgentModelsRequest
        * @return ListAgentModelsResponse
@@ -5822,7 +5967,7 @@ namespace DataworksPublic20240518
       Models::ListAgentsResponse listAgents(const Models::ListAgentsRequest &request);
 
       /**
-       * @summary Retrieves a paginated list of custom monitoring alert rules.
+       * @summary Queries custom monitoring alert rules by page.
        *
        * @param tmpReq ListAlertRulesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5831,7 +5976,7 @@ namespace DataworksPublic20240518
       Models::ListAlertRulesResponse listAlertRulesWithOptions(const Models::ListAlertRulesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a paginated list of custom monitoring alert rules.
+       * @summary Queries custom monitoring alert rules by page.
        *
        * @param request ListAlertRulesRequest
        * @return ListAlertRulesResponse
@@ -6159,7 +6304,7 @@ namespace DataworksPublic20240518
       Models::ListCrossCloudDeploymentEnvironmentsResponse listCrossCloudDeploymentEnvironments(const Models::ListCrossCloudDeploymentEnvironmentsRequest &request);
 
       /**
-       * @summary Queries the deployment items of a cross-cloud export pipeline.
+       * @summary Queries the release items of a cross-cloud export pipeline.
        *
        * @param request ListCrossCloudExportPipelineRunItemsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6168,7 +6313,7 @@ namespace DataworksPublic20240518
       Models::ListCrossCloudExportPipelineRunItemsResponse listCrossCloudExportPipelineRunItemsWithOptions(const Models::ListCrossCloudExportPipelineRunItemsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the deployment items of a cross-cloud export pipeline.
+       * @summary Queries the release items of a cross-cloud export pipeline.
        *
        * @param request ListCrossCloudExportPipelineRunItemsRequest
        * @return ListCrossCloudExportPipelineRunItemsResponse
@@ -6176,7 +6321,7 @@ namespace DataworksPublic20240518
       Models::ListCrossCloudExportPipelineRunItemsResponse listCrossCloudExportPipelineRunItems(const Models::ListCrossCloudExportPipelineRunItemsRequest &request);
 
       /**
-       * @summary Queries the release items of a cross-cloud import pipeline.
+       * @summary Lists the release items for a cross-cloud import pipeline run.
        *
        * @param request ListCrossCloudImportPipelineRunItemsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6185,7 +6330,7 @@ namespace DataworksPublic20240518
       Models::ListCrossCloudImportPipelineRunItemsResponse listCrossCloudImportPipelineRunItemsWithOptions(const Models::ListCrossCloudImportPipelineRunItemsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the release items of a cross-cloud import pipeline.
+       * @summary Lists the release items for a cross-cloud import pipeline run.
        *
        * @param request ListCrossCloudImportPipelineRunItemsRequest
        * @return ListCrossCloudImportPipelineRunItemsResponse
@@ -6410,9 +6555,9 @@ namespace DataworksPublic20240518
       Models::ListDIJobsResponse listDIJobs(const Models::ListDIJobsRequest &request);
 
       /**
-       * @summary Queries the list of tags.
+       * @summary Queries a list of tags.
        *
-       * @description Requires DataWorks Enterprise Edition or later.
+       * @description DataWorks Enterprise Edition or later is required.
        *
        * @param request ListDataAssetTagsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6421,9 +6566,9 @@ namespace DataworksPublic20240518
       Models::ListDataAssetTagsResponse listDataAssetTagsWithOptions(const Models::ListDataAssetTagsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of tags.
+       * @summary Queries a list of tags.
        *
-       * @description Requires DataWorks Enterprise Edition or later.
+       * @description DataWorks Enterprise Edition or later is required.
        *
        * @param request ListDataAssetTagsRequest
        * @return ListDataAssetTagsResponse
@@ -6431,9 +6576,9 @@ namespace DataworksPublic20240518
       Models::ListDataAssetTagsResponse listDataAssetTags(const Models::ListDataAssetTagsRequest &request);
 
       /**
-       * @summary Lists DataWorks data assets associated with tags, with pagination.
+       * @summary Returns a paginated list of DataWorks data assets associated with tags.
        *
-       * @description You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
+       * @description You must purchase DataWorks Enterprise Edition or higher to use this feature.
        *
        * @param tmpReq ListDataAssetsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6442,9 +6587,9 @@ namespace DataworksPublic20240518
       Models::ListDataAssetsResponse listDataAssetsWithOptions(const Models::ListDataAssetsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists DataWorks data assets associated with tags, with pagination.
+       * @summary Returns a paginated list of DataWorks data assets associated with tags.
        *
-       * @description You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
+       * @description You must purchase DataWorks Enterprise Edition or higher to use this feature.
        *
        * @param request ListDataAssetsRequest
        * @return ListDataAssetsResponse
@@ -6686,6 +6831,29 @@ namespace DataworksPublic20240518
       Models::ListDataSourceSharedRulesResponse listDataSourceSharedRules(const Models::ListDataSourceSharedRulesRequest &request);
 
       /**
+       * @summary 查询数据源的表
+       *
+       * @description ## 请求说明
+       * 通过提供DataWorks工作空间ID、数据源ID以及资源组唯一标识等参数，可以查询到相关的数据集成同步表信息。支持通过过滤条件（如数据库名、schema名或表名）进一步筛选结果。默认情况下，每页显示10条记录。
+       *
+       * @param request ListDataSourceTablesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListDataSourceTablesResponse
+       */
+      Models::ListDataSourceTablesResponse listDataSourceTablesWithOptions(const Models::ListDataSourceTablesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 查询数据源的表
+       *
+       * @description ## 请求说明
+       * 通过提供DataWorks工作空间ID、数据源ID以及资源组唯一标识等参数，可以查询到相关的数据集成同步表信息。支持通过过滤条件（如数据库名、schema名或表名）进一步筛选结果。默认情况下，每页显示10条记录。
+       *
+       * @param request ListDataSourceTablesRequest
+       * @return ListDataSourceTablesResponse
+       */
+      Models::ListDataSourceTablesResponse listDataSourceTables(const Models::ListDataSourceTablesRequest &request);
+
+      /**
        * @summary Queries the data sources that match the specified business information.
        *
        * @description 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
@@ -6850,6 +7018,41 @@ namespace DataworksPublic20240518
       Models::ListDownstreamTasksResponse listDownstreamTasks(const Models::ListDownstreamTasksRequest &request);
 
       /**
+       * @summary Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.
+       *
+       * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
+       * The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.
+       * - The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.
+       * - This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.
+       * - After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+       * **FAQ and troubleshooting**
+       * - If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.
+       * - If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.
+       *
+       * @param request ListEnabledExtensionsForProjectRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListEnabledExtensionsForProjectResponse
+       */
+      Models::ListEnabledExtensionsForProjectResponse listEnabledExtensionsForProjectWithOptions(const Models::ListEnabledExtensionsForProjectRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.
+       *
+       * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
+       * The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.
+       * - The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.
+       * - This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.
+       * - After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+       * **FAQ and troubleshooting**
+       * - If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.
+       * - If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.
+       *
+       * @param request ListEnabledExtensionsForProjectRequest
+       * @return ListEnabledExtensionsForProjectResponse
+       */
+      Models::ListEnabledExtensionsForProjectResponse listEnabledExtensionsForProject(const Models::ListEnabledExtensionsForProjectRequest &request);
+
+      /**
        * @summary Queries a list of entities in a collection in Data Map. Collections include categories and data albums. Entities can only be tables.
        *
        * @description 1. DataWorks Professional Edition or a higher edition is required.
@@ -6869,6 +7072,41 @@ namespace DataworksPublic20240518
        * @return ListEntitiesInMetaCollectionResponse
        */
       Models::ListEntitiesInMetaCollectionResponse listEntitiesInMetaCollection(const Models::ListEntitiesInMetaCollectionRequest &request);
+
+      /**
+       * @summary Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.
+       *
+       * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
+       * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.
+       * - Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.
+       * - Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.
+       * - To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+       * **FAQ and troubleshooting**
+       * - If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.
+       * - If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.
+       *
+       * @param request ListExtensionsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListExtensionsResponse
+       */
+      Models::ListExtensionsResponse listExtensionsWithOptions(const Models::ListExtensionsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.
+       *
+       * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
+       * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.
+       * - Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.
+       * - Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.
+       * - To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+       * **FAQ and troubleshooting**
+       * - If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.
+       * - If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.
+       *
+       * @param request ListExtensionsRequest
+       * @return ListExtensionsResponse
+       */
+      Models::ListExtensionsResponse listExtensions(const Models::ListExtensionsRequest &request);
 
       /**
        * @summary Queries the versions of a file.
@@ -9130,7 +9368,7 @@ namespace DataworksPublic20240518
       /**
        * @summary Updates the model, execution mode, or reasoning effort of an idle agent session. The settings apply only to the current runtime.
        *
-       * @description Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.
+       * @description Updates the runtime configuration of a ready and idle session. Specify at least one of `ModelId`, `Mode`, or `ReasoningEffort`. An empty update returns `INVALID_SESSION_INITIAL_CONFIG`. A field that is omitted or contains only whitespace does not trigger an update to that setting. This operation updates only the runtime configuration and does not save session preferences. Existing settings may be reapplied when you send a subsequent prompt or resume the session. Therefore, this operation does not return the save warnings from the legacy model-setting operation. Updates to multiple fields may not be rolled back in full. If an update fails, returns `SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN`, or times out, call `GetAgentSessionConfig` to check the actual values. Then resubmit any fields whose updates did not take effect, as needed.
        *
        * @param tmpReq SetAgentSessionConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9141,7 +9379,7 @@ namespace DataworksPublic20240518
       /**
        * @summary Updates the model, execution mode, or reasoning effort of an idle agent session. The settings apply only to the current runtime.
        *
-       * @description Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.
+       * @description Updates the runtime configuration of a ready and idle session. Specify at least one of `ModelId`, `Mode`, or `ReasoningEffort`. An empty update returns `INVALID_SESSION_INITIAL_CONFIG`. A field that is omitted or contains only whitespace does not trigger an update to that setting. This operation updates only the runtime configuration and does not save session preferences. Existing settings may be reapplied when you send a subsequent prompt or resume the session. Therefore, this operation does not return the save warnings from the legacy model-setting operation. Updates to multiple fields may not be rolled back in full. If an update fails, returns `SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN`, or times out, call `GetAgentSessionConfig` to check the actual values. Then resubmit any fields whose updates did not take effect, as needed.
        *
        * @param request SetAgentSessionConfigRequest
        * @return SetAgentSessionConfigResponse
@@ -9151,7 +9389,7 @@ namespace DataworksPublic20240518
       /**
        * @summary Marks multiple task instances as successful.
        *
-       * @description You must purchase DataWorks Basic Edition or later to use this operation.
+       * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
        *
        * @param tmpReq SetSuccessTaskInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9162,7 +9400,7 @@ namespace DataworksPublic20240518
       /**
        * @summary Marks multiple task instances as successful.
        *
-       * @description You must purchase DataWorks Basic Edition or later to use this operation.
+       * @description You must purchase DataWorks Basic Edition or a higher edition to use this operation.
        *
        * @param request SetSuccessTaskInstancesRequest
        * @return SetSuccessTaskInstancesResponse
@@ -9846,9 +10084,9 @@ namespace DataworksPublic20240518
       Models::UpdateDIAlarmRuleResponse updateDIAlarmRule(const Models::UpdateDIAlarmRuleRequest &request);
 
       /**
-       * @summary Update a Data Integration task.
+       * @summary Updates a Data Integration task.
        *
-       * @description This feature requires DataWorks Basic Edition or higher.
+       * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
        *
        * @param tmpReq UpdateDIJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9857,9 +10095,9 @@ namespace DataworksPublic20240518
       Models::UpdateDIJobResponse updateDIJobWithOptions(const Models::UpdateDIJobRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Update a Data Integration task.
+       * @summary Updates a Data Integration task.
        *
-       * @description This feature requires DataWorks Basic Edition or higher.
+       * @description You must purchase DataWorks Basic Edition or a higher edition to use this feature.
        *
        * @param request UpdateDIJobRequest
        * @return UpdateDIJobResponse

@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The request ID of the caller.
+    // The ID of the caller request.
     shared_ptr<string> id_ {};
     // The JSON-RPC version.
     shared_ptr<string> jsonrpc_ {};

@@ -123,7 +123,7 @@ namespace Models
         shared_ptr<string> objectName_ {};
         // The registered name of the node type.
         shared_ptr<string> objectType_ {};
-        // The source publish baseline version at the time of the query.
+        // The source release baseline version at the time of the query.
         shared_ptr<string> objectVersion_ {};
       };
 
@@ -169,7 +169,7 @@ namespace Models
     protected:
       // The cross-cloud deployment candidates.
       shared_ptr<vector<Data::DeploymentCandidates>> deploymentCandidates_ {};
-      // The page number. Pages start from 1.
+      // The page number, starting from 1.
       shared_ptr<int32_t> pageNumber_ {};
       // The number of entries per page. Valid values: 1 to 100. Default value: 10.
       shared_ptr<int32_t> pageSize_ {};

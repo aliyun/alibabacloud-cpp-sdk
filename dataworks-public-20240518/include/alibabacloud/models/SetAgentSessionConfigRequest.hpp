@@ -89,11 +89,11 @@ namespace Models
 
 
     protected:
-      // Optional. The target execution mode. Valid values: plan, default, auto-edit, auto, and yolo. The actual valid values depend on the modes allowed for the current session.
+      // Optional. Specify `plan`, `default`, `auto-edit`, `auto`, or `yolo`, subject to the modes allowed by the current session.
       shared_ptr<string> mode_ {};
-      // The ID of the target model. Specify a model ID supported by the current session.
+      // The ID of a model supported by the current session.
       shared_ptr<string> modelId_ {};
-      // Optional. The target reasoning effort. You can call ListAgentModels to query the reasoning effort levels supported by the target model. If you set this parameter to default, the default value of the model is used.
+      // Optional. Call `ListAgentModels` to see the reasoning effort levels supported by the target model. Use `default` to apply the model\"s default level.
       shared_ptr<string> reasoningEffort_ {};
       // The session ID returned by CreateAgentSession.
       // 

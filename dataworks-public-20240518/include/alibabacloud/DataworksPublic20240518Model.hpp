@@ -68,6 +68,10 @@
 #include <alibabacloud/models/BatchDeleteMetaEntitiesShrinkRequest.hpp>
 #include <alibabacloud/models/BatchDeleteMetaEntitiesResponseBody.hpp>
 #include <alibabacloud/models/BatchDeleteMetaEntitiesResponse.hpp>
+#include <alibabacloud/models/BatchGetDataSourceTablesRequest.hpp>
+#include <alibabacloud/models/BatchGetDataSourceTablesShrinkRequest.hpp>
+#include <alibabacloud/models/BatchGetDataSourceTablesResponseBody.hpp>
+#include <alibabacloud/models/BatchGetDataSourceTablesResponse.hpp>
 #include <alibabacloud/models/BatchUpdateTasksRequest.hpp>
 #include <alibabacloud/models/BatchUpdateTasksShrinkRequest.hpp>
 #include <alibabacloud/models/BatchUpdateTasksResponseBody.hpp>
@@ -182,6 +186,9 @@
 #include <alibabacloud/models/CreateDataSourceSharedRuleRequest.hpp>
 #include <alibabacloud/models/CreateDataSourceSharedRuleResponseBody.hpp>
 #include <alibabacloud/models/CreateDataSourceSharedRuleResponse.hpp>
+#include <alibabacloud/models/CreateDataSourceTableRequest.hpp>
+#include <alibabacloud/models/CreateDataSourceTableResponseBody.hpp>
+#include <alibabacloud/models/CreateDataSourceTableResponse.hpp>
 #include <alibabacloud/models/CreateDatasetRequest.hpp>
 #include <alibabacloud/models/CreateDatasetShrinkRequest.hpp>
 #include <alibabacloud/models/CreateDatasetResponseBody.hpp>
@@ -504,6 +511,9 @@
 #include <alibabacloud/models/DisableProcessDefinitionRequest.hpp>
 #include <alibabacloud/models/DisableProcessDefinitionResponseBody.hpp>
 #include <alibabacloud/models/DisableProcessDefinitionResponse.hpp>
+#include <alibabacloud/models/DisableProjectExtensionRequest.hpp>
+#include <alibabacloud/models/DisableProjectExtensionResponseBody.hpp>
+#include <alibabacloud/models/DisableProjectExtensionResponse.hpp>
 #include <alibabacloud/models/DissociateProjectFromImageRequest.hpp>
 #include <alibabacloud/models/DissociateProjectFromImageResponseBody.hpp>
 #include <alibabacloud/models/DissociateProjectFromImageResponse.hpp>
@@ -522,6 +532,9 @@
 #include <alibabacloud/models/EnableProcessDefinitionRequest.hpp>
 #include <alibabacloud/models/EnableProcessDefinitionResponseBody.hpp>
 #include <alibabacloud/models/EnableProcessDefinitionResponse.hpp>
+#include <alibabacloud/models/EnableProjectExtensionRequest.hpp>
+#include <alibabacloud/models/EnableProjectExtensionResponseBody.hpp>
+#include <alibabacloud/models/EnableProjectExtensionResponse.hpp>
 #include <alibabacloud/models/EstablishRelationTableToBusinessRequest.hpp>
 #include <alibabacloud/models/EstablishRelationTableToBusinessResponseBody.hpp>
 #include <alibabacloud/models/EstablishRelationTableToBusinessResponse.hpp>
@@ -667,6 +680,9 @@
 #include <alibabacloud/models/GetDeploymentPackageRequest.hpp>
 #include <alibabacloud/models/GetDeploymentPackageResponseBody.hpp>
 #include <alibabacloud/models/GetDeploymentPackageResponse.hpp>
+#include <alibabacloud/models/GetExtensionRequest.hpp>
+#include <alibabacloud/models/GetExtensionResponseBody.hpp>
+#include <alibabacloud/models/GetExtensionResponse.hpp>
 #include <alibabacloud/models/GetFileRequest.hpp>
 #include <alibabacloud/models/GetFileResponseBody.hpp>
 #include <alibabacloud/models/GetFileResponse.hpp>
@@ -985,6 +1001,9 @@
 #include <alibabacloud/models/ListDataSourceSharedRulesRequest.hpp>
 #include <alibabacloud/models/ListDataSourceSharedRulesResponseBody.hpp>
 #include <alibabacloud/models/ListDataSourceSharedRulesResponse.hpp>
+#include <alibabacloud/models/ListDataSourceTablesRequest.hpp>
+#include <alibabacloud/models/ListDataSourceTablesResponseBody.hpp>
+#include <alibabacloud/models/ListDataSourceTablesResponse.hpp>
 #include <alibabacloud/models/ListDataSourcesRequest.hpp>
 #include <alibabacloud/models/ListDataSourcesShrinkRequest.hpp>
 #include <alibabacloud/models/ListDataSourcesResponseBody.hpp>
@@ -1012,9 +1031,15 @@
 #include <alibabacloud/models/ListDownstreamTasksRequest.hpp>
 #include <alibabacloud/models/ListDownstreamTasksResponseBody.hpp>
 #include <alibabacloud/models/ListDownstreamTasksResponse.hpp>
+#include <alibabacloud/models/ListEnabledExtensionsForProjectRequest.hpp>
+#include <alibabacloud/models/ListEnabledExtensionsForProjectResponseBody.hpp>
+#include <alibabacloud/models/ListEnabledExtensionsForProjectResponse.hpp>
 #include <alibabacloud/models/ListEntitiesInMetaCollectionRequest.hpp>
 #include <alibabacloud/models/ListEntitiesInMetaCollectionResponseBody.hpp>
 #include <alibabacloud/models/ListEntitiesInMetaCollectionResponse.hpp>
+#include <alibabacloud/models/ListExtensionsRequest.hpp>
+#include <alibabacloud/models/ListExtensionsResponseBody.hpp>
+#include <alibabacloud/models/ListExtensionsResponse.hpp>
 #include <alibabacloud/models/ListFileVersionsRequest.hpp>
 #include <alibabacloud/models/ListFileVersionsResponseBody.hpp>
 #include <alibabacloud/models/ListFileVersionsResponse.hpp>

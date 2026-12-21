@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // **[Deprecated]** This field is deprecated. Use the Id field instead.
+    // **[Deprecated]** Use the Id field instead.
     shared_ptr<int64_t> DIJobId_ {};
-    // The ID of the data integration synchronization task. You can obtain the ID from the `PagingInfo.DIJobs[].Id` parameter returned by the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation.
+    // The ID of the Data Integration synchronization task. You can obtain the ID from `PagingInfo.DIJobs[].Id` returned by the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation.
     shared_ptr<int64_t> id_ {};
     // The ID of the DataWorks workspace. You can call the ListProjects operation to obtain the workspace ID.
     shared_ptr<int64_t> projectId_ {};
-    // Specifies whether to return detailed configuration information. The detailed configuration information includes TransformationRules, TableMappings, and JobSettings. Default value: true.
+    // Specifies whether to return detailed configuration information, including TransformationRules, TableMappings, and JobSettings. Default value: true.
     shared_ptr<bool> withDetails_ {};
   };
 

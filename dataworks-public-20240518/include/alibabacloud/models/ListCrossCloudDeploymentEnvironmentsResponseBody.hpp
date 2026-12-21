@@ -164,7 +164,7 @@ namespace Models
       shared_ptr<int32_t> pageSize_ {};
       // The request ID.
       shared_ptr<string> requestId_ {};
-      // The total number of records that meet the query conditions.
+      // The total number of matching records.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -198,7 +198,7 @@ namespace Models
     shared_ptr<ListCrossCloudDeploymentEnvironmentsResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API request was successful.
+    // Indicates whether the API request is successful.
     shared_ptr<bool> success_ {};
   };
 

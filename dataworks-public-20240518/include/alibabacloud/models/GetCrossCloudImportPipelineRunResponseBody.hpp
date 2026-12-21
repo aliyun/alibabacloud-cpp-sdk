@@ -98,15 +98,15 @@ namespace Models
 
 
     protected:
-      // The error code returned when the operation fails.
+      // The error code returned when the request fails.
       shared_ptr<string> errorCode_ {};
-      // The reason returned when the operation fails.
+      // The reason for the failure.
       shared_ptr<string> errorMessage_ {};
-      // The ID of the import pipeline run in the destination workspace.
+      // The ID of the import process in the destination workspace.
       shared_ptr<string> importPipelineRunId_ {};
-      // The ID of the request.
+      // The request ID.
       shared_ptr<string> requestId_ {};
-      // The status of the deployment pipeline run in the destination workspace.
+      // The status of the release process at the destination.
       shared_ptr<string> status_ {};
     };
 
@@ -138,7 +138,7 @@ namespace Models
   protected:
     // The business response.
     shared_ptr<GetCrossCloudImportPipelineRunResponseBody::Data> data_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the API request is successful.
     shared_ptr<bool> success_ {};

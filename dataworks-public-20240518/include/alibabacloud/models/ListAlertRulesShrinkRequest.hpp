@@ -94,21 +94,21 @@ namespace Models
 
 
   protected:
-    // Filters by alert rule name. Partial name matching is supported.
+    // Filters alert rules by name. Partial name matching is supported.
     shared_ptr<string> name_ {};
     // The Alibaba Cloud UID of the owner of the custom rule.
     shared_ptr<string> owner_ {};
-    // The page number. Minimum value: 1.
+    // The page number. The minimum value is 1.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Maximum value: 100.
+    // The number of entries per page. The maximum value is 100.
     // 
     // This parameter is required.
     shared_ptr<int64_t> pageSize_ {};
     // The Alibaba Cloud UID of the alert recipient.
     shared_ptr<string> receiver_ {};
-    // The IDs of the scheduling tasks.
+    // The list of scheduling task IDs.
     shared_ptr<string> taskIdsShrink_ {};
     // The list of alert trigger types.
     shared_ptr<string> typesShrink_ {};

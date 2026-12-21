@@ -156,9 +156,9 @@ namespace Models
       protected:
         // The type of the change.
         shared_ptr<string> changeType_ {};
-        // The error code returned when the operation fails.
+        // The error code returned when a failure occurs.
         shared_ptr<string> errorCode_ {};
-        // The error message returned when the operation fails.
+        // The error message returned when a failure occurs.
         shared_ptr<string> errorMessage_ {};
         // The ID of the object in the source workspace.
         shared_ptr<string> objectId_ {};
@@ -166,7 +166,7 @@ namespace Models
         shared_ptr<string> objectName_ {};
         // The registered name of the node type.
         shared_ptr<string> objectType_ {};
-        // The source publish version read for the current packaging. This parameter can be empty for offline items.
+        // The source release version read when the package was created. This field can be empty for offline items.
         shared_ptr<string> objectVersion_ {};
         // The packaging status of the object.
         shared_ptr<string> status_ {};
@@ -212,15 +212,15 @@ namespace Models
 
 
     protected:
-      // The page number. Pages start from 1.
+      // The page number, starting from 1.
       shared_ptr<int32_t> pageNumber_ {};
       // The number of entries per page. Valid values: 1 to 100. Default value: 10.
       shared_ptr<int32_t> pageSize_ {};
-      // The deployment items that are actually packaged from the source.
+      // The release items that were packaged at the source.
       shared_ptr<vector<Data::PipelineRunItems>> pipelineRunItems_ {};
-      // The request ID.
+      // The ID of the request.
       shared_ptr<string> requestId_ {};
-      // The total number of records that meet the conditions.
+      // The total number of matching records.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -252,7 +252,7 @@ namespace Models
   protected:
     // The response data.
     shared_ptr<ListCrossCloudExportPipelineRunItemsResponseBody::Data> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the API request is successful.
     shared_ptr<bool> success_ {};
