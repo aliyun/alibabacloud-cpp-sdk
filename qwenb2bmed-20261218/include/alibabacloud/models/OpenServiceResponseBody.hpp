@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // 关联本次开通申请的订单 ID，存在时返回。
+    // The ID of the order associated with the activation request.
     shared_ptr<string> orderId_ {};
-    // 服务实例 ID
+    // The service instance ID.
     shared_ptr<string> spInstanceId_ {};
-    // 调用成功时返回。OPENING 表示已受理，ALREADY_OPENED 表示已开通。请参见正文的状态说明。
+    // The service activation status.
     // 
     // This parameter is required.
     shared_ptr<string> status_ {};
