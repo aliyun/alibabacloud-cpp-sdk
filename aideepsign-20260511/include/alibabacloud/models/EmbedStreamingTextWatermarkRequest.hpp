@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ReasoningClosed, reasoningClosed_);
       DARABONBA_PTR_TO_JSON(ReasoningCommittedBytes, reasoningCommittedBytes_);
       DARABONBA_PTR_TO_JSON(ReasoningContent, reasoningContent_);
+      DARABONBA_PTR_TO_JSON(Subkey, subkey_);
       DARABONBA_PTR_TO_JSON(WatermarkedContent, watermarkedContent_);
       DARABONBA_PTR_TO_JSON(WatermarkedReasoningContent, watermarkedReasoningContent_);
     };
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ReasoningClosed, reasoningClosed_);
       DARABONBA_PTR_FROM_JSON(ReasoningCommittedBytes, reasoningCommittedBytes_);
       DARABONBA_PTR_FROM_JSON(ReasoningContent, reasoningContent_);
+      DARABONBA_PTR_FROM_JSON(Subkey, subkey_);
       DARABONBA_PTR_FROM_JSON(WatermarkedContent, watermarkedContent_);
       DARABONBA_PTR_FROM_JSON(WatermarkedReasoningContent, watermarkedReasoningContent_);
     };
@@ -47,7 +49,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->content_ == nullptr
         && this->contentCommittedBytes_ == nullptr && this->isFinal_ == nullptr && this->prompt_ == nullptr && this->reasoningClosed_ == nullptr && this->reasoningCommittedBytes_ == nullptr
-        && this->reasoningContent_ == nullptr && this->watermarkedContent_ == nullptr && this->watermarkedReasoningContent_ == nullptr; };
+        && this->reasoningContent_ == nullptr && this->subkey_ == nullptr && this->watermarkedContent_ == nullptr && this->watermarkedReasoningContent_ == nullptr; };
     // content Field Functions 
     bool hasContent() const { return this->content_ != nullptr;};
     void deleteContent() { this->content_ = nullptr;};
@@ -97,6 +99,13 @@ namespace Models
     inline EmbedStreamingTextWatermarkRequest& setReasoningContent(string reasoningContent) { DARABONBA_PTR_SET_VALUE(reasoningContent_, reasoningContent) };
 
 
+    // subkey Field Functions 
+    bool hasSubkey() const { return this->subkey_ != nullptr;};
+    void deleteSubkey() { this->subkey_ = nullptr;};
+    inline string getSubkey() const { DARABONBA_PTR_GET_DEFAULT(subkey_, "") };
+    inline EmbedStreamingTextWatermarkRequest& setSubkey(string subkey) { DARABONBA_PTR_SET_VALUE(subkey_, subkey) };
+
+
     // watermarkedContent Field Functions 
     bool hasWatermarkedContent() const { return this->watermarkedContent_ != nullptr;};
     void deleteWatermarkedContent() { this->watermarkedContent_ = nullptr;};
@@ -112,21 +121,23 @@ namespace Models
 
 
   protected:
-    // The cumulative original body text up to the current point, encoded in Base64. At least one of this parameter and `ReasoningContent` must be non-empty. The total size of all decoded text must not exceed 256 KiB.
+    // The cumulative original body text up to the current point, encoded in Base64. At least one of this parameter and ReasoningContent must be non-empty. The total size of all decoded text must be less than or equal to 256 KiB.
     shared_ptr<string> content_ {};
     // The body text cursor from the previous frame response. Set this parameter to 0 for the first frame.
     shared_ptr<int64_t> contentCommittedBytes_ {};
-    // Specifies whether the current frame is the final frame. Set this parameter to true for the final frame so that the algorithm finalizes and flushes all buffered content.
+    // Specifies whether this is the final frame. Set this parameter to true for the final frame so that the algorithm finalizes and flushes all buffered content.
     shared_ptr<bool> isFinal_ {};
-    // The prompt, encoded in Base64. The size must not exceed 64 KiB. The value must be identical to that of the first frame in every subsequent frame.
+    // The prompt, encoded in Base64. The size must be less than or equal to 64 KiB. The value must be identical to the first frame in every subsequent frame.
     shared_ptr<string> prompt_ {};
-    // Specifies whether the reasoning channel was finalized in the previous frame response. Pass this value back exactly as received in each frame. Set this parameter to false for the first frame.
+    // The reasoning finalization flag from the previous frame response. Pass this value back exactly as received in each frame. Set this parameter to false for the first frame.
     shared_ptr<bool> reasoningClosed_ {};
     // The reasoning cursor from the previous frame response. Set this parameter to 0 for the first frame.
     shared_ptr<int64_t> reasoningCommittedBytes_ {};
     // The cumulative original reasoning text up to the current point, encoded in Base64.
     shared_ptr<string> reasoningContent_ {};
-    // The cumulative watermarked body text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame. The size must not exceed 260 KiB.
+    // The optional custom subkey. The key must be 4 to 128 characters in length and can contain letters, digits, and hyphens (-). Underscores are not allowed. If you do not specify this parameter, the server automatically assigns a key based on the tenant. You must use the same key for embedding and extraction to successfully detect the watermark.
+    shared_ptr<string> subkey_ {};
+    // The cumulative watermarked body text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame. The size must be less than or equal to 260 KiB.
     shared_ptr<string> watermarkedContent_ {};
     // The cumulative watermarked reasoning text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame.
     shared_ptr<string> watermarkedReasoningContent_ {};

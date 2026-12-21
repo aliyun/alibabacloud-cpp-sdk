@@ -121,9 +121,9 @@ namespace Models
 
 
   protected:
-    // The business error code. A value of "OK" is returned if the request is successful.
+    // The business error code. "OK" is returned if the request is successful.
     shared_ptr<string> code_ {};
-    // The cumulative watermarked body text, encoded in Base64. Use this text to completely replace the published text.
+    // The cumulative watermarked body text, encoded in Base64. Use this value to entirely replace the published text.
     shared_ptr<string> content_ {};
     // The new body text cursor. Pass this value back exactly as received in the next frame.
     shared_ptr<int64_t> contentCommittedBytes_ {};

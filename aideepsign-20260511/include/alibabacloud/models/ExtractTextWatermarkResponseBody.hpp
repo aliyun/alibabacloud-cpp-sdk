@@ -133,7 +133,7 @@ namespace Models
 
 
   protected:
-    // Indicates whether the request is successful. "OK" is returned if the request is successful.
+    // Indicates whether the request is successful. The value OK is returned if the request is successful.
     shared_ptr<string> code_ {};
     // The decision code. A value of 100 indicates that a watermark with the specified key is detected. A value of 10 indicates insufficient evidence to draw a conclusion.
     shared_ptr<int32_t> decisionCode_ {};

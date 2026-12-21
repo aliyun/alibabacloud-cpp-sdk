@@ -14,10 +14,12 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ExtractTextWatermarkRequest& obj) { 
       DARABONBA_PTR_TO_JSON(FromStart, fromStart_);
+      DARABONBA_PTR_TO_JSON(Subkey, subkey_);
       DARABONBA_PTR_TO_JSON(Text, text_);
     };
     friend void from_json(const Darabonba::Json& j, ExtractTextWatermarkRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(FromStart, fromStart_);
+      DARABONBA_PTR_FROM_JSON(Subkey, subkey_);
       DARABONBA_PTR_FROM_JSON(Text, text_);
     };
     ExtractTextWatermarkRequest() = default ;
@@ -32,12 +34,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->fromStart_ == nullptr
-        && this->text_ == nullptr; };
+        && this->subkey_ == nullptr && this->text_ == nullptr; };
     // fromStart Field Functions 
     bool hasFromStart() const { return this->fromStart_ != nullptr;};
     void deleteFromStart() { this->fromStart_ = nullptr;};
     inline bool getFromStart() const { DARABONBA_PTR_GET_DEFAULT(fromStart_, false) };
     inline ExtractTextWatermarkRequest& setFromStart(bool fromStart) { DARABONBA_PTR_SET_VALUE(fromStart_, fromStart) };
+
+
+    // subkey Field Functions 
+    bool hasSubkey() const { return this->subkey_ != nullptr;};
+    void deleteSubkey() { this->subkey_ = nullptr;};
+    inline string getSubkey() const { DARABONBA_PTR_GET_DEFAULT(subkey_, "") };
+    inline ExtractTextWatermarkRequest& setSubkey(string subkey) { DARABONBA_PTR_SET_VALUE(subkey_, subkey) };
 
 
     // text Field Functions 
@@ -50,7 +59,9 @@ namespace Models
   protected:
     // Specifies whether to start scanning from the beginning of the text.
     shared_ptr<bool> fromStart_ {};
-    // The Base64-encoded UTF-8 text to be detected. The maximum size is 260 KiB based on the decoded raw UTF-8 byte count.
+    // The optional custom key. The key must be 4 to 128 characters in length and can contain letters, digits, and hyphens (-). Underscores are not allowed. If this parameter is not specified, the server automatically assigns a key based on the tenant. The same key must be used for embedding and extraction to detect the watermark.
+    shared_ptr<string> subkey_ {};
+    // The Base64-encoded UTF-8 text to check. The maximum size is 260 KiB based on the decoded raw UTF-8 byte count.
     // 
     // This parameter is required.
     shared_ptr<string> text_ {};
