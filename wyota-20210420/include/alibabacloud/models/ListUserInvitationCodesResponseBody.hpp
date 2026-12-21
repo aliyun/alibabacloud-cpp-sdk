@@ -49,6 +49,7 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(AdDomain, adDomain_);
         DARABONBA_PTR_TO_JSON(BindTime, bindTime_);
         DARABONBA_PTR_TO_JSON(EndUserId, endUserId_);
         DARABONBA_PTR_TO_JSON(ExpireTime, expireTime_);
@@ -60,10 +61,12 @@ namespace Models
         DARABONBA_PTR_TO_JSON(TerminalGroupId, terminalGroupId_);
         DARABONBA_PTR_TO_JSON(TerminalGroupName, terminalGroupName_);
         DARABONBA_PTR_TO_JSON(UserName, userName_);
+        DARABONBA_PTR_TO_JSON(UserType, userType_);
         DARABONBA_PTR_TO_JSON(Uuid, uuid_);
         DARABONBA_PTR_TO_JSON(ValidityMinutes, validityMinutes_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(AdDomain, adDomain_);
         DARABONBA_PTR_FROM_JSON(BindTime, bindTime_);
         DARABONBA_PTR_FROM_JSON(EndUserId, endUserId_);
         DARABONBA_PTR_FROM_JSON(ExpireTime, expireTime_);
@@ -75,6 +78,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(TerminalGroupId, terminalGroupId_);
         DARABONBA_PTR_FROM_JSON(TerminalGroupName, terminalGroupName_);
         DARABONBA_PTR_FROM_JSON(UserName, userName_);
+        DARABONBA_PTR_FROM_JSON(UserType, userType_);
         DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
         DARABONBA_PTR_FROM_JSON(ValidityMinutes, validityMinutes_);
       };
@@ -89,10 +93,17 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->bindTime_ == nullptr
-        && this->endUserId_ == nullptr && this->expireTime_ == nullptr && this->expired_ == nullptr && this->gmtCreate_ == nullptr && this->invitationCode_ == nullptr
-        && this->platform_ == nullptr && this->status_ == nullptr && this->terminalGroupId_ == nullptr && this->terminalGroupName_ == nullptr && this->userName_ == nullptr
-        && this->uuid_ == nullptr && this->validityMinutes_ == nullptr; };
+      virtual bool empty() const override { return this->adDomain_ == nullptr
+        && this->bindTime_ == nullptr && this->endUserId_ == nullptr && this->expireTime_ == nullptr && this->expired_ == nullptr && this->gmtCreate_ == nullptr
+        && this->invitationCode_ == nullptr && this->platform_ == nullptr && this->status_ == nullptr && this->terminalGroupId_ == nullptr && this->terminalGroupName_ == nullptr
+        && this->userName_ == nullptr && this->userType_ == nullptr && this->uuid_ == nullptr && this->validityMinutes_ == nullptr; };
+      // adDomain Field Functions 
+      bool hasAdDomain() const { return this->adDomain_ != nullptr;};
+      void deleteAdDomain() { this->adDomain_ = nullptr;};
+      inline string getAdDomain() const { DARABONBA_PTR_GET_DEFAULT(adDomain_, "") };
+      inline Data& setAdDomain(string adDomain) { DARABONBA_PTR_SET_VALUE(adDomain_, adDomain) };
+
+
       // bindTime Field Functions 
       bool hasBindTime() const { return this->bindTime_ != nullptr;};
       void deleteBindTime() { this->bindTime_ = nullptr;};
@@ -170,6 +181,13 @@ namespace Models
       inline Data& setUserName(string userName) { DARABONBA_PTR_SET_VALUE(userName_, userName) };
 
 
+      // userType Field Functions 
+      bool hasUserType() const { return this->userType_ != nullptr;};
+      void deleteUserType() { this->userType_ = nullptr;};
+      inline string getUserType() const { DARABONBA_PTR_GET_DEFAULT(userType_, "") };
+      inline Data& setUserType(string userType) { DARABONBA_PTR_SET_VALUE(userType_, userType) };
+
+
       // uuid Field Functions 
       bool hasUuid() const { return this->uuid_ != nullptr;};
       void deleteUuid() { this->uuid_ = nullptr;};
@@ -185,6 +203,8 @@ namespace Models
 
 
     protected:
+      // 企业 AD 域名；便捷账号为空。
+      shared_ptr<string> adDomain_ {};
       // The time when the binding of the code was completed, including the time zone offset. This field is empty if the binding is not completed.
       shared_ptr<string> bindTime_ {};
       // The user logon name corresponding to the code.
@@ -207,6 +227,8 @@ namespace Models
       shared_ptr<string> terminalGroupName_ {};
       // The display name of the user. If the user has a different nickname, both the logon name and the nickname are returned. This field can be empty if user details are not obtained.
       shared_ptr<string> userName_ {};
+      // 账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。
+      shared_ptr<string> userType_ {};
       // The UUID of the terminal that has occupied or redeemed the code. An empty value indicates that no device currently occupies the code. If a value is present, check the Status field to determine whether the binding is completed.
       shared_ptr<string> uuid_ {};
       // The validity period of the invitation code, in minutes. A value of -1 indicates that the code is permanently valid.

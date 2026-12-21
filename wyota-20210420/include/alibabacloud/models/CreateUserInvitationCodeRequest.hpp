@@ -14,15 +14,19 @@ namespace Models
   class CreateUserInvitationCodeRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const CreateUserInvitationCodeRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(AdDomain, adDomain_);
       DARABONBA_PTR_TO_JSON(EndUserId, endUserId_);
       DARABONBA_PTR_TO_JSON(EndUserIds, endUserIds_);
       DARABONBA_PTR_TO_JSON(TerminalGroupId, terminalGroupId_);
+      DARABONBA_PTR_TO_JSON(UserType, userType_);
       DARABONBA_PTR_TO_JSON(ValidityMinutes, validityMinutes_);
     };
     friend void from_json(const Darabonba::Json& j, CreateUserInvitationCodeRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(AdDomain, adDomain_);
       DARABONBA_PTR_FROM_JSON(EndUserId, endUserId_);
       DARABONBA_PTR_FROM_JSON(EndUserIds, endUserIds_);
       DARABONBA_PTR_FROM_JSON(TerminalGroupId, terminalGroupId_);
+      DARABONBA_PTR_FROM_JSON(UserType, userType_);
       DARABONBA_PTR_FROM_JSON(ValidityMinutes, validityMinutes_);
     };
     CreateUserInvitationCodeRequest() = default ;
@@ -36,8 +40,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->endUserId_ == nullptr
-        && this->endUserIds_ == nullptr && this->terminalGroupId_ == nullptr && this->validityMinutes_ == nullptr; };
+    virtual bool empty() const override { return this->adDomain_ == nullptr
+        && this->endUserId_ == nullptr && this->endUserIds_ == nullptr && this->terminalGroupId_ == nullptr && this->userType_ == nullptr && this->validityMinutes_ == nullptr; };
+    // adDomain Field Functions 
+    bool hasAdDomain() const { return this->adDomain_ != nullptr;};
+    void deleteAdDomain() { this->adDomain_ = nullptr;};
+    inline string getAdDomain() const { DARABONBA_PTR_GET_DEFAULT(adDomain_, "") };
+    inline CreateUserInvitationCodeRequest& setAdDomain(string adDomain) { DARABONBA_PTR_SET_VALUE(adDomain_, adDomain) };
+
+
     // endUserId Field Functions 
     bool hasEndUserId() const { return this->endUserId_ != nullptr;};
     void deleteEndUserId() { this->endUserId_ = nullptr;};
@@ -61,6 +72,13 @@ namespace Models
     inline CreateUserInvitationCodeRequest& setTerminalGroupId(string terminalGroupId) { DARABONBA_PTR_SET_VALUE(terminalGroupId_, terminalGroupId) };
 
 
+    // userType Field Functions 
+    bool hasUserType() const { return this->userType_ != nullptr;};
+    void deleteUserType() { this->userType_ = nullptr;};
+    inline string getUserType() const { DARABONBA_PTR_GET_DEFAULT(userType_, "") };
+    inline CreateUserInvitationCodeRequest& setUserType(string userType) { DARABONBA_PTR_SET_VALUE(userType_, userType) };
+
+
     // validityMinutes Field Functions 
     bool hasValidityMinutes() const { return this->validityMinutes_ != nullptr;};
     void deleteValidityMinutes() { this->validityMinutes_ = nullptr;};
@@ -69,6 +87,8 @@ namespace Models
 
 
   protected:
+    // UserType 为 AD 时必填，指定账号所属的企业 AD 域名；SIMPLE 用户不传。
+    shared_ptr<string> adDomain_ {};
     // The logon identifier (EndUserId) of a single user, used for compatibility with single-user creation. You must specify either this parameter or EndUserIds, but not both. If neither is specified, PARAMETER_MISSING is returned. If both are specified, PARAM_ERROR is returned.
     shared_ptr<string> endUserId_ {};
     // The array of user logon identifiers (EndUserIds). You must specify either this parameter or EndUserId. You can specify 1 to 100 unique, non-empty strings at a time, and a code is generated for each user. If any user does not exist, USER_NOT_FOUND is returned. If the array is empty, or contains duplicate items, empty items, or non-string items, PARAM_ERROR is returned.
@@ -77,6 +97,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> terminalGroupId_ {};
+    // 用户类型，取值 SIMPLE（便捷账号，默认）或 AD（企业 AD 域账号）。
+    shared_ptr<string> userType_ {};
     // The validity period of the management code, in minutes. A value of -1 indicates that the code is permanently valid. For values between 60 and 1440, only integer multiples of 60 (1 to 24 hours) are allowed. For values greater than 1440, only integer multiples of 1440 are allowed, up to a maximum of 12960 (2 to 9 days). If any other value is specified, PARAM_ERROR is returned. The server calculates the validity period based on this duration.
     // 
     // This parameter is required.

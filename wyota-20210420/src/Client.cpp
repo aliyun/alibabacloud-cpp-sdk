@@ -599,6 +599,10 @@ CloseFeedbackIssueResponse Client::closeFeedbackIssue(const CloseFeedbackIssueRe
 CreateUserInvitationCodeResponse Client::createUserInvitationCodeWithOptions(const CreateUserInvitationCodeRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json body = {};
+  if (!!request.hasAdDomain()) {
+    body["AdDomain"] = request.getAdDomain();
+  }
+
   if (!!request.hasEndUserId()) {
     body["EndUserId"] = request.getEndUserId();
   }
@@ -609,6 +613,10 @@ CreateUserInvitationCodeResponse Client::createUserInvitationCodeWithOptions(con
 
   if (!!request.hasTerminalGroupId()) {
     body["TerminalGroupId"] = request.getTerminalGroupId();
+  }
+
+  if (!!request.hasUserType()) {
+    body["UserType"] = request.getUserType();
   }
 
   if (!!request.hasValidityMinutes()) {
@@ -1660,6 +1668,10 @@ ListUserBindInfosResponse Client::listUserBindInfos(const ListUserBindInfosReque
 ListUserInvitationCodesResponse Client::listUserInvitationCodesWithOptions(const ListUserInvitationCodesRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json body = {};
+  if (!!request.hasAdDomain()) {
+    body["AdDomain"] = request.getAdDomain();
+  }
+
   if (!!request.hasEndUserId()) {
     body["EndUserId"] = request.getEndUserId();
   }
@@ -1690,6 +1702,10 @@ ListUserInvitationCodesResponse Client::listUserInvitationCodesWithOptions(const
 
   if (!!request.hasUserName()) {
     body["UserName"] = request.getUserName();
+  }
+
+  if (!!request.hasUserType()) {
+    body["UserType"] = request.getUserType();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1781,7 +1797,7 @@ ListVersionDistributionResponse Client::listVersionDistribution(const ListVersio
 }
 
 /**
- * @summary Modifies the P2P single-desktop egress mode.
+ * @summary Modifies the egress mode of a single P2P desktop.
  *
  * @param request ModifyP2pDesktopEgressModeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1820,7 +1836,7 @@ ModifyP2pDesktopEgressModeResponse Client::modifyP2pDesktopEgressModeWithOptions
 }
 
 /**
- * @summary Modifies the P2P single-desktop egress mode.
+ * @summary Modifies the egress mode of a single P2P desktop.
  *
  * @param request ModifyP2pDesktopEgressModeRequest
  * @return ModifyP2pDesktopEgressModeResponse

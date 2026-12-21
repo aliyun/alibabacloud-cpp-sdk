@@ -13,6 +13,7 @@ namespace Models
   class ListUserInvitationCodesRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ListUserInvitationCodesRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(AdDomain, adDomain_);
       DARABONBA_PTR_TO_JSON(EndUserId, endUserId_);
       DARABONBA_PTR_TO_JSON(InvitationCode, invitationCode_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
@@ -21,8 +22,10 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(TerminalGroupId, terminalGroupId_);
       DARABONBA_PTR_TO_JSON(UserName, userName_);
+      DARABONBA_PTR_TO_JSON(UserType, userType_);
     };
     friend void from_json(const Darabonba::Json& j, ListUserInvitationCodesRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(AdDomain, adDomain_);
       DARABONBA_PTR_FROM_JSON(EndUserId, endUserId_);
       DARABONBA_PTR_FROM_JSON(InvitationCode, invitationCode_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
@@ -31,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(TerminalGroupId, terminalGroupId_);
       DARABONBA_PTR_FROM_JSON(UserName, userName_);
+      DARABONBA_PTR_FROM_JSON(UserType, userType_);
     };
     ListUserInvitationCodesRequest() = default ;
     ListUserInvitationCodesRequest(const ListUserInvitationCodesRequest &) = default ;
@@ -43,9 +47,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->endUserId_ == nullptr
-        && this->invitationCode_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->searchKeyword_ == nullptr && this->status_ == nullptr
-        && this->terminalGroupId_ == nullptr && this->userName_ == nullptr; };
+    virtual bool empty() const override { return this->adDomain_ == nullptr
+        && this->endUserId_ == nullptr && this->invitationCode_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->searchKeyword_ == nullptr
+        && this->status_ == nullptr && this->terminalGroupId_ == nullptr && this->userName_ == nullptr && this->userType_ == nullptr; };
+    // adDomain Field Functions 
+    bool hasAdDomain() const { return this->adDomain_ != nullptr;};
+    void deleteAdDomain() { this->adDomain_ = nullptr;};
+    inline string getAdDomain() const { DARABONBA_PTR_GET_DEFAULT(adDomain_, "") };
+    inline ListUserInvitationCodesRequest& setAdDomain(string adDomain) { DARABONBA_PTR_SET_VALUE(adDomain_, adDomain) };
+
+
     // endUserId Field Functions 
     bool hasEndUserId() const { return this->endUserId_ != nullptr;};
     void deleteEndUserId() { this->endUserId_ = nullptr;};
@@ -102,7 +113,16 @@ namespace Models
     inline ListUserInvitationCodesRequest& setUserName(string userName) { DARABONBA_PTR_SET_VALUE(userName_, userName) };
 
 
+    // userType Field Functions 
+    bool hasUserType() const { return this->userType_ != nullptr;};
+    void deleteUserType() { this->userType_ = nullptr;};
+    inline string getUserType() const { DARABONBA_PTR_GET_DEFAULT(userType_, "") };
+    inline ListUserInvitationCodesRequest& setUserType(string userType) { DARABONBA_PTR_SET_VALUE(userType_, userType) };
+
+
   protected:
+    // 按企业 AD 域名筛选（仅 AD 账号适用）；不传则不过滤。
+    shared_ptr<string> adDomain_ {};
     // The user logon name. Queries all matching records of the user by exact match of the logon name.
     shared_ptr<string> endUserId_ {};
     // The user-specific eight-digit management invitation code. Exact match is performed as a string, and leading zeros are retained.
@@ -119,6 +139,8 @@ namespace Models
     shared_ptr<string> terminalGroupId_ {};
     // The display name used to search for the user. If no matching user is found, an empty list is returned.
     shared_ptr<string> userName_ {};
+    // 按账号类型筛选，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）；不传则不过滤。
+    shared_ptr<string> userType_ {};
   };
 
   } // namespace Models
