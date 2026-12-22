@@ -190,41 +190,38 @@ namespace Models
     shared_ptr<int32_t> accessStrategyNum_ {};
     // The number of address pools.
     shared_ptr<int32_t> addressPoolNum_ {};
-    // The alert contact group.
+    // The alert group.
     shared_ptr<string> alertGroup_ {};
     // The CNAME access domain name.
     shared_ptr<string> cname_ {};
-    // The CNAME access mode. Valid values:
+    // The access mode. Valid values:
     // 
-    // - **SYSTEM_ASSIGN**: The system assigns a domain name.
-    // 
-    // - **CUSTOM**: You use a custom domain name.
+    // - **SYSTEM_ASSIGN**: System-assigned.
+    // - **CUSTOM**: Custom.
     shared_ptr<string> cnameMode_ {};
-    // The time when the instance was created.
+    // The time when the instance was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
     shared_ptr<string> createTime_ {};
-    // The time when the instance was created. This is a UNIX timestamp.
+    // The creation time of the instance. The value is a UNIX timestamp.
     shared_ptr<int64_t> createTimestamp_ {};
-    // The time when the instance expires.
+    // The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
     shared_ptr<string> expireTime_ {};
-    // The expiration time of the instance. This is a UNIX timestamp.
+    // The time when the instance expires. The value is a UNIX timestamp.
     shared_ptr<int64_t> expireTimestamp_ {};
-    // The ID of the GTM instance.
+    // The GTM instance ID.
     shared_ptr<string> instanceId_ {};
     // The name of the instance.
     shared_ptr<string> instanceName_ {};
-    // The load balancing policy.
-    // 
-    // - **ALL_RR**: round-robin
-    // 
-    // - **RATIO**: weighted round-robin
+    // The load balancing policy. Valid values:
+    // - **ALL_RR**: Round-robin.
+    // - **RATIO**: Weighted round-robin.
     shared_ptr<string> lbaStrategy_ {};
     // The unique ID of the request.
     shared_ptr<string> requestId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The global TTL.
+    // The global time-to-live (TTL).
     shared_ptr<int32_t> ttl_ {};
-    // The custom domain name.
+    // The user domain name.
     shared_ptr<string> userDomainName_ {};
     // The version code.
     shared_ptr<string> versionCode_ {};

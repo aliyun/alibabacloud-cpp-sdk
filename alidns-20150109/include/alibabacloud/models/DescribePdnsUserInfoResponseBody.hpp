@@ -124,21 +124,21 @@ namespace Models
 
 
     protected:
-      // The enabled secure access type. INSECURE indicates non-encrypted access. SECURE indicates encrypted access.
+      // The enabled access security types. INSECURE indicates unencrypted access, and SECURE indicates encrypted access.
       shared_ptr<string> availableAccessSecurityType_ {};
-      // The public recursive DNS services that are enabled.
+      // The enabled Public DNS services.
       shared_ptr<string> availableService_ {};
-      // The ID of the dedicated configuration for public recursive DNS.
+      // The dedicated configuration ID for Public DNS.
       shared_ptr<int64_t> pdnsId_ {};
-      // The SecretKey for configuring the UDP access IP address segment.
+      // The SecretKey for configuring the IP address range for UDP access.
       shared_ptr<string> secretKey_ {};
-      // The type of the public recursive DNS service.
+      // The service type of Public DNS.
       shared_ptr<string> serviceType_ {};
-      // The status of the public recursive DNS service.
+      // The service status of Public DNS.
       shared_ptr<string> state_ {};
-      // The status of the switch for public recursive DNS traffic analysis.
+      // The status of the network traffic analysis switch for public recursion.
       shared_ptr<string> statisticSwitchStatus_ {};
-      // The public recursive DNS services that are shut down.
+      // The disabled Public DNS services.
       shared_ptr<string> stoppedService_ {};
     };
 
@@ -161,7 +161,7 @@ namespace Models
 
 
   protected:
-    // The unique ID of the request.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
     // The user information.
     shared_ptr<DescribePdnsUserInfoResponseBody::UserInfo> userInfo_ {};

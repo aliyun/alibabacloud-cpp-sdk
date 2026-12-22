@@ -66,9 +66,13 @@ namespace Models
 
 
   protected:
+    // The IP address of the Public DNS enterprise recursive gateway.
     shared_ptr<string> ip_ {};
+    // The client IP validation token. The service uses this token to look up the cached client IP address. If a cache miss occurs, the client IP address in the request is used.
     shared_ptr<string> ipToken_ {};
+    // Specifies the language for the response.
     shared_ptr<string> lang_ {};
+    // The name of the IP address range.
     shared_ptr<string> name_ {};
   };
 

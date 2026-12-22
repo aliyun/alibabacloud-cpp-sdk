@@ -38,6 +38,7 @@ namespace Models
 
 
   protected:
+    // Specifies the language for the request and response. Valid values: zh for Chinese and en for English. Default value: zh.
     shared_ptr<string> lang_ {};
   };
 

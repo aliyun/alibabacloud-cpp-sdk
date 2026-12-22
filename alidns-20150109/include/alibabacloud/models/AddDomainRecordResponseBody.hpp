@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The ID of the DNS record.
+    // The DNS record ID.
     shared_ptr<string> recordId_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

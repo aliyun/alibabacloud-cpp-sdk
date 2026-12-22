@@ -25,6 +25,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(GroupName, groupName_);
       DARABONBA_PTR_TO_JSON(InBlackHole, inBlackHole_);
       DARABONBA_PTR_TO_JSON(InClean, inClean_);
+      DARABONBA_PTR_TO_JSON(InstanceEndTime, instanceEndTime_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(LineType, lineType_);
       DARABONBA_PTR_TO_JSON(MinTtl, minTtl_);
@@ -52,6 +53,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(GroupName, groupName_);
       DARABONBA_PTR_FROM_JSON(InBlackHole, inBlackHole_);
       DARABONBA_PTR_FROM_JSON(InClean, inClean_);
+      DARABONBA_PTR_FROM_JSON(InstanceEndTime, instanceEndTime_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(LineType, lineType_);
       DARABONBA_PTR_FROM_JSON(MinTtl, minTtl_);
@@ -242,9 +244,9 @@ namespace Models
     virtual bool empty() const override { return this->aliDomain_ == nullptr
         && this->availableTtls_ == nullptr && this->createTime_ == nullptr && this->dnsServers_ == nullptr && this->domainId_ == nullptr && this->domainLoggingSwitchStatus_ == nullptr
         && this->domainName_ == nullptr && this->groupId_ == nullptr && this->groupName_ == nullptr && this->inBlackHole_ == nullptr && this->inClean_ == nullptr
-        && this->instanceId_ == nullptr && this->lineType_ == nullptr && this->minTtl_ == nullptr && this->punyCode_ == nullptr && this->recordLineTreeJson_ == nullptr
-        && this->recordLines_ == nullptr && this->regionLines_ == nullptr && this->remark_ == nullptr && this->requestId_ == nullptr && this->resourceGroupId_ == nullptr
-        && this->slaveDns_ == nullptr && this->subDomain_ == nullptr && this->versionCode_ == nullptr && this->versionName_ == nullptr; };
+        && this->instanceEndTime_ == nullptr && this->instanceId_ == nullptr && this->lineType_ == nullptr && this->minTtl_ == nullptr && this->punyCode_ == nullptr
+        && this->recordLineTreeJson_ == nullptr && this->recordLines_ == nullptr && this->regionLines_ == nullptr && this->remark_ == nullptr && this->requestId_ == nullptr
+        && this->resourceGroupId_ == nullptr && this->slaveDns_ == nullptr && this->subDomain_ == nullptr && this->versionCode_ == nullptr && this->versionName_ == nullptr; };
     // aliDomain Field Functions 
     bool hasAliDomain() const { return this->aliDomain_ != nullptr;};
     void deleteAliDomain() { this->aliDomain_ = nullptr;};
@@ -324,6 +326,13 @@ namespace Models
     void deleteInClean() { this->inClean_ = nullptr;};
     inline bool getInClean() const { DARABONBA_PTR_GET_DEFAULT(inClean_, false) };
     inline DescribeDomainInfoResponseBody& setInClean(bool inClean) { DARABONBA_PTR_SET_VALUE(inClean_, inClean) };
+
+
+    // instanceEndTime Field Functions 
+    bool hasInstanceEndTime() const { return this->instanceEndTime_ != nullptr;};
+    void deleteInstanceEndTime() { this->instanceEndTime_ = nullptr;};
+    inline string getInstanceEndTime() const { DARABONBA_PTR_GET_DEFAULT(instanceEndTime_, "") };
+    inline DescribeDomainInfoResponseBody& setInstanceEndTime(string instanceEndTime) { DARABONBA_PTR_SET_VALUE(instanceEndTime_, instanceEndTime) };
 
 
     // instanceId Field Functions 
@@ -427,15 +436,15 @@ namespace Models
 
 
   protected:
-    // Indicates whether the domain name was registered with Alibaba Cloud.
+    // Indicates whether the domain name is an Alibaba Cloud domain name.
     shared_ptr<bool> aliDomain_ {};
     shared_ptr<DescribeDomainInfoResponseBody::AvailableTtls> availableTtls_ {};
-    // The time when the domain name was created.
+    // The creation time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mmZ.
     shared_ptr<string> createTime_ {};
     shared_ptr<DescribeDomainInfoResponseBody::DnsServers> dnsServers_ {};
     // The ID of the domain name.
     shared_ptr<string> domainId_ {};
-    // The status of the logging feature.
+    // The status of the log switch.
     shared_ptr<string> domainLoggingSwitchStatus_ {};
     // The domain name.
     shared_ptr<string> domainName_ {};
@@ -443,46 +452,43 @@ namespace Models
     shared_ptr<string> groupId_ {};
     // The name of the domain name group.
     shared_ptr<string> groupName_ {};
-    // Indicates whether blackhole filtering is activated for the domain name.
+    // Indicates whether the domain name is under blackhole filtering.
     shared_ptr<bool> inBlackHole_ {};
-    // Indicates whether the domain name is being scrubbed.
+    // Indicates whether the domain name is under traffic scrubbing.
     shared_ptr<bool> inClean_ {};
+    // The time when the subscription instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
+    shared_ptr<string> instanceEndTime_ {};
     // The ID of the Alibaba Cloud DNS instance.
     shared_ptr<string> instanceId_ {};
-    // The type of the DNS request source line.
+    // The type of the source line for DNS resolution requests.
     shared_ptr<string> lineType_ {};
     // The minimum TTL.
     shared_ptr<int64_t> minTtl_ {};
-    // The Punycode for the Chinese domain name.
+    // The Punycode of the domain name. This parameter is returned only for Chinese domain names.
     shared_ptr<string> punyCode_ {};
-    // The list of DNS request source lines in a tree structure.
+    // The tree-structured list of source lines for DNS resolution requests.
     shared_ptr<string> recordLineTreeJson_ {};
     shared_ptr<DescribeDomainInfoResponseBody::RecordLines> recordLines_ {};
     // Indicates whether the line is a regional line.
     shared_ptr<bool> regionLines_ {};
-    // The remarks.
+    // The remark.
     shared_ptr<string> remark_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // Indicates whether secondary DNS is supported.
+    // Indicates whether secondary DNS is allowed.
     shared_ptr<bool> slaveDns_ {};
-    // Indicates whether the queried domain is a hosted subdomain. Valid values:
-    // 
+    // Indicates whether the queried domain name is a hosted subdomain. Valid values:
     // - true
-    // 
     // - false
     shared_ptr<bool> subDomain_ {};
     // The edition ID of Alibaba Cloud DNS. Valid values:
-    // 
-    // - version_enterprise_advanced: Ultimate Edition
-    // 
-    // - version_personal: Personal Edition
-    // 
-    // - mianfei: Free Edition
+    // - version_enterprise_advanced: Enterprise Ultimate Edition.
+    // - version_personal: Personal Edition.
+    // - mianfei: Free Edition.
     shared_ptr<string> versionCode_ {};
-    // The name of the Alibaba Cloud DNS edition.
+    // The edition name of Alibaba Cloud DNS.
     shared_ptr<string> versionName_ {};
   };
 

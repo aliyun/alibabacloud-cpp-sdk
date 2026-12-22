@@ -57,27 +57,23 @@ namespace Models
 
 
   protected:
-    // The domain name. Call [DescribeDomains](https://help.aliyun.com/document_detail/2357286.html) to obtain the domain name.
+    // The domain name. You can call [DescribeDomains](https://help.aliyun.com/document_detail/2357286.html) to obtain the domain name.
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
     // The language of the response. Valid values:
-    // 
-    // - zh: Chinese
-    // 
-    // - en: English
+    // - zh: Chinese.
+    // - en: English.
     // 
     // Default value: en.
     shared_ptr<string> lang_ {};
     // Specifies whether to return detailed attributes of the domain name. Valid values:
+    // - true: Returns detailed attributes.
+    // - false: Does not return detailed attributes.
     // 
-    // - true
+    // Default value: false. Detailed attributes are not returned.
     // 
-    // - false
-    // 
-    // The default value is false.
-    // 
-    // If you set this parameter to **true**, the response includes the following parameters: lineType, minTtl, recordLineTreeJson, recordLines, lineCode, lineDisplayName, lineName, regionLines, and slaveDns.
+    // If the value is set to **true**, the following data is returned: lineType, minTtl, recordLineTreeJson, recordLines, lineCode, lineDisplayName, lineName, regionLines, and slaveDns.
     shared_ptr<bool> needDetailAttributes_ {};
   };
 

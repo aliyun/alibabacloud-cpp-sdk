@@ -185,12 +185,12 @@ namespace Models
   protected:
     // The current page number.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of logs returned on the current page.
+    // The number of log entries returned in the current query.
     shared_ptr<int64_t> pageSize_ {};
     shared_ptr<DescribeRecordLogsResponseBody::RecordLogs> recordLogs_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of logs.
+    // The total number of log entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

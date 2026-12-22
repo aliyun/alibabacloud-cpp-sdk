@@ -84,19 +84,19 @@ namespace Models
 
 
   protected:
-    // The source of the DNS requests.
+    // The source of the resolution request.
     shared_ptr<string> accessLines_ {};
-    // The ID of the primary address pool collection.
+    // The ID of the primary address pool set.
     shared_ptr<string> defaultAddrPoolId_ {};
-    // The ID of the failover address pool collection.
+    // The ID of the failover address pool set.
     shared_ptr<string> failoverAddrPoolId_ {};
     // The language.
     shared_ptr<string> lang_ {};
-    // The ID of the access policy.
+    // The policy ID.
     // 
     // This parameter is required.
     shared_ptr<string> strategyId_ {};
-    // The name of the access policy.
+    // The policy name.
     shared_ptr<string> strategyName_ {};
   };
 

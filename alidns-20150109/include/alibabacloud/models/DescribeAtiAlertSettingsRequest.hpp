@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The token that ensures the idempotence of the request. Generate a unique value from your client. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length.
+    // Ensures the idempotence of the request. You can generate the value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
     shared_ptr<string> clientToken_ {};
   };
 

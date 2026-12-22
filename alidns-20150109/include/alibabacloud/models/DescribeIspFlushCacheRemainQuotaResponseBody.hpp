@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
+    // The remaining cache refresh quota for the telecommunications service provider.
     shared_ptr<int32_t> telecomRemainQuota_ {};
   };
 

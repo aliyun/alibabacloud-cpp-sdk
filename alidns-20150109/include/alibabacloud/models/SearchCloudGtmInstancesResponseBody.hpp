@@ -316,15 +316,15 @@ namespace Models
 
   protected:
     shared_ptr<SearchCloudGtmInstancesResponseBody::Instances> instances_ {};
-    // The number of the returned page. The value starts from **1**. The default value is **1**.
+    // The number of the current page. Pages start from **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries returned per page. The maximum value is 100. The default value is 20.
+    // The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of instances found.
+    // The total number of instances returned.
     shared_ptr<int32_t> totalItems_ {};
-    // The total number of pages.
+    // The total number of pages returned.
     shared_ptr<int32_t> totalPages_ {};
   };
 

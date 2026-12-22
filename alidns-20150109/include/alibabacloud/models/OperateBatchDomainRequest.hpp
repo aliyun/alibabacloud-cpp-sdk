@@ -147,35 +147,35 @@ namespace Models
     protected:
       // The domain name.
       // 
-      // > A single request can contain up to 200 entries. Exceeding this limit may cause the request to fail due to the HTTP request header size limit.
+      // > For the data submitted by the user, N starts from 1, and a maximum of 200 data entries are supported. Do not exceed 200 data entries due to HTTP request header limits.
       // 
       // This parameter is required.
       shared_ptr<string> domain_ {};
-      // The resolution line. Default value: default.
+      // The source of the DNS resolution request. Default value: default.
       shared_ptr<string> line_ {};
-      // The new host record. This parameter is used only for modification operations and is for internal use only.
+      // The new host record. This parameter is used only for modification operations and is not supported for external users.
       shared_ptr<string> newRr_ {};
-      // The new record type. This parameter is used only for modification operations and is for internal use only.
+      // The new record type code. This parameter is used only for modification operations and is not supported for external users.
       shared_ptr<string> newType_ {};
-      // The new record value. This parameter is used only for modification operations and is for internal use only.
+      // The new record value. This parameter is used only for modification operations and is not supported for external users.
       shared_ptr<string> newValue_ {};
-      // The MX priority.
+      // The priority of the MX record.
       // 
-      // This parameter is required if the record type is MX. Default value: 10.
+      // Required when the record type is MX. Default value: 10.
       shared_ptr<int32_t> priority_ {};
       // The host record.
       // 
-      // > This parameter is required when `Type` is **RR_ADD** or **RR_DEL**.
+      // > Required when the batch operation type is **RR_ADD** or **RR_DEL**.
       shared_ptr<string> rr_ {};
-      // The TTL, in seconds. Default value: ***600***.
+      // The effective period. Unit: seconds. Default value: ***600***.
       shared_ptr<int32_t> ttl_ {};
-      // The record type. Examples: A, AAAA, TXT, MX, and CNAME.
+      // The type of the DNS record. Examples: A, AAAA, TXT, MX, and CNAME.
       // 
-      // > This parameter is required when `Type` is **RR_ADD** or **RR_DEL**.
+      // > Required when the batch operation type is **RR_ADD** or **RR_DEL**.
       shared_ptr<string> type_ {};
-      // The record value.
+      // The value of the DNS record.
       // 
-      // > This parameter is required when `Type` is **RR_ADD** or **RR_DEL**.
+      // > Required when the batch operation type is **RR_ADD** or **RR_DEL**.
       shared_ptr<string> value_ {};
     };
 
@@ -205,27 +205,22 @@ namespace Models
 
 
   protected:
-    // The data for the batch operation.
+    // The data submitted by the user. A maximum of 200 data entries are supported.
     // 
     // This parameter is required.
     shared_ptr<vector<OperateBatchDomainRequest::DomainRecordInfo>> domainRecordInfo_ {};
-    // The response language. Valid values:
+    // The language of the response. Valid values:
+    // - zh: Chinese.
+    // - en: English.
     // 
-    // - zh: Chinese
-    // 
-    // - en: English
-    // 
-    // Default value: zh
+    // Default value: zh.
     shared_ptr<string> lang_ {};
-    // The batch operation type. Valid values:
+    // The type of the batch operation. Valid values:
     // 
     // - **DOMAIN_ADD**: adds domain names in batches.
-    // 
     // - **DOMAIN_DEL**: deletes domain names in batches.
-    // 
     // - **RR_ADD**: adds DNS records in batches.
-    // 
-    // - **RR_DEL**: deletes DNS records in batches. This operation deletes DNS records that match the conditions specified by `Rr`, `Value`, or both. If you do not specify `Rr` and `Value`, all DNS records for the specified domain name are deleted.
+    // - **RR_DEL**: deletes DNS records in batches. This operation deletes DNS records that meet the N.RR, N.VALUE, or N.RR&N.VALUE conditions. If neither N.RR nor N.VALUE is specified, all DNS records under the domain name specified by DomainRecordInfo.N.Domain are deleted.
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

@@ -103,10 +103,15 @@ namespace Models
 
 
     protected:
+      // The source IP address of the threat request.
       shared_ptr<string> sourceIp_ {};
+      // The accessed threat subdomain.
       shared_ptr<string> subDomain_ {};
+      // The identified threat level.
       shared_ptr<string> threatLevel_ {};
+      // The time when the threat request occurred. The time is displayed in UTC+8. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> threatTime_ {};
+      // The identified threat type.
       shared_ptr<string> threatType_ {};
     };
 
@@ -150,10 +155,15 @@ namespace Models
 
 
   protected:
+    // The list of public DNS threat logs.
     shared_ptr<vector<DescribePdnsThreatLogsResponseBody::Logs>> logs_ {};
+    // The page number of the returned results.
     shared_ptr<int64_t> pageNumber_ {};
+    // The number of entries returned per page.
     shared_ptr<int64_t> pageSize_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // The total number of entries that match the query conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

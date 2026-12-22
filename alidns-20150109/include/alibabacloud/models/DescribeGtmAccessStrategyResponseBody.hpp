@@ -274,66 +274,59 @@ namespace Models
 
 
   protected:
-    // The switchover policy for the address pool groups:
+    // The switchover policy for address pool groups. Valid values:
     // 
-    // - **AUTO**: Automatic switchover
-    // 
-    // - **DEFAULT**: Primary address pool group
-    // 
-    // - **FAILOVER**: Secondary address pool group
+    // - **AUTO**: automatic switchover
+    // - **DEFAULT**: primary address pool group
+    // - **FAILOVER**: secondary address pool group
     shared_ptr<string> accessMode_ {};
     // The access status. Valid values:
     // 
-    // - **DEFAULT**: Normal. Access requests are routed to the primary address pool group.
-    // 
-    // - **FAILOVER**: Abnormal. Access requests are routed to the secondary address pool group.
+    // - **DEFAULT**: Accesses the primary address pool group, which indicates a normal status.
+    // - **FAILOVER**: Accesses the secondary address pool group, which indicates an abnormal status.
     shared_ptr<string> accessStatus_ {};
     // The health check status of the primary address pool group. Valid values:
     // 
-    // - **OPEN**: Enabled
-    // 
-    // - **CLOSE**: Disabled
-    // 
-    // - **UNCONFIGURED**: Not configured
+    // - **OPEN**: enabled
+    // - **CLOSE**: disabled
+    // - **UNCONFIGURED**: not configured
     shared_ptr<string> defaultAddrPoolMonitorStatus_ {};
     // The name of the primary address pool group.
     shared_ptr<string> defaultAddrPoolName_ {};
     // The availability status of the primary address pool group. Valid values:
     // 
-    // - **AVAILABLE**: The address pool group is available.
-    // 
-    // - **NOT_AVAILABLE**: The address pool group is unavailable.
+    // - **AVAILABLE**: available
+    // - **NOT_AVAILABLE**: unavailable
     shared_ptr<string> defaultAddrPoolStatus_ {};
-    // The ID of the primary address pool group.
+    // The ID of the secondary address pool group.
     shared_ptr<string> defultAddrPoolId_ {};
-    // The ID of the secondary address pool group. If no secondary address pool group is configured, **EMPTY** is returned.
+    // The ID of the secondary address pool group. If no secondary address pool group is configured, the value **EMPTY** is returned.
     shared_ptr<string> failoverAddrPoolId_ {};
     // The health check status of the secondary address pool group. Valid values:
     // 
-    // - **OPEN**: Enabled
-    // 
-    // - **CLOSE**: Disabled
-    // 
-    // - **UNCONFIGURED**: Not configured
+    // - **OPEN**: enabled
+    // - **CLOSE**: disabled
+    // - **UNCONFIGURED**: not configured
     shared_ptr<string> failoverAddrPoolMonitorStatus_ {};
     // The name of the secondary address pool group.
     shared_ptr<string> failoverAddrPoolName_ {};
     // The availability status of the secondary address pool group. Valid values:
     // 
-    // - **AVAILABLE**: The address pool group is available.
-    // 
-    // - **NOT_AVAILABLE**: The address pool group is unavailable.
+    // - **AVAILABLE**: available
+    // - **NOT_AVAILABLE**: unavailable
     shared_ptr<string> failoverAddrPoolStatus_ {};
-    // The ID of the associated Global Traffic Manager (GTM) instance.
+    // The associated GTM instance ID.
     shared_ptr<string> instanceId_ {};
     shared_ptr<DescribeGtmAccessStrategyResponseBody::Lines> lines_ {};
-    // The unique request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The policy ID.
     shared_ptr<string> strategyId_ {};
-    // The policy mode. SELF_DEFINED indicates a custom policy.
+    // The policy mode. Valid values:
+    // 
+    // - **SELF_DEFINED**: custom
     shared_ptr<string> strategyMode_ {};
-    // The name of the access policy.
+    // The access policy name.
     shared_ptr<string> strategyName_ {};
   };
 

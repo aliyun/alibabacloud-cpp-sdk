@@ -305,13 +305,13 @@ namespace Models
 
   protected:
     shared_ptr<DescribeGtmInstancesResponseBody::GtmInstances> gtmInstances_ {};
-    // The page number of the returned page.
+    // The current page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries returned on each page.
+    // The paging settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique ID of the request.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of items.
+    // The total number of entries.
     shared_ptr<int32_t> totalItems_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalPages_ {};

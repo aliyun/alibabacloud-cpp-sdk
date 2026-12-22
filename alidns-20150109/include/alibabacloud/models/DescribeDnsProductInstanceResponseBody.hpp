@@ -402,84 +402,68 @@ namespace Models
     // 
     // - false: Auto-renewal is disabled.
     shared_ptr<bool> autoRenewal_ {};
-    // The number of times the domain name can be changed for the paid DNS instance. This parameter is available for the Custom Edition.
+    // The number of times the domain name bound to the paid DNS instance can be changed. This parameter is applicable to users of the Custom Edition.
     shared_ptr<int64_t> bindCount_ {};
-    // The number of domain names that can be attached to the paid DNS instance. This parameter is available for the Personal and Ultimate editions.
+    // The number of domain names that can be bound to the paid DNS instance. This parameter is applicable to users of the Personal Edition and Enterprise Ultimate Edition.
     shared_ptr<int64_t> bindDomainCount_ {};
-    // The number of domain names that are attached to the paid DNS instance. This parameter is available for the Personal and Ultimate editions.
+    // The number of domain names that are bound to the paid DNS instance. This parameter is applicable to users of the Personal Edition and Enterprise Ultimate Edition.
     shared_ptr<int64_t> bindDomainUsedCount_ {};
-    // The number of times the domain name has been changed for the paid DNS instance. This parameter is available for the Custom Edition.
+    // The number of times the domain name bound to the paid DNS instance has been changed. This parameter is applicable to users of the Custom Edition.
     shared_ptr<int64_t> bindUsedCount_ {};
-    // The DDoS protection bandwidth. Unit: Gbit/s.
+    // The DNS protection traffic. Unit: Gbit/s.
     shared_ptr<int64_t> DDosDefendFlow_ {};
-    // The DDoS protection capacity in queries per second (QPS). The unit is 10,000 QPS. This parameter is available for the Custom Edition.
+    // The DNS protection queries per second (QPS). Unit: 10,000 QPS. This parameter is applicable to users of the Custom Edition.
     shared_ptr<int64_t> DDosDefendQuery_ {};
-    // The Server Load Balancer (SLB) capacity. This is the number of IP addresses that can be configured for a domain name on a single line.
+    // The load balancing capacity, which indicates the number of IP addresses supported for a single domain name and a single line.
     shared_ptr<int64_t> dnsSLBCount_ {};
     // The DNS security level. Valid values:
-    // 
-    // - no: Not required
-    // 
-    // - basic: Basic DNS attack protection
-    // 
-    // - advanced: Advanced DNS attack protection
+    // - no: None.
+    // - basic: Basic protection against DNS attacks.
+    // - advanced: Best-effort protection against DNS attacks.
     shared_ptr<string> dnsSecurity_ {};
     shared_ptr<DescribeDnsProductInstanceResponseBody::DnsServers> dnsServers_ {};
-    // The attached domain name.
+    // The bound domain name.
     // 
-    // If this parameter is empty, no domain name is attached.
+    // If this parameter is empty, no domain name is bound.
     shared_ptr<string> domain_ {};
-    // The type of the instance:
-    // 
-    // - PUBLIC: An instance for an authoritative domain name.
-    // 
-    // - CACHE: An instance for a recursive DNS proxy.
+    // The instance type. Valid values:
+    // - PUBLIC: authoritative hosted domain name instance
+    // - CACHE: authoritative proxy domain name instance
     shared_ptr<string> domainType_ {};
-    // The time when the instance expires.
+    // The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
     shared_ptr<string> endTime_ {};
-    // The time when the instance expires. This is a UNIX timestamp.
+    // The time when the instance expires. The value is a UNIX timestamp.
     shared_ptr<int64_t> endTimestamp_ {};
-    // Indicates whether Global Server Load Balancer (GSLB) is allowed.
+    // Indicates whether Global Server Load Balancing (GSLB) is enabled.
     // 
-    // - true: Allowed
+    // - true: GSLB is enabled.
     // 
-    // - false: Not allowed
+    // - false: GSLB is disabled.
     shared_ptr<bool> gslb_ {};
-    // The carrier line from which the DNS request was initiated. Valid values:
+    // The list of ISP lines for DNS resolution requests.
     // 
     // - China Telecom
-    // 
     // - China Mobile
-    // 
     // - China Unicom
-    // 
-    // - China Education and Research Network
-    // 
-    // - China Broadcasting Network
-    // 
-    // - Dr. Peng Group
+    // - China Education and Research Network (CERNET)
+    // - China Broadnet
+    // - Dr. Peng Telecom&Media Group
     shared_ptr<string> ISPLines_ {};
-    // The carrier line and province from which the DNS request was initiated. Valid values:
-    // 
-    // - China Telecom (by province)
-    // 
-    // - China Mobile (by province)
-    // 
-    // - China Unicom (by province)
-    // 
-    // - China Education and Research Network (by province)
+    // The list of ISP regional lines for DNS resolution requests.
+    // - China Telecom (province)
+    // - China Mobile (province)
+    // - China Unicom (province)
+    // - CERNET (province)
     shared_ptr<string> ISPRegionLines_ {};
-    // Indicates whether the domain name is in a blackhole filtering status.
+    // The blackhole filtering status of the domain name.
     // 
-    // - true: The domain name is in a blackhole filtering status.
+    // - true: The domain name is under blackhole filtering.
     // 
-    // - false: The domain name is not in a blackhole filtering status.
+    // - false: The domain name is not under blackhole filtering.
     shared_ptr<bool> inBlackHole_ {};
-    // Indicates whether the domain name is undergoing traffic scrubbing.
-    // 
-    // - true: Traffic scrubbing is in progress.
-    // 
-    // - false: Traffic scrubbing is not in progress.
+    // The traffic scrubbing status of the domain name.
+    // - true: The domain name is under traffic scrubbing.
+    // - false: The domain name is not under traffic scrubbing.
     shared_ptr<bool> inClean_ {};
     // The ID of the Alibaba Cloud DNS instance.
     shared_ptr<string> instanceId_ {};
@@ -487,41 +471,37 @@ namespace Models
     shared_ptr<int64_t> monitorFrequency_ {};
     // The number of monitoring nodes.
     shared_ptr<int64_t> monitorNodeCount_ {};
-    // The number of monitoring jobs.
+    // The number of monitoring tasks.
     shared_ptr<int64_t> monitorTaskCount_ {};
-    // The DDoS protection bandwidth for regions outside China. Unit: Gbit/s.
+    // The overseas DNS protection traffic. Unit: Gbit/s.
     shared_ptr<int64_t> overseaDDosDefendFlow_ {};
-    // The line for regions outside China.
+    // The overseas lines.
     shared_ptr<string> overseaLine_ {};
     // The billing method.
     shared_ptr<string> paymentType_ {};
-    // Indicates whether regional lines are used.
+    // Indicates whether regional lines are supported.
     // 
-    // - true: Regional lines are used.
+    // - true: Regional lines are supported.
     // 
-    // - false: Regional lines are not used.
+    // - false: Regional lines are not supported.
     shared_ptr<bool> regionLines_ {};
-    // The unique ID of the request.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // The search engine line. Valid values:
-    // 
+    // The list of search engine lines for DNS resolution requests.
     // - Google
-    // 
     // - Baidu
-    // 
     // - Bing
-    // 
     // - Youdao
     shared_ptr<string> searchEngineLines_ {};
-    // The time when the instance was purchased.
+    // The purchase time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
     shared_ptr<string> startTime_ {};
-    // The time when the instance was purchased. This is a UNIX timestamp.
+    // The purchase time of the instance. The value is a timestamp.
     shared_ptr<int64_t> startTimestamp_ {};
-    // The number of subdomain levels.
+    // The subdomain level.
     shared_ptr<int64_t> subDomainLevel_ {};
-    // The minimum Time to Live (TTL) value. Unit: seconds.
+    // The minimum time-to-live (TTL) value. Unit: seconds.
     shared_ptr<int64_t> TTLMinValue_ {};
-    // The number of URL forwards.
+    // The number of URL forwarding records.
     shared_ptr<int64_t> URLForwardCount_ {};
     // The code of the Alibaba Cloud DNS edition.
     shared_ptr<string> versionCode_ {};

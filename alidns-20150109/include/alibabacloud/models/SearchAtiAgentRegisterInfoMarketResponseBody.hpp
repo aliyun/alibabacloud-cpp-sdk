@@ -331,19 +331,19 @@ namespace Models
 
 
     protected:
-      // The unauthorized operation that was attempted.
+      // The unauthorized action that was attempted.
       shared_ptr<string> authAction_ {};
-      // The display name of the authorization principal.
+      // The display name of the authorized principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The owner ID of the authorization principal.
+      // The ID of the authorized principal owner.
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The identity type.
       shared_ptr<string> authPrincipalType_ {};
-      // The encrypted diagnostic message.
+      // The encoded complete diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The reason for the authentication failure. Valid values:
-      // - ExplicitDeny: explicit deny.
-      // - ImplicitDeny: implicit deny.
+      // The cause of the authentication failure. Valid values:
+      // - ExplicitDeny: explicit denial
+      // - ImplicitDeny: implicit denial
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};
@@ -423,15 +423,15 @@ namespace Models
     // The details of the access denial. This field is returned only when RAM authentication fails.
     shared_ptr<SearchAtiAgentRegisterInfoMarketResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     shared_ptr<SearchAtiAgentRegisterInfoMarketResponseBody::Agents> agents_ {};
-    // The number of entries per batch query.
+    // The number of entries to return per query.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query.
+    // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
-    // The current page number. Minimum value: **1**. Default value: **1**.
+    // The page number. Pages start from page **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for the paged query. Settings: maximum value: **100**. Default value: **20**. This parameter controls paging behavior.
+    // The paging Settings for the number of entries returned per page in a paged query. Maximum value: **100**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
     // The total number of entries.
     shared_ptr<int32_t> totalItems_ {};

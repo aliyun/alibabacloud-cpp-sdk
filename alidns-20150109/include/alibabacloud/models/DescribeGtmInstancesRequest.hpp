@@ -84,15 +84,15 @@ namespace Models
 
 
   protected:
-    // The keyword for an exact match search by instance ID or instance name.
+    // The search keyword. Exact search by instance ID or instance name is supported.
     shared_ptr<string> keyword_ {};
     // The language.
     shared_ptr<string> lang_ {};
-    // Specifies whether to return detailed information. The default value is **false**.
+    // Specifies whether additional information is required. Default value: **false**.
     shared_ptr<bool> needDetailAttributes_ {};
-    // The page number. The value starts from **1**. The default value is **1**.
+    // The current page number. Pages start from **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page for a paged query. The maximum value is **100**. The default value is **20**.
+    // The paging settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};

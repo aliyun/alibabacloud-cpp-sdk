@@ -57,10 +57,15 @@ namespace Models
 
 
   protected:
+    // The ID of the cache refresh instance to modify.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The new name of the instance.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceName_ {};
+    // The language of the response. Valid values: zh: Chinese, en: English.
     shared_ptr<string> lang_ {};
   };
 

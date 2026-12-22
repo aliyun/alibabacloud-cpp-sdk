@@ -412,11 +412,11 @@ namespace Models
 
 
   protected:
-    // The page number of the returned page.
+    // The current page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries returned on each page.
+    // The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     shared_ptr<DescribeGtmAccessStrategiesResponseBody::Strategies> strategies_ {};
     // The total number of entries.

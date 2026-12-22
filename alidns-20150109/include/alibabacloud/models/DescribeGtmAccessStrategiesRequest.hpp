@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The ID of the instance.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
-    // The language of the response.
+    // The language.
     shared_ptr<string> lang_ {};
-    // The page number. The value starts from 1. The default value is 1.
+    // The current page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page. Maximum value: 100. Default value: 20.
+    // The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
   };
 

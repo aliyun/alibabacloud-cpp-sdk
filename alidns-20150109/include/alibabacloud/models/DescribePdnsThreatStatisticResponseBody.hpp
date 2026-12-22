@@ -106,11 +106,17 @@ namespace Models
 
 
     protected:
+      // The number of DoH threat requests.
       shared_ptr<int64_t> dohTotalCount_ {};
+      // The threat level.
       shared_ptr<string> threatLevel_ {};
+      // The threat type.
       shared_ptr<string> threatType_ {};
+      // The statistical timestamp. Unit: milliseconds.
       shared_ptr<int64_t> timestamp_ {};
+      // The total number of threat requests.
       shared_ptr<int64_t> totalCount_ {};
+      // The number of UDP threat requests.
       shared_ptr<int64_t> udpTotalCount_ {};
     };
 
@@ -133,7 +139,9 @@ namespace Models
 
 
   protected:
+    // The list of threat statistics data for Public DNS.
     shared_ptr<vector<DescribePdnsThreatStatisticResponseBody::Data>> data_ {};
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
   };
 

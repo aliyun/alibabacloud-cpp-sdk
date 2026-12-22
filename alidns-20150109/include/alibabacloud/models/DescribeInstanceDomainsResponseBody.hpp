@@ -87,9 +87,9 @@ namespace Models
 
 
     protected:
-      // The time when the instance was created.
+      // The time when the instance was created. The time is in UTC and follows the YYYY-MM-DDTHH:mmZ format.
       shared_ptr<string> createTime_ {};
-      // The UNIX timestamp that indicates when the instance was created.
+      // The time when the instance was created. The value is a UNIX timestamp.
       shared_ptr<int64_t> createTimestamp_ {};
       // The domain name.
       shared_ptr<string> domainName_ {};
@@ -142,13 +142,13 @@ namespace Models
 
 
   protected:
-    // A list of domain names attached to the instance.
+    // The list of domain names bound to the instance.
     shared_ptr<vector<DescribeInstanceDomainsResponseBody::InstanceDomains>> instanceDomains_ {};
-    // The page number. The value starts from **1**. Default: **1**.
+    // The page number. Pages start from **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Maximum value: **100**. Default value: **20**.
+    // The Settings for the number of entries per page in a paging query. Maximum value: **100**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The total number of entries.
     shared_ptr<int32_t> totalItems_ {};

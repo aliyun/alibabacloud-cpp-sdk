@@ -116,21 +116,21 @@ namespace Models
 
 
     protected:
-      // The request count.
+      // The number of requests.
       shared_ptr<int64_t> count_ {};
       // The domain name.
       shared_ptr<string> domainName_ {};
-      // The DNS query protocol.
+      // The protocol type of the DNS resolution query request:
       // 
       // - UDP
       // 
       // - TCP
       shared_ptr<string> protocol_ {};
-      // The query type.
+      // The request record type.
       shared_ptr<string> qtype_ {};
-      // The success rate or ratio.
+      // The success rate or proportion.
       shared_ptr<int64_t> ratio_ {};
-      // The timestamp of the data point in milliseconds.
+      // The statistical timestamp. Unit: milliseconds.
       shared_ptr<int64_t> timestamp_ {};
       // The zone name.
       shared_ptr<string> zoneName_ {};
@@ -155,9 +155,9 @@ namespace Models
 
 
   protected:
-    // An array of data objects.
+    // The list of returned data.
     shared_ptr<vector<DescribeInterAuthStatisticsHistoryResponseBody::Data>> data_ {};
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

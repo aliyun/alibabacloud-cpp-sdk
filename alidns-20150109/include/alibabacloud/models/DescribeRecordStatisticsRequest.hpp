@@ -106,7 +106,7 @@ namespace Models
     // 
     // - en: English
     shared_ptr<string> lang_ {};
-    // The host record. For example, to resolve www\\.example.com, set this parameter to www.
+    // The host record. For example, to resolve www\.example.com, set this parameter to www.
     // 
     // This parameter is required.
     shared_ptr<string> rr_ {};

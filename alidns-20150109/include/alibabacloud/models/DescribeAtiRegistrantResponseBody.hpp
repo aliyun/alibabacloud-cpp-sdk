@@ -143,19 +143,19 @@ namespace Models
 
 
     protected:
-      // The unauthorized operation that was attempted.
+      // The unauthorized action that was attempted.
       shared_ptr<string> authAction_ {};
-      // The display name of the authorization principal.
+      // The display name of the authorized principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The owner ID of the authorization principal.
+      // The ID of the owner of the authorized principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The identity type.
       shared_ptr<string> authPrincipalType_ {};
-      // The encrypted complete diagnostic message.
+      // The encoded complete diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The reason for the authentication failure. Valid values:
-      // - ExplicitDeny: explicit deny.
-      // - ImplicitDeny: implicit deny.
+      // The cause of the authentication failure. Valid values:
+      // - ExplicitDeny: Explicit denial.
+      // - ImplicitDeny: Implicit denial.
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};
@@ -286,35 +286,35 @@ namespace Models
     shared_ptr<string> cc_ {};
     // The city. Default value: Hangzhou.
     shared_ptr<string> city_ {};
-    // The creation time (UNIX timestamp).
+    // The creation time (timestamp).
     shared_ptr<string> createTimestamp_ {};
-    // The document number of the registrant. The number can be up to 50 characters in length.
+    // The identity document number of the registrant. The number can be up to 50 characters in length.
     shared_ptr<string> documentCode_ {};
-    // The document type of the registrant. For more information, see the appendix on document types.
+    // The type of the identity document of the registrant. For more information, see the appendix for identity document types.
     shared_ptr<string> documentType_ {};
-    // The email address. The address can be up to 300 characters in length.
+    // The email address. The email address can be up to 300 characters in length.
     shared_ptr<string> email_ {};
     // The name of the registrant. The name can be up to 255 characters in length.
     shared_ptr<string> name_ {};
-    // The phone number of the registrant. The number can be up to 128 characters in length. If the country is China and the number is not a mobile phone number, the area code must match the city.
+    // The phone number of the registrant. The phone number can be up to 128 characters in length. If the country is China, the area code for non-mobile phone numbers must match the city.
     shared_ptr<string> phone_ {};
     // The ID of the real-name verified registrant.
     shared_ptr<string> registrantId_ {};
-    // The reason why the real-name verification was rejected.
+    // The reason for real-name verification rejection.
     shared_ptr<string> rejectReason_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // The state or province.
+    // The province or state.
     shared_ptr<string> state_ {};
-    // The real-name verification status. Valid values:
+    // The real-name verification review status. Valid values:
     // 
-    // - Approved.
-    // - Under review.
-    // - Rejected.
+    // - Approved
+    // - Under review
+    // - Rejected
     shared_ptr<string> status_ {};
-    // The street address.
+    // The street.
     shared_ptr<string> street_ {};
-    // The update time (UNIX timestamp).
+    // The update time (timestamp).
     shared_ptr<string> updateTimestamp_ {};
   };
 

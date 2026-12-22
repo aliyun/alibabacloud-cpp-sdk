@@ -107,7 +107,7 @@ namespace Models
     // 
     // The default value is the current date.
     shared_ptr<string> endDate_ {};
-    // The keyword. The search is performed in \\`%KeyWord%\\` mode and is case-insensitive.
+    // The keyword. The search is performed in \`%KeyWord%\` mode and is case-insensitive.
     shared_ptr<string> keyword_ {};
     // The language of the response. Valid values:
     // 

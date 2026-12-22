@@ -96,22 +96,23 @@ namespace Models
   protected:
     // The language of the response. Valid values:
     // 
-    // - zh-CN: Chinese.
+    // - zh-CN: Chinese
     // 
-    // - en-US: English.
+    // - en-US: English
     shared_ptr<string> acceptLanguage_ {};
+    // The billing method of the instance.
     shared_ptr<string> chargeType_ {};
-    // A client token that is used to ensure the idempotence of the request. Generate a unique value on the client. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // The ID of the GTM instance.
+    // The GTM instance ID.
     shared_ptr<string> instanceId_ {};
-    // The name of the instance. This helps you identify the business purpose of the instance.
+    // The name of the instance, which helps identify the business purpose of the instance.
     shared_ptr<string> instanceName_ {};
-    // The page number. The value starts from **1**. The default value is **1**.
+    // The page number. Starting value: **1**. Default value: **1**.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page. The maximum value is **100**. The default value is **20**.
+    // The paging Settings for a paged query specify the number of entries per page. Maximum value: **100**. Default value: **20**.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};

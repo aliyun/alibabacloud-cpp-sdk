@@ -48,13 +48,11 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the global alert configuration was successfully updated. Valid values:
-    // 
-    // - `true`: The update was successful.
-    // 
-    // - `false`: The update failed.
+    // Indicates whether the global alert configuration was updated. Valid values:
+    // - true: The operation was successful.
+    // - false: The operation failed.
     shared_ptr<bool> success_ {};
   };
 

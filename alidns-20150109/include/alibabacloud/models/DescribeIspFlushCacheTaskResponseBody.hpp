@@ -150,9 +150,13 @@ namespace Models
 
 
         protected:
+          // The domain name of the DNS record.
           shared_ptr<string> name_ {};
+          // The value of the DNS record.
           shared_ptr<string> record_ {};
+          // The TTL of the DNS record, in seconds.
           shared_ptr<int64_t> ttl_ {};
+          // The type of the DNS record, such as an A record.
           shared_ptr<string> type_ {};
         };
 
@@ -189,9 +193,13 @@ namespace Models
 
 
       protected:
+        // The list of DNS records returned by the DNS node.
         shared_ptr<vector<DnsNodes::Answers>> answers_ {};
+        // The IP address of the DNS node.
         shared_ptr<string> nodeIp_ {};
+        // The name of the ISP to which the DNS node belongs.
         shared_ptr<string> spName_ {};
+        // The cache refresh status of the DNS node.
         shared_ptr<string> status_ {};
       };
 
@@ -214,7 +222,9 @@ namespace Models
 
 
     protected:
+      // The list of DNS node refresh results in the region.
       shared_ptr<vector<FlushCacheResults::DnsNodes>> dnsNodes_ {};
+      // The province to which the DNS node belongs.
       shared_ptr<string> province_ {};
     };
 
@@ -294,15 +304,25 @@ namespace Models
 
 
   protected:
+    // The time when the task was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
     shared_ptr<string> createTime_ {};
+    // The timestamp of the task creation time in milliseconds.
     shared_ptr<int64_t> createTimestamp_ {};
+    // The domain name refreshed by the task.
     shared_ptr<string> domainName_ {};
+    // The list of cache refresh results returned by region.
     shared_ptr<vector<DescribeIspFlushCacheTaskResponseBody::FlushCacheResults>> flushCacheResults_ {};
+    // The ID of the cache refresh instance to which the task belongs.
     shared_ptr<string> instanceId_ {};
+    // The name of the cache refresh instance to which the task belongs.
     shared_ptr<string> instanceName_ {};
+    // The ISP refreshed by the task. A value of TELECOM indicates China Telecom.
     shared_ptr<string> isp_ {};
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
+    // The ID of the cache refresh task.
     shared_ptr<string> taskId_ {};
+    // The status of the task. Valid values: EXECUTING, SUCCESSFUL, and FAILED.
     shared_ptr<string> taskStatus_ {};
   };
 

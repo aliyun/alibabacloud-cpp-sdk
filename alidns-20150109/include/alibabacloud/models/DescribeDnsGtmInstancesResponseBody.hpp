@@ -137,13 +137,13 @@ namespace Models
 
 
       protected:
-        // The total number of DingTalk messages that were sent.
+        // The total number of sent DingTalk messages.
         shared_ptr<int32_t> dingtalkUsedCount_ {};
-        // The total number of emails that were sent.
+        // The total number of sent emails.
         shared_ptr<int32_t> emailUsedCount_ {};
-        // The total number of text messages that were sent.
+        // The total number of sent SMS messages.
         shared_ptr<int32_t> smsUsedCount_ {};
-        // The number of health check tasks that were created.
+        // The number of created probe tasks.
         shared_ptr<int32_t> taskUsedCount_ {};
       };
 
@@ -240,35 +240,28 @@ namespace Models
 
 
         protected:
-          // Indicates whether DingTalk notifications are configured. Valid values:
+          // Specifies whether DingTalk alert notifications are configured. Valid values:
           // 
-          // - true: configured
-          // 
-          // - false or null: not configured
+          // - true: configured.
+          // - false or null: not configured.
           shared_ptr<string> dingtalkNotice_ {};
-          // Indicates whether email notifications are configured. Valid values:
+          // Specifies whether email notifications are configured. Valid values:
           // 
-          // - true: configured
-          // 
-          // - false or null: not configured
+          // - true: configured.
+          // - false or null: not configured.
           shared_ptr<string> emailNotice_ {};
-          // The type of the alert event. Valid values:
+          // The alert event type. Valid values:
           // 
-          // - ADDR_ALERT: The address is unavailable.
-          // 
-          // - ADDR_RESUME: The address is restored.
-          // 
-          // - ADDR_POOL_GROUP_UNAVAILABLE: The address pool collection is unavailable.
-          // 
-          // - ADDR_POOL_GROUP_AVAILABLE: The address pool collection is restored.
-          // 
-          // - ACCESS_STRATEGY_POOL_GROUP_SWITCH: A switchover occurs between the primary and secondary address pools.
+          // - ADDR_ALERT: address unavailable
+          // - ADDR_RESUME: address recovered
+          // - ADDR_POOL_GROUP_UNAVAILABLE: address pool group unavailable
+          // - ADDR_POOL_GROUP_AVAILABLE: address pool group recovered
+          // - ACCESS_STRATEGY_POOL_GROUP_SWITCH: primary and secondary address pool switchover
           shared_ptr<string> noticeType_ {};
-          // Indicates whether text message notifications are configured. Valid values:
+          // Specifies whether SMS notifications are configured. Valid values:
           // 
-          // - true: configured
-          // 
-          // - false or null: not configured
+          // - true: configured.
+          // - false or null: not configured.
           shared_ptr<string> smsNotice_ {};
         };
 
@@ -350,33 +343,31 @@ namespace Models
       protected:
         // The alert notification methods.
         shared_ptr<vector<Config::AlertConfig>> alertConfig_ {};
-        // The alert contact group. The value is a JSON-formatted list of strings.
+        // The alert group. The value is a JSON array of strings.
         shared_ptr<string> alertGroup_ {};
-        // The type of the CNAME domain name used for access. Valid value:
+        // The CNAME access domain name type. Valid values:
         // 
-        // - PUBLIC: for Internet access
+        // - PUBLIC: public network.
         shared_ptr<string> cnameType_ {};
         // The name of the instance.
         shared_ptr<string> instanceName_ {};
-        // The method to access the instance over the Internet using a CNAME record. Valid values:
+        // The public CNAME access mode. Valid values:
         // 
-        // - CUSTOM: custom
-        // 
-        // - SYSTEM_ASSIGN: system-assigned (This feature is disabled.)
+        // - CUSTOM: custom.
+        // - SYSTEM_ASSIGN: system-assigned. This feature is disabled.
         shared_ptr<string> publicCnameMode_ {};
-        // The hostname for Internet access.
+        // The hostname for public network access.
         shared_ptr<string> publicRr_ {};
-        // The user\\"s service domain name that is accessible over the Internet.
+        // The public business domain name of the user.
         shared_ptr<string> publicUserDomainName_ {};
-        // The domain name used for Internet access.
+        // The domain name for public network access.
         shared_ptr<string> publicZoneName_ {};
-        // The mode of the access policy. Valid values:
+        // The access policy mode. Valid values:
         // 
-        // - LATENCY: latency-based
-        // 
-        // - GEO: geography-based
+        // - LATENCY: latency-based.
+        // - GEO: geolocation-based.
         shared_ptr<string> strategyMode_ {};
-        // The global TTL.
+        // The global time-to-live (TTL).
         shared_ptr<int32_t> ttl_ {};
       };
 
@@ -473,27 +464,27 @@ namespace Models
 
 
     protected:
-      // The configuration of the instance.
+      // The configuration information of the instance.
       shared_ptr<GtmInstances::Config> config_ {};
-      // The time when the instance was created.
+      // The creation time of the instance. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
       shared_ptr<string> createTime_ {};
-      // The timestamp that indicates when the instance was created.
+      // The creation timestamp.
       shared_ptr<int64_t> createTimestamp_ {};
-      // The time when the instance expires.
+      // The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
       shared_ptr<string> expireTime_ {};
-      // The timestamp that indicates when the instance expires.
+      // The UNIX timestamp of the time when the instance expires.
       shared_ptr<int64_t> expireTimestamp_ {};
       // The ID of the instance.
       shared_ptr<string> instanceId_ {};
-      // The billing method. Valid value:
+      // The billing method. Valid values:
       // 
-      // - Subscription
+      // - Subscription: subscription.
       shared_ptr<string> paymentType_ {};
       // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
-      // The total quota of text message notifications.
+      // The total number of SMS notifications.
       shared_ptr<int32_t> smsQuota_ {};
-      // The total number of health check tasks.
+      // The total number of probe tasks.
       shared_ptr<int32_t> taskQuota_ {};
       // The used quota.
       shared_ptr<GtmInstances::UsedQuota> usedQuota_ {};
@@ -548,13 +539,13 @@ namespace Models
 
 
   protected:
-    // The list of Global Traffic Manager (GTM) instances.
+    // The list of GTM instances.
     shared_ptr<vector<DescribeDnsGtmInstancesResponseBody::GtmInstances>> gtmInstances_ {};
-    // The number of the page returned. The value starts from **1**. Default value: **1**.
+    // The number of the current page. Pages start from **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Maximum value: 100. Default value: 20.
+    // The number of entries per page in a paging query. Maximum value: 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique request ID.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
     // The total number of entries.
     shared_ptr<int32_t> totalItems_ {};

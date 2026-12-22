@@ -94,9 +94,13 @@ namespace Models
 
 
     protected:
+      // The operation action. For example, ADD indicates creation.
       shared_ptr<string> action_ {};
+      // The time when the operation occurred. The time is in UTC+8. Format: yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> operateTime_ {};
+      // The type of the business resource involved in the operation.
       shared_ptr<string> type_ {};
+      // The content of the operation log.
       shared_ptr<string> content_ {};
     };
 
@@ -140,10 +144,15 @@ namespace Models
 
 
   protected:
+    // The list of operation logs for Public DNS.
     shared_ptr<vector<DescribePdnsOperateLogsResponseBody::Logs>> logs_ {};
+    // The page number of the returned result.
     shared_ptr<int64_t> pageNumber_ {};
+    // The number of entries returned on each page.
     shared_ptr<int64_t> pageSize_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // The total number of entries that match the query conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

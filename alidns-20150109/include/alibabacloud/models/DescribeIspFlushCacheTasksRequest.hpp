@@ -103,13 +103,21 @@ namespace Models
 
 
   protected:
+    // The sort order. Valid values: ASC for ascending order and DESC for descending order.
     shared_ptr<string> direction_ {};
+    // Filters tasks by the domain name to refresh.
     shared_ptr<string> domainName_ {};
+    // Filters tasks by the ID of the cache refresh instance.
     shared_ptr<string> instanceId_ {};
+    // Filters tasks by Internet service provider (ISP). Valid values: TELECOM (China Telecom).
     shared_ptr<string> isp_ {};
+    // The language of the returned information. Valid values: zh for Chinese and en for English.
     shared_ptr<string> lang_ {};
+    // The field by which to sort the task list. Valid values: CREATE_DATE.
     shared_ptr<string> orderBy_ {};
+    // The page number. Pages start from 1.
     shared_ptr<int32_t> pageNumber_ {};
+    // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
   };
 

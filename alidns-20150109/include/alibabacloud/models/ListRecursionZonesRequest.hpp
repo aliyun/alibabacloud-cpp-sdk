@@ -84,21 +84,21 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries to return for this request.
+    // The maximum number of entries to return for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token to start the next query.
+    // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
-    // The current page number. The value starts from **1**. The default value is **1**.
+    // The page number. Pages start from page **1**. Default value: **1**.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page for a paged query. The maximum value is 100. The default value is 20.
+    // The number of entries per page in the paging settings for a paged query. Maximum value: 100. Default value: 20.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The remarks.
+    // The remark.
     shared_ptr<string> remark_ {};
-    // The name of the zone.
+    // The name of the domain name zone.
     shared_ptr<string> zoneName_ {};
   };
 

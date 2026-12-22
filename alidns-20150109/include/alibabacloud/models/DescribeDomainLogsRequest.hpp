@@ -103,33 +103,30 @@ namespace Models
 
 
   protected:
-    // The ID of the domain name group. If you do not specify this parameter, all groups are queried.
+    // The ID of the domain name group. If this parameter is left empty, all groups are queried.
     shared_ptr<string> groupId_ {};
-    // The keyword for the query. A case-insensitive \\`contains\\` search is performed.
+    // The keyword. The search is performed in the "%KeyWord%" format and is case-insensitive.
     shared_ptr<string> keyWord_ {};
-    // The language of the request and response.
-    // 
+    // The language of the request and response messages.
     // - **zh**: Chinese
-    // 
     // - **en**: English
     // 
-    // The default value is **zh**.
+    // Default value: **zh**.
     shared_ptr<string> lang_ {};
-    // The number of the page to return. The value starts from **1**. The default value is **1**.
+    // The page number. Pages start from **1**. Default value: **1**.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries to return on each page. The maximum value is **100**. The default value is **20**.
+    // The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
     shared_ptr<int64_t> pageSize_ {};
-    // The start date. The format is **YYYY-MM-DD**.
+    // The start time. Format: **YYYY-MM-DD**.
     shared_ptr<string> startDate_ {};
-    // The type of content to query.
+    // The content type to query.
     // 
-    // - domain: domain name
+    // - domain: Domain name
+    // - slavedns: Secondary DNS
     // 
-    // - slavedns: secondary DNS
-    // 
-    // If you do not specify this parameter, all types are queried.
+    // If this parameter is left empty, all types are queried.
     shared_ptr<string> type_ {};
-    // The end date. The format is **YYYY-MM-DD**.
+    // The end time. Format: **YYYY-MM-DD**.
     shared_ptr<string> endDate_ {};
   };
 

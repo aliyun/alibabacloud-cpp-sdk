@@ -84,16 +84,27 @@ namespace Models
 
 
   protected:
+    // The CNAME access mode. Valid values: CUSTOM (custom), SYSTEM_ASSIGN (system-assigned).
+    // 
     // This parameter is required.
     shared_ptr<string> cnameMode_ {};
+    // The custom CNAME host record to be checked.
+    // 
     // This parameter is required.
     shared_ptr<string> cnameRr_ {};
+    // The CNAME access type. Valid values: PUBLIC (Internet-facing).
+    // 
     // This parameter is required.
     shared_ptr<string> cnameType_ {};
+    // The primary domain name used for CNAME access.
+    // 
     // This parameter is required.
     shared_ptr<string> cnameZone_ {};
+    // The ID of the GTM instance whose hostname is to be checked.
+    // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The language of the response. Valid values: zh for Chinese, en for English.
     shared_ptr<string> lang_ {};
   };
 

@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // An idempotency parameter.
+    // The idempotency parameter.
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};

@@ -192,7 +192,7 @@ namespace Models
       shared_ptr<int64_t> aggrTimestamp_ {};
       // The number of requests.
       shared_ptr<int64_t> count_ {};
-      // The domain name. Queries the transfer records of the specified domain name.
+      // The domain name, used to query the transfer records of a specified domain name.
       shared_ptr<string> domainName_ {};
       // The fluctuation rate.
       shared_ptr<int32_t> fluctuationValue_ {};
@@ -200,11 +200,11 @@ namespace Models
       shared_ptr<string> line_ {};
       // The value of the previous period.
       shared_ptr<int64_t> previousCount_ {};
-      // The protocol type of the DNS resolution query request. Valid values:
+      // The protocol type of the DNS query request. Valid values:
       // 
       // - UDP
       // 
-      // - TCP.
+      // - TCP
       shared_ptr<string> protocol_ {};
       // The request record type.
       shared_ptr<string> qtype_ {};
@@ -216,7 +216,7 @@ namespace Models
       shared_ptr<string> sourceIp_ {};
       // The ISP of the request source.
       shared_ptr<string> sourceIsp_ {};
-      // The source region for copying the image. If not specified, a random region is selected.
+      // The source region of the image to be copied. If this parameter is not specified, a region is randomly selected.
       shared_ptr<string> sourceRegion_ {};
       // The zone name.
       shared_ptr<string> zoneName_ {};
@@ -271,7 +271,7 @@ namespace Models
   protected:
     // The current page number.
     shared_ptr<int32_t> curPage_ {};
-    // The paginated data.
+    // The paged data.
     shared_ptr<vector<DescribeInterAuthStatisticsSummaryResponseBody::PageData>> pageData_ {};
     // The number of entries per page in a paged query. Maximum value: 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};

@@ -111,7 +111,9 @@ namespace Models
 
 
       protected:
+        // The total cache refresh quota available to the instance.
         shared_ptr<int32_t> instanceQuota_ {};
+        // The used cache refresh quota of the instance.
         shared_ptr<int32_t> instanceQuotaUsed_ {};
       };
 
@@ -177,13 +179,21 @@ namespace Models
 
 
     protected:
+      // The time when the instance expires. The time is in UTC and follows the yyyy-MM-ddTHH:mmZ format.
       shared_ptr<string> expireTime_ {};
+      // The UNIX timestamp in milliseconds when the instance expires.
       shared_ptr<int64_t> expireTimestamp_ {};
+      // The ID of the cache refresh instance.
       shared_ptr<string> instanceId_ {};
+      // The name of the cache refresh instance.
       shared_ptr<string> instanceName_ {};
+      // The ISP to which the instance belongs. Valid values: TELECOM.
       shared_ptr<string> isp_ {};
+      // The cache refresh quota information for the instance.
       shared_ptr<IspFlushCacheInstances::QuotaInfo> quotaInfo_ {};
+      // The instance status. Valid values: NORMAL for normal, EXHAUSTED for quota exhausted, and EXPIRED for expired.
       shared_ptr<string> status_ {};
+      // The version code of the plan associated with the instance.
       shared_ptr<string> versionCode_ {};
     };
 
@@ -234,11 +244,17 @@ namespace Models
 
 
   protected:
+    // The ISP cache refresh instances that match the query conditions.
     shared_ptr<vector<DescribeIspFlushCacheInstancesResponseBody::IspFlushCacheInstances>> ispFlushCacheInstances_ {};
+    // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
+    // The number of entries returned per page.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // The total number of entries that match the query conditions.
     shared_ptr<int32_t> totalItems_ {};
+    // The total number of pages that match the query conditions.
     shared_ptr<int32_t> totalPages_ {};
   };
 

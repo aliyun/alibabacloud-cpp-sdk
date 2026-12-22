@@ -352,40 +352,40 @@ namespace Models
 
 
   protected:
-    // The time when the disaster recovery plan was created.
+    // The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.
     shared_ptr<string> createTime_ {};
-    // The time when the disaster recovery plan was created. This value is a UNIX timestamp.
+    // The timestamp of the creation.
     shared_ptr<int64_t> createTimestamp_ {};
-    // The number of abnormal address pools.
+    // The number of faulty address pools.
     shared_ptr<int32_t> faultAddrPoolNum_ {};
     shared_ptr<DescribeGtmRecoveryPlanResponseBody::FaultAddrPools> faultAddrPools_ {};
-    // The time when the disaster recovery plan was last executed.
+    // The last execution time in UTC. The format is YYYY-MM-DDTHH:mmZ.
     shared_ptr<string> lastExecuteTime_ {};
-    // The time when the disaster recovery plan was last executed. This value is a UNIX timestamp.
+    // The timestamp of the last execution.
     shared_ptr<int64_t> lastExecuteTimestamp_ {};
-    // The time when the disaster recovery plan was last rolled back. The value is a string that represents a UNIX timestamp.
+    // The timestamp of the last rollback.
     shared_ptr<string> lastRollbackTime_ {};
-    // The time when the disaster recovery plan was last rolled back. This value is a UNIX timestamp.
+    // The timestamp of the last rollback.
     shared_ptr<int64_t> lastRollbackTimestamp_ {};
     // The name of the disaster recovery plan.
     shared_ptr<string> name_ {};
     // The ID of the disaster recovery plan.
     shared_ptr<int64_t> recoveryPlanId_ {};
-    // The remarks.
+    // The remark.
     shared_ptr<string> remark_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The status of the disaster recovery plan:
+    // The status of the disaster recovery plan. Valid values:
     // 
-    // - UNEXECUTED: The disaster recovery plan is not executed.
+    // - UNEXECUTED: The disaster recovery domain name is not executed.
     // 
-    // - EXECUTED: The disaster recovery plan is being executed.
+    // - EXECUTED: The disaster recovery domain name is executed.
     // 
-    // - ROLLED_BACK: The disaster recovery plan is being rolled back.
+    // - ROLLED_BACK: The disaster recovery plan is rolled back.
     shared_ptr<string> status_ {};
-    // The time when the disaster recovery plan was last updated.
+    // The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.
     shared_ptr<string> updateTime_ {};
-    // The time when the disaster recovery plan was last updated. This value is a UNIX timestamp.
+    // The timestamp of the update.
     shared_ptr<int64_t> updateTimestamp_ {};
   };
 

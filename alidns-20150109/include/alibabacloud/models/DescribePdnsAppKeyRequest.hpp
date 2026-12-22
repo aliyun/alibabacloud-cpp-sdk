@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The identifier of the Public DNS AppKey to query or manage.
     shared_ptr<string> appKeyId_ {};
+    // The verification code used to query the AppKey secret details.
     shared_ptr<string> authCode_ {};
+    // Specifies the language for the request and response. Valid values: zh for Chinese, en for English. Default value: zh.
     shared_ptr<string> lang_ {};
   };
 

@@ -117,17 +117,17 @@ namespace Models
 
 
     protected:
-      // The unauthorized operation that was attempted.
+      // The unauthorized action that was attempted.
       shared_ptr<string> authAction_ {};
-      // The display name of the authorization principal.
+      // The display name of the principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The owner ID of the authorization principal.
+      // The ID of the principal owner.
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The identity type.
       shared_ptr<string> authPrincipalType_ {};
-      // The encrypted complete diagnostic message.
+      // The encoded full diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The reason for the authentication failure. Valid values:
+      // The cause of the authentication failure. Valid values:
       // - ExplicitDeny: Explicit deny.
       // - ImplicitDeny: Implicit deny.
       shared_ptr<string> noPermissionType_ {};
@@ -161,11 +161,13 @@ namespace Models
 
 
   protected:
-    // The details about the access denial. This field is returned only when RAM authentication fails.
+    // The details of the access denial. This field is returned only when RAM authentication fails.
     shared_ptr<RevokeAtiAgentRegisterInfoResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values: `true`: The request was successful. `false`: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

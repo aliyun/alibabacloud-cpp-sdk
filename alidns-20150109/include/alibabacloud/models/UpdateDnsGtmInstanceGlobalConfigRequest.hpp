@@ -235,7 +235,7 @@ namespace Models
   protected:
     // The alert configurations.
     shared_ptr<vector<UpdateDnsGtmInstanceGlobalConfigRequest::AlertConfig>> alertConfig_ {};
-    // The alert contact group. The value is a JSON-formatted \\`List\\<string>\\`.
+    // The alert contact group. The value is a JSON-formatted \`List\<string>\`.
     shared_ptr<string> alertGroup_ {};
     // The type of the CNAME record. Valid value:
     // 

@@ -48,7 +48,10 @@ namespace Models
 
 
   protected:
+    // The language of the response. Valid values: zh for Chinese, en for English.
     shared_ptr<string> lang_ {};
+    // The ID of the cache refresh task to query.
+    // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};
   };

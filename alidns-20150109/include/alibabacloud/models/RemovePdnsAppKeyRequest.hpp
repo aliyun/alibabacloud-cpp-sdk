@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The ID of the Public DNS AppKey to query or manage.
     shared_ptr<string> appKeyId_ {};
+    // Specifies the language of the response.
     shared_ptr<string> lang_ {};
   };
 

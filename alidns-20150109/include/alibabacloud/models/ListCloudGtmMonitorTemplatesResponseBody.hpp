@@ -432,14 +432,14 @@ namespace Models
 
 
   protected:
-    // The number of the returned page. Pages start from 1. Default value: 1.
+    // The current page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries returned on each page. Maximum value: 100. Default value: 20.
+    // The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};
     shared_ptr<ListCloudGtmMonitorTemplatesResponseBody::Templates> templates_ {};
-    // The total number of health check templates.
+    // The total number of health probe templates returned.
     shared_ptr<int32_t> totalItems_ {};
     // The total number of pages returned.
     shared_ptr<int32_t> totalPages_ {};

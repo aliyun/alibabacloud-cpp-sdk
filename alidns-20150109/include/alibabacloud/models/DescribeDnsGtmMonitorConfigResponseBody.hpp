@@ -258,9 +258,9 @@ namespace Models
 
 
   protected:
-    // The time when the configuration was created.
+    // The creation time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
     shared_ptr<string> createTime_ {};
-    // The timestamp that indicates when the configuration was created.
+    // The creation timestamp.
     shared_ptr<int64_t> createTimestamp_ {};
     // The number of consecutive failures.
     shared_ptr<int32_t> evaluationCount_ {};
@@ -269,75 +269,53 @@ namespace Models
     shared_ptr<DescribeDnsGtmMonitorConfigResponseBody::IspCityNodes> ispCityNodes_ {};
     // The ID of the health check configuration.
     shared_ptr<string> monitorConfigId_ {};
-    // The extended information. The parameters vary by protocol.
+    // The extended information. This includes the parameters required for health checks of different protocols:
     // 
-    // - For HTTP and HTTPS:
+    // - HTTP(S):
     // 
-    //   - port: The health check port.
+    // 	- port: Health Check Port.
+    // 	- host: the host setting.
+    // 	- path: the URL path.
+    // 	- code: the return code threshold.
+    // 	- failureRate: the failure rate.
+    // 	- sni: specifies whether to enable SNI. This parameter applies only to the HTTPS protocol.
+    // 	    - true: enabled.
+    // 	    - false: disabled.
+    // 	- nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:
+    // 	    - IPV4
+    // 	    - IPV6
     // 
-    //   - host: The Host header.
+    // - PING:
     // 
-    //   - path: The URL path.
+    // 	- failureRate: the failure rate.
+    // 	- packetNum: the number of ping packets.
+    // 	- packetLossRate: the ping packet loss rate.
+    // 	- nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:
+    // 	    - IPV4
+    // 	    - IPV6
     // 
-    //   - code: The expected HTTP status code.
+    // - TCP:
     // 
-    //   - failureRate: The failure rate.
-    // 
-    //   - sni: Specifies whether to enable Server Name Indication (SNI). This parameter is valid only when the protocol is set to HTTPS.
-    // 
-    //     - true: enables SNI.
-    // 
-    //     - false: disables SNI.
-    // 
-    //   - nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.
-    // 
-    //     - IPV4
-    // 
-    //     - IPV6
-    // 
-    // - For PING:
-    // 
-    //   - failureRate: The failure rate.
-    // 
-    //   - packetNum: The number of ping packets.
-    // 
-    //   - packetLossRate: The packet loss rate.
-    // 
-    //   - nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.
-    // 
-    //     - IPV4
-    // 
-    //     - IPV6
-    // 
-    // - For TCP:
-    // 
-    //   - port: The health check port.
-    // 
-    //   - failureRate: The failure rate.
-    // 
-    //   - nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.
-    // 
-    //     - IPV4
-    // 
-    //     - IPV6
+    // 	- port: Health Check Port.
+    // 	- failureRate: the failure rate.
+    // 	- nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:
+    // 	    - IPV4
+    // 	    - IPV6
     shared_ptr<string> monitorExtendInfo_ {};
     // The health check protocol. Valid values:
     // 
     // - HTTP
-    // 
     // - HTTPS
-    // 
     // - PING
-    // 
     // - TCP
     shared_ptr<string> protocolType_ {};
-    // The unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The timeout period. Unit: milliseconds.
     shared_ptr<int32_t> timeout_ {};
-    // The time when the configuration was last updated.
+    // The update time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
     shared_ptr<string> updateTime_ {};
-    // The timestamp that indicates when the configuration was last updated.
+    // The update timestamp.
     shared_ptr<int64_t> updateTimestamp_ {};
   };
 

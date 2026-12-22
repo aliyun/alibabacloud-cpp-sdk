@@ -256,9 +256,9 @@ namespace Models
 
   protected:
     shared_ptr<DescribeSubDomainRecordsResponseBody::DomainRecords> domainRecords_ {};
-    // The page number. The value starts from **1**. Default value: **1**.
+    // The page number. Pages start from **1**. Default value: **1**.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of records returned on the current page.
+    // The number of DNS records returned in this query.
     shared_ptr<int64_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

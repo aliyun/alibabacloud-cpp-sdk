@@ -75,32 +75,29 @@ namespace Models
 
 
   protected:
-    // Specifies whether to forcefully attach the domain name.
-    // Valid values:
+    // Specifies whether to forcibly bind the domain name. Valid values:
     // 
-    // - **false**: No
+    // - **false**: No.
+    // - **true**: Yes.
     // 
-    // - **true**: Yes
-    // 
-    // The default value is **false**.
+    // Default value: **false**.
     shared_ptr<bool> force_ {};
-    // The ID of the Cloud DNS product.
-    // You can obtain the ID by calling [ListCloudGtmInstances](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-listcloudgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0).
+    // The ID of the Alibaba Cloud DNS instance.
+    // <props="china">You can obtain the ID by calling the [ListCloudGtmInstances](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-listcloudgtminstances) operation.
+    // <props="intl">You can obtain the ID by calling the [ListCloudGtmInstances ](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-listcloudgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0) operation.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The language of the request and response.
-    // Valid values:
+    // The language of the request and response. Valid values:
     // 
-    // - **zh**: Chinese
+    // - **zh**: Chinese.
+    // - **en**: English.
     // 
-    // - **en**: English
-    // 
-    // The default value is **zh**.
+    // Default value: **zh**.
     shared_ptr<string> lang_ {};
-    // The domain name that you want to attach. If you leave this parameter empty, the currently attached domain name is detached.
+    // The target domain name to bind. If this parameter is left empty, the domain name is unbound.
     shared_ptr<string> newDomain_ {};
-    // The client IP address.
+    // The IP address of the client.
     shared_ptr<string> userClientIp_ {};
   };
 

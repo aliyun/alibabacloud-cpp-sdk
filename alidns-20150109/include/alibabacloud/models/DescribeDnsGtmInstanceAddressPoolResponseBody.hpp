@@ -310,44 +310,39 @@ namespace Models
   protected:
     // The number of addresses in the address pool.
     shared_ptr<int32_t> addrCount_ {};
-    // The ID of the address pool.
+    // The address pool ID.
     shared_ptr<string> addrPoolId_ {};
     shared_ptr<DescribeDnsGtmInstanceAddressPoolResponseBody::Addrs> addrs_ {};
-    // The time when the address pool was created.
+    // The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.
     shared_ptr<string> createTime_ {};
-    // The time when the address pool was created. This value is a UNIX timestamp.
+    // The creation timestamp.
     shared_ptr<int64_t> createTimestamp_ {};
-    // The load balancing policy.
+    // The load balancing policy. Valid values:
     // 
     // - ALL_RR: Returns all addresses.
-    // 
-    // - RATIO: Returns addresses by weight.
+    // - RATIO: Returns addresses based on weights.
     shared_ptr<string> lbaStrategy_ {};
-    // The ID of the health check configuration.
+    // The monitoring configuration ID.
     shared_ptr<string> monitorConfigId_ {};
-    // The health check status of the address pool.
+    // The monitoring status. Valid values:
     // 
-    // - OPEN: Enabled
-    // 
-    // - CLOSE: Disabled
-    // 
-    // - UNCONFIGURED: Not configured
+    // - OPEN: Enabled.
+    // - CLOSE: Disabled.
+    // - UNCONFIGURED: Unconfigured.
     shared_ptr<string> monitorStatus_ {};
     // The name of the address pool.
     shared_ptr<string> name_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // The type of the address pool.
+    // The type of the address pool. Valid values:
     // 
-    // - IPV4: IPv4 address
-    // 
-    // - IPV6: IPv6 address
-    // 
-    // - DOMAIN: Domain name
+    // - IPV4: IPv4 address.
+    // - IPV6: IPv6 address.
+    // - DOMAIN: Domain name.
     shared_ptr<string> type_ {};
-    // The time when the address pool was last updated.
+    // The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.
     shared_ptr<string> updateTime_ {};
-    // The time when the address pool was last updated. This value is a UNIX timestamp.
+    // The update timestamp.
     shared_ptr<int64_t> updateTimestamp_ {};
   };
 

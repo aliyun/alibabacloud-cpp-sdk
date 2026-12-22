@@ -118,23 +118,25 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> agentDisplayName_ {};
-    // The endpoint domain name through which the agent provides services.
+    // The domain name of the endpoint that the agent uses to provide external services.
     // 
     // This parameter is required.
     shared_ptr<string> agentHost_ {};
+    // The subdomain of the agent endpoint. This is required only in shared domain name mode and is used to uniquely identify the agent under the shared parent domain name.
     shared_ptr<string> agentSubHost_ {};
     // The version of the agent.
     // 
     // This parameter is required.
     shared_ptr<string> agentVersion_ {};
-    // Provides idempotency. Within 3 minutes, the same value takes effect only once.
+    // Ensures idempotency. The same value takes effect only once within 3 minutes.
     shared_ptr<string> clientToken_ {};
+    // The domain name mode of the agent, which is used to determine the relationship between the access hostname and the identity hostname. In independent domain name mode, the two are the same. In shared domain name mode, an additional subdomain must be used as the identity hostname.
     shared_ptr<string> domainMode_ {};
     // The endpoint information of the agent.
     // 
     // This parameter is required.
     shared_ptr<string> endpointsShrink_ {};
-    // The ID of the verified registrant. Obtain this ID by invoking the identity verification API operation or from the ATS console.
+    // The ID of the real-name verified registrant. Obtain this ID by calling the real-name verification API operation or from the ATS console.
     // 
     // This parameter is required.
     shared_ptr<string> registrantId_ {};

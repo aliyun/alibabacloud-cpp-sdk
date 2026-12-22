@@ -316,15 +316,15 @@ namespace Models
 
   protected:
     shared_ptr<ListCloudGtmInstancesResponseBody::Instances> instances_ {};
-    // The page number. The value starts from **1**. The default value is **1**.
+    // The page number. Starting value: **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries returned on each page. The maximum value is 100. The default value is 20.
+    // The paging Settings for a paged query specify the number of entries per page. Maximum value: 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique ID of the request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The total number of instances.
     shared_ptr<int32_t> totalItems_ {};
-    // The total number of pages.
+    // The total number of pages returned.
     shared_ptr<int32_t> totalPages_ {};
   };
 

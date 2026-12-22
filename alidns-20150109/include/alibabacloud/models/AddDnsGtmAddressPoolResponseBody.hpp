@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> addrPoolId_ {};
     // The ID of the health check configuration.
     shared_ptr<string> monitorConfigId_ {};
-    // The unique request ID.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

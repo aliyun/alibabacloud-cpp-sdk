@@ -87,13 +87,13 @@ namespace Models
 
 
     protected:
-      // The average success ratio.
+      // The average success rate.
       shared_ptr<int64_t> avgSuccessRatio_ {};
-      // The change in the average success ratio compared to the previous statistical period.
+      // The trend of the average success rate.
       shared_ptr<int64_t> avgSuccessRatioTrend_ {};
-      // The total resolve count.
+      // The total number of resolutions.
       shared_ptr<int64_t> totalResolveCount_ {};
-      // The change in the total resolve count compared to the previous statistical period.
+      // The trend of the total number of resolutions.
       shared_ptr<int64_t> totalResolveCountTrend_ {};
     };
 
@@ -116,9 +116,9 @@ namespace Models
 
 
   protected:
-    // The statistical data.
+    // The list of request volume data.
     shared_ptr<DescribeInterAuthStatisticsGlobalOverviewResponseBody::Data> data_ {};
-    // The ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

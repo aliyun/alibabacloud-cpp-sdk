@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The IP address of the enterprise recursive gateway for public DNS.
     shared_ptr<string> ip_ {};
+    // Specifies the language of the request and response. Valid values: zh: Chinese. en: English. Default value: zh.
     shared_ptr<string> lang_ {};
   };
 

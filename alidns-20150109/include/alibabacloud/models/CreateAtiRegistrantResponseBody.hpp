@@ -123,19 +123,19 @@ namespace Models
 
 
     protected:
-      // The unauthorized operation that was attempted.
+      // The unauthorized action that is attempted.
       shared_ptr<string> authAction_ {};
-      // The display name of the authorization principal.
+      // The display name of the authorized principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The owner ID of the authorization principal.
+      // The ID of the owner of the authorized principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The identity type.
       shared_ptr<string> authPrincipalType_ {};
-      // The encrypted diagnostic message.
+      // The encoded diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The reason for the authentication failure. Valid values:
-      // - ExplicitDeny: explicit deny.
-      // - ImplicitDeny: implicit deny.
+      // The cause of the authentication failure. Valid values:
+      // - ExplicitDeny: Explicitly denied.
+      // - ImplicitDeny: Implicitly denied.
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};
@@ -190,19 +190,19 @@ namespace Models
   protected:
     // The details of the access denial. This field is returned only when RAM authentication fails.
     shared_ptr<CreateAtiRegistrantResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
-    // The creation time (timestamp).
+    // The creation time. The value is a UNIX timestamp.
     shared_ptr<int64_t> createTimestamp_ {};
-    // The name of the real-name registrant.
+    // The name of the real-name verified registrant.
     shared_ptr<string> name_ {};
-    // The ID of the real-name registrant.
+    // The ID of the real-name verified registrant.
     shared_ptr<string> registrantId_ {};
-    // The request ID.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
     // The real-name verification status. Valid values:
     // 
-    // - Approved.
-    // - Pending review.
-    // - Rejected.
+    // - Approved
+    // - Under review
+    // - Rejected
     shared_ptr<string> status_ {};
   };
 

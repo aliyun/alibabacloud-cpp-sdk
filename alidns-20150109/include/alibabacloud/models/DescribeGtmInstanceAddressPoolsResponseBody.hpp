@@ -265,15 +265,15 @@ namespace Models
 
   protected:
     shared_ptr<DescribeGtmInstanceAddressPoolsResponseBody::AddrPools> addrPools_ {};
-    // The page number of the returned page.
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries returned per page.
+    // The paging Settings that specify the number of entries per page for a paged query. Maximum value: **100**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalItems_ {};
-    // The total number of pages returned.
+    // The total number of pages.
     shared_ptr<int32_t> totalPages_ {};
   };
 

@@ -105,41 +105,38 @@ namespace Models
   protected:
     // The ID of the domain name group.
     // 
-    // If you leave this parameter empty or pass an empty string, all domain names are queried.
+    // If you leave this parameter empty or pass an empty string, the query is performed under all domain names.
     // 
-    // If you set this parameter to defaultGroup, domain names in the default group are queried.
+    // If you pass defaultGroup, the query is performed under the default group.
     shared_ptr<string> groupId_ {};
-    // The keyword. The search is performed in the %KeyWord% pattern and is not case-sensitive.
+    // The keyword. The search is performed in the "%KeyWord%" pattern and is case-insensitive.
     shared_ptr<string> keyWord_ {};
     // The language of the response. Valid values:
-    // 
-    // - zh: Chinese
-    // 
-    // - en: English
+    // - zh: Chinese.
+    // - en: English.
     // 
     // Default value: zh.
     shared_ptr<string> lang_ {};
-    // The page number. The value starts from **1**. The default value is **1**.
+    // The number of the current page. Pages start from **1**. Default value: **1**.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries per page. The maximum value is **100**. The default value is **20**.
+    // The Settings for the number of entries per page in a paged query. The maximum value for paging is **100**. Default value: **20**.
     shared_ptr<int64_t> pageSize_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
     // The search mode. Valid values:
     // 
-    // - **LIKE**: fuzzy search
+    // - **LIKE**: fuzzy search.
+    // - **EXACT**: exact search.
     // 
-    // - **EXACT**: exact search
-    // 
-    // Default value: LIKE
+    // Default value: LIKE.
     shared_ptr<string> searchMode_ {};
     // Specifies whether to query starred domain names. Valid values:
     // 
-    // - **true**
+    // - **true**: yes.
     // 
-    // - **false**
+    // - **false**: **no**.
     // 
-    // Default value: true
+    // Default value: true.
     shared_ptr<bool> starmark_ {};
   };
 

@@ -74,7 +74,7 @@ namespace Models
     shared_ptr<string> acceptLanguage_ {};
     // A client token that is used to ensure the idempotence of the request. The client generates this value. The value must be unique among different requests. It can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.
     shared_ptr<string> clientToken_ {};
-    // The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. \\`ConfigId\\` uniquely identifies an instance configuration.
+    // The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. \`ConfigId\` uniquely identifies an instance configuration.
     shared_ptr<string> configId_ {};
     // The ID of the Global Traffic Manager (GTM) 3.0 instance.
     shared_ptr<string> instanceId_ {};

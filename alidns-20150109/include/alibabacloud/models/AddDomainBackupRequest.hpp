@@ -62,18 +62,15 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> domainName_ {};
     // The language of the response. Valid values:
+    // - zh: Chinese.
+    // - en: English.
     // 
-    // - zh: Chinese
-    // 
-    // - en: English
-    // 
-    // Default value: en
+    // Default value: en.
     shared_ptr<string> lang_ {};
     // The backup cycle. Valid values:
     // 
-    // - DAY: Backs up the domain once a day.
-    // 
-    // - HOUR: Backs up the domain once an hour.
+    // - DAY: Once a day.
+    // - HOUR: Once an hour.
     // 
     // This parameter is required.
     shared_ptr<string> periodType_ {};

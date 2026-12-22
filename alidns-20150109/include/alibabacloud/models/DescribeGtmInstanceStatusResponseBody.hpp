@@ -94,27 +94,23 @@ namespace Models
 
 
   protected:
-    // The number of unavailable addresses.
+    // The number of faulty addresses.
     shared_ptr<int32_t> addrNotAvailableNum_ {};
     // The number of unavailable address pools.
     shared_ptr<int32_t> addrPoolNotAvailableNum_ {};
-    // The unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The status of the instance. Valid values:
-    // 
+    // The instance status. Valid values:
     // - ALLOW: Operations are allowed.
-    // 
     // - DENY: Operations are denied.
     shared_ptr<string> status_ {};
-    // A list of reasons for the instance status. Valid values:
-    // 
-    // - INSTANCE_OPERATE_BLACK_LIST: The instance is in a blacklist.
-    // 
+    // The list of reasons for the instance status. Valid values:
+    // - INSTANCE_OPERATE_BLACK_LIST: The instance is blacklisted.
     // - BETA_INSTANCE: The instance is in public preview.
     shared_ptr<string> statusReason_ {};
-    // The number of access policies for which the active address pool is unavailable.
+    // The number of access policies whose currently effective address pools are unavailable.
     shared_ptr<int32_t> strategyNotAvailableNum_ {};
-    // The number of access policies that are switched to the failover address pool.
+    // The number of access policies that are switched to the secondary address pool.
     shared_ptr<int32_t> switchToFailoverStrategyNum_ {};
   };
 

@@ -100,9 +100,9 @@ namespace Models
 
 
     protected:
-      // The ID of the address pool.
+      // The ID of the address pool in the secondary address pool group list.
       shared_ptr<string> id_ {};
-      // The weight of the address pool.
+      // The weight in the secondary address pool group list.
       shared_ptr<int32_t> lbaWeight_ {};
     };
 
@@ -144,9 +144,9 @@ namespace Models
 
 
     protected:
-      // The ID of the address pool.
+      // The ID of the address pool in the primary address pool group list.
       shared_ptr<string> id_ {};
-      // The weight of the address pool.
+      // The weight in the primary address pool group list.
       shared_ptr<int32_t> lbaWeight_ {};
     };
 
@@ -279,77 +279,61 @@ namespace Models
 
 
   protected:
-    // The collection of primary address pools.
+    // The primary address pool group list.
     // 
     // This parameter is required.
     shared_ptr<vector<AddDnsGtmAccessStrategyRequest::DefaultAddrPool>> defaultAddrPool_ {};
-    // The type of the primary address pool.
-    // 
+    // The type of the primary address pool. Valid values:
     // - IPV4
-    // 
     // - IPV6
-    // 
     // - DOMAIN
     // 
     // This parameter is required.
     shared_ptr<string> defaultAddrPoolType_ {};
-    // The latency-based scheduling optimization for the primary address pool collection.
-    // 
-    // - OPEN: enabled
-    // 
-    // - CLOSE: disabled
+    // The latency-based resolution scheduling optimization for the primary address pool group. Valid values:
+    // - OPEN: Enabled.
+    // - CLOSE: Disabled.
     shared_ptr<string> defaultLatencyOptimization_ {};
-    // The load balancing policy for the primary address pool collection.
-    // 
-    // - ALL_RR: returns all addresses.
-    // 
-    // - RATIO: returns addresses by weight.
+    // The load balancing policy of the primary address pool group. Valid values:
+    // - ALL_RR: Returns all addresses.
+    // - RATIO: Returns addresses based on weights.
     shared_ptr<string> defaultLbaStrategy_ {};
-    // The maximum number of addresses returned from the primary address pool collection.
+    // The maximum number of addresses returned by the primary address pool group.
     shared_ptr<int32_t> defaultMaxReturnAddrNum_ {};
-    // The minimum number of active addresses in the primary address pool collection.
+    // The minimum number of available addresses in the primary address pool group.
     // 
     // This parameter is required.
     shared_ptr<int32_t> defaultMinAvailableAddrNum_ {};
-    // The collection of failover address pools. If a failover address pool collection is not configured, enter "EMPTY".
+    // The secondary address pool group. If no secondary address pool group is configured, enter EMPTY.
     shared_ptr<vector<AddDnsGtmAccessStrategyRequest::FailoverAddrPool>> failoverAddrPool_ {};
-    // The type of the failover address pool.
-    // 
+    // The type of the secondary address pool. Valid values:
     // - IPV4
-    // 
     // - IPV6
-    // 
     // - DOMAIN
     shared_ptr<string> failoverAddrPoolType_ {};
-    // The latency-based scheduling optimization for the failover address pool collection.
-    // 
-    // - OPEN: enabled
-    // 
-    // - CLOSE: disabled
+    // The latency-based resolution scheduling optimization for the secondary address pool group. Valid values:
+    // - OPEN: Enabled.
+    // - CLOSE: Disabled.
     shared_ptr<string> failoverLatencyOptimization_ {};
-    // The load balancing policy for the failover address pool collection.
-    // 
-    // - ALL_RR: returns all addresses.
-    // 
-    // - RATIO: returns addresses by weight.
+    // The load balancing policy of the secondary address pool group. Valid values:
+    // - ALL_RR: Returns all addresses.
+    // - RATIO: Returns addresses based on weights.
     shared_ptr<string> failoverLbaStrategy_ {};
-    // The maximum number of addresses returned from the failover address pool collection.
+    // The maximum number of addresses returned by the secondary address pool group.
     shared_ptr<int32_t> failoverMaxReturnAddrNum_ {};
-    // The minimum number of active addresses in the failover address pool collection.
+    // The minimum number of available addresses in the secondary address pool group.
     shared_ptr<int32_t> failoverMinAvailableAddrNum_ {};
     // The instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The language of some returned parameters. Default value: en. Valid values: en, zh, and ja.
+    // The language of some response parameters. Default value: en. Valid values: en, zh, and ja.
     shared_ptr<string> lang_ {};
-    // The source of the DNS request. For example, `["default", "drpeng"]` indicates a global policy and Dr. Peng Group.
+    // The source of the resolution request. Example: `["default", "drpeng"]`, which indicates the global policy and Dr. Peng.
     shared_ptr<string> lines_ {};
-    // The type of the access policy.
-    // 
-    // - GEO: a location-based access policy.
-    // 
-    // - LATENCY: a latency-based access policy.
+    // The type of the access policy. Valid values:
+    // - GEO: Geo-based access policy.
+    // - LATENCY: Latency-based access policy.
     // 
     // This parameter is required.
     shared_ptr<string> strategyMode_ {};

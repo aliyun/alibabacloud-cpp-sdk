@@ -50,10 +50,11 @@ namespace Models
   protected:
     // The language of the response. Valid values:
     // 
-    // - **zh-CN**: Chinese
+    // - **zh-CN**: Chinese.
     // 
-    // - **en-US** (default): English
+    // - **en-US** (default): English.
     shared_ptr<string> acceptLanguage_ {};
+    // Specifies whether the result list includes disabled nodes.
     shared_ptr<bool> showDisabledNodes_ {};
   };
 

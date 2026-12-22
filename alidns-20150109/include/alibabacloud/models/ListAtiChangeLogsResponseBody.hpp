@@ -337,15 +337,15 @@ namespace Models
       shared_ptr<string> authAction_ {};
       // The display name of the authorization principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The owner ID of the authorization principal.
+      // The ID of the owner of the authorization principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The identity type.
       shared_ptr<string> authPrincipalType_ {};
-      // The encrypted complete diagnostic message.
+      // The encoded complete diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The reason for the authentication failure. Valid values:
-      // - ExplicitDeny: explicit deny
-      // - ImplicitDeny: implicit deny
+      // The cause of the authentication failure. Valid values:
+      // - ExplicitDeny: Explicit denial.
+      // - ImplicitDeny: Implicit denial.
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};
@@ -411,13 +411,13 @@ namespace Models
     // The details of the access denial. This field is returned only when RAM authentication fails.
     shared_ptr<ListAtiChangeLogsResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     shared_ptr<ListAtiChangeLogsResponseBody::Logs> logs_ {};
-    // The current page number. Minimum value: 1. Default value: 1.
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries in the address list.
+    // The total number of addresses in the address list.
     shared_ptr<int32_t> totalItems_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalPages_ {};

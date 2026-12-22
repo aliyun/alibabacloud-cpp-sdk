@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The access policy ID.
+    // The ID of the access policy.
     shared_ptr<string> strategyId_ {};
   };
 

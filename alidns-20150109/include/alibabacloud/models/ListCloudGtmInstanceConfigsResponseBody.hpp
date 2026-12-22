@@ -632,9 +632,9 @@ namespace Models
 
   protected:
     shared_ptr<ListCloudGtmInstanceConfigsResponseBody::InstanceConfigs> instanceConfigs_ {};
-    // The page number. The value starts from **1**. Default value: **1**.
+    // The page number. Starting value: **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Maximum value: 100. Default value: 20.
+    // The number of entries returned per page in a paging query. Maximum value: 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};

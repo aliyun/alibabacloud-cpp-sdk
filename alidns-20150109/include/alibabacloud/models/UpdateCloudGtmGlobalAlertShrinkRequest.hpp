@@ -66,17 +66,17 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values:
+    // The language in which the response is returned. Valid values:
     // 
-    // - `zh-CN`: Chinese
+    // - zh-CN: Chinese.
     // 
-    // - `en-US`: English
+    // - en-US: English.
     shared_ptr<string> acceptLanguage_ {};
-    // A list of alert configurations.
+    // The list of alert configurations.
     shared_ptr<string> alertConfigShrink_ {};
-    // A list of alert notification groups.
+    // The list of alert notification groups.
     shared_ptr<string> alertGroupShrink_ {};
-    // A client-generated token to ensure request idempotence. This token must be unique for each request, contain only ASCII characters, and be no more than 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. You can customize the value of this parameter, but you must ensure that it is unique among different requests. The value can be up to 64 ASCII characters in length.
     shared_ptr<string> clientToken_ {};
   };
 

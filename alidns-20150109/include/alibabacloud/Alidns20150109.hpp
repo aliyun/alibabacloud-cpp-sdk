@@ -21,10 +21,10 @@ namespace Alidns20150109
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Adds a custom line for a domain name.
+       * @summary Adds a custom line to a domain name.
        *
-       * @description The end IP address of an IP address segment must be greater than or equal to its start IP address.
-       * The IP address ranges of segments cannot overlap across any custom lines for the domain name.
+       * @description The IP addresses in each IP address segment must meet the following condition: EndIp >= StartIp.
+       * The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.
        *
        * @param request AddCustomLineRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -33,10 +33,10 @@ namespace Alidns20150109
       Models::AddCustomLineResponse addCustomLineWithOptions(const Models::AddCustomLineRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds a custom line for a domain name.
+       * @summary Adds a custom line to a domain name.
        *
-       * @description The end IP address of an IP address segment must be greater than or equal to its start IP address.
-       * The IP address ranges of segments cannot overlap across any custom lines for the domain name.
+       * @description The IP addresses in each IP address segment must meet the following condition: EndIp >= StartIp.
+       * The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.
        *
        * @param request AddCustomLineRequest
        * @return AddCustomLineResponse
@@ -44,7 +44,7 @@ namespace Alidns20150109
       Models::AddCustomLineResponse addCustomLine(const Models::AddCustomLineRequest &request);
 
       /**
-       * @summary Adds a domain name to the DNS authoritative proxy service.
+       * @summary Adds an authoritative DNS proxy domain name based on the specified parameters.
        *
        * @param request AddDnsCacheDomainRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -53,7 +53,7 @@ namespace Alidns20150109
       Models::AddDnsCacheDomainResponse addDnsCacheDomainWithOptions(const Models::AddDnsCacheDomainRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds a domain name to the DNS authoritative proxy service.
+       * @summary Adds an authoritative DNS proxy domain name based on the specified parameters.
        *
        * @param request AddDnsCacheDomainRequest
        * @return AddDnsCacheDomainResponse
@@ -61,7 +61,7 @@ namespace Alidns20150109
       Models::AddDnsCacheDomainResponse addDnsCacheDomain(const Models::AddDnsCacheDomainRequest &request);
 
       /**
-       * @summary Adds an access strategy.
+       * @summary Creates an access policy.
        *
        * @param request AddDnsGtmAccessStrategyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -70,7 +70,7 @@ namespace Alidns20150109
       Models::AddDnsGtmAccessStrategyResponse addDnsGtmAccessStrategyWithOptions(const Models::AddDnsGtmAccessStrategyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds an access strategy.
+       * @summary Creates an access policy.
        *
        * @param request AddDnsGtmAccessStrategyRequest
        * @return AddDnsGtmAccessStrategyResponse
@@ -78,7 +78,7 @@ namespace Alidns20150109
       Models::AddDnsGtmAccessStrategyResponse addDnsGtmAccessStrategy(const Models::AddDnsGtmAccessStrategyRequest &request);
 
       /**
-       * @summary Adds an address pool.
+       * @summary Creates an address pool.
        *
        * @param request AddDnsGtmAddressPoolRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -87,7 +87,7 @@ namespace Alidns20150109
       Models::AddDnsGtmAddressPoolResponse addDnsGtmAddressPoolWithOptions(const Models::AddDnsGtmAddressPoolRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds an address pool.
+       * @summary Creates an address pool.
        *
        * @param request AddDnsGtmAddressPoolRequest
        * @return AddDnsGtmAddressPoolResponse
@@ -97,7 +97,7 @@ namespace Alidns20150109
       /**
        * @summary Creates a health check.
        *
-       * @description ***
+       * @description ****
        *
        * @param request AddDnsGtmMonitorRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -108,7 +108,7 @@ namespace Alidns20150109
       /**
        * @summary Creates a health check.
        *
-       * @description ***
+       * @description ****
        *
        * @param request AddDnsGtmMonitorRequest
        * @return AddDnsGtmMonitorResponse
@@ -116,9 +116,11 @@ namespace Alidns20150109
       Models::AddDnsGtmMonitorResponse addDnsGtmMonitor(const Models::AddDnsGtmMonitorRequest &request);
 
       /**
-       * @summary Adds a domain name.
+       * @summary Adds a domain name based on the specified parameters.
        *
-       * @description For more information, see <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html)<props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
+       * @description For information about domain name validity, see:
+       * <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html).
+       * <props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
        *
        * @param request AddDomainRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -127,9 +129,11 @@ namespace Alidns20150109
       Models::AddDomainResponse addDomainWithOptions(const Models::AddDomainRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds a domain name.
+       * @summary Adds a domain name based on the specified parameters.
        *
-       * @description For more information, see <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html)<props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
+       * @description For information about domain name validity, see:
+       * <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html).
+       * <props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
        *
        * @param request AddDomainRequest
        * @return AddDomainResponse
@@ -137,7 +141,7 @@ namespace Alidns20150109
       Models::AddDomainResponse addDomain(const Models::AddDomainRequest &request);
 
       /**
-       * @summary Creates a backup for a domain based on the specified domain name and backup cycle.
+       * @summary Creates a backup for a domain name based on the specified domain name and backup cycle.
        *
        * @param request AddDomainBackupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -146,7 +150,7 @@ namespace Alidns20150109
       Models::AddDomainBackupResponse addDomainBackupWithOptions(const Models::AddDomainBackupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a backup for a domain based on the specified domain name and backup cycle.
+       * @summary Creates a backup for a domain name based on the specified domain name and backup cycle.
        *
        * @param request AddDomainBackupRequest
        * @return AddDomainBackupResponse
@@ -154,7 +158,7 @@ namespace Alidns20150109
       Models::AddDomainBackupResponse addDomainBackup(const Models::AddDomainBackupRequest &request);
 
       /**
-       * @summary Creates a domain name group.
+       * @summary Adds a domain name group based on the specified parameters.
        *
        * @param request AddDomainGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -163,7 +167,7 @@ namespace Alidns20150109
       Models::AddDomainGroupResponse addDomainGroupWithOptions(const Models::AddDomainGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a domain name group.
+       * @summary Adds a domain name group based on the specified parameters.
        *
        * @param request AddDomainGroupRequest
        * @return AddDomainGroupResponse
@@ -171,7 +175,7 @@ namespace Alidns20150109
       Models::AddDomainGroupResponse addDomainGroup(const Models::AddDomainGroupRequest &request);
 
       /**
-       * @summary Adds a DNS record.
+       * @summary Adds a DNS record based on the specified parameters.
        *
        * @param request AddDomainRecordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -180,7 +184,7 @@ namespace Alidns20150109
       Models::AddDomainRecordResponse addDomainRecordWithOptions(const Models::AddDomainRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds a DNS record.
+       * @summary Adds a DNS record based on the specified parameters.
        *
        * @param request AddDomainRecordRequest
        * @return AddDomainRecordResponse
@@ -188,7 +192,7 @@ namespace Alidns20150109
       Models::AddDomainRecordResponse addDomainRecord(const Models::AddDomainRecordRequest &request);
 
       /**
-       * @summary Creates an access strategy based on the specified parameters.
+       * @summary Creates an access policy.
        *
        * @param request AddGtmAccessStrategyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -197,7 +201,7 @@ namespace Alidns20150109
       Models::AddGtmAccessStrategyResponse addGtmAccessStrategyWithOptions(const Models::AddGtmAccessStrategyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an access strategy based on the specified parameters.
+       * @summary Creates an access policy.
        *
        * @param request AddGtmAccessStrategyRequest
        * @return AddGtmAccessStrategyResponse
@@ -222,7 +226,7 @@ namespace Alidns20150109
       Models::AddGtmAddressPoolResponse addGtmAddressPool(const Models::AddGtmAddressPoolRequest &request);
 
       /**
-       * @summary Adds a health check.
+       * @summary Creates a health check.
        *
        * @param request AddGtmMonitorRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -231,7 +235,7 @@ namespace Alidns20150109
       Models::AddGtmMonitorResponse addGtmMonitorWithOptions(const Models::AddGtmMonitorRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds a health check.
+       * @summary Creates a health check.
        *
        * @param request AddGtmMonitorRequest
        * @return AddGtmMonitorResponse
@@ -239,7 +243,7 @@ namespace Alidns20150109
       Models::AddGtmMonitorResponse addGtmMonitor(const Models::AddGtmMonitorRequest &request);
 
       /**
-       * @summary Adds a disaster recovery plan.
+       * @summary Creates a disaster recovery plan.
        *
        * @param request AddGtmRecoveryPlanRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -248,7 +252,7 @@ namespace Alidns20150109
       Models::AddGtmRecoveryPlanResponse addGtmRecoveryPlanWithOptions(const Models::AddGtmRecoveryPlanRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds a disaster recovery plan.
+       * @summary Creates a disaster recovery plan.
        *
        * @param request AddGtmRecoveryPlanRequest
        * @return AddGtmRecoveryPlanResponse
@@ -256,12 +260,12 @@ namespace Alidns20150109
       Models::AddGtmRecoveryPlanResponse addGtmRecoveryPlan(const Models::AddGtmRecoveryPlanRequest &request);
 
       /**
-       * @summary Adds an authoritative record for recursive resolution.
+       * @summary Creates a built-in authoritative resolution record for recursion parse.
        *
-       * @description - You can specify a domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve the list of DNS records for that domain name.
-       * - To find DNS records that contain a specific keyword, you can specify the keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord).
-       * - By default, the list of DNS records is sorted from newest to oldest.
-       * - You can specify a domain group ID (GroupId). The \\`All Domains\\` group includes all domain names. The \\`Default Group\\` includes domain names that are not assigned to a group.
+       * @description - You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.
+       * - You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.
+       * - By default, the DNS record list is sorted in descending order of the time when the records were added.
+       * - You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
        *
        * @param request AddRecursionRecordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -270,12 +274,12 @@ namespace Alidns20150109
       Models::AddRecursionRecordResponse addRecursionRecordWithOptions(const Models::AddRecursionRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds an authoritative record for recursive resolution.
+       * @summary Creates a built-in authoritative resolution record for recursion parse.
        *
-       * @description - You can specify a domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve the list of DNS records for that domain name.
-       * - To find DNS records that contain a specific keyword, you can specify the keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord).
-       * - By default, the list of DNS records is sorted from newest to oldest.
-       * - You can specify a domain group ID (GroupId). The \\`All Domains\\` group includes all domain names. The \\`Default Group\\` includes domain names that are not assigned to a group.
+       * @description - You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.
+       * - You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.
+       * - By default, the DNS record list is sorted in descending order of the time when the records were added.
+       * - You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
        *
        * @param request AddRecursionRecordRequest
        * @return AddRecursionRecordResponse
@@ -306,10 +310,10 @@ namespace Alidns20150109
       Models::AddRecursionZoneResponse addRecursionZone(const Models::AddRecursionZoneRequest &request);
 
       /**
-       * @summary Adds the serverHold status to a specified domain name.
+       * @summary Adds the serverHold status information for a specific domain name.
        *
        * @description ## Request description
-       * - This API adds the serverHold property to a specified domain name.
+       * - This operation adds the serverHold attribute for a specified domain name.
        *
        * @param request AddRspDomainServerHoldStatusForGatewayRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -318,10 +322,10 @@ namespace Alidns20150109
       Models::AddRspDomainServerHoldStatusForGatewayResponse addRspDomainServerHoldStatusForGatewayWithOptions(const Models::AddRspDomainServerHoldStatusForGatewayRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds the serverHold status to a specified domain name.
+       * @summary Adds the serverHold status information for a specific domain name.
        *
        * @description ## Request description
-       * - This API adds the serverHold property to a specified domain name.
+       * - This operation adds the serverHold attribute for a specified domain name.
        *
        * @param request AddRspDomainServerHoldStatusForGatewayRequest
        * @return AddRspDomainServerHoldStatusForGatewayResponse
@@ -329,10 +333,10 @@ namespace Alidns20150109
       Models::AddRspDomainServerHoldStatusForGatewayResponse addRspDomainServerHoldStatusForGateway(const Models::AddRspDomainServerHoldStatusForGatewayRequest &request);
 
       /**
-       * @summary Adds the serverHold status for a specified domain name.
+       * @summary Adds the serverHold status information for a specific domain name.
        *
-       * @description ## Request description
-       * - Adds the serverHold status for a specified domain name.
+       * @description ## Operation description
+       * - This operation adds the serverHold status information for a specified domain name.
        *
        * @param request AddRspDomainServerHoldStatusForGatewayOteRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -341,10 +345,10 @@ namespace Alidns20150109
       Models::AddRspDomainServerHoldStatusForGatewayOteResponse addRspDomainServerHoldStatusForGatewayOteWithOptions(const Models::AddRspDomainServerHoldStatusForGatewayOteRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds the serverHold status for a specified domain name.
+       * @summary Adds the serverHold status information for a specific domain name.
        *
-       * @description ## Request description
-       * - Adds the serverHold status for a specified domain name.
+       * @description ## Operation description
+       * - This operation adds the serverHold status information for a specified domain name.
        *
        * @param request AddRspDomainServerHoldStatusForGatewayOteRequest
        * @return AddRspDomainServerHoldStatusForGatewayOteResponse
@@ -396,10 +400,10 @@ namespace Alidns20150109
       Models::ChangeDomainGroupResponse changeDomainGroup(const Models::ChangeDomainGroupRequest &request);
 
       /**
-       * @summary Changes the domain name that is attached to a Cloud DNS product.
+       * @summary Replaces the domain name bound to an Alibaba Cloud DNS instance.
        *
-       * @description - **You can call this operation to change the domain name that is attached to a Cloud DNS product. To detach a domain name, call this operation and leave the NewDomain parameter empty.**
-       * - **This operation applies to instances of earlier versions. If you use a new edition, such as Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation instead.**
+       * @description - **Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.**
+       * - **This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.**
        *
        * @param request ChangeDomainOfDnsProductRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -408,10 +412,10 @@ namespace Alidns20150109
       Models::ChangeDomainOfDnsProductResponse changeDomainOfDnsProductWithOptions(const Models::ChangeDomainOfDnsProductRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Changes the domain name that is attached to a Cloud DNS product.
+       * @summary Replaces the domain name bound to an Alibaba Cloud DNS instance.
        *
-       * @description - **You can call this operation to change the domain name that is attached to a Cloud DNS product. To detach a domain name, call this operation and leave the NewDomain parameter empty.**
-       * - **This operation applies to instances of earlier versions. If you use a new edition, such as Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation instead.**
+       * @description - **Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.**
+       * - **This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.**
        *
        * @param request ChangeDomainOfDnsProductRequest
        * @return ChangeDomainOfDnsProductResponse
@@ -453,7 +457,7 @@ namespace Alidns20150109
       Models::CreateAtiAgentRegisterInfoResponse createAtiAgentRegisterInfo(const Models::CreateAtiAgentRegisterInfoRequest &request);
 
       /**
-       * @summary Registers an agent - Step 2: Generates a DNS record for domain ownership verification.
+       * @summary Generates DNS records for domain ownership verification in step 2 of agent registration.
        *
        * @param request CreateAtiAgentRegisterInfoAcmeChallengeRecordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -462,7 +466,7 @@ namespace Alidns20150109
       Models::CreateAtiAgentRegisterInfoAcmeChallengeRecordResponse createAtiAgentRegisterInfoAcmeChallengeRecordWithOptions(const Models::CreateAtiAgentRegisterInfoAcmeChallengeRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Registers an agent - Step 2: Generates a DNS record for domain ownership verification.
+       * @summary Generates DNS records for domain ownership verification in step 2 of agent registration.
        *
        * @param request CreateAtiAgentRegisterInfoAcmeChallengeRecordRequest
        * @return CreateAtiAgentRegisterInfoAcmeChallengeRecordResponse
@@ -470,7 +474,7 @@ namespace Alidns20150109
       Models::CreateAtiAgentRegisterInfoAcmeChallengeRecordResponse createAtiAgentRegisterInfoAcmeChallengeRecord(const Models::CreateAtiAgentRegisterInfoAcmeChallengeRecordRequest &request);
 
       /**
-       * @summary Submits a real-name registrant.
+       * @summary Submits a registrant for real-name verification.
        *
        * @param request CreateAtiRegistrantRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -479,7 +483,7 @@ namespace Alidns20150109
       Models::CreateAtiRegistrantResponse createAtiRegistrantWithOptions(const Models::CreateAtiRegistrantRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits a real-name registrant.
+       * @summary Submits a registrant for real-name verification.
        *
        * @param request CreateAtiRegistrantRequest
        * @return CreateAtiRegistrantResponse
@@ -555,7 +559,7 @@ namespace Alidns20150109
       Models::CreateCloudGtmMonitorTemplateResponse createCloudGtmMonitorTemplate(const Models::CreateCloudGtmMonitorTemplateRequest &request);
 
       /**
-       * @summary Creates a public DNS AccessKey.
+       * @summary Creates a Public DNS AccessKey.
        *
        * @param request CreatePdnsAppKeyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -564,7 +568,7 @@ namespace Alidns20150109
       Models::CreatePdnsAppKeyResponse createPdnsAppKeyWithOptions(const Models::CreatePdnsAppKeyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a public DNS AccessKey.
+       * @summary Creates a Public DNS AccessKey.
        *
        * @param request CreatePdnsAppKeyRequest
        * @return CreatePdnsAppKeyResponse
@@ -572,7 +576,7 @@ namespace Alidns20150109
       Models::CreatePdnsAppKeyResponse createPdnsAppKey(const Models::CreatePdnsAppKeyRequest &request);
 
       /**
-       * @summary Create Public DNS UDP IP Address Segment
+       * @summary Creates a UDP IP address range for Public DNS.
        *
        * @param request CreatePdnsUdpIpSegmentRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -581,7 +585,7 @@ namespace Alidns20150109
       Models::CreatePdnsUdpIpSegmentResponse createPdnsUdpIpSegmentWithOptions(const Models::CreatePdnsUdpIpSegmentRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Create Public DNS UDP IP Address Segment
+       * @summary Creates a UDP IP address range for Public DNS.
        *
        * @param request CreatePdnsUdpIpSegmentRequest
        * @return CreatePdnsUdpIpSegmentResponse
@@ -589,7 +593,7 @@ namespace Alidns20150109
       Models::CreatePdnsUdpIpSegmentResponse createPdnsUdpIpSegment(const Models::CreatePdnsUdpIpSegmentRequest &request);
 
       /**
-       * @summary Deletes Agent registration information.
+       * @summary Deletes the agent registration information.
        *
        * @param request DeleteAtiAgentRegisterInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -598,7 +602,7 @@ namespace Alidns20150109
       Models::DeleteAtiAgentRegisterInfoResponse deleteAtiAgentRegisterInfoWithOptions(const Models::DeleteAtiAgentRegisterInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes Agent registration information.
+       * @summary Deletes the agent registration information.
        *
        * @param request DeleteAtiAgentRegisterInfoRequest
        * @return DeleteAtiAgentRegisterInfoResponse
@@ -606,7 +610,7 @@ namespace Alidns20150109
       Models::DeleteAtiAgentRegisterInfoResponse deleteAtiAgentRegisterInfo(const Models::DeleteAtiAgentRegisterInfoRequest &request);
 
       /**
-       * @summary Revokes a verified registrant.
+       * @summary Revokes the real-name registration of a registrant.
        *
        * @param request DeleteAtiRegistrantRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -615,7 +619,7 @@ namespace Alidns20150109
       Models::DeleteAtiRegistrantResponse deleteAtiRegistrantWithOptions(const Models::DeleteAtiRegistrantRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Revokes a verified registrant.
+       * @summary Revokes the real-name registration of a registrant.
        *
        * @param request DeleteAtiRegistrantRequest
        * @return DeleteAtiRegistrantResponse
@@ -640,7 +644,7 @@ namespace Alidns20150109
       Models::DeleteCloudGtmAddressResponse deleteCloudGtmAddress(const Models::DeleteCloudGtmAddressRequest &request);
 
       /**
-       * @summary Deletes an address pool.
+       * @summary Deletes an IPAM pool based on the specified parameters.
        *
        * @param request DeleteCloudGtmAddressPoolRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -649,7 +653,7 @@ namespace Alidns20150109
       Models::DeleteCloudGtmAddressPoolResponse deleteCloudGtmAddressPoolWithOptions(const Models::DeleteCloudGtmAddressPoolRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an address pool.
+       * @summary Deletes an IPAM pool based on the specified parameters.
        *
        * @param request DeleteCloudGtmAddressPoolRequest
        * @return DeleteCloudGtmAddressPoolResponse
@@ -924,7 +928,7 @@ namespace Alidns20150109
       Models::DeleteSubDomainRecordsResponse deleteSubDomainRecords(const Models::DeleteSubDomainRecordsRequest &request);
 
       /**
-       * @summary Queries the details of Agent registration information.
+       * @summary Queries the details of an agent registration record.
        *
        * @param request DescribeAtiAgentRegisterInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -933,7 +937,7 @@ namespace Alidns20150109
       Models::DescribeAtiAgentRegisterInfoResponse describeAtiAgentRegisterInfoWithOptions(const Models::DescribeAtiAgentRegisterInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of Agent registration information.
+       * @summary Queries the details of an agent registration record.
        *
        * @param request DescribeAtiAgentRegisterInfoRequest
        * @return DescribeAtiAgentRegisterInfoResponse
@@ -941,7 +945,7 @@ namespace Alidns20150109
       Models::DescribeAtiAgentRegisterInfoResponse describeAtiAgentRegisterInfo(const Models::DescribeAtiAgentRegisterInfoRequest &request);
 
       /**
-       * @summary Queries agent information from the Agent marketplace for the SDK.
+       * @summary Queries the agent information for the SDK.
        *
        * @param request DescribeAtiAgentRegisterInfoMarketRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -950,7 +954,7 @@ namespace Alidns20150109
       Models::DescribeAtiAgentRegisterInfoMarketResponse describeAtiAgentRegisterInfoMarketWithOptions(const Models::DescribeAtiAgentRegisterInfoMarketRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries agent information from the Agent marketplace for the SDK.
+       * @summary Queries the agent information for the SDK.
        *
        * @param request DescribeAtiAgentRegisterInfoMarketRequest
        * @return DescribeAtiAgentRegisterInfoMarketResponse
@@ -1115,7 +1119,7 @@ namespace Alidns20150109
       Models::DescribeCloudGtmAddressReferenceResponse describeCloudGtmAddressReference(const Models::DescribeCloudGtmAddressReferenceRequest &request);
 
       /**
-       * @summary Queries the global alert configuration for Global Traffic Manager (GTM).
+       * @summary Retrieves the global alert configuration.
        *
        * @param request DescribeCloudGtmGlobalAlertRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1124,7 +1128,7 @@ namespace Alidns20150109
       Models::DescribeCloudGtmGlobalAlertResponse describeCloudGtmGlobalAlertWithOptions(const Models::DescribeCloudGtmGlobalAlertRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the global alert configuration for Global Traffic Manager (GTM).
+       * @summary Retrieves the global alert configuration.
        *
        * @param request DescribeCloudGtmGlobalAlertRequest
        * @return DescribeCloudGtmGlobalAlertResponse
@@ -1149,7 +1153,7 @@ namespace Alidns20150109
       Models::DescribeCloudGtmInstanceConfigAlertResponse describeCloudGtmInstanceConfigAlert(const Models::DescribeCloudGtmInstanceConfigAlertRequest &request);
 
       /**
-       * @summary Queries the full configuration of a GTM 3.0 access domain name, including alert settings, address pools, and address details.
+       * @summary Retrieves the complete configuration information of a Global Traffic Management (GTM) instance, including the access domain name, alert notifications, address pools, and detailed address information.
        *
        * @param request DescribeCloudGtmInstanceConfigFullInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1158,7 +1162,7 @@ namespace Alidns20150109
       Models::DescribeCloudGtmInstanceConfigFullInfoResponse describeCloudGtmInstanceConfigFullInfoWithOptions(const Models::DescribeCloudGtmInstanceConfigFullInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the full configuration of a GTM 3.0 access domain name, including alert settings, address pools, and address details.
+       * @summary Retrieves the complete configuration information of a Global Traffic Management (GTM) instance, including the access domain name, alert notifications, address pools, and detailed address information.
        *
        * @param request DescribeCloudGtmInstanceConfigFullInfoRequest
        * @return DescribeCloudGtmInstanceConfigFullInfoResponse
@@ -1183,6 +1187,8 @@ namespace Alidns20150109
       Models::DescribeCloudGtmMonitorTemplateResponse describeCloudGtmMonitorTemplate(const Models::DescribeCloudGtmMonitorTemplateRequest &request);
 
       /**
+       * @summary Retrieves the overview information of a GTM instance.
+       *
        * @param request DescribeCloudGtmSummaryRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return DescribeCloudGtmSummaryResponse
@@ -1190,6 +1196,8 @@ namespace Alidns20150109
       Models::DescribeCloudGtmSummaryResponse describeCloudGtmSummaryWithOptions(const Models::DescribeCloudGtmSummaryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
+       * @summary Retrieves the overview information of a GTM instance.
+       *
        * @param request DescribeCloudGtmSummaryRequest
        * @return DescribeCloudGtmSummaryResponse
        */
@@ -1262,7 +1270,7 @@ namespace Alidns20150109
       Models::DescribeDNSSLBSubDomainsResponse describeDNSSLBSubDomains(const Models::DescribeDNSSLBSubDomainsRequest &request);
 
       /**
-       * @summary Queries authoritative proxy domain names based on the specified parameters.
+       * @summary Queries the list of authoritative proxy domain names of a user based on a parameter query.
        *
        * @param request DescribeDnsCacheDomainsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1271,7 +1279,7 @@ namespace Alidns20150109
       Models::DescribeDnsCacheDomainsResponse describeDnsCacheDomainsWithOptions(const Models::DescribeDnsCacheDomainsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries authoritative proxy domain names based on the specified parameters.
+       * @summary Queries the list of authoritative proxy domain names of a user based on a parameter query.
        *
        * @param request DescribeDnsCacheDomainsRequest
        * @return DescribeDnsCacheDomainsResponse
@@ -1279,7 +1287,7 @@ namespace Alidns20150109
       Models::DescribeDnsCacheDomainsResponse describeDnsCacheDomains(const Models::DescribeDnsCacheDomainsRequest &request);
 
       /**
-       * @summary Queries the access strategies for a Global Traffic Manager (GTM) instance.
+       * @summary Retrieves the access policies of an instance by instance ID.
        *
        * @param request DescribeDnsGtmAccessStrategiesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1288,7 +1296,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmAccessStrategiesResponse describeDnsGtmAccessStrategiesWithOptions(const Models::DescribeDnsGtmAccessStrategiesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the access strategies for a Global Traffic Manager (GTM) instance.
+       * @summary Retrieves the access policies of an instance by instance ID.
        *
        * @param request DescribeDnsGtmAccessStrategiesRequest
        * @return DescribeDnsGtmAccessStrategiesResponse
@@ -1296,7 +1304,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmAccessStrategiesResponse describeDnsGtmAccessStrategies(const Models::DescribeDnsGtmAccessStrategiesRequest &request);
 
       /**
-       * @summary Retrieves the details of a specified access strategy.
+       * @summary Retrieves the details of an access policy by using the access policy ID.
        *
        * @param request DescribeDnsGtmAccessStrategyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1305,7 +1313,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmAccessStrategyResponse describeDnsGtmAccessStrategyWithOptions(const Models::DescribeDnsGtmAccessStrategyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a specified access strategy.
+       * @summary Retrieves the details of an access policy by using the access policy ID.
        *
        * @param request DescribeDnsGtmAccessStrategyRequest
        * @return DescribeDnsGtmAccessStrategyResponse
@@ -1381,7 +1389,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmAvailableAlertGroupResponse describeDnsGtmAvailableAlertGroup(const Models::DescribeDnsGtmAvailableAlertGroupRequest &request);
 
       /**
-       * @summary Queries the details of an instance based on the specified instance ID.
+       * @summary Retrieves the details of an instance by instance ID.
        *
        * @param request DescribeDnsGtmInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1390,7 +1398,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmInstanceResponse describeDnsGtmInstanceWithOptions(const Models::DescribeDnsGtmInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of an instance based on the specified instance ID.
+       * @summary Retrieves the details of an instance by instance ID.
        *
        * @param request DescribeDnsGtmInstanceRequest
        * @return DescribeDnsGtmInstanceResponse
@@ -1398,7 +1406,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmInstanceResponse describeDnsGtmInstance(const Models::DescribeDnsGtmInstanceRequest &request);
 
       /**
-       * @summary Queries the details of an address pool by its ID.
+       * @summary Retrieves the details of an address pool by address pool ID.
        *
        * @param request DescribeDnsGtmInstanceAddressPoolRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1407,7 +1415,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmInstanceAddressPoolResponse describeDnsGtmInstanceAddressPoolWithOptions(const Models::DescribeDnsGtmInstanceAddressPoolRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of an address pool by its ID.
+       * @summary Retrieves the details of an address pool by address pool ID.
        *
        * @param request DescribeDnsGtmInstanceAddressPoolRequest
        * @return DescribeDnsGtmInstanceAddressPoolResponse
@@ -1415,7 +1423,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmInstanceAddressPoolResponse describeDnsGtmInstanceAddressPool(const Models::DescribeDnsGtmInstanceAddressPoolRequest &request);
 
       /**
-       * @summary Retrieves the address pools of a Global Traffic Manager (GTM) instance.
+       * @summary Retrieves a list of address pools by GTM instance ID.
        *
        * @param request DescribeDnsGtmInstanceAddressPoolsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1424,7 +1432,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmInstanceAddressPoolsResponse describeDnsGtmInstanceAddressPoolsWithOptions(const Models::DescribeDnsGtmInstanceAddressPoolsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the address pools of a Global Traffic Manager (GTM) instance.
+       * @summary Retrieves a list of address pools by GTM instance ID.
        *
        * @param request DescribeDnsGtmInstanceAddressPoolsRequest
        * @return DescribeDnsGtmInstanceAddressPoolsResponse
@@ -1483,7 +1491,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmInstancesResponse describeDnsGtmInstances(const Models::DescribeDnsGtmInstancesRequest &request);
 
       /**
-       * @summary Queries the operation logs for an instance.
+       * @summary Retrieves a list of operation logs by instance ID.
        *
        * @param request DescribeDnsGtmLogsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1492,7 +1500,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmLogsResponse describeDnsGtmLogsWithOptions(const Models::DescribeDnsGtmLogsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the operation logs for an instance.
+       * @summary Retrieves a list of operation logs by instance ID.
        *
        * @param request DescribeDnsGtmLogsRequest
        * @return DescribeDnsGtmLogsResponse
@@ -1500,7 +1508,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmLogsResponse describeDnsGtmLogs(const Models::DescribeDnsGtmLogsRequest &request);
 
       /**
-       * @summary Queries the available configurations for DNS health checks.
+       * @summary Retrieves the configurable settings for DNS health checks.
        *
        * @param request DescribeDnsGtmMonitorAvailableConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1509,7 +1517,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmMonitorAvailableConfigResponse describeDnsGtmMonitorAvailableConfigWithOptions(const Models::DescribeDnsGtmMonitorAvailableConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the available configurations for DNS health checks.
+       * @summary Retrieves the configurable settings for DNS health checks.
        *
        * @param request DescribeDnsGtmMonitorAvailableConfigRequest
        * @return DescribeDnsGtmMonitorAvailableConfigResponse
@@ -1517,7 +1525,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmMonitorAvailableConfigResponse describeDnsGtmMonitorAvailableConfig(const Models::DescribeDnsGtmMonitorAvailableConfigRequest &request);
 
       /**
-       * @summary Queries the health check configuration for an address pool.
+       * @summary Retrieves the health check configuration of an address pool.
        *
        * @param request DescribeDnsGtmMonitorConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1526,7 +1534,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmMonitorConfigResponse describeDnsGtmMonitorConfigWithOptions(const Models::DescribeDnsGtmMonitorConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the health check configuration for an address pool.
+       * @summary Retrieves the health check configuration of an address pool.
        *
        * @param request DescribeDnsGtmMonitorConfigRequest
        * @return DescribeDnsGtmMonitorConfigResponse
@@ -1534,7 +1542,7 @@ namespace Alidns20150109
       Models::DescribeDnsGtmMonitorConfigResponse describeDnsGtmMonitorConfig(const Models::DescribeDnsGtmMonitorConfigRequest &request);
 
       /**
-       * @summary Retrieves the details of a paid Alibaba Cloud DNS instance by its instance ID.
+       * @summary Retrieves the details of a paid Alibaba Cloud DNS instance based on the instance ID.
        *
        * @param request DescribeDnsProductInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1543,7 +1551,7 @@ namespace Alidns20150109
       Models::DescribeDnsProductInstanceResponse describeDnsProductInstanceWithOptions(const Models::DescribeDnsProductInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a paid Alibaba Cloud DNS instance by its instance ID.
+       * @summary Retrieves the details of a paid Alibaba Cloud DNS instance based on the instance ID.
        *
        * @param request DescribeDnsProductInstanceRequest
        * @return DescribeDnsProductInstanceResponse
@@ -1551,9 +1559,9 @@ namespace Alidns20150109
       Models::DescribeDnsProductInstanceResponse describeDnsProductInstance(const Models::DescribeDnsProductInstanceRequest &request);
 
       /**
-       * @summary Retrieves a list of paid DNS product instances that match the specified parameters.
+       * @summary Queries paid DNS product instances based on the specified parameters.
        *
-       * @description > **If the response does not contain a domain name, the Alibaba Cloud DNS instance is not associated with any domain names.**
+       * @description > **If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.**
        *
        * @param request DescribeDnsProductInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1562,9 +1570,9 @@ namespace Alidns20150109
       Models::DescribeDnsProductInstancesResponse describeDnsProductInstancesWithOptions(const Models::DescribeDnsProductInstancesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of paid DNS product instances that match the specified parameters.
+       * @summary Queries paid DNS product instances based on the specified parameters.
        *
-       * @description > **If the response does not contain a domain name, the Alibaba Cloud DNS instance is not associated with any domain names.**
+       * @description > **If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.**
        *
        * @param request DescribeDnsProductInstancesRequest
        * @return DescribeDnsProductInstancesResponse
@@ -1708,9 +1716,9 @@ namespace Alidns20150109
       Models::DescribeDomainGroupsResponse describeDomainGroups(const Models::DescribeDomainGroupsRequest &request);
 
       /**
-       * @summary Queries information about a specified domain name.
+       * @summary Queries the information about a specified domain name based on the parameter query.
        *
-       * @description In this example, the domain name is bound to an instance of Alibaba Cloud DNS Ultimate Edition. For more information about line enumeration, see the RecordLines response parameter.
+       * @description In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.
        *
        * @param request DescribeDomainInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1719,9 +1727,9 @@ namespace Alidns20150109
       Models::DescribeDomainInfoResponse describeDomainInfoWithOptions(const Models::DescribeDomainInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries information about a specified domain name.
+       * @summary Queries the information about a specified domain name based on the parameter query.
        *
-       * @description In this example, the domain name is bound to an instance of Alibaba Cloud DNS Ultimate Edition. For more information about line enumeration, see the RecordLines response parameter.
+       * @description In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.
        *
        * @param request DescribeDomainInfoRequest
        * @return DescribeDomainInfoResponse
@@ -1729,7 +1737,7 @@ namespace Alidns20150109
       Models::DescribeDomainInfoResponse describeDomainInfo(const Models::DescribeDomainInfoRequest &request);
 
       /**
-       * @summary Queries the operation logs for a domain name based on the specified parameters.
+       * @summary Queries the operation logs of a domain name based on the specified parameters.
        *
        * @param request DescribeDomainLogsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1738,7 +1746,7 @@ namespace Alidns20150109
       Models::DescribeDomainLogsResponse describeDomainLogsWithOptions(const Models::DescribeDomainLogsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the operation logs for a domain name based on the specified parameters.
+       * @summary Queries the operation logs of a domain name based on the specified parameters.
        *
        * @param request DescribeDomainLogsRequest
        * @return DescribeDomainLogsResponse
@@ -1811,7 +1819,7 @@ namespace Alidns20150109
       Models::DescribeDomainRecordsResponse describeDomainRecords(const Models::DescribeDomainRecordsRequest &request);
 
       /**
-       * @summary Queries the request volumes for all paid domain names in your account.
+       * @summary Queries the request volumes of all paid domain names under the account.
        *
        * @param request DescribeDomainResolveStatisticsSummaryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1820,7 +1828,7 @@ namespace Alidns20150109
       Models::DescribeDomainResolveStatisticsSummaryResponse describeDomainResolveStatisticsSummaryWithOptions(const Models::DescribeDomainResolveStatisticsSummaryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the request volumes for all paid domain names in your account.
+       * @summary Queries the request volumes of all paid domain names under the account.
        *
        * @param request DescribeDomainResolveStatisticsSummaryRequest
        * @return DescribeDomainResolveStatisticsSummaryResponse
@@ -1828,9 +1836,9 @@ namespace Alidns20150109
       Models::DescribeDomainResolveStatisticsSummaryResponse describeDomainResolveStatisticsSummary(const Models::DescribeDomainResolveStatisticsSummaryRequest &request);
 
       /**
-       * @summary Queries the number of real-time requests for a specified primary domain name.
+       * @summary Queries the real-time request volume data for a specified primary domain name.
        *
-       * @description Real-time data is collected hourly.
+       * @description The statistical dimension for real-time data is hourly.
        *
        * @param request DescribeDomainStatisticsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1839,9 +1847,9 @@ namespace Alidns20150109
       Models::DescribeDomainStatisticsResponse describeDomainStatisticsWithOptions(const Models::DescribeDomainStatisticsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the number of real-time requests for a specified primary domain name.
+       * @summary Queries the real-time request volume data for a specified primary domain name.
        *
-       * @description Real-time data is collected hourly.
+       * @description The statistical dimension for real-time data is hourly.
        *
        * @param request DescribeDomainStatisticsRequest
        * @return DescribeDomainStatisticsResponse
@@ -1866,12 +1874,12 @@ namespace Alidns20150109
       Models::DescribeDomainStatisticsSummaryResponse describeDomainStatisticsSummary(const Models::DescribeDomainStatisticsSummaryRequest &request);
 
       /**
-       * @summary Queries a list of domain names based on specified parameters.
+       * @summary Queries the domain name list of the user based on a parameter query.
        *
-       * @description 1. You can specify a page number (PageNumber) and page size (PageSize) to retrieve a paginated list of domain names.
-       * 2. You can specify a keyword (KeyWord) to query for domain names that contain the specified keyword.
-       * 3. By default, domain names are sorted in descending order of their creation time.
-       * 4. You can specify a domain name group ID (GroupId) to query for domain names in a specific group. This lets you retrieve all domain names or only the domain names that are not assigned to a group.
+       * @description 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
+       * 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
+       * 3. By default, the domain name list is sorted in descending order of the time when the domain names were added.
+       * 4. You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.
        *
        * @param request DescribeDomainsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1880,12 +1888,12 @@ namespace Alidns20150109
       Models::DescribeDomainsResponse describeDomainsWithOptions(const Models::DescribeDomainsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of domain names based on specified parameters.
+       * @summary Queries the domain name list of the user based on a parameter query.
        *
-       * @description 1. You can specify a page number (PageNumber) and page size (PageSize) to retrieve a paginated list of domain names.
-       * 2. You can specify a keyword (KeyWord) to query for domain names that contain the specified keyword.
-       * 3. By default, domain names are sorted in descending order of their creation time.
-       * 4. You can specify a domain name group ID (GroupId) to query for domain names in a specific group. This lets you retrieve all domain names or only the domain names that are not assigned to a group.
+       * @description 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
+       * 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
+       * 3. By default, the domain name list is sorted in descending order of the time when the domain names were added.
+       * 4. You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.
        *
        * @param request DescribeDomainsRequest
        * @return DescribeDomainsResponse
@@ -1893,7 +1901,7 @@ namespace Alidns20150109
       Models::DescribeDomainsResponse describeDomains(const Models::DescribeDomainsRequest &request);
 
       /**
-       * @summary Queries the access policies for an instance.
+       * @summary Queries the access policies of the current instance.
        *
        * @param request DescribeGtmAccessStrategiesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1902,7 +1910,7 @@ namespace Alidns20150109
       Models::DescribeGtmAccessStrategiesResponse describeGtmAccessStrategiesWithOptions(const Models::DescribeGtmAccessStrategiesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the access policies for an instance.
+       * @summary Queries the access policies of the current instance.
        *
        * @param request DescribeGtmAccessStrategiesRequest
        * @return DescribeGtmAccessStrategiesResponse
@@ -1910,7 +1918,7 @@ namespace Alidns20150109
       Models::DescribeGtmAccessStrategiesResponse describeGtmAccessStrategies(const Models::DescribeGtmAccessStrategiesRequest &request);
 
       /**
-       * @summary Queries the details of an access policy based on the policy ID.
+       * @summary Retrieves the details of an access policy based on the policy ID.
        *
        * @param request DescribeGtmAccessStrategyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1919,7 +1927,7 @@ namespace Alidns20150109
       Models::DescribeGtmAccessStrategyResponse describeGtmAccessStrategyWithOptions(const Models::DescribeGtmAccessStrategyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of an access policy based on the policy ID.
+       * @summary Retrieves the details of an access policy based on the policy ID.
        *
        * @param request DescribeGtmAccessStrategyRequest
        * @return DescribeGtmAccessStrategyResponse
@@ -1944,7 +1952,7 @@ namespace Alidns20150109
       Models::DescribeGtmAccessStrategyAvailableConfigResponse describeGtmAccessStrategyAvailableConfig(const Models::DescribeGtmAccessStrategyAvailableConfigRequest &request);
 
       /**
-       * @summary Queries the list of available alert contact groups for a Global Traffic Manager (GTM) instance.
+       * @summary Retrieves the list of available alert groups for a GTM instance.
        *
        * @param request DescribeGtmAvailableAlertGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1953,7 +1961,7 @@ namespace Alidns20150109
       Models::DescribeGtmAvailableAlertGroupResponse describeGtmAvailableAlertGroupWithOptions(const Models::DescribeGtmAvailableAlertGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of available alert contact groups for a Global Traffic Manager (GTM) instance.
+       * @summary Retrieves the list of available alert groups for a GTM instance.
        *
        * @param request DescribeGtmAvailableAlertGroupRequest
        * @return DescribeGtmAvailableAlertGroupResponse
@@ -1961,7 +1969,7 @@ namespace Alidns20150109
       Models::DescribeGtmAvailableAlertGroupResponse describeGtmAvailableAlertGroup(const Models::DescribeGtmAvailableAlertGroupRequest &request);
 
       /**
-       * @summary Queries the details of a Global Traffic Manager (GTM) instance.
+       * @summary Retrieves the details of a GTM instance.
        *
        * @param request DescribeGtmInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1970,7 +1978,7 @@ namespace Alidns20150109
       Models::DescribeGtmInstanceResponse describeGtmInstanceWithOptions(const Models::DescribeGtmInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a Global Traffic Manager (GTM) instance.
+       * @summary Retrieves the details of a GTM instance.
        *
        * @param request DescribeGtmInstanceRequest
        * @return DescribeGtmInstanceResponse
@@ -1978,7 +1986,7 @@ namespace Alidns20150109
       Models::DescribeGtmInstanceResponse describeGtmInstance(const Models::DescribeGtmInstanceRequest &request);
 
       /**
-       * @summary Describes the details of an address pool.
+       * @summary Retrieves the details of an address pool.
        *
        * @param request DescribeGtmInstanceAddressPoolRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1987,7 +1995,7 @@ namespace Alidns20150109
       Models::DescribeGtmInstanceAddressPoolResponse describeGtmInstanceAddressPoolWithOptions(const Models::DescribeGtmInstanceAddressPoolRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Describes the details of an address pool.
+       * @summary Retrieves the details of an address pool.
        *
        * @param request DescribeGtmInstanceAddressPoolRequest
        * @return DescribeGtmInstanceAddressPoolResponse
@@ -1995,7 +2003,7 @@ namespace Alidns20150109
       Models::DescribeGtmInstanceAddressPoolResponse describeGtmInstanceAddressPool(const Models::DescribeGtmInstanceAddressPoolRequest &request);
 
       /**
-       * @summary Describes the address pools of a Global Traffic Manager (GTM) instance.
+       * @summary Retrieves the address pools of a Global Traffic Manager (GTM) instance.
        *
        * @param request DescribeGtmInstanceAddressPoolsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2004,7 +2012,7 @@ namespace Alidns20150109
       Models::DescribeGtmInstanceAddressPoolsResponse describeGtmInstanceAddressPoolsWithOptions(const Models::DescribeGtmInstanceAddressPoolsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Describes the address pools of a Global Traffic Manager (GTM) instance.
+       * @summary Retrieves the address pools of a Global Traffic Manager (GTM) instance.
        *
        * @param request DescribeGtmInstanceAddressPoolsRequest
        * @return DescribeGtmInstanceAddressPoolsResponse
@@ -2012,7 +2020,7 @@ namespace Alidns20150109
       Models::DescribeGtmInstanceAddressPoolsResponse describeGtmInstanceAddressPools(const Models::DescribeGtmInstanceAddressPoolsRequest &request);
 
       /**
-       * @summary Queries the current status of an instance.
+       * @summary Retrieves the current status of an instance.
        *
        * @param request DescribeGtmInstanceStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2021,7 +2029,7 @@ namespace Alidns20150109
       Models::DescribeGtmInstanceStatusResponse describeGtmInstanceStatusWithOptions(const Models::DescribeGtmInstanceStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the current status of an instance.
+       * @summary Retrieves the current status of an instance.
        *
        * @param request DescribeGtmInstanceStatusRequest
        * @return DescribeGtmInstanceStatusResponse
@@ -2046,7 +2054,7 @@ namespace Alidns20150109
       Models::DescribeGtmInstanceSystemCnameResponse describeGtmInstanceSystemCname(const Models::DescribeGtmInstanceSystemCnameRequest &request);
 
       /**
-       * @summary Queries Global Traffic Manager (GTM) instances.
+       * @summary Queries the list of Global Traffic Manager (GTM) instances.
        *
        * @param request DescribeGtmInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2055,7 +2063,7 @@ namespace Alidns20150109
       Models::DescribeGtmInstancesResponse describeGtmInstancesWithOptions(const Models::DescribeGtmInstancesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries Global Traffic Manager (GTM) instances.
+       * @summary Queries the list of Global Traffic Manager (GTM) instances.
        *
        * @param request DescribeGtmInstancesRequest
        * @return DescribeGtmInstancesResponse
@@ -2063,7 +2071,7 @@ namespace Alidns20150109
       Models::DescribeGtmInstancesResponse describeGtmInstances(const Models::DescribeGtmInstancesRequest &request);
 
       /**
-       * @summary Queries a list of logs.
+       * @summary Retrieves a list of logs.
        *
        * @param request DescribeGtmLogsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2072,7 +2080,7 @@ namespace Alidns20150109
       Models::DescribeGtmLogsResponse describeGtmLogsWithOptions(const Models::DescribeGtmLogsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of logs.
+       * @summary Retrieves a list of logs.
        *
        * @param request DescribeGtmLogsRequest
        * @return DescribeGtmLogsResponse
@@ -2097,7 +2105,7 @@ namespace Alidns20150109
       Models::DescribeGtmMonitorAvailableConfigResponse describeGtmMonitorAvailableConfig(const Models::DescribeGtmMonitorAvailableConfigRequest &request);
 
       /**
-       * @summary Retrieves the health check configuration for an address pool.
+       * @summary Retrieves the health check configuration of an address pool.
        *
        * @param request DescribeGtmMonitorConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2106,7 +2114,7 @@ namespace Alidns20150109
       Models::DescribeGtmMonitorConfigResponse describeGtmMonitorConfigWithOptions(const Models::DescribeGtmMonitorConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the health check configuration for an address pool.
+       * @summary Retrieves the health check configuration of an address pool.
        *
        * @param request DescribeGtmMonitorConfigRequest
        * @return DescribeGtmMonitorConfigResponse
@@ -2114,7 +2122,7 @@ namespace Alidns20150109
       Models::DescribeGtmMonitorConfigResponse describeGtmMonitorConfig(const Models::DescribeGtmMonitorConfigRequest &request);
 
       /**
-       * @summary Retrieves the details of a disaster recovery plan.
+       * @summary Queries the details of a disaster recovery plan.
        *
        * @param request DescribeGtmRecoveryPlanRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2123,7 +2131,7 @@ namespace Alidns20150109
       Models::DescribeGtmRecoveryPlanResponse describeGtmRecoveryPlanWithOptions(const Models::DescribeGtmRecoveryPlanRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a disaster recovery plan.
+       * @summary Queries the details of a disaster recovery plan.
        *
        * @param request DescribeGtmRecoveryPlanRequest
        * @return DescribeGtmRecoveryPlanResponse
@@ -2131,7 +2139,7 @@ namespace Alidns20150109
       Models::DescribeGtmRecoveryPlanResponse describeGtmRecoveryPlan(const Models::DescribeGtmRecoveryPlanRequest &request);
 
       /**
-       * @summary Describes the available configurations for a disaster recovery plan.
+       * @summary Retrieves the available configurations for a disaster recovery plan.
        *
        * @param request DescribeGtmRecoveryPlanAvailableConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2140,7 +2148,7 @@ namespace Alidns20150109
       Models::DescribeGtmRecoveryPlanAvailableConfigResponse describeGtmRecoveryPlanAvailableConfigWithOptions(const Models::DescribeGtmRecoveryPlanAvailableConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Describes the available configurations for a disaster recovery plan.
+       * @summary Retrieves the available configurations for a disaster recovery plan.
        *
        * @param request DescribeGtmRecoveryPlanAvailableConfigRequest
        * @return DescribeGtmRecoveryPlanAvailableConfigResponse
@@ -2148,7 +2156,7 @@ namespace Alidns20150109
       Models::DescribeGtmRecoveryPlanAvailableConfigResponse describeGtmRecoveryPlanAvailableConfig(const Models::DescribeGtmRecoveryPlanAvailableConfigRequest &request);
 
       /**
-       * @summary Queries a list of disaster recovery plans.
+       * @summary Retrieves a list of disaster recovery plans.
        *
        * @param request DescribeGtmRecoveryPlansRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2157,7 +2165,7 @@ namespace Alidns20150109
       Models::DescribeGtmRecoveryPlansResponse describeGtmRecoveryPlansWithOptions(const Models::DescribeGtmRecoveryPlansRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of disaster recovery plans.
+       * @summary Retrieves a list of disaster recovery plans.
        *
        * @param request DescribeGtmRecoveryPlansRequest
        * @return DescribeGtmRecoveryPlansResponse
@@ -2165,7 +2173,7 @@ namespace Alidns20150109
       Models::DescribeGtmRecoveryPlansResponse describeGtmRecoveryPlans(const Models::DescribeGtmRecoveryPlansRequest &request);
 
       /**
-       * @summary Retrieves a list of domain names that are attached to an instance.
+       * @summary Retrieves the list of domain names bound to an instance.
        *
        * @param request DescribeInstanceDomainsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2174,7 +2182,7 @@ namespace Alidns20150109
       Models::DescribeInstanceDomainsResponse describeInstanceDomainsWithOptions(const Models::DescribeInstanceDomainsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of domain names that are attached to an instance.
+       * @summary Retrieves the list of domain names bound to an instance.
        *
        * @param request DescribeInstanceDomainsRequest
        * @return DescribeInstanceDomainsResponse
@@ -2182,9 +2190,9 @@ namespace Alidns20150109
       Models::DescribeInstanceDomainsResponse describeInstanceDomains(const Models::DescribeInstanceDomainsRequest &request);
 
       /**
-       * @summary Retrieves a global overview of statistics for public authoritative DNS.
+       * @summary Queries the global overview of public authoritative resolution statistics.
        *
-       * @description Real-time data is aggregated hourly.
+       * @description Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.
        *
        * @param request DescribeInterAuthStatisticsGlobalOverviewRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2193,9 +2201,9 @@ namespace Alidns20150109
       Models::DescribeInterAuthStatisticsGlobalOverviewResponse describeInterAuthStatisticsGlobalOverviewWithOptions(const Models::DescribeInterAuthStatisticsGlobalOverviewRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a global overview of statistics for public authoritative DNS.
+       * @summary Queries the global overview of public authoritative resolution statistics.
        *
-       * @description Real-time data is aggregated hourly.
+       * @description Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.
        *
        * @param request DescribeInterAuthStatisticsGlobalOverviewRequest
        * @return DescribeInterAuthStatisticsGlobalOverviewResponse
@@ -2203,9 +2211,10 @@ namespace Alidns20150109
       Models::DescribeInterAuthStatisticsGlobalOverviewResponse describeInterAuthStatisticsGlobalOverview(const Models::DescribeInterAuthStatisticsGlobalOverviewRequest &request);
 
       /**
-       * @summary Historical statistics for public authoritative DNS resolution
+       * @summary Queries the trends of public network authoritative parse statistics.
        *
-       * @description Real-time data statistics are aggregated hourly.
+       * @description - The statistical dimension for real-time data is hourly.
+       * - This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
        *
        * @param request DescribeInterAuthStatisticsHistoryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2214,9 +2223,10 @@ namespace Alidns20150109
       Models::DescribeInterAuthStatisticsHistoryResponse describeInterAuthStatisticsHistoryWithOptions(const Models::DescribeInterAuthStatisticsHistoryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Historical statistics for public authoritative DNS resolution
+       * @summary Queries the trends of public network authoritative parse statistics.
        *
-       * @description Real-time data statistics are aggregated hourly.
+       * @description - The statistical dimension for real-time data is hourly.
+       * - This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
        *
        * @param request DescribeInterAuthStatisticsHistoryRequest
        * @return DescribeInterAuthStatisticsHistoryResponse
@@ -2224,9 +2234,10 @@ namespace Alidns20150109
       Models::DescribeInterAuthStatisticsHistoryResponse describeInterAuthStatisticsHistory(const Models::DescribeInterAuthStatisticsHistoryRequest &request);
 
       /**
-       * @summary Queries the summary list of public authoritative parse statistics.
+       * @summary Queries the summary list of statistics information for public authoritative resolution.
        *
-       * @description Real-time data is aggregated by hour.
+       * @description - The statistical dimension for real-time data is by hour.
+       * - This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
        *
        * @param request DescribeInterAuthStatisticsSummaryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2235,9 +2246,10 @@ namespace Alidns20150109
       Models::DescribeInterAuthStatisticsSummaryResponse describeInterAuthStatisticsSummaryWithOptions(const Models::DescribeInterAuthStatisticsSummaryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the summary list of public authoritative parse statistics.
+       * @summary Queries the summary list of statistics information for public authoritative resolution.
        *
-       * @description Real-time data is aggregated by hour.
+       * @description - The statistical dimension for real-time data is by hour.
+       * - This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
        *
        * @param request DescribeInterAuthStatisticsSummaryRequest
        * @return DescribeInterAuthStatisticsSummaryResponse
@@ -2245,7 +2257,9 @@ namespace Alidns20150109
       Models::DescribeInterAuthStatisticsSummaryResponse describeInterAuthStatisticsSummary(const Models::DescribeInterAuthStatisticsSummaryRequest &request);
 
       /**
-       * @summary Retrieves a zone-level overview of statistics for public authoritative DNS.
+       * @summary Retrieves the zone dimension overview of statistics information for public authoritative resolution.
+       *
+       * @description Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
        *
        * @param request DescribeInterAuthStatisticsZoneOverviewRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2254,7 +2268,9 @@ namespace Alidns20150109
       Models::DescribeInterAuthStatisticsZoneOverviewResponse describeInterAuthStatisticsZoneOverviewWithOptions(const Models::DescribeInterAuthStatisticsZoneOverviewRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a zone-level overview of statistics for public authoritative DNS.
+       * @summary Retrieves the zone dimension overview of statistics information for public authoritative resolution.
+       *
+       * @description Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
        *
        * @param request DescribeInterAuthStatisticsZoneOverviewRequest
        * @return DescribeInterAuthStatisticsZoneOverviewResponse
@@ -2262,7 +2278,7 @@ namespace Alidns20150109
       Models::DescribeInterAuthStatisticsZoneOverviewResponse describeInterAuthStatisticsZoneOverview(const Models::DescribeInterAuthStatisticsZoneOverviewRequest &request);
 
       /**
-       * @summary Query parsing logs
+       * @summary Queries DNS resolution logs.
        *
        * @param request DescribeInternetDnsLogsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2271,7 +2287,7 @@ namespace Alidns20150109
       Models::DescribeInternetDnsLogsResponse describeInternetDnsLogsWithOptions(const Models::DescribeInternetDnsLogsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Query parsing logs
+       * @summary Queries DNS resolution logs.
        *
        * @param request DescribeInternetDnsLogsRequest
        * @return DescribeInternetDnsLogsResponse
@@ -2279,7 +2295,7 @@ namespace Alidns20150109
       Models::DescribeInternetDnsLogsResponse describeInternetDnsLogs(const Models::DescribeInternetDnsLogsRequest &request);
 
       /**
-       * @summary Queries the list of cache refresh instances.
+       * @summary Queries a list of cache refresh plans.
        *
        * @param request DescribeIspFlushCacheInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2288,7 +2304,7 @@ namespace Alidns20150109
       Models::DescribeIspFlushCacheInstancesResponse describeIspFlushCacheInstancesWithOptions(const Models::DescribeIspFlushCacheInstancesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of cache refresh instances.
+       * @summary Queries a list of cache refresh plans.
        *
        * @param request DescribeIspFlushCacheInstancesRequest
        * @return DescribeIspFlushCacheInstancesResponse
@@ -2296,7 +2312,7 @@ namespace Alidns20150109
       Models::DescribeIspFlushCacheInstancesResponse describeIspFlushCacheInstances(const Models::DescribeIspFlushCacheInstancesRequest &request);
 
       /**
-       * @summary Retrieves the remaining number of cache refresh operations available.
+       * @summary Retrieves the remaining cache refresh quota.
        *
        * @param request DescribeIspFlushCacheRemainQuotaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2305,7 +2321,7 @@ namespace Alidns20150109
       Models::DescribeIspFlushCacheRemainQuotaResponse describeIspFlushCacheRemainQuotaWithOptions(const Models::DescribeIspFlushCacheRemainQuotaRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the remaining number of cache refresh operations available.
+       * @summary Retrieves the remaining cache refresh quota.
        *
        * @param request DescribeIspFlushCacheRemainQuotaRequest
        * @return DescribeIspFlushCacheRemainQuotaResponse
@@ -2313,7 +2329,7 @@ namespace Alidns20150109
       Models::DescribeIspFlushCacheRemainQuotaResponse describeIspFlushCacheRemainQuota(const Models::DescribeIspFlushCacheRemainQuotaRequest &request);
 
       /**
-       * @summary Queries the details of a cache flush task.
+       * @summary Retrieves the details of a cache refresh task.
        *
        * @param request DescribeIspFlushCacheTaskRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2322,7 +2338,7 @@ namespace Alidns20150109
       Models::DescribeIspFlushCacheTaskResponse describeIspFlushCacheTaskWithOptions(const Models::DescribeIspFlushCacheTaskRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a cache flush task.
+       * @summary Retrieves the details of a cache refresh task.
        *
        * @param request DescribeIspFlushCacheTaskRequest
        * @return DescribeIspFlushCacheTaskResponse
@@ -2330,7 +2346,7 @@ namespace Alidns20150109
       Models::DescribeIspFlushCacheTaskResponse describeIspFlushCacheTask(const Models::DescribeIspFlushCacheTaskRequest &request);
 
       /**
-       * @summary Queries the list of cache refresh tasks.
+       * @summary Retrieves a list of cache refresh tasks.
        *
        * @param request DescribeIspFlushCacheTasksRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2339,7 +2355,7 @@ namespace Alidns20150109
       Models::DescribeIspFlushCacheTasksResponse describeIspFlushCacheTasksWithOptions(const Models::DescribeIspFlushCacheTasksRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of cache refresh tasks.
+       * @summary Retrieves a list of cache refresh tasks.
        *
        * @param request DescribeIspFlushCacheTasksRequest
        * @return DescribeIspFlushCacheTasksResponse
@@ -2347,7 +2363,7 @@ namespace Alidns20150109
       Models::DescribeIspFlushCacheTasksResponse describeIspFlushCacheTasks(const Models::DescribeIspFlushCacheTasksRequest &request);
 
       /**
-       * @summary Queries the overview of Public DNS user data.
+       * @summary Retrieves an overview of Public DNS user data.
        *
        * @param request DescribePdnsAccountSummaryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2356,7 +2372,7 @@ namespace Alidns20150109
       Models::DescribePdnsAccountSummaryResponse describePdnsAccountSummaryWithOptions(const Models::DescribePdnsAccountSummaryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the overview of Public DNS user data.
+       * @summary Retrieves an overview of Public DNS user data.
        *
        * @param request DescribePdnsAccountSummaryRequest
        * @return DescribePdnsAccountSummaryResponse
@@ -2364,7 +2380,7 @@ namespace Alidns20150109
       Models::DescribePdnsAccountSummaryResponse describePdnsAccountSummary(const Models::DescribePdnsAccountSummaryRequest &request);
 
       /**
-       * @summary Query the details of a public DNS AppKey
+       * @summary Retrieves the details of a Public DNS AppKey.
        *
        * @param request DescribePdnsAppKeyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2373,7 +2389,7 @@ namespace Alidns20150109
       Models::DescribePdnsAppKeyResponse describePdnsAppKeyWithOptions(const Models::DescribePdnsAppKeyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Query the details of a public DNS AppKey
+       * @summary Retrieves the details of a Public DNS AppKey.
        *
        * @param request DescribePdnsAppKeyRequest
        * @return DescribePdnsAppKeyResponse
@@ -2381,7 +2397,7 @@ namespace Alidns20150109
       Models::DescribePdnsAppKeyResponse describePdnsAppKey(const Models::DescribePdnsAppKeyRequest &request);
 
       /**
-       * @summary Queries the list of AppKeys of Public DNS
+       * @summary Retrieves the list of Public DNS AppKeys.
        *
        * @param request DescribePdnsAppKeysRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2390,7 +2406,7 @@ namespace Alidns20150109
       Models::DescribePdnsAppKeysResponse describePdnsAppKeysWithOptions(const Models::DescribePdnsAppKeysRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of AppKeys of Public DNS
+       * @summary Retrieves the list of Public DNS AppKeys.
        *
        * @param request DescribePdnsAppKeysRequest
        * @return DescribePdnsAppKeysResponse
@@ -2398,7 +2414,7 @@ namespace Alidns20150109
       Models::DescribePdnsAppKeysResponse describePdnsAppKeys(const Models::DescribePdnsAppKeysRequest &request);
 
       /**
-       * @summary Queries the operation log list of Public DNS.
+       * @summary Queries the list of operation logs for Public DNS.
        *
        * @param request DescribePdnsOperateLogsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2407,7 +2423,7 @@ namespace Alidns20150109
       Models::DescribePdnsOperateLogsResponse describePdnsOperateLogsWithOptions(const Models::DescribePdnsOperateLogsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the operation log list of Public DNS.
+       * @summary Queries the list of operation logs for Public DNS.
        *
        * @param request DescribePdnsOperateLogsRequest
        * @return DescribePdnsOperateLogsResponse
@@ -2432,7 +2448,7 @@ namespace Alidns20150109
       Models::DescribePdnsRequestStatisticResponse describePdnsRequestStatistic(const Models::DescribePdnsRequestStatisticRequest &request);
 
       /**
-       * @summary Queries the request statistics for a specified subdomain.
+       * @summary Queries the request volume statistics for a specified subdomain.
        *
        * @param request DescribePdnsRequestStatisticsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2441,7 +2457,7 @@ namespace Alidns20150109
       Models::DescribePdnsRequestStatisticsResponse describePdnsRequestStatisticsWithOptions(const Models::DescribePdnsRequestStatisticsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the request statistics for a specified subdomain.
+       * @summary Queries the request volume statistics for a specified subdomain.
        *
        * @param request DescribePdnsRequestStatisticsRequest
        * @return DescribePdnsRequestStatisticsResponse
@@ -2449,7 +2465,7 @@ namespace Alidns20150109
       Models::DescribePdnsRequestStatisticsResponse describePdnsRequestStatistics(const Models::DescribePdnsRequestStatisticsRequest &request);
 
       /**
-       * @summary Queries the list of Public DNS threat logs.
+       * @summary Retrieves the list of public DNS threat logs.
        *
        * @param request DescribePdnsThreatLogsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2458,7 +2474,7 @@ namespace Alidns20150109
       Models::DescribePdnsThreatLogsResponse describePdnsThreatLogsWithOptions(const Models::DescribePdnsThreatLogsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of Public DNS threat logs.
+       * @summary Retrieves the list of public DNS threat logs.
        *
        * @param request DescribePdnsThreatLogsRequest
        * @return DescribePdnsThreatLogsResponse
@@ -2466,7 +2482,7 @@ namespace Alidns20150109
       Models::DescribePdnsThreatLogsResponse describePdnsThreatLogs(const Models::DescribePdnsThreatLogsRequest &request);
 
       /**
-       * @summary Retrieves Public DNS threat statistics.
+       * @summary Retrieves threat statistics for Public DNS.
        *
        * @param request DescribePdnsThreatStatisticRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2475,7 +2491,7 @@ namespace Alidns20150109
       Models::DescribePdnsThreatStatisticResponse describePdnsThreatStatisticWithOptions(const Models::DescribePdnsThreatStatisticRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves Public DNS threat statistics.
+       * @summary Retrieves threat statistics for Public DNS.
        *
        * @param request DescribePdnsThreatStatisticRequest
        * @return DescribePdnsThreatStatisticResponse
@@ -2483,7 +2499,7 @@ namespace Alidns20150109
       Models::DescribePdnsThreatStatisticResponse describePdnsThreatStatistic(const Models::DescribePdnsThreatStatisticRequest &request);
 
       /**
-       * @summary Retrieves the public DNS threat statistics list.
+       * @summary Retrieves the list of Public DNS threat statistics.
        *
        * @param request DescribePdnsThreatStatisticsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2492,7 +2508,7 @@ namespace Alidns20150109
       Models::DescribePdnsThreatStatisticsResponse describePdnsThreatStatisticsWithOptions(const Models::DescribePdnsThreatStatisticsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the public DNS threat statistics list.
+       * @summary Retrieves the list of Public DNS threat statistics.
        *
        * @param request DescribePdnsThreatStatisticsRequest
        * @return DescribePdnsThreatStatisticsResponse
@@ -2500,7 +2516,12 @@ namespace Alidns20150109
       Models::DescribePdnsThreatStatisticsResponse describePdnsThreatStatistics(const Models::DescribePdnsThreatStatisticsRequest &request);
 
       /**
-       * @summary Retrieves the list of Public DNS UDP IP address ranges.
+       * @summary Retrieves the list of IP address segments bound to an enterprise recursive gateway.
+       *
+       * @description 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
+       * 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
+       * 3. By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.
+       * 4. You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
        *
        * @param request DescribePdnsUdpIpSegmentsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2509,7 +2530,12 @@ namespace Alidns20150109
       Models::DescribePdnsUdpIpSegmentsResponse describePdnsUdpIpSegmentsWithOptions(const Models::DescribePdnsUdpIpSegmentsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of Public DNS UDP IP address ranges.
+       * @summary Retrieves the list of IP address segments bound to an enterprise recursive gateway.
+       *
+       * @description 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
+       * 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
+       * 3. By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.
+       * 4. You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
        *
        * @param request DescribePdnsUdpIpSegmentsRequest
        * @return DescribePdnsUdpIpSegmentsResponse
@@ -2517,7 +2543,7 @@ namespace Alidns20150109
       Models::DescribePdnsUdpIpSegmentsResponse describePdnsUdpIpSegments(const Models::DescribePdnsUdpIpSegmentsRequest &request);
 
       /**
-       * @summary Retrieves user information for Public DNS.
+       * @summary Retrieves the user information of Public DNS.
        *
        * @param request DescribePdnsUserInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2526,7 +2552,7 @@ namespace Alidns20150109
       Models::DescribePdnsUserInfoResponse describePdnsUserInfoWithOptions(const Models::DescribePdnsUserInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves user information for Public DNS.
+       * @summary Retrieves the user information of Public DNS.
        *
        * @param request DescribePdnsUserInfoRequest
        * @return DescribePdnsUserInfoResponse
@@ -2534,7 +2560,7 @@ namespace Alidns20150109
       Models::DescribePdnsUserInfoResponse describePdnsUserInfo(const Models::DescribePdnsUserInfoRequest &request);
 
       /**
-       * @summary Queries the operation logs for the DNS records of a domain name.
+       * @summary Retrieves the DNS record operation logs for a domain name based on the specified parameters.
        *
        * @param request DescribeRecordLogsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2543,7 +2569,7 @@ namespace Alidns20150109
       Models::DescribeRecordLogsResponse describeRecordLogsWithOptions(const Models::DescribeRecordLogsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the operation logs for the DNS records of a domain name.
+       * @summary Retrieves the DNS record operation logs for a domain name based on the specified parameters.
        *
        * @param request DescribeRecordLogsRequest
        * @return DescribeRecordLogsResponse
@@ -2589,7 +2615,7 @@ namespace Alidns20150109
       Models::DescribeRecordStatisticsResponse describeRecordStatistics(const Models::DescribeRecordStatisticsRequest &request);
 
       /**
-       * @summary Queries statistics on the request volume for all subdomains of a specified domain name.
+       * @summary Queries the request volume statistics for all subdomains under a specified domain name.
        *
        * @param request DescribeRecordStatisticsSummaryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2598,7 +2624,7 @@ namespace Alidns20150109
       Models::DescribeRecordStatisticsSummaryResponse describeRecordStatisticsSummaryWithOptions(const Models::DescribeRecordStatisticsSummaryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries statistics on the request volume for all subdomains of a specified domain name.
+       * @summary Queries the request volume statistics for all subdomains under a specified domain name.
        *
        * @param request DescribeRecordStatisticsSummaryRequest
        * @return DescribeRecordStatisticsSummaryResponse
@@ -2606,7 +2632,7 @@ namespace Alidns20150109
       Models::DescribeRecordStatisticsSummaryResponse describeRecordStatisticsSummary(const Models::DescribeRecordStatisticsSummaryRequest &request);
 
       /**
-       * @summary Describes a built-in authoritative DNS record used for recursive resolution.
+       * @summary Queries the details of built-in authoritative resolution parse records in HTTPDNS.
        *
        * @param request DescribeRecursionRecordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2615,7 +2641,7 @@ namespace Alidns20150109
       Models::DescribeRecursionRecordResponse describeRecursionRecordWithOptions(const Models::DescribeRecursionRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Describes a built-in authoritative DNS record used for recursive resolution.
+       * @summary Queries the details of built-in authoritative resolution parse records in HTTPDNS.
        *
        * @param request DescribeRecursionRecordRequest
        * @return DescribeRecursionRecordResponse
@@ -2623,9 +2649,9 @@ namespace Alidns20150109
       Models::DescribeRecursionRecordResponse describeRecursionRecord(const Models::DescribeRecursionRecordRequest &request);
 
       /**
-       * @summary Queries the details of an authoritative zone for recursive resolution.
+       * @summary Queries the details of a built-in authoritative zone in HTTPDNS.
        *
-       * @description Real-time data is measured hourly.
+       * @description Real-time data is aggregated on an hourly basis.
        *
        * @param request DescribeRecursionZoneRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2634,9 +2660,9 @@ namespace Alidns20150109
       Models::DescribeRecursionZoneResponse describeRecursionZoneWithOptions(const Models::DescribeRecursionZoneRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of an authoritative zone for recursive resolution.
+       * @summary Queries the details of a built-in authoritative zone in HTTPDNS.
        *
-       * @description Real-time data is measured hourly.
+       * @description Real-time data is aggregated on an hourly basis.
        *
        * @param request DescribeRecursionZoneRequest
        * @return DescribeRecursionZoneResponse
@@ -2644,7 +2670,7 @@ namespace Alidns20150109
       Models::DescribeRecursionZoneResponse describeRecursionZone(const Models::DescribeRecursionZoneRequest &request);
 
       /**
-       * @summary Retrieves all DNS records for a specific subdomain based on the specified parameters.
+       * @summary Queries all DNS records for a specified subdomain based on the input parameters.
        *
        * @param request DescribeSubDomainRecordsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2653,7 +2679,7 @@ namespace Alidns20150109
       Models::DescribeSubDomainRecordsResponse describeSubDomainRecordsWithOptions(const Models::DescribeSubDomainRecordsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves all DNS records for a specific subdomain based on the specified parameters.
+       * @summary Queries all DNS records for a specified subdomain based on the input parameters.
        *
        * @param request DescribeSubDomainRecordsRequest
        * @return DescribeSubDomainRecordsResponse
@@ -2661,7 +2687,7 @@ namespace Alidns20150109
       Models::DescribeSubDomainRecordsResponse describeSubDomainRecords(const Models::DescribeSubDomainRecordsRequest &request);
 
       /**
-       * @summary Queries all lines supported by Cloud DNS.
+       * @summary Queries all resolution lines supported by Alibaba Cloud DNS.
        *
        * @param request DescribeSupportLinesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2670,7 +2696,7 @@ namespace Alidns20150109
       Models::DescribeSupportLinesResponse describeSupportLinesWithOptions(const Models::DescribeSupportLinesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries all lines supported by Cloud DNS.
+       * @summary Queries all resolution lines supported by Alibaba Cloud DNS.
        *
        * @param request DescribeSupportLinesRequest
        * @return DescribeSupportLinesResponse
@@ -2695,7 +2721,7 @@ namespace Alidns20150109
       Models::DescribeTagsResponse describeTags(const Models::DescribeTagsRequest &request);
 
       /**
-       * @summary Queries the domain names transferred between accounts based on the specified input parameters.
+       * @summary Queries the list of cross-account DNS transfers based on the specified parameters.
        *
        * @param request DescribeTransferDomainsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2704,7 +2730,7 @@ namespace Alidns20150109
       Models::DescribeTransferDomainsResponse describeTransferDomainsWithOptions(const Models::DescribeTransferDomainsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the domain names transferred between accounts based on the specified input parameters.
+       * @summary Queries the list of cross-account DNS transfers based on the specified parameters.
        *
        * @param request DescribeTransferDomainsRequest
        * @return DescribeTransferDomainsResponse
@@ -2771,7 +2797,7 @@ namespace Alidns20150109
       Models::GetTxtRecordForVerifyResponse getTxtRecordForVerify(const Models::GetTxtRecordForVerifyRequest &request);
 
       /**
-       * @summary Queries the list of Agent registration information.
+       * @summary Queries a list of agent registration records.
        *
        * @param request ListAtiAgentRegisterInfosRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2780,7 +2806,7 @@ namespace Alidns20150109
       Models::ListAtiAgentRegisterInfosResponse listAtiAgentRegisterInfosWithOptions(const Models::ListAtiAgentRegisterInfosRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of Agent registration information.
+       * @summary Queries a list of agent registration records.
        *
        * @param request ListAtiAgentRegisterInfosRequest
        * @return ListAtiAgentRegisterInfosResponse
@@ -2873,6 +2899,8 @@ namespace Alidns20150109
       Models::ListCloudGtmAlertLogsResponse listCloudGtmAlertLogs(const Models::ListCloudGtmAlertLogsRequest &request);
 
       /**
+       * @summary Retrieves the list of alert groups available to the user.
+       *
        * @param request ListCloudGtmAvailableAlertGroupsRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ListCloudGtmAvailableAlertGroupsResponse
@@ -2880,13 +2908,15 @@ namespace Alidns20150109
       Models::ListCloudGtmAvailableAlertGroupsResponse listCloudGtmAvailableAlertGroupsWithOptions(const Models::ListCloudGtmAvailableAlertGroupsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
+       * @summary Retrieves the list of alert groups available to the user.
+       *
        * @param request ListCloudGtmAvailableAlertGroupsRequest
        * @return ListCloudGtmAvailableAlertGroupsResponse
        */
       Models::ListCloudGtmAvailableAlertGroupsResponse listCloudGtmAvailableAlertGroups(const Models::ListCloudGtmAvailableAlertGroupsRequest &request);
 
       /**
-       * @summary Retrieves a list of instance configurations that contain access domain names and address pool information.
+       * @summary Queries the list of instance configurations, including access domain names and address pool information.
        *
        * @param request ListCloudGtmInstanceConfigsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2895,7 +2925,7 @@ namespace Alidns20150109
       Models::ListCloudGtmInstanceConfigsResponse listCloudGtmInstanceConfigsWithOptions(const Models::ListCloudGtmInstanceConfigsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of instance configurations that contain access domain names and address pool information.
+       * @summary Queries the list of instance configurations, including access domain names and address pool information.
        *
        * @param request ListCloudGtmInstanceConfigsRequest
        * @return ListCloudGtmInstanceConfigsResponse
@@ -2903,7 +2933,7 @@ namespace Alidns20150109
       Models::ListCloudGtmInstanceConfigsResponse listCloudGtmInstanceConfigs(const Models::ListCloudGtmInstanceConfigsRequest &request);
 
       /**
-       * @summary Retrieves a list of GTM 3.0 instances based on the specified parameters.
+       * @summary Retrieves a list of Global Traffic Manager (GTM) 3.0 instances based on the specified parameters.
        *
        * @param request ListCloudGtmInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2912,7 +2942,7 @@ namespace Alidns20150109
       Models::ListCloudGtmInstancesResponse listCloudGtmInstancesWithOptions(const Models::ListCloudGtmInstancesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of GTM 3.0 instances based on the specified parameters.
+       * @summary Retrieves a list of Global Traffic Manager (GTM) 3.0 instances based on the specified parameters.
        *
        * @param request ListCloudGtmInstancesRequest
        * @return ListCloudGtmInstancesResponse
@@ -2920,7 +2950,7 @@ namespace Alidns20150109
       Models::ListCloudGtmInstancesResponse listCloudGtmInstances(const Models::ListCloudGtmInstancesRequest &request);
 
       /**
-       * @summary Lists the health check monitoring nodes based on the specified input parameters.
+       * @summary Queries the list of health check probe nodes based on the specified parameters.
        *
        * @param request ListCloudGtmMonitorNodesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2929,7 +2959,7 @@ namespace Alidns20150109
       Models::ListCloudGtmMonitorNodesResponse listCloudGtmMonitorNodesWithOptions(const Models::ListCloudGtmMonitorNodesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the health check monitoring nodes based on the specified input parameters.
+       * @summary Queries the list of health check probe nodes based on the specified parameters.
        *
        * @param request ListCloudGtmMonitorNodesRequest
        * @return ListCloudGtmMonitorNodesResponse
@@ -2937,7 +2967,7 @@ namespace Alidns20150109
       Models::ListCloudGtmMonitorNodesResponse listCloudGtmMonitorNodes(const Models::ListCloudGtmMonitorNodesRequest &request);
 
       /**
-       * @summary Queries health check templates based on the specified parameters.
+       * @summary Queries a list of health probe templates based on the specified parameters.
        *
        * @param request ListCloudGtmMonitorTemplatesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2946,7 +2976,7 @@ namespace Alidns20150109
       Models::ListCloudGtmMonitorTemplatesResponse listCloudGtmMonitorTemplatesWithOptions(const Models::ListCloudGtmMonitorTemplatesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries health check templates based on the specified parameters.
+       * @summary Queries a list of health probe templates based on the specified parameters.
        *
        * @param request ListCloudGtmMonitorTemplatesRequest
        * @return ListCloudGtmMonitorTemplatesResponse
@@ -2954,7 +2984,7 @@ namespace Alidns20150109
       Models::ListCloudGtmMonitorTemplatesResponse listCloudGtmMonitorTemplates(const Models::ListCloudGtmMonitorTemplatesRequest &request);
 
       /**
-       * @summary Lists the built-in authoritative records for recursive resolution.
+       * @summary Queries the built-in authoritative resolution parse records of HTTPDNS.
        *
        * @param request ListRecursionRecordsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2963,7 +2993,7 @@ namespace Alidns20150109
       Models::ListRecursionRecordsResponse listRecursionRecordsWithOptions(const Models::ListRecursionRecordsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists the built-in authoritative records for recursive resolution.
+       * @summary Queries the built-in authoritative resolution parse records of HTTPDNS.
        *
        * @param request ListRecursionRecordsRequest
        * @return ListRecursionRecordsResponse
@@ -2971,12 +3001,12 @@ namespace Alidns20150109
       Models::ListRecursionRecordsResponse listRecursionRecords(const Models::ListRecursionRecordsRequest &request);
 
       /**
-       * @summary Queries the zones that are used for recursive resolution of built-in authoritative domain names.
+       * @summary Queries the built-in authoritative zones of HTTPDNS.
        *
-       * @description - Specify at least ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) in your request to identify the resources to retrieve.
-       * - Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. An error is returned if you specify only Tag.N.Value.
-       * - If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified key-value pairs are returned.
-       * - If you specify multiple tag key-value pairs, the resources that match all of them are returned.
+       * @description - Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.
+       * - Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.
+       * - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.
+       * - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
        *
        * @param request ListRecursionZonesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2985,12 +3015,12 @@ namespace Alidns20150109
       Models::ListRecursionZonesResponse listRecursionZonesWithOptions(const Models::ListRecursionZonesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the zones that are used for recursive resolution of built-in authoritative domain names.
+       * @summary Queries the built-in authoritative zones of HTTPDNS.
        *
-       * @description - Specify at least ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) in your request to identify the resources to retrieve.
-       * - Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. An error is returned if you specify only Tag.N.Value.
-       * - If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified key-value pairs are returned.
-       * - If you specify multiple tag key-value pairs, the resources that match all of them are returned.
+       * @description - Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.
+       * - Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.
+       * - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.
+       * - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
        *
        * @param request ListRecursionZonesRequest
        * @return ListRecursionZonesResponse
@@ -3082,9 +3112,9 @@ namespace Alidns20150109
       Models::MoveGtmResourceGroupResponse moveGtmResourceGroup(const Models::MoveGtmResourceGroupRequest &request);
 
       /**
-       * @summary Adds or deletes domain names and DNS records in batches.
+       * @summary Performs batch operations to add or delete domain names and DNS records.
        *
-       * @description Use this operation for batch DNS tasks that do not require immediate execution.
+       * @description Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.
        *
        * @param request OperateBatchDomainRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3093,9 +3123,9 @@ namespace Alidns20150109
       Models::OperateBatchDomainResponse operateBatchDomainWithOptions(const Models::OperateBatchDomainRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds or deletes domain names and DNS records in batches.
+       * @summary Performs batch operations to add or delete domain names and DNS records.
        *
-       * @description Use this operation for batch DNS tasks that do not require immediate execution.
+       * @description Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.
        *
        * @param request OperateBatchDomainRequest
        * @return OperateBatchDomainResponse
@@ -3103,7 +3133,7 @@ namespace Alidns20150109
       Models::OperateBatchDomainResponse operateBatchDomain(const Models::OperateBatchDomainRequest &request);
 
       /**
-       * @summary Pause Public DNS Service
+       * @summary Pauses the public DNS service.
        *
        * @param request PausePdnsServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3112,7 +3142,7 @@ namespace Alidns20150109
       Models::PausePdnsServiceResponse pausePdnsServiceWithOptions(const Models::PausePdnsServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Pause Public DNS Service
+       * @summary Pauses the public DNS service.
        *
        * @param request PausePdnsServiceRequest
        * @return PausePdnsServiceResponse
@@ -3137,7 +3167,7 @@ namespace Alidns20150109
       Models::PreviewGtmRecoveryPlanResponse previewGtmRecoveryPlan(const Models::PreviewGtmRecoveryPlanRequest &request);
 
       /**
-       * @summary Delete Public DNS AppKey
+       * @summary Deletes a Public DNS AppKey.
        *
        * @param request RemovePdnsAppKeyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3146,7 +3176,7 @@ namespace Alidns20150109
       Models::RemovePdnsAppKeyResponse removePdnsAppKeyWithOptions(const Models::RemovePdnsAppKeyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Delete Public DNS AppKey
+       * @summary Deletes a Public DNS AppKey.
        *
        * @param request RemovePdnsAppKeyRequest
        * @return RemovePdnsAppKeyResponse
@@ -3154,7 +3184,7 @@ namespace Alidns20150109
       Models::RemovePdnsAppKeyResponse removePdnsAppKey(const Models::RemovePdnsAppKeyRequest &request);
 
       /**
-       * @summary Remove Public DNS UDP IP Segment
+       * @summary Deletes the UDP IP address CIDR block of public DNS.
        *
        * @param request RemovePdnsUdpIpSegmentRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3163,7 +3193,7 @@ namespace Alidns20150109
       Models::RemovePdnsUdpIpSegmentResponse removePdnsUdpIpSegmentWithOptions(const Models::RemovePdnsUdpIpSegmentRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Remove Public DNS UDP IP Segment
+       * @summary Deletes the UDP IP address CIDR block of public DNS.
        *
        * @param request RemovePdnsUdpIpSegmentRequest
        * @return RemovePdnsUdpIpSegmentResponse
@@ -3234,7 +3264,7 @@ namespace Alidns20150109
       Models::ReplaceCloudGtmAddressPoolAddressResponse replaceCloudGtmAddressPoolAddress(const Models::ReplaceCloudGtmAddressPoolAddressRequest &request);
 
       /**
-       * @summary Replaces the address pools associated with an instance.
+       * @summary Replaces the address pools associated with an instance based on the specified parameters.
        *
        * @param tmpReq ReplaceCloudGtmInstanceConfigAddressPoolRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3243,7 +3273,7 @@ namespace Alidns20150109
       Models::ReplaceCloudGtmInstanceConfigAddressPoolResponse replaceCloudGtmInstanceConfigAddressPoolWithOptions(const Models::ReplaceCloudGtmInstanceConfigAddressPoolRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Replaces the address pools associated with an instance.
+       * @summary Replaces the address pools associated with an instance based on the specified parameters.
        *
        * @param request ReplaceCloudGtmInstanceConfigAddressPoolRequest
        * @return ReplaceCloudGtmInstanceConfigAddressPoolResponse
@@ -3251,7 +3281,7 @@ namespace Alidns20150109
       Models::ReplaceCloudGtmInstanceConfigAddressPoolResponse replaceCloudGtmInstanceConfigAddressPool(const Models::ReplaceCloudGtmInstanceConfigAddressPoolRequest &request);
 
       /**
-       * @summary Resume Public DNS Service
+       * @summary Restores the public DNS service.
        *
        * @param request ResumePdnsServiceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3260,7 +3290,7 @@ namespace Alidns20150109
       Models::ResumePdnsServiceResponse resumePdnsServiceWithOptions(const Models::ResumePdnsServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Resume Public DNS Service
+       * @summary Restores the public DNS service.
        *
        * @param request ResumePdnsServiceRequest
        * @return ResumePdnsServiceResponse
@@ -3289,7 +3319,7 @@ namespace Alidns20150109
       Models::RetrieveDomainResponse retrieveDomain(const Models::RetrieveDomainRequest &request);
 
       /**
-       * @summary Revokes the registration information of an Agent.
+       * @summary Revokes the registration information of an agent.
        *
        * @param request RevokeAtiAgentRegisterInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3298,7 +3328,7 @@ namespace Alidns20150109
       Models::RevokeAtiAgentRegisterInfoResponse revokeAtiAgentRegisterInfoWithOptions(const Models::RevokeAtiAgentRegisterInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Revokes the registration information of an Agent.
+       * @summary Revokes the registration information of an agent.
        *
        * @param request RevokeAtiAgentRegisterInfoRequest
        * @return RevokeAtiAgentRegisterInfoResponse
@@ -3306,7 +3336,7 @@ namespace Alidns20150109
       Models::RevokeAtiAgentRegisterInfoResponse revokeAtiAgentRegisterInfo(const Models::RevokeAtiAgentRegisterInfoRequest &request);
 
       /**
-       * @summary Revokes a real-name registrant.
+       * @summary Revokes the real-name verification for a registrant.
        *
        * @param request RevokeAtiRegistrantRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3315,7 +3345,7 @@ namespace Alidns20150109
       Models::RevokeAtiRegistrantResponse revokeAtiRegistrantWithOptions(const Models::RevokeAtiRegistrantRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Revokes a real-name registrant.
+       * @summary Revokes the real-name verification for a registrant.
        *
        * @param request RevokeAtiRegistrantRequest
        * @return RevokeAtiRegistrantResponse
@@ -3340,7 +3370,7 @@ namespace Alidns20150109
       Models::RollbackGtmRecoveryPlanResponse rollbackGtmRecoveryPlan(const Models::RollbackGtmRecoveryPlanRequest &request);
 
       /**
-       * @summary Searches for agents in the Agent Marketplace.
+       * @summary Searches for agents in the Agent Square.
        *
        * @param request SearchAtiAgentRegisterInfoMarketRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3349,7 +3379,7 @@ namespace Alidns20150109
       Models::SearchAtiAgentRegisterInfoMarketResponse searchAtiAgentRegisterInfoMarketWithOptions(const Models::SearchAtiAgentRegisterInfoMarketRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Searches for agents in the Agent Marketplace.
+       * @summary Searches for agents in the Agent Square.
        *
        * @param request SearchAtiAgentRegisterInfoMarketRequest
        * @return SearchAtiAgentRegisterInfoMarketResponse
@@ -3391,7 +3421,7 @@ namespace Alidns20150109
       Models::SearchCloudGtmAddressesResponse searchCloudGtmAddresses(const Models::SearchCloudGtmAddressesRequest &request);
 
       /**
-       * @summary Retrieves instance configurations that match the specified parameters.
+       * @summary Searches for instance configurations based on the specified parameters.
        *
        * @param request SearchCloudGtmInstanceConfigsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3400,7 +3430,7 @@ namespace Alidns20150109
       Models::SearchCloudGtmInstanceConfigsResponse searchCloudGtmInstanceConfigsWithOptions(const Models::SearchCloudGtmInstanceConfigsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves instance configurations that match the specified parameters.
+       * @summary Searches for instance configurations based on the specified parameters.
        *
        * @param request SearchCloudGtmInstanceConfigsRequest
        * @return SearchCloudGtmInstanceConfigsResponse
@@ -3408,7 +3438,7 @@ namespace Alidns20150109
       Models::SearchCloudGtmInstanceConfigsResponse searchCloudGtmInstanceConfigs(const Models::SearchCloudGtmInstanceConfigsRequest &request);
 
       /**
-       * @summary This operation searches for instances based on specified parameters.
+       * @summary Queries a list of instances based on the specified parameters.
        *
        * @param request SearchCloudGtmInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3417,7 +3447,7 @@ namespace Alidns20150109
       Models::SearchCloudGtmInstancesResponse searchCloudGtmInstancesWithOptions(const Models::SearchCloudGtmInstancesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary This operation searches for instances based on specified parameters.
+       * @summary Queries a list of instances based on the specified parameters.
        *
        * @param request SearchCloudGtmInstancesRequest
        * @return SearchCloudGtmInstancesResponse
@@ -3425,7 +3455,7 @@ namespace Alidns20150109
       Models::SearchCloudGtmInstancesResponse searchCloudGtmInstances(const Models::SearchCloudGtmInstancesRequest &request);
 
       /**
-       * @summary Searches for health check templates.
+       * @summary Queries the list of health check templates.
        *
        * @param request SearchCloudGtmMonitorTemplatesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3434,7 +3464,7 @@ namespace Alidns20150109
       Models::SearchCloudGtmMonitorTemplatesResponse searchCloudGtmMonitorTemplatesWithOptions(const Models::SearchCloudGtmMonitorTemplatesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Searches for health check templates.
+       * @summary Queries the list of health check templates.
        *
        * @param request SearchCloudGtmMonitorTemplatesRequest
        * @return SearchCloudGtmMonitorTemplatesResponse
@@ -3442,7 +3472,7 @@ namespace Alidns20150109
       Models::SearchCloudGtmMonitorTemplatesResponse searchCloudGtmMonitorTemplates(const Models::SearchCloudGtmMonitorTemplatesRequest &request);
 
       /**
-       * @summary Searches for built-in authoritative DNS records used for recursive resolution.
+       * @summary Searches for the built-in authoritative resolution parse records of HTTPDNS.
        *
        * @param request SearchRecursionRecordsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3451,7 +3481,7 @@ namespace Alidns20150109
       Models::SearchRecursionRecordsResponse searchRecursionRecordsWithOptions(const Models::SearchRecursionRecordsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Searches for built-in authoritative DNS records used for recursive resolution.
+       * @summary Searches for the built-in authoritative resolution parse records of HTTPDNS.
        *
        * @param request SearchRecursionRecordsRequest
        * @return SearchRecursionRecordsResponse
@@ -3459,12 +3489,12 @@ namespace Alidns20150109
       Models::SearchRecursionRecordsResponse searchRecursionRecords(const Models::SearchRecursionRecordsRequest &request);
 
       /**
-       * @summary Searches for zones of built-in authoritative domain names used for recursive resolution.
+       * @summary Searches for built-in authoritative domain zones in HTTPDNS.
        *
-       * @description - To retrieve resources, you must specify at least `ResourceId.N` or `Tag.N` (`Tag.N.Key` and `Tag.N.Value`) in the request.
-       * - `Tag.N` is a resource tag that consists of a key-value pair. If you specify only `Tag.N.Key`, all tag values associated with that key are returned. If you specify only `Tag.N.Value`, an error is returned.
-       * - If you specify both `Tag.N` and `ResourceId.N`, the operation returns only the resources that are identified by `ResourceId.N` and match all the specified tag key-value pairs.
-       * - If you specify multiple tag key-value pairs, only resources that match all of them are returned.
+       * @description - Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.
+       * - Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.
+       * - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.
+       * - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
        *
        * @param tmpReq SearchRecursionZonesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3473,12 +3503,12 @@ namespace Alidns20150109
       Models::SearchRecursionZonesResponse searchRecursionZonesWithOptions(const Models::SearchRecursionZonesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Searches for zones of built-in authoritative domain names used for recursive resolution.
+       * @summary Searches for built-in authoritative domain zones in HTTPDNS.
        *
-       * @description - To retrieve resources, you must specify at least `ResourceId.N` or `Tag.N` (`Tag.N.Key` and `Tag.N.Value`) in the request.
-       * - `Tag.N` is a resource tag that consists of a key-value pair. If you specify only `Tag.N.Key`, all tag values associated with that key are returned. If you specify only `Tag.N.Value`, an error is returned.
-       * - If you specify both `Tag.N` and `ResourceId.N`, the operation returns only the resources that are identified by `ResourceId.N` and match all the specified tag key-value pairs.
-       * - If you specify multiple tag key-value pairs, only resources that match all of them are returned.
+       * @description - Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.
+       * - Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.
+       * - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.
+       * - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
        *
        * @param request SearchRecursionZonesRequest
        * @return SearchRecursionZonesResponse
@@ -3486,7 +3516,7 @@ namespace Alidns20150109
       Models::SearchRecursionZonesResponse searchRecursionZones(const Models::SearchRecursionZonesRequest &request);
 
       /**
-       * @summary Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance. After this feature is enabled, you can view resolution logs and statistical reports for the domain name. You can also use the intelligent alerting feature based on abnormal metrics, such as resolution success rate and sudden changes in queries per second (QPS). This improves the observability and operations and maintenance (O&M) efficiency of the GTM instance.
+       * @summary Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance on demand. After the feature is enabled, you can view the parse logs and statistical reports of the domain name, and use the intelligent alerting feature based on abnormal metrics such as parse success rate and QPS spikes. This comprehensively improves the observability and O&M efficiency of GTM parse.
        *
        * @param request SetCloudGtmInstanceConfigLogSwitchRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3495,7 +3525,7 @@ namespace Alidns20150109
       Models::SetCloudGtmInstanceConfigLogSwitchResponse setCloudGtmInstanceConfigLogSwitchWithOptions(const Models::SetCloudGtmInstanceConfigLogSwitchRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance. After this feature is enabled, you can view resolution logs and statistical reports for the domain name. You can also use the intelligent alerting feature based on abnormal metrics, such as resolution success rate and sudden changes in queries per second (QPS). This improves the observability and operations and maintenance (O&M) efficiency of the GTM instance.
+       * @summary Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance on demand. After the feature is enabled, you can view the parse logs and statistical reports of the domain name, and use the intelligent alerting feature based on abnormal metrics such as parse success rate and QPS spikes. This comprehensively improves the observability and O&M efficiency of GTM parse.
        *
        * @param request SetCloudGtmInstanceConfigLogSwitchRequest
        * @return SetCloudGtmInstanceConfigLogSwitchResponse
@@ -3626,7 +3656,7 @@ namespace Alidns20150109
       Models::SetGtmMonitorStatusResponse setGtmMonitorStatus(const Models::SetGtmMonitorStatusRequest &request);
 
       /**
-       * @summary Submits Agent registration information.
+       * @summary Submits the agent registration information.
        *
        * @param request SubmitAtiAgentRegisterInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3635,7 +3665,7 @@ namespace Alidns20150109
       Models::SubmitAtiAgentRegisterInfoResponse submitAtiAgentRegisterInfoWithOptions(const Models::SubmitAtiAgentRegisterInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits Agent registration information.
+       * @summary Submits the agent registration information.
        *
        * @param request SubmitAtiAgentRegisterInfoRequest
        * @return SubmitAtiAgentRegisterInfoResponse
@@ -3751,7 +3781,7 @@ namespace Alidns20150109
       Models::UntagResourcesResponse untagResources(const Models::UntagResourcesRequest &request);
 
       /**
-       * @summary Modify AppKey State
+       * @summary Modifies the status of an AppKey.
        *
        * @param request UpdateAppKeyStateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3760,7 +3790,7 @@ namespace Alidns20150109
       Models::UpdateAppKeyStateResponse updateAppKeyStateWithOptions(const Models::UpdateAppKeyStateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modify AppKey State
+       * @summary Modifies the status of an AppKey.
        *
        * @param request UpdateAppKeyStateRequest
        * @return UpdateAppKeyStateResponse
@@ -3768,7 +3798,7 @@ namespace Alidns20150109
       Models::UpdateAppKeyStateResponse updateAppKeyState(const Models::UpdateAppKeyStateRequest &request);
 
       /**
-       * @summary Updates the registration information of an Agent.
+       * @summary Updates the registration information of an agent.
        *
        * @param tmpReq UpdateAtiAgentRegisterInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3777,7 +3807,7 @@ namespace Alidns20150109
       Models::UpdateAtiAgentRegisterInfoResponse updateAtiAgentRegisterInfoWithOptions(const Models::UpdateAtiAgentRegisterInfoRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the registration information of an Agent.
+       * @summary Updates the registration information of an agent.
        *
        * @param request UpdateAtiAgentRegisterInfoRequest
        * @return UpdateAtiAgentRegisterInfoResponse
@@ -3785,7 +3815,7 @@ namespace Alidns20150109
       Models::UpdateAtiAgentRegisterInfoResponse updateAtiAgentRegisterInfo(const Models::UpdateAtiAgentRegisterInfoRequest &request);
 
       /**
-       * @summary Updates alert settings.
+       * @summary Updates the alert settings.
        *
        * @param request UpdateAtiAlertSettingsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3794,7 +3824,7 @@ namespace Alidns20150109
       Models::UpdateAtiAlertSettingsResponse updateAtiAlertSettingsWithOptions(const Models::UpdateAtiAlertSettingsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates alert settings.
+       * @summary Updates the alert settings.
        *
        * @param request UpdateAtiAlertSettingsRequest
        * @return UpdateAtiAlertSettingsResponse
@@ -3802,7 +3832,7 @@ namespace Alidns20150109
       Models::UpdateAtiAlertSettingsResponse updateAtiAlertSettings(const Models::UpdateAtiAlertSettingsRequest &request);
 
       /**
-       * @summary Modifies a real-name registrant.
+       * @summary Modifies the real-name registrant.
        *
        * @param request UpdateAtiRegistrantRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3811,7 +3841,7 @@ namespace Alidns20150109
       Models::UpdateAtiRegistrantResponse updateAtiRegistrantWithOptions(const Models::UpdateAtiRegistrantRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies a real-name registrant.
+       * @summary Modifies the real-name registrant.
        *
        * @param request UpdateAtiRegistrantRequest
        * @return UpdateAtiRegistrantResponse
@@ -3916,7 +3946,7 @@ namespace Alidns20150109
       Models::UpdateCloudGtmAddressPoolEnableStatusResponse updateCloudGtmAddressPoolEnableStatus(const Models::UpdateCloudGtmAddressPoolEnableStatusRequest &request);
 
       /**
-       * @summary Updates the load balancing policy of an address pool.
+       * @summary Modifies the load balancing policy of an address pool.
        *
        * @param request UpdateCloudGtmAddressPoolLbStrategyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3925,7 +3955,7 @@ namespace Alidns20150109
       Models::UpdateCloudGtmAddressPoolLbStrategyResponse updateCloudGtmAddressPoolLbStrategyWithOptions(const Models::UpdateCloudGtmAddressPoolLbStrategyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the load balancing policy of an address pool.
+       * @summary Modifies the load balancing policy of an address pool.
        *
        * @param request UpdateCloudGtmAddressPoolLbStrategyRequest
        * @return UpdateCloudGtmAddressPoolLbStrategyResponse
@@ -3967,7 +3997,7 @@ namespace Alidns20150109
       Models::UpdateCloudGtmAddressRemarkResponse updateCloudGtmAddressRemark(const Models::UpdateCloudGtmAddressRemarkRequest &request);
 
       /**
-       * @summary 更新全局流量管理告警设置
+       * @summary Updates the global traffic management alert settings.
        *
        * @param tmpReq UpdateCloudGtmGlobalAlertRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3976,7 +4006,7 @@ namespace Alidns20150109
       Models::UpdateCloudGtmGlobalAlertResponse updateCloudGtmGlobalAlertWithOptions(const Models::UpdateCloudGtmGlobalAlertRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 更新全局流量管理告警设置
+       * @summary Updates the global traffic management alert settings.
        *
        * @param request UpdateCloudGtmGlobalAlertRequest
        * @return UpdateCloudGtmGlobalAlertResponse
@@ -3984,6 +4014,8 @@ namespace Alidns20150109
       Models::UpdateCloudGtmGlobalAlertResponse updateCloudGtmGlobalAlert(const Models::UpdateCloudGtmGlobalAlertRequest &request);
 
       /**
+       * @summary Updates the alert configuration of an instance.
+       *
        * @param tmpReq UpdateCloudGtmInstanceConfigAlertRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UpdateCloudGtmInstanceConfigAlertResponse
@@ -3991,6 +4023,8 @@ namespace Alidns20150109
       Models::UpdateCloudGtmInstanceConfigAlertResponse updateCloudGtmInstanceConfigAlertWithOptions(const Models::UpdateCloudGtmInstanceConfigAlertRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
+       * @summary Updates the alert configuration of an instance.
+       *
        * @param request UpdateCloudGtmInstanceConfigAlertRequest
        * @return UpdateCloudGtmInstanceConfigAlertResponse
        */
@@ -4014,10 +4048,10 @@ namespace Alidns20150109
       Models::UpdateCloudGtmInstanceConfigBasicResponse updateCloudGtmInstanceConfigBasic(const Models::UpdateCloudGtmInstanceConfigBasicRequest &request);
 
       /**
-       * @summary Updates the enablement status of an instance configuration based on the input parameters.
+       * @summary Updates the enable status of an instance based on the specified parameters.
        *
-       * @description - If a domain name is **enabled** and its health status is **Normal**, the service associated with the access domain name is **active**.
-       * - If a domain name is **disabled** or its health status is **abnormal**, the service associated with the access domain name is **unavailable**.
+       * @description - If the domain name is **enabled** and the health status is **Normal**, the service availability status of the accessed domain name is **Available**.
+       * - If the domain name is **disabled** or the health status is **Abnormal**, the service availability status of the accessed domain name is **Unavailable**.
        *
        * @param request UpdateCloudGtmInstanceConfigEnableStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4026,10 +4060,10 @@ namespace Alidns20150109
       Models::UpdateCloudGtmInstanceConfigEnableStatusResponse updateCloudGtmInstanceConfigEnableStatusWithOptions(const Models::UpdateCloudGtmInstanceConfigEnableStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the enablement status of an instance configuration based on the input parameters.
+       * @summary Updates the enable status of an instance based on the specified parameters.
        *
-       * @description - If a domain name is **enabled** and its health status is **Normal**, the service associated with the access domain name is **active**.
-       * - If a domain name is **disabled** or its health status is **abnormal**, the service associated with the access domain name is **unavailable**.
+       * @description - If the domain name is **enabled** and the health status is **Normal**, the service availability status of the accessed domain name is **Available**.
+       * - If the domain name is **disabled** or the health status is **Abnormal**, the service availability status of the accessed domain name is **Unavailable**.
        *
        * @param request UpdateCloudGtmInstanceConfigEnableStatusRequest
        * @return UpdateCloudGtmInstanceConfigEnableStatusResponse
@@ -4071,6 +4105,8 @@ namespace Alidns20150109
       Models::UpdateCloudGtmInstanceConfigRemarkResponse updateCloudGtmInstanceConfigRemark(const Models::UpdateCloudGtmInstanceConfigRemarkRequest &request);
 
       /**
+       * @summary Updates the name of an instance.
+       *
        * @param request UpdateCloudGtmInstanceNameRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UpdateCloudGtmInstanceNameResponse
@@ -4078,6 +4114,8 @@ namespace Alidns20150109
       Models::UpdateCloudGtmInstanceNameResponse updateCloudGtmInstanceNameWithOptions(const Models::UpdateCloudGtmInstanceNameRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
+       * @summary Updates the name of an instance.
+       *
        * @param request UpdateCloudGtmInstanceNameRequest
        * @return UpdateCloudGtmInstanceNameResponse
        */
@@ -4101,6 +4139,8 @@ namespace Alidns20150109
       Models::UpdateCloudGtmMonitorTemplateResponse updateCloudGtmMonitorTemplate(const Models::UpdateCloudGtmMonitorTemplateRequest &request);
 
       /**
+       * @summary Modifies the remark of a health check template.
+       *
        * @param request UpdateCloudGtmMonitorTemplateRemarkRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UpdateCloudGtmMonitorTemplateRemarkResponse
@@ -4108,6 +4148,8 @@ namespace Alidns20150109
       Models::UpdateCloudGtmMonitorTemplateRemarkResponse updateCloudGtmMonitorTemplateRemarkWithOptions(const Models::UpdateCloudGtmMonitorTemplateRemarkRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
+       * @summary Modifies the remark of a health check template.
+       *
        * @param request UpdateCloudGtmMonitorTemplateRemarkRequest
        * @return UpdateCloudGtmMonitorTemplateRemarkResponse
        */
@@ -4137,7 +4179,7 @@ namespace Alidns20150109
       Models::UpdateCustomLineResponse updateCustomLine(const Models::UpdateCustomLineRequest &request);
 
       /**
-       * @summary Modifies the weight of a DNS record based on the specified parameters.
+       * @summary Updates the weight of a DNS record based on the specified parameters.
        *
        * @param request UpdateDNSSLBWeightRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4146,7 +4188,7 @@ namespace Alidns20150109
       Models::UpdateDNSSLBWeightResponse updateDNSSLBWeightWithOptions(const Models::UpdateDNSSLBWeightRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the weight of a DNS record based on the specified parameters.
+       * @summary Updates the weight of a DNS record based on the specified parameters.
        *
        * @param request UpdateDNSSLBWeightRequest
        * @return UpdateDNSSLBWeightResponse
@@ -4328,7 +4370,7 @@ namespace Alidns20150109
       Models::UpdateDomainRemarkResponse updateDomainRemark(const Models::UpdateDomainRemarkRequest &request);
 
       /**
-       * @summary Updates an access policy.
+       * @summary Updates an access policy based on the specified parameters.
        *
        * @param request UpdateGtmAccessStrategyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4337,7 +4379,7 @@ namespace Alidns20150109
       Models::UpdateGtmAccessStrategyResponse updateGtmAccessStrategyWithOptions(const Models::UpdateGtmAccessStrategyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates an access policy.
+       * @summary Updates an access policy based on the specified parameters.
        *
        * @param request UpdateGtmAccessStrategyRequest
        * @return UpdateGtmAccessStrategyResponse
@@ -4468,7 +4510,7 @@ namespace Alidns20150109
       Models::UpdateRecursionRecordEnableStatusResponse updateRecursionRecordEnableStatus(const Models::UpdateRecursionRecordEnableStatusRequest &request);
 
       /**
-       * @summary Updates the remarks for a built-in authoritative record in HTTPDNS.
+       * @summary Modifies the remark of a built-in authoritative resolution record in HTTPDNS.
        *
        * @param request UpdateRecursionRecordRemarkRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4477,7 +4519,7 @@ namespace Alidns20150109
       Models::UpdateRecursionRecordRemarkResponse updateRecursionRecordRemarkWithOptions(const Models::UpdateRecursionRecordRemarkRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the remarks for a built-in authoritative record in HTTPDNS.
+       * @summary Modifies the remark of a built-in authoritative resolution record in HTTPDNS.
        *
        * @param request UpdateRecursionRecordRemarkRequest
        * @return UpdateRecursionRecordRemarkResponse
@@ -4536,10 +4578,10 @@ namespace Alidns20150109
       Models::UpdateRecursionZoneEffectiveScopeResponse updateRecursionZoneEffectiveScope(const Models::UpdateRecursionZoneEffectiveScopeRequest &request);
 
       /**
-       * @summary Modifies the recursive proxy mode for a zone.
+       * @summary Modifies the recursive proxy mode for the built-in authoritative zone in recursive resolution.
        *
-       * @description The end IP address of each IP segment must be greater than or equal to the start IP address.
-       * The IP address ranges of all IP segments for the domain name cannot overlap across custom lines.
+       * @description The IP addresses in each IP address range must meet the following requirement: EndIp >= StartIp.
+       * The IP address ranges in all custom lines under a domain name must not overlap.
        *
        * @param request UpdateRecursionZoneProxyPatternRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4548,10 +4590,10 @@ namespace Alidns20150109
       Models::UpdateRecursionZoneProxyPatternResponse updateRecursionZoneProxyPatternWithOptions(const Models::UpdateRecursionZoneProxyPatternRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the recursive proxy mode for a zone.
+       * @summary Modifies the recursive proxy mode for the built-in authoritative zone in recursive resolution.
        *
-       * @description The end IP address of each IP segment must be greater than or equal to the start IP address.
-       * The IP address ranges of all IP segments for the domain name cannot overlap across custom lines.
+       * @description The IP addresses in each IP address range must meet the following requirement: EndIp >= StartIp.
+       * The IP address ranges in all custom lines under a domain name must not overlap.
        *
        * @param request UpdateRecursionZoneProxyPatternRequest
        * @return UpdateRecursionZoneProxyPatternResponse
@@ -4605,9 +4647,9 @@ namespace Alidns20150109
       Models::UpdateRspDomainServerProhibitStatusForGatewayResponse updateRspDomainServerProhibitStatusForGateway(const Models::UpdateRspDomainServerProhibitStatusForGatewayRequest &request);
 
       /**
-       * @summary Updates the server-side status of a domain name.
+       * @summary Updates the status information of a specific domain name.
        *
-       * @description This operation updates the server-side status of a domain name.
+       * @description This operation updates the server status of a domain name.
        *
        * @param request UpdateRspDomainServerProhibitStatusForGatewayOteRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4616,9 +4658,9 @@ namespace Alidns20150109
       Models::UpdateRspDomainServerProhibitStatusForGatewayOteResponse updateRspDomainServerProhibitStatusForGatewayOteWithOptions(const Models::UpdateRspDomainServerProhibitStatusForGatewayOteRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the server-side status of a domain name.
+       * @summary Updates the status information of a specific domain name.
        *
-       * @description This operation updates the server-side status of a domain name.
+       * @description This operation updates the server status of a domain name.
        *
        * @param request UpdateRspDomainServerProhibitStatusForGatewayOteRequest
        * @return UpdateRspDomainServerProhibitStatusForGatewayOteResponse
@@ -4643,7 +4685,7 @@ namespace Alidns20150109
       Models::ValidateDnsGtmCnameRrCanUseResponse validateDnsGtmCnameRrCanUse(const Models::ValidateDnsGtmCnameRrCanUseRequest &request);
 
       /**
-       * @summary Validates a UDP IP address segment for Public DNS.
+       * @summary Validates the UDP IP address ranges of Public DNS.
        *
        * @param request ValidatePdnsUdpIpSegmentRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4652,7 +4694,7 @@ namespace Alidns20150109
       Models::ValidatePdnsUdpIpSegmentResponse validatePdnsUdpIpSegmentWithOptions(const Models::ValidatePdnsUdpIpSegmentRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Validates a UDP IP address segment for Public DNS.
+       * @summary Validates the UDP IP address ranges of Public DNS.
        *
        * @param request ValidatePdnsUdpIpSegmentRequest
        * @return ValidatePdnsUdpIpSegmentResponse
@@ -4677,7 +4719,7 @@ namespace Alidns20150109
       Models::VerifyAtiAgentDnsRecordsResponse verifyAtiAgentDnsRecords(const Models::VerifyAtiAgentDnsRecordsRequest &request);
 
       /**
-       * @summary Triggers an ACME pre-check.
+       * @summary Triggers an ACME precheck.
        *
        * @param request VerifyAtiAgentRegisterInfoAcmeChallengeRecordRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4686,7 +4728,7 @@ namespace Alidns20150109
       Models::VerifyAtiAgentRegisterInfoAcmeChallengeRecordResponse verifyAtiAgentRegisterInfoAcmeChallengeRecordWithOptions(const Models::VerifyAtiAgentRegisterInfoAcmeChallengeRecordRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Triggers an ACME pre-check.
+       * @summary Triggers an ACME precheck.
        *
        * @param request VerifyAtiAgentRegisterInfoAcmeChallengeRecordRequest
        * @return VerifyAtiAgentRegisterInfoAcmeChallengeRecordResponse

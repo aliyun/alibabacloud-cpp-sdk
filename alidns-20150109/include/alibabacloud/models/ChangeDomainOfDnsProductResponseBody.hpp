@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The domain name that was originally attached. If this parameter is empty, it indicates that this is the first time a domain name is attached to the product.
+    // The originally bound domain name. If this value is empty, it indicates the first binding.
     shared_ptr<string> originalDomain_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

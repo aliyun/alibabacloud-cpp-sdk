@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The end date of the query. Format: YYYY-MM-DD.
     shared_ptr<string> endDate_ {};
+    // The language of the request and response. Valid values: zh for Chinese and en for English. Default value: zh.
     shared_ptr<string> lang_ {};
+    // The start date of the query. Format: YYYY-MM-DD.
     shared_ptr<string> startDate_ {};
   };
 

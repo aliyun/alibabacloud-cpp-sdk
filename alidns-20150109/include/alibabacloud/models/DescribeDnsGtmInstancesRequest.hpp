@@ -75,13 +75,13 @@ namespace Models
 
 
   protected:
-    // The keyword for the query. Fuzzy search by instance ID and instance name is supported.
+    // The search keyword. Fuzzy match is supported for instance IDs and instance names.
     shared_ptr<string> keyword_ {};
-    // The language of the response. Default value: en. Valid values: en, zh, and ja.
+    // The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.
     shared_ptr<string> lang_ {};
-    // The number of the page to return. The value starts from **1**. Default value: **1**.
+    // The number of the current page. Pages start from **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page. Maximum value: **100**. Default value: **20**.
+    // The number of entries per page in a paging query. Maximum value: **100**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};

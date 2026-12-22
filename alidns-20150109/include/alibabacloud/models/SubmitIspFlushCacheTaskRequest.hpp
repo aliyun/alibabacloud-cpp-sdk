@@ -69,12 +69,19 @@ namespace Models
 
 
   protected:
+    // The idempotency token used to prevent duplicate submissions.
+    // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
+    // The domain name for Refresh Cache.
+    // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
+    // The list of Internet service providers (ISPs) for which to refresh the cache. Currently, only TELECOM (China Telecom) is supported.
+    // 
     // This parameter is required.
     shared_ptr<vector<string>> isp_ {};
+    // The language of the response. Valid values: zh for Chinese and en for English.
     shared_ptr<string> lang_ {};
   };
 

@@ -149,18 +149,31 @@ namespace Models
 
 
   protected:
+    // The sort order. Valid values: ASC for ascending order and DESC for descending order.
     shared_ptr<string> direction_ {};
+    // The primary domain name.
     shared_ptr<string> domainName_ {};
+    // The end date of the query. Format: YYYY-MM-DD.
     shared_ptr<string> endDate_ {};
+    // Specifies the language of the request and response. Valid values: zh for Chinese and en for English. Default value: zh.
     shared_ptr<string> lang_ {};
+    // The field used to sort results. Valid values: totalCount, domainCount, latestThreatTime, and timestamp.
     shared_ptr<string> orderBy_ {};
+    // The page number. Pages start from 1.
     shared_ptr<int64_t> pageNumber_ {};
+    // The number of entries to return per page in a paging query.
     shared_ptr<int64_t> pageSize_ {};
+    // The start date of the query. Format: YYYY-MM-DD.
     shared_ptr<string> startDate_ {};
+    // The subdomain name.
     shared_ptr<string> subDomain_ {};
+    // The threat level used to filter results.
     shared_ptr<string> threatLevel_ {};
+    // The source IP address of the threat request used to filter results.
     shared_ptr<string> threatSourceIp_ {};
+    // The threat type used to filter results.
     shared_ptr<string> threatType_ {};
+    // The type of the threat statistics list. Valid values: DOMAIN, SUB_DOMAIN, THREAT_EVENT, THREAT_SOURCE, and THREAT_DETAIL.
     shared_ptr<string> type_ {};
   };
 

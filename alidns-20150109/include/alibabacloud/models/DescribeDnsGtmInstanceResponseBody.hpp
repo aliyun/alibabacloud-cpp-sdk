@@ -110,13 +110,13 @@ namespace Models
 
 
     protected:
-      // The number of DingTalk notifications that were sent.
+      // The total number of DingTalk messages sent.
       shared_ptr<int32_t> dingtalkUsedCount_ {};
-      // The number of email notifications that were sent.
+      // The total number of emails sent.
       shared_ptr<int32_t> emailUsedCount_ {};
-      // The number of text messages that were sent.
+      // The total number of SMS messages sent.
       shared_ptr<int32_t> smsUsedCount_ {};
-      // The number of health check tasks that were created.
+      // The number of health check tasks created.
       shared_ptr<int32_t> taskUsedCount_ {};
     };
 
@@ -329,33 +329,31 @@ namespace Models
 
     protected:
       shared_ptr<Config::AlertConfig> alertConfig_ {};
-      // The alert contact group. The value is a \\`List\\<string>\\` in JSON format.
+      // The alert group, formatted as a JSON array of strings.
       shared_ptr<string> alertGroup_ {};
-      // The type of the CNAME domain name used for access.
+      // The CNAME access domain name type. Valid values:
       // 
-      // - PUBLIC: Internet-facing
+      // - PUBLIC: Internet.
       shared_ptr<string> cnameType_ {};
       // The name of the instance.
       shared_ptr<string> instanceName_ {};
-      // The public access domain name.
+      // The Internet access domain name.
       shared_ptr<string> pubicZoneName_ {};
-      // The access method for the public CNAME.
+      // The Internet CNAME access method. Valid values:
       // 
-      // - CUSTOM: custom
-      // 
-      // - SYSTEM_ASSIGN: system-assigned. This feature is disabled.
+      // - CUSTOM: Custom.
+      // - SYSTEM_ASSIGN: System-assigned. This feature is disabled.
       shared_ptr<string> publicCnameMode_ {};
-      // The hostname for public access.
+      // The Internet access hostname.
       shared_ptr<string> publicRr_ {};
-      // The user\\"s public service domain name.
+      // The Internet business domain name.
       shared_ptr<string> publicUserDomainName_ {};
-      // The access policy mode.
+      // The access policy mode. Valid values:
       // 
-      // - LATENCY: latency-based
-      // 
-      // - GEO: geography-based
+      // - LATENCY: Latency-based.
+      // - GEO: Geolocation-based.
       shared_ptr<string> strategyMode_ {};
-      // The global TTL.
+      // The global time-to-live (TTL).
       shared_ptr<int32_t> ttl_ {};
     };
 
@@ -459,29 +457,29 @@ namespace Models
 
 
   protected:
-    // The instance configuration.
+    // The configuration of the instance.
     shared_ptr<DescribeDnsGtmInstanceResponseBody::Config> config_ {};
-    // The time when the instance was created.
+    // The time when the instance was created. The time is in UTC and formatted as YYYY-MM-DDTHH:mmZ.
     shared_ptr<string> createTime_ {};
-    // The UNIX timestamp when the instance was created.
+    // The creation timestamp of the instance.
     shared_ptr<int64_t> createTimestamp_ {};
-    // The expiration date.
+    // The time when the instance expires. The time is in UTC and formatted as YYYY-MM-DDTHH:mmZ.
     shared_ptr<string> expireTime_ {};
-    // The UNIX timestamp when the instance expires.
+    // The time when the instance expires. The time is a UNIX timestamp.
     shared_ptr<int64_t> expireTimestamp_ {};
     // The ID of the instance.
     shared_ptr<string> instanceId_ {};
-    // The billing method.
+    // The billing method. Valid values:
     // 
-    // - Subscription: subscription
+    // - Subscription: Subscription.
     shared_ptr<string> paymentType_ {};
-    // The unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The quota on the number of text message notifications.
+    // The total number of SMS notifications.
     shared_ptr<int32_t> smsQuota_ {};
-    // The quota on the number of health check tasks.
+    // The total number of health check tasks.
     shared_ptr<int32_t> taskQuota_ {};
     // The used quota.
     shared_ptr<DescribeDnsGtmInstanceResponseBody::UsedQuota> usedQuota_ {};

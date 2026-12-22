@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The unique ID of the request.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. Valid values:
+    // Indicates whether the operation to modify the remark of the health check template was successful. Valid values:
     // 
-    // - true: The operation was successful.
+    // - true: The operation succeeded.
     // 
     // - false: The operation failed.
     shared_ptr<bool> success_ {};

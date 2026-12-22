@@ -103,13 +103,21 @@ namespace Models
 
 
   protected:
+    // The operation type. Valid values: ADD, UPDATE, and DELETE.
     shared_ptr<string> actionType_ {};
+    // The end date for the query. Format: YYYY-MM-DD.
     shared_ptr<string> endDate_ {};
+    // The keyword used to filter operations by content.
     shared_ptr<string> keyword_ {};
+    // Specifies the language for the request and response. Valid values: zh for Chinese and en for English. Default value: zh.
     shared_ptr<string> lang_ {};
+    // The page number. Pages start from 1.
     shared_ptr<int64_t> pageNumber_ {};
+    // The number of entries to return on each page in a paging query.
     shared_ptr<int64_t> pageSize_ {};
+    // The resource type. Valid values: HTTPDNS and UDP.
     shared_ptr<string> resourceType_ {};
+    // The start date for the query. Format: YYYY-MM-DD.
     shared_ptr<string> startDate_ {};
   };
 

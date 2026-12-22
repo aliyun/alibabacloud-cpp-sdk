@@ -405,17 +405,17 @@ namespace Models
 
 
   protected:
-    // The maximum number of items to return for this request.
+    // The number of entries to return per query.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token used to retrieve the next page of results.
+    // The token for the next query.
     shared_ptr<string> nextToken_ {};
-    // The page number. Pages start from **1**. The default is **1**.
+    // The page number. Pages start from **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of items returned on each page.
+    // The size of each page in the paging Settings for a paged query.
     shared_ptr<int32_t> pageSize_ {};
-    // The request ID.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of items.
+    // The total number of entries.
     shared_ptr<int32_t> totalItems_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalPages_ {};

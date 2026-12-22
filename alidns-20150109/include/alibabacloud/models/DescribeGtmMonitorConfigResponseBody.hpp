@@ -258,54 +258,47 @@ namespace Models
 
 
   protected:
-    // The time when the health check configuration was created.
+    // The creation time in UTC. Format: YYYY-MM-DDTHH:mmZ.
     shared_ptr<string> createTime_ {};
-    // The UNIX timestamp that indicates when the health check configuration was created.
+    // The creation timestamp.
     shared_ptr<int64_t> createTimestamp_ {};
-    // The number of consecutive health checks.
+    // The number of consecutive checks.
     shared_ptr<int32_t> evaluationCount_ {};
-    // The health check interval. Unit: seconds. The value is 60.
+    // The health check interval in seconds. Valid value: 60.
     shared_ptr<int32_t> interval_ {};
     shared_ptr<DescribeGtmMonitorConfigResponseBody::IspCityNodes> ispCityNodes_ {};
     // The ID of the health check configuration.
     shared_ptr<string> monitorConfigId_ {};
-    // The extended information. The parameters vary based on the protocol.
+    // The extended information. Parameters vary based on the protocol:
     // 
-    // For HTTP and HTTPS:
+    // HTTP and HTTPS:
     // 
     // - port: The health check port.
-    // 
     // - failureRate: The failure rate.
+    // - code: The return code. A return code greater than this value is considered abnormal. Valid values: 400 and 500.
+    // - host: The host setting.
+    // - path: The URL path.
     // 
-    // - code: The return code. A response is considered abnormal if its status code is greater than the specified value. Valid values: 400 and 500.
-    // 
-    // - host: The Host header of the request.
-    // 
-    // - path: The path of the URL.
-    // 
-    // For PING:
+    // PING:
     // 
     // - packetNum: The number of ping packets.
-    // 
-    // - packetLossRate: The packet loss rate.
-    // 
+    // - packetLossRate: The ping packet loss rate.
     // - failureRate: The failure rate.
     // 
-    // For TCP:
+    // TCP:
     // 
     // - port: The health check port.
-    // 
     // - failureRate: The failure rate.
     shared_ptr<string> monitorExtendInfo_ {};
-    // The protocol used for the health check.
+    // The health check protocol.
     shared_ptr<string> protocolType_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // The timeout period. Unit: milliseconds. Valid values: 2000, 3000, 5000, and 10000.
+    // The timeout period in milliseconds. Valid values: 2000, 3000, 5000, and 10000.
     shared_ptr<int32_t> timeout_ {};
-    // The time when the health check configuration was last updated.
+    // The update time in UTC. Format: YYYY-MM-DDTHH:mmZ.
     shared_ptr<string> updateTime_ {};
-    // The UNIX timestamp that indicates when the health check configuration was last updated.
+    // The update timestamp.
     shared_ptr<int64_t> updateTimestamp_ {};
   };
 

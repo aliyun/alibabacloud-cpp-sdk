@@ -84,17 +84,15 @@ namespace Models
 
 
   protected:
-    // The source of the DNS requests.
+    // The source of the resolution request.
     // 
     // This parameter is required.
     shared_ptr<string> accessLines_ {};
-    // The ID of the primary address pool collection.
+    // The ID of the primary address pool set.
     // 
     // This parameter is required.
     shared_ptr<string> defaultAddrPoolId_ {};
-    // The ID of the failover address pool collection.
-    // 
-    // If a failover address pool collection is not configured, set this parameter to **EMPTY**.
+    // The ID of the failover address pool set. If no failover address pool set is configured, set this parameter to **EMPTY**.
     // 
     // This parameter is required.
     shared_ptr<string> failoverAddrPoolId_ {};

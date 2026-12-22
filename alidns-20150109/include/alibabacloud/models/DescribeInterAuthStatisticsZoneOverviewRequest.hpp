@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The statistical period. Valid values: DAY, WEEK, and MONTH.
+    // The statistical period.
     shared_ptr<string> overviewPeriod_ {};
-    // The region.
+    // The service region.
     shared_ptr<string> serverRegion_ {};
-    // The name of the zone.
+    // The zone name.
     shared_ptr<string> zoneName_ {};
   };
 

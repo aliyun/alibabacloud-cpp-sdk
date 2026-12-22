@@ -57,15 +57,15 @@ namespace Models
 
 
   protected:
-    // Idempotency token
+    // The idempotency parameter.
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
-    // Domain name
+    // The domain name.
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
-    // Status description
+    // The status description.
     // 
     // This parameter is required.
     shared_ptr<string> statusMsg_ {};

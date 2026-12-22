@@ -88,25 +88,25 @@ namespace Models
     // 
     // - zh-CN: Chinese.
     // 
-    // - en-US (default): English.
+    // - en-US: English. This is the default value.
     shared_ptr<string> acceptLanguage_ {};
-    // The IP version of the detection points.
+    // The IP address type of the probe node. Valid values:
     // 
-    // - IPv4: The destination address is an IPv4 address.
+    // - IPv4: Applicable when the target address type is IPv4.
     // 
-    // - IPv6: The destination address is an IPv6 address.
+    // - IPv6: Applicable when the target address type is IPv6.
     shared_ptr<string> ipVersion_ {};
-    // The name of the health check template. Name the template in a way that helps you distinguish between different health check protocols.
+    // The name of the health probe template. To help administrators distinguish and remember templates, include the health check protocol in the name.
     shared_ptr<string> name_ {};
-    // The page number. The value starts from **1**. The default value is **1**.
+    // The current page number. Pages start from **1**. Default value: **1**.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page. Maximum value: 100. Default value: 20.
+    // The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The protocol used for the health check.
+    // The protocol type used to probe the target IP address. Valid values:
     // 
     // - ping
     // 

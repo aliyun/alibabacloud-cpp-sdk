@@ -133,13 +133,21 @@ namespace Models
 
 
     protected:
+      // The time when the task was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
       shared_ptr<string> createTime_ {};
+      // The timestamp when the task was created, in milliseconds.
       shared_ptr<int64_t> createTimestamp_ {};
+      // The domain name that is refreshed by the task.
       shared_ptr<string> domainName_ {};
+      // The ID of the cache refresh instance to which the task belongs.
       shared_ptr<string> instanceId_ {};
+      // The name of the cache refresh instance to which the task belongs.
       shared_ptr<string> instanceName_ {};
+      // The ISP refreshed by the task. A value of TELECOM indicates China Telecom.
       shared_ptr<string> isp_ {};
+      // The ID of the cache refresh task.
       shared_ptr<string> taskId_ {};
+      // The status of the task. Valid values: EXECUTING, SUCCESSFUL, and FAILED.
       shared_ptr<string> taskStatus_ {};
     };
 
@@ -190,11 +198,17 @@ namespace Models
 
 
   protected:
+    // The list of cache refresh tasks that match the query conditions.
     shared_ptr<vector<DescribeIspFlushCacheTasksResponseBody::IspFlushCacheTasks>> ispFlushCacheTasks_ {};
+    // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
+    // The number of entries returned per page.
     shared_ptr<int32_t> pageSize_ {};
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
+    // The total number of entries that match the query conditions.
     shared_ptr<int32_t> totalItems_ {};
+    // The total number of pages that match the query conditions.
     shared_ptr<int32_t> totalPages_ {};
   };
 

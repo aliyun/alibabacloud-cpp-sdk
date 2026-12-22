@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> domainName_ {};
     // The backup cycle.
     shared_ptr<string> periodType_ {};
-    // The unique ID of the request.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
   };
 

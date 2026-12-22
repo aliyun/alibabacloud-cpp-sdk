@@ -94,31 +94,24 @@ namespace Models
 
 
   protected:
-    // The domain name. Use this parameter to query the transfer records of a specific domain name.
+    // The domain name. Specify a domain name to query its transfer records.
     shared_ptr<string> domainName_ {};
-    // The ID of the source account. Use this parameter to query the list of domain names transferred from this account to the current account.
+    // The ID of the source account. Specify this parameter to view the list of domain names transferred from the specified account to the current account.
     shared_ptr<int64_t> fromUserId_ {};
-    // The language of the response.
-    // 
-    // Valid values:
-    // 
-    // zh: Chinese
-    // 
-    // en: English
-    // 
-    // The default value is zh.
+    // The language of the request and response. Valid values:
+    // - zh: Chinese.
+    // - en: English.
+    // Default value: zh.
     shared_ptr<string> lang_ {};
-    // The page number. The value starts from 1. The default value is 1.
+    // The number of the current page. Pages start from 1. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries per page. The maximum value is 100. The default value is 20.
+    // The Settings for the number of entries per page during paging in a paged query. Maximum value: 100. Default value: 20.
     shared_ptr<int64_t> pageSize_ {};
-    // The ID of the destination account. Use this parameter to query the list of domain names transferred from the current account to this account.
+    // The ID of the destination account. Specify this parameter to view the list of domain names transferred from the current account to the specified account.
     shared_ptr<int64_t> targetUserId_ {};
-    // The type of transfer. Valid values:
-    // 
-    // - IN: The list of domain names transferred to the current account.
-    // 
-    // - OUT: The list of domain names transferred from the current account.
+    // The transfer type. Valid values:
+    // - IN: domain names transferred to the current account.
+    // - OUT: domain names transferred from the current account.
     // 
     // This parameter is required.
     shared_ptr<string> transferType_ {};

@@ -48,13 +48,11 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values:
-    // 
-    // - `zh-CN`: Chinese
-    // 
-    // - `en-US`: English
+    // The language of the returned information. Valid values:
+    // - zh-CN: Chinese.
+    // - en-US: English.
     shared_ptr<string> acceptLanguage_ {};
-    // A client token that is used to ensure the idempotence of the request. You can use the client to generate a token, but you must make sure that the token is unique among different requests. The token can contain a maximum of 64 ASCII characters.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token can contain a maximum of 64 ASCII characters.
     shared_ptr<string> clientToken_ {};
   };
 

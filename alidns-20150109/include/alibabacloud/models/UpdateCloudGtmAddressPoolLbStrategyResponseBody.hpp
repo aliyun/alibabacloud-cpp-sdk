@@ -57,15 +57,15 @@ namespace Models
 
 
   protected:
-    // The unique ID of the address pool.
+    // The ID of the address pool.
     shared_ptr<string> addressPoolId_ {};
-    // The unique ID of the request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the update operation was successful. Valid values:
     // 
-    // - true: The request was successful.
+    // - true: The operation was successful.
     // 
-    // - false: The request failed.
+    // - false: The operation failed.
     shared_ptr<bool> success_ {};
   };
 

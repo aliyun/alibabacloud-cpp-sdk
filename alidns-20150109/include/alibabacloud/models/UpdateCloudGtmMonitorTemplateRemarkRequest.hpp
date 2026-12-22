@@ -66,17 +66,17 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values:
+    // The language in which the response is returned. Valid values:
     // 
-    // - zh-CN: Chinese
+    // - zh-CN: Chinese.
     // 
-    // - en-US: English
+    // - en-US: English.
     shared_ptr<string> acceptLanguage_ {};
-    // The client token that is used to ensure the idempotence of the request. Generate a unique token for each request. The token can contain a maximum of 64 ASCII characters.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain a maximum of 64 ASCII characters.
     shared_ptr<string> clientToken_ {};
-    // The updated remarks. To delete the remarks, leave this parameter empty.
+    // The updated remark. If you leave this parameter empty, the remark is deleted.
     shared_ptr<string> remark_ {};
-    // The unique ID of the health check template.
+    // The ID of the health check template. The ID uniquely identifies the health check template.
     // 
     // This parameter is required.
     shared_ptr<string> templateId_ {};

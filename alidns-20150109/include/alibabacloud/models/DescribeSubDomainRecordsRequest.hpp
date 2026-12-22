@@ -105,33 +105,29 @@ namespace Models
   protected:
     // The domain name.
     shared_ptr<string> domainName_ {};
-    // The language of the request and response. Default value: **zh**. Valid values:
-    // 
-    // - **zh**: Chinese
-    // 
-    // - **en**: English
+    // Specifies the language type for requests and responses. Default value: **zh**. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
     // The DNS resolution line.
     shared_ptr<string> line_ {};
-    // The page number. The value starts from **1**. Default value: **1**.
+    // The page number. Pages start from **1**. Default value: **1**.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries to return on each page. Maximum value: **100**. Default value: **20**.
+    // The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
     shared_ptr<int64_t> pageSize_ {};
-    // For example, if you set SubDomain to a.www\\.example.com:
+    // `For example, if the SubDomain parameter is set to "a.www.example.com":`
     // 
-    // If you do not specify DomainName, the system queries the DNS records for the hostname a.www of the domain name example.com.
-    // 
-    // If you set DomainName to www\\.example.com, the system queries the DNS records for the hostname a of the domain name www\\.example.com.
-    // 
-    // If you set DomainName to "a.www\\.example.com", the system queries the DNS records for the hostname @ of the domain name a.www\\.example.com.
+    // `If the DomainName parameter is left empty, the DNS records for the domain name example.com and the host record "a.www" are queried.`
+    // `If the DomainName parameter is set to "www.example.com", the DNS records for the domain name "www.example.com" and the host record "a" are queried.`
+    // `If the DomainName parameter is set to "a.www.example.com", the DNS records for the domain name "a.www.example.com" and the host record "@" are queried.`
     // 
     // This parameter is required.
     shared_ptr<string> subDomain_ {};
-    // The type of the DNS record. If you do not specify this parameter, all types of DNS records for the subdomain are returned.
+    // The type of the DNS record. If you do not specify this parameter, all DNS record types for the subdomain are returned.
     // 
-    // The record types are case-insensitive and include the following: **A, MX, CNAME, TXT, REDIRECT_URL, FORWARD_URL, NS, AAAA, and SRV**.
+    // Valid DNS record types (case-insensitive): **A, MX, CNAME, TXT, REDIRECT_URL, FORWORD_URL, NS, AAAA, and SRV**.
     shared_ptr<string> type_ {};
-    // The client IP address.
+    // The IP address of the client.
     shared_ptr<string> userClientIp_ {};
   };
 

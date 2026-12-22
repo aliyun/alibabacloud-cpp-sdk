@@ -260,19 +260,19 @@ namespace Models
 
 
     protected:
-      // The total number of DoH requests. This includes the total number of HTTP and HTTPS requests.
+      // The total number of DoH requests. The total number of DoH requests includes the total number of HTTP and HTTPS requests.
       shared_ptr<int64_t> dohTotalCount_ {};
       // The domain name.
       shared_ptr<string> domainName_ {};
       // The number of HTTP requests.
       shared_ptr<int64_t> httpCount_ {};
-      // The number of HTTPS requests. On the Traffic Analysis tab of the Public DNS console, this parameter includes the number of DNS over HTTPS (DoH) requests. Therefore, the number of DoH requests is not separately displayed in the console.
+      // The number of HTTPS requests. However, on the network traffic analysis tab of the Public DNS console, this parameter includes the number of DNS over HTTPS (DoH) requests. Therefore, the number of DoH requests is not displayed separately in the console.
       shared_ptr<int64_t> httpsCount_ {};
       // The number of source IP addresses.
       shared_ptr<int64_t> ipCount_ {};
       // This parameter is not supported in the current version.
       shared_ptr<string> maxThreatLevel_ {};
-      // The subdomain.
+      // The subdomain name.
       shared_ptr<string> subDomain_ {};
       // This parameter is not supported in the current version.
       shared_ptr<int64_t> threatCount_ {};
@@ -336,15 +336,15 @@ namespace Models
 
 
   protected:
-    // The list of request statistics.
+    // The list of request volume data.
     shared_ptr<vector<DescribePdnsRequestStatisticsResponseBody::Data>> data_ {};
-    // The page number. The value starts from **1**. The default value is **1**.
+    // The page number. Pages start from **1**. Default value: **1**.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries returned per page. The maximum value is **100**. The default value is **20**.
+    // The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
     shared_ptr<int64_t> pageSize_ {};
-    // The unique request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries.
+    // The total number of entries returned.
     shared_ptr<int64_t> totalCount_ {};
   };
 

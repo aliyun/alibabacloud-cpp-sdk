@@ -105,11 +105,17 @@ namespace Models
 
 
     protected:
+      // The ID of the Public DNS AppKey.
       shared_ptr<string> appKeyId_ {};
+      // The AppKey secret used to call Public DNS. Keep it secure.
       shared_ptr<string> appKeySecret_ {};
+      // The time when the AppKey was created. The time is in UTC+8 and formatted as yyyy-MM-dd HH:mm:ss.
       shared_ptr<string> createDate_ {};
+      // The timestamp of when the AppKey was created, in milliseconds.
       shared_ptr<int64_t> createTimestamp_ {};
+      // The remark specified when the AppKey was created or modified.
       shared_ptr<string> remark_ {};
+      // The status of the AppKey. Valid values: OPENED: Enabled. CLOSED: Disabled.
       shared_ptr<string> state_ {};
     };
 
@@ -132,7 +138,9 @@ namespace Models
 
 
   protected:
+    // The details of the Public DNS AppKey.
     shared_ptr<DescribePdnsAppKeyResponseBody::AppKey> appKey_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

@@ -205,13 +205,13 @@ namespace Models
 
   protected:
     shared_ptr<DescribeDomainLogsResponseBody::DomainLogs> domainLogs_ {};
-    // The page number of the returned page.
+    // The current page number.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of logs returned on the current page.
+    // The number of log entries returned in the current query.
     shared_ptr<int64_t> pageSize_ {};
-    // The unique ID of the request.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of logs.
+    // The total number of log entries.
     shared_ptr<int64_t> totalCount_ {};
   };
 

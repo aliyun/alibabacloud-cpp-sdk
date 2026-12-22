@@ -127,7 +127,7 @@ namespace Models
       protected:
         // The domain name or IP address of the origin server.
         shared_ptr<string> host_ {};
-        // The port of the origin DNS server.
+        // The Server Port of the origin DNS server.
         shared_ptr<string> port_ {};
       };
 
@@ -250,35 +250,37 @@ namespace Models
 
 
     protected:
-      // The maximum Time to Live (TTL) for cached data retrieved from the origin server. The value ranges from 30 to 86400.
+      // The maximum time-to-live (TTL) of back-to-origin cached data. Valid values: 30 to 86400.
       shared_ptr<int32_t> cacheTtlMax_ {};
-      // The minimum TTL for cached data retrieved from the origin server. The value ranges from 30 to 86400.
+      // The minimum time-to-live (TTL) of back-to-origin cached data. Valid values: 30 to 86400.
       shared_ptr<int32_t> cacheTtlMin_ {};
-      // The time when the domain name was added.
+      // The time when the domain name was added. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
       shared_ptr<string> createTime_ {};
-      // The timestamp that indicates when the domain name was added.
+      // The time when the domain name was added (timestamp).
       shared_ptr<int64_t> createTimestamp_ {};
-      // The ID of the authoritative proxy domain.
+      // The ID of the authoritative proxy domain name.
       shared_ptr<string> domainId_ {};
-      // The name of the authoritative proxy domain.
+      // The name of the authoritative proxy domain name.
       shared_ptr<string> domainName_ {};
-      // The expiration time of the instance.
+      // The expiration time of the instance. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
       shared_ptr<string> expireTime_ {};
-      // The timestamp that indicates when the instance expires.
+      // The expiration time of the instance (timestamp).
       shared_ptr<int64_t> expireTimestamp_ {};
-      // The ID of the authoritative proxy domain instance.
+      // The instance ID of the authoritative proxy domain name.
       shared_ptr<string> instanceId_ {};
-      // The remarks.
+      // The remark.
       shared_ptr<string> remark_ {};
       // The list of origin DNS servers.
       shared_ptr<vector<Domains::SourceDnsServers>> sourceDnsServers_ {};
-      // Indicates whether the origin server supports Extension Mechanisms for DNS (EDNS). Valid values: NOT_SUPPORT and SUPPORT.
+      // Specifies whether the origin server supports EDNS. Valid values:
+      // - NOT_SUPPORT: Not supported.
+      // - SUPPORT: Supported.
       shared_ptr<string> sourceEdns_ {};
-      // The origin protocol. Valid values: TCP and UDP. The default value is UDP.
+      // The back-to-origin protocol. Valid values: TCP and UDP. Default value: UDP.
       shared_ptr<string> sourceProtocol_ {};
-      // The time when the domain name was last updated.
+      // The last update time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
       shared_ptr<string> updateTime_ {};
-      // The timestamp that indicates when the domain name was last updated.
+      // The last update time (timestamp).
       shared_ptr<int64_t> updateTimestamp_ {};
       // The version code of Alibaba Cloud DNS.
       shared_ptr<string> versionCode_ {};
@@ -324,11 +326,11 @@ namespace Models
 
 
   protected:
-    // The list of domain names returned.
+    // The list of domain names retrieved in this request.
     shared_ptr<vector<DescribeDnsCacheDomainsResponseBody::Domains>> domains_ {};
-    // The page number. The value starts from **1**. The default value is **1**.
+    // The page number. Pages start from **1**. Default value: **1**.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries per page. The maximum value is 100. The default value is 20.
+    // The paging Settings for the number of entries per page during a paged query. Maximum value: 100. Default value: 20.
     shared_ptr<int64_t> pageSize_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};

@@ -105,9 +105,9 @@ namespace Models
 
 
   protected:
-    // The overview data for the zone.
+    // The list of returned data.
     shared_ptr<DescribeInterAuthStatisticsZoneOverviewResponseBody::Data> data_ {};
-    // The request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
   };
 

@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The ID of the public DNS AppKey to query or operate.
     shared_ptr<string> appKeyId_ {};
+    // Specifies the language for requests and responses. Valid values: zh for Chinese, en for English. Default value: zh.
     shared_ptr<string> lang_ {};
+    // The target status of the AppKey. Valid values: OPENED indicates that the AppKey is enabled, and CLOSED indicates that the AppKey is disabled.
     shared_ptr<string> state_ {};
   };
 

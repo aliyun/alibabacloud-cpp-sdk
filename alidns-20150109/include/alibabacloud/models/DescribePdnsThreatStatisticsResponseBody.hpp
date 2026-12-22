@@ -158,16 +158,27 @@ namespace Models
 
 
     protected:
+      // The number of DoH threat requests.
       shared_ptr<int64_t> dohTotalCount_ {};
+      // The number of domain names involved.
       shared_ptr<int64_t> domainCount_ {};
+      // The domain name involved in threat requests.
       shared_ptr<string> domainName_ {};
+      // The timestamp of the latest threat access in milliseconds.
       shared_ptr<int64_t> latestThreatTime_ {};
+      // The highest threat level in the statistics.
       shared_ptr<string> maxThreatLevel_ {};
+      // The source IP address of the threat request.
       shared_ptr<string> sourceIp_ {};
+      // The subdomain name involved in threat requests.
       shared_ptr<string> subDomain_ {};
+      // The threat level.
       shared_ptr<string> threatLevel_ {};
+      // The threat type.
       shared_ptr<string> threatType_ {};
+      // The total number of threat requests.
       shared_ptr<int64_t> totalCount_ {};
+      // The number of UDP threat requests.
       shared_ptr<int64_t> udpTotalCount_ {};
     };
 
@@ -211,10 +222,15 @@ namespace Models
 
 
   protected:
+    // The list of Public DNS threat statistics.
     shared_ptr<vector<DescribePdnsThreatStatisticsResponseBody::Data>> data_ {};
+    // The page number.
     shared_ptr<int64_t> pageNumber_ {};
+    // The number of entries returned per page.
     shared_ptr<int64_t> pageSize_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The total number of entries that meet the query conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

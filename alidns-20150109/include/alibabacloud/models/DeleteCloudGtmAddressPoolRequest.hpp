@@ -58,14 +58,12 @@ namespace Models
 
   protected:
     // The language of the response. Valid values:
-    // 
     // - zh-CN: Chinese.
-    // 
-    // - en-US (default): English.
+    // - en-US: English. This is the default value.
     shared_ptr<string> acceptLanguage_ {};
-    // The unique ID of the address pool.
+    // The ID of the IPAM pool.
     shared_ptr<string> addressPoolId_ {};
-    // The client token that is used to ensure the idempotence of the request. Make sure that the token is unique for each request. The token can contain a maximum of 64 ASCII characters.
+    // The client token that is used to ensure the idempotence of the request. The client generates the token and ensures that it is unique across different requests. The token can contain up to 64 ASCII characters.
     shared_ptr<string> clientToken_ {};
   };
 

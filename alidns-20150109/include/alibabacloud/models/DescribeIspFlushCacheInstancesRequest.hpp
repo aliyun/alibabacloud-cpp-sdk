@@ -103,13 +103,21 @@ namespace Models
 
 
   protected:
+    // The sort order. Valid values: ASC for ascending order and DESC for descending order.
     shared_ptr<string> direction_ {};
+    // The Internet service provider (ISP) to filter by. Valid values: TELECOM.
     shared_ptr<string> isp_ {};
+    // The keyword used to query by instance ID or name.
     shared_ptr<string> keyword_ {};
+    // The language of the returned information. Valid values: zh for Chinese and en for English.
     shared_ptr<string> lang_ {};
+    // The field used to sort the instance list. Valid values: EXPIRE_DATE.
     shared_ptr<string> orderBy_ {};
+    // The number of the page to return. Pages start from 1.
     shared_ptr<int32_t> pageNumber_ {};
+    // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
+    // The keyword type. Valid values: INSTANCE_ID for instance ID and INSTANCE_NAME for instance name.
     shared_ptr<string> type_ {};
   };
 

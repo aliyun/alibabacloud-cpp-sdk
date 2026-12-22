@@ -162,11 +162,11 @@ namespace Models
 
 
   protected:
-    // The page number. The value starts from **1**. The default value is **1**.
+    // The current page number. Pages start from **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries returned per page. The maximum value is **100**. The default value is **20**.
+    // The number of entries per page in the paging Settings for a paged query. Maximum value: **100**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique ID of the request.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
     shared_ptr<DescribeRecordStatisticsSummaryResponseBody::Statistics> statistics_ {};
     // The total number of entries returned.

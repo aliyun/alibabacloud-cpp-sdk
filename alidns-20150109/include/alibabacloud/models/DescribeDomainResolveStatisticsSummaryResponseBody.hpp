@@ -87,15 +87,13 @@ namespace Models
 
 
     protected:
-      // The number of requests.
+      // The request volume.
       shared_ptr<string> count_ {};
       // The domain name.
       shared_ptr<string> domainName_ {};
-      // The type of the domain name.
-      // 
-      // - PUBLIC: Authoritative domain name
-      // 
-      // - CACHE: Authoritative proxy domain name
+      // The domain name type. Valid values:
+      // - PUBLIC: authoritative hosted domain name.
+      // - CACHE: authoritative proxy domain name.
       shared_ptr<string> domainType_ {};
     };
 
@@ -146,11 +144,11 @@ namespace Models
 
 
   protected:
-    // The page number. The value starts from 1. The default value is 1.
+    // The page number. Pages start from **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries returned on each page. The maximum value is 100. The default value is 20.
+    // The number of entries per page in the paging Settings for a paged query. Maximum value: **100**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The list of statistics.
     shared_ptr<vector<DescribeDomainResolveStatisticsSummaryResponseBody::Statistics>> statistics_ {};

@@ -74,9 +74,9 @@ namespace Models
 
 
     protected:
-      // Domain name status.
+      // The domain status.
       shared_ptr<string> status_ {};
-      // Description of the status.
+      // The status description.
       shared_ptr<string> statusMsg_ {};
     };
 
@@ -118,9 +118,9 @@ namespace Models
 
 
     protected:
-      // Domain name status.
+      // The domain status.
       shared_ptr<string> status_ {};
-      // Description of the status.
+      // The status description.
       shared_ptr<string> statusMsg_ {};
     };
 
@@ -159,15 +159,15 @@ namespace Models
 
 
   protected:
-    // List of domain name statuses to add.
+    // The list of domain statuses to add.
     shared_ptr<vector<UpdateRspDomainServerProhibitStatusForGatewayOteRequest::AddStatusList>> addStatusList_ {};
-    // Idempotency token.
+    // The idempotency parameter.
     // 
     // This parameter is required.
     shared_ptr<string> clientToken_ {};
-    // List of domain name statuses to remove.
+    // The list of domain statuses to delete.
     shared_ptr<vector<UpdateRspDomainServerProhibitStatusForGatewayOteRequest::DeleteStatusList>> deleteStatusList_ {};
-    // Domain name.
+    // The domain name.
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};

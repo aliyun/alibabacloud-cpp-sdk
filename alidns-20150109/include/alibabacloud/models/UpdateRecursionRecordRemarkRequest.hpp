@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // A client token used to ensure the idempotence of the request. Generate a unique value for this parameter from your client. The value can contain only ASCII characters and must be no more than 64 characters long.
+    // Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // The ID of the record.
+    // record id
     // 
     // This parameter is required.
     shared_ptr<string> recordId_ {};
-    // The remarks.
+    // The remark.
     shared_ptr<string> remark_ {};
   };
 

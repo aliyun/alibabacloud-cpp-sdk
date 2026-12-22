@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The available alert contact groups.
+    // The available alert groups.
     shared_ptr<string> availableAlertGroup_ {};
     // The unique request ID.
     shared_ptr<string> requestId_ {};

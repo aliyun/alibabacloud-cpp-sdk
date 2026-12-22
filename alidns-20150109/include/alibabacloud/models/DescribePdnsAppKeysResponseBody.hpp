@@ -108,8 +108,11 @@ namespace Models
 
 
       protected:
+        // The ID of the edge DNS cluster.
         shared_ptr<string> clusterId_ {};
+        // The name of the edge DNS cluster.
         shared_ptr<string> clusterName_ {};
+        // The ID of the user to which the edge DNS cluster belongs.
         shared_ptr<string> clusterUserId_ {};
       };
 
@@ -160,11 +163,17 @@ namespace Models
 
 
     protected:
+      // The ID of the Public DNS AppKey.
       shared_ptr<string> appKeyId_ {};
+      // The list of edge DNS clusters bound to the AppKey.
       shared_ptr<vector<AppKeys::BindEdgeDnsClusters>> bindEdgeDnsClusters_ {};
+      // The time when the AppKey was created. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
       shared_ptr<string> createDate_ {};
+      // The time when the AppKey was created, represented as a timestamp in milliseconds.
       shared_ptr<int64_t> createTimestamp_ {};
+      // The remark entered when the AppKey was created or modified.
       shared_ptr<string> remark_ {};
+      // The status of the AppKey. Valid values: OPENED: enabled. CLOSED: disabled.
       shared_ptr<string> state_ {};
     };
 
@@ -187,7 +196,9 @@ namespace Models
 
 
   protected:
+    // The list of Public DNS AppKeys.
     shared_ptr<vector<DescribePdnsAppKeysResponseBody::AppKeys>> appKeys_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

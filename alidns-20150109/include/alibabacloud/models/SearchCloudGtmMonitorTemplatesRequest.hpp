@@ -85,35 +85,27 @@ namespace Models
 
   protected:
     // The language of the response. Valid values:
-    // 
-    // - zh-CN: Chinese
-    // 
-    // - en-US (default): English
+    // - zh-CN: Chinese.
+    // - en-US: English. This is the default value.
     shared_ptr<string> acceptLanguage_ {};
-    // The IP version of the detection points. An exact search is performed. Valid values:
-    // 
-    // - IPv4: This version is applicable when the target address is an IPv4 address.
-    // 
-    // - IPv6: This version is applicable when the target address is an IPv6 address.
+    // The IP address type of the probe node for exact search. Valid values:
+    // - IPv4: Applicable when the destination address type is IPv4.
+    // - IPv6: Applicable when the destination address type is IPv6.
     shared_ptr<string> ipVersion_ {};
-    // The name of the health check template. A fuzzy search is performed based on the keyword that you enter.
+    // The name of the health check template. Fuzzy search is performed based on the specified keyword.
     shared_ptr<string> name_ {};
-    // The current page number. The value starts from 1. The default value is 1.
+    // The number of the current page. Pages start from 1. Default value: 1.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page for a paged query. The maximum value is **100**. The default value is **20**.
+    // The Settings for the number of entries per page during paging in a paged query. Maximum value: **100**. Default value: **20**.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The protocol used for detection. An exact search is performed. Valid values:
-    // 
+    // The probe protocol type for exact search. Valid values:
     // - ping
-    // 
     // - tcp
-    // 
     // - http
-    // 
     // - https
     shared_ptr<string> protocol_ {};
   };

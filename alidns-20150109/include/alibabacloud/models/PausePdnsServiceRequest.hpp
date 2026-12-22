@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // Sets the language for requests and responses. Valid values: zh for Chinese and en for English. Default value: zh.
     shared_ptr<string> lang_ {};
+    // The type of the public DNS service. Valid values: UDP_TCP, HTTP, HTTPS, and DOH_DOT.
     shared_ptr<string> serviceType_ {};
   };
 

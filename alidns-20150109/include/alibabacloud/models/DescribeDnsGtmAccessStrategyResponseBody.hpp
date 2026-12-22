@@ -562,102 +562,88 @@ namespace Models
   protected:
     // The switchover policy for the address pool group. Valid values:
     // 
-    // - AUTO: automatic switchover.
-    // 
-    // - DEFAULT: the primary address pool group.
-    // 
-    // - FAILOVER: the secondary address pool group.
+    // - AUTO: automatic switchover
+    // - DEFAULT: primary address pool group
+    // - FAILOVER: failover address pool group
     shared_ptr<string> accessMode_ {};
-    // The time when the access policy was created.
+    // The creation time in the YYYY-MM-DDTHH:mmZ format. The time is displayed in UTC.
     shared_ptr<string> createTime_ {};
-    // The time when the access policy was created. This value is a UNIX timestamp.
+    // The creation time in the UNIX timestamp format.
     shared_ptr<int64_t> createTimestamp_ {};
     // The status of the primary address pool group. Valid values:
     // 
-    // - AVAILABLE
-    // 
-    // - NOT_AVAILABLE
+    // - AVAILABLE: Available.
+    // - NOT_AVAILABLE: Unavailable.
     shared_ptr<string> defaultAddrPoolGroupStatus_ {};
     // The type of the primary address pool. Valid values:
     // 
     // - IPV4
-    // 
     // - IPV6
-    // 
     // - DOMAIN
     shared_ptr<string> defaultAddrPoolType_ {};
     shared_ptr<DescribeDnsGtmAccessStrategyResponseBody::DefaultAddrPools> defaultAddrPools_ {};
-    // The number of available addresses in the primary address pool.
+    // The current number of available addresses in the primary address pool.
     shared_ptr<int32_t> defaultAvailableAddrNum_ {};
-    // Indicates whether latency-based scheduling is enabled for the primary address pool group. Valid values:
+    // Specifies whether latency-based resolution scheduling optimization is enabled for the primary address pool group. Valid values:
     // 
-    // - OPEN: enabled.
-    // 
-    // - CLOSE: disabled.
+    // - OPEN: Enabled.
+    // - CLOSE: Disabled.
     shared_ptr<string> defaultLatencyOptimization_ {};
-    // The load balancing policy for the primary address pool group. Valid values:
+    // The load balancing policy of the primary address pool group. Valid values:
     // 
-    // - ALL_RR: returns all addresses.
-    // 
-    // - RATIO: returns addresses by weight.
+    // - ALL_RR: Returns all addresses.
+    // - RATIO: Returns addresses based on weights.
     shared_ptr<string> defaultLbaStrategy_ {};
-    // The maximum number of addresses that can be returned from the primary address pool group.
+    // The maximum number of addresses returned from the primary address pool group.
     shared_ptr<int32_t> defaultMaxReturnAddrNum_ {};
     // The minimum number of available addresses in the primary address pool group.
     shared_ptr<int32_t> defaultMinAvailableAddrNum_ {};
-    // The type of the address pool group that is currently in effect. Valid values:
+    // The type of the currently effective address pool group. Valid values:
     // 
-    // - DEFAULT: the primary address pool group.
-    // 
-    // - FAILOVER: the secondary address pool group.
+    // - DEFAULT: primary address pool group
+    // - FAILOVER: failover address pool group
     shared_ptr<string> effectiveAddrPoolGroupType_ {};
-    // The status of the secondary address pool group. Valid values:
+    // The status of the failover address pool group. Valid values:
     // 
-    // - AVAILABLE
-    // 
-    // - NOT_AVAILABLE
+    // - AVAILABLE: Available.
+    // - NOT_AVAILABLE: Unavailable.
     shared_ptr<string> failoverAddrPoolGroupStatus_ {};
-    // The type of the secondary address pool. Valid values:
+    // The type of the failover address pool. Valid values:
     // 
     // - IPV4
-    // 
     // - IPV6
-    // 
     // - DOMAIN
     shared_ptr<string> failoverAddrPoolType_ {};
     shared_ptr<DescribeDnsGtmAccessStrategyResponseBody::FailoverAddrPools> failoverAddrPools_ {};
-    // The number of available addresses in the secondary address pool.
+    // The current number of available addresses in the failover address pool.
     shared_ptr<int32_t> failoverAvailableAddrNum_ {};
-    // Indicates whether latency-based scheduling is enabled for the secondary address pool group. Valid values:
+    // Specifies whether latency-based resolution scheduling optimization is enabled for the failover address pool group. Valid values:
     // 
-    // - OPEN: enabled.
-    // 
-    // - CLOSE: disabled.
+    // - OPEN: Enabled.
+    // - CLOSE: Disabled.
     shared_ptr<string> failoverLatencyOptimization_ {};
-    // The load balancing policy for the secondary address pool group. Valid values:
+    // The load balancing policy of the failover address pool group. Valid values:
     // 
-    // - ALL_RR: returns all addresses.
-    // 
-    // - RATIO: returns addresses by weight.
+    // - ALL_RR: Returns all addresses.
+    // - RATIO: Returns addresses based on weights.
     shared_ptr<string> failoverLbaStrategy_ {};
-    // The maximum number of addresses that can be returned from the secondary address pool group.
+    // The maximum number of addresses returned from the failover address pool group.
     shared_ptr<int32_t> failoverMaxReturnAddrNum_ {};
-    // The minimum number of available addresses in the secondary address pool group.
+    // The minimum number of available addresses in the failover address pool group.
     shared_ptr<int32_t> failoverMinAvailableAddrNum_ {};
     // The ID of the associated Global Traffic Manager (GTM) instance.
     shared_ptr<string> instanceId_ {};
     shared_ptr<DescribeDnsGtmAccessStrategyResponseBody::Lines> lines_ {};
-    // The unique request ID.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
     // The ID of the access policy.
     shared_ptr<string> strategyId_ {};
     // The type of the access policy. Valid values:
     // 
-    // - GEO: a geolocation-based access policy.
-    // 
-    // - LATENCY: a latency-based access policy.
+    // - GEO: geo-based access policy
+    // - LATENCY: latency-based access policy
     shared_ptr<string> strategyMode_ {};
-    // The name of the access policy.
+    // The access policy name.
     shared_ptr<string> strategyName_ {};
   };
 

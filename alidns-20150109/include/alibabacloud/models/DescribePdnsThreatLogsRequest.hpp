@@ -112,14 +112,23 @@ namespace Models
 
 
   protected:
+    // The end date of the query. Format: YYYY-MM-DD.
     shared_ptr<string> endDate_ {};
+    // The keyword used to query threat log content.
     shared_ptr<string> keyword_ {};
+    // Specifies the language of the request and response. Valid values: zh for Chinese and en for English. Default value: zh.
     shared_ptr<string> lang_ {};
+    // The page number. Pages start from 1.
     shared_ptr<int64_t> pageNumber_ {};
+    // The number of records to return per page in a paging query.
     shared_ptr<int64_t> pageSize_ {};
+    // The start date of the query. Format: YYYY-MM-DD.
     shared_ptr<string> startDate_ {};
+    // Filters results by threat level.
     shared_ptr<string> threatLevel_ {};
+    // Filters results by the source IP address of the threat request.
     shared_ptr<string> threatSourceIp_ {};
+    // Filters results by threat type.
     shared_ptr<string> threatType_ {};
   };
 

@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The total number of instances in your account.
+    // The total number of instances under the current account.
     shared_ptr<int32_t> instanceTotalCount_ {};
-    // The total number of configured health check tasks.
+    // The total number of monitoring tasks configured by the user.
     shared_ptr<int32_t> monitorTaskTotalCount_ {};
-    // The quota on the number of health check tasks.
+    // The quota for the number of monitoring tasks.
     shared_ptr<int32_t> monitorTaskTotalQuota_ {};
-    // The unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

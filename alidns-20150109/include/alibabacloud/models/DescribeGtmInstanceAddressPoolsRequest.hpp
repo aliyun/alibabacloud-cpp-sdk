@@ -66,15 +66,15 @@ namespace Models
 
 
   protected:
-    // The ID of the GTM instance.
+    // The GTM instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
     // The language.
     shared_ptr<string> lang_ {};
-    // The page number. The value starts from **1**. The default value is **1**.
+    // The page number. Pages start from **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page for a paged query. The maximum value is **100**. The default value is **20**.
+    // The paging Settings that specify the number of entries per page for a paged query. Maximum value: **100**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
   };
 

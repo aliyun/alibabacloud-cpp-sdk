@@ -57,15 +57,13 @@ namespace Models
 
 
   protected:
-    // The unique ID of the address pool.
+    // The ID of the IPAM pool.
     shared_ptr<string> addressPoolId_ {};
-    // The unique ID of the request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful.
-    // 
-    // - true: The operation was successful.
-    // 
-    // - false: The operation failed.
+    // Indicates whether the IPAM pool deletion operation is successful. Valid values:
+    // - true: The operation is successful.
+    // - false: The operation fails.
     shared_ptr<bool> success_ {};
   };
 

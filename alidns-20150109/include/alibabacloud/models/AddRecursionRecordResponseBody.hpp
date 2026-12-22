@@ -59,13 +59,12 @@ namespace Models
   protected:
     // The ID of the DNS record.
     shared_ptr<string> recordId_ {};
-    // The unique ID of the request.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful:
+    // Indicates whether the operation was successful. Valid values:
     // 
-    // - true: The operation was successful.
-    // 
-    // - false: The operation failed.
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

@@ -339,14 +339,14 @@ namespace Models
 
 
   protected:
-    // Indicates whether the DNS resolution log query is precise.
+    // Indicates whether the DNS resolution log query is accurate.
     shared_ptr<bool> complete_ {};
     // The current page number.
     shared_ptr<int32_t> curPage_ {};
     shared_ptr<DescribeInternetDnsLogsResponseBody::Logs> logs_ {};
-    // The number of entries returned per page.
+    // The page size for paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique ID of the request.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalPage_ {};

@@ -225,7 +225,7 @@ namespace Models
     // 
     // - instance_config: The instance uses a custom alert configuration.
     shared_ptr<string> alertMode_ {};
-    // The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. \\`ConfigId\\` uniquely identifies an instance configuration.
+    // The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. \`ConfigId\` uniquely identifies an instance configuration.
     shared_ptr<string> configId_ {};
     // The ID of the GTM 3.0 instance.
     shared_ptr<string> instanceId_ {};

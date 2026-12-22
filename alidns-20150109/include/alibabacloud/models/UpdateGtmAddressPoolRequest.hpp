@@ -90,14 +90,11 @@ namespace Models
       // The weight of the address.
       shared_ptr<int32_t> lbaWeight_ {};
       // The mode. Valid values:
-      // 
-      // - **SMART**: Intelligent return
-      // 
-      // - **ONLINE**: Always online
-      // 
-      // - **OFFLINE**: Always offline
+      // - **SMART**: intelligent return
+      // - **ONLINE**: always online
+      // - **OFFLINE**: always offline
       shared_ptr<string> mode_ {};
-      // The address.
+      // The address in the address pool.
       shared_ptr<string> value_ {};
     };
 
@@ -158,15 +155,14 @@ namespace Models
     shared_ptr<string> addrPoolId_ {};
     // The language.
     shared_ptr<string> lang_ {};
-    // The minimum number of active addresses in the address pool.
+    // The minimum number of available addresses.
     shared_ptr<int32_t> minAvailableAddrNum_ {};
     // The name of the address pool.
     shared_ptr<string> name_ {};
     // The type of the address pool. Valid values:
     // 
-    // - IP: IPv4 addresses
-    // 
-    // - DOMAIN: Domain names
+    // - IP: IPv4 address
+    // - DOMAIN: domain name
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

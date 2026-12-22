@@ -117,19 +117,19 @@ namespace Models
 
 
     protected:
-      // The unauthorized operation that was attempted.
+      // The unauthorized action that was attempted.
       shared_ptr<string> authAction_ {};
-      // The display name of the authorization principal.
+      // The display name of the authorized principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The owner ID of the authorization principal.
+      // The ID of the owner of the authorized principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The identity type.
       shared_ptr<string> authPrincipalType_ {};
-      // The encoded diagnostic message.
+      // The encoded complete diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The reason for the authentication failure. Valid values:
-      // - ExplicitDeny: explicit deny.
-      // - ImplicitDeny: implicit deny.
+      // The cause of the authentication failure. Valid values:
+      // - ExplicitDeny: Explicitly denied.
+      // - ImplicitDeny: Implicitly denied.
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};
@@ -161,15 +161,15 @@ namespace Models
 
 
   protected:
-    // The details about the access denial. This field is returned only when RAM authentication fails.
+    // The details of the access denied error. This field is returned only when RAM authentication fails.
     shared_ptr<DeleteAtiAgentRegisterInfoResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     // RequestId
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful:
+    // Indicates whether the address pool deletion operation is successful. Valid values:
     // 
-    // - true: The operation was successful.
+    // - true: The operation is successful.
     // 
-    // - false: The operation failed.
+    // - false: The operation fails.
     shared_ptr<bool> success_ {};
   };
 

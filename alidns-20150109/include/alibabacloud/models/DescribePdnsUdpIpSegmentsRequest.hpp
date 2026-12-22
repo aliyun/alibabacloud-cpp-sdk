@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The language.
     shared_ptr<string> lang_ {};
+    // The current page number.
     shared_ptr<int64_t> pageNumber_ {};
+    // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
   };
 

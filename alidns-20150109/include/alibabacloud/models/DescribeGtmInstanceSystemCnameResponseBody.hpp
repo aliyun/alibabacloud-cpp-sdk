@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The unique ID of the request.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
     // The system-assigned CNAME domain name.
     shared_ptr<string> systemCname_ {};

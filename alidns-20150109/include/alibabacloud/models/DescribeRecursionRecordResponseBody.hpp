@@ -158,33 +158,33 @@ namespace Models
 
 
   protected:
-    // The time when the record was created.
+    // The creation time in UTC in the YYYY-MM-DDTHH:mmZ format.
     shared_ptr<string> createTime_ {};
-    // The timestamp that indicates when the record was created.
+    // The creation timestamp.
     shared_ptr<int64_t> createTimestamp_ {};
-    // The priority of the Mail Exchange (MX) record.
+    // The priority of the MX record.
     shared_ptr<int32_t> priority_ {};
-    // The record ID.
+    // record ID
     shared_ptr<string> recordId_ {};
-    // The remarks.
+    // The remark.
     shared_ptr<string> remark_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The host record.
     shared_ptr<string> rr_ {};
-    // The Time to Live (TTL).
+    // ttl
     shared_ptr<int32_t> ttl_ {};
-    // The type of the DNS record.
+    // The DNS record type.
     shared_ptr<string> type_ {};
-    // The time when the record was last updated.
+    // The update time in UTC in the YYYY-MM-DDTHH:mmZ format.
     shared_ptr<string> updateTime_ {};
-    // The timestamp that indicates when the record was last updated.
+    // The update timestamp.
     shared_ptr<int64_t> updateTimestamp_ {};
-    // The value of the DNS record.
+    // The DNS record value.
     shared_ptr<string> value_ {};
     // The weight.
     shared_ptr<int32_t> weight_ {};
-    // The zone ID.
+    // zone ID
     shared_ptr<string> zoneId_ {};
   };
 

@@ -75,23 +75,22 @@ namespace Models
 
 
   protected:
+    // The keyword used to filter domain names bound to the instance.
     shared_ptr<string> domainKeywords_ {};
-    // The instance ID.<props="china"> You can call [DescribeDomainInfo](https://help.aliyun.com/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c4g.11186623.help-menu-search-29697.d_0) to obtain the ID.
-    // <props="intl">You can call [DescribeDomainInfo](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c63.p38356.help-menu-search-29697.d_0) to obtain the ID.
+    // The instance ID. <props="china">You can obtain the instance ID by calling the [DescribeDomainInfo](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomaininfo) operation.
+    // <props="intl">You can obtain the instance ID by calling the [DescribeDomainInfo](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c63.p38356.help-menu-search-29697.d_0) operation.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
     // The language of the response. Valid values:
+    // - zh: Chinese.
+    // - en: English.
     // 
-    // - zh: Chinese
-    // 
-    // - en: English
-    // 
-    // Default: en
+    // Default value: en.
     shared_ptr<string> lang_ {};
-    // The page number. The value starts from 1. Default: 1.
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries per page. Maximum value: 100. Default value: 20.
+    // The Settings for the number of entries per page in a paging query. Maximum value: 100. Default value: 20.
     shared_ptr<int64_t> pageSize_ {};
   };
 

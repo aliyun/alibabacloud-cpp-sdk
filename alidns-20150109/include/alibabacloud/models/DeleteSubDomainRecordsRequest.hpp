@@ -88,7 +88,7 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The host record.
     // 
-    // To resolve @.example.com, set the host record to \\"@\\" instead of leaving it empty.
+    // To resolve @.example.com, set the host record to \"@\" instead of leaving it empty.
     // 
     // This parameter is required.
     shared_ptr<string> RR_ {};

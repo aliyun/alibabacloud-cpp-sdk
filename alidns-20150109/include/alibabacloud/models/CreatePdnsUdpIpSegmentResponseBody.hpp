@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // The validation result code returned when the IP address range is created. This parameter is empty if the validation succeeds.
     shared_ptr<string> validMessage_ {};
   };
 

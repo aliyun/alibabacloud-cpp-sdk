@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // Specifies the language of the response.
     shared_ptr<string> lang_ {};
+    // The remark provided when creating the AppKey.
     shared_ptr<string> remark_ {};
   };
 

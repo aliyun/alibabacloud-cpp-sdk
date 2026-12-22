@@ -364,15 +364,15 @@ namespace Models
     protected:
       // The unauthorized operation that was attempted.
       shared_ptr<string> authAction_ {};
-      // The display name of the authorization principal.
+      // The display name of the authorized principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The owner ID of the authorization principal.
+      // The ID of the owner of the authorized principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The identity type.
       shared_ptr<string> authPrincipalType_ {};
-      // The encrypted complete diagnostic message.
+      // The encoded complete diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The reason for the authentication failure. Valid values:
+      // The cause of the authentication failure. Valid values:
       // - ExplicitDeny: explicit denial.
       // - ImplicitDeny: implicit denial.
       shared_ptr<string> noPermissionType_ {};
@@ -451,20 +451,20 @@ namespace Models
 
 
   protected:
-    // The details about the access denial. This field is returned only when RAM authentication fails.
+    // The details of the access denial. This field is returned only when RAM authentication fails.
     shared_ptr<ListAtiAgentRegisterInfosResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
     shared_ptr<ListAtiAgentRegisterInfosResponseBody::AgentRegisterInfos> agentRegisterInfos_ {};
-    // The maximum number of records to return in this request.
+    // The maximum number of entries to return for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next query.
+    // The token that is used to start the next query.
     shared_ptr<string> nextToken_ {};
-    // The current page number. The start value is 1. Default value: 1.
+    // The number of the page to return. Pages start from page 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page in the Settings for the paging query. Maximum value: **100**. Default value: **20**.
+    // The number of entries returned per page during paging in a paged query. Settings: Maximum value: **100**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
-    // The unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of records.
+    // The total number of entries.
     shared_ptr<int32_t> totalItems_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalPages_ {};

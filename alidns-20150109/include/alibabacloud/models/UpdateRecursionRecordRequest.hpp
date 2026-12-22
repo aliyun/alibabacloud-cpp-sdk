@@ -132,7 +132,7 @@ namespace Models
     // 
     // [Lines](https://www.alibabacloud.com/help/en/doc-detail/29807.htm)
     shared_ptr<string> requestSource_ {};
-    // The host record. This is the prefix of a domain name. Common prefixes are www, @, \\* for wildcard DNS, and mail for mailboxes.
+    // The host record. This is the prefix of a domain name. Common prefixes are www, @, \* for wildcard DNS, and mail for mailboxes.
     // 
     // For example, to resolve @.example.com, set the host record to "@". Do not leave it empty.
     shared_ptr<string> rr_ {};

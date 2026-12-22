@@ -66,18 +66,16 @@ namespace Models
 
 
   protected:
-    // The keyword. The search is performed in the \\`%Keyword%\\` format. The search is case-insensitive.
+    // The keyword. The search is performed in the "%Keyword%" pattern and is case-insensitive.
     shared_ptr<string> keyword_ {};
-    // The language of the request and response. Valid values:
-    // 
-    // - **zh**: Chinese
-    // 
-    // - **en**: English
-    //   The default value is **zh**.
+    // Specifies the language type for requests and responses. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
+    // Default value: **zh**.
     shared_ptr<string> lang_ {};
-    // The page number. The value starts from 1. The default value is 1.
+    // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The number of entries per page for paged queries. The maximum value is **100**. The default value is **20**.
+    // The paging Settings for the number of entries per page during a paged query. Maximum value: **100**. Default value: **20**.
     shared_ptr<int64_t> pageSize_ {};
   };
 

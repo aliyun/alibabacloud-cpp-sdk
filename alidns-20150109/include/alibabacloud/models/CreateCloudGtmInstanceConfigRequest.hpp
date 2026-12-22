@@ -172,7 +172,7 @@ namespace Models
     shared_ptr<string> scheduleZoneMode_ {};
     // The zone name, which is the parent zone of the GTM access domain name. This is typically a domain name hosted in the Alibaba Cloud DNS console under the account that owns the GTM instance. Primary domains and subdomains are supported.
     shared_ptr<string> scheduleZoneName_ {};
-    // The global Time to Live (TTL) in seconds. This is the TTL for the access domain name that resolves to an address in an address pool. This value affects how long the DNS record is cached on a carrier\\"s local DNS server. You can specify a custom TTL.
+    // The global Time to Live (TTL) in seconds. This is the TTL for the access domain name that resolves to an address in an address pool. This value affects how long the DNS record is cached on a carrier\"s local DNS server. You can specify a custom TTL.
     shared_ptr<int32_t> ttl_ {};
   };
 

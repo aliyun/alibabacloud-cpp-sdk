@@ -106,11 +106,11 @@ namespace Models
 
 
       protected:
-        // Domain name.
+        // The domain name.
         shared_ptr<string> domainName_ {};
-        // Current domain name status.
+        // The current domain status.
         shared_ptr<string> status_ {};
-        // Description of the domain name status.
+        // The domain status message.
         shared_ptr<string> statusMsg_ {};
       };
 
@@ -133,9 +133,9 @@ namespace Models
 
 
     protected:
-      // Domain name.
+      // The domain name.
       shared_ptr<string> domainName_ {};
-      // Status information for the task
+      // The task status information.
       shared_ptr<vector<Data::StatusList>> statusList_ {};
     };
 
@@ -223,23 +223,21 @@ namespace Models
 
 
     protected:
-      // The unauthorized operation that was attempted.
+      // The unauthorized action that was attempted.
       shared_ptr<string> authAction_ {};
-      // Display name of the authenticated entity.
+      // The display name of the authorized principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // Owner ID of the authenticated entity.
+      // The ID of the owner of the authorized principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
-      // Identity type.
+      // The identity type.
       shared_ptr<string> authPrincipalType_ {};
-      // Encrypted diagnostic message.
+      // The encoded full diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // Reason for authentication failure. Valid values:
-      // 
-      // - ExplicitDeny
-      // 
-      // - ImplicitDeny
+      // The cause of the authentication failure. Valid values:
+      // - ExplicitDeny: Explicitly denied.
+      // - ImplicitDeny: Implicitly denied.
       shared_ptr<string> noPermissionType_ {};
-      // Policy type.
+      // The policy type.
       shared_ptr<string> policyType_ {};
     };
 
@@ -285,15 +283,19 @@ namespace Models
 
 
   protected:
-    // Detailed access-denied information. This field appears only when RAM authentication fails.
+    // The details of the access denial. This field is returned only when RAM authentication fails.
     shared_ptr<UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
-    // List of returned data items.
+    // The returned data.
     shared_ptr<UpdateRspDomainServerProhibitStatusForGatewayOteResponseBody::Data> data_ {};
-    // Indicates whether you can retry the request after failure. `true`: retry is allowed. `false`: retry is not allowed.
+    // Indicates whether the request can be retried if it fails. Valid values:
+    // - true: The request can be retried.
+    // - false: The request cannot be retried.
     shared_ptr<bool> recoverableError_ {};
-    // Unique ID of the request.
+    // The unique ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request succeeded. `true`: succeeded. `false`: failed.
+    // Indicates whether the request is successful. Valid values:
+    // - true: Successful.
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

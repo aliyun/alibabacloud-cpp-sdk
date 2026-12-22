@@ -48,13 +48,11 @@ namespace Models
 
 
   protected:
-    // The unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the operation was successful. Valid values:
-    // 
-    // - **true**: The operation was successful.
-    // 
-    // - **false**: The operation failed.
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

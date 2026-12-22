@@ -66,11 +66,11 @@ namespace Models
 
 
   protected:
-    // The IDs of the faulty address pools.
+    // The list of fault address pool IDs.
     // 
     // This parameter is required.
     shared_ptr<string> faultAddrPool_ {};
-    // The language of the user.
+    // The user language.
     shared_ptr<string> lang_ {};
     // The name of the disaster recovery plan.
     // 

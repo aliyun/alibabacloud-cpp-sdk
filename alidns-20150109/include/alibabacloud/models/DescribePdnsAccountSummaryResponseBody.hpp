@@ -115,12 +115,19 @@ namespace Models
 
 
     protected:
+      // The number of domain names.
       shared_ptr<int64_t> domainCount_ {};
+      // The number of HTTP requests.
       shared_ptr<int64_t> httpCount_ {};
+      // The number of HTTPS requests.
       shared_ptr<int64_t> httpsCount_ {};
+      // The number of subdomains.
       shared_ptr<int64_t> subDomainCount_ {};
+      // The number of threats.
       shared_ptr<int64_t> threatCount_ {};
+      // The total number of requests.
       shared_ptr<int64_t> totalCount_ {};
+      // The Alibaba Cloud account ID.
       shared_ptr<int64_t> userId_ {};
     };
 
@@ -143,7 +150,9 @@ namespace Models
 
 
   protected:
+    // The overview of Public DNS user data.
     shared_ptr<DescribePdnsAccountSummaryResponseBody::Data> data_ {};
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
   };
 

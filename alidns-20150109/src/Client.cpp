@@ -2,11 +2,13 @@
 #include <alibabacloud/Alidns20150109.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,11 +19,10 @@ namespace Alidns20150109
 {
 
 AlibabaCloud::Alidns20150109::Client::Client(Config &config): OpenApiClient(config){
-  this->_endpointRule = "regional";
-  this->_endpointMap = json({
-    {"cn-hangzhou" , "alidns.aliyuncs.com"},
-    {"public" , "alidns.aliyuncs.com"}
-  }).get<map<string, string>>();
+  this->_productId = "Alidns";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
+  this->_endpointRule = "central";
   checkConfig(config);
   this->_endpoint = getEndpoint("alidns", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
 }
@@ -40,10 +41,10 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Adds a custom line for a domain name.
+ * @summary Adds a custom line to a domain name.
  *
- * @description The end IP address of an IP address segment must be greater than or equal to its start IP address.
- * The IP address ranges of segments cannot overlap across any custom lines for the domain name.
+ * @description The IP addresses in each IP address segment must meet the following condition: EndIp >= StartIp.
+ * The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.
  *
  * @param request AddCustomLineRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -86,10 +87,10 @@ AddCustomLineResponse Client::addCustomLineWithOptions(const AddCustomLineReques
 }
 
 /**
- * @summary Adds a custom line for a domain name.
+ * @summary Adds a custom line to a domain name.
  *
- * @description The end IP address of an IP address segment must be greater than or equal to its start IP address.
- * The IP address ranges of segments cannot overlap across any custom lines for the domain name.
+ * @description The IP addresses in each IP address segment must meet the following condition: EndIp >= StartIp.
+ * The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.
  *
  * @param request AddCustomLineRequest
  * @return AddCustomLineResponse
@@ -100,7 +101,7 @@ AddCustomLineResponse Client::addCustomLine(const AddCustomLineRequest &request)
 }
 
 /**
- * @summary Adds a domain name to the DNS authoritative proxy service.
+ * @summary Adds an authoritative DNS proxy domain name based on the specified parameters.
  *
  * @param request AddDnsCacheDomainRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -163,7 +164,7 @@ AddDnsCacheDomainResponse Client::addDnsCacheDomainWithOptions(const AddDnsCache
 }
 
 /**
- * @summary Adds a domain name to the DNS authoritative proxy service.
+ * @summary Adds an authoritative DNS proxy domain name based on the specified parameters.
  *
  * @param request AddDnsCacheDomainRequest
  * @return AddDnsCacheDomainResponse
@@ -174,7 +175,7 @@ AddDnsCacheDomainResponse Client::addDnsCacheDomain(const AddDnsCacheDomainReque
 }
 
 /**
- * @summary Adds an access strategy.
+ * @summary Creates an access policy.
  *
  * @param request AddDnsGtmAccessStrategyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -269,7 +270,7 @@ AddDnsGtmAccessStrategyResponse Client::addDnsGtmAccessStrategyWithOptions(const
 }
 
 /**
- * @summary Adds an access strategy.
+ * @summary Creates an access policy.
  *
  * @param request AddDnsGtmAccessStrategyRequest
  * @return AddDnsGtmAccessStrategyResponse
@@ -280,7 +281,7 @@ AddDnsGtmAccessStrategyResponse Client::addDnsGtmAccessStrategy(const AddDnsGtmA
 }
 
 /**
- * @summary Adds an address pool.
+ * @summary Creates an address pool.
  *
  * @param request AddDnsGtmAddressPoolRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -359,7 +360,7 @@ AddDnsGtmAddressPoolResponse Client::addDnsGtmAddressPoolWithOptions(const AddDn
 }
 
 /**
- * @summary Adds an address pool.
+ * @summary Creates an address pool.
  *
  * @param request AddDnsGtmAddressPoolRequest
  * @return AddDnsGtmAddressPoolResponse
@@ -372,7 +373,7 @@ AddDnsGtmAddressPoolResponse Client::addDnsGtmAddressPool(const AddDnsGtmAddress
 /**
  * @summary Creates a health check.
  *
- * @description ***
+ * @description ****
  *
  * @param request AddDnsGtmMonitorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -433,7 +434,7 @@ AddDnsGtmMonitorResponse Client::addDnsGtmMonitorWithOptions(const AddDnsGtmMoni
 /**
  * @summary Creates a health check.
  *
- * @description ***
+ * @description ****
  *
  * @param request AddDnsGtmMonitorRequest
  * @return AddDnsGtmMonitorResponse
@@ -444,9 +445,11 @@ AddDnsGtmMonitorResponse Client::addDnsGtmMonitor(const AddDnsGtmMonitorRequest 
 }
 
 /**
- * @summary Adds a domain name.
+ * @summary Adds a domain name based on the specified parameters.
  *
- * @description For more information, see <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html)<props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
+ * @description For information about domain name validity, see:
+ * <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html).
+ * <props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
  *
  * @param request AddDomainRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -489,9 +492,11 @@ AddDomainResponse Client::addDomainWithOptions(const AddDomainRequest &request, 
 }
 
 /**
- * @summary Adds a domain name.
+ * @summary Adds a domain name based on the specified parameters.
  *
- * @description For more information, see <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html)<props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
+ * @description For information about domain name validity, see:
+ * <props="china">[Domain name validity](https://help.aliyun.com/document_detail/67788.html).
+ * <props="intl">[Domain name validity](https://www.alibabacloud.com/help/zh/doc-detail/67788.htm).
  *
  * @param request AddDomainRequest
  * @return AddDomainResponse
@@ -502,7 +507,7 @@ AddDomainResponse Client::addDomain(const AddDomainRequest &request) {
 }
 
 /**
- * @summary Creates a backup for a domain based on the specified domain name and backup cycle.
+ * @summary Creates a backup for a domain name based on the specified domain name and backup cycle.
  *
  * @param request AddDomainBackupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -541,7 +546,7 @@ AddDomainBackupResponse Client::addDomainBackupWithOptions(const AddDomainBackup
 }
 
 /**
- * @summary Creates a backup for a domain based on the specified domain name and backup cycle.
+ * @summary Creates a backup for a domain name based on the specified domain name and backup cycle.
  *
  * @param request AddDomainBackupRequest
  * @return AddDomainBackupResponse
@@ -552,7 +557,7 @@ AddDomainBackupResponse Client::addDomainBackup(const AddDomainBackupRequest &re
 }
 
 /**
- * @summary Creates a domain name group.
+ * @summary Adds a domain name group based on the specified parameters.
  *
  * @param request AddDomainGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -587,7 +592,7 @@ AddDomainGroupResponse Client::addDomainGroupWithOptions(const AddDomainGroupReq
 }
 
 /**
- * @summary Creates a domain name group.
+ * @summary Adds a domain name group based on the specified parameters.
  *
  * @param request AddDomainGroupRequest
  * @return AddDomainGroupResponse
@@ -598,7 +603,7 @@ AddDomainGroupResponse Client::addDomainGroup(const AddDomainGroupRequest &reque
 }
 
 /**
- * @summary Adds a DNS record.
+ * @summary Adds a DNS record based on the specified parameters.
  *
  * @param request AddDomainRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -661,7 +666,7 @@ AddDomainRecordResponse Client::addDomainRecordWithOptions(const AddDomainRecord
 }
 
 /**
- * @summary Adds a DNS record.
+ * @summary Adds a DNS record based on the specified parameters.
  *
  * @param request AddDomainRecordRequest
  * @return AddDomainRecordResponse
@@ -672,7 +677,7 @@ AddDomainRecordResponse Client::addDomainRecord(const AddDomainRecordRequest &re
 }
 
 /**
- * @summary Creates an access strategy based on the specified parameters.
+ * @summary Creates an access policy.
  *
  * @param request AddGtmAccessStrategyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -723,7 +728,7 @@ AddGtmAccessStrategyResponse Client::addGtmAccessStrategyWithOptions(const AddGt
 }
 
 /**
- * @summary Creates an access strategy based on the specified parameters.
+ * @summary Creates an access policy.
  *
  * @param request AddGtmAccessStrategyRequest
  * @return AddGtmAccessStrategyResponse
@@ -824,7 +829,7 @@ AddGtmAddressPoolResponse Client::addGtmAddressPool(const AddGtmAddressPoolReque
 }
 
 /**
- * @summary Adds a health check.
+ * @summary Creates a health check.
  *
  * @param request AddGtmMonitorRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -883,7 +888,7 @@ AddGtmMonitorResponse Client::addGtmMonitorWithOptions(const AddGtmMonitorReques
 }
 
 /**
- * @summary Adds a health check.
+ * @summary Creates a health check.
  *
  * @param request AddGtmMonitorRequest
  * @return AddGtmMonitorResponse
@@ -894,7 +899,7 @@ AddGtmMonitorResponse Client::addGtmMonitor(const AddGtmMonitorRequest &request)
 }
 
 /**
- * @summary Adds a disaster recovery plan.
+ * @summary Creates a disaster recovery plan.
  *
  * @param request AddGtmRecoveryPlanRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -937,7 +942,7 @@ AddGtmRecoveryPlanResponse Client::addGtmRecoveryPlanWithOptions(const AddGtmRec
 }
 
 /**
- * @summary Adds a disaster recovery plan.
+ * @summary Creates a disaster recovery plan.
  *
  * @param request AddGtmRecoveryPlanRequest
  * @return AddGtmRecoveryPlanResponse
@@ -948,12 +953,12 @@ AddGtmRecoveryPlanResponse Client::addGtmRecoveryPlan(const AddGtmRecoveryPlanRe
 }
 
 /**
- * @summary Adds an authoritative record for recursive resolution.
+ * @summary Creates a built-in authoritative resolution record for recursion parse.
  *
- * @description - You can specify a domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve the list of DNS records for that domain name.
- * - To find DNS records that contain a specific keyword, you can specify the keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord).
- * - By default, the list of DNS records is sorted from newest to oldest.
- * - You can specify a domain group ID (GroupId). The \\`All Domains\\` group includes all domain names. The \\`Default Group\\` includes domain names that are not assigned to a group.
+ * @description - You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.
+ * - You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.
+ * - By default, the DNS record list is sorted in descending order of the time when the records were added.
+ * - You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
  *
  * @param request AddRecursionRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1020,12 +1025,12 @@ AddRecursionRecordResponse Client::addRecursionRecordWithOptions(const AddRecurs
 }
 
 /**
- * @summary Adds an authoritative record for recursive resolution.
+ * @summary Creates a built-in authoritative resolution record for recursion parse.
  *
- * @description - You can specify a domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve the list of DNS records for that domain name.
- * - To find DNS records that contain a specific keyword, you can specify the keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord).
- * - By default, the list of DNS records is sorted from newest to oldest.
- * - You can specify a domain group ID (GroupId). The \\`All Domains\\` group includes all domain names. The \\`Default Group\\` includes domain names that are not assigned to a group.
+ * @description - You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.
+ * - You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.
+ * - By default, the DNS record list is sorted in descending order of the time when the records were added.
+ * - You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
  *
  * @param request AddRecursionRecordRequest
  * @return AddRecursionRecordResponse
@@ -1092,10 +1097,10 @@ AddRecursionZoneResponse Client::addRecursionZone(const AddRecursionZoneRequest 
 }
 
 /**
- * @summary Adds the serverHold status to a specified domain name.
+ * @summary Adds the serverHold status information for a specific domain name.
  *
  * @description ## Request description
- * - This API adds the serverHold property to a specified domain name.
+ * - This operation adds the serverHold attribute for a specified domain name.
  *
  * @param request AddRspDomainServerHoldStatusForGatewayRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1134,10 +1139,10 @@ AddRspDomainServerHoldStatusForGatewayResponse Client::addRspDomainServerHoldSta
 }
 
 /**
- * @summary Adds the serverHold status to a specified domain name.
+ * @summary Adds the serverHold status information for a specific domain name.
  *
  * @description ## Request description
- * - This API adds the serverHold property to a specified domain name.
+ * - This operation adds the serverHold attribute for a specified domain name.
  *
  * @param request AddRspDomainServerHoldStatusForGatewayRequest
  * @return AddRspDomainServerHoldStatusForGatewayResponse
@@ -1148,10 +1153,10 @@ AddRspDomainServerHoldStatusForGatewayResponse Client::addRspDomainServerHoldSta
 }
 
 /**
- * @summary Adds the serverHold status for a specified domain name.
+ * @summary Adds the serverHold status information for a specific domain name.
  *
- * @description ## Request description
- * - Adds the serverHold status for a specified domain name.
+ * @description ## Operation description
+ * - This operation adds the serverHold status information for a specified domain name.
  *
  * @param request AddRspDomainServerHoldStatusForGatewayOteRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1190,10 +1195,10 @@ AddRspDomainServerHoldStatusForGatewayOteResponse Client::addRspDomainServerHold
 }
 
 /**
- * @summary Adds the serverHold status for a specified domain name.
+ * @summary Adds the serverHold status information for a specific domain name.
  *
- * @description ## Request description
- * - Adds the serverHold status for a specified domain name.
+ * @description ## Operation description
+ * - This operation adds the serverHold status information for a specified domain name.
  *
  * @param request AddRspDomainServerHoldStatusForGatewayOteRequest
  * @return AddRspDomainServerHoldStatusForGatewayOteResponse
@@ -1314,10 +1319,10 @@ ChangeDomainGroupResponse Client::changeDomainGroup(const ChangeDomainGroupReque
 }
 
 /**
- * @summary Changes the domain name that is attached to a Cloud DNS product.
+ * @summary Replaces the domain name bound to an Alibaba Cloud DNS instance.
  *
- * @description - **You can call this operation to change the domain name that is attached to a Cloud DNS product. To detach a domain name, call this operation and leave the NewDomain parameter empty.**
- * - **This operation applies to instances of earlier versions. If you use a new edition, such as Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation instead.**
+ * @description - **Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.**
+ * - **This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.**
  *
  * @param request ChangeDomainOfDnsProductRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1364,10 +1369,10 @@ ChangeDomainOfDnsProductResponse Client::changeDomainOfDnsProductWithOptions(con
 }
 
 /**
- * @summary Changes the domain name that is attached to a Cloud DNS product.
+ * @summary Replaces the domain name bound to an Alibaba Cloud DNS instance.
  *
- * @description - **You can call this operation to change the domain name that is attached to a Cloud DNS product. To detach a domain name, call this operation and leave the NewDomain parameter empty.**
- * - **This operation applies to instances of earlier versions. If you use a new edition, such as Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation instead.**
+ * @description - **Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.**
+ * - **This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.**
  *
  * @param request ChangeDomainOfDnsProductRequest
  * @return ChangeDomainOfDnsProductResponse
@@ -1512,7 +1517,7 @@ CreateAtiAgentRegisterInfoResponse Client::createAtiAgentRegisterInfo(const Crea
 }
 
 /**
- * @summary Registers an agent - Step 2: Generates a DNS record for domain ownership verification.
+ * @summary Generates DNS records for domain ownership verification in step 2 of agent registration.
  *
  * @param request CreateAtiAgentRegisterInfoAcmeChallengeRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1547,7 +1552,7 @@ CreateAtiAgentRegisterInfoAcmeChallengeRecordResponse Client::createAtiAgentRegi
 }
 
 /**
- * @summary Registers an agent - Step 2: Generates a DNS record for domain ownership verification.
+ * @summary Generates DNS records for domain ownership verification in step 2 of agent registration.
  *
  * @param request CreateAtiAgentRegisterInfoAcmeChallengeRecordRequest
  * @return CreateAtiAgentRegisterInfoAcmeChallengeRecordResponse
@@ -1558,7 +1563,7 @@ CreateAtiAgentRegisterInfoAcmeChallengeRecordResponse Client::createAtiAgentRegi
 }
 
 /**
- * @summary Submits a real-name registrant.
+ * @summary Submits a registrant for real-name verification.
  *
  * @param request CreateAtiRegistrantRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1629,7 +1634,7 @@ CreateAtiRegistrantResponse Client::createAtiRegistrantWithOptions(const CreateA
 }
 
 /**
- * @summary Submits a real-name registrant.
+ * @summary Submits a registrant for real-name verification.
  *
  * @param request CreateAtiRegistrantRequest
  * @return CreateAtiRegistrantResponse
@@ -1968,7 +1973,7 @@ CreateCloudGtmMonitorTemplateResponse Client::createCloudGtmMonitorTemplate(cons
 }
 
 /**
- * @summary Creates a public DNS AccessKey.
+ * @summary Creates a Public DNS AccessKey.
  *
  * @param request CreatePdnsAppKeyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2003,7 +2008,7 @@ CreatePdnsAppKeyResponse Client::createPdnsAppKeyWithOptions(const CreatePdnsApp
 }
 
 /**
- * @summary Creates a public DNS AccessKey.
+ * @summary Creates a Public DNS AccessKey.
  *
  * @param request CreatePdnsAppKeyRequest
  * @return CreatePdnsAppKeyResponse
@@ -2014,7 +2019,7 @@ CreatePdnsAppKeyResponse Client::createPdnsAppKey(const CreatePdnsAppKeyRequest 
 }
 
 /**
- * @summary Create Public DNS UDP IP Address Segment
+ * @summary Creates a UDP IP address range for Public DNS.
  *
  * @param request CreatePdnsUdpIpSegmentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2057,7 +2062,7 @@ CreatePdnsUdpIpSegmentResponse Client::createPdnsUdpIpSegmentWithOptions(const C
 }
 
 /**
- * @summary Create Public DNS UDP IP Address Segment
+ * @summary Creates a UDP IP address range for Public DNS.
  *
  * @param request CreatePdnsUdpIpSegmentRequest
  * @return CreatePdnsUdpIpSegmentResponse
@@ -2068,7 +2073,7 @@ CreatePdnsUdpIpSegmentResponse Client::createPdnsUdpIpSegment(const CreatePdnsUd
 }
 
 /**
- * @summary Deletes Agent registration information.
+ * @summary Deletes the agent registration information.
  *
  * @param request DeleteAtiAgentRegisterInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2103,7 +2108,7 @@ DeleteAtiAgentRegisterInfoResponse Client::deleteAtiAgentRegisterInfoWithOptions
 }
 
 /**
- * @summary Deletes Agent registration information.
+ * @summary Deletes the agent registration information.
  *
  * @param request DeleteAtiAgentRegisterInfoRequest
  * @return DeleteAtiAgentRegisterInfoResponse
@@ -2114,7 +2119,7 @@ DeleteAtiAgentRegisterInfoResponse Client::deleteAtiAgentRegisterInfo(const Dele
 }
 
 /**
- * @summary Revokes a verified registrant.
+ * @summary Revokes the real-name registration of a registrant.
  *
  * @param request DeleteAtiRegistrantRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2149,7 +2154,7 @@ DeleteAtiRegistrantResponse Client::deleteAtiRegistrantWithOptions(const DeleteA
 }
 
 /**
- * @summary Revokes a verified registrant.
+ * @summary Revokes the real-name registration of a registrant.
  *
  * @param request DeleteAtiRegistrantRequest
  * @return DeleteAtiRegistrantResponse
@@ -2210,7 +2215,7 @@ DeleteCloudGtmAddressResponse Client::deleteCloudGtmAddress(const DeleteCloudGtm
 }
 
 /**
- * @summary Deletes an address pool.
+ * @summary Deletes an IPAM pool based on the specified parameters.
  *
  * @param request DeleteCloudGtmAddressPoolRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2249,7 +2254,7 @@ DeleteCloudGtmAddressPoolResponse Client::deleteCloudGtmAddressPoolWithOptions(c
 }
 
 /**
- * @summary Deletes an address pool.
+ * @summary Deletes an IPAM pool based on the specified parameters.
  *
  * @param request DeleteCloudGtmAddressPoolRequest
  * @return DeleteCloudGtmAddressPoolResponse
@@ -2990,7 +2995,7 @@ DeleteSubDomainRecordsResponse Client::deleteSubDomainRecords(const DeleteSubDom
 }
 
 /**
- * @summary Queries the details of Agent registration information.
+ * @summary Queries the details of an agent registration record.
  *
  * @param request DescribeAtiAgentRegisterInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3025,7 +3030,7 @@ DescribeAtiAgentRegisterInfoResponse Client::describeAtiAgentRegisterInfoWithOpt
 }
 
 /**
- * @summary Queries the details of Agent registration information.
+ * @summary Queries the details of an agent registration record.
  *
  * @param request DescribeAtiAgentRegisterInfoRequest
  * @return DescribeAtiAgentRegisterInfoResponse
@@ -3036,7 +3041,7 @@ DescribeAtiAgentRegisterInfoResponse Client::describeAtiAgentRegisterInfo(const 
 }
 
 /**
- * @summary Queries agent information from the Agent marketplace for the SDK.
+ * @summary Queries the agent information for the SDK.
  *
  * @param request DescribeAtiAgentRegisterInfoMarketRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3087,7 +3092,7 @@ DescribeAtiAgentRegisterInfoMarketResponse Client::describeAtiAgentRegisterInfoM
 }
 
 /**
- * @summary Queries agent information from the Agent marketplace for the SDK.
+ * @summary Queries the agent information for the SDK.
  *
  * @param request DescribeAtiAgentRegisterInfoMarketRequest
  * @return DescribeAtiAgentRegisterInfoMarketResponse
@@ -3548,7 +3553,7 @@ DescribeCloudGtmAddressReferenceResponse Client::describeCloudGtmAddressReferenc
 }
 
 /**
- * @summary Queries the global alert configuration for Global Traffic Manager (GTM).
+ * @summary Retrieves the global alert configuration.
  *
  * @param request DescribeCloudGtmGlobalAlertRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3583,7 +3588,7 @@ DescribeCloudGtmGlobalAlertResponse Client::describeCloudGtmGlobalAlertWithOptio
 }
 
 /**
- * @summary Queries the global alert configuration for Global Traffic Manager (GTM).
+ * @summary Retrieves the global alert configuration.
  *
  * @param request DescribeCloudGtmGlobalAlertRequest
  * @return DescribeCloudGtmGlobalAlertResponse
@@ -3648,7 +3653,7 @@ DescribeCloudGtmInstanceConfigAlertResponse Client::describeCloudGtmInstanceConf
 }
 
 /**
- * @summary Queries the full configuration of a GTM 3.0 access domain name, including alert settings, address pools, and address details.
+ * @summary Retrieves the complete configuration information of a Global Traffic Management (GTM) instance, including the access domain name, alert notifications, address pools, and detailed address information.
  *
  * @param request DescribeCloudGtmInstanceConfigFullInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3691,7 +3696,7 @@ DescribeCloudGtmInstanceConfigFullInfoResponse Client::describeCloudGtmInstanceC
 }
 
 /**
- * @summary Queries the full configuration of a GTM 3.0 access domain name, including alert settings, address pools, and address details.
+ * @summary Retrieves the complete configuration information of a Global Traffic Management (GTM) instance, including the access domain name, alert notifications, address pools, and detailed address information.
  *
  * @param request DescribeCloudGtmInstanceConfigFullInfoRequest
  * @return DescribeCloudGtmInstanceConfigFullInfoResponse
@@ -3748,6 +3753,8 @@ DescribeCloudGtmMonitorTemplateResponse Client::describeCloudGtmMonitorTemplate(
 }
 
 /**
+ * @summary Retrieves the overview information of a GTM instance.
+ *
  * @param request DescribeCloudGtmSummaryRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return DescribeCloudGtmSummaryResponse
@@ -3777,6 +3784,8 @@ DescribeCloudGtmSummaryResponse Client::describeCloudGtmSummaryWithOptions(const
 }
 
 /**
+ * @summary Retrieves the overview information of a GTM instance.
+ *
  * @param request DescribeCloudGtmSummaryRequest
  * @return DescribeCloudGtmSummaryResponse
  */
@@ -3980,7 +3989,7 @@ DescribeDNSSLBSubDomainsResponse Client::describeDNSSLBSubDomains(const Describe
 }
 
 /**
- * @summary Queries authoritative proxy domain names based on the specified parameters.
+ * @summary Queries the list of authoritative proxy domain names of a user based on a parameter query.
  *
  * @param request DescribeDnsCacheDomainsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4023,7 +4032,7 @@ DescribeDnsCacheDomainsResponse Client::describeDnsCacheDomainsWithOptions(const
 }
 
 /**
- * @summary Queries authoritative proxy domain names based on the specified parameters.
+ * @summary Queries the list of authoritative proxy domain names of a user based on a parameter query.
  *
  * @param request DescribeDnsCacheDomainsRequest
  * @return DescribeDnsCacheDomainsResponse
@@ -4034,7 +4043,7 @@ DescribeDnsCacheDomainsResponse Client::describeDnsCacheDomains(const DescribeDn
 }
 
 /**
- * @summary Queries the access strategies for a Global Traffic Manager (GTM) instance.
+ * @summary Retrieves the access policies of an instance by instance ID.
  *
  * @param request DescribeDnsGtmAccessStrategiesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4081,7 +4090,7 @@ DescribeDnsGtmAccessStrategiesResponse Client::describeDnsGtmAccessStrategiesWit
 }
 
 /**
- * @summary Queries the access strategies for a Global Traffic Manager (GTM) instance.
+ * @summary Retrieves the access policies of an instance by instance ID.
  *
  * @param request DescribeDnsGtmAccessStrategiesRequest
  * @return DescribeDnsGtmAccessStrategiesResponse
@@ -4092,7 +4101,7 @@ DescribeDnsGtmAccessStrategiesResponse Client::describeDnsGtmAccessStrategies(co
 }
 
 /**
- * @summary Retrieves the details of a specified access strategy.
+ * @summary Retrieves the details of an access policy by using the access policy ID.
  *
  * @param request DescribeDnsGtmAccessStrategyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4127,7 +4136,7 @@ DescribeDnsGtmAccessStrategyResponse Client::describeDnsGtmAccessStrategyWithOpt
 }
 
 /**
- * @summary Retrieves the details of a specified access strategy.
+ * @summary Retrieves the details of an access policy by using the access policy ID.
  *
  * @param request DescribeDnsGtmAccessStrategyRequest
  * @return DescribeDnsGtmAccessStrategyResponse
@@ -4326,7 +4335,7 @@ DescribeDnsGtmAvailableAlertGroupResponse Client::describeDnsGtmAvailableAlertGr
 }
 
 /**
- * @summary Queries the details of an instance based on the specified instance ID.
+ * @summary Retrieves the details of an instance by instance ID.
  *
  * @param request DescribeDnsGtmInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4361,7 +4370,7 @@ DescribeDnsGtmInstanceResponse Client::describeDnsGtmInstanceWithOptions(const D
 }
 
 /**
- * @summary Queries the details of an instance based on the specified instance ID.
+ * @summary Retrieves the details of an instance by instance ID.
  *
  * @param request DescribeDnsGtmInstanceRequest
  * @return DescribeDnsGtmInstanceResponse
@@ -4372,7 +4381,7 @@ DescribeDnsGtmInstanceResponse Client::describeDnsGtmInstance(const DescribeDnsG
 }
 
 /**
- * @summary Queries the details of an address pool by its ID.
+ * @summary Retrieves the details of an address pool by address pool ID.
  *
  * @param request DescribeDnsGtmInstanceAddressPoolRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4407,7 +4416,7 @@ DescribeDnsGtmInstanceAddressPoolResponse Client::describeDnsGtmInstanceAddressP
 }
 
 /**
- * @summary Queries the details of an address pool by its ID.
+ * @summary Retrieves the details of an address pool by address pool ID.
  *
  * @param request DescribeDnsGtmInstanceAddressPoolRequest
  * @return DescribeDnsGtmInstanceAddressPoolResponse
@@ -4418,7 +4427,7 @@ DescribeDnsGtmInstanceAddressPoolResponse Client::describeDnsGtmInstanceAddressP
 }
 
 /**
- * @summary Retrieves the address pools of a Global Traffic Manager (GTM) instance.
+ * @summary Retrieves a list of address pools by GTM instance ID.
  *
  * @param request DescribeDnsGtmInstanceAddressPoolsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4461,7 +4470,7 @@ DescribeDnsGtmInstanceAddressPoolsResponse Client::describeDnsGtmInstanceAddress
 }
 
 /**
- * @summary Retrieves the address pools of a Global Traffic Manager (GTM) instance.
+ * @summary Retrieves a list of address pools by GTM instance ID.
  *
  * @param request DescribeDnsGtmInstanceAddressPoolsRequest
  * @return DescribeDnsGtmInstanceAddressPoolsResponse
@@ -4622,7 +4631,7 @@ DescribeDnsGtmInstancesResponse Client::describeDnsGtmInstances(const DescribeDn
 }
 
 /**
- * @summary Queries the operation logs for an instance.
+ * @summary Retrieves a list of operation logs by instance ID.
  *
  * @param request DescribeDnsGtmLogsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4677,7 +4686,7 @@ DescribeDnsGtmLogsResponse Client::describeDnsGtmLogsWithOptions(const DescribeD
 }
 
 /**
- * @summary Queries the operation logs for an instance.
+ * @summary Retrieves a list of operation logs by instance ID.
  *
  * @param request DescribeDnsGtmLogsRequest
  * @return DescribeDnsGtmLogsResponse
@@ -4688,7 +4697,7 @@ DescribeDnsGtmLogsResponse Client::describeDnsGtmLogs(const DescribeDnsGtmLogsRe
 }
 
 /**
- * @summary Queries the available configurations for DNS health checks.
+ * @summary Retrieves the configurable settings for DNS health checks.
  *
  * @param request DescribeDnsGtmMonitorAvailableConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4719,7 +4728,7 @@ DescribeDnsGtmMonitorAvailableConfigResponse Client::describeDnsGtmMonitorAvaila
 }
 
 /**
- * @summary Queries the available configurations for DNS health checks.
+ * @summary Retrieves the configurable settings for DNS health checks.
  *
  * @param request DescribeDnsGtmMonitorAvailableConfigRequest
  * @return DescribeDnsGtmMonitorAvailableConfigResponse
@@ -4730,7 +4739,7 @@ DescribeDnsGtmMonitorAvailableConfigResponse Client::describeDnsGtmMonitorAvaila
 }
 
 /**
- * @summary Queries the health check configuration for an address pool.
+ * @summary Retrieves the health check configuration of an address pool.
  *
  * @param request DescribeDnsGtmMonitorConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4765,7 +4774,7 @@ DescribeDnsGtmMonitorConfigResponse Client::describeDnsGtmMonitorConfigWithOptio
 }
 
 /**
- * @summary Queries the health check configuration for an address pool.
+ * @summary Retrieves the health check configuration of an address pool.
  *
  * @param request DescribeDnsGtmMonitorConfigRequest
  * @return DescribeDnsGtmMonitorConfigResponse
@@ -4776,7 +4785,7 @@ DescribeDnsGtmMonitorConfigResponse Client::describeDnsGtmMonitorConfig(const De
 }
 
 /**
- * @summary Retrieves the details of a paid Alibaba Cloud DNS instance by its instance ID.
+ * @summary Retrieves the details of a paid Alibaba Cloud DNS instance based on the instance ID.
  *
  * @param request DescribeDnsProductInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4815,7 +4824,7 @@ DescribeDnsProductInstanceResponse Client::describeDnsProductInstanceWithOptions
 }
 
 /**
- * @summary Retrieves the details of a paid Alibaba Cloud DNS instance by its instance ID.
+ * @summary Retrieves the details of a paid Alibaba Cloud DNS instance based on the instance ID.
  *
  * @param request DescribeDnsProductInstanceRequest
  * @return DescribeDnsProductInstanceResponse
@@ -4826,9 +4835,9 @@ DescribeDnsProductInstanceResponse Client::describeDnsProductInstance(const Desc
 }
 
 /**
- * @summary Retrieves a list of paid DNS product instances that match the specified parameters.
+ * @summary Queries paid DNS product instances based on the specified parameters.
  *
- * @description > **If the response does not contain a domain name, the Alibaba Cloud DNS instance is not associated with any domain names.**
+ * @description > **If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.**
  *
  * @param request DescribeDnsProductInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4887,9 +4896,9 @@ DescribeDnsProductInstancesResponse Client::describeDnsProductInstancesWithOptio
 }
 
 /**
- * @summary Retrieves a list of paid DNS product instances that match the specified parameters.
+ * @summary Queries paid DNS product instances based on the specified parameters.
  *
- * @description > **If the response does not contain a domain name, the Alibaba Cloud DNS instance is not associated with any domain names.**
+ * @description > **If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.**
  *
  * @param request DescribeDnsProductInstancesRequest
  * @return DescribeDnsProductInstancesResponse
@@ -5336,9 +5345,9 @@ DescribeDomainGroupsResponse Client::describeDomainGroups(const DescribeDomainGr
 }
 
 /**
- * @summary Queries information about a specified domain name.
+ * @summary Queries the information about a specified domain name based on the parameter query.
  *
- * @description In this example, the domain name is bound to an instance of Alibaba Cloud DNS Ultimate Edition. For more information about line enumeration, see the RecordLines response parameter.
+ * @description In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.
  *
  * @param request DescribeDomainInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5377,9 +5386,9 @@ DescribeDomainInfoResponse Client::describeDomainInfoWithOptions(const DescribeD
 }
 
 /**
- * @summary Queries information about a specified domain name.
+ * @summary Queries the information about a specified domain name based on the parameter query.
  *
- * @description In this example, the domain name is bound to an instance of Alibaba Cloud DNS Ultimate Edition. For more information about line enumeration, see the RecordLines response parameter.
+ * @description In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.
  *
  * @param request DescribeDomainInfoRequest
  * @return DescribeDomainInfoResponse
@@ -5390,7 +5399,7 @@ DescribeDomainInfoResponse Client::describeDomainInfo(const DescribeDomainInfoRe
 }
 
 /**
- * @summary Queries the operation logs for a domain name based on the specified parameters.
+ * @summary Queries the operation logs of a domain name based on the specified parameters.
  *
  * @param request DescribeDomainLogsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5449,7 +5458,7 @@ DescribeDomainLogsResponse Client::describeDomainLogsWithOptions(const DescribeD
 }
 
 /**
- * @summary Queries the operation logs for a domain name based on the specified parameters.
+ * @summary Queries the operation logs of a domain name based on the specified parameters.
  *
  * @param request DescribeDomainLogsRequest
  * @return DescribeDomainLogsResponse
@@ -5668,7 +5677,7 @@ DescribeDomainRecordsResponse Client::describeDomainRecords(const DescribeDomain
 }
 
 /**
- * @summary Queries the request volumes for all paid domain names in your account.
+ * @summary Queries the request volumes of all paid domain names under the account.
  *
  * @param request DescribeDomainResolveStatisticsSummaryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5731,7 +5740,7 @@ DescribeDomainResolveStatisticsSummaryResponse Client::describeDomainResolveStat
 }
 
 /**
- * @summary Queries the request volumes for all paid domain names in your account.
+ * @summary Queries the request volumes of all paid domain names under the account.
  *
  * @param request DescribeDomainResolveStatisticsSummaryRequest
  * @return DescribeDomainResolveStatisticsSummaryResponse
@@ -5742,9 +5751,9 @@ DescribeDomainResolveStatisticsSummaryResponse Client::describeDomainResolveStat
 }
 
 /**
- * @summary Queries the number of real-time requests for a specified primary domain name.
+ * @summary Queries the real-time request volume data for a specified primary domain name.
  *
- * @description Real-time data is collected hourly.
+ * @description The statistical dimension for real-time data is hourly.
  *
  * @param request DescribeDomainStatisticsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5791,9 +5800,9 @@ DescribeDomainStatisticsResponse Client::describeDomainStatisticsWithOptions(con
 }
 
 /**
- * @summary Queries the number of real-time requests for a specified primary domain name.
+ * @summary Queries the real-time request volume data for a specified primary domain name.
  *
- * @description Real-time data is collected hourly.
+ * @description The statistical dimension for real-time data is hourly.
  *
  * @param request DescribeDomainStatisticsRequest
  * @return DescribeDomainStatisticsResponse
@@ -5874,12 +5883,12 @@ DescribeDomainStatisticsSummaryResponse Client::describeDomainStatisticsSummary(
 }
 
 /**
- * @summary Queries a list of domain names based on specified parameters.
+ * @summary Queries the domain name list of the user based on a parameter query.
  *
- * @description 1. You can specify a page number (PageNumber) and page size (PageSize) to retrieve a paginated list of domain names.
- * 2. You can specify a keyword (KeyWord) to query for domain names that contain the specified keyword.
- * 3. By default, domain names are sorted in descending order of their creation time.
- * 4. You can specify a domain name group ID (GroupId) to query for domain names in a specific group. This lets you retrieve all domain names or only the domain names that are not assigned to a group.
+ * @description 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
+ * 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
+ * 3. By default, the domain name list is sorted in descending order of the time when the domain names were added.
+ * 4. You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.
  *
  * @param request DescribeDomainsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5938,12 +5947,12 @@ DescribeDomainsResponse Client::describeDomainsWithOptions(const DescribeDomains
 }
 
 /**
- * @summary Queries a list of domain names based on specified parameters.
+ * @summary Queries the domain name list of the user based on a parameter query.
  *
- * @description 1. You can specify a page number (PageNumber) and page size (PageSize) to retrieve a paginated list of domain names.
- * 2. You can specify a keyword (KeyWord) to query for domain names that contain the specified keyword.
- * 3. By default, domain names are sorted in descending order of their creation time.
- * 4. You can specify a domain name group ID (GroupId) to query for domain names in a specific group. This lets you retrieve all domain names or only the domain names that are not assigned to a group.
+ * @description 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
+ * 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
+ * 3. By default, the domain name list is sorted in descending order of the time when the domain names were added.
+ * 4. You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.
  *
  * @param request DescribeDomainsRequest
  * @return DescribeDomainsResponse
@@ -5954,7 +5963,7 @@ DescribeDomainsResponse Client::describeDomains(const DescribeDomainsRequest &re
 }
 
 /**
- * @summary Queries the access policies for an instance.
+ * @summary Queries the access policies of the current instance.
  *
  * @param request DescribeGtmAccessStrategiesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5997,7 +6006,7 @@ DescribeGtmAccessStrategiesResponse Client::describeGtmAccessStrategiesWithOptio
 }
 
 /**
- * @summary Queries the access policies for an instance.
+ * @summary Queries the access policies of the current instance.
  *
  * @param request DescribeGtmAccessStrategiesRequest
  * @return DescribeGtmAccessStrategiesResponse
@@ -6008,7 +6017,7 @@ DescribeGtmAccessStrategiesResponse Client::describeGtmAccessStrategies(const De
 }
 
 /**
- * @summary Queries the details of an access policy based on the policy ID.
+ * @summary Retrieves the details of an access policy based on the policy ID.
  *
  * @param request DescribeGtmAccessStrategyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6043,7 +6052,7 @@ DescribeGtmAccessStrategyResponse Client::describeGtmAccessStrategyWithOptions(c
 }
 
 /**
- * @summary Queries the details of an access policy based on the policy ID.
+ * @summary Retrieves the details of an access policy based on the policy ID.
  *
  * @param request DescribeGtmAccessStrategyRequest
  * @return DescribeGtmAccessStrategyResponse
@@ -6100,7 +6109,7 @@ DescribeGtmAccessStrategyAvailableConfigResponse Client::describeGtmAccessStrate
 }
 
 /**
- * @summary Queries the list of available alert contact groups for a Global Traffic Manager (GTM) instance.
+ * @summary Retrieves the list of available alert groups for a GTM instance.
  *
  * @param request DescribeGtmAvailableAlertGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6131,7 +6140,7 @@ DescribeGtmAvailableAlertGroupResponse Client::describeGtmAvailableAlertGroupWit
 }
 
 /**
- * @summary Queries the list of available alert contact groups for a Global Traffic Manager (GTM) instance.
+ * @summary Retrieves the list of available alert groups for a GTM instance.
  *
  * @param request DescribeGtmAvailableAlertGroupRequest
  * @return DescribeGtmAvailableAlertGroupResponse
@@ -6142,7 +6151,7 @@ DescribeGtmAvailableAlertGroupResponse Client::describeGtmAvailableAlertGroup(co
 }
 
 /**
- * @summary Queries the details of a Global Traffic Manager (GTM) instance.
+ * @summary Retrieves the details of a GTM instance.
  *
  * @param request DescribeGtmInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6181,7 +6190,7 @@ DescribeGtmInstanceResponse Client::describeGtmInstanceWithOptions(const Describ
 }
 
 /**
- * @summary Queries the details of a Global Traffic Manager (GTM) instance.
+ * @summary Retrieves the details of a GTM instance.
  *
  * @param request DescribeGtmInstanceRequest
  * @return DescribeGtmInstanceResponse
@@ -6192,7 +6201,7 @@ DescribeGtmInstanceResponse Client::describeGtmInstance(const DescribeGtmInstanc
 }
 
 /**
- * @summary Describes the details of an address pool.
+ * @summary Retrieves the details of an address pool.
  *
  * @param request DescribeGtmInstanceAddressPoolRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6227,7 +6236,7 @@ DescribeGtmInstanceAddressPoolResponse Client::describeGtmInstanceAddressPoolWit
 }
 
 /**
- * @summary Describes the details of an address pool.
+ * @summary Retrieves the details of an address pool.
  *
  * @param request DescribeGtmInstanceAddressPoolRequest
  * @return DescribeGtmInstanceAddressPoolResponse
@@ -6238,7 +6247,7 @@ DescribeGtmInstanceAddressPoolResponse Client::describeGtmInstanceAddressPool(co
 }
 
 /**
- * @summary Describes the address pools of a Global Traffic Manager (GTM) instance.
+ * @summary Retrieves the address pools of a Global Traffic Manager (GTM) instance.
  *
  * @param request DescribeGtmInstanceAddressPoolsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6281,7 +6290,7 @@ DescribeGtmInstanceAddressPoolsResponse Client::describeGtmInstanceAddressPoolsW
 }
 
 /**
- * @summary Describes the address pools of a Global Traffic Manager (GTM) instance.
+ * @summary Retrieves the address pools of a Global Traffic Manager (GTM) instance.
  *
  * @param request DescribeGtmInstanceAddressPoolsRequest
  * @return DescribeGtmInstanceAddressPoolsResponse
@@ -6292,7 +6301,7 @@ DescribeGtmInstanceAddressPoolsResponse Client::describeGtmInstanceAddressPools(
 }
 
 /**
- * @summary Queries the current status of an instance.
+ * @summary Retrieves the current status of an instance.
  *
  * @param request DescribeGtmInstanceStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6327,7 +6336,7 @@ DescribeGtmInstanceStatusResponse Client::describeGtmInstanceStatusWithOptions(c
 }
 
 /**
- * @summary Queries the current status of an instance.
+ * @summary Retrieves the current status of an instance.
  *
  * @param request DescribeGtmInstanceStatusRequest
  * @return DescribeGtmInstanceStatusResponse
@@ -6384,7 +6393,7 @@ DescribeGtmInstanceSystemCnameResponse Client::describeGtmInstanceSystemCname(co
 }
 
 /**
- * @summary Queries Global Traffic Manager (GTM) instances.
+ * @summary Queries the list of Global Traffic Manager (GTM) instances.
  *
  * @param request DescribeGtmInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6435,7 +6444,7 @@ DescribeGtmInstancesResponse Client::describeGtmInstancesWithOptions(const Descr
 }
 
 /**
- * @summary Queries Global Traffic Manager (GTM) instances.
+ * @summary Queries the list of Global Traffic Manager (GTM) instances.
  *
  * @param request DescribeGtmInstancesRequest
  * @return DescribeGtmInstancesResponse
@@ -6446,7 +6455,7 @@ DescribeGtmInstancesResponse Client::describeGtmInstances(const DescribeGtmInsta
 }
 
 /**
- * @summary Queries a list of logs.
+ * @summary Retrieves a list of logs.
  *
  * @param request DescribeGtmLogsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6501,7 +6510,7 @@ DescribeGtmLogsResponse Client::describeGtmLogsWithOptions(const DescribeGtmLogs
 }
 
 /**
- * @summary Queries a list of logs.
+ * @summary Retrieves a list of logs.
  *
  * @param request DescribeGtmLogsRequest
  * @return DescribeGtmLogsResponse
@@ -6554,7 +6563,7 @@ DescribeGtmMonitorAvailableConfigResponse Client::describeGtmMonitorAvailableCon
 }
 
 /**
- * @summary Retrieves the health check configuration for an address pool.
+ * @summary Retrieves the health check configuration of an address pool.
  *
  * @param request DescribeGtmMonitorConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6589,7 +6598,7 @@ DescribeGtmMonitorConfigResponse Client::describeGtmMonitorConfigWithOptions(con
 }
 
 /**
- * @summary Retrieves the health check configuration for an address pool.
+ * @summary Retrieves the health check configuration of an address pool.
  *
  * @param request DescribeGtmMonitorConfigRequest
  * @return DescribeGtmMonitorConfigResponse
@@ -6600,7 +6609,7 @@ DescribeGtmMonitorConfigResponse Client::describeGtmMonitorConfig(const Describe
 }
 
 /**
- * @summary Retrieves the details of a disaster recovery plan.
+ * @summary Queries the details of a disaster recovery plan.
  *
  * @param request DescribeGtmRecoveryPlanRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6635,7 +6644,7 @@ DescribeGtmRecoveryPlanResponse Client::describeGtmRecoveryPlanWithOptions(const
 }
 
 /**
- * @summary Retrieves the details of a disaster recovery plan.
+ * @summary Queries the details of a disaster recovery plan.
  *
  * @param request DescribeGtmRecoveryPlanRequest
  * @return DescribeGtmRecoveryPlanResponse
@@ -6646,7 +6655,7 @@ DescribeGtmRecoveryPlanResponse Client::describeGtmRecoveryPlan(const DescribeGt
 }
 
 /**
- * @summary Describes the available configurations for a disaster recovery plan.
+ * @summary Retrieves the available configurations for a disaster recovery plan.
  *
  * @param request DescribeGtmRecoveryPlanAvailableConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6677,7 +6686,7 @@ DescribeGtmRecoveryPlanAvailableConfigResponse Client::describeGtmRecoveryPlanAv
 }
 
 /**
- * @summary Describes the available configurations for a disaster recovery plan.
+ * @summary Retrieves the available configurations for a disaster recovery plan.
  *
  * @param request DescribeGtmRecoveryPlanAvailableConfigRequest
  * @return DescribeGtmRecoveryPlanAvailableConfigResponse
@@ -6688,7 +6697,7 @@ DescribeGtmRecoveryPlanAvailableConfigResponse Client::describeGtmRecoveryPlanAv
 }
 
 /**
- * @summary Queries a list of disaster recovery plans.
+ * @summary Retrieves a list of disaster recovery plans.
  *
  * @param request DescribeGtmRecoveryPlansRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6731,7 +6740,7 @@ DescribeGtmRecoveryPlansResponse Client::describeGtmRecoveryPlansWithOptions(con
 }
 
 /**
- * @summary Queries a list of disaster recovery plans.
+ * @summary Retrieves a list of disaster recovery plans.
  *
  * @param request DescribeGtmRecoveryPlansRequest
  * @return DescribeGtmRecoveryPlansResponse
@@ -6742,7 +6751,7 @@ DescribeGtmRecoveryPlansResponse Client::describeGtmRecoveryPlans(const Describe
 }
 
 /**
- * @summary Retrieves a list of domain names that are attached to an instance.
+ * @summary Retrieves the list of domain names bound to an instance.
  *
  * @param request DescribeInstanceDomainsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6789,7 +6798,7 @@ DescribeInstanceDomainsResponse Client::describeInstanceDomainsWithOptions(const
 }
 
 /**
- * @summary Retrieves a list of domain names that are attached to an instance.
+ * @summary Retrieves the list of domain names bound to an instance.
  *
  * @param request DescribeInstanceDomainsRequest
  * @return DescribeInstanceDomainsResponse
@@ -6800,9 +6809,9 @@ DescribeInstanceDomainsResponse Client::describeInstanceDomains(const DescribeIn
 }
 
 /**
- * @summary Retrieves a global overview of statistics for public authoritative DNS.
+ * @summary Queries the global overview of public authoritative resolution statistics.
  *
- * @description Real-time data is aggregated hourly.
+ * @description Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.
  *
  * @param request DescribeInterAuthStatisticsGlobalOverviewRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6845,9 +6854,9 @@ DescribeInterAuthStatisticsGlobalOverviewResponse Client::describeInterAuthStati
 }
 
 /**
- * @summary Retrieves a global overview of statistics for public authoritative DNS.
+ * @summary Queries the global overview of public authoritative resolution statistics.
  *
- * @description Real-time data is aggregated hourly.
+ * @description Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.
  *
  * @param request DescribeInterAuthStatisticsGlobalOverviewRequest
  * @return DescribeInterAuthStatisticsGlobalOverviewResponse
@@ -6858,9 +6867,10 @@ DescribeInterAuthStatisticsGlobalOverviewResponse Client::describeInterAuthStati
 }
 
 /**
- * @summary Historical statistics for public authoritative DNS resolution
+ * @summary Queries the trends of public network authoritative parse statistics.
  *
- * @description Real-time data statistics are aggregated hourly.
+ * @description - The statistical dimension for real-time data is hourly.
+ * - This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
  *
  * @param request DescribeInterAuthStatisticsHistoryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6915,9 +6925,10 @@ DescribeInterAuthStatisticsHistoryResponse Client::describeInterAuthStatisticsHi
 }
 
 /**
- * @summary Historical statistics for public authoritative DNS resolution
+ * @summary Queries the trends of public network authoritative parse statistics.
  *
- * @description Real-time data statistics are aggregated hourly.
+ * @description - The statistical dimension for real-time data is hourly.
+ * - This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
  *
  * @param request DescribeInterAuthStatisticsHistoryRequest
  * @return DescribeInterAuthStatisticsHistoryResponse
@@ -6928,9 +6939,10 @@ DescribeInterAuthStatisticsHistoryResponse Client::describeInterAuthStatisticsHi
 }
 
 /**
- * @summary Queries the summary list of public authoritative parse statistics.
+ * @summary Queries the summary list of statistics information for public authoritative resolution.
  *
- * @description Real-time data is aggregated by hour.
+ * @description - The statistical dimension for real-time data is by hour.
+ * - This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
  *
  * @param request DescribeInterAuthStatisticsSummaryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7013,9 +7025,10 @@ DescribeInterAuthStatisticsSummaryResponse Client::describeInterAuthStatisticsSu
 }
 
 /**
- * @summary Queries the summary list of public authoritative parse statistics.
+ * @summary Queries the summary list of statistics information for public authoritative resolution.
  *
- * @description Real-time data is aggregated by hour.
+ * @description - The statistical dimension for real-time data is by hour.
+ * - This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
  *
  * @param request DescribeInterAuthStatisticsSummaryRequest
  * @return DescribeInterAuthStatisticsSummaryResponse
@@ -7026,7 +7039,9 @@ DescribeInterAuthStatisticsSummaryResponse Client::describeInterAuthStatisticsSu
 }
 
 /**
- * @summary Retrieves a zone-level overview of statistics for public authoritative DNS.
+ * @summary Retrieves the zone dimension overview of statistics information for public authoritative resolution.
+ *
+ * @description Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
  *
  * @param request DescribeInterAuthStatisticsZoneOverviewRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7065,7 +7080,9 @@ DescribeInterAuthStatisticsZoneOverviewResponse Client::describeInterAuthStatist
 }
 
 /**
- * @summary Retrieves a zone-level overview of statistics for public authoritative DNS.
+ * @summary Retrieves the zone dimension overview of statistics information for public authoritative resolution.
+ *
+ * @description Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.
  *
  * @param request DescribeInterAuthStatisticsZoneOverviewRequest
  * @return DescribeInterAuthStatisticsZoneOverviewResponse
@@ -7076,7 +7093,7 @@ DescribeInterAuthStatisticsZoneOverviewResponse Client::describeInterAuthStatist
 }
 
 /**
- * @summary Query parsing logs
+ * @summary Queries DNS resolution logs.
  *
  * @param request DescribeInternetDnsLogsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7147,7 +7164,7 @@ DescribeInternetDnsLogsResponse Client::describeInternetDnsLogsWithOptions(const
 }
 
 /**
- * @summary Query parsing logs
+ * @summary Queries DNS resolution logs.
  *
  * @param request DescribeInternetDnsLogsRequest
  * @return DescribeInternetDnsLogsResponse
@@ -7158,7 +7175,7 @@ DescribeInternetDnsLogsResponse Client::describeInternetDnsLogs(const DescribeIn
 }
 
 /**
- * @summary Queries the list of cache refresh instances.
+ * @summary Queries a list of cache refresh plans.
  *
  * @param request DescribeIspFlushCacheInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7217,7 +7234,7 @@ DescribeIspFlushCacheInstancesResponse Client::describeIspFlushCacheInstancesWit
 }
 
 /**
- * @summary Queries the list of cache refresh instances.
+ * @summary Queries a list of cache refresh plans.
  *
  * @param request DescribeIspFlushCacheInstancesRequest
  * @return DescribeIspFlushCacheInstancesResponse
@@ -7228,7 +7245,7 @@ DescribeIspFlushCacheInstancesResponse Client::describeIspFlushCacheInstances(co
 }
 
 /**
- * @summary Retrieves the remaining number of cache refresh operations available.
+ * @summary Retrieves the remaining cache refresh quota.
  *
  * @param request DescribeIspFlushCacheRemainQuotaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7259,7 +7276,7 @@ DescribeIspFlushCacheRemainQuotaResponse Client::describeIspFlushCacheRemainQuot
 }
 
 /**
- * @summary Retrieves the remaining number of cache refresh operations available.
+ * @summary Retrieves the remaining cache refresh quota.
  *
  * @param request DescribeIspFlushCacheRemainQuotaRequest
  * @return DescribeIspFlushCacheRemainQuotaResponse
@@ -7270,7 +7287,7 @@ DescribeIspFlushCacheRemainQuotaResponse Client::describeIspFlushCacheRemainQuot
 }
 
 /**
- * @summary Queries the details of a cache flush task.
+ * @summary Retrieves the details of a cache refresh task.
  *
  * @param request DescribeIspFlushCacheTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7305,7 +7322,7 @@ DescribeIspFlushCacheTaskResponse Client::describeIspFlushCacheTaskWithOptions(c
 }
 
 /**
- * @summary Queries the details of a cache flush task.
+ * @summary Retrieves the details of a cache refresh task.
  *
  * @param request DescribeIspFlushCacheTaskRequest
  * @return DescribeIspFlushCacheTaskResponse
@@ -7316,7 +7333,7 @@ DescribeIspFlushCacheTaskResponse Client::describeIspFlushCacheTask(const Descri
 }
 
 /**
- * @summary Queries the list of cache refresh tasks.
+ * @summary Retrieves a list of cache refresh tasks.
  *
  * @param request DescribeIspFlushCacheTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7375,7 +7392,7 @@ DescribeIspFlushCacheTasksResponse Client::describeIspFlushCacheTasksWithOptions
 }
 
 /**
- * @summary Queries the list of cache refresh tasks.
+ * @summary Retrieves a list of cache refresh tasks.
  *
  * @param request DescribeIspFlushCacheTasksRequest
  * @return DescribeIspFlushCacheTasksResponse
@@ -7386,7 +7403,7 @@ DescribeIspFlushCacheTasksResponse Client::describeIspFlushCacheTasks(const Desc
 }
 
 /**
- * @summary Queries the overview of Public DNS user data.
+ * @summary Retrieves an overview of Public DNS user data.
  *
  * @param request DescribePdnsAccountSummaryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7425,7 +7442,7 @@ DescribePdnsAccountSummaryResponse Client::describePdnsAccountSummaryWithOptions
 }
 
 /**
- * @summary Queries the overview of Public DNS user data.
+ * @summary Retrieves an overview of Public DNS user data.
  *
  * @param request DescribePdnsAccountSummaryRequest
  * @return DescribePdnsAccountSummaryResponse
@@ -7436,7 +7453,7 @@ DescribePdnsAccountSummaryResponse Client::describePdnsAccountSummary(const Desc
 }
 
 /**
- * @summary Query the details of a public DNS AppKey
+ * @summary Retrieves the details of a Public DNS AppKey.
  *
  * @param request DescribePdnsAppKeyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7475,7 +7492,7 @@ DescribePdnsAppKeyResponse Client::describePdnsAppKeyWithOptions(const DescribeP
 }
 
 /**
- * @summary Query the details of a public DNS AppKey
+ * @summary Retrieves the details of a Public DNS AppKey.
  *
  * @param request DescribePdnsAppKeyRequest
  * @return DescribePdnsAppKeyResponse
@@ -7486,7 +7503,7 @@ DescribePdnsAppKeyResponse Client::describePdnsAppKey(const DescribePdnsAppKeyRe
 }
 
 /**
- * @summary Queries the list of AppKeys of Public DNS
+ * @summary Retrieves the list of Public DNS AppKeys.
  *
  * @param request DescribePdnsAppKeysRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7517,7 +7534,7 @@ DescribePdnsAppKeysResponse Client::describePdnsAppKeysWithOptions(const Describ
 }
 
 /**
- * @summary Queries the list of AppKeys of Public DNS
+ * @summary Retrieves the list of Public DNS AppKeys.
  *
  * @param request DescribePdnsAppKeysRequest
  * @return DescribePdnsAppKeysResponse
@@ -7528,7 +7545,7 @@ DescribePdnsAppKeysResponse Client::describePdnsAppKeys(const DescribePdnsAppKey
 }
 
 /**
- * @summary Queries the operation log list of Public DNS.
+ * @summary Queries the list of operation logs for Public DNS.
  *
  * @param request DescribePdnsOperateLogsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7587,7 +7604,7 @@ DescribePdnsOperateLogsResponse Client::describePdnsOperateLogsWithOptions(const
 }
 
 /**
- * @summary Queries the operation log list of Public DNS.
+ * @summary Queries the list of operation logs for Public DNS.
  *
  * @param request DescribePdnsOperateLogsRequest
  * @return DescribePdnsOperateLogsResponse
@@ -7660,7 +7677,7 @@ DescribePdnsRequestStatisticResponse Client::describePdnsRequestStatistic(const 
 }
 
 /**
- * @summary Queries the request statistics for a specified subdomain.
+ * @summary Queries the request volume statistics for a specified subdomain.
  *
  * @param request DescribePdnsRequestStatisticsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7719,7 +7736,7 @@ DescribePdnsRequestStatisticsResponse Client::describePdnsRequestStatisticsWithO
 }
 
 /**
- * @summary Queries the request statistics for a specified subdomain.
+ * @summary Queries the request volume statistics for a specified subdomain.
  *
  * @param request DescribePdnsRequestStatisticsRequest
  * @return DescribePdnsRequestStatisticsResponse
@@ -7730,7 +7747,7 @@ DescribePdnsRequestStatisticsResponse Client::describePdnsRequestStatistics(cons
 }
 
 /**
- * @summary Queries the list of Public DNS threat logs.
+ * @summary Retrieves the list of public DNS threat logs.
  *
  * @param request DescribePdnsThreatLogsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7793,7 +7810,7 @@ DescribePdnsThreatLogsResponse Client::describePdnsThreatLogsWithOptions(const D
 }
 
 /**
- * @summary Queries the list of Public DNS threat logs.
+ * @summary Retrieves the list of public DNS threat logs.
  *
  * @param request DescribePdnsThreatLogsRequest
  * @return DescribePdnsThreatLogsResponse
@@ -7804,7 +7821,7 @@ DescribePdnsThreatLogsResponse Client::describePdnsThreatLogs(const DescribePdns
 }
 
 /**
- * @summary Retrieves Public DNS threat statistics.
+ * @summary Retrieves threat statistics for Public DNS.
  *
  * @param request DescribePdnsThreatStatisticRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7847,7 +7864,7 @@ DescribePdnsThreatStatisticResponse Client::describePdnsThreatStatisticWithOptio
 }
 
 /**
- * @summary Retrieves Public DNS threat statistics.
+ * @summary Retrieves threat statistics for Public DNS.
  *
  * @param request DescribePdnsThreatStatisticRequest
  * @return DescribePdnsThreatStatisticResponse
@@ -7858,7 +7875,7 @@ DescribePdnsThreatStatisticResponse Client::describePdnsThreatStatistic(const De
 }
 
 /**
- * @summary Retrieves the public DNS threat statistics list.
+ * @summary Retrieves the list of Public DNS threat statistics.
  *
  * @param request DescribePdnsThreatStatisticsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7937,7 +7954,7 @@ DescribePdnsThreatStatisticsResponse Client::describePdnsThreatStatisticsWithOpt
 }
 
 /**
- * @summary Retrieves the public DNS threat statistics list.
+ * @summary Retrieves the list of Public DNS threat statistics.
  *
  * @param request DescribePdnsThreatStatisticsRequest
  * @return DescribePdnsThreatStatisticsResponse
@@ -7948,7 +7965,12 @@ DescribePdnsThreatStatisticsResponse Client::describePdnsThreatStatistics(const 
 }
 
 /**
- * @summary Retrieves the list of Public DNS UDP IP address ranges.
+ * @summary Retrieves the list of IP address segments bound to an enterprise recursive gateway.
+ *
+ * @description 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
+ * 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
+ * 3. By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.
+ * 4. You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
  *
  * @param request DescribePdnsUdpIpSegmentsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7987,7 +8009,12 @@ DescribePdnsUdpIpSegmentsResponse Client::describePdnsUdpIpSegmentsWithOptions(c
 }
 
 /**
- * @summary Retrieves the list of Public DNS UDP IP address ranges.
+ * @summary Retrieves the list of IP address segments bound to an enterprise recursive gateway.
+ *
+ * @description 1. You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.
+ * 2. You can specify a keyword (KeyWord) to query domain names that contain the keyword.
+ * 3. By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.
+ * 4. You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.
  *
  * @param request DescribePdnsUdpIpSegmentsRequest
  * @return DescribePdnsUdpIpSegmentsResponse
@@ -7998,7 +8025,7 @@ DescribePdnsUdpIpSegmentsResponse Client::describePdnsUdpIpSegments(const Descri
 }
 
 /**
- * @summary Retrieves user information for Public DNS.
+ * @summary Retrieves the user information of Public DNS.
  *
  * @param request DescribePdnsUserInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8029,7 +8056,7 @@ DescribePdnsUserInfoResponse Client::describePdnsUserInfoWithOptions(const Descr
 }
 
 /**
- * @summary Retrieves user information for Public DNS.
+ * @summary Retrieves the user information of Public DNS.
  *
  * @param request DescribePdnsUserInfoRequest
  * @return DescribePdnsUserInfoResponse
@@ -8040,7 +8067,7 @@ DescribePdnsUserInfoResponse Client::describePdnsUserInfo(const DescribePdnsUser
 }
 
 /**
- * @summary Queries the operation logs for the DNS records of a domain name.
+ * @summary Retrieves the DNS record operation logs for a domain name based on the specified parameters.
  *
  * @param request DescribeRecordLogsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8099,7 +8126,7 @@ DescribeRecordLogsResponse Client::describeRecordLogsWithOptions(const DescribeR
 }
 
 /**
- * @summary Queries the operation logs for the DNS records of a domain name.
+ * @summary Retrieves the DNS record operation logs for a domain name based on the specified parameters.
  *
  * @param request DescribeRecordLogsRequest
  * @return DescribeRecordLogsResponse
@@ -8258,7 +8285,7 @@ DescribeRecordStatisticsResponse Client::describeRecordStatistics(const Describe
 }
 
 /**
- * @summary Queries statistics on the request volume for all subdomains of a specified domain name.
+ * @summary Queries the request volume statistics for all subdomains under a specified domain name.
  *
  * @param request DescribeRecordStatisticsSummaryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8325,7 +8352,7 @@ DescribeRecordStatisticsSummaryResponse Client::describeRecordStatisticsSummaryW
 }
 
 /**
- * @summary Queries statistics on the request volume for all subdomains of a specified domain name.
+ * @summary Queries the request volume statistics for all subdomains under a specified domain name.
  *
  * @param request DescribeRecordStatisticsSummaryRequest
  * @return DescribeRecordStatisticsSummaryResponse
@@ -8336,7 +8363,7 @@ DescribeRecordStatisticsSummaryResponse Client::describeRecordStatisticsSummary(
 }
 
 /**
- * @summary Describes a built-in authoritative DNS record used for recursive resolution.
+ * @summary Queries the details of built-in authoritative resolution parse records in HTTPDNS.
  *
  * @param request DescribeRecursionRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8367,7 +8394,7 @@ DescribeRecursionRecordResponse Client::describeRecursionRecordWithOptions(const
 }
 
 /**
- * @summary Describes a built-in authoritative DNS record used for recursive resolution.
+ * @summary Queries the details of built-in authoritative resolution parse records in HTTPDNS.
  *
  * @param request DescribeRecursionRecordRequest
  * @return DescribeRecursionRecordResponse
@@ -8378,9 +8405,9 @@ DescribeRecursionRecordResponse Client::describeRecursionRecord(const DescribeRe
 }
 
 /**
- * @summary Queries the details of an authoritative zone for recursive resolution.
+ * @summary Queries the details of a built-in authoritative zone in HTTPDNS.
  *
- * @description Real-time data is measured hourly.
+ * @description Real-time data is aggregated on an hourly basis.
  *
  * @param request DescribeRecursionZoneRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8411,9 +8438,9 @@ DescribeRecursionZoneResponse Client::describeRecursionZoneWithOptions(const Des
 }
 
 /**
- * @summary Queries the details of an authoritative zone for recursive resolution.
+ * @summary Queries the details of a built-in authoritative zone in HTTPDNS.
  *
- * @description Real-time data is measured hourly.
+ * @description Real-time data is aggregated on an hourly basis.
  *
  * @param request DescribeRecursionZoneRequest
  * @return DescribeRecursionZoneResponse
@@ -8424,7 +8451,7 @@ DescribeRecursionZoneResponse Client::describeRecursionZone(const DescribeRecurs
 }
 
 /**
- * @summary Retrieves all DNS records for a specific subdomain based on the specified parameters.
+ * @summary Queries all DNS records for a specified subdomain based on the input parameters.
  *
  * @param request DescribeSubDomainRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8483,7 +8510,7 @@ DescribeSubDomainRecordsResponse Client::describeSubDomainRecordsWithOptions(con
 }
 
 /**
- * @summary Retrieves all DNS records for a specific subdomain based on the specified parameters.
+ * @summary Queries all DNS records for a specified subdomain based on the input parameters.
  *
  * @param request DescribeSubDomainRecordsRequest
  * @return DescribeSubDomainRecordsResponse
@@ -8494,7 +8521,7 @@ DescribeSubDomainRecordsResponse Client::describeSubDomainRecords(const Describe
 }
 
 /**
- * @summary Queries all lines supported by Cloud DNS.
+ * @summary Queries all resolution lines supported by Alibaba Cloud DNS.
  *
  * @param request DescribeSupportLinesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8533,7 +8560,7 @@ DescribeSupportLinesResponse Client::describeSupportLinesWithOptions(const Descr
 }
 
 /**
- * @summary Queries all lines supported by Cloud DNS.
+ * @summary Queries all resolution lines supported by Alibaba Cloud DNS.
  *
  * @param request DescribeSupportLinesRequest
  * @return DescribeSupportLinesResponse
@@ -8598,7 +8625,7 @@ DescribeTagsResponse Client::describeTags(const DescribeTagsRequest &request) {
 }
 
 /**
- * @summary Queries the domain names transferred between accounts based on the specified input parameters.
+ * @summary Queries the list of cross-account DNS transfers based on the specified parameters.
  *
  * @param request DescribeTransferDomainsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8653,7 +8680,7 @@ DescribeTransferDomainsResponse Client::describeTransferDomainsWithOptions(const
 }
 
 /**
- * @summary Queries the domain names transferred between accounts based on the specified input parameters.
+ * @summary Queries the list of cross-account DNS transfers based on the specified parameters.
  *
  * @param request DescribeTransferDomainsRequest
  * @return DescribeTransferDomainsResponse
@@ -8814,7 +8841,7 @@ GetTxtRecordForVerifyResponse Client::getTxtRecordForVerify(const GetTxtRecordFo
 }
 
 /**
- * @summary Queries the list of Agent registration information.
+ * @summary Queries a list of agent registration records.
  *
  * @param request ListAtiAgentRegisterInfosRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8881,7 +8908,7 @@ ListAtiAgentRegisterInfosResponse Client::listAtiAgentRegisterInfosWithOptions(c
 }
 
 /**
- * @summary Queries the list of Agent registration information.
+ * @summary Queries a list of agent registration records.
  *
  * @param request ListAtiAgentRegisterInfosRequest
  * @return ListAtiAgentRegisterInfosResponse
@@ -9254,6 +9281,8 @@ ListCloudGtmAlertLogsResponse Client::listCloudGtmAlertLogs(const ListCloudGtmAl
 }
 
 /**
+ * @summary Retrieves the list of alert groups available to the user.
+ *
  * @param request ListCloudGtmAvailableAlertGroupsRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return ListCloudGtmAvailableAlertGroupsResponse
@@ -9283,6 +9312,8 @@ ListCloudGtmAvailableAlertGroupsResponse Client::listCloudGtmAvailableAlertGroup
 }
 
 /**
+ * @summary Retrieves the list of alert groups available to the user.
+ *
  * @param request ListCloudGtmAvailableAlertGroupsRequest
  * @return ListCloudGtmAvailableAlertGroupsResponse
  */
@@ -9292,7 +9323,7 @@ ListCloudGtmAvailableAlertGroupsResponse Client::listCloudGtmAvailableAlertGroup
 }
 
 /**
- * @summary Retrieves a list of instance configurations that contain access domain names and address pool information.
+ * @summary Queries the list of instance configurations, including access domain names and address pool information.
  *
  * @param request ListCloudGtmInstanceConfigsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9355,7 +9386,7 @@ ListCloudGtmInstanceConfigsResponse Client::listCloudGtmInstanceConfigsWithOptio
 }
 
 /**
- * @summary Retrieves a list of instance configurations that contain access domain names and address pool information.
+ * @summary Queries the list of instance configurations, including access domain names and address pool information.
  *
  * @param request ListCloudGtmInstanceConfigsRequest
  * @return ListCloudGtmInstanceConfigsResponse
@@ -9366,7 +9397,7 @@ ListCloudGtmInstanceConfigsResponse Client::listCloudGtmInstanceConfigs(const Li
 }
 
 /**
- * @summary Retrieves a list of GTM 3.0 instances based on the specified parameters.
+ * @summary Retrieves a list of Global Traffic Manager (GTM) 3.0 instances based on the specified parameters.
  *
  * @param request ListCloudGtmInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9421,7 +9452,7 @@ ListCloudGtmInstancesResponse Client::listCloudGtmInstancesWithOptions(const Lis
 }
 
 /**
- * @summary Retrieves a list of GTM 3.0 instances based on the specified parameters.
+ * @summary Retrieves a list of Global Traffic Manager (GTM) 3.0 instances based on the specified parameters.
  *
  * @param request ListCloudGtmInstancesRequest
  * @return ListCloudGtmInstancesResponse
@@ -9432,7 +9463,7 @@ ListCloudGtmInstancesResponse Client::listCloudGtmInstances(const ListCloudGtmIn
 }
 
 /**
- * @summary Lists the health check monitoring nodes based on the specified input parameters.
+ * @summary Queries the list of health check probe nodes based on the specified parameters.
  *
  * @param request ListCloudGtmMonitorNodesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9467,7 +9498,7 @@ ListCloudGtmMonitorNodesResponse Client::listCloudGtmMonitorNodesWithOptions(con
 }
 
 /**
- * @summary Lists the health check monitoring nodes based on the specified input parameters.
+ * @summary Queries the list of health check probe nodes based on the specified parameters.
  *
  * @param request ListCloudGtmMonitorNodesRequest
  * @return ListCloudGtmMonitorNodesResponse
@@ -9478,7 +9509,7 @@ ListCloudGtmMonitorNodesResponse Client::listCloudGtmMonitorNodes(const ListClou
 }
 
 /**
- * @summary Queries health check templates based on the specified parameters.
+ * @summary Queries a list of health probe templates based on the specified parameters.
  *
  * @param request ListCloudGtmMonitorTemplatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9529,7 +9560,7 @@ ListCloudGtmMonitorTemplatesResponse Client::listCloudGtmMonitorTemplatesWithOpt
 }
 
 /**
- * @summary Queries health check templates based on the specified parameters.
+ * @summary Queries a list of health probe templates based on the specified parameters.
  *
  * @param request ListCloudGtmMonitorTemplatesRequest
  * @return ListCloudGtmMonitorTemplatesResponse
@@ -9540,7 +9571,7 @@ ListCloudGtmMonitorTemplatesResponse Client::listCloudGtmMonitorTemplates(const 
 }
 
 /**
- * @summary Lists the built-in authoritative records for recursive resolution.
+ * @summary Queries the built-in authoritative resolution parse records of HTTPDNS.
  *
  * @param request ListRecursionRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9615,7 +9646,7 @@ ListRecursionRecordsResponse Client::listRecursionRecordsWithOptions(const ListR
 }
 
 /**
- * @summary Lists the built-in authoritative records for recursive resolution.
+ * @summary Queries the built-in authoritative resolution parse records of HTTPDNS.
  *
  * @param request ListRecursionRecordsRequest
  * @return ListRecursionRecordsResponse
@@ -9626,12 +9657,12 @@ ListRecursionRecordsResponse Client::listRecursionRecords(const ListRecursionRec
 }
 
 /**
- * @summary Queries the zones that are used for recursive resolution of built-in authoritative domain names.
+ * @summary Queries the built-in authoritative zones of HTTPDNS.
  *
- * @description - Specify at least ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) in your request to identify the resources to retrieve.
- * - Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. An error is returned if you specify only Tag.N.Value.
- * - If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified key-value pairs are returned.
- * - If you specify multiple tag key-value pairs, the resources that match all of them are returned.
+ * @description - Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.
+ * - Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.
+ * - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.
+ * - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
  *
  * @param request ListRecursionZonesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9682,12 +9713,12 @@ ListRecursionZonesResponse Client::listRecursionZonesWithOptions(const ListRecur
 }
 
 /**
- * @summary Queries the zones that are used for recursive resolution of built-in authoritative domain names.
+ * @summary Queries the built-in authoritative zones of HTTPDNS.
  *
- * @description - Specify at least ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) in your request to identify the resources to retrieve.
- * - Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. An error is returned if you specify only Tag.N.Value.
- * - If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified key-value pairs are returned.
- * - If you specify multiple tag key-value pairs, the resources that match all of them are returned.
+ * @description - Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.
+ * - Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.
+ * - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.
+ * - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
  *
  * @param request ListRecursionZonesRequest
  * @return ListRecursionZonesResponse
@@ -9922,9 +9953,9 @@ MoveGtmResourceGroupResponse Client::moveGtmResourceGroup(const MoveGtmResourceG
 }
 
 /**
- * @summary Adds or deletes domain names and DNS records in batches.
+ * @summary Performs batch operations to add or delete domain names and DNS records.
  *
- * @description Use this operation for batch DNS tasks that do not require immediate execution.
+ * @description Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.
  *
  * @param request OperateBatchDomainRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9963,9 +9994,9 @@ OperateBatchDomainResponse Client::operateBatchDomainWithOptions(const OperateBa
 }
 
 /**
- * @summary Adds or deletes domain names and DNS records in batches.
+ * @summary Performs batch operations to add or delete domain names and DNS records.
  *
- * @description Use this operation for batch DNS tasks that do not require immediate execution.
+ * @description Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.
  *
  * @param request OperateBatchDomainRequest
  * @return OperateBatchDomainResponse
@@ -9976,7 +10007,7 @@ OperateBatchDomainResponse Client::operateBatchDomain(const OperateBatchDomainRe
 }
 
 /**
- * @summary Pause Public DNS Service
+ * @summary Pauses the public DNS service.
  *
  * @param request PausePdnsServiceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10011,7 +10042,7 @@ PausePdnsServiceResponse Client::pausePdnsServiceWithOptions(const PausePdnsServ
 }
 
 /**
- * @summary Pause Public DNS Service
+ * @summary Pauses the public DNS service.
  *
  * @param request PausePdnsServiceRequest
  * @return PausePdnsServiceResponse
@@ -10076,7 +10107,7 @@ PreviewGtmRecoveryPlanResponse Client::previewGtmRecoveryPlan(const PreviewGtmRe
 }
 
 /**
- * @summary Delete Public DNS AppKey
+ * @summary Deletes a Public DNS AppKey.
  *
  * @param request RemovePdnsAppKeyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10111,7 +10142,7 @@ RemovePdnsAppKeyResponse Client::removePdnsAppKeyWithOptions(const RemovePdnsApp
 }
 
 /**
- * @summary Delete Public DNS AppKey
+ * @summary Deletes a Public DNS AppKey.
  *
  * @param request RemovePdnsAppKeyRequest
  * @return RemovePdnsAppKeyResponse
@@ -10122,7 +10153,7 @@ RemovePdnsAppKeyResponse Client::removePdnsAppKey(const RemovePdnsAppKeyRequest 
 }
 
 /**
- * @summary Remove Public DNS UDP IP Segment
+ * @summary Deletes the UDP IP address CIDR block of public DNS.
  *
  * @param request RemovePdnsUdpIpSegmentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10157,7 +10188,7 @@ RemovePdnsUdpIpSegmentResponse Client::removePdnsUdpIpSegmentWithOptions(const R
 }
 
 /**
- * @summary Remove Public DNS UDP IP Segment
+ * @summary Deletes the UDP IP address CIDR block of public DNS.
  *
  * @param request RemovePdnsUdpIpSegmentRequest
  * @return RemovePdnsUdpIpSegmentResponse
@@ -10340,7 +10371,7 @@ ReplaceCloudGtmAddressPoolAddressResponse Client::replaceCloudGtmAddressPoolAddr
 }
 
 /**
- * @summary Replaces the address pools associated with an instance.
+ * @summary Replaces the address pools associated with an instance based on the specified parameters.
  *
  * @param tmpReq ReplaceCloudGtmInstanceConfigAddressPoolRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10393,7 +10424,7 @@ ReplaceCloudGtmInstanceConfigAddressPoolResponse Client::replaceCloudGtmInstance
 }
 
 /**
- * @summary Replaces the address pools associated with an instance.
+ * @summary Replaces the address pools associated with an instance based on the specified parameters.
  *
  * @param request ReplaceCloudGtmInstanceConfigAddressPoolRequest
  * @return ReplaceCloudGtmInstanceConfigAddressPoolResponse
@@ -10404,7 +10435,7 @@ ReplaceCloudGtmInstanceConfigAddressPoolResponse Client::replaceCloudGtmInstance
 }
 
 /**
- * @summary Resume Public DNS Service
+ * @summary Restores the public DNS service.
  *
  * @param request ResumePdnsServiceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10439,7 +10470,7 @@ ResumePdnsServiceResponse Client::resumePdnsServiceWithOptions(const ResumePdnsS
 }
 
 /**
- * @summary Resume Public DNS Service
+ * @summary Restores the public DNS service.
  *
  * @param request ResumePdnsServiceRequest
  * @return ResumePdnsServiceResponse
@@ -10500,7 +10531,7 @@ RetrieveDomainResponse Client::retrieveDomain(const RetrieveDomainRequest &reque
 }
 
 /**
- * @summary Revokes the registration information of an Agent.
+ * @summary Revokes the registration information of an agent.
  *
  * @param request RevokeAtiAgentRegisterInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10543,7 +10574,7 @@ RevokeAtiAgentRegisterInfoResponse Client::revokeAtiAgentRegisterInfoWithOptions
 }
 
 /**
- * @summary Revokes the registration information of an Agent.
+ * @summary Revokes the registration information of an agent.
  *
  * @param request RevokeAtiAgentRegisterInfoRequest
  * @return RevokeAtiAgentRegisterInfoResponse
@@ -10554,7 +10585,7 @@ RevokeAtiAgentRegisterInfoResponse Client::revokeAtiAgentRegisterInfo(const Revo
 }
 
 /**
- * @summary Revokes a real-name registrant.
+ * @summary Revokes the real-name verification for a registrant.
  *
  * @param request RevokeAtiRegistrantRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10589,7 +10620,7 @@ RevokeAtiRegistrantResponse Client::revokeAtiRegistrantWithOptions(const RevokeA
 }
 
 /**
- * @summary Revokes a real-name registrant.
+ * @summary Revokes the real-name verification for a registrant.
  *
  * @param request RevokeAtiRegistrantRequest
  * @return RevokeAtiRegistrantResponse
@@ -10646,7 +10677,7 @@ RollbackGtmRecoveryPlanResponse Client::rollbackGtmRecoveryPlan(const RollbackGt
 }
 
 /**
- * @summary Searches for agents in the Agent Marketplace.
+ * @summary Searches for agents in the Agent Square.
  *
  * @param request SearchAtiAgentRegisterInfoMarketRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10709,7 +10740,7 @@ SearchAtiAgentRegisterInfoMarketResponse Client::searchAtiAgentRegisterInfoMarke
 }
 
 /**
- * @summary Searches for agents in the Agent Marketplace.
+ * @summary Searches for agents in the Agent Square.
  *
  * @param request SearchAtiAgentRegisterInfoMarketRequest
  * @return SearchAtiAgentRegisterInfoMarketResponse
@@ -10892,7 +10923,7 @@ SearchCloudGtmAddressesResponse Client::searchCloudGtmAddresses(const SearchClou
 }
 
 /**
- * @summary Retrieves instance configurations that match the specified parameters.
+ * @summary Searches for instance configurations based on the specified parameters.
  *
  * @param request SearchCloudGtmInstanceConfigsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10963,7 +10994,7 @@ SearchCloudGtmInstanceConfigsResponse Client::searchCloudGtmInstanceConfigsWithO
 }
 
 /**
- * @summary Retrieves instance configurations that match the specified parameters.
+ * @summary Searches for instance configurations based on the specified parameters.
  *
  * @param request SearchCloudGtmInstanceConfigsRequest
  * @return SearchCloudGtmInstanceConfigsResponse
@@ -10974,7 +11005,7 @@ SearchCloudGtmInstanceConfigsResponse Client::searchCloudGtmInstanceConfigs(cons
 }
 
 /**
- * @summary This operation searches for instances based on specified parameters.
+ * @summary Queries a list of instances based on the specified parameters.
  *
  * @param request SearchCloudGtmInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11029,7 +11060,7 @@ SearchCloudGtmInstancesResponse Client::searchCloudGtmInstancesWithOptions(const
 }
 
 /**
- * @summary This operation searches for instances based on specified parameters.
+ * @summary Queries a list of instances based on the specified parameters.
  *
  * @param request SearchCloudGtmInstancesRequest
  * @return SearchCloudGtmInstancesResponse
@@ -11040,7 +11071,7 @@ SearchCloudGtmInstancesResponse Client::searchCloudGtmInstances(const SearchClou
 }
 
 /**
- * @summary Searches for health check templates.
+ * @summary Queries the list of health check templates.
  *
  * @param request SearchCloudGtmMonitorTemplatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11091,7 +11122,7 @@ SearchCloudGtmMonitorTemplatesResponse Client::searchCloudGtmMonitorTemplatesWit
 }
 
 /**
- * @summary Searches for health check templates.
+ * @summary Queries the list of health check templates.
  *
  * @param request SearchCloudGtmMonitorTemplatesRequest
  * @return SearchCloudGtmMonitorTemplatesResponse
@@ -11102,7 +11133,7 @@ SearchCloudGtmMonitorTemplatesResponse Client::searchCloudGtmMonitorTemplates(co
 }
 
 /**
- * @summary Searches for built-in authoritative DNS records used for recursive resolution.
+ * @summary Searches for the built-in authoritative resolution parse records of HTTPDNS.
  *
  * @param request SearchRecursionRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11189,7 +11220,7 @@ SearchRecursionRecordsResponse Client::searchRecursionRecordsWithOptions(const S
 }
 
 /**
- * @summary Searches for built-in authoritative DNS records used for recursive resolution.
+ * @summary Searches for the built-in authoritative resolution parse records of HTTPDNS.
  *
  * @param request SearchRecursionRecordsRequest
  * @return SearchRecursionRecordsResponse
@@ -11200,12 +11231,12 @@ SearchRecursionRecordsResponse Client::searchRecursionRecords(const SearchRecurs
 }
 
 /**
- * @summary Searches for zones of built-in authoritative domain names used for recursive resolution.
+ * @summary Searches for built-in authoritative domain zones in HTTPDNS.
  *
- * @description - To retrieve resources, you must specify at least `ResourceId.N` or `Tag.N` (`Tag.N.Key` and `Tag.N.Value`) in the request.
- * - `Tag.N` is a resource tag that consists of a key-value pair. If you specify only `Tag.N.Key`, all tag values associated with that key are returned. If you specify only `Tag.N.Value`, an error is returned.
- * - If you specify both `Tag.N` and `ResourceId.N`, the operation returns only the resources that are identified by `ResourceId.N` and match all the specified tag key-value pairs.
- * - If you specify multiple tag key-value pairs, only resources that match all of them are returned.
+ * @description - Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.
+ * - Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.
+ * - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.
+ * - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
  *
  * @param tmpReq SearchRecursionZonesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11274,12 +11305,12 @@ SearchRecursionZonesResponse Client::searchRecursionZonesWithOptions(const Searc
 }
 
 /**
- * @summary Searches for zones of built-in authoritative domain names used for recursive resolution.
+ * @summary Searches for built-in authoritative domain zones in HTTPDNS.
  *
- * @description - To retrieve resources, you must specify at least `ResourceId.N` or `Tag.N` (`Tag.N.Key` and `Tag.N.Value`) in the request.
- * - `Tag.N` is a resource tag that consists of a key-value pair. If you specify only `Tag.N.Key`, all tag values associated with that key are returned. If you specify only `Tag.N.Value`, an error is returned.
- * - If you specify both `Tag.N` and `ResourceId.N`, the operation returns only the resources that are identified by `ResourceId.N` and match all the specified tag key-value pairs.
- * - If you specify multiple tag key-value pairs, only resources that match all of them are returned.
+ * @description - Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.
+ * - Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.
+ * - If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.
+ * - If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.
  *
  * @param request SearchRecursionZonesRequest
  * @return SearchRecursionZonesResponse
@@ -11290,7 +11321,7 @@ SearchRecursionZonesResponse Client::searchRecursionZones(const SearchRecursionZ
 }
 
 /**
- * @summary Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance. After this feature is enabled, you can view resolution logs and statistical reports for the domain name. You can also use the intelligent alerting feature based on abnormal metrics, such as resolution success rate and sudden changes in queries per second (QPS). This improves the observability and operations and maintenance (O&M) efficiency of the GTM instance.
+ * @summary Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance on demand. After the feature is enabled, you can view the parse logs and statistical reports of the domain name, and use the intelligent alerting feature based on abnormal metrics such as parse success rate and QPS spikes. This comprehensively improves the observability and O&M efficiency of GTM parse.
  *
  * @param request SetCloudGtmInstanceConfigLogSwitchRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11333,7 +11364,7 @@ SetCloudGtmInstanceConfigLogSwitchResponse Client::setCloudGtmInstanceConfigLogS
 }
 
 /**
- * @summary Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance. After this feature is enabled, you can view resolution logs and statistical reports for the domain name. You can also use the intelligent alerting feature based on abnormal metrics, such as resolution success rate and sudden changes in queries per second (QPS). This improves the observability and operations and maintenance (O&M) efficiency of the GTM instance.
+ * @summary Enables or disables the network traffic analysis feature for a Global Traffic Manager (GTM) instance on demand. After the feature is enabled, you can view the parse logs and statistical reports of the domain name, and use the intelligent alerting feature based on abnormal metrics such as parse success rate and QPS spikes. This comprehensively improves the observability and O&M efficiency of GTM parse.
  *
  * @param request SetCloudGtmInstanceConfigLogSwitchRequest
  * @return SetCloudGtmInstanceConfigLogSwitchResponse
@@ -11718,7 +11749,7 @@ SetGtmMonitorStatusResponse Client::setGtmMonitorStatus(const SetGtmMonitorStatu
 }
 
 /**
- * @summary Submits Agent registration information.
+ * @summary Submits the agent registration information.
  *
  * @param request SubmitAtiAgentRegisterInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11761,7 +11792,7 @@ SubmitAtiAgentRegisterInfoResponse Client::submitAtiAgentRegisterInfoWithOptions
 }
 
 /**
- * @summary Submits Agent registration information.
+ * @summary Submits the agent registration information.
  *
  * @param request SubmitAtiAgentRegisterInfoRequest
  * @return SubmitAtiAgentRegisterInfoResponse
@@ -12098,7 +12129,7 @@ UntagResourcesResponse Client::untagResources(const UntagResourcesRequest &reque
 }
 
 /**
- * @summary Modify AppKey State
+ * @summary Modifies the status of an AppKey.
  *
  * @param request UpdateAppKeyStateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12137,7 +12168,7 @@ UpdateAppKeyStateResponse Client::updateAppKeyStateWithOptions(const UpdateAppKe
 }
 
 /**
- * @summary Modify AppKey State
+ * @summary Modifies the status of an AppKey.
  *
  * @param request UpdateAppKeyStateRequest
  * @return UpdateAppKeyStateResponse
@@ -12148,7 +12179,7 @@ UpdateAppKeyStateResponse Client::updateAppKeyState(const UpdateAppKeyStateReque
 }
 
 /**
- * @summary Updates the registration information of an Agent.
+ * @summary Updates the registration information of an agent.
  *
  * @param tmpReq UpdateAtiAgentRegisterInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12221,7 +12252,7 @@ UpdateAtiAgentRegisterInfoResponse Client::updateAtiAgentRegisterInfoWithOptions
 }
 
 /**
- * @summary Updates the registration information of an Agent.
+ * @summary Updates the registration information of an agent.
  *
  * @param request UpdateAtiAgentRegisterInfoRequest
  * @return UpdateAtiAgentRegisterInfoResponse
@@ -12232,7 +12263,7 @@ UpdateAtiAgentRegisterInfoResponse Client::updateAtiAgentRegisterInfo(const Upda
 }
 
 /**
- * @summary Updates alert settings.
+ * @summary Updates the alert settings.
  *
  * @param request UpdateAtiAlertSettingsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12271,7 +12302,7 @@ UpdateAtiAlertSettingsResponse Client::updateAtiAlertSettingsWithOptions(const U
 }
 
 /**
- * @summary Updates alert settings.
+ * @summary Updates the alert settings.
  *
  * @param request UpdateAtiAlertSettingsRequest
  * @return UpdateAtiAlertSettingsResponse
@@ -12282,7 +12313,7 @@ UpdateAtiAlertSettingsResponse Client::updateAtiAlertSettings(const UpdateAtiAle
 }
 
 /**
- * @summary Modifies a real-name registrant.
+ * @summary Modifies the real-name registrant.
  *
  * @param request UpdateAtiRegistrantRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12357,7 +12388,7 @@ UpdateAtiRegistrantResponse Client::updateAtiRegistrantWithOptions(const UpdateA
 }
 
 /**
- * @summary Modifies a real-name registrant.
+ * @summary Modifies the real-name registrant.
  *
  * @param request UpdateAtiRegistrantRequest
  * @return UpdateAtiRegistrantResponse
@@ -12680,7 +12711,7 @@ UpdateCloudGtmAddressPoolEnableStatusResponse Client::updateCloudGtmAddressPoolE
 }
 
 /**
- * @summary Updates the load balancing policy of an address pool.
+ * @summary Modifies the load balancing policy of an address pool.
  *
  * @param request UpdateCloudGtmAddressPoolLbStrategyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12727,7 +12758,7 @@ UpdateCloudGtmAddressPoolLbStrategyResponse Client::updateCloudGtmAddressPoolLbS
 }
 
 /**
- * @summary Updates the load balancing policy of an address pool.
+ * @summary Modifies the load balancing policy of an address pool.
  *
  * @param request UpdateCloudGtmAddressPoolLbStrategyRequest
  * @return UpdateCloudGtmAddressPoolLbStrategyResponse
@@ -12846,7 +12877,7 @@ UpdateCloudGtmAddressRemarkResponse Client::updateCloudGtmAddressRemark(const Up
 }
 
 /**
- * @summary 更新全局流量管理告警设置
+ * @summary Updates the global traffic management alert settings.
  *
  * @param tmpReq UpdateCloudGtmGlobalAlertRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12899,7 +12930,7 @@ UpdateCloudGtmGlobalAlertResponse Client::updateCloudGtmGlobalAlertWithOptions(c
 }
 
 /**
- * @summary 更新全局流量管理告警设置
+ * @summary Updates the global traffic management alert settings.
  *
  * @param request UpdateCloudGtmGlobalAlertRequest
  * @return UpdateCloudGtmGlobalAlertResponse
@@ -12910,6 +12941,8 @@ UpdateCloudGtmGlobalAlertResponse Client::updateCloudGtmGlobalAlert(const Update
 }
 
 /**
+ * @summary Updates the alert configuration of an instance.
+ *
  * @param tmpReq UpdateCloudGtmInstanceConfigAlertRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return UpdateCloudGtmInstanceConfigAlertResponse
@@ -12973,6 +13006,8 @@ UpdateCloudGtmInstanceConfigAlertResponse Client::updateCloudGtmInstanceConfigAl
 }
 
 /**
+ * @summary Updates the alert configuration of an instance.
+ *
  * @param request UpdateCloudGtmInstanceConfigAlertRequest
  * @return UpdateCloudGtmInstanceConfigAlertResponse
  */
@@ -13048,10 +13083,10 @@ UpdateCloudGtmInstanceConfigBasicResponse Client::updateCloudGtmInstanceConfigBa
 }
 
 /**
- * @summary Updates the enablement status of an instance configuration based on the input parameters.
+ * @summary Updates the enable status of an instance based on the specified parameters.
  *
- * @description - If a domain name is **enabled** and its health status is **Normal**, the service associated with the access domain name is **active**.
- * - If a domain name is **disabled** or its health status is **abnormal**, the service associated with the access domain name is **unavailable**.
+ * @description - If the domain name is **enabled** and the health status is **Normal**, the service availability status of the accessed domain name is **Available**.
+ * - If the domain name is **disabled** or the health status is **Abnormal**, the service availability status of the accessed domain name is **Unavailable**.
  *
  * @param request UpdateCloudGtmInstanceConfigEnableStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13098,10 +13133,10 @@ UpdateCloudGtmInstanceConfigEnableStatusResponse Client::updateCloudGtmInstanceC
 }
 
 /**
- * @summary Updates the enablement status of an instance configuration based on the input parameters.
+ * @summary Updates the enable status of an instance based on the specified parameters.
  *
- * @description - If a domain name is **enabled** and its health status is **Normal**, the service associated with the access domain name is **active**.
- * - If a domain name is **disabled** or its health status is **abnormal**, the service associated with the access domain name is **unavailable**.
+ * @description - If the domain name is **enabled** and the health status is **Normal**, the service availability status of the accessed domain name is **Available**.
+ * - If the domain name is **disabled** or the health status is **Abnormal**, the service availability status of the accessed domain name is **Unavailable**.
  *
  * @param request UpdateCloudGtmInstanceConfigEnableStatusRequest
  * @return UpdateCloudGtmInstanceConfigEnableStatusResponse
@@ -13232,6 +13267,8 @@ UpdateCloudGtmInstanceConfigRemarkResponse Client::updateCloudGtmInstanceConfigR
 }
 
 /**
+ * @summary Updates the name of an instance.
+ *
  * @param request UpdateCloudGtmInstanceNameRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return UpdateCloudGtmInstanceNameResponse
@@ -13273,6 +13310,8 @@ UpdateCloudGtmInstanceNameResponse Client::updateCloudGtmInstanceNameWithOptions
 }
 
 /**
+ * @summary Updates the name of an instance.
+ *
  * @param request UpdateCloudGtmInstanceNameRequest
  * @return UpdateCloudGtmInstanceNameResponse
  */
@@ -13366,6 +13405,8 @@ UpdateCloudGtmMonitorTemplateResponse Client::updateCloudGtmMonitorTemplate(cons
 }
 
 /**
+ * @summary Modifies the remark of a health check template.
+ *
  * @param request UpdateCloudGtmMonitorTemplateRemarkRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return UpdateCloudGtmMonitorTemplateRemarkResponse
@@ -13407,6 +13448,8 @@ UpdateCloudGtmMonitorTemplateRemarkResponse Client::updateCloudGtmMonitorTemplat
 }
 
 /**
+ * @summary Modifies the remark of a health check template.
+ *
  * @param request UpdateCloudGtmMonitorTemplateRemarkRequest
  * @return UpdateCloudGtmMonitorTemplateRemarkResponse
  */
@@ -13476,7 +13519,7 @@ UpdateCustomLineResponse Client::updateCustomLine(const UpdateCustomLineRequest 
 }
 
 /**
- * @summary Modifies the weight of a DNS record based on the specified parameters.
+ * @summary Updates the weight of a DNS record based on the specified parameters.
  *
  * @param request UpdateDNSSLBWeightRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13519,7 +13562,7 @@ UpdateDNSSLBWeightResponse Client::updateDNSSLBWeightWithOptions(const UpdateDNS
 }
 
 /**
- * @summary Modifies the weight of a DNS record based on the specified parameters.
+ * @summary Updates the weight of a DNS record based on the specified parameters.
  *
  * @param request UpdateDNSSLBWeightRequest
  * @return UpdateDNSSLBWeightResponse
@@ -14202,7 +14245,7 @@ UpdateDomainRemarkResponse Client::updateDomainRemark(const UpdateDomainRemarkRe
 }
 
 /**
- * @summary Updates an access policy.
+ * @summary Updates an access policy based on the specified parameters.
  *
  * @param request UpdateGtmAccessStrategyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14253,7 +14296,7 @@ UpdateGtmAccessStrategyResponse Client::updateGtmAccessStrategyWithOptions(const
 }
 
 /**
- * @summary Updates an access policy.
+ * @summary Updates an access policy based on the specified parameters.
  *
  * @param request UpdateGtmAccessStrategyRequest
  * @return UpdateGtmAccessStrategyResponse
@@ -14706,7 +14749,7 @@ UpdateRecursionRecordEnableStatusResponse Client::updateRecursionRecordEnableSta
 }
 
 /**
- * @summary Updates the remarks for a built-in authoritative record in HTTPDNS.
+ * @summary Modifies the remark of a built-in authoritative resolution record in HTTPDNS.
  *
  * @param request UpdateRecursionRecordRemarkRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14745,7 +14788,7 @@ UpdateRecursionRecordRemarkResponse Client::updateRecursionRecordRemarkWithOptio
 }
 
 /**
- * @summary Updates the remarks for a built-in authoritative record in HTTPDNS.
+ * @summary Modifies the remark of a built-in authoritative resolution record in HTTPDNS.
  *
  * @param request UpdateRecursionRecordRemarkRequest
  * @return UpdateRecursionRecordRemarkResponse
@@ -14924,10 +14967,10 @@ UpdateRecursionZoneEffectiveScopeResponse Client::updateRecursionZoneEffectiveSc
 }
 
 /**
- * @summary Modifies the recursive proxy mode for a zone.
+ * @summary Modifies the recursive proxy mode for the built-in authoritative zone in recursive resolution.
  *
- * @description The end IP address of each IP segment must be greater than or equal to the start IP address.
- * The IP address ranges of all IP segments for the domain name cannot overlap across custom lines.
+ * @description The IP addresses in each IP address range must meet the following requirement: EndIp >= StartIp.
+ * The IP address ranges in all custom lines under a domain name must not overlap.
  *
  * @param request UpdateRecursionZoneProxyPatternRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14966,10 +15009,10 @@ UpdateRecursionZoneProxyPatternResponse Client::updateRecursionZoneProxyPatternW
 }
 
 /**
- * @summary Modifies the recursive proxy mode for a zone.
+ * @summary Modifies the recursive proxy mode for the built-in authoritative zone in recursive resolution.
  *
- * @description The end IP address of each IP segment must be greater than or equal to the start IP address.
- * The IP address ranges of all IP segments for the domain name cannot overlap across custom lines.
+ * @description The IP addresses in each IP address range must meet the following requirement: EndIp >= StartIp.
+ * The IP address ranges in all custom lines under a domain name must not overlap.
  *
  * @param request UpdateRecursionZoneProxyPatternRequest
  * @return UpdateRecursionZoneProxyPatternResponse
@@ -15096,9 +15139,9 @@ UpdateRspDomainServerProhibitStatusForGatewayResponse Client::updateRspDomainSer
 }
 
 /**
- * @summary Updates the server-side status of a domain name.
+ * @summary Updates the status information of a specific domain name.
  *
- * @description This operation updates the server-side status of a domain name.
+ * @description This operation updates the server status of a domain name.
  *
  * @param request UpdateRspDomainServerProhibitStatusForGatewayOteRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15141,9 +15184,9 @@ UpdateRspDomainServerProhibitStatusForGatewayOteResponse Client::updateRspDomain
 }
 
 /**
- * @summary Updates the server-side status of a domain name.
+ * @summary Updates the status information of a specific domain name.
  *
- * @description This operation updates the server-side status of a domain name.
+ * @description This operation updates the server status of a domain name.
  *
  * @param request UpdateRspDomainServerProhibitStatusForGatewayOteRequest
  * @return UpdateRspDomainServerProhibitStatusForGatewayOteResponse
@@ -15216,7 +15259,7 @@ ValidateDnsGtmCnameRrCanUseResponse Client::validateDnsGtmCnameRrCanUse(const Va
 }
 
 /**
- * @summary Validates a UDP IP address segment for Public DNS.
+ * @summary Validates the UDP IP address ranges of Public DNS.
  *
  * @param request ValidatePdnsUdpIpSegmentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15255,7 +15298,7 @@ ValidatePdnsUdpIpSegmentResponse Client::validatePdnsUdpIpSegmentWithOptions(con
 }
 
 /**
- * @summary Validates a UDP IP address segment for Public DNS.
+ * @summary Validates the UDP IP address ranges of Public DNS.
  *
  * @param request ValidatePdnsUdpIpSegmentRequest
  * @return ValidatePdnsUdpIpSegmentResponse
@@ -15316,7 +15359,7 @@ VerifyAtiAgentDnsRecordsResponse Client::verifyAtiAgentDnsRecords(const VerifyAt
 }
 
 /**
- * @summary Triggers an ACME pre-check.
+ * @summary Triggers an ACME precheck.
  *
  * @param request VerifyAtiAgentRegisterInfoAcmeChallengeRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15351,7 +15394,7 @@ VerifyAtiAgentRegisterInfoAcmeChallengeRecordResponse Client::verifyAtiAgentRegi
 }
 
 /**
- * @summary Triggers an ACME pre-check.
+ * @summary Triggers an ACME precheck.
  *
  * @param request VerifyAtiAgentRegisterInfoAcmeChallengeRecordRequest
  * @return VerifyAtiAgentRegisterInfoAcmeChallengeRecordResponse

@@ -142,14 +142,25 @@ namespace Models
 
 
     protected:
+      // The creation time.
       shared_ptr<string> createDate_ {};
+      // The creation UNIX timestamp.
       shared_ptr<int64_t> createTimestamp_ {};
+      // The record ID.
       shared_ptr<string> id_ {};
+      // The IP address.
       shared_ptr<string> ip_ {};
+      // The subnet mask.
       shared_ptr<int64_t> mask_ {};
+      // The name of the IP address segment.
       shared_ptr<string> name_ {};
+      // The SecretKey for the UDP access IP address segment configuration.
       shared_ptr<string> secretKey_ {};
+      // The status of the IP address segment. Valid values:
+      // - **active**: active.
+      // - **inuse**: in use.
       shared_ptr<string> state_ {};
+      // The update time.
       shared_ptr<string> updateDate_ {};
     };
 
@@ -200,11 +211,17 @@ namespace Models
 
 
   protected:
+    // The list of IP address segments.
     shared_ptr<vector<DescribePdnsUdpIpSegmentsResponseBody::IpSegments>> ipSegments_ {};
+    // The current page number.
     shared_ptr<int64_t> pageNumber_ {};
+    // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // The total number of records.
     shared_ptr<int64_t> totalCount_ {};
+    // The total number of pages.
     shared_ptr<string> totalPages_ {};
   };
 

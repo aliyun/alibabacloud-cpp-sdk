@@ -147,19 +147,19 @@ namespace Models
 
 
     protected:
-      // The unauthorized operation that was attempted.
+      // The unauthorized action that was attempted.
       shared_ptr<string> authAction_ {};
-      // The display name of the authorization principal.
+      // The display name of the authenticated principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The owner ID of the authorization principal.
+      // The ID of the owner of the authenticated principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The identity type.
       shared_ptr<string> authPrincipalType_ {};
-      // The encrypted complete diagnostic message.
+      // The encoded complete diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The reason for the authentication failure. Valid values:
-      // - ExplicitDeny: Explicit deny.
-      // - ImplicitDeny: Implicit deny.
+      // The cause of the authentication failure. Valid values:
+      // - ExplicitDeny: explicit deny
+      // - ImplicitDeny: implicit deny
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};
@@ -299,44 +299,44 @@ namespace Models
 
 
   protected:
-    // The access denied details. This field is returned only when RAM authentication fails.
+    // The details of the access denied error. This field is returned only when RAM authentication fails.
     shared_ptr<DescribeAtiCertificateResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
-    // The agent host address.
+    // The host address of the agent.
     shared_ptr<string> agentHost_ {};
-    // The agent ID. After CNNIC real-name authentication, CNNIC assigns a unified agent ID. The agent ID serves as the unique identifier that binds the agent to the real-name authenticated registrant.
+    // The agent ID. After real-name verification by CNNIC, the agent ID is uniformly allocated by CNNIC. The agent ID serves as the unique identifier that binds the agent to the real-name verified registrant.
     shared_ptr<string> agentId_ {};
     // The encryption algorithm of the certificate.
     shared_ptr<string> algorithm_ {};
     // The certificate file in PEM format.
     shared_ptr<string> certPem_ {};
     // The certificate type. Valid values:
-    // - Server: server certificate.
-    // - Identity: identity certificate.
+    // - Server: server certificate
+    // - Identity: identity certificate
     shared_ptr<string> certType_ {};
     // The creation time of the health check template (timestamp).
     shared_ptr<int64_t> createTimestamp_ {};
-    // The issuer information of the certificate, identified in Distinguished Names (DN) format.
+    // The issuer information of the certificate, which is identified by a distinguished name (DN).
     shared_ptr<string> issuer_ {};
     // The end time of the certificate validity period.
     shared_ptr<string> notAfter_ {};
     // The start time of the certificate validity period.
     shared_ptr<string> notBefore_ {};
-    // The request ID.
+    // The unique request ID.
     shared_ptr<string> requestId_ {};
-    // The Subject Alternative Name (SAN), which specifies additional identities for the certificate subject.
+    // The subject alternative name (SAN) of the certificate.
     shared_ptr<string> san_ {};
-    // The serial number that indicates the priority of the returned address. A smaller value indicates a higher priority.
+    // The sequence number, which indicates the priority of the returned address. A smaller value indicates a higher priority.
     shared_ptr<string> serialNumber_ {};
-    // The certificate source.
+    // The source of the certificate.
     shared_ptr<string> source_ {};
     // The validity status of the certificate. Valid values:
     // 
     // - Valid
     // - Invalid
     shared_ptr<string> status_ {};
-    // The certificate subject (owner), identified in DN format.
+    // The subject (owner) of the certificate, which is identified by a DN.
     shared_ptr<string> subject_ {};
-    // The DNS TLSA record value that stores the certificate public key fingerprint.
+    // The DNS TLSA record value that stores the public key fingerprint of the certificate.
     shared_ptr<string> tlsaFingerprint_ {};
     // The update time (timestamp).
     shared_ptr<int64_t> updateTimestamp_ {};

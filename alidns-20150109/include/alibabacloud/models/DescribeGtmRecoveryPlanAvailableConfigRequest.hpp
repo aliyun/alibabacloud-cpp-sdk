@@ -39,12 +39,10 @@ namespace Models
 
   protected:
     // The language of the response. Valid values:
+    // - zh: Chinese.
+    // - en: English.
     // 
-    // - zh: Chinese
-    // 
-    // - en: English
-    // 
-    // Default: en
+    // Default value: en.
     shared_ptr<string> lang_ {};
   };
 

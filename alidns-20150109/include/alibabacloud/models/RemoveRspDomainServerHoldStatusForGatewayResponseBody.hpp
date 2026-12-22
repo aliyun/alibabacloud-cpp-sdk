@@ -77,7 +77,7 @@ namespace Models
     protected:
       // The domain name.
       shared_ptr<string> domainName_ {};
-      // The domain\\"s serverHold status.
+      // The domain\"s serverHold status.
       shared_ptr<string> serverHoldStatus_ {};
     };
 

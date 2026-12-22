@@ -153,21 +153,19 @@ namespace Models
 
 
     protected:
-      // The unauthorized operation that was attempted.
+      // The unauthorized action that was attempted.
       shared_ptr<string> authAction_ {};
-      // The display name of the authorized entity.
+      // The display name of the authorized principal.
       shared_ptr<string> authPrincipalDisplayName_ {};
-      // The ID of the owner of the authorized entity.
+      // The ID of the owner of the authorized principal.
       shared_ptr<string> authPrincipalOwnerId_ {};
       // The identity type.
       shared_ptr<string> authPrincipalType_ {};
-      // The complete diagnostic information after encryption.
+      // The encoded complete diagnostic message.
       shared_ptr<string> encodedDiagnosticMessage_ {};
-      // The reason why the authorization failed. Valid values:
-      // 
-      // - ExplicitDeny: The access is explicitly denied.
-      // 
-      // - ImplicitDeny: The access is implicitly denied.
+      // The cause of the authentication failure. Valid values:
+      // - ExplicitDeny: Explicitly denied.
+      // - ImplicitDeny: Implicitly denied.
       shared_ptr<string> noPermissionType_ {};
       // The policy type.
       shared_ptr<string> policyType_ {};
@@ -215,15 +213,19 @@ namespace Models
 
 
   protected:
-    // The details about the access denial. This field is returned only when Resource Access Management (RAM) verification fails.
+    // The details of the access denial. This field is returned only when RAM authentication fails.
     shared_ptr<AddRspDomainServerHoldStatusForGatewayResponseBody::AccessDeniedDetail> accessDeniedDetail_ {};
-    // The returned data list.
+    // The list of returned data.
     shared_ptr<AddRspDomainServerHoldStatusForGatewayResponseBody::Data> data_ {};
-    // Indicates whether you can retry the request if it fails. A value of `true` indicates that you can retry. A value of `false` indicates that you cannot.
+    // Indicates whether the request can be retried if it fails. Valid values:
+    // - true: The request can be retried.
+    // - false: The request cannot be retried.
     shared_ptr<bool> recoverableError_ {};
     // The unique ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. A value of `true` indicates success. A value of `false` indicates failure.
+    // Indicates whether the request is successful. Valid values:
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

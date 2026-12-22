@@ -274,14 +274,14 @@ namespace Models
 
 
   protected:
-    // The page number of the returned page. Pages start from **1**. The default value is **1**.
+    // The current page number. The starting value is **1**. Default value: **1**.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries returned on each page. The maximum value is **100**. The default value is **20**.
+    // The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
     shared_ptr<DescribeGtmRecoveryPlansResponseBody::RecoveryPlans> recoveryPlans_ {};
-    // The unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries.
+    // The total number of items.
     shared_ptr<int32_t> totalItems_ {};
     // The total number of pages.
     shared_ptr<int32_t> totalPages_ {};

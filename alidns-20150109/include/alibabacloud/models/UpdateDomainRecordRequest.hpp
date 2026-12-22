@@ -112,44 +112,42 @@ namespace Models
 
 
   protected:
-    // The language of the request and response. Valid values:
-    // 
+    // Specifies the language in which the system sends requests and receives responses. Default value: **zh**. Valid values:
     // - **zh**: Chinese
-    // 
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The resolution line. The default value is **default**.
-    // For more information, see
-    // <props="china">[Enumeration of resolution lines](https://help.aliyun.com/document_detail/29807.html).
-    // <props="intl">[Enumeration of resolution lines](https://www.alibabacloud.com/help/en/doc-detail/29807.htm).
+    // The DNS line. Default value: **default**.
+    // For more information, see:
+    // <props="china">[DNS lines](https://help.aliyun.com/document_detail/29807.html).
+    // <props="intl">[DNS lines](https://www.alibabacloud.com/help/zh/doc-detail/29807.htm).
     shared_ptr<string> line_ {};
-    // The priority of the MX record. Valid values: `[1, 50]`.
+    // The priority of the MX record. Valid values: `[1,50]`.
     // 
-    // This parameter is required if the record type is MX.
+    // This parameter is required when the record type is MX.
     shared_ptr<int64_t> priority_ {};
     // The host record.
-    // To resolve the root domain, such as example.com, set the host record to the at sign (@).
+    // When you configure DNS resolution for a root domain name such as example.com, set this parameter to @.
     // 
     // This parameter is required.
     shared_ptr<string> RR_ {};
-    // The ID of the DNS record. To obtain the ID, call the [DescribeDomainRecords](https://help.aliyun.com/document_detail/2357159.html) operation.
+    // The ID of the DNS record. You can obtain the ID by calling the [DescribeDomainRecords](https://help.aliyun.com/document_detail/2357159.html) operation.
     // 
     // This parameter is required.
     shared_ptr<string> recordId_ {};
-    // The time to live (TTL). The default value is 600 seconds (10 minutes).
-    // For more information, see
+    // The effective period of the parse. Default value: 600 seconds (10 minutes).
+    // For more information, see:
     // <props="china">[TTL definition](https://help.aliyun.com/document_detail/29806.html).
-    // <props="intl">[TTL definition](https://www.alibabacloud.com/help/en/doc-detail/29806.htm).
+    // <props="intl">[TTL definition](https://www.alibabacloud.com/help/zh/doc-detail/29806.htm).
     shared_ptr<int64_t> TTL_ {};
-    // The type of the DNS record. For more information, see
+    // The type of the DNS record. For more information, see:
     // <props="china">[DNS record types](https://help.aliyun.com/document_detail/29805.html).
-    // <props="intl">[DNS record types](https://www.alibabacloud.com/help/en/doc-detail/29805.htm).
+    // <props="intl">[DNS record types](https://www.alibabacloud.com/help/zh/doc-detail/29805.htm).
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};
-    // The client IP address.
+    // The IP address of the client.
     shared_ptr<string> userClientIp_ {};
-    // The record value.
+    // The value of the DNS record.
     // 
     // This parameter is required.
     shared_ptr<string> value_ {};
