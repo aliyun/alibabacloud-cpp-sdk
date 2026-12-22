@@ -141,7 +141,7 @@ namespace Models
       shared_ptr<string> owner_ {};
       // The page number. Default value: 1.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of records per page. Default value: 20.
+      // The number of entries per page. Default value: 20.
       shared_ptr<int32_t> pageSize_ {};
       // The list of project names used for filtering.
       shared_ptr<vector<string>> projectNames_ {};

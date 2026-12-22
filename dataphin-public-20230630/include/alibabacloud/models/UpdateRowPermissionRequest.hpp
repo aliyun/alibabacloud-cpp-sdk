@@ -110,15 +110,15 @@ namespace Models
 
 
       protected:
-        // The table column.
+        // The column of the table.
         // 
         // This parameter is required.
         shared_ptr<string> columnName_ {};
-        // The mapping column name.
+        // The name of the mapped column.
         // 
         // This parameter is required.
         shared_ptr<string> mappingColumnName_ {};
-        // The table GUID.
+        // The GUID of the table.
         // 
         // This parameter is required.
         shared_ptr<string> resourceId_ {};
@@ -306,11 +306,11 @@ namespace Models
 
 
         protected:
-          // The mapping column name.
+          // The name of the mapped column.
           // 
           // This parameter is required.
           shared_ptr<string> mappingColumnName_ {};
-          // The expression operator.
+          // The operator of the expression.
           // 
           // This parameter is required.
           shared_ptr<string> operator_ {};
@@ -318,11 +318,11 @@ namespace Models
           // 
           // This parameter is required.
           shared_ptr<vector<Darabonba::Json>> subConditions_ {};
-          // The expression type.
+          // The type of the expression.
           // 
           // This parameter is required.
           shared_ptr<string> type_ {};
-          // The expression operand value.
+          // The values of the expression operands.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -375,21 +375,21 @@ namespace Models
 
 
       protected:
-        // The rule expression.
+        // The rule expressions.
         // 
         // This parameter is required.
         shared_ptr<vector<Rules::Expressions>> expressions_ {};
         // Specifies whether to delete the rule.
         shared_ptr<bool> isDelete_ {};
-        // The rule name.
+        // The name of the rule.
         // 
         // This parameter is required.
         shared_ptr<string> ruleName_ {};
-        // The rule scope type.
+        // The scope type of the rule.
         // 
         // This parameter is required.
         shared_ptr<string> scopeType_ {};
-        // The rule status.
+        // The status of the rule.
         shared_ptr<int32_t> status_ {};
         // The accounts bound to the rule.
         shared_ptr<vector<Rules::UserMappingList>> userMappingList_ {};
@@ -442,13 +442,13 @@ namespace Models
 
 
       protected:
-        // The mapping column description.
+        // The description of the mapped column.
         shared_ptr<string> columnDesc_ {};
-        // The mapping column name.
+        // The name of the mapped column.
         // 
         // This parameter is required.
         shared_ptr<string> columnName_ {};
-        // The mapping column type.
+        // The type of the mapped column.
         // 
         // This parameter is required.
         shared_ptr<string> columnType_ {};
@@ -505,7 +505,7 @@ namespace Models
 
 
     protected:
-      // The mapping columns.
+      // The mapped columns.
       // 
       // This parameter is required.
       shared_ptr<vector<UpdateRowPermissionCommand::MappingColumns>> mappingColumns_ {};
@@ -555,7 +555,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The operator user ID.
+    // The ID of the operator.
     shared_ptr<string> opUserId_ {};
     // The request command.
     // 

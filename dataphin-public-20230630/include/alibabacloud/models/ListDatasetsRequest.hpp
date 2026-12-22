@@ -178,7 +178,7 @@ namespace Models
       shared_ptr<string> owner_ {};
       // The page number.
       shared_ptr<int32_t> page_ {};
-      // The number of items per page.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
       // The project ID.
       // 
@@ -190,7 +190,7 @@ namespace Models
       shared_ptr<string> storageType_ {};
       // The tenant ID.
       shared_ptr<int64_t> tenantId_ {};
-      // The dataset type. If this parameter is left empty, all types are queried.
+      // The dataset types. If this parameter is left empty, all types are queried.
       shared_ptr<vector<string>> typeList_ {};
     };
 
@@ -226,7 +226,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The operator user ID.
+    // The operator ID.
     shared_ptr<string> opUserId_ {};
   };
 

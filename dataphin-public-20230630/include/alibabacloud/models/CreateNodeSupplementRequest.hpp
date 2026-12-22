@@ -217,7 +217,7 @@ namespace Models
 
 
       protected:
-        // The list of field IDs. This parameter can be specified when the node is a logical table node. If you do not specify this parameter, all fields in the table are used by default.
+        // The list of field IDs. This parameter is applicable when the node is a logical table node. If you do not specify this parameter, all fields in the table are used by default.
         shared_ptr<vector<string>> fieldIdList_ {};
         // The node ID.
         // 
@@ -321,12 +321,12 @@ namespace Models
         // Specifies whether to exclude the matched items. Default value: false.
         shared_ptr<bool> exclude_ {};
         // The filter key. Valid values:
-        // - PROJECT: project
-        // - NODE_OUTPUT_NAME: node output name
-        // - NODE_NAME: node name
-        // - NODE_ID: node ID
-        // - TARGETS: specified destination
-        // - SOURCES: specified source
+        // - PROJECT: Project.
+        // - NODE_OUTPUT_NAME: Node output name.
+        // - NODE_NAME: Node name.
+        // - NODE_ID: Node ID.
+        // - TARGETS: Specified destination.
+        // - SOURCES: Specified source.
         shared_ptr<string> key_ {};
         // The list of filter values.
         shared_ptr<vector<string>> valueList_ {};
@@ -521,25 +521,25 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> endBizDate_ {};
-      // The execution status of idle nodes. Valid values: NORMAL, PAUSED, and IDLE.
+      // The execution status of idle nodes, such as NORMAL, PAUSED, and IDLE.
       shared_ptr<string> executeStatusOfIdleNode_ {};
-      // The execution status of paused nodes. Valid values: NORMAL, PAUSED, and IDLE.
+      // The execution status of paused nodes, such as NORMAL, PAUSED, and IDLE.
       shared_ptr<string> executeStatusOfPauseNode_ {};
       // The filter list. This parameter is used together with ContainAllDownStream to include or exclude items such as projects and nodes. Default value: empty.
       shared_ptr<vector<CreateCommand::FilterList>> filterList_ {};
-      // The global parameters at runtime.
+      // The runtime global parameters.
       shared_ptr<vector<CreateCommand::GlobalParamList>> globalParamList_ {};
-      // The latest trigger time. Format: HH:MM. This parameter is dedicated to hourly nodes.
+      // The latest trigger time in the HH:MM format. This parameter is dedicated to hourly nodes.
       shared_ptr<string> maxDueTime_ {};
-      // The earliest trigger time. Format: HH:MM. This parameter is dedicated to hourly nodes.
+      // The earliest trigger time in the HH:MM format. This parameter is dedicated to hourly nodes.
       shared_ptr<string> minDueTime_ {};
       // The name of the data backfill task. If you do not specify this parameter, the system generates a name.
       shared_ptr<string> name_ {};
-      // The IDs of the root nodes for data backfill. Multiple root nodes are supported.
+      // The root nodes for the data backfill task. Multiple root nodes are supported.
       // 
       // This parameter is required.
       shared_ptr<vector<CreateCommand::NodeIdList>> nodeIdList_ {};
-      // The custom parameters at runtime, configured by node.
+      // The custom parameters for runtime, configured by node.
       shared_ptr<vector<CreateCommand::NodeParamsList>> nodeParamsList_ {};
       // The concurrency. Default value: 1.
       shared_ptr<int32_t> parallelism_ {};
@@ -547,9 +547,9 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<int64_t> projectId_ {};
-      // Corresponds to the Task Run Time option in the data backfill dialog box on the page. Valid values:
-      // - true: ignores the scheduled run time of instances and runs all instances immediately.
-      // - false: waits for the scheduled run time of instances and runs each instance only when its scheduled time is reached.
+      // Specifies whether to run the instances immediately. This parameter corresponds to the Task Run Time option in the data backfill dialog box. Valid values:
+      // - true: ignores the scheduled run time of the instances and runs all instances immediately.
+      // - false: waits for the scheduled run time of the instances and runs each instance only when its scheduled time arrives.
       // Default value: true.
       shared_ptr<bool> runImmediately_ {};
       // The ID of the schedule resource group.
@@ -598,14 +598,14 @@ namespace Models
     // This parameter is required.
     shared_ptr<CreateNodeSupplementRequest::CreateCommand> createCommand_ {};
     // The environment identifier. Valid values:
-    // - DEV: development environment 
-    // - PROD: production environment (default)
+    // - DEV: development environment. 
+    // - PROD: production environment. This is the default value.
     shared_ptr<string> env_ {};
     // The tenant ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The ID of the operator.
+    // The operator user ID.
     shared_ptr<string> opUserId_ {};
   };
 

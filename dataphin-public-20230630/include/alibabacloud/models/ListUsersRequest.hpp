@@ -118,7 +118,7 @@ namespace Models
 
 
   protected:
-    // The paged query for paging.
+    // The paging query.
     // 
     // This parameter is required.
     shared_ptr<ListUsersRequest::ListQuery> listQuery_ {};

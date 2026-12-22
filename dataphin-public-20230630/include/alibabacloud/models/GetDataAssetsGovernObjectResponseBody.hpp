@@ -493,7 +493,7 @@ namespace Models
 
 
     protected:
-      // The submission time.
+      // The report time in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> commitTime_ {};
       // The governance object ID.
       shared_ptr<int64_t> governItemId_ {};

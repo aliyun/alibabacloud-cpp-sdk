@@ -109,7 +109,7 @@ namespace Models
       protected:
         // The file description.
         shared_ptr<string> description_ {};
-        // The full path of the parent directory of the file. If this parameter is left empty, the root directory \\"/\\" is used.
+        // The full path of the parent directory of the file. If this parameter is left empty, the root directory \"/\" is used.
         shared_ptr<string> directory_ {};
         // The file name.
         // 

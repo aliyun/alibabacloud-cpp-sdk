@@ -70,7 +70,7 @@ namespace Models
 
 
     protected:
-      // The list of submit record IDs.
+      // The list of pending publish record IDs.
       shared_ptr<vector<int64_t>> submitIdList_ {};
     };
 
@@ -121,7 +121,7 @@ namespace Models
 
 
   protected:
-    // The error code. A value of OK indicates that the request is normal.
+    // The error code. A value of OK indicates that the request is successful.
     shared_ptr<string> code_ {};
     // The HTTP status code returned by the backend.
     shared_ptr<int32_t> httpStatusCode_ {};

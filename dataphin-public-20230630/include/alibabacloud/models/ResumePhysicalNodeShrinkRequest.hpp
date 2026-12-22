@@ -67,8 +67,8 @@ namespace Models
 
   protected:
     // The environment identifier. Valid values:
-    // - DEV: development environment 
-    // - PROD: production environment. This is the default value.
+    // - DEV: Development environment. 
+    // - PROD: Production environment. This is the default value.
     shared_ptr<string> env_ {};
     // The tenant ID.
     // 
@@ -76,7 +76,7 @@ namespace Models
     shared_ptr<int64_t> opTenantId_ {};
     // The ID of the operator.
     shared_ptr<string> opUserId_ {};
-    // The request to resume scheduling.
+    // The resume scheduling request.
     // 
     // This parameter is required.
     shared_ptr<string> resumeCommandShrink_ {};

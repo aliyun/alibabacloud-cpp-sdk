@@ -175,13 +175,13 @@ namespace Models
       shared_ptr<bool> active_ {};
       // The administrators of the user group.
       shared_ptr<vector<UserGroupInfo::AdminList>> adminList_ {};
-      // The user group description.
+      // The description of the user group.
       shared_ptr<string> description_ {};
       // The user group ID.
       shared_ptr<string> id_ {};
       // The role of the current user in the user group.
       shared_ptr<string> myRole_ {};
-      // The user group name.
+      // The name of the user group.
       shared_ptr<string> name_ {};
     };
 
@@ -232,7 +232,7 @@ namespace Models
 
 
   protected:
-    // The error code. OK indicates that the request is normal.
+    // The error code. OK indicates that the request is successful.
     shared_ptr<string> code_ {};
     // The HTTP status code returned by the backend.
     shared_ptr<int32_t> httpStatusCode_ {};

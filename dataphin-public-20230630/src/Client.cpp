@@ -225,7 +225,7 @@ AddProjectMemberResponse Client::addProjectMember(const AddProjectMemberRequest 
 }
 
 /**
- * @summary Registers data lineage. Released in version 5.4.0.
+ * @summary Registers lineage. Available since version 5.4.0.
  *
  * @param tmpReq AddRegisterLineageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -272,7 +272,7 @@ AddRegisterLineageResponse Client::addRegisterLineageWithOptions(const AddRegist
 }
 
 /**
- * @summary Registers data lineage. Released in version 5.4.0.
+ * @summary Registers lineage. Available since version 5.4.0.
  *
  * @param request AddRegisterLineageRequest
  * @return AddRegisterLineageResponse
@@ -341,7 +341,7 @@ AddTenantMembersResponse Client::addTenantMembers(const AddTenantMembersRequest 
 }
 
 /**
- * @summary Adds tenant members by using source users.
+ * @summary Adds members to a tenant by using source users.
  *
  * @param tmpReq AddTenantMembersBySourceUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -384,7 +384,7 @@ AddTenantMembersBySourceUserResponse Client::addTenantMembersBySourceUserWithOpt
 }
 
 /**
- * @summary Adds tenant members by using source users.
+ * @summary Adds members to a tenant by using source users.
  *
  * @param request AddTenantMembersBySourceUserRequest
  * @return AddTenantMembersBySourceUserResponse
@@ -690,6 +690,72 @@ AssignQualityRuleOfAllRuleScopeSchedulesResponse Client::assignQualityRuleOfAllR
 AssignQualityRuleOfAllRuleScopeSchedulesResponse Client::assignQualityRuleOfAllRuleScopeSchedules(const AssignQualityRuleOfAllRuleScopeSchedulesRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return assignQualityRuleOfAllRuleScopeSchedulesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates multiple derived metric drafts. Available since v6.5.0.
+ *
+ * @description Creates one or more automatically calculated derived metric drafts at a time without autocommit. First, use ListStatPeriods to select an epoch, and then invoke GetDerivedIndexOptions for each AtomicIndexId and StatPeriodId. The system matches or generates an aggregate table based on the selected granularity, so you do not need to pass the aggregate table ID. Upon success, read Data.Items in the input order, extract the DerivedIndexId of each item to form an array, and pass it to SubmitDerivedIndex. If the invocation fails, use ListDerivedIndex to verify by name before deciding whether to retry.
+ *
+ * @param tmpReq BatchCreateDerivedIndexesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return BatchCreateDerivedIndexesResponse
+ */
+BatchCreateDerivedIndexesResponse Client::batchCreateDerivedIndexesWithOptions(const BatchCreateDerivedIndexesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  BatchCreateDerivedIndexesShrinkRequest request = BatchCreateDerivedIndexesShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "BatchCreateDerivedIndexes"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<BatchCreateDerivedIndexesResponse>();
+}
+
+/**
+ * @summary Creates multiple derived metric drafts. Available since v6.5.0.
+ *
+ * @description Creates one or more automatically calculated derived metric drafts at a time without autocommit. First, use ListStatPeriods to select an epoch, and then invoke GetDerivedIndexOptions for each AtomicIndexId and StatPeriodId. The system matches or generates an aggregate table based on the selected granularity, so you do not need to pass the aggregate table ID. Upon success, read Data.Items in the input order, extract the DerivedIndexId of each item to form an array, and pass it to SubmitDerivedIndex. If the invocation fails, use ListDerivedIndex to verify by name before deciding whether to retry.
+ *
+ * @param request BatchCreateDerivedIndexesRequest
+ * @return BatchCreateDerivedIndexesResponse
+ */
+BatchCreateDerivedIndexesResponse Client::batchCreateDerivedIndexes(const BatchCreateDerivedIndexesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return batchCreateDerivedIndexesWithOptions(request, runtime);
 }
 
 /**
@@ -1369,6 +1435,72 @@ CreateAdHocFileResponse Client::createAdHocFile(const CreateAdHocFileRequest &re
 }
 
 /**
+ * @summary 创建原子指标草稿
+ *
+ * @description 创建原生原子指标草稿。为已上线业务实体的每种所需时效提供一条计算逻辑。来源是事件事实表时可省略时间字段，流程事实表需提供事件时间字段，维度表和快照事实表还要提供时间格式。创建后用 Data.AtomicIndexId 调用 UpdateAtomicIndex 或 SubmitAtomicIndex。
+ *
+ * @param tmpReq CreateAtomicIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateAtomicIndexResponse
+ */
+CreateAtomicIndexResponse Client::createAtomicIndexWithOptions(const CreateAtomicIndexRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateAtomicIndexShrinkRequest request = CreateAtomicIndexShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateAtomicIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateAtomicIndexResponse>();
+}
+
+/**
+ * @summary 创建原子指标草稿
+ *
+ * @description 创建原生原子指标草稿。为已上线业务实体的每种所需时效提供一条计算逻辑。来源是事件事实表时可省略时间字段，流程事实表需提供事件时间字段，维度表和快照事实表还要提供时间格式。创建后用 Data.AtomicIndexId 调用 UpdateAtomicIndex 或 SubmitAtomicIndex。
+ *
+ * @param request CreateAtomicIndexRequest
+ * @return CreateAtomicIndexResponse
+ */
+CreateAtomicIndexResponse Client::createAtomicIndex(const CreateAtomicIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createAtomicIndexWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates a Basic (single-environment) project.
  *
  * @param tmpReq CreateBasicProjectRequest
@@ -1547,6 +1679,72 @@ CreateBatchTemplateResponse Client::createBatchTemplate(const CreateBatchTemplat
 }
 
 /**
+ * @summary Creates a business condition draft. Release version: v6.5.0.
+ *
+ * @description Creates a basic business condition draft for an online business entity. Specify a filter expression for each source instead of a complete query statement. After creation, use Data.BizConditionId to call UpdateBizCondition or SubmitBizCondition. To combine existing business conditions, use CreateCompositeBizCondition.
+ *
+ * @param tmpReq CreateBizConditionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateBizConditionResponse
+ */
+CreateBizConditionResponse Client::createBizConditionWithOptions(const CreateBizConditionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateBizConditionShrinkRequest request = CreateBizConditionShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateBizCondition"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateBizConditionResponse>();
+}
+
+/**
+ * @summary Creates a business condition draft. Release version: v6.5.0.
+ *
+ * @description Creates a basic business condition draft for an online business entity. Specify a filter expression for each source instead of a complete query statement. After creation, use Data.BizConditionId to call UpdateBizCondition or SubmitBizCondition. To combine existing business conditions, use CreateCompositeBizCondition.
+ *
+ * @param request CreateBizConditionRequest
+ * @return CreateBizConditionResponse
+ */
+CreateBizConditionResponse Client::createBizCondition(const CreateBizConditionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createBizConditionWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates a business entity.
  *
  * @param tmpReq CreateBizEntityRequest
@@ -1718,6 +1916,72 @@ CreateBizUnitResponse Client::createBizUnitWithOptions(const CreateBizUnitReques
 CreateBizUnitResponse Client::createBizUnit(const CreateBizUnitRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createBizUnitWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates a draft of a composite business condition. Release version: v6.5.0.
+ *
+ * @description Combines at least two submitted business conditions under the same business entity into a new condition by using AND or OR. All references must share exactly one set of common source tables and timeliness. After the operation succeeds, use Data.BizConditionId to call UpdateCompositeBizCondition or SubmitBizCondition.
+ *
+ * @param tmpReq CreateCompositeBizConditionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateCompositeBizConditionResponse
+ */
+CreateCompositeBizConditionResponse Client::createCompositeBizConditionWithOptions(const CreateCompositeBizConditionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateCompositeBizConditionShrinkRequest request = CreateCompositeBizConditionShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateCompositeBizCondition"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateCompositeBizConditionResponse>();
+}
+
+/**
+ * @summary Creates a draft of a composite business condition. Release version: v6.5.0.
+ *
+ * @description Combines at least two submitted business conditions under the same business entity into a new condition by using AND or OR. All references must share exactly one set of common source tables and timeliness. After the operation succeeds, use Data.BizConditionId to call UpdateCompositeBizCondition or SubmitBizCondition.
+ *
+ * @param request CreateCompositeBizConditionRequest
+ * @return CreateCompositeBizConditionResponse
+ */
+CreateCompositeBizConditionResponse Client::createCompositeBizCondition(const CreateCompositeBizConditionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createCompositeBizConditionWithOptions(request, runtime);
 }
 
 /**
@@ -2123,16 +2387,16 @@ CreateDataSourceResponse Client::createDataSource(const CreateDataSourceRequest 
 }
 
 /**
- * @summary Creates a dataset in a specified project. Available since v6.2.0.
+ * @summary Creates a dataset in a specified project. Released in version 6.2.0.
  *
  * @description ## Request description
  * - This API operation creates a dataset in a specified project.
- * - ProjectId is a required parameter that specifies the ID of the project in which to create the dataset.
- * - CreateCommand is a complex object that contains various configuration information required to create the dataset.
- * - Name, Type, ContentType, and Scenario are required fields that specify the dataset name, type, content type, and Scenarios, respectively.
- * - You can configure FileStorageConfig and MetadataStorageConfig in VersionConfig as needed.
- * - If real-time metatable configuration is required, provide the RealtimeMetaTableConfig information.
- * - Make sure that all required fields are correctly filled in. Otherwise, the request will be failed.
+ * - `ProjectId` is a required parameter that specifies the ID of the project in which to create the dataset.
+ * - `CreateCommand` is a complex object that contains various configuration information required to create the dataset.
+ * - `Name`, `Type`, `ContentType`, and `Scenario` are required fields that specify the dataset name, type, content type, and Scenarios, respectively.
+ * - You can configure `FileStorageConfig` and `MetadataStorageConfig` in `VersionConfig` based on your actual requirements.
+ * - If real-time metadata table configuration is required, provide the `RealtimeMetaTableConfig` information.
+ * - Make sure that all required fields are correctly filled in. Otherwise, the request is failed.
  *
  * @param tmpReq CreateDatasetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2183,16 +2447,16 @@ CreateDatasetResponse Client::createDatasetWithOptions(const CreateDatasetReques
 }
 
 /**
- * @summary Creates a dataset in a specified project. Available since v6.2.0.
+ * @summary Creates a dataset in a specified project. Released in version 6.2.0.
  *
  * @description ## Request description
  * - This API operation creates a dataset in a specified project.
- * - ProjectId is a required parameter that specifies the ID of the project in which to create the dataset.
- * - CreateCommand is a complex object that contains various configuration information required to create the dataset.
- * - Name, Type, ContentType, and Scenario are required fields that specify the dataset name, type, content type, and Scenarios, respectively.
- * - You can configure FileStorageConfig and MetadataStorageConfig in VersionConfig as needed.
- * - If real-time metatable configuration is required, provide the RealtimeMetaTableConfig information.
- * - Make sure that all required fields are correctly filled in. Otherwise, the request will be failed.
+ * - `ProjectId` is a required parameter that specifies the ID of the project in which to create the dataset.
+ * - `CreateCommand` is a complex object that contains various configuration information required to create the dataset.
+ * - `Name`, `Type`, `ContentType`, and `Scenario` are required fields that specify the dataset name, type, content type, and Scenarios, respectively.
+ * - You can configure `FileStorageConfig` and `MetadataStorageConfig` in `VersionConfig` based on your actual requirements.
+ * - If real-time metadata table configuration is required, provide the `RealtimeMetaTableConfig` information.
+ * - Make sure that all required fields are correctly filled in. Otherwise, the request is failed.
  *
  * @param request CreateDatasetRequest
  * @return CreateDatasetResponse
@@ -2200,6 +2464,72 @@ CreateDatasetResponse Client::createDatasetWithOptions(const CreateDatasetReques
 CreateDatasetResponse Client::createDataset(const CreateDatasetRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createDatasetWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates a draft derived atomic metric. Release version: v6.5.0.
+ *
+ * @description Writes a formula by using the English names of submitted atomic metrics in the current business unit to create a draft derived atomic metric. At least one available common computing timeliness must exist. After the operation succeeds, use Data.AtomicIndexId to call UpdateDerivedAtomicIndex or SubmitAtomicIndex. To create derived metrics by statistical period, dimension, and qualifier, use BatchCreateDerivedIndexes instead.
+ *
+ * @param tmpReq CreateDerivedAtomicIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateDerivedAtomicIndexResponse
+ */
+CreateDerivedAtomicIndexResponse Client::createDerivedAtomicIndexWithOptions(const CreateDerivedAtomicIndexRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateDerivedAtomicIndexShrinkRequest request = CreateDerivedAtomicIndexShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateDerivedAtomicIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateDerivedAtomicIndexResponse>();
+}
+
+/**
+ * @summary Creates a draft derived atomic metric. Release version: v6.5.0.
+ *
+ * @description Writes a formula by using the English names of submitted atomic metrics in the current business unit to create a draft derived atomic metric. At least one available common computing timeliness must exist. After the operation succeeds, use Data.AtomicIndexId to call UpdateDerivedAtomicIndex or SubmitAtomicIndex. To create derived metrics by statistical period, dimension, and qualifier, use BatchCreateDerivedIndexes instead.
+ *
+ * @param request CreateDerivedAtomicIndexRequest
+ * @return CreateDerivedAtomicIndexResponse
+ */
+CreateDerivedAtomicIndexResponse Client::createDerivedAtomicIndex(const CreateDerivedAtomicIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createDerivedAtomicIndexWithOptions(request, runtime);
 }
 
 /**
@@ -2261,6 +2591,72 @@ CreateDevProdProjectResponse Client::createDevProdProject(const CreateDevProdPro
 }
 
 /**
+ * @summary Creates a dimension table draft. Released in version 6.5.0.
+ *
+ * @description Creates a common, enumeration, or virtual dimension draft for an online business object. You must specify the validity period for a common dimension, provide complete enumeration values for an enumeration dimension, and no source configuration is required for a virtual dimension. After saving, call GetDimTable with Data.ModelId and set QueryDraft to true. For a common dimension, use UpdateDimTable to complete fields and scheduling. For an enumeration dimension, use UpdateEnumDimTable. For a virtual dimension, you can only modify basic information. Call SubmitDimTable when the draft is ready.
+ *
+ * @param tmpReq CreateDimTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateDimTableResponse
+ */
+CreateDimTableResponse Client::createDimTableWithOptions(const CreateDimTableRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateDimTableShrinkRequest request = CreateDimTableShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateDimTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateDimTableResponse>();
+}
+
+/**
+ * @summary Creates a dimension table draft. Released in version 6.5.0.
+ *
+ * @description Creates a common, enumeration, or virtual dimension draft for an online business object. You must specify the validity period for a common dimension, provide complete enumeration values for an enumeration dimension, and no source configuration is required for a virtual dimension. After saving, call GetDimTable with Data.ModelId and set QueryDraft to true. For a common dimension, use UpdateDimTable to complete fields and scheduling. For an enumeration dimension, use UpdateEnumDimTable. For a virtual dimension, you can only modify basic information. Call SubmitDimTable when the draft is ready.
+ *
+ * @param request CreateDimTableRequest
+ * @return CreateDimTableResponse
+ */
+CreateDimTableResponse Client::createDimTable(const CreateDimTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createDimTableWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates a menu tree directory to support features such as compute tasks, data integration, and synchronization tasks.
  *
  * @param tmpReq CreateDirectoryRequest
@@ -2316,6 +2712,72 @@ CreateDirectoryResponse Client::createDirectoryWithOptions(const CreateDirectory
 CreateDirectoryResponse Client::createDirectory(const CreateDirectoryRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return createDirectoryWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates a fact table draft. Release version: v6.5.0.
+ *
+ * @description Creates a draft of an event, snapshot, or process fact table by using an online business activity. Specify the full table name and time granularity. After the operation succeeds, call GetFactTable with the Data.ModelId value and set QueryDraft to true. Then, call UpdateFactTable to save the fields, sources, and scheduling configurations. After checking the dependencies, call SubmitFactTable.
+ *
+ * @param tmpReq CreateFactTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateFactTableResponse
+ */
+CreateFactTableResponse Client::createFactTableWithOptions(const CreateFactTableRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateFactTableShrinkRequest request = CreateFactTableShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateFactTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateFactTableResponse>();
+}
+
+/**
+ * @summary Creates a fact table draft. Release version: v6.5.0.
+ *
+ * @description Creates a draft of an event, snapshot, or process fact table by using an online business activity. Specify the full table name and time granularity. After the operation succeeds, call GetFactTable with the Data.ModelId value and set QueryDraft to true. Then, call UpdateFactTable to save the fields, sources, and scheduling configurations. After checking the dependencies, call SubmitFactTable.
+ *
+ * @param request CreateFactTableRequest
+ * @return CreateFactTableResponse
+ */
+CreateFactTableResponse Client::createFactTable(const CreateFactTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createFactTableWithOptions(request, runtime);
 }
 
 /**
@@ -2443,7 +2905,7 @@ CreateKgRelationResponse Client::createKgRelation(const CreateKgRelationRequest 
 }
 
 /**
- * @summary Backfills data in list mode or massive mode. Take note of the following items: 1. Data backfill instances are generated and run, which affects the data output of related tables. 2. Nodes are run, which incurs computing and storage costs.
+ * @summary Creates a general data backfill task that supports list mode and massive mode. This operation generates data backfill instances that may affect the data output of related tables and runs nodes that incur computing and storage costs.
  *
  * @param tmpReq CreateNodeSupplementRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2494,7 +2956,7 @@ CreateNodeSupplementResponse Client::createNodeSupplementWithOptions(const Creat
 }
 
 /**
- * @summary Backfills data in list mode or massive mode. Take note of the following items: 1. Data backfill instances are generated and run, which affects the data output of related tables. 2. Nodes are run, which incurs computing and storage costs.
+ * @summary Creates a general data backfill task that supports list mode and massive mode. This operation generates data backfill instances that may affect the data output of related tables and runs nodes that incur computing and storage costs.
  *
  * @param request CreateNodeSupplementRequest
  * @return CreateNodeSupplementResponse
@@ -3863,6 +4325,68 @@ DeleteAdHocFileResponse Client::deleteAdHocFile(const DeleteAdHocFileRequest &re
 }
 
 /**
+ * @summary Deletes an atomic metric. Available since version 6.5.0.
+ *
+ * @description Deletes the draft and submitted versions of a specified atomic metric. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to native and derived atomic metrics. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.
+ *
+ * @param request DeleteAtomicIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteAtomicIndexResponse
+ */
+DeleteAtomicIndexResponse Client::deleteAtomicIndexWithOptions(const DeleteAtomicIndexRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAtomicIndexId()) {
+    query["AtomicIndexId"] = request.getAtomicIndexId();
+  }
+
+  if (!!request.hasDeleteComment()) {
+    query["DeleteComment"] = request.getDeleteComment();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteAtomicIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteAtomicIndexResponse>();
+}
+
+/**
+ * @summary Deletes an atomic metric. Available since version 6.5.0.
+ *
+ * @description Deletes the draft and submitted versions of a specified atomic metric. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to native and derived atomic metrics. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.
+ *
+ * @param request DeleteAtomicIndexRequest
+ * @return DeleteAtomicIndexResponse
+ */
+DeleteAtomicIndexResponse Client::deleteAtomicIndex(const DeleteAtomicIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteAtomicIndexWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes an offline computing task. If the task is not offline, you must take it offline before deleting it.
  *
  * @param tmpReq DeleteBatchTaskRequest
@@ -3918,6 +4442,68 @@ DeleteBatchTaskResponse Client::deleteBatchTaskWithOptions(const DeleteBatchTask
 DeleteBatchTaskResponse Client::deleteBatchTask(const DeleteBatchTaskRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteBatchTaskWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a business filter. Available since version 6.5.0.
+ *
+ * @description Deletes the draft and submitted versions of a specified business filter. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to basic and composite business filters. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.
+ *
+ * @param request DeleteBizConditionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteBizConditionResponse
+ */
+DeleteBizConditionResponse Client::deleteBizConditionWithOptions(const DeleteBizConditionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBizConditionId()) {
+    query["BizConditionId"] = request.getBizConditionId();
+  }
+
+  if (!!request.hasDeleteComment()) {
+    query["DeleteComment"] = request.getDeleteComment();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteBizCondition"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteBizConditionResponse>();
+}
+
+/**
+ * @summary Deletes a business filter. Available since version 6.5.0.
+ *
+ * @description Deletes the draft and submitted versions of a specified business filter. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to basic and composite business filters. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.
+ *
+ * @param request DeleteBizConditionRequest
+ * @return DeleteBizConditionResponse
+ */
+DeleteBizConditionResponse Client::deleteBizCondition(const DeleteBizConditionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteBizConditionWithOptions(request, runtime);
 }
 
 /**
@@ -4241,7 +4827,7 @@ DeleteDataDomainResponse Client::deleteDataDomain(const DeleteDataDomainRequest 
 }
 
 /**
- * @summary Deletes a data service application. Only super administrators, system administrators, or application owners can perform this operation. Release version: v6.0.0.
+ * @summary Deletes a data service application. Only super administrators, system administrators, or application owners can perform this operation. Online version: v6.0.0.
  *
  * @param request DeleteDataServiceAppRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4280,7 +4866,7 @@ DeleteDataServiceAppResponse Client::deleteDataServiceAppWithOptions(const Delet
 }
 
 /**
- * @summary Deletes a data service application. Only super administrators, system administrators, or application owners can perform this operation. Release version: v6.0.0.
+ * @summary Deletes a data service application. Only super administrators, system administrators, or application owners can perform this operation. Online version: v6.0.0.
  *
  * @param request DeleteDataServiceAppRequest
  * @return DeleteDataServiceAppResponse
@@ -4453,6 +5039,134 @@ DeleteDatasetResponse Client::deleteDataset(const DeleteDatasetRequest &request)
 }
 
 /**
+ * @summary Deletes derived metrics. Available since v6.5.0.
+ *
+ * @description Deletes the draft and submitted versions of the specified derived metrics. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target IDs and downstream impacts before proceeding. You can process multiple derived metrics in the same project at a time, but registered and attached metrics are not supported. Check the results of each item based on the ModelId in the returned details. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later and do not initiate the operation repeatedly.
+ *
+ * @param tmpReq DeleteDerivedIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteDerivedIndexResponse
+ */
+DeleteDerivedIndexResponse Client::deleteDerivedIndexWithOptions(const DeleteDerivedIndexRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  DeleteDerivedIndexShrinkRequest request = DeleteDerivedIndexShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "DeleteDerivedIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteDerivedIndexResponse>();
+}
+
+/**
+ * @summary Deletes derived metrics. Available since v6.5.0.
+ *
+ * @description Deletes the draft and submitted versions of the specified derived metrics. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target IDs and downstream impacts before proceeding. You can process multiple derived metrics in the same project at a time, but registered and attached metrics are not supported. Check the results of each item based on the ModelId in the returned details. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later and do not initiate the operation repeatedly.
+ *
+ * @param request DeleteDerivedIndexRequest
+ * @return DeleteDerivedIndexResponse
+ */
+DeleteDerivedIndexResponse Client::deleteDerivedIndex(const DeleteDerivedIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteDerivedIndexWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a dimension table. Available since v6.5.0.
+ *
+ * @description Deletes the draft and submitted versions of a specified dimension table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to common, enumeration, and virtual dimensions. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.
+ *
+ * @param request DeleteDimTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteDimTableResponse
+ */
+DeleteDimTableResponse Client::deleteDimTableWithOptions(const DeleteDimTableRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDeleteComment()) {
+    query["DeleteComment"] = request.getDeleteComment();
+  }
+
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteDimTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteDimTableResponse>();
+}
+
+/**
+ * @summary Deletes a dimension table. Available since v6.5.0.
+ *
+ * @description Deletes the draft and submitted versions of a specified dimension table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to common, enumeration, and virtual dimensions. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.
+ *
+ * @param request DeleteDimTableRequest
+ * @return DeleteDimTableResponse
+ */
+DeleteDimTableResponse Client::deleteDimTable(const DeleteDimTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteDimTableWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes a folder in the menu tree.
  *
  * @param request DeleteDirectoryRequest
@@ -4504,6 +5218,68 @@ DeleteDirectoryResponse Client::deleteDirectoryWithOptions(const DeleteDirectory
 DeleteDirectoryResponse Client::deleteDirectory(const DeleteDirectoryRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteDirectoryWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a fact table. Available since v6.5.0.
+ *
+ * @description Deletes the draft and submitted versions of a specified fact table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Confirm the target ID and downstream impacts before proceeding. This operation applies to logical fact tables. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later instead of initiating the operation repeatedly.
+ *
+ * @param request DeleteFactTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteFactTableResponse
+ */
+DeleteFactTableResponse Client::deleteFactTableWithOptions(const DeleteFactTableRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDeleteComment()) {
+    query["DeleteComment"] = request.getDeleteComment();
+  }
+
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteFactTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteFactTableResponse>();
+}
+
+/**
+ * @summary Deletes a fact table. Available since v6.5.0.
+ *
+ * @description Deletes the draft and submitted versions of a specified fact table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Confirm the target ID and downstream impacts before proceeding. This operation applies to logical fact tables. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later instead of initiating the operation repeatedly.
+ *
+ * @param request DeleteFactTableRequest
+ * @return DeleteFactTableResponse
+ */
+DeleteFactTableResponse Client::deleteFactTable(const DeleteFactTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteFactTableWithOptions(request, runtime);
 }
 
 /**
@@ -5693,6 +6469,68 @@ DeleteStandardWordRootResponse Client::deleteStandardWordRoot(const DeleteStanda
 }
 
 /**
+ * @summary Deletes an aggregate table. Available since v6.5.0.
+ *
+ * @description Deletes the draft and submitted versions of a specified aggregate table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impact before proceeding. Use ListSummaryTables or GetSummaryTable to confirm the ProjectId and ModelId. A successful call only indicates that the request is accepted. Pass the Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operating user, and ProjectId to query the result. If the status is RUNNING, query again later and do not repeat the operation.
+ *
+ * @param request DeleteSummaryTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteSummaryTableResponse
+ */
+DeleteSummaryTableResponse Client::deleteSummaryTableWithOptions(const DeleteSummaryTableRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDeleteComment()) {
+    query["DeleteComment"] = request.getDeleteComment();
+  }
+
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteSummaryTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteSummaryTableResponse>();
+}
+
+/**
+ * @summary Deletes an aggregate table. Available since v6.5.0.
+ *
+ * @description Deletes the draft and submitted versions of a specified aggregate table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impact before proceeding. Use ListSummaryTables or GetSummaryTable to confirm the ProjectId and ModelId. A successful call only indicates that the request is accepted. Pass the Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operating user, and ProjectId to query the result. If the status is RUNNING, query again later and do not repeat the operation.
+ *
+ * @param request DeleteSummaryTableRequest
+ * @return DeleteSummaryTableResponse
+ */
+DeleteSummaryTableResponse Client::deleteSummaryTable(const DeleteSummaryTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteSummaryTableWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes a custom function.
  *
  * @param request DeleteUdfRequest
@@ -5983,7 +6821,7 @@ ExecuteAdHocTaskResponse Client::executeAdHocTask(const ExecuteAdHocTaskRequest 
 }
 
 /**
- * @summary Executes a DDL statement: creates a table on a data source based on the specified data source identifier and DDL statement.
+ * @summary Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lake table format.
  *
  * @param tmpReq ExecuteDDLRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6034,7 +6872,7 @@ ExecuteDDLResponse Client::executeDDLWithOptions(const ExecuteDDLRequest &tmpReq
 }
 
 /**
- * @summary Executes a DDL statement: creates a table on a data source based on the specified data source identifier and DDL statement.
+ * @summary Executes a table creation statement on a data source or compute source in a specified environment, allowing you to specify the execution engine and lake table format.
  *
  * @param request ExecuteDDLRequest
  * @return ExecuteDDLResponse
@@ -8635,6 +9473,68 @@ GetDatasetResponse Client::getDataset(const GetDatasetRequest &request) {
 }
 
 /**
+ * @summary Queries the optional configurations for a derived metric. Release version: v6.5.0.
+ *
+ * @description Before creating a derived metric, query the available sources, business conditions, and dimension paths based on a submitted atomic metric and a statistical period. A native atomic metric returns itself, while a derived atomic metric can return multiple deduplicated sources. Place the input parameters AtomicIndexId and StatPeriodId in each Items element of BatchCreateDerivedIndexes, and then configure the conditions and dimensions by using the AtomicIndexId of each source in Data.Parents. Re-query after changing the statistical period or atomic metric.
+ *
+ * @param request GetDerivedIndexOptionsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetDerivedIndexOptionsResponse
+ */
+GetDerivedIndexOptionsResponse Client::getDerivedIndexOptionsWithOptions(const GetDerivedIndexOptionsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAtomicIndexId()) {
+    query["AtomicIndexId"] = request.getAtomicIndexId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasStatPeriodId()) {
+    query["StatPeriodId"] = request.getStatPeriodId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetDerivedIndexOptions"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetDerivedIndexOptionsResponse>();
+}
+
+/**
+ * @summary Queries the optional configurations for a derived metric. Release version: v6.5.0.
+ *
+ * @description Before creating a derived metric, query the available sources, business conditions, and dimension paths based on a submitted atomic metric and a statistical period. A native atomic metric returns itself, while a derived atomic metric can return multiple deduplicated sources. Place the input parameters AtomicIndexId and StatPeriodId in each Items element of BatchCreateDerivedIndexes, and then configure the conditions and dimensions by using the AtomicIndexId of each source in Data.Parents. Re-query after changing the statistical period or atomic metric.
+ *
+ * @param request GetDerivedIndexOptionsRequest
+ * @return GetDerivedIndexOptionsResponse
+ */
+GetDerivedIndexOptionsResponse Client::getDerivedIndexOptions(const GetDerivedIndexOptionsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getDerivedIndexOptionsWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the upstream dependencies of a development object.
  *
  * @param request GetDevObjectDependencyRequest
@@ -9456,6 +10356,64 @@ GetLlmModelProvidersResponse Client::getLlmModelProvidersWithOptions(const GetLl
 GetLlmModelProvidersResponse Client::getLlmModelProviders(const GetLlmModelProvidersRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getLlmModelProvidersWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the results of asynchronous modeling operations. Released in version 6.5.0.
+ *
+ * @description Tracks modeling submissions, offline operations, or deletions. Use the tenant ID, operating user ID, and ProjectId from when the operation was initiated, and pass the returned Data.SubmissionId exactly as is. Check whether the request is successful before checking Data.Status. If the status is RUNNING, requery using the same credential later. If the status is WAITING_APPROVAL, wait for approval. If the status is INTERRUPTED, resolve the issues in the details first. For terminal states, check Data.Items item by item to avoid duplicate operations on successful objects. If the submission is successful and PublishRequired is true, you must also publish it separately.
+ *
+ * @param request GetModelAsyncResultRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetModelAsyncResultResponse
+ */
+GetModelAsyncResultResponse Client::getModelAsyncResultWithOptions(const GetModelAsyncResultRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasSubmissionId()) {
+    query["SubmissionId"] = request.getSubmissionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetModelAsyncResult"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetModelAsyncResultResponse>();
+}
+
+/**
+ * @summary Queries the results of asynchronous modeling operations. Released in version 6.5.0.
+ *
+ * @description Tracks modeling submissions, offline operations, or deletions. Use the tenant ID, operating user ID, and ProjectId from when the operation was initiated, and pass the returned Data.SubmissionId exactly as is. Check whether the request is successful before checking Data.Status. If the status is RUNNING, requery using the same credential later. If the status is WAITING_APPROVAL, wait for approval. If the status is INTERRUPTED, resolve the issues in the details first. For terminal states, check Data.Items item by item to avoid duplicate operations on successful objects. If the submission is successful and PublishRequired is true, you must also publish it separately.
+ *
+ * @param request GetModelAsyncResultRequest
+ * @return GetModelAsyncResultResponse
+ */
+GetModelAsyncResultResponse Client::getModelAsyncResult(const GetModelAsyncResultRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getModelAsyncResultWithOptions(request, runtime);
 }
 
 /**
@@ -12389,6 +13347,68 @@ GetStreamTaskResponse Client::getStreamTask(const GetStreamTaskRequest &request)
 }
 
 /**
+ * @summary Queries an aggregate table. Available since version 6.5.0.
+ *
+ * @description Queries the current working version of an aggregate table in a specified environment, including the project, statistical granularity, primary key, partitions, and physical fields. Use the BizUnitId and ModelId returned by ListSummaryTables, and keep the same Env as the list query. You do not need to provide ProjectId or QueryDraft.
+ *
+ * @param request GetSummaryTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetSummaryTableResponse
+ */
+GetSummaryTableResponse Client::getSummaryTableWithOptions(const GetSummaryTableRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBizUnitId()) {
+    query["BizUnitId"] = request.getBizUnitId();
+  }
+
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetSummaryTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetSummaryTableResponse>();
+}
+
+/**
+ * @summary Queries an aggregate table. Available since version 6.5.0.
+ *
+ * @description Queries the current working version of an aggregate table in a specified environment, including the project, statistical granularity, primary key, partitions, and physical fields. Use the BizUnitId and ModelId returned by ListSummaryTables, and keep the same Env as the list query. You do not need to provide ProjectId or QueryDraft.
+ *
+ * @param request GetSummaryTableRequest
+ * @return GetSummaryTableResponse
+ */
+GetSummaryTableResponse Client::getSummaryTable(const GetSummaryTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getSummaryTableWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the dagrun information for all business dates of a data backfill workflow.
  *
  * @param request GetSupplementDagrunRequest
@@ -13443,7 +14463,7 @@ ListAddableRolesResponse Client::listAddableRoles(const ListAddableRolesRequest 
 }
 
 /**
- * @summary Queries the users that can be added to a tenant. Only super administrators and system administrators can invoke this operation. The users must be added to the member list of the Dataphin instance but have not yet been added to the tenant member list.
+ * @summary Queries the users that can be added to a tenant. Only super administrators and system administrators can call this operation. The users must be added to the user member list of the Dataphin instance but have not yet been added to the tenant member list.
  *
  * @param tmpReq ListAddableUsersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13490,7 +14510,7 @@ ListAddableUsersResponse Client::listAddableUsersWithOptions(const ListAddableUs
 }
 
 /**
- * @summary Queries the users that can be added to a tenant. Only super administrators and system administrators can invoke this operation. The users must be added to the member list of the Dataphin instance but have not yet been added to the tenant member list.
+ * @summary Queries the users that can be added to a tenant. Only super administrators and system administrators can call this operation. The users must be added to the user member list of the Dataphin instance but have not yet been added to the tenant member list.
  *
  * @param request ListAddableUsersRequest
  * @return ListAddableUsersResponse
@@ -13853,10 +14873,10 @@ ListAssetTopicsResponse Client::listAssetTopics(const ListAssetTopicsRequest &re
 }
 
 /**
- * @summary Queries the specific field list of the APIs that an application has applied for.
+ * @summary Queries the specific field list of APIs applied for by an application.
  *
  * @description ## Request description
- * This API allows you to query the APIs authorized to an application by providing the tenant ID, the AppKey of the data service application, or a keyword of the application name. Pagination is supported. The returned data includes the API ID, name, project, authorization validity period (for development and production environments), permission type, and field lists for production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that pagination parameters are required.
+ * This API allows you to query APIs authorized to an application by providing the tenant ID, AppKey, or keywords of the application name. Paged queries are supported. The returned data includes the API ID, name, associated project, authorization validity periods for the development and production environments, permission type, and field lists for the production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that paging parameters are required.
  *
  * @param tmpReq ListAuthorizedDataServiceApiDetailsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13903,10 +14923,10 @@ ListAuthorizedDataServiceApiDetailsResponse Client::listAuthorizedDataServiceApi
 }
 
 /**
- * @summary Queries the specific field list of the APIs that an application has applied for.
+ * @summary Queries the specific field list of APIs applied for by an application.
  *
  * @description ## Request description
- * This API allows you to query the APIs authorized to an application by providing the tenant ID, the AppKey of the data service application, or a keyword of the application name. Pagination is supported. The returned data includes the API ID, name, project, authorization validity period (for development and production environments), permission type, and field lists for production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that pagination parameters are required.
+ * This API allows you to query APIs authorized to an application by providing the tenant ID, AppKey, or keywords of the application name. Paged queries are supported. The returned data includes the API ID, name, associated project, authorization validity periods for the development and production environments, permission type, and field lists for the production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that paging parameters are required.
  *
  * @param request ListAuthorizedDataServiceApiDetailsRequest
  * @return ListAuthorizedDataServiceApiDetailsResponse
@@ -14939,10 +15959,10 @@ ListDataSourceWithConfigResponse Client::listDataSourceWithConfig(const ListData
 }
 
 /**
- * @summary Performs a conditional query to retrieve the list of datasets in a project. Online version: v6.2.0.
+ * @summary Queries a list of datasets in a project based on specified conditions. Online version: v6.2.0.
  *
  * @description ## Request description
- * This API allows you to retrieve dataset information in a specific project by providing the tenant ID, project ID, and other optional parameters such as keywords and type lists. Paging is supported for paged query. The returned data packets include the basic information of the datasets and their version details. Note that `ProjectId` is required, while other parameters are options, and you can configure the Settings as needed to filter the results.
+ * This API allows you to retrieve dataset information in a specific project by providing the tenant ID, project ID, and other optional parameters such as keywords and type lists. Paged query is supported, and the returned data includes the basic information of the datasets and their version details. Note that `ProjectId` is required, while other parameters are optional and can be set as needed to filter the results.
  *
  * @param tmpReq ListDatasetsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14989,10 +16009,10 @@ ListDatasetsResponse Client::listDatasetsWithOptions(const ListDatasetsRequest &
 }
 
 /**
- * @summary Performs a conditional query to retrieve the list of datasets in a project. Online version: v6.2.0.
+ * @summary Queries a list of datasets in a project based on specified conditions. Online version: v6.2.0.
  *
  * @description ## Request description
- * This API allows you to retrieve dataset information in a specific project by providing the tenant ID, project ID, and other optional parameters such as keywords and type lists. Paging is supported for paged query. The returned data packets include the basic information of the datasets and their version details. Note that `ProjectId` is required, while other parameters are options, and you can configure the Settings as needed to filter the results.
+ * This API allows you to retrieve dataset information in a specific project by providing the tenant ID, project ID, and other optional parameters such as keywords and type lists. Paged query is supported, and the returned data includes the basic information of the datasets and their version details. Note that `ProjectId` is required, while other parameters are optional and can be set as needed to filter the results.
  *
  * @param request ListDatasetsRequest
  * @return ListDatasetsResponse
@@ -15061,10 +16081,10 @@ ListFilesResponse Client::listFiles(const ListFilesRequest &request) {
 }
 
 /**
- * @summary Queries the issue list based on governance types and filter conditions. Available since v6.3.0.
+ * @summary Queries the issue list based on the governance type and filter conditions. Release version: v6.3.0.
  *
  * @description ## Request description
- * This API operation allows you to retrieve dataset information for a specific project by providing the tenant ID, project ID, and other options such as keywords and type lists. It supports paging and paged query. The returned data packet includes the basic information and version details of the datasets. Note that `ProjectId` is required. Other parameters are options and can be configured in Settings to filter the results as needed.
+ * This API operation allows you to retrieve dataset information in a specific project by providing a tenant ID, a project ID, and other options such as keywords and type lists. Paged query and paging are supported. The returned data packet includes the basic information and version details of the datasets. Note that `ProjectId` is required, while other parameters are options and can be specified in the Settings to filter results as needed.
  *
  * @param tmpReq ListGovernObjectsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15111,10 +16131,10 @@ ListGovernObjectsResponse Client::listGovernObjectsWithOptions(const ListGovernO
 }
 
 /**
- * @summary Queries the issue list based on governance types and filter conditions. Available since v6.3.0.
+ * @summary Queries the issue list based on the governance type and filter conditions. Release version: v6.3.0.
  *
  * @description ## Request description
- * This API operation allows you to retrieve dataset information for a specific project by providing the tenant ID, project ID, and other options such as keywords and type lists. It supports paging and paged query. The returned data packet includes the basic information and version details of the datasets. Note that `ProjectId` is required. Other parameters are options and can be configured in Settings to filter the results as needed.
+ * This API operation allows you to retrieve dataset information in a specific project by providing a tenant ID, a project ID, and other options such as keywords and type lists. Paged query and paging are supported. The returned data packet includes the basic information and version details of the datasets. Note that `ProjectId` is required, while other parameters are options and can be specified in the Settings to filter results as needed.
  *
  * @param request ListGovernObjectsRequest
  * @return ListGovernObjectsResponse
@@ -15365,6 +16385,76 @@ ListKgRelationResponse Client::listKgRelation(const ListKgRelationRequest &reque
 }
 
 /**
+ * @summary Performs a paged query on logical tables with paging. Online version: v6.5.0.
+ *
+ * @description Searches for dimension tables and fact tables that you have permissions to access within a project by page. To search by name, pass Query.Keyword, and then select GetDimTable or GetFactTable based on the returned TableType. Pass the original ProjectId, Env, and the ModelId of each row to the detail API. To read a recently saved draft, pass QueryDraft=true to the detail API. For aggregate tables, use ListSummaryTables.
+ *
+ * @param tmpReq ListLogicalTablesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListLogicalTablesResponse
+ */
+ListLogicalTablesResponse Client::listLogicalTablesWithOptions(const ListLogicalTablesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListLogicalTablesShrinkRequest request = ListLogicalTablesShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasQuery()) {
+    request.setQueryShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getQuery(), "Query", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasQueryShrink()) {
+    body["Query"] = request.getQueryShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "ListLogicalTables"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListLogicalTablesResponse>();
+}
+
+/**
+ * @summary Performs a paged query on logical tables with paging. Online version: v6.5.0.
+ *
+ * @description Searches for dimension tables and fact tables that you have permissions to access within a project by page. To search by name, pass Query.Keyword, and then select GetDimTable or GetFactTable based on the returned TableType. Pass the original ProjectId, Env, and the ModelId of each row to the detail API. To read a recently saved draft, pass QueryDraft=true to the detail API. For aggregate tables, use ListSummaryTables.
+ *
+ * @param request ListLogicalTablesRequest
+ * @return ListLogicalTablesResponse
+ */
+ListLogicalTablesResponse Client::listLogicalTables(const ListLogicalTablesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listLogicalTablesWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the downstream of a node. The query results can be used as a data reference when you create a data backfill workflow.
  *
  * @param tmpReq ListNodeDownStreamRequest
@@ -15547,7 +16637,7 @@ ListOperationRecordResponse Client::listOperationRecord(const ListOperationRecor
 }
 
 /**
- * @summary Queries a list of tasks, including offline integration, real-time integration, and unstructured workflows (data ingestion, offline workflows, and real-time workflows). Supports multi-dimensional filtering by directory, keyword, task type, submit status, schedule type, owner, tag, and creator, and returns paginated results.
+ * @summary Queries a list of tasks, including offline integration, real-time integration, and unstructured workflows such as data ingestion, offline workflows, and real-time workflows. Supports filtering by directory, keyword, task type, submit status, schedule type, owner, tag, and creator. Returns paginated results.
  *
  * @param tmpReq ListPipelinesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15602,7 +16692,7 @@ ListPipelinesResponse Client::listPipelinesWithOptions(const ListPipelinesReques
 }
 
 /**
- * @summary Queries a list of tasks, including offline integration, real-time integration, and unstructured workflows (data ingestion, offline workflows, and real-time workflows). Supports multi-dimensional filtering by directory, keyword, task type, submit status, schedule type, owner, tag, and creator, and returns paginated results.
+ * @summary Queries a list of tasks, including offline integration, real-time integration, and unstructured workflows such as data ingestion, offline workflows, and real-time workflows. Supports filtering by directory, keyword, task type, submit status, schedule type, owner, tag, and creator. Returns paginated results.
  *
  * @param request ListPipelinesRequest
  * @return ListPipelinesResponse
@@ -16885,6 +17975,68 @@ ListStandardsResponse Client::listStandards(const ListStandardsRequest &request)
 }
 
 /**
+ * @summary Performs a paging query on statistical periods. Online version: v6.5.0.
+ *
+ * @description Performs a paging query on the statistical periods of the current tenant and returns them in ascending order of statistical period ID. Use Query.Keyword to match the English or Chinese name. After selecting a period, pass StatPeriodId along with the submitted AtomicIndexId to GetDerivedIndexOptions, and use the same pair of IDs when creating a derived metric.
+ *
+ * @param tmpReq ListStatPeriodsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListStatPeriodsResponse
+ */
+ListStatPeriodsResponse Client::listStatPeriodsWithOptions(const ListStatPeriodsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListStatPeriodsShrinkRequest request = ListStatPeriodsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasQuery()) {
+    request.setQueryShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getQuery(), "Query", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  json body = {};
+  if (!!request.hasQueryShrink()) {
+    body["Query"] = request.getQueryShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "ListStatPeriods"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListStatPeriodsResponse>();
+}
+
+/**
+ * @summary Performs a paging query on statistical periods. Online version: v6.5.0.
+ *
+ * @description Performs a paging query on the statistical periods of the current tenant and returns them in ascending order of statistical period ID. Use Query.Keyword to match the English or Chinese name. After selecting a period, pass StatPeriodId along with the submitted AtomicIndexId to GetDerivedIndexOptions, and use the same pair of IDs when creating a derived metric.
+ *
+ * @param request ListStatPeriodsRequest
+ * @return ListStatPeriodsResponse
+ */
+ListStatPeriodsResponse Client::listStatPeriods(const ListStatPeriodsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listStatPeriodsWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves a list of historical running instances for a real-time task. Available since v6.4.0.
  *
  * @description Retrieves the list of historical running instances for a real-time task in the production environment.
@@ -17237,6 +18389,76 @@ ListSubmitRecordsResponse Client::listSubmitRecords(const ListSubmitRecordsReque
 }
 
 /**
+ * @summary Performs a paging query on aggregate tables. Online version: v6.5.0.
+ *
+ * @description Performs a paging query on aggregate tables that you have permissions to view by business unit and environment. You can narrow down the scope by using Query.Keyword or Query.PeriodTypes. To query details, pass the BizUnitId, ModelId, and original Env of the current row to GetSummaryTable. To take the table offline or delete it, use the ProjectId and ModelId of the row.
+ *
+ * @param tmpReq ListSummaryTablesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListSummaryTablesResponse
+ */
+ListSummaryTablesResponse Client::listSummaryTablesWithOptions(const ListSummaryTablesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListSummaryTablesShrinkRequest request = ListSummaryTablesShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasQuery()) {
+    request.setQueryShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getQuery(), "Query", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizUnitId()) {
+    query["BizUnitId"] = request.getBizUnitId();
+  }
+
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  json body = {};
+  if (!!request.hasQueryShrink()) {
+    body["Query"] = request.getQueryShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "ListSummaryTables"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListSummaryTablesResponse>();
+}
+
+/**
+ * @summary Performs a paging query on aggregate tables. Online version: v6.5.0.
+ *
+ * @description Performs a paging query on aggregate tables that you have permissions to view by business unit and environment. You can narrow down the scope by using Query.Keyword or Query.PeriodTypes. To query details, pass the BizUnitId, ModelId, and original Env of the current row to GetSummaryTable. To take the table offline or delete it, use the ProjectId and ModelId of the row.
+ *
+ * @param request ListSummaryTablesRequest
+ * @return ListSummaryTablesResponse
+ */
+ListSummaryTablesResponse Client::listSummaryTables(const ListSummaryTablesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listSummaryTablesWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the metadata of asset tables through paging. Online version: v5.4.2.
  *
  * @param tmpReq ListTablesRequest
@@ -17583,7 +18805,7 @@ ListUserProjectsResponse Client::listUserProjects(const ListUserProjectsRequest 
 }
 
 /**
- * @summary Performs a paged query for paging the user list. Online version: v6.4.0.
+ * @summary Performs a paging query on the user list. Online version: v6.4.0.
  *
  * @param tmpReq ListUsersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17630,7 +18852,7 @@ ListUsersResponse Client::listUsersWithOptions(const ListUsersRequest &tmpReq, c
 }
 
 /**
- * @summary Performs a paged query for paging the user list. Online version: v6.4.0.
+ * @summary Performs a paging query on the user list. Online version: v6.4.0.
  *
  * @param request ListUsersRequest
  * @return ListUsersResponse
@@ -17638,6 +18860,68 @@ ListUsersResponse Client::listUsersWithOptions(const ListUsersRequest &tmpReq, c
 ListUsersResponse Client::listUsers(const ListUsersRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listUsersWithOptions(request, runtime);
+}
+
+/**
+ * @summary Takes an atomic metric offline. Introduced in v6.5.0.
+ *
+ * @description Takes a submitted atomic metric offline. You cannot take an atomic metric offline if it only has a draft. This operation applies to native and derived atomic metrics. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+ *
+ * @param request OfflineAtomicIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return OfflineAtomicIndexResponse
+ */
+OfflineAtomicIndexResponse Client::offlineAtomicIndexWithOptions(const OfflineAtomicIndexRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAtomicIndexId()) {
+    query["AtomicIndexId"] = request.getAtomicIndexId();
+  }
+
+  if (!!request.hasOfflineComment()) {
+    query["OfflineComment"] = request.getOfflineComment();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "OfflineAtomicIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<OfflineAtomicIndexResponse>();
+}
+
+/**
+ * @summary Takes an atomic metric offline. Introduced in v6.5.0.
+ *
+ * @description Takes a submitted atomic metric offline. You cannot take an atomic metric offline if it only has a draft. This operation applies to native and derived atomic metrics. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+ *
+ * @param request OfflineAtomicIndexRequest
+ * @return OfflineAtomicIndexResponse
+ */
+OfflineAtomicIndexResponse Client::offlineAtomicIndex(const OfflineAtomicIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return offlineAtomicIndexWithOptions(request, runtime);
 }
 
 /**
@@ -17699,6 +18983,68 @@ OfflineBatchTaskResponse Client::offlineBatchTask(const OfflineBatchTaskRequest 
 }
 
 /**
+ * @summary Takes a business condition offline. Available since version 6.5.0.
+ *
+ * @description Takes a submitted business condition offline. A business condition cannot be taken offline if it only has a draft. This operation applies to basic and composite business conditions. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to GetModelAsyncResult, along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+ *
+ * @param request OfflineBizConditionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return OfflineBizConditionResponse
+ */
+OfflineBizConditionResponse Client::offlineBizConditionWithOptions(const OfflineBizConditionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBizConditionId()) {
+    query["BizConditionId"] = request.getBizConditionId();
+  }
+
+  if (!!request.hasOfflineComment()) {
+    query["OfflineComment"] = request.getOfflineComment();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "OfflineBizCondition"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<OfflineBizConditionResponse>();
+}
+
+/**
+ * @summary Takes a business condition offline. Available since version 6.5.0.
+ *
+ * @description Takes a submitted business condition offline. A business condition cannot be taken offline if it only has a draft. This operation applies to basic and composite business conditions. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to GetModelAsyncResult, along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+ *
+ * @param request OfflineBizConditionRequest
+ * @return OfflineBizConditionResponse
+ */
+OfflineBizConditionResponse Client::offlineBizCondition(const OfflineBizConditionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return offlineBizConditionWithOptions(request, runtime);
+}
+
+/**
  * @summary Takes a business entity offline.
  *
  * @param tmpReq OfflineBizEntityRequest
@@ -17754,6 +19100,196 @@ OfflineBizEntityResponse Client::offlineBizEntityWithOptions(const OfflineBizEnt
 OfflineBizEntityResponse Client::offlineBizEntity(const OfflineBizEntityRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return offlineBizEntityWithOptions(request, runtime);
+}
+
+/**
+ * @summary Takes derived metrics offline. Released in version v6.5.0.
+ *
+ * @description Takes submitted derived metrics offline. Derived metrics that exist only as drafts cannot be taken offline. You can take multiple derived metrics in the same project offline at a time. Registered and mounted metrics are not supported. Check the results of each item based on the ModelId returned in the details. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operation user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+ *
+ * @param tmpReq OfflineDerivedIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return OfflineDerivedIndexResponse
+ */
+OfflineDerivedIndexResponse Client::offlineDerivedIndexWithOptions(const OfflineDerivedIndexRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  OfflineDerivedIndexShrinkRequest request = OfflineDerivedIndexShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "OfflineDerivedIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<OfflineDerivedIndexResponse>();
+}
+
+/**
+ * @summary Takes derived metrics offline. Released in version v6.5.0.
+ *
+ * @description Takes submitted derived metrics offline. Derived metrics that exist only as drafts cannot be taken offline. You can take multiple derived metrics in the same project offline at a time. Registered and mounted metrics are not supported. Check the results of each item based on the ModelId returned in the details. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operation user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+ *
+ * @param request OfflineDerivedIndexRequest
+ * @return OfflineDerivedIndexResponse
+ */
+OfflineDerivedIndexResponse Client::offlineDerivedIndex(const OfflineDerivedIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return offlineDerivedIndexWithOptions(request, runtime);
+}
+
+/**
+ * @summary Takes a dimension table offline. Available since v6.5.0.
+ *
+ * @description Takes a submitted dimension table offline. A dimension table cannot be taken offline if it only has a draft. This operation applies to common, enumeration, and virtual dimensions. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query the result again later. Do not initiate the operation repeatedly.
+ *
+ * @param request OfflineDimTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return OfflineDimTableResponse
+ */
+OfflineDimTableResponse Client::offlineDimTableWithOptions(const OfflineDimTableRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOfflineComment()) {
+    query["OfflineComment"] = request.getOfflineComment();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "OfflineDimTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<OfflineDimTableResponse>();
+}
+
+/**
+ * @summary Takes a dimension table offline. Available since v6.5.0.
+ *
+ * @description Takes a submitted dimension table offline. A dimension table cannot be taken offline if it only has a draft. This operation applies to common, enumeration, and virtual dimensions. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query the result again later. Do not initiate the operation repeatedly.
+ *
+ * @param request OfflineDimTableRequest
+ * @return OfflineDimTableResponse
+ */
+OfflineDimTableResponse Client::offlineDimTable(const OfflineDimTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return offlineDimTableWithOptions(request, runtime);
+}
+
+/**
+ * @summary 下线事实表
+ *
+ * @description 下线已提交的事实表。仅有草稿时不能下线。适用于事实逻辑表。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+ *
+ * @param request OfflineFactTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return OfflineFactTableResponse
+ */
+OfflineFactTableResponse Client::offlineFactTableWithOptions(const OfflineFactTableRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOfflineComment()) {
+    query["OfflineComment"] = request.getOfflineComment();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "OfflineFactTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<OfflineFactTableResponse>();
+}
+
+/**
+ * @summary 下线事实表
+ *
+ * @description 下线已提交的事实表。仅有草稿时不能下线。适用于事实逻辑表。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+ *
+ * @param request OfflineFactTableRequest
+ * @return OfflineFactTableResponse
+ */
+OfflineFactTableResponse Client::offlineFactTable(const OfflineFactTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return offlineFactTableWithOptions(request, runtime);
 }
 
 /**
@@ -17947,6 +19483,68 @@ OfflineStandardResponse Client::offlineStandard(const OfflineStandardRequest &re
 }
 
 /**
+ * @summary Takes an aggregate table offline. Available since v6.5.0.
+ *
+ * @description Takes a submitted aggregate table offline. An aggregate table cannot be taken offline if it only has a draft. Use ListSummaryTables or GetSummaryTable to confirm the ProjectId and ModelId first. A successful call only indicates that the request is accepted. Pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operating user, and ProjectId to query the result. If the status is RUNNING, query again later and do not repeat the operation.
+ *
+ * @param request OfflineSummaryTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return OfflineSummaryTableResponse
+ */
+OfflineSummaryTableResponse Client::offlineSummaryTableWithOptions(const OfflineSummaryTableRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOfflineComment()) {
+    query["OfflineComment"] = request.getOfflineComment();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "OfflineSummaryTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<OfflineSummaryTableResponse>();
+}
+
+/**
+ * @summary Takes an aggregate table offline. Available since v6.5.0.
+ *
+ * @description Takes a submitted aggregate table offline. An aggregate table cannot be taken offline if it only has a draft. Use ListSummaryTables or GetSummaryTable to confirm the ProjectId and ModelId first. A successful call only indicates that the request is accepted. Pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operating user, and ProjectId to query the result. If the status is RUNNING, query again later and do not repeat the operation.
+ *
+ * @param request OfflineSummaryTableRequest
+ * @return OfflineSummaryTableResponse
+ */
+OfflineSummaryTableResponse Client::offlineSummaryTable(const OfflineSummaryTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return offlineSummaryTableWithOptions(request, runtime);
+}
+
+/**
  * @summary Brings a business entity online.
  *
  * @param tmpReq OnlineBizEntityRequest
@@ -18125,7 +19723,65 @@ ParseBatchTaskDependencyResponse Client::parseBatchTaskDependency(const ParseBat
 }
 
 /**
- * @summary Pauses the scheduling of physical nodes. This pauses node scheduling and prevents downstream nodes from being triggered. Currently, only offline code nodes and integration nodes are supported.
+ * @summary Resolves the upstream dependencies of a logical table. Release version: v6.5.0.
+ *
+ * @description Resolves the scheduling dependencies of the current working version of a common dimension table or fact table. Save the source and field mappings before passing ProjectId and ModelId. This operation is read-only. It does not save data or automatically attach a root node. Save Data.UpstreamNodes as Command.Schedule.UpstreamNodes in UpdateDimTable or UpdateFactTable. If the result is empty, verify that no upstream dependencies exist. If a root node must be attached and Data.RootNode has a value, pass [Data.RootNode]. Do not directly write an empty array back to a table that already has dependencies.
+ *
+ * @param request ParseLogicalTableDependencyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ParseLogicalTableDependencyResponse
+ */
+ParseLogicalTableDependencyResponse Client::parseLogicalTableDependencyWithOptions(const ParseLogicalTableDependencyRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ParseLogicalTableDependency"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ParseLogicalTableDependencyResponse>();
+}
+
+/**
+ * @summary Resolves the upstream dependencies of a logical table. Release version: v6.5.0.
+ *
+ * @description Resolves the scheduling dependencies of the current working version of a common dimension table or fact table. Save the source and field mappings before passing ProjectId and ModelId. This operation is read-only. It does not save data or automatically attach a root node. Save Data.UpstreamNodes as Command.Schedule.UpstreamNodes in UpdateDimTable or UpdateFactTable. If the result is empty, verify that no upstream dependencies exist. If a root node must be attached and Data.RootNode has a value, pass [Data.RootNode]. Do not directly write an empty array back to a table that already has dependencies.
+ *
+ * @param request ParseLogicalTableDependencyRequest
+ * @return ParseLogicalTableDependencyResponse
+ */
+ParseLogicalTableDependencyResponse Client::parseLogicalTableDependency(const ParseLogicalTableDependencyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return parseLogicalTableDependencyWithOptions(request, runtime);
+}
+
+/**
+ * @summary Pauses the scheduling of physical nodes. This suspends node scheduling and prevents downstream nodes from being triggered. Currently, only offline code nodes and integration nodes are supported.
  *
  * @param tmpReq PausePhysicalNodeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18176,7 +19832,7 @@ PausePhysicalNodeResponse Client::pausePhysicalNodeWithOptions(const PausePhysic
 }
 
 /**
- * @summary Pauses the scheduling of physical nodes. This pauses node scheduling and prevents downstream nodes from being triggered. Currently, only offline code nodes and integration nodes are supported.
+ * @summary Pauses the scheduling of physical nodes. This suspends node scheduling and prevents downstream nodes from being triggered. Currently, only offline code nodes and integration nodes are supported.
  *
  * @param request PausePhysicalNodeRequest
  * @return PausePhysicalNodeResponse
@@ -19615,6 +21271,68 @@ SubmitAssetsOnShelveResponse Client::submitAssetsOnShelve(const SubmitAssetsOnSh
 }
 
 /**
+ * @summary Submits an atomic metric. Released in version v6.5.0.
+ *
+ * @description Submits the current draft of an atomic metric. This operation applies to native and derived atomic metrics. After a successful submission, check the PublishRequired field. If the value is true, you must publish the metric separately. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+ *
+ * @param request SubmitAtomicIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitAtomicIndexResponse
+ */
+SubmitAtomicIndexResponse Client::submitAtomicIndexWithOptions(const SubmitAtomicIndexRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAtomicIndexId()) {
+    query["AtomicIndexId"] = request.getAtomicIndexId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasSubmitComment()) {
+    query["SubmitComment"] = request.getSubmitComment();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SubmitAtomicIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitAtomicIndexResponse>();
+}
+
+/**
+ * @summary Submits an atomic metric. Released in version v6.5.0.
+ *
+ * @description Submits the current draft of an atomic metric. This operation applies to native and derived atomic metrics. After a successful submission, check the PublishRequired field. If the value is true, you must publish the metric separately. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.
+ *
+ * @param request SubmitAtomicIndexRequest
+ * @return SubmitAtomicIndexResponse
+ */
+SubmitAtomicIndexResponse Client::submitAtomicIndex(const SubmitAtomicIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return submitAtomicIndexWithOptions(request, runtime);
+}
+
+/**
  * @summary Submits an offline computing task.
  *
  * @param tmpReq SubmitBatchTaskRequest
@@ -19732,6 +21450,258 @@ SubmitBatchTemplateResponse Client::submitBatchTemplateWithOptions(const SubmitB
 SubmitBatchTemplateResponse Client::submitBatchTemplate(const SubmitBatchTemplateRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return submitBatchTemplateWithOptions(request, runtime);
+}
+
+/**
+ * @summary Submits a business filter. Released in version 6.5.0.
+ *
+ * @description Submits the current draft of a business filter. This operation applies to basic and composite business filters. After a successful submission, check the PublishRequired field. If the value is true, you must publish the filter separately. A successful call only indicates that the request is accepted. To query the result, pass the original ProjectId, tenant ID, operator ID, and Data.SubmissionId to the GetModelAsyncResult operation. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.
+ *
+ * @param request SubmitBizConditionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitBizConditionResponse
+ */
+SubmitBizConditionResponse Client::submitBizConditionWithOptions(const SubmitBizConditionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBizConditionId()) {
+    query["BizConditionId"] = request.getBizConditionId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasSubmitComment()) {
+    query["SubmitComment"] = request.getSubmitComment();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SubmitBizCondition"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitBizConditionResponse>();
+}
+
+/**
+ * @summary Submits a business filter. Released in version 6.5.0.
+ *
+ * @description Submits the current draft of a business filter. This operation applies to basic and composite business filters. After a successful submission, check the PublishRequired field. If the value is true, you must publish the filter separately. A successful call only indicates that the request is accepted. To query the result, pass the original ProjectId, tenant ID, operator ID, and Data.SubmissionId to the GetModelAsyncResult operation. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.
+ *
+ * @param request SubmitBizConditionRequest
+ * @return SubmitBizConditionResponse
+ */
+SubmitBizConditionResponse Client::submitBizCondition(const SubmitBizConditionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return submitBizConditionWithOptions(request, runtime);
+}
+
+/**
+ * @summary Submits derived metrics. Release version: v6.5.0.
+ *
+ * @description Submits the current draft of derived metrics. You can operate on multiple derived metrics in the same project at a time, but registering and mounting metrics is not supported. Verify each result based on the ModelId returned in the details. After a successful submission, check PublishRequired. If the value is true, you must publish the metrics separately. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId exactly as returned to GetModelAsyncResult, along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later and do not repeatedly initiate the operation.
+ *
+ * @param tmpReq SubmitDerivedIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitDerivedIndexResponse
+ */
+SubmitDerivedIndexResponse Client::submitDerivedIndexWithOptions(const SubmitDerivedIndexRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  SubmitDerivedIndexShrinkRequest request = SubmitDerivedIndexShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "SubmitDerivedIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitDerivedIndexResponse>();
+}
+
+/**
+ * @summary Submits derived metrics. Release version: v6.5.0.
+ *
+ * @description Submits the current draft of derived metrics. You can operate on multiple derived metrics in the same project at a time, but registering and mounting metrics is not supported. Verify each result based on the ModelId returned in the details. After a successful submission, check PublishRequired. If the value is true, you must publish the metrics separately. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId exactly as returned to GetModelAsyncResult, along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later and do not repeatedly initiate the operation.
+ *
+ * @param request SubmitDerivedIndexRequest
+ * @return SubmitDerivedIndexResponse
+ */
+SubmitDerivedIndexResponse Client::submitDerivedIndex(const SubmitDerivedIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return submitDerivedIndexWithOptions(request, runtime);
+}
+
+/**
+ * @summary Submits a dimension table. Available since v6.5.0.
+ *
+ * @description Submits the current draft of a dimension table. This operation applies to common, enumeration, and virtual dimensions. For tables with scheduling, save valid dependencies first. If approval is required, wait for the approval to complete before querying the status. After a successful submission, check the PublishRequired field. If the value is true, you must publish the table separately. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.
+ *
+ * @param request SubmitDimTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitDimTableResponse
+ */
+SubmitDimTableResponse Client::submitDimTableWithOptions(const SubmitDimTableRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasSubmitComment()) {
+    query["SubmitComment"] = request.getSubmitComment();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SubmitDimTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitDimTableResponse>();
+}
+
+/**
+ * @summary Submits a dimension table. Available since v6.5.0.
+ *
+ * @description Submits the current draft of a dimension table. This operation applies to common, enumeration, and virtual dimensions. For tables with scheduling, save valid dependencies first. If approval is required, wait for the approval to complete before querying the status. After a successful submission, check the PublishRequired field. If the value is true, you must publish the table separately. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.
+ *
+ * @param request SubmitDimTableRequest
+ * @return SubmitDimTableResponse
+ */
+SubmitDimTableResponse Client::submitDimTable(const SubmitDimTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return submitDimTableWithOptions(request, runtime);
+}
+
+/**
+ * @summary 提交事实表
+ *
+ * @description 提交事实表的当前草稿。适用于事实逻辑表。有调度的表请先保存有效依赖。若需审批，等待审批完成后再查询。提交成功后检查 PublishRequired，值为 true 时还需另行发布。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+ *
+ * @param request SubmitFactTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubmitFactTableResponse
+ */
+SubmitFactTableResponse Client::submitFactTableWithOptions(const SubmitFactTableRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasSubmitComment()) {
+    query["SubmitComment"] = request.getSubmitComment();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SubmitFactTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubmitFactTableResponse>();
+}
+
+/**
+ * @summary 提交事实表
+ *
+ * @description 提交事实表的当前草稿。适用于事实逻辑表。有调度的表请先保存有效依赖。若需审批，等待审批完成后再查询。提交成功后检查 PublishRequired，值为 true 时还需另行发布。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+ *
+ * @param request SubmitFactTableRequest
+ * @return SubmitFactTableResponse
+ */
+SubmitFactTableResponse Client::submitFactTable(const SubmitFactTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return submitFactTableWithOptions(request, runtime);
 }
 
 /**
@@ -20343,6 +22313,76 @@ UpdateAssetAttributesResponse Client::updateAssetAttributes(const UpdateAssetAtt
 }
 
 /**
+ * @summary Updates the draft of an atomic metric. Release version: v6.5.0.
+ *
+ * @description Saves the draft of a native atomic metric. You can modify the basic information other than the name, or completely replace the Logics configured by time granularity. Omitted fields retain their original values. For derived atomic metrics, use UpdateDerivedAtomicIndex. Call SubmitAtomicIndex after saving.
+ *
+ * @param tmpReq UpdateAtomicIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateAtomicIndexResponse
+ */
+UpdateAtomicIndexResponse Client::updateAtomicIndexWithOptions(const UpdateAtomicIndexRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateAtomicIndexShrinkRequest request = UpdateAtomicIndexShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAtomicIndexId()) {
+    query["AtomicIndexId"] = request.getAtomicIndexId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateAtomicIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateAtomicIndexResponse>();
+}
+
+/**
+ * @summary Updates the draft of an atomic metric. Release version: v6.5.0.
+ *
+ * @description Saves the draft of a native atomic metric. You can modify the basic information other than the name, or completely replace the Logics configured by time granularity. Omitted fields retain their original values. For derived atomic metrics, use UpdateDerivedAtomicIndex. Call SubmitAtomicIndex after saving.
+ *
+ * @param request UpdateAtomicIndexRequest
+ * @return UpdateAtomicIndexResponse
+ */
+UpdateAtomicIndexResponse Client::updateAtomicIndex(const UpdateAtomicIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateAtomicIndexWithOptions(request, runtime);
+}
+
+/**
  * @summary Updates a Basic (single-environment) project. The project name cannot be modified. You must specify the current project name.
  *
  * @param tmpReq UpdateBasicProjectRequest
@@ -20579,6 +22619,76 @@ UpdateBatchTemplateResponse Client::updateBatchTemplate(const UpdateBatchTemplat
 }
 
 /**
+ * @summary Updates a business condition draft. Available since v6.5.0.
+ *
+ * @description Saves a basic business condition draft. You must pass BizEntityId even if you only modify basic information. When adjusting filter logic, pass the complete Logics for each time period. Existing segmented logic cannot be overwritten by this operation. Call SubmitBizCondition after saving.
+ *
+ * @param tmpReq UpdateBizConditionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateBizConditionResponse
+ */
+UpdateBizConditionResponse Client::updateBizConditionWithOptions(const UpdateBizConditionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateBizConditionShrinkRequest request = UpdateBizConditionShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizConditionId()) {
+    query["BizConditionId"] = request.getBizConditionId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateBizCondition"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateBizConditionResponse>();
+}
+
+/**
+ * @summary Updates a business condition draft. Available since v6.5.0.
+ *
+ * @description Saves a basic business condition draft. You must pass BizEntityId even if you only modify basic information. When adjusting filter logic, pass the complete Logics for each time period. Existing segmented logic cannot be overwritten by this operation. Call SubmitBizCondition after saving.
+ *
+ * @param request UpdateBizConditionRequest
+ * @return UpdateBizConditionResponse
+ */
+UpdateBizConditionResponse Client::updateBizCondition(const UpdateBizConditionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateBizConditionWithOptions(request, runtime);
+}
+
+/**
  * @summary Updates a business entity.
  *
  * @param tmpReq UpdateBizEntityRequest
@@ -20750,6 +22860,76 @@ UpdateBizUnitResponse Client::updateBizUnitWithOptions(const UpdateBizUnitReques
 UpdateBizUnitResponse Client::updateBizUnit(const UpdateBizUnitRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateBizUnitWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates a composite business condition draft. Available since version 6.5.0.
+ *
+ * @description Saves a composite business condition draft. You must pass BizEntityId even if you only modify basic information. If you omit Expression, the original combination is retained. If you pass Expression, the entire expression is replaced. This operation cannot overwrite multi-validity period combinations or segmented logic. After saving, call SubmitBizCondition.
+ *
+ * @param tmpReq UpdateCompositeBizConditionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateCompositeBizConditionResponse
+ */
+UpdateCompositeBizConditionResponse Client::updateCompositeBizConditionWithOptions(const UpdateCompositeBizConditionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateCompositeBizConditionShrinkRequest request = UpdateCompositeBizConditionShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizConditionId()) {
+    query["BizConditionId"] = request.getBizConditionId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateCompositeBizCondition"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateCompositeBizConditionResponse>();
+}
+
+/**
+ * @summary Updates a composite business condition draft. Available since version 6.5.0.
+ *
+ * @description Saves a composite business condition draft. You must pass BizEntityId even if you only modify basic information. If you omit Expression, the original combination is retained. If you pass Expression, the entire expression is replaced. This operation cannot overwrite multi-validity period combinations or segmented logic. After saving, call SubmitBizCondition.
+ *
+ * @param request UpdateCompositeBizConditionRequest
+ * @return UpdateCompositeBizConditionResponse
+ */
+UpdateCompositeBizConditionResponse Client::updateCompositeBizCondition(const UpdateCompositeBizConditionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateCompositeBizConditionWithOptions(request, runtime);
 }
 
 /**
@@ -21291,8 +23471,8 @@ UpdateDataSourceConfigResponse Client::updateDataSourceConfig(const UpdateDataSo
  * - This API operation updates the details of an existing dataset in a specific project.
  * - You must specify the `ProjectId` and `UpdateCommand` parameters. The `UpdateCommand` parameter contains the specific fields of the dataset to be updated.
  * - The `Id` field in `UpdateCommand` is required to identify the dataset to be updated.
- * - Other fields such as `Name`, `Type`, and `DataCellId` are optional. Specify them based on your actual requirements.
- * - Version configuration (`VersionConfig`) and real-time metatable configuration (`RealtimeMetaTableConfig`) provide more detailed setting options, including storage paths and table schemas. These are also optional.
+ * - Other fields such as `Name`, `Type`, and `DataCellId` are optional. Specify them as needed.
+ * - `VersionConfig` and `RealtimeMetaTableConfig` provide more detailed configuration options, such as storage paths and table schemas. These are also optional.
  * - Make sure that all provided ID values, such as `ProjectId`, `Id`, and `DataSourceId`, are valid and correctly associated in the system.
  *
  * @param tmpReq UpdateDatasetRequest
@@ -21350,8 +23530,8 @@ UpdateDatasetResponse Client::updateDatasetWithOptions(const UpdateDatasetReques
  * - This API operation updates the details of an existing dataset in a specific project.
  * - You must specify the `ProjectId` and `UpdateCommand` parameters. The `UpdateCommand` parameter contains the specific fields of the dataset to be updated.
  * - The `Id` field in `UpdateCommand` is required to identify the dataset to be updated.
- * - Other fields such as `Name`, `Type`, and `DataCellId` are optional. Specify them based on your actual requirements.
- * - Version configuration (`VersionConfig`) and real-time metatable configuration (`RealtimeMetaTableConfig`) provide more detailed setting options, including storage paths and table schemas. These are also optional.
+ * - Other fields such as `Name`, `Type`, and `DataCellId` are optional. Specify them as needed.
+ * - `VersionConfig` and `RealtimeMetaTableConfig` provide more detailed configuration options, such as storage paths and table schemas. These are also optional.
  * - Make sure that all provided ID values, such as `ProjectId`, `Id`, and `DataSourceId`, are valid and correctly associated in the system.
  *
  * @param request UpdateDatasetRequest
@@ -21360,6 +23540,146 @@ UpdateDatasetResponse Client::updateDatasetWithOptions(const UpdateDatasetReques
 UpdateDatasetResponse Client::updateDataset(const UpdateDatasetRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateDatasetWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the draft of a derived atomic metric. Released in version 6.5.0.
+ *
+ * @description Saves the basic information, data domain, or calculation formula of a derived atomic metric. Omit the Expression parameter if you only modify the basic information. When you change the formula, ensure that at least one timeliness option is available. If downstream dependencies prevent the removal of a timeliness option, resolve the dependencies first. After saving, call SubmitAtomicIndex.
+ *
+ * @param tmpReq UpdateDerivedAtomicIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateDerivedAtomicIndexResponse
+ */
+UpdateDerivedAtomicIndexResponse Client::updateDerivedAtomicIndexWithOptions(const UpdateDerivedAtomicIndexRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateDerivedAtomicIndexShrinkRequest request = UpdateDerivedAtomicIndexShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAtomicIndexId()) {
+    query["AtomicIndexId"] = request.getAtomicIndexId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateDerivedAtomicIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateDerivedAtomicIndexResponse>();
+}
+
+/**
+ * @summary Updates the draft of a derived atomic metric. Released in version 6.5.0.
+ *
+ * @description Saves the basic information, data domain, or calculation formula of a derived atomic metric. Omit the Expression parameter if you only modify the basic information. When you change the formula, ensure that at least one timeliness option is available. If downstream dependencies prevent the removal of a timeliness option, resolve the dependencies first. After saving, call SubmitAtomicIndex.
+ *
+ * @param request UpdateDerivedAtomicIndexRequest
+ * @return UpdateDerivedAtomicIndexResponse
+ */
+UpdateDerivedAtomicIndexResponse Client::updateDerivedAtomicIndex(const UpdateDerivedAtomicIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateDerivedAtomicIndexWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates a derived metric draft. Release version: v6.5.0.
+ *
+ * @description Saves only the working version of an automatically calculated derived metric. You can modify the basic information, business filters for each source, or scheduling configurations. Modifying the statistical period, atomic metric, statistical granularity, and path is not supported. Before modifying filters, call GetDerivedIndexOptions based on the original metric and period. After saving, add Data.DerivedIndexId to the DerivedIndexIdList parameter of SubmitDerivedIndex.
+ *
+ * @param tmpReq UpdateDerivedIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateDerivedIndexResponse
+ */
+UpdateDerivedIndexResponse Client::updateDerivedIndexWithOptions(const UpdateDerivedIndexRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateDerivedIndexShrinkRequest request = UpdateDerivedIndexShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasDerivedIndexId()) {
+    query["DerivedIndexId"] = request.getDerivedIndexId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateDerivedIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateDerivedIndexResponse>();
+}
+
+/**
+ * @summary Updates a derived metric draft. Release version: v6.5.0.
+ *
+ * @description Saves only the working version of an automatically calculated derived metric. You can modify the basic information, business filters for each source, or scheduling configurations. Modifying the statistical period, atomic metric, statistical granularity, and path is not supported. Before modifying filters, call GetDerivedIndexOptions based on the original metric and period. After saving, add Data.DerivedIndexId to the DerivedIndexIdList parameter of SubmitDerivedIndex.
+ *
+ * @param request UpdateDerivedIndexRequest
+ * @return UpdateDerivedIndexResponse
+ */
+UpdateDerivedIndexResponse Client::updateDerivedIndex(const UpdateDerivedIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateDerivedIndexWithOptions(request, runtime);
 }
 
 /**
@@ -21418,6 +23738,216 @@ UpdateDevProdProjectResponse Client::updateDevProdProjectWithOptions(const Updat
 UpdateDevProdProjectResponse Client::updateDevProdProject(const UpdateDevProdProjectRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateDevProdProjectWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates a dimension table draft. Release version: v6.5.0.
+ *
+ * @description Saves the working version of a common dimension or virtual dimension. To modify only basic information, pass only DisplayName or Description. Before editing the structure of a common dimension, call GetDimTable to query the draft and retain the IDs of the primary key and system partition. For virtual dimensions, only basic information can be modified. For enumeration dimensions, use UpdateEnumDimTable. Hierarchy dimensions are not supported. After saving, you must call SubmitDimTable.
+ *
+ * @param tmpReq UpdateDimTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateDimTableResponse
+ */
+UpdateDimTableResponse Client::updateDimTableWithOptions(const UpdateDimTableRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateDimTableShrinkRequest request = UpdateDimTableShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateDimTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateDimTableResponse>();
+}
+
+/**
+ * @summary Updates a dimension table draft. Release version: v6.5.0.
+ *
+ * @description Saves the working version of a common dimension or virtual dimension. To modify only basic information, pass only DisplayName or Description. Before editing the structure of a common dimension, call GetDimTable to query the draft and retain the IDs of the primary key and system partition. For virtual dimensions, only basic information can be modified. For enumeration dimensions, use UpdateEnumDimTable. Hierarchy dimensions are not supported. After saving, you must call SubmitDimTable.
+ *
+ * @param request UpdateDimTableRequest
+ * @return UpdateDimTableResponse
+ */
+UpdateDimTableResponse Client::updateDimTable(const UpdateDimTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateDimTableWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the draft of an enumeration dimension table. Release version: v6.5.0.
+ *
+ * @description Saves the working version of an enumeration dimension table. You can modify only the basic information or replace the entire set of enumeration values. To add, modify, or remove a single enumeration value, first call GetDimTable to query the draft, merge the changes, and then pass the complete EnumValues. After saving, call SubmitDimTable.
+ *
+ * @param tmpReq UpdateEnumDimTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateEnumDimTableResponse
+ */
+UpdateEnumDimTableResponse Client::updateEnumDimTableWithOptions(const UpdateEnumDimTableRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateEnumDimTableShrinkRequest request = UpdateEnumDimTableShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateEnumDimTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateEnumDimTableResponse>();
+}
+
+/**
+ * @summary Updates the draft of an enumeration dimension table. Release version: v6.5.0.
+ *
+ * @description Saves the working version of an enumeration dimension table. You can modify only the basic information or replace the entire set of enumeration values. To add, modify, or remove a single enumeration value, first call GetDimTable to query the draft, merge the changes, and then pass the complete EnumValues. After saving, call SubmitDimTable.
+ *
+ * @param request UpdateEnumDimTableRequest
+ * @return UpdateEnumDimTableResponse
+ */
+UpdateEnumDimTableResponse Client::updateEnumDimTable(const UpdateEnumDimTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateEnumDimTableWithOptions(request, runtime);
+}
+
+/**
+ * @summary 更新事实表草稿
+ *
+ * @description 保存事件、快照或流程事实表的工作版本。只改基本信息或调度时省略 Attributes 和 Sources。调整结构前先用 GetFactTable 查询草稿并保留原字段 ID。来源变更后可用 ParseLogicalTableDependency 重新解析并保存调度依赖。保存后调用 SubmitFactTable。不支持多事务事实表。
+ *
+ * @param tmpReq UpdateFactTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateFactTableResponse
+ */
+UpdateFactTableResponse Client::updateFactTableWithOptions(const UpdateFactTableRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateFactTableShrinkRequest request = UpdateFactTableShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasCommand()) {
+    request.setCommandShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getCommand(), "Command", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasCommandShrink()) {
+    body["Command"] = request.getCommandShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateFactTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateFactTableResponse>();
+}
+
+/**
+ * @summary 更新事实表草稿
+ *
+ * @description 保存事件、快照或流程事实表的工作版本。只改基本信息或调度时省略 Attributes 和 Sources。调整结构前先用 GetFactTable 查询草稿并保留原字段 ID。来源变更后可用 ParseLogicalTableDependency 重新解析并保存调度依赖。保存后调用 SubmitFactTable。不支持多事务事实表。
+ *
+ * @param request UpdateFactTableRequest
+ * @return UpdateFactTableResponse
+ */
+UpdateFactTableResponse Client::updateFactTable(const UpdateFactTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateFactTableWithOptions(request, runtime);
 }
 
 /**

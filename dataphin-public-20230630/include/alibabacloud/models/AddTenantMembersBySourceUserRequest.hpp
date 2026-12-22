@@ -137,7 +137,7 @@ namespace Models
       protected:
         // The account name.
         shared_ptr<string> accountName_ {};
-        // The DingTalk number.
+        // The DingTalk ID.
         shared_ptr<string> dingNumber_ {};
         // The display name.
         shared_ptr<string> displayName_ {};
@@ -147,6 +147,7 @@ namespace Models
         shared_ptr<string> mobilePhone_ {};
         // The source user ID.
         shared_ptr<string> sourceId_ {};
+        // The source type.
         shared_ptr<string> sourceType_ {};
       };
 

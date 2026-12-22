@@ -139,9 +139,9 @@ namespace Models
 
 
         protected:
-          // The field of the table.
+          // The table column.
           shared_ptr<string> columnName_ {};
-          // The name of the mapped field.
+          // The name of the mapped column.
           shared_ptr<string> mappingColumnName_ {};
           // The GUID of the table.
           shared_ptr<string> resourceId_ {};
@@ -227,7 +227,7 @@ namespace Models
 
 
             protected:
-              // The ID of the account bound to the rule.
+              // The ID of the bound account.
               shared_ptr<string> accountId_ {};
             };
 
@@ -250,7 +250,7 @@ namespace Models
 
 
           protected:
-            // The type of the account bound to the rule.
+            // The type of the bound account.
             shared_ptr<string> accountType_ {};
             // The accounts bound to the rule.
             shared_ptr<vector<UserMappingList::Accounts>> accounts_ {};
@@ -325,7 +325,7 @@ namespace Models
 
 
           protected:
-            // The name of the mapped field.
+            // The name of the mapped column.
             shared_ptr<string> mappingColumnName_ {};
             // The operator of the expression.
             shared_ptr<string> operator_ {};

@@ -167,9 +167,23 @@ namespace Models
           shared_ptr<string> exampleValue_ {};
           // The authorization status of the field.
           shared_ptr<int32_t> isAuthorized_ {};
-          // The data type of the parameter.
+          // The data type of the parameter. Valid values:
+          // - 3: Long integer.
+          // - 0: String.
+          // - 4: Single-precision floating-point number.
+          // - 11: Array.
+          // - 8: Binary data.
+          // - 2: Short integer.
+          // - 10: Date and time in the yyyy-MM-dd HH:mm:ss format.
+          // - 1: Integer.
+          // - 12: Integer array.
+          // - 9: High-precision decimal number.
+          // - 6: Byte.
+          // - 5: Double-precision floating-point number.
+          // - 13: String array.
+          // - 7: Boolean.
           shared_ptr<int32_t> parameterDataType_ {};
-          // The description of the parameter.
+          // The description.
           shared_ptr<string> parameterDescription_ {};
           // The name of the parameter.
           shared_ptr<string> parameterName_ {};
@@ -244,9 +258,23 @@ namespace Models
           shared_ptr<string> exampleValue_ {};
           // The authorization status of the field.
           shared_ptr<int32_t> isAuthorized_ {};
-          // The data type of the parameter.
+          // The data type of the parameter. Valid values:
+          // - 3: Long integer.
+          // - 0: String.
+          // - 4: Single-precision floating-point number.
+          // - 11: Array.
+          // - 8: Binary data.
+          // - 2: Short integer.
+          // - 10: Date and time in the yyyy-MM-dd HH:mm:ss format.
+          // - 1: Integer.
+          // - 12: Integer array.
+          // - 9: High-precision decimal number.
+          // - 6: Byte.
+          // - 5: Double-precision floating-point number.
+          // - 13: String array.
+          // - 7: Boolean.
           shared_ptr<int32_t> parameterDataType_ {};
-          // The description of the parameter.
+          // The description.
           shared_ptr<string> parameterDescription_ {};
           // The name of the parameter.
           shared_ptr<string> parameterName_ {};
@@ -336,7 +364,7 @@ namespace Models
         shared_ptr<string> apiName_ {};
         // The ID of the application.
         shared_ptr<int64_t> appId_ {};
-        // The type of the permission.
+        // The permission type.
         shared_ptr<string> authType_ {};
         // The list of authorized fields for the API in the development environment.
         shared_ptr<vector<Data::AuthorizedDevReturnParameters>> authorizedDevReturnParameters_ {};
@@ -373,7 +401,7 @@ namespace Models
     protected:
       // The list of authorized API details.
       shared_ptr<vector<Result::Data>> data_ {};
-      // The total number of returned entries.
+      // The total count.
       shared_ptr<int64_t> totalCount_ {};
     };
 

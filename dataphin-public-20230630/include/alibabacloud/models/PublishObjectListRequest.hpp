@@ -38,11 +38,13 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const PublishCommand& obj) { 
         DARABONBA_PTR_TO_JSON(Comment, comment_);
+        DARABONBA_PTR_TO_JSON(OpenPublishApprove, openPublishApprove_);
         DARABONBA_PTR_TO_JSON(ProjectId, projectId_);
         DARABONBA_PTR_TO_JSON(SubmitIdList, submitIdList_);
       };
       friend void from_json(const Darabonba::Json& j, PublishCommand& obj) { 
         DARABONBA_PTR_FROM_JSON(Comment, comment_);
+        DARABONBA_PTR_FROM_JSON(OpenPublishApprove, openPublishApprove_);
         DARABONBA_PTR_FROM_JSON(ProjectId, projectId_);
         DARABONBA_PTR_FROM_JSON(SubmitIdList, submitIdList_);
       };
@@ -58,12 +60,19 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->comment_ == nullptr
-        && this->projectId_ == nullptr && this->submitIdList_ == nullptr; };
+        && this->openPublishApprove_ == nullptr && this->projectId_ == nullptr && this->submitIdList_ == nullptr; };
       // comment Field Functions 
       bool hasComment() const { return this->comment_ != nullptr;};
       void deleteComment() { this->comment_ = nullptr;};
       inline string getComment() const { DARABONBA_PTR_GET_DEFAULT(comment_, "") };
       inline PublishCommand& setComment(string comment) { DARABONBA_PTR_SET_VALUE(comment_, comment) };
+
+
+      // openPublishApprove Field Functions 
+      bool hasOpenPublishApprove() const { return this->openPublishApprove_ != nullptr;};
+      void deleteOpenPublishApprove() { this->openPublishApprove_ = nullptr;};
+      inline bool getOpenPublishApprove() const { DARABONBA_PTR_GET_DEFAULT(openPublishApprove_, false) };
+      inline PublishCommand& setOpenPublishApprove(bool openPublishApprove) { DARABONBA_PTR_SET_VALUE(openPublishApprove_, openPublishApprove) };
 
 
       // projectId Field Functions 
@@ -83,15 +92,17 @@ namespace Models
 
 
     protected:
-      // The publish comment. The maximum length is 1,024 characters.
+      // The publish information. The maximum length of the string is 1,024 characters.
       // 
       // This parameter is required.
       shared_ptr<string> comment_ {};
+      // Specifies whether to enable publish approval. Default value: false.
+      shared_ptr<bool> openPublishApprove_ {};
       // The project ID.
       // 
       // This parameter is required.
       shared_ptr<int64_t> projectId_ {};
-      // The list of submit record IDs for the items to be published. A maximum of 50 submit IDs are supported.
+      // The list of pending publish record IDs to be published. The maximum number of submit IDs is 50.
       // 
       // This parameter is required.
       shared_ptr<vector<int64_t>> submitIdList_ {};
@@ -127,7 +138,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The operator ID.
+    // The ID of the operator.
     shared_ptr<string> opUserId_ {};
     // The publish command.
     // 

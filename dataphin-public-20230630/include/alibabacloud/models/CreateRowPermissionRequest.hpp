@@ -377,7 +377,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<vector<Rules::Expressions>> expressions_ {};
-        // Specifies whether to delete the rule.
+        // Indicates whether the rule is deleted.
         shared_ptr<bool> isDelete_ {};
         // The name of the rule.
         // 

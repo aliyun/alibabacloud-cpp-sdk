@@ -120,14 +120,14 @@ namespace Models
 
   protected:
     // The environment identifier. Valid values:
-    // - DEV: Development environment. 
-    // - PROD: Production environment. This is the default value.
+    // - DEV: development environment. 
+    // - PROD: production environment. This is the default value.
     shared_ptr<string> env_ {};
     // The tenant ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The operator user ID.
+    // The ID of the operator.
     shared_ptr<string> opUserId_ {};
     // The pause scheduling request.
     // 

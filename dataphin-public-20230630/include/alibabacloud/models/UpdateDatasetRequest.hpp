@@ -334,7 +334,7 @@ namespace Models
             protected:
               // The column description.
               shared_ptr<string> comment_ {};
-              // **The subtype of the array element. This parameter is valid only when the column type is ARRAY.**
+              // **The array element subtype. This parameter is valid only when the type is ARRAY.**
               shared_ptr<string> elementType_ {};
               // **The maximum capacity of the array. This parameter takes effect only when type is set to ARRAY. Default value: 4096.**
               shared_ptr<int32_t> maxCapacity_ {};
@@ -350,7 +350,7 @@ namespace Models
               shared_ptr<string> type_ {};
               // Specifies whether the column is a URL.
               shared_ptr<bool> url_ {};
-              // The vector index configuration. Configure this parameter when the field type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to specify the dimensions, index type, and similarity metric.
+              // The vector index configuration. Configure this parameter when the field type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to set the dimensions, index type, and similarity metric.
               shared_ptr<Columns::VectorIndexConfig> vectorIndexConfig_ {};
             };
 
@@ -365,7 +365,7 @@ namespace Models
 
 
           protected:
-            // **The list of columns.**
+            // **The column list.**
             shared_ptr<vector<TableSchema::Columns>> columns_ {};
           };
 
@@ -402,15 +402,15 @@ namespace Models
 
 
         protected:
-          // The data source type of the metadata table. Only KAFKA is supported in the current version.
+          // The data source type of the meta table. Only KAFKA is supported in the current phase.
           // 
           // This parameter is required.
           shared_ptr<string> datasourceType_ {};
-          // The name of the metadata table.
+          // The meta table name.
           // 
           // This parameter is required.
           shared_ptr<string> metaTableName_ {};
-          // The ID of the project to which the metadata table belongs. Cross-project access is supported.
+          // The ID of the project to which the meta table belongs. Cross-project access is supported.
           // 
           // This parameter is required.
           shared_ptr<int64_t> projectId_ {};
@@ -654,9 +654,9 @@ namespace Models
             protected:
               // The column description.
               shared_ptr<string> comment_ {};
-              // **The subtype of the array element. This parameter is valid only when the column type is ARRAY.**
+              // **The array element subtype. This parameter is valid only when the type is ARRAY.**
               shared_ptr<string> elementType_ {};
-              // The maximum capacity of the array. This parameter is valid only when the column type is ARRAY. Default value: 4096.
+              // The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.
               shared_ptr<int32_t> maxCapacity_ {};
               // **The column name.**
               // 
@@ -685,7 +685,7 @@ namespace Models
 
 
           protected:
-            // The list of columns.
+            // The column list.
             shared_ptr<vector<TableSchema::Columns>> columns_ {};
           };
 
@@ -759,7 +759,7 @@ namespace Models
           shared_ptr<string> dataSourceName_ {};
           // **The development database or schema.**
           shared_ptr<string> devSchema_ {};
-          // Specifies whether to store the metadata in a new table or an existing table.
+          // The metadata storage mode.
           // 
           // This parameter is required.
           shared_ptr<string> metadataStorageMode_ {};
@@ -901,7 +901,7 @@ namespace Models
         shared_ptr<VersionConfig::FileStorageConfig> fileStorageConfig_ {};
         // The metastore configuration.
         shared_ptr<VersionConfig::MetadataStorageConfig> metadataStorageConfig_ {};
-        // The real-time metadata table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
+        // The real-time meta table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
         shared_ptr<VersionConfig::RealtimeMetaTableConfig> realtimeMetaTableConfig_ {};
         // **The version description.**
         shared_ptr<string> versionDescription_ {};
@@ -1015,7 +1015,7 @@ namespace Models
           shared_ptr<string> paramName_ {};
           // The type of the parameter.
           shared_ptr<string> paramType_ {};
-          // The example value.
+          // The sample value.
           shared_ptr<string> sample_ {};
         };
 
@@ -1115,7 +1115,7 @@ namespace Models
           shared_ptr<string> paramName_ {};
           // The type of the parameter.
           shared_ptr<string> paramType_ {};
-          // The example value.
+          // The sample value.
           shared_ptr<string> sample_ {};
         };
 
@@ -1192,7 +1192,7 @@ namespace Models
       protected:
         // The execution timeout period in seconds.
         shared_ptr<int32_t> execTimeout_ {};
-        // The execution mode. Valid values: 1: synchronous, 2: asynchronous.
+        // The execution mode. Valid values: 1: Synchronous, 2: Asynchronous.
         shared_ptr<int32_t> executeMode_ {};
         // The data service API group.
         shared_ptr<int32_t> osApiGroup_ {};
@@ -1319,13 +1319,13 @@ namespace Models
     protected:
       // The API information for online datasets.
       shared_ptr<UpdateCommand::ApiInfo> apiInfo_ {};
-      // The **content type**.
+      // The content type.
       shared_ptr<string> contentType_ {};
       // The subject domain ID.
       shared_ptr<string> dataCellId_ {};
-      // The **description**.
+      // The description.
       shared_ptr<string> description_ {};
-      // The file ID, which is the file ID used during creation.
+      // The file ID used during creation.
       // 
       // This parameter is required.
       shared_ptr<string> fileId_ {};
@@ -1333,15 +1333,15 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<int64_t> id_ {};
-      // The **metastore type**.
+      // The metastore type.
       shared_ptr<string> metadataStorageType_ {};
       // The dataset name.
       shared_ptr<string> name_ {};
       // The list of owner IDs. Separate multiple IDs with commas.
       shared_ptr<string> owner_ {};
-      // **Dataset Scenarios:** `OFFLINE` (offline, default) / `REALTIME` (real-time).
+      // The dataset scenarios. Valid values: `OFFLINE` (offline, default) and `REALTIME` (real-time).
       shared_ptr<string> scenario_ {};
-      // The **storage type**.
+      // The storage type.
       shared_ptr<string> storageType_ {};
       // The dataset type.
       shared_ptr<string> type_ {};

@@ -173,13 +173,13 @@ namespace Models
         shared_ptr<string> gmtModified_ {};
         // The project ID.
         shared_ptr<int64_t> id_ {};
-        // The ID of the editor.
+        // The ID of the last editor.
         shared_ptr<string> lastModifier_ {};
-        // The name of the editor.
+        // The username of the last editor.
         shared_ptr<string> lastModifierName_ {};
-        // The list of role codes bound to the member, including system and custom project roles. This list can be used to add or edit project members.
+        // The list of role codes for the member. This list includes the codes of all system roles and custom project roles, which correspond to the RoleList[].RoleKey values returned by ListProjectRoles. You can use these role codes as the RoleCodeList input parameter for AddProjectMember or UpdateProjectMember. If the member has only custom roles, RoleIdList is an empty list. In this case, read this field to obtain the complete role information.
         shared_ptr<vector<string>> roleCodeList_ {};
-        // The roles.
+        // The list of numeric IDs for system roles. This list returns only system roles that can be converted to numeric IDs and is used for backward compatibility. Custom roles are not mapped to numeric IDs. If the member has only custom roles, an empty list is returned. Read RoleCodeList to obtain the complete codes of system roles and custom roles.
         shared_ptr<vector<int32_t>> roleIdList_ {};
         // The user ID of the member.
         shared_ptr<string> userId_ {};
@@ -259,11 +259,11 @@ namespace Models
 
 
   protected:
-    // The request error code. A value of OK indicates that the request is successful.
+    // The error code. OK indicates that the request is successful.
     shared_ptr<string> code_ {};
     // The HTTP status code returned by the backend.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The request error message.
+    // The error message.
     shared_ptr<string> message_ {};
     // The paging query result.
     shared_ptr<ListProjectMembersResponseBody::PageResult> pageResult_ {};

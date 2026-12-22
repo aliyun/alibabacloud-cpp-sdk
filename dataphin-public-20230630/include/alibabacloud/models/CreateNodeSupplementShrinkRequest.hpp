@@ -71,14 +71,14 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> createCommandShrink_ {};
     // The environment identifier. Valid values:
-    // - DEV: development environment 
-    // - PROD: production environment (default)
+    // - DEV: development environment. 
+    // - PROD: production environment. This is the default value.
     shared_ptr<string> env_ {};
     // The tenant ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The ID of the operator.
+    // The operator user ID.
     shared_ptr<string> opUserId_ {};
   };
 

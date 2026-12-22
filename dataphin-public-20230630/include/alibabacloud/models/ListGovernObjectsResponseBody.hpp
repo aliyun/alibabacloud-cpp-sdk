@@ -186,15 +186,15 @@ namespace Models
 
 
         protected:
-          // The cause of the problem.
+          // The cause of the issue.
           shared_ptr<string> cause_ {};
           // The description.
           shared_ptr<string> desc_ {};
-          // The knowledge ID.
+          // The ID of the knowledge.
           shared_ptr<int64_t> knowledgeId_ {};
           // The owner.
           shared_ptr<string> owner_ {};
-          // The owner name.
+          // The name of the owner.
           shared_ptr<string> ownerName_ {};
           // The Solutions.
           shared_ptr<string> solution_ {};
@@ -315,25 +315,25 @@ namespace Models
 
 
         protected:
-          // The object ID.
+          // The ID of the object.
           shared_ptr<string> objectId_ {};
           // The ID of the parent object.
           shared_ptr<string> parentObjectId_ {};
-          // The contact email for governance issues.
+          // The contact email for the governance issue.
           shared_ptr<string> problemContactMail_ {};
-          // Other contact information for the governance problem.
+          // The other contact information for the governance issue.
           shared_ptr<string> problemContactOther_ {};
-          // The contact phone number for the governance problem.
+          // The contact phone number for the governance issue.
           shared_ptr<string> problemContactPhone_ {};
-          // The description of the governance problem.
+          // The description of the governance issue.
           shared_ptr<string> problemDesc_ {};
-          // The submission method of the problem.
+          // The method used to submit the issue.
           shared_ptr<string> problemSubmitType_ {};
-          // The user who submitted the problem.
+          // The user who submitted the issue.
           shared_ptr<string> problemSubmitter_ {};
-          // The username of the user who submitted the problem.
+          // The username of the user who submitted the issue.
           shared_ptr<string> problemSubmitterUserName_ {};
-          // The type of the governance problem.
+          // The type of the governance issue.
           shared_ptr<vector<string>> problemTypes_ {};
         };
 
@@ -377,7 +377,7 @@ namespace Models
         protected:
           // The display name of the user.
           shared_ptr<string> displayName_ {};
-          // The user ID.
+          // The ID of the user.
           shared_ptr<string> userId_ {};
         };
 
@@ -478,25 +478,25 @@ namespace Models
 
 
       protected:
-        // The submission time.
+        // The time when the report was submitted.
         shared_ptr<string> commitTime_ {};
-        // The governance object ID.
+        // The ID of the governance object.
         shared_ptr<int64_t> governItemId_ {};
-        // The governance object ID.
+        // The ID of the governance object.
         shared_ptr<int64_t> governObjectId_ {};
         // Indicates whether rectification is in progress.
         shared_ptr<bool> isRectify_ {};
         // The list of owners.
         shared_ptr<vector<Data::Owners>> owners_ {};
-        // The governance problem object.
+        // The governance issue object.
         shared_ptr<Data::Problem> problem_ {};
         // The property values.
         Darabonba::Json properties_ {};
-        // The rectification ID.
+        // The ID of the rectification.
         shared_ptr<int64_t> rectifyId_ {};
-        // The rectification name.
+        // The name of the rectification.
         shared_ptr<string> rectifyName_ {};
-        // The rectification status.
+        // The remediation status.
         shared_ptr<string> rectifyStatus_ {};
         // The related knowledge base.
         shared_ptr<vector<Data::RelatedKnowledge>> relatedKnowledge_ {};
@@ -580,7 +580,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The HTTP response code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The backend response exception details.
+    // The details of the backend response exception.
     shared_ptr<string> message_ {};
     // The paged query result.
     shared_ptr<ListGovernObjectsResponseBody::PageResult> pageResult_ {};

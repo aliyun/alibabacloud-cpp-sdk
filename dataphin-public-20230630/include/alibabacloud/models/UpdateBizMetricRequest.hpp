@@ -369,7 +369,7 @@ namespace Models
     protected:
       // The associated technical metrics. Enter the technical metric in the "Full table name.Metric name" format, where the "Full table name" is equal to "Asset source.Table name". A technical metric can be associated with only one business metric and cannot be repeatedly associated.
       shared_ptr<vector<string>> associatedTechMetricFullNames_ {};
-      // The business owner. Enter the username of the owner\\"s account.
+      // The business owner. Enter the username of the owner\"s account.
       shared_ptr<string> bizOwnerName_ {};
       // The IDs of the parent folders.
       shared_ptr<vector<int64_t>> catalogIds_ {};

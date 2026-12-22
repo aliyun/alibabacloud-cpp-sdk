@@ -169,7 +169,7 @@ namespace Models
 
 
       protected:
-        // The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+        // The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         shared_ptr<string> catalog_ {};
         // The environment to which the asset belongs. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         shared_ptr<string> env_ {};
@@ -179,7 +179,7 @@ namespace Models
         shared_ptr<string> guid_ {};
         // The subtype of the asset. Specify this parameter only when MetadataType is set to TABLE and ReferenceType is not set to BY_GUID.
         shared_ptr<string> metadataSubType_ {};
-        // The Asset Type. Specify this parameter as needed.
+        // The Asset Type. Specify this parameter based on actual conditions.
         // 
         // This parameter is required.
         shared_ptr<string> metadataType_ {};
@@ -189,7 +189,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> referenceType_ {};
-        // The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+        // The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         shared_ptr<string> schema_ {};
       };
 
@@ -297,7 +297,7 @@ namespace Models
 
 
       protected:
-        // The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+        // The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         shared_ptr<string> catalog_ {};
         // The environment to which the asset belongs. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         shared_ptr<string> env_ {};
@@ -307,7 +307,7 @@ namespace Models
         shared_ptr<string> guid_ {};
         // The subtype of the asset. Specify this parameter only when MetadataType is set to TABLE and ReferenceType is not set to BY_GUID.
         shared_ptr<string> metadataSubType_ {};
-        // The Asset Type. Specify this parameter as needed.
+        // The Asset Type. Specify this parameter based on actual conditions.
         // 
         // This parameter is required.
         shared_ptr<string> metadataType_ {};
@@ -317,7 +317,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> referenceType_ {};
-        // The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+        // The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
         shared_ptr<string> schema_ {};
       };
 
@@ -448,7 +448,7 @@ namespace Models
 
 
         protected:
-          // The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+          // The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
           shared_ptr<string> catalog_ {};
           // The environment to which the asset belongs. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
           shared_ptr<string> env_ {};
@@ -456,15 +456,15 @@ namespace Models
           Darabonba::Json extProperties_ {};
           // The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
           shared_ptr<string> guid_ {};
-          // The asset type. Specify this parameter based on the actual scenario.
+          // The asset type. Specify this parameter based on the actual situation.
           shared_ptr<string> metadataType_ {};
           // The name of the asset. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
           shared_ptr<string> name_ {};
-          // The GUID of the parent asset. If the current object is a field, the parentGuid is the GUID of the table to which the field belongs.
+          // The GUID of the parent asset. If the current object is a column, the parentGuid is the GUID of the table to which the column belongs.
           shared_ptr<string> parentGuid_ {};
-          // The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.
+          // The asset reference data type. Valid values: BY_GUID, BY_PROPERTY.
           shared_ptr<string> referenceType_ {};
-          // The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+          // The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
           shared_ptr<string> schema_ {};
         };
 
@@ -572,7 +572,7 @@ namespace Models
 
 
         protected:
-          // The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+          // The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
           shared_ptr<string> catalog_ {};
           // The environment to which the asset belongs. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
           shared_ptr<string> env_ {};
@@ -580,15 +580,15 @@ namespace Models
           Darabonba::Json extProperties_ {};
           // The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
           shared_ptr<string> guid_ {};
-          // The asset type. Specify this parameter based on the actual scenario.
+          // The asset type. Specify this parameter based on the actual situation.
           shared_ptr<string> metadataType_ {};
           // The name of the asset. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
           shared_ptr<string> name_ {};
-          // The GUID of the parent asset. If the current object is a field, the parentGuid is the GUID of the table to which the field belongs.
+          // The GUID of the parent asset. If the current object is a column, the parentGuid is the GUID of the table to which the column belongs.
           shared_ptr<string> parentGuid_ {};
-          // The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.
+          // The asset reference data type. Valid values: BY_GUID, BY_PROPERTY.
           shared_ptr<string> referenceType_ {};
-          // The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+          // The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
           shared_ptr<string> schema_ {};
         };
 
@@ -693,9 +693,9 @@ namespace Models
 
 
     protected:
-      // Specifies whether to check the existence of the asset itself. Default value: false.
+      // Specifies whether to verify the existence of the asset. By default, the existence is not verified.
       shared_ptr<bool> checkAssetExist_ {};
-      // The detailed lineages. For tables, the detailed lineages refer to field lineages. Leave this parameter empty if you do not want to add field lineages.
+      // The detailed lineage. For tables, detailed lineage refers to column lineage. Leave this parameter empty if you do not want to add column lineage.
       shared_ptr<vector<AddRegisterLineageCommand::DetailedLineages>> detailedLineages_ {};
       // The lineage relationship properties.
       Darabonba::Json relationProperties_ {};
@@ -739,7 +739,7 @@ namespace Models
 
 
   protected:
-    // The command to register data lineage.
+    // The command for registering lineage.
     // 
     // This parameter is required.
     shared_ptr<AddRegisterLineageRequest::AddRegisterLineageCommand> addRegisterLineageCommand_ {};
@@ -747,7 +747,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The operator ID.
+    // The operator user ID.
     shared_ptr<string> opUserId_ {};
   };
 

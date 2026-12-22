@@ -82,13 +82,13 @@ namespace Models
 
 
     protected:
-      // The project environment.
+      // The environment identifier. Valid values: DEV and PROD. Set this parameter to DEV for DEV projects, and to PROD for PROD and BASIC projects.
       // 
       // This parameter is required.
       shared_ptr<string> env_ {};
       // The page number.
       shared_ptr<int32_t> pageNo_ {};
-      // The number of records per page.
+      // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
     };
 

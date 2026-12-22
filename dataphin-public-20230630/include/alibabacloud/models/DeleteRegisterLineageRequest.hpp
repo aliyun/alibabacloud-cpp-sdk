@@ -454,11 +454,11 @@ namespace Models
           Darabonba::Json extProperties_ {};
           // The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
           shared_ptr<string> guid_ {};
-          // The asset type. Specify this parameter as needed.
+          // The asset type. Specify this parameter based on the actual scenario.
           shared_ptr<string> metadataType_ {};
           // The name of the asset. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
           shared_ptr<string> name_ {};
-          // The GUID of the parent asset. If the current object is a field, the parent GUID is the GUID of the table to which the field belongs.
+          // The GUID of the parent asset. If the current object is a column, the parent GUID is the GUID of the table to which the column belongs.
           shared_ptr<string> parentGuid_ {};
           // The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.
           shared_ptr<string> referenceType_ {};
@@ -578,11 +578,11 @@ namespace Models
           Darabonba::Json extProperties_ {};
           // The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
           shared_ptr<string> guid_ {};
-          // The asset type. Specify this parameter as needed.
+          // The asset type. Specify this parameter based on the actual scenario.
           shared_ptr<string> metadataType_ {};
           // The name of the asset. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
           shared_ptr<string> name_ {};
-          // The GUID of the parent asset. If the current object is a field, the parent GUID is the GUID of the table to which the field belongs.
+          // The GUID of the parent asset. If the current object is a column, the parent GUID is the GUID of the table to which the column belongs.
           shared_ptr<string> parentGuid_ {};
           // The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.
           shared_ptr<string> referenceType_ {};
@@ -683,7 +683,7 @@ namespace Models
     protected:
       // Specifies whether to automatically delete the object lineage after all detailed lineages are deleted. Default value: true.
       shared_ptr<bool> cascadeDeleteLineage_ {};
-      // The detailed lineage. For tables, the detailed lineage refers to field lineage.
+      // The detailed lineages. For tables, detailed lineages refer to column lineages.
       shared_ptr<vector<DeleteRegisterLineageCommand::DetailedLineages>> detailedLineages_ {};
       // The source of the lineage.
       // 
@@ -695,7 +695,7 @@ namespace Models
       shared_ptr<DeleteRegisterLineageCommand::Target> target_ {};
       // The tenant ID.
       shared_ptr<int64_t> tenantId_ {};
-      // The ID of the current user.
+      // The current user ID.
       shared_ptr<string> userId_ {};
     };
 
@@ -733,7 +733,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The ID of the operator.
+    // The operator ID.
     shared_ptr<string> opUserId_ {};
   };
 

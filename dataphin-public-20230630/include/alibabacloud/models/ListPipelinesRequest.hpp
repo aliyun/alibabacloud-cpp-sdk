@@ -211,33 +211,48 @@ namespace Models
 
 
     protected:
-      // The user IDs of the creators used for filtering. If this parameter is left empty, no filtering is performed. If multiple IDs are specified, they are evaluated by using the OR operator.
+      // The list of creator user IDs used for filtering. If this parameter is left empty, no filtering is applied. If multiple IDs are specified, they are evaluated with an OR logical operator.
       shared_ptr<vector<string>> creatorList_ {};
-      // The user IDs of the development owners used for filtering. If this parameter is left empty, no filtering is performed. If multiple IDs are specified, they are evaluated by using the OR operator.
+      // The list of development owner user IDs used for filtering. If this parameter is left empty, no filtering is applied. If multiple IDs are specified, they are evaluated with an OR logical operator.
       shared_ptr<vector<string>> developOwnerList_ {};
-      // The full paths of the directories to query. If this parameter is left empty, the root directory is queried.
+      // The list of full paths of the directories to query. If this parameter is left empty, the root directory is queried.
       shared_ptr<vector<string>> directories_ {};
-      // Specifies whether an exact match is performed on the node name. Default value: false.
+      // Specifies whether it is an exact match for the node name. Default value: false.
       shared_ptr<bool> exactMatch_ {};
-      // The keywords used to filter task names. This parameter is optional. If this parameter is left empty, tasks are not filtered by name. If exact match is enabled, this parameter specifies a list of full names. If fuzzy match is used, this parameter specifies a list of keywords. If multiple keywords are specified, they are evaluated by using the OR operator.
+      // The list of keywords for the task name. This parameter is optional. If it is left empty, no filtering by name is applied. For exact match, this is a list of full names. For fuzzy match, this is a list of keywords. If multiple keywords are specified, they are evaluated with an OR logical operator.
       shared_ptr<vector<string>> keywords_ {};
       // The cursor for the next page. Leave this parameter empty for the first page. For subsequent pages, pass the NextCursor value returned from the previous page.
       shared_ptr<int64_t> nextCursor_ {};
-      // The user IDs of the O&M owners used for filtering. If this parameter is left empty, no filtering is performed. If multiple IDs are specified, they are evaluated by using the OR operator.
+      // The list of O&M owner user IDs used for filtering. If this parameter is left empty, no filtering is applied. If multiple IDs are specified, they are evaluated with an OR logical operator.
       shared_ptr<vector<string>> opsOwnerList_ {};
       // The page number. Default value: 1. The value starts from 1.
       shared_ptr<int32_t> pageNum_ {};
       // The number of entries per page. Default value: 10. Maximum value: 100.
       shared_ptr<int32_t> pageSize_ {};
-      // The task types. Default value: [0]. Valid values: 0: offline integration. 1: real-time integration. 13: data ingestion. 14: offline unstructured workflow. 15: real-time unstructured workflow. 16: online unstructured workflow. If you pass null or an empty list, the default value [0] is used.
+      // The list of task types. Default value: [0]. Valid values:
+      // - 0: Offline integration.
+      // - 1: Real-time integration.
+      // - 13: Data ingestion.
+      // - 14: Offline unstructured workflow.
+      // - 15: Real-time unstructured workflow.
+      // - 16: Online unstructured workflow.
+      // If null or an empty list is passed, the default value [0] is used.
       shared_ptr<vector<int32_t>> pipelineTypeList_ {};
       // Specifies whether to recursively query subdirectories. Default value: false.
       shared_ptr<bool> recursive_ {};
-      // The schedule types used for filtering. If this parameter is left empty, no filtering is performed. Valid values: 1: periodic scheduling. 3: manual scheduling. 5: real-time scheduling. 7: online workflow.
+      // The list of schedule types used for filtering. If this parameter is left empty, no filtering is applied. Valid values:
+      // - 1: Periodic scheduling.
+      // - 3: Manual scheduling.
+      // - 5: Real-time scheduling.
+      // - 7: Online workflow.
       shared_ptr<vector<int32_t>> scheduleTypeList_ {};
-      // The submit statuses used for filtering. If this parameter is left empty, no filtering is performed. Valid values: DRAFT: draft. SUBMITTING: submitting. SUBMITTED: submitted. PUBLISHED: published.
+      // The list of submit statuses used for filtering. If this parameter is left empty, no filtering is applied. Valid values:
+      // - DRAFT: Draft.
+      // - SUBMITTING: Submitting.
+      // - SUBMITTED: Submitted.
+      // - PUBLISHED: Published.
       shared_ptr<vector<string>> submitStatusList_ {};
-      // The tag names used for filtering. If this parameter is left empty, no filtering is performed. If multiple names are specified, they are evaluated by using the OR operator.
+      // The list of tag names used for filtering. If this parameter is left empty, no filtering is applied. If multiple tag names are specified, they are evaluated with an OR logical operator.
       shared_ptr<vector<string>> tagList_ {};
       // The total number of records.
       shared_ptr<int32_t> totalCount_ {};
@@ -281,7 +296,9 @@ namespace Models
 
 
     protected:
-      // The environment identifier. Valid values: DEV: development environment. PROD: production environment. Default value: PROD.
+      // The environment identifier. Valid values:
+      // - DEV: Development environment.
+      // - PROD: Production environment. This is the default value.
       shared_ptr<string> env_ {};
       // The project ID.
       // 

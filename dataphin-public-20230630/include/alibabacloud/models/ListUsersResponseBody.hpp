@@ -393,7 +393,7 @@ namespace Models
         shared_ptr<string> mail_ {};
         // The mobile phone number.
         shared_ptr<string> mobilePhone_ {};
-        // The user name.
+        // The username.
         shared_ptr<string> name_ {};
         // The nickname of the original account.
         shared_ptr<string> nickName_ {};
@@ -485,7 +485,7 @@ namespace Models
   protected:
     // The request error code. OK indicates that the request is successful.
     shared_ptr<string> code_ {};
-    // The HTTP status code of the backend response.
+    // The HTTP status code returned by the backend.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The request error message.
     shared_ptr<string> message_ {};

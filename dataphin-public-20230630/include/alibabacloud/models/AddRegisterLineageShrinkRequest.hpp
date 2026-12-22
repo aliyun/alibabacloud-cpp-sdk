@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The command to register data lineage.
+    // The command for registering lineage.
     // 
     // This parameter is required.
     shared_ptr<string> addRegisterLineageCommandShrink_ {};
@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> opTenantId_ {};
-    // The operator ID.
+    // The operator user ID.
     shared_ptr<string> opUserId_ {};
   };
 

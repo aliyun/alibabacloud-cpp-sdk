@@ -260,11 +260,11 @@ namespace Models
                 shared_ptr<string> embeddingModel_ {};
                 // The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.
                 Darabonba::Json indexParams_ {};
-                // The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types. Valid values: AUTOINDEX, FLAT, IVF_FLAT, IVF_SQ8, IVF_PQ, IVF_RABITQ, HNSW, HNSW_SQ, HNSW_PQ, HNSW_PRQ, DISKANN, SCANN, AISAQ, and IVFFlat.
+                // The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
                 // 
                 // This parameter is required.
                 shared_ptr<string> indexType_ {};
-                // The similarity type. Default value: COSINE. Valid values: COSINE, L2, and IP.
+                // The similarity type. Valid values: COSINE, L2, and IP. Default value: COSINE.
                 // 
                 // This parameter is required.
                 shared_ptr<string> similarityType_ {};
@@ -402,15 +402,15 @@ namespace Models
 
 
         protected:
-          // The data source type of the meta table. Only KAFKA is supported in the current phase.
+          // The data source type of the metadata table. Only KAFKA is supported in the current phase.
           // 
           // This parameter is required.
           shared_ptr<string> datasourceType_ {};
-          // The name of the meta table.
+          // The name of the metadata table.
           // 
           // This parameter is required.
           shared_ptr<string> metaTableName_ {};
-          // The ID of the project to which the meta table belongs. Cross-project access is supported.
+          // The ID of the project to which the metadata table belongs. Cross-project access is supported.
           // 
           // This parameter is required.
           shared_ptr<int64_t> projectId_ {};
@@ -580,11 +580,11 @@ namespace Models
                 shared_ptr<string> embeddingModel_ {};
                 // The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.
                 Darabonba::Json indexParams_ {};
-                // The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types. Valid values: AUTOINDEX, FLAT, IVF_FLAT, IVF_SQ8, IVF_PQ, IVF_RABITQ, HNSW, HNSW_SQ, HNSW_PQ, HNSW_PRQ, DISKANN, SCANN, AISAQ, and IVFFlat.
+                // The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
                 // 
                 // This parameter is required.
                 shared_ptr<string> indexType_ {};
-                // The similarity type. Default value: COSINE. Valid values: COSINE, L2, and IP.
+                // The similarity type. Valid values: COSINE, L2, and IP. Default value: COSINE.
                 // 
                 // This parameter is required.
                 shared_ptr<string> similarityType_ {};
@@ -670,7 +670,7 @@ namespace Models
               shared_ptr<string> type_ {};
               // Specifies whether the column is a URL.
               shared_ptr<bool> url_ {};
-              // The vector index configuration. This configuration is applied when the column type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to set the dimensions, index type, and similarity metric.
+              // The vector index configuration.
               shared_ptr<Columns::VectorIndexConfig> vectorIndexConfig_ {};
             };
 
@@ -751,7 +751,7 @@ namespace Models
 
 
         protected:
-          // The data source ID. The data source must match the metadata storage type.
+          // The data source ID.
           // 
           // This parameter is required.
           shared_ptr<string> dataSourceId_ {};
@@ -769,7 +769,7 @@ namespace Models
           // 
           // This parameter is required.
           shared_ptr<string> prodSchema_ {};
-          // The table name. Only lowercase letters, digits, and underscores (_) are allowed. The name must start with a lowercase letter and can be up to 64 characters in length.
+          // The table name.
           // 
           // This parameter is required.
           shared_ptr<string> tableName_ {};
@@ -901,7 +901,7 @@ namespace Models
         shared_ptr<VersionConfig::FileStorageConfig> fileStorageConfig_ {};
         // The metastore configuration.
         shared_ptr<VersionConfig::MetadataStorageConfig> metadataStorageConfig_ {};
-        // The real-time meta table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
+        // The real-time metadata table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
         shared_ptr<VersionConfig::RealtimeMetaTableConfig> realtimeMetaTableConfig_ {};
         // **The version description.**
         shared_ptr<string> versionDescription_ {};
@@ -1011,9 +1011,9 @@ namespace Models
           shared_ptr<string> descr_ {};
           // Specifies whether the parameter is a URL parameter.
           shared_ptr<bool> isUrl_ {};
-          // The name of the parameter.
+          // The parameter name.
           shared_ptr<string> paramName_ {};
-          // The type of the parameter.
+          // The parameter type.
           shared_ptr<string> paramType_ {};
           // The sample value.
           shared_ptr<string> sample_ {};
@@ -1111,9 +1111,9 @@ namespace Models
           shared_ptr<bool> isUrl_ {};
           // Specifies whether the parameter is required.
           shared_ptr<bool> must_ {};
-          // The name of the parameter.
+          // The parameter name.
           shared_ptr<string> paramName_ {};
-          // The type of the parameter.
+          // The parameter type.
           shared_ptr<string> paramType_ {};
           // The sample value.
           shared_ptr<string> sample_ {};
@@ -1190,7 +1190,7 @@ namespace Models
 
 
       protected:
-        // The execution timeout period in seconds.
+        // The execution timeout in seconds.
         shared_ptr<int32_t> execTimeout_ {};
         // The execution mode. Valid values: 1: Synchronous. 2: Asynchronous.
         shared_ptr<int32_t> executeMode_ {};
@@ -1202,11 +1202,11 @@ namespace Models
         shared_ptr<int32_t> protocol_ {};
         // The request method. Valid values: 1: GET. 2: LIST.
         shared_ptr<int32_t> requestMethod_ {};
-        // The list of request parameters.
+        // The request parameter list.
         shared_ptr<vector<ApiInfo::RequestParamList>> requestParamList_ {};
-        // The list of response parameters.
+        // The response parameter list.
         shared_ptr<vector<ApiInfo::ResponseParamList>> responseParamList_ {};
-        // The timeout period in seconds.
+        // The timeout in seconds.
         shared_ptr<int32_t> timeout_ {};
       };
 
@@ -1317,9 +1317,9 @@ namespace Models
 
 
     protected:
-      // The API information for the online dataset.
+      // The API information for online datasets.
       shared_ptr<CreateCommand::ApiInfo> apiInfo_ {};
-      // The content type of the dataset. Valid values: GENERAL, TEXT, AUDIO, VIDEO, IMAGE, TABLE, and INDEX.
+      // The dataset content type. Valid values: GENERAL, TEXT, AUDIO, VIDEO, IMAGE, TABLE, and INDEX.
       // 
       // This parameter is required.
       shared_ptr<string> contentType_ {};
@@ -1327,7 +1327,7 @@ namespace Models
       shared_ptr<string> dataCellId_ {};
       // **The description.**
       shared_ptr<string> description_ {};
-      // **The directory (obtained from the file service by using the file ID).**
+      // **The directory, which is obtained from the file service by using the file ID.**
       // 
       // This parameter is required.
       shared_ptr<string> dirName_ {};
@@ -1335,19 +1335,19 @@ namespace Models
       shared_ptr<string> fileId_ {};
       // The metastore type.
       shared_ptr<string> metadataStorageType_ {};
-      // The name of the dataset.
+      // The dataset name.
       // 
       // This parameter is required.
       shared_ptr<string> name_ {};
       // The list of owner IDs. Separate multiple IDs with commas.
       shared_ptr<string> owner_ {};
-      // The Scenarios in which the dataset is used. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
+      // The dataset Scenarios. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
       // 
       // This parameter is required.
       shared_ptr<string> scenario_ {};
       // The storage type.
       shared_ptr<string> storageType_ {};
-      // The type of the dataset. Valid values: FILE, TABLE, and HYBRID.
+      // The dataset type. Valid values: FILE, TABLE, and HYBRID.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};

@@ -193,7 +193,7 @@ namespace Models
 
 
       protected:
-        // The list of user IDs of the development owners.
+        // The list of user IDs of the developers.
         shared_ptr<vector<string>> developOwners_ {};
         // The directory.
         shared_ptr<string> directory_ {};
@@ -269,7 +269,7 @@ namespace Models
 
 
     protected:
-      // The list of task information on the current page.
+      // The list of tasks on the current page.
       shared_ptr<vector<Data::List>> list_ {};
       // The cursor for the next page in cursor-based pagination. This is an opaque cursor and does not need to be parsed. A value of null indicates that there are no more pages. Otherwise, pass this value as the nextCursor parameter in the next request to retrieve the next page.
       shared_ptr<int64_t> nextCursor_ {};
@@ -277,7 +277,7 @@ namespace Models
       shared_ptr<int32_t> pageNum_ {};
       // The number of entries per page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of records that meet the query conditions.
+      // The total number of records that meet the conditions.
       shared_ptr<int32_t> total_ {};
     };
 
@@ -328,13 +328,13 @@ namespace Models
 
 
   protected:
-    // The error code. OK indicates that the request is successful.
+    // The request error code. OK indicates that the request is successful.
     shared_ptr<string> code_ {};
     // The paging query result.
     shared_ptr<ListPipelinesResponseBody::Data> data_ {};
     // The HTTP status code returned by the backend.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The error message.
+    // The error message of the request.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

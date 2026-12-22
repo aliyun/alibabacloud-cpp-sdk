@@ -93,8 +93,8 @@ namespace Models
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The submit ID.
-    // - Normal mode: The flow ID is returned.
-    // - Massive mode: The submitted job ID is returned. You can call GetOperationSubmitStatus to query the submission status. After the submission succeeds, the flow ID is returned.
+    // - Normal mode: the flow ID.
+    // - Massive mode: the submitted job ID. You can call GetOperationSubmitStatus to query the submission status. The flow ID is returned after the submission succeeds.
     shared_ptr<string> submitId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
