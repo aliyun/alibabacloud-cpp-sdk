@@ -167,63 +167,50 @@ namespace Models
 
 
   protected:
-    // Whether auto-renewal is enabled for the node. Valid values:
-    // 
+    // Specifies whether auto-renewal is enabled for the node. Valid values:
     // - true: Auto-renewal is enabled.
-    // 
     // - false: Auto-renewal is disabled.
     shared_ptr<bool> autoRenew_ {};
     // The auto-renewal duration for the node.
     shared_ptr<int32_t> autoRenewDuration_ {};
-    // The unit of the auto-renewal duration.
+    // The unit of the auto-renewal duration for the node.
     shared_ptr<string> autoRenewDurationUnit_ {};
-    // The creation time of the node.
+    // The time when the node was created.
     shared_ptr<int64_t> createTime_ {};
-    // The expiration time of the node.
+    // The time when the node expires.
     shared_ptr<int64_t> expireTime_ {};
-    // The instance type of the node. This corresponds to an ECS instance type. You can call the ECS [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the available instance types.
+    // The instance type, which corresponds to the ECS instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation of ECS to retrieve available instance types.
     shared_ptr<string> instanceType_ {};
-    // The maintenance status of the node. Valid values:
+    // The O&M mode status. Valid values:
+    // - ON: The node is in O&M mode.
+    // - OFF: The node is not in O&M mode.
     // 
-    // - ON: The node is in maintenance mode.
-    // 
-    // - OFF: The node is not in maintenance mode.
-    // 
-    // If this parameter is empty, the node is not in maintenance mode.
+    // An empty value indicates that the node is not in O&M mode.
     shared_ptr<string> maintenanceStatus_ {};
     // The ID of the node group.
     shared_ptr<string> nodeGroupId_ {};
     // The type of the node group. Valid values:
-    // 
-    // - MASTER: A master node group.
-    // 
-    // - CORE: A core node group.
-    // 
-    // - TASK: A task node group.
+    // - MASTER: master node group
+    // - CORE: core node group
+    // - TASK: task node group
     shared_ptr<string> nodeGroupType_ {};
     // The ID of the node.
     shared_ptr<string> nodeId_ {};
     // The name of the node.
     shared_ptr<string> nodeName_ {};
-    // The state of the node. Valid values:
-    // 
+    // The status of the node. Valid values:
     // - Pending: The node is being created.
-    // 
-    // - Starting: The node is starting up.
-    // 
-    // - Running: The node is operational and running services.
-    // 
-    // - Stopping: The node is shutting down.
-    // 
-    // - Stopped: The node is powered off.
-    // 
-    // - Terminated: The node has been permanently deleted.
+    // - Starting: The node is starting.
+    // - Running: The node is running.
+    // - Stopping: The node is stopping.
+    // - Stopped: The node is stopped.
+    // - Terminated: The node is terminated.
     shared_ptr<string> nodeState_ {};
-    // The private IP address of the node.
+    // The private IP address.
     shared_ptr<string> privateIp_ {};
-    // The public IP address of the node.
+    // The public IP address.
     shared_ptr<string> publicIp_ {};
-    // The ID of the zone.
+    // The zone ID.
     shared_ptr<string> zoneId_ {};
   };
 

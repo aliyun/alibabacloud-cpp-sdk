@@ -76,9 +76,13 @@ namespace Models
 
 
   protected:
+    // The inefficient task proportion metric.
     shared_ptr<DoubleMetric> inefficientTaskRate_ {};
+    // The memory utilization metric.
     shared_ptr<DoubleMetric> memoryUtilizationRate_ {};
+    // The original total vCore metric.
     shared_ptr<IntegerMetric> originalTotalVcore_ {};
+    // The vCore utilization metric.
     shared_ptr<DoubleMetric> vcoreUtilizationRate_ {};
   };
 

@@ -179,7 +179,7 @@ namespace Models
     protected:
       // The name of the application.
       shared_ptr<string> applicationName_ {};
-      // The status of the configuration value.
+      // The effective status of the configuration value.
       shared_ptr<string> configEffectState_ {};
       // The name of the configuration file.
       shared_ptr<string> configFileName_ {};
@@ -187,21 +187,21 @@ namespace Models
       shared_ptr<string> configItemKey_ {};
       // The value of the configuration item.
       shared_ptr<string> configItemValue_ {};
-      // The creation time.
+      // The time when the configuration item was created. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // Indicates whether the configurations are custom.
+      // Indicates whether the configuration is custom.
       shared_ptr<bool> custom_ {};
       // The description.
       shared_ptr<string> description_ {};
       // The initial value.
       shared_ptr<string> initValue_ {};
-      // The person who modified the configurations.
+      // The user who modified the configuration item.
       shared_ptr<string> modifier_ {};
-      // The node group ID.
+      // The ID of the node group.
       shared_ptr<string> nodeGroupId_ {};
-      // The node ID.
+      // The ID of the node.
       shared_ptr<string> nodeId_ {};
-      // The update time.
+      // The time when the configuration item was updated. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
     };
 
@@ -245,15 +245,15 @@ namespace Models
 
 
   protected:
-    // The application configurations.
+    // The list of application configurations.
     shared_ptr<vector<ListApplicationConfigsResponseBody::ApplicationConfigs>> applicationConfigs_ {};
-    // The number of entries per page.
+    // The page size.
     shared_ptr<int32_t> maxResults_ {};
-    // The page number of the next page returned.
+    // The pagination token.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of pages returned.
+    // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};
   };
 

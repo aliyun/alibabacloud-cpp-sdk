@@ -133,13 +133,13 @@ namespace Models
     shared_ptr<string> configItemKey_ {};
     // The value of the configuration item.
     shared_ptr<string> configItemValue_ {};
-    // The number of entries per page.
+    // The page size.
     shared_ptr<int32_t> maxResults_ {};
-    // The page number of the next page returned.
+    // The pagination token.
     shared_ptr<string> nextToken_ {};
     // The ID of the node group.
     shared_ptr<string> nodeGroupId_ {};
-    // The node ID.
+    // The ID of the node.
     shared_ptr<string> nodeId_ {};
     // The region ID.
     // 

@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The details of the cluster.
+    // The cluster details.
     shared_ptr<Cluster> cluster_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

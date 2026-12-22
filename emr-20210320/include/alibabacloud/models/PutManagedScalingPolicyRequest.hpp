@@ -64,7 +64,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The maximum and minimum value constraints for the cluster.
+    // The maximum and minimum value constraints of the cluster.
     shared_ptr<ManagedScalingConstraints> constraints_ {};
     // The region ID.
     // 

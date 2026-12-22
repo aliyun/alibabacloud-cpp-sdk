@@ -61,7 +61,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The date.
+    // The date in the YYYY-MM-DD format.
     // 
     // This parameter is required.
     shared_ptr<string> dateTime_ {};

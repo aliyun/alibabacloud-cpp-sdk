@@ -182,43 +182,39 @@ namespace Models
     protected:
       // The name of the API.
       shared_ptr<string> action_ {};
-      // The time when the execution ended. This parameter is returned only when ScriptType is set to NORMAL.
+      // The time when the execution ended. This parameter is returned only when ScriptType is set to NORMAL. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> endTime_ {};
-      // The policy used to handle an execution failure. Valid values:
+      // The strategy to use when execution fails. Valid values:
       // 
-      // - FAILED_CONTINUE: Continue the execution.
-      // 
-      // - FAILED_BLOCK: Block the execution.
+      // - FAILED_CONTINUE: Continue execution after a failure.
+      // - FAILED_BLOCK: Block execution after a failure.
       shared_ptr<string> executionFailStrategy_ {};
-      // The time to execute the script. Valid values:
+      // The timing of execution. Valid values:
       // 
-      // - BEFORE_INSTALL: before application installation.
-      // 
-      // - AFTER_STARTED: after application startup.
+      // - BEFORE_INSTALL: Before application installation.
+      // - AFTER_STARTED: After application startup.
       shared_ptr<string> executionMoment_ {};
-      // The execution status of the script. This parameter is returned only when `ScriptType` is set to `NORMAL`. Valid values:
+      // The execution state of the script. This parameter is returned only when ScriptType is set to NORMAL. Valid values:
       // 
-      // - SCRIPT_COMPLETED: The script is successfully executed.
-      // 
-      // - SCRIPT_SUBMISSION_FAILED: The script fails to be executed.
-      // 
+      // - SCRIPT_COMPLETED: The script is executed successfully.
+      // - SCRIPT_SUBMISSION_FAILED: The script execution failed.
       // - SCRIPT_RUNNING: The script is being executed.
       shared_ptr<string> executionState_ {};
-      // The time when the script was last updated.
+      // The time when the script was last modified. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> lastUpdateTime_ {};
       // The node selector.
       shared_ptr<NodeSelector> nodeSelector_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The runtime parameters of the script.
+      // The execution parameters of the script.
       shared_ptr<string> scriptArgs_ {};
-      // The script ID.
+      // The ID of the script.
       shared_ptr<string> scriptId_ {};
-      // The script name.
+      // The name of the script.
       shared_ptr<string> scriptName_ {};
-      // The script path.
+      // The path of the script.
       shared_ptr<string> scriptPath_ {};
-      // The time when the execution started. This parameter is returned only when ScriptType is set to NORMAL.
+      // The time when the execution started. This parameter is returned only when ScriptType is set to NORMAL. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
     };
 
@@ -262,15 +258,15 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries returned in the request.
+    // The maximum number of records returned in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to start the next query.
+    // The token that marks the position of the returned data.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The list of scripts.
     shared_ptr<vector<ListScriptsResponseBody::Scripts>> scripts_ {};
-    // The total number of entries that meet the request conditions.
+    // The total number of records that meet the query conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

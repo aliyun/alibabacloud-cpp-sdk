@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // 结束时间。
+    // The end time.
     shared_ptr<string> endTime_ {};
-    // 起始时间。
+    // The start time.
     shared_ptr<string> startTime_ {};
   };
 

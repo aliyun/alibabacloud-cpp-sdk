@@ -2,11 +2,13 @@
 #include <alibabacloud/Emr20210320.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::Emr20210320::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
@@ -17,6 +19,9 @@ namespace Emr20210320
 {
 
 AlibabaCloud::Emr20210320::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "Emr";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   this->_endpointMap = json({
     {"cn-beijing" , "emr.aliyuncs.com"},
@@ -60,22 +65,7 @@ AlibabaCloud::Emr20210320::Client::Client(Config &config): OpenApiClient(config)
     {"cn-zhangjiakou-na62-a01" , "emr.aliyuncs.com"},
     {"cn-zhengzhou-nebula-1" , "emr.aliyuncs.com"},
     {"eu-west-1-oxs" , "emr.aliyuncs.com"},
-    {"rus-west-1-pop" , "emr.aliyuncs.com"},
-    {"us-east-1" , "emr.us-east-1.aliyuncs.com"},
-    {"me-east-1" , "emr.me-east-1.aliyuncs.com"},
-    {"me-central-1" , "emr.me-central-1.aliyuncs.com"},
-    {"eu-west-1" , "emr.eu-west-1.aliyuncs.com"},
-    {"eu-central-1" , "emr.eu-central-1.aliyuncs.com"},
-    {"cn-zhangjiakou" , "emr.cn-zhangjiakou.aliyuncs.com"},
-    {"cn-wulanchabu" , "emr.cn-wulanchabu.aliyuncs.com"},
-    {"cn-qingdao" , "emr.cn-qingdao.aliyuncs.com"},
-    {"cn-huhehaote" , "emr.cn-huhehaote.aliyuncs.com"},
-    {"cn-hongkong" , "emr.cn-hongkong.aliyuncs.com"},
-    {"cn-heyuan-acdr-1" , "emr.cn-heyuan-acdr-1.aliyuncs.com"},
-    {"cn-chengdu" , "emr.cn-chengdu.aliyuncs.com"},
-    {"ap-southeast-5" , "emr.ap-southeast-5.aliyuncs.com"},
-    {"ap-southeast-3" , "emr.ap-southeast-3.aliyuncs.com"},
-    {"ap-northeast-1" , "emr.ap-northeast-1.aliyuncs.com"}
+    {"rus-west-1-pop" , "emr.aliyuncs.com"}
   }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("emr", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -317,7 +307,7 @@ CreateNodeGroupResponse Client::createNodeGroup(const CreateNodeGroupRequest &re
 }
 
 /**
- * @summary Creates a bootstrap script or a regular cluster script.
+ * @summary Creates a bootstrap script or a script for common clusters.
  *
  * @param request CreateScriptRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -364,7 +354,7 @@ CreateScriptResponse Client::createScriptWithOptions(const CreateScriptRequest &
 }
 
 /**
- * @summary Creates a bootstrap script or a regular cluster script.
+ * @summary Creates a bootstrap script or a script for common clusters.
  *
  * @param request CreateScriptRequest
  * @return CreateScriptResponse
@@ -429,7 +419,7 @@ CreateUsersResponse Client::createUsers(const CreateUsersRequest &request) {
 }
 
 /**
- * @summary Scales in a target node group.
+ * @summary Scales in the specified node group.
  *
  * @param request DecreaseNodesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -484,7 +474,7 @@ DecreaseNodesResponse Client::decreaseNodesWithOptions(const DecreaseNodesReques
 }
 
 /**
- * @summary Scales in a target node group.
+ * @summary Scales in the specified node group.
  *
  * @param request DecreaseNodesRequest
  * @return DecreaseNodesResponse
@@ -595,7 +585,7 @@ DeleteClusterResponse Client::deleteCluster(const DeleteClusterRequest &request)
 }
 
 /**
- * @summary Deletes a created cluster node group.
+ * @summary Deletes a cluster node group.
  *
  * @param request DeleteNodeGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -638,7 +628,7 @@ DeleteNodeGroupResponse Client::deleteNodeGroupWithOptions(const DeleteNodeGroup
 }
 
 /**
- * @summary Deletes a created cluster node group.
+ * @summary Deletes a cluster node group.
  *
  * @param request DeleteNodeGroupRequest
  * @return DeleteNodeGroupResponse
@@ -765,7 +755,7 @@ DeleteUsersResponse Client::deleteUsers(const DeleteUsersRequest &request) {
 }
 
 /**
- * @summary Exports the configurations of a specified service in a cluster.
+ * @summary Exports the specified service configurations of a cluster.
  *
  * @param request ExportApplicationConfigsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -824,7 +814,7 @@ ExportApplicationConfigsResponse Client::exportApplicationConfigsWithOptions(con
 }
 
 /**
- * @summary Exports the configurations of a specified service in a cluster.
+ * @summary Exports the specified service configurations of a cluster.
  *
  * @param request ExportApplicationConfigsRequest
  * @return ExportApplicationConfigsResponse
@@ -835,7 +825,7 @@ ExportApplicationConfigsResponse Client::exportApplicationConfigs(const ExportAp
 }
 
 /**
- * @summary Queries the detailed configuration information about an API operation template.
+ * @summary Retrieves the detailed configuration information of a specific API template.
  *
  * @param request GetApiTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -870,7 +860,7 @@ GetApiTemplateResponse Client::getApiTemplateWithOptions(const GetApiTemplateReq
 }
 
 /**
- * @summary Queries the detailed configuration information about an API operation template.
+ * @summary Retrieves the detailed configuration information of a specific API template.
  *
  * @param request GetApiTemplateRequest
  * @return GetApiTemplateResponse
@@ -935,7 +925,7 @@ GetApplicationResponse Client::getApplication(const GetApplicationRequest &reque
 }
 
 /**
- * @summary Retrieves the details of an Auto Scaling activity.
+ * @summary Retrieves the details of an elastic scaling activity.
  *
  * @param request GetAutoScalingActivityRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -974,7 +964,7 @@ GetAutoScalingActivityResponse Client::getAutoScalingActivityWithOptions(const G
 }
 
 /**
- * @summary Retrieves the details of an Auto Scaling activity.
+ * @summary Retrieves the details of an elastic scaling activity.
  *
  * @param request GetAutoScalingActivityRequest
  * @return GetAutoScalingActivityResponse
@@ -985,7 +975,7 @@ GetAutoScalingActivityResponse Client::getAutoScalingActivity(const GetAutoScali
 }
 
 /**
- * @summary Retrieves the details of a custom Auto Scaling policy.
+ * @summary Queries the custom elastic scaling policy.
  *
  * @param request GetAutoScalingPolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1024,7 +1014,7 @@ GetAutoScalingPolicyResponse Client::getAutoScalingPolicyWithOptions(const GetAu
 }
 
 /**
- * @summary Retrieves the details of a custom Auto Scaling policy.
+ * @summary Queries the custom elastic scaling policy.
  *
  * @param request GetAutoScalingPolicyRequest
  * @return GetAutoScalingPolicyResponse
@@ -1035,7 +1025,7 @@ GetAutoScalingPolicyResponse Client::getAutoScalingPolicy(const GetAutoScalingPo
 }
 
 /**
- * @summary Obtains the details of a cluster.
+ * @summary Retrieves the details of a cluster.
  *
  * @param request GetClusterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1070,7 +1060,7 @@ GetClusterResponse Client::getClusterWithOptions(const GetClusterRequest &reques
 }
 
 /**
- * @summary Obtains the details of a cluster.
+ * @summary Retrieves the details of a cluster.
  *
  * @param request GetClusterRequest
  * @return GetClusterResponse
@@ -1081,7 +1071,7 @@ GetClusterResponse Client::getCluster(const GetClusterRequest &request) {
 }
 
 /**
- * @summary Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.
+ * @summary Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.
  *
  * @param request GetClusterCloneMetaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1116,7 +1106,7 @@ GetClusterCloneMetaResponse Client::getClusterCloneMetaWithOptions(const GetClus
 }
 
 /**
- * @summary Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.
+ * @summary Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.
  *
  * @param request GetClusterCloneMetaRequest
  * @return GetClusterCloneMetaResponse
@@ -1127,7 +1117,7 @@ GetClusterCloneMetaResponse Client::getClusterCloneMeta(const GetClusterCloneMet
 }
 
 /**
- * @summary Obtains job analysis information on E-MapReduce (EMR) Doctor.
+ * @summary Retrieves task analysis information through EMR Doctor.
  *
  * @description get one doctor analysis app
  *
@@ -1172,7 +1162,7 @@ GetDoctorApplicationResponse Client::getDoctorApplicationWithOptions(const GetDo
 }
 
 /**
- * @summary Obtains job analysis information on E-MapReduce (EMR) Doctor.
+ * @summary Retrieves task analysis information through EMR Doctor.
  *
  * @description get one doctor analysis app
  *
@@ -1243,7 +1233,7 @@ GetDoctorComputeSummaryResponse Client::getDoctorComputeSummary(const GetDoctorC
 }
 
 /**
- * @summary Obtains the metrics of an HBase cluster.
+ * @summary Retrieves the cluster-level metrics for an HBase cluster.
  *
  * @description get Doctor HBaseCluster
  *
@@ -1284,7 +1274,7 @@ GetDoctorHBaseClusterResponse Client::getDoctorHBaseClusterWithOptions(const Get
 }
 
 /**
- * @summary Obtains the metrics of an HBase cluster.
+ * @summary Retrieves the cluster-level metrics for an HBase cluster.
  *
  * @description get Doctor HBaseCluster
  *
@@ -1297,9 +1287,9 @@ GetDoctorHBaseClusterResponse Client::getDoctorHBaseCluster(const GetDoctorHBase
 }
 
 /**
- * @summary Get HBase Region information.
+ * @summary Retrieves HBase region information.
  *
- * @description List Doctor HBase Regions
+ * @description list Doctor HBaseRegions
  *
  * @param request GetDoctorHBaseRegionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1342,9 +1332,9 @@ GetDoctorHBaseRegionResponse Client::getDoctorHBaseRegionWithOptions(const GetDo
 }
 
 /**
- * @summary Get HBase Region information.
+ * @summary Retrieves HBase region information.
  *
- * @description List Doctor HBase Regions
+ * @description list Doctor HBaseRegions
  *
  * @param request GetDoctorHBaseRegionRequest
  * @return GetDoctorHBaseRegionResponse
@@ -1355,7 +1345,7 @@ GetDoctorHBaseRegionResponse Client::getDoctorHBaseRegion(const GetDoctorHBaseRe
 }
 
 /**
- * @summary Obtains the information about an HBase region server.
+ * @summary Retrieves HBase RegionServer information.
  *
  * @description get Doctor HBaseRegionServer
  *
@@ -1400,7 +1390,7 @@ GetDoctorHBaseRegionServerResponse Client::getDoctorHBaseRegionServerWithOptions
 }
 
 /**
- * @summary Obtains the information about an HBase region server.
+ * @summary Retrieves HBase RegionServer information.
  *
  * @description get Doctor HBaseRegionServer
  *
@@ -1413,7 +1403,7 @@ GetDoctorHBaseRegionServerResponse Client::getDoctorHBaseRegionServer(const GetD
 }
 
 /**
- * @summary Get HBase Table information.
+ * @summary Retrieves HBase table information.
  *
  * @description get Doctor HBaseTable
  *
@@ -1458,7 +1448,7 @@ GetDoctorHBaseTableResponse Client::getDoctorHBaseTableWithOptions(const GetDoct
 }
 
 /**
- * @summary Get HBase Table information.
+ * @summary Retrieves HBase table information.
  *
  * @description get Doctor HBaseTable
  *
@@ -1637,7 +1627,7 @@ GetDoctorHiveClusterResponse Client::getDoctorHiveCluster(const GetDoctorHiveClu
 }
 
 /**
- * @summary Obtains the analysis results of a Hive database.
+ * @summary Retrieves the dimension analysis results of a Hive database.
  *
  * @description get Doctor Hive Database
  *
@@ -1682,7 +1672,7 @@ GetDoctorHiveDatabaseResponse Client::getDoctorHiveDatabaseWithOptions(const Get
 }
 
 /**
- * @summary Obtains the analysis results of a Hive database.
+ * @summary Retrieves the dimension analysis results of a Hive database.
  *
  * @description get Doctor Hive Database
  *
@@ -1807,9 +1797,9 @@ GetDoctorJobResponse Client::getDoctorJob(const GetDoctorJobRequest &request) {
 }
 
 /**
- * @summary Obtain the analysis result report of a specified component from EMR Doctor.
+ * @summary Retrieves the analysis report for a specified component in EMR Doctor.
  *
- * @description get specify component\\"s report analysis by EMR Doctor
+ * @description get specify component\\"s report analysis by emr doctor
  *
  * @param request GetDoctorReportComponentSummaryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1852,9 +1842,9 @@ GetDoctorReportComponentSummaryResponse Client::getDoctorReportComponentSummaryW
 }
 
 /**
- * @summary Obtain the analysis result report of a specified component from EMR Doctor.
+ * @summary Retrieves the analysis report for a specified component in EMR Doctor.
  *
- * @description get specify component\\"s report analysis by EMR Doctor
+ * @description get specify component\\"s report analysis by emr doctor
  *
  * @param request GetDoctorReportComponentSummaryRequest
  * @return GetDoctorReportComponentSummaryResponse
@@ -1911,9 +1901,9 @@ GetManagedScalingPolicyResponse Client::getManagedScalingPolicy(const GetManaged
 }
 
 /**
- * @summary Queries the details of a node group.
+ * @summary Retrieves the details of a node group.
  *
- * @description Queries the details of a node group.
+ * @description Retrieves the details of a node group.
  *
  * @param request GetNodeGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1952,9 +1942,9 @@ GetNodeGroupResponse Client::getNodeGroupWithOptions(const GetNodeGroupRequest &
 }
 
 /**
- * @summary Queries the details of a node group.
+ * @summary Retrieves the details of a node group.
  *
- * @description Queries the details of a node group.
+ * @description Retrieves the details of a node group.
  *
  * @param request GetNodeGroupRequest
  * @return GetNodeGroupResponse
@@ -1965,7 +1955,7 @@ GetNodeGroupResponse Client::getNodeGroup(const GetNodeGroupRequest &request) {
 }
 
 /**
- * @summary Gets the details of an asynchronous operation.
+ * @summary Retrieves the details of an asynchronous operation.
  *
  * @param request GetOperationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2004,7 +1994,7 @@ GetOperationResponse Client::getOperationWithOptions(const GetOperationRequest &
 }
 
 /**
- * @summary Gets the details of an asynchronous operation.
+ * @summary Retrieves the details of an asynchronous operation.
  *
  * @param request GetOperationRequest
  * @return GetOperationResponse
@@ -2015,7 +2005,7 @@ GetOperationResponse Client::getOperation(const GetOperationRequest &request) {
 }
 
 /**
- * @summary Scales out a target node group.
+ * @summary Scales out the target node group.
  *
  * @param request IncreaseNodesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2086,7 +2076,7 @@ IncreaseNodesResponse Client::increaseNodesWithOptions(const IncreaseNodesReques
 }
 
 /**
- * @summary Scales out a target node group.
+ * @summary Scales out the target node group.
  *
  * @param request IncreaseNodesRequest
  * @return IncreaseNodesResponse
@@ -2151,7 +2141,7 @@ JoinResourceGroupResponse Client::joinResourceGroup(const JoinResourceGroupReque
 }
 
 /**
- * @summary Lists API templates.
+ * @summary Queries API templates.
  *
  * @param request ListApiTemplatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2210,7 +2200,7 @@ ListApiTemplatesResponse Client::listApiTemplatesWithOptions(const ListApiTempla
 }
 
 /**
- * @summary Lists API templates.
+ * @summary Queries API templates.
  *
  * @param request ListApiTemplatesRequest
  * @return ListApiTemplatesResponse
@@ -2221,7 +2211,7 @@ ListApiTemplatesResponse Client::listApiTemplates(const ListApiTemplatesRequest 
 }
 
 /**
- * @summary Queries the configurations of the application.
+ * @summary Queries the application configuration items of a specified cluster.
  *
  * @description Queries application configurations.
  *
@@ -2290,7 +2280,7 @@ ListApplicationConfigsResponse Client::listApplicationConfigsWithOptions(const L
 }
 
 /**
- * @summary Queries the configurations of the application.
+ * @summary Queries the application configuration items of a specified cluster.
  *
  * @description Queries application configurations.
  *
@@ -2303,7 +2293,7 @@ ListApplicationConfigsResponse Client::listApplicationConfigs(const ListApplicat
 }
 
 /**
- * @summary Queries a list of applications.
+ * @summary Queries the list of applications.
  *
  * @param request ListApplicationsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2350,7 +2340,7 @@ ListApplicationsResponse Client::listApplicationsWithOptions(const ListApplicati
 }
 
 /**
- * @summary Queries a list of applications.
+ * @summary Queries the list of applications.
  *
  * @param request ListApplicationsRequest
  * @return ListApplicationsResponse
@@ -2361,7 +2351,7 @@ ListApplicationsResponse Client::listApplications(const ListApplicationsRequest 
 }
 
 /**
- * @summary Lists Auto Scaling activities.
+ * @summary Queries auto scaling activities.
  *
  * @param request ListAutoScalingActivitiesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2436,7 +2426,7 @@ ListAutoScalingActivitiesResponse Client::listAutoScalingActivitiesWithOptions(c
 }
 
 /**
- * @summary Lists Auto Scaling activities.
+ * @summary Queries auto scaling activities.
  *
  * @param request ListAutoScalingActivitiesRequest
  * @return ListAutoScalingActivitiesResponse
@@ -2447,7 +2437,7 @@ ListAutoScalingActivitiesResponse Client::listAutoScalingActivities(const ListAu
 }
 
 /**
- * @summary Lists EMR clusters.
+ * @summary Queries EMR clusters.
  *
  * @param request ListClustersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2514,7 +2504,7 @@ ListClustersResponse Client::listClustersWithOptions(const ListClustersRequest &
 }
 
 /**
- * @summary Lists EMR clusters.
+ * @summary Queries EMR clusters.
  *
  * @param request ListClustersRequest
  * @return ListClustersResponse
@@ -2603,7 +2593,7 @@ ListComponentInstancesResponse Client::listComponentInstances(const ListComponen
 }
 
 /**
- * @summary Retrieves a list of components.
+ * @summary Queries the list of components.
  *
  * @param request ListComponentsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2658,7 +2648,7 @@ ListComponentsResponse Client::listComponentsWithOptions(const ListComponentsReq
 }
 
 /**
- * @summary Retrieves a list of components.
+ * @summary Queries the list of components.
  *
  * @param request ListComponentsRequest
  * @return ListComponentsResponse
@@ -2669,7 +2659,7 @@ ListComponentsResponse Client::listComponents(const ListComponentsRequest &reque
 }
 
 /**
- * @summary Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.
+ * @summary Retrieves the analysis results of batch tasks from EMR Doctor.
  *
  * @description list all doctor analysis apps
  *
@@ -2742,7 +2732,7 @@ ListDoctorApplicationsResponse Client::listDoctorApplicationsWithOptions(const L
 }
 
 /**
- * @summary Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.
+ * @summary Retrieves the analysis results of batch tasks from EMR Doctor.
  *
  * @description list all doctor analysis apps
  *
@@ -2755,7 +2745,7 @@ ListDoctorApplicationsResponse Client::listDoctorApplications(const ListDoctorAp
 }
 
 /**
- * @summary Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.
+ * @summary Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.
  *
  * @description list Doctor analysis result of cluster engine queue view
  *
@@ -2816,7 +2806,7 @@ ListDoctorComputeSummaryResponse Client::listDoctorComputeSummaryWithOptions(con
 }
 
 /**
- * @summary Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.
+ * @summary Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.
  *
  * @description list Doctor analysis result of cluster engine queue view
  *
@@ -2829,7 +2819,7 @@ ListDoctorComputeSummaryResponse Client::listDoctorComputeSummary(const ListDoct
 }
 
 /**
- * @summary Obtains the information about multiple HBase RegionServers at a time.
+ * @summary Retrieves HBase RegionServer information in batches.
  *
  * @description list Doctor HBaseRegionServers
  *
@@ -2890,7 +2880,7 @@ ListDoctorHBaseRegionServersResponse Client::listDoctorHBaseRegionServersWithOpt
 }
 
 /**
- * @summary Obtains the information about multiple HBase RegionServers at a time.
+ * @summary Retrieves HBase RegionServer information in batches.
  *
  * @description list Doctor HBaseRegionServers
  *
@@ -2903,7 +2893,7 @@ ListDoctorHBaseRegionServersResponse Client::listDoctorHBaseRegionServers(const 
 }
 
 /**
- * @summary Obtains the information about multiple HBase tables at a time.
+ * @summary Retrieves information about multiple HBase tables.
  *
  * @description list Doctor HBaseTables
  *
@@ -2964,7 +2954,7 @@ ListDoctorHBaseTablesResponse Client::listDoctorHBaseTablesWithOptions(const Lis
 }
 
 /**
- * @summary Obtains the information about multiple HBase tables at a time.
+ * @summary Retrieves information about multiple HBase tables.
  *
  * @description list Doctor HBaseTables
  *
@@ -3125,7 +3115,7 @@ ListDoctorHDFSUGIResponse Client::listDoctorHDFSUGI(const ListDoctorHDFSUGIReque
 }
 
 /**
- * @summary Obtains the analysis results of multiple Hive databases at a time.
+ * @summary Retrieves the dimension analysis results of Hive databases in batches.
  *
  * @description list Doctor Hive Databases
  *
@@ -3186,7 +3176,7 @@ ListDoctorHiveDatabasesResponse Client::listDoctorHiveDatabasesWithOptions(const
 }
 
 /**
- * @summary Obtains the analysis results of multiple Hive databases at a time.
+ * @summary Retrieves the dimension analysis results of Hive databases in batches.
  *
  * @description list Doctor Hive Databases
  *
@@ -3199,7 +3189,7 @@ ListDoctorHiveDatabasesResponse Client::listDoctorHiveDatabases(const ListDoctor
 }
 
 /**
- * @summary Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.
+ * @summary Retrieves Hive table analysis results in batches by using EMR Doctor.
  *
  * @description list Doctor Hive Tables
  *
@@ -3260,7 +3250,7 @@ ListDoctorHiveTablesResponse Client::listDoctorHiveTablesWithOptions(const ListD
 }
 
 /**
- * @summary Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.
+ * @summary Retrieves Hive table analysis results in batches by using EMR Doctor.
  *
  * @description list Doctor Hive Tables
  *
@@ -3273,7 +3263,7 @@ ListDoctorHiveTablesResponse Client::listDoctorHiveTables(const ListDoctorHiveTa
 }
 
 /**
- * @summary Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+ * @summary Retrieves the basic execution information of multiple tasks by using EMR Doctor.
  *
  * @description list realtime jobs by yarn
  *
@@ -3350,7 +3340,7 @@ ListDoctorJobsResponse Client::listDoctorJobsWithOptions(const ListDoctorJobsReq
 }
 
 /**
- * @summary Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+ * @summary Retrieves the basic execution information of multiple tasks by using EMR Doctor.
  *
  * @description list realtime jobs by yarn
  *
@@ -3363,7 +3353,7 @@ ListDoctorJobsResponse Client::listDoctorJobs(const ListDoctorJobsRequest &reque
 }
 
 /**
- * @summary Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+ * @summary Retrieves the basic execution summary of tasks in batches by using EMR Doctor.
  *
  * @description list stats groupBy jobs by yarn
  *
@@ -3428,7 +3418,7 @@ ListDoctorJobsStatsResponse Client::listDoctorJobsStatsWithOptions(const ListDoc
 }
 
 /**
- * @summary Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+ * @summary Retrieves the basic execution summary of tasks in batches by using EMR Doctor.
  *
  * @description list stats groupBy jobs by yarn
  *
@@ -3441,7 +3431,7 @@ ListDoctorJobsStatsResponse Client::listDoctorJobsStats(const ListDoctorJobsStat
 }
 
 /**
- * @summary Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.
+ * @summary Retrieves the overall analysis reports of EMR Doctor in batches.
  *
  * @description list all reports analysis by emr doctor
  *
@@ -3486,7 +3476,7 @@ ListDoctorReportsResponse Client::listDoctorReportsWithOptions(const ListDoctorR
 }
 
 /**
- * @summary Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.
+ * @summary Retrieves the overall analysis reports of EMR Doctor in batches.
  *
  * @description list all reports analysis by emr doctor
  *
@@ -3655,7 +3645,7 @@ ListNodeGroupsResponse Client::listNodeGroups(const ListNodeGroupsRequest &reque
 }
 
 /**
- * @summary Queries the node list of an EMR cluster.
+ * @summary Queries the nodes in an EMR cluster.
  *
  * @param request ListNodesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3726,7 +3716,7 @@ ListNodesResponse Client::listNodesWithOptions(const ListNodesRequest &request, 
 }
 
 /**
- * @summary Queries the node list of an EMR cluster.
+ * @summary Queries the nodes in an EMR cluster.
  *
  * @param request ListNodesRequest
  * @return ListNodesResponse
@@ -3734,6 +3724,104 @@ ListNodesResponse Client::listNodesWithOptions(const ListNodesRequest &request, 
 ListNodesResponse Client::listNodes(const ListNodesRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listNodesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the operations of a specified cluster.
+ *
+ * @param request ListOperationsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListOperationsResponse
+ */
+ListOperationsResponse Client::listOperationsWithOptions(const ListOperationsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClusterId()) {
+    query["ClusterId"] = request.getClusterId();
+  }
+
+  if (!!request.hasEndTime()) {
+    query["EndTime"] = request.getEndTime();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasOperateUserId()) {
+    query["OperateUserId"] = request.getOperateUserId();
+  }
+
+  if (!!request.hasOperationIds()) {
+    query["OperationIds"] = request.getOperationIds();
+  }
+
+  if (!!request.hasOperationState()) {
+    query["OperationState"] = request.getOperationState();
+  }
+
+  if (!!request.hasOperationStates()) {
+    query["OperationStates"] = request.getOperationStates();
+  }
+
+  if (!!request.hasOperationType()) {
+    query["OperationType"] = request.getOperationType();
+  }
+
+  if (!!request.hasParentActivityId()) {
+    query["ParentActivityId"] = request.getParentActivityId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasStartTime()) {
+    query["StartTime"] = request.getStartTime();
+  }
+
+  if (!!request.hasStatusSummary()) {
+    query["StatusSummary"] = request.getStatusSummary();
+  }
+
+  if (!!request.hasTags()) {
+    query["Tags"] = request.getTags();
+  }
+
+  if (!!request.hasTargetResourceType()) {
+    query["TargetResourceType"] = request.getTargetResourceType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListOperations"},
+    {"version" , "2021-03-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListOperationsResponse>();
+}
+
+/**
+ * @summary Queries the operations of a specified cluster.
+ *
+ * @param request ListOperationsRequest
+ * @return ListOperationsResponse
+ */
+ListOperationsResponse Client::listOperations(const ListOperationsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listOperationsWithOptions(request, runtime);
 }
 
 /**
@@ -3791,7 +3879,7 @@ ListReleaseVersionsResponse Client::listReleaseVersions(const ListReleaseVersion
 }
 
 /**
- * @summary Queries the bootstrap or normal scripts of an EMR cluster.
+ * @summary Queries the bootstrap or common scripts of an EMR cluster.
  *
  * @param request ListScriptsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3850,7 +3938,7 @@ ListScriptsResponse Client::listScriptsWithOptions(const ListScriptsRequest &req
 }
 
 /**
- * @summary Queries the bootstrap or normal scripts of an EMR cluster.
+ * @summary Queries the bootstrap or common scripts of an EMR cluster.
  *
  * @param request ListScriptsRequest
  * @return ListScriptsResponse
@@ -3923,9 +4011,9 @@ ListTagResourcesResponse Client::listTagResources(const ListTagResourcesRequest 
 }
 
 /**
- * @summary Queries a user.
+ * @summary Queries users.
  *
- * @description Queries a user.
+ * @description Queries users.
  *
  * @param request ListUsersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3976,9 +4064,9 @@ ListUsersResponse Client::listUsersWithOptions(const ListUsersRequest &request, 
 }
 
 /**
- * @summary Queries a user.
+ * @summary Queries users.
  *
- * @description Queries a user.
+ * @description Queries users.
  *
  * @param request ListUsersRequest
  * @return ListUsersResponse
@@ -4051,6 +4139,8 @@ PutAutoScalingPolicyResponse Client::putAutoScalingPolicy(const PutAutoScalingPo
 }
 
 /**
+ * @summary Configures a managed elastic scaling policy.
+ *
  * @param request PutManagedScalingPolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return PutManagedScalingPolicyResponse
@@ -4088,6 +4178,8 @@ PutManagedScalingPolicyResponse Client::putManagedScalingPolicyWithOptions(const
 }
 
 /**
+ * @summary Configures a managed elastic scaling policy.
+ *
  * @param request PutManagedScalingPolicyRequest
  * @return PutManagedScalingPolicyResponse
  */
@@ -4277,7 +4369,7 @@ RunApplicationActionResponse Client::runApplicationAction(const RunApplicationAc
 /**
  * @summary Creates a pay-as-you-go or subscription cluster.
  *
- * @description RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.
+ * @description RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.
  *
  * @param tmpReq RunClusterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4418,7 +4510,7 @@ RunClusterResponse Client::runClusterWithOptions(const RunClusterRequest &tmpReq
 /**
  * @summary Creates a pay-as-you-go or subscription cluster.
  *
- * @description RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.
+ * @description RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.
  *
  * @param request RunClusterRequest
  * @return RunClusterResponse
@@ -4607,7 +4699,7 @@ UpdateApiTemplateResponse Client::updateApiTemplate(const UpdateApiTemplateReque
 }
 
 /**
- * @summary Updates the configurations of an application.
+ * @summary Updates the application configuration.
  *
  * @param request UpdateApplicationConfigsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4680,7 +4772,7 @@ UpdateApplicationConfigsResponse Client::updateApplicationConfigsWithOptions(con
 }
 
 /**
- * @summary Updates the configurations of an application.
+ * @summary Updates the application configuration.
  *
  * @param request UpdateApplicationConfigsRequest
  * @return UpdateApplicationConfigsResponse
@@ -4749,9 +4841,9 @@ UpdateClusterAttributeResponse Client::updateClusterAttribute(const UpdateCluste
 }
 
 /**
- * @summary Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.
+ * @summary Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.
  *
- * @description Before you call this operation, make sure you understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre) of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.
+ * @description Make sure that you are familiar with the billing methods and [pricing](https://help.aliyun.com/document_detail/447478.html) of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.
  *
  * @param request UpdateClusterAutoRenewRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4806,9 +4898,9 @@ UpdateClusterAutoRenewResponse Client::updateClusterAutoRenewWithOptions(const U
 }
 
 /**
- * @summary Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.
+ * @summary Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.
  *
- * @description Before you call this operation, make sure you understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre) of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.
+ * @description Make sure that you are familiar with the billing methods and [pricing](https://help.aliyun.com/document_detail/447478.html) of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.
  *
  * @param request UpdateClusterAutoRenewRequest
  * @return UpdateClusterAutoRenewResponse

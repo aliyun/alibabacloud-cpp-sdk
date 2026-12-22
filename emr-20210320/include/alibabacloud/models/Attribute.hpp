@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // 键。
+    // The key.
     shared_ptr<string> key_ {};
-    // 值。
+    // The value.
     shared_ptr<string> value_ {};
   };
 

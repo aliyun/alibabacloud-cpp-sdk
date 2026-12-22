@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // 节点组ID。
+    // The node group ID.
     shared_ptr<string> nodeGroupId_ {};
-    // 付费时长。
+    // The billing duration.
     shared_ptr<int32_t> paymentDuration_ {};
-    // 付费时长单位。
+    // The billing duration unit.
     shared_ptr<string> paymentDurationUnit_ {};
-    // 付费类型。
+    // The billing method.
     shared_ptr<string> paymentType_ {};
   };
 

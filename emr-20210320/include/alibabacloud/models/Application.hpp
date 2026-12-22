@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The application name. You can find the list of application names for each EMR distribution on the cluster creation page in the EMR console.
+    // The application name. You can view the list of application names for each EMR release on the cluster creation page in the EMR console.
     // 
     // This parameter is required.
     shared_ptr<string> applicationName_ {};

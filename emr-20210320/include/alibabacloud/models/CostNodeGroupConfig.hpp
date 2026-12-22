@@ -98,21 +98,22 @@ namespace Models
 
 
   protected:
-    // 实例类型列表。
+    // The list of instance types.
     shared_ptr<vector<CostInstanceType>> instanceTypes_ {};
-    // 最大节点数限制。
+    // The maximum number of nodes allowed.
     shared_ptr<int32_t> maximalNodeCount_ {};
-    // 最小节点数限制。
+    // The minimum number of nodes allowed.
     shared_ptr<int32_t> minimalNodeCount_ {};
-    // 节点数。
+    // The number of nodes.
     shared_ptr<int32_t> nodeCount_ {};
+    // The name of the node group.
     shared_ptr<string> nodeGroupName_ {};
-    // 节点组类型。取值范围：
-    // - MASTER：管理类型节点组。
-    // - CORE：存储类型节点组。
-    // - TASK：计算类型节点组。
+    // The node group type. Valid values:
+    // - MASTER: management node group.
+    // - CORE: storage node group.
+    // - TASK: compute node group.
     shared_ptr<string> nodeGroupType_ {};
-    // 付费类型。
+    // The billing method.
     shared_ptr<string> paymentType_ {};
   };
 

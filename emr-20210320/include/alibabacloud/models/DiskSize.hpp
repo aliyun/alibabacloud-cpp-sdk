@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // 磁盘类型。
+    // The cloud disk type.
     // 
     // This parameter is required.
     shared_ptr<string> category_ {};
-    // 单位GB。
+    // The cloud disk size in GB.
     shared_ptr<int32_t> size_ {};
   };
 

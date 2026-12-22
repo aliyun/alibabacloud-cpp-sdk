@@ -84,9 +84,9 @@ namespace Models
 
 
     protected:
-      // The end of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+      // The end of the task submission time range. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> endTime_ {};
-      // The beginning of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+      // The start of the task submission time range. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
     };
 
@@ -128,9 +128,9 @@ namespace Models
 
 
     protected:
-      // The end of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+      // The end of the task end time range. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> endTime_ {};
-      // The beginning of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+      // The start of the task end time range. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
     };
 
@@ -211,31 +211,31 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The range of end time. You can filter jobs whose end time falls within the specified time range.
+    // The end time range. This parameter is used to filter tasks whose end time falls within a specified time range.
     shared_ptr<ListDoctorJobsStatsRequest::EndRange> endRange_ {};
-    // The fields that are used for grouping data.
+    // The list of grouping fields.
     // 
-    // Currently, only the first value is used for grouping data. Combinations of multiple values will be supported in the future.
+    // Currently, only the first value is used. Multiple cross-grouping fields will be supported in the future.
     shared_ptr<vector<string>> groupBy_ {};
-    // The maximum number of entries to return on each page.
+    // The maximum number of records to return in a single request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the request to retrieve a new page of results.
+    // The pagination token that specifies the position from which to start reading.
     shared_ptr<string> nextToken_ {};
-    // The field that you use to sort the query results. Valid values:
+    // The sort field. Valid values:
     // 
-    // *   vcoreSeconds: the aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running
-    // *   memSeconds: the aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running
+    // - vcoreSeconds: The CPU usage of the task.
+    // - memSeconds: The memory usage of the task.
     shared_ptr<string> orderBy_ {};
-    // The order in which you want to sort the query results. Valid values:
+    // The sort order. Valid values:
     // 
-    // *   ASC: in ascending order
-    // *   DESC: in descending order
+    // - ASC: Ascending order.
+    // - DESC: Descending order.
     shared_ptr<string> orderType_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The range of start time. You can filter jobs whose start time falls within the specified time range.
+    // The start time range. This parameter is used to filter tasks whose start time falls within a specified time range.
     shared_ptr<ListDoctorJobsStatsRequest::StartRange> startRange_ {};
   };
 

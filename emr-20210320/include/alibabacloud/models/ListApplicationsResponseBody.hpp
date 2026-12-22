@@ -94,18 +94,17 @@ namespace Models
 
 
     protected:
-      // The application name.
+      // The name of the application.
       shared_ptr<string> applicationName_ {};
-      // The status of the applications. Valid values:
+      // The aggregation operation status of component instances. Valid values:
+      // - STOPPED: At least one component instance is in the STOPPED state. 
+      // - RUNNING: All component instances are in the RUNNING state.
       // 
-      // *   STOPPED: At least one application is in the Stopped state.
-      // *   RUNNING: All applications are in the Running state.
-      // 
-      // This parameter is returned only for DataLake, OLAP, Dataflow, DataServing, and custom clusters. For other types of clusters, no value is returned for this parameter.
+      // This parameter is valid only for DATALAKE, OLAP, DATAFLOW, DATASERVING, and CUSTOM clusters. For other cluster types, an empty value is returned.
       shared_ptr<string> applicationState_ {};
       // The version of the application.
       shared_ptr<string> applicationVersion_ {};
-      // The community edition.
+      // The community version.
       shared_ptr<string> communityVersion_ {};
     };
 
@@ -149,15 +148,15 @@ namespace Models
 
 
   protected:
-    // The applications.
+    // The list of applications.
     shared_ptr<vector<ListApplicationsResponseBody::Applications>> applications_ {};
-    // The number of entries per page.
+    // The maximum number of entries returned per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The page number of the next page returned.
+    // The next token.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of pages.
+    // The maximum number of results to return.
     shared_ptr<int32_t> totalCount_ {};
   };
 

@@ -91,9 +91,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The maximum number of entries to return.
+    // The maximum number of records to return per request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the request to retrieve a new page of results.
+    // The token that indicates the starting position for reading.
     shared_ptr<string> nextToken_ {};
     // The region ID.
     // 
@@ -101,7 +101,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The username. Fuzzy match is supported.
     shared_ptr<string> userName_ {};
-    // The usernames. Number of elements in the array: 0 to 20.
+    // The list of usernames. Valid values for N: 0 to 20.
     shared_ptr<vector<string>> userNames_ {};
   };
 

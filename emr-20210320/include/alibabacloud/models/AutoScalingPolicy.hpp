@@ -71,7 +71,9 @@ namespace Models
 
 
     protected:
+      // The maximum value.
       shared_ptr<int32_t> maxCapacity_ {};
+      // The minimum value.
       shared_ptr<int32_t> minCapacity_ {};
     };
 
@@ -96,7 +98,9 @@ namespace Models
 
 
   protected:
+    // The maximum and minimum value constraints.
     shared_ptr<AutoScalingPolicy::Constraints> constraints_ {};
+    // The list of elastic scaling rules.
     shared_ptr<vector<ScalingRule>> scalingRules_ {};
   };
 

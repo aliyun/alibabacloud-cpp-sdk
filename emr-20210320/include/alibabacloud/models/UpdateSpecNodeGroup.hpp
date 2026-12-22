@@ -57,12 +57,13 @@ namespace Models
 
 
   protected:
+    // The specification change type for node group instances. Valid values: UPGRADE (upgrade) and DOWNGRADE (downgrade).
     shared_ptr<string> modifyType_ {};
-    // 新实例类型。
+    // The new instance type.
     // 
     // This parameter is required.
     shared_ptr<string> newInstanceType_ {};
-    // 节点组ID。
+    // The node group ID.
     // 
     // This parameter is required.
     shared_ptr<string> nodeGroupId_ {};

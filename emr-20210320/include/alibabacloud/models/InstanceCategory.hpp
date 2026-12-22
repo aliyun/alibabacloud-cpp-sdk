@@ -62,9 +62,11 @@ namespace Models
 
 
   protected:
-    // 默认值。
+    // The default value.
     shared_ptr<string> defaultValue_ {};
+    // The list of applicable instance families.
     shared_ptr<vector<string>> keys_ {};
+    // The list of deployment set strategies available for these instance families.
     shared_ptr<vector<string>> values_ {};
   };
 

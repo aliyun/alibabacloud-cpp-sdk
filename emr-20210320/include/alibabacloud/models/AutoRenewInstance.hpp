@@ -84,17 +84,30 @@ namespace Models
 
 
   protected:
-    // 自动续费。
+    // Specifies whether to enable auto-renewal. Valid values:
+    // 
+    // - true: Enabled.
+    // 
+    // - false: Disabled.
+    // 
+    // Default value: false.
     shared_ptr<bool> autoRenew_ {};
-    // 自动续费时长。
+    // The auto-renewal duration. If AutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36.
     shared_ptr<int32_t> autoRenewDuration_ {};
-    // 自动付费时长单位。
+    // The unit of the auto-renewal duration. Valid values:
+    // 
+    // - Month: months.
+    // 
+    // - Year: years.
     shared_ptr<string> autoRenewDurationUnit_ {};
-    // emr实例自动续费时长。
+    // The auto-renewal duration for EMR instances. This parameter takes effect only for Hadoop clusters. If EmrAutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36.
     shared_ptr<int32_t> emrAutoRenewDuration_ {};
-    // emr实例自动续费时长单位。
+    // The unit of the auto-renewal duration for EMR instances. This parameter takes effect only for Hadoop clusters. Valid values:
+    // - Month: months.
+    // 
+    // - Year: years.
     shared_ptr<string> emrAutoRenewDurationUnit_ {};
-    // 节点ID。
+    // The node ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};

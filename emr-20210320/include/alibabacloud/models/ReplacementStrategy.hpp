@@ -42,6 +42,7 @@ namespace Models
 
 
   protected:
+    // The list of instance categories available for the replacement policy.
     shared_ptr<vector<InstanceCategory>> instanceCategories_ {};
   };
 

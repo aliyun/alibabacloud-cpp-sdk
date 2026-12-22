@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // 应用名称。
+    // The application name.
     // 
     // This parameter is required.
     shared_ptr<string> applicationName_ {};
-    // 配置文件名称。
+    // The configuration file name.
     shared_ptr<string> configFileName_ {};
   };
 

@@ -127,20 +127,21 @@ namespace Models
     shared_ptr<string> clusterId_ {};
     // The maximum number of records to return in a single request. Valid values: 1 to 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that marks the start of the query. Leave this parameter empty to start from the beginning.
+    // The token that specifies the starting position for the query. If this parameter is left empty, the query starts from the beginning.
     shared_ptr<string> nextToken_ {};
-    // A list of node group IDs. The number of array elements N can range from 1 to 100.
+    // The IDs of the node groups. The number of array elements N ranges from 1 to 100.
     shared_ptr<vector<string>> nodeGroupIds_ {};
-    // A list of node group names. The number of array elements N can range from 1 to 100.
+    // The names of the node groups. The number of array elements N ranges from 1 to 100.
     shared_ptr<vector<string>> nodeGroupNames_ {};
-    // The state of the node group. The number of array elements N can range from 1 to 100.
+    // The states of the node groups. The number of array elements N ranges from 1 to 100.
     shared_ptr<vector<string>> nodeGroupStates_ {};
-    // A list of node group types. The number of array elements N can range from 1 to 100.
+    // The types of the node groups. The number of array elements N ranges from 1 to 100.
     shared_ptr<vector<string>> nodeGroupTypes_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
+    // The zone ID used to filter node groups.
     shared_ptr<string> zoneId_ {};
   };
 

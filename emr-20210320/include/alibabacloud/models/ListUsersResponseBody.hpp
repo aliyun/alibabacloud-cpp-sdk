@@ -114,13 +114,13 @@ namespace Models
 
 
     protected:
-      // The creation time.
+      // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The remarks.
+      // The description.
       shared_ptr<string> description_ {};
-      // The Base64-encoded content of the keytab file.
+      // The Base64-encoded keytab content.
       shared_ptr<string> keytabHex_ {};
-      // The Lightweight Directory Access Protocol (LDAP) link.
+      // The LDAP URL.
       shared_ptr<string> ldapUrl_ {};
       // The user ID.
       shared_ptr<string> userId_ {};
@@ -175,21 +175,19 @@ namespace Models
 
 
   protected:
-    // Indicates whether the user is an admin user. Valid values:
-    // 
+    // Indicates whether the user is an administrator. Valid values:
     // - true
-    // 
     // - false
     shared_ptr<bool> isAdmin_ {};
-    // The maximum number of entries returned.
+    // The maximum number of records returned in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results.
+    // The token that indicates the position of the read data.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of records that meet the request conditions.
     shared_ptr<int32_t> totalCount_ {};
-    // The users.
+    // The list of users.
     shared_ptr<vector<ListUsersResponseBody::Users>> users_ {};
   };
 

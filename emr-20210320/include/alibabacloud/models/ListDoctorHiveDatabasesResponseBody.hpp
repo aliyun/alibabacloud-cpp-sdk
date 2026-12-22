@@ -224,13 +224,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -290,13 +290,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -356,13 +356,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -422,13 +422,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -488,13 +488,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -554,13 +554,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -620,13 +620,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -686,13 +686,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -752,13 +752,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -818,13 +818,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -884,13 +884,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -950,13 +950,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1016,13 +1016,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -1082,13 +1082,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1148,13 +1148,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1214,13 +1214,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -1280,13 +1280,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1346,13 +1346,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -1412,13 +1412,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1478,13 +1478,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1544,13 +1544,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -1610,13 +1610,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1676,13 +1676,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -1742,13 +1742,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1808,13 +1808,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -1874,13 +1874,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1940,13 +1940,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -2006,13 +2006,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -2072,13 +2072,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -2138,13 +2138,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -2204,13 +2204,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -2270,13 +2270,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -2336,13 +2336,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -2402,13 +2402,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -2468,13 +2468,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -2534,13 +2534,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -2600,13 +2600,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -2666,13 +2666,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -2732,13 +2732,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -2798,13 +2798,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -2864,13 +2864,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -2930,13 +2930,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -2996,13 +2996,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -3062,13 +3062,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -3479,93 +3479,93 @@ namespace Models
 
 
       protected:
-        // The daily increment of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+        // The daily increment in the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
         shared_ptr<Metrics::ColdDataDayGrowthSize> coldDataDayGrowthSize_ {};
-        // The proportion of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+        // The proportion of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
         shared_ptr<Metrics::ColdDataRatio> coldDataRatio_ {};
-        // The amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+        // The size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
         shared_ptr<Metrics::ColdDataSize> coldDataSize_ {};
-        // The day-to-day growth rate of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+        // The day-over-day growth ratio of the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
         shared_ptr<Metrics::ColdDataSizeDayGrowthRatio> coldDataSizeDayGrowthRatio_ {};
-        // The number of empty files. Empty files are those with a size of 0 MB.
+        // The number of empty files. Empty files are files with a size of 0 MB.
         shared_ptr<Metrics::EmptyFileCount> emptyFileCount_ {};
-        // The day-to-day growth rate of the number of empty files. Empty files are those with a size of 0 MB.
+        // The day-over-day growth ratio of the number of empty files. Empty files refer to files that are 0 MB in size.
         shared_ptr<Metrics::EmptyFileCountDayGrowthRatio> emptyFileCountDayGrowthRatio_ {};
-        // The daily increment of the number of empty files. Empty files are those with a size of 0 MB.
+        // The daily increase in the number of empty files. Empty files refer to files that are 0 MB in size.
         shared_ptr<Metrics::EmptyFileDayGrowthCount> emptyFileDayGrowthCount_ {};
-        // The proportion of empty files. Empty files are those with a size of 0 MB.
+        // The proportion of empty files. Empty files are files with a size of 0 MB.
         shared_ptr<Metrics::EmptyFileRatio> emptyFileRatio_ {};
-        // The daily increment of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        // The daily increment in the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
         shared_ptr<Metrics::FreezeDataDayGrowthSize> freezeDataDayGrowthSize_ {};
-        // The proportion of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        // The proportion of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
         shared_ptr<Metrics::FreezeDataRatio> freezeDataRatio_ {};
-        // The amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        // The size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
         shared_ptr<Metrics::FreezeDataSize> freezeDataSize_ {};
-        // The day-to-day growth rate of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        // The day-over-day growth ratio of the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
         shared_ptr<Metrics::FreezeDataSizeDayGrowthRatio> freezeDataSizeDayGrowthRatio_ {};
-        // The daily increment of the amount of hot data. Hot data refers to data that is accessed in recent seven days.
+        // The daily increase in the hot data size. Hot data refers to data that has been accessed within the last 7 days.
         shared_ptr<Metrics::HotDataDayGrowthSize> hotDataDayGrowthSize_ {};
-        // The proportion of hot data. Hot data refers to data that is accessed in recent seven days.
+        // The proportion of hot data. Hot data refers to data that has been accessed within the last 7 days.
         shared_ptr<Metrics::HotDataRatio> hotDataRatio_ {};
-        // The amount of hot data. Hot data refers to data that is accessed in recent seven days.
+        // The size of hot data. Hot data is data that has been accessed within the last 7 days.
         shared_ptr<Metrics::HotDataSize> hotDataSize_ {};
-        // The day-to-day growth rate of the amount of hot data. Hot data refers to data that is accessed in recent seven days.
+        // The day-over-day growth ratio of the size of hot data. Hot data refers to data that has been accessed within the last 7 days.
         shared_ptr<Metrics::HotDataSizeDayGrowthRatio> hotDataSizeDayGrowthRatio_ {};
-        // The number of large files. Large files are those with a size greater than 1 GB.
+        // The number of large files. Large files are files larger than 1 GB.
         shared_ptr<Metrics::LargeFileCount> largeFileCount_ {};
-        // The day-to-day growth rate of the number of large files. Large files are those with a size greater than 1 GB.
+        // The day-over-day growth ratio of the number of large files. Large files refer to files larger than 1 GB.
         shared_ptr<Metrics::LargeFileCountDayGrowthRatio> largeFileCountDayGrowthRatio_ {};
-        // The daily increment of the number of large files. Large files are those with a size greater than 1 GB.
+        // The daily increase in the number of large files. Large files refer to files larger than 1 GB.
         shared_ptr<Metrics::LargeFileDayGrowthCount> largeFileDayGrowthCount_ {};
-        // The proportion of large files. Large files are those with a size greater than 1 GB.
+        // The proportion of large files. Large files are files larger than 1 GB.
         shared_ptr<Metrics::LargeFileRatio> largeFileRatio_ {};
-        // The number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        // The number of medium files. Medium files are files between 128 MB and 1 GB in size.
         shared_ptr<Metrics::MediumFileCount> mediumFileCount_ {};
-        // The day-to-day growth rate of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        // The day-over-day growth ratio of the number of medium files. Medium files refer to files larger than 128 MB but smaller than 1 GB.
         shared_ptr<Metrics::MediumFileCountDayGrowthRatio> mediumFileCountDayGrowthRatio_ {};
-        // The daily increment of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        // The daily increase in the number of medium files. Medium files refer to files larger than 128 MB and smaller than 1 GB.
         shared_ptr<Metrics::MediumFileDayGrowthCount> mediumFileDayGrowthCount_ {};
-        // The proportion of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        // The proportion of medium files. Medium files are files between 128 MB and 1 GB in size.
         shared_ptr<Metrics::MediumFileRatio> mediumFileRatio_ {};
         // The number of partitions.
         shared_ptr<Metrics::PartitionNum> partitionNum_ {};
-        // The number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        // The number of small files. Small files are files between 10 MB and 128 MB in size.
         shared_ptr<Metrics::SmallFileCount> smallFileCount_ {};
-        // The day-to-day growth rate of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        // The day-over-day growth ratio of the number of small files. Small files refer to files larger than 10 MB but smaller than 128 MB.
         shared_ptr<Metrics::SmallFileCountDayGrowthRatio> smallFileCountDayGrowthRatio_ {};
-        // The daily increment of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        // The daily increase in the number of small files. Small files refer to files larger than 10 MB and smaller than 128 MB.
         shared_ptr<Metrics::SmallFileDayGrowthCount> smallFileDayGrowthCount_ {};
-        // The proportion of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        // The proportion of small files. Small files are files between 10 MB and 128 MB in size.
         shared_ptr<Metrics::SmallFileRatio> smallFileRatio_ {};
         // The number of tables.
         shared_ptr<Metrics::TableCount> tableCount_ {};
-        // The number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        // The number of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB.
         shared_ptr<Metrics::TinyFileCount> tinyFileCount_ {};
-        // The day-to-day growth rate of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        // The day-over-day growth ratio of the number of tiny files. Tiny files refer to files larger than 0 MB but smaller than 10 MB.
         shared_ptr<Metrics::TinyFileCountDayGrowthRatio> tinyFileCountDayGrowthRatio_ {};
-        // The daily increment of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        // The daily increase in the number of tiny files. Tiny files refer to files larger than 0 MB and smaller than 10 MB.
         shared_ptr<Metrics::TinyFileDayGrowthCount> tinyFileDayGrowthCount_ {};
-        // The proportion of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        // The proportion of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB.
         shared_ptr<Metrics::TinyFileRatio> tinyFileRatio_ {};
-        // The daily increment of the total data volume.
+        // The daily increment in the size of total data.
         shared_ptr<Metrics::TotalDataDayGrowthSize> totalDataDayGrowthSize_ {};
-        // The total amount of data.
+        // The total data size.
         shared_ptr<Metrics::TotalDataSize> totalDataSize_ {};
-        // The day-to-day growth rate of the total data volume.
+        // The day-over-day growth ratio of the total data size.
         shared_ptr<Metrics::TotalDataSizeDayGrowthRatio> totalDataSizeDayGrowthRatio_ {};
         // The total number of files.
         shared_ptr<Metrics::TotalFileCount> totalFileCount_ {};
-        // The day-to-day growth rate of the total number of files.
+        // The day-over-day growth ratio of the total number of files.
         shared_ptr<Metrics::TotalFileCountDayGrowthRatio> totalFileCountDayGrowthRatio_ {};
-        // The daily increment of the total number of files.
+        // The daily increase in the total number of files.
         shared_ptr<Metrics::TotalFileDayGrowthCount> totalFileDayGrowthCount_ {};
-        // The daily increment of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+        // The daily increase in the warm data size. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
         shared_ptr<Metrics::WarmDataDayGrowthSize> warmDataDayGrowthSize_ {};
-        // The proportion of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+        // The proportion of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
         shared_ptr<Metrics::WarmDataRatio> warmDataRatio_ {};
-        // The amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+        // The size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
         shared_ptr<Metrics::WarmDataSize> warmDataSize_ {};
-        // The day-to-day growth rate of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+        // The day-over-day growth ratio of the size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
         shared_ptr<Metrics::WarmDataSizeDayGrowthRatio> warmDataSizeDayGrowthRatio_ {};
       };
 
@@ -3643,17 +3643,17 @@ namespace Models
 
 
       protected:
-        // The daily increment of storage format-specific data.
+        // The daily increment of the data volume for the format.
         shared_ptr<int64_t> formatDayGrowthSize_ {};
-        // The name of the storage format.
+        // The storage format name.
         shared_ptr<string> formatName_ {};
-        // The proportion of data in a specific storage format.
+        // The proportion of the format.
         shared_ptr<float> formatRatio_ {};
-        // The amount of storage format-specific data.
+        // The data volume of the format.
         shared_ptr<int64_t> formatSize_ {};
-        // The day-to-day growth rate of storage format-specific data.
+        // The day-over-day growth rate of the data volume for the format.
         shared_ptr<float> formatSizeDayGrowthRatio_ {};
-        // The unit of the amount of storage format-specific data.
+        // The unit of the data volume for the format.
         shared_ptr<string> formatSizeUnit_ {};
       };
 
@@ -3713,11 +3713,11 @@ namespace Models
 
 
       protected:
-        // The score for the distribution of files of different sizes stored in the Hive database.
+        // The file size score of the Hive database.
         shared_ptr<int32_t> hiveDistributionScore_ {};
-        // The score for the distribution of files stored in different formats in the Hive database.
+        // The format score of the Hive database.
         shared_ptr<int32_t> hiveFormatScore_ {};
-        // The score for the access frequency of the Hive database.
+        // The access frequency score of the Hive database.
         shared_ptr<int32_t> hiveFrequencyScore_ {};
         // The overall score of the Hive database.
         shared_ptr<int32_t> hiveScore_ {};
@@ -3764,7 +3764,7 @@ namespace Models
       shared_ptr<Data::Analysis> analysis_ {};
       // The database name.
       shared_ptr<string> databaseName_ {};
-      // The information from the perspective of storage formats.
+      // The storage format information.
       shared_ptr<vector<Data::Formats>> formats_ {};
       // The metric information.
       shared_ptr<Data::Metrics> metrics_ {};
@@ -3810,15 +3810,15 @@ namespace Models
 
 
   protected:
-    // The analysis results of Hive databases.
+    // The Hive batch database analysis data.
     shared_ptr<vector<ListDoctorHiveDatabasesResponseBody::Data>> data_ {};
-    // The maximum number of entries that are returned.
+    // The maximum number of records returned for this request.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token.
+    // The position of the read data.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of records that match the request conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

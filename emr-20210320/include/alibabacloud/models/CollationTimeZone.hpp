@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The current UTC offset.
     shared_ptr<string> currentTimeOffset_ {};
+    // The IANA time zone identifier.
     shared_ptr<string> timeZone_ {};
   };
 

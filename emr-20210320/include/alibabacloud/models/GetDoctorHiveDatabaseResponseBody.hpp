@@ -3471,93 +3471,93 @@ namespace Models
 
 
       protected:
-        // The daily increment of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+        // The daily increment in the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
         shared_ptr<Metrics::ColdDataDayGrowthSize> coldDataDayGrowthSize_ {};
-        // The proportion of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+        // The proportion of cold data size. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
         shared_ptr<Metrics::ColdDataRatio> coldDataRatio_ {};
-        // The amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+        // The size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
         shared_ptr<Metrics::ColdDataSize> coldDataSize_ {};
-        // The day-to-day growth rate of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+        // The day-over-day growth ratio of the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
         shared_ptr<Metrics::ColdDataSizeDayGrowthRatio> coldDataSizeDayGrowthRatio_ {};
-        // The number of empty files. Empty files are those with a size of 0 MB.
+        // The number of empty files. Empty files are files with a size of 0 MB.
         shared_ptr<Metrics::EmptyFileCount> emptyFileCount_ {};
-        // The day-to-day growth rate of the number of empty files. Empty files are those with a size of 0 MB.
+        // The day-over-day growth ratio of the number of empty files. Empty files are files with a size of 0 MB.
         shared_ptr<Metrics::EmptyFileCountDayGrowthRatio> emptyFileCountDayGrowthRatio_ {};
-        // The daily increment of the number of empty files. Empty files are those with a size of 0 MB.
+        // The daily increase in the number of empty files. Empty files refer to files with a size of 0 MB.
         shared_ptr<Metrics::EmptyFileDayGrowthCount> emptyFileDayGrowthCount_ {};
-        // The proportion of empty files. Empty files are those with a size of 0 MB.
+        // The proportion of empty files. Empty files are files with a size of 0 MB.
         shared_ptr<Metrics::EmptyFileRatio> emptyFileRatio_ {};
-        // The daily increment of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        // The daily increment in the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
         shared_ptr<Metrics::FreezeDataDayGrowthSize> freezeDataDayGrowthSize_ {};
-        // The proportion of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        // The proportion of frozen data size. Frozen data refers to data that has not been accessed within the last 90 days.
         shared_ptr<Metrics::FreezeDataRatio> freezeDataRatio_ {};
-        // The amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        // The size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
         shared_ptr<Metrics::FreezeDataSize> freezeDataSize_ {};
-        // The day-to-day growth rate of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+        // The day-over-day growth ratio of the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
         shared_ptr<Metrics::FreezeDataSizeDayGrowthRatio> freezeDataSizeDayGrowthRatio_ {};
-        // The daily increment of the amount of hot data. Hot data refers to data that is accessed in previous seven days.
+        // The daily increase in the size of hot data. Hot data refers to data that has been accessed within the last 7 days.
         shared_ptr<Metrics::HotDataDayGrowthSize> hotDataDayGrowthSize_ {};
-        // The proportion of hot data. Hot data refers to data that is accessed in previous seven days.
+        // The proportion of hot data size. Hot data refers to data that has been accessed within the last 7 days.
         shared_ptr<Metrics::HotDataRatio> hotDataRatio_ {};
-        // The amount of hot data. Hot data refers to data that is accessed in previous seven days.
+        // The data volume of hot data. Hot data is data that has been accessed within the last 7 days.
         shared_ptr<Metrics::HotDataSize> hotDataSize_ {};
-        // The day-to-day growth rate of the amount of hot data. Hot data refers to data that is accessed in previous seven days.
+        // The day-over-day growth ratio of the size of hot data. Hot data refers to data that has been accessed within the last 7 days.
         shared_ptr<Metrics::HotDataSizeDayGrowthRatio> hotDataSizeDayGrowthRatio_ {};
-        // The number of large files. Large files are those with a size greater than 1 GB.
+        // The number of large files. Large files are files larger than 1 GB.
         shared_ptr<Metrics::LargeFileCount> largeFileCount_ {};
-        // The day-to-day growth rate of the number of large files. Large files are those with a size greater than 1 GB.
+        // The day-over-day growth ratio of the number of large files. Large files are files that are 1 GB or larger.
         shared_ptr<Metrics::LargeFileCountDayGrowthRatio> largeFileCountDayGrowthRatio_ {};
-        // The daily increment of the number of large files. Large files are those with a size greater than 1 GB.
+        // The daily increase in the number of large files. Large files refer to files larger than 1 GB.
         shared_ptr<Metrics::LargeFileDayGrowthCount> largeFileDayGrowthCount_ {};
-        // The proportion of large files. Large files are those with a size greater than 1 GB.
+        // The proportion of large files. Large files are files larger than 1 GB.
         shared_ptr<Metrics::LargeFileRatio> largeFileRatio_ {};
-        // The number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        // The number of medium files. Medium files are files between 128 MB and 1 GB in size.
         shared_ptr<Metrics::MediumFileCount> mediumFileCount_ {};
-        // The day-to-day growth rate of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        // The day-over-day growth ratio of the number of medium files. Medium files are files larger than 128 MB but smaller than 1 GB.
         shared_ptr<Metrics::MediumFileCountDayGrowthRatio> mediumFileCountDayGrowthRatio_ {};
-        // The daily increment of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        // The daily increase in the number of medium files. Medium files refer to files larger than 128 MB but smaller than 1 GB.
         shared_ptr<Metrics::MediumFileDayGrowthCount> mediumFileDayGrowthCount_ {};
-        // The proportion of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+        // The proportion of medium files. Medium files are files between 128 MB and 1 GB in size.
         shared_ptr<Metrics::MediumFileRatio> mediumFileRatio_ {};
         // The number of partitions.
         shared_ptr<Metrics::PartitionNum> partitionNum_ {};
-        // The number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        // The number of small files. Small files are files between 10 MB and 128 MB in size.
         shared_ptr<Metrics::SmallFileCount> smallFileCount_ {};
-        // The day-to-day growth rate of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        // The day-over-day growth ratio of the number of small files. Small files are files larger than 10 MB but smaller than 128 MB.
         shared_ptr<Metrics::SmallFileCountDayGrowthRatio> smallFileCountDayGrowthRatio_ {};
-        // The daily increment of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        // The daily increase in the number of small files. Small files refer to files larger than 10 MB but smaller than 128 MB.
         shared_ptr<Metrics::SmallFileDayGrowthCount> smallFileDayGrowthCount_ {};
-        // The proportion of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+        // The proportion of small files. Small files are files between 10 MB and 128 MB in size.
         shared_ptr<Metrics::SmallFileRatio> smallFileRatio_ {};
         // The number of tables.
         shared_ptr<Metrics::TableCount> tableCount_ {};
-        // The number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        // The number of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB in size.
         shared_ptr<Metrics::TinyFileCount> tinyFileCount_ {};
-        // The day-to-day growth rate of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        // The day-over-day growth ratio of the number of tiny files. Tiny files are files larger than 0 MB but smaller than 10 MB.
         shared_ptr<Metrics::TinyFileCountDayGrowthRatio> tinyFileCountDayGrowthRatio_ {};
-        // The daily increment of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        // The daily increase in the number of tiny files. Tiny files refer to files larger than 0 MB but smaller than 10 MB.
         shared_ptr<Metrics::TinyFileDayGrowthCount> tinyFileDayGrowthCount_ {};
-        // The proportion of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+        // The proportion of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB in size.
         shared_ptr<Metrics::TinyFileRatio> tinyFileRatio_ {};
-        // The daily incremental of the total amount of data.
+        // The daily increment in the total data size.
         shared_ptr<Metrics::TotalDataDayGrowthSize> totalDataDayGrowthSize_ {};
-        // The total amount of data.
+        // The total data size.
         shared_ptr<Metrics::TotalDataSize> totalDataSize_ {};
-        // The day-to-day growth rate of the total data volume.
+        // The day-over-day growth ratio of the total data size.
         shared_ptr<Metrics::TotalDataSizeDayGrowthRatio> totalDataSizeDayGrowthRatio_ {};
         // The total number of files.
         shared_ptr<Metrics::TotalFileCount> totalFileCount_ {};
-        // The day-to-day growth rate of the total number of files.
+        // The day-over-day growth ratio of the total number of files.
         shared_ptr<Metrics::TotalFileCountDayGrowthRatio> totalFileCountDayGrowthRatio_ {};
-        // The daily increment of the total number of files.
+        // The daily increase in the total number of files.
         shared_ptr<Metrics::TotalFileDayGrowthCount> totalFileDayGrowthCount_ {};
-        // The daily increment of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+        // The daily increase in the size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
         shared_ptr<Metrics::WarmDataDayGrowthSize> warmDataDayGrowthSize_ {};
-        // The proportion of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+        // The proportion of warm data size. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
         shared_ptr<Metrics::WarmDataRatio> warmDataRatio_ {};
-        // The amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+        // The size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
         shared_ptr<Metrics::WarmDataSize> warmDataSize_ {};
-        // The day-to-day growth rate of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+        // The day-over-day growth ratio of the size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
         shared_ptr<Metrics::WarmDataSizeDayGrowthRatio> warmDataSizeDayGrowthRatio_ {};
       };
 
@@ -3635,17 +3635,17 @@ namespace Models
 
 
       protected:
-        // The daily increment of data in the format.
+        // The daily increase in the data volume of the format.
         shared_ptr<int64_t> formatDayGrowthSize_ {};
         // The name of the storage format.
         shared_ptr<string> formatName_ {};
-        // The proportion of the data in the format.
+        // The proportion of the format.
         shared_ptr<float> formatRatio_ {};
-        // The amount of data in the format.
+        // The data volume of the format.
         shared_ptr<int64_t> formatSize_ {};
-        // The day-to-day growth rate of data in the format.
+        // The day-over-day growth ratio of the data volume of the format.
         shared_ptr<float> formatSizeDayGrowthRatio_ {};
-        // The unit of the amount of data in the format.
+        // The unit of the data volume for the format.
         shared_ptr<string> formatSizeUnit_ {};
       };
 
@@ -3705,11 +3705,11 @@ namespace Models
 
 
       protected:
-        // The score for the file sizes of the Hive database.
+        // The file size score of the Hive database.
         shared_ptr<int32_t> hiveDistributionScore_ {};
-        // The score for the data formats of the Hive database.
+        // The format score of the Hive database.
         shared_ptr<int32_t> hiveFormatScore_ {};
-        // The score for the access frequency of the Hive database.
+        // The access frequency score of the Hive database.
         shared_ptr<int32_t> hiveFrequencyScore_ {};
         // The overall score of the Hive database.
         shared_ptr<int32_t> hiveScore_ {};
@@ -3747,7 +3747,7 @@ namespace Models
     protected:
       // The analysis results.
       shared_ptr<Data::Analysis> analysis_ {};
-      // The information from the perspective of storage formats.
+      // The storage format information.
       shared_ptr<vector<Data::Formats>> formats_ {};
       // The metric information.
       shared_ptr<Data::Metrics> metrics_ {};
@@ -3772,7 +3772,7 @@ namespace Models
 
 
   protected:
-    // The analysis results of the Hive database.
+    // The Hive database analysis data.
     shared_ptr<GetDoctorHiveDatabaseResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

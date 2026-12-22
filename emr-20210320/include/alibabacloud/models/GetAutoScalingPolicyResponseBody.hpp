@@ -162,27 +162,24 @@ namespace Models
 
       protected:
         // The type of the scaling activity. Valid values:
-        // 
-        // - SCALE_OUT: scale-out.
-        // 
-        // - SCALE_IN: scale-in.
+        // - SCALE_OUT: scale-out
+        // - SCALE_IN: scale-in
         shared_ptr<string> activityType_ {};
         // The adjustment type.
         shared_ptr<string> adjustmentType_ {};
-        // The adjustment value. The value must be a positive integer. It specifies the number of instances to add or remove.
+        // The adjustment value. The value must be a positive number and represents the number of instances to be added or removed.
         shared_ptr<int32_t> adjustmentValue_ {};
+        // The time zone information.
         shared_ptr<CollationTimeZone> collationTimeZone_ {};
-        // The description of the metric-based scaling rule.
+        // The description of load-based scaling.
         shared_ptr<MetricsTrigger> metricsTrigger_ {};
-        // The name of the scaling rule.
+        // The name of the elastic scaling rule.
         shared_ptr<string> ruleName_ {};
-        // The description of the time-based scaling rule.
+        // The description of time-based scaling.
         shared_ptr<TimeTrigger> timeTrigger_ {};
         // The type of the scaling rule. Valid values:
-        // 
-        // - TIME_TRIGGER: a time-based scaling rule.
-        // 
-        // - METRICS_TRIGGER: a metric-based scaling rule.
+        // - TIME_TRIGGER: time-based scaling
+        // - METRICS_TRIGGER: load-based scaling
         shared_ptr<string> triggerType_ {};
       };
 
@@ -224,11 +221,9 @@ namespace Models
 
 
       protected:
-        // The maximum number of nodes in the node group.
-        // Default value: 2000.
+        // The maximum number of nodes in the node group. Default value: 2000.
         shared_ptr<int32_t> maxCapacity_ {};
-        // The minimum number of nodes in the node group.
-        // Default value: 0.
+        // The minimum number of nodes in the node group. Default value: 0.
         shared_ptr<int32_t> minCapacity_ {};
       };
 
@@ -276,11 +271,11 @@ namespace Models
     protected:
       // The cluster ID.
       shared_ptr<string> clusterId_ {};
-      // The constraints on the minimum and maximum number of nodes in the node group.
+      // The maximum and minimum limits on the number of nodes in the node group.
       shared_ptr<ScalingPolicy::Constraints> constraints_ {};
       // The node group ID.
       shared_ptr<string> nodeGroupId_ {};
-      // The scaling policy ID.
+      // The ID of the scaling policy.
       shared_ptr<string> scalingPolicyId_ {};
       // The list of scaling rules.
       shared_ptr<vector<ScalingPolicy::ScalingRules>> scalingRules_ {};
@@ -307,7 +302,7 @@ namespace Models
   protected:
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The Auto Scaling policy.
+    // The elastic scaling policy.
     shared_ptr<GetAutoScalingPolicyResponseBody::ScalingPolicy> scalingPolicy_ {};
   };
 

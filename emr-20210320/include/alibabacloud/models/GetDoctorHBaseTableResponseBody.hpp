@@ -174,13 +174,13 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -240,13 +240,13 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Usage rate.
+          // The utilization rate.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -306,13 +306,13 @@ namespace Models
 
 
         protected:
-          // Metric description.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Metric name.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Metric unit.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Metric value.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -372,13 +372,13 @@ namespace Models
 
 
         protected:
-          // Metric description.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Metric name.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Metric unit.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Metric value.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -438,13 +438,13 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Metric name.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Unit of the metric
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Metric value.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -504,13 +504,13 @@ namespace Models
 
 
         protected:
-          // Metric description.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Metric name.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Metric unit.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Metric value.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -570,13 +570,13 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -636,11 +636,11 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
           // The metric value.
           shared_ptr<float> value_ {};
@@ -702,13 +702,13 @@ namespace Models
 
 
         protected:
-          // Metric description.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Metric name.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Metric unit.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Usage.
+          // The usage.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -768,13 +768,13 @@ namespace Models
 
 
         protected:
-          // Metric description.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Metric name.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Metric unit.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Metric value.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -834,13 +834,13 @@ namespace Models
 
 
         protected:
-          // Metric description.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Metric name.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Metric unit.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Metric value.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -900,11 +900,11 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Metric name.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
           // The metric value.
           shared_ptr<float> value_ {};
@@ -966,13 +966,13 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -1032,13 +1032,13 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -1098,11 +1098,11 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
           // The metric value.
           shared_ptr<int64_t> value_ {};
@@ -1164,13 +1164,13 @@ namespace Models
 
 
         protected:
-          // Metric description.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Metric name.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Metric unit.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Metric value.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1230,13 +1230,13 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1296,13 +1296,13 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -1362,13 +1362,13 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1428,13 +1428,13 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Metric name.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -1494,13 +1494,13 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Name of the item.
+          // The project name.
           shared_ptr<string> name_ {};
-          // Unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1560,13 +1560,13 @@ namespace Models
 
 
         protected:
-          // Metric description.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Metric name.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Metric unit.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Metric value.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1626,13 +1626,13 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Metric name.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Metric value.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1692,13 +1692,13 @@ namespace Models
 
 
         protected:
-          // Description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // Name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // Unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // Value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -1925,53 +1925,53 @@ namespace Models
 
 
       protected:
-        // Number of days the table has not been accessed.
+        // The number of days the table has not been accessed.
         shared_ptr<Metrics::ColdAccessDay> coldAccessDay_ {};
-        // Cold data access days configuration.
+        // The configured access days for cold data.
         shared_ptr<Metrics::ColdConfigDay> coldConfigDay_ {};
-        // Cold data size.
+        // The cold data size.
         shared_ptr<Metrics::ColdDataSize> coldDataSize_ {};
-        // Number of read requests per day.
+        // The number of daily read requests.
         shared_ptr<Metrics::DailyReadRequest> dailyReadRequest_ {};
-        // Daily growth ratio of daily read requests.
+        // The daily growth ratio of the daily read request count.
         shared_ptr<Metrics::DailyReadRequestDayGrowthRatio> dailyReadRequestDayGrowthRatio_ {};
-        // Number of write requests per day.
+        // The number of daily write requests.
         shared_ptr<Metrics::DailyWriteRequest> dailyWriteRequest_ {};
-        // Daily write request growth ratio.
+        // The daily growth ratio of the daily write request count.
         shared_ptr<Metrics::DailyWriteRequestDayGrowthRatio> dailyWriteRequestDayGrowthRatio_ {};
-        // Configuration for the number of days cold data is accessed.
+        // The configured access days for cold data.
         shared_ptr<Metrics::FreezeConfigDay> freezeConfigDay_ {};
-        // Frozen data size.
+        // The frozen data size.
         shared_ptr<Metrics::FreezeDataSize> freezeDataSize_ {};
-        // Hot data size.
+        // The hot data size.
         shared_ptr<Metrics::HotDataSize> hotDataSize_ {};
-        // Locality rate.
+        // The localization rate.
         shared_ptr<Metrics::Locality> locality_ {};
-        // Read request balance.
+        // The read request balance.
         shared_ptr<Metrics::ReadRequestBalance> readRequestBalance_ {};
-        // Region balance.
+        // The region balance.
         shared_ptr<Metrics::RegionBalance> regionBalance_ {};
-        // Number of regions.
+        // The number of regions.
         shared_ptr<Metrics::RegionCount> regionCount_ {};
-        // Daily incremental ratio of regions
+        // The daily growth ratio of the number of regions.
         shared_ptr<Metrics::RegionCountDayGrowthRatio> regionCountDayGrowthRatio_ {};
-        // Number of RegionServers.
+        // The number of RegionServers.
         shared_ptr<Metrics::RegionServerCount> regionServerCount_ {};
-        // Request balance.
+        // The request balance.
         shared_ptr<Metrics::RequestBalance> requestBalance_ {};
-        // Number of store files.
+        // The number of store files.
         shared_ptr<Metrics::StoreFileCount> storeFileCount_ {};
-        // Daily growth ratio of store file count.
+        // The daily growth ratio of the number of store files.
         shared_ptr<Metrics::StoreFileCountDayGrowthRatio> storeFileCountDayGrowthRatio_ {};
-        // Table size.
+        // The table size.
         shared_ptr<Metrics::TableSize> tableSize_ {};
-        // Daily growth ratio of table size.
+        // The daily growth ratio of the table size.
         shared_ptr<Metrics::TableSizeDayGrowthRatio> tableSizeDayGrowthRatio_ {};
-        // Warm data access days configuration.
+        // The configured access days for hot data.
         shared_ptr<Metrics::WarmConfigDay> warmConfigDay_ {};
-        // Warm data size.
+        // The warm data size.
         shared_ptr<Metrics::WarmDataSize> warmDataSize_ {};
-        // Write request balance.
+        // The write request balance.
         shared_ptr<Metrics::WriteRequestBalance> writeRequestBalance_ {};
       };
 
@@ -2065,19 +2065,19 @@ namespace Models
 
 
       protected:
-        // List of read hotspot regions.
+        // The list of regions with read hotspots.
         shared_ptr<vector<string>> readRequestHotspotRegionList_ {};
-        // Description of read imbalance.
+        // The description of read request imbalance.
         shared_ptr<string> readRequestUnbalanceSuggestion_ {};
-        // List of read/write hotspot regions.
+        // The list of regions with read and write hotspots.
         shared_ptr<vector<string>> requestHotspotRegionList_ {};
-        // Description of read/write imbalance.
+        // The description of read and write request imbalance.
         shared_ptr<string> requestUnbalanceSuggestion_ {};
-        // Table score.
+        // The table score.
         shared_ptr<int32_t> tableScore_ {};
-        // List of write hotspot regions.
+        // The list of regions with write hotspots.
         shared_ptr<vector<string>> writeRequestHotspotRegionList_ {};
-        // Description of write imbalance.
+        // The description of write request imbalance.
         shared_ptr<string> writeRequestUnbalanceSuggestion_ {};
       };
 
@@ -2102,9 +2102,9 @@ namespace Models
 
 
     protected:
-      // Diagnostic results.
+      // The diagnostic result.
       shared_ptr<Data::Analysis> analysis_ {};
-      // Metrics information.
+      // The metric information.
       shared_ptr<Data::Metrics> metrics_ {};
     };
 
@@ -2127,9 +2127,9 @@ namespace Models
 
 
   protected:
-    // Returned data.
+    // The response data.
     shared_ptr<GetDoctorHBaseTableResponseBody::Data> data_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

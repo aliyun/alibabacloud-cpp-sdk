@@ -66,9 +66,9 @@ namespace Models
 
 
   protected:
-    // A description of the modification.
+    // The update description.
     shared_ptr<string> configDescription_ {};
-    // The name of the application configuration file.
+    // The application configuration file name.
     shared_ptr<string> configFileName_ {};
     // The configuration item key.
     shared_ptr<string> configItemKey_ {};

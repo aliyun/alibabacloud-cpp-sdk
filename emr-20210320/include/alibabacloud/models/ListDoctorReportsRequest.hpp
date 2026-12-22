@@ -70,9 +70,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The number of entries to return on each page.
+    // The maximum number of records to return in a single request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the request to retrieve a new page of results.
+    // The token that indicates the position from which to start reading.
     shared_ptr<string> nextToken_ {};
     // The region ID.
     // 

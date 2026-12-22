@@ -99,19 +99,19 @@ namespace Models
   protected:
     // The cooldown time between batches.
     shared_ptr<int32_t> batchInterval_ {};
-    // The number of nodes to concurrently take offline in a single batch.
+    // The number of nodes to take offline concurrently per batch.
     shared_ptr<int32_t> batchSize_ {};
     // The cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The number of nodes to remove. The value must be less than the number of active nodes in the node group.
+    // The number of nodes to scale in. The value must be less than the number of active nodes in the current node group.
     shared_ptr<int32_t> decreaseNodeCount_ {};
     // The node group ID.
     // 
     // This parameter is required.
     shared_ptr<string> nodeGroupId_ {};
-    // An array of node IDs. The array can contain from 1 to 500 elements.
+    // The array of node IDs. Valid values for N: 1 to 500.
     shared_ptr<vector<string>> nodeIds_ {};
     // The region ID.
     // 

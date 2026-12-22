@@ -87,9 +87,9 @@ namespace Models
 
 
     protected:
-      // 指标名称。
+      // The metric name.
       shared_ptr<string> metricName_ {};
-      // 指标Tag。
+      // The metric tag.
       shared_ptr<vector<Tag>> tags_ {};
     };
 
@@ -163,21 +163,21 @@ namespace Models
 
 
   protected:
-    // 按负载伸缩指标单位描述。
+    // The load-based scaling metric unit descriptions.
     shared_ptr<vector<MetricUnitValue>> autoScalingMetricUnits_ {};
-    // 默认按负载弹性伸缩规则列表
+    // The list of default load-based elastic scaling rules.
     shared_ptr<vector<ScalingRule>> defaultMetricTriggeredRules_ {};
-    // 单次伸缩活动最大扩缩容节点数量。
+    // The maximum number of nodes adjusted per scaling activity.
     shared_ptr<int32_t> maxAdjustmentValue_ {};
-    // 按负载规则数量最大值。
+    // The maximum number of load-based rules.
     shared_ptr<int32_t> maxByLoadRuleCount_ {};
-    // 按时间规则数量最大值。
+    // The maximum number of time-based rules.
     shared_ptr<int32_t> maxByTimeRuleCount_ {};
-    // 支持的按负载弹性伸缩指标Tag列表。
+    // The list of supported load-based elastic scaling metric tags.
     shared_ptr<vector<AutoScalingConstraints::SupportMetricTags>> supportMetricTags_ {};
-    // 支持的按负载弹性伸缩指标列表。
+    // The list of supported load-based elastic scaling metrics.
     shared_ptr<vector<string>> supportMetrics_ {};
-    // 支持的弹性伸缩规则类型。
+    // The supported elastic scaling rule types.
     shared_ptr<vector<string>> supportRuleTypes_ {};
   };
 

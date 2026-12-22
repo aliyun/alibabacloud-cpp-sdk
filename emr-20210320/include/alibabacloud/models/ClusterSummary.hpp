@@ -187,59 +187,45 @@ namespace Models
     shared_ptr<string> clusterId_ {};
     // The cluster name.
     shared_ptr<string> clusterName_ {};
-    // The state of the cluster. Valid values:
-    // 
-    // - `STARTING`: The cluster is starting.
-    // 
-    // - `START_FAILED`: The cluster fails to be started.
-    // 
-    // - `BOOTSTRAPPING`: The cluster is being initialized.
-    // 
-    // - `RUNNING`: The cluster is running.
-    // 
-    // - `TERMINATING`: The cluster is being terminated.
-    // 
-    // - `TERMINATED`: The cluster is terminated.
-    // 
-    // - `TERMINATED_WITH_ERRORS`: The cluster is terminated with errors.
-    // 
-    // - `TERMINATE_FAILED`: The cluster fails to be terminated.
+    // The cluster state. Valid values:
+    // - STARTING: Starting.
+    // - START_FAILED: Start failed.
+    // - BOOTSTRAPPING: Initializing bootstrap actions.
+    // - RUNNING: Running.
+    // - TERMINATING: Terminating.
+    // - TERMINATED: Terminated.
+    // - TERMINATED_WITH_ERRORS: Terminated due to an exception.
+    // - TERMINATE_FAILED: Termination failed.
     shared_ptr<string> clusterState_ {};
     // The cluster type. Valid values:
-    // 
-    // - `DATALAKE`: data lake.
-    // 
-    // - `OLAP`: data analytics.
-    // 
-    // - `DATAFLOW`: real-time dataflow.
-    // 
-    // - `DATASERVING`: data serving.
+    // - DATALAKE: New data lake.
+    // - OLAP: Data analytics.
+    // - DATAFLOW: Real-time data streaming.
+    // - DATASERVING: Data serving.
     shared_ptr<string> clusterType_ {};
-    // The time when the cluster was created.
+    // The creation time.
     shared_ptr<int64_t> createTime_ {};
-    // The release protection feature.
+    // The deletion protection.
     shared_ptr<bool> deletionProtection_ {};
-    // The description of the cluster.
+    // The cluster description.
     shared_ptr<string> description_ {};
     // The EMR service role.
     shared_ptr<string> emrDefaultRole_ {};
-    // The time when the cluster was deleted.
+    // The deletion time.
     shared_ptr<int64_t> endTime_ {};
     // The expiration time.
     shared_ptr<int64_t> expireTime_ {};
     // The billing method. Valid values:
-    // 
-    // - `PayAsYouGo`: pay-as-you-go.
-    // 
-    // - `Subscription`: subscription.
+    // - PayAsYouGo: Pay-as-you-go.
+    // - Subscription: Subscription.
     shared_ptr<string> paymentType_ {};
-    // The time when the cluster is available.
+    // The active time.
     shared_ptr<int64_t> readyTime_ {};
-    // The E-MapReduce (EMR) release version.
+    // The EMR release.
     shared_ptr<string> releaseVersion_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The reason for the failure.
+    // The failure cause.
     shared_ptr<ClusterStateChangeReason> stateChangeReason_ {};
     // The list of tags.
     shared_ptr<vector<Tag>> tags_ {};

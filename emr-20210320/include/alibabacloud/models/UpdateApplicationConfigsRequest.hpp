@@ -137,19 +137,14 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The operation on the configuration items. Valid values:
-    // 
-    // - ADD: Adds configuration items.
-    // 
-    // - UPDATE: Updates configuration items.
-    // 
-    // - DELETE: Deletes configuration items.
+    // The configuration item action. Valid values:
+    // - ADD: Add.
+    // - UPDATE: Update.
+    // - DELETE: Delete.
     shared_ptr<string> configAction_ {};
-    // The scope of the configuration operation. Valid values:
-    // 
-    // - CLUSTER: The cluster level.
-    // 
-    // - NODE_GROUP: The node group level.
+    // The configuration scope. Valid values:
+    // - CLUSTER: Cluster level.
+    // - NODE_GROUP: Node group level.
     shared_ptr<string> configScope_ {};
     // The description.
     shared_ptr<string> description_ {};
@@ -157,8 +152,7 @@ namespace Models
     shared_ptr<string> nodeGroupId_ {};
     // The node ID.
     shared_ptr<string> nodeId_ {};
-    // Specifies whether to refresh the configurations.
-    // The default value is true.
+    // Specifies whether to refresh the configuration. Default value: true.
     shared_ptr<bool> refreshConfig_ {};
     // The region ID.
     // 

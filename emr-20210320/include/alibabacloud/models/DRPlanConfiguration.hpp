@@ -111,11 +111,11 @@ namespace Models
 
 
     protected:
-      // The tag key. This parameter is required. The key can be up to 128 characters in length and cannot be an empty string. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+      // The tag key. This parameter is required and cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:, or contain http:// or https://.
       // 
       // This parameter is required.
       shared_ptr<string> key_ {};
-      // The tag value. This parameter is optional. The value can be up to 128 characters in length and can be an empty string. It cannot start with `acs:` and cannot contain `http://` or `https://`.
+      // The tag value. This parameter is optional and can be an empty string. It can be up to 128 characters in length, and cannot start with acs: or contain http:// or https://.
       shared_ptr<string> value_ {};
     };
 
@@ -149,6 +149,7 @@ namespace Models
 
 
     protected:
+      // The minimum and maximum node count constraints for the managed scaling policy.
       shared_ptr<ManagedScalingConstraints> constraints_ {};
     };
 
@@ -307,33 +308,61 @@ namespace Models
 
 
   protected:
+    // The application configuration items.
     shared_ptr<vector<ApplicationConfig>> applicationConfigs_ {};
+    // The list of cluster applications.
+    // 
     // This parameter is required.
     shared_ptr<vector<Application>> applications_ {};
+    // The list of bootstrap scripts.
     shared_ptr<vector<Script>> bootstrapScripts_ {};
+    // The name of the disaster recovery cluster.
+    // 
     // This parameter is required.
     shared_ptr<string> clusterName_ {};
+    // The cluster type.
+    // 
     // This parameter is required.
     shared_ptr<string> clusterType_ {};
+    // Specifies whether to enable deletion protection for the cluster.
     shared_ptr<bool> deletionProtection_ {};
+    // The deployment mode.
     shared_ptr<string> deployMode_ {};
+    // The cluster description.
     shared_ptr<string> description_ {};
+    // The log collection switch policy.
     shared_ptr<string> logCollectStrategy_ {};
+    // The managed elastic scaling policy configuration.
     shared_ptr<DRPlanConfiguration::ManagedScalingPolicy> managedScalingPolicy_ {};
+    // The node attributes.
+    // 
     // This parameter is required.
     shared_ptr<NodeAttributes> nodeAttributes_ {};
+    // The node group configurations.
+    // 
     // This parameter is required.
     shared_ptr<vector<NodeGroupConfig>> nodeGroups_ {};
+    // The billing method.
+    // 
     // This parameter is required.
     shared_ptr<string> paymentType_ {};
+    // The region ID.
+    // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
+    // The EMR release version.
+    // 
     // This parameter is required.
     shared_ptr<string> releaseVersion_ {};
+    // The ID of the enterprise resource group to which the cluster belongs.
     shared_ptr<string> resourceGroupId_ {};
+    // The Kerberos security pattern.
+    // 
     // This parameter is required.
     shared_ptr<string> securityMode_ {};
+    // The subscription configuration, which takes effect when PaymentType is set to Subscription.
     shared_ptr<SubscriptionConfig> subscriptionConfig_ {};
+    // The list of tags.
     shared_ptr<vector<DRPlanConfiguration::Tags>> tags_ {};
   };
 

@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // 错误码。
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // 错误信息。
+    // The error message.
     shared_ptr<string> errorMessage_ {};
-    // 请求ID。
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

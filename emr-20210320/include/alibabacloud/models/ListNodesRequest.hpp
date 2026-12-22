@@ -146,31 +146,31 @@ namespace Models
 
 
   protected:
-    // The ID of the cluster.
+    // The cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The number of maximum number of records to obtain at a time. Valid values: 1 to 100.
+    // The maximum number of entries to return per request. Valid values: 1 to 100.
     shared_ptr<int32_t> maxResults_ {};
-    // Marks the current position where reading starts. If you set this value to null, you can start from the beginning.
+    // The token that specifies the starting position for the query. Leave this parameter empty to start the query from the beginning.
     shared_ptr<string> nextToken_ {};
-    // The IDs of node groups.
+    // The IDs of the node groups.
     shared_ptr<vector<string>> nodeGroupIds_ {};
-    // An array that consists of information about the ID of the node.
+    // The IDs of the nodes.
     shared_ptr<vector<string>> nodeIds_ {};
     // The names of the nodes.
     shared_ptr<vector<string>> nodeNames_ {};
-    // The status of the node.
+    // The states of the nodes.
     shared_ptr<vector<string>> nodeStates_ {};
-    // The private IP address.
+    // The private IP addresses.
     shared_ptr<vector<string>> privateIps_ {};
-    // The public IP address.
+    // The public IP addresses.
     shared_ptr<vector<string>> publicIps_ {};
-    // The ID of the region in which you want to create the instance.
+    // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The tags.
+    // The tags bound to the nodes.
     shared_ptr<vector<Tag>> tags_ {};
   };
 

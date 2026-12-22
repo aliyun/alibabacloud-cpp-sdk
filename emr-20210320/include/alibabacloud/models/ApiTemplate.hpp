@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // The name of the API operation.
+    // The API operation name.
     shared_ptr<string> apiName_ {};
-    // The parameters in the API operation template.
+    // The template API operation parameters.
     shared_ptr<string> content_ {};
     // The region ID.
     shared_ptr<string> regionId_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The status of the template.
+    // The template status.
     shared_ptr<string> status_ {};
     // The template ID.
     shared_ptr<string> templateId_ {};
-    // The name of the template.
+    // The template name.
     shared_ptr<string> templateName_ {};
   };
 

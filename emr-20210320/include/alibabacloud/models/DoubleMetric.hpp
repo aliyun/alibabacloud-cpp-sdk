@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The unit of the metric.
     shared_ptr<string> unit_ {};
+    // The value of the metric.
     shared_ptr<double> value_ {};
   };
 

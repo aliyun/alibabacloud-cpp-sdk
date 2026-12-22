@@ -50,7 +50,8 @@ namespace Models
   protected:
     // The maximum number of nodes in the node group. Default value: 2000.
     shared_ptr<int32_t> maxCapacity_ {};
-    // The minimum number of nodes in the node group. Default value: 0
+    // The minimum number of nodes in the node group.
+    // Default value: 0.
     shared_ptr<int32_t> minCapacity_ {};
   };
 

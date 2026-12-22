@@ -87,17 +87,17 @@ namespace Models
 
 
   protected:
-    // 默认值。
+    // The default value.
     shared_ptr<int32_t> defaultValue_ {};
-    // 结束值。
+    // The end value.
     shared_ptr<int32_t> end_ {};
-    // 起始值。
+    // The start value.
     shared_ptr<int32_t> start_ {};
-    // 步长。
+    // The step size.
     shared_ptr<int32_t> step_ {};
-    // 值限制类型。
+    // The value constraint type.
     shared_ptr<string> type_ {};
-    // 枚举值。
+    // The enumeration values.
     shared_ptr<vector<int32_t>> values_ {};
   };
 

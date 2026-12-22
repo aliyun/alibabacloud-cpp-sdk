@@ -81,11 +81,11 @@ namespace Models
   protected:
     // The list of clusters.
     shared_ptr<vector<ClusterSummary>> clusters_ {};
-    // The number of entries returned on each page.
+    // The page size.
     shared_ptr<int32_t> maxResults_ {};
-    // The token for the next page of results.
+    // The token for the next page.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
     // The total number of entries.
     shared_ptr<int32_t> totalCount_ {};

@@ -84,21 +84,21 @@ namespace Models
 
 
   protected:
-    // 描述。
+    // The description.
     shared_ptr<string> description_ {};
-    // 节点数量。
+    // The number of nodes.
     // 
     // This parameter is required.
     shared_ptr<int32_t> nodeCount_ {};
-    // 节点组ID。
+    // The node group ID.
     // 
     // This parameter is required.
     shared_ptr<string> nodeGroupId_ {};
-    // 付费时长。
+    // The billing duration.
     shared_ptr<int32_t> paymentDuration_ {};
-    // 付费时长单位。
+    // The billing duration unit.
     shared_ptr<string> paymentDurationUnit_ {};
-    // 虚拟机交换机ID。
+    // The vSwitch ID.
     shared_ptr<string> vSwitchId_ {};
   };
 

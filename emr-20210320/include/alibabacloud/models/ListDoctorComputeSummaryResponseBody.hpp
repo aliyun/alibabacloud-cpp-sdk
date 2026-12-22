@@ -150,13 +150,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -216,13 +216,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -282,13 +282,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -348,13 +348,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -414,13 +414,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -480,13 +480,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -546,13 +546,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -612,13 +612,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -698,21 +698,21 @@ namespace Models
 
 
       protected:
-        // The total memory consumption over time in seconds.
+        // The total memory usage of the resource.
         shared_ptr<Metrics::MemSeconds> memSeconds_ {};
-        // The day-to-day growth rate of the total memory consumption over time in seconds.
+        // The day-over-day growth ratio of the total memory usage of the resource.
         shared_ptr<Metrics::MemSecondsDayGrowthRatio> memSecondsDayGrowthRatio_ {};
-        // The average memory usage.
+        // The average memory utilization of the resource.
         shared_ptr<Metrics::MemUtilization> memUtilization_ {};
-        // The total amount of data read from the file system.
+        // The total amount of data read from the file system by the resource.
         shared_ptr<Metrics::ReadSize> readSize_ {};
-        // The total CPU consumption over time in seconds.
+        // The total CPU usage of the resource.
         shared_ptr<Metrics::VcoreSeconds> vcoreSeconds_ {};
-        // The day-to-day growth rate of the total CPU consumption over time in seconds.
+        // The day-over-day growth ratio of the total CPU usage of the resource.
         shared_ptr<Metrics::VcoreSecondsDayGrowthRatio> vcoreSecondsDayGrowthRatio_ {};
-        // The average CPU utilization. The meaning is the same as the %CPU parameter in the output of the top command in Linux.
+        // The average CPU utilization of the resource. This is equivalent to %CPU in Linux Top.
         shared_ptr<Metrics::VcoreUtilization> vcoreUtilization_ {};
-        // The total amount of data written to the file system.
+        // The total amount of data written to the file system by the resource.
         shared_ptr<Metrics::WriteSize> writeSize_ {};
       };
 
@@ -794,9 +794,9 @@ namespace Models
         shared_ptr<int64_t> healthyJobCount_ {};
         // The total number of jobs that require attention.
         shared_ptr<int64_t> needAttentionJobCount_ {};
-        // The score for jobs.
+        // The resource job score.
         shared_ptr<int32_t> score_ {};
-        // The day-to-day growth rate of the score for jobs.
+        // The day-over-day growth ratio of the resource job score.
         shared_ptr<float> scoreDayGrowthRatio_ {};
         // The total number of sub-healthy jobs.
         shared_ptr<int64_t> subHealthyJobCount_ {};
@@ -832,11 +832,11 @@ namespace Models
 
 
     protected:
-      // The resource analysis results.
+      // The resource analysis.
       shared_ptr<Data::Analysis> analysis_ {};
-      // The name of the resource whose details are obtained based on the value of ComponentTypes. For example, if the value of ComponentTypes is Queue, the value of this parameter is a queue, such as DW.
+      // The resource details obtained based on ComponentTypes. For example, if ComponentTypes is set to Queue, this parameter corresponds to the name of a specific queue, such as the DW queue.
       shared_ptr<string> componentName_ {};
-      // The metric information.
+      // The metric data.
       shared_ptr<Data::Metrics> metrics_ {};
     };
 
@@ -880,15 +880,15 @@ namespace Models
 
 
   protected:
-    // The details of resource usage.
+    // The details of the resources.
     shared_ptr<vector<ListDoctorComputeSummaryResponseBody::Data>> data_ {};
-    // The maximum number of entries that are returned.
+    // The maximum number of records returned in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token.
+    // The token that indicates the position of the returned data.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of records that meet the conditions of the current request.
     shared_ptr<int32_t> totalCount_ {};
   };
 

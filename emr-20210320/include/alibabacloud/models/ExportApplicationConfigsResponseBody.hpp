@@ -83,7 +83,7 @@ namespace Models
       shared_ptr<string> applicationName_ {};
       // The file name.
       shared_ptr<string> configFileName_ {};
-      // The file content. The content is Base64-encoded.
+      // The file content, encoded in Base64.
       shared_ptr<string> content_ {};
     };
 

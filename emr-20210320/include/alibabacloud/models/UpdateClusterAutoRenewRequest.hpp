@@ -98,7 +98,7 @@ namespace Models
 
 
   protected:
-    // The list of ECS instances for which to enable auto-renewal. This parameter takes effect only when RenewAllInstances is not set to true.
+    // The list of ECS instances for which auto-renewal is configured. This parameter takes effect only when RenewAllInstances is not set to true.
     shared_ptr<vector<AutoRenewInstance>> autoRenewInstances_ {};
     // Specifies whether to enable auto-renewal for the cluster. Valid values:
     // 
@@ -108,14 +108,14 @@ namespace Models
     // 
     // Default value: false.
     shared_ptr<bool> clusterAutoRenew_ {};
-    // The auto-renewal duration for the cluster. This parameter takes effect only when ClusterAutoRenew is set to true.
-    // If ClusterAutoRenewDurationUnit is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36. If ClusterAutoRenewDurationUnit is set to Year, the valid values are 1, 2, and 3.
+    // The auto-renewal duration of the cluster. This parameter takes effect only when ClusterAutoRenew is set to true.
+    // If ClusterAutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36. If ClusterAutoRenewDurationUnit is set to Year, valid values are 1, 2, and 3.
     shared_ptr<int32_t> clusterAutoRenewDuration_ {};
-    // The unit of the auto-renewal duration. Valid values:
+    // The unit of the auto-renewal duration of the cluster. Valid values:
     // 
-    // - Month
+    // - Month: month.
     // 
-    // - Year
+    // - Year: year.
     // 
     // Default value: Month.
     shared_ptr<string> clusterAutoRenewDurationUnit_ {};
@@ -127,11 +127,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // Specifies whether to enable auto-renewal for all ECS instances in the cluster. Valid values:
+    // Indicates whether auto-renewal is enabled for all ECS instances in the cluster. Valid values:
     // 
-    // - true: Enables auto-renewal for all ECS instances in the cluster. The default auto-renewal duration is one month.
+    // - true: Enables auto-renewal for all ECS instances in the cluster. The default configurations apply auto-renewal for one month.
     // 
-    // - false: Does not enable auto-renewal for all ECS instances in the cluster. You can specify the ECS instances for which to enable auto-renewal in the AutoRenewInstances parameter.
+    // - false: Does not enable auto-renewal for all ECS instances in the cluster. You can specify the ECS instances for which you want to enable auto-renewal in AutoRenewInstances.
     // 
     // Default value: false.
     shared_ptr<bool> renewAllInstances_ {};

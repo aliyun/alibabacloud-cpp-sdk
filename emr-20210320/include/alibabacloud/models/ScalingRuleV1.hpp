@@ -161,27 +161,27 @@ namespace Models
 
 
     protected:
-      // [负载触发参数] 比较符。
+      // [Load trigger parameter] The comparison operator.
       shared_ptr<string> comparisonOperator_ {};
-      // [负载触发参数] 统计次数。
+      // [Load trigger parameter] The evaluation count.
       shared_ptr<int32_t> evaluationCount_ {};
-      // [时间调度参数] 周期类型周期过期时间。
+      // [Time scheduling parameter] The recurrence expiration time.
       shared_ptr<int32_t> launchExpirationTime_ {};
-      // [时间调度参数] 周期类型周期开始时间。
+      // [Time scheduling parameter] The start time of the period.
       shared_ptr<string> launchTime_ {};
-      // [负载触发参数] 度量名称。
+      // [Load trigger parameter] The metric name.
       shared_ptr<string> metricName_ {};
-      // [负载触发参数] 统计时长,单位分钟。
+      // [Load trigger parameter] The statistical period in minutes.
       shared_ptr<int32_t> period_ {};
-      // [时间调度参数] 周期类型周期结束时间。
+      // [Time scheduling parameter] The end time of the recurrence.
       shared_ptr<string> recurrenceEndTime_ {};
-      // [时间调度参数] 周期类型。
+      // [Time scheduling parameter] The recurrence type.
       shared_ptr<string> recurrenceType_ {};
-      // [时间调度参数] 周期类型周期值。
+      // [Time scheduling parameter] The recurrence value.
       shared_ptr<string> recurrenceValue_ {};
-      // [负载触发参数] 统计方式。
+      // [Load trigger parameter] The statistical method.
       shared_ptr<string> statistics_ {};
-      // [负载触发参数] 阈值。
+      // [Load trigger parameter] The threshold.
       shared_ptr<int32_t> threshold_ {};
     };
 
@@ -240,19 +240,19 @@ namespace Models
 
 
   protected:
-    // 调整类型。
+    // The adjustment type.
     shared_ptr<string> adjustmentType_ {};
-    // 调整值,正数为扩容,负数为缩容。
+    // The adjustment value. A positive value indicates scale-out, and a negative value indicates scale-in.
     shared_ptr<int32_t> adjustmentValue_ {};
-    // 冷却时间,单位秒。
+    // The cooldown time in seconds.
     shared_ptr<int32_t> coolDownTime_ {};
-    // 规则名称。
+    // The rule name.
     shared_ptr<string> ruleName_ {};
-    // 规则参数。
+    // The rule parameters.
     shared_ptr<ScalingRuleV1::RuleParam> ruleParam_ {};
-    // 规则类型。
+    // The rule type.
     shared_ptr<string> ruleType_ {};
-    // 弹性规则配置ID。
+    // The ID of the elastic scaling rule configuration.
     shared_ptr<string> scalingConfigBizId_ {};
   };
 

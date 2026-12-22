@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The maximum number of nodes in a node group.
+    // The maximum value.
     shared_ptr<int32_t> maxCapacity_ {};
     // The maximum number of pay-as-you-go task nodes.
     shared_ptr<int32_t> maxOnDemandCapacity_ {};
-    // The minimum number of nodes in a node group.
+    // The minimum value.
     shared_ptr<int32_t> minCapacity_ {};
   };
 

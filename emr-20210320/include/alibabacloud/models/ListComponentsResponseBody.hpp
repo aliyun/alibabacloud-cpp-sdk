@@ -114,7 +114,7 @@ namespace Models
       shared_ptr<string> componentName_ {};
       // The reserved field.
       shared_ptr<string> namespace_ {};
-      // The total number of instances on which the component is installed.
+      // The total number of ECS instances on which the component is installed.
       shared_ptr<int32_t> replica_ {};
     };
 
@@ -158,15 +158,15 @@ namespace Models
 
 
   protected:
-    // The list of component information.
+    // The list of components.
     shared_ptr<vector<ListComponentsResponseBody::Components>> components_ {};
-    // The maximum number of entries returned.
+    // The maximum number of records returned for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results.
+    // The pagination token that indicates the position of the returned data.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries that meet the query conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

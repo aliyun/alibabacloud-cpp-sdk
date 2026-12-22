@@ -100,7 +100,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The list of resource IDs. The number of elements in the array N must be 1.
     shared_ptr<vector<string>> resourceIds_ {};
-    // The resource type. Set the value to \\`cluster\\`.
+    // The resource type. Set the value to \`cluster\`.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};

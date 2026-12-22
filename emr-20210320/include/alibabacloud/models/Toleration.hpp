@@ -66,9 +66,13 @@ namespace Models
 
 
   protected:
+    // The node taint effect to tolerate. For example, NoSchedule indicates that new pods that do not tolerate this taint are not scheduled to the node.
     shared_ptr<string> effect_ {};
+    // The key that matches the node taint.
     shared_ptr<string> key_ {};
+    // The matching method for the key and value. For example, Equal indicates matching by key and value.
     shared_ptr<string> operator_ {};
+    // The value that matches the node taint.
     shared_ptr<string> value_ {};
   };
 

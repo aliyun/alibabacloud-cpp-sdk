@@ -53,7 +53,9 @@ namespace Models
 
 
   protected:
+    // The memory utilization metric.
     shared_ptr<DoubleMetric> memoryUtilizationRate_ {};
+    // The vCore utilization metric.
     shared_ptr<DoubleMetric> vcoreUtilizationRate_ {};
   };
 

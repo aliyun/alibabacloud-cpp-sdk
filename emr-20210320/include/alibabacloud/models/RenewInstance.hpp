@@ -75,17 +75,17 @@ namespace Models
 
 
   protected:
-    // emr实例续费时长。
+    // The EMR instance renewal duration.
     shared_ptr<int32_t> emrRenewDuration_ {};
-    // emr实例续费时长单位。
+    // The EMR instance renewal duration unit.
     shared_ptr<string> emrRenewDurationUnit_ {};
-    // 节点ID。
+    // The node ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // 续费时长。
+    // The renewal duration.
     shared_ptr<int32_t> renewDuration_ {};
-    // 付费时长单位。
+    // The billing duration unit.
     shared_ptr<string> renewDurationUnit_ {};
   };
 

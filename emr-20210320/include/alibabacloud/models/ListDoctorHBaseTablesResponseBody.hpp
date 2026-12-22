@@ -182,7 +182,7 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
           // The name of the metric.
           shared_ptr<string> name_ {};
@@ -1933,53 +1933,53 @@ namespace Models
 
 
       protected:
-        // The number of days during which the table was not accessed.
+        // The number of days the table has not been accessed.
         shared_ptr<Metrics::ColdAccessDay> coldAccessDay_ {};
-        // The number of consecutive days without access to data before the data is considered as very cold data.
+        // The configured number of access days for cold data.
         shared_ptr<Metrics::ColdConfigDay> coldConfigDay_ {};
         // The size of cold data.
         shared_ptr<Metrics::ColdDataSize> coldDataSize_ {};
-        // The total number of read requests for the table in a day.
+        // The total number of daily read requests for the table.
         shared_ptr<Metrics::DailyReadRequest> dailyReadRequest_ {};
-        // The daily increment ratio of the number of read requests in a day.
+        // The daily growth ratio of the daily read request count.
         shared_ptr<Metrics::DailyReadRequestDayGrowthRatio> dailyReadRequestDayGrowthRatio_ {};
-        // The total number of write requests for the table in a day.
+        // The total number of daily write requests for the table.
         shared_ptr<Metrics::DailyWriteRequest> dailyWriteRequest_ {};
-        // The daily increment ratio of the number of write requests in a day.
+        // The daily growth ratio of the daily write request count.
         shared_ptr<Metrics::DailyWriteRequestDayGrowthRatio> dailyWriteRequestDayGrowthRatio_ {};
-        // The number of consecutive days without access to data before the data was considered as very cold data.
+        // The configured number of access days for frozen data.
         shared_ptr<Metrics::FreezeConfigDay> freezeConfigDay_ {};
-        // The size of very cold data.
+        // The size of frozen data.
         shared_ptr<Metrics::FreezeDataSize> freezeDataSize_ {};
         // The size of hot data.
         shared_ptr<Metrics::HotDataSize> hotDataSize_ {};
-        // The localization rate.
+        // The locality rate.
         shared_ptr<Metrics::Locality> locality_ {};
-        // The read balancing degree.
+        // The read request balance.
         shared_ptr<Metrics::ReadRequestBalance> readRequestBalance_ {};
-        // The balancing degree.
+        // The region balance.
         shared_ptr<Metrics::RegionBalance> regionBalance_ {};
         // The number of regions that host the table.
         shared_ptr<Metrics::RegionCount> regionCount_ {};
-        // The daily increment ratio of the number of regions.
+        // The daily growth ratio of the region count.
         shared_ptr<Metrics::RegionCountDayGrowthRatio> regionCountDayGrowthRatio_ {};
         // The number of region servers that host the table.
         shared_ptr<Metrics::RegionServerCount> regionServerCount_ {};
-        // The request balancing degree.
+        // The request balance.
         shared_ptr<Metrics::RequestBalance> requestBalance_ {};
-        // The number of StoreFiles.
+        // The number of store files.
         shared_ptr<Metrics::StoreFileCount> storeFileCount_ {};
-        // The daily increment ratio of the number of StoreFiles.
+        // The daily growth ratio of the store file count.
         shared_ptr<Metrics::StoreFileCountDayGrowthRatio> storeFileCountDayGrowthRatio_ {};
         // The size of the table.
         shared_ptr<Metrics::TableSize> tableSize_ {};
-        // The daily increment ratio of the table size.
+        // The daily growth ratio of the table size.
         shared_ptr<Metrics::TableSizeDayGrowthRatio> tableSizeDayGrowthRatio_ {};
-        // The number of consecutive days without access to data before the data is considered as cold data.
+        // The configured number of access days for warm data.
         shared_ptr<Metrics::WarmConfigDay> warmConfigDay_ {};
         // The size of warm data.
         shared_ptr<Metrics::WarmDataSize> warmDataSize_ {};
-        // The write balancing degree.
+        // The write request balance.
         shared_ptr<Metrics::WriteRequestBalance> writeRequestBalance_ {};
       };
 
@@ -2073,19 +2073,19 @@ namespace Models
 
 
       protected:
-        // The regions that have read hotspot issues.
+        // The list of read hotspot regions.
         shared_ptr<vector<string>> readRequestHotspotRegionList_ {};
-        // The description of read imbalance.
+        // The description of the read request imbalance.
         shared_ptr<string> readRequestUnbalanceSuggestion_ {};
-        // The regions that have read/write hotspot issues.
+        // The list of read and write hotspot regions.
         shared_ptr<vector<string>> requestHotspotRegionList_ {};
-        // The description of read/write imbalance.
+        // The description of the read and write request imbalance.
         shared_ptr<string> requestUnbalanceSuggestion_ {};
-        // The score of the table.
+        // The table score.
         shared_ptr<int32_t> tableScore_ {};
-        // The regions that have write hotspot issues.
+        // The list of write hotspot regions.
         shared_ptr<vector<string>> writeRequestHotspotRegionList_ {};
-        // The description of write imbalance.
+        // The description of the write request imbalance.
         shared_ptr<string> writeRequestUnbalanceSuggestion_ {};
       };
 
@@ -2117,7 +2117,7 @@ namespace Models
 
 
     protected:
-      // The diagnosis result.
+      // The diagnostic result.
       shared_ptr<Data::Analysis> analysis_ {};
       // The metric information.
       shared_ptr<Data::Metrics> metrics_ {};
@@ -2165,15 +2165,15 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The response data.
     shared_ptr<vector<ListDoctorHBaseTablesResponseBody::Data>> data_ {};
-    // The maximum number of entries returned.
+    // The maximum number of records returned for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The page number of the next page returned.
+    // The position of the returned data.
     shared_ptr<string> nextToken_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of records that meet the request conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

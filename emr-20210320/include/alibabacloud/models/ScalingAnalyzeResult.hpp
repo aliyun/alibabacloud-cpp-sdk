@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // 实际资源利用率。
+    // The actual resource utilization.
     shared_ptr<float> actualUsage_ {};
-    // 理想资源用量。
+    // The ideal resource usage.
     shared_ptr<float> idealUsage_ {};
-    // 固定资源释放核数（非master）core。
+    // The number of released cores for fixed resources (non-master).
     shared_ptr<int32_t> releaseCores_ {};
-    // 固定资源保留核数（非master）core。
+    // The number of reserved cores for fixed resources (non-master).
     shared_ptr<int32_t> reservedCores_ {};
   };
 

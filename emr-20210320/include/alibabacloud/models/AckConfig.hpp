@@ -117,8 +117,11 @@ namespace Models
 
 
     protected:
+      // The volume name.
       shared_ptr<string> name_ {};
+      // The source path.
       shared_ptr<string> path_ {};
+      // type
       shared_ptr<string> type_ {};
     };
 
@@ -160,7 +163,9 @@ namespace Models
 
 
     protected:
+      // The volume name.
       shared_ptr<string> name_ {};
+      // The mount path in the container.
       shared_ptr<string> path_ {};
     };
 
@@ -220,9 +225,13 @@ namespace Models
 
 
     protected:
+      // The cloud disk size.
       shared_ptr<int64_t> dataDiskSize_ {};
+      // The storage class.
       shared_ptr<string> dataDiskStorageClass_ {};
+      // The PVC name.
       shared_ptr<string> name_ {};
+      // The mount path.
       shared_ptr<string> path_ {};
     };
 
@@ -388,33 +397,45 @@ namespace Models
 
 
   protected:
-    // ack集群id
+    // The ACK cluster ID.
     shared_ptr<string> ackInstanceId_ {};
+    // annotations
     shared_ptr<vector<Tag>> customAnnotations_ {};
+    // label
     shared_ptr<vector<Tag>> customLabels_ {};
+    // The cloud disk size.
     shared_ptr<int32_t> dataDiskSize_ {};
+    // The storage class.
     shared_ptr<string> dataDiskStorageClass_ {};
-    // Pod的CPU限制值。
+    // The CPU limit for the pod.
     shared_ptr<float> limitCpu_ {};
-    // Pod的内存限制值。
+    // The memory limit for the pod.
     shared_ptr<float> limitMemory_ {};
+    // Specifies whether to mount the host cgroup.
     shared_ptr<bool> mountHostCgroup_ {};
-    // ack 命名空间
+    // The ACK namespace.
     shared_ptr<string> namespace_ {};
+    // The node affinity.
     shared_ptr<string> nodeAffinity_ {};
-    // ack的节点标签限制
+    // The node selectors for ACK.
     shared_ptr<vector<Tag>> nodeSelectors_ {};
+    // The pod affinity.
     shared_ptr<string> podAffinity_ {};
+    // The pod anti-affinity.
     shared_ptr<string> podAntiAffinity_ {};
+    // The pre-start command.
     shared_ptr<vector<string>> preStartCommand_ {};
+    // The cloud storage claims.
     shared_ptr<vector<AckConfig::Pvcs>> pvcs_ {};
-    // Pod的CPU请求值
+    // The CPU request for the pod.
     shared_ptr<float> requestCpu_ {};
-    // Pod的内存请求值。
+    // The memory request for the pod.
     shared_ptr<float> requestMemory_ {};
-    // ack的节点污点容忍
+    // The taint tolerations for ACK nodes.
     shared_ptr<vector<Toleration>> tolerations_ {};
+    // The volume mounts.
     shared_ptr<vector<AckConfig::VolumeMounts>> volumeMounts_ {};
+    // The volume definitions.
     shared_ptr<vector<AckConfig::Volumes>> volumes_ {};
   };
 

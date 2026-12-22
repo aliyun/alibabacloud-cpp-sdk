@@ -48,15 +48,12 @@ namespace Models
 
 
   protected:
-    // The status code. Possible values:
-    // 
-    // - UserRequest: The state change was initiated by the user.
-    // 
-    // - QuotaExceeded: A service or resource quota was exceeded.
-    // 
-    // - InternalError: An internal error occurred.
+    // The status code. Valid values:
+    // - UserRequest: user request
+    // - QuotaExceeded: quota exceeded
+    // - InternalError: internal error
     shared_ptr<string> code_ {};
-    // A message providing additional details about the status code.
+    // The description.
     shared_ptr<string> message_ {};
   };
 

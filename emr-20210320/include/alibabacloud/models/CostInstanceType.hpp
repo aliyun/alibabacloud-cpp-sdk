@@ -82,15 +82,15 @@ namespace Models
 
 
   protected:
-    // CPU核数。
+    // The number of CPU cores.
     shared_ptr<int32_t> cpu_ {};
-    // 数据盘列表。
+    // The list of data cloud disks.
     shared_ptr<vector<DataDisk>> dataDisks_ {};
-    // 实例类型列表。
+    // The list of instance types.
     shared_ptr<string> instanceType_ {};
-    // 内存大小。
+    // The memory size.
     shared_ptr<int32_t> memory_ {};
-    // 系统盘信息。
+    // The system cloud disk information.
     shared_ptr<SystemDisk> systemDisk_ {};
   };
 

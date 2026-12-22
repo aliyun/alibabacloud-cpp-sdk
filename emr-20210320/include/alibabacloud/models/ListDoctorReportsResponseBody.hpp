@@ -110,7 +110,7 @@ namespace Models
       protected:
         // The score.
         shared_ptr<int32_t> score_ {};
-        // The optimization suggestion.
+        // The optimization suggestions.
         shared_ptr<string> suggestion_ {};
         // The summary of the report.
         shared_ptr<string> summary_ {};
@@ -144,59 +144,9 @@ namespace Models
 
 
     protected:
-      // The component types.
-      // 
-      // Valid values:
-      // 
-      // - compute
-      // 
-      //   <!-- -->
-      // 
-      //   <!-- -->
-      // 
-      //   <!-- -->
-      // 
-      // - hive
-      // 
-      //   <!-- -->
-      // 
-      //   <!-- -->
-      // 
-      //   <!-- -->
-      // 
-      // - hdfs
-      // 
-      //   <!-- -->
-      // 
-      //   <!-- -->
-      // 
-      //   <!-- -->
-      // 
-      // - yarn
-      // 
-      //   <!-- -->
-      // 
-      //   <!-- -->
-      // 
-      //   <!-- -->
-      // 
-      // - oss
-      // 
-      //   <!-- -->
-      // 
-      //   <!-- -->
-      // 
-      //   <!-- -->
-      // 
-      // - hbase
-      // 
-      //   <!-- -->
-      // 
-      //   <!-- -->
-      // 
-      //   <!-- -->
+      // The list of component types.
       shared_ptr<vector<string>> componentTypes_ {};
-      // The date on which the report was generated.
+      // The date of the report. The format is YYYY-MM-DD.
       shared_ptr<string> dateTime_ {};
       // The summary of the report.
       shared_ptr<Data::SummaryReport> summaryReport_ {};
@@ -242,15 +192,15 @@ namespace Models
 
 
   protected:
-    // The reports.
+    // The list of reports.
     shared_ptr<vector<ListDoctorReportsResponseBody::Data>> data_ {};
-    // The maximum number of entries returned.
+    // The maximum number of records returned in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token.
+    // The token that indicates the position of the returned data.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of records that meet the request conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

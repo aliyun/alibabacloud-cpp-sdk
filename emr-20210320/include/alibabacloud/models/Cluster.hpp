@@ -239,79 +239,59 @@ namespace Models
     shared_ptr<string> clusterId_ {};
     // The cluster name.
     shared_ptr<string> clusterName_ {};
-    // The cluster state. Valid values:
-    // 
-    // - `STARTING`: The cluster is starting.
-    // 
-    // - `START_FAILED`: The cluster failed to start.
-    // 
-    // - `BOOTSTRAPPING`: The cluster is running bootstrap actions.
-    // 
-    // - `RUNNING`: The cluster is running.
-    // 
-    // - `TERMINATING`: The cluster is terminating.
-    // 
-    // - `TERMINATED`: The cluster is terminated.
-    // 
-    // - `TERMINATED_WITH_ERRORS`: The cluster terminated due to errors.
-    // 
-    // - `TERMINATE_FAILED`: The cluster failed to terminate.
+    // The cluster status. Valid values:
+    // - STARTING: Starting.
+    // - START_FAILED: Start failed.
+    // - BOOTSTRAPPING: Bootstrap action initialization.
+    // - RUNNING: Running.
+    // - TERMINATING: Terminating.
+    // - TERMINATED: Terminated.
+    // - TERMINATED_WITH_ERRORS: Terminated due to exceptions.
+    // - TERMINATE_FAILED: Termination failed.
     shared_ptr<string> clusterState_ {};
     // The cluster type. Valid values:
-    // 
-    // - `DATALAKE`: New data lake.
-    // 
-    // - `OLAP`: Data analysis.
-    // 
-    // - `DATAFLOW`: Real-time data flow.
-    // 
-    // - `DATASERVING`: Data serving.
-    // 
-    // - `CUSTOM`: Custom cluster.
-    // 
-    // - `HADOOP`: Legacy data lake.
+    // - DATALAKE: New-version data lake.
+    // - OLAP: Data analytics.
+    // - DATAFLOW: Real-time data stream.
+    // - DATASERVING: Data serving.
+    // - CUSTOM: Custom hybrid cluster.
+    // - HADOOP: Legacy data lake.
     shared_ptr<string> clusterType_ {};
-    // The time when the cluster was created. The time is a Unix timestamp in milliseconds.
+    // The timestamp when the cluster was created. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster was created.
     shared_ptr<int64_t> createTime_ {};
-    // Indicates whether deletion protection is enabled for the cluster.
+    // The deletion protection.
     shared_ptr<bool> deletionProtection_ {};
-    // The application deployment mode. Valid values:
-    // 
-    // - `NORMAL`: Standard deployment.
-    // 
-    // - `HA`: High-availability deployment.
+    // The application deployment mode of the cluster. Valid values:
+    // - NORMAL: Non-high-availability deployment.
+    // - HA: High-availability deployment.
     shared_ptr<string> deployMode_ {};
     // The cluster description.
     shared_ptr<string> description_ {};
-    // The default role for E-MapReduce.
+    // The EMR default role.
     shared_ptr<string> emrDefaultRole_ {};
-    // The time when the cluster was deleted. The time is a Unix timestamp in milliseconds.
+    // The timestamp when the cluster was deleted. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster was deleted.
     shared_ptr<int64_t> endTime_ {};
-    // The time when the cluster is scheduled to expire. The time is a Unix timestamp in milliseconds.
+    // The timestamp when the cluster expires. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster expires.
     shared_ptr<int64_t> expireTime_ {};
     // The node attributes.
     shared_ptr<NodeAttributes> nodeAttributes_ {};
-    // The billing method. Valid values:
-    // 
-    // - `PayAsYouGo`: Pay-as-you-go.
-    // 
-    // - `Subscription`: Subscription.
+    // The payment type. Valid values:
+    // - PayAsYouGo: Pay-as-you-go.
+    // - Subscription: Subscription.
     shared_ptr<string> paymentType_ {};
-    // The time when the cluster became ready. The time is a Unix timestamp in milliseconds.
+    // The UNIX timestamp when the cluster became active. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the available time of the cluster.
     shared_ptr<int64_t> readyTime_ {};
-    // The ID of the region.
+    // The region ID.
     shared_ptr<string> regionId_ {};
-    // The release version of E-MapReduce.
+    // The EMR release version.
     shared_ptr<string> releaseVersion_ {};
-    // The ID of the resource group.
+    // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The security mode of the cluster. Valid values:
-    // 
-    // - `NORMAL`: Kerberos is disabled.
-    // 
-    // - `KERBEROS`: Kerberos is enabled.
+    // The Kerberos safe mode pattern of the cluster. Valid values:
+    // - NORMAL: Normal pattern. Kerberos is not enabled.
+    // - KERBEROS: Kerberos pattern is enabled.
     shared_ptr<string> securityMode_ {};
-    // The reason for the cluster state change.
+    // The reason for the cluster status change.
     shared_ptr<ClusterStateChangeReason> stateChangeReason_ {};
     // The subscription configuration.
     shared_ptr<SubscriptionConfig> subscriptionConfig_ {};

@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // Region ID.
+    // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // Cluster template ID.
+    // The cluster template ID.
     // 
     // This parameter is required.
     shared_ptr<string> templateId_ {};

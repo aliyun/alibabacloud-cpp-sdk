@@ -106,35 +106,33 @@ namespace Models
 
 
   protected:
-    // The ID of the cluster.
+    // The cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The query date.
+    // The date in the YYYY-MM-DD format.
     // 
     // This parameter is required.
     shared_ptr<string> dateTime_ {};
-    // The maximum number of entries that are returned.
+    // The maximum number of records to return per request.
     shared_ptr<int32_t> maxResults_ {};
-    // Marks the current position to start reading. If this field is empty, the data is read from the beginning.
+    // The pagination token that specifies the starting position.
     shared_ptr<string> nextToken_ {};
-    // The field that you use to sort the query results.
+    // The sort field. Valid values:
     // 
-    // Valid values:
-    // 
-    // - tableSize
+    // - tableSize: Sorts by table size.
     shared_ptr<string> orderBy_ {};
-    // The order in which you want to sort the query results. Valid value:
+    // The sort order. Valid values:
     // 
-    // - ASC: in ascending order
+    // - ASC: Sorts in ascending order.
     // 
-    // - DESC: in descending order
+    // - DESC: Sorts in descending order.
     shared_ptr<string> orderType_ {};
-    // The ID of the region.
+    // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The table names, which are used to filter the query results.
+    // The list of table names.
     shared_ptr<vector<string>> tableNames_ {};
   };
 

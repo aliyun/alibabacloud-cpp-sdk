@@ -79,15 +79,15 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries returned for the request.
+    // The maximum number of records returned for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token to retrieve the next page of results. An empty value indicates that all results have been returned.
+    // The token that indicates the position of the data read. An empty value indicates that all data has been read.
     shared_ptr<string> nextToken_ {};
-    // An array of node groups.
+    // The array of node groups.
     shared_ptr<vector<NodeGroup>> nodeGroups_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries that match the query conditions.
+    // The total number of records that meet the query conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

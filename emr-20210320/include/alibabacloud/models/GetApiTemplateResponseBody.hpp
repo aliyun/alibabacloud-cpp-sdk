@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The content of the API operation template.
+    // The API template content.
     shared_ptr<ApiTemplate> data_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

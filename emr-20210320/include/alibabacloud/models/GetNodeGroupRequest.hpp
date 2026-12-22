@@ -57,15 +57,15 @@ namespace Models
 
 
   protected:
-    // The ID of the cluster.
+    // The cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The ID of the node group.
+    // The node group ID.
     // 
     // This parameter is required.
     shared_ptr<string> nodeGroupId_ {};
-    // The ID of the region in which the cluster resides.
+    // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

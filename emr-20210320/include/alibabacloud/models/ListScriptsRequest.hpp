@@ -110,7 +110,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The maximum number of entries to return on each page.
+    // The maximum number of records to return in a single request.
     shared_ptr<int32_t> maxResults_ {};
     // The token that marks the position from which to start reading.
     shared_ptr<string> nextToken_ {};
@@ -118,15 +118,14 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the cluster script. This parameter is valid only for NORMAL scripts.
+    // The ID of the cluster script. This parameter is only applicable to NORMAL scripts.
     shared_ptr<string> scriptId_ {};
-    // The name of the cluster script. This parameter is valid only for NORMAL scripts and supports fuzzy search.
+    // The name of the cluster script. This parameter is only applicable to NORMAL scripts and supports fuzzy search.
     shared_ptr<string> scriptName_ {};
     // The type of the cluster script. Valid values:
     // 
-    // - BOOTSTRAP: a bootstrap script.
-    // 
-    // - NORMAL: a normal cluster script.
+    // - BOOTSTRAP: Bootstrap script.
+    // - NORMAL: Script for common clusters.
     // 
     // This parameter is required.
     shared_ptr<string> scriptType_ {};

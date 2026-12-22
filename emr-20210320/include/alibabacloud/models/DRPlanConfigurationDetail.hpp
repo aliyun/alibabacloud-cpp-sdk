@@ -111,6 +111,7 @@ namespace Models
 
 
     protected:
+      // The minimum and maximum node count constraints for the managed auto scaling policy.
       shared_ptr<ManagedScalingConstraints> constraints_ {};
     };
 
@@ -293,36 +294,67 @@ namespace Models
 
 
   protected:
+    // The application configurations.
     shared_ptr<vector<ApplicationConfig>> applicationConfigs_ {};
+    // The list of cluster applications.
     shared_ptr<vector<Application>> applications_ {};
+    // The list of bootstrap scripts.
     shared_ptr<vector<Script>> bootstrapScripts_ {};
+    // The disaster recovery cluster name.
     shared_ptr<string> clusterName_ {};
+    // The cluster type.
+    // 
     // This parameter is required.
     shared_ptr<string> clusterType_ {};
+    // Specifies whether to enable deletion protection for the cluster.
     shared_ptr<bool> deletionProtection_ {};
+    // The deployment mode.
+    // 
     // This parameter is required.
     shared_ptr<string> deployMode_ {};
+    // The cluster description.
     shared_ptr<string> description_ {};
+    // The log collection switch policy.
+    // 
     // This parameter is required.
     shared_ptr<string> logCollectStrategy_ {};
+    // The managed auto scaling policy configuration.
     shared_ptr<DRPlanConfigurationDetail::ManagedScalingPolicy> managedScalingPolicy_ {};
+    // The metastore type.
+    // 
     // This parameter is required.
     shared_ptr<string> metaStoreType_ {};
+    // The node attributes.
+    // 
     // This parameter is required.
     shared_ptr<NodeAttributes> nodeAttributes_ {};
+    // The node group configurations.
     shared_ptr<vector<NodeGroupConfig>> nodeGroups_ {};
+    // The billing method.
+    // 
     // This parameter is required.
     shared_ptr<string> paymentType_ {};
+    // The region ID.
+    // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
+    // The EMR release version.
+    // 
     // This parameter is required.
     shared_ptr<string> releaseVersion_ {};
+    // The ID of the enterprise resource group to which the cluster belongs.
     shared_ptr<string> resourceGroupId_ {};
+    // The list of auto scaling policies.
     shared_ptr<vector<ScalingPolicy>> scalingPolicies_ {};
+    // The cluster time zone, which uses an IANA time zone identifier. This setting affects time-related features such as auto scaling. If not specified, the default value is Asia/Shanghai.
     shared_ptr<string> scalingTimeZone_ {};
+    // The Kerberos safe pattern.
+    // 
     // This parameter is required.
     shared_ptr<string> securityMode_ {};
+    // The subscription configuration, which takes effect when PaymentType is set to Subscription.
     shared_ptr<SubscriptionConfig> subscriptionConfig_ {};
+    // The list of tags.
     shared_ptr<vector<Tag>> tags_ {};
   };
 

@@ -65,11 +65,11 @@ namespace Models
 
 
   protected:
-    // 支持的磁盘类型。
+    // The supported disk types.
     shared_ptr<vector<string>> categories_ {};
-    // 磁盘数量最小值。
+    // The minimum disk count.
     shared_ptr<ValueConstraints> countConstraint_ {};
-    // 磁盘容量限制。
+    // The disk capacity limit.
     shared_ptr<ValueConstraints> sizeConstraint_ {};
   };
 

@@ -76,7 +76,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> nodeGroupId_ {};
-    // The region ID. You can call [ListRegions](url) to query available regions.
+    // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

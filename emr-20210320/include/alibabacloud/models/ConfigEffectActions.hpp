@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // 配置生效动作。
+    // The configuration effective action.
     shared_ptr<string> configEffectAction_ {};
-    // 配置生效配置文件。
+    // The effective configuration files.
     shared_ptr<vector<string>> configFiles_ {};
   };
 

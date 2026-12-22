@@ -195,47 +195,41 @@ namespace Models
 
 
     protected:
-      // The ID of the scaling activity.
+      // The scaling activity ID.
       shared_ptr<string> activityId_ {};
       // The list of instances involved in the scaling activity.
       shared_ptr<vector<ScalingActivityResult>> activityResults_ {};
       // The state of the scaling activity. Valid values:
-      // 
-      // - REJECTED: rejected.
-      // 
-      // - SUCCESSFUL: successful.
-      // 
-      // - FAILED: failed.
-      // 
-      // - IN_PROGRESS: in progress.
+      // - REJECTED: Rejected.
+      // - SUCCESSFUL: Successful.
+      // - FAILED: Failed.
+      // - IN_PROGRESS: In progress.
       shared_ptr<string> activityState_ {};
       // The type of the scaling activity. Valid values:
-      // 
-      // - SCALE_OUT: scale-out.
-      // 
-      // - SCALE_IN: scale-in.
+      // - SCALE_OUT: Scale-out.
+      // - SCALE_IN: Scale-in.
       shared_ptr<string> activityType_ {};
       // The cluster ID.
       shared_ptr<string> clusterId_ {};
       // The description of the scaling activity.
       shared_ptr<string> description_ {};
-      // The end time of the scaling activity.
+      // The end time of the scaling activity. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> endTime_ {};
-      // The number of instances that are added or removed.
+      // The expected number of instances to scale.
       shared_ptr<int32_t> expectNum_ {};
-      // The node group ID.
+      // The ID of the node group.
       shared_ptr<string> nodeGroupId_ {};
       // The name of the node group.
       shared_ptr<string> nodeGroupName_ {};
-      // The operation ID.
+      // The ID of the operation.
       shared_ptr<string> operationId_ {};
-      // The policy type.
+      // The type of the policy.
       shared_ptr<string> policyType_ {};
       // The details of the scaling rule.
       shared_ptr<ScalingRule> ruleDetail_ {};
       // The name of the scaling rule.
       shared_ptr<string> ruleName_ {};
-      // The start time of the scaling activity.
+      // The start time of the scaling activity. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
     };
 
@@ -258,9 +252,9 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The details of the scaling activity.
+    // The scaling activity information.
     shared_ptr<GetAutoScalingActivityResponseBody::ScalingActivity> scalingActivity_ {};
   };
 

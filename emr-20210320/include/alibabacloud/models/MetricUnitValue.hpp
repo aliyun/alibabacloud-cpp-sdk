@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // 指标名称。
+    // The metric name.
     shared_ptr<string> metricName_ {};
-    // 指标单位。
+    // The metric unit.
     shared_ptr<string> metricUnit_ {};
   };
 

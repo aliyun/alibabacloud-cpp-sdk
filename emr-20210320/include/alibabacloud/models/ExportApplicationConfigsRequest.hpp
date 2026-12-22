@@ -117,20 +117,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
+    // The configuration scope. Valid values: CLUSTER, NODE_GROUP, NODE, and ALL.
     shared_ptr<string> configScope_ {};
-    // The mode for exporting service configurations. Valid values:
-    // 
+    // The export mode for service configurations. Valid values:
     // - MODIFICATION
-    // 
     // - ALL
     shared_ptr<string> exportMode_ {};
-    // The file format of the exported application configurations. Valid values:
-    // 
+    // The file format for exporting application configurations. Valid values:
     // - JSON
-    // 
     // - XML
     shared_ptr<string> fileFormat_ {};
+    // The list of node group IDs.
     shared_ptr<vector<string>> nodeGroupIds_ {};
+    // The list of node IDs.
     shared_ptr<vector<string>> nodeIds_ {};
     // The region ID.
     // 

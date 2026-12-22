@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // 产品码。
+    // The product code.
     shared_ptr<string> productCode_ {};
-    // 优惠券描述。
+    // The coupon description.
     shared_ptr<string> promotionDesc_ {};
-    // 优惠券名称。
+    // The coupon name.
     shared_ptr<string> promotionName_ {};
-    // 优惠券码。
+    // The coupon code.
     shared_ptr<string> promotionOptionCode_ {};
-    // 优惠券号。
+    // The coupon number.
     // 
     // This parameter is required.
     shared_ptr<string> promotionOptionNo_ {};

@@ -70,11 +70,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The database name.
+    // The name of the database.
     // 
     // This parameter is required.
     shared_ptr<string> databaseName_ {};
-    // The query date.
+    // The date in the YYYY-MM-DD format.
     // 
     // This parameter is required.
     shared_ptr<string> dateTime_ {};

@@ -79,15 +79,15 @@ namespace Models
 
 
   protected:
-    // The instance types.
+    // The list of instance types.
     shared_ptr<vector<InstanceType>> instanceTypes_ {};
-    // The maximum number of entries per page.
+    // The maximum number of entries returned for the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token. It can be used in the next request to retrieve a new page of results.
+    // The token that indicates the position of the data read.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries that meet the conditions of the current request.
     shared_ptr<int32_t> totalCount_ {};
   };
 

@@ -79,15 +79,15 @@ namespace Models
 
 
   protected:
-    // The array of API templates.
+    // The list of API templates.
     shared_ptr<vector<ApiTemplate>> apiTemplates_ {};
-    // The maximum number of entries returned for the current request.
+    // The maximum number of records returned in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token to use to retrieve the next page of results. This value is empty when there are no more results to return.
+    // The token that indicates the position of the returned data.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of entries that meet the filter criteria.
+    // The total number of records that meet the query conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

@@ -106,13 +106,13 @@ namespace Models
 
 
   protected:
-    // The API operation name.
+    // The name of the API operation.
     // 
     // This parameter is required.
     shared_ptr<string> apiName_ {};
-    // The maximum number of records to return in a single request.
+    // The maximum number of records to return per request.
     shared_ptr<int32_t> maxResults_ {};
-    // The starting position for the read operation.
+    // The token that specifies the position from which to start reading.
     shared_ptr<string> nextToken_ {};
     // The region ID.
     // 
@@ -120,9 +120,9 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The cluster template ID.
+    // The ID of the cluster template.
     shared_ptr<string> templateId_ {};
-    // A list of API template IDs.
+    // The list of API template IDs.
     shared_ptr<vector<string>> templateIds_ {};
     // The name of the cluster template.
     shared_ptr<string> templateName_ {};

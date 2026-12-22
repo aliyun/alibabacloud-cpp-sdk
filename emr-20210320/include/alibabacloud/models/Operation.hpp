@@ -117,29 +117,25 @@ namespace Models
   protected:
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
-    // The time when the operation was created. This value is a UNIX timestamp, measured in milliseconds.
+    // The creation time.
     shared_ptr<int64_t> createTime_ {};
-    // The description of the operation.
+    // The description.
     shared_ptr<string> description_ {};
-    // The time when the operation ended. This value is a UNIX timestamp, measured in milliseconds.
+    // The end time.
     shared_ptr<int64_t> endTime_ {};
     // The operation ID.
     shared_ptr<string> operationId_ {};
     // The operation state. Valid values:
-    // 
-    // - `IN_PROGRESS`: The operation is in progress.
-    // 
-    // - `COMPLETED`: The operation completed.
-    // 
-    // - `HUMAN_PROCESSING`: The operation requires manual intervention.
-    // 
-    // - `FAILED`: The operation failed.
+    // - IN_PROGRESS: in progress
+    // - COMPLETED: completed
+    // - HUMAN_PROCESSING: manual intervention
+    // - FAILED: failed
     shared_ptr<string> operationState_ {};
     // The operation type.
     shared_ptr<string> operationType_ {};
-    // The time when the operation started. This value is a UNIX timestamp, measured in milliseconds.
+    // The start time.
     shared_ptr<int64_t> startTime_ {};
-    // The reason for the state change.
+    // The reason for the operation state change.
     shared_ptr<OperationStateChangeReason> stateChangeReason_ {};
   };
 

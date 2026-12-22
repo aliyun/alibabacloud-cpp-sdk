@@ -253,7 +253,7 @@ namespace Models
 
 
       protected:
-        // The amount of memory consumed.
+        // The memory usage.
         shared_ptr<Metrics::MemSeconds> memSeconds_ {};
         // The CPU usage.
         shared_ptr<Metrics::VcoreSeconds> vcoreSeconds_ {};
@@ -350,39 +350,39 @@ namespace Models
 
 
     protected:
-      // The ID of the job that was submitted to YARN.
+      // The ID of the task submitted to YARN.
       shared_ptr<string> appId_ {};
-      // The name of the job.
+      // The name of the task.
       shared_ptr<string> appName_ {};
-      // The total running time of the job. Unit: milliseconds.
+      // The total running time of the task, in milliseconds.
       shared_ptr<int64_t> elapsedTime_ {};
-      // The final state of the job. Valid values:
+      // The final execution status of the application. Valid values:
       // 
-      // *   SUCCEEDED
-      // *   FAILED
-      // *   KILLED
-      // *   ENDED
-      // *   UNDEFINED
+      // * SUCCEEDED: The application succeeded.
+      // * FAILED: The application failed.
+      // * KILLED: The application was killed.
+      // * ENDED: The application ended.
+      // * UNDEFINED: The status is undefined.
       shared_ptr<string> finalStatus_ {};
-      // The end time of the job. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+      // The time when the task was finished. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> finishTime_ {};
-      // The time when the job was started. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+      // The time when the task was started. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> launchTime_ {};
-      // The data about the metrics.
+      // The metric data.
       shared_ptr<Data::Metrics> metrics_ {};
-      // The YARN queue to which the job was submitted.
+      // The YARN queue to which the task was submitted.
       shared_ptr<string> queue_ {};
-      // The time when the job was submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+      // The time when the task was submitted. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
-      // The running state of the job. Valid values:
+      // The execution state of the application. Valid values:
       // 
-      // *   FINISHED
-      // *   FAILED
-      // *   KILLED
+      // * FINISHED: The application is finished.
+      // * FAILED: The application failed.
+      // * KILLED: The application was killed.
       shared_ptr<string> state_ {};
       // The type of the compute engine.
       shared_ptr<string> type_ {};
-      // The username that was used to submit the job.
+      // The username of the user who submitted the task.
       shared_ptr<string> user_ {};
     };
 
@@ -426,15 +426,15 @@ namespace Models
 
 
   protected:
-    // The information about the jobs.
+    // The task list information.
     shared_ptr<vector<ListDoctorJobsResponseBody::Data>> data_ {};
-    // The maximum number of entries returned.
+    // The maximum number of entries returned in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token.
+    // The pagination token that indicates the position of the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of entries that meet the query conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

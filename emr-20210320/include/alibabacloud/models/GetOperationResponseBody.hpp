@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The operation that was performed.
+    // The operation.
     shared_ptr<Operation> operation_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -88,10 +88,8 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> regionId_ {};
     // The script type. Valid values:
-    // 
-    // - BOOTSTRAP: an ECS instance bootstrap script.
-    // 
-    // - NORMAL: a normal script.
+    // - BOOTSTRAP: bootstrap script for ECS instances
+    // - NORMAL: normal script
     // 
     // This parameter is required.
     shared_ptr<string> scriptType_ {};
@@ -99,7 +97,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<Script>> scripts_ {};
-    // The timeout period for manually executing the script. This parameter is not supported for bootstrap scripts.
+    // The timeout period for manually executing a script, in seconds. Valid values: 1 to 300. Default value: 180. This parameter is not supported for bootstrap scripts.
     shared_ptr<string> timeoutSecs_ {};
   };
 

@@ -78,11 +78,11 @@ namespace Models
 
 
     protected:
-      // Score.
+      // The score.
       shared_ptr<int32_t> score_ {};
-      // Optimization suggestions.
+      // The optimization suggestions.
       shared_ptr<string> suggestion_ {};
-      // The summary of the report.
+      // The report summary.
       shared_ptr<string> summary_ {};
     };
 
@@ -105,9 +105,9 @@ namespace Models
 
 
   protected:
-    // The content of the report.
+    // The report content.
     shared_ptr<GetDoctorReportComponentSummaryResponseBody::Data> data_ {};
-    // Request ID.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

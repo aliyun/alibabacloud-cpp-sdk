@@ -66,19 +66,19 @@ namespace Models
 
 
   protected:
-    // Cluster ID.
+    // The cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // Date.
+    // The date in the YYYY-MM-DD format.
     // 
     // This parameter is required.
     shared_ptr<string> dateTime_ {};
-    // Region ID.
+    // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // Table name.
+    // The table name.
     // 
     // This parameter is required.
     shared_ptr<string> tableName_ {};

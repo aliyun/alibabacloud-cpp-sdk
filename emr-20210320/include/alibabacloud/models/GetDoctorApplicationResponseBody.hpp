@@ -150,13 +150,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -216,13 +216,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -282,13 +282,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<float> value_ {};
         };
 
@@ -348,13 +348,13 @@ namespace Models
 
 
         protected:
-          // The description of the metric.
+          // The metric description.
           shared_ptr<string> description_ {};
-          // The name of the metric.
+          // The metric name.
           shared_ptr<string> name_ {};
-          // The unit of the metric.
+          // The metric unit.
           shared_ptr<string> unit_ {};
-          // The value of the metric.
+          // The metric value.
           shared_ptr<int64_t> value_ {};
         };
 
@@ -397,13 +397,13 @@ namespace Models
 
 
       protected:
-        // The aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running.
-        shared_ptr<Metrics::MemSeconds> memSeconds_ {};
         // The memory usage.
+        shared_ptr<Metrics::MemSeconds> memSeconds_ {};
+        // The memory utilization.
         shared_ptr<Metrics::MemUtilization> memUtilization_ {};
-        // The aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running.
+        // The CPU usage.
         shared_ptr<Metrics::VcoreSeconds> vcoreSeconds_ {};
-        // The CPU utilization. The meaning is the same as that of the %CPU command in the output of the Linux top command.
+        // The CPU utilization. This metric has the same meaning as %CPU in the Linux top command.
         shared_ptr<Metrics::VcoreUtilization> vcoreUtilization_ {};
       };
 
@@ -445,9 +445,9 @@ namespace Models
 
 
       protected:
-        // The score of the job.
+        // The task score.
         shared_ptr<int32_t> score_ {};
-        // The suggestion for running the job.
+        // The task execution suggestions.
         shared_ptr<string> suggestion_ {};
       };
 
@@ -531,25 +531,25 @@ namespace Models
 
 
     protected:
-      // The job analysis result.
+      // The task analysis.
       shared_ptr<Data::Analysis> analysis_ {};
-      // The name of the job.
+      // The task name.
       shared_ptr<string> appName_ {};
-      // The end time of the job. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+      // The task end time as a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> endTime_ {};
-      // The job IDs. Multiple job IDs are separated with commas (,).
+      // The task IDs. Multiple IDs are separated by commas (,).
       shared_ptr<vector<string>> ids_ {};
-      // The metric information.
+      // The metric data.
       shared_ptr<Data::Metrics> metrics_ {};
-      // The SQL statement of the job. This parameter is left empty for non-SQL jobs.
+      // The SQL statement submitted for the task. This field is empty for non-SQL tasks.
       shared_ptr<string> querySql_ {};
-      // The YARN queue to which the job was submitted.
+      // The YARN queue to which the task is submitted.
       shared_ptr<string> queue_ {};
-      // The time when the job was submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+      // The task submission time as a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
-      // The type of the compute engine.
+      // The compute engine type.
       shared_ptr<string> type_ {};
-      // The username that is used to submit the job.
+      // The username of the user who submitted the task.
       shared_ptr<string> user_ {};
     };
 
@@ -572,7 +572,7 @@ namespace Models
 
 
   protected:
-    // The details of the job.
+    // The task details.
     shared_ptr<GetDoctorApplicationResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

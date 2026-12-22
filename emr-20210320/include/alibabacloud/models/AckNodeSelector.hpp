@@ -79,11 +79,11 @@ namespace Models
 
 
     protected:
-      // 污点效果。
+      // The taint effect.
       shared_ptr<string> effect_ {};
-      // 污点键。
+      // The taint key.
       shared_ptr<string> key_ {};
-      // 污点值。
+      // The taint value.
       shared_ptr<string> value_ {};
     };
 
@@ -125,9 +125,9 @@ namespace Models
 
 
     protected:
-      // 标签键。
+      // The label key.
       shared_ptr<string> key_ {};
-      // 标签值。
+      // The label value.
       shared_ptr<string> value_ {};
     };
 
@@ -152,9 +152,9 @@ namespace Models
 
 
   protected:
-    // 污点列表。
+    // The list of node labels.
     shared_ptr<vector<AckNodeSelector::Labels>> labels_ {};
-    // 污点列表。
+    // The list of node taints.
     shared_ptr<vector<AckNodeSelector::Taints>> taints_ {};
   };
 

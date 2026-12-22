@@ -110,13 +110,21 @@ namespace Models
 
 
   protected:
+    // The cluster ID.
     shared_ptr<string> clusterId_ {};
+    // The constraints on the minimum and maximum number of nodes in the node group.
     shared_ptr<ManagedScalingConstraints> constraints_ {};
+    // Specifies whether it is enabled.
     shared_ptr<bool> disabled_ {};
+    // The node group ID.
     shared_ptr<string> nodeGroupId_ {};
+    // The node group name.
     shared_ptr<string> nodeGroupName_ {};
+    // The elastic scaling policy ID.
     shared_ptr<string> scalingPolicyId_ {};
+    // The elastic scaling type.
     shared_ptr<string> scalingPolicyType_ {};
+    // The elastic scaling rules.
     shared_ptr<vector<ScalingRule>> scalingRules_ {};
   };
 

@@ -60,11 +60,11 @@ namespace Models
 
 
   protected:
-    // The number of units actually delivered.
+    // actualDeliveredAmounts
     shared_ptr<int32_t> actualDeliveredAmounts_ {};
-    // The IDs of instances that could not be refunded.
+    // The list of instance IDs for which refunds failed.
     shared_ptr<vector<string>> failedRefundInstanceIds_ {};
-    // The number of units requested.
+    // toBeDeliveredAmounts
     shared_ptr<int32_t> toBeDeliveredAmounts_ {};
   };
 

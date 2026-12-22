@@ -293,6 +293,9 @@
 #include <alibabacloud/models/ListNodesRequest.hpp>
 #include <alibabacloud/models/ListNodesResponseBody.hpp>
 #include <alibabacloud/models/ListNodesResponse.hpp>
+#include <alibabacloud/models/ListOperationsRequest.hpp>
+#include <alibabacloud/models/ListOperationsResponseBody.hpp>
+#include <alibabacloud/models/ListOperationsResponse.hpp>
 #include <alibabacloud/models/ListReleaseVersionsRequest.hpp>
 #include <alibabacloud/models/ListReleaseVersionsResponseBody.hpp>
 #include <alibabacloud/models/ListReleaseVersionsResponse.hpp>

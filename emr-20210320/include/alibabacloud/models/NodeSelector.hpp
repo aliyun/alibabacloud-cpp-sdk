@@ -103,25 +103,22 @@ namespace Models
 
 
   protected:
-    // > This parameter is deprecated. Use `NodeGroupIds` instead.
+    // **[Deprecated]** This parameter is deprecated and replaced by the NodeGroupIds parameter.
     shared_ptr<string> nodeGroupId_ {};
-    // The IDs of the node groups to select.
+    // The array of node group IDs.
     shared_ptr<vector<string>> nodeGroupIds_ {};
-    // > This parameter is deprecated. Use `NodeGroupNames` instead.
+    // **[Deprecated]** This parameter is deprecated and replaced by NodeGroupNames.
     shared_ptr<string> nodeGroupName_ {};
-    // The names of the node groups to select.
+    // The array of node group names.
     shared_ptr<vector<string>> nodeGroupNames_ {};
-    // The types of node groups to select. This parameter applies only when `NodeSelectType` is set to `NODE_GROUP` and `NodeGroupIds` is not specified. The array can contain up to 10 elements.
+    // The node group types. This parameter takes effect when NodeSelectType is set to NODE_GROUP and the NodeGroupId parameter is empty. Valid values of N: 0 to 10.
     shared_ptr<vector<string>> nodeGroupTypes_ {};
-    // The names of the nodes to select. This parameter applies only when `NodeSelectType` is set to `NODE`.
+    // The list of node names. This parameter takes effect when NodeSelectType is set to NODE.
     shared_ptr<vector<string>> nodeNames_ {};
     // The node selection type. Valid values:
-    // 
-    // - `CLUSTER`: Selects all nodes in the cluster.
-    // 
-    // - `NODE_GROUP`: Selects nodes by their node group.
-    // 
-    // - `NODE`: Selects specific nodes by name.
+    // - CLUSTER: cluster
+    // - NODE_GROUP: node group
+    // - NODE: node
     // 
     // This parameter is required.
     shared_ptr<string> nodeSelectType_ {};

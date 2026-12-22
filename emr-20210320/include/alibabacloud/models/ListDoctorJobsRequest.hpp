@@ -90,9 +90,9 @@ namespace Models
 
 
     protected:
-      // The end of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+      // The end of the task submission time range. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> endTime_ {};
-      // The beginning of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+      // The start of the task submission time range. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
     };
 
@@ -134,9 +134,9 @@ namespace Models
 
 
     protected:
-      // The end of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+      // The end of the task end time range. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> endTime_ {};
-      // The beginning of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+      // The start of the task end time range. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> startTime_ {};
     };
 
@@ -241,39 +241,39 @@ namespace Models
 
 
   protected:
-    // The IDs of the jobs that are submitted to YARN.
+    // The IDs of the tasks submitted to YARN. This parameter is used to filter the task list.
     shared_ptr<vector<string>> appIds_ {};
     // The cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The range of end time. You can filter jobs whose end time falls within the specified time range.
+    // The end time range. This parameter is used to filter tasks whose end time falls within the specified range.
     shared_ptr<ListDoctorJobsRequest::EndRange> endRange_ {};
-    // The maximum number of entries to return on each page.
+    // The maximum number of entries to return per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the request to retrieve a new page of results.
+    // The pagination token that specifies the position to start the query.
     shared_ptr<string> nextToken_ {};
-    // The field that you use to sort the query results. Valid values:
+    // The field by which to sort the results. Valid values:
     // 
-    // *   vcoreSeconds: the aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running
-    // *   memSeconds: the aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running
+    // - vcoreSeconds: the CPU usage of the task.
+    // - memSeconds: the memory usage of the task.
     shared_ptr<string> orderBy_ {};
-    // The order in which you want to sort the query results. Valid values:
+    // The sort order. Valid values:
     // 
-    // *   ASC: the ascending order
-    // *   DESC: the descending order
+    // - ASC: ascending order.
+    // - DESC: descending order.
     shared_ptr<string> orderType_ {};
-    // The YARN queues to which the jobs are submitted.
+    // The list of YARN queues to which the tasks were submitted. This parameter is used to filter the task list.
     shared_ptr<vector<string>> queues_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The range of start time. You can filter jobs whose start time falls within the specified time range.
+    // The start time range. This parameter is used to filter tasks whose start time falls within the specified range.
     shared_ptr<ListDoctorJobsRequest::StartRange> startRange_ {};
-    // The YARN engines to which the jobs are submitted.
+    // The list of compute engines used for the tasks submitted to YARN. This parameter is used to filter the task list.
     shared_ptr<vector<string>> types_ {};
-    // The users who submit the jobs.
+    // The list of users who submitted the tasks. This parameter is used to filter the task list.
     shared_ptr<vector<string>> users_ {};
   };
 

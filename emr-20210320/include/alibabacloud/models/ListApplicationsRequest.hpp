@@ -78,15 +78,15 @@ namespace Models
 
 
   protected:
-    // The application names.
+    // The list of application names.
     shared_ptr<vector<string>> applicationNames_ {};
     // The cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The total number of pages.
+    // The maximum number of results to return.
     shared_ptr<int32_t> maxResults_ {};
-    // The page number of the next page returned.
+    // The next token.
     shared_ptr<string> nextToken_ {};
     // The region ID.
     // 

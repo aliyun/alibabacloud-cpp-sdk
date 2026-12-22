@@ -57,20 +57,20 @@ namespace Models
 
 
   protected:
-    // The ID of the cluster that you want to query.
+    // The cluster ID.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
     // The operation ID.
     // 
-    // References:
+    // Reference values:
     // 
-    // *   [CreateCluster](https://help.aliyun.com/document_detail/454393.html)
-    // *   [IncreaseNodes](https://help.aliyun.com/document_detail/454397.html)
+    // - [CreateCluster](https://help.aliyun.com/document_detail/454393.html)
+    // - [IncreaseNodes](https://help.aliyun.com/document_detail/454397.html)
     // 
     // This parameter is required.
     shared_ptr<string> operationId_ {};
-    // The district ID.
+    // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

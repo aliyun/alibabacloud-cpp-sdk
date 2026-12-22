@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // 节点ID。
+    // The node ID.
     shared_ptr<string> nodeId_ {};
-    // ACK节点选择器。
+    // The ACK node selector.
     shared_ptr<AckNodeSelector> nodeSelector_ {};
   };
 

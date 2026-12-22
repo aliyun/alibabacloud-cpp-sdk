@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The unit.
     shared_ptr<string> unit_ {};
+    // The value.
     shared_ptr<int32_t> value_ {};
   };
 

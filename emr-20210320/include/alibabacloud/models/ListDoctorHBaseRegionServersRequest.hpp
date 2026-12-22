@@ -110,28 +110,29 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The query date.
+    // The date in YYYY-MM-DD format.
     // 
     // This parameter is required.
     shared_ptr<string> dateTime_ {};
-    // The maximum number of entries to return on each page.
+    // The maximum number of records to return per request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the request to retrieve a new page of results.
+    // The token that indicates the starting position for reading.
     shared_ptr<string> nextToken_ {};
-    // The field that you use to sort the query results. Valid value:
+    // The field by which to sort. Valid values:
     // 
-    // *   regionCount: the number of regions.
+    // - regionCount: The number of regions.
     shared_ptr<string> orderBy_ {};
-    // The order in which you want to sort the query results. Valid value:
+    // The sort order. Valid values:
     // 
-    // *   ASC: in ascending order
-    // *   DESC: in descending order
+    // - ASC: Ascending order.
+    // 
+    // - DESC: Descending order.
     shared_ptr<string> orderType_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The RegionServer hosts.
+    // The list of RegionServer hosts.
     shared_ptr<vector<string>> regionServerHosts_ {};
   };
 

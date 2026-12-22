@@ -123,13 +123,13 @@ namespace Models
 
 
       protected:
-        // The description of the metric.
+        // The metric description.
         shared_ptr<string> description_ {};
-        // The name of the metric.
+        // The metric name.
         shared_ptr<string> name_ {};
-        // The unit of the metric.
+        // The metric unit.
         shared_ptr<string> unit_ {};
-        // The value of the metric.
+        // The metric value.
         shared_ptr<int64_t> value_ {};
       };
 
@@ -189,13 +189,13 @@ namespace Models
 
 
       protected:
-        // The description of the metric.
+        // The metric description.
         shared_ptr<string> description_ {};
-        // The name of the metric.
+        // The metric name.
         shared_ptr<string> name_ {};
-        // The unit of the metric.
+        // The metric unit.
         shared_ptr<string> unit_ {};
-        // The value of the metric.
+        // The metric value.
         shared_ptr<int64_t> value_ {};
       };
 
@@ -255,13 +255,13 @@ namespace Models
 
 
       protected:
-        // The description of the metric.
+        // The metric description.
         shared_ptr<string> description_ {};
-        // The name of the metric.
+        // The metric name.
         shared_ptr<string> name_ {};
-        // The unit of the metric.
+        // The metric unit.
         shared_ptr<string> unit_ {};
-        // The value of the metric.
+        // The metric value.
         shared_ptr<int64_t> value_ {};
       };
 
@@ -316,17 +316,17 @@ namespace Models
 
 
     protected:
-      // The total number of jobs.
+      // The total number of tasks.
       shared_ptr<Data::AppsCount> appsCount_ {};
-      // The aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running.
+      // The total memory usage.
       shared_ptr<Data::MemSeconds> memSeconds_ {};
-      // The YARN queue to which the job was submitted.
+      // The YARN queue to which the task is submitted.
       shared_ptr<string> queue_ {};
-      // The type of the compute engine.
+      // The computing engine type.
       shared_ptr<string> type_ {};
-      // The username that is used to submit the job.
+      // The username of the user who submitted the task.
       shared_ptr<string> user_ {};
-      // The aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running.
+      // The total CPU usage.
       shared_ptr<Data::VcoreSeconds> vcoreSeconds_ {};
     };
 
@@ -370,15 +370,15 @@ namespace Models
 
 
   protected:
-    // The summary of job information.
+    // The list of task summary information.
     shared_ptr<vector<ListDoctorJobsStatsResponseBody::Data>> data_ {};
-    // The maximum number of entries returned.
+    // The maximum number of records returned in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // A pagination token.
+    // The pagination token that indicates the position from which to start the next read.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The total number of entries returned.
+    // The total number of records that meet the request conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

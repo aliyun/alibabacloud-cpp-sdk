@@ -76,7 +76,7 @@ namespace Emr20210320
       Models::CreateNodeGroupResponse createNodeGroup(const Models::CreateNodeGroupRequest &request);
 
       /**
-       * @summary Creates a bootstrap script or a regular cluster script.
+       * @summary Creates a bootstrap script or a script for common clusters.
        *
        * @param request CreateScriptRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -85,7 +85,7 @@ namespace Emr20210320
       Models::CreateScriptResponse createScriptWithOptions(const Models::CreateScriptRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a bootstrap script or a regular cluster script.
+       * @summary Creates a bootstrap script or a script for common clusters.
        *
        * @param request CreateScriptRequest
        * @return CreateScriptResponse
@@ -114,7 +114,7 @@ namespace Emr20210320
       Models::CreateUsersResponse createUsers(const Models::CreateUsersRequest &request);
 
       /**
-       * @summary Scales in a target node group.
+       * @summary Scales in the specified node group.
        *
        * @param request DecreaseNodesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -123,7 +123,7 @@ namespace Emr20210320
       Models::DecreaseNodesResponse decreaseNodesWithOptions(const Models::DecreaseNodesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Scales in a target node group.
+       * @summary Scales in the specified node group.
        *
        * @param request DecreaseNodesRequest
        * @return DecreaseNodesResponse
@@ -165,7 +165,7 @@ namespace Emr20210320
       Models::DeleteClusterResponse deleteCluster(const Models::DeleteClusterRequest &request);
 
       /**
-       * @summary Deletes a created cluster node group.
+       * @summary Deletes a cluster node group.
        *
        * @param request DeleteNodeGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -174,7 +174,7 @@ namespace Emr20210320
       Models::DeleteNodeGroupResponse deleteNodeGroupWithOptions(const Models::DeleteNodeGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a created cluster node group.
+       * @summary Deletes a cluster node group.
        *
        * @param request DeleteNodeGroupRequest
        * @return DeleteNodeGroupResponse
@@ -220,7 +220,7 @@ namespace Emr20210320
       Models::DeleteUsersResponse deleteUsers(const Models::DeleteUsersRequest &request);
 
       /**
-       * @summary Exports the configurations of a specified service in a cluster.
+       * @summary Exports the specified service configurations of a cluster.
        *
        * @param request ExportApplicationConfigsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -229,7 +229,7 @@ namespace Emr20210320
       Models::ExportApplicationConfigsResponse exportApplicationConfigsWithOptions(const Models::ExportApplicationConfigsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Exports the configurations of a specified service in a cluster.
+       * @summary Exports the specified service configurations of a cluster.
        *
        * @param request ExportApplicationConfigsRequest
        * @return ExportApplicationConfigsResponse
@@ -237,7 +237,7 @@ namespace Emr20210320
       Models::ExportApplicationConfigsResponse exportApplicationConfigs(const Models::ExportApplicationConfigsRequest &request);
 
       /**
-       * @summary Queries the detailed configuration information about an API operation template.
+       * @summary Retrieves the detailed configuration information of a specific API template.
        *
        * @param request GetApiTemplateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -246,7 +246,7 @@ namespace Emr20210320
       Models::GetApiTemplateResponse getApiTemplateWithOptions(const Models::GetApiTemplateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the detailed configuration information about an API operation template.
+       * @summary Retrieves the detailed configuration information of a specific API template.
        *
        * @param request GetApiTemplateRequest
        * @return GetApiTemplateResponse
@@ -275,7 +275,7 @@ namespace Emr20210320
       Models::GetApplicationResponse getApplication(const Models::GetApplicationRequest &request);
 
       /**
-       * @summary Retrieves the details of an Auto Scaling activity.
+       * @summary Retrieves the details of an elastic scaling activity.
        *
        * @param request GetAutoScalingActivityRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -284,7 +284,7 @@ namespace Emr20210320
       Models::GetAutoScalingActivityResponse getAutoScalingActivityWithOptions(const Models::GetAutoScalingActivityRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of an Auto Scaling activity.
+       * @summary Retrieves the details of an elastic scaling activity.
        *
        * @param request GetAutoScalingActivityRequest
        * @return GetAutoScalingActivityResponse
@@ -292,7 +292,7 @@ namespace Emr20210320
       Models::GetAutoScalingActivityResponse getAutoScalingActivity(const Models::GetAutoScalingActivityRequest &request);
 
       /**
-       * @summary Retrieves the details of a custom Auto Scaling policy.
+       * @summary Queries the custom elastic scaling policy.
        *
        * @param request GetAutoScalingPolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -301,7 +301,7 @@ namespace Emr20210320
       Models::GetAutoScalingPolicyResponse getAutoScalingPolicyWithOptions(const Models::GetAutoScalingPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the details of a custom Auto Scaling policy.
+       * @summary Queries the custom elastic scaling policy.
        *
        * @param request GetAutoScalingPolicyRequest
        * @return GetAutoScalingPolicyResponse
@@ -309,7 +309,7 @@ namespace Emr20210320
       Models::GetAutoScalingPolicyResponse getAutoScalingPolicy(const Models::GetAutoScalingPolicyRequest &request);
 
       /**
-       * @summary Obtains the details of a cluster.
+       * @summary Retrieves the details of a cluster.
        *
        * @param request GetClusterRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -318,7 +318,7 @@ namespace Emr20210320
       Models::GetClusterResponse getClusterWithOptions(const Models::GetClusterRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the details of a cluster.
+       * @summary Retrieves the details of a cluster.
        *
        * @param request GetClusterRequest
        * @return GetClusterResponse
@@ -326,7 +326,7 @@ namespace Emr20210320
       Models::GetClusterResponse getCluster(const Models::GetClusterRequest &request);
 
       /**
-       * @summary Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.
+       * @summary Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.
        *
        * @param request GetClusterCloneMetaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -335,7 +335,7 @@ namespace Emr20210320
       Models::GetClusterCloneMetaResponse getClusterCloneMetaWithOptions(const Models::GetClusterCloneMetaRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.
+       * @summary Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.
        *
        * @param request GetClusterCloneMetaRequest
        * @return GetClusterCloneMetaResponse
@@ -343,7 +343,7 @@ namespace Emr20210320
       Models::GetClusterCloneMetaResponse getClusterCloneMeta(const Models::GetClusterCloneMetaRequest &request);
 
       /**
-       * @summary Obtains job analysis information on E-MapReduce (EMR) Doctor.
+       * @summary Retrieves task analysis information through EMR Doctor.
        *
        * @description get one doctor analysis app
        *
@@ -354,7 +354,7 @@ namespace Emr20210320
       Models::GetDoctorApplicationResponse getDoctorApplicationWithOptions(const Models::GetDoctorApplicationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains job analysis information on E-MapReduce (EMR) Doctor.
+       * @summary Retrieves task analysis information through EMR Doctor.
        *
        * @description get one doctor analysis app
        *
@@ -385,7 +385,7 @@ namespace Emr20210320
       Models::GetDoctorComputeSummaryResponse getDoctorComputeSummary(const Models::GetDoctorComputeSummaryRequest &request);
 
       /**
-       * @summary Obtains the metrics of an HBase cluster.
+       * @summary Retrieves the cluster-level metrics for an HBase cluster.
        *
        * @description get Doctor HBaseCluster
        *
@@ -396,7 +396,7 @@ namespace Emr20210320
       Models::GetDoctorHBaseClusterResponse getDoctorHBaseClusterWithOptions(const Models::GetDoctorHBaseClusterRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the metrics of an HBase cluster.
+       * @summary Retrieves the cluster-level metrics for an HBase cluster.
        *
        * @description get Doctor HBaseCluster
        *
@@ -406,9 +406,9 @@ namespace Emr20210320
       Models::GetDoctorHBaseClusterResponse getDoctorHBaseCluster(const Models::GetDoctorHBaseClusterRequest &request);
 
       /**
-       * @summary Get HBase Region information.
+       * @summary Retrieves HBase region information.
        *
-       * @description List Doctor HBase Regions
+       * @description list Doctor HBaseRegions
        *
        * @param request GetDoctorHBaseRegionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -417,9 +417,9 @@ namespace Emr20210320
       Models::GetDoctorHBaseRegionResponse getDoctorHBaseRegionWithOptions(const Models::GetDoctorHBaseRegionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Get HBase Region information.
+       * @summary Retrieves HBase region information.
        *
-       * @description List Doctor HBase Regions
+       * @description list Doctor HBaseRegions
        *
        * @param request GetDoctorHBaseRegionRequest
        * @return GetDoctorHBaseRegionResponse
@@ -427,7 +427,7 @@ namespace Emr20210320
       Models::GetDoctorHBaseRegionResponse getDoctorHBaseRegion(const Models::GetDoctorHBaseRegionRequest &request);
 
       /**
-       * @summary Obtains the information about an HBase region server.
+       * @summary Retrieves HBase RegionServer information.
        *
        * @description get Doctor HBaseRegionServer
        *
@@ -438,7 +438,7 @@ namespace Emr20210320
       Models::GetDoctorHBaseRegionServerResponse getDoctorHBaseRegionServerWithOptions(const Models::GetDoctorHBaseRegionServerRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the information about an HBase region server.
+       * @summary Retrieves HBase RegionServer information.
        *
        * @description get Doctor HBaseRegionServer
        *
@@ -448,7 +448,7 @@ namespace Emr20210320
       Models::GetDoctorHBaseRegionServerResponse getDoctorHBaseRegionServer(const Models::GetDoctorHBaseRegionServerRequest &request);
 
       /**
-       * @summary Get HBase Table information.
+       * @summary Retrieves HBase table information.
        *
        * @description get Doctor HBaseTable
        *
@@ -459,7 +459,7 @@ namespace Emr20210320
       Models::GetDoctorHBaseTableResponse getDoctorHBaseTableWithOptions(const Models::GetDoctorHBaseTableRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Get HBase Table information.
+       * @summary Retrieves HBase table information.
        *
        * @description get Doctor HBaseTable
        *
@@ -532,7 +532,7 @@ namespace Emr20210320
       Models::GetDoctorHiveClusterResponse getDoctorHiveCluster(const Models::GetDoctorHiveClusterRequest &request);
 
       /**
-       * @summary Obtains the analysis results of a Hive database.
+       * @summary Retrieves the dimension analysis results of a Hive database.
        *
        * @description get Doctor Hive Database
        *
@@ -543,7 +543,7 @@ namespace Emr20210320
       Models::GetDoctorHiveDatabaseResponse getDoctorHiveDatabaseWithOptions(const Models::GetDoctorHiveDatabaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the analysis results of a Hive database.
+       * @summary Retrieves the dimension analysis results of a Hive database.
        *
        * @description get Doctor Hive Database
        *
@@ -595,9 +595,9 @@ namespace Emr20210320
       Models::GetDoctorJobResponse getDoctorJob(const Models::GetDoctorJobRequest &request);
 
       /**
-       * @summary Obtain the analysis result report of a specified component from EMR Doctor.
+       * @summary Retrieves the analysis report for a specified component in EMR Doctor.
        *
-       * @description get specify component\\"s report analysis by EMR Doctor
+       * @description get specify component\\"s report analysis by emr doctor
        *
        * @param request GetDoctorReportComponentSummaryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -606,9 +606,9 @@ namespace Emr20210320
       Models::GetDoctorReportComponentSummaryResponse getDoctorReportComponentSummaryWithOptions(const Models::GetDoctorReportComponentSummaryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtain the analysis result report of a specified component from EMR Doctor.
+       * @summary Retrieves the analysis report for a specified component in EMR Doctor.
        *
-       * @description get specify component\\"s report analysis by EMR Doctor
+       * @description get specify component\\"s report analysis by emr doctor
        *
        * @param request GetDoctorReportComponentSummaryRequest
        * @return GetDoctorReportComponentSummaryResponse
@@ -633,9 +633,9 @@ namespace Emr20210320
       Models::GetManagedScalingPolicyResponse getManagedScalingPolicy(const Models::GetManagedScalingPolicyRequest &request);
 
       /**
-       * @summary Queries the details of a node group.
+       * @summary Retrieves the details of a node group.
        *
-       * @description Queries the details of a node group.
+       * @description Retrieves the details of a node group.
        *
        * @param request GetNodeGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -644,9 +644,9 @@ namespace Emr20210320
       Models::GetNodeGroupResponse getNodeGroupWithOptions(const Models::GetNodeGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a node group.
+       * @summary Retrieves the details of a node group.
        *
-       * @description Queries the details of a node group.
+       * @description Retrieves the details of a node group.
        *
        * @param request GetNodeGroupRequest
        * @return GetNodeGroupResponse
@@ -654,7 +654,7 @@ namespace Emr20210320
       Models::GetNodeGroupResponse getNodeGroup(const Models::GetNodeGroupRequest &request);
 
       /**
-       * @summary Gets the details of an asynchronous operation.
+       * @summary Retrieves the details of an asynchronous operation.
        *
        * @param request GetOperationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -663,7 +663,7 @@ namespace Emr20210320
       Models::GetOperationResponse getOperationWithOptions(const Models::GetOperationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Gets the details of an asynchronous operation.
+       * @summary Retrieves the details of an asynchronous operation.
        *
        * @param request GetOperationRequest
        * @return GetOperationResponse
@@ -671,7 +671,7 @@ namespace Emr20210320
       Models::GetOperationResponse getOperation(const Models::GetOperationRequest &request);
 
       /**
-       * @summary Scales out a target node group.
+       * @summary Scales out the target node group.
        *
        * @param request IncreaseNodesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -680,7 +680,7 @@ namespace Emr20210320
       Models::IncreaseNodesResponse increaseNodesWithOptions(const Models::IncreaseNodesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Scales out a target node group.
+       * @summary Scales out the target node group.
        *
        * @param request IncreaseNodesRequest
        * @return IncreaseNodesResponse
@@ -705,7 +705,7 @@ namespace Emr20210320
       Models::JoinResourceGroupResponse joinResourceGroup(const Models::JoinResourceGroupRequest &request);
 
       /**
-       * @summary Lists API templates.
+       * @summary Queries API templates.
        *
        * @param request ListApiTemplatesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -714,7 +714,7 @@ namespace Emr20210320
       Models::ListApiTemplatesResponse listApiTemplatesWithOptions(const Models::ListApiTemplatesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists API templates.
+       * @summary Queries API templates.
        *
        * @param request ListApiTemplatesRequest
        * @return ListApiTemplatesResponse
@@ -722,7 +722,7 @@ namespace Emr20210320
       Models::ListApiTemplatesResponse listApiTemplates(const Models::ListApiTemplatesRequest &request);
 
       /**
-       * @summary Queries the configurations of the application.
+       * @summary Queries the application configuration items of a specified cluster.
        *
        * @description Queries application configurations.
        *
@@ -733,7 +733,7 @@ namespace Emr20210320
       Models::ListApplicationConfigsResponse listApplicationConfigsWithOptions(const Models::ListApplicationConfigsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the configurations of the application.
+       * @summary Queries the application configuration items of a specified cluster.
        *
        * @description Queries application configurations.
        *
@@ -743,7 +743,7 @@ namespace Emr20210320
       Models::ListApplicationConfigsResponse listApplicationConfigs(const Models::ListApplicationConfigsRequest &request);
 
       /**
-       * @summary Queries a list of applications.
+       * @summary Queries the list of applications.
        *
        * @param request ListApplicationsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -752,7 +752,7 @@ namespace Emr20210320
       Models::ListApplicationsResponse listApplicationsWithOptions(const Models::ListApplicationsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of applications.
+       * @summary Queries the list of applications.
        *
        * @param request ListApplicationsRequest
        * @return ListApplicationsResponse
@@ -760,7 +760,7 @@ namespace Emr20210320
       Models::ListApplicationsResponse listApplications(const Models::ListApplicationsRequest &request);
 
       /**
-       * @summary Lists Auto Scaling activities.
+       * @summary Queries auto scaling activities.
        *
        * @param request ListAutoScalingActivitiesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -769,7 +769,7 @@ namespace Emr20210320
       Models::ListAutoScalingActivitiesResponse listAutoScalingActivitiesWithOptions(const Models::ListAutoScalingActivitiesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists Auto Scaling activities.
+       * @summary Queries auto scaling activities.
        *
        * @param request ListAutoScalingActivitiesRequest
        * @return ListAutoScalingActivitiesResponse
@@ -777,7 +777,7 @@ namespace Emr20210320
       Models::ListAutoScalingActivitiesResponse listAutoScalingActivities(const Models::ListAutoScalingActivitiesRequest &request);
 
       /**
-       * @summary Lists EMR clusters.
+       * @summary Queries EMR clusters.
        *
        * @param request ListClustersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -786,7 +786,7 @@ namespace Emr20210320
       Models::ListClustersResponse listClustersWithOptions(const Models::ListClustersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Lists EMR clusters.
+       * @summary Queries EMR clusters.
        *
        * @param request ListClustersRequest
        * @return ListClustersResponse
@@ -811,7 +811,7 @@ namespace Emr20210320
       Models::ListComponentInstancesResponse listComponentInstances(const Models::ListComponentInstancesRequest &request);
 
       /**
-       * @summary Retrieves a list of components.
+       * @summary Queries the list of components.
        *
        * @param request ListComponentsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -820,7 +820,7 @@ namespace Emr20210320
       Models::ListComponentsResponse listComponentsWithOptions(const Models::ListComponentsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of components.
+       * @summary Queries the list of components.
        *
        * @param request ListComponentsRequest
        * @return ListComponentsResponse
@@ -828,7 +828,7 @@ namespace Emr20210320
       Models::ListComponentsResponse listComponents(const Models::ListComponentsRequest &request);
 
       /**
-       * @summary Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.
+       * @summary Retrieves the analysis results of batch tasks from EMR Doctor.
        *
        * @description list all doctor analysis apps
        *
@@ -839,7 +839,7 @@ namespace Emr20210320
       Models::ListDoctorApplicationsResponse listDoctorApplicationsWithOptions(const Models::ListDoctorApplicationsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.
+       * @summary Retrieves the analysis results of batch tasks from EMR Doctor.
        *
        * @description list all doctor analysis apps
        *
@@ -849,7 +849,7 @@ namespace Emr20210320
       Models::ListDoctorApplicationsResponse listDoctorApplications(const Models::ListDoctorApplicationsRequest &request);
 
       /**
-       * @summary Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.
+       * @summary Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.
        *
        * @description list Doctor analysis result of cluster engine queue view
        *
@@ -860,7 +860,7 @@ namespace Emr20210320
       Models::ListDoctorComputeSummaryResponse listDoctorComputeSummaryWithOptions(const Models::ListDoctorComputeSummaryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.
+       * @summary Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.
        *
        * @description list Doctor analysis result of cluster engine queue view
        *
@@ -870,7 +870,7 @@ namespace Emr20210320
       Models::ListDoctorComputeSummaryResponse listDoctorComputeSummary(const Models::ListDoctorComputeSummaryRequest &request);
 
       /**
-       * @summary Obtains the information about multiple HBase RegionServers at a time.
+       * @summary Retrieves HBase RegionServer information in batches.
        *
        * @description list Doctor HBaseRegionServers
        *
@@ -881,7 +881,7 @@ namespace Emr20210320
       Models::ListDoctorHBaseRegionServersResponse listDoctorHBaseRegionServersWithOptions(const Models::ListDoctorHBaseRegionServersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the information about multiple HBase RegionServers at a time.
+       * @summary Retrieves HBase RegionServer information in batches.
        *
        * @description list Doctor HBaseRegionServers
        *
@@ -891,7 +891,7 @@ namespace Emr20210320
       Models::ListDoctorHBaseRegionServersResponse listDoctorHBaseRegionServers(const Models::ListDoctorHBaseRegionServersRequest &request);
 
       /**
-       * @summary Obtains the information about multiple HBase tables at a time.
+       * @summary Retrieves information about multiple HBase tables.
        *
        * @description list Doctor HBaseTables
        *
@@ -902,7 +902,7 @@ namespace Emr20210320
       Models::ListDoctorHBaseTablesResponse listDoctorHBaseTablesWithOptions(const Models::ListDoctorHBaseTablesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the information about multiple HBase tables at a time.
+       * @summary Retrieves information about multiple HBase tables.
        *
        * @description list Doctor HBaseTables
        *
@@ -954,7 +954,7 @@ namespace Emr20210320
       Models::ListDoctorHDFSUGIResponse listDoctorHDFSUGI(const Models::ListDoctorHDFSUGIRequest &request);
 
       /**
-       * @summary Obtains the analysis results of multiple Hive databases at a time.
+       * @summary Retrieves the dimension analysis results of Hive databases in batches.
        *
        * @description list Doctor Hive Databases
        *
@@ -965,7 +965,7 @@ namespace Emr20210320
       Models::ListDoctorHiveDatabasesResponse listDoctorHiveDatabasesWithOptions(const Models::ListDoctorHiveDatabasesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the analysis results of multiple Hive databases at a time.
+       * @summary Retrieves the dimension analysis results of Hive databases in batches.
        *
        * @description list Doctor Hive Databases
        *
@@ -975,7 +975,7 @@ namespace Emr20210320
       Models::ListDoctorHiveDatabasesResponse listDoctorHiveDatabases(const Models::ListDoctorHiveDatabasesRequest &request);
 
       /**
-       * @summary Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.
+       * @summary Retrieves Hive table analysis results in batches by using EMR Doctor.
        *
        * @description list Doctor Hive Tables
        *
@@ -986,7 +986,7 @@ namespace Emr20210320
       Models::ListDoctorHiveTablesResponse listDoctorHiveTablesWithOptions(const Models::ListDoctorHiveTablesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.
+       * @summary Retrieves Hive table analysis results in batches by using EMR Doctor.
        *
        * @description list Doctor Hive Tables
        *
@@ -996,7 +996,7 @@ namespace Emr20210320
       Models::ListDoctorHiveTablesResponse listDoctorHiveTables(const Models::ListDoctorHiveTablesRequest &request);
 
       /**
-       * @summary Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+       * @summary Retrieves the basic execution information of multiple tasks by using EMR Doctor.
        *
        * @description list realtime jobs by yarn
        *
@@ -1007,7 +1007,7 @@ namespace Emr20210320
       Models::ListDoctorJobsResponse listDoctorJobsWithOptions(const Models::ListDoctorJobsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+       * @summary Retrieves the basic execution information of multiple tasks by using EMR Doctor.
        *
        * @description list realtime jobs by yarn
        *
@@ -1017,7 +1017,7 @@ namespace Emr20210320
       Models::ListDoctorJobsResponse listDoctorJobs(const Models::ListDoctorJobsRequest &request);
 
       /**
-       * @summary Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+       * @summary Retrieves the basic execution summary of tasks in batches by using EMR Doctor.
        *
        * @description list stats groupBy jobs by yarn
        *
@@ -1028,7 +1028,7 @@ namespace Emr20210320
       Models::ListDoctorJobsStatsResponse listDoctorJobsStatsWithOptions(const Models::ListDoctorJobsStatsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+       * @summary Retrieves the basic execution summary of tasks in batches by using EMR Doctor.
        *
        * @description list stats groupBy jobs by yarn
        *
@@ -1038,7 +1038,7 @@ namespace Emr20210320
       Models::ListDoctorJobsStatsResponse listDoctorJobsStats(const Models::ListDoctorJobsStatsRequest &request);
 
       /**
-       * @summary Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.
+       * @summary Retrieves the overall analysis reports of EMR Doctor in batches.
        *
        * @description list all reports analysis by emr doctor
        *
@@ -1049,7 +1049,7 @@ namespace Emr20210320
       Models::ListDoctorReportsResponse listDoctorReportsWithOptions(const Models::ListDoctorReportsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.
+       * @summary Retrieves the overall analysis reports of EMR Doctor in batches.
        *
        * @description list all reports analysis by emr doctor
        *
@@ -1093,7 +1093,7 @@ namespace Emr20210320
       Models::ListNodeGroupsResponse listNodeGroups(const Models::ListNodeGroupsRequest &request);
 
       /**
-       * @summary Queries the node list of an EMR cluster.
+       * @summary Queries the nodes in an EMR cluster.
        *
        * @param request ListNodesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1102,12 +1102,29 @@ namespace Emr20210320
       Models::ListNodesResponse listNodesWithOptions(const Models::ListNodesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the node list of an EMR cluster.
+       * @summary Queries the nodes in an EMR cluster.
        *
        * @param request ListNodesRequest
        * @return ListNodesResponse
        */
       Models::ListNodesResponse listNodes(const Models::ListNodesRequest &request);
+
+      /**
+       * @summary Queries the operations of a specified cluster.
+       *
+       * @param request ListOperationsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListOperationsResponse
+       */
+      Models::ListOperationsResponse listOperationsWithOptions(const Models::ListOperationsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the operations of a specified cluster.
+       *
+       * @param request ListOperationsRequest
+       * @return ListOperationsResponse
+       */
+      Models::ListOperationsResponse listOperations(const Models::ListOperationsRequest &request);
 
       /**
        * @summary Queries the major E-MapReduce (EMR) versions.
@@ -1131,7 +1148,7 @@ namespace Emr20210320
       Models::ListReleaseVersionsResponse listReleaseVersions(const Models::ListReleaseVersionsRequest &request);
 
       /**
-       * @summary Queries the bootstrap or normal scripts of an EMR cluster.
+       * @summary Queries the bootstrap or common scripts of an EMR cluster.
        *
        * @param request ListScriptsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1140,7 +1157,7 @@ namespace Emr20210320
       Models::ListScriptsResponse listScriptsWithOptions(const Models::ListScriptsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the bootstrap or normal scripts of an EMR cluster.
+       * @summary Queries the bootstrap or common scripts of an EMR cluster.
        *
        * @param request ListScriptsRequest
        * @return ListScriptsResponse
@@ -1165,9 +1182,9 @@ namespace Emr20210320
       Models::ListTagResourcesResponse listTagResources(const Models::ListTagResourcesRequest &request);
 
       /**
-       * @summary Queries a user.
+       * @summary Queries users.
        *
-       * @description Queries a user.
+       * @description Queries users.
        *
        * @param request ListUsersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1176,9 +1193,9 @@ namespace Emr20210320
       Models::ListUsersResponse listUsersWithOptions(const Models::ListUsersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a user.
+       * @summary Queries users.
        *
-       * @description Queries a user.
+       * @description Queries users.
        *
        * @param request ListUsersRequest
        * @return ListUsersResponse
@@ -1207,6 +1224,8 @@ namespace Emr20210320
       Models::PutAutoScalingPolicyResponse putAutoScalingPolicy(const Models::PutAutoScalingPolicyRequest &request);
 
       /**
+       * @summary Configures a managed elastic scaling policy.
+       *
        * @param request PutManagedScalingPolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return PutManagedScalingPolicyResponse
@@ -1214,6 +1233,8 @@ namespace Emr20210320
       Models::PutManagedScalingPolicyResponse putManagedScalingPolicyWithOptions(const Models::PutManagedScalingPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
+       * @summary Configures a managed elastic scaling policy.
+       *
        * @param request PutManagedScalingPolicyRequest
        * @return PutManagedScalingPolicyResponse
        */
@@ -1273,7 +1294,7 @@ namespace Emr20210320
       /**
        * @summary Creates a pay-as-you-go or subscription cluster.
        *
-       * @description RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.
+       * @description RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.
        *
        * @param tmpReq RunClusterRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1284,7 +1305,7 @@ namespace Emr20210320
       /**
        * @summary Creates a pay-as-you-go or subscription cluster.
        *
-       * @description RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.
+       * @description RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.
        *
        * @param request RunClusterRequest
        * @return RunClusterResponse
@@ -1347,7 +1368,7 @@ namespace Emr20210320
       Models::UpdateApiTemplateResponse updateApiTemplate(const Models::UpdateApiTemplateRequest &request);
 
       /**
-       * @summary Updates the configurations of an application.
+       * @summary Updates the application configuration.
        *
        * @param request UpdateApplicationConfigsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1356,7 +1377,7 @@ namespace Emr20210320
       Models::UpdateApplicationConfigsResponse updateApplicationConfigsWithOptions(const Models::UpdateApplicationConfigsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the configurations of an application.
+       * @summary Updates the application configuration.
        *
        * @param request UpdateApplicationConfigsRequest
        * @return UpdateApplicationConfigsResponse
@@ -1381,9 +1402,9 @@ namespace Emr20210320
       Models::UpdateClusterAttributeResponse updateClusterAttribute(const Models::UpdateClusterAttributeRequest &request);
 
       /**
-       * @summary Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.
+       * @summary Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.
        *
-       * @description Before you call this operation, make sure you understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre) of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.
+       * @description Make sure that you are familiar with the billing methods and [pricing](https://help.aliyun.com/document_detail/447478.html) of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.
        *
        * @param request UpdateClusterAutoRenewRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1392,9 +1413,9 @@ namespace Emr20210320
       Models::UpdateClusterAutoRenewResponse updateClusterAutoRenewWithOptions(const Models::UpdateClusterAutoRenewRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.
+       * @summary Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.
        *
-       * @description Before you call this operation, make sure you understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre) of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.
+       * @description Make sure that you are familiar with the billing methods and [pricing](https://help.aliyun.com/document_detail/447478.html) of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.
        *
        * @param request UpdateClusterAutoRenewRequest
        * @return UpdateClusterAutoRenewResponse

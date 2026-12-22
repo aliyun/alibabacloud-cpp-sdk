@@ -217,66 +217,56 @@ namespace Models
 
 
   protected:
-    // The application configurations. The number of array elements N must be in the range of 1 to 1000.
+    // The application configurations. Valid values for the number of array elements N: 1 to 1000.
     shared_ptr<vector<ApplicationConfig>> applicationConfigs_ {};
-    // The list of applications. The number of array elements N must be in the range of 1 to 100.
+    // The application list. Valid values for the number of array elements N: 1 to 100.
     // 
     // This parameter is required.
     shared_ptr<vector<Application>> applications_ {};
-    // The array of bootstrap scripts. The number of array elements N must be in the range of 1 to 10.
+    // The bootstrap script array. Valid values for the number of array elements N: 1 to 10.
     shared_ptr<vector<Script>> bootstrapScripts_ {};
-    // The client token that is used to ensure the idempotence of the request. The results of multiple calls that use the same client token are the same. A maximum of one cluster can be created with the same client token.
+    // The client token for idempotence. Calls with the same client token return the same result. A maximum of one cluster can be created for each client token.
     shared_ptr<string> clientToken_ {};
-    // The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character. It cannot start with http\\:// or https\\://. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).
+    // The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
     // 
     // This parameter is required.
     shared_ptr<string> clusterName_ {};
     // The cluster type. Valid values:
-    // 
     // - DATALAKE: new data lake.
-    // 
     // - OLAP: data analytics.
+    // - DATAFLOW: real-time data streaming.
+    // - DATASERVING: data service.
+    // - CUSTOM: custom colocation cluster.
+    // - HADOOP: legacy data lake. We recommend that you use the new data lake instead.
     // 
-    // - DATAFLOW: real-time data stream.
-    // 
-    // - DATASERVING: data serving.
-    // 
-    // - CUSTOM: custom cluster.
-    // 
-    // - HADOOP: earlier-version data lake. We recommend that you use the new data lake.
-    // 
-    // If you create an EMR cluster for the first time after 17:00 (UTC+8) on December 19, 2022, you cannot select HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER as the cluster type.
+    // If you create an E-MapReduce (EMR) cluster for the first time after 17:00:00 on December 19, 2022 (UTC+8), you cannot select the HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER cluster type.
     // 
     // This parameter is required.
     shared_ptr<string> clusterType_ {};
     // Specifies whether to enable deletion protection for the cluster. Valid values:
-    // 
     // - true: enables deletion protection.
-    // 
     // - false: disables deletion protection.
     // 
     // Default value: false.
     shared_ptr<bool> deletionProtection_ {};
-    // The deployment mode of applications in the cluster. Valid values:
+    // The application deployment mode in the cluster. Valid values:
+    // - NORMAL: non-high-availability deployment. The cluster has one master node.
+    // - HA: high-availability deployment. High-availability deployment requires at least three master nodes.
     // 
-    // - NORMAL (default): non-high availability (HA) deployment. The cluster has one master node.
-    // 
-    // - HA: HA deployment. An HA deployment requires at least three master nodes.
+    // Default value: NORMAL.
     shared_ptr<string> deployMode_ {};
-    // The description of the cluster.
+    // The cluster description.
     shared_ptr<string> description_ {};
-    // The node attributes. This parameter specifies the basic attributes of all Elastic Compute Service (ECS) nodes in the cluster.
+    // The node attributes. The basic attributes of all Elastic Compute Service (ECS) nodes in the cluster.
     // 
     // This parameter is required.
     shared_ptr<NodeAttributes> nodeAttributes_ {};
-    // The array of node group configurations. The number of array elements N must be in the range of 1 to 100.
+    // The node group configuration array. Valid values for the number of array elements N: 1 to 100.
     // 
     // This parameter is required.
     shared_ptr<vector<NodeGroupConfig>> nodeGroups_ {};
     // The billing method. Valid values:
-    // 
     // - PayAsYouGo: pay-as-you-go.
-    // 
     // - Subscription: subscription.
     // 
     // Default value: PayAsYouGo.
@@ -285,21 +275,21 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The EMR release version. You can find the EMR release versions on the EMR cluster purchase page.
+    // The EMR release version. You can view the EMR release versions on the EMR cluster buy page.
     // 
     // This parameter is required.
     shared_ptr<string> releaseVersion_ {};
     // The resource group ID.
     shared_ptr<string> resourceGroupId_ {};
-    // The Kerberos security mode of the cluster. Valid values:
+    // The Kerberos safe mode of the cluster. Valid values:
+    // - NORMAL: normal pattern. Kerberos is disabled.
+    // - KERBEROS: Kerberos pattern. Kerberos is enabled.
     // 
-    // - NORMAL (default): normal mode. Kerberos is disabled.
-    // 
-    // - KERBEROS: Kerberos mode. Kerberos is enabled.
+    // Default value: NORMAL.
     shared_ptr<string> securityMode_ {};
-    // The subscription configurations. This parameter is required if you set PaymentType to Subscription.
+    // The subscription configuration. This parameter is required when PaymentType is set to Subscription.
     shared_ptr<SubscriptionConfig> subscriptionConfig_ {};
-    // The tags. The number of array elements N must be in the range of 0 to 20.
+    // The tags. Valid values of N: 0 to 20.
     shared_ptr<vector<Tag>> tags_ {};
   };
 

@@ -94,12 +94,19 @@ namespace Models
 
 
   protected:
+    // The bad count.
     shared_ptr<int64_t> badCount_ {};
+    // The good count.
     shared_ptr<int64_t> goodCount_ {};
+    // The none count.
     shared_ptr<int64_t> noneCount_ {};
+    // The stopped count.
     shared_ptr<int64_t> stoppedCount_ {};
+    // The total count of component instances.
     shared_ptr<int64_t> totalCount_ {};
+    // The unknown count.
     shared_ptr<int64_t> unknownCount_ {};
+    // The warning count.
     shared_ptr<int64_t> warningCount_ {};
   };
 

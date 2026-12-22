@@ -110,24 +110,25 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The database names.
+    // The list of database names.
     shared_ptr<vector<string>> databaseNames_ {};
-    // The query date.
+    // The date. Format: YYYY-MM-DD.
     // 
     // This parameter is required.
     shared_ptr<string> dateTime_ {};
-    // The maximum number of entries to return on each page.
+    // The maximum number of records to retrieve at a time.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the request to retrieve a new page of results.
+    // The token that indicates the starting position for reading.
     shared_ptr<string> nextToken_ {};
-    // The basis on which you want to sort the query results. Valid values:
+    // The sort criterion. Valid values:
     // 
-    // *   tableCount: the number of tables
+    // - tableCount: The number of tables.
     shared_ptr<string> orderBy_ {};
-    // The order in which you want to sort the query results. Valid values:
+    // The sort order. Valid values:
     // 
-    // *   ASC: in ascending order
-    // *   DESC: in descending order
+    // - ASC: Ascending order.
+    // 
+    // - DESC: Descending order.
     shared_ptr<string> orderType_ {};
     // The region ID.
     // 

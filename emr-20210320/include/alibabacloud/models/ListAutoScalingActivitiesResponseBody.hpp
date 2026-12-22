@@ -137,8 +137,11 @@ namespace Models
 
 
       protected:
+        // The name of the instance type.
         shared_ptr<string> instanceType_ {};
+        // The list of pay-as-you-go instance IDs.
         shared_ptr<vector<string>> onDemandInstanceIds_ {};
+        // The list of spot instance IDs.
         shared_ptr<vector<string>> spotInstanceIds_ {};
       };
 
@@ -258,42 +261,39 @@ namespace Models
     protected:
       // The ID of the scaling activity.
       shared_ptr<string> activityId_ {};
-      // The status of the scaling activity. Valid values:
-      // 
-      // - REJECTED: The scaling activity is rejected.
-      // 
-      // - SUCCESSFUL: The scaling activity is successful.
-      // 
-      // - FAILED: The scaling activity failed.
-      // 
-      // - IN_PROGRESS: The scaling activity is in progress.
+      // The state of the scaling activity. Valid values:
+      // - REJECTED: Rejected.
+      // - SUCCESSFUL: Successful.
+      // - FAILED: Failed.
+      // - IN_PROGRESS: In progress.
       shared_ptr<string> activityState_ {};
       // The type of the scaling activity. Valid values:
-      // 
       // - SCALE_OUT: Scale-out.
-      // 
       // - SCALE_IN: Scale-in.
       shared_ptr<string> activityType_ {};
       // The cluster ID.
       shared_ptr<string> clusterId_ {};
       // The description of the scaling activity.
       shared_ptr<string> description_ {};
-      // The end time of the scaling activity. The unit is milliseconds.
+      // The end time of the scaling activity. Unit: milliseconds.
       shared_ptr<int64_t> endTime_ {};
-      // The number of instances to be added or removed in this scaling activity.
+      // The expected number of instances to be scaled.
       shared_ptr<int32_t> expectNum_ {};
+      // The details of the instance types.
       shared_ptr<vector<ScalingActivities::InstanceTypeDetails>> instanceTypeDetails_ {};
+      // The number of instances for each instance type.
       shared_ptr<map<string, int32_t>> instanceTypeToNum_ {};
       // The node group ID.
       shared_ptr<string> nodeGroupId_ {};
       // The name of the node group.
       shared_ptr<string> nodeGroupName_ {};
-      // The operation ID.
+      // The ID of the operation.
       shared_ptr<string> operationId_ {};
+      // The type of the policy.
       shared_ptr<string> policyType_ {};
       // The name of the scaling rule.
       shared_ptr<string> ruleName_ {};
-      // The start time of the scaling activity. The unit is milliseconds.
+      // The start time of the scaling activity. Unit: milliseconds.
       shared_ptr<int64_t> startTime_ {};
     };
 
@@ -337,15 +337,15 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries returned for this request.
+    // The maximum number of records returned for this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that is used to start the next query.
+    // The position of the returned data.
     shared_ptr<string> nextToken_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The list of scaling activities.
+    // The scaling activity list.
     shared_ptr<vector<ListAutoScalingActivitiesResponseBody::ScalingActivities>> scalingActivities_ {};
-    // The total number of entries that meet the query conditions.
+    // The total number of entries that meet the request conditions.
     shared_ptr<int32_t> totalCount_ {};
   };
 

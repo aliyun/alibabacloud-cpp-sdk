@@ -52,7 +52,7 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // Indicates whether the operation to release the node group was successful. Valid values:
     // 
-    // - true: The operation was successful.
+    // - true: The operation succeeded.
     // - false: The operation failed.
     shared_ptr<bool> success_ {};
   };

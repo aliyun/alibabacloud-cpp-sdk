@@ -101,7 +101,7 @@ namespace Models
 
 
   protected:
-    // The application name.
+    // The list of application names.
     shared_ptr<vector<string>> applicationNames_ {};
     // The cluster ID.
     // 
@@ -109,13 +109,13 @@ namespace Models
     shared_ptr<string> clusterId_ {};
     // The list of component names.
     shared_ptr<vector<string>> componentNames_ {};
-    // The list of component status.
+    // The list of component states.
     shared_ptr<vector<string>> componentStates_ {};
-    // The number of entries to return on each page.
+    // The maximum number of data records to return.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. If you leave this parameter empty, the query starts from the beginning.
+    // The pagination token that specifies the starting position of the query. An empty value indicates that the query starts from the beginning.
     shared_ptr<string> nextToken_ {};
-    // The region ID. You can call the [ListRegions](url) view.
+    // The region ID. You can call ListRegions to query available regions.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};

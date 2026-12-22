@@ -136,11 +136,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterType_ {};
-    // Specifies the deployment mode.
+    // The deployment mode.
     shared_ptr<string> deployMode_ {};
     // The instance type.
     shared_ptr<string> instanceType_ {};
-    // Specifies whether the instance type is for an instance type change. A value of true indicates an instance type change.
+    // Specifies whether to change the specifications.
     shared_ptr<bool> isModification_ {};
     // The node group ID.
     shared_ptr<string> nodeGroupId_ {};

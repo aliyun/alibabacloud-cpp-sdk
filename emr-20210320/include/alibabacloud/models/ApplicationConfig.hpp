@@ -94,30 +94,29 @@ namespace Models
 
 
   protected:
-    // The name of the application. You can view the application names of each EMR version on the cluster creation page in the EMR console.
+    // The application name. You can view the list of application names for each EMR release on the cluster creation page in the EMR console.
     // 
     // This parameter is required.
     shared_ptr<string> applicationName_ {};
-    // The name of the configuration file.
+    // The configuration file name.
     // 
     // This parameter is required.
     shared_ptr<string> configFileName_ {};
-    // The key of the configuration item.
+    // The configuration item key.
     // 
     // This parameter is required.
     shared_ptr<string> configItemKey_ {};
-    // The value of the configuration item.
+    // The configuration item value.
     shared_ptr<string> configItemValue_ {};
-    // The level at which you want to apply the configurations. Valid values:
-    // 
-    // *   CLUSTER
-    // *   NODE_GROUP
+    // The configuration scope. Valid values:
+    // - CLUSTER: Cluster level.
+    // - NODE_GROUP: Node group level.
     // 
     // Default value: CLUSTER.
     shared_ptr<string> configScope_ {};
-    // The node group ID. This parameter takes effect only when the ConfigScope parameter is set to NODE_GROUP. The NodeGroupId parameter has a higher priority than the NodeGroupName parameter.
+    // The node group ID. This parameter takes effect when ConfigScope is set to NODE_GROUP. The NodeGroupId parameter takes precedence over NodeGroupName.
     shared_ptr<string> nodeGroupId_ {};
-    // The name of the node group. This parameter takes effect only when the ConfigScope parameter is set to NODE_GROUP and the NodeGroupId parameter is not configured.
+    // The node group name. This parameter takes effect when ConfigScope is set to NODE_GROUP and NodeGroupId is empty.
     shared_ptr<string> nodeGroupName_ {};
   };
 

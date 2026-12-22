@@ -72,12 +72,13 @@ namespace Models
 
 
   protected:
-    // 默认值。
+    // The default value.
     shared_ptr<string> defaultValue_ {};
+    // Specifies whether the deployment set constraint policy is enabled. Valid values: ENABLED and DISABLED.
     shared_ptr<string> enableState_ {};
-    // 替换策略。
+    // The replacement strategy.
     shared_ptr<ReplacementStrategy> replacementStrategy_ {};
-    // 枚举值。
+    // The enumeration values.
     shared_ptr<vector<string>> values_ {};
   };
 

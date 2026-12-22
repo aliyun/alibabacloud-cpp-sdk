@@ -75,25 +75,22 @@ namespace Models
 
 
   protected:
-    // Specifies whether auto-renewal is enabled. Valid values:
-    // 
-    // - true: Auto-renewal is enabled.
-    // 
-    // - false: Auto-renewal is disabled (default).
+    // The auto-renewal setting. Valid values:
+    // - true: Enables auto-renewal.
+    // - false: Disables auto-renewal.
+    // Default value: false.
     shared_ptr<bool> autoRenew_ {};
-    // The auto-renewal duration. This parameter takes effect only when AutoRenew is set to true. When AutoRenewDurationUnit is Month, valid values are: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+    // The auto-renewal duration. This parameter takes effect when AutoRenew is set to true. When AutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
     shared_ptr<int32_t> autoRenewDuration_ {};
-    // The auto-renewal duration unit. Valid value:
-    // 
-    // - Month
+    // The auto-renewal duration unit. Valid values:
+    // - Month: month
     shared_ptr<string> autoRenewDurationUnit_ {};
-    // The payment duration. When PaymentDurationUnit is Month, valid values are: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+    // The payment duration. When PaymentDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
     // 
     // This parameter is required.
     shared_ptr<int32_t> paymentDuration_ {};
-    // The payment duration unit. Valid value:
-    // 
-    // - Month
+    // The payment duration unit. Valid values:
+    // - Month: month
     // 
     // This parameter is required.
     shared_ptr<string> paymentDurationUnit_ {};

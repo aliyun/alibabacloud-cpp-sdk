@@ -70,7 +70,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The date.
+    // The date. Format: YYYY-MM-DD.
     // 
     // This parameter is required.
     shared_ptr<string> dateTime_ {};
@@ -78,7 +78,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The host of the region server.
+    // The host of the RegionServer.
     // 
     // This parameter is required.
     shared_ptr<string> regionServerHost_ {};

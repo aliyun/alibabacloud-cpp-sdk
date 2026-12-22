@@ -149,17 +149,17 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The end timestamp for querying the creation time of scaling activities. The unit is milliseconds.
+    // The end timestamp for querying the creation time of scaling activities. Unit: milliseconds.
     shared_ptr<int64_t> endTime_ {};
-    // The billing method of the instance. Valid values:
-    // 
+    // The billing types of the instances. Valid values:
     // - ONDEMAND: Pay-as-you-go instance.
-    // 
-    // - SPOT: Spot instance.The default value is null, which means all billing methods are selected.Example: ["ONDEMAND", "SPOT"]
+    // - SPOT: Spot instance.
+    // Default value: null, which indicates all types.
+    // Example: ["ONDEMAND", "SPOT"]
     shared_ptr<vector<string>> instanceChargeTypes_ {};
     // The maximum number of records to return in a single request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that marks the position from which the query starts.
+    // The token that specifies the starting position for the query.
     shared_ptr<string> nextToken_ {};
     // The node group ID.
     shared_ptr<string> nodeGroupId_ {};
@@ -167,18 +167,17 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The status of the scaling activity. The number of elements in the array can range from 1 to 20.
+    // The states of the scaling activities. The number of array elements N ranges from 1 to 20.
     shared_ptr<vector<string>> scalingActivityStates_ {};
     // The type of the scaling activity. Valid values:
-    // 
     // - SCALE_OUT: Scale-out.
-    // 
     // - SCALE_IN: Scale-in.
     shared_ptr<string> scalingActivityType_ {};
+    // The elastic policy type.
     shared_ptr<string> scalingPolicyType_ {};
     // The name of the scaling rule.
     shared_ptr<string> scalingRuleName_ {};
-    // The start timestamp for querying the creation time of scaling activities. The unit is milliseconds.
+    // The start timestamp for querying the creation time of scaling activities. Unit: milliseconds.
     shared_ptr<int64_t> startTime_ {};
   };
 
