@@ -119,7 +119,7 @@ namespace Models
 
 
     protected:
-      // The error code when the task execution fails, which is used to locate the cause of the task failure. The top-level code indicates the result of the API call. For the task status, see data.taskStatus.
+      // The error code when the task execution fails, which is used to locate the cause of the failure. The top-level code indicates the result of the API call. For the task status, see data.taskStatus.
       shared_ptr<string> code_ {};
       // The task end time in ISO 8601 format with the time zone offset, such as 2026-11-20T20:01:00+08:00. This parameter is empty if the task has not ended.
       shared_ptr<string> endTime_ {};
@@ -127,7 +127,7 @@ namespace Models
       shared_ptr<string> message_ {};
       // The task submission time in ISO 8601 format with the UTC+8 time zone offset, such as 2026-11-19T00:00:00+08:00.
       shared_ptr<string> submitTime_ {};
-      // The task ID. When you call GetGenerationTask, pass this value as taskId to query the task progress and generation results.
+      // The task ID. When calling GetGenerationTask, pass this value as taskId to query the task progress and generation results.
       shared_ptr<string> taskId_ {};
       // The task status. Valid values: PENDING (waiting to be processed), RUNNING (being processed), SUCCEEDED (successful), FAILED (failed), and CANCELED (canceled).
       shared_ptr<string> taskStatus_ {};
@@ -174,7 +174,7 @@ namespace Models
     shared_ptr<CreateVideoTaskResponseBody::Data> data_ {};
     // The result description of the API call. The value is SUCCESS if the call is successful, or the cause of the failure if the call fails.
     shared_ptr<string> message_ {};
-    // The request ID of the API call. Provide this value when you troubleshoot call issues. To query the task progress, use data.taskId.
+    // The request ID of the API call. Provide this value when troubleshooting call issues. To query the task progress, use data.taskId.
     shared_ptr<string> requestId_ {};
   };
 

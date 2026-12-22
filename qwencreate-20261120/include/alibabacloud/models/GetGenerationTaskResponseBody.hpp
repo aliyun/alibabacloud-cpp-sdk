@@ -47,6 +47,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(taskId, taskId_);
         DARABONBA_PTR_TO_JSON(taskStatus, taskStatus_);
         DARABONBA_PTR_TO_JSON(taskType, taskType_);
+        DARABONBA_PTR_TO_JSON(usage, usage_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(code, code_);
@@ -57,6 +58,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(taskId, taskId_);
         DARABONBA_PTR_FROM_JSON(taskStatus, taskStatus_);
         DARABONBA_PTR_FROM_JSON(taskType, taskType_);
+        DARABONBA_PTR_FROM_JSON(usage, usage_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -69,6 +71,94 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class Usage : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Usage& obj) { 
+          DARABONBA_PTR_TO_JSON(duration, duration_);
+          DARABONBA_PTR_TO_JSON(inputVideoDuration, inputVideoDuration_);
+          DARABONBA_PTR_TO_JSON(outputVideoDuration, outputVideoDuration_);
+          DARABONBA_PTR_TO_JSON(ratio, ratio_);
+          DARABONBA_PTR_TO_JSON(sr, sr_);
+          DARABONBA_PTR_TO_JSON(videoCount, videoCount_);
+        };
+        friend void from_json(const Darabonba::Json& j, Usage& obj) { 
+          DARABONBA_PTR_FROM_JSON(duration, duration_);
+          DARABONBA_PTR_FROM_JSON(inputVideoDuration, inputVideoDuration_);
+          DARABONBA_PTR_FROM_JSON(outputVideoDuration, outputVideoDuration_);
+          DARABONBA_PTR_FROM_JSON(ratio, ratio_);
+          DARABONBA_PTR_FROM_JSON(sr, sr_);
+          DARABONBA_PTR_FROM_JSON(videoCount, videoCount_);
+        };
+        Usage() = default ;
+        Usage(const Usage &) = default ;
+        Usage(Usage &&) = default ;
+        Usage(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Usage() = default ;
+        Usage& operator=(const Usage &) = default ;
+        Usage& operator=(Usage &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->duration_ == nullptr
+        && this->inputVideoDuration_ == nullptr && this->outputVideoDuration_ == nullptr && this->ratio_ == nullptr && this->sr_ == nullptr && this->videoCount_ == nullptr; };
+        // duration Field Functions 
+        bool hasDuration() const { return this->duration_ != nullptr;};
+        void deleteDuration() { this->duration_ = nullptr;};
+        inline double getDuration() const { DARABONBA_PTR_GET_DEFAULT(duration_, 0.0) };
+        inline Usage& setDuration(double duration) { DARABONBA_PTR_SET_VALUE(duration_, duration) };
+
+
+        // inputVideoDuration Field Functions 
+        bool hasInputVideoDuration() const { return this->inputVideoDuration_ != nullptr;};
+        void deleteInputVideoDuration() { this->inputVideoDuration_ = nullptr;};
+        inline double getInputVideoDuration() const { DARABONBA_PTR_GET_DEFAULT(inputVideoDuration_, 0.0) };
+        inline Usage& setInputVideoDuration(double inputVideoDuration) { DARABONBA_PTR_SET_VALUE(inputVideoDuration_, inputVideoDuration) };
+
+
+        // outputVideoDuration Field Functions 
+        bool hasOutputVideoDuration() const { return this->outputVideoDuration_ != nullptr;};
+        void deleteOutputVideoDuration() { this->outputVideoDuration_ = nullptr;};
+        inline double getOutputVideoDuration() const { DARABONBA_PTR_GET_DEFAULT(outputVideoDuration_, 0.0) };
+        inline Usage& setOutputVideoDuration(double outputVideoDuration) { DARABONBA_PTR_SET_VALUE(outputVideoDuration_, outputVideoDuration) };
+
+
+        // ratio Field Functions 
+        bool hasRatio() const { return this->ratio_ != nullptr;};
+        void deleteRatio() { this->ratio_ = nullptr;};
+        inline string getRatio() const { DARABONBA_PTR_GET_DEFAULT(ratio_, "") };
+        inline Usage& setRatio(string ratio) { DARABONBA_PTR_SET_VALUE(ratio_, ratio) };
+
+
+        // sr Field Functions 
+        bool hasSr() const { return this->sr_ != nullptr;};
+        void deleteSr() { this->sr_ = nullptr;};
+        inline int32_t getSr() const { DARABONBA_PTR_GET_DEFAULT(sr_, 0) };
+        inline Usage& setSr(int32_t sr) { DARABONBA_PTR_SET_VALUE(sr_, sr) };
+
+
+        // videoCount Field Functions 
+        bool hasVideoCount() const { return this->videoCount_ != nullptr;};
+        void deleteVideoCount() { this->videoCount_ = nullptr;};
+        inline int32_t getVideoCount() const { DARABONBA_PTR_GET_DEFAULT(videoCount_, 0) };
+        inline Usage& setVideoCount(int32_t videoCount) { DARABONBA_PTR_SET_VALUE(videoCount_, videoCount) };
+
+
+      protected:
+        // The sum of the input video duration and the output video duration, in seconds.
+        shared_ptr<double> duration_ {};
+        // The total duration of the input videos, in seconds. For viral video replication, only the main video is counted.
+        shared_ptr<double> inputVideoDuration_ {};
+        // The total duration of the actually generated videos, in seconds.
+        shared_ptr<double> outputVideoDuration_ {};
+        // The aspect ratio of the output video.
+        shared_ptr<string> ratio_ {};
+        // The output resolution tier. For example, 720 indicates 720p.
+        shared_ptr<int32_t> sr_ {};
+        // The number of generated videos.
+        shared_ptr<int32_t> videoCount_ {};
+      };
+
       class Results : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Results& obj) { 
@@ -126,7 +216,7 @@ namespace Models
 
       virtual bool empty() const override { return this->code_ == nullptr
         && this->endTime_ == nullptr && this->message_ == nullptr && this->results_ == nullptr && this->submitTime_ == nullptr && this->taskId_ == nullptr
-        && this->taskStatus_ == nullptr && this->taskType_ == nullptr; };
+        && this->taskStatus_ == nullptr && this->taskType_ == nullptr && this->usage_ == nullptr; };
       // code Field Functions 
       bool hasCode() const { return this->code_ != nullptr;};
       void deleteCode() { this->code_ = nullptr;};
@@ -185,6 +275,15 @@ namespace Models
       inline Data& setTaskType(string taskType) { DARABONBA_PTR_SET_VALUE(taskType_, taskType) };
 
 
+      // usage Field Functions 
+      bool hasUsage() const { return this->usage_ != nullptr;};
+      void deleteUsage() { this->usage_ = nullptr;};
+      inline const Data::Usage & getUsage() const { DARABONBA_PTR_GET_CONST(usage_, Data::Usage) };
+      inline Data::Usage getUsage() { DARABONBA_PTR_GET(usage_, Data::Usage) };
+      inline Data& setUsage(const Data::Usage & usage) { DARABONBA_PTR_SET_VALUE(usage_, usage) };
+      inline Data& setUsage(Data::Usage && usage) { DARABONBA_PTR_SET_RVALUE(usage_, usage) };
+
+
     protected:
       // The error code returned when the task execution fails. This code is used to locate the cause of the task failure. The top-level code field indicates the result of the API call. For the task status, see data.taskStatus.
       shared_ptr<string> code_ {};
@@ -202,6 +301,8 @@ namespace Models
       shared_ptr<string> taskStatus_ {};
       // The type of the task. A value of VIDEO_GENERATION indicates video generation, and a value of VIRAL_REPLICA indicates viral video replication.
       shared_ptr<string> taskType_ {};
+      // The usage information returned after a video is generated or a viral video is successfully replicated. Durations are rounded to two decimal places, and fields that cannot be retrieved are omitted.
+      shared_ptr<Data::Usage> usage_ {};
     };
 
     virtual bool empty() const override { return this->code_ == nullptr
