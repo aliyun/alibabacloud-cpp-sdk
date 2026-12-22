@@ -161,12 +161,10 @@ namespace Models
 
 
   protected:
-    // The accepted language.
-    // Default value: None.
-    // Valid values:
-    // - zh-CN: Chinese.
-    // - en-US: English.
-    // - ja: Japanese.
+    // The default value is None.
+    //     Chinese: zh-CN.
+    //     English: en-US.
+    //     Japanese: ja.
     // 
     // This parameter is required.
     shared_ptr<string> acceptLanguage_ {};
@@ -176,23 +174,23 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> applicableProducts_ {};
-    // The party that bears the coupon cost.
+    // The cost bearer of the coupon.
     // - Partner: Borne by the partner.
     // - Alibaba Cloud: Borne by Alibaba Cloud.
     // 
     // This parameter is required.
     shared_ptr<string> costBearer_ {};
-    // The remark for the coupon.
+    // The remark of the coupon.
     // The field length is limited to 100 characters.
     shared_ptr<string> couponDescription_ {};
     // The end time of the effective period.
     // Format: yyyy-MM-dd.
     // Example: 2024-08-26.  
-    // This parameter is required when the validity period is set to Custom Timeframe.
+    // Required when the validity period is set to Custom Timeframe.
     shared_ptr<string> expireddate_ {};
     // The maximum number of coupons that each person can claim.
-    // - Limited to 1: Limited to one coupon.
-    // - Unlimited: Unlimited.
+    // - Limited to 1: Limited to one coupon per person.
+    // - Unlimited: No limit.
     // 
     // This parameter is required.
     shared_ptr<string> limitPerPerson_ {};
@@ -200,7 +198,7 @@ namespace Models
     shared_ptr<vector<string>> productType_ {};
     // The order type.
     shared_ptr<string> purchaseType_ {};
-    // The reason for the template application.
+    // The reason for application.
     // The field length is limited to 100 characters.
     // 
     // This parameter is required.
@@ -213,11 +211,11 @@ namespace Models
     // The start time of the effective period.
     // Format: yyyy-MM-dd.
     // Example: 2024-08-26.  
-    // This parameter is required when the validity period is set to Custom Timeframe.
+    // Required when the validity period is set to Custom Timeframe.
     shared_ptr<string> vailddate_ {};
     // The duration of the relative time in days.
-    // The value must be a positive integer.
-    // This parameter is required when the validity period is set to Validity Duration.
+    // Must be a positive integer.
+    // Required when the validity period is set to Validity Duration.
     shared_ptr<string> vaildperioddays_ {};
     // The validity period of the coupon.
     // - Validity Duration: From the date of issuance.
@@ -226,7 +224,7 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> validUntil_ {};
     // The denomination of the coupon.
-    // The value must be an integer.
+    // Must be an integer.
     // 
     // This parameter is required.
     shared_ptr<string> value_ {};

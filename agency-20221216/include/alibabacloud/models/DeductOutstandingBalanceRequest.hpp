@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> deductAmount_ {};
-    // The UID of the reseller\\"s customer account.
+    // The UID of the reseller\"s customer account.
     // 
     // This parameter is required.
     shared_ptr<int64_t> uid_ {};

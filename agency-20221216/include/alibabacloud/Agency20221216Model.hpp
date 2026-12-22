@@ -67,6 +67,9 @@
 #include <alibabacloud/models/GetDailyBillRequest.hpp>
 #include <alibabacloud/models/GetDailyBillResponseBody.hpp>
 #include <alibabacloud/models/GetDailyBillResponse.hpp>
+#include <alibabacloud/models/GetIntlCommissionDetailFileListRequest.hpp>
+#include <alibabacloud/models/GetIntlCommissionDetailFileListResponseBody.hpp>
+#include <alibabacloud/models/GetIntlCommissionDetailFileListResponse.hpp>
 #include <alibabacloud/models/GetInviteStatusRequest.hpp>
 #include <alibabacloud/models/GetInviteStatusResponseBody.hpp>
 #include <alibabacloud/models/GetInviteStatusResponse.hpp>

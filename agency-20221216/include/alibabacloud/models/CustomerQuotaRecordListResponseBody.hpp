@@ -135,19 +135,22 @@ namespace Models
 
 
     protected:
-      // The method used to submit the operation, such as API or ACPN.
+      // The method used to initiate the operation, such as API or ACPN.
       shared_ptr<string> operationSubmitType_ {};
       // The time when the operation was performed. Format: YYYY-MM-DD HH:mm:ss UTC+8.
       shared_ptr<string> operationTime_ {};
-      // The code of the change type. Valid values: all: All, quota_create: Create, quota_amount_adjust: Quota adjustment.
+      // The code of the change type. Valid values:
+      // - all: All.
+      // - quota_create: Quota creation.
+      // - quota_amount_adjust: Quota amount adjustment.
       shared_ptr<string> operationTypeCode_ {};
       // The description of the change type.
       shared_ptr<string> operationTypeDesc_ {};
-      // The UID of the operator.
+      // The ID of the operator.
       shared_ptr<string> operationUid_ {};
       // The amount after the update.
       shared_ptr<string> updateAfterAmount_ {};
-      // The changed amount.
+      // The adjusted amount.
       shared_ptr<string> updateAmount_ {};
       // The amount before the update.
       shared_ptr<string> updateBeforeAmount_ {};

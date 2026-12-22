@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the application form.
+    // The ID of the application sheet.
     shared_ptr<string> applicationSheetId_ {};
   };
 

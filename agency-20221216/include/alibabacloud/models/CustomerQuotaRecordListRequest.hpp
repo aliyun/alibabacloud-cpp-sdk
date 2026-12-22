@@ -94,12 +94,11 @@ namespace Models
 
 
   protected:
-    // The end date.
-    // Format: yyyy-MM-dd.
+    // The end date. Format: yyyy-MM-dd.
     // 
     // This parameter is required.
     shared_ptr<string> endDate_ {};
-    // The UID of the customer.
+    // The ID of the end user.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endUserPk_ {};
@@ -110,8 +109,8 @@ namespace Models
     shared_ptr<string> language_ {};
     // The operation type. Valid values:
     // - all: All.
-    // - quota_create: Create.
-    // - quota_amount_adjust: Quota adjustment.
+    // - quota_create: Quota creation.
+    // - quota_amount_adjust: Quota amount adjustment.
     // 
     // This parameter is required.
     shared_ptr<string> operationType_ {};
@@ -123,8 +122,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The start date.
-    // Format: yyyy-MM-dd.
+    // The start date. Format: yyyy-MM-dd.
     // 
     // This parameter is required.
     shared_ptr<string> startDate_ {};

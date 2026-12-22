@@ -174,7 +174,7 @@ namespace Models
       // - All Products: All products.
       // - Custom: Custom products.
       shared_ptr<string> applicableProducts_ {};
-      // The party that bears the coupon cost.
+      // The cost bearer of the coupon.
       // - Partner: Borne by the partner.
       // - Alibaba Cloud: Borne by Alibaba Cloud.
       shared_ptr<string> costBearer_ {};
@@ -187,14 +187,14 @@ namespace Models
       shared_ptr<string> expireddate_ {};
       // The list of product codes.
       shared_ptr<vector<string>> productType_ {};
-      // The status of the coupon template. Valid values:
-      // - CREATED: Created.
-      // - APPROVING: Under review.
-      // - APPROVED: Approved.
-      // - UNAPPROVED: Unapproved.
-      // - ABANDONED: Abandoned.
-      // - EXPIRED: Expired.
-      // - EXHAUSTED: Exhausted.
+      // The status.
+      // CREATED: Created.
+      // APPROVING: Under review.
+      // APPROVED: Approved.
+      // UNAPPROVED: Unapproved.
+      // ABANDONED: Abandoned.
+      // EXPIRED: Expired.
+      // EXHAUSTED: Exhausted.
       shared_ptr<string> status_ {};
       // The name of the coupon template.
       shared_ptr<string> templateName_ {};

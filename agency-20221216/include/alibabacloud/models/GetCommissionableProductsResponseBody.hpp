@@ -178,23 +178,23 @@ namespace Models
       shared_ptr<string> commodityCode_ {};
       // The commodity name.
       shared_ptr<string> commodityName_ {};
-      // Specifies whether the commodity is eligible for commission.
+      // Indicates whether the product is eligible for commission.
       shared_ptr<string> eligibleForCommission_ {};
-      // Specifies whether the commodity is eligible for discounts.
+      // Indicates whether the product is eligible for a discount.
       shared_ptr<string> eligibleForDiscount_ {};
-      // Specifies whether the commodity is counted towards performance.
+      // Indicates whether the product counts towards performance.
       shared_ptr<string> eligibleForPerformance_ {};
       // The actual end month in the yyyymm format.
       shared_ptr<string> endMonth_ {};
-      // Specifies whether the commodity is a product line incentive commodity.
+      // Indicates whether the product is a product line incentive commodity.
       shared_ptr<string> productCampaign_ {};
       // The product code.
       shared_ptr<string> productCode_ {};
       // The product name.
       shared_ptr<string> productName_ {};
-      // Specifies whether the product is a core product.
+      // Indicates whether the product is a core product.
       shared_ptr<string> sevenCoreProducts_ {};
-      // The display status of the product.
+      // The product display status.
       shared_ptr<string> status_ {};
     };
 
@@ -253,9 +253,9 @@ namespace Models
 
 
   protected:
-    // The status code of the response. A value of 200 indicates success.
+    // The status code of the returned result. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The list of returned data.
+    // The returned data list.
     shared_ptr<vector<GetCommissionableProductsResponseBody::Data>> data_ {};
     // The current page number.
     shared_ptr<int32_t> pageNo_ {};
@@ -263,7 +263,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call is successful. Valid values: True and False. This parameter indicates only the success of the API call and does not indicate the success of subsequent business operations.
+    // Indicates whether the API call is successful. This does not indicate whether subsequent business operations are successful. Valid values: true and false.
     shared_ptr<bool> success_ {};
     // The total number of entries.
     shared_ptr<int32_t> total_ {};
