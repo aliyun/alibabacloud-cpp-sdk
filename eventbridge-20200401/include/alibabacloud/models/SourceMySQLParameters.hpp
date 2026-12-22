@@ -149,18 +149,31 @@ namespace Models
 
 
   protected:
+    // The name of the database.
     shared_ptr<string> databaseName_ {};
+    // The hostname or IP address of the database server.
     shared_ptr<string> hostName_ {};
+    // Specifies whether database structure schema evolution is included.
     shared_ptr<string> includeSchemaChanges_ {};
+    // The network type.
     shared_ptr<string> networkType_ {};
+    // The password of the database user.
     shared_ptr<string> password_ {};
+    // The port of the database server.
     shared_ptr<int32_t> port_ {};
+    // The ID of the region where the data source is located.
     shared_ptr<string> regionId_ {};
+    // The ID of the security group.
     shared_ptr<string> securityGroupId_ {};
+    // The snapshot mode.
     shared_ptr<string> snapshotMode_ {};
+    // The names of the tables to synchronize. Separate multiple table names with commas.
     shared_ptr<string> tableNames_ {};
+    // The database username.
     shared_ptr<string> user_ {};
+    // The vSwitch IDs. Separate multiple IDs with commas.
     shared_ptr<string> vSwitchIds_ {};
+    // The ID of the virtual private cloud (VPC).
     shared_ptr<string> vpcId_ {};
   };
 

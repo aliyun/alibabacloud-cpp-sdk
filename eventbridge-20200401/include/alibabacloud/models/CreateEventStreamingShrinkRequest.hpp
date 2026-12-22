@@ -17,6 +17,8 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(EventStreamingName, eventStreamingName_);
       DARABONBA_PTR_TO_JSON(FilterPattern, filterPattern_);
+      DARABONBA_PTR_TO_JSON(Metadata, metadata_);
+      DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(RunOptions, runOptionsShrink_);
       DARABONBA_PTR_TO_JSON(Sink, sinkShrink_);
       DARABONBA_PTR_TO_JSON(Source, sourceShrink_);
@@ -27,6 +29,8 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(EventStreamingName, eventStreamingName_);
       DARABONBA_PTR_FROM_JSON(FilterPattern, filterPattern_);
+      DARABONBA_PTR_FROM_JSON(Metadata, metadata_);
+      DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(RunOptions, runOptionsShrink_);
       DARABONBA_PTR_FROM_JSON(Sink, sinkShrink_);
       DARABONBA_PTR_FROM_JSON(Source, sourceShrink_);
@@ -82,13 +86,15 @@ namespace Models
 
 
     protected:
+      // The tag key.
       shared_ptr<string> key_ {};
+      // The tag value.
       shared_ptr<string> value_ {};
     };
 
     virtual bool empty() const override { return this->description_ == nullptr
-        && this->eventStreamingName_ == nullptr && this->filterPattern_ == nullptr && this->runOptionsShrink_ == nullptr && this->sinkShrink_ == nullptr && this->sourceShrink_ == nullptr
-        && this->tags_ == nullptr && this->transformsShrink_ == nullptr; };
+        && this->eventStreamingName_ == nullptr && this->filterPattern_ == nullptr && this->metadata_ == nullptr && this->resourceGroupId_ == nullptr && this->runOptionsShrink_ == nullptr
+        && this->sinkShrink_ == nullptr && this->sourceShrink_ == nullptr && this->tags_ == nullptr && this->transformsShrink_ == nullptr; };
     // description Field Functions 
     bool hasDescription() const { return this->description_ != nullptr;};
     void deleteDescription() { this->description_ = nullptr;};
@@ -108,6 +114,20 @@ namespace Models
     void deleteFilterPattern() { this->filterPattern_ = nullptr;};
     inline string getFilterPattern() const { DARABONBA_PTR_GET_DEFAULT(filterPattern_, "") };
     inline CreateEventStreamingShrinkRequest& setFilterPattern(string filterPattern) { DARABONBA_PTR_SET_VALUE(filterPattern_, filterPattern) };
+
+
+    // metadata Field Functions 
+    bool hasMetadata() const { return this->metadata_ != nullptr;};
+    void deleteMetadata() { this->metadata_ = nullptr;};
+    inline string getMetadata() const { DARABONBA_PTR_GET_DEFAULT(metadata_, "") };
+    inline CreateEventStreamingShrinkRequest& setMetadata(string metadata) { DARABONBA_PTR_SET_VALUE(metadata_, metadata) };
+
+
+    // resourceGroupId Field Functions 
+    bool hasResourceGroupId() const { return this->resourceGroupId_ != nullptr;};
+    void deleteResourceGroupId() { this->resourceGroupId_ = nullptr;};
+    inline string getResourceGroupId() const { DARABONBA_PTR_GET_DEFAULT(resourceGroupId_, "") };
+    inline CreateEventStreamingShrinkRequest& setResourceGroupId(string resourceGroupId) { DARABONBA_PTR_SET_VALUE(resourceGroupId_, resourceGroupId) };
 
 
     // runOptionsShrink Field Functions 
@@ -154,21 +174,21 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> eventStreamingName_ {};
-    // The rule that is used to filter events. If you leave this parameter empty, all events are matched.
-    // 
-    // This parameter is required.
+    // The event filtering rule. If you do not specify this parameter, all events are matched.
     shared_ptr<string> filterPattern_ {};
-    // The parameters that are configured for the runtime environment.
+    // The common JSON Configurations for the event provider. This parameter is mutually exclusive with Source.
+    shared_ptr<string> metadata_ {};
+    // The resource group ID. If you do not specify this parameter, the created event stream belongs to the default resource group of the account.
+    shared_ptr<string> resourceGroupId_ {};
+    // The runtime environment parameters.
     shared_ptr<string> runOptionsShrink_ {};
-    // The event target. You must and can specify only one event target.
-    // 
-    // This parameter is required.
+    // The event target. You must select one and only one Sink type to configure.
     shared_ptr<string> sinkShrink_ {};
-    // The event provider, which is also known as the event source. You must and can specify only one event source.
-    // 
-    // This parameter is required.
+    // The event provider. You must select exactly one source type and configure its parameters.
     shared_ptr<string> sourceShrink_ {};
+    // The list of tags. You can specify up to 20 tags.
     shared_ptr<vector<CreateEventStreamingShrinkRequest::Tags>> tags_ {};
+    // The transform configurations.
     shared_ptr<string> transformsShrink_ {};
   };
 

@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_GETEVENTBUSRESPONSEBODY_HPP_
 #define ALIBABACLOUD_MODELS_GETEVENTBUSRESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -44,12 +45,16 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Description, description_);
         DARABONBA_PTR_TO_JSON(EventBusARN, eventBusARN_);
         DARABONBA_PTR_TO_JSON(EventBusName, eventBusName_);
+        DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
+        DARABONBA_PTR_TO_JSON(Tags, tags_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(CreateTimestamp, createTimestamp_);
         DARABONBA_PTR_FROM_JSON(Description, description_);
         DARABONBA_PTR_FROM_JSON(EventBusARN, eventBusARN_);
         DARABONBA_PTR_FROM_JSON(EventBusName, eventBusName_);
+        DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
+        DARABONBA_PTR_FROM_JSON(Tags, tags_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -62,8 +67,52 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class Tags : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Tags& obj) { 
+          DARABONBA_PTR_TO_JSON(Key, key_);
+          DARABONBA_PTR_TO_JSON(Value, value_);
+        };
+        friend void from_json(const Darabonba::Json& j, Tags& obj) { 
+          DARABONBA_PTR_FROM_JSON(Key, key_);
+          DARABONBA_PTR_FROM_JSON(Value, value_);
+        };
+        Tags() = default ;
+        Tags(const Tags &) = default ;
+        Tags(Tags &&) = default ;
+        Tags(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Tags() = default ;
+        Tags& operator=(const Tags &) = default ;
+        Tags& operator=(Tags &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->key_ == nullptr
+        && this->value_ == nullptr; };
+        // key Field Functions 
+        bool hasKey() const { return this->key_ != nullptr;};
+        void deleteKey() { this->key_ = nullptr;};
+        inline string getKey() const { DARABONBA_PTR_GET_DEFAULT(key_, "") };
+        inline Tags& setKey(string key) { DARABONBA_PTR_SET_VALUE(key_, key) };
+
+
+        // value Field Functions 
+        bool hasValue() const { return this->value_ != nullptr;};
+        void deleteValue() { this->value_ = nullptr;};
+        inline string getValue() const { DARABONBA_PTR_GET_DEFAULT(value_, "") };
+        inline Tags& setValue(string value) { DARABONBA_PTR_SET_VALUE(value_, value) };
+
+
+      protected:
+        // The key of the first tag.
+        shared_ptr<string> key_ {};
+        // The value of the first tag.
+        shared_ptr<string> value_ {};
+      };
+
       virtual bool empty() const override { return this->createTimestamp_ == nullptr
-        && this->description_ == nullptr && this->eventBusARN_ == nullptr && this->eventBusName_ == nullptr; };
+        && this->description_ == nullptr && this->eventBusARN_ == nullptr && this->eventBusName_ == nullptr && this->resourceGroupId_ == nullptr && this->tags_ == nullptr; };
       // createTimestamp Field Functions 
       bool hasCreateTimestamp() const { return this->createTimestamp_ != nullptr;};
       void deleteCreateTimestamp() { this->createTimestamp_ = nullptr;};
@@ -92,8 +141,24 @@ namespace Models
       inline Data& setEventBusName(string eventBusName) { DARABONBA_PTR_SET_VALUE(eventBusName_, eventBusName) };
 
 
+      // resourceGroupId Field Functions 
+      bool hasResourceGroupId() const { return this->resourceGroupId_ != nullptr;};
+      void deleteResourceGroupId() { this->resourceGroupId_ = nullptr;};
+      inline string getResourceGroupId() const { DARABONBA_PTR_GET_DEFAULT(resourceGroupId_, "") };
+      inline Data& setResourceGroupId(string resourceGroupId) { DARABONBA_PTR_SET_VALUE(resourceGroupId_, resourceGroupId) };
+
+
+      // tags Field Functions 
+      bool hasTags() const { return this->tags_ != nullptr;};
+      void deleteTags() { this->tags_ = nullptr;};
+      inline const vector<Data::Tags> & getTags() const { DARABONBA_PTR_GET_CONST(tags_, vector<Data::Tags>) };
+      inline vector<Data::Tags> getTags() { DARABONBA_PTR_GET(tags_, vector<Data::Tags>) };
+      inline Data& setTags(const vector<Data::Tags> & tags) { DARABONBA_PTR_SET_VALUE(tags_, tags) };
+      inline Data& setTags(vector<Data::Tags> && tags) { DARABONBA_PTR_SET_RVALUE(tags_, tags) };
+
+
     protected:
-      // The timestamp that indicates when the event bus was created.
+      // The creation timestamp.
       shared_ptr<int64_t> createTimestamp_ {};
       // The description of the event bus.
       shared_ptr<string> description_ {};
@@ -101,6 +166,10 @@ namespace Models
       shared_ptr<string> eventBusARN_ {};
       // The name of the event bus.
       shared_ptr<string> eventBusName_ {};
+      // The ID of the resource group to which the event bus belongs.
+      shared_ptr<string> resourceGroupId_ {};
+      // The tag information.
+      shared_ptr<vector<Data::Tags>> tags_ {};
     };
 
     virtual bool empty() const override { return this->code_ == nullptr
@@ -143,15 +212,15 @@ namespace Models
 
 
   protected:
-    // The response code. The value Success indicates that the request was successful. Other values indicate that the request failed. For more information about error codes, see Error codes.
+    // The response code. A value of Success indicates that the request is successful. Other values indicate error codes. For more information, see Error codes.
     shared_ptr<string> code_ {};
-    // The data returned.
+    // The returned result.
     shared_ptr<GetEventBusResponseBody::Data> data_ {};
-    // The error message that is returned if the request failed.
+    // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation was successful. If the operation was successful, the value true is returned.
+    // Indicates whether the operation is successful.
     shared_ptr<bool> success_ {};
   };
 

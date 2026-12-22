@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The name of the event stream that you want to enable.
+    // The name of the event stream to enable.
     // 
     // This parameter is required.
     shared_ptr<string> eventStreamingName_ {};

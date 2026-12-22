@@ -129,11 +129,11 @@ namespace Models
 
 
       protected:
-        // The format of input parameters for the event target. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
+        // The format of the event target parameter. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
         shared_ptr<string> form_ {};
-        // The resource key of the event target. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
+        // The resource parameter of the event target. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
         shared_ptr<string> resourceKey_ {};
-        // The structure of the template for the event target.
+        // The style of the event target parameter template.
         shared_ptr<string> template_ {};
         // The value of the event target parameter.
         shared_ptr<string> value_ {};
@@ -204,11 +204,15 @@ namespace Models
 
 
       protected:
-        // The Alibaba Cloud Resource Name (ARN) of the dead-letter queue. Events that are not processed or whose maximum number of retries is exceeded are written to the dead-letter queue. Queues in SMQ and ApsaraMQ for RocketMQ can be used as dead-letter queues.
+        // The ARN of the dead-letter queue. Unprocessed events or events that exceed the retry limit are written to the dead-letter queue. Simple Message Queue (formerly MNS) and ApsaraMQ for RocketMQ are supported.
         shared_ptr<string> arn_ {};
+        // The network type.
         shared_ptr<string> network_ {};
+        // The security group ID.
         shared_ptr<string> securityGroupId_ {};
+        // The vSwitch ID.
         shared_ptr<string> vSwitchIds_ {};
+        // The ID of the VPC where the dead-letter queue resides.
         shared_ptr<string> vpcId_ {};
       };
 
@@ -240,7 +244,7 @@ namespace Models
 
 
       protected:
-        // The concurrency.
+        // The number of concurrent executions.
         shared_ptr<int64_t> concurrency_ {};
       };
 
@@ -310,21 +314,25 @@ namespace Models
 
 
     protected:
-      // The concurrency configuration.
+      // The concurrency control configuration.
       shared_ptr<EventTargets::ConcurrentConfig> concurrentConfig_ {};
-      // The dead-letter queue. Events that are not processed or whose maximum number of retries is exceeded are written to the dead-letter queue. You can use queues in ApsaraMQ for RocketMQ, Simple Message Queue (SMQ, formerly MNS), and ApsaraMQ for Kafka as dead-letter queues. You can also use event buses in EventBridge as dead-letter queues.
+      // The dead-letter queue. Unprocessed events or events that exceed the retry limit are written to the dead-letter queue. Supported queue types include ApsaraMQ for RocketMQ, Simple Message Queue (formerly MNS), ApsaraMQ for Kafka, and EventBridge event buses.
       shared_ptr<EventTargets::DeadLetterQueue> deadLetterQueue_ {};
-      // The endpoint of the event target.
+      // The endpoint URL for delivery.
       shared_ptr<string> endpoint_ {};
-      // The fault tolerance policy. Valid values: ALL and NONE. The value ALL specifies that fault tolerance is allowed. If an error occurs in an event, event processing is not blocked. If the event fails to be sent after the maximum number of retries specified by the retry policy is reached, the event is delivered to the dead-letter queue or discarded based on your configurations. The value NONE specifies that fault tolerance is not allowed. If an error occurs in an event and the event fails to be sent after the maximum number of retries specified by the retry policy is reached, event processing is blocked.
+      // The fault tolerance strategy. Valid values:
+      // ALL: Fault tolerance is allowed. Exceptions are tolerated and do not block execution. If the retry strategy is exhausted, messages are delivered to the dead-letter queue or discarded based on the configuration.
+      // NONE: Fault tolerance is disabled. Exceptions are not tolerated. If an exception occurs and the retry strategy is exhausted, execution is blocked.
       shared_ptr<string> errorsTolerance_ {};
-      // The ID of the event target.
+      // The custom ID of the event target.
       // 
       // This parameter is required.
       shared_ptr<string> id_ {};
-      // The parameters that are configured for the event target.
+      // The parameters of the event target.
       shared_ptr<vector<EventTargets::ParamList>> paramList_ {};
-      // The retry policy that you want to use to push failed events. Valid values: BACKOFF_RETRY and EXPONENTIAL_DECAY_RETRY. BACKOFF_RETRY: A failed event can be retried up to three times. The interval between two consecutive retries is a random value from 10 seconds to 20 seconds. EXPONENTIAL_DECAY_RETRY: A failed event can be retried up to 176 times. The interval between two consecutive retries exponentially increases to a maximum of 512 seconds. The total retry time is 1 day. The specific retry intervals are 1, 2, 4, 8, 16, 32, 64, 128, 256, and 512 seconds. The interval of 512 seconds is used for 167 retries.
+      // The push retry policy. Valid values:
+      // BACKOFF_RETRY: The backoff retry policy. The system retries 3 times. The interval between two consecutive retries is a random value between 10 and 20 seconds.
+      // EXPONENTIAL_DECAY_RETRY: The exponential decay retry. The system retries 176 times. The intervals between consecutive retries exponentially increment up to 512 seconds. The total retry time is 1 day. The specific intervals are 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 512...512 seconds (167 intervals of 512 seconds in total).
       shared_ptr<string> pushRetryStrategy_ {};
       // The type of the event target. For more information, see [Event target parameters](https://help.aliyun.com/document_detail/185887.html).
       // 
@@ -385,11 +393,12 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> eventBusName_ {};
-    // The event targets.
+    // The list of event targets.
     shared_ptr<vector<CreateRuleRequest::EventTargets>> eventTargets_ {};
-    // The event pattern, in JSON format. Valid values: stringEqual and stringExpression. You can specify up to five expressions in the map data structure in each field.
-    // 
-    // You can specify up to five expressions in the map data structure in each field.
+    // The event pattern in JSON format. Valid values:
+    // stringEqual mode.
+    // stringExpression mode.
+    // Up to 5 expressions are supported for each field (map structure).
     // 
     // This parameter is required.
     shared_ptr<string> filterPattern_ {};
@@ -397,7 +406,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> ruleName_ {};
-    // The status of the event rule. Valid values: ENABLE: enables the event rule. It is the default status of the event rule. DISABLE: disables the event rule.
+    // The status of the rule. Valid values:
+    // ENABLE: The rule is enabled. This is the default status.
+    // DISABLE: The rule is disabled.
     shared_ptr<string> status_ {};
   };
 

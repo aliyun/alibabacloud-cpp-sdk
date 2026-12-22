@@ -75,10 +75,19 @@ namespace Models
 
 
   protected:
+    // The status code returned.
+    // 
+    // - Success: The request was successful.
+    // 
+    // - Other values indicate an error. For more information, see the Error codes section.
     shared_ptr<string> code_ {};
+    // Indicates whether the configuration was updated. Valid values: true and false.
     shared_ptr<bool> data_ {};
+    // The error message returned if the request fails.
     shared_ptr<string> message_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request was successful. Valid values: true and false.
     shared_ptr<bool> success_ {};
   };
 

@@ -147,7 +147,7 @@ namespace Models
         protected:
           // The column name.
           shared_ptr<string> column_ {};
-          // Specifies whether to sort the query results in descending order.
+          // Specifies whether to sort the results in descending order.
           shared_ptr<bool> desc_ {};
           // The operator.
           shared_ptr<string> op_ {};
@@ -229,8 +229,11 @@ namespace Models
 
 
           protected:
+            // The column name.
             shared_ptr<string> column_ {};
+            // The operator.
             shared_ptr<string> op_ {};
+            // The list of values used with the operator.
             shared_ptr<vector<string>> values_ {};
           };
 
@@ -278,11 +281,13 @@ namespace Models
         protected:
           // The column name.
           shared_ptr<string> column_ {};
+          // The logical combination method for nested filter conditions.
           shared_ptr<string> nestedFilterCombination_ {};
+          // The list of nested filter conditions.
           shared_ptr<vector<Filters::NestedFilters>> nestedFilters_ {};
           // The operator.
           shared_ptr<string> op_ {};
-          // The values that are used together with the operator.
+          // The values used with the operator.
           shared_ptr<vector<string>> values_ {};
         };
 
@@ -419,27 +424,27 @@ namespace Models
 
 
       protected:
-        // Specifies whether to further split the dataset based on the column name.
+        // Further splits the dataset by specific dimensions (column names).
         shared_ptr<vector<string>> breakdowns_ {};
-        // The operator that is used to calculate the specified column.
+        // Performs calculations on the specified columns by using operators.
         shared_ptr<vector<Parameters::Calculations>> calculations_ {};
-        // The timestamp that specifies the end of the time range to query. Unit: milliseconds.
+        // The end timestamp for querying events, in milliseconds.
         shared_ptr<int64_t> endTime_ {};
-        // The logic used to filter the combination of conditions.
+        // The logic for combining filter conditions.
         shared_ptr<string> filterCombination_ {};
-        // The filter conditions.
+        // The list of filter conditions.
         shared_ptr<vector<Parameters::Filters>> filters_ {};
-        // The minimum time unit for querying time series data. Minimum value: 1. Unit: seconds. The value of this parameter is a recommended value. The actual value returned shall prevail.
+        // The time granularity, which is the minimum time unit for querying time series data. Unit: seconds. Minimum value: 1. This parameter is a recommended value. The actual granularity is subject to the returned value.
         shared_ptr<int32_t> granularity_ {};
         // The maximum number of events to query. Valid values: 1 to 10000.
         shared_ptr<int32_t> limit_ {};
-        // The offset of the start position for this query. The offset starts from 0.
+        // The starting position of the current query. The value starts from 0.
         shared_ptr<int32_t> offset_ {};
-        // The order of the query results. This parameter is valid only if you set QueryType to table.
+        // Sorts the query results. This parameter is valid only for queries where QueryType is set to table.
         shared_ptr<vector<Parameters::Orders>> orders_ {};
-        // The timestamp that specifies the beginning of the time range to query. Unit: milliseconds.
+        // The start timestamp for querying events, in milliseconds.
         shared_ptr<int64_t> startTime_ {};
-        // The time range during which events are queried. Minimum value: 1000. Unit: milliseconds.
+        // The time range. Unit: milliseconds. Minimum value: 1000.
         shared_ptr<int64_t> timeRange_ {};
       };
 
@@ -475,13 +480,13 @@ namespace Models
       shared_ptr<Body::Parameters> parameters_ {};
       // The query type. Valid values:
       // 
-      // *   **timeseries**: queries time series data.
-      // *   **table**: queries table data.
-      // *   **timeseries_and_table**: queries time series data and table data at the same time.
+      // - **timeseries**: time series data
+      // - **table**: tabular data
+      // - **timeseries_and_table**: both time series and tabular data
       // 
       // This parameter is required.
       shared_ptr<string> queryType_ {};
-      // The schema ID.
+      // The ID of the schema.
       // 
       // This parameter is required.
       shared_ptr<string> schemaId_ {};
@@ -526,9 +531,9 @@ namespace Models
     shared_ptr<EventCenterQueryEventsRequest::Body> body_ {};
     // The name of the event bus.
     shared_ptr<string> busName_ {};
-    // The number of entries per page. Valid values: 0 to 10000. Default value: 100.
+    // The maximum number of results to return. Valid values: 0 to 10000. Default value: 100.
     shared_ptr<int32_t> maxResults_ {};
-    // 用来标记当前开始读取的位置。置空表示从头开始。
+    // The token used to retrieve the next page of results.
     shared_ptr<string> nextToken_ {};
   };
 

@@ -92,8 +92,11 @@ namespace Models
 
 
     protected:
+      // The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).
       shared_ptr<string> form_ {};
+      // The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.
       shared_ptr<string> value_ {};
     };
 
@@ -144,8 +147,11 @@ namespace Models
 
 
     protected:
+      // The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).
       shared_ptr<string> form_ {};
+      // The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.
       shared_ptr<string> value_ {};
     };
 
@@ -196,8 +202,11 @@ namespace Models
 
 
     protected:
+      // The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).
       shared_ptr<string> form_ {};
+      // The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.
       shared_ptr<string> value_ {};
     };
 
@@ -248,8 +257,11 @@ namespace Models
 
 
     protected:
+      // The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).
       shared_ptr<string> form_ {};
+      // The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.
       shared_ptr<string> value_ {};
     };
 
@@ -300,8 +312,11 @@ namespace Models
 
 
     protected:
+      // The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template).
       shared_ptr<string> form_ {};
+      // The template string used to format the parameter value. It is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The source content of the parameter value specified by Form. When Form is set to JSONPATH, this value must be a JSONPath expression.
       shared_ptr<string> value_ {};
     };
 
@@ -386,14 +401,23 @@ namespace Models
 
 
   protected:
+    // The post-processing logic executed after the main operation is completed.
     shared_ptr<SinkBaiLianParameters::After> after_ {};
+    // The type of the Model Studio application to be invoked.
     shared_ptr<string> applicationType_ {};
+    // The pre-processing logic executed before the event is sent to the target.
     shared_ptr<SinkBaiLianParameters::Before> before_ {};
+    // The context information of the application, which must be a JSON object.
     Darabonba::Json context_ {};
+    // The additional key-value pairs passed to the event target, which must be a valid JSON object.
     Darabonba::Json extend_ {};
+    // The offset for reading the event from a stream or queue, which is used for stateful processing.
     shared_ptr<SinkBaiLianParameters::Offset> offset_ {};
+    // The operation to be performed by the Model Studio application.
     shared_ptr<SinkBaiLianParameters::Op> op_ {};
+    // The partition key of the event, which is used to route the event to a specific partition of the target service to ensure ordered processing.
     shared_ptr<SinkBaiLianParameters::Partition> partition_ {};
+    // The unique ID of the Model Studio workspace.
     shared_ptr<string> workspaceId_ {};
   };
 

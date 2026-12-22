@@ -164,13 +164,13 @@ namespace Models
 
 
         protected:
-          // The format that is used by the event target parameter. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
+          // The format of the event target parameter. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
           shared_ptr<string> form_ {};
-          // The resource key of the event target. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
+          // The resource parameter of the event target. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
           shared_ptr<string> resourceKey_ {};
-          // The template based on which events are delivered to the event target.
+          // The style of the event target parameter template.
           shared_ptr<string> template_ {};
-          // The event target.
+          // The value of the event target parameter.
           shared_ptr<string> value_ {};
         };
 
@@ -239,11 +239,15 @@ namespace Models
 
 
         protected:
-          // The Alibaba Cloud Resource Name (ARN) of the dead-letter queue.
+          // The Alibaba Cloud Resource Name (ARN) of the queried dead-letter queue.
           shared_ptr<string> arn_ {};
+          // The network type of the dead-letter queue.
           shared_ptr<string> network_ {};
+          // The security group ID.
           shared_ptr<string> securityGroupId_ {};
+          // The vSwitch ID.
           shared_ptr<string> vSwitchIds_ {};
+          // The ID of the VPC where the dead-letter queue resides.
           shared_ptr<string> vpcId_ {};
         };
 
@@ -275,6 +279,7 @@ namespace Models
 
 
         protected:
+          // The concurrency.
           shared_ptr<int64_t> concurrency_ {};
         };
 
@@ -360,22 +365,29 @@ namespace Models
 
 
       protected:
+        // The concurrency configuration.
         shared_ptr<Targets::ConcurrentConfig> concurrentConfig_ {};
         // The dead-letter queue.
         shared_ptr<Targets::DeadLetterQueue> deadLetterQueue_ {};
-        // The information about the event target.
+        // The detailed information.
         Darabonba::Json detailMap_ {};
-        // The endpoint of the event target.
+        // The endpoint URL for delivery.
         shared_ptr<string> endpoint_ {};
-        // The fault tolerance policy. Valid values: ALL and NONE. ALL: Fault tolerance is allowed. If an error occurs in an event, event processing is not blocked. If the event fails to be sent after the maximum number of retries specified by the retry policy is reached, the event is delivered to the dead-letter queue or discarded based on your configurations. NONE: Fault tolerance is not allowed. If an error occurs in an event and the event fails to be sent after the maximum number of retries specified by the retry policy is reached, event processing is blocked.
+        // The fault tolerance policy. Valid values:
+        // 
+        // - **ALL**: allows fault tolerance. Exceptions are tolerated and do not block execution. If the retry limit is exceeded, the message is delivered to the dead-letter queue or discarded based on the configuration.
+        // - **NONE**: disables fault tolerance. Exceptions are not tolerated. If an exception occurs and the retry limit is exceeded, the execution is blocked.
         shared_ptr<string> errorsTolerance_ {};
-        // The ID of the event target.
+        // The ID of the custom event target.
         shared_ptr<string> id_ {};
-        // The parameters that are configured for the event target.
+        // The list of parameters for the event target.
         shared_ptr<vector<Targets::ParamList>> paramList_ {};
-        // The retry policy that is used to push failed events. Valid values: BACKOFF_RETRY and EXPONENTIAL_DECAY_RETRY. BACKOFF_RETRY: backoff retry. A failed event can be retried up to three times. The interval between two consecutive retries is a random value between 10 seconds and 20 seconds. EXPONENTIAL_DECAY_RETRY: exponential decay retry. A failed event can be retried up to 176 times. The interval between two consecutive retries exponentially increases to a maximum of 512 seconds. The total retry time is 1 day. The specific retry intervals are 1, 2, 4, 8, 16, 32, 64, 128, 256, and 512 seconds. The interval of 512 seconds is used for 167 retries.
+        // The push retry strategy. Valid values:
+        // 
+        // - **BACKOFF_RETRY**: backoff retry. The system retries three times, and the retry interval is a random value between 10 and 20 seconds.
+        // - **EXPONENTIAL_DECAY_RETRY**: exponential decay retry. The system retries 176 times. The retry interval exponentially increases to 512 seconds, and the total retry time is one day. The specific retry intervals are 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 512...512 seconds (167 times of 512 seconds).
         shared_ptr<string> pushRetryStrategy_ {};
-        // The transformer that is used to push events.
+        // The publish selector.
         shared_ptr<string> pushSelector_ {};
         // The type of the event target. For more information, see [Event target parameters](https://help.aliyun.com/document_detail/185887.html).
         shared_ptr<string> type_ {};
@@ -443,23 +455,27 @@ namespace Models
 
 
     protected:
-      // The timestamp that indicates when the event rule was created.
+      // The creation timestamp.
       shared_ptr<int64_t> createdTimestamp_ {};
-      // The description of the event rule.
+      // The description of the rule.
       shared_ptr<string> description_ {};
       // The name of the event bus.
       shared_ptr<string> eventBusName_ {};
-      // The event pattern, in JSON format. Valid values: stringEqual and stringExpression. You can specify up to five expressions in the map data structure in each field.
+      // The event pattern in JSON format. The following modes are supported:
       // 
-      // You can specify up to five expressions in the map data structure in each field.
+      // - **stringEqual mode**: Each field supports up to 5 expressions (map structure).
+      // - **stringExpression mode**: Each field supports up to 5 expressions (map structure).
       shared_ptr<string> filterPattern_ {};
-      // The Alibaba Cloud Resource Name (ARN) of the event rule.
+      // The ARN of the rule.
       shared_ptr<string> ruleARN_ {};
-      // The name of the event rule.
+      // The name of the rule.
       shared_ptr<string> ruleName_ {};
-      // The status of the event rule. Valid values: ENABLE (default): The event rule is enabled. DISABLE: The event rule is disabled.
+      // The status of the rule. Valid values:
+      // 
+      // - **ENABLE**: The rule is enabled. This is the default status.
+      // - **DISABLE**: The rule is disabled.
       shared_ptr<string> status_ {};
-      // The event targets.
+      // The list of event targets.
       shared_ptr<vector<Data::Targets>> targets_ {};
     };
 
@@ -503,15 +519,18 @@ namespace Models
 
 
   protected:
-    // The response code. The value Success indicates that the request is successful. Other values indicate that the request failed. For a list of error codes, see Error codes.
+    // The response code. Valid values:
+    // 
+    // - **Success**: The request is successful.
+    // - **Other values**: error codes. For more information, see Error codes.
     shared_ptr<string> code_ {};
-    // The returned parameters.
+    // The returned data.
     shared_ptr<GetRuleResponseBody::Data> data_ {};
-    // The returned error message.
+    // The error message.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The unique identifier generated by Alibaba Cloud for the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation is successful. If the operation is successful, the value true is returned.
+    // Indicates whether the operation is successful.
     shared_ptr<bool> success_ {};
   };
 

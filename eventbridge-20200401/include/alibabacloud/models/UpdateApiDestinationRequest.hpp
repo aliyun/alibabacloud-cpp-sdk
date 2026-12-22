@@ -78,10 +78,15 @@ namespace Models
       // The HTTP request method. Valid values:
       // 
       // - GET
+      // 
       // - POST
+      // 
       // - HEAD
+      // 
       // - DELETE
+      // 
       // - PUT
+      // 
       // - PATCH
       shared_ptr<string> method_ {};
     };

@@ -78,7 +78,9 @@ namespace Models
 
 
     protected:
+      // The tag key.
       shared_ptr<string> key_ {};
+      // The tag value.
       shared_ptr<string> value_ {};
     };
 
@@ -129,16 +131,17 @@ namespace Models
 
 
   protected:
-    // The maximum number of entries to be returned in a call. You can use this parameter and NextToken to implement paging. A maximum of 100 entries can be returned in a call.
+    // Specifies the maximum number of items to return per request. You can use this parameter together with NextToken to implement pagination. <notice>The maximum number of items returned per request cannot exceed 100.</notice>
     shared_ptr<int32_t> limit_ {};
-    // The name of the event stream that you want to query.
+    // The prefix of the event stream name.
     shared_ptr<string> namePrefix_ {};
-    // If you configure Limit and excess return values exist, this parameter is returned.
+    // The token returned when you specify Limit and more results are available.
     shared_ptr<string> nextToken_ {};
     // The ARN of the event target.
     shared_ptr<string> sinkArn_ {};
-    // The Alibaba Cloud Resource Name (ARN) of the event source.
+    // The ARN of the event source.
     shared_ptr<string> sourceArn_ {};
+    // The tags used for filtering.
     shared_ptr<vector<ListEventStreamingsRequest::Tags>> tags_ {};
   };
 

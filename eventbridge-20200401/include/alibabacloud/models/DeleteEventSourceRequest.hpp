@@ -48,6 +48,7 @@ namespace Models
 
 
   protected:
+    // The bound event bus.
     shared_ptr<string> eventBusName_ {};
     // The name of the event source.
     // 

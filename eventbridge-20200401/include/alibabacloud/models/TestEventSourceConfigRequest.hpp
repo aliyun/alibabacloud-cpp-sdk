@@ -168,34 +168,31 @@ namespace Models
 
 
     protected:
+      // The list of allowed CIDR blocks.
       shared_ptr<string> allowedCIDRs_ {};
       // The database name.
       shared_ptr<string> databaseName_ {};
-      // The endpoint of the database.
+      // The database endpoint.
       shared_ptr<string> hostName_ {};
       // The network type.
-      // 
-      // Valid values:
-      // 
-      // *   PrivateNetwork
-      // *   PublicNetwork
       shared_ptr<string> networkType_ {};
-      // The password that is used for authentication.
+      // The password for the specified username.
       shared_ptr<string> password_ {};
-      // The port that is used to connect to the database.
+      // The database connection port.
       shared_ptr<int32_t> port_ {};
       // The region ID.
       shared_ptr<string> regionId_ {};
-      // The ID of the security group.
+      // The security group ID.
       shared_ptr<string> securityGroupId_ {};
+      // The snapshot mode.
       shared_ptr<string> snapshotMode_ {};
-      // The table name. The name must be prefixed with the database name. ${DatabaseName}.${TableName}
+      // The table name. The name must be prefixed with the database name in the ${DatabaseName}.${TableName} format.
       shared_ptr<string> tableNames_ {};
-      // The username that is used to log on to the database.
+      // The username for the database.
       shared_ptr<string> user_ {};
-      // The vSwitch ID.
+      // The vSwitch IDs.
       shared_ptr<string> vSwitchIds_ {};
-      // The virtual private cloud (VPC) ID.
+      // The VPC ID.
       shared_ptr<string> vpcId_ {};
     };
 
@@ -210,7 +207,7 @@ namespace Models
 
 
   protected:
-    // The parameters that are configured if you specify MySQL as the event source.
+    // The parameters for the MySQL source.
     shared_ptr<TestEventSourceConfigRequest::SourceMySQLParameters> sourceMySQLParameters_ {};
   };
 

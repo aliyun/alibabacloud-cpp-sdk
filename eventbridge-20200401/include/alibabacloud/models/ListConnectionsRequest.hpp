@@ -14,13 +14,17 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ListConnectionsRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ConnectionNamePrefix, connectionNamePrefix_);
+      DARABONBA_PTR_TO_JSON(ExcludeType, excludeType_);
       DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
+      DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, ListConnectionsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ConnectionNamePrefix, connectionNamePrefix_);
+      DARABONBA_PTR_FROM_JSON(ExcludeType, excludeType_);
       DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
+      DARABONBA_PTR_FROM_JSON(Type, type_);
     };
     ListConnectionsRequest() = default ;
     ListConnectionsRequest(const ListConnectionsRequest &) = default ;
@@ -34,12 +38,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->connectionNamePrefix_ == nullptr
-        && this->maxResults_ == nullptr && this->nextToken_ == nullptr; };
+        && this->excludeType_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->type_ == nullptr; };
     // connectionNamePrefix Field Functions 
     bool hasConnectionNamePrefix() const { return this->connectionNamePrefix_ != nullptr;};
     void deleteConnectionNamePrefix() { this->connectionNamePrefix_ = nullptr;};
     inline string getConnectionNamePrefix() const { DARABONBA_PTR_GET_DEFAULT(connectionNamePrefix_, "") };
     inline ListConnectionsRequest& setConnectionNamePrefix(string connectionNamePrefix) { DARABONBA_PTR_SET_VALUE(connectionNamePrefix_, connectionNamePrefix) };
+
+
+    // excludeType Field Functions 
+    bool hasExcludeType() const { return this->excludeType_ != nullptr;};
+    void deleteExcludeType() { this->excludeType_ = nullptr;};
+    inline string getExcludeType() const { DARABONBA_PTR_GET_DEFAULT(excludeType_, "") };
+    inline ListConnectionsRequest& setExcludeType(string excludeType) { DARABONBA_PTR_SET_VALUE(excludeType_, excludeType) };
 
 
     // maxResults Field Functions 
@@ -56,17 +67,28 @@ namespace Models
     inline ListConnectionsRequest& setNextToken(string nextToken) { DARABONBA_PTR_SET_VALUE(nextToken_, nextToken) };
 
 
+    // type Field Functions 
+    bool hasType() const { return this->type_ != nullptr;};
+    void deleteType() { this->type_ = nullptr;};
+    inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+    inline ListConnectionsRequest& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
   protected:
-    // The key word that you specify to query connections. Connections can be queried by prefixes.
+    // The connection configuration name prefix used to filter results. Supports prefix matching.
     shared_ptr<string> connectionNamePrefix_ {};
-    // The maximum number of entries to be returned in a single call. You can use this parameter and the NextToken parameter to implement paging.
+    // Excludes a single connection type. Valid values are the same as those for Type. Specify a single type name. Arrays or comma-separated values are not supported. For example, specify Http to exclude HTTP connections. If this parameter is not specified or is set to an empty string, no types are excluded. If this parameter is set to the same value as Type, an empty list is returned. Pagination and total count are calculated after filtering.
+    shared_ptr<string> excludeType_ {};
+    // The maximum number of entries to return per request. You can use this parameter together with NextToken to implement pagination.
     // 
-    // *   Default value: 10.
+    // - Default value: 10.
     shared_ptr<int64_t> maxResults_ {};
-    // If you set the Limit parameter and excess return values exist, this parameter is returned.
+    // If the number of entries exceeds the value of MaxResults, NextToken is returned in the response.
     // 
-    // *   Default value: 0.
+    // - The NextToken value starts from 0. Default value: 0.
     shared_ptr<string> nextToken_ {};
+    // Filters query results by connection type. Valid values: Http, MySQL, PostgreSQL, Elasticsearch, OSS_TABLES, SLS, OTS, MaxCompute, MongoDB, Redis, SQLServer, ClickHouse, Oracle, Hive, Iceberg, lakehouse. If this parameter is not specified, all types are returned.
+    shared_ptr<string> type_ {};
   };
 
   } // namespace Models

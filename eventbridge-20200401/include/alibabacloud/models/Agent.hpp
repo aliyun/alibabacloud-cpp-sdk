@@ -16,6 +16,8 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const Agent& obj) { 
       DARABONBA_PTR_TO_JSON(CreatedAt, createdAt_);
       DARABONBA_PTR_TO_JSON(Description, description_);
+      DARABONBA_PTR_TO_JSON(McpServerId, mcpServerId_);
+      DARABONBA_PTR_TO_JSON(McpServerName, mcpServerName_);
       DARABONBA_PTR_TO_JSON(Metadata, metadata_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(Prompt, prompt_);
@@ -24,6 +26,8 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, Agent& obj) { 
       DARABONBA_PTR_FROM_JSON(CreatedAt, createdAt_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
+      DARABONBA_PTR_FROM_JSON(McpServerId, mcpServerId_);
+      DARABONBA_PTR_FROM_JSON(McpServerName, mcpServerName_);
       DARABONBA_PTR_FROM_JSON(Metadata, metadata_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(Prompt, prompt_);
@@ -41,7 +45,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->createdAt_ == nullptr
-        && this->description_ == nullptr && this->metadata_ == nullptr && this->name_ == nullptr && this->prompt_ == nullptr && this->updatedAt_ == nullptr; };
+        && this->description_ == nullptr && this->mcpServerId_ == nullptr && this->mcpServerName_ == nullptr && this->metadata_ == nullptr && this->name_ == nullptr
+        && this->prompt_ == nullptr && this->updatedAt_ == nullptr; };
     // createdAt Field Functions 
     bool hasCreatedAt() const { return this->createdAt_ != nullptr;};
     void deleteCreatedAt() { this->createdAt_ = nullptr;};
@@ -54,6 +59,20 @@ namespace Models
     void deleteDescription() { this->description_ = nullptr;};
     inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
     inline Agent& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+    // mcpServerId Field Functions 
+    bool hasMcpServerId() const { return this->mcpServerId_ != nullptr;};
+    void deleteMcpServerId() { this->mcpServerId_ = nullptr;};
+    inline string getMcpServerId() const { DARABONBA_PTR_GET_DEFAULT(mcpServerId_, "") };
+    inline Agent& setMcpServerId(string mcpServerId) { DARABONBA_PTR_SET_VALUE(mcpServerId_, mcpServerId) };
+
+
+    // mcpServerName Field Functions 
+    bool hasMcpServerName() const { return this->mcpServerName_ != nullptr;};
+    void deleteMcpServerName() { this->mcpServerName_ = nullptr;};
+    inline string getMcpServerName() const { DARABONBA_PTR_GET_DEFAULT(mcpServerName_, "") };
+    inline Agent& setMcpServerName(string mcpServerName) { DARABONBA_PTR_SET_VALUE(mcpServerName_, mcpServerName) };
 
 
     // metadata Field Functions 
@@ -87,11 +106,21 @@ namespace Models
 
 
   protected:
+    // The creation time in UNIX milliseconds.
     shared_ptr<int64_t> createdAt_ {};
+    // The description of the agent.
     shared_ptr<string> description_ {};
+    // The ID of the MCP server associated with the agent.
+    shared_ptr<string> mcpServerId_ {};
+    // The name of the MCP server.
+    shared_ptr<string> mcpServerName_ {};
+    // The associated table metadata.
     shared_ptr<Metadata> metadata_ {};
+    // The name of the agent.
     shared_ptr<string> name_ {};
+    // The custom prompt.
     shared_ptr<string> prompt_ {};
+    // The update time in UNIX milliseconds.
     shared_ptr<int64_t> updatedAt_ {};
   };
 

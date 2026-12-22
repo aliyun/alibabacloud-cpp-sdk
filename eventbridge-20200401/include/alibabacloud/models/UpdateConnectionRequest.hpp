@@ -18,12 +18,16 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ConnectionName, connectionName_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(NetworkParameters, networkParameters_);
+      DARABONBA_ANY_TO_JSON(Parameters, parameters_);
+      DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, UpdateConnectionRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AuthParameters, authParameters_);
       DARABONBA_PTR_FROM_JSON(ConnectionName, connectionName_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(NetworkParameters, networkParameters_);
+      DARABONBA_ANY_FROM_JSON(Parameters, parameters_);
+      DARABONBA_PTR_FROM_JSON(Type, type_);
     };
     UpdateConnectionRequest() = default ;
     UpdateConnectionRequest(const UpdateConnectionRequest &) = default ;
@@ -92,16 +96,18 @@ namespace Models
 
 
     protected:
-      // *   PublicNetwork: the Internet.
-      // *   PrivateNetwork: virtual private cloud (VPC).
+      // - Public network: PublicNetwork
       // 
-      // >  If you set this parameter to PrivateNetwork, you must also configure VpcId, VswitchId, and SecurityGroupId.
+      // - Virtual private cloud (VPC): PrivateNetwork
+      // 
+      // 
+      // > If you select PrivateNetwork, VpcId, VswitcheId, and SecurityGroupId are required.
       // 
       // This parameter is required.
       shared_ptr<string> networkType_ {};
       // The security group ID.
       shared_ptr<string> securityGroupId_ {};
-      // The VPC ID.
+      // The ID of the VPC.
       shared_ptr<string> vpcId_ {};
       // The vSwitch ID.
       shared_ptr<string> vswitcheId_ {};
@@ -227,11 +233,11 @@ namespace Models
 
 
           protected:
-            // Specifies whether to enable authentication.
+            // Specifies whether the value is used for authentication.
             shared_ptr<string> isValueSecret_ {};
-            // The key of the request path.
+            // The key of the URI of the request path parameter.
             shared_ptr<string> key_ {};
-            // The value of the request path.
+            // The value of the URI of the request path parameter.
             shared_ptr<string> value_ {};
           };
 
@@ -282,11 +288,11 @@ namespace Models
 
 
           protected:
-            // Specifies whether to enable authentication.
+            // Specifies whether the value is used for authentication.
             shared_ptr<string> isValueSecret_ {};
-            // The key of the request header.
+            // The key of the header parameter.
             shared_ptr<string> key_ {};
-            // The value of the request header.
+            // The value of the header parameter.
             shared_ptr<string> value_ {};
           };
 
@@ -337,11 +343,11 @@ namespace Models
 
 
           protected:
-            // Specifies whether to enable authentication.
+            // Specifies whether the value is used for authentication.
             shared_ptr<string> isValueSecret_ {};
-            // The key of the request body.
+            // The key of the body request parameter.
             shared_ptr<string> key_ {};
-            // The value of the request body.
+            // The value of the body request parameter.
             shared_ptr<string> value_ {};
           };
 
@@ -375,11 +381,11 @@ namespace Models
 
 
         protected:
-          // The parameters that are configured for the request body.
+          // The list of body request parameter data structures.
           shared_ptr<vector<OAuthHttpParameters::BodyParameters>> bodyParameters_ {};
-          // The parameters that are configured for the request header.
+          // The list of header parameter data structures.
           shared_ptr<vector<OAuthHttpParameters::HeaderParameters>> headerParameters_ {};
-          // The parameters that are configured for the request path.
+          // The data structure of the URI of the request path parameters.
           shared_ptr<vector<OAuthHttpParameters::QueryStringParameters>> queryStringParameters_ {};
         };
 
@@ -423,7 +429,7 @@ namespace Models
         protected:
           // The client ID.
           shared_ptr<string> clientID_ {};
-          // The AccessKey secret of the client.
+          // The client secret of the application.
           shared_ptr<string> clientSecret_ {};
         };
 
@@ -462,20 +468,20 @@ namespace Models
 
 
       protected:
-        // The endpoint that is used to obtain the OAuth token. The endpoint can be up to 127 characters in length.
+        // The request URL for obtaining the OAuth token. Maximum length: 127 characters.
         shared_ptr<string> authorizationEndpoint_ {};
-        // The parameters that are configured for the client.
+        // The data structure for client parameters.
         shared_ptr<OAuthParameters::ClientParameters> clientParameters_ {};
-        // The HTTP request method. Valid values:
+        // The HTTP method for the probe request. Valid values:
         // 
-        // *   GET
-        // *   POST
-        // *   HEAD
-        // *   DELETE
-        // *   PUT
-        // *   PATCH
+        // - GET
+        // - POST
+        // - HEAD
+        // - DELETE
+        // - PUT
+        // - PATCH
         shared_ptr<string> httpMethod_ {};
-        // The request parameters of OAuth authentication.
+        // The request parameters for OAuth authentication.
         shared_ptr<OAuthParameters::OAuthHttpParameters> OAuthHttpParameters_ {};
       };
 
@@ -517,9 +523,9 @@ namespace Models
 
 
       protected:
-        // The password for basic authentication.
+        // The password for Basic authentication.
         shared_ptr<string> password_ {};
-        // The username for basic authentication.
+        // The username for Basic authentication.
         shared_ptr<string> username_ {};
       };
 
@@ -561,9 +567,9 @@ namespace Models
 
 
       protected:
-        // The key of the API key.
+        // The key of the API Key.
         shared_ptr<string> apiKeyName_ {};
-        // The value of the API key.
+        // The value of the API Key.
         shared_ptr<string> apiKeyValue_ {};
       };
 
@@ -604,22 +610,24 @@ namespace Models
 
 
     protected:
-      // The parameters configured for API key authentication.
+      // The data structure for API Key authentication.
       shared_ptr<AuthParameters::ApiKeyAuthParameters> apiKeyAuthParameters_ {};
-      // The authentication type. Valid values:
+      // The authentication type:
       // 
-      // *   BASIC: basic authentication. Basic authentication is a simple authentication scheme built into the HTTP protocol. When you use the HTTP protocol for communications, the authentication method that the HTTP server uses to authenticate user identities on the client is defined in the protocol. The request header is in the Authorization: Basic Base64-encoded string (`Username:Password`) format. If you use this authentication method, you must configure Username and Password.
-      // *   API_KEY_AUTH: API key authentication. The request header is in the Token: Token value format. If you use this authentication method, you must configure ApiKeyName and ApiKeyValue.
-      // *   OAUTH_AUTH: OAuth authentication. OAuth2.0 is an authentication mechanism. In normal cases, a system that does not use OAuth2.0 can access the resources of the server from the client. To ensure access security, access tokens are used to authenticate users in OAuth 2.0. The client must use an access token to access protected resources. This way, OAuth 2.0 protects resources from being accessed from malicious clients and improves system security. If you use this authentication method, you must configure AuthorizationEndpoint, OAuthHttpParameters, and HttpMethod.
+      // - BASIC: BASIC_AUTH. This authorization method is a basic authorization method implemented by browsers in compliance with the HTTP protocol. During HTTP communication, the HTTP protocol defines a basic authentication method that allows HTTP servers to verify client identities. Add Authorization: Basic Base64-encoded(`username:password`) in the request header in a fixed format. Username and Password are required.
+      // 
+      // - API KEY: API_KEY_AUTH. Add Token: token value in the request header in a fixed format. ApiKeyName and ApiKeyValue are required.
+      // 
+      // - OAUTH: OAUTH_AUTH. OAuth 2.0 is an authorization mechanism. Normally, without an authorization mechanism such as OAuth 2.0, clients can directly access resources on the resource server. To ensure secure data access, an Access Token mechanism is added. Clients must carry an Access Token to access protected resources. OAuth 2.0 prevents resources from being accessed by malicious clients, thereby improving system security. AuthorizationEndpoint, OAuthHttpParameters, and HttpMethod are required.
       shared_ptr<string> authorizationType_ {};
-      // The parameters that are configured for basic authentication.
+      // The data structure for Basic authentication.
       shared_ptr<AuthParameters::BasicAuthParameters> basicAuthParameters_ {};
-      // The parameters that are configured for OAuth authentication.
+      // The data structure for OAuth authentication parameters.
       shared_ptr<AuthParameters::OAuthParameters> OAuthParameters_ {};
     };
 
     virtual bool empty() const override { return this->authParameters_ == nullptr
-        && this->connectionName_ == nullptr && this->description_ == nullptr && this->networkParameters_ == nullptr; };
+        && this->connectionName_ == nullptr && this->description_ == nullptr && this->networkParameters_ == nullptr && this->parameters_ == nullptr && this->type_ == nullptr; };
     // authParameters Field Functions 
     bool hasAuthParameters() const { return this->authParameters_ != nullptr;};
     void deleteAuthParameters() { this->authParameters_ = nullptr;};
@@ -652,19 +660,39 @@ namespace Models
     inline UpdateConnectionRequest& setNetworkParameters(UpdateConnectionRequest::NetworkParameters && networkParameters) { DARABONBA_PTR_SET_RVALUE(networkParameters_, networkParameters) };
 
 
+    // parameters Field Functions 
+    bool hasParameters() const { return this->parameters_ != nullptr;};
+    void deleteParameters() { this->parameters_ = nullptr;};
+    inline     const Darabonba::Json & getParameters() const { DARABONBA_GET(parameters_) };
+    Darabonba::Json & getParameters() { DARABONBA_GET(parameters_) };
+    inline UpdateConnectionRequest& setParameters(const Darabonba::Json & parameters) { DARABONBA_SET_VALUE(parameters_, parameters) };
+    inline UpdateConnectionRequest& setParameters(Darabonba::Json && parameters) { DARABONBA_SET_RVALUE(parameters_, parameters) };
+
+
+    // type Field Functions 
+    bool hasType() const { return this->type_ != nullptr;};
+    void deleteType() { this->type_ = nullptr;};
+    inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+    inline UpdateConnectionRequest& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
   protected:
-    // The parameters that are configured for authentication.
+    // The authentication data structure.
     shared_ptr<UpdateConnectionRequest::AuthParameters> authParameters_ {};
-    // The name of the connection that you want to update. The name must be 2 to 127 characters in length.
+    // The name of the connection to update. Maximum length: 127 characters. Minimum length: 2 characters.
     // 
     // This parameter is required.
     shared_ptr<string> connectionName_ {};
-    // The description of the connection. The description can be up to 255 characters in length.
+    // The description. Maximum length: 255 characters.
     shared_ptr<string> description_ {};
-    // The parameters that are configured for the network.
+    // The data structure of the network configuration.
     // 
     // This parameter is required.
     shared_ptr<UpdateConnectionRequest::NetworkParameters> networkParameters_ {};
+    // The data source connection parameters (JSON object). For specific field definitions, call the GetConnectionType operation and refer to ParamsSchema in the response.
+    Darabonba::Json parameters_ {};
+    // The connection type. Valid values: MySQL, PostgreSQL, Elasticsearch, OSS_TABLES, SLS, OTS, MaxCompute, MongoDB, Redis, SQLServer, ClickHouse, Oracle, Hive, Iceberg, lakehouse, Http.
+    shared_ptr<string> type_ {};
   };
 
   } // namespace Models

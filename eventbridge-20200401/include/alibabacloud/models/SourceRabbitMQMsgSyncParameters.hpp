@@ -14,6 +14,9 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const SourceRabbitMQMsgSyncParameters& obj) { 
       DARABONBA_PTR_TO_JSON(BodyDataType, bodyDataType_);
+      DARABONBA_PTR_TO_JSON(CloudMigrationTaskId, cloudMigrationTaskId_);
+      DARABONBA_PTR_TO_JSON(DstClusterHost, dstClusterHost_);
+      DARABONBA_PTR_TO_JSON(DstClusterType, dstClusterType_);
       DARABONBA_PTR_TO_JSON(Endpoint, endpoint_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(InstanceType, instanceType_);
@@ -21,7 +24,11 @@ namespace Models
       DARABONBA_PTR_TO_JSON(OrderConsume, orderConsume_);
       DARABONBA_PTR_TO_JSON(Password, password_);
       DARABONBA_PTR_TO_JSON(PrefetchCount, prefetchCount_);
+      DARABONBA_PTR_TO_JSON(Regex, regex_);
       DARABONBA_PTR_TO_JSON(SecurityGroupId, securityGroupId_);
+      DARABONBA_PTR_TO_JSON(SrcClusterHost, srcClusterHost_);
+      DARABONBA_PTR_TO_JSON(SrcClusterType, srcClusterType_);
+      DARABONBA_PTR_TO_JSON(SyncMetaType, syncMetaType_);
       DARABONBA_PTR_TO_JSON(Username, username_);
       DARABONBA_PTR_TO_JSON(VSwitchIds, vSwitchIds_);
       DARABONBA_PTR_TO_JSON(VirtualHostName, virtualHostName_);
@@ -29,6 +36,9 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, SourceRabbitMQMsgSyncParameters& obj) { 
       DARABONBA_PTR_FROM_JSON(BodyDataType, bodyDataType_);
+      DARABONBA_PTR_FROM_JSON(CloudMigrationTaskId, cloudMigrationTaskId_);
+      DARABONBA_PTR_FROM_JSON(DstClusterHost, dstClusterHost_);
+      DARABONBA_PTR_FROM_JSON(DstClusterType, dstClusterType_);
       DARABONBA_PTR_FROM_JSON(Endpoint, endpoint_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(InstanceType, instanceType_);
@@ -36,7 +46,11 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(OrderConsume, orderConsume_);
       DARABONBA_PTR_FROM_JSON(Password, password_);
       DARABONBA_PTR_FROM_JSON(PrefetchCount, prefetchCount_);
+      DARABONBA_PTR_FROM_JSON(Regex, regex_);
       DARABONBA_PTR_FROM_JSON(SecurityGroupId, securityGroupId_);
+      DARABONBA_PTR_FROM_JSON(SrcClusterHost, srcClusterHost_);
+      DARABONBA_PTR_FROM_JSON(SrcClusterType, srcClusterType_);
+      DARABONBA_PTR_FROM_JSON(SyncMetaType, syncMetaType_);
       DARABONBA_PTR_FROM_JSON(Username, username_);
       DARABONBA_PTR_FROM_JSON(VSwitchIds, vSwitchIds_);
       DARABONBA_PTR_FROM_JSON(VirtualHostName, virtualHostName_);
@@ -54,14 +68,36 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->bodyDataType_ == nullptr
-        && this->endpoint_ == nullptr && this->instanceId_ == nullptr && this->instanceType_ == nullptr && this->networkType_ == nullptr && this->orderConsume_ == nullptr
-        && this->password_ == nullptr && this->prefetchCount_ == nullptr && this->securityGroupId_ == nullptr && this->username_ == nullptr && this->vSwitchIds_ == nullptr
-        && this->virtualHostName_ == nullptr && this->vpcId_ == nullptr; };
+        && this->cloudMigrationTaskId_ == nullptr && this->dstClusterHost_ == nullptr && this->dstClusterType_ == nullptr && this->endpoint_ == nullptr && this->instanceId_ == nullptr
+        && this->instanceType_ == nullptr && this->networkType_ == nullptr && this->orderConsume_ == nullptr && this->password_ == nullptr && this->prefetchCount_ == nullptr
+        && this->regex_ == nullptr && this->securityGroupId_ == nullptr && this->srcClusterHost_ == nullptr && this->srcClusterType_ == nullptr && this->syncMetaType_ == nullptr
+        && this->username_ == nullptr && this->vSwitchIds_ == nullptr && this->virtualHostName_ == nullptr && this->vpcId_ == nullptr; };
     // bodyDataType Field Functions 
     bool hasBodyDataType() const { return this->bodyDataType_ != nullptr;};
     void deleteBodyDataType() { this->bodyDataType_ = nullptr;};
     inline string getBodyDataType() const { DARABONBA_PTR_GET_DEFAULT(bodyDataType_, "") };
     inline SourceRabbitMQMsgSyncParameters& setBodyDataType(string bodyDataType) { DARABONBA_PTR_SET_VALUE(bodyDataType_, bodyDataType) };
+
+
+    // cloudMigrationTaskId Field Functions 
+    bool hasCloudMigrationTaskId() const { return this->cloudMigrationTaskId_ != nullptr;};
+    void deleteCloudMigrationTaskId() { this->cloudMigrationTaskId_ = nullptr;};
+    inline string getCloudMigrationTaskId() const { DARABONBA_PTR_GET_DEFAULT(cloudMigrationTaskId_, "") };
+    inline SourceRabbitMQMsgSyncParameters& setCloudMigrationTaskId(string cloudMigrationTaskId) { DARABONBA_PTR_SET_VALUE(cloudMigrationTaskId_, cloudMigrationTaskId) };
+
+
+    // dstClusterHost Field Functions 
+    bool hasDstClusterHost() const { return this->dstClusterHost_ != nullptr;};
+    void deleteDstClusterHost() { this->dstClusterHost_ = nullptr;};
+    inline string getDstClusterHost() const { DARABONBA_PTR_GET_DEFAULT(dstClusterHost_, "") };
+    inline SourceRabbitMQMsgSyncParameters& setDstClusterHost(string dstClusterHost) { DARABONBA_PTR_SET_VALUE(dstClusterHost_, dstClusterHost) };
+
+
+    // dstClusterType Field Functions 
+    bool hasDstClusterType() const { return this->dstClusterType_ != nullptr;};
+    void deleteDstClusterType() { this->dstClusterType_ = nullptr;};
+    inline string getDstClusterType() const { DARABONBA_PTR_GET_DEFAULT(dstClusterType_, "") };
+    inline SourceRabbitMQMsgSyncParameters& setDstClusterType(string dstClusterType) { DARABONBA_PTR_SET_VALUE(dstClusterType_, dstClusterType) };
 
 
     // endpoint Field Functions 
@@ -113,11 +149,39 @@ namespace Models
     inline SourceRabbitMQMsgSyncParameters& setPrefetchCount(string prefetchCount) { DARABONBA_PTR_SET_VALUE(prefetchCount_, prefetchCount) };
 
 
+    // regex Field Functions 
+    bool hasRegex() const { return this->regex_ != nullptr;};
+    void deleteRegex() { this->regex_ = nullptr;};
+    inline string getRegex() const { DARABONBA_PTR_GET_DEFAULT(regex_, "") };
+    inline SourceRabbitMQMsgSyncParameters& setRegex(string regex) { DARABONBA_PTR_SET_VALUE(regex_, regex) };
+
+
     // securityGroupId Field Functions 
     bool hasSecurityGroupId() const { return this->securityGroupId_ != nullptr;};
     void deleteSecurityGroupId() { this->securityGroupId_ = nullptr;};
     inline string getSecurityGroupId() const { DARABONBA_PTR_GET_DEFAULT(securityGroupId_, "") };
     inline SourceRabbitMQMsgSyncParameters& setSecurityGroupId(string securityGroupId) { DARABONBA_PTR_SET_VALUE(securityGroupId_, securityGroupId) };
+
+
+    // srcClusterHost Field Functions 
+    bool hasSrcClusterHost() const { return this->srcClusterHost_ != nullptr;};
+    void deleteSrcClusterHost() { this->srcClusterHost_ = nullptr;};
+    inline string getSrcClusterHost() const { DARABONBA_PTR_GET_DEFAULT(srcClusterHost_, "") };
+    inline SourceRabbitMQMsgSyncParameters& setSrcClusterHost(string srcClusterHost) { DARABONBA_PTR_SET_VALUE(srcClusterHost_, srcClusterHost) };
+
+
+    // srcClusterType Field Functions 
+    bool hasSrcClusterType() const { return this->srcClusterType_ != nullptr;};
+    void deleteSrcClusterType() { this->srcClusterType_ = nullptr;};
+    inline string getSrcClusterType() const { DARABONBA_PTR_GET_DEFAULT(srcClusterType_, "") };
+    inline SourceRabbitMQMsgSyncParameters& setSrcClusterType(string srcClusterType) { DARABONBA_PTR_SET_VALUE(srcClusterType_, srcClusterType) };
+
+
+    // syncMetaType Field Functions 
+    bool hasSyncMetaType() const { return this->syncMetaType_ != nullptr;};
+    void deleteSyncMetaType() { this->syncMetaType_ = nullptr;};
+    inline string getSyncMetaType() const { DARABONBA_PTR_GET_DEFAULT(syncMetaType_, "") };
+    inline SourceRabbitMQMsgSyncParameters& setSyncMetaType(string syncMetaType) { DARABONBA_PTR_SET_VALUE(syncMetaType_, syncMetaType) };
 
 
     // username Field Functions 
@@ -149,18 +213,45 @@ namespace Models
 
 
   protected:
+    // The data type of the message body.
     shared_ptr<string> bodyDataType_ {};
+    // The ID of the RabbitMQ cloud migration task.
+    shared_ptr<string> cloudMigrationTaskId_ {};
+    // The address of the destination cluster.
+    shared_ptr<string> dstClusterHost_ {};
+    // The type of the destination RabbitMQ cluster.
+    shared_ptr<string> dstClusterType_ {};
+    // The endpoint of the RabbitMQ cluster.
     shared_ptr<string> endpoint_ {};
+    // The ID of the ApsaraMQ for RabbitMQ instance.
     shared_ptr<string> instanceId_ {};
+    // The type of the source RabbitMQ instance.
     shared_ptr<string> instanceType_ {};
+    // The network type used to connect to the source RabbitMQ instance.
     shared_ptr<string> networkType_ {};
+    // Specifies whether SAC is enabled. Do not specify this parameter.
     shared_ptr<string> orderConsume_ {};
+    // The password used to connect to the RabbitMQ cluster.
     shared_ptr<string> password_ {};
+    // The prefetch count.
     shared_ptr<string> prefetchCount_ {};
+    // The regular expression for matching. Do not specify this parameter.
+    shared_ptr<string> regex_ {};
+    // The ID of the security group to which the machines of the RabbitMQ cluster belong.
     shared_ptr<string> securityGroupId_ {};
+    // The address of the source cluster.
+    shared_ptr<string> srcClusterHost_ {};
+    // The type of the source RabbitMQ cluster.
+    shared_ptr<string> srcClusterType_ {};
+    // The type of metadata to synchronize. Do not specify this parameter.
+    shared_ptr<string> syncMetaType_ {};
+    // The username used to connect to the RabbitMQ cluster.
     shared_ptr<string> username_ {};
+    // The IDs of the vSwitches in the VPC where the RabbitMQ cluster is deployed.
     shared_ptr<string> vSwitchIds_ {};
+    // The name of the virtual host (vhost) in the RabbitMQ cluster.
     shared_ptr<string> virtualHostName_ {};
+    // The ID of the VPC where the RabbitMQ cluster is deployed.
     shared_ptr<string> vpcId_ {};
   };
 

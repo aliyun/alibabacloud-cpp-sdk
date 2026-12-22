@@ -14,6 +14,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const Catalog& obj) { 
       DARABONBA_PTR_TO_JSON(Comment, comment_);
+      DARABONBA_PTR_TO_JSON(ConnectionName, connectionName_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_ANY_TO_JSON(Properties, properties_);
       DARABONBA_PTR_TO_JSON(Provider, provider_);
@@ -21,6 +22,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, Catalog& obj) { 
       DARABONBA_PTR_FROM_JSON(Comment, comment_);
+      DARABONBA_PTR_FROM_JSON(ConnectionName, connectionName_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_ANY_FROM_JSON(Properties, properties_);
       DARABONBA_PTR_FROM_JSON(Provider, provider_);
@@ -38,12 +40,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->comment_ == nullptr
-        && this->name_ == nullptr && this->properties_ == nullptr && this->provider_ == nullptr && this->type_ == nullptr; };
+        && this->connectionName_ == nullptr && this->name_ == nullptr && this->properties_ == nullptr && this->provider_ == nullptr && this->type_ == nullptr; };
     // comment Field Functions 
     bool hasComment() const { return this->comment_ != nullptr;};
     void deleteComment() { this->comment_ = nullptr;};
     inline string getComment() const { DARABONBA_PTR_GET_DEFAULT(comment_, "") };
     inline Catalog& setComment(string comment) { DARABONBA_PTR_SET_VALUE(comment_, comment) };
+
+
+    // connectionName Field Functions 
+    bool hasConnectionName() const { return this->connectionName_ != nullptr;};
+    void deleteConnectionName() { this->connectionName_ = nullptr;};
+    inline string getConnectionName() const { DARABONBA_PTR_GET_DEFAULT(connectionName_, "") };
+    inline Catalog& setConnectionName(string connectionName) { DARABONBA_PTR_SET_VALUE(connectionName_, connectionName) };
 
 
     // name Field Functions 
@@ -77,10 +86,17 @@ namespace Models
 
 
   protected:
+    // The comment of the data catalog.
     shared_ptr<string> comment_ {};
+    // The name of the connection associated with a mounted catalog. This property has a value only when the provider is MySQL, PostgreSQL, Elasticsearch, OSS_TABLES, SLS, OTS, MaxCompute, MongoDB, Redis, SQLServer, ClickHouse, Oracle, Hive, or Iceberg.
+    shared_ptr<string> connectionName_ {};
+    // The unique name of the data catalog.
     shared_ptr<string> name_ {};
+    // The extended properties as a JSON object. The Elasticsearch type includes information such as IndexPattern.
     Darabonba::Json properties_ {};
+    // The data source provider. EventHouse uses built-in storage, while MySQL, PostgreSQL, Elasticsearch, OSS_TABLES, SLS, OTS, MaxCompute, MongoDB, Redis, SQLServer, ClickHouse, Oracle, Hive, and Iceberg are externally mounted.
     shared_ptr<string> provider_ {};
+    // The type of the data catalog, such as RELATIONAL.
     shared_ptr<string> type_ {};
   };
 

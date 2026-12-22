@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(HeaderParameters, headerParameters_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(QueryStringParameters, queryStringParameters_);
+      DARABONBA_PTR_TO_JSON(Timeout, timeout_);
     };
     friend void from_json(const Darabonba::Json& j, SinkApiDestinationParameters& obj) { 
       DARABONBA_PTR_FROM_JSON(BodyParameters, bodyParameters_);
       DARABONBA_PTR_FROM_JSON(HeaderParameters, headerParameters_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(QueryStringParameters, queryStringParameters_);
+      DARABONBA_PTR_FROM_JSON(Timeout, timeout_);
     };
     SinkApiDestinationParameters() = default ;
     SinkApiDestinationParameters(const SinkApiDestinationParameters &) = default ;
@@ -82,8 +84,11 @@ namespace Models
 
 
     protected:
+      // Form
       shared_ptr<string> form_ {};
+      // The template used to construct the parameter value. This parameter is used only when Form is set to TEMPLATE. You can use variables such as ${event.id} to reference event data.
       shared_ptr<string> template_ {};
+      // Value
       shared_ptr<string> value_ {};
     };
 
@@ -134,8 +139,11 @@ namespace Models
 
 
     protected:
+      // Form
       shared_ptr<string> form_ {};
+      // Template
       shared_ptr<string> template_ {};
+      // Value
       shared_ptr<string> value_ {};
     };
 
@@ -186,13 +194,16 @@ namespace Models
 
 
     protected:
+      // Form
       shared_ptr<string> form_ {};
+      // Template
       shared_ptr<string> template_ {};
+      // Value
       shared_ptr<string> value_ {};
     };
 
     virtual bool empty() const override { return this->bodyParameters_ == nullptr
-        && this->headerParameters_ == nullptr && this->name_ == nullptr && this->queryStringParameters_ == nullptr; };
+        && this->headerParameters_ == nullptr && this->name_ == nullptr && this->queryStringParameters_ == nullptr && this->timeout_ == nullptr; };
     // bodyParameters Field Functions 
     bool hasBodyParameters() const { return this->bodyParameters_ != nullptr;};
     void deleteBodyParameters() { this->bodyParameters_ = nullptr;};
@@ -227,11 +238,24 @@ namespace Models
     inline SinkApiDestinationParameters& setQueryStringParameters(SinkApiDestinationParameters::QueryStringParameters && queryStringParameters) { DARABONBA_PTR_SET_RVALUE(queryStringParameters_, queryStringParameters) };
 
 
+    // timeout Field Functions 
+    bool hasTimeout() const { return this->timeout_ != nullptr;};
+    void deleteTimeout() { this->timeout_ = nullptr;};
+    inline int32_t getTimeout() const { DARABONBA_PTR_GET_DEFAULT(timeout_, 0) };
+    inline SinkApiDestinationParameters& setTimeout(int32_t timeout) { DARABONBA_PTR_SET_VALUE(timeout_, timeout) };
+
+
   protected:
+    // The HTTP body parameters.
     shared_ptr<SinkApiDestinationParameters::BodyParameters> bodyParameters_ {};
+    // The HTTP header parameters.
     shared_ptr<SinkApiDestinationParameters::HeaderParameters> headerParameters_ {};
+    // The name of the API destination.
     shared_ptr<string> name_ {};
+    // The HTTP query parameters.
     shared_ptr<SinkApiDestinationParameters::QueryStringParameters> queryStringParameters_ {};
+    // The timeout period for the API call, in seconds. Valid values: 1 to 60. If the destination does not respond within this period, the call fails.
+    shared_ptr<int32_t> timeout_ {};
   };
 
   } // namespace Models

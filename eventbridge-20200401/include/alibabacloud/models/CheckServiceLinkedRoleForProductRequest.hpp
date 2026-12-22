@@ -38,6 +38,7 @@ namespace Models
 
 
   protected:
+    // The name of the service-linked role associated with the Alibaba Cloud service.
     shared_ptr<string> productName_ {};
   };
 

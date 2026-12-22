@@ -65,7 +65,7 @@ namespace Models
 
 
     protected:
-      // The ARN of the event rule. The ARN is used for authorization.
+      // The ARN of the event rule, which is used for authorization.
       shared_ptr<string> ruleARN_ {};
     };
 
@@ -109,15 +109,15 @@ namespace Models
 
 
   protected:
-    // The returned HTTP status code. The HTTP status code 200 indicates that the request is successful.
+    // The response code. A value of Success indicates that the request is successful. Other values indicate error codes. For more information, see Error codes.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<CreateRuleResponseBody::Data> data_ {};
-    // The returned error message.
+    // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values: true and false.
+    // Indicates whether the operation is successful.
     shared_ptr<bool> success_ {};
   };
 

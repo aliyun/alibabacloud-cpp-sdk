@@ -57,9 +57,9 @@ namespace Models
 
 
   protected:
-    // The returned response code. The value Success indicates that the request is successful.
+    // The API status or POP error code. Valid values: Success: Successful.
     shared_ptr<string> code_ {};
-    // The returned message. If the request is successful, success is returned. If the request failed, an error code is returned.
+    // The additional information. If the request is normal, success is returned. If the request is abnormal, a specific error code is returned.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

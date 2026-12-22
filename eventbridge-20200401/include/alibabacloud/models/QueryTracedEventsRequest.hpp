@@ -112,7 +112,7 @@ namespace Models
 
 
   protected:
-    // The end of the time range when event traces are queried. Unit: milliseconds.
+    // The end time of the time range to retrieve events. Unit: milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
@@ -124,18 +124,17 @@ namespace Models
     shared_ptr<string> eventSource_ {};
     // The event type.
     shared_ptr<string> eventType_ {};
-    // The maximum number of entries to return in a request. You can use this parameter and NextToken to implement paging.
-    // 
-    // >  A maximum of 100 entries can be returned in a request.
+    // The maximum number of entries to return per page. You can use this parameter together with NextToken to paginate query results. >Notice: The maximum number of entries returned per page cannot exceed 100.
     shared_ptr<int32_t> limit_ {};
-    // The name of the event rule that is matched.
+    // The name of the matched rule.
     shared_ptr<string> matchedRule_ {};
-    // If you configure Limit and excess return values exist, this parameter is returned.
+    // The pagination token. If you specify Limit and more results are available, this token is returned.
     shared_ptr<string> nextToken_ {};
-    // The beginning of the time range to query event traces. Unit: milliseconds.
+    // The start time of the time range to retrieve events. Unit: milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};
+    // The subject of the event.
     shared_ptr<string> subject_ {};
   };
 

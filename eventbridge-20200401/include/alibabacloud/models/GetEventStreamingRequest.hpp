@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The name of the event stream whose details you want to query.
+    // The name of the event stream.
     // 
     // This parameter is required.
     shared_ptr<string> eventStreamingName_ {};

@@ -66,13 +66,17 @@ namespace Models
 
 
   protected:
-    // The returned response code. The value Success indicates that the request is successful.
+    // The return code of the API operation:
+    // 
+    // Success: indicates success.    
+    // 
+    // Other values: indicate error codes. For more information about error codes, see Error codes.
     shared_ptr<string> code_ {};
-    // The returned error message.
+    // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation is successful. Valid values: true and false.
+    // Indicates whether the operation is successful. A value of true indicates success.
     shared_ptr<bool> success_ {};
   };
 

@@ -14,9 +14,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const DeleteEventStreamingRequest& obj) { 
       DARABONBA_PTR_TO_JSON(EventStreamingName, eventStreamingName_);
+      DARABONBA_PTR_TO_JSON(Force, force_);
     };
     friend void from_json(const Darabonba::Json& j, DeleteEventStreamingRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(EventStreamingName, eventStreamingName_);
+      DARABONBA_PTR_FROM_JSON(Force, force_);
     };
     DeleteEventStreamingRequest() = default ;
     DeleteEventStreamingRequest(const DeleteEventStreamingRequest &) = default ;
@@ -29,7 +31,8 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->eventStreamingName_ == nullptr; };
+    virtual bool empty() const override { return this->eventStreamingName_ == nullptr
+        && this->force_ == nullptr; };
     // eventStreamingName Field Functions 
     bool hasEventStreamingName() const { return this->eventStreamingName_ != nullptr;};
     void deleteEventStreamingName() { this->eventStreamingName_ = nullptr;};
@@ -37,11 +40,20 @@ namespace Models
     inline DeleteEventStreamingRequest& setEventStreamingName(string eventStreamingName) { DARABONBA_PTR_SET_VALUE(eventStreamingName_, eventStreamingName) };
 
 
+    // force Field Functions 
+    bool hasForce() const { return this->force_ != nullptr;};
+    void deleteForce() { this->force_ = nullptr;};
+    inline bool getForce() const { DARABONBA_PTR_GET_DEFAULT(force_, false) };
+    inline DeleteEventStreamingRequest& setForce(bool force) { DARABONBA_PTR_SET_VALUE(force_, force) };
+
+
   protected:
-    // The name of the event stream that you want to delete.
+    // The name of the event stream to delete.
     // 
     // This parameter is required.
     shared_ptr<string> eventStreamingName_ {};
+    // Specifies whether to force delete the event stream. If Settings is true, deletion interception based on system label is ignored. Default value: false.
+    shared_ptr<bool> force_ {};
   };
 
   } // namespace Models

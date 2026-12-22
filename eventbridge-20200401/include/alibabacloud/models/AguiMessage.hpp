@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Content, content_);
       DARABONBA_PTR_TO_JSON(Id, id_);
       DARABONBA_PTR_TO_JSON(Metadata, metadata_);
+      DARABONBA_PTR_TO_JSON(Reasoning, reasoning_);
       DARABONBA_PTR_TO_JSON(Role, role_);
       DARABONBA_PTR_TO_JSON(ToolCallId, toolCallId_);
       DARABONBA_PTR_TO_JSON(ToolCalls, toolCalls_);
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Content, content_);
       DARABONBA_PTR_FROM_JSON(Id, id_);
       DARABONBA_PTR_FROM_JSON(Metadata, metadata_);
+      DARABONBA_PTR_FROM_JSON(Reasoning, reasoning_);
       DARABONBA_PTR_FROM_JSON(Role, role_);
       DARABONBA_PTR_FROM_JSON(ToolCallId, toolCallId_);
       DARABONBA_PTR_FROM_JSON(ToolCalls, toolCalls_);
@@ -101,7 +103,9 @@ namespace Models
 
 
       protected:
+        // The parameters of the tool invocation method.
         shared_ptr<string> arguments_ {};
+        // The name of the tool invocation method.
         shared_ptr<string> name_ {};
       };
 
@@ -131,8 +135,11 @@ namespace Models
 
 
     protected:
+      // The tool invocation method.
       shared_ptr<ToolCalls::Function> function_ {};
+      // The tool invocation ID.
       shared_ptr<string> id_ {};
+      // The tool invocation type.
       shared_ptr<string> type_ {};
     };
 
@@ -193,7 +200,9 @@ namespace Models
 
 
       protected:
+        // The name of the extended data.
         shared_ptr<string> name_ {};
+        // The type of the extended data.
         shared_ptr<string> type_ {};
       };
 
@@ -208,11 +217,13 @@ namespace Models
 
 
     protected:
+      // The extended data.
       shared_ptr<Metadata::Attachments> attachments_ {};
     };
 
     virtual bool empty() const override { return this->content_ == nullptr
-        && this->id_ == nullptr && this->metadata_ == nullptr && this->role_ == nullptr && this->toolCallId_ == nullptr && this->toolCalls_ == nullptr; };
+        && this->id_ == nullptr && this->metadata_ == nullptr && this->reasoning_ == nullptr && this->role_ == nullptr && this->toolCallId_ == nullptr
+        && this->toolCalls_ == nullptr; };
     // content Field Functions 
     bool hasContent() const { return this->content_ != nullptr;};
     void deleteContent() { this->content_ = nullptr;};
@@ -234,6 +245,13 @@ namespace Models
     inline AguiMessage::Metadata getMetadata() { DARABONBA_PTR_GET(metadata_, AguiMessage::Metadata) };
     inline AguiMessage& setMetadata(const AguiMessage::Metadata & metadata) { DARABONBA_PTR_SET_VALUE(metadata_, metadata) };
     inline AguiMessage& setMetadata(AguiMessage::Metadata && metadata) { DARABONBA_PTR_SET_RVALUE(metadata_, metadata) };
+
+
+    // reasoning Field Functions 
+    bool hasReasoning() const { return this->reasoning_ != nullptr;};
+    void deleteReasoning() { this->reasoning_ = nullptr;};
+    inline string getReasoning() const { DARABONBA_PTR_GET_DEFAULT(reasoning_, "") };
+    inline AguiMessage& setReasoning(string reasoning) { DARABONBA_PTR_SET_VALUE(reasoning_, reasoning) };
 
 
     // role Field Functions 
@@ -260,11 +278,19 @@ namespace Models
 
 
   protected:
+    // The text content of the message.
     shared_ptr<string> content_ {};
+    // The unique identifier of the message.
     shared_ptr<string> id_ {};
+    // The extended metadata.
     shared_ptr<AguiMessage::Metadata> metadata_ {};
+    // The reasoning content.
+    shared_ptr<string> reasoning_ {};
+    // The role of the message.
     shared_ptr<string> role_ {};
+    // The associated tool invocation ID.
     shared_ptr<string> toolCallId_ {};
+    // The tool invocation list.
     shared_ptr<vector<AguiMessage::ToolCalls>> toolCalls_ {};
   };
 

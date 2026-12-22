@@ -82,7 +82,9 @@ namespace Models
 
 
     protected:
+      // The number of days to retain cold data in low-cost archive storage.
       shared_ptr<int32_t> coldTTL_ {};
+      // The number of days to retain hot data in high-performance query storage.
       shared_ptr<int32_t> hotTTL_ {};
     };
 
@@ -133,8 +135,11 @@ namespace Models
 
 
     protected:
+      // The comment of the column.
       shared_ptr<string> comment_ {};
+      // The name of the column.
       shared_ptr<string> name_ {};
+      // The data type of the column.
       shared_ptr<string> type_ {};
     };
 
@@ -202,13 +207,21 @@ namespace Models
 
 
   protected:
+    // The name of the data catalog to which the table belongs.
     shared_ptr<string> catalog_ {};
+    // The column definitions of the table. Each column includes the name, data type, and comment.
     shared_ptr<vector<Table::Columns>> columns_ {};
+    // The comment of the table.
     shared_ptr<string> comment_ {};
+    // The creation time of the table. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createTime_ {};
+    // The unique name of the event table.
     shared_ptr<string> name_ {};
+    // The name of the namespace to which the table belongs.
     shared_ptr<string> namespace_ {};
+    // The data retention policy. This includes the retention periods for hot and cold data in days.
     shared_ptr<Table::RetentionPolicy> retentionPolicy_ {};
+    // The last update time of the table. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> updateTime_ {};
   };
 

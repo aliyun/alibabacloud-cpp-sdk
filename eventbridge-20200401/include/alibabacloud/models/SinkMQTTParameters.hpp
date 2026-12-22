@@ -84,8 +84,11 @@ namespace Models
 
 
     protected:
+      // The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from event content), and TEMPLATE (template).
       shared_ptr<string> form_ {};
+      // The template string used to format the parameter value. This parameter is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The source content of the parameter value specified by Form. When Form is set to CONSTANT, this value is the content.
       shared_ptr<string> value_ {};
     };
 
@@ -136,8 +139,11 @@ namespace Models
 
 
     protected:
+      // The method used to generate the message content.
       shared_ptr<string> form_ {};
+      // The template string used to format the parameter value. This parameter is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The source content of the parameter value specified by Form. When Form is set to CONSTANT, this value is the content.
       shared_ptr<string> value_ {};
     };
 
@@ -188,8 +194,11 @@ namespace Models
 
 
     protected:
+      // The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from event content), and TEMPLATE (template).
       shared_ptr<string> form_ {};
+      // The template string used to format the parameter value. This parameter is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The source content of the parameter value specified by Form. When Form is set to CONSTANT, this value is the content.
       shared_ptr<string> value_ {};
     };
 
@@ -237,10 +246,15 @@ namespace Models
 
 
   protected:
+    // The ID of the destination MQTT instance.
     shared_ptr<string> instanceId_ {};
+    // The user properties.
     shared_ptr<SinkMQTTParameters::Mqtt5UserProperty> mqtt5UserProperty_ {};
+    // The parent topic of the destination MQTT instance.
     shared_ptr<string> parentTopic_ {};
+    // The message payload.
     shared_ptr<SinkMQTTParameters::Payload> payload_ {};
+    // The subtopic name.
     shared_ptr<SinkMQTTParameters::SubTopic> subTopic_ {};
   };
 

@@ -160,7 +160,7 @@ namespace Models
   protected:
     // The description of the event source.
     shared_ptr<string> description_ {};
-    // The event bus with which the event source is associated.
+    // The name of the associated event bus.
     // 
     // This parameter is required.
     shared_ptr<string> eventBusName_ {};
@@ -168,26 +168,27 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> eventSourceName_ {};
-    // The configurations of the external data source.
+    // The external datasource config.
     shared_ptr<string> externalSourceConfigShrink_ {};
     // The type of the external data source.
     shared_ptr<string> externalSourceType_ {};
     // Specifies whether to connect to an external data source.
     shared_ptr<bool> linkedExternalSource_ {};
-    // The parameters that are configured if the event source is HTTP events.
+    // The request parameter SourceHttpEventParameters.
     shared_ptr<string> sourceHttpEventParametersShrink_ {};
-    // The parameters that are configured if the event source is Message Queue for Apache Kafka.
+    // The request parameter SourceKafkaParameters.
     shared_ptr<string> sourceKafkaParametersShrink_ {};
-    // The parameters that are configured if the event source is Message Service (MNS).
+    // The parameters for the Simple Message Queue (formerly MNS) event source.
     shared_ptr<string> sourceMNSParametersShrink_ {};
+    // The parameters for the OSS event source.
     shared_ptr<string> sourceOSSEventParametersShrink_ {};
-    // The parameters that are configured if the event source is Message Queue for RabbitMQ.
+    // The request parameter SourceRabbitMQParameters.
     shared_ptr<string> sourceRabbitMQParametersShrink_ {};
-    // The parameters that are configured if the event source is Message Queue for Apache RocketMQ.
+    // The request parameter SourceRocketMQParameters.
     shared_ptr<string> sourceRocketMQParametersShrink_ {};
-    // SourceSLSParameters
+    // The parameters for the Simple Log Service event source.
     shared_ptr<string> sourceSLSParametersShrink_ {};
-    // The parameters that are configured if you specify scheduled events as the event source.
+    // The request parameter SourceScheduledEventParameters.
     shared_ptr<string> sourceScheduledEventParametersShrink_ {};
   };
 

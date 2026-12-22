@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The parameters that are configured if you specify MySQL as the event source.
+    // The parameters for the MySQL source.
     shared_ptr<string> sourceMySQLParametersShrink_ {};
   };
 

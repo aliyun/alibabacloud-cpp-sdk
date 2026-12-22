@@ -70,6 +70,8 @@ namespace Models
           DARABONBA_PTR_TO_JSON(GmtCreate, gmtCreate_);
           DARABONBA_PTR_TO_JSON(Id, id_);
           DARABONBA_PTR_TO_JSON(NetworkParameters, networkParameters_);
+          DARABONBA_ANY_TO_JSON(Parameters, parameters_);
+          DARABONBA_PTR_TO_JSON(Type, type_);
         };
         friend void from_json(const Darabonba::Json& j, Connections& obj) { 
           DARABONBA_PTR_FROM_JSON(AuthParameters, authParameters_);
@@ -78,6 +80,8 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(GmtCreate, gmtCreate_);
           DARABONBA_PTR_FROM_JSON(Id, id_);
           DARABONBA_PTR_FROM_JSON(NetworkParameters, networkParameters_);
+          DARABONBA_ANY_FROM_JSON(Parameters, parameters_);
+          DARABONBA_PTR_FROM_JSON(Type, type_);
         };
         Connections() = default ;
         Connections(const Connections &) = default ;
@@ -146,8 +150,10 @@ namespace Models
 
 
         protected:
-          // *   PublicNetwork: the Internet.
-          // *   PrivateNetwork: virtual private cloud (VPC).
+          // The network type. Valid values:
+          // 
+          // - PublicNetwork: public network.
+          // - PrivateNetwork: virtual private cloud (VPC).
           shared_ptr<string> networkType_ {};
           // The security group ID.
           shared_ptr<string> securityGroupId_ {};
@@ -277,11 +283,11 @@ namespace Models
 
 
               protected:
-                // Indicates whether authentication is enabled.
+                // Indicates whether the value is a secret.
                 shared_ptr<string> isValueSecret_ {};
-                // The key of the request path.
+                // The key of the URI of the request path parameter.
                 shared_ptr<string> key_ {};
-                // The value of the request path.
+                // The value of the URI of the request path parameter.
                 shared_ptr<string> value_ {};
               };
 
@@ -332,11 +338,11 @@ namespace Models
 
 
               protected:
-                // Indicates whether authentication is enabled.
+                // Indicates whether the value is a secret.
                 shared_ptr<string> isValueSecret_ {};
-                // The key of the request header.
+                // The key of the header parameter.
                 shared_ptr<string> key_ {};
-                // The value of the request header.
+                // The value of the header parameter.
                 shared_ptr<string> value_ {};
               };
 
@@ -387,11 +393,11 @@ namespace Models
 
 
               protected:
-                // Indicates whether authentication is enabled.
+                // Indicates whether the value is a secret.
                 shared_ptr<string> isValueSecret_ {};
-                // The key of the request body.
+                // The key of the body request parameter.
                 shared_ptr<string> key_ {};
-                // The value of the request body.
+                // The value of the body request parameter.
                 shared_ptr<string> value_ {};
               };
 
@@ -425,11 +431,11 @@ namespace Models
 
 
             protected:
-              // The parameters that are configured for the request.
+              // The list of request parameter data structures for the body.
               shared_ptr<vector<OAuthHttpParameters::BodyParameters>> bodyParameters_ {};
-              // The parameters that are returned for the request header.
+              // The list of header parameter data structures.
               shared_ptr<vector<OAuthHttpParameters::HeaderParameters>> headerParameters_ {};
-              // The parameters that are returned for the request path.
+              // The data structure of the URI of the request path parameters.
               shared_ptr<vector<OAuthHttpParameters::QueryStringParameters>> queryStringParameters_ {};
             };
 
@@ -473,7 +479,7 @@ namespace Models
             protected:
               // The client ID.
               shared_ptr<string> clientID_ {};
-              // The AccessKey secret of the client.
+              // The client secret of the application.
               shared_ptr<string> clientSecret_ {};
             };
 
@@ -512,17 +518,17 @@ namespace Models
 
 
           protected:
-            // The endpoint that is used to obtain the OAuth token.
+            // The endpoint for obtaining the OAuth token.
             shared_ptr<string> authorizationEndpoint_ {};
-            // The parameters that are returned for the client.
+            // The data structure of client parameters.
             shared_ptr<OAuthParameters::ClientParameters> clientParameters_ {};
-            // The HTTP request method. Valid values:
+            // The HTTP method. Valid values:
             // 
-            // *   GET
-            // *   POST
-            // *   HEAD
+            // - GET
+            // - POST
+            // - HEAD
             shared_ptr<string> httpMethod_ {};
-            // The request parameters of OAuth authentication.
+            // The request parameters for OAuth authentication.
             shared_ptr<OAuthParameters::OAuthHttpParameters> OAuthHttpParameters_ {};
           };
 
@@ -608,7 +614,7 @@ namespace Models
 
 
           protected:
-            // The key of the API key.
+            // The key name of the API key.
             shared_ptr<string> apiKeyName_ {};
             // The value of the API key.
             shared_ptr<string> apiKeyValue_ {};
@@ -651,22 +657,25 @@ namespace Models
 
 
         protected:
-          // The parameters that are returned for API key authentication.
+          // The data structure of the API key.
           shared_ptr<AuthParameters::ApiKeyAuthParameters> apiKeyAuthParameters_ {};
-          // The authentication method. Valid values:
+          // The authentication type. Valid values:
           // 
-          // *   BASIC_AUTH: basic authentication.
-          // *   API_KEY_AUTH: API key authentication.
-          // *   OAUTH_AUTH: OAuth authentication.
+          // - BASIC: BASIC_AUTH
+          // 
+          // - API KEY: API_KEY_AUTH
+          // 
+          // - OAUTH: OAUTH_AUTH
           shared_ptr<string> authorizationType_ {};
-          // The parameters that are returned for basic authentication.
+          // The data structure of basic authentication.
           shared_ptr<AuthParameters::BasicAuthParameters> basicAuthParameters_ {};
-          // The parameters that are returned for OAuth authentication.
+          // The data structure of OAuth request parameters.
           shared_ptr<AuthParameters::OAuthParameters> OAuthParameters_ {};
         };
 
         virtual bool empty() const override { return this->authParameters_ == nullptr
-        && this->connectionName_ == nullptr && this->description_ == nullptr && this->gmtCreate_ == nullptr && this->id_ == nullptr && this->networkParameters_ == nullptr; };
+        && this->connectionName_ == nullptr && this->description_ == nullptr && this->gmtCreate_ == nullptr && this->id_ == nullptr && this->networkParameters_ == nullptr
+        && this->parameters_ == nullptr && this->type_ == nullptr; };
         // authParameters Field Functions 
         bool hasAuthParameters() const { return this->authParameters_ != nullptr;};
         void deleteAuthParameters() { this->authParameters_ = nullptr;};
@@ -713,19 +722,39 @@ namespace Models
         inline Connections& setNetworkParameters(Connections::NetworkParameters && networkParameters) { DARABONBA_PTR_SET_RVALUE(networkParameters_, networkParameters) };
 
 
+        // parameters Field Functions 
+        bool hasParameters() const { return this->parameters_ != nullptr;};
+        void deleteParameters() { this->parameters_ = nullptr;};
+        inline         const Darabonba::Json & getParameters() const { DARABONBA_GET(parameters_) };
+        Darabonba::Json & getParameters() { DARABONBA_GET(parameters_) };
+        inline Connections& setParameters(const Darabonba::Json & parameters) { DARABONBA_SET_VALUE(parameters_, parameters) };
+        inline Connections& setParameters(Darabonba::Json && parameters) { DARABONBA_SET_RVALUE(parameters_, parameters) };
+
+
+        // type Field Functions 
+        bool hasType() const { return this->type_ != nullptr;};
+        void deleteType() { this->type_ = nullptr;};
+        inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+        inline Connections& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
       protected:
-        // The parameters that are returned for authentication.
+        // The authentication data structure.
         shared_ptr<Connections::AuthParameters> authParameters_ {};
-        // The connection name.
+        // The name of the connection configuration.
         shared_ptr<string> connectionName_ {};
-        // The connection description.
+        // The description of the connection configuration.
         shared_ptr<string> description_ {};
-        // The time when the connection was created.
+        // The timestamp when the data source was created.
         shared_ptr<int64_t> gmtCreate_ {};
-        // The ID of the connection.
+        // The ID of the connection configuration.
         shared_ptr<int64_t> id_ {};
-        // The parameters that are returned for the network.
+        // The data structure of network configurations.
         shared_ptr<Connections::NetworkParameters> networkParameters_ {};
+        // The data source connection parameters (JSON object). Returned only for data source type connections. This field is empty for Http type connections. For field definitions, refer to the ParamsSchema returned by GetConnectionType.
+        Darabonba::Json parameters_ {};
+        // The connection type. Valid values: Http, MySQL, PostgreSQL, Elasticsearch, OSS_TABLES, SLS, OTS, MaxCompute, MongoDB, Redis, SQLServer, ClickHouse, Oracle, Hive, Iceberg, lakehouse.
+        shared_ptr<string> type_ {};
       };
 
       virtual bool empty() const override { return this->connections_ == nullptr
@@ -761,13 +790,13 @@ namespace Models
 
 
     protected:
-      // The connections.
+      // The list of connection configurations.
       shared_ptr<vector<Data::Connections>> connections_ {};
-      // The number of entries returned per page.
+      // The page size.
       shared_ptr<float> maxResults_ {};
-      // If excess return values exist, this parameter is returned.
+      // If there are additional entries to return, NextToken is included in the response.
       shared_ptr<string> nextToken_ {};
-      // The total number of entries returned.
+      // The total number of entries.
       shared_ptr<float> total_ {};
     };
 
@@ -804,13 +833,13 @@ namespace Models
 
 
   protected:
-    // The HTTP status code. The value Success indicates that the request is successful.
+    // The API status or POP error code. Valid values: Success: The request was successful.
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The list of connection configurations.
     shared_ptr<ListConnectionsResponseBody::Data> data_ {};
-    // The message returned.
+    // The returned message.
     shared_ptr<string> message_ {};
-    // The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use the ID to troubleshoot issues.
+    // The common parameter. The request ID. Each request has a unique ID, which is active for troubleshooting and locating issues.
     shared_ptr<string> requestId_ {};
   };
 

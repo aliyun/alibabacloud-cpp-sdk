@@ -84,8 +84,11 @@ namespace Models
 
 
     protected:
+      // The template form.
       shared_ptr<string> form_ {};
+      // The template.
       shared_ptr<string> template_ {};
+      // The template value.
       shared_ptr<string> value_ {};
     };
 
@@ -129,10 +132,15 @@ namespace Models
 
 
   protected:
+    // The API key for Model Studio.
     shared_ptr<string> apiKey_ {};
+    // The application ID.
     shared_ptr<string> applicationId_ {};
+    // The prompt.
     shared_ptr<BaiLianAgentTransformParameters::Prompt> prompt_ {};
+    // The throttling limit in requests per minute.
     shared_ptr<int64_t> requestPerMinute_ {};
+    // The throttling limit in tokens per minute.
     shared_ptr<int64_t> tokenPerMinute_ {};
   };
 

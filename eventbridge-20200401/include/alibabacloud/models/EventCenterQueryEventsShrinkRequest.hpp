@@ -72,9 +72,9 @@ namespace Models
     shared_ptr<string> bodyShrink_ {};
     // The name of the event bus.
     shared_ptr<string> busName_ {};
-    // The number of entries per page. Valid values: 0 to 10000. Default value: 100.
+    // The maximum number of results to return. Valid values: 0 to 10000. Default value: 100.
     shared_ptr<int32_t> maxResults_ {};
-    // 用来标记当前开始读取的位置。置空表示从头开始。
+    // The token used to retrieve the next page of results.
     shared_ptr<string> nextToken_ {};
   };
 

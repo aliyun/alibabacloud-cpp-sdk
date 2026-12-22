@@ -42,6 +42,7 @@ namespace Models
 
 
   protected:
+    // Column data for each row.
     shared_ptr<vector<Column>> columns_ {};
   };
 

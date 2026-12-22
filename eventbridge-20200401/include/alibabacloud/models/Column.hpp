@@ -66,9 +66,13 @@ namespace Models
 
 
   protected:
+    // Whether the value is NULL. When true, it should be treated as NULL.
     shared_ptr<bool> isNull_ {};
+    // Column name.
     shared_ptr<string> name_ {};
+    // Column type.
     shared_ptr<string> type_ {};
+    // Column value.
     shared_ptr<string> value_ {};
   };
 

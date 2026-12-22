@@ -121,15 +121,25 @@ namespace Models
 
 
   protected:
+    // The endpoint of the ApsaraMQ for RabbitMQ cluster.
     shared_ptr<string> endpoint_ {};
+    // The ID of the ApsaraMQ for RabbitMQ instance.
     shared_ptr<string> instanceId_ {};
+    // The type of the ApsaraMQ for RabbitMQ instance.
     shared_ptr<string> instanceType_ {};
+    // The network type used to connect to the ApsaraMQ for RabbitMQ instance.
     shared_ptr<string> networkType_ {};
+    // The password used to connect to the ApsaraMQ for RabbitMQ cluster.
     shared_ptr<string> password_ {};
+    // The ID of the security group to which the servers of the ApsaraMQ for RabbitMQ cluster belong.
     shared_ptr<string> securityGroupId_ {};
+    // The username used to connect to the ApsaraMQ for RabbitMQ cluster.
     shared_ptr<string> username_ {};
+    // The IDs of the vSwitches in the VPC where the ApsaraMQ for RabbitMQ cluster is deployed.
     shared_ptr<string> vSwitchIds_ {};
+    // The name of the virtual host (vhost) in the ApsaraMQ for RabbitMQ cluster.
     shared_ptr<string> virtualHostName_ {};
+    // The ID of the VPC where the ApsaraMQ for RabbitMQ cluster is deployed.
     shared_ptr<string> vpcId_ {};
   };
 

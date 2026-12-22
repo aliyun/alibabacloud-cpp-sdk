@@ -38,6 +38,7 @@ namespace Models
 
 
   protected:
+    // The MySQL source parameters.
     shared_ptr<string> sourceMySQLParametersShrink_ {};
   };
 

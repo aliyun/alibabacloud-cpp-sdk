@@ -68,7 +68,9 @@ namespace Models
 
 
     protected:
+      // ARN of the associated data
       shared_ptr<string> arn_ {};
+      // Data type
       shared_ptr<string> mimeType_ {};
     };
 
@@ -83,6 +85,7 @@ namespace Models
 
 
   protected:
+    // Associated data
     shared_ptr<vector<Metadata::Attachments>> attachments_ {};
   };
 

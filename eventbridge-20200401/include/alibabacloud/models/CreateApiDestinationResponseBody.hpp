@@ -100,9 +100,9 @@ namespace Models
 
 
   protected:
-    // The returned response code. The value Success indicates that the request is successful.
+    // The API status code or POP error code. Valid values: Success: The call is successful.
     shared_ptr<string> code_ {};
-    // The data returned if the API destination is created.
+    // The data structure returned when the API destination is successfully created.
     shared_ptr<CreateApiDestinationResponseBody::Date> date_ {};
     // The returned message.
     shared_ptr<string> message_ {};

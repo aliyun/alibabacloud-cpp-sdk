@@ -1,0 +1,154 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_LISTLUMADOCUMENTSRESPONSEBODY_HPP_
+#define ALIBABACLOUD_MODELS_LISTLUMADOCUMENTSRESPONSEBODY_HPP_
+#include <darabonba/Core.hpp>
+#include <vector>
+#include <alibabacloud/models/KnowledgeBaseDocument.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace Eventbridge20200401
+{
+namespace Models
+{
+  class ListLumaDocumentsResponseBody : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const ListLumaDocumentsResponseBody& obj) { 
+      DARABONBA_PTR_TO_JSON(Code, code_);
+      DARABONBA_PTR_TO_JSON(Data, data_);
+      DARABONBA_PTR_TO_JSON(Message, message_);
+      DARABONBA_PTR_TO_JSON(RequestId, requestId_);
+      DARABONBA_PTR_TO_JSON(Success, success_);
+    };
+    friend void from_json(const Darabonba::Json& j, ListLumaDocumentsResponseBody& obj) { 
+      DARABONBA_PTR_FROM_JSON(Code, code_);
+      DARABONBA_PTR_FROM_JSON(Data, data_);
+      DARABONBA_PTR_FROM_JSON(Message, message_);
+      DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
+      DARABONBA_PTR_FROM_JSON(Success, success_);
+    };
+    ListLumaDocumentsResponseBody() = default ;
+    ListLumaDocumentsResponseBody(const ListLumaDocumentsResponseBody &) = default ;
+    ListLumaDocumentsResponseBody(ListLumaDocumentsResponseBody &&) = default ;
+    ListLumaDocumentsResponseBody(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~ListLumaDocumentsResponseBody() = default ;
+    ListLumaDocumentsResponseBody& operator=(const ListLumaDocumentsResponseBody &) = default ;
+    ListLumaDocumentsResponseBody& operator=(ListLumaDocumentsResponseBody &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    class Data : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(Documents, documents_);
+        DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
+        DARABONBA_PTR_TO_JSON(TotalCount, totalCount_);
+      };
+      friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(Documents, documents_);
+        DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
+        DARABONBA_PTR_FROM_JSON(TotalCount, totalCount_);
+      };
+      Data() = default ;
+      Data(const Data &) = default ;
+      Data(Data &&) = default ;
+      Data(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~Data() = default ;
+      Data& operator=(const Data &) = default ;
+      Data& operator=(Data &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->documents_ == nullptr
+        && this->nextToken_ == nullptr && this->totalCount_ == nullptr; };
+      // documents Field Functions 
+      bool hasDocuments() const { return this->documents_ != nullptr;};
+      void deleteDocuments() { this->documents_ = nullptr;};
+      inline const vector<KnowledgeBaseDocument> & getDocuments() const { DARABONBA_PTR_GET_CONST(documents_, vector<KnowledgeBaseDocument>) };
+      inline vector<KnowledgeBaseDocument> getDocuments() { DARABONBA_PTR_GET(documents_, vector<KnowledgeBaseDocument>) };
+      inline Data& setDocuments(const vector<KnowledgeBaseDocument> & documents) { DARABONBA_PTR_SET_VALUE(documents_, documents) };
+      inline Data& setDocuments(vector<KnowledgeBaseDocument> && documents) { DARABONBA_PTR_SET_RVALUE(documents_, documents) };
+
+
+      // nextToken Field Functions 
+      bool hasNextToken() const { return this->nextToken_ != nullptr;};
+      void deleteNextToken() { this->nextToken_ = nullptr;};
+      inline string getNextToken() const { DARABONBA_PTR_GET_DEFAULT(nextToken_, "") };
+      inline Data& setNextToken(string nextToken) { DARABONBA_PTR_SET_VALUE(nextToken_, nextToken) };
+
+
+      // totalCount Field Functions 
+      bool hasTotalCount() const { return this->totalCount_ != nullptr;};
+      void deleteTotalCount() { this->totalCount_ = nullptr;};
+      inline int32_t getTotalCount() const { DARABONBA_PTR_GET_DEFAULT(totalCount_, 0) };
+      inline Data& setTotalCount(int32_t totalCount) { DARABONBA_PTR_SET_VALUE(totalCount_, totalCount) };
+
+
+    protected:
+      // The list of document entries.
+      shared_ptr<vector<KnowledgeBaseDocument>> documents_ {};
+      // The pagination token for the next page. This is an opaque string. Pass this value as the NextToken parameter in the next request to retrieve the next page. An empty value indicates that no more data is available.
+      shared_ptr<string> nextToken_ {};
+      // The total number of documents that match the filter conditions.
+      shared_ptr<int32_t> totalCount_ {};
+    };
+
+    virtual bool empty() const override { return this->code_ == nullptr
+        && this->data_ == nullptr && this->message_ == nullptr && this->requestId_ == nullptr && this->success_ == nullptr; };
+    // code Field Functions 
+    bool hasCode() const { return this->code_ != nullptr;};
+    void deleteCode() { this->code_ = nullptr;};
+    inline string getCode() const { DARABONBA_PTR_GET_DEFAULT(code_, "") };
+    inline ListLumaDocumentsResponseBody& setCode(string code) { DARABONBA_PTR_SET_VALUE(code_, code) };
+
+
+    // data Field Functions 
+    bool hasData() const { return this->data_ != nullptr;};
+    void deleteData() { this->data_ = nullptr;};
+    inline const ListLumaDocumentsResponseBody::Data & getData() const { DARABONBA_PTR_GET_CONST(data_, ListLumaDocumentsResponseBody::Data) };
+    inline ListLumaDocumentsResponseBody::Data getData() { DARABONBA_PTR_GET(data_, ListLumaDocumentsResponseBody::Data) };
+    inline ListLumaDocumentsResponseBody& setData(const ListLumaDocumentsResponseBody::Data & data) { DARABONBA_PTR_SET_VALUE(data_, data) };
+    inline ListLumaDocumentsResponseBody& setData(ListLumaDocumentsResponseBody::Data && data) { DARABONBA_PTR_SET_RVALUE(data_, data) };
+
+
+    // message Field Functions 
+    bool hasMessage() const { return this->message_ != nullptr;};
+    void deleteMessage() { this->message_ = nullptr;};
+    inline string getMessage() const { DARABONBA_PTR_GET_DEFAULT(message_, "") };
+    inline ListLumaDocumentsResponseBody& setMessage(string message) { DARABONBA_PTR_SET_VALUE(message_, message) };
+
+
+    // requestId Field Functions 
+    bool hasRequestId() const { return this->requestId_ != nullptr;};
+    void deleteRequestId() { this->requestId_ = nullptr;};
+    inline string getRequestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
+    inline ListLumaDocumentsResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
+
+
+    // success Field Functions 
+    bool hasSuccess() const { return this->success_ != nullptr;};
+    void deleteSuccess() { this->success_ = nullptr;};
+    inline bool getSuccess() const { DARABONBA_PTR_GET_DEFAULT(success_, false) };
+    inline ListLumaDocumentsResponseBody& setSuccess(bool success) { DARABONBA_PTR_SET_VALUE(success_, success) };
+
+
+  protected:
+    // The response code. A value of Success indicates that the call succeeds. If the call fails, a specific error code is returned.
+    shared_ptr<string> code_ {};
+    // The document list result, which contains document entries and pagination information.
+    shared_ptr<ListLumaDocumentsResponseBody::Data> data_ {};
+    // The message returned by the operation. The value is Operation success if the call succeeds, or a specific error description if the call fails.
+    shared_ptr<string> message_ {};
+    // The unique ID of the request. You can use this ID for troubleshooting and when you submit a ticket.
+    shared_ptr<string> requestId_ {};
+    // Indicates whether the call is successful. A value of true indicates that the call succeeds.
+    shared_ptr<bool> success_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace Eventbridge20200401
+#endif

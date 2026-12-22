@@ -80,8 +80,11 @@ namespace Models
 
 
     protected:
+      // The method used to generate the input data. JSONPATH indicates that data is extracted from the event by using JSONPath.
       shared_ptr<string> form_ {};
+      // The template used to build the input data. This parameter is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The source content of the input data. If Form is set to JSONPATH, specify a JSONPath expression.
       shared_ptr<string> value_ {};
     };
 
@@ -111,8 +114,11 @@ namespace Models
 
 
   protected:
+    // The API key used to call the Model Studio embedding model service.
     shared_ptr<string> apiKey_ {};
+    // The input data to be vectorized and its transformation method.
     shared_ptr<EmbeddingTransformParameters::EmbeddingData> embeddingData_ {};
+    // The name of the model used to generate embeddings.
     shared_ptr<string> embeddingModel_ {};
   };
 

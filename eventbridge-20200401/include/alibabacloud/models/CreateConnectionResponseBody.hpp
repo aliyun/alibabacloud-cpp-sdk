@@ -63,7 +63,7 @@ namespace Models
 
 
     protected:
-      // The connection name.
+      // The name of the connection configuration.
       shared_ptr<string> connectionName_ {};
     };
 
@@ -100,13 +100,13 @@ namespace Models
 
 
   protected:
-    // The returned response code. The value Success indicates that the request is successful.
+    // The status code or POP error code. A value of Success indicates that the request is successful.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<CreateConnectionResponseBody::Data> data_ {};
-    // The returned message. If the request is successful, success is returned. If the request failed, an error code is returned.
+    // The additional information. If the request is successful, success is returned. If the request fails, a specific error code is returned.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

@@ -90,11 +90,12 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> eventBusName_ {};
-    // The event targets.
+    // The list of event targets.
     shared_ptr<string> eventTargetsShrink_ {};
-    // The event pattern, in JSON format. Valid values: stringEqual and stringExpression. You can specify up to five expressions in the map data structure in each field.
-    // 
-    // You can specify up to five expressions in the map data structure in each field.
+    // The event pattern in JSON format. Valid values:
+    // stringEqual mode.
+    // stringExpression mode.
+    // Up to 5 expressions are supported for each field (map structure).
     // 
     // This parameter is required.
     shared_ptr<string> filterPattern_ {};
@@ -102,7 +103,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> ruleName_ {};
-    // The status of the event rule. Valid values: ENABLE: enables the event rule. It is the default status of the event rule. DISABLE: disables the event rule.
+    // The status of the rule. Valid values:
+    // ENABLE: The rule is enabled. This is the default status.
+    // DISABLE: The rule is disabled.
     shared_ptr<string> status_ {};
   };
 

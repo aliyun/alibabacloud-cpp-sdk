@@ -68,11 +68,11 @@ namespace Models
   protected:
     // The name of the event bus.
     shared_ptr<string> eventBusName_ {};
-    // The maximum number of entries to be returned in a call. You can use this parameter and NextToken to implement paging. Note: Up to 100 entries can be returned in a call.
+    // The maximum number of entries to return per request. You can use this parameter with NextToken to paginate results. The maximum value is 100.
     shared_ptr<int32_t> limit_ {};
-    // The name of the event source.
+    // The prefix of the event source name.
     shared_ptr<string> namePrefix_ {};
-    // If you configure Limit and excess return values exist, this parameter is returned.
+    // The token returned when Limit is specified and additional results are available.
     shared_ptr<string> nextToken_ {};
   };
 

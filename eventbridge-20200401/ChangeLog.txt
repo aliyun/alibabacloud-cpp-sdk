@@ -1,3 +1,311 @@
+2026-12-22 Version: 7.0.0
+- Support API AskLuma.
+- Support API CreateAgent.
+- Support API CreateKnowledgeBase.
+- Support API CreateNamespace.
+- Support API CreateTable.
+- Support API DeleteAgent.
+- Support API DeleteEventAnalysisJob.
+- Support API DeleteEventHouseRuntime.
+- Support API DeleteKnowledgeBase.
+- Support API DeleteNamespace.
+- Support API DeleteTable.
+- Support API GenerateAgentDataSemantics.
+- Support API GetAgent.
+- Support API GetAgentDataSemantics.
+- Support API GetCatalog.
+- Support API GetChunk.
+- Support API GetDocument.
+- Support API GetDocumentDownloadUrl.
+- Support API GetEventHouseRuntime.
+- Support API GetGenerateAgentDataSemanticsProgress.
+- Support API GetKnowledgeBase.
+- Support API GetLumaCatalog.
+- Support API GetLumaChunk.
+- Support API GetLumaDocument.
+- Support API GetLumaDocumentDownloadUrl.
+- Support API GetLumaKnowledgeBase.
+- Support API GetLumaNamespace.
+- Support API GetLumaTable.
+- Support API GetNamespace.
+- Support API GetTable.
+- Support API ListAgents.
+- Support API ListCatalogs.
+- Support API ListChunks.
+- Support API ListDocuments.
+- Support API ListEventHouseRuntimes.
+- Support API ListKnowledgeBases.
+- Support API ListLumaCatalogs.
+- Support API ListLumaChunks.
+- Support API ListLumaDocuments.
+- Support API ListLumaKnowledgeBases.
+- Support API ListLumaNamespaces.
+- Support API ListLumaTables.
+- Support API ListNamespaces.
+- Support API ListTables.
+- Support API PollAskResult.
+- Support API PutEvents.
+- Support API QueryAskLumaLog.
+- Support API QueryEventHouse.
+- Support API QueryEventHouseWithTimeRange.
+- Support API QueryLumaWithSQL.
+- Support API QueryWithSQL.
+- Support API SaveAgentDataSemantics.
+- Support API SearchKnowledgeBase.
+- Support API SearchLumaKnowledgeBase.
+- Support API UpdateAgent.
+- Support API UpdateEventHouseRuntime.
+- Support API UpdateKnowledgeBase.
+- Support API UpdateNamespace.
+- Support API UpdateTable.
+- Update API CreateConnection: add request parameters Parameters.
+- Update API CreateConnection: add request parameters Type.
+- Update API CreateEventBus: add request parameters ResourceGroupId.
+- Update API CreateEventBus: add request parameters Tags.
+- Update API CreateEventStreaming: add request parameters Metadata.
+- Update API CreateEventStreaming: add request parameters ResourceGroupId.
+- Update API CreateEventStreaming: add request parameters Sink.SinkAgentCoreKnowledgeBaseParameters.
+- Update API CreateEventStreaming: add request parameters Sink.SinkAgentMQKnowledgeBaseParameters.
+- Update API CreateEventStreaming: add request parameters Sink.SinkAgentRunParameters.
+- Update API CreateEventStreaming: add request parameters Sink.SinkApiDestinationParameters.
+- Update API CreateEventStreaming: add request parameters Sink.SinkEventHouseParameters.
+- Update API CreateEventStreaming: add request parameters Sink.SinkHttpsParameters.
+- Update API CreateEventStreaming: add request parameters Sink.SinkKnowledgeBaseParameters.
+- Update API CreateEventStreaming: add request parameters Sink.SinkLingqueKnowledgeBaseParameters.
+- Update API CreateEventStreaming: add request parameters Sink.SinkMQTTParameters.
+- Update API CreateEventStreaming: add request parameters Sink.SinkOSSParameters.
+- Update API CreateEventStreaming: add request parameters Sink.SinkRabbitMQMetaParameters.
+- Update API CreateEventStreaming: add request parameters Sink.SinkRabbitMQMsgSyncParameters.
+- Update API CreateEventStreaming: add request parameters Sink.SinkApacheKafkaParameters.CompressionType.
+- Update API CreateEventStreaming: add request parameters Sink.SinkApacheKafkaParameters.DynamicTopic.
+- Update API CreateEventStreaming: add request parameters Sink.SinkApacheKafkaParameters.SslKeyPassword.
+- Update API CreateEventStreaming: add request parameters Sink.SinkApacheKafkaParameters.SslKeystoreCertificateChain.
+- Update API CreateEventStreaming: add request parameters Sink.SinkApacheKafkaParameters.SslKeystoreKey.
+- Update API CreateEventStreaming: add request parameters Sink.SinkApacheKafkaParameters.SslTruststoreCertificates.
+- Update API CreateEventStreaming: add request parameters Sink.SinkKafkaParameters.CompressionType.
+- Update API CreateEventStreaming: add request parameters Sink.SinkKafkaParameters.DynamicTopic.
+- Update API CreateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsCaCertId.
+- Update API CreateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsClientCertId.
+- Update API CreateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsEnabled.
+- Update API CreateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsProtocols.
+- Update API CreateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsRoleName.
+- Update API CreateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsVerifyHostname.
+- Update API CreateEventStreaming: add request parameters Sink.SinkRabbitMQParameters.NetworkType.
+- Update API CreateEventStreaming: add request parameters Sink.SinkRabbitMQParameters.SecurityGroupId.
+- Update API CreateEventStreaming: add request parameters Sink.SinkRabbitMQParameters.VSwitchIds.
+- Update API CreateEventStreaming: add request parameters Sink.SinkRabbitMQParameters.VpcId.
+- Update API CreateEventStreaming: add request parameters Source.SourceDingTalkDocsParameters.
+- Update API CreateEventStreaming: add request parameters Source.SourceFeiShuDocsParameters.
+- Update API CreateEventStreaming: add request parameters Source.SourceJDBCParameters.
+- Update API CreateEventStreaming: add request parameters Source.SourcePostgreSQLParameters.
+- Update API CreateEventStreaming: add request parameters Source.SourceRabbitMQMetaParameters.
+- Update API CreateEventStreaming: add request parameters Source.SourceRabbitMQMsgSyncParameters.
+- Update API CreateEventStreaming: add request parameters Source.SourceApacheKafkaParameters.SslKeyPassword.
+- Update API CreateEventStreaming: add request parameters Source.SourceApacheKafkaParameters.SslKeystoreCertificateChain.
+- Update API CreateEventStreaming: add request parameters Source.SourceApacheKafkaParameters.SslKeystoreKey.
+- Update API CreateEventStreaming: add request parameters Source.SourceApacheKafkaParameters.SslTruststoreCertificates.
+- Update API CreateEventStreaming: add request parameters Source.SourceMQTTParameters.NetworkType.
+- Update API CreateEventStreaming: add request parameters Source.SourceMQTTParameters.SecurityGroupId.
+- Update API CreateEventStreaming: add request parameters Source.SourceMQTTParameters.VSwitchIds.
+- Update API CreateEventStreaming: add request parameters Source.SourceMQTTParameters.VpcId.
+- Update API CreateEventStreaming: add request parameters Source.SourceOSSParameters.FileExtensions.
+- Update API CreateEventStreaming: add request parameters Source.SourceRabbitMQParameters.NetworkType.
+- Update API CreateEventStreaming: add request parameters Source.SourceRabbitMQParameters.SecurityGroupId.
+- Update API CreateEventStreaming: add request parameters Source.SourceRabbitMQParameters.VSwitchIds.
+- Update API CreateEventStreaming: add request parameters Source.SourceRabbitMQParameters.VpcId.
+- Update API CreateEventStreaming: add request parameters Transforms.$.AiChunkTransformParameters.
+- Update API CreateEventStreaming: add request parameters Transforms.$.AiClassifyTransformParameters.
+- Update API CreateEventStreaming: add request parameters Transforms.$.AiEmbedTransformParameters.
+- Update API CreateEventStreaming: add request parameters Transforms.$.AiExtractTransformParameters.
+- Update API CreateEventStreaming: add request parameters Transforms.$.AiFilterTransformParameters.
+- Update API CreateEventStreaming: add request parameters Transforms.$.AiPrepSearchTransformParameters.
+- Update API CreateEventStreaming: add request parameters Transforms.$.AiRedactTransformParameters.
+- Update API CreateEventStreaming: add request parameters Transforms.$.AiSentimentAnalysisTransformParameters.
+- Update API CreateEventStreaming: add request parameters Transforms.$.AiSummarizeTransformParameters.
+- Update API CreateEventStreaming: add request parameters Transforms.$.AiTranslateTransformParameters.
+- Update API CreateEventStreaming: add request parameters Transforms.$.BaiLianAgentTransformParameters.
+- Update API CreateEventStreaming: add request parameters Transforms.$.DashScopeTransformParameters.
+- Update API CreateEventStreaming: add request parameters Transforms.$.EmbeddingTransformParameters.
+- Update API CreateEventStreaming: update request parameters Sink.SinkDashVectorParameters.DashVectorSchemaParameters' type has changed.
+- Update API CreateEventStreaming: delete request parameters Sink.SinkDashVectorParameters.DashVectorSchemaParameters.
+- Update API DeleteEventStreaming: add request parameters Force.
+- Update API GetConnection: add response parameters Body.Data.Connections.$.Parameters.
+- Update API GetConnection: add response parameters Body.Data.Connections.$.Type.
+- Update API GetEventBus: add response parameters Body.Data.ResourceGroupId.
+- Update API GetEventBus: add response parameters Body.Data.Tags.
+- Update API GetEventStreaming: add response parameters Body.Data.Metadata.
+- Update API GetEventStreaming: add response parameters Body.Data.ResourceGroupId.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkAgentCoreKnowledgeBaseParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkAgentMQKnowledgeBaseParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkAgentRunParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkApiDestinationParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkHttpsParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkKnowledgeBaseParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkLingqueKnowledgeBaseParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkMQTTParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkOSSParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkRabbitMQMetaParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkRabbitMQMsgSyncParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkApacheKafkaParameters.CompressionType.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkApacheKafkaParameters.DynamicTopic.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkApacheKafkaParameters.SslKeyPassword.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkApacheKafkaParameters.SslKeystoreCertificateChain.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkApacheKafkaParameters.SslKeystoreKey.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkApacheKafkaParameters.SslTruststoreCertificates.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkKafkaParameters.CompressionType.
+- Update API GetEventStreaming: add response parameters Body.Data.Sink.SinkKafkaParameters.DynamicTopic.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceDingTalkDocsParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceFeiShuDocsParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceJDBCParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourcePostgreSQLParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceRabbitMQMetaParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceRabbitMQMsgSyncParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceApacheKafkaParameters.SslKeyPassword.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceApacheKafkaParameters.SslKeystoreCertificateChain.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceApacheKafkaParameters.SslKeystoreKey.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceApacheKafkaParameters.SslTruststoreCertificates.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceMQTTParameters.NetworkType.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceMQTTParameters.SecurityGroupId.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceMQTTParameters.VSwitchIds.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceMQTTParameters.VpcId.
+- Update API GetEventStreaming: add response parameters Body.Data.Source.SourceOSSParameters.FileExtensions.
+- Update API GetEventStreaming: add response parameters Body.Data.Transforms.$.AiChunkTransformParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Transforms.$.AiClassifyTransformParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Transforms.$.AiEmbedTransformParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Transforms.$.AiExtractTransformParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Transforms.$.AiFilterTransformParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Transforms.$.AiPrepSearchTransformParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Transforms.$.AiRedactTransformParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Transforms.$.AiSentimentAnalysisTransformParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Transforms.$.AiSummarizeTransformParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Transforms.$.AiTranslateTransformParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Transforms.$.BaiLianAgentTransformParameters.
+- Update API GetEventStreaming: add response parameters Body.Data.Transforms.$.DashScopeTransformParameters.
+- Update API GetEventStreaming: update response parameters Body.Data.Sink.SinkDashVectorParameters.DashVectorSchemaParameters' type has changed.
+- Update API GetEventStreaming: delete response parameters Body.Data.Sink.SinkDashVectorParameters.DashVectorSchemaParameters.
+- Update API ListConnections: add request parameters ExcludeType.
+- Update API ListConnections: add request parameters Type.
+- Update API ListConnections: add response parameters Body.Data.Connections.$.Parameters.
+- Update API ListConnections: add response parameters Body.Data.Connections.$.Type.
+- Update API ListEventBuses: add request parameters ResourceGroupId.
+- Update API ListEventBuses: add response parameters Body.Data.EventBuses.$.ResourceGroupId.
+- Update API ListEventBuses: add response parameters Body.Data.EventBuses.$.Tags.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Metadata.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.ResourceGroupId.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkAgentCoreKnowledgeBaseParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkAgentMQKnowledgeBaseParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkAgentRunParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkApiDestinationParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkEventHouseParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkHttpsParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkKnowledgeBaseParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkLingqueKnowledgeBaseParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkMQTTParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkOSSParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkRabbitMQMetaParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkRabbitMQMsgSyncParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkKafkaParameters.CompressionType.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Sink.SinkKafkaParameters.DynamicTopic.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Source.SourceDingTalkDocsParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Source.SourceFeiShuDocsParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Source.SourceJDBCParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Source.SourcePostgreSQLParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Source.SourceRabbitMQMetaParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Source.SourceRabbitMQMsgSyncParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Source.SourceMQTTParameters.NetworkType.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Source.SourceMQTTParameters.SecurityGroupId.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Source.SourceMQTTParameters.VSwitchIds.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Source.SourceMQTTParameters.VpcId.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Source.SourceOSSParameters.FileExtensions.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Transforms.$.AiChunkTransformParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Transforms.$.AiClassifyTransformParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Transforms.$.AiEmbedTransformParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Transforms.$.AiExtractTransformParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Transforms.$.AiFilterTransformParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Transforms.$.AiPrepSearchTransformParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Transforms.$.AiRedactTransformParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Transforms.$.AiSentimentAnalysisTransformParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Transforms.$.AiSummarizeTransformParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Transforms.$.AiTranslateTransformParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Transforms.$.BaiLianAgentTransformParameters.
+- Update API ListEventStreamings: add response parameters Body.Data.EventStreamings.$.Transforms.$.DashScopeTransformParameters.
+- Update API ListEventStreamings: delete response parameters Body.Data.EventStreamings.$.Sink.SinkApacheKafkaParameters.
+- Update API ListEventStreamings: update response parameters Body.Data.EventStreamings.$.Sink.SinkDashVectorParameters.DashVectorSchemaParameters' type has changed.
+- Update API ListEventStreamings: delete response parameters Body.Data.EventStreamings.$.Sink.SinkDashVectorParameters.DashVectorSchemaParameters.
+- Update API ListEventStreamings: delete response parameters Body.Data.EventStreamings.$.Sink.SinkDataWorksTriggerParameters.
+- Update API ListEventStreamings: delete response parameters Body.Data.EventStreamings.$.Source.SourceApacheKafkaParameters.
+- Update API QueryTracedEvents: add request parameters Subject.
+- Update API TestEventSourceConfig: add request parameters SourceMySQLParameters.AllowedCIDRs.
+- Update API TestEventSourceConfig: add request parameters SourceMySQLParameters.SnapshotMode.
+- Update API UpdateConnection: add request parameters Parameters.
+- Update API UpdateConnection: add request parameters Type.
+- Update API UpdateEventBus: add request parameters Tags.
+- Update API UpdateEventStreaming: add request parameters Metadata.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkAgentCoreKnowledgeBaseParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkAgentMQKnowledgeBaseParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkAgentRunParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkApiDestinationParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkEventHouseParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkHttpsParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkKnowledgeBaseParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkLingqueKnowledgeBaseParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkMQTTParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkOSSParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkRabbitMQMetaParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkRabbitMQMsgSyncParameters.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkApacheKafkaParameters.CompressionType.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkApacheKafkaParameters.DynamicTopic.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkApacheKafkaParameters.SslKeyPassword.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkApacheKafkaParameters.SslKeystoreCertificateChain.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkApacheKafkaParameters.SslKeystoreKey.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkApacheKafkaParameters.SslTruststoreCertificates.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkKafkaParameters.CompressionType.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkKafkaParameters.DynamicTopic.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsCaCertId.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsClientCertId.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsEnabled.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsProtocols.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsRoleName.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkPrometheusParameters.TlsVerifyHostname.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkRabbitMQParameters.NetworkType.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkRabbitMQParameters.SecurityGroupId.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkRabbitMQParameters.VSwitchIds.
+- Update API UpdateEventStreaming: add request parameters Sink.SinkRabbitMQParameters.VpcId.
+- Update API UpdateEventStreaming: add request parameters Source.SourceDingTalkDocsParameters.
+- Update API UpdateEventStreaming: add request parameters Source.SourceFeiShuDocsParameters.
+- Update API UpdateEventStreaming: add request parameters Source.SourceJDBCParameters.
+- Update API UpdateEventStreaming: add request parameters Source.SourcePostgreSQLParameters.
+- Update API UpdateEventStreaming: add request parameters Source.SourceRabbitMQMetaParameters.
+- Update API UpdateEventStreaming: add request parameters Source.SourceRabbitMQMsgSyncParameters.
+- Update API UpdateEventStreaming: add request parameters Source.SourceApacheKafkaParameters.SslKeyPassword.
+- Update API UpdateEventStreaming: add request parameters Source.SourceApacheKafkaParameters.SslKeystoreCertificateChain.
+- Update API UpdateEventStreaming: add request parameters Source.SourceApacheKafkaParameters.SslKeystoreKey.
+- Update API UpdateEventStreaming: add request parameters Source.SourceApacheKafkaParameters.SslTruststoreCertificates.
+- Update API UpdateEventStreaming: add request parameters Source.SourceMQTTParameters.NetworkType.
+- Update API UpdateEventStreaming: add request parameters Source.SourceMQTTParameters.SecurityGroupId.
+- Update API UpdateEventStreaming: add request parameters Source.SourceMQTTParameters.VSwitchIds.
+- Update API UpdateEventStreaming: add request parameters Source.SourceMQTTParameters.VpcId.
+- Update API UpdateEventStreaming: add request parameters Source.SourceOSSParameters.FileExtensions.
+- Update API UpdateEventStreaming: add request parameters Source.SourceRabbitMQParameters.NetworkType.
+- Update API UpdateEventStreaming: add request parameters Source.SourceRabbitMQParameters.SecurityGroupId.
+- Update API UpdateEventStreaming: add request parameters Source.SourceRabbitMQParameters.VSwitchIds.
+- Update API UpdateEventStreaming: add request parameters Source.SourceRabbitMQParameters.VpcId.
+- Update API UpdateEventStreaming: add request parameters Transforms.$.AiChunkTransformParameters.
+- Update API UpdateEventStreaming: add request parameters Transforms.$.AiClassifyTransformParameters.
+- Update API UpdateEventStreaming: add request parameters Transforms.$.AiEmbedTransformParameters.
+- Update API UpdateEventStreaming: add request parameters Transforms.$.AiExtractTransformParameters.
+- Update API UpdateEventStreaming: add request parameters Transforms.$.AiFilterTransformParameters.
+- Update API UpdateEventStreaming: add request parameters Transforms.$.AiPrepSearchTransformParameters.
+- Update API UpdateEventStreaming: add request parameters Transforms.$.AiRedactTransformParameters.
+- Update API UpdateEventStreaming: add request parameters Transforms.$.AiSentimentAnalysisTransformParameters.
+- Update API UpdateEventStreaming: add request parameters Transforms.$.AiSummarizeTransformParameters.
+- Update API UpdateEventStreaming: add request parameters Transforms.$.AiTranslateTransformParameters.
+- Update API UpdateEventStreaming: add request parameters Transforms.$.BaiLianAgentTransformParameters.
+- Update API UpdateEventStreaming: add request parameters Transforms.$.DashScopeTransformParameters.
+- Update API UpdateEventStreaming: update request parameters Sink.SinkDashVectorParameters.DashVectorSchemaParameters' type has changed.
+- Update API UpdateEventStreaming: delete request parameters Sink.SinkDashVectorParameters.DashVectorSchemaParameters.
+
+
 2026-03-31 Version: 6.0.0
 - Update API CreateEventStreaming: add request parameters Sink.SinkApiDestinationParameters.
 - Update API CreateEventStreaming: add request parameters Sink.SinkEventHouseParameters.

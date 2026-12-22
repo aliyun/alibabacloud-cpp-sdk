@@ -2,11 +2,13 @@
 #include <alibabacloud/Eventbridge20200401.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
 using namespace AlibabaCloud::OpenApi::Utils::Models;
@@ -17,7 +19,38 @@ namespace Eventbridge20200401
 {
 
 AlibabaCloud::Eventbridge20200401::Client::Client(Config &config): OpenApiClient(config){
-  this->_endpointRule = "";
+  this->_productId = "eventbridge";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
+  this->_endpointRule = "regional";
+  this->_endpointMap = json({
+    {"cn-wulanchabu" , "eventbridge-console.cn-wulanchabu.aliyuncs.com"},
+    {"cn-beijing" , "eventbridge-console.cn-beijing.aliyuncs.com"},
+    {"cn-qingdao" , "eventbridge-console.cn-qingdao.aliyuncs.com"},
+    {"cn-shanghai" , "eventbridge-console.cn-shanghai.aliyuncs.com"},
+    {"cn-hongkong" , "eventbridge-console.cn-hongkong.aliyuncs.com"},
+    {"cn-heyuan" , "eventbridge-console.cn-heyuan.aliyuncs.com"},
+    {"cn-zhangjiakou" , "eventbridge-console.cn-zhangjiakou.aliyuncs.com"},
+    {"cn-shenzhen" , "eventbridge-console.cn-shenzhen.aliyuncs.com"},
+    {"ap-northeast-2" , "eventbridge-console.ap-northeast-2.aliyuncs.com"},
+    {"ap-northeast-1" , "eventbridge-console.ap-northeast-1.aliyuncs.com"},
+    {"cn-chengdu" , "eventbridge-console.cn-chengdu.aliyuncs.com"},
+    {"cn-guangzhou" , "eventbridge-console.cn-guangzhou.aliyuncs.com"},
+    {"ap-southeast-1" , "eventbridge-console.ap-southeast-1.aliyuncs.com"},
+    {"ap-southeast-3" , "eventbridge-console.ap-southeast-3.aliyuncs.com"},
+    {"cn-huhehaote" , "eventbridge-console.cn-huhehaote.aliyuncs.com"},
+    {"ap-southeast-5" , "eventbridge-console.ap-southeast-5.aliyuncs.com"},
+    {"ap-southeast-6" , "eventbridge-console.ap-southeast-6.aliyuncs.com"},
+    {"ap-southeast-7" , "eventbridge-console.ap-southeast-7.aliyuncs.com"},
+    {"cn-hangzhou" , "eventbridge-console.cn-hangzhou.aliyuncs.com"},
+    {"us-east-1" , "eventbridge-console.us-east-1.aliyuncs.com"},
+    {"eu-west-1" , "eventbridge-console.eu-west-1.aliyuncs.com"},
+    {"us-west-1" , "eventbridge-console.us-west-1.aliyuncs.com"},
+    {"eu-central-1" , "eventbridge-console.eu-central-1.aliyuncs.com"},
+    {"cn-shenzhen-finance-1" , "eventbridge-console.cn-shenzhen-finance-1.aliyuncs.com"},
+    {"cn-beijing-finance-1" , "eventbridge-console.cn-beijing-finance-1.aliyuncs.com"},
+    {"cn-shanghai-finance-1" , "eventbridge-console.cn-shanghai-finance-1.aliyuncs.com"}
+  }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("eventbridge", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
 }
@@ -36,7 +69,63 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Checks whether a service-linked role is created for an Alibaba Cloud account.
+ * @summary Performs a natural language query.
+ *
+ * @param request AskLumaRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AskLumaResponse
+ */
+AskLumaResponse Client::askLumaWithOptions(const AskLumaRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasConversationId()) {
+    body["ConversationId"] = request.getConversationId();
+  }
+
+  if (!!request.hasMaxRows()) {
+    body["MaxRows"] = request.getMaxRows();
+  }
+
+  if (!!request.hasQuestion()) {
+    body["Question"] = request.getQuestion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "AskLuma"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AskLumaResponse>();
+}
+
+/**
+ * @summary Performs a natural language query.
+ *
+ * @param request AskLumaRequest
+ * @return AskLumaResponse
+ */
+AskLumaResponse Client::askLuma(const AskLumaRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return askLumaWithOptions(request, runtime);
+}
+
+/**
+ * @summary Checks whether the account has service-linked role authorization.
+ *
+ * @description Checks whether a service-linked role exists based on the name of the service-linked role.
  *
  * @param request CheckServiceLinkedRoleForProductRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -67,7 +156,9 @@ CheckServiceLinkedRoleForProductResponse Client::checkServiceLinkedRoleForProduc
 }
 
 /**
- * @summary Checks whether a service-linked role is created for an Alibaba Cloud account.
+ * @summary Checks whether the account has service-linked role authorization.
+ *
+ * @description Checks whether a service-linked role exists based on the name of the service-linked role.
  *
  * @param request CheckServiceLinkedRoleForProductRequest
  * @return CheckServiceLinkedRoleForProductResponse
@@ -78,9 +169,69 @@ CheckServiceLinkedRoleForProductResponse Client::checkServiceLinkedRoleForProduc
 }
 
 /**
- * @summary Creates an API destination.
+ * @summary Creates a custom agent.
  *
- * @description You can call this API operation to create an API destination.
+ * @param tmpReq CreateAgentRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateAgentResponse
+ */
+CreateAgentResponse Client::createAgentWithOptions(const CreateAgentRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateAgentShrinkRequest request = CreateAgentShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasMetadata()) {
+    request.setMetadataShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getMetadata(), "Metadata", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasDescription()) {
+    body["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasMetadataShrink()) {
+    body["Metadata"] = request.getMetadataShrink();
+  }
+
+  if (!!request.hasName()) {
+    body["Name"] = request.getName();
+  }
+
+  if (!!request.hasPrompt()) {
+    body["Prompt"] = request.getPrompt();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "CreateAgent"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateAgentResponse>();
+}
+
+/**
+ * @summary Creates a custom agent.
+ *
+ * @param request CreateAgentRequest
+ * @return CreateAgentResponse
+ */
+CreateAgentResponse Client::createAgent(const CreateAgentRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createAgentWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates API destination information.
+ *
+ * @description Creates API destination information.
  *
  * @param tmpReq CreateApiDestinationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -129,9 +280,9 @@ CreateApiDestinationResponse Client::createApiDestinationWithOptions(const Creat
 }
 
 /**
- * @summary Creates an API destination.
+ * @summary Creates API destination information.
  *
- * @description You can call this API operation to create an API destination.
+ * @description Creates API destination information.
  *
  * @param request CreateApiDestinationRequest
  * @return CreateApiDestinationResponse
@@ -142,9 +293,9 @@ CreateApiDestinationResponse Client::createApiDestination(const CreateApiDestina
 }
 
 /**
- * @summary Creates a connection.
+ * @summary Creates a connection configuration.
  *
- * @description You can call this API operation to create a connection.
+ * @description Creates a connection configuration.
  *
  * @param tmpReq CreateConnectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -162,6 +313,10 @@ CreateConnectionResponse Client::createConnectionWithOptions(const CreateConnect
     request.setNetworkParametersShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getNetworkParameters(), "NetworkParameters", "json"));
   }
 
+  if (!!tmpReq.hasParameters()) {
+    request.setParametersShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getParameters(), "Parameters", "json"));
+  }
+
   json query = {};
   if (!!request.hasAuthParametersShrink()) {
     query["AuthParameters"] = request.getAuthParametersShrink();
@@ -177,6 +332,14 @@ CreateConnectionResponse Client::createConnectionWithOptions(const CreateConnect
 
   if (!!request.hasNetworkParametersShrink()) {
     query["NetworkParameters"] = request.getNetworkParametersShrink();
+  }
+
+  if (!!request.hasParametersShrink()) {
+    query["Parameters"] = request.getParametersShrink();
+  }
+
+  if (!!request.hasType()) {
+    query["Type"] = request.getType();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -197,9 +360,9 @@ CreateConnectionResponse Client::createConnectionWithOptions(const CreateConnect
 }
 
 /**
- * @summary Creates a connection.
+ * @summary Creates a connection configuration.
  *
- * @description You can call this API operation to create a connection.
+ * @description Creates a connection configuration.
  *
  * @param request CreateConnectionRequest
  * @return CreateConnectionResponse
@@ -229,9 +392,19 @@ CreateEventBusResponse Client::createEventBusWithOptions(const CreateEventBusReq
     query["EventBusName"] = request.getEventBusName();
   }
 
+  if (!!request.hasResourceGroupId()) {
+    query["ResourceGroupId"] = request.getResourceGroupId();
+  }
+
+  json body = {};
+  if (!!request.hasTags()) {
+    body["Tags"] = request.getTags();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
   Params params = Params(json({
     {"action" , "CreateEventBus"},
     {"version" , "2020-04-01"},
@@ -260,9 +433,9 @@ CreateEventBusResponse Client::createEventBus(const CreateEventBusRequest &reque
 }
 
 /**
- * @summary Creates an event source.
+ * @summary Creates an external event source.
  *
- * @description You can call this operation to create an event source.
+ * @description Creates an external event source.
  *
  * @param tmpReq CreateEventSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -383,9 +556,9 @@ CreateEventSourceResponse Client::createEventSourceWithOptions(const CreateEvent
 }
 
 /**
- * @summary Creates an event source.
+ * @summary Creates an external event source.
  *
- * @description You can call this operation to create an event source.
+ * @description Creates an external event source.
  *
  * @param request CreateEventSourceRequest
  * @return CreateEventSourceResponse
@@ -398,7 +571,7 @@ CreateEventSourceResponse Client::createEventSource(const CreateEventSourceReque
 /**
  * @summary Creates an event stream.
  *
- * @description You can call this API operation to create an event stream.
+ * @description Creates an event stream.
  *
  * @param tmpReq CreateEventStreamingRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -424,17 +597,26 @@ CreateEventStreamingResponse Client::createEventStreamingWithOptions(const Creat
     request.setTransformsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getTransforms(), "Transforms", "json"));
   }
 
+  json query = {};
+  if (!!request.hasEventStreamingName()) {
+    query["EventStreamingName"] = request.getEventStreamingName();
+  }
+
+  if (!!request.hasResourceGroupId()) {
+    query["ResourceGroupId"] = request.getResourceGroupId();
+  }
+
   json body = {};
   if (!!request.hasDescription()) {
     body["Description"] = request.getDescription();
   }
 
-  if (!!request.hasEventStreamingName()) {
-    body["EventStreamingName"] = request.getEventStreamingName();
-  }
-
   if (!!request.hasFilterPattern()) {
     body["FilterPattern"] = request.getFilterPattern();
+  }
+
+  if (!!request.hasMetadata()) {
+    body["Metadata"] = request.getMetadata();
   }
 
   if (!!request.hasRunOptionsShrink()) {
@@ -458,8 +640,9 @@ CreateEventStreamingResponse Client::createEventStreamingWithOptions(const Creat
   }
 
   OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
     {"body" , Utils::Utils::parseToMap(body)}
-  }).get<map<string, json>>());
+  }));
   Params params = Params(json({
     {"action" , "CreateEventStreaming"},
     {"version" , "2020-04-01"},
@@ -477,7 +660,7 @@ CreateEventStreamingResponse Client::createEventStreamingWithOptions(const Creat
 /**
  * @summary Creates an event stream.
  *
- * @description You can call this API operation to create an event stream.
+ * @description Creates an event stream.
  *
  * @param request CreateEventStreamingRequest
  * @return CreateEventStreamingResponse
@@ -488,9 +671,153 @@ CreateEventStreamingResponse Client::createEventStreaming(const CreateEventStrea
 }
 
 /**
+ * @summary Creates a knowledge base.
+ *
+ * @param tmpReq CreateKnowledgeBaseRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateKnowledgeBaseResponse
+ */
+CreateKnowledgeBaseResponse Client::createKnowledgeBaseWithOptions(const CreateKnowledgeBaseRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateKnowledgeBaseShrinkRequest request = CreateKnowledgeBaseShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasChunkConfiguration()) {
+    request.setChunkConfigurationShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getChunkConfiguration(), "ChunkConfiguration", "json"));
+  }
+
+  if (!!tmpReq.hasMetadataSchema()) {
+    request.setMetadataSchemaShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getMetadataSchema(), "MetadataSchema", "json"));
+  }
+
+  if (!!tmpReq.hasSearchConfiguration()) {
+    request.setSearchConfigurationShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSearchConfiguration(), "SearchConfiguration", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasChunkConfigurationShrink()) {
+    query["ChunkConfiguration"] = request.getChunkConfigurationShrink();
+  }
+
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasEmbeddingDimension()) {
+    query["EmbeddingDimension"] = request.getEmbeddingDimension();
+  }
+
+  if (!!request.hasEmbeddingModel()) {
+    query["EmbeddingModel"] = request.getEmbeddingModel();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    query["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasMetadataSchemaShrink()) {
+    query["MetadataSchema"] = request.getMetadataSchemaShrink();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasSearchConfigurationShrink()) {
+    query["SearchConfiguration"] = request.getSearchConfigurationShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateKnowledgeBase"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateKnowledgeBaseResponse>();
+}
+
+/**
+ * @summary Creates a knowledge base.
+ *
+ * @param request CreateKnowledgeBaseRequest
+ * @return CreateKnowledgeBaseResponse
+ */
+CreateKnowledgeBaseResponse Client::createKnowledgeBase(const CreateKnowledgeBaseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createKnowledgeBaseWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates a namespace.
+ *
+ * @param request CreateNamespaceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateNamespaceResponse
+ */
+CreateNamespaceResponse Client::createNamespaceWithOptions(const CreateNamespaceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasComment()) {
+    query["Comment"] = request.getComment();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  json body = {};
+  if (!!request.hasClientToken()) {
+    body["ClientToken"] = request.getClientToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateNamespace"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateNamespaceResponse>();
+}
+
+/**
+ * @summary Creates a namespace.
+ *
+ * @param request CreateNamespaceRequest
+ * @return CreateNamespaceResponse
+ */
+CreateNamespaceResponse Client::createNamespace(const CreateNamespaceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createNamespaceWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates an event rule.
  *
- * @description You can call this API operation to create an event rule.
+ * @description Creates an event rule.
  *
  * @param tmpReq CreateRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -549,7 +876,7 @@ CreateRuleResponse Client::createRuleWithOptions(const CreateRuleRequest &tmpReq
 /**
  * @summary Creates an event rule.
  *
- * @description You can call this API operation to create an event rule.
+ * @description Creates an event rule.
  *
  * @param request CreateRuleRequest
  * @return CreateRuleResponse
@@ -560,9 +887,9 @@ CreateRuleResponse Client::createRule(const CreateRuleRequest &request) {
 }
 
 /**
- * @summary Creates a service-linked role for your cloud service.
+ * @summary Creates a service-linked role based on the service-linked role name associated with a product.
  *
- * @description You can call this API operation to create a service-linked role for your cloud service.
+ * @description Creates a service-linked role based on the service-linked role name associated with a product.
  *
  * @param request CreateServiceLinkedRoleForProductRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -593,9 +920,9 @@ CreateServiceLinkedRoleForProductResponse Client::createServiceLinkedRoleForProd
 }
 
 /**
- * @summary Creates a service-linked role for your cloud service.
+ * @summary Creates a service-linked role based on the service-linked role name associated with a product.
  *
- * @description You can call this API operation to create a service-linked role for your cloud service.
+ * @description Creates a service-linked role based on the service-linked role name associated with a product.
  *
  * @param request CreateServiceLinkedRoleForProductRequest
  * @return CreateServiceLinkedRoleForProductResponse
@@ -606,9 +933,131 @@ CreateServiceLinkedRoleForProductResponse Client::createServiceLinkedRoleForProd
 }
 
 /**
+ * @summary Creates a data catalog.
+ *
+ * @description Creates an event target under a specified rule.
+ *
+ * @param tmpReq CreateTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateTableResponse
+ */
+CreateTableResponse Client::createTableWithOptions(const CreateTableRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateTableShrinkRequest request = CreateTableShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasColumns()) {
+    request.setColumnsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getColumns(), "Columns", "json"));
+  }
+
+  if (!!tmpReq.hasRetentionPolicy()) {
+    request.setRetentionPolicyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRetentionPolicy(), "RetentionPolicy", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasColumnsShrink()) {
+    query["Columns"] = request.getColumnsShrink();
+  }
+
+  if (!!request.hasComment()) {
+    query["Comment"] = request.getComment();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasRetentionPolicyShrink()) {
+    query["RetentionPolicy"] = request.getRetentionPolicyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateTable"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateTableResponse>();
+}
+
+/**
+ * @summary Creates a data catalog.
+ *
+ * @description Creates an event target under a specified rule.
+ *
+ * @param request CreateTableRequest
+ * @return CreateTableResponse
+ */
+CreateTableResponse Client::createTable(const CreateTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createTableWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a custom agent.
+ *
+ * @param request DeleteAgentRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteAgentResponse
+ */
+DeleteAgentResponse Client::deleteAgentWithOptions(const DeleteAgentRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasName()) {
+    body["Name"] = request.getName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "DeleteAgent"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteAgentResponse>();
+}
+
+/**
+ * @summary Deletes a custom agent.
+ *
+ * @param request DeleteAgentRequest
+ * @return DeleteAgentResponse
+ */
+DeleteAgentResponse Client::deleteAgent(const DeleteAgentRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteAgentWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes an API destination.
  *
- * @description You can call this API operation to delete an API destination.
+ * @description Deletes a specified API destination.
  *
  * @param request DeleteApiDestinationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -641,7 +1090,7 @@ DeleteApiDestinationResponse Client::deleteApiDestinationWithOptions(const Delet
 /**
  * @summary Deletes an API destination.
  *
- * @description You can call this API operation to delete an API destination.
+ * @description Deletes a specified API destination.
  *
  * @param request DeleteApiDestinationRequest
  * @return DeleteApiDestinationResponse
@@ -652,9 +1101,9 @@ DeleteApiDestinationResponse Client::deleteApiDestination(const DeleteApiDestina
 }
 
 /**
- * @summary Deletes a connection.
+ * @summary Deletes the specified connection configuration.
  *
- * @description You can call this API operation to delete a connection.
+ * @description Deletes the specified connection configuration.
  *
  * @param request DeleteConnectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -685,9 +1134,9 @@ DeleteConnectionResponse Client::deleteConnectionWithOptions(const DeleteConnect
 }
 
 /**
- * @summary Deletes a connection.
+ * @summary Deletes the specified connection configuration.
  *
- * @description You can call this API operation to delete a connection.
+ * @description Deletes the specified connection configuration.
  *
  * @param request DeleteConnectionRequest
  * @return DeleteConnectionResponse
@@ -698,9 +1147,57 @@ DeleteConnectionResponse Client::deleteConnection(const DeleteConnectionRequest 
 }
 
 /**
+ * @summary Deletes a data integration job.
+ *
+ * @param tmpReq DeleteEventAnalysisJobRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteEventAnalysisJobResponse
+ */
+DeleteEventAnalysisJobResponse Client::deleteEventAnalysisJobWithOptions(const DeleteEventAnalysisJobRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  DeleteEventAnalysisJobShrinkRequest request = DeleteEventAnalysisJobShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasSourceResource()) {
+    request.setSourceResourceShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSourceResource(), "SourceResource", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasSourceResourceShrink()) {
+    body["SourceResource"] = request.getSourceResourceShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "DeleteEventAnalysisJob"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteEventAnalysisJobResponse>();
+}
+
+/**
+ * @summary Deletes a data integration job.
+ *
+ * @param request DeleteEventAnalysisJobRequest
+ * @return DeleteEventAnalysisJobResponse
+ */
+DeleteEventAnalysisJobResponse Client::deleteEventAnalysisJob(const DeleteEventAnalysisJobRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteEventAnalysisJobWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes an event bus.
  *
- * @description You can call this API operation to delete an event bus.
+ * @description Deletes an event bus.
  *
  * @param request DeleteEventBusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -733,7 +1230,7 @@ DeleteEventBusResponse Client::deleteEventBusWithOptions(const DeleteEventBusReq
 /**
  * @summary Deletes an event bus.
  *
- * @description You can call this API operation to delete an event bus.
+ * @description Deletes an event bus.
  *
  * @param request DeleteEventBusRequest
  * @return DeleteEventBusResponse
@@ -744,9 +1241,51 @@ DeleteEventBusResponse Client::deleteEventBus(const DeleteEventBusRequest &reque
 }
 
 /**
+ * @summary Deletes an EventHouse runtime.
+ *
+ * @param request DeleteEventHouseRuntimeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteEventHouseRuntimeResponse
+ */
+DeleteEventHouseRuntimeResponse Client::deleteEventHouseRuntimeWithOptions(const DeleteEventHouseRuntimeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteEventHouseRuntime"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteEventHouseRuntimeResponse>();
+}
+
+/**
+ * @summary Deletes an EventHouse runtime.
+ *
+ * @param request DeleteEventHouseRuntimeRequest
+ * @return DeleteEventHouseRuntimeResponse
+ */
+DeleteEventHouseRuntimeResponse Client::deleteEventHouseRuntime(const DeleteEventHouseRuntimeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteEventHouseRuntimeWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes an event source.
  *
- * @description You can call this API operation to delete an event source.
+ * @description Deletes an event source.
  *
  * @param request DeleteEventSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -783,7 +1322,7 @@ DeleteEventSourceResponse Client::deleteEventSourceWithOptions(const DeleteEvent
 /**
  * @summary Deletes an event source.
  *
- * @description You can call this API operation to delete an event source.
+ * @description Deletes an event source.
  *
  * @param request DeleteEventSourceRequest
  * @return DeleteEventSourceResponse
@@ -796,7 +1335,7 @@ DeleteEventSourceResponse Client::deleteEventSource(const DeleteEventSourceReque
 /**
  * @summary Deletes an event stream.
  *
- * @description You can call this API operation to delete an event stream.
+ * @description Deletes an event stream.
  *
  * @param request DeleteEventStreamingRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -807,6 +1346,10 @@ DeleteEventStreamingResponse Client::deleteEventStreamingWithOptions(const Delet
   json body = {};
   if (!!request.hasEventStreamingName()) {
     body["EventStreamingName"] = request.getEventStreamingName();
+  }
+
+  if (!!request.hasForce()) {
+    body["Force"] = request.getForce();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -829,7 +1372,7 @@ DeleteEventStreamingResponse Client::deleteEventStreamingWithOptions(const Delet
 /**
  * @summary Deletes an event stream.
  *
- * @description You can call this API operation to delete an event stream.
+ * @description Deletes an event stream.
  *
  * @param request DeleteEventStreamingRequest
  * @return DeleteEventStreamingResponse
@@ -840,9 +1383,111 @@ DeleteEventStreamingResponse Client::deleteEventStreaming(const DeleteEventStrea
 }
 
 /**
+ * @summary Deletes a knowledge base.
+ *
+ * @param request DeleteKnowledgeBaseRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteKnowledgeBaseResponse
+ */
+DeleteKnowledgeBaseResponse Client::deleteKnowledgeBaseWithOptions(const DeleteKnowledgeBaseRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    query["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteKnowledgeBase"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteKnowledgeBaseResponse>();
+}
+
+/**
+ * @summary Deletes a knowledge base.
+ *
+ * @param request DeleteKnowledgeBaseRequest
+ * @return DeleteKnowledgeBaseResponse
+ */
+DeleteKnowledgeBaseResponse Client::deleteKnowledgeBase(const DeleteKnowledgeBaseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteKnowledgeBaseWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a namespace.
+ *
+ * @param request DeleteNamespaceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteNamespaceResponse
+ */
+DeleteNamespaceResponse Client::deleteNamespaceWithOptions(const DeleteNamespaceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  json body = {};
+  if (!!request.hasClientToken()) {
+    body["ClientToken"] = request.getClientToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "DeleteNamespace"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteNamespaceResponse>();
+}
+
+/**
+ * @summary Deletes a namespace.
+ *
+ * @param request DeleteNamespaceRequest
+ * @return DeleteNamespaceResponse
+ */
+DeleteNamespaceResponse Client::deleteNamespace(const DeleteNamespaceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteNamespaceWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes an event rule.
  *
- * @description You can call this API operation to delete an event rule.
+ * @description Deletes an event rule.
  *
  * @param request DeleteRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -879,7 +1524,7 @@ DeleteRuleResponse Client::deleteRuleWithOptions(const DeleteRuleRequest &reques
 /**
  * @summary Deletes an event rule.
  *
- * @description You can call this API operation to delete an event rule.
+ * @description Deletes an event rule.
  *
  * @param request DeleteRuleRequest
  * @return DeleteRuleResponse
@@ -887,6 +1532,62 @@ DeleteRuleResponse Client::deleteRuleWithOptions(const DeleteRuleRequest &reques
 DeleteRuleResponse Client::deleteRule(const DeleteRuleRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteRuleWithOptions(request, runtime);
+}
+
+/**
+ * @summary Delete table
+ *
+ * @param request DeleteTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteTableResponse
+ */
+DeleteTableResponse Client::deleteTableWithOptions(const DeleteTableRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  json body = {};
+  if (!!request.hasClientToken()) {
+    body["ClientToken"] = request.getClientToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "DeleteTable"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteTableResponse>();
+}
+
+/**
+ * @summary Delete table
+ *
+ * @param request DeleteTableRequest
+ * @return DeleteTableResponse
+ */
+DeleteTableResponse Client::deleteTable(const DeleteTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteTableWithOptions(request, runtime);
 }
 
 /**
@@ -1000,7 +1701,9 @@ DisableRuleResponse Client::disableRule(const DisableRuleRequest &request) {
 }
 
 /**
- * @summary Discovers the schema and simple data of an event source (such as MySQL).
+ * @summary Discovers the schema and simple data of an event source, such as MySQL.
+ *
+ * @description Discovers information about an event source.
  *
  * @param tmpReq DiscoverEventSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1037,7 +1740,9 @@ DiscoverEventSourceResponse Client::discoverEventSourceWithOptions(const Discove
 }
 
 /**
- * @summary Discovers the schema and simple data of an event source (such as MySQL).
+ * @summary Discovers the schema and simple data of an event source, such as MySQL.
+ *
+ * @description Discovers information about an event source.
  *
  * @param request DiscoverEventSourceRequest
  * @return DiscoverEventSourceResponse
@@ -1098,7 +1803,7 @@ EnableRuleResponse Client::enableRule(const EnableRuleRequest &request) {
 }
 
 /**
- * @summary EventCenterQueryEvents
+ * @summary Queries events in the event analysis feature.
  *
  * @param tmpReq EventCenterQueryEventsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1149,7 +1854,7 @@ EventCenterQueryEventsResponse Client::eventCenterQueryEventsWithOptions(const E
 }
 
 /**
- * @summary EventCenterQueryEvents
+ * @summary Queries events in the event analysis feature.
  *
  * @param request EventCenterQueryEventsRequest
  * @return EventCenterQueryEventsResponse
@@ -1157,6 +1862,132 @@ EventCenterQueryEventsResponse Client::eventCenterQueryEventsWithOptions(const E
 EventCenterQueryEventsResponse Client::eventCenterQueryEvents(const EventCenterQueryEventsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return eventCenterQueryEventsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Initiates an agent data semantics generation task.
+ *
+ * @param request GenerateAgentDataSemanticsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GenerateAgentDataSemanticsResponse
+ */
+GenerateAgentDataSemanticsResponse Client::generateAgentDataSemanticsWithOptions(const GenerateAgentDataSemanticsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GenerateAgentDataSemantics"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GenerateAgentDataSemanticsResponse>();
+}
+
+/**
+ * @summary Initiates an agent data semantics generation task.
+ *
+ * @param request GenerateAgentDataSemanticsRequest
+ * @return GenerateAgentDataSemanticsResponse
+ */
+GenerateAgentDataSemanticsResponse Client::generateAgentDataSemantics(const GenerateAgentDataSemanticsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return generateAgentDataSemanticsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves Agent metadata.
+ *
+ * @param request GetAgentRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAgentResponse
+ */
+GetAgentResponse Client::getAgentWithOptions(const GetAgentRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasName()) {
+    body["Name"] = request.getName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetAgent"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAgentResponse>();
+}
+
+/**
+ * @summary Retrieves Agent metadata.
+ *
+ * @param request GetAgentRequest
+ * @return GetAgentResponse
+ */
+GetAgentResponse Client::getAgent(const GetAgentRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getAgentWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the currently effective data semantics of an agent.
+ *
+ * @param request GetAgentDataSemanticsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAgentDataSemanticsResponse
+ */
+GetAgentDataSemanticsResponse Client::getAgentDataSemanticsWithOptions(const GetAgentDataSemanticsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetAgentDataSemantics"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAgentDataSemanticsResponse>();
+}
+
+/**
+ * @summary Retrieves the currently effective data semantics of an agent.
+ *
+ * @param request GetAgentDataSemanticsRequest
+ * @return GetAgentDataSemanticsResponse
+ */
+GetAgentDataSemanticsResponse Client::getAgentDataSemantics(const GetAgentDataSemanticsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getAgentDataSemanticsWithOptions(request, runtime);
 }
 
 /**
@@ -1206,9 +2037,115 @@ GetApiDestinationResponse Client::getApiDestination(const GetApiDestinationReque
 }
 
 /**
- * @summary Queries the configurations of a connection.
+ * @summary Retrieves a data catalog.
  *
- * @description You can call this API operation to query the configurations of a connection.
+ * @param request GetCatalogRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetCatalogResponse
+ */
+GetCatalogResponse Client::getCatalogWithOptions(const GetCatalogRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  json body = {};
+  if (!!request.hasClientToken()) {
+    body["ClientToken"] = request.getClientToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "GetCatalog"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetCatalogResponse>();
+}
+
+/**
+ * @summary Retrieves a data catalog.
+ *
+ * @param request GetCatalogRequest
+ * @return GetCatalogResponse
+ */
+GetCatalogResponse Client::getCatalog(const GetCatalogRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getCatalogWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the details of a chunk.
+ *
+ * @param request GetChunkRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetChunkResponse
+ */
+GetChunkResponse Client::getChunkWithOptions(const GetChunkRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasChunkSeq()) {
+    query["ChunkSeq"] = request.getChunkSeq();
+  }
+
+  if (!!request.hasDocumentId()) {
+    query["DocumentId"] = request.getDocumentId();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    query["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetChunk"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetChunkResponse>();
+}
+
+/**
+ * @summary Retrieves the details of a chunk.
+ *
+ * @param request GetChunkRequest
+ * @return GetChunkResponse
+ */
+GetChunkResponse Client::getChunk(const GetChunkRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getChunkWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the configuration of a single connection.
+ *
+ * @description Queries the configuration of a single connection.
  *
  * @param request GetConnectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1239,9 +2176,9 @@ GetConnectionResponse Client::getConnectionWithOptions(const GetConnectionReques
 }
 
 /**
- * @summary Queries the configurations of a connection.
+ * @summary Queries the configuration of a single connection.
  *
- * @description You can call this API operation to query the configurations of a connection.
+ * @description Queries the configuration of a single connection.
  *
  * @param request GetConnectionRequest
  * @return GetConnectionResponse
@@ -1252,9 +2189,121 @@ GetConnectionResponse Client::getConnection(const GetConnectionRequest &request)
 }
 
 /**
- * @summary Queries the detailed information about an event bus.
+ * @summary Queries the details of a document.
  *
- * @description You can call this API operation to query the detailed information about an event bus.
+ * @param request GetDocumentRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetDocumentResponse
+ */
+GetDocumentResponse Client::getDocumentWithOptions(const GetDocumentRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasDocumentId()) {
+    query["DocumentId"] = request.getDocumentId();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    query["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetDocument"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetDocumentResponse>();
+}
+
+/**
+ * @summary Queries the details of a document.
+ *
+ * @param request GetDocumentRequest
+ * @return GetDocumentResponse
+ */
+GetDocumentResponse Client::getDocument(const GetDocumentRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getDocumentWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the download URL for a document.
+ *
+ * @param request GetDocumentDownloadUrlRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetDocumentDownloadUrlResponse
+ */
+GetDocumentDownloadUrlResponse Client::getDocumentDownloadUrlWithOptions(const GetDocumentDownloadUrlRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasDocumentId()) {
+    query["DocumentId"] = request.getDocumentId();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    query["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasNetworkType()) {
+    query["NetworkType"] = request.getNetworkType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetDocumentDownloadUrl"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetDocumentDownloadUrlResponse>();
+}
+
+/**
+ * @summary Retrieves the download URL for a document.
+ *
+ * @param request GetDocumentDownloadUrlRequest
+ * @return GetDocumentDownloadUrlResponse
+ */
+GetDocumentDownloadUrlResponse Client::getDocumentDownloadUrl(const GetDocumentDownloadUrlRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getDocumentDownloadUrlWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the details of an event bus.
+ *
+ * @description Retrieves the details of an event bus.
  *
  * @param request GetEventBusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1285,9 +2334,9 @@ GetEventBusResponse Client::getEventBusWithOptions(const GetEventBusRequest &req
 }
 
 /**
- * @summary Queries the detailed information about an event bus.
+ * @summary Retrieves the details of an event bus.
  *
- * @description You can call this API operation to query the detailed information about an event bus.
+ * @description Retrieves the details of an event bus.
  *
  * @param request GetEventBusRequest
  * @return GetEventBusResponse
@@ -1298,9 +2347,51 @@ GetEventBusResponse Client::getEventBus(const GetEventBusRequest &request) {
 }
 
 /**
- * @summary Queries the details of an event stream.
+ * @summary Queries the status and operation progress of an EventHouse runtime.
  *
- * @description You can call this API operation to query the details of an event stream.
+ * @param request GetEventHouseRuntimeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetEventHouseRuntimeResponse
+ */
+GetEventHouseRuntimeResponse Client::getEventHouseRuntimeWithOptions(const GetEventHouseRuntimeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetEventHouseRuntime"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetEventHouseRuntimeResponse>();
+}
+
+/**
+ * @summary Queries the status and operation progress of an EventHouse runtime.
+ *
+ * @param request GetEventHouseRuntimeRequest
+ * @return GetEventHouseRuntimeResponse
+ */
+GetEventHouseRuntimeResponse Client::getEventHouseRuntime(const GetEventHouseRuntimeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getEventHouseRuntimeWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the details of an event stream.
+ *
+ * @description Retrieves the details of an event stream.
  *
  * @param request GetEventStreamingRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1331,9 +2422,9 @@ GetEventStreamingResponse Client::getEventStreamingWithOptions(const GetEventStr
 }
 
 /**
- * @summary Queries the details of an event stream.
+ * @summary Retrieves the details of an event stream.
  *
- * @description You can call this API operation to query the details of an event stream.
+ * @description Retrieves the details of an event stream.
  *
  * @param request GetEventStreamingRequest
  * @return GetEventStreamingResponse
@@ -1344,9 +2435,567 @@ GetEventStreamingResponse Client::getEventStreaming(const GetEventStreamingReque
 }
 
 /**
- * @summary Queries the details of an event rule.
+ * @summary Retrieves the generation progress of data semantics for an agent.
  *
- * @description You can call this API operation to query the details of an event rule.
+ * @param request GetGenerateAgentDataSemanticsProgressRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetGenerateAgentDataSemanticsProgressResponse
+ */
+GetGenerateAgentDataSemanticsProgressResponse Client::getGenerateAgentDataSemanticsProgressWithOptions(const GetGenerateAgentDataSemanticsProgressRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetGenerateAgentDataSemanticsProgress"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetGenerateAgentDataSemanticsProgressResponse>();
+}
+
+/**
+ * @summary Retrieves the generation progress of data semantics for an agent.
+ *
+ * @param request GetGenerateAgentDataSemanticsProgressRequest
+ * @return GetGenerateAgentDataSemanticsProgressResponse
+ */
+GetGenerateAgentDataSemanticsProgressResponse Client::getGenerateAgentDataSemanticsProgress(const GetGenerateAgentDataSemanticsProgressRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getGenerateAgentDataSemanticsProgressWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the details of a knowledge base.
+ *
+ * @param request GetKnowledgeBaseRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetKnowledgeBaseResponse
+ */
+GetKnowledgeBaseResponse Client::getKnowledgeBaseWithOptions(const GetKnowledgeBaseRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    query["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetKnowledgeBase"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetKnowledgeBaseResponse>();
+}
+
+/**
+ * @summary Queries the details of a knowledge base.
+ *
+ * @param request GetKnowledgeBaseRequest
+ * @return GetKnowledgeBaseResponse
+ */
+GetKnowledgeBaseResponse Client::getKnowledgeBase(const GetKnowledgeBaseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getKnowledgeBaseWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the details of a specified data catalog bound to a Luma Agent. You can only query data catalogs that are already bound to the Agent. A ResourceNotFound error is returned for unbound catalogs.
+ *
+ * @description Retrieves the details of a specified data catalog bound to a Luma Agent. You can only query data catalogs that are already bound to the Agent. A ResourceNotFound error is returned for unbound catalogs.
+ *
+ * @param request GetLumaCatalogRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetLumaCatalogResponse
+ */
+GetLumaCatalogResponse Client::getLumaCatalogWithOptions(const GetLumaCatalogRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasName()) {
+    body["Name"] = request.getName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetLumaCatalog"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetLumaCatalogResponse>();
+}
+
+/**
+ * @summary Retrieves the details of a specified data catalog bound to a Luma Agent. You can only query data catalogs that are already bound to the Agent. A ResourceNotFound error is returned for unbound catalogs.
+ *
+ * @description Retrieves the details of a specified data catalog bound to a Luma Agent. You can only query data catalogs that are already bound to the Agent. A ResourceNotFound error is returned for unbound catalogs.
+ *
+ * @param request GetLumaCatalogRequest
+ * @return GetLumaCatalogResponse
+ */
+GetLumaCatalogResponse Client::getLumaCatalog(const GetLumaCatalogRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getLumaCatalogWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the full content of a specified text chunk from a knowledge base bound to a Luma Agent.
+ *
+ * @description Retrieves the full content of a specified text chunk from a knowledge base bound to a Luma Agent.
+ *
+ * @param request GetLumaChunkRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetLumaChunkResponse
+ */
+GetLumaChunkResponse Client::getLumaChunkWithOptions(const GetLumaChunkRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasCatalog()) {
+    body["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasChunkSeq()) {
+    body["ChunkSeq"] = request.getChunkSeq();
+  }
+
+  if (!!request.hasDocumentId()) {
+    body["DocumentId"] = request.getDocumentId();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    body["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasNamespace()) {
+    body["Namespace"] = request.getNamespace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetLumaChunk"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetLumaChunkResponse>();
+}
+
+/**
+ * @summary Retrieves the full content of a specified text chunk from a knowledge base bound to a Luma Agent.
+ *
+ * @description Retrieves the full content of a specified text chunk from a knowledge base bound to a Luma Agent.
+ *
+ * @param request GetLumaChunkRequest
+ * @return GetLumaChunkResponse
+ */
+GetLumaChunkResponse Client::getLumaChunk(const GetLumaChunkRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getLumaChunkWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the details of a specified document in the knowledge base bound to a Luma Agent.
+ *
+ * @description Retrieves the details of a specified document in the knowledge base bound to a Luma Agent.
+ *
+ * @param request GetLumaDocumentRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetLumaDocumentResponse
+ */
+GetLumaDocumentResponse Client::getLumaDocumentWithOptions(const GetLumaDocumentRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasCatalog()) {
+    body["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasDocumentId()) {
+    body["DocumentId"] = request.getDocumentId();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    body["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasNamespace()) {
+    body["Namespace"] = request.getNamespace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetLumaDocument"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetLumaDocumentResponse>();
+}
+
+/**
+ * @summary Retrieves the details of a specified document in the knowledge base bound to a Luma Agent.
+ *
+ * @description Retrieves the details of a specified document in the knowledge base bound to a Luma Agent.
+ *
+ * @param request GetLumaDocumentRequest
+ * @return GetLumaDocumentResponse
+ */
+GetLumaDocumentResponse Client::getLumaDocument(const GetLumaDocumentRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getLumaDocumentWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves a temporary download URL for a specified document in the knowledge base bound to a Luma Agent. The URL is valid for one hour by default.
+ *
+ * @description Retrieves a temporary download URL for a specified document in the knowledge base bound to a Luma Agent. The URL is valid for one hour by default.
+ *
+ * @param request GetLumaDocumentDownloadUrlRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetLumaDocumentDownloadUrlResponse
+ */
+GetLumaDocumentDownloadUrlResponse Client::getLumaDocumentDownloadUrlWithOptions(const GetLumaDocumentDownloadUrlRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasCatalog()) {
+    body["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasDocumentId()) {
+    body["DocumentId"] = request.getDocumentId();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    body["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasNamespace()) {
+    body["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasNetworkType()) {
+    body["NetworkType"] = request.getNetworkType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetLumaDocumentDownloadUrl"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetLumaDocumentDownloadUrlResponse>();
+}
+
+/**
+ * @summary Retrieves a temporary download URL for a specified document in the knowledge base bound to a Luma Agent. The URL is valid for one hour by default.
+ *
+ * @description Retrieves a temporary download URL for a specified document in the knowledge base bound to a Luma Agent. The URL is valid for one hour by default.
+ *
+ * @param request GetLumaDocumentDownloadUrlRequest
+ * @return GetLumaDocumentDownloadUrlResponse
+ */
+GetLumaDocumentDownloadUrlResponse Client::getLumaDocumentDownloadUrl(const GetLumaDocumentDownloadUrlRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getLumaDocumentDownloadUrlWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the details of a specified knowledge base bound to a Luma Agent, including the vector model, chunking configuration, and retrieval configuration.
+ *
+ * @description Retrieves the details of a specified knowledge base bound to a Luma Agent, including the vector model, chunking configuration, and retrieval configuration.
+ *
+ * @param request GetLumaKnowledgeBaseRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetLumaKnowledgeBaseResponse
+ */
+GetLumaKnowledgeBaseResponse Client::getLumaKnowledgeBaseWithOptions(const GetLumaKnowledgeBaseRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasCatalog()) {
+    body["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    body["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasNamespace()) {
+    body["Namespace"] = request.getNamespace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetLumaKnowledgeBase"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetLumaKnowledgeBaseResponse>();
+}
+
+/**
+ * @summary Retrieves the details of a specified knowledge base bound to a Luma Agent, including the vector model, chunking configuration, and retrieval configuration.
+ *
+ * @description Retrieves the details of a specified knowledge base bound to a Luma Agent, including the vector model, chunking configuration, and retrieval configuration.
+ *
+ * @param request GetLumaKnowledgeBaseRequest
+ * @return GetLumaKnowledgeBaseResponse
+ */
+GetLumaKnowledgeBaseResponse Client::getLumaKnowledgeBase(const GetLumaKnowledgeBaseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getLumaKnowledgeBaseWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the details of a specified namespace bound to a Luma Agent. Only namespaces that are already bound to the Agent can be queried.
+ *
+ * @description Retrieves the details of a specified namespace bound to a Luma Agent. Only namespaces that are already bound to the Agent can be queried.
+ *
+ * @param request GetLumaNamespaceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetLumaNamespaceResponse
+ */
+GetLumaNamespaceResponse Client::getLumaNamespaceWithOptions(const GetLumaNamespaceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasCatalog()) {
+    body["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasName()) {
+    body["Name"] = request.getName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetLumaNamespace"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetLumaNamespaceResponse>();
+}
+
+/**
+ * @summary Retrieves the details of a specified namespace bound to a Luma Agent. Only namespaces that are already bound to the Agent can be queried.
+ *
+ * @description Retrieves the details of a specified namespace bound to a Luma Agent. Only namespaces that are already bound to the Agent can be queried.
+ *
+ * @param request GetLumaNamespaceRequest
+ * @return GetLumaNamespaceResponse
+ */
+GetLumaNamespaceResponse Client::getLumaNamespace(const GetLumaNamespaceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getLumaNamespaceWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the details of a specified event table bound to a Luma Agent, including column definitions and the data retention policy. Only event tables that are already bound to the Agent can be queried.
+ *
+ * @description Retrieves the details of a specified event table bound to a Luma Agent, including column definitions and the data retention policy. Only event tables that are already bound to the Agent can be queried.
+ *
+ * @param request GetLumaTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetLumaTableResponse
+ */
+GetLumaTableResponse Client::getLumaTableWithOptions(const GetLumaTableRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasCatalog()) {
+    body["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasName()) {
+    body["Name"] = request.getName();
+  }
+
+  if (!!request.hasNamespace()) {
+    body["Namespace"] = request.getNamespace();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetLumaTable"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetLumaTableResponse>();
+}
+
+/**
+ * @summary Retrieves the details of a specified event table bound to a Luma Agent, including column definitions and the data retention policy. Only event tables that are already bound to the Agent can be queried.
+ *
+ * @description Retrieves the details of a specified event table bound to a Luma Agent, including column definitions and the data retention policy. Only event tables that are already bound to the Agent can be queried.
+ *
+ * @param request GetLumaTableRequest
+ * @return GetLumaTableResponse
+ */
+GetLumaTableResponse Client::getLumaTable(const GetLumaTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getLumaTableWithOptions(request, runtime);
+}
+
+/**
+ * @summary Get namespace
+ *
+ * @param request GetNamespaceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetNamespaceResponse
+ */
+GetNamespaceResponse Client::getNamespaceWithOptions(const GetNamespaceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  json body = {};
+  if (!!request.hasClientToken()) {
+    body["ClientToken"] = request.getClientToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "GetNamespace"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetNamespaceResponse>();
+}
+
+/**
+ * @summary Get namespace
+ *
+ * @param request GetNamespaceRequest
+ * @return GetNamespaceResponse
+ */
+GetNamespaceResponse Client::getNamespace(const GetNamespaceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getNamespaceWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the details of an event rule.
+ *
+ * @description Retrieves the details of an event rule.
  *
  * @param request GetRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1381,9 +3030,9 @@ GetRuleResponse Client::getRuleWithOptions(const GetRuleRequest &request, const 
 }
 
 /**
- * @summary Queries the details of an event rule.
+ * @summary Retrieves the details of an event rule.
  *
- * @description You can call this API operation to query the details of an event rule.
+ * @description Retrieves the details of an event rule.
  *
  * @param request GetRuleRequest
  * @return GetRuleResponse
@@ -1394,11 +3043,116 @@ GetRuleResponse Client::getRule(const GetRuleRequest &request) {
 }
 
 /**
+ * @summary Get Table
+ *
+ * @param request GetTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetTableResponse
+ */
+GetTableResponse Client::getTableWithOptions(const GetTableRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  json body = {};
+  if (!!request.hasClientToken()) {
+    body["ClientToken"] = request.getClientToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "GetTable"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetTableResponse>();
+}
+
+/**
+ * @summary Get Table
+ *
+ * @param request GetTableRequest
+ * @return GetTableResponse
+ */
+GetTableResponse Client::getTable(const GetTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getTableWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves a list of custom agents.
+ *
+ * @param request ListAgentsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAgentsResponse
+ */
+ListAgentsResponse Client::listAgentsWithOptions(const ListAgentsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAfter()) {
+    body["After"] = request.getAfter();
+  }
+
+  if (!!request.hasLimit()) {
+    body["Limit"] = request.getLimit();
+  }
+
+  if (!!request.hasOrder()) {
+    body["Order"] = request.getOrder();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListAgents"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAgentsResponse>();
+}
+
+/**
+ * @summary Retrieves a list of custom agents.
+ *
+ * @param request ListAgentsRequest
+ * @return ListAgentsResponse
+ */
+ListAgentsResponse Client::listAgents(const ListAgentsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listAgentsWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries all Alibaba Cloud service event sources.
  *
  * @description You can call this API operation to query all Alibaba Cloud service event sources.
  *
- * @param request ListAliyunOfficialEventSourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return ListAliyunOfficialEventSourcesResponse
  */
@@ -1489,9 +3243,125 @@ ListApiDestinationsResponse Client::listApiDestinations(const ListApiDestination
 }
 
 /**
- * @summary Queries connections.
+ * @summary Queries the list of data catalogs.
  *
- * @description You can call this API operation to query connections.
+ * @param request ListCatalogsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListCatalogsResponse
+ */
+ListCatalogsResponse Client::listCatalogsWithOptions(const ListCatalogsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasLimit()) {
+    query["Limit"] = request.getLimit();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListCatalogs"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListCatalogsResponse>();
+}
+
+/**
+ * @summary Queries the list of data catalogs.
+ *
+ * @param request ListCatalogsRequest
+ * @return ListCatalogsResponse
+ */
+ListCatalogsResponse Client::listCatalogs(const ListCatalogsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listCatalogsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries a list of document chunks.
+ *
+ * @param request ListChunksRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListChunksResponse
+ */
+ListChunksResponse Client::listChunksWithOptions(const ListChunksRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasDocumentId()) {
+    query["DocumentId"] = request.getDocumentId();
+  }
+
+  if (!!request.hasEnabled()) {
+    query["Enabled"] = request.getEnabled();
+  }
+
+  if (!!request.hasKeyword()) {
+    query["Keyword"] = request.getKeyword();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    query["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListChunks"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListChunksResponse>();
+}
+
+/**
+ * @summary Queries a list of document chunks.
+ *
+ * @param request ListChunksRequest
+ * @return ListChunksResponse
+ */
+ListChunksResponse Client::listChunks(const ListChunksRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listChunksWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves a list of connection configurations.
+ *
+ * @description Retrieves a list of connection configurations.
  *
  * @param request ListConnectionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1504,12 +3374,20 @@ ListConnectionsResponse Client::listConnectionsWithOptions(const ListConnections
     body["ConnectionNamePrefix"] = request.getConnectionNamePrefix();
   }
 
+  if (!!request.hasExcludeType()) {
+    body["ExcludeType"] = request.getExcludeType();
+  }
+
   if (!!request.hasMaxResults()) {
     body["MaxResults"] = request.getMaxResults();
   }
 
   if (!!request.hasNextToken()) {
     body["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasType()) {
+    body["Type"] = request.getType();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1530,9 +3408,9 @@ ListConnectionsResponse Client::listConnectionsWithOptions(const ListConnections
 }
 
 /**
- * @summary Queries connections.
+ * @summary Retrieves a list of connection configurations.
  *
- * @description You can call this API operation to query connections.
+ * @description Retrieves a list of connection configurations.
  *
  * @param request ListConnectionsRequest
  * @return ListConnectionsResponse
@@ -1543,9 +3421,75 @@ ListConnectionsResponse Client::listConnections(const ListConnectionsRequest &re
 }
 
 /**
+ * @summary Queries the list of documents.
+ *
+ * @param request ListDocumentsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListDocumentsResponse
+ */
+ListDocumentsResponse Client::listDocumentsWithOptions(const ListDocumentsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasFileNamePrefix()) {
+    query["FileNamePrefix"] = request.getFileNamePrefix();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    query["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasStatus()) {
+    query["Status"] = request.getStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListDocuments"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListDocumentsResponse>();
+}
+
+/**
+ * @summary Queries the list of documents.
+ *
+ * @param request ListDocumentsRequest
+ * @return ListDocumentsResponse
+ */
+ListDocumentsResponse Client::listDocuments(const ListDocumentsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listDocumentsWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries all event buses.
  *
- * @description You can call this API operation to query all event buses.
+ * @description Queries all event buses.
  *
  * @param request ListEventBusesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1564,6 +3508,10 @@ ListEventBusesResponse Client::listEventBusesWithOptions(const ListEventBusesReq
 
   if (!!request.hasNextToken()) {
     query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasResourceGroupId()) {
+    query["ResourceGroupId"] = request.getResourceGroupId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1586,7 +3534,7 @@ ListEventBusesResponse Client::listEventBusesWithOptions(const ListEventBusesReq
 /**
  * @summary Queries all event buses.
  *
- * @description You can call this API operation to query all event buses.
+ * @description Queries all event buses.
  *
  * @param request ListEventBusesRequest
  * @return ListEventBusesResponse
@@ -1597,9 +3545,55 @@ ListEventBusesResponse Client::listEventBuses(const ListEventBusesRequest &reque
 }
 
 /**
+ * @summary Queries the list of EventHouse runtimes.
+ *
+ * @param request ListEventHouseRuntimesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListEventHouseRuntimesResponse
+ */
+ListEventHouseRuntimesResponse Client::listEventHouseRuntimesWithOptions(const ListEventHouseRuntimesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListEventHouseRuntimes"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListEventHouseRuntimesResponse>();
+}
+
+/**
+ * @summary Queries the list of EventHouse runtimes.
+ *
+ * @param request ListEventHouseRuntimesRequest
+ * @return ListEventHouseRuntimesResponse
+ */
+ListEventHouseRuntimesResponse Client::listEventHouseRuntimes(const ListEventHouseRuntimesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listEventHouseRuntimesWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries event streams.
  *
- * @description You can call this API operation to query event streams.
+ * @description Queries event streams.
  *
  * @param request ListEventStreamingsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1652,7 +3646,7 @@ ListEventStreamingsResponse Client::listEventStreamingsWithOptions(const ListEve
 /**
  * @summary Queries event streams.
  *
- * @description You can call this API operation to query event streams.
+ * @description Queries event streams.
  *
  * @param request ListEventStreamingsRequest
  * @return ListEventStreamingsResponse
@@ -1663,9 +3657,501 @@ ListEventStreamingsResponse Client::listEventStreamings(const ListEventStreaming
 }
 
 /**
+ * @summary Queries the list of knowledge bases.
+ *
+ * @param request ListKnowledgeBasesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListKnowledgeBasesResponse
+ */
+ListKnowledgeBasesResponse Client::listKnowledgeBasesWithOptions(const ListKnowledgeBasesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListKnowledgeBases"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListKnowledgeBasesResponse>();
+}
+
+/**
+ * @summary Queries the list of knowledge bases.
+ *
+ * @param request ListKnowledgeBasesRequest
+ * @return ListKnowledgeBasesResponse
+ */
+ListKnowledgeBasesResponse Client::listKnowledgeBases(const ListKnowledgeBasesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listKnowledgeBasesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Lists all data catalogs bound to a Luma Agent. Returns the complete set of bindings without pagination.
+ *
+ * @description Lists the data catalogs bound to a Luma Agent. Results are returned in pages. Pass the NextToken from the previous response to retrieve the next page. An empty NextToken indicates that no more data is available. Expired bindings are skipped, so the number of entries on a single page may be less than the Limit value. Do not use an insufficient page count to determine whether the last page has been reached.
+ *
+ * @param request ListLumaCatalogsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListLumaCatalogsResponse
+ */
+ListLumaCatalogsResponse Client::listLumaCatalogsWithOptions(const ListLumaCatalogsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasLimit()) {
+    body["Limit"] = request.getLimit();
+  }
+
+  if (!!request.hasNextToken()) {
+    body["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListLumaCatalogs"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListLumaCatalogsResponse>();
+}
+
+/**
+ * @summary Lists all data catalogs bound to a Luma Agent. Returns the complete set of bindings without pagination.
+ *
+ * @description Lists the data catalogs bound to a Luma Agent. Results are returned in pages. Pass the NextToken from the previous response to retrieve the next page. An empty NextToken indicates that no more data is available. Expired bindings are skipped, so the number of entries on a single page may be less than the Limit value. Do not use an insufficient page count to determine whether the last page has been reached.
+ *
+ * @param request ListLumaCatalogsRequest
+ * @return ListLumaCatalogsResponse
+ */
+ListLumaCatalogsResponse Client::listLumaCatalogs(const ListLumaCatalogsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listLumaCatalogsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Lists text chunks in a knowledge base bound to a Luma Agent, with support for filtering by document, keyword, and enabled status.
+ *
+ * @description Lists text chunks in a knowledge base bound to a Luma Agent, with support for filtering by document, keyword, and enabled status.
+ *
+ * @param request ListLumaChunksRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListLumaChunksResponse
+ */
+ListLumaChunksResponse Client::listLumaChunksWithOptions(const ListLumaChunksRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasCatalog()) {
+    body["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasDocumentId()) {
+    body["DocumentId"] = request.getDocumentId();
+  }
+
+  if (!!request.hasEnabled()) {
+    body["Enabled"] = request.getEnabled();
+  }
+
+  if (!!request.hasKeyword()) {
+    body["Keyword"] = request.getKeyword();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    body["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasMaxResults()) {
+    body["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNamespace()) {
+    body["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasNextToken()) {
+    body["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListLumaChunks"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListLumaChunksResponse>();
+}
+
+/**
+ * @summary Lists text chunks in a knowledge base bound to a Luma Agent, with support for filtering by document, keyword, and enabled status.
+ *
+ * @description Lists text chunks in a knowledge base bound to a Luma Agent, with support for filtering by document, keyword, and enabled status.
+ *
+ * @param request ListLumaChunksRequest
+ * @return ListLumaChunksResponse
+ */
+ListLumaChunksResponse Client::listLumaChunks(const ListLumaChunksRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listLumaChunksWithOptions(request, runtime);
+}
+
+/**
+ * @summary Lists documents in a knowledge base bound to a Luma Agent, with support for filtering by file name prefix and processing status.
+ *
+ * @description Lists documents in a knowledge base bound to a Luma Agent, with support for filtering by file name prefix and processing status.
+ *
+ * @param request ListLumaDocumentsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListLumaDocumentsResponse
+ */
+ListLumaDocumentsResponse Client::listLumaDocumentsWithOptions(const ListLumaDocumentsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasCatalog()) {
+    body["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasFileNamePrefix()) {
+    body["FileNamePrefix"] = request.getFileNamePrefix();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    body["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasMaxResults()) {
+    body["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNamespace()) {
+    body["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasNextToken()) {
+    body["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasStatus()) {
+    body["Status"] = request.getStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListLumaDocuments"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListLumaDocumentsResponse>();
+}
+
+/**
+ * @summary Lists documents in a knowledge base bound to a Luma Agent, with support for filtering by file name prefix and processing status.
+ *
+ * @description Lists documents in a knowledge base bound to a Luma Agent, with support for filtering by file name prefix and processing status.
+ *
+ * @param request ListLumaDocumentsRequest
+ * @return ListLumaDocumentsResponse
+ */
+ListLumaDocumentsResponse Client::listLumaDocuments(const ListLumaDocumentsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listLumaDocumentsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Lists all knowledge bases bound to a Luma Agent in a specified namespace. Returns the complete set of bindings without pagination.
+ *
+ * @description Lists the knowledge bases bound to a Luma Agent in a specified namespace. Results are returned in pages. To retrieve the next page, pass the NextToken value from the previous response. An empty NextToken indicates that no more data is available. Expired bindings are skipped, so the number of entries on a single page may be less than MaxResults. Do not determine whether the last page is reached based on an insufficient number of entries on the current page.
+ *
+ * @param request ListLumaKnowledgeBasesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListLumaKnowledgeBasesResponse
+ */
+ListLumaKnowledgeBasesResponse Client::listLumaKnowledgeBasesWithOptions(const ListLumaKnowledgeBasesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasCatalog()) {
+    body["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasMaxResults()) {
+    body["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNamespace()) {
+    body["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasNextToken()) {
+    body["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListLumaKnowledgeBases"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListLumaKnowledgeBasesResponse>();
+}
+
+/**
+ * @summary Lists all knowledge bases bound to a Luma Agent in a specified namespace. Returns the complete set of bindings without pagination.
+ *
+ * @description Lists the knowledge bases bound to a Luma Agent in a specified namespace. Results are returned in pages. To retrieve the next page, pass the NextToken value from the previous response. An empty NextToken indicates that no more data is available. Expired bindings are skipped, so the number of entries on a single page may be less than MaxResults. Do not determine whether the last page is reached based on an insufficient number of entries on the current page.
+ *
+ * @param request ListLumaKnowledgeBasesRequest
+ * @return ListLumaKnowledgeBasesResponse
+ */
+ListLumaKnowledgeBasesResponse Client::listLumaKnowledgeBases(const ListLumaKnowledgeBasesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listLumaKnowledgeBasesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Lists all namespaces bound to a Luma Agent under a specified data catalog. Returns the complete set of bindings without pagination.
+ *
+ * @description Lists the namespaces bound to a Luma Agent under a specified data catalog. Results are returned in pages. Pass the NextToken from the previous response to retrieve the next page. An empty NextToken indicates that no more data is available. Expired bindings are skipped, so the number of entries on a single page may be less than the Limit value. Do not use an insufficient number of entries on the current page to determine whether the last page has been reached.
+ *
+ * @param request ListLumaNamespacesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListLumaNamespacesResponse
+ */
+ListLumaNamespacesResponse Client::listLumaNamespacesWithOptions(const ListLumaNamespacesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasCatalog()) {
+    body["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasLimit()) {
+    body["Limit"] = request.getLimit();
+  }
+
+  if (!!request.hasNextToken()) {
+    body["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListLumaNamespaces"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListLumaNamespacesResponse>();
+}
+
+/**
+ * @summary Lists all namespaces bound to a Luma Agent under a specified data catalog. Returns the complete set of bindings without pagination.
+ *
+ * @description Lists the namespaces bound to a Luma Agent under a specified data catalog. Results are returned in pages. Pass the NextToken from the previous response to retrieve the next page. An empty NextToken indicates that no more data is available. Expired bindings are skipped, so the number of entries on a single page may be less than the Limit value. Do not use an insufficient number of entries on the current page to determine whether the last page has been reached.
+ *
+ * @param request ListLumaNamespacesRequest
+ * @return ListLumaNamespacesResponse
+ */
+ListLumaNamespacesResponse Client::listLumaNamespaces(const ListLumaNamespacesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listLumaNamespacesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Lists all event tables bound to a Luma Agent in a specified namespace. Returns the complete set of bindings without pagination.
+ *
+ * @description Lists the event tables bound to a Luma Agent in a specified namespace. Results are returned in pages. Pass the NextToken from the previous response to retrieve the next page. An empty NextToken indicates that no more data is available. Expired bindings are skipped, so the number of entries on a single page may be less than the Limit value. Do not use an insufficient number of entries on the current page to determine that the last page has been reached.
+ *
+ * @param request ListLumaTablesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListLumaTablesResponse
+ */
+ListLumaTablesResponse Client::listLumaTablesWithOptions(const ListLumaTablesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasCatalog()) {
+    body["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasLimit()) {
+    body["Limit"] = request.getLimit();
+  }
+
+  if (!!request.hasNamespace()) {
+    body["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasNextToken()) {
+    body["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListLumaTables"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListLumaTablesResponse>();
+}
+
+/**
+ * @summary Lists all event tables bound to a Luma Agent in a specified namespace. Returns the complete set of bindings without pagination.
+ *
+ * @description Lists the event tables bound to a Luma Agent in a specified namespace. Results are returned in pages. Pass the NextToken from the previous response to retrieve the next page. An empty NextToken indicates that no more data is available. Expired bindings are skipped, so the number of entries on a single page may be less than the Limit value. Do not use an insufficient number of entries on the current page to determine that the last page has been reached.
+ *
+ * @param request ListLumaTablesRequest
+ * @return ListLumaTablesResponse
+ */
+ListLumaTablesResponse Client::listLumaTables(const ListLumaTablesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listLumaTablesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the list of namespaces.
+ *
+ * @param request ListNamespacesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListNamespacesResponse
+ */
+ListNamespacesResponse Client::listNamespacesWithOptions(const ListNamespacesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasLimit()) {
+    query["Limit"] = request.getLimit();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListNamespaces"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListNamespacesResponse>();
+}
+
+/**
+ * @summary Queries the list of namespaces.
+ *
+ * @param request ListNamespacesRequest
+ * @return ListNamespacesResponse
+ */
+ListNamespacesResponse Client::listNamespaces(const ListNamespacesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listNamespacesWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries all rules of an event bus.
  *
- * @description You can call this API operation to query all rules of an event bus.
+ * @description Queries all rules of an event bus.
  *
  * @param request ListRulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1710,7 +4196,7 @@ ListRulesResponse Client::listRulesWithOptions(const ListRulesRequest &request, 
 /**
  * @summary Queries all rules of an event bus.
  *
- * @description You can call this API operation to query all rules of an event bus.
+ * @description Queries all rules of an event bus.
  *
  * @param request ListRulesRequest
  * @return ListRulesResponse
@@ -1718,6 +4204,60 @@ ListRulesResponse Client::listRulesWithOptions(const ListRulesRequest &request, 
 ListRulesResponse Client::listRules(const ListRulesRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listRulesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Query table list
+ *
+ * @param request ListTablesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListTablesResponse
+ */
+ListTablesResponse Client::listTablesWithOptions(const ListTablesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasLimit()) {
+    query["Limit"] = request.getLimit();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListTables"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListTablesResponse>();
+}
+
+/**
+ * @summary Query table list
+ *
+ * @param request ListTablesRequest
+ * @return ListTablesResponse
+ */
+ListTablesResponse Client::listTables(const ListTablesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listTablesWithOptions(request, runtime);
 }
 
 /**
@@ -1779,9 +4319,9 @@ ListTargetsResponse Client::listTargets(const ListTargetsRequest &request) {
 }
 
 /**
- * @summary Queries all custom event sources.
+ * @summary Queries all external event sources.
  *
- * @description You can call this API operation to query custom event sources.
+ * @description Queries all external event sources.
  *
  * @param request ListUserDefinedEventSourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1824,9 +4364,9 @@ ListUserDefinedEventSourcesResponse Client::listUserDefinedEventSourcesWithOptio
 }
 
 /**
- * @summary Queries all custom event sources.
+ * @summary Queries all external event sources.
  *
- * @description You can call this API operation to query custom event sources.
+ * @description Queries all external event sources.
  *
  * @param request ListUserDefinedEventSourcesRequest
  * @return ListUserDefinedEventSourcesResponse
@@ -1837,9 +4377,9 @@ ListUserDefinedEventSourcesResponse Client::listUserDefinedEventSources(const Li
 }
 
 /**
- * @summary Stops an event stream that is running.
+ * @summary Pauses a running event stream.
  *
- * @description You can call this API operation to stop an event stream that is running.
+ * @description Pauses a running event stream.
  *
  * @param request PauseEventStreamingRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1870,9 +4410,9 @@ PauseEventStreamingResponse Client::pauseEventStreamingWithOptions(const PauseEv
 }
 
 /**
- * @summary Stops an event stream that is running.
+ * @summary Pauses a running event stream.
  *
- * @description You can call this API operation to stop an event stream that is running.
+ * @description Pauses a running event stream.
  *
  * @param request PauseEventStreamingRequest
  * @return PauseEventStreamingResponse
@@ -1883,9 +4423,111 @@ PauseEventStreamingResponse Client::pauseEventStreaming(const PauseEventStreamin
 }
 
 /**
- * @summary Creates or updates event targets under a rule.
+ * @summary Polls for the result of a natural language query.
  *
- * @description You can call this API operation to create or update event targets under a rule.
+ * @param request PollAskResultRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return PollAskResultResponse
+ */
+PollAskResultResponse Client::pollAskResultWithOptions(const PollAskResultRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasMessageId()) {
+    body["MessageId"] = request.getMessageId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "PollAskResult"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<PollAskResultResponse>();
+}
+
+/**
+ * @summary Polls for the result of a natural language query.
+ *
+ * @param request PollAskResultRequest
+ * @return PollAskResultResponse
+ */
+PollAskResultResponse Client::pollAskResult(const PollAskResultRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return pollAskResultWithOptions(request, runtime);
+}
+
+/**
+ * @summary Sends events to an event bus.
+ *
+ * @description Sends one or more events to an event bus.
+ *
+ * @param tmpReq PutEventsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return PutEventsResponse
+ */
+PutEventsResponse Client::putEventsWithOptions(const PutEventsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  PutEventsShrinkRequest request = PutEventsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasEventList()) {
+    request.setEventListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getEventList(), "EventList", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasEventBusName()) {
+    body["EventBusName"] = request.getEventBusName();
+  }
+
+  if (!!request.hasEventListShrink()) {
+    body["EventList"] = request.getEventListShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "PutEvents"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<PutEventsResponse>();
+}
+
+/**
+ * @summary Sends events to an event bus.
+ *
+ * @description Sends one or more events to an event bus.
+ *
+ * @param request PutEventsRequest
+ * @return PutEventsResponse
+ */
+PutEventsResponse Client::putEvents(const PutEventsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return putEventsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates or updates an event target under a specified rule.
+ *
+ * @description Creates or updates an event target under a specified rule.
  *
  * @param tmpReq PutTargetsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1930,9 +4572,9 @@ PutTargetsResponse Client::putTargetsWithOptions(const PutTargetsRequest &tmpReq
 }
 
 /**
- * @summary Creates or updates event targets under a rule.
+ * @summary Creates or updates an event target under a specified rule.
  *
- * @description You can call this API operation to create or update event targets under a rule.
+ * @description Creates or updates an event target under a specified rule.
  *
  * @param request PutTargetsRequest
  * @return PutTargetsResponse
@@ -1940,6 +4582,56 @@ PutTargetsResponse Client::putTargetsWithOptions(const PutTargetsRequest &tmpReq
 PutTargetsResponse Client::putTargets(const PutTargetsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return putTargetsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the history logs of natural language queries.
+ *
+ * @param request QueryAskLumaLogRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return QueryAskLumaLogResponse
+ */
+QueryAskLumaLogResponse Client::queryAskLumaLogWithOptions(const QueryAskLumaLogRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAfter()) {
+    body["After"] = request.getAfter();
+  }
+
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasLimit()) {
+    body["Limit"] = request.getLimit();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "QueryAskLumaLog"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<QueryAskLumaLogResponse>();
+}
+
+/**
+ * @summary Queries the history logs of natural language queries.
+ *
+ * @param request QueryAskLumaLogRequest
+ * @return QueryAskLumaLogResponse
+ */
+QueryAskLumaLogResponse Client::queryAskLumaLog(const QueryAskLumaLogRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return queryAskLumaLogWithOptions(request, runtime);
 }
 
 /**
@@ -1997,6 +4689,110 @@ QueryEventResponse Client::queryEvent(const QueryEventRequest &request) {
 }
 
 /**
+ * @summary Queries event warehouse data.
+ *
+ * @param request QueryEventHouseRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return QueryEventHouseResponse
+ */
+QueryEventHouseResponse Client::queryEventHouseWithOptions(const QueryEventHouseRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasLimit()) {
+    query["Limit"] = request.getLimit();
+  }
+
+  if (!!request.hasQuery()) {
+    query["Query"] = request.getQuery();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "QueryEventHouse"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<QueryEventHouseResponse>();
+}
+
+/**
+ * @summary Queries event warehouse data.
+ *
+ * @param request QueryEventHouseRequest
+ * @return QueryEventHouseResponse
+ */
+QueryEventHouseResponse Client::queryEventHouse(const QueryEventHouseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return queryEventHouseWithOptions(request, runtime);
+}
+
+/**
+ * @summary Executes a read-only SQL statement to query internal EventHouse data within a specified time range. The time range only constrains the internal EventHouse data referenced in the SQL statement and does not affect mounted external data sources. Returns a structured result set.
+ *
+ * @description Executes a single read-only SQL statement and returns a structured result set. BeginTime and EndTime only constrain the internal EventHouse data referenced in the SQL statement and do not affect mounted external data sources.
+ *
+ * @param request QueryEventHouseWithTimeRangeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return QueryEventHouseWithTimeRangeResponse
+ */
+QueryEventHouseWithTimeRangeResponse Client::queryEventHouseWithTimeRangeWithOptions(const QueryEventHouseWithTimeRangeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBeginTime()) {
+    query["BeginTime"] = request.getBeginTime();
+  }
+
+  if (!!request.hasEndTime()) {
+    query["EndTime"] = request.getEndTime();
+  }
+
+  if (!!request.hasLimit()) {
+    query["Limit"] = request.getLimit();
+  }
+
+  if (!!request.hasQuery()) {
+    query["Query"] = request.getQuery();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "QueryEventHouseWithTimeRange"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<QueryEventHouseWithTimeRangeResponse>();
+}
+
+/**
+ * @summary Executes a read-only SQL statement to query internal EventHouse data within a specified time range. The time range only constrains the internal EventHouse data referenced in the SQL statement and does not affect mounted external data sources. Returns a structured result set.
+ *
+ * @description Executes a single read-only SQL statement and returns a structured result set. BeginTime and EndTime only constrain the internal EventHouse data referenced in the SQL statement and do not affect mounted external data sources.
+ *
+ * @param request QueryEventHouseWithTimeRangeRequest
+ * @return QueryEventHouseWithTimeRangeResponse
+ */
+QueryEventHouseWithTimeRangeResponse Client::queryEventHouseWithTimeRange(const QueryEventHouseWithTimeRangeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return queryEventHouseWithTimeRangeWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries event traces.
  *
  * @description You can call this API operation to query event traces.
@@ -2044,6 +4840,60 @@ QueryEventTracesResponse Client::queryEventTracesWithOptions(const QueryEventTra
 QueryEventTracesResponse Client::queryEventTraces(const QueryEventTracesRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return queryEventTracesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Executes an SQL query directly on the EventHouse associated with a Luma Agent and returns structured results. Unlike AskLuma, this operation executes the SQL provided by the caller without natural language rewriting.
+ *
+ * @description Executes an SQL query directly on the EventHouse associated with a Luma Agent and returns structured results. Unlike AskLuma, this operation executes the SQL provided by the caller without natural language rewriting.
+ *
+ * @param request QueryLumaWithSQLRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return QueryLumaWithSQLResponse
+ */
+QueryLumaWithSQLResponse Client::queryLumaWithSQLWithOptions(const QueryLumaWithSQLRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasMaxRows()) {
+    body["MaxRows"] = request.getMaxRows();
+  }
+
+  if (!!request.hasSql()) {
+    body["Sql"] = request.getSql();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "QueryLumaWithSQL"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<QueryLumaWithSQLResponse>();
+}
+
+/**
+ * @summary Executes an SQL query directly on the EventHouse associated with a Luma Agent and returns structured results. Unlike AskLuma, this operation executes the SQL provided by the caller without natural language rewriting.
+ *
+ * @description Executes an SQL query directly on the EventHouse associated with a Luma Agent and returns structured results. Unlike AskLuma, this operation executes the SQL provided by the caller without natural language rewriting.
+ *
+ * @param request QueryLumaWithSQLRequest
+ * @return QueryLumaWithSQLResponse
+ */
+QueryLumaWithSQLResponse Client::queryLumaWithSQL(const QueryLumaWithSQLRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return queryLumaWithSQLWithOptions(request, runtime);
 }
 
 /**
@@ -2101,9 +4951,9 @@ QueryTracedEventByEventIdResponse Client::queryTracedEventByEventId(const QueryT
 }
 
 /**
- * @summary Queries event traces by time range.
+ * @summary Queries the event trace within a specified time range.
  *
- * @description You can call this API operation to query event traces by time range.
+ * @description Queries the event trace within a specified time range.
  *
  * @param request QueryTracedEventsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2166,9 +5016,9 @@ QueryTracedEventsResponse Client::queryTracedEventsWithOptions(const QueryTraced
 }
 
 /**
- * @summary Queries event traces by time range.
+ * @summary Queries the event trace within a specified time range.
  *
- * @description You can call this API operation to query event traces by time range.
+ * @description Queries the event trace within a specified time range.
  *
  * @param request QueryTracedEventsRequest
  * @return QueryTracedEventsResponse
@@ -2179,9 +5029,299 @@ QueryTracedEventsResponse Client::queryTracedEvents(const QueryTracedEventsReque
 }
 
 /**
- * @summary Enables a created or deactivated event stream.
+ * @summary Executes an SQL statement to query data in the event warehouse. Applicable to scenarios where the exact SQL statement is known, requiring no natural language conversion or dialog context. Returns a structured result set.
  *
- * @description You can call this API operation to enable a created or deactivated event stream.
+ * @description Queries event content.
+ *
+ * @param request QueryWithSQLRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return QueryWithSQLResponse
+ */
+QueryWithSQLResponse Client::queryWithSQLWithOptions(const QueryWithSQLRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasLimit()) {
+    query["Limit"] = request.getLimit();
+  }
+
+  if (!!request.hasQuery()) {
+    query["Query"] = request.getQuery();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "QueryWithSQL"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<QueryWithSQLResponse>();
+}
+
+/**
+ * @summary Executes an SQL statement to query data in the event warehouse. Applicable to scenarios where the exact SQL statement is known, requiring no natural language conversion or dialog context. Returns a structured result set.
+ *
+ * @description Queries event content.
+ *
+ * @param request QueryWithSQLRequest
+ * @return QueryWithSQLResponse
+ */
+QueryWithSQLResponse Client::queryWithSQL(const QueryWithSQLRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return queryWithSQLWithOptions(request, runtime);
+}
+
+/**
+ * @summary Saves data semantics for an agent.
+ *
+ * @param tmpReq SaveAgentDataSemanticsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SaveAgentDataSemanticsResponse
+ */
+SaveAgentDataSemanticsResponse Client::saveAgentDataSemanticsWithOptions(const SaveAgentDataSemanticsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  SaveAgentDataSemanticsShrinkRequest request = SaveAgentDataSemanticsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasExamples()) {
+    request.setExamplesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getExamples(), "Examples", "json"));
+  }
+
+  if (!!tmpReq.hasJoins()) {
+    request.setJoinsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getJoins(), "Joins", "json"));
+  }
+
+  if (!!tmpReq.hasMetrics()) {
+    request.setMetricsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getMetrics(), "Metrics", "json"));
+  }
+
+  if (!!tmpReq.hasText()) {
+    request.setTextShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getText(), "Text", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasExamplesShrink()) {
+    body["Examples"] = request.getExamplesShrink();
+  }
+
+  if (!!request.hasJoinsShrink()) {
+    body["Joins"] = request.getJoinsShrink();
+  }
+
+  if (!!request.hasMetricsShrink()) {
+    body["Metrics"] = request.getMetricsShrink();
+  }
+
+  if (!!request.hasTextShrink()) {
+    body["Text"] = request.getTextShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "SaveAgentDataSemantics"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SaveAgentDataSemanticsResponse>();
+}
+
+/**
+ * @summary Saves data semantics for an agent.
+ *
+ * @param request SaveAgentDataSemanticsRequest
+ * @return SaveAgentDataSemanticsResponse
+ */
+SaveAgentDataSemanticsResponse Client::saveAgentDataSemantics(const SaveAgentDataSemanticsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return saveAgentDataSemanticsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Searches a knowledge base.
+ *
+ * @param request SearchKnowledgeBaseRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SearchKnowledgeBaseResponse
+ */
+SearchKnowledgeBaseResponse Client::searchKnowledgeBaseWithOptions(const SearchKnowledgeBaseRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    query["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasMetadataFilter()) {
+    query["MetadataFilter"] = request.getMetadataFilter();
+  }
+
+  if (!!request.hasMode()) {
+    query["Mode"] = request.getMode();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasQuery()) {
+    query["Query"] = request.getQuery();
+  }
+
+  if (!!request.hasRankAlgorithm()) {
+    query["RankAlgorithm"] = request.getRankAlgorithm();
+  }
+
+  if (!!request.hasRerank()) {
+    query["Rerank"] = request.getRerank();
+  }
+
+  if (!!request.hasRerankModel()) {
+    query["RerankModel"] = request.getRerankModel();
+  }
+
+  if (!!request.hasRrfK()) {
+    query["RrfK"] = request.getRrfK();
+  }
+
+  if (!!request.hasTopK()) {
+    query["TopK"] = request.getTopK();
+  }
+
+  if (!!request.hasVectorWeight()) {
+    query["VectorWeight"] = request.getVectorWeight();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SearchKnowledgeBase"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SearchKnowledgeBaseResponse>();
+}
+
+/**
+ * @summary Searches a knowledge base.
+ *
+ * @param request SearchKnowledgeBaseRequest
+ * @return SearchKnowledgeBaseResponse
+ */
+SearchKnowledgeBaseResponse Client::searchKnowledgeBase(const SearchKnowledgeBaseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return searchKnowledgeBaseWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves content in the knowledge base bound to a Luma agent and returns relevant text chunks along with their relevance scores.
+ *
+ * @description Retrieves content in the knowledge base bound to a Luma agent and returns relevant text chunks along with their relevance scores.
+ *
+ * @param request SearchLumaKnowledgeBaseRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SearchLumaKnowledgeBaseResponse
+ */
+SearchLumaKnowledgeBaseResponse Client::searchLumaKnowledgeBaseWithOptions(const SearchLumaKnowledgeBaseRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasAgentName()) {
+    body["AgentName"] = request.getAgentName();
+  }
+
+  if (!!request.hasCatalog()) {
+    body["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    body["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasMetadataFilter()) {
+    body["MetadataFilter"] = request.getMetadataFilter();
+  }
+
+  if (!!request.hasMode()) {
+    body["Mode"] = request.getMode();
+  }
+
+  if (!!request.hasNamespace()) {
+    body["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasQuery()) {
+    body["Query"] = request.getQuery();
+  }
+
+  if (!!request.hasRerank()) {
+    body["Rerank"] = request.getRerank();
+  }
+
+  if (!!request.hasTopK()) {
+    body["TopK"] = request.getTopK();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "SearchLumaKnowledgeBase"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SearchLumaKnowledgeBaseResponse>();
+}
+
+/**
+ * @summary Retrieves content in the knowledge base bound to a Luma agent and returns relevant text chunks along with their relevance scores.
+ *
+ * @description Retrieves content in the knowledge base bound to a Luma agent and returns relevant text chunks along with their relevance scores.
+ *
+ * @param request SearchLumaKnowledgeBaseRequest
+ * @return SearchLumaKnowledgeBaseResponse
+ */
+SearchLumaKnowledgeBaseResponse Client::searchLumaKnowledgeBase(const SearchLumaKnowledgeBaseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return searchLumaKnowledgeBaseWithOptions(request, runtime);
+}
+
+/**
+ * @summary Enables a created or disabled event stream.
+ *
+ * @description Enables a created or disabled event stream.
  *
  * @param request StartEventStreamingRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2212,9 +5352,9 @@ StartEventStreamingResponse Client::startEventStreamingWithOptions(const StartEv
 }
 
 /**
- * @summary Enables a created or deactivated event stream.
+ * @summary Enables a created or disabled event stream.
  *
- * @description You can call this API operation to enable a created or deactivated event stream.
+ * @description Enables a created or disabled event stream.
  *
  * @param request StartEventStreamingRequest
  * @return StartEventStreamingResponse
@@ -2225,9 +5365,9 @@ StartEventStreamingResponse Client::startEventStreaming(const StartEventStreamin
 }
 
 /**
- * @summary Checks whether the event pattern matches the provided JSON format.
+ * @summary Tests whether the event pattern matches the provided JSON-formatted event.
  *
- * @description You can call this API operation to check whether the event pattern matches the provided JSON format.
+ * @description Tests whether the event pattern matches the provided JSON-formatted event.
  *
  * @param request TestEventPatternRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2262,9 +5402,9 @@ TestEventPatternResponse Client::testEventPatternWithOptions(const TestEventPatt
 }
 
 /**
- * @summary Checks whether the event pattern matches the provided JSON format.
+ * @summary Tests whether the event pattern matches the provided JSON-formatted event.
  *
- * @description You can call this API operation to check whether the event pattern matches the provided JSON format.
+ * @description Tests whether the event pattern matches the provided JSON-formatted event.
  *
  * @param request TestEventPatternRequest
  * @return TestEventPatternResponse
@@ -2275,9 +5415,9 @@ TestEventPatternResponse Client::testEventPattern(const TestEventPatternRequest 
 }
 
 /**
- * @summary Checks whether event source configurations are available.
+ * @summary Checks whether the event source configuration is active.
  *
- * @description You can call this API operation to query all custom event sources.
+ * @description Returns a list of all external event sources.
  *
  * @param tmpReq TestEventSourceConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2314,9 +5454,9 @@ TestEventSourceConfigResponse Client::testEventSourceConfigWithOptions(const Tes
 }
 
 /**
- * @summary Checks whether event source configurations are available.
+ * @summary Checks whether the event source configuration is active.
  *
- * @description You can call this API operation to query all custom event sources.
+ * @description Returns a list of all external event sources.
  *
  * @param request TestEventSourceConfigRequest
  * @return TestEventSourceConfigResponse
@@ -2324,6 +5464,78 @@ TestEventSourceConfigResponse Client::testEventSourceConfigWithOptions(const Tes
 TestEventSourceConfigResponse Client::testEventSourceConfig(const TestEventSourceConfigRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return testEventSourceConfigWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates a custom agent.
+ *
+ * @param tmpReq UpdateAgentRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateAgentResponse
+ */
+UpdateAgentResponse Client::updateAgentWithOptions(const UpdateAgentRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateAgentShrinkRequest request = UpdateAgentShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasMetadata()) {
+    request.setMetadataShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getMetadata(), "Metadata", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasClientToken()) {
+    body["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasDescription()) {
+    body["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasMcpServerId()) {
+    body["McpServerId"] = request.getMcpServerId();
+  }
+
+  if (!!request.hasMcpServerName()) {
+    body["McpServerName"] = request.getMcpServerName();
+  }
+
+  if (!!request.hasMetadataShrink()) {
+    body["Metadata"] = request.getMetadataShrink();
+  }
+
+  if (!!request.hasName()) {
+    body["Name"] = request.getName();
+  }
+
+  if (!!request.hasPrompt()) {
+    body["Prompt"] = request.getPrompt();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "UpdateAgent"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateAgentResponse>();
+}
+
+/**
+ * @summary Updates a custom agent.
+ *
+ * @param request UpdateAgentRequest
+ * @return UpdateAgentResponse
+ */
+UpdateAgentResponse Client::updateAgent(const UpdateAgentRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateAgentWithOptions(request, runtime);
 }
 
 /**
@@ -2391,9 +5603,9 @@ UpdateApiDestinationResponse Client::updateApiDestination(const UpdateApiDestina
 }
 
 /**
- * @summary Updates a connection.
+ * @summary Updates connection configuration information.
  *
- * @description You can call this API operation to update a connection.
+ * @description Updates connection configurations.
  *
  * @param tmpReq UpdateConnectionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2411,6 +5623,10 @@ UpdateConnectionResponse Client::updateConnectionWithOptions(const UpdateConnect
     request.setNetworkParametersShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getNetworkParameters(), "NetworkParameters", "json"));
   }
 
+  if (!!tmpReq.hasParameters()) {
+    request.setParametersShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getParameters(), "Parameters", "json"));
+  }
+
   json query = {};
   if (!!request.hasAuthParametersShrink()) {
     query["AuthParameters"] = request.getAuthParametersShrink();
@@ -2426,6 +5642,14 @@ UpdateConnectionResponse Client::updateConnectionWithOptions(const UpdateConnect
 
   if (!!request.hasNetworkParametersShrink()) {
     query["NetworkParameters"] = request.getNetworkParametersShrink();
+  }
+
+  if (!!request.hasParametersShrink()) {
+    query["Parameters"] = request.getParametersShrink();
+  }
+
+  if (!!request.hasType()) {
+    query["Type"] = request.getType();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -2446,9 +5670,9 @@ UpdateConnectionResponse Client::updateConnectionWithOptions(const UpdateConnect
 }
 
 /**
- * @summary Updates a connection.
+ * @summary Updates connection configuration information.
  *
- * @description You can call this API operation to update a connection.
+ * @description Updates connection configurations.
  *
  * @param request UpdateConnectionRequest
  * @return UpdateConnectionResponse
@@ -2461,7 +5685,7 @@ UpdateConnectionResponse Client::updateConnection(const UpdateConnectionRequest 
 /**
  * @summary Updates an event bus.
  *
- * @description You can call this operation to update an event bus.
+ * @description Updates an event bus.
  *
  * @param request UpdateEventBusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2478,9 +5702,15 @@ UpdateEventBusResponse Client::updateEventBusWithOptions(const UpdateEventBusReq
     query["EventBusName"] = request.getEventBusName();
   }
 
+  json body = {};
+  if (!!request.hasTags()) {
+    body["Tags"] = request.getTags();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)}
-  }).get<map<string, map<string, string>>>());
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
   Params params = Params(json({
     {"action" , "UpdateEventBus"},
     {"version" , "2020-04-01"},
@@ -2498,7 +5728,7 @@ UpdateEventBusResponse Client::updateEventBusWithOptions(const UpdateEventBusReq
 /**
  * @summary Updates an event bus.
  *
- * @description You can call this operation to update an event bus.
+ * @description Updates an event bus.
  *
  * @param request UpdateEventBusRequest
  * @return UpdateEventBusResponse
@@ -2509,9 +5739,55 @@ UpdateEventBusResponse Client::updateEventBus(const UpdateEventBusRequest &reque
 }
 
 /**
- * @summary Updates an event source.
+ * @summary Updates the EventHouse runtime.
  *
- * @description You can call this API operation to update an event source.
+ * @param request UpdateEventHouseRuntimeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateEventHouseRuntimeResponse
+ */
+UpdateEventHouseRuntimeResponse Client::updateEventHouseRuntimeWithOptions(const UpdateEventHouseRuntimeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCu()) {
+    query["Cu"] = request.getCu();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateEventHouseRuntime"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateEventHouseRuntimeResponse>();
+}
+
+/**
+ * @summary Updates the EventHouse runtime.
+ *
+ * @param request UpdateEventHouseRuntimeRequest
+ * @return UpdateEventHouseRuntimeResponse
+ */
+UpdateEventHouseRuntimeResponse Client::updateEventHouseRuntime(const UpdateEventHouseRuntimeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateEventHouseRuntimeWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the configuration of an event source.
+ *
+ * @description Updates the configuration of an event source.
  *
  * @param tmpReq UpdateEventSourceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2632,9 +5908,9 @@ UpdateEventSourceResponse Client::updateEventSourceWithOptions(const UpdateEvent
 }
 
 /**
- * @summary Updates an event source.
+ * @summary Updates the configuration of an event source.
  *
- * @description You can call this API operation to update an event source.
+ * @description Updates the configuration of an event source.
  *
  * @param request UpdateEventSourceRequest
  * @return UpdateEventSourceResponse
@@ -2645,9 +5921,9 @@ UpdateEventSourceResponse Client::updateEventSource(const UpdateEventSourceReque
 }
 
 /**
- * @summary Modifies the information about an event stream, such as the basic information and the information about the event source, event filtering rule, and event target.
+ * @summary Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.
  *
- * @description You can call this API operation to modify the information about an event stream, such as the basic information and the information about the event source, event filtering rule, and event target.
+ * @description Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.
  *
  * @param tmpReq UpdateEventStreamingRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2686,6 +5962,10 @@ UpdateEventStreamingResponse Client::updateEventStreamingWithOptions(const Updat
     body["FilterPattern"] = request.getFilterPattern();
   }
 
+  if (!!request.hasMetadata()) {
+    body["Metadata"] = request.getMetadata();
+  }
+
   if (!!request.hasRunOptionsShrink()) {
     body["RunOptions"] = request.getRunOptionsShrink();
   }
@@ -2720,9 +6000,9 @@ UpdateEventStreamingResponse Client::updateEventStreamingWithOptions(const Updat
 }
 
 /**
- * @summary Modifies the information about an event stream, such as the basic information and the information about the event source, event filtering rule, and event target.
+ * @summary Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.
  *
- * @description You can call this API operation to modify the information about an event stream, such as the basic information and the information about the event source, event filtering rule, and event target.
+ * @description Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.
  *
  * @param request UpdateEventStreamingRequest
  * @return UpdateEventStreamingResponse
@@ -2733,7 +6013,9 @@ UpdateEventStreamingResponse Client::updateEventStreaming(const UpdateEventStrea
 }
 
 /**
- * @summary This API operation allows you to query event streams.
+ * @summary Querying an event stream
+ *
+ * @description Updates the billing method, compute unit (CU) resources, and other configurations of an event stream.
  *
  * @param request UpdateEventStreamingBusinessOptionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2776,7 +6058,9 @@ UpdateEventStreamingBusinessOptionResponse Client::updateEventStreamingBusinessO
 }
 
 /**
- * @summary This API operation allows you to query event streams.
+ * @summary Querying an event stream
+ *
+ * @description Updates the billing method, compute unit (CU) resources, and other configurations of an event stream.
  *
  * @param request UpdateEventStreamingBusinessOptionRequest
  * @return UpdateEventStreamingBusinessOptionResponse
@@ -2784,6 +6068,134 @@ UpdateEventStreamingBusinessOptionResponse Client::updateEventStreamingBusinessO
 UpdateEventStreamingBusinessOptionResponse Client::updateEventStreamingBusinessOption(const UpdateEventStreamingBusinessOptionRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateEventStreamingBusinessOptionWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates a knowledge base.
+ *
+ * @param tmpReq UpdateKnowledgeBaseRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateKnowledgeBaseResponse
+ */
+UpdateKnowledgeBaseResponse Client::updateKnowledgeBaseWithOptions(const UpdateKnowledgeBaseRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateKnowledgeBaseShrinkRequest request = UpdateKnowledgeBaseShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasChunkConfiguration()) {
+    request.setChunkConfigurationShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getChunkConfiguration(), "ChunkConfiguration", "json"));
+  }
+
+  if (!!tmpReq.hasSearchConfiguration()) {
+    request.setSearchConfigurationShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSearchConfiguration(), "SearchConfiguration", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasChunkConfigurationShrink()) {
+    query["ChunkConfiguration"] = request.getChunkConfigurationShrink();
+  }
+
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasKnowledgeBaseName()) {
+    query["KnowledgeBaseName"] = request.getKnowledgeBaseName();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasSearchConfigurationShrink()) {
+    query["SearchConfiguration"] = request.getSearchConfigurationShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateKnowledgeBase"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateKnowledgeBaseResponse>();
+}
+
+/**
+ * @summary Updates a knowledge base.
+ *
+ * @param request UpdateKnowledgeBaseRequest
+ * @return UpdateKnowledgeBaseResponse
+ */
+UpdateKnowledgeBaseResponse Client::updateKnowledgeBase(const UpdateKnowledgeBaseRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateKnowledgeBaseWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modify namespace
+ *
+ * @param request UpdateNamespaceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateNamespaceResponse
+ */
+UpdateNamespaceResponse Client::updateNamespaceWithOptions(const UpdateNamespaceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasComment()) {
+    query["Comment"] = request.getComment();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  json body = {};
+  if (!!request.hasClientToken()) {
+    body["ClientToken"] = request.getClientToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateNamespace"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateNamespaceResponse>();
+}
+
+/**
+ * @summary Modify namespace
+ *
+ * @param request UpdateNamespaceRequest
+ * @return UpdateNamespaceResponse
+ */
+UpdateNamespaceResponse Client::updateNamespace(const UpdateNamespaceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateNamespaceWithOptions(request, runtime);
 }
 
 /**
@@ -2846,6 +6258,118 @@ UpdateRuleResponse Client::updateRuleWithOptions(const UpdateRuleRequest &reques
 UpdateRuleResponse Client::updateRule(const UpdateRuleRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateRuleWithOptions(request, runtime);
+}
+
+/**
+ * @summary Update table
+ *
+ * @description Updates the configuration of an event rule.
+ *
+ * @param tmpReq UpdateTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateTableResponse
+ */
+UpdateTableResponse Client::updateTableWithOptions(const UpdateTableRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateTableShrinkRequest request = UpdateTableShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAddColumn()) {
+    request.setAddColumnShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAddColumn(), "AddColumn", "json"));
+  }
+
+  if (!!tmpReq.hasDeleteColumn()) {
+    request.setDeleteColumnShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getDeleteColumn(), "DeleteColumn", "json"));
+  }
+
+  if (!!tmpReq.hasRenameColumn()) {
+    request.setRenameColumnShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getRenameColumn(), "RenameColumn", "json"));
+  }
+
+  if (!!tmpReq.hasUpdateColumnComment()) {
+    request.setUpdateColumnCommentShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getUpdateColumnComment(), "UpdateColumnComment", "json"));
+  }
+
+  if (!!tmpReq.hasUpdateColumnType()) {
+    request.setUpdateColumnTypeShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getUpdateColumnType(), "UpdateColumnType", "json"));
+  }
+
+  if (!!tmpReq.hasUpdateRetentionPolicy()) {
+    request.setUpdateRetentionPolicyShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getUpdateRetentionPolicy(), "UpdateRetentionPolicy", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAddColumnShrink()) {
+    query["AddColumn"] = request.getAddColumnShrink();
+  }
+
+  if (!!request.hasCatalog()) {
+    query["Catalog"] = request.getCatalog();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasDeleteColumnShrink()) {
+    query["DeleteColumn"] = request.getDeleteColumnShrink();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasNamespace()) {
+    query["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasRenameColumnShrink()) {
+    query["RenameColumn"] = request.getRenameColumnShrink();
+  }
+
+  if (!!request.hasUpdateColumnCommentShrink()) {
+    query["UpdateColumnComment"] = request.getUpdateColumnCommentShrink();
+  }
+
+  if (!!request.hasUpdateColumnTypeShrink()) {
+    query["UpdateColumnType"] = request.getUpdateColumnTypeShrink();
+  }
+
+  if (!!request.hasUpdateComment()) {
+    query["UpdateComment"] = request.getUpdateComment();
+  }
+
+  if (!!request.hasUpdateRetentionPolicyShrink()) {
+    query["UpdateRetentionPolicy"] = request.getUpdateRetentionPolicyShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateTable"},
+    {"version" , "2020-04-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateTableResponse>();
+}
+
+/**
+ * @summary Update table
+ *
+ * @description Updates the configuration of an event rule.
+ *
+ * @param request UpdateTableRequest
+ * @return UpdateTableResponse
+ */
+UpdateTableResponse Client::updateTable(const UpdateTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateTableWithOptions(request, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace Eventbridge20200401

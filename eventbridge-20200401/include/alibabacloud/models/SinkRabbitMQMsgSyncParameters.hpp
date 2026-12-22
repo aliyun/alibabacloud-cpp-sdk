@@ -106,8 +106,11 @@ namespace Models
 
 
     protected:
+      // The method used to generate the routing key.
       shared_ptr<string> form_ {};
+      // The template string used to format parameter values. This parameter is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The value expression of the routing key.
       shared_ptr<string> value_ {};
     };
 
@@ -158,8 +161,11 @@ namespace Models
 
 
     protected:
+      // The method used to generate the message properties.
       shared_ptr<string> form_ {};
+      // The template string used to format parameter values. This parameter is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The value expression of the message properties.
       shared_ptr<string> value_ {};
     };
 
@@ -210,8 +216,11 @@ namespace Models
 
 
     protected:
+      // The method used to generate the message ID.
       shared_ptr<string> form_ {};
+      // The template string used to format parameter values. This parameter is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The value expression of the message ID.
       shared_ptr<string> value_ {};
     };
 
@@ -262,8 +271,11 @@ namespace Models
 
 
     protected:
+      // The method used to generate the target exchange.
       shared_ptr<string> form_ {};
+      // The template string used to format parameter values. This parameter is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The value expression of the target exchange.
       shared_ptr<string> value_ {};
     };
 
@@ -314,8 +326,11 @@ namespace Models
 
 
     protected:
+      // The method used to generate the message body.
       shared_ptr<string> form_ {};
+      // The template string used to format parameter values. This parameter is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The value expression of the message body.
       shared_ptr<string> value_ {};
     };
 
@@ -446,21 +461,37 @@ namespace Models
 
 
   protected:
+    // The message body.
     shared_ptr<SinkRabbitMQMsgSyncParameters::Body> body_ {};
+    // The endpoint of the ApsaraMQ for RabbitMQ cluster.
     shared_ptr<string> endpoint_ {};
+    // The exchange. This parameter is required only when the TargetType parameter is set to Exchange.
     shared_ptr<SinkRabbitMQMsgSyncParameters::Exchange> exchange_ {};
+    // The ID of the ApsaraMQ for RabbitMQ instance.
     shared_ptr<string> instanceId_ {};
+    // The type of the ApsaraMQ for RabbitMQ instance.
     shared_ptr<string> instanceType_ {};
+    // The maximum number of hops allowed for message forwarding in a federation task. Messages that exceed this limit are dropped.
     shared_ptr<string> maxHops_ {};
+    // The message ID.
     shared_ptr<SinkRabbitMQMsgSyncParameters::MessageId> messageId_ {};
+    // The network type used to connect to the ApsaraMQ for RabbitMQ instance.
     shared_ptr<string> networkType_ {};
+    // The password used to connect to the ApsaraMQ for RabbitMQ cluster.
     shared_ptr<string> password_ {};
+    // The message properties.
     shared_ptr<SinkRabbitMQMsgSyncParameters::Properties> properties_ {};
+    // The routing key of the message. This parameter is required only when the TargetType parameter is set to Exchange.
     shared_ptr<SinkRabbitMQMsgSyncParameters::RoutingKey> routingKey_ {};
+    // The ID of the security group to which the nodes of the ApsaraMQ for RabbitMQ cluster belong.
     shared_ptr<string> securityGroupId_ {};
+    // The username used to connect to the ApsaraMQ for RabbitMQ cluster.
     shared_ptr<string> username_ {};
+    // The IDs of the vSwitches in the VPC where the ApsaraMQ for RabbitMQ cluster resides.
     shared_ptr<string> vSwitchIds_ {};
+    // The name of the virtual host (vhost) in the ApsaraMQ for RabbitMQ cluster.
     shared_ptr<string> virtualHostName_ {};
+    // The ID of the VPC where the ApsaraMQ for RabbitMQ cluster resides.
     shared_ptr<string> vpcId_ {};
   };
 

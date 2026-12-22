@@ -70,9 +70,10 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> eventBusName_ {};
-    // The maximum number of entries to be returned in a single call. You can use this parameter and the NextToken parameter to implement paging. A maximum of 100 entries can be returned in a single call.
+    // The maximum number of entries to return per request. You can use this parameter with NextToken to paginate query results.
+    // >Notice: The maximum number of entries returned per request cannot exceed 100.
     shared_ptr<int32_t> limit_ {};
-    // If you set the Limit parameter and excess return values exist, this parameter is returned.
+    // The pagination token. If more results are available after the specified limit is reached, this token is returned.
     shared_ptr<string> nextToken_ {};
     // The prefix of the rule name.
     shared_ptr<string> ruleNamePrefix_ {};

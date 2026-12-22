@@ -123,13 +123,13 @@ namespace Models
 
 
       protected:
-        // The format of input parameters for the event target. For more information, see [Event target parameters](https://help.aliyun.com/document_detail/185887.html).
+        // The format of the event target parameter. For more information, see [Event target parameters](https://help.aliyun.com/document_detail/185887.html).
         shared_ptr<string> form_ {};
-        // The resource key of the event target. For more information, see [Event target parameters](https://help.aliyun.com/document_detail/185887.html).
+        // The resource parameter of the event target. For more information, see [Event target parameters](https://help.aliyun.com/document_detail/185887.html).
         shared_ptr<string> resourceKey_ {};
-        // The structure of the template for the event target.
+        // The parameter template style of the event target.
         shared_ptr<string> template_ {};
-        // The event target.
+        // The value of the event target parameter.
         shared_ptr<string> value_ {};
       };
 
@@ -198,11 +198,15 @@ namespace Models
 
 
       protected:
-        // The Alibaba Cloud Resource Name (ARN) of the dead-letter queue. Events that are not processed or whose maximum retries are exceeded are written to the dead-letter queue.
+        // The ARN of the dead-letter queue. Unprocessed events or events that exceed the maximum number of retries are written to the dead-letter queue.
         shared_ptr<string> arn_ {};
+        // The network type of the dead-letter queue.
         shared_ptr<string> network_ {};
+        // The security group ID.
         shared_ptr<string> securityGroupId_ {};
+        // The vSwitch ID.
         shared_ptr<string> vSwitchIds_ {};
+        // The ID of the VPC where the dead-letter queue resides.
         shared_ptr<string> vpcId_ {};
       };
 
@@ -304,27 +308,29 @@ namespace Models
 
 
     protected:
-      // The concurrency configuration.
+      // The concurrency control configuration.
       shared_ptr<Targets::ConcurrentConfig> concurrentConfig_ {};
-      // The dead-letter queue. Events that are not processed or whose maximum retries are exceeded are written to the dead-letter queue. You can use queues in ApsaraMQ for RocketMQ, Simple Message Queue (SMQ, formerly MNS), and ApsaraMQ for Kafka as dead-letter queues. You can also use event buses in EventBridge as dead-letter queues.
+      // The dead-letter queue. Unprocessed events or events that exceed the retry limit are written to the dead-letter queue. The supported queue types for the dead-letter queue include ApsaraMQ for RocketMQ, Simple Message Queue (formerly MNS), Message Queue for Apache Kafka, and EventBridge event bus.
       shared_ptr<Targets::DeadLetterQueue> deadLetterQueue_ {};
-      // The endpoint of the event target.
+      // The delivery endpoint URL.
       shared_ptr<string> endpoint_ {};
-      // The fault tolerance policy. Valid values:
+      // The fault tolerance strategy. Valid values:
       // 
-      // *   **ALL**: allows fault tolerance. If an error occurs, event processing is not blocked. If the message exceeds the number of retries specified by the retry policy, the message is delivered to a dead-letter queue or discarded based on your configurations.
-      // *   **NONE**: prohibits fault tolerance. If an error occurs and the message exceeds the number of retries specified by the retry policy, event processing is blocked.
+      // - **ALL**: Allows fault tolerance. Exceptions are tolerated and do not block execution. If the retry strategy is exhausted, messages are delivered to the dead-letter queue or discarded based on the configuration.
+      // 
+      // - **NONE**: Disables fault tolerance. Exceptions are not tolerated. If an exception occurs and the retry strategy is exhausted, execution is blocked.
       shared_ptr<string> errorsTolerance_ {};
-      // The ID of the event target.
+      // The custom ID of the event target.
       // 
       // This parameter is required.
       shared_ptr<string> id_ {};
-      // The parameters that are configured for the event target.
+      // The parameters of the event target.
       shared_ptr<vector<Targets::ParamList>> paramList_ {};
-      // The retry policy to be used to push events. Valid values:
+      // The push retry policy. Valid values:
       // 
-      // *   **BACKOFF_RETRY**: backoff retry. A failed event can be retried up to three times. The interval between two consecutive retries is a random value from 10 seconds to 20 seconds.
-      // *   **EXPONENTIAL_DECAY_RETRY**: exponential decay retry. A failed event can be retried up to 176 times. The interval between two consecutive retries exponentially increases to a maximum of 512 seconds. The total retry time is 1 day. The specific retry intervals are 1, 2, 4, 8, 16, 32, 64, 128, 256, and 512 seconds. The interval of 512 seconds is used for 167 retries.
+      // - **BACKOFF_RETRY**: Backoff retry policy. The system retries three times, and the interval between each retry is a random value between 10 and 20 seconds.
+      // 
+      // - **EXPONENTIAL_DECAY_RETRY**: Exponential decay retry. The system retries 176 times, and the interval between retries increments exponentially up to 512 seconds. The total retry time is one day. The specific intervals are 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 512...512 seconds (167 intervals of 512 seconds in total).
       shared_ptr<string> pushRetryStrategy_ {};
       // The type of the event target. For more information, see [Event target parameters](https://help.aliyun.com/document_detail/185887.html).
       // 
@@ -366,7 +372,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> ruleName_ {};
-    // The event targets to be created or updated. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
+    // The list of event targets to be added or updated. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
     // 
     // This parameter is required.
     shared_ptr<vector<PutTargetsRequest::Targets>> targets_ {};

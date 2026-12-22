@@ -66,11 +66,17 @@ namespace Models
 
 
   protected:
+    // The billing mode. Valid values are CapacityUnitMode for the CU mode and EventNumMode for the pay-by-event mode.
+    // 
     // This parameter is required.
     shared_ptr<string> businessMode_ {};
+    // The name of the event stream.
+    // 
     // This parameter is required.
     shared_ptr<string> eventStreamingName_ {};
+    // The maximum number of CUs.
     shared_ptr<int64_t> maxCapacityUnitCount_ {};
+    // The minimum number of CUs.
     shared_ptr<int64_t> minCapacityUnitCount_ {};
   };
 

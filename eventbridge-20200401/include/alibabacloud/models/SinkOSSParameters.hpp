@@ -98,8 +98,11 @@ namespace Models
 
 
     protected:
+      // The transformation method for the delivered content.
       shared_ptr<string> form_ {};
+      // The template string used to format parameter values. This parameter is used only when Form is set to TEMPLATE.
       shared_ptr<string> template_ {};
+      // The value expression used to generate the delivered content.
       shared_ptr<string> value_ {};
     };
 
@@ -194,17 +197,29 @@ namespace Models
 
 
   protected:
+    // The name of the OSS bucket used to store event data.
     shared_ptr<string> bucketName_ {};
+    // The compression type of the delivered files.
     shared_ptr<string> compressionType_ {};
+    // The event content transformation configuration before delivery to OSS.
     shared_ptr<SinkOSSParameters::ContentTransform> contentTransform_ {};
+    // The endpoint of the destination OSS service.
     shared_ptr<string> endpoint_ {};
+    // The storage path for event data in the OSS bucket.
     shared_ptr<string> pathFormat_ {};
+    // The region ID of the destination OSS service.
     shared_ptr<string> regionId_ {};
+    // The ARN of the RAM role used to deliver data to OSS.
     shared_ptr<string> roleArn_ {};
+    // The time window for batch aggregation of event data.
     shared_ptr<string> rotateIntervalMs_ {};
+    // The file size threshold for batch aggregation.
     shared_ptr<string> rotateSizeBytes_ {};
+    // Specifies whether SSL is enabled.
     shared_ptr<bool> SSLEnabled_ {};
+    // The number of concurrent delivery tasks.
     shared_ptr<string> taskConcurrency_ {};
+    // The time zone used for time variables in the storage path.
     shared_ptr<string> timeZone_ {};
   };
 

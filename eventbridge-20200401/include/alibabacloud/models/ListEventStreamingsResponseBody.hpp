@@ -2,16 +2,34 @@
 #ifndef ALIBABACLOUD_MODELS_LISTEVENTSTREAMINGSRESPONSEBODY_HPP_
 #define ALIBABACLOUD_MODELS_LISTEVENTSTREAMINGSRESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
+#include <alibabacloud/models/AiChunkTransformParameters.hpp>
+#include <alibabacloud/models/AiClassifyTransformParameters.hpp>
+#include <alibabacloud/models/AiEmbedTransformParameters.hpp>
+#include <alibabacloud/models/AiExtractTransformParameters.hpp>
+#include <alibabacloud/models/AiFilterTransformParameters.hpp>
+#include <alibabacloud/models/AiPrepSearchTransformParameters.hpp>
+#include <alibabacloud/models/AiRedactTransformParameters.hpp>
+#include <alibabacloud/models/AiSentimentAnalysisTransformParameters.hpp>
+#include <alibabacloud/models/AiSummarizeTransformParameters.hpp>
+#include <alibabacloud/models/AiTranslateTransformParameters.hpp>
 #include <alibabacloud/models/BaiLianAgentTransformParameters.hpp>
 #include <alibabacloud/models/DashScopeTransformParameters.hpp>
 #include <vector>
+#include <alibabacloud/models/SourceDingTalkDocsParameters.hpp>
+#include <alibabacloud/models/SourceFeiShuDocsParameters.hpp>
+#include <alibabacloud/models/SourceJDBCParameters.hpp>
 #include <alibabacloud/models/SourceMySQLParameters.hpp>
 #include <alibabacloud/models/SourcePostgreSQLParameters.hpp>
 #include <alibabacloud/models/SourceRabbitMQMetaParameters.hpp>
 #include <alibabacloud/models/SourceRabbitMQMsgSyncParameters.hpp>
+#include <alibabacloud/models/SinkAgentCoreKnowledgeBaseParameters.hpp>
+#include <alibabacloud/models/SinkAgentMQKnowledgeBaseParameters.hpp>
+#include <alibabacloud/models/SinkAgentRunParameters.hpp>
 #include <alibabacloud/models/SinkApiDestinationParameters.hpp>
 #include <alibabacloud/models/SinkBaiLianParameters.hpp>
 #include <alibabacloud/models/SinkHttpsParameters.hpp>
+#include <alibabacloud/models/SinkKnowledgeBaseParameters.hpp>
+#include <alibabacloud/models/SinkLingqueKnowledgeBaseParameters.hpp>
 #include <alibabacloud/models/SinkMQTTParameters.hpp>
 #include <alibabacloud/models/SinkOSSParameters.hpp>
 #include <alibabacloud/models/SinkRabbitMQMetaParameters.hpp>
@@ -80,6 +98,8 @@ namespace Models
           DARABONBA_PTR_TO_JSON(Description, description_);
           DARABONBA_PTR_TO_JSON(EventStreamingName, eventStreamingName_);
           DARABONBA_PTR_TO_JSON(FilterPattern, filterPattern_);
+          DARABONBA_PTR_TO_JSON(Metadata, metadata_);
+          DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
           DARABONBA_PTR_TO_JSON(RunOptions, runOptions_);
           DARABONBA_PTR_TO_JSON(Sink, sink_);
           DARABONBA_PTR_TO_JSON(Source, source_);
@@ -90,6 +110,8 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(Description, description_);
           DARABONBA_PTR_FROM_JSON(EventStreamingName, eventStreamingName_);
           DARABONBA_PTR_FROM_JSON(FilterPattern, filterPattern_);
+          DARABONBA_PTR_FROM_JSON(Metadata, metadata_);
+          DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
           DARABONBA_PTR_FROM_JSON(RunOptions, runOptions_);
           DARABONBA_PTR_FROM_JSON(Sink, sink_);
           DARABONBA_PTR_FROM_JSON(Source, source_);
@@ -110,11 +132,31 @@ namespace Models
         class Transforms : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const Transforms& obj) { 
+            DARABONBA_PTR_TO_JSON(AiChunkTransformParameters, aiChunkTransformParameters_);
+            DARABONBA_PTR_TO_JSON(AiClassifyTransformParameters, aiClassifyTransformParameters_);
+            DARABONBA_PTR_TO_JSON(AiEmbedTransformParameters, aiEmbedTransformParameters_);
+            DARABONBA_PTR_TO_JSON(AiExtractTransformParameters, aiExtractTransformParameters_);
+            DARABONBA_PTR_TO_JSON(AiFilterTransformParameters, aiFilterTransformParameters_);
+            DARABONBA_PTR_TO_JSON(AiPrepSearchTransformParameters, aiPrepSearchTransformParameters_);
+            DARABONBA_PTR_TO_JSON(AiRedactTransformParameters, aiRedactTransformParameters_);
+            DARABONBA_PTR_TO_JSON(AiSentimentAnalysisTransformParameters, aiSentimentAnalysisTransformParameters_);
+            DARABONBA_PTR_TO_JSON(AiSummarizeTransformParameters, aiSummarizeTransformParameters_);
+            DARABONBA_PTR_TO_JSON(AiTranslateTransformParameters, aiTranslateTransformParameters_);
             DARABONBA_PTR_TO_JSON(Arn, arn_);
             DARABONBA_PTR_TO_JSON(BaiLianAgentTransformParameters, baiLianAgentTransformParameters_);
             DARABONBA_PTR_TO_JSON(DashScopeTransformParameters, dashScopeTransformParameters_);
           };
           friend void from_json(const Darabonba::Json& j, Transforms& obj) { 
+            DARABONBA_PTR_FROM_JSON(AiChunkTransformParameters, aiChunkTransformParameters_);
+            DARABONBA_PTR_FROM_JSON(AiClassifyTransformParameters, aiClassifyTransformParameters_);
+            DARABONBA_PTR_FROM_JSON(AiEmbedTransformParameters, aiEmbedTransformParameters_);
+            DARABONBA_PTR_FROM_JSON(AiExtractTransformParameters, aiExtractTransformParameters_);
+            DARABONBA_PTR_FROM_JSON(AiFilterTransformParameters, aiFilterTransformParameters_);
+            DARABONBA_PTR_FROM_JSON(AiPrepSearchTransformParameters, aiPrepSearchTransformParameters_);
+            DARABONBA_PTR_FROM_JSON(AiRedactTransformParameters, aiRedactTransformParameters_);
+            DARABONBA_PTR_FROM_JSON(AiSentimentAnalysisTransformParameters, aiSentimentAnalysisTransformParameters_);
+            DARABONBA_PTR_FROM_JSON(AiSummarizeTransformParameters, aiSummarizeTransformParameters_);
+            DARABONBA_PTR_FROM_JSON(AiTranslateTransformParameters, aiTranslateTransformParameters_);
             DARABONBA_PTR_FROM_JSON(Arn, arn_);
             DARABONBA_PTR_FROM_JSON(BaiLianAgentTransformParameters, baiLianAgentTransformParameters_);
             DARABONBA_PTR_FROM_JSON(DashScopeTransformParameters, dashScopeTransformParameters_);
@@ -130,8 +172,100 @@ namespace Models
           };
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-          virtual bool empty() const override { return this->arn_ == nullptr
+          virtual bool empty() const override { return this->aiChunkTransformParameters_ == nullptr
+        && this->aiClassifyTransformParameters_ == nullptr && this->aiEmbedTransformParameters_ == nullptr && this->aiExtractTransformParameters_ == nullptr && this->aiFilterTransformParameters_ == nullptr && this->aiPrepSearchTransformParameters_ == nullptr
+        && this->aiRedactTransformParameters_ == nullptr && this->aiSentimentAnalysisTransformParameters_ == nullptr && this->aiSummarizeTransformParameters_ == nullptr && this->aiTranslateTransformParameters_ == nullptr && this->arn_ == nullptr
         && this->baiLianAgentTransformParameters_ == nullptr && this->dashScopeTransformParameters_ == nullptr; };
+          // aiChunkTransformParameters Field Functions 
+          bool hasAiChunkTransformParameters() const { return this->aiChunkTransformParameters_ != nullptr;};
+          void deleteAiChunkTransformParameters() { this->aiChunkTransformParameters_ = nullptr;};
+          inline const AiChunkTransformParameters & getAiChunkTransformParameters() const { DARABONBA_PTR_GET_CONST(aiChunkTransformParameters_, AiChunkTransformParameters) };
+          inline AiChunkTransformParameters getAiChunkTransformParameters() { DARABONBA_PTR_GET(aiChunkTransformParameters_, AiChunkTransformParameters) };
+          inline Transforms& setAiChunkTransformParameters(const AiChunkTransformParameters & aiChunkTransformParameters) { DARABONBA_PTR_SET_VALUE(aiChunkTransformParameters_, aiChunkTransformParameters) };
+          inline Transforms& setAiChunkTransformParameters(AiChunkTransformParameters && aiChunkTransformParameters) { DARABONBA_PTR_SET_RVALUE(aiChunkTransformParameters_, aiChunkTransformParameters) };
+
+
+          // aiClassifyTransformParameters Field Functions 
+          bool hasAiClassifyTransformParameters() const { return this->aiClassifyTransformParameters_ != nullptr;};
+          void deleteAiClassifyTransformParameters() { this->aiClassifyTransformParameters_ = nullptr;};
+          inline const AiClassifyTransformParameters & getAiClassifyTransformParameters() const { DARABONBA_PTR_GET_CONST(aiClassifyTransformParameters_, AiClassifyTransformParameters) };
+          inline AiClassifyTransformParameters getAiClassifyTransformParameters() { DARABONBA_PTR_GET(aiClassifyTransformParameters_, AiClassifyTransformParameters) };
+          inline Transforms& setAiClassifyTransformParameters(const AiClassifyTransformParameters & aiClassifyTransformParameters) { DARABONBA_PTR_SET_VALUE(aiClassifyTransformParameters_, aiClassifyTransformParameters) };
+          inline Transforms& setAiClassifyTransformParameters(AiClassifyTransformParameters && aiClassifyTransformParameters) { DARABONBA_PTR_SET_RVALUE(aiClassifyTransformParameters_, aiClassifyTransformParameters) };
+
+
+          // aiEmbedTransformParameters Field Functions 
+          bool hasAiEmbedTransformParameters() const { return this->aiEmbedTransformParameters_ != nullptr;};
+          void deleteAiEmbedTransformParameters() { this->aiEmbedTransformParameters_ = nullptr;};
+          inline const AiEmbedTransformParameters & getAiEmbedTransformParameters() const { DARABONBA_PTR_GET_CONST(aiEmbedTransformParameters_, AiEmbedTransformParameters) };
+          inline AiEmbedTransformParameters getAiEmbedTransformParameters() { DARABONBA_PTR_GET(aiEmbedTransformParameters_, AiEmbedTransformParameters) };
+          inline Transforms& setAiEmbedTransformParameters(const AiEmbedTransformParameters & aiEmbedTransformParameters) { DARABONBA_PTR_SET_VALUE(aiEmbedTransformParameters_, aiEmbedTransformParameters) };
+          inline Transforms& setAiEmbedTransformParameters(AiEmbedTransformParameters && aiEmbedTransformParameters) { DARABONBA_PTR_SET_RVALUE(aiEmbedTransformParameters_, aiEmbedTransformParameters) };
+
+
+          // aiExtractTransformParameters Field Functions 
+          bool hasAiExtractTransformParameters() const { return this->aiExtractTransformParameters_ != nullptr;};
+          void deleteAiExtractTransformParameters() { this->aiExtractTransformParameters_ = nullptr;};
+          inline const AiExtractTransformParameters & getAiExtractTransformParameters() const { DARABONBA_PTR_GET_CONST(aiExtractTransformParameters_, AiExtractTransformParameters) };
+          inline AiExtractTransformParameters getAiExtractTransformParameters() { DARABONBA_PTR_GET(aiExtractTransformParameters_, AiExtractTransformParameters) };
+          inline Transforms& setAiExtractTransformParameters(const AiExtractTransformParameters & aiExtractTransformParameters) { DARABONBA_PTR_SET_VALUE(aiExtractTransformParameters_, aiExtractTransformParameters) };
+          inline Transforms& setAiExtractTransformParameters(AiExtractTransformParameters && aiExtractTransformParameters) { DARABONBA_PTR_SET_RVALUE(aiExtractTransformParameters_, aiExtractTransformParameters) };
+
+
+          // aiFilterTransformParameters Field Functions 
+          bool hasAiFilterTransformParameters() const { return this->aiFilterTransformParameters_ != nullptr;};
+          void deleteAiFilterTransformParameters() { this->aiFilterTransformParameters_ = nullptr;};
+          inline const AiFilterTransformParameters & getAiFilterTransformParameters() const { DARABONBA_PTR_GET_CONST(aiFilterTransformParameters_, AiFilterTransformParameters) };
+          inline AiFilterTransformParameters getAiFilterTransformParameters() { DARABONBA_PTR_GET(aiFilterTransformParameters_, AiFilterTransformParameters) };
+          inline Transforms& setAiFilterTransformParameters(const AiFilterTransformParameters & aiFilterTransformParameters) { DARABONBA_PTR_SET_VALUE(aiFilterTransformParameters_, aiFilterTransformParameters) };
+          inline Transforms& setAiFilterTransformParameters(AiFilterTransformParameters && aiFilterTransformParameters) { DARABONBA_PTR_SET_RVALUE(aiFilterTransformParameters_, aiFilterTransformParameters) };
+
+
+          // aiPrepSearchTransformParameters Field Functions 
+          bool hasAiPrepSearchTransformParameters() const { return this->aiPrepSearchTransformParameters_ != nullptr;};
+          void deleteAiPrepSearchTransformParameters() { this->aiPrepSearchTransformParameters_ = nullptr;};
+          inline const AiPrepSearchTransformParameters & getAiPrepSearchTransformParameters() const { DARABONBA_PTR_GET_CONST(aiPrepSearchTransformParameters_, AiPrepSearchTransformParameters) };
+          inline AiPrepSearchTransformParameters getAiPrepSearchTransformParameters() { DARABONBA_PTR_GET(aiPrepSearchTransformParameters_, AiPrepSearchTransformParameters) };
+          inline Transforms& setAiPrepSearchTransformParameters(const AiPrepSearchTransformParameters & aiPrepSearchTransformParameters) { DARABONBA_PTR_SET_VALUE(aiPrepSearchTransformParameters_, aiPrepSearchTransformParameters) };
+          inline Transforms& setAiPrepSearchTransformParameters(AiPrepSearchTransformParameters && aiPrepSearchTransformParameters) { DARABONBA_PTR_SET_RVALUE(aiPrepSearchTransformParameters_, aiPrepSearchTransformParameters) };
+
+
+          // aiRedactTransformParameters Field Functions 
+          bool hasAiRedactTransformParameters() const { return this->aiRedactTransformParameters_ != nullptr;};
+          void deleteAiRedactTransformParameters() { this->aiRedactTransformParameters_ = nullptr;};
+          inline const AiRedactTransformParameters & getAiRedactTransformParameters() const { DARABONBA_PTR_GET_CONST(aiRedactTransformParameters_, AiRedactTransformParameters) };
+          inline AiRedactTransformParameters getAiRedactTransformParameters() { DARABONBA_PTR_GET(aiRedactTransformParameters_, AiRedactTransformParameters) };
+          inline Transforms& setAiRedactTransformParameters(const AiRedactTransformParameters & aiRedactTransformParameters) { DARABONBA_PTR_SET_VALUE(aiRedactTransformParameters_, aiRedactTransformParameters) };
+          inline Transforms& setAiRedactTransformParameters(AiRedactTransformParameters && aiRedactTransformParameters) { DARABONBA_PTR_SET_RVALUE(aiRedactTransformParameters_, aiRedactTransformParameters) };
+
+
+          // aiSentimentAnalysisTransformParameters Field Functions 
+          bool hasAiSentimentAnalysisTransformParameters() const { return this->aiSentimentAnalysisTransformParameters_ != nullptr;};
+          void deleteAiSentimentAnalysisTransformParameters() { this->aiSentimentAnalysisTransformParameters_ = nullptr;};
+          inline const AiSentimentAnalysisTransformParameters & getAiSentimentAnalysisTransformParameters() const { DARABONBA_PTR_GET_CONST(aiSentimentAnalysisTransformParameters_, AiSentimentAnalysisTransformParameters) };
+          inline AiSentimentAnalysisTransformParameters getAiSentimentAnalysisTransformParameters() { DARABONBA_PTR_GET(aiSentimentAnalysisTransformParameters_, AiSentimentAnalysisTransformParameters) };
+          inline Transforms& setAiSentimentAnalysisTransformParameters(const AiSentimentAnalysisTransformParameters & aiSentimentAnalysisTransformParameters) { DARABONBA_PTR_SET_VALUE(aiSentimentAnalysisTransformParameters_, aiSentimentAnalysisTransformParameters) };
+          inline Transforms& setAiSentimentAnalysisTransformParameters(AiSentimentAnalysisTransformParameters && aiSentimentAnalysisTransformParameters) { DARABONBA_PTR_SET_RVALUE(aiSentimentAnalysisTransformParameters_, aiSentimentAnalysisTransformParameters) };
+
+
+          // aiSummarizeTransformParameters Field Functions 
+          bool hasAiSummarizeTransformParameters() const { return this->aiSummarizeTransformParameters_ != nullptr;};
+          void deleteAiSummarizeTransformParameters() { this->aiSummarizeTransformParameters_ = nullptr;};
+          inline const AiSummarizeTransformParameters & getAiSummarizeTransformParameters() const { DARABONBA_PTR_GET_CONST(aiSummarizeTransformParameters_, AiSummarizeTransformParameters) };
+          inline AiSummarizeTransformParameters getAiSummarizeTransformParameters() { DARABONBA_PTR_GET(aiSummarizeTransformParameters_, AiSummarizeTransformParameters) };
+          inline Transforms& setAiSummarizeTransformParameters(const AiSummarizeTransformParameters & aiSummarizeTransformParameters) { DARABONBA_PTR_SET_VALUE(aiSummarizeTransformParameters_, aiSummarizeTransformParameters) };
+          inline Transforms& setAiSummarizeTransformParameters(AiSummarizeTransformParameters && aiSummarizeTransformParameters) { DARABONBA_PTR_SET_RVALUE(aiSummarizeTransformParameters_, aiSummarizeTransformParameters) };
+
+
+          // aiTranslateTransformParameters Field Functions 
+          bool hasAiTranslateTransformParameters() const { return this->aiTranslateTransformParameters_ != nullptr;};
+          void deleteAiTranslateTransformParameters() { this->aiTranslateTransformParameters_ = nullptr;};
+          inline const AiTranslateTransformParameters & getAiTranslateTransformParameters() const { DARABONBA_PTR_GET_CONST(aiTranslateTransformParameters_, AiTranslateTransformParameters) };
+          inline AiTranslateTransformParameters getAiTranslateTransformParameters() { DARABONBA_PTR_GET(aiTranslateTransformParameters_, AiTranslateTransformParameters) };
+          inline Transforms& setAiTranslateTransformParameters(const AiTranslateTransformParameters & aiTranslateTransformParameters) { DARABONBA_PTR_SET_VALUE(aiTranslateTransformParameters_, aiTranslateTransformParameters) };
+          inline Transforms& setAiTranslateTransformParameters(AiTranslateTransformParameters && aiTranslateTransformParameters) { DARABONBA_PTR_SET_RVALUE(aiTranslateTransformParameters_, aiTranslateTransformParameters) };
+
+
           // arn Field Functions 
           bool hasArn() const { return this->arn_ != nullptr;};
           void deleteArn() { this->arn_ = nullptr;};
@@ -158,9 +292,31 @@ namespace Models
 
 
         protected:
-          // The Alibaba Cloud Resource Name (ARN) of the cloud service, such as the ARN of a Function Compute function.
+          // The AI local text chunking parameters.
+          shared_ptr<AiChunkTransformParameters> aiChunkTransformParameters_ {};
+          // The AI text classification parameters.
+          shared_ptr<AiClassifyTransformParameters> aiClassifyTransformParameters_ {};
+          // The AI embedding parameters.
+          shared_ptr<AiEmbedTransformParameters> aiEmbedTransformParameters_ {};
+          // The AI information extraction parameters.
+          shared_ptr<AiExtractTransformParameters> aiExtractTransformParameters_ {};
+          // The AI conditional filtering parameters.
+          shared_ptr<AiFilterTransformParameters> aiFilterTransformParameters_ {};
+          // The AI semantic chunking parameters.
+          shared_ptr<AiPrepSearchTransformParameters> aiPrepSearchTransformParameters_ {};
+          // The AI redaction parameters.
+          shared_ptr<AiRedactTransformParameters> aiRedactTransformParameters_ {};
+          // The AI sentiment analysis parameters.
+          shared_ptr<AiSentimentAnalysisTransformParameters> aiSentimentAnalysisTransformParameters_ {};
+          // The AI summarization parameters.
+          shared_ptr<AiSummarizeTransformParameters> aiSummarizeTransformParameters_ {};
+          // The AI translation parameters.
+          shared_ptr<AiTranslateTransformParameters> aiTranslateTransformParameters_ {};
+          // The ARN of the cloud service, such as the ARN of a function in Function Compute.
           shared_ptr<string> arn_ {};
+          // The Model Studio agent transform parameters.
           shared_ptr<BaiLianAgentTransformParameters> baiLianAgentTransformParameters_ {};
+          // The DashScope model transform parameters.
           shared_ptr<DashScopeTransformParameters> dashScopeTransformParameters_ {};
         };
 
@@ -171,7 +327,10 @@ namespace Models
             DARABONBA_PTR_TO_JSON(SourceCustomizedKafkaConnectorParameters, sourceCustomizedKafkaConnectorParameters_);
             DARABONBA_PTR_TO_JSON(SourceCustomizedKafkaParameters, sourceCustomizedKafkaParameters_);
             DARABONBA_PTR_TO_JSON(SourceDTSParameters, sourceDTSParameters_);
+            DARABONBA_PTR_TO_JSON(SourceDingTalkDocsParameters, sourceDingTalkDocsParameters_);
             DARABONBA_PTR_TO_JSON(SourceEventBusParameters, sourceEventBusParameters_);
+            DARABONBA_PTR_TO_JSON(SourceFeiShuDocsParameters, sourceFeiShuDocsParameters_);
+            DARABONBA_PTR_TO_JSON(SourceJDBCParameters, sourceJDBCParameters_);
             DARABONBA_PTR_TO_JSON(SourceKafkaParameters, sourceKafkaParameters_);
             DARABONBA_PTR_TO_JSON(SourceMNSParameters, sourceMNSParameters_);
             DARABONBA_PTR_TO_JSON(SourceMQTTParameters, sourceMQTTParameters_);
@@ -192,7 +351,10 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(SourceCustomizedKafkaConnectorParameters, sourceCustomizedKafkaConnectorParameters_);
             DARABONBA_PTR_FROM_JSON(SourceCustomizedKafkaParameters, sourceCustomizedKafkaParameters_);
             DARABONBA_PTR_FROM_JSON(SourceDTSParameters, sourceDTSParameters_);
+            DARABONBA_PTR_FROM_JSON(SourceDingTalkDocsParameters, sourceDingTalkDocsParameters_);
             DARABONBA_PTR_FROM_JSON(SourceEventBusParameters, sourceEventBusParameters_);
+            DARABONBA_PTR_FROM_JSON(SourceFeiShuDocsParameters, sourceFeiShuDocsParameters_);
+            DARABONBA_PTR_FROM_JSON(SourceJDBCParameters, sourceJDBCParameters_);
             DARABONBA_PTR_FROM_JSON(SourceKafkaParameters, sourceKafkaParameters_);
             DARABONBA_PTR_FROM_JSON(SourceMNSParameters, sourceMNSParameters_);
             DARABONBA_PTR_FROM_JSON(SourceMQTTParameters, sourceMQTTParameters_);
@@ -284,7 +446,7 @@ namespace Models
 
 
           protected:
-            // The consumer offset. The value begin indicates the earliest offset. The value end indicates the latest offset. You can also specify a time in seconds to start message consumption.
+            // The starting consumption checkpoint. You can select the earliest or latest checkpoint, which corresponds to "begin" or "end". You can also specify a start time for consumption in seconds.
             shared_ptr<string> consumePosition_ {};
             // The group ID of the consumer that subscribes to the topic.
             shared_ptr<string> consumerGroup_ {};
@@ -292,7 +454,7 @@ namespace Models
             shared_ptr<string> logStore_ {};
             // The Simple Log Service project.
             shared_ptr<string> project_ {};
-            // The role name. If you want to authorize EventBridge to use this role to read logs in Simple Log Service, you must select Alibaba Cloud Service for Selected Trusted Entity and EventBridge for Select Trusted Service when you create the role in the Resource Access Management (RAM) console.
+            // When you grant authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when you create the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to event bus.
             shared_ptr<string> roleName_ {};
           };
 
@@ -527,47 +689,64 @@ namespace Models
 
 
           protected:
-            // The authentication method.
+            // The authentication type.
             shared_ptr<string> authType_ {};
+            // The message encoding format. Valid values:
+            // - JSON
+            // - Text
+            // - Binary
             shared_ptr<string> bodyDataType_ {};
+            // The SQL filter statement.
             shared_ptr<string> filterSql_ {};
+            // The message filter type.
             shared_ptr<string> filterType_ {};
-            // The ID of the consumer group on the ApsaraMQ for RocketMQ instance.
+            // The group ID of the Message Queue for Apache RocketMQ instance.
             shared_ptr<string> groupID_ {};
-            // The endpoint that is used to access the ApsaraMQ for RocketMQ instance.
+            // The endpoint of the instance.
             shared_ptr<string> instanceEndpoint_ {};
-            // The ID of the ApsaraMQ for RocketMQ instance
+            // The instance ID of the Message Queue for Apache RocketMQ instance.
             shared_ptr<string> instanceId_ {};
-            // The network type of the ApsaraMQ for RocketMQ instance. Valid values:
-            // 
-            // *   PublicNetwork
-            // *   PrivateNetwork
+            // The network information of the instance. Valid values:
+            // - PublicNetwork
+            // - PrivateNetwork
             shared_ptr<string> instanceNetwork_ {};
-            // The password that is used to access the ApsaraMQ for RocketMQ instance.
+            // The password of the instance.
             shared_ptr<string> instancePassword_ {};
-            // The ID of the security group to which the ApsaraMQ for RocketMQ instance belongs.
+            // The security group information of the instance.
             shared_ptr<string> instanceSecurityGroupId_ {};
-            // The type of the ApsaraMQ for RocketMQ instance.
+            // The instance type. Valid values:
+            // - Cloud_4: Alibaba Cloud Message Queue for Apache RocketMQ 4.0 instance (default).
+            // - Cloud_5: Alibaba Cloud Message Queue for Apache RocketMQ 5.0 instance.
+            // - SelfBuilt: Self-managed Apache RocketMQ cluster.
             shared_ptr<string> instanceType_ {};
-            // The username that is used to access the ApsaraMQ for RocketMQ instance.
+            // The username of the instance.
             shared_ptr<string> instanceUsername_ {};
-            // The ID of the vSwitch with which the ApsaraMQ for RocketMQ instance is associated.
+            // The vSwitch information of the instance.
             shared_ptr<string> instanceVSwitchIds_ {};
-            // The ID of the virtual private cloud (VPC) to which the ApsaraMQ for RocketMQ instance belongs.
+            // The ID of the virtual private cloud (VPC).
             shared_ptr<string> instanceVpcId_ {};
+            // The network type. Valid values:           
+            // - PublicNetwork
+            // - PrivateNetwork
             shared_ptr<string> network_ {};
-            // The offset from which messages are consumed. Valid values: CONSUMEFROMLASTOFFSET: Messages are consumed from the latest offset. CONSUMEFROMFIRSTOFFSET: Messages are consumed from the earliest offset. CONSUME_FROM_TIMESTAMP: Messages are consumed from the offset at the specified point in time.
+            // The consumption offset of the message. Valid values:
+            // - CONSUMEFROMLASTOFFSET: Consumes messages from the latest offset.
+            // - CONSUMEFROMFIRSTOFFSET: Consumes messages from the earliest offset.
+            // - CONSUMEFROMTIMESTAMP: Consumes messages from the offset at a specified timestamp.
             shared_ptr<string> offset_ {};
-            // The ID of the region where the ApsaraMQ for RocketMQ instance resides.
+            // The region ID of the Message Queue for Apache RocketMQ instance.
             shared_ptr<string> regionId_ {};
+            // The ID of the security group.
             shared_ptr<string> securityGroupId_ {};
-            // The tag that is used to filter messages.
+            // The filter tag of the message.
             shared_ptr<string> tag_ {};
-            // The timestamp that indicates the time from which messages are consumed. This parameter is valid only if Offset is set to CONSUMEFROMTIMESTAMP.
+            // The timestamp. This parameter is valid only when the Offset parameter is set to CONSUMEFROMTIMESTAMP.
             shared_ptr<int64_t> timestamp_ {};
-            // The topic from which messages are sent.
+            // The topic of the message.
             shared_ptr<string> topic_ {};
+            // The ID of the vSwitch.
             shared_ptr<string> vSwitchIds_ {};
+            // The ID of the VPC.
             shared_ptr<string> vpcId_ {};
           };
 
@@ -629,9 +808,13 @@ namespace Models
 
 
           protected:
+            // The instance ID of the Message Queue for Apache RocketMQ instance.
             shared_ptr<string> instanceId_ {};
+            // The type of the Message Queue for Apache RocketMQ instance.
             shared_ptr<string> instanceType_ {};
+            // The region ID.
             shared_ptr<string> regionId_ {};
+            // The topic of the Message Queue for Apache RocketMQ instance.
             shared_ptr<vector<string>> topics_ {};
           };
 
@@ -691,13 +874,13 @@ namespace Models
 
 
           protected:
-            // The ID of the ApsaraMQ for RabbitMQ instance.
+            // The instance ID of the Message Queue for RabbitMQ instance.
             shared_ptr<string> instanceId_ {};
-            // The name of the queue on the ApsaraMQ for RabbitMQ instance.
+            // The name of the queue in the Message Queue for RabbitMQ instance.
             shared_ptr<string> queueName_ {};
-            // The ID of the region where the ApsaraMQ for RabbitMQ instance resides.
+            // The region ID.
             shared_ptr<string> regionId_ {};
-            // The name of the vhost to which the ApsaraMQ for RabbitMQ instance belongs.
+            // The name of the vhost in the Message Queue for RabbitMQ instance.
             shared_ptr<string> virtualHostName_ {};
           };
 
@@ -775,11 +958,17 @@ namespace Models
 
 
           protected:
+            // The cluster ID.
             shared_ptr<string> clusterId_ {};
+            // The data type.
             shared_ptr<string> dataType_ {};
+            // The custom labels attached to the event.
             shared_ptr<string> externalLabels_ {};
+            // The tag.
             shared_ptr<string> labels_ {};
+            // The region ID.
             shared_ptr<string> regionId_ {};
+            // The role used to access Prometheus data.
             shared_ptr<string> roleName_ {};
           };
 
@@ -903,17 +1092,27 @@ namespace Models
 
 
           protected:
+            // The authentication type.
             shared_ptr<string> authType_ {};
+            // The data type of the message body.
             shared_ptr<string> bodyDataType_ {};
+            // The endpoint of the instance.
             shared_ptr<string> endpoint_ {};
+            // The network type.
             shared_ptr<string> networkType_ {};
+            // The password used to connect to the open source RabbitMQ instance.
             shared_ptr<string> password_ {};
+            // The queue name of the open source RabbitMQ instance.
             shared_ptr<string> queueName_ {};
+            // The ID of the security group.
             shared_ptr<string> securityGroupId_ {};
+            // The username used to connect to the open source RabbitMQ instance.
             shared_ptr<string> username_ {};
+            // The ID of the vSwitch.
             shared_ptr<string> vSwitchIds_ {};
+            // The virtual host name of the open source RabbitMQ instance.
             shared_ptr<string> virtualHostName_ {};
-            // VPC ID。
+            // The ID of the VPC.
             shared_ptr<string> vpcId_ {};
           };
 
@@ -922,6 +1121,7 @@ namespace Models
             friend void to_json(Darabonba::Json& j, const SourceOSSParameters& obj) { 
               DARABONBA_PTR_TO_JSON(BucketName, bucketName_);
               DARABONBA_PTR_TO_JSON(Delimiter, delimiter_);
+              DARABONBA_PTR_TO_JSON(FileExtensions, fileExtensions_);
               DARABONBA_PTR_TO_JSON(LoadFormat, loadFormat_);
               DARABONBA_PTR_TO_JSON(LoadMode, loadMode_);
               DARABONBA_PTR_TO_JSON(Prefix, prefix_);
@@ -930,6 +1130,7 @@ namespace Models
             friend void from_json(const Darabonba::Json& j, SourceOSSParameters& obj) { 
               DARABONBA_PTR_FROM_JSON(BucketName, bucketName_);
               DARABONBA_PTR_FROM_JSON(Delimiter, delimiter_);
+              DARABONBA_PTR_FROM_JSON(FileExtensions, fileExtensions_);
               DARABONBA_PTR_FROM_JSON(LoadFormat, loadFormat_);
               DARABONBA_PTR_FROM_JSON(LoadMode, loadMode_);
               DARABONBA_PTR_FROM_JSON(Prefix, prefix_);
@@ -947,7 +1148,8 @@ namespace Models
             virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
             virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
             virtual bool empty() const override { return this->bucketName_ == nullptr
-        && this->delimiter_ == nullptr && this->loadFormat_ == nullptr && this->loadMode_ == nullptr && this->prefix_ == nullptr && this->roleName_ == nullptr; };
+        && this->delimiter_ == nullptr && this->fileExtensions_ == nullptr && this->loadFormat_ == nullptr && this->loadMode_ == nullptr && this->prefix_ == nullptr
+        && this->roleName_ == nullptr; };
             // bucketName Field Functions 
             bool hasBucketName() const { return this->bucketName_ != nullptr;};
             void deleteBucketName() { this->bucketName_ = nullptr;};
@@ -960,6 +1162,15 @@ namespace Models
             void deleteDelimiter() { this->delimiter_ = nullptr;};
             inline string getDelimiter() const { DARABONBA_PTR_GET_DEFAULT(delimiter_, "") };
             inline SourceOSSParameters& setDelimiter(string delimiter) { DARABONBA_PTR_SET_VALUE(delimiter_, delimiter) };
+
+
+            // fileExtensions Field Functions 
+            bool hasFileExtensions() const { return this->fileExtensions_ != nullptr;};
+            void deleteFileExtensions() { this->fileExtensions_ = nullptr;};
+            inline const vector<string> & getFileExtensions() const { DARABONBA_PTR_GET_CONST(fileExtensions_, vector<string>) };
+            inline vector<string> getFileExtensions() { DARABONBA_PTR_GET(fileExtensions_, vector<string>) };
+            inline SourceOSSParameters& setFileExtensions(const vector<string> & fileExtensions) { DARABONBA_PTR_SET_VALUE(fileExtensions_, fileExtensions) };
+            inline SourceOSSParameters& setFileExtensions(vector<string> && fileExtensions) { DARABONBA_PTR_SET_RVALUE(fileExtensions_, fileExtensions) };
 
 
             // loadFormat Field Functions 
@@ -991,11 +1202,20 @@ namespace Models
 
 
           protected:
+            // The name of the OSS bucket.
             shared_ptr<string> bucketName_ {};
+            // The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. The default delimiter is the line feed (
+            // ).
             shared_ptr<string> delimiter_ {};
+            // The whitelist of file name extensions. File name extensions are case-insensitive. If this parameter is not configured or is empty, files are not filtered by file name extension.
+            shared_ptr<vector<string>> fileExtensions_ {};
+            // The document loader.
             shared_ptr<string> loadFormat_ {};
+            // The data loading mode. Valid values: single (loads a single document) and element (loads data in chunks). Default value: single.
             shared_ptr<string> loadMode_ {};
+            // The file path prefix.
             shared_ptr<string> prefix_ {};
+            // The name of the role that grants authorization for the event bus EventBridge to read OSS files. The role must have at least read-only permissions on OSS.
             shared_ptr<string> roleName_ {};
           };
 
@@ -1004,14 +1224,22 @@ namespace Models
             friend void to_json(Darabonba::Json& j, const SourceMQTTParameters& obj) { 
               DARABONBA_PTR_TO_JSON(BodyDataType, bodyDataType_);
               DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
+              DARABONBA_PTR_TO_JSON(NetworkType, networkType_);
               DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+              DARABONBA_PTR_TO_JSON(SecurityGroupId, securityGroupId_);
               DARABONBA_PTR_TO_JSON(Topic, topic_);
+              DARABONBA_PTR_TO_JSON(VSwitchIds, vSwitchIds_);
+              DARABONBA_PTR_TO_JSON(VpcId, vpcId_);
             };
             friend void from_json(const Darabonba::Json& j, SourceMQTTParameters& obj) { 
               DARABONBA_PTR_FROM_JSON(BodyDataType, bodyDataType_);
               DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
+              DARABONBA_PTR_FROM_JSON(NetworkType, networkType_);
               DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+              DARABONBA_PTR_FROM_JSON(SecurityGroupId, securityGroupId_);
               DARABONBA_PTR_FROM_JSON(Topic, topic_);
+              DARABONBA_PTR_FROM_JSON(VSwitchIds, vSwitchIds_);
+              DARABONBA_PTR_FROM_JSON(VpcId, vpcId_);
             };
             SourceMQTTParameters() = default ;
             SourceMQTTParameters(const SourceMQTTParameters &) = default ;
@@ -1025,7 +1253,8 @@ namespace Models
             virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
             virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
             virtual bool empty() const override { return this->bodyDataType_ == nullptr
-        && this->instanceId_ == nullptr && this->regionId_ == nullptr && this->topic_ == nullptr; };
+        && this->instanceId_ == nullptr && this->networkType_ == nullptr && this->regionId_ == nullptr && this->securityGroupId_ == nullptr && this->topic_ == nullptr
+        && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr; };
             // bodyDataType Field Functions 
             bool hasBodyDataType() const { return this->bodyDataType_ != nullptr;};
             void deleteBodyDataType() { this->bodyDataType_ = nullptr;};
@@ -1040,11 +1269,25 @@ namespace Models
             inline SourceMQTTParameters& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
 
 
+            // networkType Field Functions 
+            bool hasNetworkType() const { return this->networkType_ != nullptr;};
+            void deleteNetworkType() { this->networkType_ = nullptr;};
+            inline string getNetworkType() const { DARABONBA_PTR_GET_DEFAULT(networkType_, "") };
+            inline SourceMQTTParameters& setNetworkType(string networkType) { DARABONBA_PTR_SET_VALUE(networkType_, networkType) };
+
+
             // regionId Field Functions 
             bool hasRegionId() const { return this->regionId_ != nullptr;};
             void deleteRegionId() { this->regionId_ = nullptr;};
             inline string getRegionId() const { DARABONBA_PTR_GET_DEFAULT(regionId_, "") };
             inline SourceMQTTParameters& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
+
+
+            // securityGroupId Field Functions 
+            bool hasSecurityGroupId() const { return this->securityGroupId_ != nullptr;};
+            void deleteSecurityGroupId() { this->securityGroupId_ = nullptr;};
+            inline string getSecurityGroupId() const { DARABONBA_PTR_GET_DEFAULT(securityGroupId_, "") };
+            inline SourceMQTTParameters& setSecurityGroupId(string securityGroupId) { DARABONBA_PTR_SET_VALUE(securityGroupId_, securityGroupId) };
 
 
             // topic Field Functions 
@@ -1054,14 +1297,40 @@ namespace Models
             inline SourceMQTTParameters& setTopic(string topic) { DARABONBA_PTR_SET_VALUE(topic_, topic) };
 
 
+            // vSwitchIds Field Functions 
+            bool hasVSwitchIds() const { return this->vSwitchIds_ != nullptr;};
+            void deleteVSwitchIds() { this->vSwitchIds_ = nullptr;};
+            inline string getVSwitchIds() const { DARABONBA_PTR_GET_DEFAULT(vSwitchIds_, "") };
+            inline SourceMQTTParameters& setVSwitchIds(string vSwitchIds) { DARABONBA_PTR_SET_VALUE(vSwitchIds_, vSwitchIds) };
+
+
+            // vpcId Field Functions 
+            bool hasVpcId() const { return this->vpcId_ != nullptr;};
+            void deleteVpcId() { this->vpcId_ = nullptr;};
+            inline string getVpcId() const { DARABONBA_PTR_GET_DEFAULT(vpcId_, "") };
+            inline SourceMQTTParameters& setVpcId(string vpcId) { DARABONBA_PTR_SET_VALUE(vpcId_, vpcId) };
+
+
           protected:
+            // The message encoding format. Valid values:
+            // - JSON
+            // - Text
+            // - Binary
             shared_ptr<string> bodyDataType_ {};
-            // The ID of the ApsaraMQ for MQTT instance.
+            // The ID of the instance.
             shared_ptr<string> instanceId_ {};
-            // The ID of the region where the ApsaraMQ for MQTT instance resides.
+            // The network type.
+            shared_ptr<string> networkType_ {};
+            // The region ID.
             shared_ptr<string> regionId_ {};
-            // The name of the topic on the ApsaraMQ for MQTT instance.
+            // The ID of the security group.
+            shared_ptr<string> securityGroupId_ {};
+            // The name of the topic.
             shared_ptr<string> topic_ {};
+            // The ID of the vSwitch.
+            shared_ptr<string> vSwitchIds_ {};
+            // The ID of the VPC.
+            shared_ptr<string> vpcId_ {};
           };
 
           class SourceMNSParameters : public Darabonba::Model {
@@ -1111,11 +1380,11 @@ namespace Models
 
 
           protected:
-            // Indicates whether Base64 encoding is enabled.
+            // Specifies whether Base64 encoding is enabled.
             shared_ptr<bool> isBase64Decode_ {};
-            // The name of the MNS queue.
+            // The name of the Simple Message Queue (formerly MNS) queue.
             shared_ptr<string> queueName_ {};
-            // The ID of the region where the MNS queue resides.
+            // The region ID.
             shared_ptr<string> regionId_ {};
           };
 
@@ -1232,22 +1501,26 @@ namespace Models
           protected:
             // The group ID of the consumer that subscribes to the topic.
             shared_ptr<string> consumerGroup_ {};
-            // The ID of the ApsaraMQ for Kafka instance.
+            // The ID of the instance.
             shared_ptr<string> instanceId_ {};
-            // The network type. Default value: Default. The value PublicNetwork indicates a VPC.
+            // The network configuration. Default value: Default. For a VPC network, the value is PublicNetwork.
             shared_ptr<string> network_ {};
-            // The offset from which messages are consumed.
+            // The offset.
             shared_ptr<string> offsetReset_ {};
-            // The ID of the region where the ApsaraMQ for Kafka instance resides.
+            // The region ID of the instance.
             shared_ptr<string> regionId_ {};
-            // The ID of the security group to which the ApsaraMQ for Kafka instance belongs.
+            // The ID of the security group.
             shared_ptr<string> securityGroupId_ {};
-            // The name of the topic on the ApsaraMQ for Kafka instance.
+            // The name of the topic.
             shared_ptr<string> topic_ {};
-            // The ID of the vSwitch with which the ApsaraMQ for Kafka instance is associated.
+            // The ID of the vSwitch.
             shared_ptr<string> vSwitchIds_ {};
+            // The encoding and decoding format of the message body. Valid values:
+            // - JSON
+            // - Text
+            // - Binary
             shared_ptr<string> valueDataType_ {};
-            // The ID of the VPC to which the ApsaraMQ for Kafka instance belongs.
+            // The ID of the VPC.
             shared_ptr<string> vpcId_ {};
           };
 
@@ -1289,7 +1562,9 @@ namespace Models
 
 
           protected:
+            // The event bus name.
             shared_ptr<string> eventBusName_ {};
+            // The event rule name.
             shared_ptr<string> eventRuleName_ {};
           };
 
@@ -1377,19 +1652,19 @@ namespace Models
 
 
           protected:
-            // The URL and port number of the change tracking instance.
+            // The network address and port number of the data subscription channel.
             shared_ptr<string> brokerUrl_ {};
-            // The UNIX timestamp that is generated when the SDK client consumes the first data record.
+            // The consumption checkpoint, which is the timestamp when the SDK client consumes the first entry of data. The format is a UNIX timestamp.
             shared_ptr<string> initCheckPoint_ {};
-            // The consumer group password.
+            // The password of the consumer group.
             shared_ptr<string> password_ {};
             // The consumer group ID.
             shared_ptr<string> sid_ {};
             // The task ID.
             shared_ptr<string> taskId_ {};
-            // The name of the tracked topic of the change tracking instance.
+            // The subscription topic of the data subscription channel.
             shared_ptr<string> topic_ {};
-            // The consumer group username.
+            // The username of the consumer group.
             shared_ptr<string> username_ {};
           };
 
@@ -1421,6 +1696,7 @@ namespace Models
 
 
           protected:
+            // The instance ID.
             shared_ptr<string> instanceId_ {};
           };
 
@@ -1487,7 +1763,9 @@ namespace Models
 
 
             protected:
+              // The connector configuration.
               Darabonba::Json config_ {};
+              // The connector name.
               shared_ptr<string> name_ {};
             };
 
@@ -1519,8 +1797,11 @@ namespace Models
 
 
           protected:
+            // The download URL of the OSS resource ZIP package.
             shared_ptr<string> connectorPackageUrl_ {};
+            // The connector parameters.
             shared_ptr<SourceCustomizedKafkaConnectorParameters::ConnectorParameters> connectorParameters_ {};
+            // The Kafka instance configuration.
             Darabonba::Json workerParameters_ {};
           };
 
@@ -1628,23 +1909,32 @@ namespace Models
 
 
           protected:
+            // The endpoint of the Apache RocketMQ instance.
             shared_ptr<string> instanceEndpoint_ {};
+            // The password of the Apache RocketMQ instance.
             shared_ptr<string> instancePassword_ {};
+            // The username of the Apache RocketMQ instance.
             shared_ptr<string> instanceUsername_ {};
+            // The network type.
             shared_ptr<string> networkType_ {};
+            // The region ID.
             shared_ptr<string> regionId_ {};
+            // The ID of the security group.
             shared_ptr<string> securityGroupId_ {};
+            // The topic of the Apache RocketMQ instance.
             shared_ptr<vector<string>> topics_ {};
+            // The ID of the vSwitch.
             shared_ptr<string> vSwitchId_ {};
-            // VPC ID。
+            // The ID of the VPC.
             shared_ptr<string> vpcId_ {};
           };
 
           virtual bool empty() const override { return this->sourceApacheRocketMQCheckpointParameters_ == nullptr
-        && this->sourceCustomizedKafkaConnectorParameters_ == nullptr && this->sourceCustomizedKafkaParameters_ == nullptr && this->sourceDTSParameters_ == nullptr && this->sourceEventBusParameters_ == nullptr && this->sourceKafkaParameters_ == nullptr
-        && this->sourceMNSParameters_ == nullptr && this->sourceMQTTParameters_ == nullptr && this->sourceMySQLParameters_ == nullptr && this->sourceOSSParameters_ == nullptr && this->sourceOpenSourceRabbitMQParameters_ == nullptr
-        && this->sourcePostgreSQLParameters_ == nullptr && this->sourcePrometheusParameters_ == nullptr && this->sourceRabbitMQMetaParameters_ == nullptr && this->sourceRabbitMQMsgSyncParameters_ == nullptr && this->sourceRabbitMQParameters_ == nullptr
-        && this->sourceRocketMQCheckpointParameters_ == nullptr && this->sourceRocketMQParameters_ == nullptr && this->sourceSLSParameters_ == nullptr; };
+        && this->sourceCustomizedKafkaConnectorParameters_ == nullptr && this->sourceCustomizedKafkaParameters_ == nullptr && this->sourceDTSParameters_ == nullptr && this->sourceDingTalkDocsParameters_ == nullptr && this->sourceEventBusParameters_ == nullptr
+        && this->sourceFeiShuDocsParameters_ == nullptr && this->sourceJDBCParameters_ == nullptr && this->sourceKafkaParameters_ == nullptr && this->sourceMNSParameters_ == nullptr && this->sourceMQTTParameters_ == nullptr
+        && this->sourceMySQLParameters_ == nullptr && this->sourceOSSParameters_ == nullptr && this->sourceOpenSourceRabbitMQParameters_ == nullptr && this->sourcePostgreSQLParameters_ == nullptr && this->sourcePrometheusParameters_ == nullptr
+        && this->sourceRabbitMQMetaParameters_ == nullptr && this->sourceRabbitMQMsgSyncParameters_ == nullptr && this->sourceRabbitMQParameters_ == nullptr && this->sourceRocketMQCheckpointParameters_ == nullptr && this->sourceRocketMQParameters_ == nullptr
+        && this->sourceSLSParameters_ == nullptr; };
           // sourceApacheRocketMQCheckpointParameters Field Functions 
           bool hasSourceApacheRocketMQCheckpointParameters() const { return this->sourceApacheRocketMQCheckpointParameters_ != nullptr;};
           void deleteSourceApacheRocketMQCheckpointParameters() { this->sourceApacheRocketMQCheckpointParameters_ = nullptr;};
@@ -1681,6 +1971,15 @@ namespace Models
           inline Source& setSourceDTSParameters(Source::SourceDTSParameters && sourceDTSParameters) { DARABONBA_PTR_SET_RVALUE(sourceDTSParameters_, sourceDTSParameters) };
 
 
+          // sourceDingTalkDocsParameters Field Functions 
+          bool hasSourceDingTalkDocsParameters() const { return this->sourceDingTalkDocsParameters_ != nullptr;};
+          void deleteSourceDingTalkDocsParameters() { this->sourceDingTalkDocsParameters_ = nullptr;};
+          inline const SourceDingTalkDocsParameters & getSourceDingTalkDocsParameters() const { DARABONBA_PTR_GET_CONST(sourceDingTalkDocsParameters_, SourceDingTalkDocsParameters) };
+          inline SourceDingTalkDocsParameters getSourceDingTalkDocsParameters() { DARABONBA_PTR_GET(sourceDingTalkDocsParameters_, SourceDingTalkDocsParameters) };
+          inline Source& setSourceDingTalkDocsParameters(const SourceDingTalkDocsParameters & sourceDingTalkDocsParameters) { DARABONBA_PTR_SET_VALUE(sourceDingTalkDocsParameters_, sourceDingTalkDocsParameters) };
+          inline Source& setSourceDingTalkDocsParameters(SourceDingTalkDocsParameters && sourceDingTalkDocsParameters) { DARABONBA_PTR_SET_RVALUE(sourceDingTalkDocsParameters_, sourceDingTalkDocsParameters) };
+
+
           // sourceEventBusParameters Field Functions 
           bool hasSourceEventBusParameters() const { return this->sourceEventBusParameters_ != nullptr;};
           void deleteSourceEventBusParameters() { this->sourceEventBusParameters_ = nullptr;};
@@ -1688,6 +1987,24 @@ namespace Models
           inline Source::SourceEventBusParameters getSourceEventBusParameters() { DARABONBA_PTR_GET(sourceEventBusParameters_, Source::SourceEventBusParameters) };
           inline Source& setSourceEventBusParameters(const Source::SourceEventBusParameters & sourceEventBusParameters) { DARABONBA_PTR_SET_VALUE(sourceEventBusParameters_, sourceEventBusParameters) };
           inline Source& setSourceEventBusParameters(Source::SourceEventBusParameters && sourceEventBusParameters) { DARABONBA_PTR_SET_RVALUE(sourceEventBusParameters_, sourceEventBusParameters) };
+
+
+          // sourceFeiShuDocsParameters Field Functions 
+          bool hasSourceFeiShuDocsParameters() const { return this->sourceFeiShuDocsParameters_ != nullptr;};
+          void deleteSourceFeiShuDocsParameters() { this->sourceFeiShuDocsParameters_ = nullptr;};
+          inline const SourceFeiShuDocsParameters & getSourceFeiShuDocsParameters() const { DARABONBA_PTR_GET_CONST(sourceFeiShuDocsParameters_, SourceFeiShuDocsParameters) };
+          inline SourceFeiShuDocsParameters getSourceFeiShuDocsParameters() { DARABONBA_PTR_GET(sourceFeiShuDocsParameters_, SourceFeiShuDocsParameters) };
+          inline Source& setSourceFeiShuDocsParameters(const SourceFeiShuDocsParameters & sourceFeiShuDocsParameters) { DARABONBA_PTR_SET_VALUE(sourceFeiShuDocsParameters_, sourceFeiShuDocsParameters) };
+          inline Source& setSourceFeiShuDocsParameters(SourceFeiShuDocsParameters && sourceFeiShuDocsParameters) { DARABONBA_PTR_SET_RVALUE(sourceFeiShuDocsParameters_, sourceFeiShuDocsParameters) };
+
+
+          // sourceJDBCParameters Field Functions 
+          bool hasSourceJDBCParameters() const { return this->sourceJDBCParameters_ != nullptr;};
+          void deleteSourceJDBCParameters() { this->sourceJDBCParameters_ = nullptr;};
+          inline const SourceJDBCParameters & getSourceJDBCParameters() const { DARABONBA_PTR_GET_CONST(sourceJDBCParameters_, SourceJDBCParameters) };
+          inline SourceJDBCParameters getSourceJDBCParameters() { DARABONBA_PTR_GET(sourceJDBCParameters_, SourceJDBCParameters) };
+          inline Source& setSourceJDBCParameters(const SourceJDBCParameters & sourceJDBCParameters) { DARABONBA_PTR_SET_VALUE(sourceJDBCParameters_, sourceJDBCParameters) };
+          inline Source& setSourceJDBCParameters(SourceJDBCParameters && sourceJDBCParameters) { DARABONBA_PTR_SET_RVALUE(sourceJDBCParameters_, sourceJDBCParameters) };
 
 
           // sourceKafkaParameters Field Functions 
@@ -1817,37 +2134,58 @@ namespace Models
 
 
         protected:
+          // The ApsaraMQ for RocketMQ checkpoint source.
           shared_ptr<Source::SourceApacheRocketMQCheckpointParameters> sourceApacheRocketMQCheckpointParameters_ {};
+          // The custom Apache Kafka connector event source.
           shared_ptr<Source::SourceCustomizedKafkaConnectorParameters> sourceCustomizedKafkaConnectorParameters_ {};
+          // The custom Kafka event source.
           shared_ptr<Source::SourceCustomizedKafkaParameters> sourceCustomizedKafkaParameters_ {};
-          // The parameters that are returned if Data Transmission Service (DTS) is specified as the event source.
+          // The DTS event source.
           shared_ptr<Source::SourceDTSParameters> sourceDTSParameters_ {};
+          // The configuration parameters for a DingTalk knowledge base event stream source. This parameter is only passed when the source type is DingTalk knowledge base.
+          shared_ptr<SourceDingTalkDocsParameters> sourceDingTalkDocsParameters_ {};
+          // The event bus event source.
           shared_ptr<Source::SourceEventBusParameters> sourceEventBusParameters_ {};
-          // The parameters that are returned if ApsaraMQ for Kafka is specified as the event source.
+          // The Lark document source parameters.
+          shared_ptr<SourceFeiShuDocsParameters> sourceFeiShuDocsParameters_ {};
+          // The JDBC data source parameters.
+          shared_ptr<SourceJDBCParameters> sourceJDBCParameters_ {};
+          // The ApsaraMQ for Kafka source.
           shared_ptr<Source::SourceKafkaParameters> sourceKafkaParameters_ {};
-          // The parameters that are returned if Message Queue (MNS) is specified as the event source.
+          // The Simple Message Queue (formerly MNS) source.
           shared_ptr<Source::SourceMNSParameters> sourceMNSParameters_ {};
-          // The parameters that are returned if ApsaraMQ for MQTT is specified as the event source.
+          // The ApsaraMQ for MQTT source.
           shared_ptr<Source::SourceMQTTParameters> sourceMQTTParameters_ {};
+          // The MySQL event source.
           shared_ptr<SourceMySQLParameters> sourceMySQLParameters_ {};
+          // The OSS event source.
           shared_ptr<Source::SourceOSSParameters> sourceOSSParameters_ {};
+          // The open source RabbitMQ event source.
           shared_ptr<Source::SourceOpenSourceRabbitMQParameters> sourceOpenSourceRabbitMQParameters_ {};
+          // The PostgreSQL data source parameters.
           shared_ptr<SourcePostgreSQLParameters> sourcePostgreSQLParameters_ {};
+          // The Prometheus event source.
           shared_ptr<Source::SourcePrometheusParameters> sourcePrometheusParameters_ {};
+          // The message metadata source parameters for the MSMQ RabbitMQ edition.
           shared_ptr<SourceRabbitMQMetaParameters> sourceRabbitMQMetaParameters_ {};
+          // The MSMQ RabbitMQ edition message synchronization source parameters.
           shared_ptr<SourceRabbitMQMsgSyncParameters> sourceRabbitMQMsgSyncParameters_ {};
-          // The parameters that are returned if ApsaraMQ for RabbitMQ is specified as the event source.
+          // The ApsaraMQ for RabbitMQ source.
           shared_ptr<Source::SourceRabbitMQParameters> sourceRabbitMQParameters_ {};
+          // The ApsaraMQ for RocketMQ checkpoint source.
           shared_ptr<Source::SourceRocketMQCheckpointParameters> sourceRocketMQCheckpointParameters_ {};
-          // The parameters that are returned if ApsaraMQ for RocketMQ is specified as the event source.
+          // The ApsaraMQ for RocketMQ source.
           shared_ptr<Source::SourceRocketMQParameters> sourceRocketMQParameters_ {};
-          // The parameters that are returned if Simple Log Service is specified as the event source.
+          // The SLS event source.
           shared_ptr<Source::SourceSLSParameters> sourceSLSParameters_ {};
         };
 
         class Sink : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const Sink& obj) { 
+            DARABONBA_PTR_TO_JSON(SinkAgentCoreKnowledgeBaseParameters, sinkAgentCoreKnowledgeBaseParameters_);
+            DARABONBA_PTR_TO_JSON(SinkAgentMQKnowledgeBaseParameters, sinkAgentMQKnowledgeBaseParameters_);
+            DARABONBA_PTR_TO_JSON(SinkAgentRunParameters, sinkAgentRunParameters_);
             DARABONBA_PTR_TO_JSON(SinkApacheRocketMQCheckpointParameters, sinkApacheRocketMQCheckpointParameters_);
             DARABONBA_PTR_TO_JSON(SinkApiDestinationParameters, sinkApiDestinationParameters_);
             DARABONBA_PTR_TO_JSON(SinkBaiLianParameters, sinkBaiLianParameters_);
@@ -1861,6 +2199,8 @@ namespace Models
             DARABONBA_PTR_TO_JSON(SinkFnfParameters, sinkFnfParameters_);
             DARABONBA_PTR_TO_JSON(SinkHttpsParameters, sinkHttpsParameters_);
             DARABONBA_PTR_TO_JSON(SinkKafkaParameters, sinkKafkaParameters_);
+            DARABONBA_PTR_TO_JSON(SinkKnowledgeBaseParameters, sinkKnowledgeBaseParameters_);
+            DARABONBA_PTR_TO_JSON(SinkLingqueKnowledgeBaseParameters, sinkLingqueKnowledgeBaseParameters_);
             DARABONBA_PTR_TO_JSON(SinkMNSParameters, sinkMNSParameters_);
             DARABONBA_PTR_TO_JSON(SinkMQTTParameters, sinkMQTTParameters_);
             DARABONBA_PTR_TO_JSON(SinkOSSParameters, sinkOSSParameters_);
@@ -1873,6 +2213,9 @@ namespace Models
             DARABONBA_PTR_TO_JSON(SinkSLSParameters, sinkSLSParameters_);
           };
           friend void from_json(const Darabonba::Json& j, Sink& obj) { 
+            DARABONBA_PTR_FROM_JSON(SinkAgentCoreKnowledgeBaseParameters, sinkAgentCoreKnowledgeBaseParameters_);
+            DARABONBA_PTR_FROM_JSON(SinkAgentMQKnowledgeBaseParameters, sinkAgentMQKnowledgeBaseParameters_);
+            DARABONBA_PTR_FROM_JSON(SinkAgentRunParameters, sinkAgentRunParameters_);
             DARABONBA_PTR_FROM_JSON(SinkApacheRocketMQCheckpointParameters, sinkApacheRocketMQCheckpointParameters_);
             DARABONBA_PTR_FROM_JSON(SinkApiDestinationParameters, sinkApiDestinationParameters_);
             DARABONBA_PTR_FROM_JSON(SinkBaiLianParameters, sinkBaiLianParameters_);
@@ -1886,6 +2229,8 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(SinkFnfParameters, sinkFnfParameters_);
             DARABONBA_PTR_FROM_JSON(SinkHttpsParameters, sinkHttpsParameters_);
             DARABONBA_PTR_FROM_JSON(SinkKafkaParameters, sinkKafkaParameters_);
+            DARABONBA_PTR_FROM_JSON(SinkKnowledgeBaseParameters, sinkKnowledgeBaseParameters_);
+            DARABONBA_PTR_FROM_JSON(SinkLingqueKnowledgeBaseParameters, sinkLingqueKnowledgeBaseParameters_);
             DARABONBA_PTR_FROM_JSON(SinkMNSParameters, sinkMNSParameters_);
             DARABONBA_PTR_FROM_JSON(SinkMQTTParameters, sinkMQTTParameters_);
             DARABONBA_PTR_FROM_JSON(SinkOSSParameters, sinkOSSParameters_);
@@ -1986,11 +2331,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The name of the topic in which logs are stored. The topic corresponds to the topic reserved field in Simple Log Service.
+              // The topic to which the log belongs. This corresponds to the reserved field "topic" in Simple Log Service.
               shared_ptr<string> value_ {};
             };
 
@@ -2041,11 +2386,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The role name. If you want to authorize EventBridge to use this role to read logs in Log Service, you must select Alibaba Cloud Service for Selected Trusted Entity and EventBridge for Select Trusted Service when you create the role in the RAM console.
+              // The role name. To grant authorization for the event bus EventBridge to use this role to read log content from Simple Log Service, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.
               shared_ptr<string> value_ {};
             };
 
@@ -2096,9 +2441,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
               // The Simple Log Service project.
               shared_ptr<string> value_ {};
@@ -2151,9 +2496,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
               // The Simple Log Service Logstore.
               shared_ptr<string> value_ {};
@@ -2206,8 +2551,14 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The data format for Simple Log Service. You can use the default format or specify key-value pairs. Valid values:
+              // 
+              // - JSON
+              // - KeyValue
               shared_ptr<string> value_ {};
             };
 
@@ -2258,8 +2609,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The value before transformation.
               shared_ptr<string> value_ {};
             };
 
@@ -2310,9 +2664,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events.
+              // The transformation format.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
               // The value before transformation.
               shared_ptr<string> value_ {};
@@ -2385,17 +2739,22 @@ namespace Models
 
 
           protected:
-            // The message body that is sent to Simple Log Service.
+            // The content sent to Simple Log Service.
             shared_ptr<SinkSLSParameters::Body> body_ {};
+            // The custom key-value pairs of the log. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
             shared_ptr<SinkSLSParameters::ContentSchema> contentSchema_ {};
+            // The data format for Simple Log Service. You can use the default format or specify key-value pairs. Valid values:
+            // 
+            // - JSON
+            // - KeyValue
             shared_ptr<SinkSLSParameters::ContentType> contentType_ {};
             // The Simple Log Service Logstore.
             shared_ptr<SinkSLSParameters::LogStore> logStore_ {};
             // The Simple Log Service project.
             shared_ptr<SinkSLSParameters::Project> project_ {};
-            // The role name. If you want to authorize EventBridge to use this role to read logs in Log Service, you must select Alibaba Cloud Service for Selected Trusted Entity and EventBridge for Select Trusted Service when you create the role in the RAM console.
+            // The role name. To grant authorization for the event bus EventBridge to use this role to read log content from Simple Log Service, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.
             shared_ptr<SinkSLSParameters::RoleName> roleName_ {};
-            // The name of the topic in which logs are stored. The topic corresponds to the topic reserved field in Simple Log Service.
+            // The topic to which the log belongs. This corresponds to the reserved field "topic" in Simple Log Service.
             shared_ptr<SinkSLSParameters::Topic> topic_ {};
           };
 
@@ -2495,8 +2854,11 @@ namespace Models
 
 
             protected:
+              // The event transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The ID of the VPC.
               shared_ptr<string> value_ {};
             };
 
@@ -2547,8 +2909,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The ID of the vSwitch.
               shared_ptr<string> value_ {};
             };
 
@@ -2599,11 +2964,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The topic on the ApsaraMQ for RocketMQ instance.
+              // The topic of the message queue for RocketMQ instance.
               shared_ptr<string> value_ {};
             };
 
@@ -2654,9 +3019,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events.
+              // The transformation format.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
               // The value before transformation.
               shared_ptr<string> value_ {};
@@ -2709,8 +3074,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The sharding key value.
               shared_ptr<string> value_ {};
             };
 
@@ -2761,8 +3129,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The ID of the security group.
               shared_ptr<string> value_ {};
             };
 
@@ -2813,9 +3184,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events.
+              // The transformation format.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
               // The value before transformation.
               shared_ptr<string> value_ {};
@@ -2868,8 +3239,14 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The network type. Valid values:
+              // 
+              // - PublicNetwork
+              // - PrivateNetwork
               shared_ptr<string> value_ {};
             };
 
@@ -2920,9 +3297,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events.
+              // The transformation format.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
               // The value before transformation.
               shared_ptr<string> value_ {};
@@ -2975,8 +3352,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The username of the instance.
               shared_ptr<string> value_ {};
             };
 
@@ -3027,8 +3407,14 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The instance type. Valid values:
+              // - Cloud_4: Alibaba Cloud Message Queue for Apache RocketMQ 4.0 instance (default).
+              // - Cloud_5: Alibaba Cloud Message Queue for Apache RocketMQ 5.0 instance.
+              // - SelfBuilt: Self-managed Apache RocketMQ cluster.
               shared_ptr<string> value_ {};
             };
 
@@ -3079,8 +3465,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The password of the instance.
               shared_ptr<string> value_ {};
             };
 
@@ -3131,11 +3520,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The ID of the ApsaraMQ for RocketMQ instance.
+              // The instance ID of the message queue for RocketMQ.
               shared_ptr<string> value_ {};
             };
 
@@ -3186,8 +3575,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The endpoint of the instance.
               shared_ptr<string> value_ {};
             };
 
@@ -3238,8 +3630,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The delivery order type.
               shared_ptr<string> value_ {};
             };
 
@@ -3290,9 +3685,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events.
+              // The transformation format.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
               // The value before transformation.
               shared_ptr<string> value_ {};
@@ -3449,25 +3844,37 @@ namespace Models
           protected:
             // The message content.
             shared_ptr<SinkRocketMQParameters::Body> body_ {};
+            // The message delivery order type.
             shared_ptr<SinkRocketMQParameters::DeliveryOrderType> deliveryOrderType_ {};
+            // The endpoint of the instance.
             shared_ptr<SinkRocketMQParameters::InstanceEndpoint> instanceEndpoint_ {};
-            // The ID of the ApsaraMQ for RocketMQ instance.
+            // The destination service type is message queue for RocketMQ.
             shared_ptr<SinkRocketMQParameters::InstanceId> instanceId_ {};
+            // The password of the instance.
             shared_ptr<SinkRocketMQParameters::InstancePassword> instancePassword_ {};
+            // The instance type.
             shared_ptr<SinkRocketMQParameters::InstanceType> instanceType_ {};
+            // The username of the instance.
             shared_ptr<SinkRocketMQParameters::InstanceUsername> instanceUsername_ {};
-            // The keys that are used to filter messages.
+            // The filter properties.
             shared_ptr<SinkRocketMQParameters::Keys> keys_ {};
+            // The network type. Valid values:           
+            // - PublicNetwork
+            // - PrivateNetwork
             shared_ptr<SinkRocketMQParameters::Network> network_ {};
-            // The properties that are used to filter messages.
+            // The filter properties.
             shared_ptr<SinkRocketMQParameters::Properties> properties_ {};
+            // The ID of the security group.
             shared_ptr<SinkRocketMQParameters::SecurityGroupId> securityGroupId_ {};
+            // The sharding key of the message, used to control message partitioning.
             shared_ptr<SinkRocketMQParameters::ShardingKey> shardingKey_ {};
-            // The tags that are used to filter messages.
+            // The filter properties.
             shared_ptr<SinkRocketMQParameters::Tags> tags_ {};
-            // The topic on the ApsaraMQ for RocketMQ instance.
+            // The topic of the message queue for RocketMQ instance.
             shared_ptr<SinkRocketMQParameters::Topic> topic_ {};
+            // The ID of the vSwitch.
             shared_ptr<SinkRocketMQParameters::VSwitchIds> vSwitchIds_ {};
+            // The ID of the VPC.
             shared_ptr<SinkRocketMQParameters::VpcId> vpcId_ {};
           };
 
@@ -3545,8 +3952,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The name of the topic.
               shared_ptr<string> value_ {};
             };
 
@@ -3597,8 +4007,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The group ID of the consumer group.
               shared_ptr<string> value_ {};
             };
 
@@ -3649,8 +4062,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The timestamp.
               shared_ptr<string> value_ {};
             };
 
@@ -3698,10 +4114,15 @@ namespace Models
 
 
           protected:
+            // The consumption checkpoint.
             shared_ptr<SinkRocketMQCheckpointParameters::ConsumeTimestamp> consumeTimestamp_ {};
+            // The consumer group information of MSMQ for RocketMQ.
             shared_ptr<SinkRocketMQCheckpointParameters::Group> group_ {};
+            // The RocketMQ instance ID.
             shared_ptr<string> instanceId_ {};
+            // The instance type of the MSMQ for RocketMQ instance.
             shared_ptr<string> instanceType_ {};
+            // The topic of the MSMQ for RocketMQ instance.
             shared_ptr<SinkRocketMQCheckpointParameters::Topic> topic_ {};
           };
 
@@ -3787,11 +4208,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The name of the vhost to which the ApsaraMQ for RabbitMQ instance belongs.
+              // The name of the vhost in the message queue for RabbitMQ instance.
               shared_ptr<string> value_ {};
             };
 
@@ -3842,11 +4263,13 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The type of the resource to which events are delivered. Valid values: Exchange and Queue.
+              // The destination type. Valid values:
+              // - Exchange: Exchange mode.
+              // - Queue: Queue mode.
               shared_ptr<string> value_ {};
             };
 
@@ -3897,11 +4320,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The rule that is used to route messages.
+              // The routing rule of the message.
               shared_ptr<string> value_ {};
             };
 
@@ -3952,11 +4375,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The name of the queue on the ApsaraMQ for RabbitMQ instance.
+              // The name of the queue in the instance.
               shared_ptr<string> value_ {};
             };
 
@@ -4007,9 +4430,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events.
+              // The transformation format.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
               // The value before transformation.
               shared_ptr<string> value_ {};
@@ -4062,9 +4485,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events.
+              // The transformation format.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
               // The value before transformation.
               shared_ptr<string> value_ {};
@@ -4117,11 +4540,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The ID of the ApsaraMQ for RabbitMQ instance.
+              // The instance ID of the message queue for RabbitMQ.
               shared_ptr<string> value_ {};
             };
 
@@ -4172,11 +4595,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The name of the exchange on the ApsaraMQ for RabbitMQ instance.
+              // The name of the exchange in the message queue for RabbitMQ instance.
               shared_ptr<string> value_ {};
             };
 
@@ -4227,9 +4650,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events.
+              // The transformation format.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
               // The value before transformation.
               shared_ptr<string> value_ {};
@@ -4322,21 +4745,24 @@ namespace Models
           protected:
             // The message content.
             shared_ptr<SinkRabbitMQParameters::Body> body_ {};
-            // The exchange mode. This parameter is required only if TargetType is set to Exchange.
+            // The Exchange mode.
+            // This parameter is required only when the TargetType parameter is set to Exchange.
             shared_ptr<SinkRabbitMQParameters::Exchange> exchange_ {};
-            // The ID of the ApsaraMQ for RabbitMQ instance.
+            // The target service type is ApsaraMQ for RabbitMQ.
             shared_ptr<SinkRabbitMQParameters::InstanceId> instanceId_ {};
             // The message ID.
             shared_ptr<SinkRabbitMQParameters::MessageId> messageId_ {};
-            // The properties that are used to filter messages.
+            // The filter properties.
             shared_ptr<SinkRabbitMQParameters::Properties> properties_ {};
-            // The queue mode. This parameter is required only if TargetType is set to Queue.
+            // The Queue mode.
+            // This parameter is required only when the TargetType parameter is set to Queue.
             shared_ptr<SinkRabbitMQParameters::QueueName> queueName_ {};
-            // The rule that is used to route messages. This parameter is required only if TargetType is set to Exchange.
+            // The routing rule of the message.
+            // This parameter is required only when the TargetType parameter is set to Exchange.
             shared_ptr<SinkRabbitMQParameters::RoutingKey> routingKey_ {};
-            // The type of the resource to which events are delivered.
+            // The destination type.
             shared_ptr<SinkRabbitMQParameters::TargetType> targetType_ {};
-            // The name of the vhost to which the ApsaraMQ for RabbitMQ instance belongs.
+            // The name of the vhost in the message queue for RabbitMQ instance.
             shared_ptr<SinkRabbitMQParameters::VirtualHostName> virtualHostName_ {};
           };
 
@@ -4436,8 +4862,11 @@ namespace Models
 
 
             protected:
+              // The data format. Default value: JSONPATH.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The routing rule of the message.
               shared_ptr<string> value_ {};
             };
 
@@ -4488,8 +4917,11 @@ namespace Models
 
 
             protected:
+              // The transformation format.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The value before transformation.
               shared_ptr<string> value_ {};
             };
 
@@ -4540,8 +4972,11 @@ namespace Models
 
 
             protected:
+              // The transformation format.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The value before transformation.
               shared_ptr<string> value_ {};
             };
 
@@ -4592,8 +5027,11 @@ namespace Models
 
 
             protected:
+              // The transformation format.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The value before transformation.
               shared_ptr<string> value_ {};
             };
 
@@ -4722,22 +5160,37 @@ namespace Models
 
 
           protected:
+            // The authentication type.
             shared_ptr<string> authType_ {};
+            // The message content.
             shared_ptr<SinkOpenSourceRabbitMQParameters::Body> body_ {};
+            // The endpoint of the RabbitMQ instance.
             shared_ptr<string> endpoint_ {};
+            // The name of the exchange used for message routing.
             shared_ptr<string> exchange_ {};
+            // The message ID.
             shared_ptr<SinkOpenSourceRabbitMQParameters::MessageId> messageId_ {};
+            // The network type.
             shared_ptr<string> networkType_ {};
+            // The password of the username used to authenticate.
             shared_ptr<string> password_ {};
+            // The filter properties.
             shared_ptr<SinkOpenSourceRabbitMQParameters::Properties> properties_ {};
+            // The name of the queue used to store messages.
             shared_ptr<string> queueName_ {};
+            // The routing rule for messages. This parameter is required only when the TargetType parameter is set to Exchange.
             shared_ptr<SinkOpenSourceRabbitMQParameters::RoutingKey> routingKey_ {};
+            // The ID of the security group.
             shared_ptr<string> securityGroupId_ {};
+            // The destination type.
             shared_ptr<string> targetType_ {};
+            // The username used to authenticate.
             shared_ptr<string> username_ {};
+            // The ID of the vSwitch.
             shared_ptr<string> vSwitchIds_ {};
+            // The name of the RabbitMQ virtual host.
             shared_ptr<string> virtualHostName_ {};
-            // VPC ID。
+            // The ID of the VPC.
             shared_ptr<string> vpcId_ {};
           };
 
@@ -4811,11 +5264,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The name of the MNS queue.
+              // The name of the Simple Message Queue (formerly MNS) queue.
               shared_ptr<string> value_ {};
             };
 
@@ -4866,11 +5319,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // Indicates that Base64 encoding is enabled.
+              // Specifies whether Base64 encoding is enabled.
               shared_ptr<string> value_ {};
             };
 
@@ -4921,9 +5374,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events.
+              // The transformation format.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
               // The value before transformation.
               shared_ptr<string> value_ {};
@@ -4961,9 +5414,9 @@ namespace Models
           protected:
             // The message content.
             shared_ptr<SinkMNSParameters::Body> body_ {};
-            // Indicates whether Base64 encoding is enabled.
+            // Specifies whether Base64 encoding is enabled.
             shared_ptr<SinkMNSParameters::IsBase64Encode> isBase64Encode_ {};
-            // The name of the MNS queue.
+            // The target service type is Simple Message Queue (formerly MNS).
             shared_ptr<SinkMNSParameters::QueueName> queueName_ {};
           };
 
@@ -4972,6 +5425,7 @@ namespace Models
             friend void to_json(Darabonba::Json& j, const SinkKafkaParameters& obj) { 
               DARABONBA_PTR_TO_JSON(Acks, acks_);
               DARABONBA_PTR_TO_JSON(CompressionType, compressionType_);
+              DARABONBA_PTR_TO_JSON(DynamicTopic, dynamicTopic_);
               DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
               DARABONBA_PTR_TO_JSON(Key, key_);
               DARABONBA_PTR_TO_JSON(Topic, topic_);
@@ -4980,6 +5434,7 @@ namespace Models
             friend void from_json(const Darabonba::Json& j, SinkKafkaParameters& obj) { 
               DARABONBA_PTR_FROM_JSON(Acks, acks_);
               DARABONBA_PTR_FROM_JSON(CompressionType, compressionType_);
+              DARABONBA_PTR_FROM_JSON(DynamicTopic, dynamicTopic_);
               DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
               DARABONBA_PTR_FROM_JSON(Key, key_);
               DARABONBA_PTR_FROM_JSON(Topic, topic_);
@@ -5043,9 +5498,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events.
+              // The transformation format.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
               // The value before transformation.
               shared_ptr<string> value_ {};
@@ -5098,11 +5553,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The name of the topic on the ApsaraMQ for Kafka instance.
+              // The topic name.
               shared_ptr<string> value_ {};
             };
 
@@ -5153,11 +5608,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The message key.
+              // The message identifier.
               shared_ptr<string> value_ {};
             };
 
@@ -5208,11 +5663,68 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The ID of the ApsaraMQ for Kafka instance.
+              // The instance ID.
+              shared_ptr<string> value_ {};
+            };
+
+            class DynamicTopic : public Darabonba::Model {
+            public:
+              friend void to_json(Darabonba::Json& j, const DynamicTopic& obj) { 
+                DARABONBA_PTR_TO_JSON(Form, form_);
+                DARABONBA_PTR_TO_JSON(Template, template_);
+                DARABONBA_PTR_TO_JSON(Value, value_);
+              };
+              friend void from_json(const Darabonba::Json& j, DynamicTopic& obj) { 
+                DARABONBA_PTR_FROM_JSON(Form, form_);
+                DARABONBA_PTR_FROM_JSON(Template, template_);
+                DARABONBA_PTR_FROM_JSON(Value, value_);
+              };
+              DynamicTopic() = default ;
+              DynamicTopic(const DynamicTopic &) = default ;
+              DynamicTopic(DynamicTopic &&) = default ;
+              DynamicTopic(const Darabonba::Json & obj) { from_json(obj, *this); };
+              virtual ~DynamicTopic() = default ;
+              DynamicTopic& operator=(const DynamicTopic &) = default ;
+              DynamicTopic& operator=(DynamicTopic &&) = default ;
+              virtual void validate() const override {
+              };
+              virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+              virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+              virtual bool empty() const override { return this->form_ == nullptr
+        && this->template_ == nullptr && this->value_ == nullptr; };
+              // form Field Functions 
+              bool hasForm() const { return this->form_ != nullptr;};
+              void deleteForm() { this->form_ = nullptr;};
+              inline string getForm() const { DARABONBA_PTR_GET_DEFAULT(form_, "") };
+              inline DynamicTopic& setForm(string form) { DARABONBA_PTR_SET_VALUE(form_, form) };
+
+
+              // template Field Functions 
+              bool hasTemplate() const { return this->template_ != nullptr;};
+              void deleteTemplate() { this->template_ = nullptr;};
+              inline string getTemplate() const { DARABONBA_PTR_GET_DEFAULT(template_, "") };
+              inline DynamicTopic& setTemplate(string _template) { DARABONBA_PTR_SET_VALUE(template_, _template) };
+
+
+              // value Field Functions 
+              bool hasValue() const { return this->value_ != nullptr;};
+              void deleteValue() { this->value_ = nullptr;};
+              inline string getValue() const { DARABONBA_PTR_GET_DEFAULT(value_, "") };
+              inline DynamicTopic& setValue(string value) { DARABONBA_PTR_SET_VALUE(value_, value) };
+
+
+            protected:
+              // The transformation type.
+              // - CONSTANT: Fixed value.
+              // - JSONPATH: Extracted from upstream based on the path.
+              shared_ptr<string> form_ {};
+              // The template.
+              shared_ptr<string> template_ {};
+              // The value.
               shared_ptr<string> value_ {};
             };
 
@@ -5263,20 +5775,20 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The ACK mode.
-              // 
-              // *   If you set this parameter to 0, no response is returned from the broker. In this mode, the performance is high, but the risk of data loss is also high.
-              // *   If you set this parameter to 1, a response is returned when data is written to the leader. In this mode, the performance and the risk of data loss are moderate. Data loss may occur if a failure occurs on the leader.
-              // *   If you set this parameter to all, a response is returned when data is written to the leader and synchronized to the followers. In this mode, the performance is low, but the risk of data loss is also low. Data loss occurs if the leader and the followers fail at the same time.
+              // The Kafka write acknowledgment mode:
+              // - acks=0: No response from the server is required. Performance is high, but the risk of data loss is high.
+              // - acks=1: A response is returned after the primary node writes the data successfully. Performance and the risk of data loss are medium. Data may be lost if the primary node goes down.
+              // - acks=all: A response is returned only after the primary node writes the data successfully and the secondary nodes synchronize the data. Performance is low, but data is more secure. Data is lost only when both the primary and secondary nodes go down.
               shared_ptr<string> value_ {};
             };
 
             virtual bool empty() const override { return this->acks_ == nullptr
-        && this->compressionType_ == nullptr && this->instanceId_ == nullptr && this->key_ == nullptr && this->topic_ == nullptr && this->value_ == nullptr; };
+        && this->compressionType_ == nullptr && this->dynamicTopic_ == nullptr && this->instanceId_ == nullptr && this->key_ == nullptr && this->topic_ == nullptr
+        && this->value_ == nullptr; };
             // acks Field Functions 
             bool hasAcks() const { return this->acks_ != nullptr;};
             void deleteAcks() { this->acks_ = nullptr;};
@@ -5291,6 +5803,15 @@ namespace Models
             void deleteCompressionType() { this->compressionType_ = nullptr;};
             inline string getCompressionType() const { DARABONBA_PTR_GET_DEFAULT(compressionType_, "") };
             inline SinkKafkaParameters& setCompressionType(string compressionType) { DARABONBA_PTR_SET_VALUE(compressionType_, compressionType) };
+
+
+            // dynamicTopic Field Functions 
+            bool hasDynamicTopic() const { return this->dynamicTopic_ != nullptr;};
+            void deleteDynamicTopic() { this->dynamicTopic_ = nullptr;};
+            inline const SinkKafkaParameters::DynamicTopic & getDynamicTopic() const { DARABONBA_PTR_GET_CONST(dynamicTopic_, SinkKafkaParameters::DynamicTopic) };
+            inline SinkKafkaParameters::DynamicTopic getDynamicTopic() { DARABONBA_PTR_GET(dynamicTopic_, SinkKafkaParameters::DynamicTopic) };
+            inline SinkKafkaParameters& setDynamicTopic(const SinkKafkaParameters::DynamicTopic & dynamicTopic) { DARABONBA_PTR_SET_VALUE(dynamicTopic_, dynamicTopic) };
+            inline SinkKafkaParameters& setDynamicTopic(SinkKafkaParameters::DynamicTopic && dynamicTopic) { DARABONBA_PTR_SET_RVALUE(dynamicTopic_, dynamicTopic) };
 
 
             // instanceId Field Functions 
@@ -5330,20 +5851,24 @@ namespace Models
 
 
           protected:
-            // The acknowledgment (ACK) mode.
-            // 
-            // *   If you set this parameter to 0, no response is returned from the broker. In this mode, the performance is high, but the risk of data loss is also high.
-            // *   If you set this parameter to 1, a response is returned when data is written to the leader. In this mode, the performance and the risk of data loss are moderate. Data loss may occur if a failure occurs on the leader.
-            // *   If you set this parameter to all, a response is returned when data is written to the leader and synchronized to the followers. In this mode, the performance is low, but the risk of data loss is also low. Data loss occurs if the leader and the followers fail at the same time.
+            // The Kafka write acknowledgment mode:
+            // - acks=0: No response from the server is required. Performance is high, but the risk of data loss is high.
+            // - acks=1: A response is returned after the primary node writes the data successfully. Performance and the risk of data loss are medium. Data may be lost if the primary node goes down.
+            // - acks=all: A response is returned only after the primary node writes the data successfully and the secondary nodes synchronize the data. Performance is low, but data is more secure. Data is lost only when both the primary and secondary nodes go down.
             shared_ptr<SinkKafkaParameters::Acks> acks_ {};
+            // The compression type.
             shared_ptr<string> compressionType_ {};
-            // The ID of the ApsaraMQ for Kafka instance.
+            // The target topic policy for message routing. If both the topic and topics parameters are specified, the value of the topics parameter prevails. The following two configuration modes are supported:
+            //     1. **Static constant mode**: Enter a fixed topic name string (for example, "order_created"). All messages are sent to this topic.
+            //     2. **Dynamic extraction mode**: Enter a standard JSONPath expression (for example, "$.user.id" or "$.metadata.category"). The system parses the upstream message body and extracts the value of the matched field as the target topic name.
+            shared_ptr<SinkKafkaParameters::DynamicTopic> dynamicTopic_ {};
+            // The destination service type is MSMQ for Apache Kafka.
             shared_ptr<SinkKafkaParameters::InstanceId> instanceId_ {};
-            // The message key.
+            // The message identifier.
             shared_ptr<SinkKafkaParameters::Key> key_ {};
-            // The name of the topic on the ApsaraMQ for Kafka instance.
+            // The topic name.
             shared_ptr<SinkKafkaParameters::Topic> topic_ {};
-            // The message body.
+            // The message body content.
             shared_ptr<SinkKafkaParameters::Value> value_ {};
           };
 
@@ -5419,9 +5944,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
               // The role configuration.
               shared_ptr<string> value_ {};
@@ -5474,11 +5999,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The input information of the execution.
+              // The input information for the execution.
               shared_ptr<string> value_ {};
             };
 
@@ -5529,11 +6054,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The flow name.
+              // The name of the flow.
               shared_ptr<string> value_ {};
             };
 
@@ -5584,11 +6109,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The execution name.
+              // The name of the execution.
               shared_ptr<string> value_ {};
             };
 
@@ -5631,13 +6156,13 @@ namespace Models
 
 
           protected:
-            // The execution name.
+            // The name of the execution.
             shared_ptr<SinkFnfParameters::ExecutionName> executionName_ {};
-            // The flow name.
+            // The name of the flow.
             shared_ptr<SinkFnfParameters::FlowName> flowName_ {};
-            // The input information of the execution.
+            // The input information for the execution.
             shared_ptr<SinkFnfParameters::Input> input_ {};
-            // The role name.
+            // The role configuration.
             shared_ptr<SinkFnfParameters::RoleName> roleName_ {};
           };
 
@@ -5719,11 +6244,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The service name.
+              // The name of the service.
               shared_ptr<string> value_ {};
             };
 
@@ -5774,9 +6299,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
               // The alias of the service to which the function belongs.
               shared_ptr<string> value_ {};
@@ -5829,14 +6354,13 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The invocation mode. Valid values:
-              // 
-              // *   Sync
-              // *   Async
+              // The invocation type. Valid values:
+              // - Sync: Synchronous.
+              // - Async: Asynchronous.
               shared_ptr<string> value_ {};
             };
 
@@ -5887,11 +6411,11 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
-              // The function name.
+              // The name of the function.
               shared_ptr<string> value_ {};
             };
 
@@ -5942,8 +6466,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The value before transformation.
               shared_ptr<string> value_ {};
             };
 
@@ -5994,9 +6521,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events. Default value: CONSTANT.
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
-              // None.
+              // The template style.
               shared_ptr<string> template_ {};
               // The delivery concurrency. Minimum value: 1.
               shared_ptr<string> value_ {};
@@ -6049,9 +6576,9 @@ namespace Models
 
 
             protected:
-              // The method that is used to transform events.
+              // The transformation format.
               shared_ptr<string> form_ {};
-              // The template based on which events are transformed.
+              // The template style.
               shared_ptr<string> template_ {};
               // The value before transformation.
               shared_ptr<string> value_ {};
@@ -6124,21 +6651,21 @@ namespace Models
 
 
           protected:
-            // The message body that is delivered to Function Compute.
+            // The request body sent to the function.
             shared_ptr<SinkFcParameters::Body> body_ {};
             // The delivery concurrency. Minimum value: 1.
             shared_ptr<SinkFcParameters::Concurrency> concurrency_ {};
+            // The transformation rule for the event content format.
             shared_ptr<SinkFcParameters::DataFormat> dataFormat_ {};
-            // The function name.
+            // The name of the function.
             shared_ptr<SinkFcParameters::FunctionName> functionName_ {};
-            // The invocation mode. Valid values:
-            // 
-            // *   Sync
-            // *   Async
+            // The invocation type. Valid values:
+            // - Sync: Synchronous.
+            // - Async: Asynchronous.
             shared_ptr<SinkFcParameters::InvocationType> invocationType_ {};
             // The alias of the service to which the function belongs.
             shared_ptr<SinkFcParameters::Qualifier> qualifier_ {};
-            // The service name.
+            // The name of the service.
             shared_ptr<SinkFcParameters::ServiceName> serviceName_ {};
           };
 
@@ -6237,8 +6764,11 @@ namespace Models
 
 
               protected:
+                // The extraction method.
                 shared_ptr<string> form_ {};
+                // The template.
                 shared_ptr<string> template_ {};
+                // The extraction path.
                 shared_ptr<string> value_ {};
               };
 
@@ -6268,8 +6798,11 @@ namespace Models
 
 
             protected:
+              // The column name.
               shared_ptr<string> columnName_ {};
+              // The column type.
               shared_ptr<string> columnType_ {};
+              // The column value extraction rule.
               shared_ptr<MappingRules::ColumnValue> columnValue_ {};
             };
 
@@ -6306,9 +6839,13 @@ namespace Models
 
 
           protected:
+            // The catalog name.
             shared_ptr<string> catalogName_ {};
+            // The table name.
             shared_ptr<string> eventTableName_ {};
+            // The field mapping rules.
             shared_ptr<vector<SinkEventHouseParameters::MappingRules>> mappingRules_ {};
+            // The namespace name.
             shared_ptr<string> namespaceName_ {};
           };
 
@@ -6400,8 +6937,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The ID of the VPC.
               shared_ptr<string> value_ {};
             };
 
@@ -6452,8 +6992,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The vSwitch IDs.
               shared_ptr<string> value_ {};
             };
 
@@ -6504,8 +7047,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The username.
               shared_ptr<string> value_ {};
             };
 
@@ -6556,8 +7102,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The destination table.
               shared_ptr<string> value_ {};
             };
 
@@ -6608,8 +7157,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The security group.
               shared_ptr<string> value_ {};
             };
 
@@ -6660,8 +7212,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The MySQL protocol endpoint.
               shared_ptr<string> value_ {};
             };
 
@@ -6712,8 +7267,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The password.
               shared_ptr<string> value_ {};
             };
 
@@ -6764,8 +7322,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The network type.
               shared_ptr<string> value_ {};
             };
 
@@ -6816,8 +7377,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The FE HTTP protocol endpoint.
               shared_ptr<string> value_ {};
             };
 
@@ -6868,8 +7432,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The database.
               shared_ptr<string> value_ {};
             };
 
@@ -6920,8 +7487,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The message content.
               shared_ptr<string> value_ {};
             };
 
@@ -6972,8 +7542,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The BE public HTTP endpoint.
               shared_ptr<string> value_ {};
             };
 
@@ -7090,17 +7663,29 @@ namespace Models
 
 
           protected:
+            // The BE public HTTP endpoint.
             shared_ptr<SinkDorisParameters::BeHttpEndpoint> beHttpEndpoint_ {};
+            // The message content.
             shared_ptr<SinkDorisParameters::Body> body_ {};
+            // The database.
             shared_ptr<SinkDorisParameters::Database> database_ {};
+            // The FE HTTP protocol endpoint.
             shared_ptr<SinkDorisParameters::FeHttpEndpoint> feHttpEndpoint_ {};
+            // The network type.
             shared_ptr<SinkDorisParameters::NetworkType> networkType_ {};
+            // The password.
             shared_ptr<SinkDorisParameters::Password> password_ {};
+            // The MySQL protocol endpoint.
             shared_ptr<SinkDorisParameters::QueryEndpoint> queryEndpoint_ {};
+            // The security group.
             shared_ptr<SinkDorisParameters::SecurityGroupId> securityGroupId_ {};
+            // The destination table.
             shared_ptr<SinkDorisParameters::Table> table_ {};
+            // The username.
             shared_ptr<SinkDorisParameters::UserName> userName_ {};
+            // The vSwitch IDs.
             shared_ptr<SinkDorisParameters::VSwitchIds> vSwitchIds_ {};
+            // The ID of the VPC.
             shared_ptr<SinkDorisParameters::VpcId> vpcId_ {};
           };
 
@@ -7180,8 +7765,14 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The topic type. Valid values:
+              // 
+              // - TUPLE
+              // - BLOB
               shared_ptr<string> value_ {};
             };
 
@@ -7232,8 +7823,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The content schema of the topic for the TUPLE type.
               shared_ptr<string> value_ {};
             };
 
@@ -7284,8 +7878,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The name of the DataHub topic.
               shared_ptr<string> value_ {};
             };
 
@@ -7336,8 +7933,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The role name. To grant authorization to the event bus EventBridge to use this role to read Simple Log Service logs, you must meet the following conditions: When you create the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.
               shared_ptr<string> value_ {};
             };
 
@@ -7388,8 +7988,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The name of the DataHub project.
               shared_ptr<string> value_ {};
             };
 
@@ -7440,8 +8043,11 @@ namespace Models
 
 
             protected:
+              // The transformation format.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The BLOB type and the record content template.
               shared_ptr<string> value_ {};
             };
 
@@ -7502,11 +8108,20 @@ namespace Models
 
 
           protected:
+            // The BLOB type and the record content template.
             shared_ptr<SinkDataHubParameters::Body> body_ {};
+            // The name of the DataHub project.
             shared_ptr<SinkDataHubParameters::Project> project_ {};
+            // The role name. To grant authorization to the event bus EventBridge to use this role to read Simple Log Service logs, you must meet the following conditions: When you create the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.
             shared_ptr<SinkDataHubParameters::RoleName> roleName_ {};
+            // The name of the DataHub topic.
             shared_ptr<SinkDataHubParameters::Topic> topic_ {};
+            // The content schema of the topic for the TUPLE type.
             shared_ptr<SinkDataHubParameters::TopicSchema> topicSchema_ {};
+            // The topic type. Valid values:
+            // 
+            // - TUPLE
+            // - BLOB
             shared_ptr<SinkDataHubParameters::TopicType> topicType_ {};
           };
 
@@ -7592,8 +8207,13 @@ namespace Models
 
 
             protected:
+              // The transformation format.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The content extracted by using JSONPath.
+              // 
+              // Note: The Value field cannot exceed 10,240 characters.
               shared_ptr<string> value_ {};
             };
 
@@ -7644,8 +8264,14 @@ namespace Models
 
 
             protected:
+              // The transformation format.
               shared_ptr<string> form_ {};
+              // The primary key ID template. This field is required only when Form is set to TEMPLATE.
               shared_ptr<string> template_ {};
+              // - If Form is JSONPATH, the value is the content extracted by using JSONPath.
+              // - If Form is TEMPLATE, the value is a template variable.
+              // 
+              // Note: The Value field cannot exceed 10,240 characters.
               shared_ptr<string> value_ {};
             };
 
@@ -7696,8 +8322,14 @@ namespace Models
 
 
             protected:
+              // The transformation format.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // - If Form is CONSTANT, the value is a constant.
+              // - If Form is JSONPATH, the value is the content extracted by using JSONPath.
+              // 
+              // Note: The Value field cannot exceed 10,240 characters.
               shared_ptr<string> value_ {};
             };
 
@@ -7771,8 +8403,11 @@ namespace Models
 
 
               protected:
+                // The transformation format. Default value: CONSTANT.
                 shared_ptr<string> form_ {};
+                // The template style.
                 shared_ptr<string> template_ {};
+                // The property value.
                 shared_ptr<string> value_ {};
               };
 
@@ -7823,8 +8458,11 @@ namespace Models
 
 
               protected:
+                // The transformation format. Default value: CONSTANT.
                 shared_ptr<string> form_ {};
+                // The template style.
                 shared_ptr<string> template_ {};
+                // The DashVector property type.
                 shared_ptr<string> value_ {};
               };
 
@@ -7875,8 +8513,11 @@ namespace Models
 
 
               protected:
+                // The transformation format. Default value: CONSTANT.
                 shared_ptr<string> form_ {};
+                // The template style.
                 shared_ptr<string> template_ {};
+                // The property name.
                 shared_ptr<string> value_ {};
               };
 
@@ -7910,8 +8551,11 @@ namespace Models
 
 
             protected:
+              // The property name.
               shared_ptr<DashVectorSchemaParameters::Name> name_ {};
+              // The DashVector property type.
               shared_ptr<DashVectorSchemaParameters::Type> type_ {};
+              // The property value.
               shared_ptr<DashVectorSchemaParameters::Value> value_ {};
             };
 
@@ -7990,14 +8634,23 @@ namespace Models
 
 
           protected:
+            // The API key created in the DashVector console.
             shared_ptr<string> apiKey_ {};
+            // The collection name.
             shared_ptr<string> collection_ {};
+            // The schema field definitions for the table entry when inserting data into DashVector. The transformed event content must be in JSON format.
             shared_ptr<vector<SinkDashVectorParameters::DashVectorSchemaParameters>> dashVectorSchemaParameters_ {};
+            // The instance ID.
             shared_ptr<string> instanceId_ {};
+            // The network type.
             shared_ptr<string> network_ {};
+            // The DashVector database operation type.
             shared_ptr<string> operation_ {};
+            // The partition. Default value: default.
             shared_ptr<SinkDashVectorParameters::Partition> partition_ {};
+            // The primary key ID used when inserting or deleting a record. If this field is not specified, a random primary key ID is used.
             shared_ptr<SinkDashVectorParameters::PrimaryKeyId> primaryKeyId_ {};
+            // The vector for the DashVector record to be inserted.
             shared_ptr<SinkDashVectorParameters::Vector> vector_ {};
           };
 
@@ -8029,6 +8682,7 @@ namespace Models
 
 
           protected:
+            // The instance ID of MSMQ for Apache Kafka.
             shared_ptr<string> instanceId_ {};
           };
 
@@ -8095,7 +8749,9 @@ namespace Models
 
 
             protected:
+              // The connector configuration.
               Darabonba::Json config_ {};
+              // The connector name.
               shared_ptr<string> name_ {};
             };
 
@@ -8127,8 +8783,11 @@ namespace Models
 
 
           protected:
+            // The download URL of the OSS file.
             shared_ptr<string> connectorPackageUrl_ {};
+            // The properties file in the current ZIP package to be parsed.
             shared_ptr<SinkCustomizedKafkaConnectorParameters::ConnectorParameters> connectorParameters_ {};
+            // The instance configuration.
             Darabonba::Json workerParameters_ {};
           };
 
@@ -8216,8 +8875,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The name of the topic.
               shared_ptr<string> value_ {};
             };
 
@@ -8268,8 +8930,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The group ID of the consumer group.
               shared_ptr<string> value_ {};
             };
 
@@ -8320,8 +8985,11 @@ namespace Models
 
 
             protected:
+              // The transformation format. Default value: CONSTANT.
               shared_ptr<string> form_ {};
+              // The template style.
               shared_ptr<string> template_ {};
+              // The timestamp.
               shared_ptr<string> value_ {};
             };
 
@@ -8405,25 +9073,62 @@ namespace Models
 
 
           protected:
+            // The consumption checkpoint.
             shared_ptr<SinkApacheRocketMQCheckpointParameters::ConsumeTimestamp> consumeTimestamp_ {};
+            // The consumer group information of Apache RocketMQ.
             shared_ptr<SinkApacheRocketMQCheckpointParameters::Group> group_ {};
+            // The endpoint of the Apache RocketMQ instance.
             shared_ptr<string> instanceEndpoint_ {};
+            // The password of the Apache RocketMQ instance.
             shared_ptr<string> instancePassword_ {};
+            // The username of the Apache RocketMQ instance.
             shared_ptr<string> instanceUsername_ {};
+            // The network type.
             shared_ptr<string> networkType_ {};
+            // The ID of the security group.
             shared_ptr<string> securityGroupId_ {};
+            // The name of the topic in the Apache RocketMQ instance.
             shared_ptr<SinkApacheRocketMQCheckpointParameters::Topic> topic_ {};
+            // The ID of the vSwitch.
             shared_ptr<string> vSwitchId_ {};
-            // VPC ID。
+            // The ID of the VPC.
             shared_ptr<string> vpcId_ {};
           };
 
-          virtual bool empty() const override { return this->sinkApacheRocketMQCheckpointParameters_ == nullptr
-        && this->sinkApiDestinationParameters_ == nullptr && this->sinkBaiLianParameters_ == nullptr && this->sinkCustomizedKafkaConnectorParameters_ == nullptr && this->sinkCustomizedKafkaParameters_ == nullptr && this->sinkDashVectorParameters_ == nullptr
-        && this->sinkDataHubParameters_ == nullptr && this->sinkDorisParameters_ == nullptr && this->sinkEventHouseParameters_ == nullptr && this->sinkFcParameters_ == nullptr && this->sinkFnfParameters_ == nullptr
-        && this->sinkHttpsParameters_ == nullptr && this->sinkKafkaParameters_ == nullptr && this->sinkMNSParameters_ == nullptr && this->sinkMQTTParameters_ == nullptr && this->sinkOSSParameters_ == nullptr
+          virtual bool empty() const override { return this->sinkAgentCoreKnowledgeBaseParameters_ == nullptr
+        && this->sinkAgentMQKnowledgeBaseParameters_ == nullptr && this->sinkAgentRunParameters_ == nullptr && this->sinkApacheRocketMQCheckpointParameters_ == nullptr && this->sinkApiDestinationParameters_ == nullptr && this->sinkBaiLianParameters_ == nullptr
+        && this->sinkCustomizedKafkaConnectorParameters_ == nullptr && this->sinkCustomizedKafkaParameters_ == nullptr && this->sinkDashVectorParameters_ == nullptr && this->sinkDataHubParameters_ == nullptr && this->sinkDorisParameters_ == nullptr
+        && this->sinkEventHouseParameters_ == nullptr && this->sinkFcParameters_ == nullptr && this->sinkFnfParameters_ == nullptr && this->sinkHttpsParameters_ == nullptr && this->sinkKafkaParameters_ == nullptr
+        && this->sinkKnowledgeBaseParameters_ == nullptr && this->sinkLingqueKnowledgeBaseParameters_ == nullptr && this->sinkMNSParameters_ == nullptr && this->sinkMQTTParameters_ == nullptr && this->sinkOSSParameters_ == nullptr
         && this->sinkOpenSourceRabbitMQParameters_ == nullptr && this->sinkRabbitMQMetaParameters_ == nullptr && this->sinkRabbitMQMsgSyncParameters_ == nullptr && this->sinkRabbitMQParameters_ == nullptr && this->sinkRocketMQCheckpointParameters_ == nullptr
         && this->sinkRocketMQParameters_ == nullptr && this->sinkSLSParameters_ == nullptr; };
+          // sinkAgentCoreKnowledgeBaseParameters Field Functions 
+          bool hasSinkAgentCoreKnowledgeBaseParameters() const { return this->sinkAgentCoreKnowledgeBaseParameters_ != nullptr;};
+          void deleteSinkAgentCoreKnowledgeBaseParameters() { this->sinkAgentCoreKnowledgeBaseParameters_ = nullptr;};
+          inline const SinkAgentCoreKnowledgeBaseParameters & getSinkAgentCoreKnowledgeBaseParameters() const { DARABONBA_PTR_GET_CONST(sinkAgentCoreKnowledgeBaseParameters_, SinkAgentCoreKnowledgeBaseParameters) };
+          inline SinkAgentCoreKnowledgeBaseParameters getSinkAgentCoreKnowledgeBaseParameters() { DARABONBA_PTR_GET(sinkAgentCoreKnowledgeBaseParameters_, SinkAgentCoreKnowledgeBaseParameters) };
+          inline Sink& setSinkAgentCoreKnowledgeBaseParameters(const SinkAgentCoreKnowledgeBaseParameters & sinkAgentCoreKnowledgeBaseParameters) { DARABONBA_PTR_SET_VALUE(sinkAgentCoreKnowledgeBaseParameters_, sinkAgentCoreKnowledgeBaseParameters) };
+          inline Sink& setSinkAgentCoreKnowledgeBaseParameters(SinkAgentCoreKnowledgeBaseParameters && sinkAgentCoreKnowledgeBaseParameters) { DARABONBA_PTR_SET_RVALUE(sinkAgentCoreKnowledgeBaseParameters_, sinkAgentCoreKnowledgeBaseParameters) };
+
+
+          // sinkAgentMQKnowledgeBaseParameters Field Functions 
+          bool hasSinkAgentMQKnowledgeBaseParameters() const { return this->sinkAgentMQKnowledgeBaseParameters_ != nullptr;};
+          void deleteSinkAgentMQKnowledgeBaseParameters() { this->sinkAgentMQKnowledgeBaseParameters_ = nullptr;};
+          inline const SinkAgentMQKnowledgeBaseParameters & getSinkAgentMQKnowledgeBaseParameters() const { DARABONBA_PTR_GET_CONST(sinkAgentMQKnowledgeBaseParameters_, SinkAgentMQKnowledgeBaseParameters) };
+          inline SinkAgentMQKnowledgeBaseParameters getSinkAgentMQKnowledgeBaseParameters() { DARABONBA_PTR_GET(sinkAgentMQKnowledgeBaseParameters_, SinkAgentMQKnowledgeBaseParameters) };
+          inline Sink& setSinkAgentMQKnowledgeBaseParameters(const SinkAgentMQKnowledgeBaseParameters & sinkAgentMQKnowledgeBaseParameters) { DARABONBA_PTR_SET_VALUE(sinkAgentMQKnowledgeBaseParameters_, sinkAgentMQKnowledgeBaseParameters) };
+          inline Sink& setSinkAgentMQKnowledgeBaseParameters(SinkAgentMQKnowledgeBaseParameters && sinkAgentMQKnowledgeBaseParameters) { DARABONBA_PTR_SET_RVALUE(sinkAgentMQKnowledgeBaseParameters_, sinkAgentMQKnowledgeBaseParameters) };
+
+
+          // sinkAgentRunParameters Field Functions 
+          bool hasSinkAgentRunParameters() const { return this->sinkAgentRunParameters_ != nullptr;};
+          void deleteSinkAgentRunParameters() { this->sinkAgentRunParameters_ = nullptr;};
+          inline const SinkAgentRunParameters & getSinkAgentRunParameters() const { DARABONBA_PTR_GET_CONST(sinkAgentRunParameters_, SinkAgentRunParameters) };
+          inline SinkAgentRunParameters getSinkAgentRunParameters() { DARABONBA_PTR_GET(sinkAgentRunParameters_, SinkAgentRunParameters) };
+          inline Sink& setSinkAgentRunParameters(const SinkAgentRunParameters & sinkAgentRunParameters) { DARABONBA_PTR_SET_VALUE(sinkAgentRunParameters_, sinkAgentRunParameters) };
+          inline Sink& setSinkAgentRunParameters(SinkAgentRunParameters && sinkAgentRunParameters) { DARABONBA_PTR_SET_RVALUE(sinkAgentRunParameters_, sinkAgentRunParameters) };
+
+
           // sinkApacheRocketMQCheckpointParameters Field Functions 
           bool hasSinkApacheRocketMQCheckpointParameters() const { return this->sinkApacheRocketMQCheckpointParameters_ != nullptr;};
           void deleteSinkApacheRocketMQCheckpointParameters() { this->sinkApacheRocketMQCheckpointParameters_ = nullptr;};
@@ -8541,6 +9246,24 @@ namespace Models
           inline Sink& setSinkKafkaParameters(Sink::SinkKafkaParameters && sinkKafkaParameters) { DARABONBA_PTR_SET_RVALUE(sinkKafkaParameters_, sinkKafkaParameters) };
 
 
+          // sinkKnowledgeBaseParameters Field Functions 
+          bool hasSinkKnowledgeBaseParameters() const { return this->sinkKnowledgeBaseParameters_ != nullptr;};
+          void deleteSinkKnowledgeBaseParameters() { this->sinkKnowledgeBaseParameters_ = nullptr;};
+          inline const SinkKnowledgeBaseParameters & getSinkKnowledgeBaseParameters() const { DARABONBA_PTR_GET_CONST(sinkKnowledgeBaseParameters_, SinkKnowledgeBaseParameters) };
+          inline SinkKnowledgeBaseParameters getSinkKnowledgeBaseParameters() { DARABONBA_PTR_GET(sinkKnowledgeBaseParameters_, SinkKnowledgeBaseParameters) };
+          inline Sink& setSinkKnowledgeBaseParameters(const SinkKnowledgeBaseParameters & sinkKnowledgeBaseParameters) { DARABONBA_PTR_SET_VALUE(sinkKnowledgeBaseParameters_, sinkKnowledgeBaseParameters) };
+          inline Sink& setSinkKnowledgeBaseParameters(SinkKnowledgeBaseParameters && sinkKnowledgeBaseParameters) { DARABONBA_PTR_SET_RVALUE(sinkKnowledgeBaseParameters_, sinkKnowledgeBaseParameters) };
+
+
+          // sinkLingqueKnowledgeBaseParameters Field Functions 
+          bool hasSinkLingqueKnowledgeBaseParameters() const { return this->sinkLingqueKnowledgeBaseParameters_ != nullptr;};
+          void deleteSinkLingqueKnowledgeBaseParameters() { this->sinkLingqueKnowledgeBaseParameters_ = nullptr;};
+          inline const SinkLingqueKnowledgeBaseParameters & getSinkLingqueKnowledgeBaseParameters() const { DARABONBA_PTR_GET_CONST(sinkLingqueKnowledgeBaseParameters_, SinkLingqueKnowledgeBaseParameters) };
+          inline SinkLingqueKnowledgeBaseParameters getSinkLingqueKnowledgeBaseParameters() { DARABONBA_PTR_GET(sinkLingqueKnowledgeBaseParameters_, SinkLingqueKnowledgeBaseParameters) };
+          inline Sink& setSinkLingqueKnowledgeBaseParameters(const SinkLingqueKnowledgeBaseParameters & sinkLingqueKnowledgeBaseParameters) { DARABONBA_PTR_SET_VALUE(sinkLingqueKnowledgeBaseParameters_, sinkLingqueKnowledgeBaseParameters) };
+          inline Sink& setSinkLingqueKnowledgeBaseParameters(SinkLingqueKnowledgeBaseParameters && sinkLingqueKnowledgeBaseParameters) { DARABONBA_PTR_SET_RVALUE(sinkLingqueKnowledgeBaseParameters_, sinkLingqueKnowledgeBaseParameters) };
+
+
           // sinkMNSParameters Field Functions 
           bool hasSinkMNSParameters() const { return this->sinkMNSParameters_ != nullptr;};
           void deleteSinkMNSParameters() { this->sinkMNSParameters_ = nullptr;};
@@ -8632,35 +9355,61 @@ namespace Models
 
 
         protected:
+          // The delivery parameters for the AgentCore knowledge base target.
+          shared_ptr<SinkAgentCoreKnowledgeBaseParameters> sinkAgentCoreKnowledgeBaseParameters_ {};
+          // The target parameters for delivering event streams to an AgentMQ knowledge base. When you select this target, you must provide Catalog, Namespace, KnowledgeBaseName, KnowledgeBaseId, and RoleName.
+          shared_ptr<SinkAgentMQKnowledgeBaseParameters> sinkAgentMQKnowledgeBaseParameters_ {};
+          // The agent runtime delivery parameters.
+          shared_ptr<SinkAgentRunParameters> sinkAgentRunParameters_ {};
+          // The Sink Apache RocketMQ Checkpoint parameters.
           shared_ptr<Sink::SinkApacheRocketMQCheckpointParameters> sinkApacheRocketMQCheckpointParameters_ {};
+          // The API destination target parameters.
           shared_ptr<SinkApiDestinationParameters> sinkApiDestinationParameters_ {};
+          // The Sink BaiLian parameters.
           shared_ptr<SinkBaiLianParameters> sinkBaiLianParameters_ {};
+          // The sink Kafka connector parameters.
           shared_ptr<Sink::SinkCustomizedKafkaConnectorParameters> sinkCustomizedKafkaConnectorParameters_ {};
+          // The sink Kafka parameters.
           shared_ptr<Sink::SinkCustomizedKafkaParameters> sinkCustomizedKafkaParameters_ {};
+          // The sink DashVector parameters.
           shared_ptr<Sink::SinkDashVectorParameters> sinkDashVectorParameters_ {};
+          // The DataHub sink parameters.
           shared_ptr<Sink::SinkDataHubParameters> sinkDataHubParameters_ {};
+          // The event source type.
           shared_ptr<Sink::SinkDorisParameters> sinkDorisParameters_ {};
+          // The event target name.
           shared_ptr<Sink::SinkEventHouseParameters> sinkEventHouseParameters_ {};
-          // The parameters that are returned if Function Compute is specified as the event target.
+          // The function target.
           shared_ptr<Sink::SinkFcParameters> sinkFcParameters_ {};
-          // The parameters that are returned if CloudFlow is specified as the event target.
+          // The FnF sink parameters.
           shared_ptr<Sink::SinkFnfParameters> sinkFnfParameters_ {};
+          // The HTTPS target parameters.
           shared_ptr<SinkHttpsParameters> sinkHttpsParameters_ {};
-          // The parameters that are returned if ApsaraMQ for Kafka is specified as the event target.
+          // The sink Kafka parameters.
           shared_ptr<Sink::SinkKafkaParameters> sinkKafkaParameters_ {};
-          // The parameters that are returned if MNS is specified as the event target.
+          // The knowledge base delivery parameters.
+          shared_ptr<SinkKnowledgeBaseParameters> sinkKnowledgeBaseParameters_ {};
+          // The target parameters for delivering event streams to a Lingque knowledge base. Specify these parameters only when the sink type is Lingque knowledge base.
+          shared_ptr<SinkLingqueKnowledgeBaseParameters> sinkLingqueKnowledgeBaseParameters_ {};
+          // The Simple Message Queue (formerly MNS) event target.
           shared_ptr<Sink::SinkMNSParameters> sinkMNSParameters_ {};
+          // The MQTT delivery parameters.
           shared_ptr<SinkMQTTParameters> sinkMQTTParameters_ {};
+          // The Object Storage Service (OSS) delivery parameters.
           shared_ptr<SinkOSSParameters> sinkOSSParameters_ {};
+          // The sink open source RabbitMQ parameters.
           shared_ptr<Sink::SinkOpenSourceRabbitMQParameters> sinkOpenSourceRabbitMQParameters_ {};
+          // The metadata delivery parameters for Message Queue for RabbitMQ.
           shared_ptr<SinkRabbitMQMetaParameters> sinkRabbitMQMetaParameters_ {};
+          // The message synchronization delivery parameters for Message Queue for RabbitMQ.
           shared_ptr<SinkRabbitMQMsgSyncParameters> sinkRabbitMQMsgSyncParameters_ {};
-          // The parameters that are returned if ApsaraMQ for RabbitMQ is specified as the event target.
+          // The parameters of the ApsaraMQ for RabbitMQ sink.
           shared_ptr<Sink::SinkRabbitMQParameters> sinkRabbitMQParameters_ {};
+          // The Sink RocketMQ Checkpoint parameters.
           shared_ptr<Sink::SinkRocketMQCheckpointParameters> sinkRocketMQCheckpointParameters_ {};
-          // The parameters that are returned if ApsaraMQ for RocketMQ is specified as the event target.
+          // The sink ApsaraMQ for RocketMQ parameters.
           shared_ptr<Sink::SinkRocketMQParameters> sinkRocketMQParameters_ {};
-          // The parameters that are returned if Simple Log Service is specified as the event target.
+          // The Simple Log Service sink parameters.
           shared_ptr<Sink::SinkSLSParameters> sinkSLSParameters_ {};
         };
 
@@ -8723,7 +9472,9 @@ namespace Models
 
 
           protected:
-            // The retry policy. Valid values: BACKOFF_RETRY and EXPONENTIAL_DECAY_RETRY.
+            // The retry strategy. Valid values:
+            // - BACKOFF_RETRY: backoff retry
+            // - EXPONENTIAL_DECAY_RETRY: exponential decay retry
             shared_ptr<string> pushRetryStrategy_ {};
           };
 
@@ -8794,9 +9545,13 @@ namespace Models
           protected:
             // The ARN of the dead-letter queue.
             shared_ptr<string> arn_ {};
+            // The network type of the dead-letter queue.
             shared_ptr<string> network_ {};
+            // The ID of the security group for the instance where the dead-letter queue resides.
             shared_ptr<string> securityGroupId_ {};
+            // The ID of the vSwitch where the dead-letter queue resides.
             shared_ptr<string> vSwitchIds_ {};
+            // The ID of the VPC where the dead-letter queue resides.
             shared_ptr<string> vpcId_ {};
           };
 
@@ -8847,8 +9602,11 @@ namespace Models
 
 
           protected:
+            // The business mode.
             shared_ptr<string> businessMode_ {};
+            // The maximum number of capacity units.
             shared_ptr<int64_t> maxCapacityUnitCount_ {};
+            // The minimum number of capacity units.
             shared_ptr<int64_t> minCapacityUnitCount_ {};
           };
 
@@ -8890,9 +9648,9 @@ namespace Models
 
 
           protected:
-            // The maximum number of events that are allowed in the batch window. When this threshold is reached, data in the window is pushed to the downstream service. When multiple batch windows exist, data is pushed if triggering conditions are met in one of the windows.
+            // The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.
             shared_ptr<int32_t> countBasedWindow_ {};
-            // The maximum period of time during which events are allowed in the batch window. Unit: seconds. When this threshold is reached, data in the window is pushed to the downstream service. When multiple batch windows exist, data is pushed if triggering conditions are met in one of the windows.
+            // The maximum time range in seconds for events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.
             shared_ptr<int32_t> timeBasedWindow_ {};
           };
 
@@ -8959,21 +9717,25 @@ namespace Models
         protected:
           // The batch window.
           shared_ptr<RunOptions::BatchWindow> batchWindow_ {};
+          // The business options.
           shared_ptr<RunOptions::BusinessOption> businessOption_ {};
-          // Indicates whether dead-letter queues are enabled. By default, dead-letter queues are disabled. Events that fail to be pushed are discarded after the maximum number of retries that is specified by the retry policy is reached.
+          // Specifies whether to enable the dead-letter queue. By default, the dead-letter queue is disabled, and messages that exceed the retry limit are discarded.
           shared_ptr<RunOptions::DeadLetterQueue> deadLetterQueue_ {};
-          // The exception tolerance policy. Valid values: NONE and ALL.
+          // The error tolerance strategy. Valid values:
+          // - NONE: does not tolerate errors
+          // - ALL: tolerates all errors
           shared_ptr<string> errorsTolerance_ {};
-          // The maximum number of concurrent tasks.
+          // The number of concurrent tasks.
           shared_ptr<int32_t> maximumTasks_ {};
-          // The retry policy that is used if events fail to be pushed.
+          // The retry strategy for failed event pushes.
           shared_ptr<RunOptions::RetryStrategy> retryStrategy_ {};
+          // The throttling limit.
           shared_ptr<int32_t> throttling_ {};
         };
 
         virtual bool empty() const override { return this->description_ == nullptr
-        && this->eventStreamingName_ == nullptr && this->filterPattern_ == nullptr && this->runOptions_ == nullptr && this->sink_ == nullptr && this->source_ == nullptr
-        && this->status_ == nullptr && this->transforms_ == nullptr; };
+        && this->eventStreamingName_ == nullptr && this->filterPattern_ == nullptr && this->metadata_ == nullptr && this->resourceGroupId_ == nullptr && this->runOptions_ == nullptr
+        && this->sink_ == nullptr && this->source_ == nullptr && this->status_ == nullptr && this->transforms_ == nullptr; };
         // description Field Functions 
         bool hasDescription() const { return this->description_ != nullptr;};
         void deleteDescription() { this->description_ = nullptr;};
@@ -8993,6 +9755,20 @@ namespace Models
         void deleteFilterPattern() { this->filterPattern_ = nullptr;};
         inline string getFilterPattern() const { DARABONBA_PTR_GET_DEFAULT(filterPattern_, "") };
         inline EventStreamings& setFilterPattern(string filterPattern) { DARABONBA_PTR_SET_VALUE(filterPattern_, filterPattern) };
+
+
+        // metadata Field Functions 
+        bool hasMetadata() const { return this->metadata_ != nullptr;};
+        void deleteMetadata() { this->metadata_ = nullptr;};
+        inline string getMetadata() const { DARABONBA_PTR_GET_DEFAULT(metadata_, "") };
+        inline EventStreamings& setMetadata(string metadata) { DARABONBA_PTR_SET_VALUE(metadata_, metadata) };
+
+
+        // resourceGroupId Field Functions 
+        bool hasResourceGroupId() const { return this->resourceGroupId_ != nullptr;};
+        void deleteResourceGroupId() { this->resourceGroupId_ = nullptr;};
+        inline string getResourceGroupId() const { DARABONBA_PTR_GET_DEFAULT(resourceGroupId_, "") };
+        inline EventStreamings& setResourceGroupId(string resourceGroupId) { DARABONBA_PTR_SET_VALUE(resourceGroupId_, resourceGroupId) };
 
 
         // runOptions Field Functions 
@@ -9043,17 +9819,21 @@ namespace Models
         shared_ptr<string> description_ {};
         // The name of the event stream.
         shared_ptr<string> eventStreamingName_ {};
-        // The rule that is used to filter events. If you leave this parameter empty, all events are matched.
+        // The event filtering rule. If not specified, all events are matched.
         shared_ptr<string> filterPattern_ {};
-        // The parameters that are returned for the runtime environment.
+        // The common JSON configurations of the event provider. This parameter and Source are mutually exclusive.
+        shared_ptr<string> metadata_ {};
+        // The resource group ID.
+        shared_ptr<string> resourceGroupId_ {};
+        // The runtime environment parameters.
         shared_ptr<EventStreamings::RunOptions> runOptions_ {};
         // The event target.
         shared_ptr<EventStreamings::Sink> sink_ {};
-        // The event provider, which is also known as the event source.
+        // The event source.
         shared_ptr<EventStreamings::Source> source_ {};
-        // The status of the event stream that is returned.
+        // The status of the event stream.
         shared_ptr<string> status_ {};
-        // The transformation-related configurations.
+        // The transform configurations.
         shared_ptr<vector<EventStreamings::Transforms>> transforms_ {};
       };
 
@@ -9083,9 +9863,9 @@ namespace Models
 
 
     protected:
-      // The event streams.
+      // The list of event streams.
       shared_ptr<vector<Data::EventStreamings>> eventStreamings_ {};
-      // A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists. You must specify the pagination token in the next request.
+      // The token that indicates the position from which the current call resumes reading. An empty value indicates that all data has been read. For subsequent calls, set this value to the NextToken request parameter.
       shared_ptr<string> nextToken_ {};
       // The total number of records.
       shared_ptr<int32_t> total_ {};
@@ -9131,19 +9911,15 @@ namespace Models
 
 
   protected:
-    // The response code. Valid values:
-    // 
-    // Success: The request is successful.
-    // 
-    // Other codes: The request failed. For more information about error codes, see Error codes.
+    // The API response code. A value of Success indicates that the call is successful. Any other value indicates an error code. For more information, see Error codes.
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The list of event streams.
     shared_ptr<ListEventStreamingsResponseBody::Data> data_ {};
-    // The returned error message.
+    // The error message.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The unique identifier generated by Alibaba Cloud for the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. The value true indicates that the request is successful.
+    // Indicates whether the operation is successful.
     shared_ptr<bool> success_ {};
   };
 

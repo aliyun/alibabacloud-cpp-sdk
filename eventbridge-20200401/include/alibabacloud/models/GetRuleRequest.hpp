@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> eventBusName_ {};
-    // The name of the event rule.
+    // The name of the rule.
     // 
     // This parameter is required.
     shared_ptr<string> ruleName_ {};

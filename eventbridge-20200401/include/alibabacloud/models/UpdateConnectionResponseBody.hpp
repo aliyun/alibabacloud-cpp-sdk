@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The response code. Valid value: 200, which indicates that the request was successful.
+    // The API status or POP error code. Valid values: 200: Success.
     shared_ptr<string> code_ {};
     // The returned message.
     shared_ptr<string> message_ {};

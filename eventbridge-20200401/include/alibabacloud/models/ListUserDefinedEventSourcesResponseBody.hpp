@@ -157,7 +157,7 @@ namespace Models
         protected:
           // The cron expression.
           shared_ptr<string> schedule_ {};
-          // The time zone in which the cron expression is executed.
+          // The time zone for cron execution.
           shared_ptr<string> timeZone_ {};
           // The JSON string.
           shared_ptr<string> userData_ {};
@@ -219,13 +219,13 @@ namespace Models
 
 
         protected:
-          // The consumer offset. The value begin indicates the earliest offset, and the value end indicates the latest offset. You can also specify a time in seconds to start consumption.
+          // The starting consumption offset. You can select the earliest or latest offset, which corresponds to "begin" or "end". You can also start consumption from a specified point in time in seconds.
           shared_ptr<string> consumePosition_ {};
           // The Simple Log Service Logstore.
           shared_ptr<string> logStore_ {};
           // The Simple Log Service project.
           shared_ptr<string> project_ {};
-          // The role name. If you want to authorize EventBridge to use this role to read logs in Simple Log Service, you must select Alibaba Cloud Service for Selected Trusted Entity and EventBridge for Select Trusted Service when you create the role in the Resource Access Management (RAM) console. For information about the permission policy of this role, see Create a custom event source of the Log Service type.
+          // The role name. To grant authorization for the event bus EventBridge to use this role to read Simple Log Service logs, the following conditions must be met: When creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus. For the access policy of this role, refer to Custom event source: Simple Log Service.
           shared_ptr<string> roleName_ {};
         };
 
@@ -395,43 +395,41 @@ namespace Models
 
 
         protected:
-          // The authentication type. This parameter can be set to ACL or left empty.
+          // The authentication type. You can set this parameter to ACL or leave it empty.
           shared_ptr<string> authType_ {};
-          // The ID of the consumer group on the Message Queue for Apache RocketMQ instance.
+          // The group ID of ApsaraMQ for RocketMQ.
           shared_ptr<string> groupId_ {};
-          // The endpoint that is used to access the Message Queue for Apache RocketMQ instance.
+          // The endpoint of the instance.
           shared_ptr<string> instanceEndpoint_ {};
-          // The ID of the Message Queue for Apache RocketMQ instance. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
+          // The instance ID of the ApsaraMQ for RocketMQ instance. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
           shared_ptr<string> instanceId_ {};
-          // The type of network over which the Message Queue for Apache RocketMQ instance is accessed.
+          // The network type of the instance.
           shared_ptr<string> instanceNetwork_ {};
-          // The password that is used to access the Message Queue for Apache RocketMQ instance.
+          // The password of the instance.
           shared_ptr<string> instancePassword_ {};
-          // The ID of the security group to which the Message Queue for Apache RocketMQ instance belongs.
+          // The security group ID.
           shared_ptr<string> instanceSecurityGroupId_ {};
-          // The instance type. Valid values: CLOUD_4, CLOUD_5, and SELF_BUILT. The value CLOUD_4 indicates that the instance is a Message Queue for Apache RocketMQ 4.0 instance. The value CLOUD_5 indicates that the instance is a Message Queue for Apache RocketMQ 5.0 instance. The value SELF_BUILT indicates that the instance is a self-managed RocketMQ instance.
+          // The instance type. Valid values: CLOUD_4 (cloud-based 4.0 instance), CLOUD_5 (cloud-based 5.0 instance), and SELF_BUILT (self-managed MQ).
           shared_ptr<string> instanceType_ {};
-          // The username that is used to access the Message Queue for Apache RocketMQ instance.
+          // The username of the instance.
           shared_ptr<string> instanceUsername_ {};
-          // The ID of the vSwitch with which the Message Queue for Apache RocketMQ instance is associated.
+          // The vSwitch ID.
           shared_ptr<string> instanceVSwitchIds_ {};
-          // The ID of the virtual private cloud (VPC) in which the Message Queue for Apache RocketMQ instance is deployed.
+          // The ID of the virtual private cloud (VPC).
           shared_ptr<string> instanceVpcId_ {};
-          // The offset from which messages are consumed. Valid values:
-          // 
-          // *   CONSUME_FROM_LAST_OFFSET: Messages are consumed from the latest offset.
-          // *   CONSUME_FROM_FIRST_OFFSET: Messages are consumed from the earliest offset.
-          // *   CONSUME_FROM_TIMESTAMP: Messages are consumed from the offset at the specified point in time.
-          // 
+          // The consumption offset of the message. Valid values:
+          // - CONSUME_FROM_LAST_OFFSET: Consumes messages from the latest offset.
+          // - CONSUME_FROM_FIRST_OFFSET: Consumes messages from the earliest offset.
+          // - CONSUME_FROM_TIMESTAMP: Consumes messages from the offset at a specified point in time.
           // Default value: CONSUME_FROM_LAST_OFFSET.
           shared_ptr<string> offset_ {};
-          // The ID of the region where the Message Queue for Apache RocketMQ instance resides.
+          // The region where the ApsaraMQ for RocketMQ instance resides.
           shared_ptr<string> regionId_ {};
-          // The tag that is used to filter messages.
+          // The filter tag of the message.
           shared_ptr<string> tag_ {};
-          // The timestamp that indicates the time from which messages are consumed. This parameter is valid only if Offset is set to CONSUME_FROM_TIMESTAMP.
+          // The timestamp. This parameter is valid only when the Offset parameter is set to CONSUME_FROM_TIMESTAMP.
           shared_ptr<float> timestamp_ {};
-          // The name of the topic on the Message Queue for Apache RocketMQ instance. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
+          // The topic name of the ApsaraMQ for RocketMQ instance. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
           shared_ptr<string> topic_ {};
         };
 
@@ -491,13 +489,13 @@ namespace Models
 
 
         protected:
-          // The ID of the Message Queue for RabbitMQ instance. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
+          // The instance ID of the ApsaraMQ for RabbitMQ instance. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
           shared_ptr<string> instanceId_ {};
-          // The name of the queue on the Message Queue for RabbitMQ instance. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
+          // The queue name of the ApsaraMQ for RabbitMQ instance. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
           shared_ptr<string> queueName_ {};
-          // The ID of the region where the Message Queue for RabbitMQ instance resides.
+          // The region where the ApsaraMQ for RabbitMQ instance resides.
           shared_ptr<string> regionId_ {};
-          // The name of the vhost of the Message Queue for RabbitMQ instance. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
+          // The vhost name of the ApsaraMQ for RabbitMQ instance. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
           shared_ptr<string> virtualHostName_ {};
         };
 
@@ -552,8 +550,11 @@ namespace Models
 
 
         protected:
+          // The list of event types.
           shared_ptr<vector<string>> eventTypes_ {};
+          // The matching rules.
           Darabonba::Json matchRules_ {};
+          // The ARN of the STS role.
           shared_ptr<string> stsRoleArn_ {};
         };
 
@@ -604,11 +605,11 @@ namespace Models
 
 
         protected:
-          // Indicates whether Base64 decoding is enabled. By default, Base64 decoding is enabled.
+          // Specifies whether to enable Base64 decoding. Default value: true.
           shared_ptr<bool> isBase64Decode_ {};
-          // The name of the SMQ queue.
+          // The name of the queue in Simple Message Queue (formerly MNS).
           shared_ptr<string> queueName_ {};
-          // The ID of the region where the SMQ queue resides.
+          // The region where the queue of Simple Message Queue (formerly MNS) resides.
           shared_ptr<string> regionId_ {};
         };
 
@@ -723,25 +724,25 @@ namespace Models
 
 
         protected:
-          // The ID of the consumer group that subscribes to the topic on the Message Queue for Apache Kafka instance.
+          // The group ID of the consumer that subscribes to the topic.
           shared_ptr<string> consumerGroup_ {};
-          // The ID of the Message Queue for Apache Kafka instance.
+          // The instance ID.
           shared_ptr<string> instanceId_ {};
-          // The maximum number of consumers.
+          // The concurrency quota (number of consumers).
           shared_ptr<int32_t> maximumTasks_ {};
-          // The network type. Valid values: Default and PublicNetwork. Default value: Default. The value PublicNetwork indicates a self-managed network.
+          // The network configuration. Valid values: Default (default network) and PublicNetwork (self-managed network).
           shared_ptr<string> network_ {};
-          // The consumer offset.
+          // The consumption offset.
           shared_ptr<string> offsetReset_ {};
-          // The ID of the region where the Message Queue for Apache Kafka instance resides.
+          // The region ID.
           shared_ptr<string> regionId_ {};
-          // The ID of the security group to which the Message Queue for Apache Kafka instance belongs.
+          // The security group ID.
           shared_ptr<string> securityGroupId_ {};
           // The topic name.
           shared_ptr<string> topic_ {};
-          // The ID of the vSwitch with which the Message Queue for Apache Kafka instance is associated.
+          // The vSwitch ID.
           shared_ptr<string> vSwitchIds_ {};
-          // The ID of the VPC in which the Message Queue for Apache Kafka instance is deployed.
+          // The VPC ID.
           shared_ptr<string> vpcId_ {};
         };
 
@@ -839,37 +840,34 @@ namespace Models
 
 
         protected:
-          // The CIDR block that is used for security settings. This parameter is required only if SecurityConfig is set to ip. You can enter a CIDR block or an IP address.
+          // The CIDR block security configuration. This parameter is required only when the SecurityConfig parameter is set to ip. You can enter a CIDR block or an IP address.
           shared_ptr<vector<string>> ip_ {};
-          // The HTTP request method that is supported by the generated webhook URL. You can select multiple values. Valid values:
-          // 
-          // *   GET
-          // *   POST
-          // *   PUT
-          // *   PATCH
-          // *   DELETE
-          // *   HEAD
-          // *   OPTIONS
-          // *   TRACE
-          // *   CONNECT
+          // The HTTP request methods supported by the generated webhook. You can select multiple values. Valid values:
+          // - GET
+          // - POST
+          // - PUT
+          // - PATCH
+          // - DELETE
+          // - HEAD
+          // - OPTIONS
+          // - TRACE
+          // - CONNECT
           shared_ptr<vector<string>> method_ {};
-          // The Internet request URL.
+          // The public network request URL.
           shared_ptr<vector<string>> publicWebHookUrl_ {};
-          // The security domain name. This parameter is required only if SecurityConfig is set to referer. You can enter a domain name.
+          // The secure domain name configuration. This parameter is required only when the SecurityConfig parameter is set to referer. You can enter a domain name.
           shared_ptr<vector<string>> referer_ {};
-          // The type of security settings. Valid values:
-          // 
-          // *   none: No configuration is required.
-          // *   ip: CIDR block.
-          // *   referer: security domain name.
+          // The type of the security configuration. Valid values:
+          // - none: No configuration is required.
+          // - ip: CIDR block.
+          // - referer: Secure domain name.
           shared_ptr<string> securityConfig_ {};
-          // The protocol type that is supported by the generated webhook URL. Valid values:
-          // 
-          // *   HTTP
-          // *   HTTPS
-          // *   HTTP\\&HTTPS
+          // The protocol type supported by the generated webhook. Valid values:
+          // - HTTP
+          // - HTTPS
+          // - HTTP&HTTPS
           shared_ptr<string> type_ {};
-          // The internal request URL.
+          // The internal network request URL.
           shared_ptr<vector<string>> vpcWebHookUrl_ {};
         };
 
@@ -1001,32 +999,35 @@ namespace Models
       protected:
         // The Alibaba Cloud Resource Name (ARN) of the queried event source.
         shared_ptr<string> arn_ {};
-        // The timestamp that indicates when the event source was created.
+        // The creation timestamp.
         shared_ptr<float> ctime_ {};
         // The name of the event bus.
         shared_ptr<string> eventBusName_ {};
-        // The type of the event source.
+        // The type of the external event source.
         shared_ptr<string> externalSourceType_ {};
         // The name of the queried event source.
         shared_ptr<string> name_ {};
-        // The parameters that are returned if HTTP events are specified as the event source.
+        // The request parameter SourceHttpEventParameters.
         shared_ptr<EventSourceList::SourceHttpEventParameters> sourceHttpEventParameters_ {};
-        // The parameters that are returned if Message Queue for Apache Kafka is specified as the event source.
+        // The ApsaraMQ for Kafka event source parameters.
         shared_ptr<EventSourceList::SourceKafkaParameters> sourceKafkaParameters_ {};
-        // The parameters that are returned if Simple Message Queue (formerly MNS) (SMQ) is specified as the event source.
+        // The Simple Message Queue (formerly MNS) event source parameters.
         shared_ptr<EventSourceList::SourceMNSParameters> sourceMNSParameters_ {};
+        // The OSS event source parameters.
         shared_ptr<EventSourceList::SourceOSSEventParameters> sourceOSSEventParameters_ {};
-        // The parameters that are returned if Message Queue for RabbitMQ is specified as the event source.
+        // The request parameter SourceRabbitMQParameters.
         shared_ptr<EventSourceList::SourceRabbitMQParameters> sourceRabbitMQParameters_ {};
-        // The parameters that are returned if Message Queue for Apache RocketMQ is specified as the event source.
+        // The request parameter SourceRocketMQParameters.
         shared_ptr<EventSourceList::SourceRocketMQParameters> sourceRocketMQParameters_ {};
-        // The parameters that are returned if Simple Log Service is specified as the event source.
+        // The request parameter SourceSLSParameters.
         shared_ptr<EventSourceList::SourceSLSParameters> sourceSLSParameters_ {};
-        // The parameters that are returned if scheduled events are specified as the event source.
+        // The scheduled event source parameters.
         shared_ptr<EventSourceList::SourceScheduledEventParameters> sourceScheduledEventParameters_ {};
-        // The status of the queried event source. The returned value Activated indicates that the event source is activated.
+        // The status of the queried event source. Valid values:
+        // - Activated: The event source is activated.
         shared_ptr<string> status_ {};
-        // The type of the queried event source. The returned value UserDefined indicates that the event source is a custom event source.
+        // The type of the queried event source. Valid values:
+        // - UserDefined: Custom event source.
         shared_ptr<string> type_ {};
       };
 
@@ -1056,11 +1057,11 @@ namespace Models
 
 
     protected:
-      // The event sources.
+      // The list of event sources.
       shared_ptr<vector<Data::EventSourceList>> eventSourceList_ {};
-      // If excess return values exist when you configure Limit, this parameter is returned.
+      // The next token returned when the Limit parameter is specified and more results are available.
       shared_ptr<string> nextToken_ {};
-      // The total number of entries returned.
+      // The total number of entries.
       shared_ptr<int32_t> total_ {};
     };
 
@@ -1104,18 +1105,19 @@ namespace Models
 
 
   protected:
-    // The returned response code. Valid values:
+    // The return code of the API operation.
     // 
-    // *   Success: The request is successful.
-    // *   Other codes: The request failed. For more information about error codes, see Error codes.
+    // - Success: The operation is successful.
+    // 
+    // - Other values: An error code. For more information, see Error codes.
     shared_ptr<string> code_ {};
-    // The data returned.
+    // The returned data.
     shared_ptr<ListUserDefinedEventSourcesResponseBody::Data> data_ {};
-    // The returned error message.
+    // The error message.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The unique identifier generated by Alibaba Cloud for the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation is successful. The value true indicates that the operation is successful.
+    // Returns true if the operation is successful.
     shared_ptr<bool> success_ {};
   };
 

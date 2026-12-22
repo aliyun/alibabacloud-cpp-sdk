@@ -23,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Password, password_);
       DARABONBA_PTR_TO_JSON(Regex, regex_);
       DARABONBA_PTR_TO_JSON(SecurityGroupId, securityGroupId_);
+      DARABONBA_PTR_TO_JSON(SyncMetaType, syncMetaType_);
       DARABONBA_PTR_TO_JSON(Username, username_);
       DARABONBA_PTR_TO_JSON(VSwitchIds, vSwitchIds_);
       DARABONBA_PTR_TO_JSON(VirtualHostName, virtualHostName_);
@@ -39,6 +40,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Password, password_);
       DARABONBA_PTR_FROM_JSON(Regex, regex_);
       DARABONBA_PTR_FROM_JSON(SecurityGroupId, securityGroupId_);
+      DARABONBA_PTR_FROM_JSON(SyncMetaType, syncMetaType_);
       DARABONBA_PTR_FROM_JSON(Username, username_);
       DARABONBA_PTR_FROM_JSON(VSwitchIds, vSwitchIds_);
       DARABONBA_PTR_FROM_JSON(VirtualHostName, virtualHostName_);
@@ -57,8 +59,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->endpoint_ == nullptr
         && this->innerNameSuffix_ == nullptr && this->instanceId_ == nullptr && this->instanceType_ == nullptr && this->maxHops_ == nullptr && this->networkType_ == nullptr
-        && this->orderConsume_ == nullptr && this->password_ == nullptr && this->regex_ == nullptr && this->securityGroupId_ == nullptr && this->username_ == nullptr
-        && this->vSwitchIds_ == nullptr && this->virtualHostName_ == nullptr && this->vpcId_ == nullptr; };
+        && this->orderConsume_ == nullptr && this->password_ == nullptr && this->regex_ == nullptr && this->securityGroupId_ == nullptr && this->syncMetaType_ == nullptr
+        && this->username_ == nullptr && this->vSwitchIds_ == nullptr && this->virtualHostName_ == nullptr && this->vpcId_ == nullptr; };
     // endpoint Field Functions 
     bool hasEndpoint() const { return this->endpoint_ != nullptr;};
     void deleteEndpoint() { this->endpoint_ = nullptr;};
@@ -129,6 +131,13 @@ namespace Models
     inline SourceRabbitMQMetaParameters& setSecurityGroupId(string securityGroupId) { DARABONBA_PTR_SET_VALUE(securityGroupId_, securityGroupId) };
 
 
+    // syncMetaType Field Functions 
+    bool hasSyncMetaType() const { return this->syncMetaType_ != nullptr;};
+    void deleteSyncMetaType() { this->syncMetaType_ = nullptr;};
+    inline string getSyncMetaType() const { DARABONBA_PTR_GET_DEFAULT(syncMetaType_, "") };
+    inline SourceRabbitMQMetaParameters& setSyncMetaType(string syncMetaType) { DARABONBA_PTR_SET_VALUE(syncMetaType_, syncMetaType) };
+
+
     // username Field Functions 
     bool hasUsername() const { return this->username_ != nullptr;};
     void deleteUsername() { this->username_ = nullptr;};
@@ -158,19 +167,35 @@ namespace Models
 
 
   protected:
+    // The access endpoint of the RabbitMQ cluster.
     shared_ptr<string> endpoint_ {};
+    // The added suffix.
     shared_ptr<string> innerNameSuffix_ {};
+    // The ID of the ApsaraMQ for RabbitMQ (MSMQ message queue) instance.
     shared_ptr<string> instanceId_ {};
+    // The type of the source RabbitMQ instance.
     shared_ptr<string> instanceType_ {};
+    // The maximum number of hops allowed for message forwarding in a federation task. Messages that exceed this limit are dropped.
     shared_ptr<string> maxHops_ {};
+    // The network type.
     shared_ptr<string> networkType_ {};
+    // Specifies whether to consume messages in order.
     shared_ptr<string> orderConsume_ {};
+    // The password used to connect to the RabbitMQ cluster.
     shared_ptr<string> password_ {};
+    // The regular expression used to filter exchanges.
     shared_ptr<string> regex_ {};
+    // The ID of the security group to which the machines of the RabbitMQ cluster belong.
     shared_ptr<string> securityGroupId_ {};
+    // The type of synchronized metadata.
+    shared_ptr<string> syncMetaType_ {};
+    // The username used to connect to the RabbitMQ cluster.
     shared_ptr<string> username_ {};
+    // The ID of the vSwitch in the VPC where the RabbitMQ cluster resides.
     shared_ptr<string> vSwitchIds_ {};
+    // The name of the virtual host (vhost) in the RabbitMQ cluster.
     shared_ptr<string> virtualHostName_ {};
+    // The ID of the VPC where the RabbitMQ cluster resides.
     shared_ptr<string> vpcId_ {};
   };
 

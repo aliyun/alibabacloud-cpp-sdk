@@ -65,7 +65,7 @@ namespace Models
 
 
     protected:
-      // The value true indicates that the event pattern matches the provided JSON format. The value false indicates that the event pattern does not match the provided JSON format.
+      // Indicates whether the event pattern matches the provided JSON-formatted event. A value of true indicates that the event pattern matches the event. A value of false indicates that the event pattern does not match the event.
       shared_ptr<bool> result_ {};
     };
 
@@ -109,15 +109,15 @@ namespace Models
 
 
   protected:
-    // The returned response code. The value Success indicates that the request is successful. Other values indicate that the request failed. For more information about error codes, see Error codes.
+    // The return code of the API operation. A value of Success indicates that the request is successful. Other values indicate error codes. For more information, see Error codes.
     shared_ptr<string> code_ {};
     // The returned result.
     shared_ptr<TestEventPatternResponseBody::Data> data_ {};
-    // The error message returned if the request failed.
+    // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation is successful. If the operation is successful, the value true is returned.
+    // Indicates whether the operation is successful.
     shared_ptr<bool> success_ {};
   };
 

@@ -66,10 +66,15 @@ namespace Models
 
 
   protected:
+    // The name of the data catalog to which the namespace belongs.
+    // 
     // This parameter is required.
     shared_ptr<string> catalog_ {};
+    // The comment of the namespace.
     shared_ptr<string> comment_ {};
+    // The unique identifier name of the namespace.
     shared_ptr<string> name_ {};
+    // The extended properties of the namespace.
     shared_ptr<string> properties_ {};
   };
 

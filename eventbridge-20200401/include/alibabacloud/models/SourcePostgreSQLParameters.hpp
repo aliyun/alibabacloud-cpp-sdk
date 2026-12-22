@@ -149,18 +149,31 @@ namespace Models
 
 
   protected:
+    // The name of the PostgreSQL database to connect to.
     shared_ptr<string> databaseName_ {};
+    // The hostname or IP address of the PostgreSQL database server.
     shared_ptr<string> hostName_ {};
+    // The network type used to connect to the PostgreSQL data source. Valid values: PublicNetwork (Internet) or PrivateNetwork (VPC).
     shared_ptr<string> networkType_ {};
+    // The password of the user for the database connection.
     shared_ptr<string> password_ {};
+    // The connection port of the PostgreSQL database server.
     shared_ptr<int32_t> port_ {};
+    // The ID of the region where the PostgreSQL data source is located.
     shared_ptr<string> regionId_ {};
+    // The name of the PostgreSQL schema to synchronize.
     shared_ptr<string> schemaName_ {};
+    // The ID of the security group used to connect to the PostgreSQL instance.
     shared_ptr<string> securityGroupId_ {};
+    // The snapshot mode used when PostgreSQL data synchronization is started for the first time.
     shared_ptr<string> snapshotMode_ {};
+    // The names of the PostgreSQL tables to synchronize. Separate multiple table names with commas. Each table name must be in the {SchemaName}.{TableName} format.
     shared_ptr<string> tableNames_ {};
+    // The username for the database connection.
     shared_ptr<string> user_ {};
+    // The IDs of the vSwitches in the VPC.
     shared_ptr<string> vSwitchIds_ {};
+    // The ID of the VPC where the PostgreSQL instance is located.
     shared_ptr<string> vpcId_ {};
   };
 

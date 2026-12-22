@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> ruleName_ {};
-    // The event targets to be created or updated. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
+    // The list of event targets to be added or updated. For more information, see [Limits](https://help.aliyun.com/document_detail/163289.html).
     // 
     // This parameter is required.
     shared_ptr<string> targetsShrink_ {};

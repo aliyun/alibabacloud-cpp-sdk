@@ -105,7 +105,9 @@ namespace Models
 
 
       protected:
+        // The entries in the query results, represented as key-value pairs.
         Darabonba::Json rowData_ {};
+        // The timestamp used for display.
         shared_ptr<string> time_ {};
       };
 
@@ -139,6 +141,7 @@ namespace Models
 
 
       protected:
+        // The entries in the query results, represented as key-value pairs.
         Darabonba::Json rowData_ {};
       };
 
@@ -184,10 +187,15 @@ namespace Models
 
 
     protected:
+      // The maximum number of records returned for the current request.
       shared_ptr<int32_t> maxResults_ {};
+      // The token that indicates the read position returned by the current call. An empty value indicates that all data has been read.
       shared_ptr<string> nextToken_ {};
+      // The query results for the table query type.
       shared_ptr<vector<Data::Table>> table_ {};
+      // The query results for the timeseries query type.
       shared_ptr<vector<Data::TimeSeries>> timeSeries_ {};
+      // The total number of data entries that meet the request conditions. This parameter is optional and is not returned by default.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -231,10 +239,15 @@ namespace Models
 
 
   protected:
+    // The API status or POP error code. Valid values: Success: Successful.
     shared_ptr<string> code_ {};
+    // The returned result.
     shared_ptr<EventCenterQueryEventsResponseBody::Data> data_ {};
+    // The error message.
     shared_ptr<string> message_ {};
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.
     shared_ptr<bool> success_ {};
   };
 

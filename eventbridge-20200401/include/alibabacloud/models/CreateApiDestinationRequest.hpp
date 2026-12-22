@@ -73,18 +73,17 @@ namespace Models
 
 
     protected:
-      // The endpoint of the API destination. The endpoint can be up to 127 characters in length.
+      // The endpoint address of the API destination. The address can be up to 127 characters in length.
       // 
       // This parameter is required.
       shared_ptr<string> endpoint_ {};
       // The HTTP request method. Valid values:
-      // 
-      // *   GET
-      // *   POST
-      // *   HEAD
-      // *   DELETE
-      // *   PUT
-      // *   PATCH
+      // - GET
+      // - POST
+      // - HEAD
+      // - DELETE
+      // - PUT
+      // - PATCH
       // 
       // This parameter is required.
       shared_ptr<string> method_ {};
@@ -127,16 +126,14 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> apiDestinationName_ {};
-    // The name of the connection. The name must be 2 to 127 characters in length.
-    // 
-    // > 
-    // >  Before you configure this parameter, you must call the CreateConnection operation to create a connection. Then, set this parameter to the name of the connection that you created.
+    // The name of the connection configuration. The name must be 2 to 127 characters in length.
+    // <notice>You must first call the Connection operation to create a connection configuration, and specify an existing connection name for ConnectionName.</notice>
     // 
     // This parameter is required.
     shared_ptr<string> connectionName_ {};
     // The description of the API destination. The description can be up to 255 characters in length.
     shared_ptr<string> description_ {};
-    // The parameters that are configured for the API destination.
+    // The configuration information of the API destination.
     // 
     // This parameter is required.
     shared_ptr<CreateApiDestinationRequest::HttpApiParameters> httpApiParameters_ {};

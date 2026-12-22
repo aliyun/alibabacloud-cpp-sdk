@@ -96,9 +96,13 @@ namespace Models
 
 
     protected:
+      // The template form.
       shared_ptr<string> form_ {};
+      // The role.
       shared_ptr<string> role_ {};
+      // The template.
       shared_ptr<string> template_ {};
+      // The template value.
       shared_ptr<string> value_ {};
     };
 
@@ -149,11 +153,17 @@ namespace Models
 
 
   protected:
+    // The API key for DashScope.
     shared_ptr<string> apiKey_ {};
+    // The prompts.
     shared_ptr<vector<DashScopeTransformParameters::Messages>> messages_ {};
+    // The model name.
     shared_ptr<string> model_ {};
+    // The rate limit in requests per minute.
     shared_ptr<int64_t> requestPerMinute_ {};
+    // The structured output schema.
     shared_ptr<string> structuredOutputJsonSchema_ {};
+    // The rate limit in tokens per minute.
     shared_ptr<int64_t> tokenPerMinute_ {};
   };
 

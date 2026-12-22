@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The name of the event stream that you want to stop.
+    // The name of the event stream to be paused.
     // 
     // This parameter is required.
     shared_ptr<string> eventStreamingName_ {};

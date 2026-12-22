@@ -168,18 +168,31 @@ namespace Models
 
 
     protected:
+      // The database name.
       shared_ptr<string> databaseName_ {};
+      // The database endpoint.
       shared_ptr<string> hostName_ {};
+      // The maximum number of entries to return on each page.
       shared_ptr<string> limit_ {};
+      // The network type.
       shared_ptr<string> networkType_ {};
+      // The offset for paging the query results.
       shared_ptr<string> offset_ {};
+      // The database password.
       shared_ptr<string> password_ {};
+      // The connection port of the database.
       shared_ptr<int32_t> port_ {};
+      // The region ID.
       shared_ptr<string> regionId_ {};
+      // The security group ID.
       shared_ptr<string> securityGroupId_ {};
+      // The name of the database table. The database name must be added as a prefix in the ${DatabaseName}.${TableName} format.
       shared_ptr<string> tableName_ {};
+      // The database username.
       shared_ptr<string> user_ {};
+      // The vSwitch ID.
       shared_ptr<string> vSwitchIds_ {};
+      // The ID of the Virtual Private Cloud (VPC).
       shared_ptr<string> vpcId_ {};
     };
 
@@ -194,6 +207,7 @@ namespace Models
 
 
   protected:
+    // The MySQL source parameters.
     shared_ptr<DiscoverEventSourceRequest::SourceMySQLParameters> sourceMySQLParameters_ {};
   };
 

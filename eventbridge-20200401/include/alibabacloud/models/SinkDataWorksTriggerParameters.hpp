@@ -38,6 +38,7 @@ namespace Models
 
 
   protected:
+    // Specifies whether to enable the DataWorks trigger.
     shared_ptr<string> enable_ {};
   };
 

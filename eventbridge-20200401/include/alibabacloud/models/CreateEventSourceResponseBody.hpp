@@ -65,7 +65,7 @@ namespace Models
 
 
     protected:
-      // The Alibaba Cloud Resource Name (ARN) of the resource.
+      // The ARN of the resource.
       shared_ptr<string> eventSourceARN_ {};
     };
 
@@ -109,18 +109,18 @@ namespace Models
 
 
   protected:
-    // The returned response code. Valid values:
-    // 
-    // *   Success: The request is successful.
-    // *   Other codes: The request failed. For more information about error codes, see Error codes.
+    // The API return code. Valid values:
+    // - Success: The operation is successful.                                 
+    // - Other values: Error codes.
+    // For more information, see Error codes.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<CreateEventSourceResponseBody::Data> data_ {};
-    // The returned error message.
+    // The error message.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the operation is successful. The value true indicates that the operation is successful.
+    // Indicates whether the operation was successful.
     shared_ptr<bool> success_ {};
   };
 
