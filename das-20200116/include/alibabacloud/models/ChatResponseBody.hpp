@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Code, code_);
       DARABONBA_PTR_TO_JSON(Content, content_);
       DARABONBA_PTR_TO_JSON(Delta, delta_);
+      DARABONBA_PTR_TO_JSON(Id, id_);
       DARABONBA_PTR_TO_JSON(Kind, kind_);
       DARABONBA_PTR_TO_JSON(Label, label_);
       DARABONBA_PTR_TO_JSON(Message, message_);
@@ -45,6 +46,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Code, code_);
       DARABONBA_PTR_FROM_JSON(Content, content_);
       DARABONBA_PTR_FROM_JSON(Delta, delta_);
+      DARABONBA_PTR_FROM_JSON(Id, id_);
       DARABONBA_PTR_FROM_JSON(Kind, kind_);
       DARABONBA_PTR_FROM_JSON(Label, label_);
       DARABONBA_PTR_FROM_JSON(Message, message_);
@@ -78,11 +80,11 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->activityType_ == nullptr
-        && this->agentId_ == nullptr && this->code_ == nullptr && this->content_ == nullptr && this->delta_ == nullptr && this->kind_ == nullptr
-        && this->label_ == nullptr && this->message_ == nullptr && this->messageId_ == nullptr && this->name_ == nullptr && this->originatingToolCallId_ == nullptr
-        && this->parentAgentId_ == nullptr && this->parentMessageId_ == nullptr && this->role_ == nullptr && this->runId_ == nullptr && this->stepName_ == nullptr
-        && this->stepStatus_ == nullptr && this->taskTrackerId_ == nullptr && this->threadId_ == nullptr && this->timestamp_ == nullptr && this->toolCallError_ == nullptr
-        && this->toolCallId_ == nullptr && this->toolCallName_ == nullptr && this->type_ == nullptr && this->value_ == nullptr; };
+        && this->agentId_ == nullptr && this->code_ == nullptr && this->content_ == nullptr && this->delta_ == nullptr && this->id_ == nullptr
+        && this->kind_ == nullptr && this->label_ == nullptr && this->message_ == nullptr && this->messageId_ == nullptr && this->name_ == nullptr
+        && this->originatingToolCallId_ == nullptr && this->parentAgentId_ == nullptr && this->parentMessageId_ == nullptr && this->role_ == nullptr && this->runId_ == nullptr
+        && this->stepName_ == nullptr && this->stepStatus_ == nullptr && this->taskTrackerId_ == nullptr && this->threadId_ == nullptr && this->timestamp_ == nullptr
+        && this->toolCallError_ == nullptr && this->toolCallId_ == nullptr && this->toolCallName_ == nullptr && this->type_ == nullptr && this->value_ == nullptr; };
     // activityType Field Functions 
     bool hasActivityType() const { return this->activityType_ != nullptr;};
     void deleteActivityType() { this->activityType_ = nullptr;};
@@ -116,6 +118,13 @@ namespace Models
     void deleteDelta() { this->delta_ = nullptr;};
     inline string getDelta() const { DARABONBA_PTR_GET_DEFAULT(delta_, "") };
     inline ChatResponseBody& setDelta(string delta) { DARABONBA_PTR_SET_VALUE(delta_, delta) };
+
+
+    // id Field Functions 
+    bool hasId() const { return this->id_ != nullptr;};
+    void deleteId() { this->id_ = nullptr;};
+    inline int64_t getId() const { DARABONBA_PTR_GET_DEFAULT(id_, 0L) };
+    inline ChatResponseBody& setId(int64_t id) { DARABONBA_PTR_SET_VALUE(id_, id) };
 
 
     // kind Field Functions 
@@ -271,6 +280,7 @@ namespace Models
     shared_ptr<string> content_ {};
     // Indicates whether the content is incremental.
     shared_ptr<string> delta_ {};
+    shared_ptr<int64_t> id_ {};
     // The step type for STEP_STARTED, such as task.
     shared_ptr<string> kind_ {};
     // The display name of the child agent for STEP_STARTED.

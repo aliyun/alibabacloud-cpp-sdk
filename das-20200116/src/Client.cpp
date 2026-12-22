@@ -2656,11 +2656,11 @@ DescribeSlowLogRecordsResponse Client::describeSlowLogRecords(const DescribeSlow
  * @summary Queries slow query log statistics information.
  *
  * @description **Before you invoke this operation, make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/156195.html) of Database Autonomy Service (DAS).**
- * Before you invoke this operation, ensure that the following prerequisites are met:
- * - Intelligent Alibaba Cloud Managed Services are enabled for the instance.
- * - If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.
+ * This operation has the following prerequisites:
+ * - The intelligent Alibaba Cloud Managed Services is enabled for the instance.
+ * - Use the latest version of the Alibaba Cloud SDK or DAS SDK.
  * - When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
- * This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.
+ * This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.
  *
  * @param request DescribeSlowLogStatisticRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2734,11 +2734,11 @@ DescribeSlowLogStatisticResponse Client::describeSlowLogStatisticWithOptions(con
  * @summary Queries slow query log statistics information.
  *
  * @description **Before you invoke this operation, make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/156195.html) of Database Autonomy Service (DAS).**
- * Before you invoke this operation, ensure that the following prerequisites are met:
- * - Intelligent Alibaba Cloud Managed Services are enabled for the instance.
- * - If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.
+ * This operation has the following prerequisites:
+ * - The intelligent Alibaba Cloud Managed Services is enabled for the instance.
+ * - Use the latest version of the Alibaba Cloud SDK or DAS SDK.
  * - When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
- * This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.
+ * This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.
  *
  * @param request DescribeSlowLogStatisticRequest
  * @return DescribeSlowLogStatisticResponse
@@ -7572,7 +7572,7 @@ GetStorageAnalysisResultResponse Client::getStorageAnalysisResult(const GetStora
 }
 
 /**
- * @summary Invokes the ApsaraDB Agent large language model API to perform knowledge Q&A and performance diagnostics.
+ * @summary Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&A and performance diagnostics.
  *
  * @param request GetYaoChiAgentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7589,8 +7589,24 @@ FutureGenerator<GetYaoChiAgentResponse> Client::getYaoChiAgentWithSSE(const GetY
     query["ImageKeys"] = request.getImageKeys();
   }
 
+  if (!!request.hasLastEventId()) {
+    query["LastEventId"] = request.getLastEventId();
+  }
+
+  if (!!request.hasMessages()) {
+    query["Messages"] = request.getMessages();
+  }
+
+  if (!!request.hasProtocol()) {
+    query["Protocol"] = request.getProtocol();
+  }
+
   if (!!request.hasQuery()) {
     query["Query"] = request.getQuery();
+  }
+
+  if (!!request.hasResume()) {
+    query["Resume"] = request.getResume();
   }
 
   if (!!request.hasSessionId()) {
@@ -7633,7 +7649,7 @@ return Darabonba::FutureGenerator<json>(__retrun);
 }
 
 /**
- * @summary Invokes the ApsaraDB Agent large language model API to perform knowledge Q&A and performance diagnostics.
+ * @summary Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&A and performance diagnostics.
  *
  * @param request GetYaoChiAgentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7650,8 +7666,24 @@ GetYaoChiAgentResponse Client::getYaoChiAgentWithOptions(const GetYaoChiAgentReq
     query["ImageKeys"] = request.getImageKeys();
   }
 
+  if (!!request.hasLastEventId()) {
+    query["LastEventId"] = request.getLastEventId();
+  }
+
+  if (!!request.hasMessages()) {
+    query["Messages"] = request.getMessages();
+  }
+
+  if (!!request.hasProtocol()) {
+    query["Protocol"] = request.getProtocol();
+  }
+
   if (!!request.hasQuery()) {
     query["Query"] = request.getQuery();
+  }
+
+  if (!!request.hasResume()) {
+    query["Resume"] = request.getResume();
   }
 
   if (!!request.hasSessionId()) {
@@ -7680,7 +7712,7 @@ GetYaoChiAgentResponse Client::getYaoChiAgentWithOptions(const GetYaoChiAgentReq
 }
 
 /**
- * @summary Invokes the ApsaraDB Agent large language model API to perform knowledge Q&A and performance diagnostics.
+ * @summary Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&A and performance diagnostics.
  *
  * @param request GetYaoChiAgentRequest
  * @return GetYaoChiAgentResponse
