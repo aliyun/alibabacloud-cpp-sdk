@@ -107,7 +107,7 @@ namespace Models
     shared_ptr<ListFirewallPoliciesRequest::Filter> filter_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page for a paged query. Valid values: 1 to 100. Default value: 20.
+    // The number of entries to return on each page for a paging query. Valid values: 1 to 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
   };
 

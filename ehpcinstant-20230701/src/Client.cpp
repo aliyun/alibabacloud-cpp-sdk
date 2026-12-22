@@ -2104,7 +2104,7 @@ ListPoolsResponse Client::listPools(const ListPoolsRequest &request) {
 }
 
 /**
- * @summary Queries scheduling policies.
+ * @summary Queries a list of scheduling policies.
  *
  * @param request ListSchedulingPoliciesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2139,7 +2139,7 @@ ListSchedulingPoliciesResponse Client::listSchedulingPoliciesWithOptions(const L
 }
 
 /**
- * @summary Queries scheduling policies.
+ * @summary Queries a list of scheduling policies.
  *
  * @param request ListSchedulingPoliciesRequest
  * @return ListSchedulingPoliciesResponse
@@ -2208,7 +2208,7 @@ ListTagResourcesResponse Client::listTagResources(const ListTagResourcesRequest 
 }
 
 /**
- * @summary Queries the list of network connections.
+ * @summary Queries a list of network connections.
  *
  * @param tmpReq ListVpcConnectionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2253,7 +2253,7 @@ ListVpcConnectionsResponse Client::listVpcConnectionsWithOptions(const ListVpcCo
 }
 
 /**
- * @summary Queries the list of network connections.
+ * @summary Queries a list of network connections.
  *
  * @param request ListVpcConnectionsRequest
  * @return ListVpcConnectionsResponse

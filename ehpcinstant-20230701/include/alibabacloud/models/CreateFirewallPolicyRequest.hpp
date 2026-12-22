@@ -92,7 +92,7 @@ namespace Models
     protected:
       // The description of the rule.
       shared_ptr<string> description_ {};
-      // The network layer or transport layer protocol.
+      // The network or transport layer protocol.
       shared_ptr<string> ipProtocol_ {};
       // The port range.
       shared_ptr<string> portRange_ {};
@@ -128,9 +128,9 @@ namespace Models
   protected:
     // The description of the firewall policy.
     shared_ptr<string> description_ {};
-    // The array of firewall rules.
+    // The firewall rules.
     shared_ptr<vector<CreateFirewallPolicyRequest::FirewallRules>> firewallRules_ {};
-    // The firewall Policy Name.
+    // The firewall policy name.
     shared_ptr<string> name_ {};
   };
 

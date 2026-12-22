@@ -223,21 +223,21 @@ namespace Models
 
 
     protected:
-      // The time when the network connection was created.
+      // The creation time of the network connection.
       shared_ptr<string> createTime_ {};
-      // The network connection description.
+      // The description of the network connection.
       shared_ptr<string> description_ {};
       // The VPC information on the managed side.
       shared_ptr<VpcConnections::ManagedVpc> managedVpc_ {};
-      // The network connection name.
+      // The name of the network connection.
       shared_ptr<string> name_ {};
-      // The network connection status.
+      // The status of the network connection.
       shared_ptr<string> status_ {};
-      // The time when the network connection was updated.
+      // The update time of the network connection.
       shared_ptr<string> updateTime_ {};
       // The VPC information on the user side.
       shared_ptr<VpcConnections::UserVpc> userVpc_ {};
-      // The network connection ID.
+      // The ID of the network connection.
       shared_ptr<string> vpcConnectionId_ {};
     };
 
@@ -283,11 +283,11 @@ namespace Models
   protected:
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The page size.
     shared_ptr<int32_t> pageSize_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
+    // The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.
     shared_ptr<int32_t> totalCount_ {};
     // The array of network connections.
     shared_ptr<vector<ListVpcConnectionsResponseBody::VpcConnections>> vpcConnections_ {};

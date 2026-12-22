@@ -59,9 +59,9 @@ namespace Models
   protected:
     // The description of the firewall policy.
     shared_ptr<string> description_ {};
-    // The array of firewall rules.
+    // The firewall rules.
     shared_ptr<string> firewallRulesShrink_ {};
-    // The firewall Policy Name.
+    // The firewall policy name.
     shared_ptr<string> name_ {};
   };
 

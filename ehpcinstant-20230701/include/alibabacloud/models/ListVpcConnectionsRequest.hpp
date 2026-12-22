@@ -93,9 +93,9 @@ namespace Models
   protected:
     // The filter conditions for the query.
     shared_ptr<ListVpcConnectionsRequest::Filter> filter_ {};
-    // The page number. Default value: 1.
+    // The current page number. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.
+    // The number of entries per page for a paging query. Valid values: 1 to 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
   };
 

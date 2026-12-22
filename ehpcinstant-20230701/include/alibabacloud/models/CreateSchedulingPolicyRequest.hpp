@@ -61,7 +61,7 @@ namespace Models
     shared_ptr<string> allocationPolicy_ {};
     // The scheduling policy name.
     shared_ptr<string> name_ {};
-    // The timeout period for job queuing, in minutes.
+    // The job queue timeout period, in minutes.
     shared_ptr<int32_t> timeOut_ {};
   };
 

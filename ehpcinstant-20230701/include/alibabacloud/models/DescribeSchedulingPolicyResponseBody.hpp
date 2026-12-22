@@ -88,7 +88,7 @@ namespace Models
     shared_ptr<string> allocationPolicy_ {};
     // The creation time.
     shared_ptr<string> createTime_ {};
-    // The scheduling policy name.
+    // The name of the scheduling policy.
     shared_ptr<string> name_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};

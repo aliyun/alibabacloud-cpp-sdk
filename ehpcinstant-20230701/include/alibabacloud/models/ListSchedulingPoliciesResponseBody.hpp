@@ -87,7 +87,7 @@ namespace Models
     protected:
       // The creation time.
       shared_ptr<string> createTime_ {};
-      // The name of the scheduling policy.
+      // The scheduling policy name.
       shared_ptr<string> name_ {};
       // The ID of the scheduling policy.
       shared_ptr<string> schedulingPolicyId_ {};
@@ -135,13 +135,13 @@ namespace Models
   protected:
     // The current page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The page size.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The list of scheduling policies.
+    // The scheduling policies.
     shared_ptr<vector<ListSchedulingPoliciesResponseBody::SchedulingPolicies>> schedulingPolicies_ {};
-    // The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.
+    // The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
     shared_ptr<int32_t> totalCount_ {};
   };
 

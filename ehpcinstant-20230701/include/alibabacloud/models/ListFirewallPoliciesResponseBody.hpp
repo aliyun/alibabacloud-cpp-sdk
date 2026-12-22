@@ -170,11 +170,11 @@ namespace Models
     shared_ptr<vector<ListFirewallPoliciesResponseBody::FirewallPolicies>> firewallPolicies_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The page size.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The total number of entries that meet the current request conditions. This parameter is optional and is not returned by default.
+    // The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
     shared_ptr<int32_t> totalCount_ {};
   };
 

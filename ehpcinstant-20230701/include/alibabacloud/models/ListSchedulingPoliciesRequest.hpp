@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The page number.
+    // The page number for a paging query.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page. Maximum value: 100. Default value: 10.
+    // The number of entries to return on each page in a paging query. Maximum value: 100. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
   };
 

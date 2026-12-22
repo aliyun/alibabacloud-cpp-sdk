@@ -72,12 +72,14 @@ namespace Models
       class TaskSpec : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const TaskSpec& obj) { 
+          DARABONBA_PTR_TO_JSON(DatasetIds, datasetIds_);
           DARABONBA_PTR_TO_JSON(Resource, resource_);
           DARABONBA_PTR_TO_JSON(RetryPolicy, retryPolicy_);
           DARABONBA_PTR_TO_JSON(TaskExecutor, taskExecutor_);
           DARABONBA_PTR_TO_JSON(VolumeMount, volumeMount_);
         };
         friend void from_json(const Darabonba::Json& j, TaskSpec& obj) { 
+          DARABONBA_PTR_FROM_JSON(DatasetIds, datasetIds_);
           DARABONBA_PTR_FROM_JSON(Resource, resource_);
           DARABONBA_PTR_FROM_JSON(RetryPolicy, retryPolicy_);
           DARABONBA_PTR_FROM_JSON(TaskExecutor, taskExecutor_);
@@ -774,8 +776,17 @@ namespace Models
           shared_ptr<float> memory_ {};
         };
 
-        virtual bool empty() const override { return this->resource_ == nullptr
-        && this->retryPolicy_ == nullptr && this->taskExecutor_ == nullptr && this->volumeMount_ == nullptr; };
+        virtual bool empty() const override { return this->datasetIds_ == nullptr
+        && this->resource_ == nullptr && this->retryPolicy_ == nullptr && this->taskExecutor_ == nullptr && this->volumeMount_ == nullptr; };
+        // datasetIds Field Functions 
+        bool hasDatasetIds() const { return this->datasetIds_ != nullptr;};
+        void deleteDatasetIds() { this->datasetIds_ = nullptr;};
+        inline const vector<string> & getDatasetIds() const { DARABONBA_PTR_GET_CONST(datasetIds_, vector<string>) };
+        inline vector<string> getDatasetIds() { DARABONBA_PTR_GET(datasetIds_, vector<string>) };
+        inline TaskSpec& setDatasetIds(const vector<string> & datasetIds) { DARABONBA_PTR_SET_VALUE(datasetIds_, datasetIds) };
+        inline TaskSpec& setDatasetIds(vector<string> && datasetIds) { DARABONBA_PTR_SET_RVALUE(datasetIds_, datasetIds) };
+
+
         // resource Field Functions 
         bool hasResource() const { return this->resource_ != nullptr;};
         void deleteResource() { this->resource_ = nullptr;};
@@ -813,6 +824,8 @@ namespace Models
 
 
       protected:
+        // The list of dataset IDs.
+        shared_ptr<vector<string>> datasetIds_ {};
         // The resource information of the runtime environment.
         shared_ptr<TaskSpec::Resource> resource_ {};
         // The retry policy of the task.

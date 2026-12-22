@@ -685,7 +685,7 @@ namespace EhpcInstant20230701
       Models::ListPoolsResponse listPools(const Models::ListPoolsRequest &request);
 
       /**
-       * @summary Queries scheduling policies.
+       * @summary Queries a list of scheduling policies.
        *
        * @param request ListSchedulingPoliciesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -694,7 +694,7 @@ namespace EhpcInstant20230701
       Models::ListSchedulingPoliciesResponse listSchedulingPoliciesWithOptions(const Models::ListSchedulingPoliciesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries scheduling policies.
+       * @summary Queries a list of scheduling policies.
        *
        * @param request ListSchedulingPoliciesRequest
        * @return ListSchedulingPoliciesResponse
@@ -719,7 +719,7 @@ namespace EhpcInstant20230701
       Models::ListTagResourcesResponse listTagResources(const Models::ListTagResourcesRequest &request);
 
       /**
-       * @summary Queries the list of network connections.
+       * @summary Queries a list of network connections.
        *
        * @param tmpReq ListVpcConnectionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -728,7 +728,7 @@ namespace EhpcInstant20230701
       Models::ListVpcConnectionsResponse listVpcConnectionsWithOptions(const Models::ListVpcConnectionsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of network connections.
+       * @summary Queries a list of network connections.
        *
        * @param request ListVpcConnectionsRequest
        * @return ListVpcConnectionsResponse
