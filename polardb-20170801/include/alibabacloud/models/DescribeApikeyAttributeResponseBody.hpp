@@ -194,19 +194,19 @@ namespace Models
       protected:
         // The dimension reference ID, which is the consumer ID.
         shared_ptr<string> dimensionRefId_ {};
-        // The statistical dimension. Typically, the value is Consumer.
+        // The statistical dimension, which is typically Consumer.
         shared_ptr<string> dimensionType_ {};
         // The gateway instance ID.
         shared_ptr<string> gwClusterId_ {};
-        // The number of cached tokens for the current month.
+        // The number of cached tokens in the current month.
         shared_ptr<string> monthlyCacheToken_ {};
-        // The number of consumed points for the current month.
+        // The number of consumed points in the current month.
         shared_ptr<string> monthlyCostPoints_ {};
-        // The number of input tokens for the current month.
+        // The number of input tokens in the current month.
         shared_ptr<string> monthlyInputToken_ {};
-        // The number of output tokens for the current month.
+        // The number of output tokens in the current month.
         shared_ptr<string> monthlyOutputToken_ {};
-        // The number of tokens for the current month.
+        // The number of tokens in the current month.
         shared_ptr<string> monthlyToken_ {};
         // The total number of cached tokens.
         shared_ptr<string> totalCacheToken_ {};
@@ -224,10 +224,14 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const Consumer& obj) { 
           DARABONBA_PTR_TO_JSON(ApiKey, apiKey_);
+          DARABONBA_PTR_TO_JSON(BudgetLimit, budgetLimit_);
+          DARABONBA_PTR_TO_JSON(BudgetRemaining, budgetRemaining_);
+          DARABONBA_PTR_TO_JSON(BudgetUsed, budgetUsed_);
           DARABONBA_PTR_TO_JSON(ConsumerGroupId, consumerGroupId_);
           DARABONBA_PTR_TO_JSON(ConsumerId, consumerId_);
           DARABONBA_PTR_TO_JSON(ConsumerTag, consumerTag_);
           DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
+          DARABONBA_PTR_TO_JSON(ExpireTime, expireTime_);
           DARABONBA_PTR_TO_JSON(GwClusterId, gwClusterId_);
           DARABONBA_PTR_TO_JSON(ModifyTime, modifyTime_);
           DARABONBA_PTR_TO_JSON(Name, name_);
@@ -235,10 +239,14 @@ namespace Models
         };
         friend void from_json(const Darabonba::Json& j, Consumer& obj) { 
           DARABONBA_PTR_FROM_JSON(ApiKey, apiKey_);
+          DARABONBA_PTR_FROM_JSON(BudgetLimit, budgetLimit_);
+          DARABONBA_PTR_FROM_JSON(BudgetRemaining, budgetRemaining_);
+          DARABONBA_PTR_FROM_JSON(BudgetUsed, budgetUsed_);
           DARABONBA_PTR_FROM_JSON(ConsumerGroupId, consumerGroupId_);
           DARABONBA_PTR_FROM_JSON(ConsumerId, consumerId_);
           DARABONBA_PTR_FROM_JSON(ConsumerTag, consumerTag_);
           DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
+          DARABONBA_PTR_FROM_JSON(ExpireTime, expireTime_);
           DARABONBA_PTR_FROM_JSON(GwClusterId, gwClusterId_);
           DARABONBA_PTR_FROM_JSON(ModifyTime, modifyTime_);
           DARABONBA_PTR_FROM_JSON(Name, name_);
@@ -256,13 +264,35 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->apiKey_ == nullptr
-        && this->consumerGroupId_ == nullptr && this->consumerId_ == nullptr && this->consumerTag_ == nullptr && this->createTime_ == nullptr && this->gwClusterId_ == nullptr
-        && this->modifyTime_ == nullptr && this->name_ == nullptr && this->status_ == nullptr; };
+        && this->budgetLimit_ == nullptr && this->budgetRemaining_ == nullptr && this->budgetUsed_ == nullptr && this->consumerGroupId_ == nullptr && this->consumerId_ == nullptr
+        && this->consumerTag_ == nullptr && this->createTime_ == nullptr && this->expireTime_ == nullptr && this->gwClusterId_ == nullptr && this->modifyTime_ == nullptr
+        && this->name_ == nullptr && this->status_ == nullptr; };
         // apiKey Field Functions 
         bool hasApiKey() const { return this->apiKey_ != nullptr;};
         void deleteApiKey() { this->apiKey_ = nullptr;};
         inline string getApiKey() const { DARABONBA_PTR_GET_DEFAULT(apiKey_, "") };
         inline Consumer& setApiKey(string apiKey) { DARABONBA_PTR_SET_VALUE(apiKey_, apiKey) };
+
+
+        // budgetLimit Field Functions 
+        bool hasBudgetLimit() const { return this->budgetLimit_ != nullptr;};
+        void deleteBudgetLimit() { this->budgetLimit_ = nullptr;};
+        inline int64_t getBudgetLimit() const { DARABONBA_PTR_GET_DEFAULT(budgetLimit_, 0L) };
+        inline Consumer& setBudgetLimit(int64_t budgetLimit) { DARABONBA_PTR_SET_VALUE(budgetLimit_, budgetLimit) };
+
+
+        // budgetRemaining Field Functions 
+        bool hasBudgetRemaining() const { return this->budgetRemaining_ != nullptr;};
+        void deleteBudgetRemaining() { this->budgetRemaining_ = nullptr;};
+        inline int64_t getBudgetRemaining() const { DARABONBA_PTR_GET_DEFAULT(budgetRemaining_, 0L) };
+        inline Consumer& setBudgetRemaining(int64_t budgetRemaining) { DARABONBA_PTR_SET_VALUE(budgetRemaining_, budgetRemaining) };
+
+
+        // budgetUsed Field Functions 
+        bool hasBudgetUsed() const { return this->budgetUsed_ != nullptr;};
+        void deleteBudgetUsed() { this->budgetUsed_ = nullptr;};
+        inline int64_t getBudgetUsed() const { DARABONBA_PTR_GET_DEFAULT(budgetUsed_, 0L) };
+        inline Consumer& setBudgetUsed(int64_t budgetUsed) { DARABONBA_PTR_SET_VALUE(budgetUsed_, budgetUsed) };
 
 
         // consumerGroupId Field Functions 
@@ -291,6 +321,13 @@ namespace Models
         void deleteCreateTime() { this->createTime_ = nullptr;};
         inline string getCreateTime() const { DARABONBA_PTR_GET_DEFAULT(createTime_, "") };
         inline Consumer& setCreateTime(string createTime) { DARABONBA_PTR_SET_VALUE(createTime_, createTime) };
+
+
+        // expireTime Field Functions 
+        bool hasExpireTime() const { return this->expireTime_ != nullptr;};
+        void deleteExpireTime() { this->expireTime_ = nullptr;};
+        inline string getExpireTime() const { DARABONBA_PTR_GET_DEFAULT(expireTime_, "") };
+        inline Consumer& setExpireTime(string expireTime) { DARABONBA_PTR_SET_VALUE(expireTime_, expireTime) };
 
 
         // gwClusterId Field Functions 
@@ -324,21 +361,29 @@ namespace Models
       protected:
         // The API key.
         shared_ptr<string> apiKey_ {};
-        // The user group ID.
+        // The total quota of the current API key, in points. This parameter is not returned if the API key does not have an independent quota or the quota cannot be queried.
+        shared_ptr<int64_t> budgetLimit_ {};
+        // The remaining quota of the current API key, in points. The remaining quota is calculated by subtracting the used quota from the total quota, with a minimum value of 0. This parameter is not returned if any quota is unknown.
+        shared_ptr<int64_t> budgetRemaining_ {};
+        // The used quota of the current API key, in points. Quota control takes effect asynchronously, so the used quota may exceed the total quota. This parameter is not returned if the quota cannot be queried.
+        shared_ptr<int64_t> budgetUsed_ {};
+        // The ID of the consumer group.
         shared_ptr<string> consumerGroupId_ {};
         // The consumer ID.
         shared_ptr<string> consumerId_ {};
-        // The consumer tag.
+        // The tag of the consumer.
         shared_ptr<string> consumerTag_ {};
-        // The creation time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC).
+        // The time when the consumer was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
         shared_ptr<string> createTime_ {};
+        // The expiration time of the prepaid API key. The time follows the ISO 8601 standard and includes the time zone. This parameter is not returned if the expiration time is not set or cannot be queried.
+        shared_ptr<string> expireTime_ {};
         // The gateway instance ID.
         shared_ptr<string> gwClusterId_ {};
-        // The last modification time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC).
+        // The time when the consumer was last updated. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
         shared_ptr<string> modifyTime_ {};
-        // The consumer name.
+        // The name of the consumer.
         shared_ptr<string> name_ {};
-        // The consumer status.
+        // The status of the consumer.
         shared_ptr<string> status_ {};
       };
 
@@ -365,7 +410,7 @@ namespace Models
     protected:
       // The consumer information.
       shared_ptr<Items::Consumer> consumer_ {};
-      // The usage statistics records for the consumer.
+      // The usage statistics records of the consumer.
       shared_ptr<vector<Items::UsageStatistics>> usageStatistics_ {};
     };
 
