@@ -140,7 +140,7 @@ namespace Models
   protected:
     // The response status code. Ok is returned if the request is successful.
     shared_ptr<string> code_ {};
-    // The list of API operations, including pagination information and API operation entries.
+    // The API operation list data, which includes pagination information and API operation entries.
     shared_ptr<ListHttpApiOperationsResponseBody::Data> data_ {};
     // The response message, which describes the request processing result.
     shared_ptr<string> message_ {};

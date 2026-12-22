@@ -3617,9 +3617,9 @@ namespace APIG20240327
       Models::ListHiMarketConsumersResponse listHiMarketConsumers(const Models::ListHiMarketConsumersRequest &request);
 
       /**
-       * @summary Retrieves a list of API operations.
+       * @summary Retrieves the list of API operations.
        *
-       * @description Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+       * @description Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
        *
        * @param request ListHttpApiOperationsRequest
        * @param headers map
@@ -3629,9 +3629,9 @@ namespace APIG20240327
       Models::ListHttpApiOperationsResponse listHttpApiOperationsWithOptions(const string &httpApiId, const Models::ListHttpApiOperationsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves a list of API operations.
+       * @summary Retrieves the list of API operations.
        *
-       * @description Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+       * @description Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
        *
        * @param request ListHttpApiOperationsRequest
        * @return ListHttpApiOperationsResponse

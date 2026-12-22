@@ -393,11 +393,13 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const ConsumerConfigBindings& obj) { 
         DARABONBA_PTR_TO_JSON(matchType, matchType_);
         DARABONBA_PTR_TO_JSON(name, name_);
+        DARABONBA_PTR_TO_JSON(subjectType, subjectType_);
         DARABONBA_PTR_TO_JSON(templateId, templateId_);
       };
       friend void from_json(const Darabonba::Json& j, ConsumerConfigBindings& obj) { 
         DARABONBA_PTR_FROM_JSON(matchType, matchType_);
         DARABONBA_PTR_FROM_JSON(name, name_);
+        DARABONBA_PTR_FROM_JSON(subjectType, subjectType_);
         DARABONBA_PTR_FROM_JSON(templateId, templateId_);
       };
       ConsumerConfigBindings() = default ;
@@ -412,7 +414,7 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->matchType_ == nullptr
-        && this->name_ == nullptr && this->templateId_ == nullptr; };
+        && this->name_ == nullptr && this->subjectType_ == nullptr && this->templateId_ == nullptr; };
       // matchType Field Functions 
       bool hasMatchType() const { return this->matchType_ != nullptr;};
       void deleteMatchType() { this->matchType_ = nullptr;};
@@ -427,6 +429,13 @@ namespace Models
       inline ConsumerConfigBindings& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
 
 
+      // subjectType Field Functions 
+      bool hasSubjectType() const { return this->subjectType_ != nullptr;};
+      void deleteSubjectType() { this->subjectType_ = nullptr;};
+      inline string getSubjectType() const { DARABONBA_PTR_GET_DEFAULT(subjectType_, "") };
+      inline ConsumerConfigBindings& setSubjectType(string subjectType) { DARABONBA_PTR_SET_VALUE(subjectType_, subjectType) };
+
+
       // templateId Field Functions 
       bool hasTemplateId() const { return this->templateId_ != nullptr;};
       void deleteTemplateId() { this->templateId_ = nullptr;};
@@ -435,10 +444,12 @@ namespace Models
 
 
     protected:
-      // The match type for consumer names. Valid values: exact (exact match), prefix (prefix match), regexp (regular expression match), and all (matches any consumer). Rules of the all type must be placed at the end of the binding list.
+      // The match type. Valid values: exact (exact match), prefix (prefix match), regexp (regular expression), and all (global fallback). A maximum of one all rule is allowed, and it must be placed at the end.
       shared_ptr<string> matchType_ {};
-      // The match condition for the consumer name. If matchType is exact, enter the full consumer name. If matchType is prefix, enter the name prefix. If matchType is regexp, enter a regular expression. The value cannot be empty for these three types. If matchType is all, the value must be an empty string.
+      // The name. If the match type is exact, enter the full consumer name or group name. If the match type is prefix, enter the name prefix. If the match type is regexp, enter a regular expression. Group rules compare group names one by one. If the match type is all, enter an empty string.
       shared_ptr<string> name_ {};
+      // The matching subject. A value of consumer indicates a consumer, and consumer_group indicates a consumer group. If omitted, the match is based on the consumer. The all rule does not distinguish between matching subjects.
+      shared_ptr<string> subjectType_ {};
       // The ID of the bound security guardrail configuration. This parameter cannot be empty. You can query the ID by calling the ListAiSecurityGuardConfigs operation and use the returned templateId.
       shared_ptr<string> templateId_ {};
     };
@@ -604,7 +615,7 @@ namespace Models
     shared_ptr<bool> checkResponse_ {};
     // Specifies whether to check the response images.
     shared_ptr<bool> checkResponseImage_ {};
-    // The bindings between consumers and security guardrail configurations. An empty array explicitly clears the pending configurations.
+    // Matches consumers or consumer groups in order. The first match determines the guardrail configuration. An empty array clears the pending configuration.
     shared_ptr<vector<AiSecurityGuardConfig::ConsumerConfigBindings>> consumerConfigBindings_ {};
     // The consumer-level request check service configuration.
     shared_ptr<vector<AiSecurityGuardConfig::ConsumerRequestCheckService>> consumerRequestCheckService_ {};

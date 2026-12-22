@@ -39,6 +39,7 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(agentIdentityImportEnabled, agentIdentityImportEnabled_);
         DARABONBA_PTR_TO_JSON(complete, complete_);
         DARABONBA_PTR_TO_JSON(counts, counts_);
         DARABONBA_PTR_TO_JSON(items, items_);
@@ -47,6 +48,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(totalCount, totalCount_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(agentIdentityImportEnabled, agentIdentityImportEnabled_);
         DARABONBA_PTR_FROM_JSON(complete, complete_);
         DARABONBA_PTR_FROM_JSON(counts, counts_);
         DARABONBA_PTR_FROM_JSON(items, items_);
@@ -515,8 +517,16 @@ namespace Models
         shared_ptr<int32_t> groups_ {};
       };
 
-      virtual bool empty() const override { return this->complete_ == nullptr
-        && this->counts_ == nullptr && this->items_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->totalCount_ == nullptr; };
+      virtual bool empty() const override { return this->agentIdentityImportEnabled_ == nullptr
+        && this->complete_ == nullptr && this->counts_ == nullptr && this->items_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr
+        && this->totalCount_ == nullptr; };
+      // agentIdentityImportEnabled Field Functions 
+      bool hasAgentIdentityImportEnabled() const { return this->agentIdentityImportEnabled_ != nullptr;};
+      void deleteAgentIdentityImportEnabled() { this->agentIdentityImportEnabled_ = nullptr;};
+      inline bool getAgentIdentityImportEnabled() const { DARABONBA_PTR_GET_DEFAULT(agentIdentityImportEnabled_, false) };
+      inline Data& setAgentIdentityImportEnabled(bool agentIdentityImportEnabled) { DARABONBA_PTR_SET_VALUE(agentIdentityImportEnabled_, agentIdentityImportEnabled) };
+
+
       // complete Field Functions 
       bool hasComplete() const { return this->complete_ != nullptr;};
       void deleteComplete() { this->complete_ = nullptr;};
@@ -564,6 +574,8 @@ namespace Models
 
 
     protected:
+      // Indicates whether Agent Identity console import is enabled in the current region. Returns false if it is not enabled.
+      shared_ptr<bool> agentIdentityImportEnabled_ {};
       // Specifies whether the query result is complete. A successful response returns a complete projection.
       shared_ptr<bool> complete_ {};
       // The statistics of the complete consumer set in the local region, which are not affected by the current pagination.

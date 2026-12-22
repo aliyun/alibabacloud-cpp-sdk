@@ -9987,9 +9987,9 @@ ListHiMarketConsumersResponse Client::listHiMarketConsumers(const ListHiMarketCo
 }
 
 /**
- * @summary Retrieves a list of API operations.
+ * @summary Retrieves the list of API operations.
  *
- * @description Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+ * @description Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
  *
  * @param request ListHttpApiOperationsRequest
  * @param headers map
@@ -10070,9 +10070,9 @@ ListHttpApiOperationsResponse Client::listHttpApiOperationsWithOptions(const str
 }
 
 /**
- * @summary Retrieves a list of API operations.
+ * @summary Retrieves the list of API operations.
  *
- * @description Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+ * @description Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
  *
  * @param request ListHttpApiOperationsRequest
  * @return ListHttpApiOperationsResponse
