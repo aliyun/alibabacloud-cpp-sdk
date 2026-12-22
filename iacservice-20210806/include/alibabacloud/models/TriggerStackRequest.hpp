@@ -1,0 +1,87 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_TRIGGERSTACKREQUEST_HPP_
+#define ALIBABACLOUD_MODELS_TRIGGERSTACKREQUEST_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace IaCService20210806
+{
+namespace Models
+{
+  class TriggerStackRequest : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const TriggerStackRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(clientToken, clientToken_);
+      DARABONBA_PTR_TO_JSON(codeVersionId, codeVersionId_);
+      DARABONBA_PTR_TO_JSON(command, command_);
+      DARABONBA_PTR_TO_JSON(sourceTriggerId, sourceTriggerId_);
+    };
+    friend void from_json(const Darabonba::Json& j, TriggerStackRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(clientToken, clientToken_);
+      DARABONBA_PTR_FROM_JSON(codeVersionId, codeVersionId_);
+      DARABONBA_PTR_FROM_JSON(command, command_);
+      DARABONBA_PTR_FROM_JSON(sourceTriggerId, sourceTriggerId_);
+    };
+    TriggerStackRequest() = default ;
+    TriggerStackRequest(const TriggerStackRequest &) = default ;
+    TriggerStackRequest(TriggerStackRequest &&) = default ;
+    TriggerStackRequest(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~TriggerStackRequest() = default ;
+    TriggerStackRequest& operator=(const TriggerStackRequest &) = default ;
+    TriggerStackRequest& operator=(TriggerStackRequest &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->clientToken_ == nullptr
+        && this->codeVersionId_ == nullptr && this->command_ == nullptr && this->sourceTriggerId_ == nullptr; };
+    // clientToken Field Functions 
+    bool hasClientToken() const { return this->clientToken_ != nullptr;};
+    void deleteClientToken() { this->clientToken_ = nullptr;};
+    inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
+    inline TriggerStackRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
+    // codeVersionId Field Functions 
+    bool hasCodeVersionId() const { return this->codeVersionId_ != nullptr;};
+    void deleteCodeVersionId() { this->codeVersionId_ = nullptr;};
+    inline string getCodeVersionId() const { DARABONBA_PTR_GET_DEFAULT(codeVersionId_, "") };
+    inline TriggerStackRequest& setCodeVersionId(string codeVersionId) { DARABONBA_PTR_SET_VALUE(codeVersionId_, codeVersionId) };
+
+
+    // command Field Functions 
+    bool hasCommand() const { return this->command_ != nullptr;};
+    void deleteCommand() { this->command_ = nullptr;};
+    inline string getCommand() const { DARABONBA_PTR_GET_DEFAULT(command_, "") };
+    inline TriggerStackRequest& setCommand(string command) { DARABONBA_PTR_SET_VALUE(command_, command) };
+
+
+    // sourceTriggerId Field Functions 
+    bool hasSourceTriggerId() const { return this->sourceTriggerId_ != nullptr;};
+    void deleteSourceTriggerId() { this->sourceTriggerId_ = nullptr;};
+    inline string getSourceTriggerId() const { DARABONBA_PTR_GET_DEFAULT(sourceTriggerId_, "") };
+    inline TriggerStackRequest& setSourceTriggerId(string sourceTriggerId) { DARABONBA_PTR_SET_VALUE(sourceTriggerId_, sourceTriggerId) };
+
+
+  protected:
+    // The idempotency token. This parameter is required. Use a UUID. If a request times out or a response is lost, retry the request with the same token. The success or failure results of calls to this operation from the same account are cached for 7 days. You must use different tokens for different stacks, different operations, and re-initiated requests.
+    shared_ptr<string> clientToken_ {};
+    // The code version identifier. When you use the IaCService module to generate a plan, specify a published module version. If omitted, the latest version is used. When you confirm a specified plan, the specified version must match the version of the source plan.
+    shared_ptr<string> codeVersionId_ {};
+    // The operation to perform. If omitted, the stack is refreshed.
+    // 
+    // - `plan`: Generates a change plan.
+    // - `apply`: Executes the changes. To confirm a specified plan, also pass `sourceTriggerId`. If this parameter is omitted, the existing refresh process is used.
+    // - `detect`: Detects the resource status.
+    // - `destroy`: Only generates a destruction plan. To confirm the destruction, call this operation again with `apply` and pass the trigger ID of the destruction plan to `sourceTriggerId`.
+    shared_ptr<string> command_ {};
+    // The trigger ID of the source plan. This parameter is used only when `command` is set to `apply`. The source plan must be successfully generated by the same account and associated only with the current stack. This parameter is required when you confirm a destruction plan. Use the `triggerId` returned for the source plan. Do not pass an empty string.
+    shared_ptr<string> sourceTriggerId_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace IaCService20210806
+#endif

@@ -3209,6 +3209,51 @@ GetStackExecutionResultResponse Client::getStackExecutionResult(const string &tr
 }
 
 /**
+ * @summary Queries the status and deployment details of a trigger operation for a specified stack.
+ *
+ * @description Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
+ * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+ *
+ * @param request GetStackTriggerResultRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetStackTriggerResultResponse
+ */
+GetStackTriggerResultResponse Client::getStackTriggerResultWithOptions(const string &stackId, const string &triggerId, const GetStackTriggerResultRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetStackTriggerResult"},
+    {"version" , "2021-08-06"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/stacks/" , Darabonba::Encode::Encoder::percentEncode(stackId) , "/trigger/" , Darabonba::Encode::Encoder::percentEncode(triggerId))},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetStackTriggerResultResponse>();
+}
+
+/**
+ * @summary Queries the status and deployment details of a trigger operation for a specified stack.
+ *
+ * @description Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
+ * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+ *
+ * @param request GetStackTriggerResultRequest
+ * @return GetStackTriggerResultResponse
+ */
+GetStackTriggerResultResponse Client::getStackTriggerResult(const string &stackId, const string &triggerId, const GetStackTriggerResultRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getStackTriggerResultWithOptions(stackId, triggerId, request, headers, runtime);
+}
+
+/**
  * @summary Retrieves the details of a task.
  *
  * @description Per-user call frequency: 100 calls per second.
@@ -5245,6 +5290,69 @@ SetEncryptionConfigResponse Client::setEncryptionConfig(const SetEncryptionConfi
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return setEncryptionConfigWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Generates a plan, confirms changes, or detects resource status for a specified stack.
+ *
+ * @description Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+ * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+ *
+ * @param request TriggerStackRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TriggerStackResponse
+ */
+TriggerStackResponse Client::triggerStackWithOptions(const string &stackId, const TriggerStackRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasClientToken()) {
+    body["clientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasCodeVersionId()) {
+    body["codeVersionId"] = request.getCodeVersionId();
+  }
+
+  if (!!request.hasCommand()) {
+    body["command"] = request.getCommand();
+  }
+
+  if (!!request.hasSourceTriggerId()) {
+    body["sourceTriggerId"] = request.getSourceTriggerId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "TriggerStack"},
+    {"version" , "2021-08-06"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/stacks/" , Darabonba::Encode::Encoder::percentEncode(stackId) , "/trigger")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TriggerStackResponse>();
+}
+
+/**
+ * @summary Generates a plan, confirms changes, or detects resource status for a specified stack.
+ *
+ * @description Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+ * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+ *
+ * @param request TriggerStackRequest
+ * @return TriggerStackResponse
+ */
+TriggerStackResponse Client::triggerStack(const string &stackId, const TriggerStackRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return triggerStackWithOptions(stackId, request, headers, runtime);
 }
 
 /**

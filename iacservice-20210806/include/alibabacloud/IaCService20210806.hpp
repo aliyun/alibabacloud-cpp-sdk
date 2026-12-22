@@ -1258,6 +1258,30 @@ namespace IaCService20210806
       Models::GetStackExecutionResultResponse getStackExecutionResult(const string &triggerId, const Models::GetStackExecutionResultRequest &request);
 
       /**
+       * @summary Queries the status and deployment details of a trigger operation for a specified stack.
+       *
+       * @description Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
+       * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+       *
+       * @param request GetStackTriggerResultRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetStackTriggerResultResponse
+       */
+      Models::GetStackTriggerResultResponse getStackTriggerResultWithOptions(const string &stackId, const string &triggerId, const Models::GetStackTriggerResultRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the status and deployment details of a trigger operation for a specified stack.
+       *
+       * @description Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
+       * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+       *
+       * @param request GetStackTriggerResultRequest
+       * @return GetStackTriggerResultResponse
+       */
+      Models::GetStackTriggerResultResponse getStackTriggerResult(const string &stackId, const string &triggerId, const Models::GetStackTriggerResultRequest &request);
+
+      /**
        * @summary Retrieves the details of a task.
        *
        * @description Per-user call frequency: 100 calls per second.
@@ -1978,6 +2002,30 @@ namespace IaCService20210806
        * @return SetEncryptionConfigResponse
        */
       Models::SetEncryptionConfigResponse setEncryptionConfig(const Models::SetEncryptionConfigRequest &request);
+
+      /**
+       * @summary Generates a plan, confirms changes, or detects resource status for a specified stack.
+       *
+       * @description Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+       * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+       *
+       * @param request TriggerStackRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TriggerStackResponse
+       */
+      Models::TriggerStackResponse triggerStackWithOptions(const string &stackId, const Models::TriggerStackRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Generates a plan, confirms changes, or detects resource status for a specified stack.
+       *
+       * @description Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+       * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+       *
+       * @param request TriggerStackRequest
+       * @return TriggerStackResponse
+       */
+      Models::TriggerStackResponse triggerStack(const string &stackId, const Models::TriggerStackRequest &request);
 
       /**
        * @summary Triggers the execution of a stack.

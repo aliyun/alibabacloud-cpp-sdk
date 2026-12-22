@@ -178,6 +178,9 @@
 #include <alibabacloud/models/GetStackExecutionResultRequest.hpp>
 #include <alibabacloud/models/GetStackExecutionResultResponseBody.hpp>
 #include <alibabacloud/models/GetStackExecutionResultResponse.hpp>
+#include <alibabacloud/models/GetStackTriggerResultRequest.hpp>
+#include <alibabacloud/models/GetStackTriggerResultResponseBody.hpp>
+#include <alibabacloud/models/GetStackTriggerResultResponse.hpp>
 #include <alibabacloud/models/GetTaskRequest.hpp>
 #include <alibabacloud/models/GetTaskResponseBody.hpp>
 #include <alibabacloud/models/GetTaskResponse.hpp>
@@ -277,6 +280,9 @@
 #include <alibabacloud/models/SetEncryptionConfigRequest.hpp>
 #include <alibabacloud/models/SetEncryptionConfigResponseBody.hpp>
 #include <alibabacloud/models/SetEncryptionConfigResponse.hpp>
+#include <alibabacloud/models/TriggerStackRequest.hpp>
+#include <alibabacloud/models/TriggerStackResponseBody.hpp>
+#include <alibabacloud/models/TriggerStackResponse.hpp>
 #include <alibabacloud/models/TriggerStackExecutionRequest.hpp>
 #include <alibabacloud/models/TriggerStackExecutionResponseBody.hpp>
 #include <alibabacloud/models/TriggerStackExecutionResponse.hpp>

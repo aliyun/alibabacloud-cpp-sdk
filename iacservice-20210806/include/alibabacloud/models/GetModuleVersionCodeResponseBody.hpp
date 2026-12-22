@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The temporary download URL for the specified template version archive.
+    // The temporary download URL for the archive of the specified template version.
     shared_ptr<string> downloadUrl_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
