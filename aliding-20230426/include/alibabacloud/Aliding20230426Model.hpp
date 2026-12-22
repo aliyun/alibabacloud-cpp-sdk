@@ -634,6 +634,9 @@
 #include <alibabacloud/models/GetDocContentTakIdShrinkRequest.hpp>
 #include <alibabacloud/models/GetDocContentTakIdResponseBody.hpp>
 #include <alibabacloud/models/GetDocContentTakIdResponse.hpp>
+#include <alibabacloud/models/GetDwsEventSubscriptionRequest.hpp>
+#include <alibabacloud/models/GetDwsEventSubscriptionResponseBody.hpp>
+#include <alibabacloud/models/GetDwsEventSubscriptionResponse.hpp>
 #include <alibabacloud/models/GetEventHeaders.hpp>
 #include <alibabacloud/models/GetEventShrinkHeaders.hpp>
 #include <alibabacloud/models/GetEventRequest.hpp>
@@ -1057,6 +1060,9 @@
 #include <alibabacloud/models/ListDriveSpacesShrinkRequest.hpp>
 #include <alibabacloud/models/ListDriveSpacesResponseBody.hpp>
 #include <alibabacloud/models/ListDriveSpacesResponse.hpp>
+#include <alibabacloud/models/ListDwsEventSubscriptionsRequest.hpp>
+#include <alibabacloud/models/ListDwsEventSubscriptionsResponseBody.hpp>
+#include <alibabacloud/models/ListDwsEventSubscriptionsResponse.hpp>
 #include <alibabacloud/models/ListEventsHeaders.hpp>
 #include <alibabacloud/models/ListEventsShrinkHeaders.hpp>
 #include <alibabacloud/models/ListEventsRequest.hpp>
@@ -1512,6 +1518,9 @@
 #include <alibabacloud/models/SubscribeCalendarRequest.hpp>
 #include <alibabacloud/models/SubscribeCalendarResponseBody.hpp>
 #include <alibabacloud/models/SubscribeCalendarResponse.hpp>
+#include <alibabacloud/models/SubscribeDwsEventRequest.hpp>
+#include <alibabacloud/models/SubscribeDwsEventResponseBody.hpp>
+#include <alibabacloud/models/SubscribeDwsEventResponse.hpp>
 #include <alibabacloud/models/SubscribeEventHeaders.hpp>
 #include <alibabacloud/models/SubscribeEventShrinkHeaders.hpp>
 #include <alibabacloud/models/SubscribeEventRequest.hpp>
@@ -1546,6 +1555,9 @@
 #include <alibabacloud/models/UnsubscribeCalendarRequest.hpp>
 #include <alibabacloud/models/UnsubscribeCalendarResponseBody.hpp>
 #include <alibabacloud/models/UnsubscribeCalendarResponse.hpp>
+#include <alibabacloud/models/UnsubscribeDwsEventRequest.hpp>
+#include <alibabacloud/models/UnsubscribeDwsEventResponseBody.hpp>
+#include <alibabacloud/models/UnsubscribeDwsEventResponse.hpp>
 #include <alibabacloud/models/UnsubscribeEventHeaders.hpp>
 #include <alibabacloud/models/UnsubscribeEventShrinkHeaders.hpp>
 #include <alibabacloud/models/UnsubscribeEventRequest.hpp>

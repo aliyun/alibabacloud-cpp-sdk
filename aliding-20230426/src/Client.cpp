@@ -9208,6 +9208,51 @@ GetDocContentTakIdResponse Client::getDocContentTakId(const GetDocContentTakIdRe
 }
 
 /**
+ * @summary 查询DWS个人事件逻辑订阅详情
+ *
+ * @param request GetDwsEventSubscriptionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetDwsEventSubscriptionResponse
+ */
+GetDwsEventSubscriptionResponse Client::getDwsEventSubscriptionWithOptions(const GetDwsEventSubscriptionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasSubscriptionId()) {
+    body["subscriptionId"] = request.getSubscriptionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "GetDwsEventSubscription"},
+    {"version" , "2023-04-26"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/ai/v1/dws/event/subscription/get")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetDwsEventSubscriptionResponse>();
+}
+
+/**
+ * @summary 查询DWS个人事件逻辑订阅详情
+ *
+ * @param request GetDwsEventSubscriptionRequest
+ * @return GetDwsEventSubscriptionResponse
+ */
+GetDwsEventSubscriptionResponse Client::getDwsEventSubscription(const GetDwsEventSubscriptionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getDwsEventSubscriptionWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary 查询单个日程详情
  *
  * @param request GetEventRequest
@@ -14670,7 +14715,7 @@ InvokeContainerResponse Client::invokeContainer(const InvokeContainerRequest &re
 }
 
 /**
- * @summary InvokeDesktopService2
+ * @summary 支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作
  *
  * @param request InvokeDesktopServiceRequest
  * @param headers InvokeDesktopServiceHeaders
@@ -14744,7 +14789,7 @@ InvokeDesktopServiceResponse Client::invokeDesktopServiceWithOptions(const strin
 }
 
 /**
- * @summary InvokeDesktopService2
+ * @summary 支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作
  *
  * @param request InvokeDesktopServiceRequest
  * @return InvokeDesktopServiceResponse
@@ -15309,6 +15354,71 @@ ListDriveSpacesResponse Client::listDriveSpaces(const ListDriveSpacesRequest &re
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   ListDriveSpacesHeaders headers = ListDriveSpacesHeaders();
   return listDriveSpacesWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary 分页查询DWS个人事件逻辑订阅列表
+ *
+ * @param request ListDwsEventSubscriptionsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListDwsEventSubscriptionsResponse
+ */
+ListDwsEventSubscriptionsResponse Client::listDwsEventSubscriptionsWithOptions(const ListDwsEventSubscriptionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasCursorId()) {
+    body["cursorId"] = request.getCursorId();
+  }
+
+  if (!!request.hasEventKey()) {
+    body["eventKey"] = request.getEventKey();
+  }
+
+  if (!!request.hasIncludeItems()) {
+    body["includeItems"] = request.getIncludeItems();
+  }
+
+  if (!!request.hasLimit()) {
+    body["limit"] = request.getLimit();
+  }
+
+  if (!!request.hasState()) {
+    body["state"] = request.getState();
+  }
+
+  if (!!request.hasUserId()) {
+    body["userId"] = request.getUserId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "ListDwsEventSubscriptions"},
+    {"version" , "2023-04-26"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/ai/v1/dws/event/subscription/list")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListDwsEventSubscriptionsResponse>();
+}
+
+/**
+ * @summary 分页查询DWS个人事件逻辑订阅列表
+ *
+ * @param request ListDwsEventSubscriptionsRequest
+ * @return ListDwsEventSubscriptionsResponse
+ */
+ListDwsEventSubscriptionsResponse Client::listDwsEventSubscriptions(const ListDwsEventSubscriptionsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listDwsEventSubscriptionsWithOptions(request, headers, runtime);
 }
 
 /**
@@ -21717,6 +21827,63 @@ SubscribeCalendarResponse Client::subscribeCalendar(const SubscribeCalendarReque
 }
 
 /**
+ * @summary 应用订阅DWS个人事件
+ *
+ * @param request SubscribeDwsEventRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SubscribeDwsEventResponse
+ */
+SubscribeDwsEventResponse Client::subscribeDwsEventWithOptions(const SubscribeDwsEventRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasClientToken()) {
+    body["clientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasEventKey()) {
+    body["eventKey"] = request.getEventKey();
+  }
+
+  if (!!request.hasFilterConditions()) {
+    body["filterConditions"] = request.getFilterConditions();
+  }
+
+  if (!!request.hasUserId()) {
+    body["userId"] = request.getUserId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "SubscribeDwsEvent"},
+    {"version" , "2023-04-26"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/ai/v1/dws/event/subscribe")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SubscribeDwsEventResponse>();
+}
+
+/**
+ * @summary 应用订阅DWS个人事件
+ *
+ * @param request SubscribeDwsEventRequest
+ * @return SubscribeDwsEventResponse
+ */
+SubscribeDwsEventResponse Client::subscribeDwsEvent(const SubscribeDwsEventRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return subscribeDwsEventWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary 订阅文件变更事件
  *
  * @param tmpReq SubscribeEventRequest
@@ -22166,6 +22333,55 @@ UnsubscribeCalendarResponse Client::unsubscribeCalendar(const UnsubscribeCalenda
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   UnsubscribeCalendarHeaders headers = UnsubscribeCalendarHeaders();
   return unsubscribeCalendarWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary 应用取消订阅DWS个人事件
+ *
+ * @param request UnsubscribeDwsEventRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UnsubscribeDwsEventResponse
+ */
+UnsubscribeDwsEventResponse Client::unsubscribeDwsEventWithOptions(const UnsubscribeDwsEventRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasFilterConditions()) {
+    body["filterConditions"] = request.getFilterConditions();
+  }
+
+  if (!!request.hasSubscriptionId()) {
+    body["subscriptionId"] = request.getSubscriptionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UnsubscribeDwsEvent"},
+    {"version" , "2023-04-26"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/ai/v1/dws/event/unsubscribe")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UnsubscribeDwsEventResponse>();
+}
+
+/**
+ * @summary 应用取消订阅DWS个人事件
+ *
+ * @param request UnsubscribeDwsEventRequest
+ * @return UnsubscribeDwsEventResponse
+ */
+UnsubscribeDwsEventResponse Client::unsubscribeDwsEvent(const UnsubscribeDwsEventRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return unsubscribeDwsEventWithOptions(request, headers, runtime);
 }
 
 /**

@@ -1969,6 +1969,24 @@ namespace Aliding20230426
       Models::GetDocContentTakIdResponse getDocContentTakId(const Models::GetDocContentTakIdRequest &request);
 
       /**
+       * @summary 查询DWS个人事件逻辑订阅详情
+       *
+       * @param request GetDwsEventSubscriptionRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetDwsEventSubscriptionResponse
+       */
+      Models::GetDwsEventSubscriptionResponse getDwsEventSubscriptionWithOptions(const Models::GetDwsEventSubscriptionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 查询DWS个人事件逻辑订阅详情
+       *
+       * @param request GetDwsEventSubscriptionRequest
+       * @return GetDwsEventSubscriptionResponse
+       */
+      Models::GetDwsEventSubscriptionResponse getDwsEventSubscription(const Models::GetDwsEventSubscriptionRequest &request);
+
+      /**
        * @summary 查询单个日程详情
        *
        * @param request GetEventRequest
@@ -3199,7 +3217,7 @@ namespace Aliding20230426
       Models::InvokeContainerResponse invokeContainer(const Models::InvokeContainerRequest &request);
 
       /**
-       * @summary InvokeDesktopService2
+       * @summary 支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作
        *
        * @param request InvokeDesktopServiceRequest
        * @param headers InvokeDesktopServiceHeaders
@@ -3209,7 +3227,7 @@ namespace Aliding20230426
       Models::InvokeDesktopServiceResponse invokeDesktopServiceWithOptions(const string &serviceCode, const Models::InvokeDesktopServiceRequest &request, const Models::InvokeDesktopServiceHeaders &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary InvokeDesktopService2
+       * @summary 支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作
        *
        * @param request InvokeDesktopServiceRequest
        * @return InvokeDesktopServiceResponse
@@ -3333,6 +3351,24 @@ namespace Aliding20230426
        * @return ListDriveSpacesResponse
        */
       Models::ListDriveSpacesResponse listDriveSpaces(const Models::ListDriveSpacesRequest &request);
+
+      /**
+       * @summary 分页查询DWS个人事件逻辑订阅列表
+       *
+       * @param request ListDwsEventSubscriptionsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListDwsEventSubscriptionsResponse
+       */
+      Models::ListDwsEventSubscriptionsResponse listDwsEventSubscriptionsWithOptions(const Models::ListDwsEventSubscriptionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 分页查询DWS个人事件逻辑订阅列表
+       *
+       * @param request ListDwsEventSubscriptionsRequest
+       * @return ListDwsEventSubscriptionsResponse
+       */
+      Models::ListDwsEventSubscriptionsResponse listDwsEventSubscriptions(const Models::ListDwsEventSubscriptionsRequest &request);
 
       /**
        * @summary 查询日程列表
@@ -4775,6 +4811,24 @@ namespace Aliding20230426
       Models::SubscribeCalendarResponse subscribeCalendar(const Models::SubscribeCalendarRequest &request);
 
       /**
+       * @summary 应用订阅DWS个人事件
+       *
+       * @param request SubscribeDwsEventRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SubscribeDwsEventResponse
+       */
+      Models::SubscribeDwsEventResponse subscribeDwsEventWithOptions(const Models::SubscribeDwsEventRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 应用订阅DWS个人事件
+       *
+       * @param request SubscribeDwsEventRequest
+       * @return SubscribeDwsEventResponse
+       */
+      Models::SubscribeDwsEventResponse subscribeDwsEvent(const Models::SubscribeDwsEventRequest &request);
+
+      /**
        * @summary 订阅文件变更事件
        *
        * @param tmpReq SubscribeEventRequest
@@ -4877,6 +4931,24 @@ namespace Aliding20230426
        * @return UnsubscribeCalendarResponse
        */
       Models::UnsubscribeCalendarResponse unsubscribeCalendar(const Models::UnsubscribeCalendarRequest &request);
+
+      /**
+       * @summary 应用取消订阅DWS个人事件
+       *
+       * @param request UnsubscribeDwsEventRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UnsubscribeDwsEventResponse
+       */
+      Models::UnsubscribeDwsEventResponse unsubscribeDwsEventWithOptions(const Models::UnsubscribeDwsEventRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 应用取消订阅DWS个人事件
+       *
+       * @param request UnsubscribeDwsEventRequest
+       * @return UnsubscribeDwsEventResponse
+       */
+      Models::UnsubscribeDwsEventResponse unsubscribeDwsEvent(const Models::UnsubscribeDwsEventRequest &request);
 
       /**
        * @summary 取消订阅文件变更事件
