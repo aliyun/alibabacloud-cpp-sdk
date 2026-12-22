@@ -255,6 +255,9 @@
 #include <alibabacloud/models/ListQueryViewsRequest.hpp>
 #include <alibabacloud/models/ListQueryViewsResponseBody.hpp>
 #include <alibabacloud/models/ListQueryViewsResponse.hpp>
+#include <alibabacloud/models/ListResponseRuleExecutionLogsRequest.hpp>
+#include <alibabacloud/models/ListResponseRuleExecutionLogsResponseBody.hpp>
+#include <alibabacloud/models/ListResponseRuleExecutionLogsResponse.hpp>
 #include <alibabacloud/models/ListResponseRuleFieldsRequest.hpp>
 #include <alibabacloud/models/ListResponseRuleFieldsResponseBody.hpp>
 #include <alibabacloud/models/ListResponseRuleFieldsResponse.hpp>
@@ -357,5 +360,8 @@
 #include <alibabacloud/models/ValidateNormalizationRuleRequest.hpp>
 #include <alibabacloud/models/ValidateNormalizationRuleResponseBody.hpp>
 #include <alibabacloud/models/ValidateNormalizationRuleResponse.hpp>
+#include <alibabacloud/models/ValidateResponseRuleRequest.hpp>
+#include <alibabacloud/models/ValidateResponseRuleResponseBody.hpp>
+#include <alibabacloud/models/ValidateResponseRuleResponse.hpp>
 
 #endif

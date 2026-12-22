@@ -1714,6 +1714,29 @@ namespace CloudSiem20241212
       Models::ListQueryViewsResponse listQueryViews(const Models::ListQueryViewsRequest &request);
 
       /**
+       * @summary Queries the match status and condition details of automatic response rules within a specified time range.
+       *
+       * @description You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+       * A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.
+       *
+       * @param request ListResponseRuleExecutionLogsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListResponseRuleExecutionLogsResponse
+       */
+      Models::ListResponseRuleExecutionLogsResponse listResponseRuleExecutionLogsWithOptions(const Models::ListResponseRuleExecutionLogsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the match status and condition details of automatic response rules within a specified time range.
+       *
+       * @description You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+       * A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.
+       *
+       * @param request ListResponseRuleExecutionLogsRequest
+       * @return ListResponseRuleExecutionLogsResponse
+       */
+      Models::ListResponseRuleExecutionLogsResponse listResponseRuleExecutionLogs(const Models::ListResponseRuleExecutionLogsRequest &request);
+
+      /**
        * @summary Retrieves the field list of automated response rules.
        *
        * @description Notifications are subject to frequency and time restrictions.
@@ -2393,6 +2416,29 @@ namespace CloudSiem20241212
        * @return ValidateNormalizationRuleResponse
        */
       Models::ValidateNormalizationRuleResponse validateNormalizationRule(const Models::ValidateNormalizationRuleRequest &request);
+
+      /**
+       * @summary Simulates an automatic response rule using samples to check whether each sample matches.
+       *
+       * @description You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+       * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+       *
+       * @param request ValidateResponseRuleRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ValidateResponseRuleResponse
+       */
+      Models::ValidateResponseRuleResponse validateResponseRuleWithOptions(const Models::ValidateResponseRuleRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Simulates an automatic response rule using samples to check whether each sample matches.
+       *
+       * @description You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+       * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+       *
+       * @param request ValidateResponseRuleRequest
+       * @return ValidateResponseRuleResponse
+       */
+      Models::ValidateResponseRuleResponse validateResponseRule(const Models::ValidateResponseRuleRequest &request);
   };
 } // namespace AlibabaCloud
 } // namespace CloudSiem20241212

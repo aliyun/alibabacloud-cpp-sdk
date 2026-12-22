@@ -6205,6 +6205,108 @@ ListQueryViewsResponse Client::listQueryViews(const ListQueryViewsRequest &reque
 }
 
 /**
+ * @summary Queries the match status and condition details of automatic response rules within a specified time range.
+ *
+ * @description You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+ * A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.
+ *
+ * @param request ListResponseRuleExecutionLogsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListResponseRuleExecutionLogsResponse
+ */
+ListResponseRuleExecutionLogsResponse Client::listResponseRuleExecutionLogsWithOptions(const ListResponseRuleExecutionLogsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  json body = {};
+  if (!!request.hasEndTime()) {
+    body["EndTime"] = request.getEndTime();
+  }
+
+  if (!!request.hasExecutionMode()) {
+    body["ExecutionMode"] = request.getExecutionMode();
+  }
+
+  if (!!request.hasLang()) {
+    body["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasMatchResult()) {
+    body["MatchResult"] = request.getMatchResult();
+  }
+
+  if (!!request.hasPageNumber()) {
+    body["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasResponseRuleId()) {
+    body["ResponseRuleId"] = request.getResponseRuleId();
+  }
+
+  if (!!request.hasRoleFor()) {
+    body["RoleFor"] = request.getRoleFor();
+  }
+
+  if (!!request.hasRoleType()) {
+    body["RoleType"] = request.getRoleType();
+  }
+
+  if (!!request.hasSourceId()) {
+    body["SourceId"] = request.getSourceId();
+  }
+
+  if (!!request.hasStartTime()) {
+    body["StartTime"] = request.getStartTime();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "ListResponseRuleExecutionLogs"},
+    {"version" , "2024-12-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListResponseRuleExecutionLogsResponse>();
+}
+
+/**
+ * @summary Queries the match status and condition details of automatic response rules within a specified time range.
+ *
+ * @description You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+ * A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.
+ *
+ * @param request ListResponseRuleExecutionLogsRequest
+ * @return ListResponseRuleExecutionLogsResponse
+ */
+ListResponseRuleExecutionLogsResponse Client::listResponseRuleExecutionLogs(const ListResponseRuleExecutionLogsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listResponseRuleExecutionLogsWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the field list of automated response rules.
  *
  * @description Notifications are subject to frequency and time restrictions.
@@ -8833,6 +8935,110 @@ ValidateNormalizationRuleResponse Client::validateNormalizationRuleWithOptions(c
 ValidateNormalizationRuleResponse Client::validateNormalizationRule(const ValidateNormalizationRuleRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return validateNormalizationRuleWithOptions(request, runtime);
+}
+
+/**
+ * @summary Simulates an automatic response rule using samples to check whether each sample matches.
+ *
+ * @description You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+ * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+ *
+ * @param request ValidateResponseRuleRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ValidateResponseRuleResponse
+ */
+ValidateResponseRuleResponse Client::validateResponseRuleWithOptions(const ValidateResponseRuleRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasInputMode()) {
+    body["InputMode"] = request.getInputMode();
+  }
+
+  if (!!request.hasLang()) {
+    body["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasResponseActionConfig()) {
+    body["ResponseActionConfig"] = request.getResponseActionConfig();
+  }
+
+  if (!!request.hasResponseActionType()) {
+    body["ResponseActionType"] = request.getResponseActionType();
+  }
+
+  if (!!request.hasResponseExecutionCondition()) {
+    body["ResponseExecutionCondition"] = request.getResponseExecutionCondition();
+  }
+
+  if (!!request.hasResponseExecutionMode()) {
+    body["ResponseExecutionMode"] = request.getResponseExecutionMode();
+  }
+
+  if (!!request.hasResponseRuleId()) {
+    body["ResponseRuleId"] = request.getResponseRuleId();
+  }
+
+  if (!!request.hasResponseTriggerType()) {
+    body["ResponseTriggerType"] = request.getResponseTriggerType();
+  }
+
+  if (!!request.hasReturnSamples()) {
+    body["ReturnSamples"] = request.getReturnSamples();
+  }
+
+  if (!!request.hasRoleFor()) {
+    body["RoleFor"] = request.getRoleFor();
+  }
+
+  if (!!request.hasRoleType()) {
+    body["RoleType"] = request.getRoleType();
+  }
+
+  if (!!request.hasSamplesJson()) {
+    body["SamplesJson"] = request.getSamplesJson();
+  }
+
+  if (!!request.hasSourceIdsJson()) {
+    body["SourceIdsJson"] = request.getSourceIdsJson();
+  }
+
+  if (!!request.hasSourceType()) {
+    body["SourceType"] = request.getSourceType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ValidateResponseRule"},
+    {"version" , "2024-12-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ValidateResponseRuleResponse>();
+}
+
+/**
+ * @summary Simulates an automatic response rule using samples to check whether each sample matches.
+ *
+ * @description You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+ * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+ *
+ * @param request ValidateResponseRuleRequest
+ * @return ValidateResponseRuleResponse
+ */
+ValidateResponseRuleResponse Client::validateResponseRule(const ValidateResponseRuleRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return validateResponseRuleWithOptions(request, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace CloudSiem20241212
