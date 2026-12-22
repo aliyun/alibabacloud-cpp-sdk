@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AcwV3SecureStatus, acwV3SecureStatus_);
       DARABONBA_PTR_TO_JSON(CookieConfig, cookieConfigShrink_);
       DARABONBA_PTR_TO_JSON(CustomHeaders, customHeaders_);
+      DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(Resource, resource_);
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AcwV3SecureStatus, acwV3SecureStatus_);
       DARABONBA_PTR_FROM_JSON(CookieConfig, cookieConfigShrink_);
       DARABONBA_PTR_FROM_JSON(CustomHeaders, customHeaders_);
+      DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(Resource, resource_);
@@ -95,8 +97,9 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->acwCookieStatus_ == nullptr
-        && this->acwSecureStatus_ == nullptr && this->acwV3SecureStatus_ == nullptr && this->cookieConfigShrink_ == nullptr && this->customHeaders_ == nullptr && this->instanceId_ == nullptr
-        && this->regionId_ == nullptr && this->resource_ == nullptr && this->resourceManagerResourceGroupId_ == nullptr && this->responseHeaders_ == nullptr && this->xffStatus_ == nullptr; };
+        && this->acwSecureStatus_ == nullptr && this->acwV3SecureStatus_ == nullptr && this->cookieConfigShrink_ == nullptr && this->customHeaders_ == nullptr && this->description_ == nullptr
+        && this->instanceId_ == nullptr && this->regionId_ == nullptr && this->resource_ == nullptr && this->resourceManagerResourceGroupId_ == nullptr && this->responseHeaders_ == nullptr
+        && this->xffStatus_ == nullptr; };
     // acwCookieStatus Field Functions 
     bool hasAcwCookieStatus() const { return this->acwCookieStatus_ != nullptr;};
     void deleteAcwCookieStatus() { this->acwCookieStatus_ = nullptr;};
@@ -132,6 +135,13 @@ namespace Models
     inline vector<string> getCustomHeaders() { DARABONBA_PTR_GET(customHeaders_, vector<string>) };
     inline ModifyDefenseResourceXffShrinkRequest& setCustomHeaders(const vector<string> & customHeaders) { DARABONBA_PTR_SET_VALUE(customHeaders_, customHeaders) };
     inline ModifyDefenseResourceXffShrinkRequest& setCustomHeaders(vector<string> && customHeaders) { DARABONBA_PTR_SET_RVALUE(customHeaders_, customHeaders) };
+
+
+    // description Field Functions 
+    bool hasDescription() const { return this->description_ != nullptr;};
+    void deleteDescription() { this->description_ = nullptr;};
+    inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
+    inline ModifyDefenseResourceXffShrinkRequest& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
 
 
     // instanceId Field Functions 
@@ -203,6 +213,8 @@ namespace Models
     // 
     // > The first IP address in the specified header field is used as the source IP address of the client to prevent X-Forwarded-For (XFF) spoofing. If multiple headers are specified, the system attempts to obtain the source IP address in sequence. If the first header does not contain an IP address, the system checks the second header, and so on. If no IP address is found in any of the specified headers, the first IP address in the X-Forwarded-For header is used.
     shared_ptr<vector<string>> customHeaders_ {};
+    // The description of the protected object. The description can be up to 128 characters in length and can contain Chinese characters, English letters, digits, half-width spaces, underscores (_), colons (:), periods (.), and hyphens (-).
+    shared_ptr<string> description_ {};
     // Instance ID of the WAF instance.
     // 
     // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of the WAF instance.

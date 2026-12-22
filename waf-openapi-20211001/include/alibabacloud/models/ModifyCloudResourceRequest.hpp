@@ -15,6 +15,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ModifyCloudResourceRequest& obj) { 
       DARABONBA_PTR_TO_JSON(CloudResourceId, cloudResourceId_);
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(Listen, listen_);
       DARABONBA_PTR_TO_JSON(Redirect, redirect_);
@@ -23,6 +24,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, ModifyCloudResourceRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CloudResourceId, cloudResourceId_);
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(Listen, listen_);
       DARABONBA_PTR_FROM_JSON(Redirect, redirect_);
@@ -221,13 +223,15 @@ namespace Models
       shared_ptr<vector<Redirect::RequestHeaders>> requestHeaders_ {};
       // The write timeout period. Unit: seconds. Valid values: 1 to 3600.
       shared_ptr<int32_t> writeTimeout_ {};
-      // The method that WAF uses to obtain the actual IP address of the client. Valid values:
+      // Specifies how WAF obtains the real IP address of the client. Valid values:
       // 
-      // - **0**: The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.
+      // - **0**: Client traffic is not forwarded by any other Layer 7 proxy before it reaches WAF.
       // 
-      // - **1**: WAF reads the first value of the X-Forwarded-For (XFF) header field in the request as the client IP address.
+      // - **1**: WAF reads the first value of the X-Forwarded-For (XFF) field in the request header as the client IP address.
       // 
-      // - **2**: WAF reads the value of a custom header field that you specify in the request as the client IP address.
+      // - **2**: WAF reads the value of a custom field that you configured in the request header as the client IP address.
+      // 
+      // - **3**: WAF reads the client IP address from the Proxy Protocol header.
       shared_ptr<int32_t> xffHeaderMode_ {};
       // The list of custom header fields used to obtain the client IP address. The value is in the **["header1","header2",...]** format.
       // 
@@ -453,12 +457,20 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->cloudResourceId_ == nullptr
-        && this->instanceId_ == nullptr && this->listen_ == nullptr && this->redirect_ == nullptr && this->regionId_ == nullptr && this->resourceManagerResourceGroupId_ == nullptr; };
+        && this->dryRun_ == nullptr && this->instanceId_ == nullptr && this->listen_ == nullptr && this->redirect_ == nullptr && this->regionId_ == nullptr
+        && this->resourceManagerResourceGroupId_ == nullptr; };
     // cloudResourceId Field Functions 
     bool hasCloudResourceId() const { return this->cloudResourceId_ != nullptr;};
     void deleteCloudResourceId() { this->cloudResourceId_ = nullptr;};
     inline string getCloudResourceId() const { DARABONBA_PTR_GET_DEFAULT(cloudResourceId_, "") };
     inline ModifyCloudResourceRequest& setCloudResourceId(string cloudResourceId) { DARABONBA_PTR_SET_VALUE(cloudResourceId_, cloudResourceId) };
+
+
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline ModifyCloudResourceRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
 
 
     // instanceId Field Functions 
@@ -505,6 +517,10 @@ namespace Models
     // 
     // > You can call the [CreateCloudResource](https://help.aliyun.com/document_detail/2839876.html) operation to add a resource and view the resource ID in the response.
     shared_ptr<string> cloudResourceId_ {};
+    // Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:
+    // - **true**: Initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+    // - **false**: Initiates a normal request. The specified operation is performed after the check succeeds.
+    shared_ptr<bool> dryRun_ {};
     // The ID of the WAF instance.
     // 
     // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.

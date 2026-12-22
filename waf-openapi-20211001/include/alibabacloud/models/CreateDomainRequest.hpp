@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateDomainRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AccessType, accessType_);
       DARABONBA_PTR_TO_JSON(Domain, domain_);
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(Listen, listen_);
       DARABONBA_PTR_TO_JSON(Redirect, redirect_);
@@ -26,6 +27,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, CreateDomainRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AccessType, accessType_);
       DARABONBA_PTR_FROM_JSON(Domain, domain_);
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(Listen, listen_);
       DARABONBA_PTR_FROM_JSON(Redirect, redirect_);
@@ -954,8 +956,8 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->accessType_ == nullptr
-        && this->domain_ == nullptr && this->instanceId_ == nullptr && this->listen_ == nullptr && this->redirect_ == nullptr && this->regionId_ == nullptr
-        && this->resourceManagerResourceGroupId_ == nullptr && this->tag_ == nullptr; };
+        && this->domain_ == nullptr && this->dryRun_ == nullptr && this->instanceId_ == nullptr && this->listen_ == nullptr && this->redirect_ == nullptr
+        && this->regionId_ == nullptr && this->resourceManagerResourceGroupId_ == nullptr && this->tag_ == nullptr; };
     // accessType Field Functions 
     bool hasAccessType() const { return this->accessType_ != nullptr;};
     void deleteAccessType() { this->accessType_ = nullptr;};
@@ -968,6 +970,13 @@ namespace Models
     void deleteDomain() { this->domain_ = nullptr;};
     inline string getDomain() const { DARABONBA_PTR_GET_DEFAULT(domain_, "") };
     inline CreateDomainRequest& setDomain(string domain) { DARABONBA_PTR_SET_VALUE(domain_, domain) };
+
+
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline CreateDomainRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
 
 
     // instanceId Field Functions 
@@ -1033,6 +1042,10 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> domain_ {};
+    // Specifies whether to enable the dry run mode. If this parameter is not specified, a regular request is sent. Valid values:
+    // - **true**: Sends a dry run request to check whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+    // - **false**: Sends a regular request and performs the specified operation after the check succeeds.
+    shared_ptr<bool> dryRun_ {};
     // The ID of the WAF instance.
     // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the current WAF instance.
     // 

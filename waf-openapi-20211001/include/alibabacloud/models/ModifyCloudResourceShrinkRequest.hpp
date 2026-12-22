@@ -14,6 +14,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ModifyCloudResourceShrinkRequest& obj) { 
       DARABONBA_PTR_TO_JSON(CloudResourceId, cloudResourceId_);
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(Listen, listenShrink_);
       DARABONBA_PTR_TO_JSON(Redirect, redirectShrink_);
@@ -22,6 +23,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, ModifyCloudResourceShrinkRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CloudResourceId, cloudResourceId_);
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(Listen, listenShrink_);
       DARABONBA_PTR_FROM_JSON(Redirect, redirectShrink_);
@@ -40,12 +42,20 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->cloudResourceId_ == nullptr
-        && this->instanceId_ == nullptr && this->listenShrink_ == nullptr && this->redirectShrink_ == nullptr && this->regionId_ == nullptr && this->resourceManagerResourceGroupId_ == nullptr; };
+        && this->dryRun_ == nullptr && this->instanceId_ == nullptr && this->listenShrink_ == nullptr && this->redirectShrink_ == nullptr && this->regionId_ == nullptr
+        && this->resourceManagerResourceGroupId_ == nullptr; };
     // cloudResourceId Field Functions 
     bool hasCloudResourceId() const { return this->cloudResourceId_ != nullptr;};
     void deleteCloudResourceId() { this->cloudResourceId_ = nullptr;};
     inline string getCloudResourceId() const { DARABONBA_PTR_GET_DEFAULT(cloudResourceId_, "") };
     inline ModifyCloudResourceShrinkRequest& setCloudResourceId(string cloudResourceId) { DARABONBA_PTR_SET_VALUE(cloudResourceId_, cloudResourceId) };
+
+
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline ModifyCloudResourceShrinkRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
 
 
     // instanceId Field Functions 
@@ -88,6 +98,10 @@ namespace Models
     // 
     // > You can call the [CreateCloudResource](https://help.aliyun.com/document_detail/2839876.html) operation to add a resource and view the resource ID in the response.
     shared_ptr<string> cloudResourceId_ {};
+    // Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:
+    // - **true**: Initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+    // - **false**: Initiates a normal request. The specified operation is performed after the check succeeds.
+    shared_ptr<bool> dryRun_ {};
     // The ID of the WAF instance.
     // 
     // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.

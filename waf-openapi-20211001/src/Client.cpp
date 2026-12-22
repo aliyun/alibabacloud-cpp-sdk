@@ -505,6 +505,10 @@ CreateCloudResourceResponse Client::createCloudResourceWithOptions(const CreateC
   }
 
   json query = {};
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
+  }
+
   if (!!request.hasInstanceId()) {
     query["InstanceId"] = request.getInstanceId();
   }
@@ -650,6 +654,10 @@ CreateDefenseResourceResponse Client::createDefenseResourceWithOptions(const Cre
 
   if (!!request.hasDetail()) {
     query["Detail"] = request.getDetail();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasInstanceId()) {
@@ -990,6 +998,10 @@ CreateDomainResponse Client::createDomainWithOptions(const CreateDomainRequest &
 
   if (!!request.hasDomain()) {
     query["Domain"] = request.getDomain();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasInstanceId()) {
@@ -1880,6 +1892,10 @@ DeleteCloudResourceResponse Client::deleteCloudResourceWithOptions(const DeleteC
     query["CloudResourceId"] = request.getCloudResourceId();
   }
 
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
+  }
+
   if (!!request.hasInstanceId()) {
     query["InstanceId"] = request.getInstanceId();
   }
@@ -2000,6 +2016,10 @@ DeleteCloudResourceExtensionCertResponse Client::deleteCloudResourceExtensionCer
 DeleteDefenseResourceResponse Client::deleteDefenseResourceWithOptions(const DeleteDefenseResourceRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
+  }
+
   if (!!request.hasInstanceId()) {
     query["InstanceId"] = request.getInstanceId();
   }
@@ -2308,6 +2328,10 @@ DeleteDomainResponse Client::deleteDomainWithOptions(const DeleteDomainRequest &
 
   if (!!request.hasDomainId()) {
     query["DomainId"] = request.getDomainId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasInstanceId()) {
@@ -13922,6 +13946,10 @@ ModifyCloudResourceResponse Client::modifyCloudResourceWithOptions(const ModifyC
     query["CloudResourceId"] = request.getCloudResourceId();
   }
 
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
+  }
+
   if (!!request.hasInstanceId()) {
     query["InstanceId"] = request.getInstanceId();
   }
@@ -14266,6 +14294,10 @@ ModifyDefenseResourceXffResponse Client::modifyDefenseResourceXffWithOptions(con
 
   if (!!request.hasCustomHeaders()) {
     query["CustomHeaders"] = request.getCustomHeaders();
+  }
+
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
   }
 
   if (!!request.hasInstanceId()) {
@@ -14766,6 +14798,10 @@ ModifyDomainResponse Client::modifyDomainWithOptions(const ModifyDomainRequest &
 
   if (!!request.hasDomainId()) {
     query["DomainId"] = request.getDomainId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
   }
 
   if (!!request.hasInstanceId()) {
@@ -15773,7 +15809,7 @@ ModifyPauseProtectionStatusResponse Client::modifyPauseProtectionStatus(const Mo
 }
 
 /**
- * @summary Modifies the log delivery status of a protected object in Web Application Firewall (WAF).
+ * @summary Modifies the external log delivery status of a protected object.
  *
  * @param request ModifyResourceLogDeliveryStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15824,7 +15860,7 @@ ModifyResourceLogDeliveryStatusResponse Client::modifyResourceLogDeliveryStatusW
 }
 
 /**
- * @summary Modifies the log delivery status of a protected object in Web Application Firewall (WAF).
+ * @summary Modifies the external log delivery status of a protected object.
  *
  * @param request ModifyResourceLogDeliveryStatusRequest
  * @return ModifyResourceLogDeliveryStatusResponse

@@ -105,9 +105,9 @@ namespace Models
   protected:
     // The name of the certificate.
     shared_ptr<string> certName_ {};
-    // The content of the SM encryption certificate.
+    // The content of the SM certificate. The content must be in PEM format.
     shared_ptr<string> encryptCertificate_ {};
-    // The private key content of the SM encryption certificate.
+    // The private key content of the SM certificate. The content must be in PEM format.
     shared_ptr<string> encryptPrivateKey_ {};
     // Instance ID of the WAF instance.
     // 
@@ -123,9 +123,9 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The ID of the Alibaba Cloud resource group.
     shared_ptr<string> resourceManagerResourceGroupId_ {};
-    // The content of the SM signing certificate.
+    // The content of the signing certificate for the SM certificate. The content must be in PEM format.
     shared_ptr<string> signCertificate_ {};
-    // The private key content of the SM signing certificate.
+    // The private key content of the signing certificate for the SM certificate. The content must be in PEM format.
     shared_ptr<string> signPrivateKey_ {};
   };
 

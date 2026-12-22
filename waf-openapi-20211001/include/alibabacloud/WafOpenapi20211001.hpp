@@ -4393,7 +4393,7 @@ namespace WafOpenapi20211001
       Models::ModifyPauseProtectionStatusResponse modifyPauseProtectionStatus(const Models::ModifyPauseProtectionStatusRequest &request);
 
       /**
-       * @summary Modifies the log delivery status of a protected object in Web Application Firewall (WAF).
+       * @summary Modifies the external log delivery status of a protected object.
        *
        * @param request ModifyResourceLogDeliveryStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4402,7 +4402,7 @@ namespace WafOpenapi20211001
       Models::ModifyResourceLogDeliveryStatusResponse modifyResourceLogDeliveryStatusWithOptions(const Models::ModifyResourceLogDeliveryStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the log delivery status of a protected object in Web Application Firewall (WAF).
+       * @summary Modifies the external log delivery status of a protected object.
        *
        * @param request ModifyResourceLogDeliveryStatusRequest
        * @return ModifyResourceLogDeliveryStatusResponse

@@ -84,13 +84,12 @@ namespace Models
 
 
   protected:
-    // The name of the log delivery configuration.
+    // The name of the external log delivery configuration.
     // 
-    // > This parameter is required when you enable log delivery by setting **Status** to **true**.
+    // > If you enable external log delivery by setting **Status** to **true**, you must specify this parameter.
     shared_ptr<string> deliveryName_ {};
     // The ID of the WAF instance.
-    // 
-    // > Call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
+    // > You can call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the WAF instance.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
@@ -100,17 +99,17 @@ namespace Models
     // 
     // - **ap-southeast-1**: outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The protected object for which you want to modify the log delivery status.
+    // The protected object to be modified.
     // 
     // This parameter is required.
     shared_ptr<string> resource_ {};
     // The ID of the Alibaba Cloud resource group.
     shared_ptr<string> resourceManagerResourceGroupId_ {};
-    // Indicates whether to enable log delivery for the protected object. Valid values:
+    // The external log delivery status of the protected object. Valid values:
     // 
-    // - **true**: enables log delivery.
+    // - **true**: enabled
     // 
-    // - **false**: disables log delivery.
+    // - **false**: shutdown
     // 
     // This parameter is required.
     shared_ptr<bool> status_ {};

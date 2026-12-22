@@ -14,6 +14,7 @@ namespace Models
   class CreateCloudResourceShrinkRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const CreateCloudResourceShrinkRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(Listen, listenShrink_);
       DARABONBA_PTR_TO_JSON(OwnerUserId, ownerUserId_);
@@ -23,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Tag, tag_);
     };
     friend void from_json(const Darabonba::Json& j, CreateCloudResourceShrinkRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(Listen, listenShrink_);
       DARABONBA_PTR_FROM_JSON(OwnerUserId, ownerUserId_);
@@ -86,9 +88,16 @@ namespace Models
       shared_ptr<string> value_ {};
     };
 
-    virtual bool empty() const override { return this->instanceId_ == nullptr
-        && this->listenShrink_ == nullptr && this->ownerUserId_ == nullptr && this->redirectShrink_ == nullptr && this->regionId_ == nullptr && this->resourceManagerResourceGroupId_ == nullptr
-        && this->tag_ == nullptr; };
+    virtual bool empty() const override { return this->dryRun_ == nullptr
+        && this->instanceId_ == nullptr && this->listenShrink_ == nullptr && this->ownerUserId_ == nullptr && this->redirectShrink_ == nullptr && this->regionId_ == nullptr
+        && this->resourceManagerResourceGroupId_ == nullptr && this->tag_ == nullptr; };
+    // dryRun Field Functions 
+    bool hasDryRun() const { return this->dryRun_ != nullptr;};
+    void deleteDryRun() { this->dryRun_ = nullptr;};
+    inline bool getDryRun() const { DARABONBA_PTR_GET_DEFAULT(dryRun_, false) };
+    inline CreateCloudResourceShrinkRequest& setDryRun(bool dryRun) { DARABONBA_PTR_SET_VALUE(dryRun_, dryRun) };
+
+
     // instanceId Field Functions 
     bool hasInstanceId() const { return this->instanceId_ != nullptr;};
     void deleteInstanceId() { this->instanceId_ = nullptr;};
@@ -141,6 +150,10 @@ namespace Models
 
 
   protected:
+    // Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:
+    // - **true**: Initiates a dry run request to check whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+    // - **false**: Initiates a normal request. The specified operation is performed if the check succeeds.
+    shared_ptr<bool> dryRun_ {};
     // The ID of the WAF instance.
     // 
     // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.

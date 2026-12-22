@@ -66,21 +66,21 @@ namespace Models
 
 
   protected:
-    // The name of the log delivery configuration.
+    // The name of the external log delivery configuration.
     shared_ptr<string> deliveryName_ {};
-    // The type of log delivery destination for the protected object. Valid values:
+    // The external log delivery type for the protected object. Valid values:
     // 
-    // - **syslog**: logs are delivered to a syslog server.
+    // - **syslog**: delivers logs to a syslog service.
     // 
-    // - **kafka**: logs are delivered to a Kafka cluster.
+    // - **kafka**: delivers logs to a Kafka service.
     shared_ptr<string> deliveryType_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether log delivery is enabled for the protected object. Valid values:
+    // The external log delivery status of the protected object. Valid values:
     // 
-    // - **true**: Log delivery is enabled.
+    // - **true**: enabled
     // 
-    // - **false**: Log delivery is disabled.
+    // - **false**: shutdown
     shared_ptr<bool> status_ {};
   };
 

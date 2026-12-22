@@ -68,10 +68,11 @@ namespace Models
   protected:
     // The name of the Logstore in Simple Log Service.
     shared_ptr<string> logStoreName_ {};
+    // The name of the Simple Log Service project.
     shared_ptr<string> project_ {};
     // **[Deprecated]** This field is deprecated.
     shared_ptr<bool> projectName_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

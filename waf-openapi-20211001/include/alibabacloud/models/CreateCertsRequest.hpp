@@ -84,9 +84,9 @@ namespace Models
 
 
   protected:
-    // The content of the certificate file.
+    // The content of the certificate file. The content must be in PEM format.
     shared_ptr<string> certContent_ {};
-    // The content of the private key file for the certificate.
+    // The content of the private key file corresponding to the certificate. The content must be in PEM format.
     shared_ptr<string> certKey_ {};
     // The name of the certificate.
     shared_ptr<string> certName_ {};
