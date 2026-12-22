@@ -28,9 +28,12 @@ namespace Models
       DARABONBA_PTR_TO_JSON(GmtModified, gmtModified_);
       DARABONBA_PTR_TO_JSON(LastRequest, lastRequest_);
       DARABONBA_PTR_TO_JSON(MainUid, mainUid_);
+      DARABONBA_PTR_TO_JSON(NetworkMode, networkMode_);
       DARABONBA_PTR_TO_JSON(ObservationStale, observationStale_);
+      DARABONBA_PTR_TO_JSON(PublicAccessEnabled, publicAccessEnabled_);
       DARABONBA_PTR_TO_JSON(Ready, ready_);
       DARABONBA_PTR_TO_JSON(Region, region_);
+      DARABONBA_PTR_TO_JSON(SecurityGroupId, securityGroupId_);
       DARABONBA_PTR_TO_JSON(SessionId, sessionId_);
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(VSwitchId, vSwitchId_);
@@ -53,9 +56,12 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(GmtModified, gmtModified_);
       DARABONBA_PTR_FROM_JSON(LastRequest, lastRequest_);
       DARABONBA_PTR_FROM_JSON(MainUid, mainUid_);
+      DARABONBA_PTR_FROM_JSON(NetworkMode, networkMode_);
       DARABONBA_PTR_FROM_JSON(ObservationStale, observationStale_);
+      DARABONBA_PTR_FROM_JSON(PublicAccessEnabled, publicAccessEnabled_);
       DARABONBA_PTR_FROM_JSON(Ready, ready_);
       DARABONBA_PTR_FROM_JSON(Region, region_);
+      DARABONBA_PTR_FROM_JSON(SecurityGroupId, securityGroupId_);
       DARABONBA_PTR_FROM_JSON(SessionId, sessionId_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(VSwitchId, vSwitchId_);
@@ -120,11 +126,7 @@ namespace Models
 
 
     protected:
-      // The control action. Valid values:
-      // - DEPLOY
-      // - STOP
-      // - RESTART
-      // - DELETE
+      // The control action. Valid values: DEPLOY, STOP, RESTART, and DELETE.
       shared_ptr<string> action_ {};
       // The error code for the failure of the most recent user control request. If no error occurs, this parameter is empty.
       shared_ptr<string> errorCode_ {};
@@ -135,9 +137,9 @@ namespace Models
     virtual bool empty() const override { return this->agentId_ == nullptr
         && this->appId_ == nullptr && this->appName_ == nullptr && this->appUrl_ == nullptr && this->applicationExtraInfo_ == nullptr && this->applicationRevision_ == nullptr
         && this->availabilityErrorCode_ == nullptr && this->availabilityErrorMessage_ == nullptr && this->creatorName_ == nullptr && this->creatorUid_ == nullptr && this->description_ == nullptr
-        && this->gmtCreated_ == nullptr && this->gmtModified_ == nullptr && this->lastRequest_ == nullptr && this->mainUid_ == nullptr && this->observationStale_ == nullptr
-        && this->ready_ == nullptr && this->region_ == nullptr && this->sessionId_ == nullptr && this->status_ == nullptr && this->vSwitchId_ == nullptr
-        && this->vpcId_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->gmtCreated_ == nullptr && this->gmtModified_ == nullptr && this->lastRequest_ == nullptr && this->mainUid_ == nullptr && this->networkMode_ == nullptr
+        && this->observationStale_ == nullptr && this->publicAccessEnabled_ == nullptr && this->ready_ == nullptr && this->region_ == nullptr && this->securityGroupId_ == nullptr
+        && this->sessionId_ == nullptr && this->status_ == nullptr && this->vSwitchId_ == nullptr && this->vpcId_ == nullptr && this->workspaceId_ == nullptr; };
     // agentId Field Functions 
     bool hasAgentId() const { return this->agentId_ != nullptr;};
     void deleteAgentId() { this->agentId_ = nullptr;};
@@ -245,11 +247,25 @@ namespace Models
     inline DataAgentApplication& setMainUid(string mainUid) { DARABONBA_PTR_SET_VALUE(mainUid_, mainUid) };
 
 
+    // networkMode Field Functions 
+    bool hasNetworkMode() const { return this->networkMode_ != nullptr;};
+    void deleteNetworkMode() { this->networkMode_ = nullptr;};
+    inline string getNetworkMode() const { DARABONBA_PTR_GET_DEFAULT(networkMode_, "") };
+    inline DataAgentApplication& setNetworkMode(string networkMode) { DARABONBA_PTR_SET_VALUE(networkMode_, networkMode) };
+
+
     // observationStale Field Functions 
     bool hasObservationStale() const { return this->observationStale_ != nullptr;};
     void deleteObservationStale() { this->observationStale_ = nullptr;};
     inline bool getObservationStale() const { DARABONBA_PTR_GET_DEFAULT(observationStale_, false) };
     inline DataAgentApplication& setObservationStale(bool observationStale) { DARABONBA_PTR_SET_VALUE(observationStale_, observationStale) };
+
+
+    // publicAccessEnabled Field Functions 
+    bool hasPublicAccessEnabled() const { return this->publicAccessEnabled_ != nullptr;};
+    void deletePublicAccessEnabled() { this->publicAccessEnabled_ = nullptr;};
+    inline bool getPublicAccessEnabled() const { DARABONBA_PTR_GET_DEFAULT(publicAccessEnabled_, false) };
+    inline DataAgentApplication& setPublicAccessEnabled(bool publicAccessEnabled) { DARABONBA_PTR_SET_VALUE(publicAccessEnabled_, publicAccessEnabled) };
 
 
     // ready Field Functions 
@@ -264,6 +280,13 @@ namespace Models
     void deleteRegion() { this->region_ = nullptr;};
     inline string getRegion() const { DARABONBA_PTR_GET_DEFAULT(region_, "") };
     inline DataAgentApplication& setRegion(string region) { DARABONBA_PTR_SET_VALUE(region_, region) };
+
+
+    // securityGroupId Field Functions 
+    bool hasSecurityGroupId() const { return this->securityGroupId_ != nullptr;};
+    void deleteSecurityGroupId() { this->securityGroupId_ = nullptr;};
+    inline string getSecurityGroupId() const { DARABONBA_PTR_GET_DEFAULT(securityGroupId_, "") };
+    inline DataAgentApplication& setSecurityGroupId(string securityGroupId) { DARABONBA_PTR_SET_VALUE(securityGroupId_, securityGroupId) };
 
 
     // sessionId Field Functions 
@@ -304,15 +327,15 @@ namespace Models
   protected:
     // The ID of the currently associated Data Agent.
     shared_ptr<string> agentId_ {};
-    // The stable identifier of the application.
+    // The stable ID of the application.
     shared_ptr<string> appId_ {};
     // The name of the application.
     shared_ptr<string> appName_ {};
-    // The access URL of the application. This URL is generated and returned as-is by RM when the deployment snapshot ready=true, and is not filtered again based on Status or ObservationStale. If not provided, this parameter is empty or omitted.
+    // The access URL of the application. The URL is generated and returned as-is by the RM when the deployment snapshot ready=true, and is not filtered again by Status or ObservationStale. If not provided, it is empty or omitted.
     shared_ptr<string> appUrl_ {};
     // The extended information of the application.
     shared_ptr<string> applicationExtraInfo_ {};
-    // The control revision number of the application. The initial value is 0. This number increments after a control request is accepted and can be passed as ExpectedRevision.
+    // The control revision number of the application. The initial value is 0. The value increments after a control request is accepted and can be passed as ExpectedRevision.
     shared_ptr<int64_t> applicationRevision_ {};
     // The error code for the current service unavailability, which is expressed separately from the error code of the most recent control request. If no error occurs, this parameter is empty.
     shared_ptr<string> availabilityErrorCode_ {};
@@ -326,37 +349,27 @@ namespace Models
     shared_ptr<string> description_ {};
     // The time when the application was created.
     shared_ptr<string> gmtCreated_ {};
-    // The time when the application was last modified.
+    // The time when the application was modified.
     shared_ptr<string> gmtModified_ {};
     // The most recent user control request. If no control request has been made, this parameter is empty.
     shared_ptr<DataAgentApplication::LastRequest> lastRequest_ {};
     // The UID of the Alibaba Cloud account.
     shared_ptr<string> mainUid_ {};
-    // Specifies whether the runtime or service observation is missing or stale. If this parameter is set to true, the availability information may be outdated.
+    // The network interface mode of the currently running instance.
+    shared_ptr<string> networkMode_ {};
+    // Indicates whether the runtime or service observation is missing or stale. If this parameter is set to true, the availability information may be outdated.
     shared_ptr<bool> observationStale_ {};
-    // Specifies whether the current platform service is available. This does not indicate whether the most recent control request succeeded or whether the business components are healthy.
+    // Specifies whether public network access is enabled for the application. A value of true indicates that public network access is expected to be enabled, and a value of false indicates that it is disabled. This does not indicate that public network access is available.
+    shared_ptr<bool> publicAccessEnabled_ {};
+    // The availability of the current platform service. This does not indicate whether the most recent control request succeeded or whether the business components are healthy.
     shared_ptr<bool> ready_ {};
     // The region.
     shared_ptr<string> region_ {};
+    // The ID of the tenant security group actually bound to the currently running dual-ENI instance, including the tenant security group managed by the RM. If the instance has a single ENI, no running instance exists, or the snapshot does not record this ID, this parameter is empty.
+    shared_ptr<string> securityGroupId_ {};
     // The ID of the current or most recently associated session.
     shared_ptr<string> sessionId_ {};
-    // The status of the application. Valid values:
-    // - REGISTERED
-    // - PREPARING
-    // - WAITING_AGREEMENT: Indicates that the system is waiting for the owner of the target workspace to sign a valid agreement. The original deployment or restart request is still being executed. After the agreement is signed, RM automatically resumes the original request.
-    // - SEALING
-    // - REVIEWING
-    // - DEPLOYING
-    // - DEPLOYED
-    // - DEPLOY_FAILED
-    // - STOPPING
-    // - STOPPED
-    // - STOP_FAILED
-    // - RECOVERING
-    // - UNAVAILABLE
-    // - DELETING
-    // - DELETE_FAILED
-    // - DELETED: The logical deletion terminal state. The application no longer appears in List or Describe operations.
+    // The status of the application. Valid values: REGISTERED, PREPARING, WAITING_AGREEMENT, SEALING, REVIEWING, DEPLOYING, DEPLOYED, DEPLOY_FAILED, STOPPING, STOPPED, STOP_FAILED, RECOVERING, UNAVAILABLE, DELETING, DELETE_FAILED, and DELETED. WAITING_AGREEMENT indicates that the system is waiting for the owner of the target workspace to sign a valid agreement, the original deployment or restart request is still being executed, and the resource manager (RM) automatically resumes the original request after the agreement is signed. DELETED is the final state of logical deletion and no longer appears in List or Describe operations.
     shared_ptr<string> status_ {};
     // The ID of the vSwitch used for the actual deployment of the currently running application. If no resources are currently running, this parameter is empty.
     shared_ptr<string> vSwitchId_ {};

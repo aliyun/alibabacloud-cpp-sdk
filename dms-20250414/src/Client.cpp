@@ -2564,6 +2564,62 @@ DescribeDataAgentThemeResponse Client::describeDataAgentTheme(const DescribeData
 }
 
 /**
+ * @summary Queries the computed data permissions of a specified user for administrators, including the default data access policy, table permissions, and row and column permissions.
+ *
+ * @param tmpReq DescribeDataAgentUserPermissionsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeDataAgentUserPermissionsResponse
+ */
+DescribeDataAgentUserPermissionsResponse Client::describeDataAgentUserPermissionsWithOptions(const DescribeDataAgentUserPermissionsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  DescribeDataAgentUserPermissionsShrinkRequest request = DescribeDataAgentUserPermissionsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasDatabaseScopes()) {
+    request.setDatabaseScopesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getDatabaseScopes(), "DatabaseScopes", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasDatabaseScopesShrink()) {
+    query["DatabaseScopes"] = request.getDatabaseScopesShrink();
+  }
+
+  if (!!request.hasUserKey()) {
+    query["UserKey"] = request.getUserKey();
+  }
+
+  if (!!request.hasWorkspaceId()) {
+    query["WorkspaceId"] = request.getWorkspaceId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeDataAgentUserPermissions"},
+    {"version" , "2025-04-14"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeDataAgentUserPermissionsResponse>();
+}
+
+/**
+ * @summary Queries the computed data permissions of a specified user for administrators, including the default data access policy, table permissions, and row and column permissions.
+ *
+ * @param request DescribeDataAgentUserPermissionsRequest
+ * @return DescribeDataAgentUserPermissionsResponse
+ */
+DescribeDataAgentUserPermissionsResponse Client::describeDataAgentUserPermissions(const DescribeDataAgentUserPermissionsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeDataAgentUserPermissionsWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the details of a specific document.
  *
  * @param request DescribeDocumentRequest

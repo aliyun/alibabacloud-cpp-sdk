@@ -192,6 +192,10 @@
 #include <alibabacloud/models/DescribeDataAgentThemeRequest.hpp>
 #include <alibabacloud/models/DescribeDataAgentThemeResponseBody.hpp>
 #include <alibabacloud/models/DescribeDataAgentThemeResponse.hpp>
+#include <alibabacloud/models/DescribeDataAgentUserPermissionsRequest.hpp>
+#include <alibabacloud/models/DescribeDataAgentUserPermissionsShrinkRequest.hpp>
+#include <alibabacloud/models/DescribeDataAgentUserPermissionsResponseBody.hpp>
+#include <alibabacloud/models/DescribeDataAgentUserPermissionsResponse.hpp>
 #include <alibabacloud/models/DescribeDocumentRequest.hpp>
 #include <alibabacloud/models/DescribeDocumentResponseBody.hpp>
 #include <alibabacloud/models/DescribeDocumentResponse.hpp>

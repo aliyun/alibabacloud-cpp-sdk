@@ -773,6 +773,23 @@ namespace Dms20250414
       Models::DescribeDataAgentThemeResponse describeDataAgentTheme(const Models::DescribeDataAgentThemeRequest &request);
 
       /**
+       * @summary Queries the computed data permissions of a specified user for administrators, including the default data access policy, table permissions, and row and column permissions.
+       *
+       * @param tmpReq DescribeDataAgentUserPermissionsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeDataAgentUserPermissionsResponse
+       */
+      Models::DescribeDataAgentUserPermissionsResponse describeDataAgentUserPermissionsWithOptions(const Models::DescribeDataAgentUserPermissionsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the computed data permissions of a specified user for administrators, including the default data access policy, table permissions, and row and column permissions.
+       *
+       * @param request DescribeDataAgentUserPermissionsRequest
+       * @return DescribeDataAgentUserPermissionsResponse
+       */
+      Models::DescribeDataAgentUserPermissionsResponse describeDataAgentUserPermissions(const Models::DescribeDataAgentUserPermissionsRequest &request);
+
+      /**
        * @summary Retrieves the details of a specific document.
        *
        * @param request DescribeDocumentRequest

@@ -15,7 +15,6 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const AgenticDatabaseObject& obj) { 
       DARABONBA_PTR_TO_JSON(DatabaseQualifiedName, databaseQualifiedName_);
       DARABONBA_PTR_TO_JSON(DatabaseUuid, databaseUuid_);
-      DARABONBA_PTR_TO_JSON(DdlSql, ddlSql_);
       DARABONBA_PTR_TO_JSON(ObjectName, objectName_);
       DARABONBA_PTR_TO_JSON(ObjectQualifiedName, objectQualifiedName_);
       DARABONBA_PTR_TO_JSON(ObjectType, objectType_);
@@ -23,7 +22,6 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, AgenticDatabaseObject& obj) { 
       DARABONBA_PTR_FROM_JSON(DatabaseQualifiedName, databaseQualifiedName_);
       DARABONBA_PTR_FROM_JSON(DatabaseUuid, databaseUuid_);
-      DARABONBA_PTR_FROM_JSON(DdlSql, ddlSql_);
       DARABONBA_PTR_FROM_JSON(ObjectName, objectName_);
       DARABONBA_PTR_FROM_JSON(ObjectQualifiedName, objectQualifiedName_);
       DARABONBA_PTR_FROM_JSON(ObjectType, objectType_);
@@ -40,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->databaseQualifiedName_ == nullptr
-        && this->databaseUuid_ == nullptr && this->ddlSql_ == nullptr && this->objectName_ == nullptr && this->objectQualifiedName_ == nullptr && this->objectType_ == nullptr; };
+        && this->databaseUuid_ == nullptr && this->objectName_ == nullptr && this->objectQualifiedName_ == nullptr && this->objectType_ == nullptr; };
     // databaseQualifiedName Field Functions 
     bool hasDatabaseQualifiedName() const { return this->databaseQualifiedName_ != nullptr;};
     void deleteDatabaseQualifiedName() { this->databaseQualifiedName_ = nullptr;};
@@ -53,13 +51,6 @@ namespace Models
     void deleteDatabaseUuid() { this->databaseUuid_ = nullptr;};
     inline string getDatabaseUuid() const { DARABONBA_PTR_GET_DEFAULT(databaseUuid_, "") };
     inline AgenticDatabaseObject& setDatabaseUuid(string databaseUuid) { DARABONBA_PTR_SET_VALUE(databaseUuid_, databaseUuid) };
-
-
-    // ddlSql Field Functions 
-    bool hasDdlSql() const { return this->ddlSql_ != nullptr;};
-    void deleteDdlSql() { this->ddlSql_ = nullptr;};
-    inline string getDdlSql() const { DARABONBA_PTR_GET_DEFAULT(ddlSql_, "") };
-    inline AgenticDatabaseObject& setDdlSql(string ddlSql) { DARABONBA_PTR_SET_VALUE(ddlSql_, ddlSql) };
 
 
     // objectName Field Functions 
@@ -86,7 +77,6 @@ namespace Models
   protected:
     shared_ptr<string> databaseQualifiedName_ {};
     shared_ptr<string> databaseUuid_ {};
-    shared_ptr<string> ddlSql_ {};
     shared_ptr<string> objectName_ {};
     shared_ptr<string> objectQualifiedName_ {};
     shared_ptr<string> objectType_ {};
