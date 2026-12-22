@@ -1,0 +1,77 @@
+// This file is auto-generated, don't edit it. Thanks.
+#ifndef ALIBABACLOUD_MODELS_DESCRIBEINSTANCEINFOREQUEST_HPP_
+#define ALIBABACLOUD_MODELS_DESCRIBEINSTANCEINFOREQUEST_HPP_
+#include <darabonba/Core.hpp>
+using namespace std;
+using json = nlohmann::json;
+namespace AlibabaCloud
+{
+namespace WafOpenapi20190910
+{
+namespace Models
+{
+  class DescribeInstanceInfoRequest : public Darabonba::Model {
+  public:
+    friend void to_json(Darabonba::Json& j, const DescribeInstanceInfoRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
+      DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_PTR_TO_JSON(ResourceGroupId, resourceGroupId_);
+    };
+    friend void from_json(const Darabonba::Json& j, DescribeInstanceInfoRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
+      DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_PTR_FROM_JSON(ResourceGroupId, resourceGroupId_);
+    };
+    DescribeInstanceInfoRequest() = default ;
+    DescribeInstanceInfoRequest(const DescribeInstanceInfoRequest &) = default ;
+    DescribeInstanceInfoRequest(DescribeInstanceInfoRequest &&) = default ;
+    DescribeInstanceInfoRequest(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~DescribeInstanceInfoRequest() = default ;
+    DescribeInstanceInfoRequest& operator=(const DescribeInstanceInfoRequest &) = default ;
+    DescribeInstanceInfoRequest& operator=(DescribeInstanceInfoRequest &&) = default ;
+    virtual void validate() const override {
+    };
+    virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+    virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+    virtual bool empty() const override { return this->instanceId_ == nullptr
+        && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr; };
+    // instanceId Field Functions 
+    bool hasInstanceId() const { return this->instanceId_ != nullptr;};
+    void deleteInstanceId() { this->instanceId_ = nullptr;};
+    inline string getInstanceId() const { DARABONBA_PTR_GET_DEFAULT(instanceId_, "") };
+    inline DescribeInstanceInfoRequest& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
+
+
+    // regionId Field Functions 
+    bool hasRegionId() const { return this->regionId_ != nullptr;};
+    void deleteRegionId() { this->regionId_ = nullptr;};
+    inline string getRegionId() const { DARABONBA_PTR_GET_DEFAULT(regionId_, "") };
+    inline DescribeInstanceInfoRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
+
+
+    // resourceGroupId Field Functions 
+    bool hasResourceGroupId() const { return this->resourceGroupId_ != nullptr;};
+    void deleteResourceGroupId() { this->resourceGroupId_ = nullptr;};
+    inline string getResourceGroupId() const { DARABONBA_PTR_GET_DEFAULT(resourceGroupId_, "") };
+    inline DescribeInstanceInfoRequest& setResourceGroupId(string resourceGroupId) { DARABONBA_PTR_SET_VALUE(resourceGroupId_, resourceGroupId) };
+
+
+  protected:
+    // The ID of the WAF instance to query.
+    // 
+    // If you do not specify this parameter, the information about all WAF instances in the Chinese mainland or outside the Chinese mainland is queried.
+    shared_ptr<string> instanceId_ {};
+    // The region where the WAF instance resides. Valid values:
+    // 
+    // - **cn-hangzhou**: the Chinese mainland.
+    // 
+    // - **ap-southeast-1**: outside the Chinese mainland.
+    shared_ptr<string> regionId_ {};
+    // The ID of the resource group to which the WAF instance belongs in Resource Management. If you do not specify this parameter, the default resource group is used.
+    shared_ptr<string> resourceGroupId_ {};
+  };
+
+  } // namespace Models
+} // namespace AlibabaCloud
+} // namespace WafOpenapi20190910
+#endif
