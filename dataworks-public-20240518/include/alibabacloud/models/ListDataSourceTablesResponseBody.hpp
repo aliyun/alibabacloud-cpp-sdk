@@ -104,8 +104,11 @@ namespace Models
 
 
       protected:
+        // The database name.
         shared_ptr<string> database_ {};
+        // The schema name.
         shared_ptr<string> schema_ {};
+        // The table name.
         shared_ptr<string> table_ {};
       };
 
@@ -142,9 +145,13 @@ namespace Models
 
 
     protected:
+      // The list of tables in the data source.
       shared_ptr<vector<PagingInfo::DataSourceTables>> dataSourceTables_ {};
+      // The page number.
       shared_ptr<int64_t> pageNumber_ {};
+      // The number of entries returned per page.
       shared_ptr<int64_t> pageSize_ {};
+      // The total number of entries. Some data source types do not return the total number of entries.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -167,7 +174,9 @@ namespace Models
 
 
   protected:
+    // The pagination information.
     shared_ptr<ListDataSourceTablesResponseBody::PagingInfo> pagingInfo_ {};
+    // The request ID. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

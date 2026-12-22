@@ -101,7 +101,9 @@ namespace Models
 
 
       protected:
+        // The name of the property.
         shared_ptr<string> key_ {};
+        // The value of the property.
         shared_ptr<string> value_ {};
       };
 
@@ -179,11 +181,21 @@ namespace Models
 
 
       protected:
+        // The comment of the column.
         shared_ptr<string> comment_ {};
+        // The data type of the column.
         shared_ptr<string> dataType_ {};
+        // The name of the column.
         shared_ptr<string> name_ {};
+        // Indicates whether the column is nullable.
         shared_ptr<bool> nullable_ {};
+        // Indicates whether the column is a partition key column. Valid values:
+        // - true: Yes.
+        // - false: No.
         shared_ptr<bool> partitionKey_ {};
+        // Indicates whether the column is a primary key column. Valid values:
+        // - true: Yes.
+        // - false: No.
         shared_ptr<bool> primaryKey_ {};
       };
 
@@ -244,12 +256,21 @@ namespace Models
 
 
     protected:
+      // The column information.
       shared_ptr<vector<DataSourceTables::Columns>> columns_ {};
+      // The comment of the table.
       shared_ptr<string> comment_ {};
+      // The name of the database.
       shared_ptr<string> database_ {};
+      // Indicates whether the table exists. Valid values:
+      // - true: The table exists.
+      // - false: The table does not exist.
       shared_ptr<string> exist_ {};
+      // The properties of the table.
       shared_ptr<vector<DataSourceTables::Properties>> properties_ {};
+      // The name of the schema.
       shared_ptr<string> schema_ {};
+      // The name of the table.
       shared_ptr<string> table_ {};
     };
 
@@ -272,7 +293,9 @@ namespace Models
 
 
   protected:
+    // The list of tables in the data source.
     shared_ptr<vector<BatchGetDataSourceTablesResponseBody::DataSourceTables>> dataSourceTables_ {};
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

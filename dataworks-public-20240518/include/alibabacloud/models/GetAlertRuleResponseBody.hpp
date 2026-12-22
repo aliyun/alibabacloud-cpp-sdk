@@ -206,7 +206,7 @@ namespace Models
 
 
           protected:
-            // The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
+            // The time for triggering an unfinished-instance alert, in hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
             shared_ptr<string> unFinishedTime_ {};
           };
 
@@ -280,9 +280,9 @@ namespace Models
 
 
           protected:
-            // The fluctuation percentage of the task-to-instance transfer. Valid values: 1 to 100.
+            // The percentage of the task-to-instance transfer count fluctuation. Valid values: 1 to 100.
             shared_ptr<int32_t> percentage_ {};
-            // The fluctuation type of the task-to-instance transfer. Valid values:
+            // The type of the task-to-instance transfer count fluctuation. Valid values:
             // - abs: absolute value
             // - increase: increase
             // - decrease: decrease
@@ -317,7 +317,7 @@ namespace Models
 
 
           protected:
-            // The percentage of error instances. Valid values: 1 to 100.
+            // The percentage of failed instances. Valid values: 1 to 100.
             shared_ptr<int32_t> percentage_ {};
           };
 
@@ -349,7 +349,7 @@ namespace Models
 
 
           protected:
-            // The number of error instances. Valid values: 1 to 10000.
+            // The number of failed instances. Valid values: 1 to 10000.
             shared_ptr<int32_t> count_ {};
           };
 
@@ -393,7 +393,7 @@ namespace Models
 
 
           protected:
-            // Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.
+            // Specifies whether to trigger an alert when an offline task is automatically rerun due to a failure.
             shared_ptr<bool> autoRerunAlertEnabled_ {};
             // The IDs of the real-time computing tasks to monitor.
             shared_ptr<vector<int64_t>> streamTaskIds_ {};
@@ -458,7 +458,7 @@ namespace Models
             protected:
               // The cycle ID. Valid values: 1 to 288.
               shared_ptr<int32_t> cycleId_ {};
-              // The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
+              // The timeout period. The time is specified in the hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
               shared_ptr<string> time_ {};
             };
 
@@ -544,7 +544,7 @@ namespace Models
 
 
         protected:
-          // The settings for alerts when a cycle has not finished.
+          // The alert configuration for unfinished cycles.
           shared_ptr<Extension::CycleUnfinished> cycleUnfinished_ {};
           // The error alert configuration.
           shared_ptr<Extension::Error> error_ {};
@@ -552,11 +552,11 @@ namespace Models
           shared_ptr<Extension::InstanceErrorCount> instanceErrorCount_ {};
           // The instance error percentage alert configuration.
           shared_ptr<Extension::InstanceErrorPercentage> instanceErrorPercentage_ {};
-          // The task-to-instance transfer fluctuation alert configuration.
+          // The task-to-instance transfer count fluctuation alert configuration.
           shared_ptr<Extension::InstanceTransferFluctuate> instanceTransferFluctuate_ {};
           // The timeout alert configuration.
           shared_ptr<Extension::Timeout> timeout_ {};
-          // The settings for alerts when an instance has not finished.
+          // The alert configuration for unfinished instances.
           shared_ptr<Extension::UnFinished> unFinished_ {};
         };
 
@@ -588,24 +588,24 @@ namespace Models
 
 
       protected:
-        // The extension information. This parameter is required for some trigger conditions.
+        // The extension information. This parameter is required for specific trigger conditions.
         shared_ptr<TriggerCondition::Extension> extension_ {};
         // The monitored object.
         shared_ptr<TriggerCondition::Target> target_ {};
         // The type of the trigger condition. Valid values:
-        // - Finished: the instance is completed
-        // - UnFinished: the instance is not completed
-        // - Error: an error occurs on the instance
-        // - CycleUnfinished: the instance cycle is not completed
-        // - Timeout: the instance times out
-        // - InstanceTransferComplete: the task-to-instance transfer is completed
-        // - InstanceTransferFluctuate: the number of instances fluctuates
-        // - ExhaustedError: an error still occurs after automatic reruns
-        // - InstanceKeyword: the error instance contains a keyword
-        // - InstanceErrorCount: the number of error instances
-        // - InstanceErrorPercentage: the proportion of error instances 
-        // - ResourceGroupPercentage: the resource group utilization rate
-        // - ResourceGroupWaitCount: the number of instances waiting for resources in the resource group
+        // - Finished: instance completed
+        // - UnFinished: instance not completed
+        // - Error: instance failed
+        // - CycleUnfinished: instance cycle not completed
+        // - Timeout: instance timeout
+        // - InstanceTransferComplete: task-to-instance transfer completed
+        // - InstanceTransferFluctuate: instance count fluctuation
+        // - ExhaustedError: error persists after automatic reruns
+        // - InstanceKeyword: failed instance contains a keyword
+        // - InstanceErrorCount: number of failed instances
+        // - InstanceErrorPercentage: percentage of failed instances
+        // - ResourceGroupPercentage: resource group utilization rate
+        // - ResourceGroupWaitCount: number of instances waiting for resources in the resource group
         shared_ptr<string> type_ {};
       };
 
@@ -687,13 +687,13 @@ namespace Models
 
 
         protected:
-          // The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to {"atAll":true} to mention all members.
+          // The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to {"atAll":true} to notify all members.
           shared_ptr<string> extension_ {};
           // The alert recipient type. Valid values:
           // - AliUid: Alibaba Cloud UID
           // - ShiftSchedule: shift schedule
-          // - TaskOwner: node owner, applicable to custom alerting and event alerting
-          // - Owner: owner, applicable to baseline alerting
+          // - TaskOwner: task owner, applicable to custom alerts and event alerts
+          // - Owner: owner, applicable to baseline alerts
           // - WebhookUrl: custom webhook URL
           // - DingdingUrl: DingTalk webhook URL
           // - FeishuUrl: Lark webhook URL
@@ -756,13 +756,13 @@ namespace Models
         shared_ptr<vector<string>> channels_ {};
         // The alert interval, in minutes. Valid values: 5 to 10000.
         shared_ptr<int32_t> intervalInMinutes_ {};
-        // The maximum number of alerts per calendar day. Valid values: 1 to 10000.
+        // The maximum number of alerts that can be triggered within a calendar day. Valid values: 1 to 10000.
         shared_ptr<int32_t> maximum_ {};
         // The alert recipients.
         shared_ptr<vector<Notification::Receivers>> receivers_ {};
-        // The end time of the alert silence period, in the 24-hour format `HH:mm`.
+        // The end time of the alert silence period, in 24-hour `HH:mm` format.
         shared_ptr<string> silenceEndTime_ {};
-        // The start time of the alert silence period, in the 24-hour format `HH:mm`.
+        // The start time of the alert silence period, in 24-hour `HH:mm` format.
         shared_ptr<string> silenceStartTime_ {};
       };
 
@@ -825,7 +825,7 @@ namespace Models
       shared_ptr<AlertRule::Notification> notification_ {};
       // The Alibaba Cloud UID of the owner of the custom rule.
       shared_ptr<string> owner_ {};
-      // The conditions that trigger the alert.
+      // The condition that triggers the alert.
       shared_ptr<AlertRule::TriggerCondition> triggerCondition_ {};
     };
 

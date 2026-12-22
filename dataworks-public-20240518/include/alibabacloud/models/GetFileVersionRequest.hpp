@@ -74,7 +74,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> fileVersion_ {};
-    // The DataWorks workspace ID. To find it, click the wrench icon in the upper-right corner of the page and open the workspace management page.
+    // The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner to go to the storage management page and view the ID.
     shared_ptr<int64_t> projectId_ {};
     // The unique identifier of the DataWorks workspace. It is the English identifier displayed when you switch workspaces at the top of the DataStudio page.
     // 

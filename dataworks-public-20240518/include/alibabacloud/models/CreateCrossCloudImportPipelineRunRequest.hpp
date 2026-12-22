@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The release note.
+    // The release notes.
     shared_ptr<string> description_ {};
     // The name of the release package.
     // 

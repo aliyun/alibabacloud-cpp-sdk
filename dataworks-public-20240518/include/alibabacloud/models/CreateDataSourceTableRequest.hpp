@@ -66,12 +66,20 @@ namespace Models
 
 
   protected:
+    // The ID of the data source.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> dataSourceId_ {};
+    // The DDL statement for creating the table.
+    // 
     // This parameter is required.
     shared_ptr<string> ddl_ {};
+    // The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace configuration page to obtain the workspace ID.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
+    // The unique identifier of the resource group.
+    // 
     // This parameter is required.
     shared_ptr<string> resourceGroupId_ {};
   };

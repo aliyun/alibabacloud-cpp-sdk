@@ -3,6 +3,7 @@
 #define ALIBABACLOUD_MODELS_CREATEAGENTREQUEST_HPP_
 #include <darabonba/Core.hpp>
 #include <vector>
+#include <map>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -17,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CallableAgents, callableAgents_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(DisplayName, displayName_);
+      DARABONBA_PTR_TO_JSON(EnvVars, envVars_);
       DARABONBA_PTR_TO_JSON(ExpertSuites, expertSuites_);
       DARABONBA_PTR_TO_JSON(InitialConfigOptions, initialConfigOptions_);
       DARABONBA_ANY_TO_JSON(Metadata, metadata_);
@@ -33,6 +35,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CallableAgents, callableAgents_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(DisplayName, displayName_);
+      DARABONBA_PTR_FROM_JSON(EnvVars, envVars_);
       DARABONBA_PTR_FROM_JSON(ExpertSuites, expertSuites_);
       DARABONBA_PTR_FROM_JSON(InitialConfigOptions, initialConfigOptions_);
       DARABONBA_ANY_FROM_JSON(Metadata, metadata_);
@@ -177,7 +180,7 @@ namespace Models
       shared_ptr<string> kind_ {};
       // The list of selected MCP tool names. If omitted or an empty array, no filtering by tool name is applied. Each item must be a tool name that actually exists in the target service.
       shared_ptr<vector<string>> mcpItems_ {};
-      // The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to reference and that has an available published version.
+      // The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to invoke and that has an active published version.
       shared_ptr<string> mcpServerName_ {};
       // A reserved field for the legacy model. Specifying Name alone does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.
       shared_ptr<string> name_ {};
@@ -414,9 +417,9 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->callableAgents_ == nullptr
-        && this->description_ == nullptr && this->displayName_ == nullptr && this->expertSuites_ == nullptr && this->initialConfigOptions_ == nullptr && this->metadata_ == nullptr
-        && this->model_ == nullptr && this->name_ == nullptr && this->publishImmediately_ == nullptr && this->skills_ == nullptr && this->systemPrompt_ == nullptr
-        && this->tools_ == nullptr && this->visibility_ == nullptr && this->visibilityScope_ == nullptr; };
+        && this->description_ == nullptr && this->displayName_ == nullptr && this->envVars_ == nullptr && this->expertSuites_ == nullptr && this->initialConfigOptions_ == nullptr
+        && this->metadata_ == nullptr && this->model_ == nullptr && this->name_ == nullptr && this->publishImmediately_ == nullptr && this->skills_ == nullptr
+        && this->systemPrompt_ == nullptr && this->tools_ == nullptr && this->visibility_ == nullptr && this->visibilityScope_ == nullptr; };
     // callableAgents Field Functions 
     bool hasCallableAgents() const { return this->callableAgents_ != nullptr;};
     void deleteCallableAgents() { this->callableAgents_ = nullptr;};
@@ -438,6 +441,15 @@ namespace Models
     void deleteDisplayName() { this->displayName_ = nullptr;};
     inline string getDisplayName() const { DARABONBA_PTR_GET_DEFAULT(displayName_, "") };
     inline CreateAgentRequest& setDisplayName(string displayName) { DARABONBA_PTR_SET_VALUE(displayName_, displayName) };
+
+
+    // envVars Field Functions 
+    bool hasEnvVars() const { return this->envVars_ != nullptr;};
+    void deleteEnvVars() { this->envVars_ = nullptr;};
+    inline const map<string, string> & getEnvVars() const { DARABONBA_PTR_GET_CONST(envVars_, map<string, string>) };
+    inline map<string, string> getEnvVars() { DARABONBA_PTR_GET(envVars_, map<string, string>) };
+    inline CreateAgentRequest& setEnvVars(const map<string, string> & envVars) { DARABONBA_PTR_SET_VALUE(envVars_, envVars) };
+    inline CreateAgentRequest& setEnvVars(map<string, string> && envVars) { DARABONBA_PTR_SET_RVALUE(envVars_, envVars) };
 
 
     // expertSuites Field Functions 
@@ -532,12 +544,14 @@ namespace Models
 
 
   protected:
-    // The list of sub-agents that this agent can call.
+    // The list of child agents that can be called by this agent.
     shared_ptr<vector<CreateAgentRequest::CallableAgents>> callableAgents_ {};
     // The description of the agent.
     shared_ptr<string> description_ {};
     // The display name of the agent.
     shared_ptr<string> displayName_ {};
+    // The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+    shared_ptr<map<string, string>> envVars_ {};
     // The list of expert suite references.
     shared_ptr<vector<CreateAgentRequest::ExpertSuites>> expertSuites_ {};
     // Saves the default model, execution mode, and reasoning effort for the agent. Each field is independently optional. When passed together with the legacy Model, the fields filled in this object override the corresponding legacy values.

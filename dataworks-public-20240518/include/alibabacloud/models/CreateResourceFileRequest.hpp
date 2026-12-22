@@ -152,7 +152,10 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> fileName_ {};
-    // The code type of the file. The code format depends on the file type. For more information, see DataWorks node types. To query the code type, call `ListFileType`.
+    // The code type of the file.
+    // 
+    // The code varies based on the file type. For more information, see [DataWorks node collection](https://help.aliyun.com/document_detail/600169.html).
+    // You can also call the [ListFileType](https://help.aliyun.com/document_detail/212428.html) operation to query the code type of the file.
     // 
     // This parameter is required.
     shared_ptr<int32_t> fileType_ {};

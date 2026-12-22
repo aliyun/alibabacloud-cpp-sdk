@@ -264,7 +264,7 @@ namespace Models
   protected:
     // The paginated query results for the tag list.
     shared_ptr<ListDataAssetTagsResponseBody::PagingInfo> pagingInfo_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

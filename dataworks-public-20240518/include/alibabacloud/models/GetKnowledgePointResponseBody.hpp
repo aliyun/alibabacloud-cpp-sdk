@@ -175,7 +175,7 @@ namespace Models
 
 
       protected:
-        // The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+        // The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
         shared_ptr<string> content_ {};
         // The download information of the uploaded original document explicitly associated with the current content. This field is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
         shared_ptr<vector<Wiki::Sources>> sources_ {};
@@ -331,7 +331,7 @@ namespace Models
 
 
       protected:
-        // The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+        // The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
         shared_ptr<string> content_ {};
         // The download information of the uploaded original document explicitly associated with the current content. This field is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
         shared_ptr<vector<KnowledgeContent::Sources>> sources_ {};
@@ -378,6 +378,7 @@ namespace Models
             DARABONBA_PTR_TO_JSON(KnowledgeBaseId, knowledgeBaseId_);
             DARABONBA_PTR_TO_JSON(Name, name_);
             DARABONBA_PTR_TO_JSON(NodeId, nodeId_);
+            DARABONBA_ANY_TO_JSON(SemanticContext, semanticContext_);
             DARABONBA_PTR_TO_JSON(Type, type_);
           };
           friend void from_json(const Darabonba::Json& j, Nodes& obj) { 
@@ -390,6 +391,7 @@ namespace Models
             DARABONBA_PTR_FROM_JSON(KnowledgeBaseId, knowledgeBaseId_);
             DARABONBA_PTR_FROM_JSON(Name, name_);
             DARABONBA_PTR_FROM_JSON(NodeId, nodeId_);
+            DARABONBA_ANY_FROM_JSON(SemanticContext, semanticContext_);
             DARABONBA_PTR_FROM_JSON(Type, type_);
           };
           Nodes() = default ;
@@ -405,7 +407,7 @@ namespace Models
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->aliases_ == nullptr
         && this->definition_ == nullptr && this->description_ == nullptr && this->entityId_ == nullptr && this->expression_ == nullptr && this->expressionDialect_ == nullptr
-        && this->knowledgeBaseId_ == nullptr && this->name_ == nullptr && this->nodeId_ == nullptr && this->type_ == nullptr; };
+        && this->knowledgeBaseId_ == nullptr && this->name_ == nullptr && this->nodeId_ == nullptr && this->semanticContext_ == nullptr && this->type_ == nullptr; };
           // aliases Field Functions 
           bool hasAliases() const { return this->aliases_ != nullptr;};
           void deleteAliases() { this->aliases_ = nullptr;};
@@ -471,6 +473,15 @@ namespace Models
           inline Nodes& setNodeId(string nodeId) { DARABONBA_PTR_SET_VALUE(nodeId_, nodeId) };
 
 
+          // semanticContext Field Functions 
+          bool hasSemanticContext() const { return this->semanticContext_ != nullptr;};
+          void deleteSemanticContext() { this->semanticContext_ = nullptr;};
+          inline           const Darabonba::Json & getSemanticContext() const { DARABONBA_GET(semanticContext_) };
+          Darabonba::Json & getSemanticContext() { DARABONBA_GET(semanticContext_) };
+          inline Nodes& setSemanticContext(const Darabonba::Json & semanticContext) { DARABONBA_SET_VALUE(semanticContext_, semanticContext) };
+          inline Nodes& setSemanticContext(Darabonba::Json && semanticContext) { DARABONBA_SET_RVALUE(semanticContext_, semanticContext) };
+
+
           // type Field Functions 
           bool hasType() const { return this->type_ != nullptr;};
           void deleteType() { this->type_ = nullptr;};
@@ -479,7 +490,7 @@ namespace Models
 
 
         protected:
-          // The list of reliable aliases for the node. This field may be omitted when no aliases are available.
+          // The list of reliable aliases for the node. This field is omitted when no aliases are available.
           shared_ptr<vector<string>> aliases_ {};
           // The reliable business definition of the graph node. This field is omitted when no public definition is available.
           shared_ptr<string> definition_ {};
@@ -487,9 +498,9 @@ namespace Models
           shared_ptr<string> description_ {};
           // The asset ID in DataWorks Data Map that can be reliably located. This is not the NodeId of the graph node. This field is omitted when no unique and reliable asset mapping is available.
           shared_ptr<string> entityId_ {};
-          // The published and verifiable complete metric calculation expression. This field is omitted when no reliable formula is available.
+          // The calculation expression of the metric node, such as COUNT(DISTINCT refund_id). Omitted when no expression is available.
           shared_ptr<string> expression_ {};
-          // The expression dialect explicitly marked in the published definition. This field is omitted when no dialect is marked.
+          // The language or dialect used for the metric calculation expression, such as SQL. Omitted when no dialect is specified.
           shared_ptr<string> expressionDialect_ {};
           // The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
           shared_ptr<string> knowledgeBaseId_ {};
@@ -497,6 +508,8 @@ namespace Models
           shared_ptr<string> name_ {};
           // The ID of the node in the current knowledge base graph. You can use this value as the Id when Type is set to GRAPH to read the local graph of this node.
           shared_ptr<string> nodeId_ {};
+          // The semantic context of the metric node in the graph. The object can include the following string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation specification, such as deduplication rules and filter conditions). Only fields with values are returned. This object is omitted if no semantic information is available.
+          Darabonba::Json semanticContext_ {};
           // The business category of the graph node. For example, TABLE indicates a data table. This is not the read category of the knowledge point.
           shared_ptr<string> type_ {};
         };
@@ -618,7 +631,7 @@ namespace Models
           protected:
             // The association cardinality from the start node to the end node. Returns ONE_TO_ONE, ONE_TO_MANY, MANY_TO_ONE, or MANY_TO_MANY when reliable.
             shared_ptr<string> cardinality_ {};
-            // The pairs of fields used to join the two endpoint nodes on equal values. Composite keys are returned in full.
+            // The equivalent association field pairing of the nodes at both ends. Composite keys are returned in full.
             shared_ptr<vector<Join::JoinKeys>> joinKeys_ {};
           };
 
@@ -823,7 +836,7 @@ namespace Models
       shared_ptr<string> knowledgeBaseId_ {};
       // The title, Markdown body, and optional sources of the knowledge content. This field is returned only when Type is set to KNOWLEDGE_CONTENT.
       shared_ptr<Data::KnowledgeContent> knowledgeContent_ {};
-      // The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.
+      // The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.
       shared_ptr<string> nextToken_ {};
       // The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.
       shared_ptr<string> type_ {};
@@ -873,11 +886,11 @@ namespace Models
 
 
   protected:
-    // The business error code. This field may be omitted when the request is successful. For failures, the common error response protocol applies.
+    // The business error code. This field is omitted when the request is successful. For failures, the common error response protocol applies.
     shared_ptr<string> code_ {};
     // The typed details of a single knowledge point. Only the item corresponding to the Type value is returned among Graph, Wiki, and KnowledgeContent.
     shared_ptr<GetKnowledgePointResponseBody::Data> data_ {};
-    // The readable description of the business error. This field may be omitted when the request is successful. Provide the RequestId when troubleshooting failures.
+    // The readable description of the business error. This field is omitted when the request is successful. Provide the RequestId when troubleshooting failures.
     shared_ptr<string> message_ {};
     // The unique identifier of the request, which can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};

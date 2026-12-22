@@ -153,14 +153,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> className_ {};
-    // The command format for calling the function. This corresponds to the Command Format field in the Create Function form.
+    // The invoke command format for function calling. This parameter corresponds to the Command Format field in the Create Function form.
     shared_ptr<string> cmdDescription_ {};
-    // Specifies whether to create the folder specified by `FileFolderPath` if it does not exist. Valid values:
+    // Specifies whether to perform automatic creation of the folder specified by the FileFolderPath parameter if it does not exist in the system. Valid values:
     // 
-    // - `true`: Create the folder if it does not exist.
-    // - `false`: The request fails if the folder does not exist.
+    // - true: Performs automatic creation of the folder if it does not exist.
+    // 
+    // - false: The invoke is failed if the folder does not exist.
     shared_ptr<bool> createFolderIfNotExists_ {};
-    // An example of calling the function. This corresponds to the Example field in the Create Function form.
+    // The invoke example for function calling. This parameter corresponds to the Example field in the Create Function form.
     shared_ptr<string> example_ {};
     // The path of the folder where the function file resides.
     // 
@@ -174,9 +175,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> functionType_ {};
-    // The description of the function\"s input parameters. This corresponds to the parameter description in the function creation form.
+    // The description of the input parameters for the function. This parameter corresponds to the metric description field in the Create Function form.
     shared_ptr<string> parameterDescription_ {};
-    // The DataWorks workspace ID. To find it, click the wrench icon in the upper-right corner of the page and open the workspace management page. Specify at least one of `ProjectId` and `ProjectIdentifier` to identify the workspace for this operation.
+    // The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner of the page to go to the storage management page and view the ID. You must specify at least one of the ProjectId and ProjectIdentifier parameters to determine the workspace for this invoke operation.
     shared_ptr<int64_t> projectId_ {};
     // The unique identifier of the DataWorks workspace. This is the English identifier displayed when you switch workspaces at the top of the DataStudio page. You must specify at least one of the ProjectId and ProjectIdentifier parameters to determine the workspace for this operation.
     shared_ptr<string> projectIdentifier_ {};

@@ -123,7 +123,7 @@ namespace Models
       shared_ptr<string> owner_ {};
       // The ID of the DataWorks workspace to which the workflow belongs.
       shared_ptr<string> projectId_ {};
-      // The functional module to which the workflow belongs. Valid values: `NORMAL` (Data Studio) and `MANUAL_BIZ` (manual workflow).
+      // The functional module to which the workflow belongs. Valid values: NORMAL (data development) and MANUAL_BIZ (manual workflow).
       shared_ptr<string> useType_ {};
     };
 

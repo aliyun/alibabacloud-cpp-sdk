@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CallableAgents, callableAgentsShrink_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(DisplayName, displayName_);
+      DARABONBA_PTR_TO_JSON(EnvVars, envVarsShrink_);
       DARABONBA_PTR_TO_JSON(ExpectedVersion, expectedVersion_);
       DARABONBA_PTR_TO_JSON(ExpertSuites, expertSuitesShrink_);
       DARABONBA_PTR_TO_JSON(InitialConfigOptions, initialConfigOptionsShrink_);
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CallableAgents, callableAgentsShrink_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(DisplayName, displayName_);
+      DARABONBA_PTR_FROM_JSON(EnvVars, envVarsShrink_);
       DARABONBA_PTR_FROM_JSON(ExpectedVersion, expectedVersion_);
       DARABONBA_PTR_FROM_JSON(ExpertSuites, expertSuitesShrink_);
       DARABONBA_PTR_FROM_JSON(InitialConfigOptions, initialConfigOptionsShrink_);
@@ -58,9 +60,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->callableAgentsShrink_ == nullptr
-        && this->description_ == nullptr && this->displayName_ == nullptr && this->expectedVersion_ == nullptr && this->expertSuitesShrink_ == nullptr && this->initialConfigOptionsShrink_ == nullptr
-        && this->metadataShrink_ == nullptr && this->modelShrink_ == nullptr && this->name_ == nullptr && this->publishImmediately_ == nullptr && this->skillsShrink_ == nullptr
-        && this->systemPrompt_ == nullptr && this->toolsShrink_ == nullptr && this->visibility_ == nullptr && this->visibilityScopeShrink_ == nullptr; };
+        && this->description_ == nullptr && this->displayName_ == nullptr && this->envVarsShrink_ == nullptr && this->expectedVersion_ == nullptr && this->expertSuitesShrink_ == nullptr
+        && this->initialConfigOptionsShrink_ == nullptr && this->metadataShrink_ == nullptr && this->modelShrink_ == nullptr && this->name_ == nullptr && this->publishImmediately_ == nullptr
+        && this->skillsShrink_ == nullptr && this->systemPrompt_ == nullptr && this->toolsShrink_ == nullptr && this->visibility_ == nullptr && this->visibilityScopeShrink_ == nullptr; };
     // callableAgentsShrink Field Functions 
     bool hasCallableAgentsShrink() const { return this->callableAgentsShrink_ != nullptr;};
     void deleteCallableAgentsShrink() { this->callableAgentsShrink_ = nullptr;};
@@ -80,6 +82,13 @@ namespace Models
     void deleteDisplayName() { this->displayName_ = nullptr;};
     inline string getDisplayName() const { DARABONBA_PTR_GET_DEFAULT(displayName_, "") };
     inline UpdateAgentShrinkRequest& setDisplayName(string displayName) { DARABONBA_PTR_SET_VALUE(displayName_, displayName) };
+
+
+    // envVarsShrink Field Functions 
+    bool hasEnvVarsShrink() const { return this->envVarsShrink_ != nullptr;};
+    void deleteEnvVarsShrink() { this->envVarsShrink_ = nullptr;};
+    inline string getEnvVarsShrink() const { DARABONBA_PTR_GET_DEFAULT(envVarsShrink_, "") };
+    inline UpdateAgentShrinkRequest& setEnvVarsShrink(string envVarsShrink) { DARABONBA_PTR_SET_VALUE(envVarsShrink_, envVarsShrink) };
 
 
     // expectedVersion Field Functions 
@@ -173,6 +182,8 @@ namespace Models
     shared_ptr<string> description_ {};
     // The display name of the agent.
     shared_ptr<string> displayName_ {};
+    // The optional workspace environment variables. If omitted, the original values are retained. Passing an empty object clears the values, and passing a non-empty object replaces them entirely. The changes take effect for new managed sessions after publication. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+    shared_ptr<string> envVarsShrink_ {};
     // The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
     shared_ptr<int32_t> expectedVersion_ {};
     // The list of expert suite references. If omitted, existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.

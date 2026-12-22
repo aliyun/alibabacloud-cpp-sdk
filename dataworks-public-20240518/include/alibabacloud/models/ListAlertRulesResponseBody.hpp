@@ -229,7 +229,7 @@ namespace Models
 
 
             protected:
-              // The incompletion time, in the hh:mm format. The value of hh ranges from 0 to 47, and the value of mm ranges from 0 to 59.
+              // The time for triggering an unfinished-instance alert, in hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
               shared_ptr<string> unFinishedTime_ {};
             };
 
@@ -303,9 +303,9 @@ namespace Models
 
 
             protected:
-              // The fluctuation percentage of transferred instances. Valid values: 1 to 100.
+              // The percentage of the task-to-instance transfer count fluctuation. Valid values: 1 to 100.
               shared_ptr<int32_t> percentage_ {};
-              // The fluctuation type of transferred instances. Valid values:
+              // The type of the task-to-instance transfer count fluctuation. Valid values:
               // - abs: absolute value
               // - increase: increase
               // - decrease: decrease
@@ -340,7 +340,7 @@ namespace Models
 
 
             protected:
-              // The percentage of errored instances. Valid values: 1 to 100.
+              // The percentage of failed instances. Valid values: 1 to 100.
               shared_ptr<int32_t> percentage_ {};
             };
 
@@ -372,7 +372,7 @@ namespace Models
 
 
             protected:
-              // The number of errored task instances. Valid values: 1 to 10000.
+              // The number of failed task instances. Valid values: 1 to 10000.
               shared_ptr<int32_t> count_ {};
             };
 
@@ -481,7 +481,7 @@ namespace Models
               protected:
                 // The cycle ID. Valid values: 1 to 288.
                 shared_ptr<int32_t> cycleId_ {};
-                // The incompletion time, in the hh:mm format. The value of hh ranges from 0 to 47, and the value of mm ranges from 0 to 59.
+                // The time for triggering an unfinished-cycle alert, in hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
                 shared_ptr<string> time_ {};
               };
 
@@ -567,19 +567,19 @@ namespace Models
 
 
           protected:
-            // The alert configuration for uncompleted cycles.
+            // The alert configuration for unfinished cycles.
             shared_ptr<Extension::CycleUnfinished> cycleUnfinished_ {};
             // The error alert configuration.
             shared_ptr<Extension::Error> error_ {};
-            // The alert configuration for the number of errored task instances.
+            // The alert configuration for the number of failed task instances.
             shared_ptr<Extension::InstanceErrorCount> instanceErrorCount_ {};
-            // The alert configuration for the percentage of errored task instances.
+            // The alert configuration for the percentage of failed task instances.
             shared_ptr<Extension::InstanceErrorPercentage> instanceErrorPercentage_ {};
-            // The alert configuration for the fluctuation in the number of transferred instances.
+            // The task-to-instance transfer count fluctuation alert configuration.
             shared_ptr<Extension::InstanceTransferFluctuate> instanceTransferFluctuate_ {};
             // The timeout alert configuration.
             shared_ptr<Extension::Timeout> timeout_ {};
-            // The uncompleted alert configuration.
+            // The alert configuration for unfinished instances.
             shared_ptr<Extension::UnFinished> unFinished_ {};
           };
 
@@ -616,17 +616,17 @@ namespace Models
           // The monitored object.
           shared_ptr<TriggerCondition::Target> target_ {};
           // The alert trigger type. Valid values:
-          // - Finished: instance completion
-          // - UnFinished: instance incompletion
-          // - Error: instance error
-          // - CycleUnfinished: uncompleted instance cycle
+          // - Finished: instance completed
+          // - UnFinished: instance not completed
+          // - Error: instance failed
+          // - CycleUnfinished: instance cycle not completed
           // - Timeout: instance timeout
-          // - InstanceTransferComplete: completed task-to-instance transfer
-          // - InstanceTransferFluctuate: instance quantity fluctuation
-          // - ExhaustedError: error after automatic reruns
-          // - InstanceKeyword: keyword in errored instance
-          // - InstanceErrorCount: number of errored instances
-          // - InstanceErrorPercentage: percentage of errored instances 
+          // - InstanceTransferComplete: task-to-instance transfer completed
+          // - InstanceTransferFluctuate: instance count fluctuation
+          // - ExhaustedError: error persists after automatic reruns
+          // - InstanceKeyword: failed instance contains a keyword
+          // - InstanceErrorCount: number of failed instances
+          // - InstanceErrorPercentage: percentage of failed instances
           // - ResourceGroupPercentage: resource group utilization rate
           // - ResourceGroupWaitCount: number of instances waiting for resources in the resource group
           shared_ptr<string> type_ {};
@@ -717,7 +717,7 @@ namespace Models
 
 
     protected:
-      // The list of alert rules that meet the query conditions. You can pass the Id of a list item to [GetAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule) to query details such as the notification configuration.
+      // The list of alert rules that meet the query conditions. You can pass the `Id` of a list item to the [GetAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule) operation to query details such as the notification configuration.
       shared_ptr<vector<PagingInfo::AlertRules>> alertRules_ {};
       // The page number of the requested data.
       shared_ptr<int32_t> pageNumber_ {};

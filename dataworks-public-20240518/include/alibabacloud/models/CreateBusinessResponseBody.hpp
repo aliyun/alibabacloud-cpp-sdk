@@ -86,7 +86,11 @@ namespace Models
   protected:
     // The ID of the workflow.
     shared_ptr<int64_t> businessId_ {};
-    // The error code. The `ErrorCode` field is returned only when the request fails. For details, see the error code list for this operation.
+    // The error code. Valid values:
+    // - If the request is successful, the ErrorCode parameter is not returned.
+    // - If the request fails, the ErrorCode parameter is returned.
+    // 
+    // For more information, see the error code list in this topic.
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMessage_ {};

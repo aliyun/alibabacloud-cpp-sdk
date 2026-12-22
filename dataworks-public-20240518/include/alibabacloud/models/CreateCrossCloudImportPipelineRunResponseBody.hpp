@@ -103,7 +103,7 @@ namespace Models
 
 
   protected:
-    // The business response.
+    // The response data.
     shared_ptr<CreateCrossCloudImportPipelineRunResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -186,11 +186,11 @@ namespace Models
       shared_ptr<int64_t> commitTime_ {};
       // The ID of the Alibaba Cloud user that generated this file version.
       shared_ptr<string> commitUser_ {};
-      // The file code in this version.
+      // The file code that generated this file version.
       shared_ptr<string> fileContent_ {};
-      // The file name in this version.
+      // The name of the file that generated this file version.
       shared_ptr<string> fileName_ {};
-      // The basic properties of the file in this version.
+      // The basic information of the file that generated this file version.
       shared_ptr<string> filePropertyContent_ {};
       // The version of the file.
       shared_ptr<int32_t> fileVersion_ {};

@@ -83,8 +83,11 @@ namespace Models
 
 
     protected:
+      // The name of the database. Exact match.
       shared_ptr<string> database_ {};
+      // The name of the schema. Exact match.
       shared_ptr<string> schema_ {};
+      // The name of the table. Exact match.
       shared_ptr<string> table_ {};
     };
 
@@ -121,12 +124,19 @@ namespace Models
 
 
   protected:
+    // The ID of the data source.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> dataSourceId_ {};
+    // The ID of the DataWorks workspace. You can click the wrench icon in the upper-right corner of the page to go to the workspace management page and view the ID.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};
+    // The unique identifier of the resource group.
+    // 
     // This parameter is required.
     shared_ptr<string> resourceGroupId_ {};
+    // The table query conditions. Some data source types such as MySQL, Hologres, and MaxCompute support batch queries, with a maximum of 100 tables per batch. Some data source types support only single-table queries.
     shared_ptr<vector<BatchGetDataSourceTablesRequest::Tables>> tables_ {};
   };
 

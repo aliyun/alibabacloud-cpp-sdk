@@ -307,7 +307,7 @@ namespace Models
         shared_ptr<int32_t> commitStatus_ {};
         // The name of the data source used to run the task corresponding to the file.
         shared_ptr<string> connectionName_ {};
-        // Deprecated. Call `GetFile` to retrieve the file content.
+        // **[Deprecated]** This parameter is deprecated. You can call the [GetFile](https://help.aliyun.com/document_detail/173954.html) operation to query the file content.
         shared_ptr<string> content_ {};
         // The timestamp in milliseconds when the file was created.
         shared_ptr<int64_t> createTime_ {};

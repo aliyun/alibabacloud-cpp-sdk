@@ -308,10 +308,10 @@ namespace DataworksPublic20240518
       Models::BatchDeleteMetaEntitiesResponse batchDeleteMetaEntities(const Models::BatchDeleteMetaEntitiesRequest &request);
 
       /**
-       * @summary 批量查询数据源的表详情
+       * @summary Queries table details in a data source in batches. Specify the database name, schema name, and table name to query the properties and column information of the tables.
        *
-       * @description ## 请求说明
-       * - **Filter** 参数是必需的，且必须为 JSON 格式字符串，至少包含 `table` 字段来指定要查询的表名。
+       * @description ## Request description
+       * - The **Filter** parameter is required and must be a JSON-formatted string that contains at least the `table` field to specify the name of the table to be queried.
        *
        * @param tmpReq BatchGetDataSourceTablesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -320,10 +320,10 @@ namespace DataworksPublic20240518
       Models::BatchGetDataSourceTablesResponse batchGetDataSourceTablesWithOptions(const Models::BatchGetDataSourceTablesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 批量查询数据源的表详情
+       * @summary Queries table details in a data source in batches. Specify the database name, schema name, and table name to query the properties and column information of the tables.
        *
-       * @description ## 请求说明
-       * - **Filter** 参数是必需的，且必须为 JSON 格式字符串，至少包含 `table` 字段来指定要查询的表名。
+       * @description ## Request description
+       * - The **Filter** parameter is required and must be a JSON-formatted string that contains at least the `table` field to specify the name of the table to be queried.
        *
        * @param request BatchGetDataSourceTablesRequest
        * @return BatchGetDataSourceTablesResponse
@@ -527,7 +527,9 @@ namespace DataworksPublic20240518
       Models::CreateAlertRuleResponse createAlertRule(const Models::CreateAlertRuleRequest &request);
 
       /**
-       * @summary Creates a workflow in Data Studio.
+       * @summary Creates a workflow in DataStudio.
+       *
+       * @description Specify the workspace by using ProjectId or ProjectIdentifier, and set the flow name by using BusinessName. You can also specify the flow description, owner, and business flow type during creation.
        *
        * @param request CreateBusinessRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -536,7 +538,9 @@ namespace DataworksPublic20240518
       Models::CreateBusinessResponse createBusinessWithOptions(const Models::CreateBusinessRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a workflow in Data Studio.
+       * @summary Creates a workflow in DataStudio.
+       *
+       * @description Specify the workspace by using ProjectId or ProjectIdentifier, and set the flow name by using BusinessName. You can also specify the flow description, owner, and business flow type during creation.
        *
        * @param request CreateBusinessRequest
        * @return CreateBusinessResponse
@@ -684,7 +688,7 @@ namespace DataworksPublic20240518
       Models::CreateCrossCloudExportPipelineRunResponse createCrossCloudExportPipelineRun(const Models::CreateCrossCloudExportPipelineRunRequest &request);
 
       /**
-       * @summary Creates an import pipeline for a cross-cloud release package.
+       * @summary Creates an import pipeline run for a cross-cloud release package.
        *
        * @param request CreateCrossCloudImportPipelineRunRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -693,7 +697,7 @@ namespace DataworksPublic20240518
       Models::CreateCrossCloudImportPipelineRunResponse createCrossCloudImportPipelineRunWithOptions(const Models::CreateCrossCloudImportPipelineRunRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates an import pipeline for a cross-cloud release package.
+       * @summary Creates an import pipeline run for a cross-cloud release package.
        *
        * @param request CreateCrossCloudImportPipelineRunRequest
        * @return CreateCrossCloudImportPipelineRunResponse
@@ -1046,7 +1050,7 @@ namespace DataworksPublic20240518
       Models::CreateDataSourceSharedRuleResponse createDataSourceSharedRule(const Models::CreateDataSourceSharedRuleRequest &request);
 
       /**
-       * @summary 指定数据源建表
+       * @summary Creates a table in a data source by specifying the data source and DDL statement. Supported data source types include MaxCompute, Hologres, AnalyticDB for MySQL, PostgreSQL, and StarRocks.
        *
        * @param request CreateDataSourceTableRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1055,7 +1059,7 @@ namespace DataworksPublic20240518
       Models::CreateDataSourceTableResponse createDataSourceTableWithOptions(const Models::CreateDataSourceTableRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 指定数据源建表
+       * @summary Creates a table in a data source by specifying the data source and DDL statement. Supported data source types include MaxCompute, Hologres, AnalyticDB for MySQL, PostgreSQL, and StarRocks.
        *
        * @param request CreateDataSourceTableRequest
        * @return CreateDataSourceTableResponse
@@ -1097,7 +1101,9 @@ namespace DataworksPublic20240518
       Models::CreateDatasetVersionResponse createDatasetVersion(const Models::CreateDatasetVersionRequest &request);
 
       /**
-       * @summary Creates a file in Data Studio. This operation does not support creating Data Integration nodes.
+       * @summary Creates a file in DataStudio. This operation does not support creating data integration node tasks.
+       *
+       * @description Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. For automatic creation of missing folders, configure the Settings for CreateFolderIfNotExists.
        *
        * @param request CreateFileRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1106,7 +1112,9 @@ namespace DataworksPublic20240518
       Models::CreateFileResponse createFileWithOptions(const Models::CreateFileRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a file in Data Studio. This operation does not support creating Data Integration nodes.
+       * @summary Creates a file in DataStudio. This operation does not support creating data integration node tasks.
+       *
+       * @description Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. For automatic creation of missing folders, configure the Settings for CreateFolderIfNotExists.
        *
        * @param request CreateFileRequest
        * @return CreateFileResponse
@@ -1116,6 +1124,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Creates a folder.
        *
+       * @description Creates a folder at the path specified by FolderPath. After the folder is created, use the folder ID in the Data field of the response to query, rename, or delete the folder.
+       *
        * @param request CreateFolderRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return CreateFolderResponse
@@ -1124,6 +1134,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Creates a folder.
+       *
+       * @description Creates a folder at the path specified by FolderPath. After the folder is created, use the folder ID in the Data field of the response to query, rename, or delete the folder.
        *
        * @param request CreateFolderRequest
        * @return CreateFolderResponse
@@ -1676,7 +1688,9 @@ namespace DataworksPublic20240518
       Models::CreateResourceResponse createResourceAdvance(const Models::CreateResourceAdvanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a resource file in Data Studio from a file you provide, such as a JAR file, Python file, archive, or other file.
+       * @summary Creates a data development resource file from a user-specified file, such as a JAR, Python, archive, or file.
+       *
+       * @description Creates a resource file by specifying the destination directory, resource file name, file type, and original resource name. You can provide the resource file to upload through ResourceFile and use RegisterToCalcEngine to specify whether to register it with the compute engine. The Data field in the response returns the resource file ID.
        *
        * @param request CreateResourceFileRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1685,7 +1699,9 @@ namespace DataworksPublic20240518
       Models::CreateResourceFileResponse createResourceFileWithOptions(const Models::CreateResourceFileRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a resource file in Data Studio from a file you provide, such as a JAR file, Python file, archive, or other file.
+       * @summary Creates a data development resource file from a user-specified file, such as a JAR, Python, archive, or file.
+       *
+       * @description Creates a resource file by specifying the destination directory, resource file name, file type, and original resource name. You can provide the resource file to upload through ResourceFile and use RegisterToCalcEngine to specify whether to register it with the compute engine. The Data field in the response returns the resource file ID.
        *
        * @param request CreateResourceFileRequest
        * @return CreateResourceFileResponse
@@ -1857,7 +1873,9 @@ namespace DataworksPublic20240518
       Models::CreateSkillResponse createSkill(const Models::CreateSkillRequest &request);
 
       /**
-       * @summary Creates a function file in Data Studio.
+       * @summary Creates a function file in DataStudio.
+       *
+       * @description Creates a function file. You must specify the function file name, function type, implementation class name, and referenced resources. You can also provide the parameter description, return value description, and call examples. The Data field in the response returns the function file ID.
        *
        * @param request CreateUdfFileRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1866,7 +1884,9 @@ namespace DataworksPublic20240518
       Models::CreateUdfFileResponse createUdfFileWithOptions(const Models::CreateUdfFileRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a function file in Data Studio.
+       * @summary Creates a function file in DataStudio.
+       *
+       * @description Creates a function file. You must specify the function file name, function type, implementation class name, and referenced resources. You can also provide the parameter description, return value description, and call examples. The Data field in the response returns the function file ID.
        *
        * @param request CreateUdfFileRequest
        * @return CreateUdfFileResponse
@@ -1985,6 +2005,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Deletes a business flow.
        *
+       * @description Uses BusinessId to locate the business process to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target process.
+       *
        * @param request DeleteBusinessRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return DeleteBusinessResponse
@@ -1993,6 +2015,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Deletes a business flow.
+       *
+       * @description Uses BusinessId to locate the business process to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target process.
        *
        * @param request DeleteBusinessRequest
        * @return DeleteBusinessResponse
@@ -2435,7 +2459,9 @@ namespace DataworksPublic20240518
       Models::DeleteDatasetVersionResponse deleteDatasetVersion(const Models::DeleteDatasetVersionRequest &request);
 
       /**
-       * @summary Deletes a file in Data Studio. If the file has been committed, this operation also starts an asynchronous deletion in the scheduling system. To check its status, call `GetDeployment` with the `DeploymentId` returned by `DeleteFile`.
+       * @summary Deletes a file in DataStudio. If the file has been committed, the DeleteFile operation also triggers an asynchronous process to delete the file in the scheduling system. You must use the DeploymentId returned by the DeleteFile operation to call the GetDeployment operation to poll the status of the asynchronous deletion process.
+       *
+       * @description Locates the file to delete by using FileId. If the deletion generates a deployment package, you can use DeploymentId in the response to query the status of the associated deployment package.
        *
        * @param request DeleteFileRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2444,7 +2470,9 @@ namespace DataworksPublic20240518
       Models::DeleteFileResponse deleteFileWithOptions(const Models::DeleteFileRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a file in Data Studio. If the file has been committed, this operation also starts an asynchronous deletion in the scheduling system. To check its status, call `GetDeployment` with the `DeploymentId` returned by `DeleteFile`.
+       * @summary Deletes a file in DataStudio. If the file has been committed, the DeleteFile operation also triggers an asynchronous process to delete the file in the scheduling system. You must use the DeploymentId returned by the DeleteFile operation to call the GetDeployment operation to poll the status of the asynchronous deletion process.
+       *
+       * @description Locates the file to delete by using FileId. If the deletion generates a deployment package, you can use DeploymentId in the response to query the status of the associated deployment package.
        *
        * @param request DeleteFileRequest
        * @return DeleteFileResponse
@@ -2454,6 +2482,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Deletes a folder in Data Studio.
        *
+       * @description Deletes a folder specified by FolderId. If only the folder path is available, call the GetFolder operation to query the folder ID first.
+       *
        * @param request DeleteFolderRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return DeleteFolderResponse
@@ -2462,6 +2492,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Deletes a folder in Data Studio.
+       *
+       * @description Deletes a folder specified by FolderId. If only the folder path is available, call the GetFolder operation to query the folder ID first.
        *
        * @param request DeleteFolderRequest
        * @return DeleteFolderResponse
@@ -3136,6 +3168,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Deploys a file to the production environment.
        *
+       * @description You can specify the file to deploy by using FileId or NodeId. The Data parameter in the response indicates the deployment package ID. You can use this ID to call GetDeploymentPackage to query the deployment status and the deployment results for the file.
+       *
        * @param request DeployFileRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return DeployFileResponse
@@ -3144,6 +3178,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Deploys a file to the production environment.
+       *
+       * @description You can specify the file to deploy by using FileId or NodeId. The Data parameter in the response indicates the deployment package ID. You can use this ID to call GetDeploymentPackage to query the deployment status and the deployment results for the file.
        *
        * @param request DeployFileRequest
        * @return DeployFileResponse
@@ -3834,6 +3870,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Queries the details of a workflow.
        *
+       * @description Locates the target business flow by using BusinessId. The returned Data includes the flow name, description, owner, and business flow type, which can be used to confirm the target to be updated or deleted.
+       *
        * @param request GetBusinessRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return GetBusinessResponse
@@ -3842,6 +3880,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Queries the details of a workflow.
+       *
+       * @description Locates the target business flow by using BusinessId. The returned Data includes the flow name, description, owner, and business flow type, which can be used to confirm the target to be updated or deleted.
        *
        * @param request GetBusinessRequest
        * @return GetBusinessResponse
@@ -4571,6 +4611,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Retrieves the details of a file.
        *
+       * @description Retrieves the details of a file in the target workspace by using FileId or NodeId. The response returns file properties and, depending on the file type, may also return file content, scheduling configurations, or resource download links.
+       *
        * @param request GetFileRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return GetFileResponse
@@ -4580,6 +4622,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Retrieves the details of a file.
        *
+       * @description Retrieves the details of a file in the target workspace by using FileId or NodeId. The response returns file properties and, depending on the file type, may also return file content, scheduling configurations, or resource download links.
+       *
        * @param request GetFileRequest
        * @return GetFileResponse
        */
@@ -4587,6 +4631,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Retrieves the version details of a file.
+       *
+       * @description Locates a submitted file version by using FileId and FileVersion. The response includes the file content of the version, the submitter, the submission time, and whether it is the current production version.
        *
        * @param request GetFileVersionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4597,6 +4643,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Retrieves the version details of a file.
        *
+       * @description Locates a submitted file version by using FileId and FileVersion. The response includes the file content of the version, the submitter, the submission time, and whether it is the current production version.
+       *
        * @param request GetFileVersionRequest
        * @return GetFileVersionResponse
        */
@@ -4604,6 +4652,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Retrieves the details of a folder.
+       *
+       * @description 使用 FolderId 或 FolderPath 定位目录。响应返回目录 ID 和目录路径，可用于确认重命名或删除操作的目标。
        *
        * @param request GetFolderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4613,6 +4663,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Retrieves the details of a folder.
+       *
+       * @description 使用 FolderId 或 FolderPath 定位目录。响应返回目录 ID 和目录路径，可用于确认重命名或删除操作的目标。
        *
        * @param request GetFolderRequest
        * @return GetFolderResponse
@@ -4688,7 +4740,9 @@ namespace DataworksPublic20240518
       Models::GetGitRepositoryLogResponse getGitRepositoryLog(const Models::GetGitRepositoryLogRequest &request);
 
       /**
-       * @summary Retrieves the data snapshot captured when an extension point event was triggered. Use the ID of the DataWorks event message to retrieve the snapshot.
+       * @summary Queries the data snapshot of an extension point when an extension point event is triggered based on the message ID of a DataWorks open message.
+       *
+       * @description Locates the event by using ProjectId and the MessageId received by the extension point. The content of EventDetail varies depending on the event type, such as submitted files, deleted files, or commands to be executed.
        *
        * @param request GetIDEEventDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4697,7 +4751,9 @@ namespace DataworksPublic20240518
       Models::GetIDEEventDetailResponse getIDEEventDetailWithOptions(const Models::GetIDEEventDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the data snapshot captured when an extension point event was triggered. Use the ID of the DataWorks event message to retrieve the snapshot.
+       * @summary Queries the data snapshot of an extension point when an extension point event is triggered based on the message ID of a DataWorks open message.
+       *
+       * @description Locates the event by using ProjectId and the MessageId received by the extension point. The content of EventDetail varies depending on the event type, such as submitted files, deleted files, or commands to be executed.
        *
        * @param request GetIDEEventDetailRequest
        * @return GetIDEEventDetailResponse
@@ -6557,7 +6613,7 @@ namespace DataworksPublic20240518
       /**
        * @summary Queries a list of tags.
        *
-       * @description DataWorks Enterprise Edition or later is required.
+       * @description Requires DataWorks Enterprise Edition or higher.
        *
        * @param request ListDataAssetTagsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6568,7 +6624,7 @@ namespace DataworksPublic20240518
       /**
        * @summary Queries a list of tags.
        *
-       * @description DataWorks Enterprise Edition or later is required.
+       * @description Requires DataWorks Enterprise Edition or higher.
        *
        * @param request ListDataAssetTagsRequest
        * @return ListDataAssetTagsResponse
@@ -6576,9 +6632,9 @@ namespace DataworksPublic20240518
       Models::ListDataAssetTagsResponse listDataAssetTags(const Models::ListDataAssetTagsRequest &request);
 
       /**
-       * @summary Returns a paginated list of DataWorks data assets associated with tags.
+       * @summary Performs a paging query on DataWorks data assets associated with tags.
        *
-       * @description You must purchase DataWorks Enterprise Edition or higher to use this feature.
+       * @description You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
        *
        * @param tmpReq ListDataAssetsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6587,9 +6643,9 @@ namespace DataworksPublic20240518
       Models::ListDataAssetsResponse listDataAssetsWithOptions(const Models::ListDataAssetsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Returns a paginated list of DataWorks data assets associated with tags.
+       * @summary Performs a paging query on DataWorks data assets associated with tags.
        *
-       * @description You must purchase DataWorks Enterprise Edition or higher to use this feature.
+       * @description You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
        *
        * @param request ListDataAssetsRequest
        * @return ListDataAssetsResponse
@@ -6831,10 +6887,10 @@ namespace DataworksPublic20240518
       Models::ListDataSourceSharedRulesResponse listDataSourceSharedRules(const Models::ListDataSourceSharedRulesRequest &request);
 
       /**
-       * @summary 查询数据源的表
+       * @summary Queries a list of tables in a data source based on the specified database name, schema name, and table name.
        *
-       * @description ## 请求说明
-       * 通过提供DataWorks工作空间ID、数据源ID以及资源组唯一标识等参数，可以查询到相关的数据集成同步表信息。支持通过过滤条件（如数据库名、schema名或表名）进一步筛选结果。默认情况下，每页显示10条记录。
+       * @description ## Request description
+       * You can query information about Data Integration synchronization tables by providing parameters such as the DataWorks workspace ID, data source ID, and unique identifier of the resource group. You can further filter the results by database name, schema name, or table name. By default, 10 records are displayed per page.
        *
        * @param request ListDataSourceTablesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6843,10 +6899,10 @@ namespace DataworksPublic20240518
       Models::ListDataSourceTablesResponse listDataSourceTablesWithOptions(const Models::ListDataSourceTablesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询数据源的表
+       * @summary Queries a list of tables in a data source based on the specified database name, schema name, and table name.
        *
-       * @description ## 请求说明
-       * 通过提供DataWorks工作空间ID、数据源ID以及资源组唯一标识等参数，可以查询到相关的数据集成同步表信息。支持通过过滤条件（如数据库名、schema名或表名）进一步筛选结果。默认情况下，每页显示10条记录。
+       * @description ## Request description
+       * You can query information about Data Integration synchronization tables by providing parameters such as the DataWorks workspace ID, data source ID, and unique identifier of the resource group. You can further filter the results by database name, schema name, or table name. By default, 10 records are displayed per page.
        *
        * @param request ListDataSourceTablesRequest
        * @return ListDataSourceTablesResponse
@@ -6938,6 +6994,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Retrieves the list of file versions pending deployment.
        *
+       * @description 可按业务流程、提交时间范围、提交人、文件类型或变更类型筛选。PagingInfo 返回匹配的文件版本，并标记该版本是否与当前生产版本相同。
+       *
        * @param tmpReq ListDeploymentPackageFilesRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ListDeploymentPackageFilesResponse
@@ -6946,6 +7004,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Retrieves the list of file versions pending deployment.
+       *
+       * @description 可按业务流程、提交时间范围、提交人、文件类型或变更类型筛选。PagingInfo 返回匹配的文件版本，并标记该版本是否与当前生产版本相同。
        *
        * @param request ListDeploymentPackageFilesRequest
        * @return ListDeploymentPackageFilesResponse
@@ -7134,6 +7194,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Queries a list of files.
        *
+       * @description Filters files by directory path, keyword, file type, or owner. To include the file content in the response, set NeedContent to true.
+       *
        * @param request ListFilesRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ListFilesResponse
@@ -7142,6 +7204,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Queries a list of files.
+       *
+       * @description Filters files by directory path, keyword, file type, or owner. To include the file content in the response, set NeedContent to true.
        *
        * @param request ListFilesRequest
        * @return ListFilesResponse
@@ -9114,9 +9178,9 @@ namespace DataworksPublic20240518
       Models::RerunWorkflowInstancesResponse rerunWorkflowInstances(const Models::RerunWorkflowInstancesRequest &request);
 
       /**
-       * @summary Resumes multiple paused task instances.
+       * @summary Resumes paused task instances in a batch.
        *
-       * @description DataWorks Basic Edition or higher is required.
+       * @description You must purchase DataWorks Basic Edition or higher to use this operation.
        *
        * @param tmpReq ResumeTaskInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9125,9 +9189,9 @@ namespace DataworksPublic20240518
       Models::ResumeTaskInstancesResponse resumeTaskInstancesWithOptions(const Models::ResumeTaskInstancesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Resumes multiple paused task instances.
+       * @summary Resumes paused task instances in a batch.
        *
-       * @description DataWorks Basic Edition or higher is required.
+       * @description You must purchase DataWorks Basic Edition or higher to use this operation.
        *
        * @param request ResumeTaskInstancesRequest
        * @return ResumeTaskInstancesResponse
@@ -9135,9 +9199,9 @@ namespace DataworksPublic20240518
       Models::ResumeTaskInstancesResponse resumeTaskInstances(const Models::ResumeTaskInstancesRequest &request);
 
       /**
-       * @summary Searches one or more authorized knowledge bases and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
+       * @summary Retrieves knowledge points in one or more authorized knowledge bases and returns summaries, relationship paths, and ambiguity candidates.
        *
-       * @description Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
+       * @description Retrieves knowledge points from one or more knowledge bases within the authorization scope of the current caller, and returns knowledge point summaries, relationship paths, and ambiguity candidates.
        *
        * @param tmpReq RetrieveKnowledgePointsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9146,9 +9210,9 @@ namespace DataworksPublic20240518
       Models::RetrieveKnowledgePointsResponse retrieveKnowledgePointsWithOptions(const Models::RetrieveKnowledgePointsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Searches one or more authorized knowledge bases and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
+       * @summary Retrieves knowledge points in one or more authorized knowledge bases and returns summaries, relationship paths, and ambiguity candidates.
        *
-       * @description Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
+       * @description Retrieves knowledge points from one or more knowledge bases within the authorization scope of the current caller, and returns knowledge point summaries, relationship paths, and ambiguity candidates.
        *
        * @param request RetrieveKnowledgePointsRequest
        * @return RetrieveKnowledgePointsResponse
@@ -9669,6 +9733,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Submits a file to the development environment of the scheduling system to generate the corresponding node.
        *
+       * @description 通过 FileId 指定需要提交的文件，可附带提交说明。响应中的 Data 为发布包 ID，可用于查询本次提交的执行状态。
+       *
        * @param request SubmitFileRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return SubmitFileResponse
@@ -9677,6 +9743,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Submits a file to the development environment of the scheduling system to generate the corresponding node.
+       *
+       * @description 通过 FileId 指定需要提交的文件，可附带提交说明。响应中的 Data 为发布包 ID，可用于查询本次提交的执行状态。
        *
        * @param request SubmitFileRequest
        * @return SubmitFileResponse
@@ -9707,7 +9775,7 @@ namespace DataworksPublic20240518
       /**
        * @summary Attaches tags to data assets.
        *
-       * @description DataWorks Enterprise Edition or later is required.
+       * @description Requires DataWorks Enterprise Edition or higher.
        *
        * @param tmpReq TagDataAssetsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -9718,7 +9786,7 @@ namespace DataworksPublic20240518
       /**
        * @summary Attaches tags to data assets.
        *
-       * @description DataWorks Enterprise Edition or later is required.
+       * @description Requires DataWorks Enterprise Edition or higher.
        *
        * @param request TagDataAssetsRequest
        * @return TagDataAssetsResponse
@@ -9860,6 +9928,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Updates a business flow.
        *
+       * @description 使用 BusinessId 定位流程，按需传入新的业务流程名称、描述或负责人。可先调用 GetBusiness 查询当前配置。
+       *
        * @param request UpdateBusinessRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UpdateBusinessResponse
@@ -9868,6 +9938,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Updates a business flow.
+       *
+       * @description 使用 BusinessId 定位流程，按需传入新的业务流程名称、描述或负责人。可先调用 GetBusiness 查询当前配置。
        *
        * @param request UpdateBusinessRequest
        * @return UpdateBusinessResponse
@@ -10325,6 +10397,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Updates an existing file.
        *
+       * @description 使用 FileId 定位已有文件。请求可包含新的文件内容、说明或负责人，也可调整调度周期、上下游依赖和运行参数。
+       *
        * @param request UpdateFileRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UpdateFileResponse
@@ -10334,6 +10408,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Updates an existing file.
        *
+       * @description 使用 FileId 定位已有文件。请求可包含新的文件内容、说明或负责人，也可调整调度周期、上下游依赖和运行参数。
+       *
        * @param request UpdateFileRequest
        * @return UpdateFileResponse
        */
@@ -10341,6 +10417,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Updates the information about a folder.
+       *
+       * @description 通过 FolderId 定位目标目录，使用 FolderName 指定新的目录名称。如果手头只有目录路径，可先调用 GetFolder 查询目录 ID。
        *
        * @param request UpdateFolderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -10350,6 +10428,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Updates the information about a folder.
+       *
+       * @description 通过 FolderId 定位目标目录，使用 FolderName 指定新的目录名称。如果手头只有目录路径，可先调用 GetFolder 查询目录 ID。
        *
        * @param request UpdateFolderRequest
        * @return UpdateFolderResponse
@@ -10391,7 +10471,9 @@ namespace DataworksPublic20240518
       Models::UpdateGitRepositoryResponse updateGitRepository(const Models::UpdateGitRepositoryRequest &request);
 
       /**
-       * @summary Reports the check result for an extension point message to DataWorks.
+       * @summary Updates the check result of an extension point message.
+       *
+       * @description Identifies the callback by using the MessageId of the event and the ExtensionCode of the extension, and passes in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.
        *
        * @param request UpdateIDEEventResultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -10400,7 +10482,9 @@ namespace DataworksPublic20240518
       Models::UpdateIDEEventResultResponse updateIDEEventResultWithOptions(const Models::UpdateIDEEventResultRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Reports the check result for an extension point message to DataWorks.
+       * @summary Updates the check result of an extension point message.
+       *
+       * @description Identifies the callback by using the MessageId of the event and the ExtensionCode of the extension, and passes in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.
        *
        * @param request UpdateIDEEventResultRequest
        * @return UpdateIDEEventResultResponse
@@ -10965,6 +11049,8 @@ namespace DataworksPublic20240518
       /**
        * @summary Updates the file information of a function.
        *
+       * @description 通过 FileId 定位已有函数文件，并提供 FunctionType、ClassName 和 Resources。可同时更新参数说明、返回值说明和调用示例。
+       *
        * @param request UpdateUdfFileRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UpdateUdfFileResponse
@@ -10973,6 +11059,8 @@ namespace DataworksPublic20240518
 
       /**
        * @summary Updates the file information of a function.
+       *
+       * @description 通过 FileId 定位已有函数文件，并提供 FunctionType、ClassName 和 Resources。可同时更新参数说明、返回值说明和调用示例。
        *
        * @param request UpdateUdfFileRequest
        * @return UpdateUdfFileResponse

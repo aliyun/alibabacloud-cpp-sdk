@@ -3,6 +3,7 @@
 #define ALIBABACLOUD_MODELS_GETAGENTRESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
 #include <vector>
+#include <map>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -40,6 +41,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(CreatorId, creatorId_);
         DARABONBA_PTR_TO_JSON(Description, description_);
         DARABONBA_PTR_TO_JSON(DisplayName, displayName_);
+        DARABONBA_PTR_TO_JSON(EnvVars, envVars_);
         DARABONBA_PTR_TO_JSON(ExpertSuites, expertSuites_);
         DARABONBA_PTR_TO_JSON(GmtCreateTime, gmtCreateTime_);
         DARABONBA_PTR_TO_JSON(GmtModifiedTime, gmtModifiedTime_);
@@ -61,6 +63,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(CreatorId, creatorId_);
         DARABONBA_PTR_FROM_JSON(Description, description_);
         DARABONBA_PTR_FROM_JSON(DisplayName, displayName_);
+        DARABONBA_PTR_FROM_JSON(EnvVars, envVars_);
         DARABONBA_PTR_FROM_JSON(ExpertSuites, expertSuites_);
         DARABONBA_PTR_FROM_JSON(GmtCreateTime, gmtCreateTime_);
         DARABONBA_PTR_FROM_JSON(GmtModifiedTime, gmtModifiedTime_);
@@ -546,7 +549,7 @@ namespace Models
         shared_ptr<string> name_ {};
         // Returns the fixed official artifact version when explicitly querying a published version of the agent. Not returned when querying a draft or a custom suite.
         shared_ptr<string> packageVersion_ {};
-        // An optional suite summary field. Not returned by current new Data Agent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.
+        // An optional suite summary field. Not returned by current new DataAgent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.
         shared_ptr<string> semanticVersion_ {};
         // OFFICIAL indicates an official catalog resource. Omitted or DB indicates a personal or enterprise resource.
         shared_ptr<string> source_ {};
@@ -625,10 +628,10 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->agentVersion_ == nullptr
-        && this->callableAgents_ == nullptr && this->creatorId_ == nullptr && this->description_ == nullptr && this->displayName_ == nullptr && this->expertSuites_ == nullptr
-        && this->gmtCreateTime_ == nullptr && this->gmtModifiedTime_ == nullptr && this->initialConfigOptions_ == nullptr && this->metadata_ == nullptr && this->model_ == nullptr
-        && this->modifierId_ == nullptr && this->name_ == nullptr && this->requiredRuntime_ == nullptr && this->skills_ == nullptr && this->systemPrompt_ == nullptr
-        && this->tools_ == nullptr && this->visibility_ == nullptr && this->visibilityScope_ == nullptr; };
+        && this->callableAgents_ == nullptr && this->creatorId_ == nullptr && this->description_ == nullptr && this->displayName_ == nullptr && this->envVars_ == nullptr
+        && this->expertSuites_ == nullptr && this->gmtCreateTime_ == nullptr && this->gmtModifiedTime_ == nullptr && this->initialConfigOptions_ == nullptr && this->metadata_ == nullptr
+        && this->model_ == nullptr && this->modifierId_ == nullptr && this->name_ == nullptr && this->requiredRuntime_ == nullptr && this->skills_ == nullptr
+        && this->systemPrompt_ == nullptr && this->tools_ == nullptr && this->visibility_ == nullptr && this->visibilityScope_ == nullptr; };
       // agentVersion Field Functions 
       bool hasAgentVersion() const { return this->agentVersion_ != nullptr;};
       void deleteAgentVersion() { this->agentVersion_ = nullptr;};
@@ -664,6 +667,15 @@ namespace Models
       void deleteDisplayName() { this->displayName_ = nullptr;};
       inline string getDisplayName() const { DARABONBA_PTR_GET_DEFAULT(displayName_, "") };
       inline Agent& setDisplayName(string displayName) { DARABONBA_PTR_SET_VALUE(displayName_, displayName) };
+
+
+      // envVars Field Functions 
+      bool hasEnvVars() const { return this->envVars_ != nullptr;};
+      void deleteEnvVars() { this->envVars_ = nullptr;};
+      inline const map<string, string> & getEnvVars() const { DARABONBA_PTR_GET_CONST(envVars_, map<string, string>) };
+      inline map<string, string> getEnvVars() { DARABONBA_PTR_GET(envVars_, map<string, string>) };
+      inline Agent& setEnvVars(const map<string, string> & envVars) { DARABONBA_PTR_SET_VALUE(envVars_, envVars) };
+      inline Agent& setEnvVars(map<string, string> && envVars) { DARABONBA_PTR_SET_RVALUE(envVars_, envVars) };
 
 
       // expertSuites Field Functions 
@@ -791,6 +803,8 @@ namespace Models
       shared_ptr<string> description_ {};
       // **The display name.**
       shared_ptr<string> displayName_ {};
+      // The workspace environment variables configured for this version. This field may not be returned if no variables are configured. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+      shared_ptr<map<string, string>> envVars_ {};
       // The expert suites associated with the agent definition, including fixed integer revision numbers or version selection policies. Official resources continue to use PackageVersion to indicate the artifact version.
       shared_ptr<vector<Agent::ExpertSuites>> expertSuites_ {};
       // The creation time (millisecond timestamp).

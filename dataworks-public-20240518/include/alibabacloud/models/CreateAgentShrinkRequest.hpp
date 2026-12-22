@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CallableAgents, callableAgentsShrink_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(DisplayName, displayName_);
+      DARABONBA_PTR_TO_JSON(EnvVars, envVarsShrink_);
       DARABONBA_PTR_TO_JSON(ExpertSuites, expertSuitesShrink_);
       DARABONBA_PTR_TO_JSON(InitialConfigOptions, initialConfigOptionsShrink_);
       DARABONBA_PTR_TO_JSON(Metadata, metadataShrink_);
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CallableAgents, callableAgentsShrink_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(DisplayName, displayName_);
+      DARABONBA_PTR_FROM_JSON(EnvVars, envVarsShrink_);
       DARABONBA_PTR_FROM_JSON(ExpertSuites, expertSuitesShrink_);
       DARABONBA_PTR_FROM_JSON(InitialConfigOptions, initialConfigOptionsShrink_);
       DARABONBA_PTR_FROM_JSON(Metadata, metadataShrink_);
@@ -56,9 +58,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->callableAgentsShrink_ == nullptr
-        && this->description_ == nullptr && this->displayName_ == nullptr && this->expertSuitesShrink_ == nullptr && this->initialConfigOptionsShrink_ == nullptr && this->metadataShrink_ == nullptr
-        && this->modelShrink_ == nullptr && this->name_ == nullptr && this->publishImmediately_ == nullptr && this->skillsShrink_ == nullptr && this->systemPrompt_ == nullptr
-        && this->toolsShrink_ == nullptr && this->visibility_ == nullptr && this->visibilityScopeShrink_ == nullptr; };
+        && this->description_ == nullptr && this->displayName_ == nullptr && this->envVarsShrink_ == nullptr && this->expertSuitesShrink_ == nullptr && this->initialConfigOptionsShrink_ == nullptr
+        && this->metadataShrink_ == nullptr && this->modelShrink_ == nullptr && this->name_ == nullptr && this->publishImmediately_ == nullptr && this->skillsShrink_ == nullptr
+        && this->systemPrompt_ == nullptr && this->toolsShrink_ == nullptr && this->visibility_ == nullptr && this->visibilityScopeShrink_ == nullptr; };
     // callableAgentsShrink Field Functions 
     bool hasCallableAgentsShrink() const { return this->callableAgentsShrink_ != nullptr;};
     void deleteCallableAgentsShrink() { this->callableAgentsShrink_ = nullptr;};
@@ -78,6 +80,13 @@ namespace Models
     void deleteDisplayName() { this->displayName_ = nullptr;};
     inline string getDisplayName() const { DARABONBA_PTR_GET_DEFAULT(displayName_, "") };
     inline CreateAgentShrinkRequest& setDisplayName(string displayName) { DARABONBA_PTR_SET_VALUE(displayName_, displayName) };
+
+
+    // envVarsShrink Field Functions 
+    bool hasEnvVarsShrink() const { return this->envVarsShrink_ != nullptr;};
+    void deleteEnvVarsShrink() { this->envVarsShrink_ = nullptr;};
+    inline string getEnvVarsShrink() const { DARABONBA_PTR_GET_DEFAULT(envVarsShrink_, "") };
+    inline CreateAgentShrinkRequest& setEnvVarsShrink(string envVarsShrink) { DARABONBA_PTR_SET_VALUE(envVarsShrink_, envVarsShrink) };
 
 
     // expertSuitesShrink Field Functions 
@@ -158,12 +167,14 @@ namespace Models
 
 
   protected:
-    // The list of sub-agents that this agent can call.
+    // The list of child agents that can be called by this agent.
     shared_ptr<string> callableAgentsShrink_ {};
     // The description of the agent.
     shared_ptr<string> description_ {};
     // The display name of the agent.
     shared_ptr<string> displayName_ {};
+    // The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+    shared_ptr<string> envVarsShrink_ {};
     // The list of expert suite references.
     shared_ptr<string> expertSuitesShrink_ {};
     // Saves the default model, execution mode, and reasoning effort for the agent. Each field is independently optional. When passed together with the legacy Model, the fields filled in this object override the corresponding legacy values.
