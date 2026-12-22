@@ -46,6 +46,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Artifacts, artifacts_);
         DARABONBA_PTR_TO_JSON(CurrentStatus, currentStatus_);
         DARABONBA_PTR_TO_JSON(DigestSource, digestSource_);
+        DARABONBA_PTR_TO_JSON(FailedReason, failedReason_);
+        DARABONBA_PTR_TO_JSON(InputFiles, inputFiles_);
         DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
         DARABONBA_PTR_TO_JSON(Reason, reason_);
         DARABONBA_PTR_TO_JSON(RunningAt, runningAt_);
@@ -62,6 +64,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Artifacts, artifacts_);
         DARABONBA_PTR_FROM_JSON(CurrentStatus, currentStatus_);
         DARABONBA_PTR_FROM_JSON(DigestSource, digestSource_);
+        DARABONBA_PTR_FROM_JSON(FailedReason, failedReason_);
+        DARABONBA_PTR_FROM_JSON(InputFiles, inputFiles_);
         DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
         DARABONBA_PTR_FROM_JSON(Reason, reason_);
         DARABONBA_PTR_FROM_JSON(RunningAt, runningAt_);
@@ -83,6 +87,106 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class InputFiles : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const InputFiles& obj) { 
+          DARABONBA_PTR_TO_JSON(Bucket, bucket_);
+          DARABONBA_PTR_TO_JSON(DownloadUrl, downloadUrl_);
+          DARABONBA_PTR_TO_JSON(Name, name_);
+          DARABONBA_PTR_TO_JSON(ObjectKey, objectKey_);
+          DARABONBA_PTR_TO_JSON(SourceType, sourceType_);
+          DARABONBA_PTR_TO_JSON(Type, type_);
+          DARABONBA_PTR_TO_JSON(Uri, uri_);
+        };
+        friend void from_json(const Darabonba::Json& j, InputFiles& obj) { 
+          DARABONBA_PTR_FROM_JSON(Bucket, bucket_);
+          DARABONBA_PTR_FROM_JSON(DownloadUrl, downloadUrl_);
+          DARABONBA_PTR_FROM_JSON(Name, name_);
+          DARABONBA_PTR_FROM_JSON(ObjectKey, objectKey_);
+          DARABONBA_PTR_FROM_JSON(SourceType, sourceType_);
+          DARABONBA_PTR_FROM_JSON(Type, type_);
+          DARABONBA_PTR_FROM_JSON(Uri, uri_);
+        };
+        InputFiles() = default ;
+        InputFiles(const InputFiles &) = default ;
+        InputFiles(InputFiles &&) = default ;
+        InputFiles(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~InputFiles() = default ;
+        InputFiles& operator=(const InputFiles &) = default ;
+        InputFiles& operator=(InputFiles &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->bucket_ == nullptr
+        && this->downloadUrl_ == nullptr && this->name_ == nullptr && this->objectKey_ == nullptr && this->sourceType_ == nullptr && this->type_ == nullptr
+        && this->uri_ == nullptr; };
+        // bucket Field Functions 
+        bool hasBucket() const { return this->bucket_ != nullptr;};
+        void deleteBucket() { this->bucket_ = nullptr;};
+        inline string getBucket() const { DARABONBA_PTR_GET_DEFAULT(bucket_, "") };
+        inline InputFiles& setBucket(string bucket) { DARABONBA_PTR_SET_VALUE(bucket_, bucket) };
+
+
+        // downloadUrl Field Functions 
+        bool hasDownloadUrl() const { return this->downloadUrl_ != nullptr;};
+        void deleteDownloadUrl() { this->downloadUrl_ = nullptr;};
+        inline string getDownloadUrl() const { DARABONBA_PTR_GET_DEFAULT(downloadUrl_, "") };
+        inline InputFiles& setDownloadUrl(string downloadUrl) { DARABONBA_PTR_SET_VALUE(downloadUrl_, downloadUrl) };
+
+
+        // name Field Functions 
+        bool hasName() const { return this->name_ != nullptr;};
+        void deleteName() { this->name_ = nullptr;};
+        inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+        inline InputFiles& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+        // objectKey Field Functions 
+        bool hasObjectKey() const { return this->objectKey_ != nullptr;};
+        void deleteObjectKey() { this->objectKey_ = nullptr;};
+        inline string getObjectKey() const { DARABONBA_PTR_GET_DEFAULT(objectKey_, "") };
+        inline InputFiles& setObjectKey(string objectKey) { DARABONBA_PTR_SET_VALUE(objectKey_, objectKey) };
+
+
+        // sourceType Field Functions 
+        bool hasSourceType() const { return this->sourceType_ != nullptr;};
+        void deleteSourceType() { this->sourceType_ = nullptr;};
+        inline string getSourceType() const { DARABONBA_PTR_GET_DEFAULT(sourceType_, "") };
+        inline InputFiles& setSourceType(string sourceType) { DARABONBA_PTR_SET_VALUE(sourceType_, sourceType) };
+
+
+        // type Field Functions 
+        bool hasType() const { return this->type_ != nullptr;};
+        void deleteType() { this->type_ = nullptr;};
+        inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+        inline InputFiles& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
+        // uri Field Functions 
+        bool hasUri() const { return this->uri_ != nullptr;};
+        void deleteUri() { this->uri_ = nullptr;};
+        inline string getUri() const { DARABONBA_PTR_GET_DEFAULT(uri_, "") };
+        inline InputFiles& setUri(string uri) { DARABONBA_PTR_SET_VALUE(uri_, uri) };
+
+
+      protected:
+        // The name of the OSS bucket. This field is not returned for device attachments.
+        shared_ptr<string> bucket_ {};
+        // The freshly signed OSS GET download URL with an expiration time, issued by the control plane. This field is not returned for device attachments or when the signing process fails.
+        shared_ptr<string> downloadUrl_ {};
+        // The display name of the attachment. It is provided by the frontend or derived by the control plane from the last segment of the address.
+        shared_ptr<string> name_ {};
+        // The key of the OSS object (the pure key after URL decoding). This field is not returned for device attachments.
+        shared_ptr<string> objectKey_ {};
+        // The source type of the attachment. Valid values: OSS, CLOUD_PHONE_LOCAL, and OSSFS_MOUNT.
+        shared_ptr<string> sourceType_ {};
+        // The ownership type of the attachment. Valid values: platform (attachments uploaded and managed by the platform, where DownloadUrl is issued by the system) and user (attachments provided by the caller, echoed as-is without DownloadUrl).
+        shared_ptr<string> type_ {};
+        // The address of the attachment. For OSS destinations, it returns oss://bucket/objectKey. For CLOUD_PHONE_LOCAL or OSSFS_MOUNT destinations, it returns the absolute path on the device.
+        shared_ptr<string> uri_ {};
+      };
+
       class Artifacts : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Artifacts& obj) { 
@@ -90,14 +194,18 @@ namespace Models
           DARABONBA_PTR_TO_JSON(DownloadUrl, downloadUrl_);
           DARABONBA_PTR_TO_JSON(Name, name_);
           DARABONBA_PTR_TO_JSON(Size, size_);
+          DARABONBA_PTR_TO_JSON(StorageType, storageType_);
           DARABONBA_PTR_TO_JSON(UpdatedTime, updatedTime_);
+          DARABONBA_PTR_TO_JSON(Uri, uri_);
         };
         friend void from_json(const Darabonba::Json& j, Artifacts& obj) { 
           DARABONBA_PTR_FROM_JSON(ContentType, contentType_);
           DARABONBA_PTR_FROM_JSON(DownloadUrl, downloadUrl_);
           DARABONBA_PTR_FROM_JSON(Name, name_);
           DARABONBA_PTR_FROM_JSON(Size, size_);
+          DARABONBA_PTR_FROM_JSON(StorageType, storageType_);
           DARABONBA_PTR_FROM_JSON(UpdatedTime, updatedTime_);
+          DARABONBA_PTR_FROM_JSON(Uri, uri_);
         };
         Artifacts() = default ;
         Artifacts(const Artifacts &) = default ;
@@ -111,7 +219,8 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->contentType_ == nullptr
-        && this->downloadUrl_ == nullptr && this->name_ == nullptr && this->size_ == nullptr && this->updatedTime_ == nullptr; };
+        && this->downloadUrl_ == nullptr && this->name_ == nullptr && this->size_ == nullptr && this->storageType_ == nullptr && this->updatedTime_ == nullptr
+        && this->uri_ == nullptr; };
         // contentType Field Functions 
         bool hasContentType() const { return this->contentType_ != nullptr;};
         void deleteContentType() { this->contentType_ = nullptr;};
@@ -140,6 +249,13 @@ namespace Models
         inline Artifacts& setSize(int64_t size) { DARABONBA_PTR_SET_VALUE(size_, size) };
 
 
+        // storageType Field Functions 
+        bool hasStorageType() const { return this->storageType_ != nullptr;};
+        void deleteStorageType() { this->storageType_ = nullptr;};
+        inline string getStorageType() const { DARABONBA_PTR_GET_DEFAULT(storageType_, "") };
+        inline Artifacts& setStorageType(string storageType) { DARABONBA_PTR_SET_VALUE(storageType_, storageType) };
+
+
         // updatedTime Field Functions 
         bool hasUpdatedTime() const { return this->updatedTime_ != nullptr;};
         void deleteUpdatedTime() { this->updatedTime_ = nullptr;};
@@ -147,23 +263,34 @@ namespace Models
         inline Artifacts& setUpdatedTime(string updatedTime) { DARABONBA_PTR_SET_VALUE(updatedTime_, updatedTime) };
 
 
+        // uri Field Functions 
+        bool hasUri() const { return this->uri_ != nullptr;};
+        void deleteUri() { this->uri_ = nullptr;};
+        inline string getUri() const { DARABONBA_PTR_GET_DEFAULT(uri_, "") };
+        inline Artifacts& setUri(string uri) { DARABONBA_PTR_SET_VALUE(uri_, uri) };
+
+
       protected:
         // The MIME type.
         shared_ptr<string> contentType_ {};
-        // The presigned OSS download URL.
+        // The OSS presigned download URL.
         shared_ptr<string> downloadUrl_ {};
         // The name of the file.
         shared_ptr<string> name_ {};
         // The size of the file, in bytes.
         shared_ptr<int64_t> size_ {};
+        // The destination type of the artifact. Valid values: OSS, CLOUD_PHONE_LOCAL, and OSSFS_MOUNT. This field helps the frontend distinguish downloadable OSS artifacts from local or ossfs artifacts that only return device paths. Supported only in version 2612W1.
+        shared_ptr<string> storageType_ {};
         // The time when the artifact was uploaded, in ISO 8601 format.
         shared_ptr<string> updatedTime_ {};
+        // The actual address of the artifact. For OSS destinations, it returns the full OSS URI (oss://bucket/key). For CLOUD_PHONE_LOCAL or OSSFS_MOUNT destinations, it returns the absolute file path on the device and does not return DownloadUrl. Supported only in version 2612W1.
+        shared_ptr<string> uri_ {};
       };
 
       virtual bool empty() const override { return this->agentId_ == nullptr
-        && this->artifactCount_ == nullptr && this->artifacts_ == nullptr && this->currentStatus_ == nullptr && this->digestSource_ == nullptr && this->instanceId_ == nullptr
-        && this->reason_ == nullptr && this->runningAt_ == nullptr && this->steps_ == nullptr && this->taskDigest_ == nullptr && this->taskDuration_ == nullptr
-        && this->taskId_ == nullptr && this->taskResult_ == nullptr && this->userPrompt_ == nullptr; };
+        && this->artifactCount_ == nullptr && this->artifacts_ == nullptr && this->currentStatus_ == nullptr && this->digestSource_ == nullptr && this->failedReason_ == nullptr
+        && this->inputFiles_ == nullptr && this->instanceId_ == nullptr && this->reason_ == nullptr && this->runningAt_ == nullptr && this->steps_ == nullptr
+        && this->taskDigest_ == nullptr && this->taskDuration_ == nullptr && this->taskId_ == nullptr && this->taskResult_ == nullptr && this->userPrompt_ == nullptr; };
       // agentId Field Functions 
       bool hasAgentId() const { return this->agentId_ != nullptr;};
       void deleteAgentId() { this->agentId_ = nullptr;};
@@ -199,6 +326,22 @@ namespace Models
       void deleteDigestSource() { this->digestSource_ = nullptr;};
       inline string getDigestSource() const { DARABONBA_PTR_GET_DEFAULT(digestSource_, "") };
       inline Tasks& setDigestSource(string digestSource) { DARABONBA_PTR_SET_VALUE(digestSource_, digestSource) };
+
+
+      // failedReason Field Functions 
+      bool hasFailedReason() const { return this->failedReason_ != nullptr;};
+      void deleteFailedReason() { this->failedReason_ = nullptr;};
+      inline string getFailedReason() const { DARABONBA_PTR_GET_DEFAULT(failedReason_, "") };
+      inline Tasks& setFailedReason(string failedReason) { DARABONBA_PTR_SET_VALUE(failedReason_, failedReason) };
+
+
+      // inputFiles Field Functions 
+      bool hasInputFiles() const { return this->inputFiles_ != nullptr;};
+      void deleteInputFiles() { this->inputFiles_ = nullptr;};
+      inline const vector<Tasks::InputFiles> & getInputFiles() const { DARABONBA_PTR_GET_CONST(inputFiles_, vector<Tasks::InputFiles>) };
+      inline vector<Tasks::InputFiles> getInputFiles() { DARABONBA_PTR_GET(inputFiles_, vector<Tasks::InputFiles>) };
+      inline Tasks& setInputFiles(const vector<Tasks::InputFiles> & inputFiles) { DARABONBA_PTR_SET_VALUE(inputFiles_, inputFiles) };
+      inline Tasks& setInputFiles(vector<Tasks::InputFiles> && inputFiles) { DARABONBA_PTR_SET_RVALUE(inputFiles_, inputFiles) };
 
 
       // instanceId Field Functions 
@@ -291,6 +434,10 @@ namespace Models
       // 
       // - USER: Edited by the user.
       shared_ptr<string> digestSource_ {};
+      // The reason for the task failure. This field is empty if the task succeeds. It exposes task_info.failed_reason to display failure details to users. Supported only in version 2612W1.
+      shared_ptr<string> failedReason_ {};
+      // The list of task attachments. This list persists after a page refresh. The control plane stores stable references and returns freshly signed download URLs with the attachment role when this field is returned. This field is an empty array if no attachments exist. Supported only in version 2612W1.
+      shared_ptr<vector<Tasks::InputFiles>> inputFiles_ {};
       // The ID of the mobile node.
       shared_ptr<string> instanceId_ {};
       // The reason for the task status.
