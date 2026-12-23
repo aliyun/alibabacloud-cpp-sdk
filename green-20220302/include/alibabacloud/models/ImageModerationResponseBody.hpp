@@ -125,11 +125,11 @@ namespace Models
 
 
       protected:
-        // The confidence score, ranging from 0 to 100, rounded to two decimal places. Some labels do not have a confidence score.
+        // The confidence score, which ranges from 0 to 100 and is rounded to two decimal places. Some labels do not have a confidence score.
         shared_ptr<float> confidence_ {};
         // The description.
         shared_ptr<string> description_ {};
-        // The label returned after the image content detection operation. Multiple labels and scores may be detected for the same image.
+        // The label returned after the image content detection operation. Multiple labels and scores may be returned for a single image.
         shared_ptr<string> label_ {};
         // The risk level.
         shared_ptr<string> riskLevel_ {};
@@ -306,9 +306,9 @@ namespace Models
               shared_ptr<int32_t> h_ {};
               // The width of the text area. Unit: pixels.
               shared_ptr<int32_t> w_ {};
-              // The distance from the upper-left corner of the text area to the y-axis, with the upper-left corner of the image as the origin. Unit: pixels.
+              // The distance from the upper-left corner of the text area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
               shared_ptr<int32_t> x_ {};
-              // The distance from the upper-left corner of the text area to the x-axis, with the upper-left corner of the image as the origin. Unit: pixels.
+              // The distance from the upper-left corner of the text area to the x-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
               shared_ptr<int32_t> y_ {};
             };
 
@@ -384,7 +384,7 @@ namespace Models
 
 
           protected:
-            // The custom words. Separate multiple words with commas.
+            // The custom words. Multiple words are separated by commas.
             shared_ptr<string> keyWords_ {};
             // The ID of the custom library.
             shared_ptr<string> libId_ {};
@@ -470,7 +470,7 @@ namespace Models
         protected:
           // The category for universal image recognition.
           shared_ptr<string> classification_ {};
-          // The confidence score, ranging from 0 to 100, rounded to two decimal places. No confidence score is returned when nonLabel is returned.
+          // The confidence score, which ranges from 0 to 100 and is rounded to two decimal places. No confidence score is returned when the label is nonLabel.
           shared_ptr<float> confidence_ {};
         };
 
@@ -557,9 +557,9 @@ namespace Models
             shared_ptr<int32_t> h_ {};
             // The width of the recognized area. Unit: pixels.
             shared_ptr<int32_t> w_ {};
-            // The distance from the upper-left corner of the recognized area to the y-axis, with the upper-left corner of the image as the origin. Unit: pixels.
+            // The distance from the upper-left corner of the recognized area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<int32_t> x_ {};
-            // The distance from the upper-left corner of the recognized area to the x-axis, with the upper-left corner of the image as the origin. Unit: pixels.
+            // The distance from the upper-left corner of the recognized area to the x-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<int32_t> y_ {};
           };
 
@@ -589,9 +589,9 @@ namespace Models
 
 
         protected:
-          // The ID of the recognized public figure.
+          // The ID of the recognized figure.
           shared_ptr<string> figureId_ {};
-          // The name of the recognized public figure.
+          // The name of the recognized figure.
           shared_ptr<string> figureName_ {};
           // The location information of the logo.
           shared_ptr<vector<PublicFigure::Location>> location_ {};
@@ -678,9 +678,9 @@ namespace Models
             shared_ptr<int32_t> h_ {};
             // The width of the text area. Unit: pixels.
             shared_ptr<int32_t> w_ {};
-            // The distance from the upper-left corner of the text area to the y-axis, with the upper-left corner of the image as the origin. Unit: pixels.
+            // The distance from the upper-left corner of the text area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<int32_t> x_ {};
-            // The distance from the upper-left corner of the text area to the x-axis, with the upper-left corner of the image as the origin. Unit: pixels.
+            // The distance from the upper-left corner of the text area to the x-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<int32_t> y_ {};
           };
 
@@ -705,7 +705,7 @@ namespace Models
         protected:
           // The text line and coordinate information.
           shared_ptr<OcrResult::Location> location_ {};
-          // A single piece of recognized text.
+          // The recognized text string.
           shared_ptr<string> text_ {};
         };
 
@@ -777,7 +777,7 @@ namespace Models
 
 
           protected:
-            // The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
+            // The confidence score. Valid values: 0 to 100. The value is rounded to two decimal places.
             shared_ptr<float> confidence_ {};
             // The logo category.
             shared_ptr<string> label_ {};
@@ -845,9 +845,9 @@ namespace Models
             shared_ptr<int32_t> h_ {};
             // The width of the recognized area. Unit: pixels.
             shared_ptr<int32_t> w_ {};
-            // The distance from the upper-left corner of the recognized area to the y-axis, with the upper-left corner of the image as the origin. Unit: pixels.
+            // The distance from the upper-left corner of the recognized area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<int32_t> x_ {};
-            // The distance from the upper-left corner of the recognized area to the x-axis, with the upper-left corner of the image as the origin. Unit: pixels.
+            // The distance from the upper-left corner of the recognized area to the x-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<int32_t> y_ {};
           };
 
@@ -982,11 +982,11 @@ namespace Models
 
 
           protected:
-            // The blur level of the face image. Valid values: 0 to 100. A higher score indicates a blurrier image.
+            // The blur level of the face image. Valid values: 0 to 100. A higher value indicates a blurrier image.
             // 
             // Recommended value range: 0 to 25.
             shared_ptr<float> blur_ {};
-            // The integrity level of the face. Valid values: 0 to 100. A higher score indicates a more complete face.
+            // The completeness of the face. Valid values: 0 to 100. A higher value indicates a more complete face.
             // 
             // Recommended value range: 80 to 100.
             shared_ptr<float> integrity_ {};
@@ -1042,7 +1042,7 @@ namespace Models
 
 
           protected:
-            // The confidence level of the mustache recognition result. Valid values: 0 to 100. A higher value indicates a more reliable result.
+            // The confidence score of the mustache recognition result. Valid values: 0 to 100. A higher value indicates a more reliable result.
             shared_ptr<float> confidence_ {};
             // The recognition result of whether the person has a mustache. Valid values:
             // 
@@ -1090,7 +1090,7 @@ namespace Models
 
 
           protected:
-            // The confidence level of the mask recognition result. Valid values: 0 to 100. A higher value indicates a more reliable result.
+            // The confidence score of the mask recognition result. Valid values: 0 to 100. A higher value indicates a more reliable result.
             shared_ptr<float> confidence_ {};
             // The recognition result of whether the person is wearing a mask. Valid values:
             // 
@@ -1160,9 +1160,9 @@ namespace Models
             shared_ptr<int32_t> h_ {};
             // The width of the face area. Unit: pixels.
             shared_ptr<int32_t> w_ {};
-            // The distance from the upper-left corner of the face area to the y-axis, with the upper-left corner of the image as the origin. Unit: pixels.
+            // The distance from the upper-left corner of the face area to the y-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<int32_t> x_ {};
-            // The distance from the upper-left corner of the face area to the x-axis, with the upper-left corner of the image as the origin. Unit: pixels.
+            // The distance from the upper-left corner of the face area to the x-axis, with the upper-left corner of the image as the coordinate origin. Unit: pixels.
             shared_ptr<int32_t> y_ {};
           };
 
@@ -1204,7 +1204,7 @@ namespace Models
 
 
           protected:
-            // The confidence level of the hat recognition result. Valid values: 0 to 100. A higher value indicates a more reliable result.
+            // The confidence score of the hat recognition result. Valid values: 0 to 100. A higher value indicates a more reliable result.
             shared_ptr<float> confidence_ {};
             // The recognition result of whether the person is wearing a hat. Valid values:
             // 
@@ -1252,7 +1252,7 @@ namespace Models
 
 
           protected:
-            // The confidence level of the hairstyle recognition result. Valid values: 0 to 100. A higher value indicates a more reliable result.
+            // The confidence score of the hairstyle recognition result. Valid values: 0 to 100. A higher value indicates a more reliable result.
             shared_ptr<float> confidence_ {};
             // The hairstyle recognition result. Valid values:
             // 
@@ -1302,7 +1302,7 @@ namespace Models
 
 
           protected:
-            // The confidence level of the gender recognition result. Valid values: 0 to 100. A higher value indicates a more reliable result.
+            // The confidence score of the gender recognition result. Valid values: 0 to 100. A higher value indicates a more reliable result.
             shared_ptr<float> confidence_ {};
             // The gender recognition result. Valid values:
             // 
@@ -1350,7 +1350,7 @@ namespace Models
 
 
           protected:
-            // The confidence level of the bangs recognition result. Valid values: 0 to 100. A higher value indicates a more reliable result.
+            // The confidence score of the bangs recognition result. Valid values: 0 to 100. A higher value indicates a more reliable result.
             shared_ptr<float> confidence_ {};
             // The recognition result of whether the person has bangs. Valid values:
             // - Has: The person has bangs.
@@ -1481,7 +1481,7 @@ namespace Models
           shared_ptr<FaceData::Mustache> mustache_ {};
           // The quality information of the face image.
           shared_ptr<FaceData::Quality> quality_ {};
-          // The smile level of the face. Valid values: 0 to 100. A higher score indicates a bigger smile.
+          // The smile level of the face. Valid values: 0 to 100. A higher value indicates a bigger smile.
           shared_ptr<float> smile_ {};
         };
 
@@ -1532,11 +1532,11 @@ namespace Models
 
 
         protected:
-          // The ID of the hit custom image.
+          // The ID of the matched custom image.
           shared_ptr<string> imageId_ {};
-          // The ID of the hit custom image library.
+          // The ID of the matched custom image library.
           shared_ptr<string> libId_ {};
-          // The name of the hit custom image library.
+          // The name of the matched custom image library.
           shared_ptr<string> libName_ {};
         };
 
@@ -1645,15 +1645,15 @@ namespace Models
           protected:
             // The code or name of the service provider, which is used to identify the content producer.
             shared_ptr<string> contentProducer_ {};
-            // The name, number, or code of the distribution platform. For services that provide synthetic content generated by artificial intelligence, this value can be the same as ContentProducer.
+            // The name, number, or code of the distribution platform. For services that provide artificial intelligence-generated synthetic content, this value can be the same as ContentProducer.
             shared_ptr<string> contentPropagator_ {};
-            // Indicates whether the content is generated by artificial intelligence. Valid values:
+            // Indicates whether the content is generated by AI. Valid values:
             // 
-            // - 1: The content is generated or synthesized through artificial intelligence content generation.
+            // - 1: The content is a result of artificial intelligence content generation and synthesis.
             // 
-            // - 2: (Distribution platform only) The content may be generated or synthesized through artificial intelligence content generation.
+            // - 2: (Distribution platform only) The content may be a result of artificial intelligence content generation and synthesis.
             // 
-            // - 3: (Distribution platform only) The content is suspected to be generated or synthesized through artificial intelligence content generation.
+            // - 3: (Distribution platform only) The content is suspected to be a result of artificial intelligence content generation and synthesis.
             shared_ptr<string> label_ {};
             // The content production ID, which is a unique identifier used by the production platform to trace the synthesized content.
             shared_ptr<string> produceID_ {};
@@ -1661,11 +1661,11 @@ namespace Models
             shared_ptr<string> propagateID_ {};
             // The reserved field.
             // 
-            // This field can store information used by the synthetic content service provider to independently implement security protection and protect the integrity of the content and labels. You can implement secure storage and verification of key information through a hashing mechanism based on ContentProducer and ProduceID.
+            // This field can store information used by the synthetic content service provider to independently implement security protection and protect the integrity of the content and labels. You can implement secure storage and verification of critical information by using a hash mechanism based on ContentProducer and ProduceID.
             shared_ptr<string> reservedCode1_ {};
             // The reserved field.
             // 
-            // This field can be used by the content distribution service provider to independently implement security protection and protect the integrity of the content and labels. You can implement secure storage and verification of key information through a hashing mechanism based on ContentProducer and ProduceID.
+            // This field can be used by the content distribution service provider to independently implement security protection and protect the integrity of the content and labels. You can implement secure storage and verification of critical information by using a hash mechanism based on ContentProducer and ProduceID.
             shared_ptr<string> reservedCode2_ {};
           };
 
@@ -1680,7 +1680,7 @@ namespace Models
 
 
         protected:
-          // The AIGC implicit label detection information.
+          // The detection results of implicit AIGC labels.
           shared_ptr<AigcData::AIGC> AIGC_ {};
         };
 
@@ -1769,9 +1769,9 @@ namespace Models
 
 
       protected:
-        // The AI-generated content (AIGC) implicit label detection information in the image.
+        // The detection results of implicit AI-generated content (AIGC) labels in the image.
         shared_ptr<Ext::AigcData> aigcData_ {};
-        // The list of hit information in custom image libraries.
+        // The list of matched custom image libraries.
         shared_ptr<vector<Ext::CustomImage>> customImage_ {};
         // The face attribute detection results.
         shared_ptr<vector<Ext::FaceData>> faceData_ {};
@@ -1857,17 +1857,17 @@ namespace Models
       shared_ptr<string> accountId_ {};
       // The data ID of the moderated object.
       // 
-      // > If the dataId request parameter is passed in the moderation request, the corresponding dataId is returned here.
+      // > If the dataId request parameter is specified in the moderation request, the corresponding data ID is returned.
       shared_ptr<string> dataId_ {};
       // The auxiliary reference information of the image.
       shared_ptr<Data::Ext> ext_ {};
       // The image frame information.
       shared_ptr<string> frame_ {};
-      // The number of result frames.
+      // The number of frames in the result.
       shared_ptr<int32_t> frameNum_ {};
       // The ID of the manual review task.
       shared_ptr<string> manualTaskId_ {};
-      // The array of image detection results, including risk labels and confidence scores.
+      // The array of results, including risk labels and confidence scores for image detection.
       shared_ptr<vector<Data::Result>> result_ {};
       // The risk level.
       shared_ptr<string> riskLevel_ {};
@@ -1906,13 +1906,13 @@ namespace Models
 
 
   protected:
-    // The return code. A value of 200 indicates success.
+    // The response code. A value of 200 indicates success.
     shared_ptr<int32_t> code_ {};
     // The image content moderation results.
     shared_ptr<ImageModerationResponseBody::Data> data_ {};
     // The response message for the request.
     shared_ptr<string> msg_ {};
-    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
+    // The ID of the request. This is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
     shared_ptr<string> requestId_ {};
   };
 

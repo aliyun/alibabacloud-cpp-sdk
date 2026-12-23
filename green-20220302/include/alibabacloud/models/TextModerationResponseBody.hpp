@@ -196,20 +196,20 @@ namespace Models
 
 
     protected:
-      // The account ID passed in the request parameters.
+      // The account ID passed in the request parameters by the customer.
       shared_ptr<string> accountId_ {};
       // The data ID of the moderated object.
-      // > If dataId is specified in the moderation request parameters, the corresponding dataId is returned.
+      // > If the dataId parameter is passed in the request parameters, the corresponding data ID is returned here.
       shared_ptr<string> dataId_ {};
       // The label description.
       shared_ptr<string> descriptions_ {};
-      // The device ID passed in the request parameters.
+      // The device ID passed in the request parameters by the customer.
       shared_ptr<string> deviceId_ {};
       // The auxiliary reference information for the text.
       shared_ptr<Data::Ext> ext_ {};
       // The labels. Multiple labels are separated by commas (,). Valid values:
-      // - ad: advertisement
-      // - profanity: profanity
+      // - ad: advertising
+      // - profanity: abuse
       // - contraband: contraband
       // - sexual_content: pornography
       // - violence: violence and terrorism
@@ -219,14 +219,14 @@ namespace Models
       // - cyberbullying: cyberbullying
       // - C_customized: custom library hit
       shared_ptr<string> labels_ {};
-      // The manual moderation task ID.
+      // The ID of the manual moderation task.
       shared_ptr<string> manualTaskId_ {};
-      // The JSON string for cause identification, which contains the following fields:
-      // 1. riskTips: the fine-grained labels.
-      // 2. riskWords: the hit risk words.
-      // 3. adNums: the hit advertisement accounts.
-      // 4. customizedWords: the hit custom words.
-      // 5. customizedLibs: the names of the hit custom word libraries.
+      // The JSON string for cause location. The string contains the following fields:
+      // 1. riskTips: the fine-grained labels
+      // 2. riskWords: the hit risk words
+      // 3. adNums: the hit advertising accounts
+      // 4. customizedWords: the hit custom words
+      // 5. customizedLibs: the names of the hit custom word libraries
       // 6. riskLevel: the risk level, which is returned based on the risk level recommended by the system. Valid values:
       // - high: high risk
       // - medium: medium risk
@@ -271,7 +271,7 @@ namespace Models
     shared_ptr<int32_t> code_ {};
     // The moderation result data.
     shared_ptr<TextModerationResponseBody::Data> data_ {};
-    // The response message returned for the request.
+    // The response message of the request.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

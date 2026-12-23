@@ -50,7 +50,7 @@ namespace Models
   protected:
     // The ServiceCode for video moderation.
     shared_ptr<string> service_ {};
-    // The set of parameters required by the moderation service. Specify the taskId of the moderation task to query. You can specify only one taskId at a time.
+    // The parameter set required by the moderation service. Specify the taskId of the moderation task to query. You can specify only one taskId at a time.
     shared_ptr<string> serviceParameters_ {};
   };
 

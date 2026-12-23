@@ -227,7 +227,7 @@ namespace Models
         protected:
           // The end position of the sensitive word.
           shared_ptr<int32_t> endPos_ {};
-          // The violating keyword.
+          // The non-compliant keyword.
           shared_ptr<string> riskWord_ {};
           // The start position of the sensitive word.
           shared_ptr<int32_t> startPos_ {};
@@ -328,13 +328,13 @@ namespace Models
       protected:
         // The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
         shared_ptr<float> confidence_ {};
-        // The custom keyword matches.
+        // The matched custom keywords.
         shared_ptr<vector<Result::CustomizedHit>> customizedHit_ {};
         // The label description.
         shared_ptr<string> description_ {};
         // The label.
         shared_ptr<string> label_ {};
-        // The position information of risk words.
+        // The position information of the risk words.
         shared_ptr<vector<Result::RiskPositions>> riskPositions_ {};
         // The matched risk keywords.
         shared_ptr<string> riskWords_ {};
@@ -519,7 +519,7 @@ namespace Models
 
 
       protected:
-        // The answer.
+        // The reply.
         shared_ptr<string> answer_ {};
         // The matched label.
         shared_ptr<string> hitLabel_ {};
@@ -640,7 +640,7 @@ namespace Models
 
 
     protected:
-      // The AccountId parameter specified in the request.
+      // The AccountId parameter provided in the request.
       shared_ptr<string> accountId_ {};
       // The suggestion.
       shared_ptr<vector<Data::Advice>> advice_ {};
@@ -649,13 +649,13 @@ namespace Models
       // The prompt attack detection result.
       shared_ptr<vector<Data::AttackResult>> attackResult_ {};
       // The data ID of the moderated object.
-      // > If dataId is specified in the request parameters, the corresponding data ID is returned here.
+      // > If you specify the dataId request parameter, the corresponding data ID is returned.
       shared_ptr<string> dataId_ {};
       // The detected language.
       shared_ptr<string> detectedLanguage_ {};
       // The auxiliary reference information for the text.
       shared_ptr<Data::Ext> ext_ {};
-      // The ID of the manual moderation task.
+      // The ID of the manual review task.
       shared_ptr<string> manualTaskId_ {};
       // The result.
       shared_ptr<vector<Data::Result>> result_ {};
@@ -704,7 +704,7 @@ namespace Models
 
 
   protected:
-    // The return code. A value of 200 indicates success.
+    // The status code. A value of 200 indicates success.
     shared_ptr<int32_t> code_ {};
     // The moderation result data.
     shared_ptr<TextModerationPlusResponseBody::Data> data_ {};
