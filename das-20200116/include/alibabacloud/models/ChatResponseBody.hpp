@@ -280,6 +280,7 @@ namespace Models
     shared_ptr<string> content_ {};
     // Indicates whether the content is incremental.
     shared_ptr<string> delta_ {};
+    // The SSE sequence.
     shared_ptr<int64_t> id_ {};
     // The step type for STEP_STARTED, such as task.
     shared_ptr<string> kind_ {};

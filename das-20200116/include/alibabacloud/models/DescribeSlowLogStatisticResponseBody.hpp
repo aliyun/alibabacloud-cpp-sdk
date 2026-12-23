@@ -112,6 +112,7 @@ namespace Models
         public:
           friend void to_json(Darabonba::Json& j, const Logs& obj) { 
             DARABONBA_PTR_TO_JSON(AccountName, accountName_);
+            DARABONBA_PTR_TO_JSON(App, app_);
             DARABONBA_PTR_TO_JSON(AvgCPUTime, avgCPUTime_);
             DARABONBA_PTR_TO_JSON(AvgCPUTimeSeconds, avgCPUTimeSeconds_);
             DARABONBA_PTR_TO_JSON(AvgDocExamined, avgDocExamined_);
@@ -215,6 +216,7 @@ namespace Models
           };
           friend void from_json(const Darabonba::Json& j, Logs& obj) { 
             DARABONBA_PTR_FROM_JSON(AccountName, accountName_);
+            DARABONBA_PTR_FROM_JSON(App, app_);
             DARABONBA_PTR_FROM_JSON(AvgCPUTime, avgCPUTime_);
             DARABONBA_PTR_FROM_JSON(AvgCPUTimeSeconds, avgCPUTimeSeconds_);
             DARABONBA_PTR_FROM_JSON(AvgDocExamined, avgDocExamined_);
@@ -722,31 +724,39 @@ namespace Models
           };
 
           virtual bool empty() const override { return this->accountName_ == nullptr
-        && this->avgCPUTime_ == nullptr && this->avgCPUTimeSeconds_ == nullptr && this->avgDocExamined_ == nullptr && this->avgFrows_ == nullptr && this->avgIOWrites_ == nullptr
-        && this->avgKeysExamined_ == nullptr && this->avgLastRowsCountAffected_ == nullptr && this->avgLockTime_ == nullptr && this->avgLockTimeSeconds_ == nullptr && this->avgLogicalIOReads_ == nullptr
-        && this->avgPhysicalIOReads_ == nullptr && this->avgQueryTime_ == nullptr && this->avgQueryTimeSeconds_ == nullptr && this->avgRequestSize_ == nullptr && this->avgResponseSize_ == nullptr
-        && this->avgReturnNum_ == nullptr && this->avgRows_ == nullptr && this->avgRowsCountAffected_ == nullptr && this->avgRowsExamined_ == nullptr && this->avgRowsSent_ == nullptr
-        && this->avgRt_ == nullptr && this->avgScnt_ == nullptr && this->CPUTime_ == nullptr && this->CPUTimeSeconds_ == nullptr && this->clientIp_ == nullptr
-        && this->cmd_ == nullptr && this->command_ == nullptr && this->count_ == nullptr && this->countRate_ == nullptr && this->DBName_ == nullptr
-        && this->database_ == nullptr && this->dbId_ == nullptr && this->dbInstanceName_ == nullptr && this->docExamined_ == nullptr && this->docsExamined_ == nullptr
-        && this->frows_ == nullptr && this->histogram_ == nullptr && this->hostAddress_ == nullptr && this->hostInsId_ == nullptr && this->IOWrites_ == nullptr
-        && this->insName_ == nullptr && this->insRole_ == nullptr && this->keysExamined_ == nullptr && this->lastRowsCountAffected_ == nullptr && this->lockTime_ == nullptr
-        && this->lockTimeSeconds_ == nullptr && this->logicalIOReads_ == nullptr && this->maxCPUTime_ == nullptr && this->maxCPUTimeSeconds_ == nullptr && this->maxDocExamined_ == nullptr
-        && this->maxFrows_ == nullptr && this->maxIOWrites_ == nullptr && this->maxKeysExamined_ == nullptr && this->maxLastRowsCountAffected_ == nullptr && this->maxLockTime_ == nullptr
-        && this->maxLockTimeSeconds_ == nullptr && this->maxLogicalIOReads_ == nullptr && this->maxPhysicalIOReads_ == nullptr && this->maxQueryTime_ == nullptr && this->maxQueryTimeSeconds_ == nullptr
-        && this->maxRequestSize_ == nullptr && this->maxResponseSize_ == nullptr && this->maxReturnNum_ == nullptr && this->maxRows_ == nullptr && this->maxRowsCountAffected_ == nullptr
-        && this->maxRowsExamined_ == nullptr && this->maxRowsSent_ == nullptr && this->maxRt_ == nullptr && this->maxScnt_ == nullptr && this->namespace_ == nullptr
-        && this->nodeType_ == nullptr && this->opType_ == nullptr && this->originAlias_ == nullptr && this->physicalIOReads_ == nullptr && this->psql_ == nullptr
-        && this->queryId_ == nullptr && this->queryStartTime_ == nullptr && this->queryTime_ == nullptr && this->queryTimeRate_ == nullptr && this->queryTimeSeconds_ == nullptr
-        && this->returnItemNumbers_ == nullptr && this->returnNum_ == nullptr && this->rows_ == nullptr && this->rowsCountAffected_ == nullptr && this->rowsExamined_ == nullptr
-        && this->rowsSent_ == nullptr && this->ruleId_ == nullptr && this->SQLText_ == nullptr && this->scheme_ == nullptr && this->scnt_ == nullptr
-        && this->sqlId_ == nullptr && this->sqlTag_ == nullptr && this->sqlType_ == nullptr && this->subInstanceId_ == nullptr && this->tableName_ == nullptr
-        && this->threadId_ == nullptr && this->timestamp_ == nullptr && this->totalCount_ == nullptr && this->trend_ == nullptr && this->user_ == nullptr; };
+        && this->app_ == nullptr && this->avgCPUTime_ == nullptr && this->avgCPUTimeSeconds_ == nullptr && this->avgDocExamined_ == nullptr && this->avgFrows_ == nullptr
+        && this->avgIOWrites_ == nullptr && this->avgKeysExamined_ == nullptr && this->avgLastRowsCountAffected_ == nullptr && this->avgLockTime_ == nullptr && this->avgLockTimeSeconds_ == nullptr
+        && this->avgLogicalIOReads_ == nullptr && this->avgPhysicalIOReads_ == nullptr && this->avgQueryTime_ == nullptr && this->avgQueryTimeSeconds_ == nullptr && this->avgRequestSize_ == nullptr
+        && this->avgResponseSize_ == nullptr && this->avgReturnNum_ == nullptr && this->avgRows_ == nullptr && this->avgRowsCountAffected_ == nullptr && this->avgRowsExamined_ == nullptr
+        && this->avgRowsSent_ == nullptr && this->avgRt_ == nullptr && this->avgScnt_ == nullptr && this->CPUTime_ == nullptr && this->CPUTimeSeconds_ == nullptr
+        && this->clientIp_ == nullptr && this->cmd_ == nullptr && this->command_ == nullptr && this->count_ == nullptr && this->countRate_ == nullptr
+        && this->DBName_ == nullptr && this->database_ == nullptr && this->dbId_ == nullptr && this->dbInstanceName_ == nullptr && this->docExamined_ == nullptr
+        && this->docsExamined_ == nullptr && this->frows_ == nullptr && this->histogram_ == nullptr && this->hostAddress_ == nullptr && this->hostInsId_ == nullptr
+        && this->IOWrites_ == nullptr && this->insName_ == nullptr && this->insRole_ == nullptr && this->keysExamined_ == nullptr && this->lastRowsCountAffected_ == nullptr
+        && this->lockTime_ == nullptr && this->lockTimeSeconds_ == nullptr && this->logicalIOReads_ == nullptr && this->maxCPUTime_ == nullptr && this->maxCPUTimeSeconds_ == nullptr
+        && this->maxDocExamined_ == nullptr && this->maxFrows_ == nullptr && this->maxIOWrites_ == nullptr && this->maxKeysExamined_ == nullptr && this->maxLastRowsCountAffected_ == nullptr
+        && this->maxLockTime_ == nullptr && this->maxLockTimeSeconds_ == nullptr && this->maxLogicalIOReads_ == nullptr && this->maxPhysicalIOReads_ == nullptr && this->maxQueryTime_ == nullptr
+        && this->maxQueryTimeSeconds_ == nullptr && this->maxRequestSize_ == nullptr && this->maxResponseSize_ == nullptr && this->maxReturnNum_ == nullptr && this->maxRows_ == nullptr
+        && this->maxRowsCountAffected_ == nullptr && this->maxRowsExamined_ == nullptr && this->maxRowsSent_ == nullptr && this->maxRt_ == nullptr && this->maxScnt_ == nullptr
+        && this->namespace_ == nullptr && this->nodeType_ == nullptr && this->opType_ == nullptr && this->originAlias_ == nullptr && this->physicalIOReads_ == nullptr
+        && this->psql_ == nullptr && this->queryId_ == nullptr && this->queryStartTime_ == nullptr && this->queryTime_ == nullptr && this->queryTimeRate_ == nullptr
+        && this->queryTimeSeconds_ == nullptr && this->returnItemNumbers_ == nullptr && this->returnNum_ == nullptr && this->rows_ == nullptr && this->rowsCountAffected_ == nullptr
+        && this->rowsExamined_ == nullptr && this->rowsSent_ == nullptr && this->ruleId_ == nullptr && this->SQLText_ == nullptr && this->scheme_ == nullptr
+        && this->scnt_ == nullptr && this->sqlId_ == nullptr && this->sqlTag_ == nullptr && this->sqlType_ == nullptr && this->subInstanceId_ == nullptr
+        && this->tableName_ == nullptr && this->threadId_ == nullptr && this->timestamp_ == nullptr && this->totalCount_ == nullptr && this->trend_ == nullptr
+        && this->user_ == nullptr; };
           // accountName Field Functions 
           bool hasAccountName() const { return this->accountName_ != nullptr;};
           void deleteAccountName() { this->accountName_ = nullptr;};
           inline string getAccountName() const { DARABONBA_PTR_GET_DEFAULT(accountName_, "") };
           inline Logs& setAccountName(string accountName) { DARABONBA_PTR_SET_VALUE(accountName_, accountName) };
+
+
+          // app Field Functions 
+          bool hasApp() const { return this->app_ != nullptr;};
+          void deleteApp() { this->app_ = nullptr;};
+          inline string getApp() const { DARABONBA_PTR_GET_DEFAULT(app_, "") };
+          inline Logs& setApp(string app) { DARABONBA_PTR_SET_VALUE(app_, app) };
 
 
           // avgCPUTime Field Functions 
@@ -1458,6 +1468,8 @@ namespace Models
         protected:
           // The database account.
           shared_ptr<string> accountName_ {};
+          // The application identifier. It is derived from the ali-das comment at the end of the SQL statement in the slow query log and is supported only by MySQL and PolarDB for MySQL engines.
+          shared_ptr<string> app_ {};
           // The average CPU time, in milliseconds.
           // > Supported only by ApsaraDB RDS for SQL Server instances.
           shared_ptr<double> avgCPUTime_ {};
