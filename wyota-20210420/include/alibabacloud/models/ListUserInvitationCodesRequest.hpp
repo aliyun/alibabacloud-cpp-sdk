@@ -121,7 +121,7 @@ namespace Models
 
 
   protected:
-    // 按企业 AD 域名筛选（仅 AD 账号适用）；不传则不过滤。
+    // Filters by enterprise AD domain name (applicable only to AD accounts). If this parameter is not specified, no filtering is performed.
     shared_ptr<string> adDomain_ {};
     // The user logon name. Queries all matching records of the user by exact match of the logon name.
     shared_ptr<string> endUserId_ {};
@@ -131,15 +131,15 @@ namespace Models
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // Specifies the keyword for exact match against the invitation code or the user logon name EndUserId. Leading and trailing whitespaces are removed.
+    // Specifies the keyword for exact matching of the invitation code or the user logon name EndUserId. Leading and trailing whitespaces are removed.
     shared_ptr<string> searchKeyword_ {};
-    // The usage status used to filter the results. ACTIVE indicates that the binding is not completed, and USED indicates that the binding is completed. To determine whether the code has expired, read the Expired field.
+    // Filters by usage status. ACTIVE indicates that the binding is not completed, and USED indicates that the binding is completed. To determine whether the code has expired, read Expired.
     shared_ptr<string> status_ {};
-    // Filters the results by the ID of the terminal group to which the invitation code belongs.
+    // Filters by the ID of the terminal group to which the invitation code belongs.
     shared_ptr<string> terminalGroupId_ {};
     // The display name used to search for the user. If no matching user is found, an empty list is returned.
     shared_ptr<string> userName_ {};
-    // 按账号类型筛选，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）；不传则不过滤。
+    // Filters by account type. Valid values: SIMPLE (convenience account) and AD (enterprise AD domain account). If this parameter is not specified, no filtering is performed.
     shared_ptr<string> userType_ {};
   };
 

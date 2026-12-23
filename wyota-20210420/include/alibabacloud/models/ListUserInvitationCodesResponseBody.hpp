@@ -203,15 +203,15 @@ namespace Models
 
 
     protected:
-      // 企业 AD 域名；便捷账号为空。
+      // The enterprise AD domain name. This field is empty for convenience accounts.
       shared_ptr<string> adDomain_ {};
-      // The time when the binding of the code was completed, including the time zone offset. This field is empty if the binding is not completed.
+      // The time when the binding of the code is completed, including the time zone offset. This field is empty if the binding is not completed.
       shared_ptr<string> bindTime_ {};
       // The user logon name corresponding to the code.
       shared_ptr<string> endUserId_ {};
       // The expiration time of the invitation code, including the time zone offset. This field is empty if the code is permanently valid.
       shared_ptr<string> expireTime_ {};
-      // The expiration flag determined by the server. A value of true indicates that the code has expired. A value of false indicates that the code has not expired or is permanently valid. To determine the binding result, you must also read the Status field.
+      // The expiration flag determined by the server. true indicates that the code has expired. false indicates that the code has not expired or is permanently valid. To determine the binding result, you must also read Status.
       shared_ptr<bool> expired_ {};
       // The creation time of the invitation code, including the time zone offset.
       shared_ptr<string> gmtCreate_ {};
@@ -227,9 +227,9 @@ namespace Models
       shared_ptr<string> terminalGroupName_ {};
       // The display name of the user. If the user has a different nickname, both the logon name and the nickname are returned. This field can be empty if user details are not obtained.
       shared_ptr<string> userName_ {};
-      // 账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。
+      // The account type. Valid values: SIMPLE (convenience account) and AD (enterprise AD domain account).
       shared_ptr<string> userType_ {};
-      // The UUID of the terminal that has occupied or redeemed the code. An empty value indicates that no device currently occupies the code. If a value is present, check the Status field to determine whether the binding is completed.
+      // The UUID of the terminal that occupies or has redeemed the code. An empty value indicates that no device currently occupies the code. If a value is present, check Status to determine whether the binding is completed.
       shared_ptr<string> uuid_ {};
       // The validity period of the invitation code, in minutes. A value of -1 indicates that the code is permanently valid.
       shared_ptr<int32_t> validityMinutes_ {};
@@ -312,13 +312,13 @@ namespace Models
     shared_ptr<vector<ListUserInvitationCodesResponseBody::Data>> data_ {};
     // The HTTP status code of the request.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // A reserved field in the paginated response. This operation does not set this value. Use Status, Expired, and Uuid to determine the status of the invitation code.
+    // A reserved field in the paginated response. This value is not set in this operation. Use Status, Expired, and Uuid to determine the invitation code status.
     shared_ptr<int32_t> isVip_ {};
     // The business error message. This field can be empty if the query is successful.
     shared_ptr<string> message_ {};
-    // The unique identifier of the request, which can be used to locate the call log.
+    // The unique identifier of the request, which can be used to locate call logs.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the query was successful. A value of true indicates success. A value of false indicates failure.
+    // Indicates whether the query is successful. true indicates success. false indicates failure.
     shared_ptr<bool> success_ {};
     // The total number of records that meet the filter conditions.
     shared_ptr<int32_t> totalCount_ {};

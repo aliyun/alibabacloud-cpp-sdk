@@ -13,11 +13,13 @@ namespace Models
   class SetLoginConfigRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const SetLoginConfigRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(HideOrgIdPage, hideOrgIdPage_);
       DARABONBA_PTR_TO_JSON(MainBizType, mainBizType_);
       DARABONBA_PTR_TO_JSON(OfficeSiteId, officeSiteId_);
       DARABONBA_PTR_TO_JSON(TerminalGroupId, terminalGroupId_);
     };
     friend void from_json(const Darabonba::Json& j, SetLoginConfigRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(HideOrgIdPage, hideOrgIdPage_);
       DARABONBA_PTR_FROM_JSON(MainBizType, mainBizType_);
       DARABONBA_PTR_FROM_JSON(OfficeSiteId, officeSiteId_);
       DARABONBA_PTR_FROM_JSON(TerminalGroupId, terminalGroupId_);
@@ -33,8 +35,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->mainBizType_ == nullptr
-        && this->officeSiteId_ == nullptr && this->terminalGroupId_ == nullptr; };
+    virtual bool empty() const override { return this->hideOrgIdPage_ == nullptr
+        && this->mainBizType_ == nullptr && this->officeSiteId_ == nullptr && this->terminalGroupId_ == nullptr; };
+    // hideOrgIdPage Field Functions 
+    bool hasHideOrgIdPage() const { return this->hideOrgIdPage_ != nullptr;};
+    void deleteHideOrgIdPage() { this->hideOrgIdPage_ = nullptr;};
+    inline bool getHideOrgIdPage() const { DARABONBA_PTR_GET_DEFAULT(hideOrgIdPage_, false) };
+    inline SetLoginConfigRequest& setHideOrgIdPage(bool hideOrgIdPage) { DARABONBA_PTR_SET_VALUE(hideOrgIdPage_, hideOrgIdPage) };
+
+
     // mainBizType Field Functions 
     bool hasMainBizType() const { return this->mainBizType_ != nullptr;};
     void deleteMainBizType() { this->mainBizType_ = nullptr;};
@@ -57,6 +66,8 @@ namespace Models
 
 
   protected:
+    // 控制纳管软终端在登录流程中是否隐藏组织 ID 页面。取值：true（隐藏）、false（不隐藏，默认）。不传时保留分组原有配置。
+    shared_ptr<bool> hideOrgIdPage_ {};
     // The main business type.
     shared_ptr<string> mainBizType_ {};
     // The ID of the office network used to configure passwordless logon.
