@@ -17,6 +17,8 @@ namespace Models
       DARABONBA_PTR_TO_JSON(agentSpaceName, agentSpaceName_);
       DARABONBA_PTR_TO_JSON(asyncNodes, asyncNodes_);
       DARABONBA_PTR_TO_JSON(attempt, attempt_);
+      DARABONBA_PTR_TO_JSON(backfill, backfill_);
+      DARABONBA_PTR_TO_JSON(backfillStats, backfillStats_);
       DARABONBA_PTR_TO_JSON(errorCode, errorCode_);
       DARABONBA_PTR_TO_JSON(errorMessage, errorMessage_);
       DARABONBA_PTR_TO_JSON(finishTime, finishTime_);
@@ -42,6 +44,8 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(agentSpaceName, agentSpaceName_);
       DARABONBA_PTR_FROM_JSON(asyncNodes, asyncNodes_);
       DARABONBA_PTR_FROM_JSON(attempt, attempt_);
+      DARABONBA_PTR_FROM_JSON(backfill, backfill_);
+      DARABONBA_PTR_FROM_JSON(backfillStats, backfillStats_);
       DARABONBA_PTR_FROM_JSON(errorCode, errorCode_);
       DARABONBA_PTR_FROM_JSON(errorMessage, errorMessage_);
       DARABONBA_PTR_FROM_JSON(finishTime, finishTime_);
@@ -616,6 +620,140 @@ namespace Models
       shared_ptr<int32_t> taskVersion_ {};
     };
 
+    class BackfillStats : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const BackfillStats& obj) { 
+        DARABONBA_PTR_TO_JSON(conflicts, conflicts_);
+        DARABONBA_PTR_TO_JSON(inserted, inserted_);
+        DARABONBA_PTR_TO_JSON(skipped, skipped_);
+        DARABONBA_PTR_TO_JSON(unconfirmed, unconfirmed_);
+        DARABONBA_PTR_TO_JSON(updated, updated_);
+      };
+      friend void from_json(const Darabonba::Json& j, BackfillStats& obj) { 
+        DARABONBA_PTR_FROM_JSON(conflicts, conflicts_);
+        DARABONBA_PTR_FROM_JSON(inserted, inserted_);
+        DARABONBA_PTR_FROM_JSON(skipped, skipped_);
+        DARABONBA_PTR_FROM_JSON(unconfirmed, unconfirmed_);
+        DARABONBA_PTR_FROM_JSON(updated, updated_);
+      };
+      BackfillStats() = default ;
+      BackfillStats(const BackfillStats &) = default ;
+      BackfillStats(BackfillStats &&) = default ;
+      BackfillStats(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~BackfillStats() = default ;
+      BackfillStats& operator=(const BackfillStats &) = default ;
+      BackfillStats& operator=(BackfillStats &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->conflicts_ == nullptr
+        && this->inserted_ == nullptr && this->skipped_ == nullptr && this->unconfirmed_ == nullptr && this->updated_ == nullptr; };
+      // conflicts Field Functions 
+      bool hasConflicts() const { return this->conflicts_ != nullptr;};
+      void deleteConflicts() { this->conflicts_ = nullptr;};
+      inline int64_t getConflicts() const { DARABONBA_PTR_GET_DEFAULT(conflicts_, 0L) };
+      inline BackfillStats& setConflicts(int64_t conflicts) { DARABONBA_PTR_SET_VALUE(conflicts_, conflicts) };
+
+
+      // inserted Field Functions 
+      bool hasInserted() const { return this->inserted_ != nullptr;};
+      void deleteInserted() { this->inserted_ = nullptr;};
+      inline int64_t getInserted() const { DARABONBA_PTR_GET_DEFAULT(inserted_, 0L) };
+      inline BackfillStats& setInserted(int64_t inserted) { DARABONBA_PTR_SET_VALUE(inserted_, inserted) };
+
+
+      // skipped Field Functions 
+      bool hasSkipped() const { return this->skipped_ != nullptr;};
+      void deleteSkipped() { this->skipped_ = nullptr;};
+      inline int64_t getSkipped() const { DARABONBA_PTR_GET_DEFAULT(skipped_, 0L) };
+      inline BackfillStats& setSkipped(int64_t skipped) { DARABONBA_PTR_SET_VALUE(skipped_, skipped) };
+
+
+      // unconfirmed Field Functions 
+      bool hasUnconfirmed() const { return this->unconfirmed_ != nullptr;};
+      void deleteUnconfirmed() { this->unconfirmed_ = nullptr;};
+      inline int64_t getUnconfirmed() const { DARABONBA_PTR_GET_DEFAULT(unconfirmed_, 0L) };
+      inline BackfillStats& setUnconfirmed(int64_t unconfirmed) { DARABONBA_PTR_SET_VALUE(unconfirmed_, unconfirmed) };
+
+
+      // updated Field Functions 
+      bool hasUpdated() const { return this->updated_ != nullptr;};
+      void deleteUpdated() { this->updated_ = nullptr;};
+      inline int64_t getUpdated() const { DARABONBA_PTR_GET_DEFAULT(updated_, 0L) };
+      inline BackfillStats& setUpdated(int64_t updated) { DARABONBA_PTR_SET_VALUE(updated_, updated) };
+
+
+    protected:
+      // The number of records that cannot be written due to invalid business keys, multiple row matches during overwrites, or different values for the same key on the same page.
+      shared_ptr<int64_t> conflicts_ {};
+      // The number of records that are confirmed to be inserted.
+      shared_ptr<int64_t> inserted_ {};
+      // The number of records skipped based on the policy after an existing business key is matched. This includes duplicate inputs with identical content within the same batch.
+      shared_ptr<int64_t> skipped_ {};
+      // The number of records whose write results cannot be confirmed. Verify the destination data first to prevent duplicate writes.
+      shared_ptr<int64_t> unconfirmed_ {};
+      // The number of records that are confirmed to be updated. This value is 0 when the SkipExisting policy is used.
+      shared_ptr<int64_t> updated_ {};
+    };
+
+    class Backfill : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const Backfill& obj) { 
+        DARABONBA_PTR_TO_JSON(backfillId, backfillId_);
+        DARABONBA_PTR_TO_JSON(keyColumns, keyColumns_);
+        DARABONBA_PTR_TO_JSON(onConflict, onConflict_);
+      };
+      friend void from_json(const Darabonba::Json& j, Backfill& obj) { 
+        DARABONBA_PTR_FROM_JSON(backfillId, backfillId_);
+        DARABONBA_PTR_FROM_JSON(keyColumns, keyColumns_);
+        DARABONBA_PTR_FROM_JSON(onConflict, onConflict_);
+      };
+      Backfill() = default ;
+      Backfill(const Backfill &) = default ;
+      Backfill(Backfill &&) = default ;
+      Backfill(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~Backfill() = default ;
+      Backfill& operator=(const Backfill &) = default ;
+      Backfill& operator=(Backfill &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->backfillId_ == nullptr
+        && this->keyColumns_ == nullptr && this->onConflict_ == nullptr; };
+      // backfillId Field Functions 
+      bool hasBackfillId() const { return this->backfillId_ != nullptr;};
+      void deleteBackfillId() { this->backfillId_ = nullptr;};
+      inline string getBackfillId() const { DARABONBA_PTR_GET_DEFAULT(backfillId_, "") };
+      inline Backfill& setBackfillId(string backfillId) { DARABONBA_PTR_SET_VALUE(backfillId_, backfillId) };
+
+
+      // keyColumns Field Functions 
+      bool hasKeyColumns() const { return this->keyColumns_ != nullptr;};
+      void deleteKeyColumns() { this->keyColumns_ = nullptr;};
+      inline const vector<string> & getKeyColumns() const { DARABONBA_PTR_GET_CONST(keyColumns_, vector<string>) };
+      inline vector<string> getKeyColumns() { DARABONBA_PTR_GET(keyColumns_, vector<string>) };
+      inline Backfill& setKeyColumns(const vector<string> & keyColumns) { DARABONBA_PTR_SET_VALUE(keyColumns_, keyColumns) };
+      inline Backfill& setKeyColumns(vector<string> && keyColumns) { DARABONBA_PTR_SET_RVALUE(keyColumns_, keyColumns) };
+
+
+      // onConflict Field Functions 
+      bool hasOnConflict() const { return this->onConflict_ != nullptr;};
+      void deleteOnConflict() { this->onConflict_ = nullptr;};
+      inline string getOnConflict() const { DARABONBA_PTR_GET_DEFAULT(onConflict_, "") };
+      inline Backfill& setOnConflict(string onConflict) { DARABONBA_PTR_SET_VALUE(onConflict_, onConflict) };
+
+
+    protected:
+      // The UUID v4 confirmed for the current run, which is shared across all windows.
+      shared_ptr<string> backfillId_ {};
+      // The business key columns used to match the source table. At least one column must be selected. Records are considered identical only if the values in all selected columns are exactly the same.
+      shared_ptr<vector<string>> keyColumns_ {};
+      // The policy for handling business key conflicts. Valid values: SkipExisting (skips existing records) and UpdateExisting (updates changed writable columns only when the business key uniquely matches). Both policies insert missing records.
+      shared_ptr<string> onConflict_ {};
+    };
+
     class AsyncNodes : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const AsyncNodes& obj) { 
@@ -829,11 +967,11 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->agentSpaceName_ == nullptr
-        && this->asyncNodes_ == nullptr && this->attempt_ == nullptr && this->errorCode_ == nullptr && this->errorMessage_ == nullptr && this->finishTime_ == nullptr
-        && this->fromTime_ == nullptr && this->maxAttempts_ == nullptr && this->nextRetryTime_ == nullptr && this->nodeExecutions_ == nullptr && this->pipelineName_ == nullptr
-        && this->pipelineSnapshot_ == nullptr && this->requestId_ == nullptr && this->results_ == nullptr && this->runId_ == nullptr && this->startTime_ == nullptr
-        && this->stats_ == nullptr && this->status_ == nullptr && this->taskVersion_ == nullptr && this->toTime_ == nullptr && this->totalCount_ == nullptr
-        && this->triggerTime_ == nullptr && this->triggerType_ == nullptr; };
+        && this->asyncNodes_ == nullptr && this->attempt_ == nullptr && this->backfill_ == nullptr && this->backfillStats_ == nullptr && this->errorCode_ == nullptr
+        && this->errorMessage_ == nullptr && this->finishTime_ == nullptr && this->fromTime_ == nullptr && this->maxAttempts_ == nullptr && this->nextRetryTime_ == nullptr
+        && this->nodeExecutions_ == nullptr && this->pipelineName_ == nullptr && this->pipelineSnapshot_ == nullptr && this->requestId_ == nullptr && this->results_ == nullptr
+        && this->runId_ == nullptr && this->startTime_ == nullptr && this->stats_ == nullptr && this->status_ == nullptr && this->taskVersion_ == nullptr
+        && this->toTime_ == nullptr && this->totalCount_ == nullptr && this->triggerTime_ == nullptr && this->triggerType_ == nullptr; };
     // agentSpaceName Field Functions 
     bool hasAgentSpaceName() const { return this->agentSpaceName_ != nullptr;};
     void deleteAgentSpaceName() { this->agentSpaceName_ = nullptr;};
@@ -855,6 +993,24 @@ namespace Models
     void deleteAttempt() { this->attempt_ = nullptr;};
     inline int32_t getAttempt() const { DARABONBA_PTR_GET_DEFAULT(attempt_, 0) };
     inline GetPipelineRunResponseBody& setAttempt(int32_t attempt) { DARABONBA_PTR_SET_VALUE(attempt_, attempt) };
+
+
+    // backfill Field Functions 
+    bool hasBackfill() const { return this->backfill_ != nullptr;};
+    void deleteBackfill() { this->backfill_ = nullptr;};
+    inline const GetPipelineRunResponseBody::Backfill & getBackfill() const { DARABONBA_PTR_GET_CONST(backfill_, GetPipelineRunResponseBody::Backfill) };
+    inline GetPipelineRunResponseBody::Backfill getBackfill() { DARABONBA_PTR_GET(backfill_, GetPipelineRunResponseBody::Backfill) };
+    inline GetPipelineRunResponseBody& setBackfill(const GetPipelineRunResponseBody::Backfill & backfill) { DARABONBA_PTR_SET_VALUE(backfill_, backfill) };
+    inline GetPipelineRunResponseBody& setBackfill(GetPipelineRunResponseBody::Backfill && backfill) { DARABONBA_PTR_SET_RVALUE(backfill_, backfill) };
+
+
+    // backfillStats Field Functions 
+    bool hasBackfillStats() const { return this->backfillStats_ != nullptr;};
+    void deleteBackfillStats() { this->backfillStats_ = nullptr;};
+    inline const GetPipelineRunResponseBody::BackfillStats & getBackfillStats() const { DARABONBA_PTR_GET_CONST(backfillStats_, GetPipelineRunResponseBody::BackfillStats) };
+    inline GetPipelineRunResponseBody::BackfillStats getBackfillStats() { DARABONBA_PTR_GET(backfillStats_, GetPipelineRunResponseBody::BackfillStats) };
+    inline GetPipelineRunResponseBody& setBackfillStats(const GetPipelineRunResponseBody::BackfillStats & backfillStats) { DARABONBA_PTR_SET_VALUE(backfillStats_, backfillStats) };
+    inline GetPipelineRunResponseBody& setBackfillStats(GetPipelineRunResponseBody::BackfillStats && backfillStats) { DARABONBA_PTR_SET_RVALUE(backfillStats_, backfillStats) };
 
 
     // errorCode Field Functions 
@@ -1012,6 +1168,10 @@ namespace Models
     shared_ptr<vector<GetPipelineRunResponseBody::AsyncNodes>> asyncNodes_ {};
     // The current number of retries.
     shared_ptr<int32_t> attempt_ {};
+    // The frozen configuration for the current backfill.
+    shared_ptr<GetPipelineRunResponseBody::Backfill> backfill_ {};
+    // The write statistics for the backfill. This applies only to backfills. It indicates the current progress during execution and may be omitted if statistics are not yet available.
+    shared_ptr<GetPipelineRunResponseBody::BackfillStats> backfillStats_ {};
     // The semantic error code.
     shared_ptr<string> errorCode_ {};
     // The error message.
@@ -1058,7 +1218,7 @@ namespace Models
     // 
     // Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
     shared_ptr<string> triggerTime_ {};
-    // The trigger type. Valid values: Scheduled, Manual, and RunOnce.
+    // The trigger type: Scheduled, Manual, or RunOnce.
     shared_ptr<string> triggerType_ {};
   };
 

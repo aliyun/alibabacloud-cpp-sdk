@@ -79,9 +79,9 @@ namespace Models
 
 
   protected:
-    // The maximum number of items per page for the current query.
+    // The maximum number of results per page for this query.
     shared_ptr<int32_t> maxResults_ {};
-    // An empty string indicates that the last page has been reached.
+    // An empty string indicates that the last page is reached.
     shared_ptr<string> nextToken_ {};
     // The list of optimization projects.
     shared_ptr<vector<OptimizationProjectSummary>> projects_ {};

@@ -123,25 +123,15 @@ namespace Models
 
 
   protected:
-    // The time when the task was completed. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> completedAt_ {};
-    // The time when the task was created. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createdAt_ {};
-    // The error code returned when the task fails.
     shared_ptr<string> errorCode_ {};
-    // The error message returned when the task fails.
     shared_ptr<string> errorMessage_ {};
-    // The generated analysis report. This field is typically not returned by list operations.
     Darabonba::Json report_ {};
-    // The number of evaluation details selected by the user.
     shared_ptr<int32_t> selectedCount_ {};
-    // The status of the task. Valid values: PENDING, RUNNING, SUCCEEDED, PARTIAL_SUCCEEDED, or FAILED.
     shared_ptr<string> status_ {};
-    // The ID of the analysis task.
     shared_ptr<string> taskId_ {};
-    // The name of the analysis task.
     shared_ptr<string> taskName_ {};
-    // The type of the analysis task.
     shared_ptr<string> taskType_ {};
   };
 

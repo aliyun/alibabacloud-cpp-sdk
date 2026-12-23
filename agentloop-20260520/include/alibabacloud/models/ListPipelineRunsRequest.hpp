@@ -94,7 +94,7 @@ namespace Models
     shared_ptr<int64_t> startTime_ {};
     // Filters the results by run status. Valid values: Pending, Running, Succeeded, Failed, and Cancelled. If you do not specify this parameter, the results are not filtered by status.
     shared_ptr<string> status_ {};
-    // Filters the results by trigger type. Valid values: Manual, Scheduled, and RunOnce. If you do not specify this parameter, the results are not filtered by trigger type.
+    // Filters by trigger type. Valid values: Manual, Scheduled, and RunOnce. If you do not specify this parameter, no filtering is applied.
     shared_ptr<string> triggerType_ {};
   };
 

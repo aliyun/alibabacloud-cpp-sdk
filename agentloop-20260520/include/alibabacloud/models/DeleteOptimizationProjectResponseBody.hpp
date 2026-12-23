@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // Indicates whether the deletion operation is completed.
+    // Indicates whether the deletion operation is complete.
     shared_ptr<bool> deleted_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

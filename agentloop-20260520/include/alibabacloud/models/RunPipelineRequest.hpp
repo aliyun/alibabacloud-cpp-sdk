@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_RUNPIPELINEREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_RUNPIPELINEREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -13,11 +14,13 @@ namespace Models
   class RunPipelineRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const RunPipelineRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(backfill, backfill_);
       DARABONBA_PTR_TO_JSON(fromTime, fromTime_);
       DARABONBA_PTR_TO_JSON(output, output_);
       DARABONBA_PTR_TO_JSON(toTime, toTime_);
     };
     friend void from_json(const Darabonba::Json& j, RunPipelineRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(backfill, backfill_);
       DARABONBA_PTR_FROM_JSON(fromTime, fromTime_);
       DARABONBA_PTR_FROM_JSON(output, output_);
       DARABONBA_PTR_FROM_JSON(toTime, toTime_);
@@ -77,8 +80,99 @@ namespace Models
       shared_ptr<bool> inline_ {};
     };
 
-    virtual bool empty() const override { return this->fromTime_ == nullptr
-        && this->output_ == nullptr && this->toTime_ == nullptr; };
+    class Backfill : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const Backfill& obj) { 
+        DARABONBA_PTR_TO_JSON(backfillId, backfillId_);
+        DARABONBA_PTR_TO_JSON(clientToken, clientToken_);
+        DARABONBA_PTR_TO_JSON(expectedVersion, expectedVersion_);
+        DARABONBA_PTR_TO_JSON(keyColumns, keyColumns_);
+        DARABONBA_PTR_TO_JSON(onConflict, onConflict_);
+      };
+      friend void from_json(const Darabonba::Json& j, Backfill& obj) { 
+        DARABONBA_PTR_FROM_JSON(backfillId, backfillId_);
+        DARABONBA_PTR_FROM_JSON(clientToken, clientToken_);
+        DARABONBA_PTR_FROM_JSON(expectedVersion, expectedVersion_);
+        DARABONBA_PTR_FROM_JSON(keyColumns, keyColumns_);
+        DARABONBA_PTR_FROM_JSON(onConflict, onConflict_);
+      };
+      Backfill() = default ;
+      Backfill(const Backfill &) = default ;
+      Backfill(Backfill &&) = default ;
+      Backfill(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~Backfill() = default ;
+      Backfill& operator=(const Backfill &) = default ;
+      Backfill& operator=(Backfill &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->backfillId_ == nullptr
+        && this->clientToken_ == nullptr && this->expectedVersion_ == nullptr && this->keyColumns_ == nullptr && this->onConflict_ == nullptr; };
+      // backfillId Field Functions 
+      bool hasBackfillId() const { return this->backfillId_ != nullptr;};
+      void deleteBackfillId() { this->backfillId_ = nullptr;};
+      inline string getBackfillId() const { DARABONBA_PTR_GET_DEFAULT(backfillId_, "") };
+      inline Backfill& setBackfillId(string backfillId) { DARABONBA_PTR_SET_VALUE(backfillId_, backfillId) };
+
+
+      // clientToken Field Functions 
+      bool hasClientToken() const { return this->clientToken_ != nullptr;};
+      void deleteClientToken() { this->clientToken_ = nullptr;};
+      inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
+      inline Backfill& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
+      // expectedVersion Field Functions 
+      bool hasExpectedVersion() const { return this->expectedVersion_ != nullptr;};
+      void deleteExpectedVersion() { this->expectedVersion_ = nullptr;};
+      inline int32_t getExpectedVersion() const { DARABONBA_PTR_GET_DEFAULT(expectedVersion_, 0) };
+      inline Backfill& setExpectedVersion(int32_t expectedVersion) { DARABONBA_PTR_SET_VALUE(expectedVersion_, expectedVersion) };
+
+
+      // keyColumns Field Functions 
+      bool hasKeyColumns() const { return this->keyColumns_ != nullptr;};
+      void deleteKeyColumns() { this->keyColumns_ = nullptr;};
+      inline const vector<string> & getKeyColumns() const { DARABONBA_PTR_GET_CONST(keyColumns_, vector<string>) };
+      inline vector<string> getKeyColumns() { DARABONBA_PTR_GET(keyColumns_, vector<string>) };
+      inline Backfill& setKeyColumns(const vector<string> & keyColumns) { DARABONBA_PTR_SET_VALUE(keyColumns_, keyColumns) };
+      inline Backfill& setKeyColumns(vector<string> && keyColumns) { DARABONBA_PTR_SET_RVALUE(keyColumns_, keyColumns) };
+
+
+      // onConflict Field Functions 
+      bool hasOnConflict() const { return this->onConflict_ != nullptr;};
+      void deleteOnConflict() { this->onConflict_ = nullptr;};
+      inline string getOnConflict() const { DARABONBA_PTR_GET_DEFAULT(onConflict_, "") };
+      inline Backfill& setOnConflict(string onConflict) { DARABONBA_PTR_SET_VALUE(onConflict_, onConflict) };
+
+
+    protected:
+      // The UUID v4 for this confirmation, shared across all windows.
+      shared_ptr<string> backfillId_ {};
+      // The UUID v4 for single-window submission, which remains unchanged during network retries.
+      shared_ptr<string> clientToken_ {};
+      // The saved pipeline version confirmed by the user.
+      shared_ptr<int32_t> expectedVersion_ {};
+      // The business key columns used to match the original table. You must select at least one column. Records are considered identical only if the values of all selected columns are the same.
+      shared_ptr<vector<string>> keyColumns_ {};
+      // The conflict resolution policy for business keys. Valid values:
+      // - SkipExisting: Skips existing records.
+      // - UpdateExisting: Updates only the changed writable columns when the business key uniquely matches.
+      // Both policies insert missing records. Default value: SkipExisting. When overwriting, you must retain at least one updatable non-business key field.
+      shared_ptr<string> onConflict_ {};
+    };
+
+    virtual bool empty() const override { return this->backfill_ == nullptr
+        && this->fromTime_ == nullptr && this->output_ == nullptr && this->toTime_ == nullptr; };
+    // backfill Field Functions 
+    bool hasBackfill() const { return this->backfill_ != nullptr;};
+    void deleteBackfill() { this->backfill_ = nullptr;};
+    inline const RunPipelineRequest::Backfill & getBackfill() const { DARABONBA_PTR_GET_CONST(backfill_, RunPipelineRequest::Backfill) };
+    inline RunPipelineRequest::Backfill getBackfill() { DARABONBA_PTR_GET(backfill_, RunPipelineRequest::Backfill) };
+    inline RunPipelineRequest& setBackfill(const RunPipelineRequest::Backfill & backfill) { DARABONBA_PTR_SET_VALUE(backfill_, backfill) };
+    inline RunPipelineRequest& setBackfill(RunPipelineRequest::Backfill && backfill) { DARABONBA_PTR_SET_RVALUE(backfill_, backfill) };
+
+
     // fromTime Field Functions 
     bool hasFromTime() const { return this->fromTime_ != nullptr;};
     void deleteFromTime() { this->fromTime_ = nullptr;};
@@ -103,6 +197,8 @@ namespace Models
 
 
   protected:
+    // The backfill configuration. If provided, you must specify a start time and an end time, with a maximum span of 30 days. If omitted, the standard run semantics apply.
+    shared_ptr<RunPipelineRequest::Backfill> backfill_ {};
     // The start time of the data processing window in UNIX seconds. This parameter is required for SQL pipelines and time window-based WorkItem sources. It can be omitted for checkpoint-based WorkItem sources such as Dataset and Logstore Pull.
     shared_ptr<int64_t> fromTime_ {};
     // The output control settings. SQL pipelines support overriding these settings. WorkItem pipelines use the saved sink configurations and must keep the default values.

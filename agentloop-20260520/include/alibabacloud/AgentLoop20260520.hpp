@@ -111,6 +111,43 @@ namespace AgentLoop20260520
       Models::CreateAgentSpaceResponse createAgentSpace(const Models::CreateAgentSpaceRequest &request);
 
       /**
+       * @summary Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).
+       *
+       * @description Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
+       * Sending `create` concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop the generation, set the action to `stop`.
+       *
+       * @param request CreateChatRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateChatResponse
+       */
+      FutureGenerator<Models::CreateChatResponse> createChatWithSSE(const Models::CreateChatRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).
+       *
+       * @description Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
+       * Sending `create` concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop the generation, set the action to `stop`.
+       *
+       * @param request CreateChatRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateChatResponse
+       */
+      Models::CreateChatResponse createChatWithOptions(const Models::CreateChatRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Sends a message to a Loopie conversation and receives the response through Server-Sent Events (SSE).
+       *
+       * @description Before calling this operation, initialize `agentloop_bot` by using `CreateLoopieAgent` and call `CreateLoopieThread` to obtain the `threadId`. Use `action=create` for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in `data`, and concatenate the text fragments in `messages[].contents[]` in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle `error` events.
+       * Sending `create` concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to `reconnect`. To stop the generation, set the action to `stop`.
+       *
+       * @param request CreateChatRequest
+       * @return CreateChatResponse
+       */
+      Models::CreateChatResponse createChat(const Models::CreateChatRequest &request);
+
+      /**
        * @summary Creates a context store.
        *
        * @param request CreateContextStoreRequest
@@ -305,6 +342,72 @@ namespace AgentLoop20260520
       Models::CreateGymResponse createGym(const string &agentSpace, const Models::CreateGymRequest &request);
 
       /**
+       * @summary 为当前主账号创建 Loopie 智能体。
+       *
+       * @description 首次使用全局助手前调用一次，将 `name` 设为 `agentloop_bot`。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 `GetLoopieAgent` 查询，或调用 `CreateLoopieThread` 创建会话。
+       *
+       * @param request CreateLoopieAgentRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateLoopieAgentResponse
+       */
+      Models::CreateLoopieAgentResponse createLoopieAgentWithOptions(const Models::CreateLoopieAgentRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 为当前主账号创建 Loopie 智能体。
+       *
+       * @description 首次使用全局助手前调用一次，将 `name` 设为 `agentloop_bot`。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 `GetLoopieAgent` 查询，或调用 `CreateLoopieThread` 创建会话。
+       *
+       * @param request CreateLoopieAgentRequest
+       * @return CreateLoopieAgentResponse
+       */
+      Models::CreateLoopieAgentResponse createLoopieAgent(const Models::CreateLoopieAgentRequest &request);
+
+      /**
+       * @summary Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.
+       *
+       * @description Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.
+       *
+       * @param request CreateLoopieArtifactUploadTokenRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateLoopieArtifactUploadTokenResponse
+       */
+      Models::CreateLoopieArtifactUploadTokenResponse createLoopieArtifactUploadTokenWithOptions(const Models::CreateLoopieArtifactUploadTokenRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Obtains temporary upload credentials to directly upload files to the Loopie artifact directory.
+       *
+       * @description Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.
+       *
+       * @param request CreateLoopieArtifactUploadTokenRequest
+       * @return CreateLoopieArtifactUploadTokenResponse
+       */
+      Models::CreateLoopieArtifactUploadTokenResponse createLoopieArtifactUploadToken(const Models::CreateLoopieArtifactUploadTokenRequest &request);
+
+      /**
+       * @summary Creates a Loopie session and returns the session ID for sending messages and querying history.
+       *
+       * @description Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.
+       *
+       * @param request CreateLoopieThreadRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateLoopieThreadResponse
+       */
+      Models::CreateLoopieThreadResponse createLoopieThreadWithOptions(const string &name, const Models::CreateLoopieThreadRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a Loopie session and returns the session ID for sending messages and querying history.
+       *
+       * @description Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.
+       *
+       * @param request CreateLoopieThreadRequest
+       * @return CreateLoopieThreadResponse
+       */
+      Models::CreateLoopieThreadResponse createLoopieThread(const string &name, const Models::CreateLoopieThreadRequest &request);
+
+      /**
        * @summary Performs a synchronous multimodal evaluation on a single image or audio/video file and directly returns the score.
        *
        * @param request CreateMultiModalTaskRequest
@@ -325,7 +428,7 @@ namespace AgentLoop20260520
       /**
        * @summary Creates an optimization project.
        *
-       * @description Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+       * @description Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
        *
        * @param request CreateOptimizationProjectRequest
        * @param headers map
@@ -337,7 +440,7 @@ namespace AgentLoop20260520
       /**
        * @summary Creates an optimization project.
        *
-       * @description Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+       * @description Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
        *
        * @param request CreateOptimizationProjectRequest
        * @return CreateOptimizationProjectResponse
@@ -661,7 +764,7 @@ namespace AgentLoop20260520
       /**
        * @summary Deletes an optimization project.
        *
-       * @description Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.
+       * @description Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. Returns deleted=true even if the project is already deleted or does not exist. Returns 404 AgentSpaceNotExist if the AgentSpace does not exist. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
        *
        * @param request DeleteOptimizationProjectRequest
        * @param headers map
@@ -673,7 +776,7 @@ namespace AgentLoop20260520
       /**
        * @summary Deletes an optimization project.
        *
-       * @description Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.
+       * @description Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. Returns deleted=true even if the project is already deleted or does not exist. Returns 404 AgentSpaceNotExist if the AgentSpace does not exist. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
        *
        * @param request DeleteOptimizationProjectRequest
        * @return DeleteOptimizationProjectResponse
@@ -1023,9 +1126,97 @@ namespace AgentLoop20260520
       Models::GetGymResponse getGym(const string &agentSpace, const string &gymId, const Models::GetGymRequest &request);
 
       /**
+       * @summary Queries the Loopie agent of the current Alibaba Cloud account by business name.
+       *
+       * @description Currently, the `name` parameter is fixed to `agentloop_bot`. Call `CreateLoopieAgent` to initialize the agent before the first use.
+       *
+       * @param request GetLoopieAgentRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetLoopieAgentResponse
+       */
+      Models::GetLoopieAgentResponse getLoopieAgentWithOptions(const string &name, const Models::GetLoopieAgentRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the Loopie agent of the current Alibaba Cloud account by business name.
+       *
+       * @description Currently, the `name` parameter is fixed to `agentloop_bot`. Call `CreateLoopieAgent` to initialize the agent before the first use.
+       *
+       * @param request GetLoopieAgentRequest
+       * @return GetLoopieAgentResponse
+       */
+      Models::GetLoopieAgentResponse getLoopieAgent(const string &name, const Models::GetLoopieAgentRequest &request);
+
+      /**
+       * @summary 为指定的 Loopie 产物文件生成临时下载地址。
+       *
+       * @description 请在返回的 `expire` 时间前使用下载地址。`artifactPath` 须指向具体文件（不能以 `/` 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。
+       *
+       * @param request GetLoopieArtifactDownloadUrlRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetLoopieArtifactDownloadUrlResponse
+       */
+      Models::GetLoopieArtifactDownloadUrlResponse getLoopieArtifactDownloadUrlWithOptions(const Models::GetLoopieArtifactDownloadUrlRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 为指定的 Loopie 产物文件生成临时下载地址。
+       *
+       * @description 请在返回的 `expire` 时间前使用下载地址。`artifactPath` 须指向具体文件（不能以 `/` 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。
+       *
+       * @param request GetLoopieArtifactDownloadUrlRequest
+       * @return GetLoopieArtifactDownloadUrlResponse
+       */
+      Models::GetLoopieArtifactDownloadUrlResponse getLoopieArtifactDownloadUrl(const Models::GetLoopieArtifactDownloadUrlRequest &request);
+
+      /**
+       * @summary Queries the title, status, and context of a Loopie session by session ID.
+       *
+       * @description Obtain the `threadId` through `CreateLoopieThread` or `ListLoopieThreads`. To read historical messages, call `GetLoopieThreadData`.
+       *
+       * @param request GetLoopieThreadRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetLoopieThreadResponse
+       */
+      Models::GetLoopieThreadResponse getLoopieThreadWithOptions(const string &name, const string &threadId, const Models::GetLoopieThreadRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the title, status, and context of a Loopie session by session ID.
+       *
+       * @description Obtain the `threadId` through `CreateLoopieThread` or `ListLoopieThreads`. To read historical messages, call `GetLoopieThreadData`.
+       *
+       * @param request GetLoopieThreadRequest
+       * @return GetLoopieThreadResponse
+       */
+      Models::GetLoopieThreadResponse getLoopieThread(const string &name, const string &threadId, const Models::GetLoopieThreadRequest &request);
+
+      /**
+       * @summary Queries the historical messages of a Loopie session by session ID by using paging.
+       *
+       * @description Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\\"s historical message may start with the `<entry_context>...</entry_context>` system context tag, which can be stripped during display as needed.
+       *
+       * @param request GetLoopieThreadDataRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetLoopieThreadDataResponse
+       */
+      Models::GetLoopieThreadDataResponse getLoopieThreadDataWithOptions(const string &name, const string &threadId, const Models::GetLoopieThreadDataRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the historical messages of a Loopie session by session ID by using paging.
+       *
+       * @description Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\\"s historical message may start with the `<entry_context>...</entry_context>` system context tag, which can be stripped during display as needed.
+       *
+       * @param request GetLoopieThreadDataRequest
+       * @return GetLoopieThreadDataResponse
+       */
+      Models::GetLoopieThreadDataResponse getLoopieThreadData(const string &name, const string &threadId, const Models::GetLoopieThreadDataRequest &request);
+
+      /**
        * @summary Queries an optimization project.
        *
-       * @description Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.
+       * @description Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the workspace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes the requestId, code, and message.
        *
        * @param request GetOptimizationProjectRequest
        * @param headers map
@@ -1037,7 +1228,7 @@ namespace AgentLoop20260520
       /**
        * @summary Queries an optimization project.
        *
-       * @description Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.
+       * @description Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the workspace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes the requestId, code, and message.
        *
        * @param request GetOptimizationProjectRequest
        * @return GetOptimizationProjectResponse
@@ -1415,9 +1606,53 @@ namespace AgentLoop20260520
       Models::ListGymsResponse listGyms(const string &agentSpace, const Models::ListGymsRequest &request);
 
       /**
+       * @summary Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.
+       *
+       * @description The session artifact folder uses `threads/{threadId}/`, and the upload folder uses `upload/` (replace the placeholder with the actual session ID). The path must not contain `..`, backslashes, or control characters. When downloading a file, pass the returned file `path` to `GetLoopieArtifactDownloadUrl`.
+       *
+       * @param request ListLoopieArtifactsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListLoopieArtifactsResponse
+       */
+      Models::ListLoopieArtifactsResponse listLoopieArtifactsWithOptions(const string &name, const Models::ListLoopieArtifactsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paged query for Loopie artifact files and subdirectory in a specified folder with paging.
+       *
+       * @description The session artifact folder uses `threads/{threadId}/`, and the upload folder uses `upload/` (replace the placeholder with the actual session ID). The path must not contain `..`, backslashes, or control characters. When downloading a file, pass the returned file `path` to `GetLoopieArtifactDownloadUrl`.
+       *
+       * @param request ListLoopieArtifactsRequest
+       * @return ListLoopieArtifactsResponse
+       */
+      Models::ListLoopieArtifactsResponse listLoopieArtifacts(const string &name, const Models::ListLoopieArtifactsRequest &request);
+
+      /**
+       * @summary Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.
+       *
+       * @description Omit `nextToken` in the first request. If a non-empty `nextToken` is returned, keep the filter conditions unchanged and continue to paginate, even if the `threads` array on the current page is empty. When filtering for global assistant sessions, filter by `attributes.entry_type` being `global_assistant` in the returned items.
+       *
+       * @param request ListLoopieThreadsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListLoopieThreadsResponse
+       */
+      Models::ListLoopieThreadsResponse listLoopieThreadsWithOptions(const string &name, const Models::ListLoopieThreadsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paging query on the list of Loopie sessions to retrieve information such as session IDs, titles, and statuses.
+       *
+       * @description Omit `nextToken` in the first request. If a non-empty `nextToken` is returned, keep the filter conditions unchanged and continue to paginate, even if the `threads` array on the current page is empty. When filtering for global assistant sessions, filter by `attributes.entry_type` being `global_assistant` in the returned items.
+       *
+       * @param request ListLoopieThreadsRequest
+       * @return ListLoopieThreadsResponse
+       */
+      Models::ListLoopieThreadsResponse listLoopieThreads(const string &name, const Models::ListLoopieThreadsRequest &request);
+
+      /**
        * @summary Lists optimization projects.
        *
-       * @description Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.
+       * @description Performs a paged query of optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns a 400 InvalidParameter fault if the paging parameters are invalid, and a 404 AgentSpaceNotExist fault if the space does not exist. The fault response includes the requestId, code, and message.
        *
        * @param request ListOptimizationProjectsRequest
        * @param headers map
@@ -1429,7 +1664,7 @@ namespace AgentLoop20260520
       /**
        * @summary Lists optimization projects.
        *
-       * @description Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.
+       * @description Performs a paged query of optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns a 400 InvalidParameter fault if the paging parameters are invalid, and a 404 AgentSpaceNotExist fault if the space does not exist. The fault response includes the requestId, code, and message.
        *
        * @param request ListOptimizationProjectsRequest
        * @return ListOptimizationProjectsResponse
@@ -1985,7 +2220,7 @@ namespace AgentLoop20260520
       /**
        * @summary Updates an optimization project.
        *
-       * @description Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+       * @description Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid. Returns 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the space or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs. Returns 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
        *
        * @param request UpdateOptimizationProjectRequest
        * @param headers map
@@ -1997,7 +2232,7 @@ namespace AgentLoop20260520
       /**
        * @summary Updates an optimization project.
        *
-       * @description Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+       * @description Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid. Returns 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the space or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs. Returns 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
        *
        * @param request UpdateOptimizationProjectRequest
        * @return UpdateOptimizationProjectResponse

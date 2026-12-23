@@ -51,7 +51,7 @@ namespace Models
 
 
   protected:
-    // The optimization project details.
+    // The details of the optimization project.
     shared_ptr<OptimizationProject> project_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

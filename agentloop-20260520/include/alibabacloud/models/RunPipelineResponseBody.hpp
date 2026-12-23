@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(requestId, requestId_);
       DARABONBA_PTR_TO_JSON(runId, runId_);
       DARABONBA_PTR_TO_JSON(status, status_);
+      DARABONBA_PTR_TO_JSON(triggerType, triggerType_);
     };
     friend void from_json(const Darabonba::Json& j, RunPipelineResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(agentSpaceName, agentSpaceName_);
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(requestId, requestId_);
       DARABONBA_PTR_FROM_JSON(runId, runId_);
       DARABONBA_PTR_FROM_JSON(status, status_);
+      DARABONBA_PTR_FROM_JSON(triggerType, triggerType_);
     };
     RunPipelineResponseBody() = default ;
     RunPipelineResponseBody(const RunPipelineResponseBody &) = default ;
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->agentSpaceName_ == nullptr
-        && this->pipelineName_ == nullptr && this->requestId_ == nullptr && this->runId_ == nullptr && this->status_ == nullptr; };
+        && this->pipelineName_ == nullptr && this->requestId_ == nullptr && this->runId_ == nullptr && this->status_ == nullptr && this->triggerType_ == nullptr; };
     // agentSpaceName Field Functions 
     bool hasAgentSpaceName() const { return this->agentSpaceName_ != nullptr;};
     void deleteAgentSpaceName() { this->agentSpaceName_ = nullptr;};
@@ -74,6 +76,13 @@ namespace Models
     inline RunPipelineResponseBody& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
 
 
+    // triggerType Field Functions 
+    bool hasTriggerType() const { return this->triggerType_ != nullptr;};
+    void deleteTriggerType() { this->triggerType_ = nullptr;};
+    inline string getTriggerType() const { DARABONBA_PTR_GET_DEFAULT(triggerType_, "") };
+    inline RunPipelineResponseBody& setTriggerType(string triggerType) { DARABONBA_PTR_SET_VALUE(triggerType_, triggerType) };
+
+
   protected:
     // The name of the AgentSpace where the pipeline is located.
     shared_ptr<string> agentSpaceName_ {};
@@ -85,6 +94,8 @@ namespace Models
     shared_ptr<string> runId_ {};
     // The current status of the run. The status is typically Pending after the run is enqueued.
     shared_ptr<string> status_ {};
+    // The trigger type. A standard run returns RunOnce, and a historical backfill returns Backfill. If a retry uses the same client token, the trigger type of the original run is returned.
+    shared_ptr<string> triggerType_ {};
   };
 
   } // namespace Models
