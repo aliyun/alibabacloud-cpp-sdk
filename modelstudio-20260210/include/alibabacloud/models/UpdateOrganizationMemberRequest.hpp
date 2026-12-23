@@ -53,7 +53,7 @@ namespace Models
   protected:
     // The list of account IDs for batch operations.
     shared_ptr<vector<string>> accountIds_ {};
-    // The code of the new role. In batch operations, this role is applied to all specified accounts.
+    // The code of the new role. In batch operations, all accounts are updated to this role.
     // 
     // This parameter is required.
     shared_ptr<string> newRoleCode_ {};

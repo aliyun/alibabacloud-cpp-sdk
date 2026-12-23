@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The description of the organization.
+    // The organization description.
     shared_ptr<string> description_ {};
-    // The name of the organization.
+    // The organization name.
     shared_ptr<string> name_ {};
   };
 

@@ -48,6 +48,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(AccountBizId, accountBizId_);
         DARABONBA_PTR_TO_JSON(AccountId, accountId_);
         DARABONBA_PTR_TO_JSON(AccountName, accountName_);
+        DARABONBA_PTR_TO_JSON(ApiKeyCount, apiKeyCount_);
         DARABONBA_PTR_TO_JSON(ApiKeyId, apiKeyId_);
         DARABONBA_PTR_TO_JSON(Email, email_);
         DARABONBA_PTR_TO_JSON(GmtCreate, gmtCreate_);
@@ -64,6 +65,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(AccountBizId, accountBizId_);
         DARABONBA_PTR_FROM_JSON(AccountId, accountId_);
         DARABONBA_PTR_FROM_JSON(AccountName, accountName_);
+        DARABONBA_PTR_FROM_JSON(ApiKeyCount, apiKeyCount_);
         DARABONBA_PTR_FROM_JSON(ApiKeyId, apiKeyId_);
         DARABONBA_PTR_FROM_JSON(Email, email_);
         DARABONBA_PTR_FROM_JSON(GmtCreate, gmtCreate_);
@@ -411,9 +413,9 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->accountBizId_ == nullptr
-        && this->accountId_ == nullptr && this->accountName_ == nullptr && this->apiKeyId_ == nullptr && this->email_ == nullptr && this->gmtCreate_ == nullptr
-        && this->maskedApiKey_ == nullptr && this->orgId_ == nullptr && this->packLimitInfo_ == nullptr && this->roles_ == nullptr && this->seatId_ == nullptr
-        && this->specType_ == nullptr && this->status_ == nullptr && this->subscriptionInfo_ == nullptr; };
+        && this->accountId_ == nullptr && this->accountName_ == nullptr && this->apiKeyCount_ == nullptr && this->apiKeyId_ == nullptr && this->email_ == nullptr
+        && this->gmtCreate_ == nullptr && this->maskedApiKey_ == nullptr && this->orgId_ == nullptr && this->packLimitInfo_ == nullptr && this->roles_ == nullptr
+        && this->seatId_ == nullptr && this->specType_ == nullptr && this->status_ == nullptr && this->subscriptionInfo_ == nullptr; };
       // accountBizId Field Functions 
       bool hasAccountBizId() const { return this->accountBizId_ != nullptr;};
       void deleteAccountBizId() { this->accountBizId_ = nullptr;};
@@ -433,6 +435,13 @@ namespace Models
       void deleteAccountName() { this->accountName_ = nullptr;};
       inline string getAccountName() const { DARABONBA_PTR_GET_DEFAULT(accountName_, "") };
       inline Data& setAccountName(string accountName) { DARABONBA_PTR_SET_VALUE(accountName_, accountName) };
+
+
+      // apiKeyCount Field Functions 
+      bool hasApiKeyCount() const { return this->apiKeyCount_ != nullptr;};
+      void deleteApiKeyCount() { this->apiKeyCount_ = nullptr;};
+      inline int32_t getApiKeyCount() const { DARABONBA_PTR_GET_DEFAULT(apiKeyCount_, 0) };
+      inline Data& setApiKeyCount(int32_t apiKeyCount) { DARABONBA_PTR_SET_VALUE(apiKeyCount_, apiKeyCount) };
 
 
       // apiKeyId Field Functions 
@@ -525,6 +534,7 @@ namespace Models
       shared_ptr<string> accountId_ {};
       // The name of the member accounts.
       shared_ptr<string> accountName_ {};
+      shared_ptr<int32_t> apiKeyCount_ {};
       // API Key ID
       shared_ptr<string> apiKeyId_ {};
       // The email address of the member.

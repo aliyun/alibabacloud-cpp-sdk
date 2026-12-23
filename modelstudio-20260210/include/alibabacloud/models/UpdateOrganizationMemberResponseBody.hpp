@@ -75,11 +75,11 @@ namespace Models
 
 
   protected:
-    // The error code. This parameter is empty if the request is successful.
+    // The response status code.
     shared_ptr<string> code_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The error message. This parameter is empty if the request is successful.
+    // The response message.
     shared_ptr<string> message_ {};
     // The unique ID of the request.
     shared_ptr<string> requestId_ {};

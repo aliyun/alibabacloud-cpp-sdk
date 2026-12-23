@@ -41,7 +41,10 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ApiKeyId, apiKeyId_);
         DARABONBA_PTR_TO_JSON(CreatedAt, createdAt_);
         DARABONBA_PTR_TO_JSON(Description, description_);
+        DARABONBA_PTR_TO_JSON(KeyType, keyType_);
         DARABONBA_PTR_TO_JSON(MaskedApiKey, maskedApiKey_);
+        DARABONBA_PTR_TO_JSON(Name, name_);
+        DARABONBA_PTR_TO_JSON(ParentApiKeyId, parentApiKeyId_);
         DARABONBA_PTR_TO_JSON(PlainApiKey, plainApiKey_);
         DARABONBA_PTR_TO_JSON(SourceId, sourceId_);
       };
@@ -49,7 +52,10 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ApiKeyId, apiKeyId_);
         DARABONBA_PTR_FROM_JSON(CreatedAt, createdAt_);
         DARABONBA_PTR_FROM_JSON(Description, description_);
+        DARABONBA_PTR_FROM_JSON(KeyType, keyType_);
         DARABONBA_PTR_FROM_JSON(MaskedApiKey, maskedApiKey_);
+        DARABONBA_PTR_FROM_JSON(Name, name_);
+        DARABONBA_PTR_FROM_JSON(ParentApiKeyId, parentApiKeyId_);
         DARABONBA_PTR_FROM_JSON(PlainApiKey, plainApiKey_);
         DARABONBA_PTR_FROM_JSON(SourceId, sourceId_);
       };
@@ -65,7 +71,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->apiKeyId_ == nullptr
-        && this->createdAt_ == nullptr && this->description_ == nullptr && this->maskedApiKey_ == nullptr && this->plainApiKey_ == nullptr && this->sourceId_ == nullptr; };
+        && this->createdAt_ == nullptr && this->description_ == nullptr && this->keyType_ == nullptr && this->maskedApiKey_ == nullptr && this->name_ == nullptr
+        && this->parentApiKeyId_ == nullptr && this->plainApiKey_ == nullptr && this->sourceId_ == nullptr; };
       // apiKeyId Field Functions 
       bool hasApiKeyId() const { return this->apiKeyId_ != nullptr;};
       void deleteApiKeyId() { this->apiKeyId_ = nullptr;};
@@ -87,11 +94,32 @@ namespace Models
       inline Data& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
 
 
+      // keyType Field Functions 
+      bool hasKeyType() const { return this->keyType_ != nullptr;};
+      void deleteKeyType() { this->keyType_ = nullptr;};
+      inline string getKeyType() const { DARABONBA_PTR_GET_DEFAULT(keyType_, "") };
+      inline Data& setKeyType(string keyType) { DARABONBA_PTR_SET_VALUE(keyType_, keyType) };
+
+
       // maskedApiKey Field Functions 
       bool hasMaskedApiKey() const { return this->maskedApiKey_ != nullptr;};
       void deleteMaskedApiKey() { this->maskedApiKey_ = nullptr;};
       inline string getMaskedApiKey() const { DARABONBA_PTR_GET_DEFAULT(maskedApiKey_, "") };
       inline Data& setMaskedApiKey(string maskedApiKey) { DARABONBA_PTR_SET_VALUE(maskedApiKey_, maskedApiKey) };
+
+
+      // name Field Functions 
+      bool hasName() const { return this->name_ != nullptr;};
+      void deleteName() { this->name_ = nullptr;};
+      inline string getName() const { DARABONBA_PTR_GET_DEFAULT(name_, "") };
+      inline Data& setName(string name) { DARABONBA_PTR_SET_VALUE(name_, name) };
+
+
+      // parentApiKeyId Field Functions 
+      bool hasParentApiKeyId() const { return this->parentApiKeyId_ != nullptr;};
+      void deleteParentApiKeyId() { this->parentApiKeyId_ = nullptr;};
+      inline string getParentApiKeyId() const { DARABONBA_PTR_GET_DEFAULT(parentApiKeyId_, "") };
+      inline Data& setParentApiKeyId(string parentApiKeyId) { DARABONBA_PTR_SET_VALUE(parentApiKeyId_, parentApiKeyId) };
 
 
       // plainApiKey Field Functions 
@@ -115,8 +143,11 @@ namespace Models
       shared_ptr<string> createdAt_ {};
       // The description of the key.
       shared_ptr<string> description_ {};
+      shared_ptr<string> keyType_ {};
       // The masked API key returned by Model Studio, such as sk_***cdef.
       shared_ptr<string> maskedApiKey_ {};
+      shared_ptr<string> name_ {};
+      shared_ptr<string> parentApiKeyId_ {};
       // The plaintext API key returned by Model Studio. This key is returned only once upon creation.
       shared_ptr<string> plainApiKey_ {};
       // The source ID returned by Model Studio.

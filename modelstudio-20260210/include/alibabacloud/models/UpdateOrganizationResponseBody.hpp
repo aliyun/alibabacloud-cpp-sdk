@@ -141,24 +141,23 @@ namespace Models
 
 
     protected:
-      // The description of the organization.
+      // The organization description.
       shared_ptr<string> description_ {};
-      // The time when the organization was created.
+      // The creation time.
       shared_ptr<string> gmtCreate_ {};
-      // The time when the organization was updated.
+      // The update time.
       shared_ptr<string> gmtModified_ {};
-      // The name of the organization.
+      // The organization name.
       shared_ptr<string> name_ {};
-      // The ID of the product namespace.
+      // The product namespace ID.
       shared_ptr<string> namespaceId_ {};
-      // The ID of the organization.
+      // The organization ID.
       shared_ptr<string> orgId_ {};
       // The business account identifier of the organization owner. For the ALIYUN type, the value is aliyunUid. For the SSO type, the value is userIdentifier.
       shared_ptr<string> ownerBizAccountId_ {};
       // The UAC account ID of the organization owner.
       shared_ptr<string> ownerId_ {};
       // The status. Valid values:
-      // 
       // - ACTIVE
       // - FROZEN
       shared_ptr<string> status_ {};
@@ -219,7 +218,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The response message.
     shared_ptr<string> message_ {};
-    // The unique ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the API call was successful. Valid values:
     // 
