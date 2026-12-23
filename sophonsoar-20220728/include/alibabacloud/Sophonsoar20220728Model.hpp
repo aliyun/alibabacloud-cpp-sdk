@@ -23,6 +23,9 @@
 #include <alibabacloud/models/DeletePlaybookRequest.hpp>
 #include <alibabacloud/models/DeletePlaybookResponseBody.hpp>
 #include <alibabacloud/models/DeletePlaybookResponse.hpp>
+#include <alibabacloud/models/DescribeApiListRequest.hpp>
+#include <alibabacloud/models/DescribeApiListResponseBody.hpp>
+#include <alibabacloud/models/DescribeApiListResponse.hpp>
 #include <alibabacloud/models/DescribeComponentAssetFormRequest.hpp>
 #include <alibabacloud/models/DescribeComponentAssetFormResponseBody.hpp>
 #include <alibabacloud/models/DescribeComponentAssetFormResponse.hpp>

@@ -263,33 +263,33 @@ namespace Models
     shared_ptr<string> alertId_ {};
     // The sort order. Valid values:
     // 
-    // - **desc**: Descending (default).
-    // - **asc**: Ascending.
+    // - **desc**: Descending order. This is the default value.
+    // - **asc**: Ascending order.
     shared_ptr<string> direction_ {};
     // The name of the entity.
     shared_ptr<string> entityName_ {};
     // The type of the entity. Valid values:
     // 
-    // - **ip**: IP address.
-    // - **file**: File.
-    // - **process**: Process.
+    // - **ip**: IP address entity.
+    // - **file**: File entity.
+    // - **process**: Process entity.
     shared_ptr<string> entityType_ {};
     // The UUID of the entity.
     shared_ptr<string> entityUuid_ {};
     // The UUID of the event.
     shared_ptr<string> eventUuid_ {};
-    // The UUID of the workflow task execution record.
+    // The UUID of the flow task execution record.
     shared_ptr<string> executeUuid_ {};
     // The field by which to sort the results.
     // 
-    // > You can obtain the field name from the response of the relevant operation.
+    // > You can obtain the value of this parameter from the response of the operation.
     shared_ptr<string> orderField_ {};
     // The page number of the page to return. Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
-    // The maximum number of entries to return on each page in a paged query. The default number of entries per page is 20. If this parameter is left empty, 10 entries are returned by default during paging.
+    // Specifies the maximum number of entries to return per page in a paged query. The default number of entries for paging is 20. If the PageSize parameter is left empty, 10 entries are returned by default.
     // > Do not leave this parameter empty.
     shared_ptr<int32_t> pageSize_ {};
-    // Specifies the keyword for fuzzy match. The system searches entities, response scenarios, and response parameter fields.
+    // The keyword for fuzzy match. The system queries entities, response scenarios, and response parameter fields based on the keyword.
     shared_ptr<string> paramContent_ {};
     // The end time of the query for the response time. The value is a 13-digit timestamp.
     shared_ptr<int64_t> processActionEnd_ {};
@@ -300,20 +300,20 @@ namespace Models
     // The start time of the query for the unblocking time. The value is a 13-digit timestamp.
     shared_ptr<int64_t> processRemoveStart_ {};
     // The UUID of the response strategy.
-    // > You can call the [ListDisposeStrategy](https://help.aliyun.com/document_detail/2584440.html) operation to query this parameter.
+    // > You can call the [ListDisposeStrategy](https://help.aliyun.com/document_detail/2584440.html) operation to obtain this parameter.
     shared_ptr<string> processStrategyUuid_ {};
     // The ID of the playbook trigger.
     shared_ptr<string> reqUuid_ {};
-    // The ID of the response rule.
+    // The response rule ID.
     shared_ptr<string> responseRuleId_ {};
     // The scenario code of the response task.
-    // > You can call the [DescribeEnumItems](~~DescribeEnumItems~~) operation to query this parameter.
+    // > You can call the [DescribeEnumItems](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sophonsoar-2022-07-28-describeenumitems) operation to obtain this parameter.
     shared_ptr<string> sceneCode_ {};
-    // The ID of the Alibaba Cloud account for the response task.
+    // The ID of the Alibaba Cloud account.
     shared_ptr<string> scope_ {};
-    // The trigger sources of the response tasks. The value is a string array. Valid values:
+    // The trigger source of the response task. The value is a string array. Valid values:
     // 
-    // - **system**: Triggered by manual event response.
+    // - **system**: Triggered by manual response to an event.
     // - **custom**: Triggered by an event based on an automatic response rule.
     // - **custom_alert**: Triggered by an alert based on an automatic response rule.
     // - **soar-manual**: Triggered by manually calling a playbook in SOAR.
@@ -321,9 +321,9 @@ namespace Models
     shared_ptr<string> source_ {};
     // The unique identifier of the response task.
     // 
-    // > This parameter is used to query a specific task. You can obtain the value from the response of the relevant operation.
+    // > You can use this parameter to query a specific task. You can obtain the value of this parameter from the response of the operation.
     shared_ptr<string> taskId_ {};
-    // The statuses of the response tasks. The value is a string. Valid values:
+    // The list of task statuses. The value is a string array. Valid values:
     // 
     // - **11**: Processing.
     // - **21**: Blocking.
@@ -333,17 +333,17 @@ namespace Models
     // - **20**: Successful.
     // - **90**: Failed.
     // - **91**: Unblocking failed.
-    // - **92**: De-isolation failed.
+    // - **92**: Isolation removal failed.
     shared_ptr<string> taskStatus_ {};
     // The trigger source of the response task. Valid values:
     // 
-    // - **system**: Triggered by manual event response.
+    // - **system**: Triggered by manual response to an event.
     // - **custom**: Triggered by an event based on an automatic response rule.
     // - **custom_alert**: Triggered by an alert based on an automatic response rule.
     // - **soar-manual**: Triggered by manually calling a playbook in SOAR.
     // - **soar-mdr**: Triggered by Managed Security Service.
     shared_ptr<string> triggerSource_ {};
-    // The cloud service associated with the response tasks. The value is a string. Valid values:
+    // The cloud services associated with the response task. The value is a string array. Valid values:
     // 
     // - **WAF**: Web Application Firewall (WAF).
     // - **CFW**: Cloud Firewall.

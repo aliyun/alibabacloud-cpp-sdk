@@ -438,6 +438,60 @@ DeletePlaybookResponse Client::deletePlaybook(const DeletePlaybookRequest &reque
 }
 
 /**
+ * @summary Queries the API operations of the cloud service.
+ *
+ * @description 请确保在使用该接口前，已充分了解响应编排产品（即威胁分析与响应日志接入流量）的收费方式和[价格](https://www.aliyun.com/price/product#/sas/detail/sas)。
+ *
+ * @param request DescribeApiListRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeApiListResponse
+ */
+DescribeApiListResponse Client::describeApiListWithOptions(const DescribeApiListRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasRoleFor()) {
+    query["RoleFor"] = request.getRoleFor();
+  }
+
+  if (!!request.hasRoleType()) {
+    query["RoleType"] = request.getRoleType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeApiList"},
+    {"version" , "2022-07-28"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeApiListResponse>();
+}
+
+/**
+ * @summary Queries the API operations of the cloud service.
+ *
+ * @description 请确保在使用该接口前，已充分了解响应编排产品（即威胁分析与响应日志接入流量）的收费方式和[价格](https://www.aliyun.com/price/product#/sas/detail/sas)。
+ *
+ * @param request DescribeApiListRequest
+ * @return DescribeApiListResponse
+ */
+DescribeApiListResponse Client::describeApiList(const DescribeApiListRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeApiListWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.
  *
  * @description Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.
@@ -1268,9 +1322,9 @@ DescribePlaybookReleasesResponse Client::describePlaybookReleases(const Describe
 }
 
 /**
- * @summary Retrieves a list of playbooks.
+ * @summary Queries a list of playbooks.
  *
- * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
+ * @description Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (specifically, the log ingestion traffic of Cloud Threat Detection and Response (CTDR))<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
  *
  * @param request DescribePlaybooksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1297,9 +1351,9 @@ DescribePlaybooksResponse Client::describePlaybooksWithOptions(const DescribePla
 }
 
 /**
- * @summary Retrieves a list of playbooks.
+ * @summary Queries a list of playbooks.
  *
- * @description Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
+ * @description Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (specifically, the log ingestion traffic of Cloud Threat Detection and Response (CTDR))<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
  *
  * @param request DescribePlaybooksRequest
  * @return DescribePlaybooksResponse
@@ -1442,7 +1496,8 @@ DescribeProcessTaskCountResponse Client::describeProcessTaskCount(const Describe
 /**
  * @summary Queries the list of response tasks.
  *
- * @description Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+ * @description Queries the list of response tasks in Security Orchestration, Automation, and Response (SOAR). You can filter the results by entity, task status, response source, cloud service, and response scenario. The results are paginated.
+ * Before calling this operation, make sure that you fully understand the billing methods <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the SOAR feature (specifically, the log ingestion traffic of Cloud Threat Detection and Response).
  *
  * @param request DescribeProcessTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1571,7 +1626,8 @@ DescribeProcessTasksResponse Client::describeProcessTasksWithOptions(const Descr
 /**
  * @summary Queries the list of response tasks.
  *
- * @description Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+ * @description Queries the list of response tasks in Security Orchestration, Automation, and Response (SOAR). You can filter the results by entity, task status, response source, cloud service, and response scenario. The results are paginated.
+ * Before calling this operation, make sure that you fully understand the billing methods <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the SOAR feature (specifically, the log ingestion traffic of Cloud Threat Detection and Response).
  *
  * @param request DescribeProcessTasksRequest
  * @return DescribeProcessTasksResponse

@@ -93,7 +93,7 @@ namespace Models
     // The input configuration of the playbook.
     shared_ptr<string> inputParams_ {};
     // The language in which messages are received. Valid values:
-    // - **zh** (default): Chinese.
+    // - **zh**: Chinese. This is the default value.
     // - **en**: English.
     shared_ptr<string> lang_ {};
     // The output configuration of the playbook.
