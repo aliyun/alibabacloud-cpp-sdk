@@ -121,11 +121,11 @@ namespace Models
 
 
       protected:
-        // The time interval after which extraction is triggered. Timing starts when the server receives the earliest message to be extracted in the same session. Subsequent messages do not reset the timer. Extraction is not triggered if there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.
+        // Timing starts from the first new message in the same session. Extraction is triggered after the specified time elapses. Valid values: 10 to 3000.
         shared_ptr<int32_t> intervalSeconds_ {};
-        // The threshold for the cumulative number of messages to be extracted in the same session. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.
+        // Extraction is triggered when the cumulative number of new messages in the same session reaches the specified threshold. Valid values: 1 to 50.
         shared_ptr<int32_t> messageCount_ {};
-        // The threshold for the cumulative number of tokens in the text of messages to be extracted in the same session. Valid values: 100 to 500,000. Default value: 5,000.
+        // Extraction is triggered when the cumulative number of tokens in the text of new messages within the same session reaches the specified threshold. Valid values: 100 to 500000. If the message count is not configured simultaneously, extraction is also triggered when the cumulative number of messages reaches 100.
         shared_ptr<int32_t> tokenCount_ {};
       };
 
@@ -272,7 +272,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<Data::Strategy> strategy_ {};
-      // The custom conditions returned after default values are populated. Extraction is triggered when any condition is met. This field is not returned when the system default policy is used.
+      // The configured custom trigger conditions. This field is not returned when the system default policy is used.
       shared_ptr<Data::Trigger> trigger_ {};
       // The last update time in RFC 3339 format with a time zone.
       // 

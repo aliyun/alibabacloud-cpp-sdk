@@ -34,6 +34,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Body& obj) { 
         DARABONBA_PTR_TO_JSON(basedOnVersion, basedOnVersion_);
         DARABONBA_PTR_TO_JSON(commitMsg, commitMsg_);
+        DARABONBA_PTR_TO_JSON(displayName, displayName_);
         DARABONBA_PTR_TO_JSON(skillCard, skillCard_);
         DARABONBA_PTR_TO_JSON(skillName, skillName_);
         DARABONBA_PTR_TO_JSON(targetVersion, targetVersion_);
@@ -41,6 +42,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, Body& obj) { 
         DARABONBA_PTR_FROM_JSON(basedOnVersion, basedOnVersion_);
         DARABONBA_PTR_FROM_JSON(commitMsg, commitMsg_);
+        DARABONBA_PTR_FROM_JSON(displayName, displayName_);
         DARABONBA_PTR_FROM_JSON(skillCard, skillCard_);
         DARABONBA_PTR_FROM_JSON(skillName, skillName_);
         DARABONBA_PTR_FROM_JSON(targetVersion, targetVersion_);
@@ -57,7 +59,7 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->basedOnVersion_ == nullptr
-        && this->commitMsg_ == nullptr && this->skillCard_ == nullptr && this->skillName_ == nullptr && this->targetVersion_ == nullptr; };
+        && this->commitMsg_ == nullptr && this->displayName_ == nullptr && this->skillCard_ == nullptr && this->skillName_ == nullptr && this->targetVersion_ == nullptr; };
       // basedOnVersion Field Functions 
       bool hasBasedOnVersion() const { return this->basedOnVersion_ != nullptr;};
       void deleteBasedOnVersion() { this->basedOnVersion_ = nullptr;};
@@ -70,6 +72,13 @@ namespace Models
       void deleteCommitMsg() { this->commitMsg_ = nullptr;};
       inline string getCommitMsg() const { DARABONBA_PTR_GET_DEFAULT(commitMsg_, "") };
       inline Body& setCommitMsg(string commitMsg) { DARABONBA_PTR_SET_VALUE(commitMsg_, commitMsg) };
+
+
+      // displayName Field Functions 
+      bool hasDisplayName() const { return this->displayName_ != nullptr;};
+      void deleteDisplayName() { this->displayName_ = nullptr;};
+      inline string getDisplayName() const { DARABONBA_PTR_GET_DEFAULT(displayName_, "") };
+      inline Body& setDisplayName(string displayName) { DARABONBA_PTR_SET_VALUE(displayName_, displayName) };
 
 
       // skillCard Field Functions 
@@ -98,6 +107,7 @@ namespace Models
       shared_ptr<string> basedOnVersion_ {};
       // The commit message.
       shared_ptr<string> commitMsg_ {};
+      shared_ptr<string> displayName_ {};
       // The JSON string of the skill card, which contains the complete skill information.
       shared_ptr<string> skillCard_ {};
       // The skill name.

@@ -33,12 +33,14 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Body& obj) { 
         DARABONBA_PTR_TO_JSON(commitMsg, commitMsg_);
+        DARABONBA_PTR_TO_JSON(displayName, displayName_);
         DARABONBA_PTR_TO_JSON(ossObjectName, ossObjectName_);
         DARABONBA_PTR_TO_JSON(overwrite, overwrite_);
         DARABONBA_PTR_TO_JSON(targetVersion, targetVersion_);
       };
       friend void from_json(const Darabonba::Json& j, Body& obj) { 
         DARABONBA_PTR_FROM_JSON(commitMsg, commitMsg_);
+        DARABONBA_PTR_FROM_JSON(displayName, displayName_);
         DARABONBA_PTR_FROM_JSON(ossObjectName, ossObjectName_);
         DARABONBA_PTR_FROM_JSON(overwrite, overwrite_);
         DARABONBA_PTR_FROM_JSON(targetVersion, targetVersion_);
@@ -55,12 +57,19 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->commitMsg_ == nullptr
-        && this->ossObjectName_ == nullptr && this->overwrite_ == nullptr && this->targetVersion_ == nullptr; };
+        && this->displayName_ == nullptr && this->ossObjectName_ == nullptr && this->overwrite_ == nullptr && this->targetVersion_ == nullptr; };
       // commitMsg Field Functions 
       bool hasCommitMsg() const { return this->commitMsg_ != nullptr;};
       void deleteCommitMsg() { this->commitMsg_ = nullptr;};
       inline string getCommitMsg() const { DARABONBA_PTR_GET_DEFAULT(commitMsg_, "") };
       inline Body& setCommitMsg(string commitMsg) { DARABONBA_PTR_SET_VALUE(commitMsg_, commitMsg) };
+
+
+      // displayName Field Functions 
+      bool hasDisplayName() const { return this->displayName_ != nullptr;};
+      void deleteDisplayName() { this->displayName_ = nullptr;};
+      inline string getDisplayName() const { DARABONBA_PTR_GET_DEFAULT(displayName_, "") };
+      inline Body& setDisplayName(string displayName) { DARABONBA_PTR_SET_VALUE(displayName_, displayName) };
 
 
       // ossObjectName Field Functions 
@@ -87,13 +96,15 @@ namespace Models
     protected:
       // The commit message.
       shared_ptr<string> commitMsg_ {};
+      // The display name of the skill. This parameter is optional. The name can be up to 128 Unicode characters in length and cannot contain line breaks or control characters.
+      shared_ptr<string> displayName_ {};
       // The name of the OSS object.
       // 
       // This parameter is required.
       shared_ptr<string> ossObjectName_ {};
       // Specifies whether to overwrite an existing skill. Default value: false.
       shared_ptr<bool> overwrite_ {};
-      // Specifies the target version number for the upload. This parameter is optional and serves as a fallback when no version information is included in the ZIP package.
+      // Specifies the target version for the upload. This parameter is optional and serves as a fallback when the ZIP file does not contain version information.
       shared_ptr<string> targetVersion_ {};
     };
 

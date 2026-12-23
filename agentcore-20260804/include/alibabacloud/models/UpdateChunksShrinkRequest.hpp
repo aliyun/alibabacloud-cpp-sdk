@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // 同一资产内最多 100 条。
+    // A maximum of 100 items within the same asset.
     // 
     // This parameter is required.
     shared_ptr<string> bodyShrink_ {};

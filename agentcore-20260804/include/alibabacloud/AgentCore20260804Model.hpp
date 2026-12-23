@@ -761,6 +761,10 @@
 #include <alibabacloud/models/UpdateSkillLabelsShrinkRequest.hpp>
 #include <alibabacloud/models/UpdateSkillLabelsResponseBody.hpp>
 #include <alibabacloud/models/UpdateSkillLabelsResponse.hpp>
+#include <alibabacloud/models/UpdateSkillMetaRequest.hpp>
+#include <alibabacloud/models/UpdateSkillMetaShrinkRequest.hpp>
+#include <alibabacloud/models/UpdateSkillMetaResponseBody.hpp>
+#include <alibabacloud/models/UpdateSkillMetaResponse.hpp>
 #include <alibabacloud/models/UpdateSkillScopeRequest.hpp>
 #include <alibabacloud/models/UpdateSkillScopeShrinkRequest.hpp>
 #include <alibabacloud/models/UpdateSkillScopeResponseBody.hpp>

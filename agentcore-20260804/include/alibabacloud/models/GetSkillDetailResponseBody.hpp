@@ -38,6 +38,7 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(bizTags, bizTags_);
         DARABONBA_PTR_TO_JSON(description, description_);
+        DARABONBA_PTR_TO_JSON(displayName, displayName_);
         DARABONBA_PTR_TO_JSON(downloadCount, downloadCount_);
         DARABONBA_PTR_TO_JSON(draftMode, draftMode_);
         DARABONBA_PTR_TO_JSON(editable, editable_);
@@ -59,6 +60,7 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(bizTags, bizTags_);
         DARABONBA_PTR_FROM_JSON(description, description_);
+        DARABONBA_PTR_FROM_JSON(displayName, displayName_);
         DARABONBA_PTR_FROM_JSON(downloadCount, downloadCount_);
         DARABONBA_PTR_FROM_JSON(draftMode, draftMode_);
         DARABONBA_PTR_FROM_JSON(editable, editable_);
@@ -222,10 +224,10 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->bizTags_ == nullptr
-        && this->description_ == nullptr && this->downloadCount_ == nullptr && this->draftMode_ == nullptr && this->editable_ == nullptr && this->editingVersion_ == nullptr
-        && this->enable_ == nullptr && this->from_ == nullptr && this->labelDescriptions_ == nullptr && this->labels_ == nullptr && this->name_ == nullptr
-        && this->onlineCnt_ == nullptr && this->owner_ == nullptr && this->reviewingVersion_ == nullptr && this->scope_ == nullptr && this->updateTime_ == nullptr
-        && this->versions_ == nullptr && this->workspaceId_ == nullptr && this->writeable_ == nullptr; };
+        && this->description_ == nullptr && this->displayName_ == nullptr && this->downloadCount_ == nullptr && this->draftMode_ == nullptr && this->editable_ == nullptr
+        && this->editingVersion_ == nullptr && this->enable_ == nullptr && this->from_ == nullptr && this->labelDescriptions_ == nullptr && this->labels_ == nullptr
+        && this->name_ == nullptr && this->onlineCnt_ == nullptr && this->owner_ == nullptr && this->reviewingVersion_ == nullptr && this->scope_ == nullptr
+        && this->updateTime_ == nullptr && this->versions_ == nullptr && this->workspaceId_ == nullptr && this->writeable_ == nullptr; };
       // bizTags Field Functions 
       bool hasBizTags() const { return this->bizTags_ != nullptr;};
       void deleteBizTags() { this->bizTags_ = nullptr;};
@@ -238,6 +240,13 @@ namespace Models
       void deleteDescription() { this->description_ = nullptr;};
       inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
       inline Data& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+      // displayName Field Functions 
+      bool hasDisplayName() const { return this->displayName_ != nullptr;};
+      void deleteDisplayName() { this->displayName_ = nullptr;};
+      inline string getDisplayName() const { DARABONBA_PTR_GET_DEFAULT(displayName_, "") };
+      inline Data& setDisplayName(string displayName) { DARABONBA_PTR_SET_VALUE(displayName_, displayName) };
 
 
       // downloadCount Field Functions 
@@ -370,6 +379,7 @@ namespace Models
       shared_ptr<string> bizTags_ {};
       // The description.
       shared_ptr<string> description_ {};
+      shared_ptr<string> displayName_ {};
       // The total number of downloads.
       shared_ptr<int64_t> downloadCount_ {};
       // The draft pattern. HEAD indicates that the skill has a persistent draft, and VERSIONED indicates that each edit creates a draft with a version number. This is determined by the server, and the invoker determines the routing for What to do next based on this value.

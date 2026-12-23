@@ -1868,11 +1868,15 @@ namespace Models
             DARABONBA_PTR_TO_JSON(codePackageToken, codePackageToken_);
             DARABONBA_PTR_TO_JSON(command, command_);
             DARABONBA_PTR_TO_JSON(language, language_);
+            DARABONBA_PTR_TO_JSON(ossBucketName, ossBucketName_);
+            DARABONBA_PTR_TO_JSON(ossObjectName, ossObjectName_);
           };
           friend void from_json(const Darabonba::Json& j, CodeConfiguration& obj) { 
             DARABONBA_PTR_FROM_JSON(codePackageToken, codePackageToken_);
             DARABONBA_PTR_FROM_JSON(command, command_);
             DARABONBA_PTR_FROM_JSON(language, language_);
+            DARABONBA_PTR_FROM_JSON(ossBucketName, ossBucketName_);
+            DARABONBA_PTR_FROM_JSON(ossObjectName, ossObjectName_);
           };
           CodeConfiguration() = default ;
           CodeConfiguration(const CodeConfiguration &) = default ;
@@ -1886,7 +1890,7 @@ namespace Models
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->codePackageToken_ == nullptr
-        && this->command_ == nullptr && this->language_ == nullptr; };
+        && this->command_ == nullptr && this->language_ == nullptr && this->ossBucketName_ == nullptr && this->ossObjectName_ == nullptr; };
           // codePackageToken Field Functions 
           bool hasCodePackageToken() const { return this->codePackageToken_ != nullptr;};
           void deleteCodePackageToken() { this->codePackageToken_ = nullptr;};
@@ -1910,6 +1914,20 @@ namespace Models
           inline CodeConfiguration& setLanguage(string language) { DARABONBA_PTR_SET_VALUE(language_, language) };
 
 
+          // ossBucketName Field Functions 
+          bool hasOssBucketName() const { return this->ossBucketName_ != nullptr;};
+          void deleteOssBucketName() { this->ossBucketName_ = nullptr;};
+          inline string getOssBucketName() const { DARABONBA_PTR_GET_DEFAULT(ossBucketName_, "") };
+          inline CodeConfiguration& setOssBucketName(string ossBucketName) { DARABONBA_PTR_SET_VALUE(ossBucketName_, ossBucketName) };
+
+
+          // ossObjectName Field Functions 
+          bool hasOssObjectName() const { return this->ossObjectName_ != nullptr;};
+          void deleteOssObjectName() { this->ossObjectName_ = nullptr;};
+          inline string getOssObjectName() const { DARABONBA_PTR_GET_DEFAULT(ossObjectName_, "") };
+          inline CodeConfiguration& setOssObjectName(string ossObjectName) { DARABONBA_PTR_SET_VALUE(ossObjectName_, ossObjectName) };
+
+
         protected:
           // The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after a presigned upload is completed.
           shared_ptr<string> codePackageToken_ {};
@@ -1917,6 +1935,10 @@ namespace Models
           shared_ptr<vector<string>> command_ {};
           // The code package runtime. Valid values: python3.13, nodejs22, and java17.
           shared_ptr<string> language_ {};
+          // 当前阿里云账号下与工作空间同地域且以 agentcore- 开头的 OSS Bucket 名称（匹配 AliyunServiceRoleForAgentCore 默认 oss:GetObject 授权范围），需与 ossObjectName 成对提供，与 codePackageToken 互斥；更新时显式传入会触发新部署代次，查询时原样回显，平台不留存副本
+          shared_ptr<string> ossBucketName_ {};
+          // 客户自有同地域 OSS Bucket 中的 ZIP 代码包相对对象键（.zip 结尾，不以 / 或 \\ 开头），需与 ossBucketName 成对提供；更新时显式传入会触发新部署代次，查询时原样回显
+          shared_ptr<string> ossObjectName_ {};
         };
 
         class AgentIdentityConfiguration : public Darabonba::Model {

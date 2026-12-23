@@ -61,6 +61,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(instruction, instruction_);
         DARABONBA_PTR_TO_JSON(latestSpecVersion, latestSpecVersion_);
         DARABONBA_PTR_TO_JSON(latestVersionStatus, latestVersionStatus_);
+        DARABONBA_PTR_TO_JSON(memory, memory_);
         DARABONBA_PTR_TO_JSON(model, model_);
         DARABONBA_PTR_TO_JSON(name, name_);
         DARABONBA_PTR_TO_JSON(network, network_);
@@ -95,6 +96,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(instruction, instruction_);
         DARABONBA_PTR_FROM_JSON(latestSpecVersion, latestSpecVersion_);
         DARABONBA_PTR_FROM_JSON(latestVersionStatus, latestVersionStatus_);
+        DARABONBA_PTR_FROM_JSON(memory, memory_);
         DARABONBA_PTR_FROM_JSON(model, model_);
         DARABONBA_PTR_FROM_JSON(name, name_);
         DARABONBA_PTR_FROM_JSON(network, network_);
@@ -1124,6 +1126,152 @@ namespace Models
         shared_ptr<string> thinkingLevel_ {};
       };
 
+      class Memory : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Memory& obj) { 
+          DARABONBA_PTR_TO_JSON(scope, scope_);
+        };
+        friend void from_json(const Darabonba::Json& j, Memory& obj) { 
+          DARABONBA_PTR_FROM_JSON(scope, scope_);
+        };
+        Memory() = default ;
+        Memory(const Memory &) = default ;
+        Memory(Memory &&) = default ;
+        Memory(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Memory() = default ;
+        Memory& operator=(const Memory &) = default ;
+        Memory& operator=(Memory &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class Scope : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Scope& obj) { 
+            DARABONBA_PTR_TO_JSON(mapping, mapping_);
+            DARABONBA_PTR_TO_JSON(mode, mode_);
+          };
+          friend void from_json(const Darabonba::Json& j, Scope& obj) { 
+            DARABONBA_PTR_FROM_JSON(mapping, mapping_);
+            DARABONBA_PTR_FROM_JSON(mode, mode_);
+          };
+          Scope() = default ;
+          Scope(const Scope &) = default ;
+          Scope(Scope &&) = default ;
+          Scope(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Scope() = default ;
+          Scope& operator=(const Scope &) = default ;
+          Scope& operator=(Scope &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          class Mapping : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const Mapping& obj) { 
+              DARABONBA_PTR_TO_JSON(agentId, agentId_);
+              DARABONBA_PTR_TO_JSON(sessionId, sessionId_);
+              DARABONBA_PTR_TO_JSON(teamId, teamId_);
+              DARABONBA_PTR_TO_JSON(userId, userId_);
+            };
+            friend void from_json(const Darabonba::Json& j, Mapping& obj) { 
+              DARABONBA_PTR_FROM_JSON(agentId, agentId_);
+              DARABONBA_PTR_FROM_JSON(sessionId, sessionId_);
+              DARABONBA_PTR_FROM_JSON(teamId, teamId_);
+              DARABONBA_PTR_FROM_JSON(userId, userId_);
+            };
+            Mapping() = default ;
+            Mapping(const Mapping &) = default ;
+            Mapping(Mapping &&) = default ;
+            Mapping(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~Mapping() = default ;
+            Mapping& operator=(const Mapping &) = default ;
+            Mapping& operator=(Mapping &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            virtual bool empty() const override { return this->agentId_ == nullptr
+        && this->sessionId_ == nullptr && this->teamId_ == nullptr && this->userId_ == nullptr; };
+            // agentId Field Functions 
+            bool hasAgentId() const { return this->agentId_ != nullptr;};
+            void deleteAgentId() { this->agentId_ = nullptr;};
+            inline string getAgentId() const { DARABONBA_PTR_GET_DEFAULT(agentId_, "") };
+            inline Mapping& setAgentId(string agentId) { DARABONBA_PTR_SET_VALUE(agentId_, agentId) };
+
+
+            // sessionId Field Functions 
+            bool hasSessionId() const { return this->sessionId_ != nullptr;};
+            void deleteSessionId() { this->sessionId_ = nullptr;};
+            inline string getSessionId() const { DARABONBA_PTR_GET_DEFAULT(sessionId_, "") };
+            inline Mapping& setSessionId(string sessionId) { DARABONBA_PTR_SET_VALUE(sessionId_, sessionId) };
+
+
+            // teamId Field Functions 
+            bool hasTeamId() const { return this->teamId_ != nullptr;};
+            void deleteTeamId() { this->teamId_ = nullptr;};
+            inline string getTeamId() const { DARABONBA_PTR_GET_DEFAULT(teamId_, "") };
+            inline Mapping& setTeamId(string teamId) { DARABONBA_PTR_SET_VALUE(teamId_, teamId) };
+
+
+            // userId Field Functions 
+            bool hasUserId() const { return this->userId_ != nullptr;};
+            void deleteUserId() { this->userId_ = nullptr;};
+            inline string getUserId() const { DARABONBA_PTR_GET_DEFAULT(userId_, "") };
+            inline Mapping& setUserId(string userId) { DARABONBA_PTR_SET_VALUE(userId_, userId) };
+
+
+          protected:
+            // 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 agentId；未配置或未命中时省略。
+            shared_ptr<string> agentId_ {};
+            // 预留字段，当前运行时不消费（sessionId 由系统自动管理）。可选的单值 JSONPath（以 $ 开头，≤ 256 字节）；控制面校验格式并保留存储与返回，不投影到运行时配置。
+            shared_ptr<string> sessionId_ {};
+            // 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 teamId；未配置或未命中时省略。
+            shared_ptr<string> teamId_ {};
+            // 可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 userId；未配置或未命中时省略。
+            shared_ptr<string> userId_ {};
+          };
+
+          virtual bool empty() const override { return this->mapping_ == nullptr
+        && this->mode_ == nullptr; };
+          // mapping Field Functions 
+          bool hasMapping() const { return this->mapping_ != nullptr;};
+          void deleteMapping() { this->mapping_ = nullptr;};
+          inline const Scope::Mapping & getMapping() const { DARABONBA_PTR_GET_CONST(mapping_, Scope::Mapping) };
+          inline Scope::Mapping getMapping() { DARABONBA_PTR_GET(mapping_, Scope::Mapping) };
+          inline Scope& setMapping(const Scope::Mapping & mapping) { DARABONBA_PTR_SET_VALUE(mapping_, mapping) };
+          inline Scope& setMapping(Scope::Mapping && mapping) { DARABONBA_PTR_SET_RVALUE(mapping_, mapping) };
+
+
+          // mode Field Functions 
+          bool hasMode() const { return this->mode_ != nullptr;};
+          void deleteMode() { this->mode_ = nullptr;};
+          inline string getMode() const { DARABONBA_PTR_GET_DEFAULT(mode_, "") };
+          inline Scope& setMode(string mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
+
+
+        protected:
+          // 仅在 mode 为 custom_mapping 时有效（其他模式包括 custom 禁止传入）。通过单值 JSONPath 从请求体提取 agentId、userId、teamId（sessionId 为预留字段，当前运行时不消费，由系统自动管理）；省略、传 null 或 {} 时按 none 默认模式处理。
+          shared_ptr<Scope::Mapping> mapping_ {};
+          // 记忆范围策略模式，支持 none（默认模式）、agent_identity（用户认证）、appflow（IM 集成）、custom（显式传参）、custom_mapping（参数指定）。
+          shared_ptr<string> mode_ {};
+        };
+
+        virtual bool empty() const override { return this->scope_ == nullptr; };
+        // scope Field Functions 
+        bool hasScope() const { return this->scope_ != nullptr;};
+        void deleteScope() { this->scope_ = nullptr;};
+        inline const Memory::Scope & getScope() const { DARABONBA_PTR_GET_CONST(scope_, Memory::Scope) };
+        inline Memory::Scope getScope() { DARABONBA_PTR_GET(scope_, Memory::Scope) };
+        inline Memory& setScope(const Memory::Scope & scope) { DARABONBA_PTR_SET_VALUE(scope_, scope) };
+        inline Memory& setScope(Memory::Scope && scope) { DARABONBA_PTR_SET_RVALUE(scope_, scope) };
+
+
+      protected:
+        // 托管智能体的记忆范围配置，投影输出到 agent.yaml 的 spec.memory.scope。
+        shared_ptr<Memory::Scope> scope_ {};
+      };
+
       class Hitl : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Hitl& obj) { 
@@ -1796,10 +1944,10 @@ namespace Models
         && this->accessScope_ == nullptr && this->agentId_ == nullptr && this->agenticFsMounts_ == nullptr && this->configuredSkills_ == nullptr && this->contextConfiguration_ == nullptr
         && this->createMode_ == nullptr && this->createdAt_ == nullptr && this->deployType_ == nullptr && this->description_ == nullptr && this->effectiveContextConfiguration_ == nullptr
         && this->environment_ == nullptr && this->harness_ == nullptr && this->hitl_ == nullptr && this->instruction_ == nullptr && this->latestSpecVersion_ == nullptr
-        && this->latestVersionStatus_ == nullptr && this->model_ == nullptr && this->name_ == nullptr && this->network_ == nullptr && this->ossMounts_ == nullptr
-        && this->promptVariables_ == nullptr && this->regionId_ == nullptr && this->runtime_ == nullptr && this->sandboxPhaseCounts_ == nullptr && this->skills_ == nullptr
-        && this->status_ == nullptr && this->subAgents_ == nullptr && this->template_ == nullptr && this->tools_ == nullptr && this->updatedAt_ == nullptr
-        && this->workspaceId_ == nullptr; };
+        && this->latestVersionStatus_ == nullptr && this->memory_ == nullptr && this->model_ == nullptr && this->name_ == nullptr && this->network_ == nullptr
+        && this->ossMounts_ == nullptr && this->promptVariables_ == nullptr && this->regionId_ == nullptr && this->runtime_ == nullptr && this->sandboxPhaseCounts_ == nullptr
+        && this->skills_ == nullptr && this->status_ == nullptr && this->subAgents_ == nullptr && this->template_ == nullptr && this->tools_ == nullptr
+        && this->updatedAt_ == nullptr && this->workspaceId_ == nullptr; };
       // accessMode Field Functions 
       bool hasAccessMode() const { return this->accessMode_ != nullptr;};
       void deleteAccessMode() { this->accessMode_ = nullptr;};
@@ -1931,6 +2079,15 @@ namespace Models
       void deleteLatestVersionStatus() { this->latestVersionStatus_ = nullptr;};
       inline string getLatestVersionStatus() const { DARABONBA_PTR_GET_DEFAULT(latestVersionStatus_, "") };
       inline Data& setLatestVersionStatus(string latestVersionStatus) { DARABONBA_PTR_SET_VALUE(latestVersionStatus_, latestVersionStatus) };
+
+
+      // memory Field Functions 
+      bool hasMemory() const { return this->memory_ != nullptr;};
+      void deleteMemory() { this->memory_ = nullptr;};
+      inline const Data::Memory & getMemory() const { DARABONBA_PTR_GET_CONST(memory_, Data::Memory) };
+      inline Data::Memory getMemory() { DARABONBA_PTR_GET(memory_, Data::Memory) };
+      inline Data& setMemory(const Data::Memory & memory) { DARABONBA_PTR_SET_VALUE(memory_, memory) };
+      inline Data& setMemory(Data::Memory && memory) { DARABONBA_PTR_SET_RVALUE(memory_, memory) };
 
 
       // model Field Functions 
@@ -2093,6 +2250,8 @@ namespace Models
       shared_ptr<int64_t> latestSpecVersion_ {};
       // The status of the latest version.
       shared_ptr<string> latestVersionStatus_ {};
+      // 托管智能体已保存的记忆范围配置（memory.scope），由 CreateManagedAgent、UpdateManagedAgent 和 GetManagedAgent 返回。该字段反映控制面保存的目标配置，不代表运行时已生效。
+      shared_ptr<Data::Memory> memory_ {};
       // The model configuration information.
       shared_ptr<Data::Model> model_ {};
       // The name of the managed Harness agent.
