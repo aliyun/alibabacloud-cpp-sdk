@@ -29,17 +29,19 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { this->productId_ != nullptr; };
+    virtual bool empty() const override { return this->productId_ == nullptr; };
     // productId Field Functions 
     bool hasProductId() const { return this->productId_ != nullptr;};
     void deleteProductId() { this->productId_ = nullptr;};
-    inline string productId() const { DARABONBA_PTR_GET_DEFAULT(productId_, "") };
+    inline string getProductId() const { DARABONBA_PTR_GET_DEFAULT(productId_, "") };
     inline DeleteProductRequest& setProductId(string productId) { DARABONBA_PTR_SET_VALUE(productId_, productId) };
 
 
   protected:
+    // The ID of the project to delete.
+    // 
     // This parameter is required.
-    std::shared_ptr<string> productId_ = nullptr;
+    shared_ptr<string> productId_ {};
   };
 
   } // namespace Models

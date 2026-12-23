@@ -35,42 +35,53 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { this->osType_ != nullptr
-        && this->page_ != nullptr && this->pageSize_ != nullptr && this->productId_ != nullptr; };
+    virtual bool empty() const override { return this->osType_ == nullptr
+        && this->page_ == nullptr && this->pageSize_ == nullptr && this->productId_ == nullptr; };
     // osType Field Functions 
     bool hasOsType() const { return this->osType_ != nullptr;};
     void deleteOsType() { this->osType_ = nullptr;};
-    inline int32_t osType() const { DARABONBA_PTR_GET_DEFAULT(osType_, 0) };
+    inline int32_t getOsType() const { DARABONBA_PTR_GET_DEFAULT(osType_, 0) };
     inline ListAppsRequest& setOsType(int32_t osType) { DARABONBA_PTR_SET_VALUE(osType_, osType) };
 
 
     // page Field Functions 
     bool hasPage() const { return this->page_ != nullptr;};
     void deletePage() { this->page_ = nullptr;};
-    inline string page() const { DARABONBA_PTR_GET_DEFAULT(page_, "") };
+    inline string getPage() const { DARABONBA_PTR_GET_DEFAULT(page_, "") };
     inline ListAppsRequest& setPage(string page) { DARABONBA_PTR_SET_VALUE(page_, page) };
 
 
     // pageSize Field Functions 
     bool hasPageSize() const { return this->pageSize_ != nullptr;};
     void deletePageSize() { this->pageSize_ = nullptr;};
-    inline string pageSize() const { DARABONBA_PTR_GET_DEFAULT(pageSize_, "") };
+    inline string getPageSize() const { DARABONBA_PTR_GET_DEFAULT(pageSize_, "") };
     inline ListAppsRequest& setPageSize(string pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
     // productId Field Functions 
     bool hasProductId() const { return this->productId_ != nullptr;};
     void deleteProductId() { this->productId_ = nullptr;};
-    inline string productId() const { DARABONBA_PTR_GET_DEFAULT(productId_, "") };
+    inline string getProductId() const { DARABONBA_PTR_GET_DEFAULT(productId_, "") };
     inline ListAppsRequest& setProductId(string productId) { DARABONBA_PTR_SET_VALUE(productId_, productId) };
 
 
   protected:
-    std::shared_ptr<int32_t> osType_ = nullptr;
-    std::shared_ptr<string> page_ = nullptr;
-    std::shared_ptr<string> pageSize_ = nullptr;
+    // The application type. Valid values:
+    //     
+    //     1: iOS.
+    //     2: Android.
+    //     8: Mobi web.
+    //     9: Mobi mobile.
+    shared_ptr<int32_t> osType_ {};
+    // The page number. Default value: 1.
+    shared_ptr<string> page_ {};
+    // - The number of applications per page. Default value: 20.
+    // - Valid values: 1 to 100.
+    shared_ptr<string> pageSize_ {};
+    // The workspace ID.
+    // 
     // This parameter is required.
-    std::shared_ptr<string> productId_ = nullptr;
+    shared_ptr<string> productId_ {};
   };
 
   } // namespace Models

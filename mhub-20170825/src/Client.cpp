@@ -2,11 +2,13 @@
 #include <alibabacloud/Mhub20170825.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::Mhub20170825::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
@@ -17,6 +19,9 @@ namespace Mhub20170825
 {
 
 AlibabaCloud::Mhub20170825::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "Mhub";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   checkConfig(config);
   this->_endpoint = getEndpoint("mhub", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -36,6 +41,8 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
+ * @summary Creates a new application in a specified workspace.
+ *
  * @param request CreateAppRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return CreateAppResponse
@@ -44,31 +51,39 @@ CreateAppResponse Client::createAppWithOptions(const CreateAppRequest &request, 
   request.validate();
   json query = {};
   if (!!request.hasBundleId()) {
-    query["BundleId"] = request.bundleId();
+    query["BundleId"] = request.getBundleId();
+  }
+
+  if (!!request.hasComplianceConfirmed()) {
+    query["ComplianceConfirmed"] = request.getComplianceConfirmed();
+  }
+
+  if (!!request.hasDataRegion()) {
+    query["DataRegion"] = request.getDataRegion();
   }
 
   if (!!request.hasEncodedIcon()) {
-    query["EncodedIcon"] = request.encodedIcon();
+    query["EncodedIcon"] = request.getEncodedIcon();
   }
 
   if (!!request.hasIndustryId()) {
-    query["IndustryId"] = request.industryId();
+    query["IndustryId"] = request.getIndustryId();
   }
 
   if (!!request.hasName()) {
-    query["Name"] = request.name();
+    query["Name"] = request.getName();
   }
 
   if (!!request.hasPackageName()) {
-    query["PackageName"] = request.packageName();
+    query["PackageName"] = request.getPackageName();
   }
 
   if (!!request.hasProductId()) {
-    query["ProductId"] = request.productId();
+    query["ProductId"] = request.getProductId();
   }
 
   if (!!request.hasType()) {
-    query["Type"] = request.type();
+    query["Type"] = request.getType();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -89,6 +104,8 @@ CreateAppResponse Client::createAppWithOptions(const CreateAppRequest &request, 
 }
 
 /**
+ * @summary Creates a new application in a specified workspace.
+ *
  * @param request CreateAppRequest
  * @return CreateAppResponse
  */
@@ -98,6 +115,8 @@ CreateAppResponse Client::createApp(const CreateAppRequest &request) {
 }
 
 /**
+ * @summary Creates a workspace. A workspace is a group of applications used to manage a set of related applications.
+ *
  * @param request CreateProductRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return CreateProductResponse
@@ -106,11 +125,11 @@ CreateProductResponse Client::createProductWithOptions(const CreateProductReques
   request.validate();
   json query = {};
   if (!!request.hasDescription()) {
-    query["Description"] = request.description();
+    query["Description"] = request.getDescription();
   }
 
   if (!!request.hasName()) {
-    query["Name"] = request.name();
+    query["Name"] = request.getName();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -131,6 +150,8 @@ CreateProductResponse Client::createProductWithOptions(const CreateProductReques
 }
 
 /**
+ * @summary Creates a workspace. A workspace is a group of applications used to manage a set of related applications.
+ *
  * @param request CreateProductRequest
  * @return CreateProductResponse
  */
@@ -140,6 +161,8 @@ CreateProductResponse Client::createProduct(const CreateProductRequest &request)
 }
 
 /**
+ * @summary Deletes an application. Deleted applications cannot be recovered. If you delete an application that has been published, normal business operations may be affected. Before deleting, make sure you are aware of this risk.
+ *
  * @param request DeleteAppRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return DeleteAppResponse
@@ -148,7 +171,7 @@ DeleteAppResponse Client::deleteAppWithOptions(const DeleteAppRequest &request, 
   request.validate();
   json query = {};
   if (!!request.hasAppKey()) {
-    query["AppKey"] = request.appKey();
+    query["AppKey"] = request.getAppKey();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -169,6 +192,8 @@ DeleteAppResponse Client::deleteAppWithOptions(const DeleteAppRequest &request, 
 }
 
 /**
+ * @summary Deletes an application. Deleted applications cannot be recovered. If you delete an application that has been published, normal business operations may be affected. Before deleting, make sure you are aware of this risk.
+ *
  * @param request DeleteAppRequest
  * @return DeleteAppResponse
  */
@@ -178,6 +203,11 @@ DeleteAppResponse Client::deleteApp(const DeleteAppRequest &request) {
 }
 
 /**
+ * @summary Deletes a workspace.
+ *
+ * @description # Before you begin
+ * Delete all applications in the workspace to ensure that the workspace is empty.
+ *
  * @param request DeleteProductRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return DeleteProductResponse
@@ -186,7 +216,7 @@ DeleteProductResponse Client::deleteProductWithOptions(const DeleteProductReques
   request.validate();
   json query = {};
   if (!!request.hasProductId()) {
-    query["ProductId"] = request.productId();
+    query["ProductId"] = request.getProductId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -207,6 +237,11 @@ DeleteProductResponse Client::deleteProductWithOptions(const DeleteProductReques
 }
 
 /**
+ * @summary Deletes a workspace.
+ *
+ * @description # Before you begin
+ * Delete all applications in the workspace to ensure that the workspace is empty.
+ *
  * @param request DeleteProductRequest
  * @return DeleteProductResponse
  */
@@ -216,7 +251,7 @@ DeleteProductResponse Client::deleteProduct(const DeleteProductRequest &request)
 }
 
 /**
- * @summary 获取emas dashboard
+ * @summary Retrieves the dashboard information of an application across various services.
  *
  * @param request DescribeDashboardRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -226,35 +261,35 @@ DescribeDashboardResponse Client::describeDashboardWithOptions(const DescribeDas
   request.validate();
   json query = {};
   if (!!request.hasAppKey()) {
-    query["AppKey"] = request.appKey();
+    query["AppKey"] = request.getAppKey();
   }
 
   if (!!request.hasAppType()) {
-    query["AppType"] = request.appType();
+    query["AppType"] = request.getAppType();
   }
 
   if (!!request.hasAppVersion()) {
-    query["AppVersion"] = request.appVersion();
+    query["AppVersion"] = request.getAppVersion();
   }
 
   if (!!request.hasEndTime()) {
-    query["EndTime"] = request.endTime();
+    query["EndTime"] = request.getEndTime();
   }
 
   if (!!request.hasKeyword()) {
-    query["Keyword"] = request.keyword();
+    query["Keyword"] = request.getKeyword();
   }
 
   if (!!request.hasProxyAction()) {
-    query["ProxyAction"] = request.proxyAction();
+    query["ProxyAction"] = request.getProxyAction();
   }
 
   if (!!request.hasServiceName()) {
-    query["ServiceName"] = request.serviceName();
+    query["ServiceName"] = request.getServiceName();
   }
 
   if (!!request.hasStartTime()) {
-    query["StartTime"] = request.startTime();
+    query["StartTime"] = request.getStartTime();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -275,7 +310,7 @@ DescribeDashboardResponse Client::describeDashboardWithOptions(const DescribeDas
 }
 
 /**
- * @summary 获取emas dashboard
+ * @summary Retrieves the dashboard information of an application across various services.
  *
  * @param request DescribeDashboardRequest
  * @return DescribeDashboardResponse
@@ -286,7 +321,7 @@ DescribeDashboardResponse Client::describeDashboard(const DescribeDashboardReque
 }
 
 /**
- * @summary 展示用户应用列表
+ * @summary Queries the applications in a specified workspace.
  *
  * @param request ListAppsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -296,19 +331,19 @@ ListAppsResponse Client::listAppsWithOptions(const ListAppsRequest &request, con
   request.validate();
   json query = {};
   if (!!request.hasOsType()) {
-    query["OsType"] = request.osType();
+    query["OsType"] = request.getOsType();
   }
 
   if (!!request.hasPage()) {
-    query["Page"] = request.page();
+    query["Page"] = request.getPage();
   }
 
   if (!!request.hasPageSize()) {
-    query["PageSize"] = request.pageSize();
+    query["PageSize"] = request.getPageSize();
   }
 
   if (!!request.hasProductId()) {
-    query["ProductId"] = request.productId();
+    query["ProductId"] = request.getProductId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -329,7 +364,7 @@ ListAppsResponse Client::listAppsWithOptions(const ListAppsRequest &request, con
 }
 
 /**
- * @summary 展示用户应用列表
+ * @summary Queries the applications in a specified workspace.
  *
  * @param request ListAppsRequest
  * @return ListAppsResponse
@@ -340,7 +375,7 @@ ListAppsResponse Client::listApps(const ListAppsRequest &request) {
 }
 
 /**
- * @summary 分页获取产品(在基座中表达为项目)列表
+ * @summary Queries a list of workspaces.
  *
  * @param request ListProductsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -350,31 +385,31 @@ ListProductsResponse Client::listProductsWithOptions(const ListProductsRequest &
   request.validate();
   json query = {};
   if (!!request.hasOffset()) {
-    query["Offset"] = request.offset();
+    query["Offset"] = request.getOffset();
   }
 
   if (!!request.hasPageNum()) {
-    query["PageNum"] = request.pageNum();
+    query["PageNum"] = request.getPageNum();
   }
 
   if (!!request.hasPageSize()) {
-    query["PageSize"] = request.pageSize();
+    query["PageSize"] = request.getPageSize();
   }
 
   if (!!request.hasProductName()) {
-    query["ProductName"] = request.productName();
+    query["ProductName"] = request.getProductName();
   }
 
   if (!!request.hasSearchKeyWord()) {
-    query["SearchKeyWord"] = request.searchKeyWord();
+    query["SearchKeyWord"] = request.getSearchKeyWord();
   }
 
   if (!!request.hasSimple()) {
-    query["Simple"] = request.simple();
+    query["Simple"] = request.getSimple();
   }
 
   if (!!request.hasSize()) {
-    query["Size"] = request.size();
+    query["Size"] = request.getSize();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -395,7 +430,7 @@ ListProductsResponse Client::listProductsWithOptions(const ListProductsRequest &
 }
 
 /**
- * @summary 分页获取产品(在基座中表达为项目)列表
+ * @summary Queries a list of workspaces.
  *
  * @param request ListProductsRequest
  * @return ListProductsResponse
@@ -406,6 +441,8 @@ ListProductsResponse Client::listProducts(const ListProductsRequest &request) {
 }
 
 /**
+ * @summary Modifies the application information.
+ *
  * @param request ModifyAppRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return ModifyAppResponse
@@ -414,27 +451,27 @@ ModifyAppResponse Client::modifyAppWithOptions(const ModifyAppRequest &request, 
   request.validate();
   json query = {};
   if (!!request.hasAppKey()) {
-    query["AppKey"] = request.appKey();
+    query["AppKey"] = request.getAppKey();
   }
 
   if (!!request.hasBundleId()) {
-    query["BundleId"] = request.bundleId();
+    query["BundleId"] = request.getBundleId();
   }
 
   if (!!request.hasEncodedIcon()) {
-    query["EncodedIcon"] = request.encodedIcon();
+    query["EncodedIcon"] = request.getEncodedIcon();
   }
 
   if (!!request.hasIndustryId()) {
-    query["IndustryId"] = request.industryId();
+    query["IndustryId"] = request.getIndustryId();
   }
 
   if (!!request.hasName()) {
-    query["Name"] = request.name();
+    query["Name"] = request.getName();
   }
 
   if (!!request.hasPackageName()) {
-    query["PackageName"] = request.packageName();
+    query["PackageName"] = request.getPackageName();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -455,6 +492,8 @@ ModifyAppResponse Client::modifyAppWithOptions(const ModifyAppRequest &request, 
 }
 
 /**
+ * @summary Modifies the application information.
+ *
  * @param request ModifyAppRequest
  * @return ModifyAppResponse
  */
@@ -464,6 +503,8 @@ ModifyAppResponse Client::modifyApp(const ModifyAppRequest &request) {
 }
 
 /**
+ * @summary Modifies the basic information of a workspace.
+ *
  * @param request ModifyProductRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return ModifyProductResponse
@@ -472,15 +513,15 @@ ModifyProductResponse Client::modifyProductWithOptions(const ModifyProductReques
   request.validate();
   json query = {};
   if (!!request.hasDescription()) {
-    query["Description"] = request.description();
+    query["Description"] = request.getDescription();
   }
 
   if (!!request.hasName()) {
-    query["Name"] = request.name();
+    query["Name"] = request.getName();
   }
 
   if (!!request.hasProductId()) {
-    query["ProductId"] = request.productId();
+    query["ProductId"] = request.getProductId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -501,6 +542,8 @@ ModifyProductResponse Client::modifyProductWithOptions(const ModifyProductReques
 }
 
 /**
+ * @summary Modifies the basic information of a workspace.
+ *
  * @param request ModifyProductRequest
  * @return ModifyProductResponse
  */
@@ -510,6 +553,10 @@ ModifyProductResponse Client::modifyProduct(const ModifyProductRequest &request)
 }
 
 /**
+ * @summary Activates EMAS. You can use the product only after the service is activated.
+ *
+ * @description Only Alibaba Cloud accounts can activate EMAS. RAM users cannot perform this operation.
+ *
  * @param request OpenEmasServiceRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return OpenEmasServiceResponse
@@ -518,7 +565,7 @@ OpenEmasServiceResponse Client::openEmasServiceWithOptions(const OpenEmasService
   request.validate();
   json query = {};
   if (!!request.hasOwnerId()) {
-    query["OwnerId"] = request.ownerId();
+    query["OwnerId"] = request.getOwnerId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -539,6 +586,10 @@ OpenEmasServiceResponse Client::openEmasServiceWithOptions(const OpenEmasService
 }
 
 /**
+ * @summary Activates EMAS. You can use the product only after the service is activated.
+ *
+ * @description Only Alibaba Cloud accounts can activate EMAS. RAM users cannot perform this operation.
+ *
  * @param request OpenEmasServiceRequest
  * @return OpenEmasServiceResponse
  */
@@ -548,6 +599,8 @@ OpenEmasServiceResponse Client::openEmasService(const OpenEmasServiceRequest &re
 }
 
 /**
+ * @summary Queries the details of an application.
+ *
  * @param request QueryAppInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return QueryAppInfoResponse
@@ -556,7 +609,7 @@ QueryAppInfoResponse Client::queryAppInfoWithOptions(const QueryAppInfoRequest &
   request.validate();
   json query = {};
   if (!!request.hasAppKey()) {
-    query["AppKey"] = request.appKey();
+    query["AppKey"] = request.getAppKey();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -577,6 +630,8 @@ QueryAppInfoResponse Client::queryAppInfoWithOptions(const QueryAppInfoRequest &
 }
 
 /**
+ * @summary Queries the details of an application.
+ *
  * @param request QueryAppInfoRequest
  * @return QueryAppInfoResponse
  */
@@ -586,7 +641,7 @@ QueryAppInfoResponse Client::queryAppInfo(const QueryAppInfoRequest &request) {
 }
 
 /**
- * @summary 查询应用对应的安全字段
+ * @summary Queries the AppSecret of a specified application. The AppSecret is a secret key used to verify permissions for API requests.
  *
  * @param request QueryAppSecurityInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -596,7 +651,7 @@ QueryAppSecurityInfoResponse Client::queryAppSecurityInfoWithOptions(const Query
   request.validate();
   json query = {};
   if (!!request.hasAppKey()) {
-    query["AppKey"] = request.appKey();
+    query["AppKey"] = request.getAppKey();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -617,7 +672,7 @@ QueryAppSecurityInfoResponse Client::queryAppSecurityInfoWithOptions(const Query
 }
 
 /**
- * @summary 查询应用对应的安全字段
+ * @summary Queries the AppSecret of a specified application. The AppSecret is a secret key used to verify permissions for API requests.
  *
  * @param request QueryAppSecurityInfoRequest
  * @return QueryAppSecurityInfoResponse
@@ -628,7 +683,7 @@ QueryAppSecurityInfoResponse Client::queryAppSecurityInfo(const QueryAppSecurity
 }
 
 /**
- * @summary 查询基座的Product信息
+ * @summary Queries the details of a workspace.
  *
  * @param request QueryProductInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -638,7 +693,7 @@ QueryProductInfoResponse Client::queryProductInfoWithOptions(const QueryProductI
   request.validate();
   json query = {};
   if (!!request.hasProductId()) {
-    query["ProductId"] = request.productId();
+    query["ProductId"] = request.getProductId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -659,7 +714,7 @@ QueryProductInfoResponse Client::queryProductInfoWithOptions(const QueryProductI
 }
 
 /**
- * @summary 查询基座的Product信息
+ * @summary Queries the details of a workspace.
  *
  * @param request QueryProductInfoRequest
  * @return QueryProductInfoResponse

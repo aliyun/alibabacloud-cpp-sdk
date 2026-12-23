@@ -41,14 +41,5 @@
 #include <alibabacloud/models/QueryProductInfoRequest.hpp>
 #include <alibabacloud/models/QueryProductInfoResponseBody.hpp>
 #include <alibabacloud/models/QueryProductInfoResponse.hpp>
-#include <alibabacloud/models/CreateAppResponseBodyAppInfo.hpp>
-#include <alibabacloud/models/ListAppsResponseBodyAppInfosAppInfo.hpp>
-#include <alibabacloud/models/ListAppsResponseBodyAppInfos.hpp>
-#include <alibabacloud/models/ListProductsResponseBodyProductInfosProductInfo.hpp>
-#include <alibabacloud/models/ListProductsResponseBodyProductInfos.hpp>
-#include <alibabacloud/models/QueryAppInfoResponseBodyAppInfo.hpp>
-#include <alibabacloud/models/QueryAppSecurityInfoResponseBodyAppSecurityInfoExtConfig.hpp>
-#include <alibabacloud/models/QueryAppSecurityInfoResponseBodyAppSecurityInfo.hpp>
-#include <alibabacloud/models/QueryProductInfoResponseBodyProductInfo.hpp>
 
 #endif
