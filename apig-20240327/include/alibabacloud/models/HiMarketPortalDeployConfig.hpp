@@ -128,21 +128,13 @@ namespace Models
 
 
     protected:
-      // The SAE application ID.
       shared_ptr<string> appId_ {};
-      // The SAE namespace ID.
       shared_ptr<string> namespaceId_ {};
-      // The OIDC role name used for SAE to access other cloud resources.
       shared_ptr<string> oidcRoleName_ {};
-      // The region ID where SAE is deployed.
       shared_ptr<string> regionId_ {};
-      // The number of instance replicas.
       shared_ptr<string> replicas_ {};
-      // The security group ID.
       shared_ptr<string> securityGroupId_ {};
-      // The vSwitch ID.
       shared_ptr<string> vSwitchId_ {};
-      // VPC ID
       shared_ptr<string> vpcId_ {};
     };
 
@@ -179,13 +171,9 @@ namespace Models
 
 
   protected:
-    // The deployment status message.
     shared_ptr<string> message_ {};
-    // The deployment platform type.
     shared_ptr<string> platform_ {};
-    // The Serverless App Engine (SAE) deployment configuration.
     shared_ptr<HiMarketPortalDeployConfig::SaeConfig> saeConfig_ {};
-    // The deployment status.
     shared_ptr<string> status_ {};
   };
 

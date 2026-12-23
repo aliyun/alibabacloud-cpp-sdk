@@ -155,6 +155,9 @@
 #include <alibabacloud/models/BatchUpdateHttpApiOperationRequest.hpp>
 #include <alibabacloud/models/BatchUpdateHttpApiOperationResponseBody.hpp>
 #include <alibabacloud/models/BatchUpdateHttpApiOperationResponse.hpp>
+#include <alibabacloud/models/ChangeGatewayChargeTypeRequest.hpp>
+#include <alibabacloud/models/ChangeGatewayChargeTypeResponseBody.hpp>
+#include <alibabacloud/models/ChangeGatewayChargeTypeResponse.hpp>
 #include <alibabacloud/models/ChangeGatewaySpecRequest.hpp>
 #include <alibabacloud/models/ChangeGatewaySpecResponseBody.hpp>
 #include <alibabacloud/models/ChangeGatewaySpecResponse.hpp>

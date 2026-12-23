@@ -144,7 +144,7 @@ namespace Models
     shared_ptr<ListHttpApiOperationsResponseBody::Data> data_ {};
     // The response message, which describes the request processing result.
     shared_ptr<string> message_ {};
-    // The request ID, which is used to track the call.
+    // The request ID, which is used to trace the call.
     shared_ptr<string> requestId_ {};
   };
 

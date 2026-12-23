@@ -51,12 +51,8 @@ namespace Models
 
 
   protected:
-    // The list of API consumer IDs that represent the Agent to access the Model API. The Model API ID and API consumer ID together identify the Agent identity, and the configuration takes effect on all current and future routes of the Model API. Specify at least one API consumer. The API consumer must be enabled and must have direct Consumer authorization for the Model API in the default environment of the target gateway, with the authorization publish status being Success. Different Agents cannot bind the same API consumer to the same Model API. ConsumerGroup is not supported.
-    // 
     // This parameter is required.
     shared_ptr<vector<string>> consumerIds_ {};
-    // The ID of the Model API to associate. The Model API must belong to the specified gateway.
-    // 
     // This parameter is required.
     shared_ptr<string> modelApiId_ {};
   };

@@ -331,7 +331,7 @@ namespace Models
         shared_ptr<string> deployStatus_ {};
         // The environment context.
         shared_ptr<EnvironmentInfo> environmentInfo_ {};
-        // The expiration mode. Valid values: LongTerm and ShortTerm.
+        // The expiration mode. Valid values: LongTerm, ShortTerm.
         shared_ptr<string> expireMode_ {};
         // The expiration status.
         shared_ptr<string> expireStatus_ {};
@@ -339,7 +339,7 @@ namespace Models
         shared_ptr<int64_t> expireTimestamp_ {};
         // The gateway information.
         shared_ptr<GatewayInfo> gatewayInfo_ {};
-        // The type of the authorized principal. Valid values: Consumer and ConsumerGroup.
+        // The type of the authorized principal. Valid values: Consumer, ConsumerGroup.
         shared_ptr<string> principalType_ {};
         // The resource ID.
         shared_ptr<string> resourceId_ {};

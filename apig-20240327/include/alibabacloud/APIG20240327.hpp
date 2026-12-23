@@ -269,6 +269,24 @@ namespace APIG20240327
       Models::BatchUpdateHttpApiOperationResponse batchUpdateHttpApiOperation(const string &httpApiId, const Models::BatchUpdateHttpApiOperationRequest &request);
 
       /**
+       * @summary Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription period is fixed at one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order is accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance slot is reserved until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+       *
+       * @param request ChangeGatewayChargeTypeRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ChangeGatewayChargeTypeResponse
+       */
+      Models::ChangeGatewayChargeTypeResponse changeGatewayChargeTypeWithOptions(const string &gatewayId, const Models::ChangeGatewayChargeTypeRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription period is fixed at one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order is accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance slot is reserved until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+       *
+       * @param request ChangeGatewayChargeTypeRequest
+       * @return ChangeGatewayChargeTypeResponse
+       */
+      Models::ChangeGatewayChargeTypeResponse changeGatewayChargeType(const string &gatewayId, const Models::ChangeGatewayChargeTypeRequest &request);
+
+      /**
        * @summary Submits an upgrade or downgrade order for a dedicated API gateway.
        *
        * @description Submits an order to upgrade or downgrade a running dedicated API gateway. Both pay-as-you-go and subscription billing methods are supported. Before you call this operation, make sure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to subsequent unit prices.
@@ -3617,9 +3635,9 @@ namespace APIG20240327
       Models::ListHiMarketConsumersResponse listHiMarketConsumers(const Models::ListHiMarketConsumersRequest &request);
 
       /**
-       * @summary Retrieves the list of API operations.
+       * @summary Retrieves a list of API operations.
        *
-       * @description Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+       * @description Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.
        *
        * @param request ListHttpApiOperationsRequest
        * @param headers map
@@ -3629,9 +3647,9 @@ namespace APIG20240327
       Models::ListHttpApiOperationsResponse listHttpApiOperationsWithOptions(const string &httpApiId, const Models::ListHttpApiOperationsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Retrieves the list of API operations.
+       * @summary Retrieves a list of API operations.
        *
-       * @description Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+       * @description Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.
        *
        * @param request ListHttpApiOperationsRequest
        * @return ListHttpApiOperationsResponse

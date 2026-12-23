@@ -38,7 +38,6 @@ namespace Models
 
 
   protected:
-    // The publication ID.
     shared_ptr<string> publicationId_ {};
   };
 

@@ -100,13 +100,9 @@ namespace Models
 
 
     protected:
-      // The custom field mappings.
       shared_ptr<map<string, string>> customFields_ {};
-      // The name of the identity field that corresponds to the email address.
       shared_ptr<string> emailField_ {};
-      // The name of the identity field that corresponds to the user ID.
       shared_ptr<string> userIdField_ {};
-      // The name of the identity field that corresponds to the username.
       shared_ptr<string> userNameField_ {};
     };
 
@@ -212,23 +208,14 @@ namespace Models
 
 
     protected:
-      // The authorization endpoint URL.
       shared_ptr<string> authorizationEndpoint_ {};
-      // The OAuth2 client ID.
       shared_ptr<string> clientId_ {};
-      // The OAuth2 client secret.
       shared_ptr<string> clientSecret_ {};
-      // The OIDC issuer URL.
       shared_ptr<string> issuer_ {};
-      // The JWKS public key set URI.
       shared_ptr<string> jwkSetUri_ {};
-      // The OAuth2 redirect URI.
       shared_ptr<string> redirectUri_ {};
-      // The OAuth2 scopes.
       shared_ptr<string> scopes_ {};
-      // The token endpoint URL.
       shared_ptr<string> tokenEndpoint_ {};
-      // The UserInfo endpoint URL.
       shared_ptr<string> userInfoEndpoint_ {};
     };
 
@@ -289,19 +276,12 @@ namespace Models
 
 
   protected:
-    // The OAuth2 authorization code configuration.
     shared_ptr<HiMarketOidcConfig::AuthCodeConfig> authCodeConfig_ {};
-    // Specifies whether the OIDC configuration is enabled.
     shared_ptr<bool> enabled_ {};
-    // The grant type.
     shared_ptr<string> grantType_ {};
-    // The identity field mapping configuration.
     shared_ptr<HiMarketOidcConfig::IdentityMapping> identityMapping_ {};
-    // The URL of the provider logo.
     shared_ptr<string> logoUrl_ {};
-    // The name of the OIDC configuration.
     shared_ptr<string> name_ {};
-    // The name of the OIDC provider.
     shared_ptr<string> provider_ {};
   };
 

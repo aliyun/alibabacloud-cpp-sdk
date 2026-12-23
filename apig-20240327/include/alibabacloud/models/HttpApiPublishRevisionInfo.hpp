@@ -108,11 +108,8 @@ namespace Models
 
 
     protected:
-      // The list of fixed addresses.
       shared_ptr<vector<string>> endpoints_ {};
-      // The match condition. This parameter takes effect only in the content-based scenario.
       shared_ptr<HttpApiBackendMatchConditions> match_ {};
-      // The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
       shared_ptr<int32_t> weight_ {};
     };
 
@@ -192,17 +189,11 @@ namespace Models
 
 
     protected:
-      // The service ID.
       shared_ptr<string> gatewayServiceId_ {};
-      // The match condition.
       shared_ptr<HttpApiBackendMatchConditions> match_ {};
-      // The service port.
       shared_ptr<int32_t> port_ {};
-      // The service protocol.
       shared_ptr<string> protocol_ {};
-      // The service version.
       shared_ptr<string> version_ {};
-      // The weight.
       shared_ptr<int32_t> weight_ {};
     };
 
@@ -269,9 +260,7 @@ namespace Models
 
 
       protected:
-        // The gateway ID.
         shared_ptr<string> gatewayId_ {};
-        // The gateway name.
         shared_ptr<string> name_ {};
       };
 
@@ -308,13 +297,9 @@ namespace Models
 
 
     protected:
-      // The environment alias.
       shared_ptr<string> alias_ {};
-      // The environment ID.
       shared_ptr<string> environmentId_ {};
-      // The gateway instance information.
       shared_ptr<EnvironmentInfo::GatewayInfo> gatewayInfo_ {};
-      // The environment name.
       shared_ptr<string> name_ {};
     };
 
@@ -369,11 +354,8 @@ namespace Models
 
 
     protected:
-      // The list of DNS domain names.
       shared_ptr<vector<string>> dnsList_ {};
-      // The match condition. This parameter takes effect only in the content-based scenario.
       shared_ptr<HttpApiBackendMatchConditions> match_ {};
-      // The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
       shared_ptr<int32_t> weight_ {};
     };
 
@@ -478,17 +460,11 @@ namespace Models
 
 
       protected:
-        // The associated service ID.
         shared_ptr<string> gatewayServiceId_ {};
-        // The service group.
         shared_ptr<string> groupName_ {};
-        // The match condition.
         shared_ptr<HttpApiBackendMatchConditions> match_ {};
-        // The Nacos service name.
         shared_ptr<string> name_ {};
-        // The Nacos namespace.
         shared_ptr<string> namespace_ {};
-        // The service weight.
         shared_ptr<int32_t> weight_ {};
       };
 
@@ -559,15 +535,10 @@ namespace Models
 
 
       protected:
-        // The associated service ID.
         shared_ptr<string> gatewayServiceId_ {};
-        // The match condition.
         shared_ptr<HttpApiBackendMatchConditions> match_ {};
-        // The function name.
         shared_ptr<string> name_ {};
-        // The function version or alias.
         shared_ptr<string> qualifier_ {};
-        // The service weight.
         shared_ptr<int32_t> weight_ {};
       };
 
@@ -657,19 +628,12 @@ namespace Models
 
 
       protected:
-        // The associated service ID.
         shared_ptr<string> gatewayServiceId_ {};
-        // The match condition.
         shared_ptr<HttpApiBackendMatchConditions> match_ {};
-        // The Kubernetes service name.
         shared_ptr<string> name_ {};
-        // The Kubernetes service namespace.
         shared_ptr<string> namespace_ {};
-        // The service port.
         shared_ptr<int32_t> port_ {};
-        // The protocol.
         shared_ptr<string> protocol_ {};
-        // The service weight.
         shared_ptr<string> weight_ {};
       };
 
@@ -710,13 +674,9 @@ namespace Models
 
 
     protected:
-      // The cloud service type.
       shared_ptr<string> cloudProductType_ {};
-      // The container service configurations.
       shared_ptr<vector<CloudProductConfig::ContainerServiceConfigs>> containerServiceConfigs_ {};
-      // The Function Compute configurations.
       shared_ptr<vector<CloudProductConfig::FunctionConfigs>> functionConfigs_ {};
-      // The MSE Nacos configurations.
       shared_ptr<vector<CloudProductConfig::MseNacosConfigs>> mseNacosConfigs_ {};
     };
 
@@ -832,31 +792,18 @@ namespace Models
 
 
   protected:
-    // The API release scenario.
     shared_ptr<string> backendScene_ {};
-    // The backend type.
     shared_ptr<string> backendType_ {};
-    // The cloud service configuration.
     shared_ptr<HttpApiPublishRevisionInfo::CloudProductConfig> cloudProductConfig_ {};
-    // The release timestamp.
     shared_ptr<int64_t> createTimestamp_ {};
-    // The list of custom domain names.
     shared_ptr<vector<HttpApiDomainInfo>> customDomains_ {};
-    // The DNS domain name configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
     shared_ptr<vector<HttpApiPublishRevisionInfo::DnsConfigs>> dnsConfigs_ {};
-    // The environment context.
     shared_ptr<HttpApiPublishRevisionInfo::EnvironmentInfo> environmentInfo_ {};
-    // Indicates whether this is the current version.
     shared_ptr<bool> isCurrentVersion_ {};
-    // The API operations.
     shared_ptr<vector<HttpApiOperationInfo>> operations_ {};
-    // The version number of the API release.
     shared_ptr<string> revisionId_ {};
-    // The existing service configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based, content-based, and tag-based scenarios.
     shared_ptr<vector<HttpApiPublishRevisionInfo::ServiceConfigs>> serviceConfigs_ {};
-    // The list of default domain names for the environment.
     shared_ptr<vector<HttpApiDomainInfo>> subDomains_ {};
-    // The fixed address configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
     shared_ptr<vector<HttpApiPublishRevisionInfo::VipConfigs>> vipConfigs_ {};
   };
 

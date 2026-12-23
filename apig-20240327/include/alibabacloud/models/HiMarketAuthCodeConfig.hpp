@@ -112,23 +112,14 @@ namespace Models
 
 
   protected:
-    // The OAuth2 authorization endpoint URL.
     shared_ptr<string> authorizationEndpoint_ {};
-    // The OAuth2 client ID.
     shared_ptr<string> clientId_ {};
-    // The OAuth2 client secret, which is AES-encrypted when stored.
     shared_ptr<string> clientSecret_ {};
-    // The OIDC issuer URL.
     shared_ptr<string> issuer_ {};
-    // The JWKS public key set URI, which is used for token signature verification.
     shared_ptr<string> jwkSetUri_ {};
-    // The OAuth2 callback URL.
     shared_ptr<string> redirectUri_ {};
-    // The OAuth2 authorization scopes, separated by spaces.
     shared_ptr<string> scopes_ {};
-    // The OAuth2 token endpoint URL.
     shared_ptr<string> tokenEndpoint_ {};
-    // The OIDC UserInfo endpoint URL.
     shared_ptr<string> userInfoEndpoint_ {};
   };
 

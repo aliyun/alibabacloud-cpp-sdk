@@ -179,9 +179,9 @@ namespace Models
     shared_ptr<string> consumerNameLike_ {};
     // The environment ID.
     shared_ptr<string> environmentId_ {};
-    // The ID of the gateway. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+    // Gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway; when provided together with environmentId, both must belong to the same gateway.
     shared_ptr<string> gatewayId_ {};
-    // Specifies whether to group the results by API.
+    // Specifies whether to group by API.
     shared_ptr<bool> groupByApi_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
@@ -189,7 +189,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The parent resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
     shared_ptr<string> parentResourceId_ {};
-    // The type of the authorized principal. Valid values: Consumer and ConsumerGroup.
+    // The type of the authorized principal. Valid values: Consumer, ConsumerGroup.
     shared_ptr<string> principalType_ {};
     // The resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
     shared_ptr<string> resourceId_ {};

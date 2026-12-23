@@ -155,23 +155,23 @@ namespace Models
     shared_ptr<bool> enableAuth_ {};
     // Specifies whether the request is for a deployment scenario.
     shared_ptr<bool> forDeploy_ {};
-    // The ID of the gateway used to filter API operations.
+    // The ID of the gateway used as a filter.
     shared_ptr<string> gatewayId_ {};
     // The HTTP method used to filter API operations.
     shared_ptr<string> method_ {};
-    // The exact name used to filter API operations.
+    // The exact name used to search for API operations.
     shared_ptr<string> name_ {};
-    // The name prefix used to filter API operations.
+    // The API operation name prefix used to search for API operations.
     shared_ptr<string> nameLike_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The path prefix used to filter API operations.
+    // The path prefix used to search for API operations.
     shared_ptr<string> pathLike_ {};
-    // The list of authorization rules for a specified consumer in a specified environment, included in each API operation information in the response. You must also specify the withConsumerInfoById field.
+    // The authorization rule list of the specified consumer in the specified environment is included in the response for each API operation. You must also specify the withConsumerInfoById field.
     shared_ptr<string> withConsumerInEnvironmentId_ {};
-    // The list of authorization rules for a specified consumer in a specified environment, included in each API operation information in the response. You must also specify the withConsumerInEnvironmentId field.
+    // The authorization rule list of the specified consumer in the specified environment is included in the response for each API operation. You must also specify the withConsumerInEnvironmentId field.
     shared_ptr<string> withConsumerInfoById_ {};
     // The ID of the plugin used to retrieve the plugin release information.
     shared_ptr<string> withPluginAttachmentByPluginId_ {};
