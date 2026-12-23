@@ -46,6 +46,96 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
+ * @summary 将已有数据源关联到指定流量分析器，返回新建映射的 ID、名称和分析器 ID。
+ *
+ * @description 调用本接口，将已有数据源关联到指定流量分析器。
+ * 调用前请确保：
+ * - 流量分析器存在、属于当前调用账号，且处于允许添加数据源的状态。
+ * - 数据源存在，类型、地域、版本和状态满足接入要求。
+ * - 数据源的聚合间隔不大于流量分析器配置中的最小统计间隔。
+ * - 数据源尚未建立映射。同一数据源不能重复关联，也不能同时关联到多个流量分析器。
+ * 类型相关限制：
+ * - `TrFlowlog`：流日志版本需要不低于 3，分析器不能仅配置一元组分析。
+ * - `CbwpMetric`：分析器需要包含一元组分析配置。
+ * 接口返回成功表示映射已创建，不能据此判断分析结果已产生。请调用 `ListNisTrafficAnalyzerDataMappings` 核对映射。
+ * 如需预检查，将 `DryRun` 设置为 `true`。收到 `DryRunOperation` 表示预检查通过，本次未创建映射；实际创建时再提交 `DryRun=false` 的请求。若返回 `DuplicatedParam.DataSourceId`，请先查询已有映射，避免重复添加。
+ *
+ * @param request AddNisTrafficAnalyzerDataMappingRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AddNisTrafficAnalyzerDataMappingResponse
+ */
+AddNisTrafficAnalyzerDataMappingResponse Client::addNisTrafficAnalyzerDataMappingWithOptions(const AddNisTrafficAnalyzerDataMappingRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDataSourceId()) {
+    query["DataSourceId"] = request.getDataSourceId();
+  }
+
+  if (!!request.hasDataSourceOwnerId()) {
+    query["DataSourceOwnerId"] = request.getDataSourceOwnerId();
+  }
+
+  if (!!request.hasDataSourceRegionId()) {
+    query["DataSourceRegionId"] = request.getDataSourceRegionId();
+  }
+
+  if (!!request.hasDataSourceType()) {
+    query["DataSourceType"] = request.getDataSourceType();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
+  }
+
+  if (!!request.hasMappingName()) {
+    query["MappingName"] = request.getMappingName();
+  }
+
+  if (!!request.hasTrafficAnalyzerId()) {
+    query["TrafficAnalyzerId"] = request.getTrafficAnalyzerId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "AddNisTrafficAnalyzerDataMapping"},
+    {"version" , "2021-12-16"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AddNisTrafficAnalyzerDataMappingResponse>();
+}
+
+/**
+ * @summary 将已有数据源关联到指定流量分析器，返回新建映射的 ID、名称和分析器 ID。
+ *
+ * @description 调用本接口，将已有数据源关联到指定流量分析器。
+ * 调用前请确保：
+ * - 流量分析器存在、属于当前调用账号，且处于允许添加数据源的状态。
+ * - 数据源存在，类型、地域、版本和状态满足接入要求。
+ * - 数据源的聚合间隔不大于流量分析器配置中的最小统计间隔。
+ * - 数据源尚未建立映射。同一数据源不能重复关联，也不能同时关联到多个流量分析器。
+ * 类型相关限制：
+ * - `TrFlowlog`：流日志版本需要不低于 3，分析器不能仅配置一元组分析。
+ * - `CbwpMetric`：分析器需要包含一元组分析配置。
+ * 接口返回成功表示映射已创建，不能据此判断分析结果已产生。请调用 `ListNisTrafficAnalyzerDataMappings` 核对映射。
+ * 如需预检查，将 `DryRun` 设置为 `true`。收到 `DryRunOperation` 表示预检查通过，本次未创建映射；实际创建时再提交 `DryRun=false` 的请求。若返回 `DuplicatedParam.DataSourceId`，请先查询已有映射，避免重复添加。
+ *
+ * @param request AddNisTrafficAnalyzerDataMappingRequest
+ * @return AddNisTrafficAnalyzerDataMappingResponse
+ */
+AddNisTrafficAnalyzerDataMappingResponse Client::addNisTrafficAnalyzerDataMapping(const AddNisTrafficAnalyzerDataMappingRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return addNisTrafficAnalyzerDataMappingWithOptions(request, runtime);
+}
+
+/**
  * @summary Initiates a network reachability analysis task.
  *
  * @description This operation initiates a reachability analysis task directly based on the specified source and destination information without creating a network analysis path. The analysis results are not recorded in the system. To retain the network path or reachability analysis task results in Network Intelligence Service (NIS), use the **CreateNetworkReachableAnalysis** operation.
@@ -2751,6 +2841,202 @@ ListNisInspectionTasksResponse Client::listNisInspectionTasksWithOptions(const L
 ListNisInspectionTasksResponse Client::listNisInspectionTasks(const ListNisInspectionTasksRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listNisInspectionTasksWithOptions(request, runtime);
+}
+
+/**
+ * @summary 查询数据源信息
+ *
+ * @description 调用本接口，查询当前账号下指定分析器或数据源的映射信息。
+ * `TrafficAnalyzerId` 和 `DataSourceId` 至少填写一个。即使指定了 `MappingId` 或 `MappingName`，也需要满足这一条件。
+ * 多个有效筛选条件按“且”的关系组合，ID、地域、类型及映射名称使用完整值匹配。可选筛选条件不使用时请省略，不要传入空字符串。
+ * 按数据源 ID 查询时，如果该数据源没有映射，可能返回 `ResourceNotFound.DataSourceId`。查询某个分析器下是否存在映射，建议传入分析器 ID，并使用 `MappingId` 进一步筛选。
+ * 首次查询不传 `NextToken`。如响应包含非空令牌，将其原样传入下一次请求并保持查询条件一致，一直查询到不再返回有效令牌。不要仅根据本页记录数量判断是否还有下一页。
+ *
+ * @param request ListNisTrafficAnalyzerDataMappingsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListNisTrafficAnalyzerDataMappingsResponse
+ */
+ListNisTrafficAnalyzerDataMappingsResponse Client::listNisTrafficAnalyzerDataMappingsWithOptions(const ListNisTrafficAnalyzerDataMappingsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDataSourceId()) {
+    query["DataSourceId"] = request.getDataSourceId();
+  }
+
+  if (!!request.hasDataSourceRegionId()) {
+    query["DataSourceRegionId"] = request.getDataSourceRegionId();
+  }
+
+  if (!!request.hasDataSourceType()) {
+    query["DataSourceType"] = request.getDataSourceType();
+  }
+
+  if (!!request.hasMappingId()) {
+    query["MappingId"] = request.getMappingId();
+  }
+
+  if (!!request.hasMappingName()) {
+    query["MappingName"] = request.getMappingName();
+  }
+
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasStatus()) {
+    query["Status"] = request.getStatus();
+  }
+
+  if (!!request.hasTrafficAnalyzerId()) {
+    query["TrafficAnalyzerId"] = request.getTrafficAnalyzerId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListNisTrafficAnalyzerDataMappings"},
+    {"version" , "2021-12-16"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListNisTrafficAnalyzerDataMappingsResponse>();
+}
+
+/**
+ * @summary 查询数据源信息
+ *
+ * @description 调用本接口，查询当前账号下指定分析器或数据源的映射信息。
+ * `TrafficAnalyzerId` 和 `DataSourceId` 至少填写一个。即使指定了 `MappingId` 或 `MappingName`，也需要满足这一条件。
+ * 多个有效筛选条件按“且”的关系组合，ID、地域、类型及映射名称使用完整值匹配。可选筛选条件不使用时请省略，不要传入空字符串。
+ * 按数据源 ID 查询时，如果该数据源没有映射，可能返回 `ResourceNotFound.DataSourceId`。查询某个分析器下是否存在映射，建议传入分析器 ID，并使用 `MappingId` 进一步筛选。
+ * 首次查询不传 `NextToken`。如响应包含非空令牌，将其原样传入下一次请求并保持查询条件一致，一直查询到不再返回有效令牌。不要仅根据本页记录数量判断是否还有下一页。
+ *
+ * @param request ListNisTrafficAnalyzerDataMappingsRequest
+ * @return ListNisTrafficAnalyzerDataMappingsResponse
+ */
+ListNisTrafficAnalyzerDataMappingsResponse Client::listNisTrafficAnalyzerDataMappings(const ListNisTrafficAnalyzerDataMappingsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listNisTrafficAnalyzerDataMappingsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies the name of an existing data source mapping.
+ *
+ * @description Modifies the name of an existing data source mapping.
+ * This operation does not change the analyzer, data source, or region associated with the mapping. If `MappingName` is omitted, is an empty string, or contains only whitespace characters, the original name remains unchanged. You cannot use these values to clear the name.
+ * After the modification, you can call `ListNisTrafficAnalyzerDataMappings` and specify the analyzer ID and mapping ID to verify the new name.
+ *
+ * @param request ModifyNisTrafficAnalyzerDataMappingRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyNisTrafficAnalyzerDataMappingResponse
+ */
+ModifyNisTrafficAnalyzerDataMappingResponse Client::modifyNisTrafficAnalyzerDataMappingWithOptions(const ModifyNisTrafficAnalyzerDataMappingRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMappingId()) {
+    query["MappingId"] = request.getMappingId();
+  }
+
+  if (!!request.hasMappingName()) {
+    query["MappingName"] = request.getMappingName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ModifyNisTrafficAnalyzerDataMapping"},
+    {"version" , "2021-12-16"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyNisTrafficAnalyzerDataMappingResponse>();
+}
+
+/**
+ * @summary Modifies the name of an existing data source mapping.
+ *
+ * @description Modifies the name of an existing data source mapping.
+ * This operation does not change the analyzer, data source, or region associated with the mapping. If `MappingName` is omitted, is an empty string, or contains only whitespace characters, the original name remains unchanged. You cannot use these values to clear the name.
+ * After the modification, you can call `ListNisTrafficAnalyzerDataMappings` and specify the analyzer ID and mapping ID to verify the new name.
+ *
+ * @param request ModifyNisTrafficAnalyzerDataMappingRequest
+ * @return ModifyNisTrafficAnalyzerDataMappingResponse
+ */
+ModifyNisTrafficAnalyzerDataMappingResponse Client::modifyNisTrafficAnalyzerDataMapping(const ModifyNisTrafficAnalyzerDataMappingRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyNisTrafficAnalyzerDataMappingWithOptions(request, runtime);
+}
+
+/**
+ * @summary 解绑数据源信息
+ *
+ * @description 调用本接口，移除数据源与流量分析器之间的映射。
+ * 本接口操作对象为映射关系，不用于删除流量分析器或原始流日志资源。对于转发路由器流日志，解除关联还涉及数据源侧状态同步，接口成功不代表所有下游同步已即时完成。
+ * 映射不存在或已被移除时，再次调用可能返回 `ResourceNotFound.MappingId`。如需确认映射是否已移除，可调用 `ListNisTrafficAnalyzerDataMappings`，传入原分析器 ID 和映射 ID，检查返回列表。
+ * 执行前可设置 `DryRun=true` 预检查。收到 `DryRunOperation` 表示预检查通过，本次未移除映射；实际移除时设置 `DryRun=false`。
+ *
+ * @param request RemoveNisTrafficAnalyzerDataMappingRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RemoveNisTrafficAnalyzerDataMappingResponse
+ */
+RemoveNisTrafficAnalyzerDataMappingResponse Client::removeNisTrafficAnalyzerDataMappingWithOptions(const RemoveNisTrafficAnalyzerDataMappingRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
+  }
+
+  if (!!request.hasMappingId()) {
+    query["MappingId"] = request.getMappingId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "RemoveNisTrafficAnalyzerDataMapping"},
+    {"version" , "2021-12-16"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RemoveNisTrafficAnalyzerDataMappingResponse>();
+}
+
+/**
+ * @summary 解绑数据源信息
+ *
+ * @description 调用本接口，移除数据源与流量分析器之间的映射。
+ * 本接口操作对象为映射关系，不用于删除流量分析器或原始流日志资源。对于转发路由器流日志，解除关联还涉及数据源侧状态同步，接口成功不代表所有下游同步已即时完成。
+ * 映射不存在或已被移除时，再次调用可能返回 `ResourceNotFound.MappingId`。如需确认映射是否已移除，可调用 `ListNisTrafficAnalyzerDataMappings`，传入原分析器 ID 和映射 ID，检查返回列表。
+ * 执行前可设置 `DryRun=true` 预检查。收到 `DryRunOperation` 表示预检查通过，本次未移除映射；实际移除时设置 `DryRun=false`。
+ *
+ * @param request RemoveNisTrafficAnalyzerDataMappingRequest
+ * @return RemoveNisTrafficAnalyzerDataMappingResponse
+ */
+RemoveNisTrafficAnalyzerDataMappingResponse Client::removeNisTrafficAnalyzerDataMapping(const RemoveNisTrafficAnalyzerDataMappingRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return removeNisTrafficAnalyzerDataMappingWithOptions(request, runtime);
 }
 
 /**

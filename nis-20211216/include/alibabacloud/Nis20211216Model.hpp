@@ -2,6 +2,9 @@
 #ifndef ALIBABACLOUD_NIS20211216MODEL_HPP_
 #define ALIBABACLOUD_NIS20211216MODEL_HPP_
 #include <darabonba/Core.hpp>
+#include <alibabacloud/models/AddNisTrafficAnalyzerDataMappingRequest.hpp>
+#include <alibabacloud/models/AddNisTrafficAnalyzerDataMappingResponseBody.hpp>
+#include <alibabacloud/models/AddNisTrafficAnalyzerDataMappingResponse.hpp>
 #include <alibabacloud/models/CreateAndAnalyzeNetworkPathRequest.hpp>
 #include <alibabacloud/models/CreateAndAnalyzeNetworkPathResponseBody.hpp>
 #include <alibabacloud/models/CreateAndAnalyzeNetworkPathResponse.hpp>
@@ -82,6 +85,15 @@
 #include <alibabacloud/models/ListNisInspectionTasksRequest.hpp>
 #include <alibabacloud/models/ListNisInspectionTasksResponseBody.hpp>
 #include <alibabacloud/models/ListNisInspectionTasksResponse.hpp>
+#include <alibabacloud/models/ListNisTrafficAnalyzerDataMappingsRequest.hpp>
+#include <alibabacloud/models/ListNisTrafficAnalyzerDataMappingsResponseBody.hpp>
+#include <alibabacloud/models/ListNisTrafficAnalyzerDataMappingsResponse.hpp>
+#include <alibabacloud/models/ModifyNisTrafficAnalyzerDataMappingRequest.hpp>
+#include <alibabacloud/models/ModifyNisTrafficAnalyzerDataMappingResponseBody.hpp>
+#include <alibabacloud/models/ModifyNisTrafficAnalyzerDataMappingResponse.hpp>
+#include <alibabacloud/models/RemoveNisTrafficAnalyzerDataMappingRequest.hpp>
+#include <alibabacloud/models/RemoveNisTrafficAnalyzerDataMappingResponseBody.hpp>
+#include <alibabacloud/models/RemoveNisTrafficAnalyzerDataMappingResponse.hpp>
 #include <alibabacloud/models/SendNapalStreamMessageRequest.hpp>
 #include <alibabacloud/models/SendNapalStreamMessageShrinkRequest.hpp>
 #include <alibabacloud/models/SendNapalStreamMessageResponseBody.hpp>
