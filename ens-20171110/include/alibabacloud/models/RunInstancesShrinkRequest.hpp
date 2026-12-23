@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const RunInstancesShrinkRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Amount, amount_);
       DARABONBA_PTR_TO_JSON(AutoInstallCloudAssistant, autoInstallCloudAssistant_);
+      DARABONBA_PTR_TO_JSON(AutoInstallSAS, autoInstallSAS_);
       DARABONBA_PTR_TO_JSON(AutoReleaseTime, autoReleaseTime_);
       DARABONBA_PTR_TO_JSON(AutoRenew, autoRenew_);
       DARABONBA_PTR_TO_JSON(AutoUseCoupon, autoUseCoupon_);
@@ -65,6 +66,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, RunInstancesShrinkRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Amount, amount_);
       DARABONBA_PTR_FROM_JSON(AutoInstallCloudAssistant, autoInstallCloudAssistant_);
+      DARABONBA_PTR_FROM_JSON(AutoInstallSAS, autoInstallSAS_);
       DARABONBA_PTR_FROM_JSON(AutoReleaseTime, autoReleaseTime_);
       DARABONBA_PTR_FROM_JSON(AutoRenew, autoRenew_);
       DARABONBA_PTR_FROM_JSON(AutoUseCoupon, autoUseCoupon_);
@@ -167,16 +169,16 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->amount_ == nullptr
-        && this->autoInstallCloudAssistant_ == nullptr && this->autoReleaseTime_ == nullptr && this->autoRenew_ == nullptr && this->autoUseCoupon_ == nullptr && this->billingCycle_ == nullptr
-        && this->carrier_ == nullptr && this->cloudAssistantRegion_ == nullptr && this->dataDiskShrink_ == nullptr && this->deletionProtection_ == nullptr && this->deploymentSetId_ == nullptr
-        && this->ensRegionId_ == nullptr && this->hostName_ == nullptr && this->imageId_ == nullptr && this->instanceChargeStrategy_ == nullptr && this->instanceChargeType_ == nullptr
-        && this->instanceName_ == nullptr && this->instanceType_ == nullptr && this->internetChargeType_ == nullptr && this->internetMaxBandwidthOut_ == nullptr && this->ipType_ == nullptr
-        && this->ipv6AddressCount_ == nullptr && this->keyPairName_ == nullptr && this->launchTemplateId_ == nullptr && this->launchTemplateName_ == nullptr && this->launchTemplateVersion_ == nullptr
-        && this->netDistrictCode_ == nullptr && this->netWorkId_ == nullptr && this->password_ == nullptr && this->passwordInherit_ == nullptr && this->period_ == nullptr
-        && this->periodUnit_ == nullptr && this->privateIpAddress_ == nullptr && this->publicIpIdentification_ == nullptr && this->scheduleAreaLevel_ == nullptr && this->schedulingPriceStrategy_ == nullptr
-        && this->schedulingStrategy_ == nullptr && this->securityId_ == nullptr && this->spotDuration_ == nullptr && this->spotStrategy_ == nullptr && this->systemDiskShrink_ == nullptr
-        && this->tag_ == nullptr && this->uniqueSuffix_ == nullptr && this->userData_ == nullptr && this->vSwitchId_ == nullptr && this->vpdId_ == nullptr
-        && this->vpdVSwitchIdsShrink_ == nullptr; };
+        && this->autoInstallCloudAssistant_ == nullptr && this->autoInstallSAS_ == nullptr && this->autoReleaseTime_ == nullptr && this->autoRenew_ == nullptr && this->autoUseCoupon_ == nullptr
+        && this->billingCycle_ == nullptr && this->carrier_ == nullptr && this->cloudAssistantRegion_ == nullptr && this->dataDiskShrink_ == nullptr && this->deletionProtection_ == nullptr
+        && this->deploymentSetId_ == nullptr && this->ensRegionId_ == nullptr && this->hostName_ == nullptr && this->imageId_ == nullptr && this->instanceChargeStrategy_ == nullptr
+        && this->instanceChargeType_ == nullptr && this->instanceName_ == nullptr && this->instanceType_ == nullptr && this->internetChargeType_ == nullptr && this->internetMaxBandwidthOut_ == nullptr
+        && this->ipType_ == nullptr && this->ipv6AddressCount_ == nullptr && this->keyPairName_ == nullptr && this->launchTemplateId_ == nullptr && this->launchTemplateName_ == nullptr
+        && this->launchTemplateVersion_ == nullptr && this->netDistrictCode_ == nullptr && this->netWorkId_ == nullptr && this->password_ == nullptr && this->passwordInherit_ == nullptr
+        && this->period_ == nullptr && this->periodUnit_ == nullptr && this->privateIpAddress_ == nullptr && this->publicIpIdentification_ == nullptr && this->scheduleAreaLevel_ == nullptr
+        && this->schedulingPriceStrategy_ == nullptr && this->schedulingStrategy_ == nullptr && this->securityId_ == nullptr && this->spotDuration_ == nullptr && this->spotStrategy_ == nullptr
+        && this->systemDiskShrink_ == nullptr && this->tag_ == nullptr && this->uniqueSuffix_ == nullptr && this->userData_ == nullptr && this->vSwitchId_ == nullptr
+        && this->vpdId_ == nullptr && this->vpdVSwitchIdsShrink_ == nullptr; };
     // amount Field Functions 
     bool hasAmount() const { return this->amount_ != nullptr;};
     void deleteAmount() { this->amount_ = nullptr;};
@@ -189,6 +191,13 @@ namespace Models
     void deleteAutoInstallCloudAssistant() { this->autoInstallCloudAssistant_ = nullptr;};
     inline bool getAutoInstallCloudAssistant() const { DARABONBA_PTR_GET_DEFAULT(autoInstallCloudAssistant_, false) };
     inline RunInstancesShrinkRequest& setAutoInstallCloudAssistant(bool autoInstallCloudAssistant) { DARABONBA_PTR_SET_VALUE(autoInstallCloudAssistant_, autoInstallCloudAssistant) };
+
+
+    // autoInstallSAS Field Functions 
+    bool hasAutoInstallSAS() const { return this->autoInstallSAS_ != nullptr;};
+    void deleteAutoInstallSAS() { this->autoInstallSAS_ = nullptr;};
+    inline bool getAutoInstallSAS() const { DARABONBA_PTR_GET_DEFAULT(autoInstallSAS_, false) };
+    inline RunInstancesShrinkRequest& setAutoInstallSAS(bool autoInstallSAS) { DARABONBA_PTR_SET_VALUE(autoInstallSAS_, autoInstallSAS) };
 
 
     // autoReleaseTime Field Functions 
@@ -513,6 +522,8 @@ namespace Models
     shared_ptr<int64_t> amount_ {};
     // Specifies whether to automatically install the Cloud Assistant client on the instance.
     shared_ptr<bool> autoInstallCloudAssistant_ {};
+    // Specifies whether to install the cloud security component.
+    shared_ptr<bool> autoInstallSAS_ {};
     // The automatic release time of the pay-as-you-go instance. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
     // 
     // - If the value of seconds (`ss`) is not `00`, the time is automatically set to the start of the current minute (`mm`).

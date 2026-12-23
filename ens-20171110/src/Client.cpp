@@ -16867,6 +16867,10 @@ RunInstancesResponse Client::runInstancesWithOptions(const RunInstancesRequest &
     query["AutoInstallCloudAssistant"] = request.getAutoInstallCloudAssistant();
   }
 
+  if (!!request.hasAutoInstallSAS()) {
+    query["AutoInstallSAS"] = request.getAutoInstallSAS();
+  }
+
   if (!!request.hasAutoReleaseTime()) {
     query["AutoReleaseTime"] = request.getAutoReleaseTime();
   }
