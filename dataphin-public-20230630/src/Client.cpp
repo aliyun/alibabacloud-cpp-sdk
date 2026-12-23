@@ -5797,6 +5797,72 @@ DeleteResourceResponse Client::deleteResource(const DeleteResourceRequest &reque
 }
 
 /**
+ * @summary Deletes a resource file in a specified environment.
+ *
+ * @description Deletes a resource file in a project. You can use the Env parameter to specify whether to delete the resource file in the development environment (DEV) or production environment (PROD). If this parameter is not specified, the system executes the deletion based on the default environment logic of the project.
+ *
+ * @param request DeleteResourceWithEnvRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteResourceWithEnvResponse
+ */
+DeleteResourceWithEnvResponse Client::deleteResourceWithEnvWithOptions(const DeleteResourceWithEnvRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasComment()) {
+    query["Comment"] = request.getComment();
+  }
+
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteResourceWithEnv"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteResourceWithEnvResponse>();
+}
+
+/**
+ * @summary Deletes a resource file in a specified environment.
+ *
+ * @description Deletes a resource file in a project. You can use the Env parameter to specify whether to delete the resource file in the development environment (DEV) or production environment (PROD). If this parameter is not specified, the system executes the deletion based on the default environment logic of the project.
+ *
+ * @param request DeleteResourceWithEnvRequest
+ * @return DeleteResourceWithEnvResponse
+ */
+DeleteResourceWithEnvResponse Client::deleteResourceWithEnv(const DeleteResourceWithEnvRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteResourceWithEnvWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes row-level permissions.
  *
  * @param tmpReq DeleteRowPermissionRequest
@@ -9706,6 +9772,72 @@ GetFileStorageCredentialResponse Client::getFileStorageCredentialWithOptions(con
 GetFileStorageCredentialResponse Client::getFileStorageCredential(const GetFileStorageCredentialRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getFileStorageCredentialWithOptions(request, runtime);
+}
+
+/**
+ * @summary Obtains temporary read and write authorization for file storage (supports specifying the environment).
+ *
+ * @description Obtains temporary read and write authorization credentials for file storage and returns information such as AccessId, AccessKey, SecurityToken, Bucket, and Endpoint required to access the file storage. You can use the Env parameter to specify whether to retrieve credentials for the development environment (DEV) or production environment (PROD). If this parameter is not specified, credentials are returned based on the default environment logic of the project.
+ *
+ * @param request GetFileStorageCredentialWithEnvRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetFileStorageCredentialWithEnvResponse
+ */
+GetFileStorageCredentialWithEnvResponse Client::getFileStorageCredentialWithEnvWithOptions(const GetFileStorageCredentialWithEnvRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasPurpose()) {
+    query["Purpose"] = request.getPurpose();
+  }
+
+  if (!!request.hasUseVpcEndpoint()) {
+    query["UseVpcEndpoint"] = request.getUseVpcEndpoint();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetFileStorageCredentialWithEnv"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetFileStorageCredentialWithEnvResponse>();
+}
+
+/**
+ * @summary Obtains temporary read and write authorization for file storage (supports specifying the environment).
+ *
+ * @description Obtains temporary read and write authorization credentials for file storage and returns information such as AccessId, AccessKey, SecurityToken, Bucket, and Endpoint required to access the file storage. You can use the Env parameter to specify whether to retrieve credentials for the development environment (DEV) or production environment (PROD). If this parameter is not specified, credentials are returned based on the default environment logic of the project.
+ *
+ * @param request GetFileStorageCredentialWithEnvRequest
+ * @return GetFileStorageCredentialWithEnvResponse
+ */
+GetFileStorageCredentialWithEnvResponse Client::getFileStorageCredentialWithEnv(const GetFileStorageCredentialWithEnvRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getFileStorageCredentialWithEnvWithOptions(request, runtime);
 }
 
 /**

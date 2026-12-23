@@ -1767,6 +1767,27 @@ namespace DataphinPublic20230630
       Models::DeleteResourceResponse deleteResource(const Models::DeleteResourceRequest &request);
 
       /**
+       * @summary Deletes a resource file in a specified environment.
+       *
+       * @description Deletes a resource file in a project. You can use the Env parameter to specify whether to delete the resource file in the development environment (DEV) or production environment (PROD). If this parameter is not specified, the system executes the deletion based on the default environment logic of the project.
+       *
+       * @param request DeleteResourceWithEnvRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteResourceWithEnvResponse
+       */
+      Models::DeleteResourceWithEnvResponse deleteResourceWithEnvWithOptions(const Models::DeleteResourceWithEnvRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a resource file in a specified environment.
+       *
+       * @description Deletes a resource file in a project. You can use the Env parameter to specify whether to delete the resource file in the development environment (DEV) or production environment (PROD). If this parameter is not specified, the system executes the deletion based on the default environment logic of the project.
+       *
+       * @param request DeleteResourceWithEnvRequest
+       * @return DeleteResourceWithEnvResponse
+       */
+      Models::DeleteResourceWithEnvResponse deleteResourceWithEnv(const Models::DeleteResourceWithEnvRequest &request);
+
+      /**
        * @summary Deletes row-level permissions.
        *
        * @param tmpReq DeleteRowPermissionRequest
@@ -2983,6 +3004,27 @@ namespace DataphinPublic20230630
        * @return GetFileStorageCredentialResponse
        */
       Models::GetFileStorageCredentialResponse getFileStorageCredential(const Models::GetFileStorageCredentialRequest &request);
+
+      /**
+       * @summary Obtains temporary read and write authorization for file storage (supports specifying the environment).
+       *
+       * @description Obtains temporary read and write authorization credentials for file storage and returns information such as AccessId, AccessKey, SecurityToken, Bucket, and Endpoint required to access the file storage. You can use the Env parameter to specify whether to retrieve credentials for the development environment (DEV) or production environment (PROD). If this parameter is not specified, credentials are returned based on the default environment logic of the project.
+       *
+       * @param request GetFileStorageCredentialWithEnvRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetFileStorageCredentialWithEnvResponse
+       */
+      Models::GetFileStorageCredentialWithEnvResponse getFileStorageCredentialWithEnvWithOptions(const Models::GetFileStorageCredentialWithEnvRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Obtains temporary read and write authorization for file storage (supports specifying the environment).
+       *
+       * @description Obtains temporary read and write authorization credentials for file storage and returns information such as AccessId, AccessKey, SecurityToken, Bucket, and Endpoint required to access the file storage. You can use the Env parameter to specify whether to retrieve credentials for the development environment (DEV) or production environment (PROD). If this parameter is not specified, credentials are returned based on the default environment logic of the project.
+       *
+       * @param request GetFileStorageCredentialWithEnvRequest
+       * @return GetFileStorageCredentialWithEnvResponse
+       */
+      Models::GetFileStorageCredentialWithEnvResponse getFileStorageCredentialWithEnv(const Models::GetFileStorageCredentialWithEnvRequest &request);
 
       /**
        * @summary Retrieves the statistical granularity information of an aggregate logical table. Available from version 6.4.0.

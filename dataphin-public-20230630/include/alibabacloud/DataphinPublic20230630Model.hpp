@@ -372,6 +372,9 @@
 #include <alibabacloud/models/DeleteResourceRequest.hpp>
 #include <alibabacloud/models/DeleteResourceResponseBody.hpp>
 #include <alibabacloud/models/DeleteResourceResponse.hpp>
+#include <alibabacloud/models/DeleteResourceWithEnvRequest.hpp>
+#include <alibabacloud/models/DeleteResourceWithEnvResponseBody.hpp>
+#include <alibabacloud/models/DeleteResourceWithEnvResponse.hpp>
 #include <alibabacloud/models/DeleteRowPermissionRequest.hpp>
 #include <alibabacloud/models/DeleteRowPermissionShrinkRequest.hpp>
 #include <alibabacloud/models/DeleteRowPermissionResponseBody.hpp>
@@ -604,6 +607,9 @@
 #include <alibabacloud/models/GetFileStorageCredentialRequest.hpp>
 #include <alibabacloud/models/GetFileStorageCredentialResponseBody.hpp>
 #include <alibabacloud/models/GetFileStorageCredentialResponse.hpp>
+#include <alibabacloud/models/GetFileStorageCredentialWithEnvRequest.hpp>
+#include <alibabacloud/models/GetFileStorageCredentialWithEnvResponseBody.hpp>
+#include <alibabacloud/models/GetFileStorageCredentialWithEnvResponse.hpp>
 #include <alibabacloud/models/GetGranularityBySummaryIdRequest.hpp>
 #include <alibabacloud/models/GetGranularityBySummaryIdResponseBody.hpp>
 #include <alibabacloud/models/GetGranularityBySummaryIdResponse.hpp>
