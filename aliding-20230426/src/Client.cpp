@@ -19197,6 +19197,80 @@ QueryUserHonorsResponse Client::queryUserHonors(const QueryUserHonorsRequest &re
 }
 
 /**
+ * @summary 查询指定用户对某篇听记的权限
+ *
+ * @param tmpReq QueryUserMinutesPermissionRequest
+ * @param tmpHeader QueryUserMinutesPermissionHeaders
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return QueryUserMinutesPermissionResponse
+ */
+QueryUserMinutesPermissionResponse Client::queryUserMinutesPermissionWithOptions(const QueryUserMinutesPermissionRequest &tmpReq, const QueryUserMinutesPermissionHeaders &tmpHeader, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  QueryUserMinutesPermissionShrinkRequest request = QueryUserMinutesPermissionShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  QueryUserMinutesPermissionShrinkHeaders headers = QueryUserMinutesPermissionShrinkHeaders();
+  Utils::Utils::convert(tmpHeader, headers);
+  if (!!tmpHeader.hasAccountContext()) {
+    headers.setAccountContextShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpHeader.getAccountContext(), "AccountContext", "json"));
+  }
+
+  if (!!tmpReq.hasTenantContext()) {
+    request.setTenantContextShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getTenantContext(), "TenantContext", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasTenantContextShrink()) {
+    body["TenantContext"] = request.getTenantContextShrink();
+  }
+
+  if (!!request.hasStaffId()) {
+    body["staffId"] = request.getStaffId();
+  }
+
+  if (!!request.hasTaskUuid()) {
+    body["taskUuid"] = request.getTaskUuid();
+  }
+
+  map<string, string> realHeaders = {};
+  if (!!headers.hasCommonHeaders()) {
+    realHeaders = headers.getCommonHeaders();
+  }
+
+  if (!!headers.hasAccountContextShrink()) {
+    realHeaders["AccountContext"] = json(headers.getAccountContextShrink()).dump();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , realHeaders},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "QueryUserMinutesPermission"},
+    {"version" , "2023-04-26"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/dingtalk/v1/minutes/queryUserMinutesPermission")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<QueryUserMinutesPermissionResponse>();
+}
+
+/**
+ * @summary 查询指定用户对某篇听记的权限
+ *
+ * @param request QueryUserMinutesPermissionRequest
+ * @return QueryUserMinutesPermissionResponse
+ */
+QueryUserMinutesPermissionResponse Client::queryUserMinutesPermission(const QueryUserMinutesPermissionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  QueryUserMinutesPermissionHeaders headers = QueryUserMinutesPermissionHeaders();
+  return queryUserMinutesPermissionWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary 收回勋章
  *
  * @param tmpReq RecallHonorRequest

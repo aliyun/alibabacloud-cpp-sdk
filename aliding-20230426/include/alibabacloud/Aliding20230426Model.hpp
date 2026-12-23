@@ -1339,6 +1339,12 @@
 #include <alibabacloud/models/QueryUserHonorsShrinkRequest.hpp>
 #include <alibabacloud/models/QueryUserHonorsResponseBody.hpp>
 #include <alibabacloud/models/QueryUserHonorsResponse.hpp>
+#include <alibabacloud/models/QueryUserMinutesPermissionHeaders.hpp>
+#include <alibabacloud/models/QueryUserMinutesPermissionShrinkHeaders.hpp>
+#include <alibabacloud/models/QueryUserMinutesPermissionRequest.hpp>
+#include <alibabacloud/models/QueryUserMinutesPermissionShrinkRequest.hpp>
+#include <alibabacloud/models/QueryUserMinutesPermissionResponseBody.hpp>
+#include <alibabacloud/models/QueryUserMinutesPermissionResponse.hpp>
 #include <alibabacloud/models/RecallHonorHeaders.hpp>
 #include <alibabacloud/models/RecallHonorShrinkHeaders.hpp>
 #include <alibabacloud/models/RecallHonorRequest.hpp>

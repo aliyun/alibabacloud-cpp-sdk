@@ -4235,6 +4235,24 @@ namespace Aliding20230426
       Models::QueryUserHonorsResponse queryUserHonors(const Models::QueryUserHonorsRequest &request);
 
       /**
+       * @summary 查询指定用户对某篇听记的权限
+       *
+       * @param tmpReq QueryUserMinutesPermissionRequest
+       * @param tmpHeader QueryUserMinutesPermissionHeaders
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return QueryUserMinutesPermissionResponse
+       */
+      Models::QueryUserMinutesPermissionResponse queryUserMinutesPermissionWithOptions(const Models::QueryUserMinutesPermissionRequest &tmpReq, const Models::QueryUserMinutesPermissionHeaders &tmpHeader, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 查询指定用户对某篇听记的权限
+       *
+       * @param request QueryUserMinutesPermissionRequest
+       * @return QueryUserMinutesPermissionResponse
+       */
+      Models::QueryUserMinutesPermissionResponse queryUserMinutesPermission(const Models::QueryUserMinutesPermissionRequest &request);
+
+      /**
        * @summary 收回勋章
        *
        * @param tmpReq RecallHonorRequest
