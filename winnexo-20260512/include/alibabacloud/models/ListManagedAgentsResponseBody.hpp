@@ -116,17 +116,17 @@ namespace Models
 
 
     protected:
-      // 数字员工 ID，使用十进制字符串
+      // The ID of the digital employee, represented as a decimal string.
       shared_ptr<string> agentId_ {};
-      // 使用授权模式，SPECIFIED_USERS 为指定用户，ALL_USERS 为所有用户
+      // The authorization mode. Valid values: SPECIFIED_USERS: Specified users. ALL_USERS: All users.
       shared_ptr<string> authMode_ {};
-      // 数字员工展示名，最长 100 字符
+      // The display name of the digital employee. Maximum length: 100 characters.
       shared_ptr<string> displayName_ {};
-      // 图谱技术名。未绑定时为空
+      // The technical name of the graph. This parameter is empty when no graph is bound.
       shared_ptr<string> graphName_ {};
-      // 数字员工是否启用
+      // Indicates whether the digital employee is enabled.
       shared_ptr<bool> isActive_ {};
-      // 租户内唯一的数字员工技术名
+      // The technical name of the digital employee, which is unique within the tenant.
       shared_ptr<string> operatingObjectName_ {};
     };
 
@@ -185,19 +185,19 @@ namespace Models
 
 
   protected:
-    // 业务执行状态码，成功时为 200
+    // The business execution status code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // 本页可管理的数字员工摘要，无结果时为空数组
+    // The summaries of the manageable digital employees on the current page. If no results are found, an empty array is returned.
     shared_ptr<vector<ListManagedAgentsResponseBody::Items>> items_ {};
-    // 业务结果描述，失败时包含错误说明
+    // The business result description. If the request fails, this parameter contains the error message.
     shared_ptr<string> message_ {};
-    // 当前页码。请求从 1 开始，默认第 1 页
+    // The current page number. Pages start from 1. Default value: 1.
     shared_ptr<int64_t> page_ {};
-    // 每页条数，默认 20，最大 100
+    // The number of entries per page. Default value: 20. Maximum value: 100.
     shared_ptr<int64_t> pageSize_ {};
-    // 本次请求的追踪标识
+    // The tracking ID of the request.
     shared_ptr<string> requestId_ {};
-    // 授权范围和筛选条件内的总记录数
+    // The total number of records within the authorization scope and filter conditions.
     shared_ptr<int64_t> total_ {};
   };
 

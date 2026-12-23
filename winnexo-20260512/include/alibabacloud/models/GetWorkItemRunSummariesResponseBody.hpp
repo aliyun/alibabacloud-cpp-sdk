@@ -52,6 +52,7 @@ namespace Models
         DARABONBA_ANY_TO_JSON(result, result_);
         DARABONBA_ANY_TO_JSON(runSummary, runSummary_);
         DARABONBA_PTR_TO_JSON(runSummaryError, runSummaryError_);
+        DARABONBA_PTR_TO_JSON(runSummaryFile, runSummaryFile_);
         DARABONBA_PTR_TO_JSON(runSummaryGeneratedAt, runSummaryGeneratedAt_);
         DARABONBA_PTR_TO_JSON(runSummarySources, runSummarySources_);
         DARABONBA_PTR_TO_JSON(runSummaryStatus, runSummaryStatus_);
@@ -73,6 +74,7 @@ namespace Models
         DARABONBA_ANY_FROM_JSON(result, result_);
         DARABONBA_ANY_FROM_JSON(runSummary, runSummary_);
         DARABONBA_PTR_FROM_JSON(runSummaryError, runSummaryError_);
+        DARABONBA_PTR_FROM_JSON(runSummaryFile, runSummaryFile_);
         DARABONBA_PTR_FROM_JSON(runSummaryGeneratedAt, runSummaryGeneratedAt_);
         DARABONBA_PTR_FROM_JSON(runSummarySources, runSummarySources_);
         DARABONBA_PTR_FROM_JSON(runSummaryStatus, runSummaryStatus_);
@@ -135,11 +137,99 @@ namespace Models
         shared_ptr<string> type_ {};
       };
 
+      class RunSummaryFile : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const RunSummaryFile& obj) { 
+          DARABONBA_PTR_TO_JSON(artifactId, artifactId_);
+          DARABONBA_PTR_TO_JSON(contentType, contentType_);
+          DARABONBA_PTR_TO_JSON(downloadable, downloadable_);
+          DARABONBA_PTR_TO_JSON(fileName, fileName_);
+          DARABONBA_PTR_TO_JSON(previewable, previewable_);
+          DARABONBA_PTR_TO_JSON(refUrl, refUrl_);
+        };
+        friend void from_json(const Darabonba::Json& j, RunSummaryFile& obj) { 
+          DARABONBA_PTR_FROM_JSON(artifactId, artifactId_);
+          DARABONBA_PTR_FROM_JSON(contentType, contentType_);
+          DARABONBA_PTR_FROM_JSON(downloadable, downloadable_);
+          DARABONBA_PTR_FROM_JSON(fileName, fileName_);
+          DARABONBA_PTR_FROM_JSON(previewable, previewable_);
+          DARABONBA_PTR_FROM_JSON(refUrl, refUrl_);
+        };
+        RunSummaryFile() = default ;
+        RunSummaryFile(const RunSummaryFile &) = default ;
+        RunSummaryFile(RunSummaryFile &&) = default ;
+        RunSummaryFile(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~RunSummaryFile() = default ;
+        RunSummaryFile& operator=(const RunSummaryFile &) = default ;
+        RunSummaryFile& operator=(RunSummaryFile &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->artifactId_ == nullptr
+        && this->contentType_ == nullptr && this->downloadable_ == nullptr && this->fileName_ == nullptr && this->previewable_ == nullptr && this->refUrl_ == nullptr; };
+        // artifactId Field Functions 
+        bool hasArtifactId() const { return this->artifactId_ != nullptr;};
+        void deleteArtifactId() { this->artifactId_ = nullptr;};
+        inline string getArtifactId() const { DARABONBA_PTR_GET_DEFAULT(artifactId_, "") };
+        inline RunSummaryFile& setArtifactId(string artifactId) { DARABONBA_PTR_SET_VALUE(artifactId_, artifactId) };
+
+
+        // contentType Field Functions 
+        bool hasContentType() const { return this->contentType_ != nullptr;};
+        void deleteContentType() { this->contentType_ = nullptr;};
+        inline string getContentType() const { DARABONBA_PTR_GET_DEFAULT(contentType_, "") };
+        inline RunSummaryFile& setContentType(string contentType) { DARABONBA_PTR_SET_VALUE(contentType_, contentType) };
+
+
+        // downloadable Field Functions 
+        bool hasDownloadable() const { return this->downloadable_ != nullptr;};
+        void deleteDownloadable() { this->downloadable_ = nullptr;};
+        inline bool getDownloadable() const { DARABONBA_PTR_GET_DEFAULT(downloadable_, false) };
+        inline RunSummaryFile& setDownloadable(bool downloadable) { DARABONBA_PTR_SET_VALUE(downloadable_, downloadable) };
+
+
+        // fileName Field Functions 
+        bool hasFileName() const { return this->fileName_ != nullptr;};
+        void deleteFileName() { this->fileName_ = nullptr;};
+        inline string getFileName() const { DARABONBA_PTR_GET_DEFAULT(fileName_, "") };
+        inline RunSummaryFile& setFileName(string fileName) { DARABONBA_PTR_SET_VALUE(fileName_, fileName) };
+
+
+        // previewable Field Functions 
+        bool hasPreviewable() const { return this->previewable_ != nullptr;};
+        void deletePreviewable() { this->previewable_ = nullptr;};
+        inline bool getPreviewable() const { DARABONBA_PTR_GET_DEFAULT(previewable_, false) };
+        inline RunSummaryFile& setPreviewable(bool previewable) { DARABONBA_PTR_SET_VALUE(previewable_, previewable) };
+
+
+        // refUrl Field Functions 
+        bool hasRefUrl() const { return this->refUrl_ != nullptr;};
+        void deleteRefUrl() { this->refUrl_ = nullptr;};
+        inline string getRefUrl() const { DARABONBA_PTR_GET_DEFAULT(refUrl_, "") };
+        inline RunSummaryFile& setRefUrl(string refUrl) { DARABONBA_PTR_SET_VALUE(refUrl_, refUrl) };
+
+
+      protected:
+        // 工作项文件 ID
+        shared_ptr<string> artifactId_ {};
+        // 文件内容类型
+        shared_ptr<string> contentType_ {};
+        // 是否支持下载
+        shared_ptr<bool> downloadable_ {};
+        // 报告文件名
+        shared_ptr<string> fileName_ {};
+        // 是否支持在线预览
+        shared_ptr<bool> previewable_ {};
+        // 需重新鉴权的文件访问入口
+        shared_ptr<string> refUrl_ {};
+      };
+
       virtual bool empty() const override { return this->attemptId_ == nullptr
         && this->attemptSeq_ == nullptr && this->executorId_ == nullptr && this->executorName_ == nullptr && this->executorType_ == nullptr && this->finishedAt_ == nullptr
         && this->nodeKey_ == nullptr && this->nodeName_ == nullptr && this->nodeStatus_ == nullptr && this->planId_ == nullptr && this->result_ == nullptr
-        && this->runSummary_ == nullptr && this->runSummaryError_ == nullptr && this->runSummaryGeneratedAt_ == nullptr && this->runSummarySources_ == nullptr && this->runSummaryStatus_ == nullptr
-        && this->runSummaryTools_ == nullptr && this->startedAt_ == nullptr && this->turnSeq_ == nullptr; };
+        && this->runSummary_ == nullptr && this->runSummaryError_ == nullptr && this->runSummaryFile_ == nullptr && this->runSummaryGeneratedAt_ == nullptr && this->runSummarySources_ == nullptr
+        && this->runSummaryStatus_ == nullptr && this->runSummaryTools_ == nullptr && this->startedAt_ == nullptr && this->turnSeq_ == nullptr; };
       // attemptId Field Functions 
       bool hasAttemptId() const { return this->attemptId_ != nullptr;};
       void deleteAttemptId() { this->attemptId_ = nullptr;};
@@ -235,6 +325,15 @@ namespace Models
       inline Items& setRunSummaryError(string runSummaryError) { DARABONBA_PTR_SET_VALUE(runSummaryError_, runSummaryError) };
 
 
+      // runSummaryFile Field Functions 
+      bool hasRunSummaryFile() const { return this->runSummaryFile_ != nullptr;};
+      void deleteRunSummaryFile() { this->runSummaryFile_ = nullptr;};
+      inline const Items::RunSummaryFile & getRunSummaryFile() const { DARABONBA_PTR_GET_CONST(runSummaryFile_, Items::RunSummaryFile) };
+      inline Items::RunSummaryFile getRunSummaryFile() { DARABONBA_PTR_GET(runSummaryFile_, Items::RunSummaryFile) };
+      inline Items& setRunSummaryFile(const Items::RunSummaryFile & runSummaryFile) { DARABONBA_PTR_SET_VALUE(runSummaryFile_, runSummaryFile) };
+      inline Items& setRunSummaryFile(Items::RunSummaryFile && runSummaryFile) { DARABONBA_PTR_SET_RVALUE(runSummaryFile_, runSummaryFile) };
+
+
       // runSummaryGeneratedAt Field Functions 
       bool hasRunSummaryGeneratedAt() const { return this->runSummaryGeneratedAt_ != nullptr;};
       void deleteRunSummaryGeneratedAt() { this->runSummaryGeneratedAt_ = nullptr;};
@@ -308,6 +407,8 @@ namespace Models
       Darabonba::Json runSummary_ {};
       // The reason for the run summary failure. This field is empty if the generation is successful.
       shared_ptr<string> runSummaryError_ {};
+      // 运行总结报告文件；历史文本总结或文件尚未生成时为空
+      shared_ptr<Items::RunSummaryFile> runSummaryFile_ {};
       // The generation time of the run summary, in ISO8601 format.
       shared_ptr<string> runSummaryGeneratedAt_ {};
       // The list of data sources referenced by the run summary.

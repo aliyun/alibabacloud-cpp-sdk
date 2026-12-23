@@ -5251,6 +5251,256 @@ CreateScheduledTaskResponse Client::createScheduledTask(const CreateScheduledTas
 }
 
 /**
+ * @summary Submits a follow-up question for session scan results. Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+ *
+ * @description Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+ *
+ * @param tmpReq CreateSessionScanMessageRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateSessionScanMessageResponse
+ */
+CreateSessionScanMessageResponse Client::createSessionScanMessageWithOptions(const CreateSessionScanMessageRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateSessionScanMessageShrinkRequest request = CreateSessionScanMessageShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasReferenceFileIds()) {
+    request.setReferenceFileIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getReferenceFileIds(), "referenceFileIds", "json"));
+  }
+
+  if (!!tmpReq.hasSegments()) {
+    request.setSegmentsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSegments(), "segments", "json"));
+  }
+
+  if (!!tmpReq.hasSkillCodes()) {
+    request.setSkillCodesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSkillCodes(), "skillCodes", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasConfirmationTurnId()) {
+    body["confirmationTurnId"] = request.getConfirmationTurnId();
+  }
+
+  if (!!request.hasContent()) {
+    body["content"] = request.getContent();
+  }
+
+  if (!!request.hasReferenceFileIdsShrink()) {
+    body["referenceFileIds"] = request.getReferenceFileIdsShrink();
+  }
+
+  if (!!request.hasRequestKey()) {
+    body["requestKey"] = request.getRequestKey();
+  }
+
+  if (!!request.hasSegmentsShrink()) {
+    body["segments"] = request.getSegmentsShrink();
+  }
+
+  if (!!request.hasSkillCodesShrink()) {
+    body["skillCodes"] = request.getSkillCodesShrink();
+  }
+
+  if (!!request.hasTargetSkillCode()) {
+    body["targetSkillCode"] = request.getTargetSkillCode();
+  }
+
+  if (!!request.hasTaskKey()) {
+    body["taskKey"] = request.getTaskKey();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateSessionScanMessage"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/createSessionScanMessage")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateSessionScanMessageResponse>();
+}
+
+/**
+ * @summary Submits a follow-up question for session scan results. Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+ *
+ * @description Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+ *
+ * @param request CreateSessionScanMessageRequest
+ * @return CreateSessionScanMessageResponse
+ */
+CreateSessionScanMessageResponse Client::createSessionScanMessage(const CreateSessionScanMessageRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createSessionScanMessageWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+ *
+ * @description Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+ *
+ * @param tmpReq CreateSessionScanTaskRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateSessionScanTaskResponse
+ */
+CreateSessionScanTaskResponse Client::createSessionScanTaskWithOptions(const CreateSessionScanTaskRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateSessionScanTaskShrinkRequest request = CreateSessionScanTaskShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAgents()) {
+    request.setAgentsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAgents(), "agents", "json"));
+  }
+
+  if (!!tmpReq.hasAnalysis()) {
+    request.setAnalysisShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAnalysis(), "analysis", "json"));
+  }
+
+  if (!!tmpReq.hasFixedWindow()) {
+    request.setFixedWindowShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFixedWindow(), "fixedWindow", "json"));
+  }
+
+  if (!!tmpReq.hasSchedule()) {
+    request.setScheduleShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSchedule(), "schedule", "json"));
+  }
+
+  if (!!tmpReq.hasScope()) {
+    request.setScopeShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getScope(), "scope", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasAgentsShrink()) {
+    body["agents"] = request.getAgentsShrink();
+  }
+
+  if (!!request.hasAllPositions()) {
+    body["allPositions"] = request.getAllPositions();
+  }
+
+  if (!!request.hasAnalysisShrink()) {
+    body["analysis"] = request.getAnalysisShrink();
+  }
+
+  if (!!request.hasAnalysisType()) {
+    body["analysisType"] = request.getAnalysisType();
+  }
+
+  if (!!request.hasExecutionMode()) {
+    body["executionMode"] = request.getExecutionMode();
+  }
+
+  if (!!request.hasFixedWindowShrink()) {
+    body["fixedWindow"] = request.getFixedWindowShrink();
+  }
+
+  if (!!request.hasGraphName()) {
+    body["graphName"] = request.getGraphName();
+  }
+
+  if (!!request.hasIncludeCollaboration()) {
+    body["includeCollaboration"] = request.getIncludeCollaboration();
+  }
+
+  if (!!request.hasMaxRetryCount()) {
+    body["maxRetryCount"] = request.getMaxRetryCount();
+  }
+
+  if (!!request.hasName()) {
+    body["name"] = request.getName();
+  }
+
+  if (!!request.hasRequestKey()) {
+    body["requestKey"] = request.getRequestKey();
+  }
+
+  if (!!request.hasScheduleShrink()) {
+    body["schedule"] = request.getScheduleShrink();
+  }
+
+  if (!!request.hasScopeShrink()) {
+    body["scope"] = request.getScopeShrink();
+  }
+
+  if (!!request.hasStartImmediately()) {
+    body["startImmediately"] = request.getStartImmediately();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "CreateSessionScanTask"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/createSessionScanTask")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateSessionScanTaskResponse>();
+}
+
+/**
+ * @summary Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+ *
+ * @description Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+ *
+ * @param request CreateSessionScanTaskRequest
+ * @return CreateSessionScanTaskResponse
+ */
+CreateSessionScanTaskResponse Client::createSessionScanTask(const CreateSessionScanTaskRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return createSessionScanTaskWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Creates an enterprise knowledge base root directory or subdirectory in the current tenant, and configures digital employee associations and AI version summaries for standard enterprise root directories.
  *
  * @description Creating an enterprise knowledge base root directory requires the knowledge base management feature permission. Creating a subdirectory requires the management permission of the associated knowledge base. The newly added digital employee association and version summary fields are supported only for standard enterprise knowledge base root directories and cannot be submitted together with a non-null parentId. The directory creation and these configurations are atomically saved in the same operation. After the directory is created, you can use the returned directoryId to call GetKnowledgeBaseConfiguration or the intelligent index configuration API. This API does not have an idempotency key. If a timeout occurs, verify the creation result first to avoid duplicate creations.
@@ -6197,9 +6447,9 @@ DeleteAgentResponse Client::deleteAgent(const DeleteAgentRequest &request) {
 }
 
 /**
- * @summary 删除 CodeAgent Session
+ * @summary Deletes the CodeAgent sandbox resources associated with the specified session. If the env parameter is not provided, the default CodeAgent environment is used. This operation does not delete session records or chat messages on the WINNEXO platform.
  *
- * @description 删除指定 Session 对应的 CodeAgent 沙箱资源。该操作只清理 CodeAgent 侧资源，不删除 WINNEXO 平台会话记录或聊天消息。
+ * @description Deletes the CodeAgent sandbox resources associated with the specified session. This operation only cleans up resources on the CodeAgent side and does not delete session records or chat messages on the WINNEXO platform.
  *
  * @param request DeleteAgentSessionRequest
  * @param headers map
@@ -6258,9 +6508,9 @@ DeleteAgentSessionResponse Client::deleteAgentSessionWithOptions(const DeleteAge
 }
 
 /**
- * @summary 删除 CodeAgent Session
+ * @summary Deletes the CodeAgent sandbox resources associated with the specified session. If the env parameter is not provided, the default CodeAgent environment is used. This operation does not delete session records or chat messages on the WINNEXO platform.
  *
- * @description 删除指定 Session 对应的 CodeAgent 沙箱资源。该操作只清理 CodeAgent 侧资源，不删除 WINNEXO 平台会话记录或聊天消息。
+ * @description Deletes the CodeAgent sandbox resources associated with the specified session. This operation only cleans up resources on the CodeAgent side and does not delete session records or chat messages on the WINNEXO platform.
  *
  * @param request DeleteAgentSessionRequest
  * @return DeleteAgentSessionResponse
@@ -9259,6 +9509,213 @@ GetScheduledTaskUnderstandDetailResponse Client::getScheduledTaskUnderstandDetai
 }
 
 /**
+ * @summary Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+ *
+ * @description Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+ *
+ * @param request GetSessionScanExecutionRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetSessionScanExecutionResponse
+ */
+GetSessionScanExecutionResponse Client::getSessionScanExecutionWithOptions(const GetSessionScanExecutionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTaskKey()) {
+    query["taskKey"] = request.getTaskKey();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetSessionScanExecution"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/getSessionScanExecution")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetSessionScanExecutionResponse>();
+}
+
+/**
+ * @summary Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+ *
+ * @description Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+ *
+ * @param request GetSessionScanExecutionRequest
+ * @return GetSessionScanExecutionResponse
+ */
+GetSessionScanExecutionResponse Client::getSessionScanExecution(const GetSessionScanExecutionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getSessionScanExecutionWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+ *
+ * @description Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+ *
+ * @param request GetSessionScanResultRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetSessionScanResultResponse
+ */
+GetSessionScanResultResponse Client::getSessionScanResultWithOptions(const GetSessionScanResultRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasGenerationId()) {
+    query["generationId"] = request.getGenerationId();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["pageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["pageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasTaskKey()) {
+    query["taskKey"] = request.getTaskKey();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetSessionScanResult"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/getSessionScanResult")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetSessionScanResultResponse>();
+}
+
+/**
+ * @summary Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+ *
+ * @description Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+ *
+ * @param request GetSessionScanResultRequest
+ * @return GetSessionScanResultResponse
+ */
+GetSessionScanResultResponse Client::getSessionScanResult(const GetSessionScanResultRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getSessionScanResultWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+ *
+ * @description Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+ *
+ * @param request GetSessionScanTaskRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetSessionScanTaskResponse
+ */
+GetSessionScanTaskResponse Client::getSessionScanTaskWithOptions(const GetSessionScanTaskRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasDefinitionId()) {
+    query["definitionId"] = request.getDefinitionId();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetSessionScanTask"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/getSessionScanTask")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetSessionScanTaskResponse>();
+}
+
+/**
+ * @summary Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+ *
+ * @description Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+ *
+ * @param request GetSessionScanTaskRequest
+ * @return GetSessionScanTaskResponse
+ */
+GetSessionScanTaskResponse Client::getSessionScanTask(const GetSessionScanTaskRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return getSessionScanTaskWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Retrieves the details of a skill.
  *
  * @description ## Request description
@@ -11129,6 +11586,89 @@ ListAdminKnowledgeBasesResponse Client::listAdminKnowledgeBases(const ListAdminK
 }
 
 /**
+ * @summary Queries the list of application connections for a digital worker.
+ *
+ * @description Queries the enterprise public connections visible to the current user and the connections bound to a specified digital worker. Query separately for multiple workers. After selecting an available connection, send the connection code and the applicable environment identifier with the message.
+ *
+ * @param request ListAgentConnectionsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAgentConnectionsResponse
+ */
+ListAgentConnectionsResponse Client::listAgentConnectionsWithOptions(const ListAgentConnectionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasKeyword()) {
+    body["keyword"] = request.getKeyword();
+  }
+
+  if (!!request.hasOperatingObjectName()) {
+    body["operatingObjectName"] = request.getOperatingObjectName();
+  }
+
+  if (!!request.hasPage()) {
+    body["page"] = request.getPage();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["pageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasStatus()) {
+    body["status"] = request.getStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "ListAgentConnections"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/listAgentConnections")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAgentConnectionsResponse>();
+}
+
+/**
+ * @summary Queries the list of application connections for a digital worker.
+ *
+ * @description Queries the enterprise public connections visible to the current user and the connections bound to a specified digital worker. Query separately for multiple workers. After selecting an available connection, send the connection code and the applicable environment identifier with the message.
+ *
+ * @param request ListAgentConnectionsRequest
+ * @return ListAgentConnectionsResponse
+ */
+ListAgentConnectionsResponse Client::listAgentConnections(const ListAgentConnectionsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listAgentConnectionsWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Queries all digital employees of a tenant.
  *
  * @description Queries all digital employees of a tenant, including deactivated ones.
@@ -11749,6 +12289,91 @@ ListAuthorizedUsersResponse Client::listAuthorizedUsers(const ListAuthorizedUser
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return listAuthorizedUsersWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Queries available business actions.
+ *
+ * @description Queries published business actions visible to the current user. Supports joint matching with multiple digital employees, where matched items take priority. This query does not execute actions. After an action is selected, the action ID, published version, and name are sent along with the chat message.
+ *
+ * @param tmpReq ListAvailableBusinessActionsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAvailableBusinessActionsResponse
+ */
+ListAvailableBusinessActionsResponse Client::listAvailableBusinessActionsWithOptions(const ListAvailableBusinessActionsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListAvailableBusinessActionsShrinkRequest request = ListAvailableBusinessActionsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasEmployeeRefs()) {
+    request.setEmployeeRefsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getEmployeeRefs(), "employeeRefs", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasEmployeeRefsShrink()) {
+    body["employeeRefs"] = request.getEmployeeRefsShrink();
+  }
+
+  if (!!request.hasPage()) {
+    body["page"] = request.getPage();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["pageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasSearch()) {
+    body["search"] = request.getSearch();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "ListAvailableBusinessActions"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/listAvailableBusinessActions")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAvailableBusinessActionsResponse>();
+}
+
+/**
+ * @summary Queries available business actions.
+ *
+ * @description Queries published business actions visible to the current user. Supports joint matching with multiple digital employees, where matched items take priority. This query does not execute actions. After an action is selected, the action ID, published version, and name are sent along with the chat message.
+ *
+ * @param request ListAvailableBusinessActionsRequest
+ * @return ListAvailableBusinessActionsResponse
+ */
+ListAvailableBusinessActionsResponse Client::listAvailableBusinessActions(const ListAvailableBusinessActionsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listAvailableBusinessActionsWithOptions(request, headers, runtime);
 }
 
 /**
@@ -12981,9 +13606,9 @@ ListKnowledgeBaseSourcesByObjectResponse Client::listKnowledgeBaseSourcesByObjec
 }
 
 /**
- * @summary 分页查询可管理的数字员工
+ * @summary Performs a paging query of the digital employees that the current caller is authorized to manage. The caller must have view permissions. This operation supports filtering by keyword, activation status, and graph, and calculates the total count based on the authorization scope and filter conditions.
  *
- * @description 查询当前调用者有权管理的数字员工。支持按关键词、启停状态和图谱筛选，并按技术名及数字员工 ID 排序。可选字段的 null 按省略处理，分页沿用默认值。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+ * @description Queries the digital employees that the current caller is authorized to manage. This operation supports filtering by keyword, activation status, and graph, and sorts the results by technical name and digital employee ID. Null values for optional fields are treated as omitted, and pagination uses default values. The caller must be a valid member of the current tenant. Otherwise, the ERR.Robject.Auth.PermissionDenied error is returned.
  *
  * @param request ListManagedAgentsRequest
  * @param headers map
@@ -13050,9 +13675,9 @@ ListManagedAgentsResponse Client::listManagedAgentsWithOptions(const ListManaged
 }
 
 /**
- * @summary 分页查询可管理的数字员工
+ * @summary Performs a paging query of the digital employees that the current caller is authorized to manage. The caller must have view permissions. This operation supports filtering by keyword, activation status, and graph, and calculates the total count based on the authorization scope and filter conditions.
  *
- * @description 查询当前调用者有权管理的数字员工。支持按关键词、启停状态和图谱筛选，并按技术名及数字员工 ID 排序。可选字段的 null 按省略处理，分页沿用默认值。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+ * @description Queries the digital employees that the current caller is authorized to manage. This operation supports filtering by keyword, activation status, and graph, and sorts the results by technical name and digital employee ID. Null values for optional fields are treated as omitted, and pagination uses default values. The caller must be a valid member of the current tenant. Otherwise, the ERR.Robject.Auth.PermissionDenied error is returned.
  *
  * @param request ListManagedAgentsRequest
  * @return ListManagedAgentsResponse
@@ -13649,6 +14274,229 @@ ListScheduledTasksResponse Client::listScheduledTasks(const ListScheduledTasksRe
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return listScheduledTasksWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+ *
+ * @description Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+ *
+ * @param request ListSessionScanExecutionsRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListSessionScanExecutionsResponse
+ */
+ListSessionScanExecutionsResponse Client::listSessionScanExecutionsWithOptions(const ListSessionScanExecutionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasDefinitionId()) {
+    query["definitionId"] = request.getDefinitionId();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["pageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["pageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListSessionScanExecutions"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/listSessionScanExecutions")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListSessionScanExecutionsResponse>();
+}
+
+/**
+ * @summary Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+ *
+ * @description Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+ *
+ * @param request ListSessionScanExecutionsRequest
+ * @return ListSessionScanExecutionsResponse
+ */
+ListSessionScanExecutionsResponse Client::listSessionScanExecutions(const ListSessionScanExecutionsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listSessionScanExecutionsWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+ *
+ * @description Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+ *
+ * @param request ListSessionScanMessagesRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListSessionScanMessagesResponse
+ */
+ListSessionScanMessagesResponse Client::listSessionScanMessagesWithOptions(const ListSessionScanMessagesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasBeforeFailedGenerationId()) {
+    query["beforeFailedGenerationId"] = request.getBeforeFailedGenerationId();
+  }
+
+  if (!!request.hasBeforeMessageId()) {
+    query["beforeMessageId"] = request.getBeforeMessageId();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["pageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasTaskKey()) {
+    query["taskKey"] = request.getTaskKey();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListSessionScanMessages"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/listSessionScanMessages")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListSessionScanMessagesResponse>();
+}
+
+/**
+ * @summary Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+ *
+ * @description Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+ *
+ * @param request ListSessionScanMessagesRequest
+ * @return ListSessionScanMessagesResponse
+ */
+ListSessionScanMessagesResponse Client::listSessionScanMessages(const ListSessionScanMessagesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listSessionScanMessagesWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+ *
+ * @description Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+ *
+ * @param request ListSessionScanTasksRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListSessionScanTasksResponse
+ */
+ListSessionScanTasksResponse Client::listSessionScanTasksWithOptions(const ListSessionScanTasksRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasExecutionMode()) {
+    query["executionMode"] = request.getExecutionMode();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["pageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["pageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListSessionScanTasks"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/listSessionScanTasks")},
+    {"method" , "GET"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListSessionScanTasksResponse>();
+}
+
+/**
+ * @summary Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+ *
+ * @description Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+ *
+ * @param request ListSessionScanTasksRequest
+ * @return ListSessionScanTasksResponse
+ */
+ListSessionScanTasksResponse Client::listSessionScanTasks(const ListSessionScanTasksRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return listSessionScanTasksWithOptions(request, headers, runtime);
 }
 
 /**
@@ -18915,6 +19763,81 @@ RevokeAgentUsersResponse Client::revokeAgentUsers(const RevokeAgentUsersRequest 
 }
 
 /**
+ * @summary Performs an asynchronous commit for a scan with the current configuration and returns an execute ID to query the progress.
+ *
+ * @description Performs an asynchronous commit for a scan with the current configuration. You can use the returned execute ID to query the progress.
+ *
+ * @param request RunSessionScanTaskRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RunSessionScanTaskResponse
+ */
+RunSessionScanTaskResponse Client::runSessionScanTaskWithOptions(const RunSessionScanTaskRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasConfirmScopeChange()) {
+    body["confirmScopeChange"] = request.getConfirmScopeChange();
+  }
+
+  if (!!request.hasDefinitionId()) {
+    body["definitionId"] = request.getDefinitionId();
+  }
+
+  if (!!request.hasRequestKey()) {
+    body["requestKey"] = request.getRequestKey();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "RunSessionScanTask"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/runSessionScanTask")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RunSessionScanTaskResponse>();
+}
+
+/**
+ * @summary Performs an asynchronous commit for a scan with the current configuration and returns an execute ID to query the progress.
+ *
+ * @description Performs an asynchronous commit for a scan with the current configuration. You can use the returned execute ID to query the progress.
+ *
+ * @param request RunSessionScanTaskRequest
+ * @return RunSessionScanTaskResponse
+ */
+RunSessionScanTaskResponse Client::runSessionScanTask(const RunSessionScanTaskRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return runSessionScanTaskWithOptions(request, headers, runtime);
+}
+
+/**
  * @summary Triggers the asynchronous execution of a skill and immediately returns the run ID.
  *
  * @description ## Request description
@@ -22937,6 +23860,143 @@ UpdateScheduledTaskResponse Client::updateScheduledTask(const UpdateScheduledTas
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return updateScheduledTaskWithOptions(request, headers, runtime);
+}
+
+/**
+ * @summary Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+ *
+ * @description Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+ *
+ * @param tmpReq UpdateSessionScanTaskRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateSessionScanTaskResponse
+ */
+UpdateSessionScanTaskResponse Client::updateSessionScanTaskWithOptions(const UpdateSessionScanTaskRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateSessionScanTaskShrinkRequest request = UpdateSessionScanTaskShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAgents()) {
+    request.setAgentsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAgents(), "agents", "json"));
+  }
+
+  if (!!tmpReq.hasAnalysis()) {
+    request.setAnalysisShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAnalysis(), "analysis", "json"));
+  }
+
+  if (!!tmpReq.hasFixedWindow()) {
+    request.setFixedWindowShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getFixedWindow(), "fixedWindow", "json"));
+  }
+
+  if (!!tmpReq.hasScope()) {
+    request.setScopeShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getScope(), "scope", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasAppToken()) {
+    query["appToken"] = request.getAppToken();
+  }
+
+  if (!!request.hasOpsUserCode()) {
+    query["opsUserCode"] = request.getOpsUserCode();
+  }
+
+  if (!!request.hasOpsUserId()) {
+    query["opsUserId"] = request.getOpsUserId();
+  }
+
+  if (!!request.hasTenantId()) {
+    query["tenantId"] = request.getTenantId();
+  }
+
+  json body = {};
+  if (!!request.hasAgentsShrink()) {
+    body["agents"] = request.getAgentsShrink();
+  }
+
+  if (!!request.hasAllPositions()) {
+    body["allPositions"] = request.getAllPositions();
+  }
+
+  if (!!request.hasAnalysisShrink()) {
+    body["analysis"] = request.getAnalysisShrink();
+  }
+
+  if (!!request.hasAnalysisType()) {
+    body["analysisType"] = request.getAnalysisType();
+  }
+
+  if (!!request.hasConfirmScopeChange()) {
+    body["confirmScopeChange"] = request.getConfirmScopeChange();
+  }
+
+  if (!!request.hasDefinitionId()) {
+    body["definitionId"] = request.getDefinitionId();
+  }
+
+  if (!!request.hasExecutionMode()) {
+    body["executionMode"] = request.getExecutionMode();
+  }
+
+  if (!!request.hasFixedWindowShrink()) {
+    body["fixedWindow"] = request.getFixedWindowShrink();
+  }
+
+  if (!!request.hasGraphName()) {
+    body["graphName"] = request.getGraphName();
+  }
+
+  if (!!request.hasIncludeCollaboration()) {
+    body["includeCollaboration"] = request.getIncludeCollaboration();
+  }
+
+  if (!!request.hasMaxRetryCount()) {
+    body["maxRetryCount"] = request.getMaxRetryCount();
+  }
+
+  if (!!request.hasName()) {
+    body["name"] = request.getName();
+  }
+
+  if (!!request.hasScopeShrink()) {
+    body["scope"] = request.getScopeShrink();
+  }
+
+  if (!!request.hasVersion()) {
+    body["version"] = request.getVersion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "UpdateSessionScanTask"},
+    {"version" , "2026-05-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/openapi/updateSessionScanTask")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateSessionScanTaskResponse>();
+}
+
+/**
+ * @summary Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+ *
+ * @description Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+ *
+ * @param request UpdateSessionScanTaskRequest
+ * @return UpdateSessionScanTaskResponse
+ */
+UpdateSessionScanTaskResponse Client::updateSessionScanTask(const UpdateSessionScanTaskRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return updateSessionScanTaskWithOptions(request, headers, runtime);
 }
 
 /**

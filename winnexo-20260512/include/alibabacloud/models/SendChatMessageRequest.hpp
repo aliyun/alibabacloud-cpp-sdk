@@ -219,22 +219,36 @@ namespace Models
     class Segments : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Segments& obj) { 
+        DARABONBA_PTR_TO_JSON(actionId, actionId_);
+        DARABONBA_PTR_TO_JSON(code, code_);
+        DARABONBA_PTR_TO_JSON(connectionId, connectionId_);
         DARABONBA_PTR_TO_JSON(content, content_);
+        DARABONBA_PTR_TO_JSON(graphName, graphName_);
+        DARABONBA_PTR_TO_JSON(isDir, isDir_);
         DARABONBA_PTR_TO_JSON(mentionType, mentionType_);
         DARABONBA_PTR_TO_JSON(name, name_);
         DARABONBA_PTR_TO_JSON(objectId, objectId_);
         DARABONBA_PTR_TO_JSON(objectType, objectType_);
+        DARABONBA_PTR_TO_JSON(publishedVersion, publishedVersion_);
         DARABONBA_PTR_TO_JSON(sessionType, sessionType_);
         DARABONBA_PTR_TO_JSON(type, type_);
+        DARABONBA_PTR_TO_JSON(versionId, versionId_);
       };
       friend void from_json(const Darabonba::Json& j, Segments& obj) { 
+        DARABONBA_PTR_FROM_JSON(actionId, actionId_);
+        DARABONBA_PTR_FROM_JSON(code, code_);
+        DARABONBA_PTR_FROM_JSON(connectionId, connectionId_);
         DARABONBA_PTR_FROM_JSON(content, content_);
+        DARABONBA_PTR_FROM_JSON(graphName, graphName_);
+        DARABONBA_PTR_FROM_JSON(isDir, isDir_);
         DARABONBA_PTR_FROM_JSON(mentionType, mentionType_);
         DARABONBA_PTR_FROM_JSON(name, name_);
         DARABONBA_PTR_FROM_JSON(objectId, objectId_);
         DARABONBA_PTR_FROM_JSON(objectType, objectType_);
+        DARABONBA_PTR_FROM_JSON(publishedVersion, publishedVersion_);
         DARABONBA_PTR_FROM_JSON(sessionType, sessionType_);
         DARABONBA_PTR_FROM_JSON(type, type_);
+        DARABONBA_PTR_FROM_JSON(versionId, versionId_);
       };
       Segments() = default ;
       Segments(const Segments &) = default ;
@@ -247,14 +261,50 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->content_ == nullptr
-        && this->mentionType_ == nullptr && this->name_ == nullptr && this->objectId_ == nullptr && this->objectType_ == nullptr && this->sessionType_ == nullptr
-        && this->type_ == nullptr; };
+      virtual bool empty() const override { return this->actionId_ == nullptr
+        && this->code_ == nullptr && this->connectionId_ == nullptr && this->content_ == nullptr && this->graphName_ == nullptr && this->isDir_ == nullptr
+        && this->mentionType_ == nullptr && this->name_ == nullptr && this->objectId_ == nullptr && this->objectType_ == nullptr && this->publishedVersion_ == nullptr
+        && this->sessionType_ == nullptr && this->type_ == nullptr && this->versionId_ == nullptr; };
+      // actionId Field Functions 
+      bool hasActionId() const { return this->actionId_ != nullptr;};
+      void deleteActionId() { this->actionId_ = nullptr;};
+      inline string getActionId() const { DARABONBA_PTR_GET_DEFAULT(actionId_, "") };
+      inline Segments& setActionId(string actionId) { DARABONBA_PTR_SET_VALUE(actionId_, actionId) };
+
+
+      // code Field Functions 
+      bool hasCode() const { return this->code_ != nullptr;};
+      void deleteCode() { this->code_ = nullptr;};
+      inline string getCode() const { DARABONBA_PTR_GET_DEFAULT(code_, "") };
+      inline Segments& setCode(string code) { DARABONBA_PTR_SET_VALUE(code_, code) };
+
+
+      // connectionId Field Functions 
+      bool hasConnectionId() const { return this->connectionId_ != nullptr;};
+      void deleteConnectionId() { this->connectionId_ = nullptr;};
+      inline string getConnectionId() const { DARABONBA_PTR_GET_DEFAULT(connectionId_, "") };
+      inline Segments& setConnectionId(string connectionId) { DARABONBA_PTR_SET_VALUE(connectionId_, connectionId) };
+
+
       // content Field Functions 
       bool hasContent() const { return this->content_ != nullptr;};
       void deleteContent() { this->content_ = nullptr;};
       inline string getContent() const { DARABONBA_PTR_GET_DEFAULT(content_, "") };
       inline Segments& setContent(string content) { DARABONBA_PTR_SET_VALUE(content_, content) };
+
+
+      // graphName Field Functions 
+      bool hasGraphName() const { return this->graphName_ != nullptr;};
+      void deleteGraphName() { this->graphName_ = nullptr;};
+      inline string getGraphName() const { DARABONBA_PTR_GET_DEFAULT(graphName_, "") };
+      inline Segments& setGraphName(string graphName) { DARABONBA_PTR_SET_VALUE(graphName_, graphName) };
+
+
+      // isDir Field Functions 
+      bool hasIsDir() const { return this->isDir_ != nullptr;};
+      void deleteIsDir() { this->isDir_ = nullptr;};
+      inline bool getIsDir() const { DARABONBA_PTR_GET_DEFAULT(isDir_, false) };
+      inline Segments& setIsDir(bool isDir) { DARABONBA_PTR_SET_VALUE(isDir_, isDir) };
 
 
       // mentionType Field Functions 
@@ -285,6 +335,13 @@ namespace Models
       inline Segments& setObjectType(string objectType) { DARABONBA_PTR_SET_VALUE(objectType_, objectType) };
 
 
+      // publishedVersion Field Functions 
+      bool hasPublishedVersion() const { return this->publishedVersion_ != nullptr;};
+      void deletePublishedVersion() { this->publishedVersion_ = nullptr;};
+      inline int64_t getPublishedVersion() const { DARABONBA_PTR_GET_DEFAULT(publishedVersion_, 0L) };
+      inline Segments& setPublishedVersion(int64_t publishedVersion) { DARABONBA_PTR_SET_VALUE(publishedVersion_, publishedVersion) };
+
+
       // sessionType Field Functions 
       bool hasSessionType() const { return this->sessionType_ != nullptr;};
       void deleteSessionType() { this->sessionType_ = nullptr;};
@@ -299,9 +356,26 @@ namespace Models
       inline Segments& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
 
 
+      // versionId Field Functions 
+      bool hasVersionId() const { return this->versionId_ != nullptr;};
+      void deleteVersionId() { this->versionId_ = nullptr;};
+      inline string getVersionId() const { DARABONBA_PTR_GET_DEFAULT(versionId_, "") };
+      inline Segments& setVersionId(string versionId) { DARABONBA_PTR_SET_VALUE(versionId_, versionId) };
+
+
     protected:
+      // 业务动作 ID
+      shared_ptr<string> actionId_ {};
+      // 技能或连接编码
+      shared_ptr<string> code_ {};
+      // 多环境连接标识
+      shared_ptr<string> connectionId_ {};
       // The display content of the segment.
       shared_ptr<string> content_ {};
+      // 主对象所属图谱
+      shared_ptr<string> graphName_ {};
+      // 是否为目录
+      shared_ptr<bool> isDir_ {};
       // The category of the mentioned object.
       shared_ptr<string> mentionType_ {};
       // The name of the referenced object.
@@ -310,10 +384,14 @@ namespace Models
       shared_ptr<string> objectId_ {};
       // The object type of the referenced object.
       shared_ptr<string> objectType_ {};
+      // 动作发布版本
+      shared_ptr<int64_t> publishedVersion_ {};
       // The session type.
       shared_ptr<string> sessionType_ {};
       // The segment type.
       shared_ptr<string> type_ {};
+      // 指定产出版本
+      shared_ptr<string> versionId_ {};
     };
 
     class Files : public Darabonba::Model {

@@ -96,19 +96,19 @@ namespace Models
 
 
   protected:
-    // 业务状态码；成功为 200，失败时为对应错误码
+    // The POP response code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // 是否删除成功
+    // Indicates whether the CodeAgent sandbox session was successfully deleted.
     shared_ptr<bool> deleted_ {};
-    // CodeAgent 返回的删除结果详情；无详情时为空
+    // The details of the deletion result returned by CodeAgent.
     Darabonba::Json detail_ {};
-    // 实际执行删除的 CodeAgent 环境标识
+    // The identifier of the CodeAgent environment where the delete operation was actually performed.
     shared_ptr<string> env_ {};
-    // 错误描述；成功时为空字符串
+    // The response message. The value is success if the request is successful, or an error description if the request fails.
     shared_ptr<string> message_ {};
-    // 请求追踪 ID，用于定位本次调用
+    // The request ID, used for Tracing Analysis and troubleshooting.
     shared_ptr<string> requestId_ {};
-    // 已执行删除的 CodeAgent Session ID
+    // The ID of the session for which the delete operation was performed.
     shared_ptr<string> sessionId_ {};
   };
 

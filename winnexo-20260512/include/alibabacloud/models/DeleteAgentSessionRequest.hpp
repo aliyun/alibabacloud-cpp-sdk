@@ -94,21 +94,21 @@ namespace Models
 
 
   protected:
-    // CodeAgent 应用标识；不传时默认为 winexo
+    // The application identifier. Default value: winexo.
     shared_ptr<string> appId_ {};
-    // 平台应用 Token（控制台签发）。传入后将以 opsUserId 或 opsUserCode 指定的用户身份执行
+    // The platform application token. If provided, the operation is executed with the user identity specified by opsUserId or opsUserCode.
     shared_ptr<string> appToken_ {};
-    // CodeAgent 运行环境标识；不传时由后端读取 CodeAgent 默认环境
+    // The CodeAgent environment identifier. If not provided, the default CodeAgent environment is used.
     shared_ptr<string> env_ {};
-    // 代理用户标识值，与应用凭证配置的标识对应（winnexo_uid、source_uid 或用户属性编码）；与 opsUserId 任选其一传递，同时传递时以 opsUserId 为准
+    // The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
     shared_ptr<string> opsUserCode_ {};
-    // 代理用户标识值，与应用凭证配置的标识对应（winnexo_uid、source_uid 或用户属性编码）；与 opsUserCode 任选其一传递，同时传递时以 opsUserId 为准
+    // The proxy user ID. This parameter is used only when the application credential is configured as winnexo_uid.
     shared_ptr<string> opsUserId_ {};
-    // 要删除沙箱资源的 CodeAgent Session ID
+    // The ID of the session for which the CodeAgent sandbox resources are to be deleted.
     // 
     // This parameter is required.
     shared_ptr<string> sessionId_ {};
-    // 租户ID，公共参数，缺省时使用调用方默认租户；后端固定使用鉴权身份中的租户，调用方不能跨租户删除
+    // The tenant ID used to identify the WINNEXO tenant to which the request belongs.
     shared_ptr<string> tenantId_ {};
   };
 

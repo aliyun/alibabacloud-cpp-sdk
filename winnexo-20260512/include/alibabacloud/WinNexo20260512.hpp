@@ -1500,6 +1500,50 @@ namespace WinNexo20260512
       Models::CreateScheduledTaskResponse createScheduledTask(const Models::CreateScheduledTaskRequest &request);
 
       /**
+       * @summary Submits a follow-up question for session scan results. Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+       *
+       * @description Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+       *
+       * @param tmpReq CreateSessionScanMessageRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateSessionScanMessageResponse
+       */
+      Models::CreateSessionScanMessageResponse createSessionScanMessageWithOptions(const Models::CreateSessionScanMessageRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Submits a follow-up question for session scan results. Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+       *
+       * @description Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+       *
+       * @param request CreateSessionScanMessageRequest
+       * @return CreateSessionScanMessageResponse
+       */
+      Models::CreateSessionScanMessageResponse createSessionScanMessage(const Models::CreateSessionScanMessageRequest &request);
+
+      /**
+       * @summary Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+       *
+       * @description Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+       *
+       * @param tmpReq CreateSessionScanTaskRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateSessionScanTaskResponse
+       */
+      Models::CreateSessionScanTaskResponse createSessionScanTaskWithOptions(const Models::CreateSessionScanTaskRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+       *
+       * @description Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+       *
+       * @param request CreateSessionScanTaskRequest
+       * @return CreateSessionScanTaskResponse
+       */
+      Models::CreateSessionScanTaskResponse createSessionScanTask(const Models::CreateSessionScanTaskRequest &request);
+
+      /**
        * @summary Creates an enterprise knowledge base root directory or subdirectory in the current tenant, and configures digital employee associations and AI version summaries for standard enterprise root directories.
        *
        * @description Creating an enterprise knowledge base root directory requires the knowledge base management feature permission. Creating a subdirectory requires the management permission of the associated knowledge base. The newly added digital employee association and version summary fields are supported only for standard enterprise knowledge base root directories and cannot be submitted together with a non-null parentId. The directory creation and these configurations are atomically saved in the same operation. After the directory is created, you can use the returned directoryId to call GetKnowledgeBaseConfiguration or the intelligent index configuration API. This API does not have an idempotency key. If a timeout occurs, verify the creation result first to avoid duplicate creations.
@@ -1762,9 +1806,9 @@ namespace WinNexo20260512
       Models::DeleteAgentResponse deleteAgent(const Models::DeleteAgentRequest &request);
 
       /**
-       * @summary 删除 CodeAgent Session
+       * @summary Deletes the CodeAgent sandbox resources associated with the specified session. If the env parameter is not provided, the default CodeAgent environment is used. This operation does not delete session records or chat messages on the WINNEXO platform.
        *
-       * @description 删除指定 Session 对应的 CodeAgent 沙箱资源。该操作只清理 CodeAgent 侧资源，不删除 WINNEXO 平台会话记录或聊天消息。
+       * @description Deletes the CodeAgent sandbox resources associated with the specified session. This operation only cleans up resources on the CodeAgent side and does not delete session records or chat messages on the WINNEXO platform.
        *
        * @param request DeleteAgentSessionRequest
        * @param headers map
@@ -1774,9 +1818,9 @@ namespace WinNexo20260512
       Models::DeleteAgentSessionResponse deleteAgentSessionWithOptions(const Models::DeleteAgentSessionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 删除 CodeAgent Session
+       * @summary Deletes the CodeAgent sandbox resources associated with the specified session. If the env parameter is not provided, the default CodeAgent environment is used. This operation does not delete session records or chat messages on the WINNEXO platform.
        *
-       * @description 删除指定 Session 对应的 CodeAgent 沙箱资源。该操作只清理 CodeAgent 侧资源，不删除 WINNEXO 平台会话记录或聊天消息。
+       * @description Deletes the CodeAgent sandbox resources associated with the specified session. This operation only cleans up resources on the CodeAgent side and does not delete session records or chat messages on the WINNEXO platform.
        *
        * @param request DeleteAgentSessionRequest
        * @return DeleteAgentSessionResponse
@@ -2814,6 +2858,72 @@ namespace WinNexo20260512
       Models::GetScheduledTaskUnderstandDetailResponse getScheduledTaskUnderstandDetail(const Models::GetScheduledTaskUnderstandDetailRequest &request);
 
       /**
+       * @summary Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+       *
+       * @description Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+       *
+       * @param request GetSessionScanExecutionRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetSessionScanExecutionResponse
+       */
+      Models::GetSessionScanExecutionResponse getSessionScanExecutionWithOptions(const Models::GetSessionScanExecutionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+       *
+       * @description Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+       *
+       * @param request GetSessionScanExecutionRequest
+       * @return GetSessionScanExecutionResponse
+       */
+      Models::GetSessionScanExecutionResponse getSessionScanExecution(const Models::GetSessionScanExecutionRequest &request);
+
+      /**
+       * @summary Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+       *
+       * @description Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+       *
+       * @param request GetSessionScanResultRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetSessionScanResultResponse
+       */
+      Models::GetSessionScanResultResponse getSessionScanResultWithOptions(const Models::GetSessionScanResultRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+       *
+       * @description Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+       *
+       * @param request GetSessionScanResultRequest
+       * @return GetSessionScanResultResponse
+       */
+      Models::GetSessionScanResultResponse getSessionScanResult(const Models::GetSessionScanResultRequest &request);
+
+      /**
+       * @summary Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+       *
+       * @description Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+       *
+       * @param request GetSessionScanTaskRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetSessionScanTaskResponse
+       */
+      Models::GetSessionScanTaskResponse getSessionScanTaskWithOptions(const Models::GetSessionScanTaskRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+       *
+       * @description Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+       *
+       * @param request GetSessionScanTaskRequest
+       * @return GetSessionScanTaskResponse
+       */
+      Models::GetSessionScanTaskResponse getSessionScanTask(const Models::GetSessionScanTaskRequest &request);
+
+      /**
        * @summary Retrieves the details of a skill.
        *
        * @description ## Request description
@@ -3472,6 +3582,28 @@ namespace WinNexo20260512
       Models::ListAdminKnowledgeBasesResponse listAdminKnowledgeBases(const Models::ListAdminKnowledgeBasesRequest &request);
 
       /**
+       * @summary Queries the list of application connections for a digital worker.
+       *
+       * @description Queries the enterprise public connections visible to the current user and the connections bound to a specified digital worker. Query separately for multiple workers. After selecting an available connection, send the connection code and the applicable environment identifier with the message.
+       *
+       * @param request ListAgentConnectionsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAgentConnectionsResponse
+       */
+      Models::ListAgentConnectionsResponse listAgentConnectionsWithOptions(const Models::ListAgentConnectionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the list of application connections for a digital worker.
+       *
+       * @description Queries the enterprise public connections visible to the current user and the connections bound to a specified digital worker. Query separately for multiple workers. After selecting an available connection, send the connection code and the applicable environment identifier with the message.
+       *
+       * @param request ListAgentConnectionsRequest
+       * @return ListAgentConnectionsResponse
+       */
+      Models::ListAgentConnectionsResponse listAgentConnections(const Models::ListAgentConnectionsRequest &request);
+
+      /**
        * @summary Queries all digital employees of a tenant.
        *
        * @description Queries all digital employees of a tenant, including deactivated ones.
@@ -3672,6 +3804,28 @@ namespace WinNexo20260512
        * @return ListAuthorizedUsersResponse
        */
       Models::ListAuthorizedUsersResponse listAuthorizedUsers(const Models::ListAuthorizedUsersRequest &request);
+
+      /**
+       * @summary Queries available business actions.
+       *
+       * @description Queries published business actions visible to the current user. Supports joint matching with multiple digital employees, where matched items take priority. This query does not execute actions. After an action is selected, the action ID, published version, and name are sent along with the chat message.
+       *
+       * @param tmpReq ListAvailableBusinessActionsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAvailableBusinessActionsResponse
+       */
+      Models::ListAvailableBusinessActionsResponse listAvailableBusinessActionsWithOptions(const Models::ListAvailableBusinessActionsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries available business actions.
+       *
+       * @description Queries published business actions visible to the current user. Supports joint matching with multiple digital employees, where matched items take priority. This query does not execute actions. After an action is selected, the action ID, published version, and name are sent along with the chat message.
+       *
+       * @param request ListAvailableBusinessActionsRequest
+       * @return ListAvailableBusinessActionsResponse
+       */
+      Models::ListAvailableBusinessActionsResponse listAvailableBusinessActions(const Models::ListAvailableBusinessActionsRequest &request);
 
       /**
        * @summary Enumerates the available organization synchronization configurations.
@@ -4072,9 +4226,9 @@ namespace WinNexo20260512
       Models::ListKnowledgeBaseSourcesByObjectResponse listKnowledgeBaseSourcesByObject(const Models::ListKnowledgeBaseSourcesByObjectRequest &request);
 
       /**
-       * @summary 分页查询可管理的数字员工
+       * @summary Performs a paging query of the digital employees that the current caller is authorized to manage. The caller must have view permissions. This operation supports filtering by keyword, activation status, and graph, and calculates the total count based on the authorization scope and filter conditions.
        *
-       * @description 查询当前调用者有权管理的数字员工。支持按关键词、启停状态和图谱筛选，并按技术名及数字员工 ID 排序。可选字段的 null 按省略处理，分页沿用默认值。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+       * @description Queries the digital employees that the current caller is authorized to manage. This operation supports filtering by keyword, activation status, and graph, and sorts the results by technical name and digital employee ID. Null values for optional fields are treated as omitted, and pagination uses default values. The caller must be a valid member of the current tenant. Otherwise, the ERR.Robject.Auth.PermissionDenied error is returned.
        *
        * @param request ListManagedAgentsRequest
        * @param headers map
@@ -4084,9 +4238,9 @@ namespace WinNexo20260512
       Models::ListManagedAgentsResponse listManagedAgentsWithOptions(const Models::ListManagedAgentsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 分页查询可管理的数字员工
+       * @summary Performs a paging query of the digital employees that the current caller is authorized to manage. The caller must have view permissions. This operation supports filtering by keyword, activation status, and graph, and calculates the total count based on the authorization scope and filter conditions.
        *
-       * @description 查询当前调用者有权管理的数字员工。支持按关键词、启停状态和图谱筛选，并按技术名及数字员工 ID 排序。可选字段的 null 按省略处理，分页沿用默认值。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+       * @description Queries the digital employees that the current caller is authorized to manage. This operation supports filtering by keyword, activation status, and graph, and sorts the results by technical name and digital employee ID. Null values for optional fields are treated as omitted, and pagination uses default values. The caller must be a valid member of the current tenant. Otherwise, the ERR.Robject.Auth.PermissionDenied error is returned.
        *
        * @param request ListManagedAgentsRequest
        * @return ListManagedAgentsResponse
@@ -4276,6 +4430,72 @@ namespace WinNexo20260512
        * @return ListScheduledTasksResponse
        */
       Models::ListScheduledTasksResponse listScheduledTasks(const Models::ListScheduledTasksRequest &request);
+
+      /**
+       * @summary Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+       *
+       * @description Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+       *
+       * @param request ListSessionScanExecutionsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListSessionScanExecutionsResponse
+       */
+      Models::ListSessionScanExecutionsResponse listSessionScanExecutionsWithOptions(const Models::ListSessionScanExecutionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+       *
+       * @description Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+       *
+       * @param request ListSessionScanExecutionsRequest
+       * @return ListSessionScanExecutionsResponse
+       */
+      Models::ListSessionScanExecutionsResponse listSessionScanExecutions(const Models::ListSessionScanExecutionsRequest &request);
+
+      /**
+       * @summary Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+       *
+       * @description Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+       *
+       * @param request ListSessionScanMessagesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListSessionScanMessagesResponse
+       */
+      Models::ListSessionScanMessagesResponse listSessionScanMessagesWithOptions(const Models::ListSessionScanMessagesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+       *
+       * @description Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+       *
+       * @param request ListSessionScanMessagesRequest
+       * @return ListSessionScanMessagesResponse
+       */
+      Models::ListSessionScanMessagesResponse listSessionScanMessages(const Models::ListSessionScanMessagesRequest &request);
+
+      /**
+       * @summary Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+       *
+       * @description Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+       *
+       * @param request ListSessionScanTasksRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListSessionScanTasksResponse
+       */
+      Models::ListSessionScanTasksResponse listSessionScanTasksWithOptions(const Models::ListSessionScanTasksRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+       *
+       * @description Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+       *
+       * @param request ListSessionScanTasksRequest
+       * @return ListSessionScanTasksResponse
+       */
+      Models::ListSessionScanTasksResponse listSessionScanTasks(const Models::ListSessionScanTasksRequest &request);
 
       /**
        * @summary Lists the skills visible to the current tenant.
@@ -5964,6 +6184,28 @@ namespace WinNexo20260512
       Models::RevokeAgentUsersResponse revokeAgentUsers(const Models::RevokeAgentUsersRequest &request);
 
       /**
+       * @summary Performs an asynchronous commit for a scan with the current configuration and returns an execute ID to query the progress.
+       *
+       * @description Performs an asynchronous commit for a scan with the current configuration. You can use the returned execute ID to query the progress.
+       *
+       * @param request RunSessionScanTaskRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return RunSessionScanTaskResponse
+       */
+      Models::RunSessionScanTaskResponse runSessionScanTaskWithOptions(const Models::RunSessionScanTaskRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs an asynchronous commit for a scan with the current configuration and returns an execute ID to query the progress.
+       *
+       * @description Performs an asynchronous commit for a scan with the current configuration. You can use the returned execute ID to query the progress.
+       *
+       * @param request RunSessionScanTaskRequest
+       * @return RunSessionScanTaskResponse
+       */
+      Models::RunSessionScanTaskResponse runSessionScanTask(const Models::RunSessionScanTaskRequest &request);
+
+      /**
        * @summary Triggers the asynchronous execution of a skill and immediately returns the run ID.
        *
        * @description ## Request description
@@ -7086,6 +7328,28 @@ namespace WinNexo20260512
        * @return UpdateScheduledTaskResponse
        */
       Models::UpdateScheduledTaskResponse updateScheduledTask(const Models::UpdateScheduledTaskRequest &request);
+
+      /**
+       * @summary Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+       *
+       * @description Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+       *
+       * @param tmpReq UpdateSessionScanTaskRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateSessionScanTaskResponse
+       */
+      Models::UpdateSessionScanTaskResponse updateSessionScanTaskWithOptions(const Models::UpdateSessionScanTaskRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+       *
+       * @description Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+       *
+       * @param request UpdateSessionScanTaskRequest
+       * @return UpdateSessionScanTaskResponse
+       */
+      Models::UpdateSessionScanTaskResponse updateSessionScanTask(const Models::UpdateSessionScanTaskRequest &request);
 
       /**
        * @summary Updates the sharing status, scope, or output link.
