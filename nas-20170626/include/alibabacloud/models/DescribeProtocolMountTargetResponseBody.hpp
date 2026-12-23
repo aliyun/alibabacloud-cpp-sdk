@@ -42,6 +42,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Description, description_);
         DARABONBA_PTR_TO_JSON(ExportId, exportId_);
         DARABONBA_PTR_TO_JSON(FsetId, fsetId_);
+        DARABONBA_PTR_TO_JSON(MountTargetType, mountTargetType_);
         DARABONBA_PTR_TO_JSON(Path, path_);
         DARABONBA_PTR_TO_JSON(ProtocolMountTargetDomain, protocolMountTargetDomain_);
         DARABONBA_PTR_TO_JSON(ProtocolServiceId, protocolServiceId_);
@@ -57,6 +58,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Description, description_);
         DARABONBA_PTR_FROM_JSON(ExportId, exportId_);
         DARABONBA_PTR_FROM_JSON(FsetId, fsetId_);
+        DARABONBA_PTR_FROM_JSON(MountTargetType, mountTargetType_);
         DARABONBA_PTR_FROM_JSON(Path, path_);
         DARABONBA_PTR_FROM_JSON(ProtocolMountTargetDomain, protocolMountTargetDomain_);
         DARABONBA_PTR_FROM_JSON(ProtocolServiceId, protocolServiceId_);
@@ -78,9 +80,9 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->accessGroupName_ == nullptr
-        && this->createTime_ == nullptr && this->description_ == nullptr && this->exportId_ == nullptr && this->fsetId_ == nullptr && this->path_ == nullptr
-        && this->protocolMountTargetDomain_ == nullptr && this->protocolServiceId_ == nullptr && this->protocolType_ == nullptr && this->status_ == nullptr && this->vSwitchId_ == nullptr
-        && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr; };
+        && this->createTime_ == nullptr && this->description_ == nullptr && this->exportId_ == nullptr && this->fsetId_ == nullptr && this->mountTargetType_ == nullptr
+        && this->path_ == nullptr && this->protocolMountTargetDomain_ == nullptr && this->protocolServiceId_ == nullptr && this->protocolType_ == nullptr && this->status_ == nullptr
+        && this->vSwitchId_ == nullptr && this->vSwitchIds_ == nullptr && this->vpcId_ == nullptr; };
       // accessGroupName Field Functions 
       bool hasAccessGroupName() const { return this->accessGroupName_ != nullptr;};
       void deleteAccessGroupName() { this->accessGroupName_ = nullptr;};
@@ -114,6 +116,13 @@ namespace Models
       void deleteFsetId() { this->fsetId_ = nullptr;};
       inline string getFsetId() const { DARABONBA_PTR_GET_DEFAULT(fsetId_, "") };
       inline ProtocolMountTargets& setFsetId(string fsetId) { DARABONBA_PTR_SET_VALUE(fsetId_, fsetId) };
+
+
+      // mountTargetType Field Functions 
+      bool hasMountTargetType() const { return this->mountTargetType_ != nullptr;};
+      void deleteMountTargetType() { this->mountTargetType_ = nullptr;};
+      inline string getMountTargetType() const { DARABONBA_PTR_GET_DEFAULT(mountTargetType_, "") };
+      inline ProtocolMountTargets& setMountTargetType(string mountTargetType) { DARABONBA_PTR_SET_VALUE(mountTargetType_, mountTargetType) };
 
 
       // path Field Functions 
@@ -185,6 +194,8 @@ namespace Models
       shared_ptr<string> exportId_ {};
       // The fileset ID of the protocol service export directory.
       shared_ptr<string> fsetId_ {};
+      // The mount target type. Valid values: CPFS-NFS and NFS.
+      shared_ptr<string> mountTargetType_ {};
       // The exported directory of the protocol service.
       shared_ptr<string> path_ {};
       // The domain name of the protocol service export directory.
