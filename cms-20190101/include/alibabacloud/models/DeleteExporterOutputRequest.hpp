@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The destination name of the configuration.
+    // The name of the monitoring data export destination to delete.
     // 
     // This parameter is required.
     shared_ptr<string> destName_ {};

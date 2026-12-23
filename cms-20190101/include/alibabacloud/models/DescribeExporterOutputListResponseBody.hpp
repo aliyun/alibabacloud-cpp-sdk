@@ -256,22 +256,18 @@ namespace Models
 
 
   protected:
-    // The status code.
-    // 
-    // > A status code of 200 indicates success. Other values indicate failure.
+    // The status code returned by the operation. `200` indicates that the request is successful.
     shared_ptr<string> code_ {};
     shared_ptr<DescribeExporterOutputListResponseBody::Datapoints> datapoints_ {};
-    // The error message.
+    // The message returned by the operation. If the request fails, this field indicates the cause of the error.
     shared_ptr<string> message_ {};
-    // The current page number.
+    // The page number of the returned result.
     shared_ptr<int32_t> pageNumber_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:  
-    // - `true`: The call was successful.
-    // - `false`: The call failed.
+    // Indicates whether the request is successful. `true` indicates success, and `false` indicates failure.
     shared_ptr<bool> success_ {};
-    // The total number of entries.
+    // The total number of export configurations that meet the query conditions.
     shared_ptr<int32_t> total_ {};
   };
 

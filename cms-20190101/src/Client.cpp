@@ -1932,7 +1932,7 @@ DeleteExporterOutputResponse Client::deleteExporterOutput(const DeleteExporterOu
 /**
  * @deprecated OpenAPI DeleteExporterRule is deprecated
  *
- * @summary exporterrule
+ * @summary Invokes the DeleteExporterRule API operation to delete export rules.
  *
  * @param request DeleteExporterRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1965,7 +1965,7 @@ DeleteExporterRuleResponse Client::deleteExporterRuleWithOptions(const DeleteExp
 /**
  * @deprecated OpenAPI DeleteExporterRule is deprecated
  *
- * @summary exporterrule
+ * @summary Invokes the DeleteExporterRule API operation to delete export rules.
  *
  * @param request DeleteExporterRuleRequest
  * @return DeleteExporterRuleResponse
@@ -8915,7 +8915,9 @@ PutEventRuleTargetsResponse Client::putEventRuleTargets(const PutEventRuleTarget
 /**
  * @deprecated OpenAPI PutExporterOutput is deprecated
  *
- * @summary exporter
+ * @summary Creates or modifies a monitoring data export configuration.
+ *
+ * @description > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
  *
  * @param request PutExporterOutputRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8960,7 +8962,9 @@ PutExporterOutputResponse Client::putExporterOutputWithOptions(const PutExporter
 /**
  * @deprecated OpenAPI PutExporterOutput is deprecated
  *
- * @summary exporter
+ * @summary Creates or modifies a monitoring data export configuration.
+ *
+ * @description > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
  *
  * @param request PutExporterOutputRequest
  * @return PutExporterOutputResponse

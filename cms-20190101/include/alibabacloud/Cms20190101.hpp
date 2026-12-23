@@ -655,7 +655,7 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI DeleteExporterRule is deprecated
        *
-       * @summary exporterrule
+       * @summary Invokes the DeleteExporterRule API operation to delete export rules.
        *
        * @param request DeleteExporterRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -666,7 +666,7 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI DeleteExporterRule is deprecated
        *
-       * @summary exporterrule
+       * @summary Invokes the DeleteExporterRule API operation to delete export rules.
        *
        * @param request DeleteExporterRuleRequest
        * @return DeleteExporterRuleResponse
@@ -3032,7 +3032,9 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI PutExporterOutput is deprecated
        *
-       * @summary exporter
+       * @summary Creates or modifies a monitoring data export configuration.
+       *
+       * @description > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
        *
        * @param request PutExporterOutputRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3043,7 +3045,9 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI PutExporterOutput is deprecated
        *
-       * @summary exporter
+       * @summary Creates or modifies a monitoring data export configuration.
+       *
+       * @description > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
        *
        * @param request PutExporterOutputRequest
        * @return PutExporterOutputResponse

@@ -66,17 +66,13 @@ namespace Models
 
 
   protected:
-    // The status code.
-    // 
-    // > A status code of 200 indicates success, and other values indicate failure.
+    // The business status code. A value of `200` indicates that the deletion was successful, and other values indicate failure.
     shared_ptr<string> code_ {};
-    // The returned message.
+    // The processing result message returned by the API.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:  
-    // - `true`: The call was successful.
-    // - `false`: The call failed.
+    // Indicates whether the deletion was successful. A value of `true` indicates success, and a value of `false` indicates failure.
     shared_ptr<bool> success_ {};
   };
 
