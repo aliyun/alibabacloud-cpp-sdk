@@ -172,9 +172,9 @@ namespace Models
 
 
       protected:
-        // The frames that violate content policies.
+        // The frames that contain violations.
         shared_ptr<vector<Frames::BlockFrames>> blockFrames_ {};
-        // The total number of frames that were moderated.
+        // The total number of detected frames.
         shared_ptr<int32_t> totalCount_ {};
       };
 
@@ -215,17 +215,17 @@ namespace Models
     protected:
       // The list of categories.
       shared_ptr<vector<string>> categories_ {};
-      // The frame information for video or animated image moderation.
+      // The information about the frames detected in videos and animated images.
       shared_ptr<ModerationResult::Frames> frames_ {};
       // The recommended action. Valid values:
       // 
-      // - pass: The image is normal. No further action is required.
+      // - pass: The image is normal and no further action is required.
       // 
-      // - review: The moderation result is uncertain. Manual review is required.
+      // - review: The moderation result is uncertain and manual review is required.
       // 
-      // - block: The image violates content policies. Further action is recommended, such as deleting or restricting the image.
+      // - block: The image contains violations and further actions such as deletion or restriction are recommended.
       shared_ptr<string> suggestion_ {};
-      // The storage location of the OSS file. The address follows the format oss://${bucketname}/${objectname}, where bucketname is the name of an OSS bucket in the same region as the current project, and objectname is the file path.
+      // The storage location of the OSS file. The address format of the storage location is oss://${bucketname}/${objectname}, where bucketname is the name of the OSS bucket that resides in the same region as the current project, and objectname is the file path.
       shared_ptr<string> URI_ {};
     };
 
@@ -322,29 +322,29 @@ namespace Models
   protected:
     // The error code of the task.
     shared_ptr<string> code_ {};
-    // The end time of the task. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+    // The end time of the task. The time is in the ISO 8601 UTC format with millisecond precision.
     shared_ptr<string> endTime_ {};
-    // The event ID.
+    // The ID of the event.
     shared_ptr<string> eventId_ {};
     // The error message of the task.
     shared_ptr<string> message_ {};
-    // The content moderation result.
+    // The moderation result.
     shared_ptr<GetImageModerationResultResponseBody::ModerationResult> moderationResult_ {};
-    // The project name.
+    // The name of the project.
     shared_ptr<string> projectName_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The start time of the task. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+    // The start time of the task. The time is in the ISO 8601 UTC format with millisecond precision.
     shared_ptr<string> startTime_ {};
     // The running status of the task. Valid values:
     // 
     // - Running: The task is running.
-    // - Succeeded: The task is completed successfully.
-    // - Failed: The task failed.
+    // - Succeeded: The task is completed and successful.
+    // - Failed: The task is completed and failed.
     shared_ptr<string> status_ {};
-    // The task ID.
+    // The ID of the task.
     shared_ptr<string> taskId_ {};
-    // The task type.
+    // The type of the task.
     shared_ptr<string> taskType_ {};
     // The custom user data.
     shared_ptr<string> userData_ {};

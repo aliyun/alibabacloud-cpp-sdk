@@ -57,18 +57,18 @@ namespace Models
 
 
   protected:
-    // The UID of the account.
+    // The account UID.
     // 
     // This parameter is required.
     shared_ptr<string> ownerId_ {};
-    // The role.
+    // The authorized role.
     // 
     // This parameter is required.
     shared_ptr<string> role_ {};
-    // The type of the account. Valid values:
+    // The account type. Valid values:
     // 
-    // *   user: Alibaba Cloud account.
-    // *   service: Alibaba Cloud service.
+    // - user: Alibaba Cloud account
+    // - service: Alibaba Cloud service
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

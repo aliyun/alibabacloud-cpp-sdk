@@ -147,9 +147,9 @@ namespace Models
         protected:
           // The violation label.
           shared_ptr<string> label_ {};
-          // The offset of the frame.
+          // The frame offset.
           shared_ptr<int32_t> offset_ {};
-          // The confidence score of the violation.
+          // The confidence level of the violation.
           shared_ptr<double> rate_ {};
         };
 
@@ -172,9 +172,9 @@ namespace Models
 
 
       protected:
-        // The frames that contain violations.
+        // The non-compliant frames.
         shared_ptr<vector<Frames::BlockFrames>> blockFrames_ {};
-        // The total number of frames inspected.
+        // The total number of detected frames.
         shared_ptr<int32_t> totalCount_ {};
       };
 
@@ -215,15 +215,15 @@ namespace Models
     protected:
       // The category list.
       shared_ptr<vector<string>> categories_ {};
-      // The frame-related information for video and animated image moderation.
+      // The information about the frames detected in the video or animated image.
       shared_ptr<ModerationResult::Frames> frames_ {};
-      // The moderation result suggestion. Valid values:
+      // The moderation suggestion. Valid values:
       // 
-      // - **block**: Violation detected.
-      // - **review**: Suspected violation.
-      // - **pass**: Passed.
+      // - **block**: Non-compliant.
+      // - **review**: Suspected.
+      // - **pass**: Compliant.
       shared_ptr<string> suggestion_ {};
-      // The file URI. The storage address of the OSS file. The address follows the format `oss://${bucketname}/${objectname}`, where `bucketname` is the name of an OSS bucket in the same region as the current project, and `objectname` is the file path.
+      // The file URI. The storage address of the OSS file. The address format is `oss://${bucketname}/${objectname}`, where `bucketname` is the name of the OSS bucket that resides in the same region as the current project, and `objectname` is the file path.
       shared_ptr<string> URI_ {};
     };
 
@@ -320,19 +320,19 @@ namespace Models
   protected:
     // The task error code.
     shared_ptr<string> code_ {};
-    // The time when the task ended. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+    // The task end time. Format: ISO 8601 UTC timestamp (millisecond precision).
     shared_ptr<string> endTime_ {};
     // The event ID.
     shared_ptr<string> eventId_ {};
     // The task error message.
     shared_ptr<string> message_ {};
-    // The content moderation details.
+    // The moderation details.
     shared_ptr<GetVideoModerationResultResponseBody::ModerationResult> moderationResult_ {};
     // The project name.
     shared_ptr<string> projectName_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The time when the task started. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+    // The task start time. Format: ISO 8601 UTC timestamp (millisecond precision).
     shared_ptr<string> startTime_ {};
     // The task status. Valid values:
     // 
@@ -344,7 +344,7 @@ namespace Models
     shared_ptr<string> taskId_ {};
     // The task type.
     shared_ptr<string> taskType_ {};
-    // The custom user data.
+    // The user-defined data.
     shared_ptr<string> userData_ {};
   };
 

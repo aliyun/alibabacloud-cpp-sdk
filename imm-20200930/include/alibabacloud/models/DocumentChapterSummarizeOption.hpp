@@ -57,11 +57,8 @@ namespace Models
 
 
   protected:
-    // The number of section-by-section summaries. If neither Marker nor Index is specified, the entire article is summarized by default. Marker and Index must either both be specified or both be omitted.
     shared_ptr<int32_t> limit_ {};
-    // The start position for section-by-section summarization.
     shared_ptr<int32_t> marker_ {};
-    // The version of section-by-section summarization.
     shared_ptr<string> version_ {};
   };
 

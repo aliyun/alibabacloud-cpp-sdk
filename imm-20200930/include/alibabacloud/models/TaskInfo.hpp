@@ -134,29 +134,31 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The end time of the task.
+    // The task end time.
     shared_ptr<string> endTime_ {};
     // The error message.
     shared_ptr<string> message_ {};
-    // The progress of the task.
+    // The task progress.
     shared_ptr<int32_t> progress_ {};
-    // The start time of the task.
+    // The task start time.
     shared_ptr<string> startTime_ {};
-    // The status of the task. Valid values:
+    // The task running status. Valid values:
     // 
-    // *   Running: The task is running.
-    // *   Succeeded: The task is successful.
-    // *   Failed: The task failed.
+    // - Running: The task is running.
+    // 
+    // - Succeeded: The task succeeded.
+    // 
+    // - Failed: The task failed.
     shared_ptr<string> status_ {};
-    // The tags of the task. You can search for tasks by tag.
+    // The tag information of the task, used to search for tasks by tag.
     Darabonba::Json tags_ {};
-    // The ID of the task.
+    // The task ID.
     shared_ptr<string> taskId_ {};
-    // The parameter definition in the JSON string format. For more information, see the Request parameters section of the topic about an asynchronous processing task.
+    // The format is a JSON string. The content refers to the request parameter definitions for various data processing asynchronous nodes.
     shared_ptr<string> taskRequestDefinition_ {};
-    // The type of the task.
+    // The task type.
     shared_ptr<string> taskType_ {};
-    // The custom user data.
+    // The user-defined data.
     shared_ptr<string> userData_ {};
   };
 

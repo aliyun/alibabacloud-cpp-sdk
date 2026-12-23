@@ -51,9 +51,7 @@ namespace Models
 
 
   protected:
-    // The definition of the function that can be called by the AI assistant.
     shared_ptr<FunctionCall> function_ {};
-    // The type of the tool.
     shared_ptr<string> type_ {};
   };
 

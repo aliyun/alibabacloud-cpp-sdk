@@ -60,11 +60,8 @@ namespace Models
 
 
   protected:
-    // Specifies whether to extract the chapter-level summary of the article.
     shared_ptr<bool> chapterSummarize_ {};
-    // The chapter-level summary options for the article.
     shared_ptr<DocumentChapterSummarizeOption> chapterSummarizeOption_ {};
-    // Specifies whether to extract the article summary.
     shared_ptr<bool> summarize_ {};
   };
 

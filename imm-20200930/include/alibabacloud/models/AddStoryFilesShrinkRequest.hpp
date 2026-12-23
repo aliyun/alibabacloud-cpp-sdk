@@ -66,19 +66,19 @@ namespace Models
 
 
   protected:
-    // The name of the dataset.
+    // The dataset name.
     // 
     // This parameter is required.
     shared_ptr<string> datasetName_ {};
-    // The objects that you want to add.
+    // The list of files to add.
     // 
     // This parameter is required.
     shared_ptr<string> filesShrink_ {};
-    // The ID of the story.
+    // The story ID.
     // 
     // This parameter is required.
     shared_ptr<string> objectId_ {};
-    // The name of the project.
+    // The project name.
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};

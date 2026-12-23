@@ -48,12 +48,13 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the text contains anomalies. Valid values:
+    // Indicates whether the text content is compliant. Valid values:
     // 
-    // *   pass: the text does not contain anomalies.
-    // *   block: the text contains anomalies.
+    // - pass: Compliant.
+    // 
+    // - block: Non-compliant.
     shared_ptr<string> suggestion_ {};
   };
 

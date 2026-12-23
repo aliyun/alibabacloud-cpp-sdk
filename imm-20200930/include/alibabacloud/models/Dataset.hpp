@@ -171,35 +171,35 @@ namespace Models
 
 
   protected:
-    // The number of OSS buckets currently bound to the dataset.
+    // The current number of OSS buckets bound to the dataset.
     shared_ptr<int64_t> bindCount_ {};
     // The timestamp when the dataset was created, in RFC3339Nano format.
     shared_ptr<string> createTime_ {};
-    // The maximum number of bindings allowed for each dataset.
+    // The maximum number of bindings for each dataset.
     shared_ptr<int64_t> datasetMaxBindCount_ {};
-    // The maximum number of metadata entities allowed in the dataset.
+    // The maximum number of metadata entities in the dataset.
     shared_ptr<int64_t> datasetMaxEntityCount_ {};
-    // The maximum number of files allowed in the dataset.
+    // The maximum number of files in the dataset.
     shared_ptr<int64_t> datasetMaxFileCount_ {};
-    // The maximum number of metadata relationships allowed in the dataset.
+    // The maximum number of metadata relations in the dataset.
     shared_ptr<int64_t> datasetMaxRelationCount_ {};
-    // The maximum total file size allowed in the dataset, in bytes.
+    // The maximum total size of files in the dataset, in bytes.
     shared_ptr<int64_t> datasetMaxTotalFileSize_ {};
-    // The dataset name.
+    // The name of the dataset.
     shared_ptr<string> datasetName_ {};
     // The description of the dataset.
     shared_ptr<string> description_ {};
     // The current number of files in the dataset.
     shared_ptr<int64_t> fileCount_ {};
-    // The project name.
+    // The name of the project.
     shared_ptr<string> projectName_ {};
-    // The workflow template ID.
+    // The ID of the workflow template.
     shared_ptr<string> templateId_ {};
-    // The total file size in the dataset, in bytes.
+    // The total size of files in the dataset, in bytes.
     shared_ptr<int64_t> totalFileSize_ {};
-    // The timestamp when the dataset was last modified, in RFC3339Nano format.
+    // The timestamp when the dataset was last updated, in RFC3339Nano format.
     // 
-    // >If the dataset has not been updated since it was created, this timestamp is the same as the creation timestamp.
+    // >After a dataset is created, if the dataset has not been updated, the update timestamp is the same as the creation timestamp.
     shared_ptr<string> updateTime_ {};
     // The custom parameters.
     shared_ptr<vector<WorkflowParameter>> workflowParameters_ {};

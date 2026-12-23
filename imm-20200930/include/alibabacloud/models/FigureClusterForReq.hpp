@@ -161,7 +161,7 @@ namespace Models
     shared_ptr<string> customId_ {};
     // A key-value map of custom labels that can be used to search for the figure cluster.
     Darabonba::Json customLabels_ {};
-    // The metadata lock version. This parameter enables optimistic locking to prevent conflicting updates during high concurrency. To ensure data consistency, pass the current MetaLockVersion value when updating a figure cluster. You can retrieve this value from a Get or List operation. The service proceeds with the update only if the provided version matches the system\\"s current version. The initial value is 0 and is incremented by 1 after each successful update.
+    // The metadata lock version. This parameter enables optimistic locking to prevent conflicting updates during high concurrency. To ensure data consistency, pass the current MetaLockVersion value when updating a figure cluster. You can retrieve this value from a Get or List operation. The service proceeds with the update only if the provided version matches the system\"s current version. The initial value is 0 and is incremented by 1 after each successful update.
     shared_ptr<int64_t> metaLockVersion_ {};
     // The cluster name.
     shared_ptr<string> name_ {};

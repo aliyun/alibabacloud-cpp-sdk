@@ -112,23 +112,14 @@ namespace Models
 
 
   protected:
-    // AppDescription
     shared_ptr<string> appDescription_ {};
-    // AppId
     shared_ptr<string> appId_ {};
-    // AppKey
     shared_ptr<string> appKey_ {};
-    // AppName
     shared_ptr<string> appName_ {};
-    // AppRegion
     shared_ptr<int64_t> appRegion_ {};
-    // AppType
     shared_ptr<int64_t> appType_ {};
-    // EnglishName
     shared_ptr<string> englishName_ {};
-    // OwnerId
     shared_ptr<string> ownerId_ {};
-    // PackageName
     shared_ptr<string> packageName_ {};
   };
 

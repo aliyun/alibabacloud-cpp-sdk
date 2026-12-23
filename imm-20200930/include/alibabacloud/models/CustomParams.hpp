@@ -52,9 +52,7 @@ namespace Models
 
 
   protected:
-    // The name of the parameter.
     shared_ptr<string> name_ {};
-    // The properties.
     shared_ptr<vector<Property>> properties_ {};
   };
 

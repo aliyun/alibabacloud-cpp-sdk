@@ -119,23 +119,14 @@ namespace Models
 
 
   protected:
-    // The ID of the algorithm definition.
     shared_ptr<string> algorithmDefinitionId_ {};
-    // The creation time.
     shared_ptr<string> createTime_ {};
-    // Custom labels.
     shared_ptr<vector<map<string, string>>> customLabels_ {};
-    // The description.
     shared_ptr<string> description_ {};
-    // The name of the algorithm.
     shared_ptr<string> name_ {};
-    // The ID of the Alibaba Cloud account.
     shared_ptr<string> ownerId_ {};
-    // The name of the project.
     shared_ptr<string> projectName_ {};
-    // The model training parameters.
     shared_ptr<TrainingSpecification> trainingSpecification_ {};
-    // The update time.
     shared_ptr<string> updateTime_ {};
   };
 

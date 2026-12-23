@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The batch processing task ID.
+    // The ID of the batch task.
     shared_ptr<string> id_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

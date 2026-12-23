@@ -71,13 +71,9 @@ namespace Models
 
 
   protected:
-    // The array of URIs for the reference files.
     shared_ptr<vector<string>> baseURIs_ {};
-    // The keywords.
     shared_ptr<vector<string>> keywords_ {};
-    // The rule type.
     shared_ptr<string> ruleType_ {};
-    // The sensitivity.
     shared_ptr<float> sensitivity_ {};
   };
 

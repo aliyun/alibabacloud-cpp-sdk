@@ -61,7 +61,9 @@ namespace Models
 
 
   protected:
+    // The video synopsis.
     shared_ptr<string> caption_ {};
+    // The detailed description of the video content.
     shared_ptr<string> description_ {};
     // The multilingual video information content.
     shared_ptr<map<string, MultilingualContentEntry>> multilingualContent_ {};

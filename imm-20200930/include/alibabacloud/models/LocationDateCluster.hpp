@@ -127,33 +127,25 @@ namespace Models
 
 
   protected:
-    // The addresses.
+    // The list of addresses in the group.
     shared_ptr<vector<Address>> addresses_ {};
-    // The time when the spatiotemporal cluster was created.
+    // The creation time of the group.
     shared_ptr<string> createTime_ {};
     // The custom ID.
     shared_ptr<string> customId_ {};
     // The custom labels.
     Darabonba::Json customLabels_ {};
-    // The end time of the spatiotemporal cluster.
+    // The end time of the group.
     shared_ptr<string> locationDateClusterEndTime_ {};
-    // The administrative level of the spatiotemporal cluster.
-    // 
-    // Enumerated values:
-    // 
-    // *   country
-    // *   province
-    // *   city
-    // *   district
-    // *   township
+    // The administrative level of the group.
     shared_ptr<string> locationDateClusterLevel_ {};
-    // The start time of the spatiotemporal cluster.
+    // The start time of the group.
     shared_ptr<string> locationDateClusterStartTime_ {};
-    // The cluster ID.
+    // The ID of the group.
     shared_ptr<string> objectId_ {};
-    // The custom title.
+    // The user-defined title.
     shared_ptr<string> title_ {};
-    // The time when the spatiotemporal cluster was updated.
+    // The update time of the group.
     shared_ptr<string> updateTime_ {};
   };
 

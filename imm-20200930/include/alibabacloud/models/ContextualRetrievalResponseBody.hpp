@@ -52,9 +52,9 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The list of retrieved files. The document-related structural content is included in File.Elements.
+    // The list of retrieved files. The structural content related to the document is included in File.Elements.
     shared_ptr<vector<File>> results_ {};
   };
 

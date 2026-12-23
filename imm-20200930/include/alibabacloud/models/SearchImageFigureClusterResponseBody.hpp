@@ -82,11 +82,11 @@ namespace Models
 
 
     protected:
-      // The bounding box of the face.
+      // The face bounding box information.
       shared_ptr<Boundary> boundary_ {};
-      // The ID of the face cluster that contains faces similar to the face within the bounding box.
+      // The ID of the face cluster that contains faces similar to the face in the bounding box.
       shared_ptr<string> clusterId_ {};
-      // The similarity between the face within the bounding box and the face cluster. Valid value: 0 to 1.
+      // The similarity between the face and the selected face cluster. A larger value indicates a higher similarity. Valid values: 0 to 1.
       shared_ptr<float> similarity_ {};
     };
 
@@ -109,7 +109,7 @@ namespace Models
 
 
   protected:
-    // The face clusters.
+    // The array of face clusters.
     shared_ptr<vector<SearchImageFigureClusterResponseBody::Clusters>> clusters_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

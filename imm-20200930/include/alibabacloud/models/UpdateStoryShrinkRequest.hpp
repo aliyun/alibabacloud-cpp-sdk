@@ -94,11 +94,11 @@ namespace Models
 
 
   protected:
-    // The cover image of the story.
+    // The cover image.
     shared_ptr<string> coverShrink_ {};
     // The custom ID.
     shared_ptr<string> customId_ {};
-    // The custom tags. You can specify up to 100 custom tags.
+    // The custom labels. A maximum of 100 custom labels are supported.
     shared_ptr<string> customLabelsShrink_ {};
     // The name of the dataset.
     // 

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The end time.
+    // end time
     shared_ptr<string> end_ {};
-    // The start time.
+    // start time
     shared_ptr<string> start_ {};
   };
 

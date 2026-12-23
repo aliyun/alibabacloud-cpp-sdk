@@ -64,9 +64,9 @@ namespace Models
 
 
     protected:
-      // The URI of the object.
+      // The storage location of the file.
       // 
-      // Specify the OSS URI in the oss://${Bucket}/${Object} format, where `${Bucket}` is the name of the bucket in the same region as the current project and `${Object}` is the path of the object with the extension included.
+      // The OSS address format is oss://${Bucket}/${Object}, where `${Bucket}` is the name of the OSS bucket that resides in the same area as the current project, and `${Object}` is the full path of the file including the file name extension.
       shared_ptr<string> URI_ {};
     };
 
@@ -103,19 +103,19 @@ namespace Models
 
 
   protected:
-    // The name of the dataset.
+    // The dataset name.
     // 
     // This parameter is required.
     shared_ptr<string> datasetName_ {};
-    // The objects that you want to add.
+    // The list of files to add.
     // 
     // This parameter is required.
     shared_ptr<vector<AddStoryFilesRequest::Files>> files_ {};
-    // The ID of the story.
+    // The story ID.
     // 
     // This parameter is required.
     shared_ptr<string> objectId_ {};
-    // The name of the project.
+    // The project name.
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};

@@ -84,17 +84,11 @@ namespace Models
 
 
   protected:
-    // The number of CPU cores. Valid values: 4 to 96.
     shared_ptr<int64_t> CPU_ {};
-    // The Elastic Compute Service (ECS) instance.
     shared_ptr<string> ECSInstance_ {};
-    // The GPU.
     shared_ptr<string> GPUModel_ {};
-    // The number of GPUs.
     shared_ptr<int64_t> GPUNum_ {};
-    // The displayed name of the resource.
     shared_ptr<string> name_ {};
-    // The RAM size. Unit: GB. Valid values: 30 to 736.
     shared_ptr<int64_t> RAM_ {};
   };
 

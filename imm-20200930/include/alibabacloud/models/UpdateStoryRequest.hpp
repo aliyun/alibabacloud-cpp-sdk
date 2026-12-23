@@ -69,9 +69,7 @@ namespace Models
 
 
     protected:
-      // The URI of the cover image.
-      // 
-      // Specify the OSS URI in the oss://${Bucket}/${Object} format, where `${Bucket}` is the name of the bucket in the same region as the current project and `${Object}` is the path of the object with the extension included.
+      // The storage location of the image file. The OSS address must follow the `oss://${Bucket}/${Object}` format, where `${Bucket}` is the name of the OSS bucket that resides in the same area as the current project, and `${Object}` is the full path of the file, including the file name extension.
       shared_ptr<string> URI_ {};
     };
 
@@ -132,11 +130,11 @@ namespace Models
 
 
   protected:
-    // The cover image of the story.
+    // The cover image.
     shared_ptr<UpdateStoryRequest::Cover> cover_ {};
     // The custom ID.
     shared_ptr<string> customId_ {};
-    // The custom tags. You can specify up to 100 custom tags.
+    // The custom labels. A maximum of 100 custom labels are supported.
     Darabonba::Json customLabels_ {};
     // The name of the dataset.
     // 

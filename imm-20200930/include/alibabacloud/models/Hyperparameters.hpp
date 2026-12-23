@@ -115,25 +115,15 @@ namespace Models
 
 
   protected:
-    // The frequency at which the model configuration is saved. If you set this parameter to 1, model configuration is saved every epoch.
     shared_ptr<int64_t> backupInterval_ {};
-    // The batch size for model training.
     shared_ptr<int64_t> batchSize_ {};
-    // The number of threads used to read the training data.
     shared_ptr<int64_t> dataLoaderWorkers_ {};
-    // The custom parameters for model training.
-    // 
     // This parameter is required.
     shared_ptr<CustomParams> evaluator_ {};
-    // The image size. The array contains the width and height of the image.
-    // 
     // This parameter is required.
     shared_ptr<vector<int64_t>> inputSize_ {};
-    // The number of epochs.
     shared_ptr<int64_t> maxEpoch_ {};
-    // The optimization algorithm.
     shared_ptr<Optimization> optimization_ {};
-    // The learning rate scheduler.
     shared_ptr<Schedule> schedule_ {};
   };
 

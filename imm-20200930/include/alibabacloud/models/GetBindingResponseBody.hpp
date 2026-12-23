@@ -51,7 +51,7 @@ namespace Models
 
 
   protected:
-    // The details of the binding.
+    // The binding relationship information.
     shared_ptr<Binding> binding_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

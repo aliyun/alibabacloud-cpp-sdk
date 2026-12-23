@@ -173,7 +173,7 @@ namespace Models
 
 
     protected:
-      // The MNS Endpoint.
+      // The MNS endpoint.
       shared_ptr<string> endpoint_ {};
       // MNS
       shared_ptr<MNS> MNS_ {};
@@ -234,7 +234,7 @@ namespace Models
 
 
     protected:
-      // The configuration of the fast-fail policy for data processing.
+      // The fast-fail policy configuration for data processing.
       shared_ptr<FastFailPolicy> fastFailPolicy_ {};
       // The template name.
       shared_ptr<string> name_ {};
@@ -348,41 +348,36 @@ namespace Models
 
 
   protected:
-    // A list of processing templates.
+    // The list of processing templates.
     shared_ptr<vector<DataIngestion::Actions>> actions_ {};
-    // The time when the task was created.
+    // The task creation time.
     shared_ptr<string> createTime_ {};
     // The error message.
     shared_ptr<string> error_ {};
-    // The unique ID of the data ingestion.
+    // The unique identifier of the data import.
     shared_ptr<string> id_ {};
     // The data source information.
     shared_ptr<Input> input_ {};
     // The task execution position.
     shared_ptr<string> marker_ {};
-    // The notification for task completion.
+    // The task completion notification.
     shared_ptr<DataIngestion::Notification> notification_ {};
-    // The scanning phase.
+    // The scan phase.
     shared_ptr<string> phase_ {};
     // The service authorization role.
     shared_ptr<string> serviceRole_ {};
-    // The state of the batch processing task:
-    // 
+    // The batch task status. Valid values:
     // - Ready: The task is ready. A newly created task is in the Ready state.
-    // 
-    // - Running: The task is running. This is the state of a task that is executing normally.
-    // 
-    // - Failed: The task failed. An error occurred during task execution, and the task cannot be automatically recovered.
-    // 
-    // - Suspended: The task is paused.
-    // 
-    // - Succeeded: The task is complete.
+    // - Running: The task is running. This is the normal execution state.
+    // - Failed: The task failed. An error occurred during task execution and the task cannot be automatically recovered.
+    // - Suspended: The task is suspended.
+    // - Succeeded: The task is completed.
     shared_ptr<string> state_ {};
     // The statistics information.
     shared_ptr<DataIngestion::Statistic> statistic_ {};
     // The task tags.
     Darabonba::Json tags_ {};
-    // The time when the task was last updated.
+    // The task update time.
     shared_ptr<string> updateTime_ {};
   };
 

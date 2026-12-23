@@ -101,34 +101,45 @@ namespace Models
 
 
   protected:
-    // The boundary information.
+    // The bounding box of the vehicle.
     shared_ptr<Boundary> boundary_ {};
-    // The vehicle color. Valid values
+    // The vehicle color. Valid values:
     // 
-    // *   white
-    // *   grey
-    // *   yellow
-    // *   red
-    // *   green
-    // *   blue
-    // *   black
-    // *   purple
-    // *   brown
+    // - white: White.
+    // 
+    // - grey: Grey.
+    // 
+    // - yellow: Yellow.
+    // 
+    // - red: Red.
+    // 
+    // - green: Green.
+    // 
+    // - blue: Blue.
+    // 
+    // - black: Black.
+    // 
+    // - purple: Purple.
+    // 
+    // - brown: Brown.
     shared_ptr<string> carColor_ {};
-    // The confidence level of the vehicle color. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+    // The confidence level of the vehicle color. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).
     shared_ptr<double> carColorConfidence_ {};
     // The vehicle type. Valid values:
     // 
-    // *   car
-    // *   bus
-    // *   truck
-    // *   van
+    // - car: Car.
+    // 
+    // - bus: Bus.
+    // 
+    // - truck: Truck.
+    // 
+    // - van: Van.
     shared_ptr<string> carType_ {};
-    // The confidence level of the vehicle type. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+    // The confidence level of the vehicle type. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).
     shared_ptr<double> carTypeConfidence_ {};
-    // The confidence level of the vehicle detection result. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+    // The confidence level of the vehicle. The value ranges from 0 (lowest confidence level) to 1 (highest confidence level).
     shared_ptr<double> confidence_ {};
-    // The license plates.
+    // The list of license plates.
     shared_ptr<vector<LicensePlate>> licensePlates_ {};
   };
 

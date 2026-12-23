@@ -63,11 +63,8 @@ namespace Models
 
 
   protected:
-    // The image content-aware configuration.
     shared_ptr<ImageInsightsConfig> image_ {};
-    // The language.
     shared_ptr<string> language_ {};
-    // The video content-aware configuration.
     shared_ptr<VideoInsightsConfig> video_ {};
   };
 

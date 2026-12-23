@@ -63,9 +63,9 @@ namespace Models
   protected:
     // The message content.
     shared_ptr<string> content_ {};
-    // The files involved in the dialogue.
+    // The list of files in the conversation.
     shared_ptr<vector<ContextualFile>> files_ {};
-    // The role in the dialogue.
+    // The conversation role.
     shared_ptr<string> role_ {};
   };
 

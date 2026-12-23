@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
       DARABONBA_PTR_TO_JSON(ProjectName, projectName_);
+      DARABONBA_PTR_TO_JSON(URI, URI_);
     };
     friend void from_json(const Darabonba::Json& j, ListBindingsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(DatasetName, datasetName_);
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
       DARABONBA_PTR_FROM_JSON(ProjectName, projectName_);
+      DARABONBA_PTR_FROM_JSON(URI, URI_);
     };
     ListBindingsRequest() = default ;
     ListBindingsRequest(const ListBindingsRequest &) = default ;
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->datasetName_ == nullptr
-        && this->maxResults_ == nullptr && this->name_ == nullptr && this->nextToken_ == nullptr && this->projectName_ == nullptr; };
+        && this->maxResults_ == nullptr && this->name_ == nullptr && this->nextToken_ == nullptr && this->projectName_ == nullptr && this->URI_ == nullptr; };
     // datasetName Field Functions 
     bool hasDatasetName() const { return this->datasetName_ != nullptr;};
     void deleteDatasetName() { this->datasetName_ = nullptr;};
@@ -74,22 +76,31 @@ namespace Models
     inline ListBindingsRequest& setProjectName(string projectName) { DARABONBA_PTR_SET_VALUE(projectName_, projectName) };
 
 
+    // URI Field Functions 
+    bool hasURI() const { return this->URI_ != nullptr;};
+    void deleteURI() { this->URI_ = nullptr;};
+    inline string getURI() const { DARABONBA_PTR_GET_DEFAULT(URI_, "") };
+    inline ListBindingsRequest& setURI(string URI) { DARABONBA_PTR_SET_VALUE(URI_, URI) };
+
+
   protected:
-    // The dataset name. For information about how to obtain the dataset name, see [CreateDataset](https://help.aliyun.com/document_detail/478160.html).
+    // The name of the dataset. For more information about how to obtain the dataset name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
     shared_ptr<string> datasetName_ {};
     // - The maximum number of bindings to return. Valid values: 0 to 200.
-    // - If this parameter is not set or is set to 0, the default value 100 is used.
+    // - If you do not specify this parameter or set it to 0, the default value is 100.
     shared_ptr<int64_t> maxResults_ {};
     // The name of the binding task.
     shared_ptr<string> name_ {};
-    // - The pagination token that is used when the total number of bindings exceeds the MaxResults value.
-    // - Binding information is returned in alphabetical order starting from the NextToken value.
-    // - Leave this parameter empty for the first request.
+    // - The token used to return the next page when the total number of bindings exceeds the value of MaxResults.
+    // - The list of bindings is returned in lexicographical order starting from the NextToken value.
+    // - Leave this parameter empty when you call this operation for the first time.
     shared_ptr<string> nextToken_ {};
-    // The project name. For information about how to obtain the project name, see [CreateProject](https://help.aliyun.com/document_detail/478153.html).
+    // The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
+    // The URI of the source OSS bucket.
+    shared_ptr<string> URI_ {};
   };
 
   } // namespace Models

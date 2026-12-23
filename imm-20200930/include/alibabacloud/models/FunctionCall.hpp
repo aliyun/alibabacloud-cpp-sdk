@@ -48,10 +48,7 @@ namespace Models
 
 
   protected:
-    // The parameters detected by the large language model.
     shared_ptr<string> arguments_ {};
-    // The function name.
-    // 
     // This parameter is required.
     shared_ptr<string> name_ {};
   };

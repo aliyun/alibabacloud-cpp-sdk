@@ -54,12 +54,8 @@ namespace Models
 
 
   protected:
-    // The hyperparameters.
-    // 
     // This parameter is required.
     shared_ptr<Hyperparameters> hyperparameters_ {};
-    // The resource.
-    // 
     // This parameter is required.
     shared_ptr<Resource> resource_ {};
   };

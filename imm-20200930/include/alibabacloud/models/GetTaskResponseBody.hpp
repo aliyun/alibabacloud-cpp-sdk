@@ -160,42 +160,42 @@ namespace Models
 
 
   protected:
-    // The error code of the task.
+    // The task error code.
     shared_ptr<string> code_ {};
-    // The time when the task ended. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+    // The end time of the task. The time follows the ISO 8601 standard in UTC and is accurate to milliseconds.
     shared_ptr<string> endTime_ {};
     // The event ID.
     shared_ptr<string> eventId_ {};
-    // The error message of the task.
+    // The task error message.
     shared_ptr<string> message_ {};
-    // The task progress. Valid values: 0 to 100. Unit: percent (%).
+    // The task progress. Valid values: 0 to 100. Unit: percentage (%).
     // 
-    // > -  The GetTask operation does not support this parameter.
-    // > -  This parameter is meaningful only when the task status `State` is `Running`.
+    // > - The GetTask API operation does not currently support this parameter.
+    // > - This parameter is meaningful only when the task status State is Running.
     shared_ptr<int32_t> progress_ {};
     // The project name.
     shared_ptr<string> projectName_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The time when the task started. The value is a UTC timestamp in ISO 8601 format with millisecond precision.
+    // The start time of the task. The time follows the ISO 8601 standard in UTC and is accurate to milliseconds.
     shared_ptr<string> startTime_ {};
-    // The running status of the task. Valid values:
+    // The task status. Valid values:
     // 
     // - Running: The task is running.
     // 
-    // - Succeeded: The task is completed.
+    // - Succeeded: The task is completed and succeeded.
     // 
-    // - Failed: The task failed.
+    // - Failed: The task is completed and failed.
     shared_ptr<string> status_ {};
-    // The task tags. These are the tags that the user passed in when creating the task.
+    // The task tags, which are the tags specified by the user when the task is created.
     Darabonba::Json tags_ {};
     // The task ID.
     shared_ptr<string> taskId_ {};
     // The original request parameters used to create the task.
     shared_ptr<string> taskRequestDefinition_ {};
-    // The type of the task. For valid values, see [Task type list](https://help.aliyun.com/document_detail/2743993.html).
+    // The task type. For valid values, see [Task types](https://help.aliyun.com/document_detail/2743993.html).
     shared_ptr<string> taskType_ {};
-    // The custom information specified by the user.
+    // The user-defined information.
     shared_ptr<string> userData_ {};
   };
 

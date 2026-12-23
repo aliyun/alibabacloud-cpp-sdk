@@ -137,11 +137,12 @@ namespace Models
     // The highlight configuration.
     shared_ptr<string> highlightShrink_ {};
     // The highlight recognition mode. Valid values:
+    // 
     // - Scene: scene and frame recognition
-    // - Average: average clip recognition
-    // Default value: Average.
+    // 
+    // - Average: average clip recognition. This is the default value.
     shared_ptr<string> mode_ {};
-    // The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples).
+    // The message notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples).
     shared_ptr<string> notificationShrink_ {};
     // The output configuration.
     // 
@@ -151,15 +152,18 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
-    // The list of media resources to be processed. You can specify up to 10 videos.
+    // The list of media resources to be processed. A maximum of 10 videos are supported.
     // 
     // This parameter is required.
     shared_ptr<string> sourcesShrink_ {};
     // The custom tags used to search and filter asynchronous tasks.
     shared_ptr<string> tagsShrink_ {};
     // The processing type. Valid values:
+    // 
     // - Retrieval: highlight extraction
+    // 
     // - Concat: video composition
+    // 
     // - Compose: one-click video creation
     // 
     // This parameter is required.

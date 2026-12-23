@@ -48,9 +48,7 @@ namespace Models
 
 
   protected:
-    // The initial learning rate.
     shared_ptr<float> learningRate_ {};
-    // The optimization method.
     shared_ptr<string> optimizer_ {};
   };
 

@@ -57,11 +57,8 @@ namespace Models
 
 
   protected:
-    // The model type identifier.
     shared_ptr<string> identifier_ {};
-    // The model provider.
     shared_ptr<string> provider_ {};
-    // The model version.
     shared_ptr<string> version_ {};
   };
 

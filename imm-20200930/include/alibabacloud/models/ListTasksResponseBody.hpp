@@ -79,17 +79,17 @@ namespace Models
 
 
   protected:
-    // The length of the returned result list.
+    // The number of tasks returned in the current request.
     shared_ptr<string> maxResults_ {};
-    // The pagination token. The pagination token is used in the next request to retrieve a new page of results if the total number of results exceeds the value of the MaxResults parameter. This parameter has a value only when not all results are returned.
+    // The pagination token. If the total number of tasks exceeds the value of MaxResults, you can use this token to retrieve the remaining tasks. This parameter is returned only when not all tasks that meet the conditions are returned.
     // 
-    // You can specify the value of the NextToken parameter in the next request to list remaining results.
+    // Pass this value as the NextToken parameter in the next request to retrieve the remaining tasks.
     shared_ptr<string> nextToken_ {};
     // The name of the project.
     shared_ptr<string> projectName_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The tasks.
+    // The list of tasks.
     shared_ptr<vector<TaskInfo>> tasks_ {};
   };
 

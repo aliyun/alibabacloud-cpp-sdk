@@ -52,9 +52,9 @@ namespace Models
 
 
   protected:
-    // The answer.
+    // The answer content.
     shared_ptr<string> content_ {};
-    // The reference sources of the answer.
+    // The sources of the answer content, namely the reference files.
     shared_ptr<vector<ReferenceFile>> references_ {};
   };
 

@@ -57,15 +57,15 @@ namespace Models
 
 
   protected:
-    // The project name.
+    // The name of the project.
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
-    // The task ID.
+    // The ID of the task.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};
-    // The task type.
+    // The type of the task.
     // 
     // This parameter is required.
     shared_ptr<string> taskType_ {};

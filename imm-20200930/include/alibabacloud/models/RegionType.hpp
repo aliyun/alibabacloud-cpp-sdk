@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The name of the region.
+    // The region name.
     shared_ptr<string> localName_ {};
-    // The ID of the region.
+    // The region ID.
     shared_ptr<string> regionId_ {};
   };
 

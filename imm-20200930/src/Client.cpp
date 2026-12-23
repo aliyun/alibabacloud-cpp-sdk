@@ -2,11 +2,13 @@
 #include <alibabacloud/Imm20200930.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::OpenApi::Models;
 using namespace AlibabaCloud::Imm20200930::Models;
@@ -18,6 +20,9 @@ namespace Imm20200930
 {
 
 AlibabaCloud::Imm20200930::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "imm";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "regional";
   this->_endpointMap = json({
     {"cn-beijing-gov-1" , "imm-vpc.cn-beijing-gov-1.aliyuncs.com"}
@@ -124,7 +129,7 @@ AddImageMosaicResponse Client::addImageMosaic(const AddImageMosaicRequest &reque
 }
 
 /**
- * @summary Adds objects to a story.
+ * @summary Adds files to a story.
  *
  * @param tmpReq AddStoryFilesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -173,7 +178,7 @@ AddStoryFilesResponse Client::addStoryFilesWithOptions(const AddStoryFilesReques
 }
 
 /**
- * @summary Adds objects to a story.
+ * @summary Adds files to a story.
  *
  * @param request AddStoryFilesRequest
  * @return AddStoryFilesResponse
@@ -310,7 +315,7 @@ BatchDeleteFileMetaResponse Client::batchDeleteFileMeta(const BatchDeleteFileMet
 }
 
 /**
- * @summary Retrieves person clusters and their information in batches.
+ * @summary Retrieves multiple figure clusters and their information.
  *
  * @param tmpReq BatchGetFigureClusterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -355,7 +360,7 @@ BatchGetFigureClusterResponse Client::batchGetFigureClusterWithOptions(const Bat
 }
 
 /**
- * @summary Retrieves person clusters and their information in batches.
+ * @summary Retrieves multiple figure clusters and their information.
  *
  * @param request BatchGetFigureClusterRequest
  * @return BatchGetFigureClusterResponse
@@ -644,15 +649,15 @@ CompareImageFacesResponse Client::compareImageFaces(const CompareImageFacesReque
 }
 
 /**
- * @summary Phase II of AI Assistant, Q\\&A API
+ * @summary Generates question and answer content in conversations for the AI assistant and provides relevant answers based on context.
  *
  * @description ### Precautions
- * - Before using this interface, please make sure you fully understand the billing method and [pricing](https://help.aliyun.com/zh/imm/product-overview/billable-items?spm=openapi-amp.newDocPublishment.0.0.1ecd281fi27Zgk) of the Intelligent Media Management product.
- * - Before calling this interface, ensure that you have indexed the files into the dataset (Dataset) through binding ([CreateBinding](https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-createbinding?spm=a2c4g.11186623.0.0.a3d76f44xJrOnF)) or active indexing ([IndexFileMeta](https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-indexfilemeta?spm=a2c4g.11186623.help-menu-search-62354.d_0) or [BatchIndexFileMeta](https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta?spm=a2c4g.11186623.help-menu-62354.d_5_2_4_2_1_1.f1d86f44iBs3QZ)).
- * - The returned result is only an example. Depending on the [workflow template configuration](https://help.aliyun.com/zh/imm/user-guide/workflow-templates-and-operators?spm=a2c4g.11186623.0.0.a3d775abr3hDFp), the categories and content of the file metadata information obtained may differ from the example. If you have any questions, please join the DingTalk group by searching for the group number 21714099 in DingTalk.
- * ### Usage Restrictions
- * - The maximum length of the historical conversation is 100, including both user and assistant messages.
- * - Each message should not exceed 1000 Chinese characters.
+ * - Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/imm/product-overview/billable-items) of Intelligent Media Management.
+ * - Before calling this operation, make sure that you have indexed files into a dataset by using bindings ([CreateBinding](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding)) or active indexing ([IndexFileMeta](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta) or [BatchIndexFileMeta](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta)).
+ * - The returned results are for reference only. Depending on the [workflow template configurations](https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators), the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group ID 21714099 in DingTalk to join the group and provide feedback.
+ * ### Limits
+ * - The maximum length of the conversation history is 100 messages, including user and assistant messages.
+ * - The length of each message cannot exceed 1,000 Chinese characters.
  *
  * @param tmpReq ContextualAnswerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -717,15 +722,15 @@ return Darabonba::FutureGenerator<json>(__retrun);
 }
 
 /**
- * @summary Phase II of AI Assistant, Q\\&A API
+ * @summary Generates question and answer content in conversations for the AI assistant and provides relevant answers based on context.
  *
  * @description ### Precautions
- * - Before using this interface, please make sure you fully understand the billing method and [pricing](https://help.aliyun.com/zh/imm/product-overview/billable-items?spm=openapi-amp.newDocPublishment.0.0.1ecd281fi27Zgk) of the Intelligent Media Management product.
- * - Before calling this interface, ensure that you have indexed the files into the dataset (Dataset) through binding ([CreateBinding](https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-createbinding?spm=a2c4g.11186623.0.0.a3d76f44xJrOnF)) or active indexing ([IndexFileMeta](https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-indexfilemeta?spm=a2c4g.11186623.help-menu-search-62354.d_0) or [BatchIndexFileMeta](https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta?spm=a2c4g.11186623.help-menu-62354.d_5_2_4_2_1_1.f1d86f44iBs3QZ)).
- * - The returned result is only an example. Depending on the [workflow template configuration](https://help.aliyun.com/zh/imm/user-guide/workflow-templates-and-operators?spm=a2c4g.11186623.0.0.a3d775abr3hDFp), the categories and content of the file metadata information obtained may differ from the example. If you have any questions, please join the DingTalk group by searching for the group number 21714099 in DingTalk.
- * ### Usage Restrictions
- * - The maximum length of the historical conversation is 100, including both user and assistant messages.
- * - Each message should not exceed 1000 Chinese characters.
+ * - Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/imm/product-overview/billable-items) of Intelligent Media Management.
+ * - Before calling this operation, make sure that you have indexed files into a dataset by using bindings ([CreateBinding](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding)) or active indexing ([IndexFileMeta](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta) or [BatchIndexFileMeta](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta)).
+ * - The returned results are for reference only. Depending on the [workflow template configurations](https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators), the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group ID 21714099 in DingTalk to join the group and provide feedback.
+ * ### Limits
+ * - The maximum length of the conversation history is 100 messages, including user and assistant messages.
+ * - The length of each message cannot exceed 1,000 Chinese characters.
  *
  * @param tmpReq ContextualAnswerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -776,15 +781,15 @@ ContextualAnswerResponse Client::contextualAnswerWithOptions(const ContextualAns
 }
 
 /**
- * @summary Phase II of AI Assistant, Q\\&A API
+ * @summary Generates question and answer content in conversations for the AI assistant and provides relevant answers based on context.
  *
  * @description ### Precautions
- * - Before using this interface, please make sure you fully understand the billing method and [pricing](https://help.aliyun.com/zh/imm/product-overview/billable-items?spm=openapi-amp.newDocPublishment.0.0.1ecd281fi27Zgk) of the Intelligent Media Management product.
- * - Before calling this interface, ensure that you have indexed the files into the dataset (Dataset) through binding ([CreateBinding](https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-createbinding?spm=a2c4g.11186623.0.0.a3d76f44xJrOnF)) or active indexing ([IndexFileMeta](https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-indexfilemeta?spm=a2c4g.11186623.help-menu-search-62354.d_0) or [BatchIndexFileMeta](https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta?spm=a2c4g.11186623.help-menu-62354.d_5_2_4_2_1_1.f1d86f44iBs3QZ)).
- * - The returned result is only an example. Depending on the [workflow template configuration](https://help.aliyun.com/zh/imm/user-guide/workflow-templates-and-operators?spm=a2c4g.11186623.0.0.a3d775abr3hDFp), the categories and content of the file metadata information obtained may differ from the example. If you have any questions, please join the DingTalk group by searching for the group number 21714099 in DingTalk.
- * ### Usage Restrictions
- * - The maximum length of the historical conversation is 100, including both user and assistant messages.
- * - Each message should not exceed 1000 Chinese characters.
+ * - Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/imm/product-overview/billable-items) of Intelligent Media Management.
+ * - Before calling this operation, make sure that you have indexed files into a dataset by using bindings ([CreateBinding](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding)) or active indexing ([IndexFileMeta](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta) or [BatchIndexFileMeta](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta)).
+ * - The returned results are for reference only. Depending on the [workflow template configurations](https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators), the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group ID 21714099 in DingTalk to join the group and provide feedback.
+ * ### Limits
+ * - The maximum length of the conversation history is 100 messages, including user and assistant messages.
+ * - The length of each message cannot exceed 1,000 Chinese characters.
  *
  * @param request ContextualAnswerRequest
  * @return ContextualAnswerResponse
@@ -795,12 +800,12 @@ ContextualAnswerResponse Client::contextualAnswer(const ContextualAnswerRequest 
 }
 
 /**
- * @summary Retrieves semantically similar documents for multi-turn conversation scenarios by processing message inputs that include conversation history. By deeply parsing context information, this operation ensures that the retrieval results are highly relevant to the current conversation and provides consistent and efficient information retrieval services for complex interactive environments.
+ * @summary Retrieves semantically similar documents for multi-turn conversation scenarios by processing message inputs that include conversation history. By deeply analyzing context information, this operation ensures that retrieval results are highly relevant to the current conversation, applies to complex interaction environments, and provides consistent and efficient information retrieval for multi-turn conversations.
  *
  * @description ### Precautions
  * - Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/imm/product-overview/billable-items) of Intelligent Media Management before you call this operation.
  * - Before you call this operation, make sure that you have indexed files into a dataset by using the binding method ([CreateBinding](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding)) or the active indexing method ([IndexFileMeta](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta) or [BatchIndexFileMeta](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta)).
- * - The returned results are for reference only. Based on different [workflow template configurations](https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators), the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group number 21714099 in DingTalk to join the group and provide feedback.
+ * - The return results are for reference only. Depending on the [workflow template configurations](https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators), the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group number 21714099 in DingTalk to join the group and provide feedback.
  * ### Limits
  * - The maximum length of the conversation history is 100, including user messages and assistant messages.
  * - The length of each message cannot exceed 1,000 Chinese characters.
@@ -862,12 +867,12 @@ ContextualRetrievalResponse Client::contextualRetrievalWithOptions(const Context
 }
 
 /**
- * @summary Retrieves semantically similar documents for multi-turn conversation scenarios by processing message inputs that include conversation history. By deeply parsing context information, this operation ensures that the retrieval results are highly relevant to the current conversation and provides consistent and efficient information retrieval services for complex interactive environments.
+ * @summary Retrieves semantically similar documents for multi-turn conversation scenarios by processing message inputs that include conversation history. By deeply analyzing context information, this operation ensures that retrieval results are highly relevant to the current conversation, applies to complex interaction environments, and provides consistent and efficient information retrieval for multi-turn conversations.
  *
  * @description ### Precautions
  * - Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/imm/product-overview/billable-items) of Intelligent Media Management before you call this operation.
  * - Before you call this operation, make sure that you have indexed files into a dataset by using the binding method ([CreateBinding](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding)) or the active indexing method ([IndexFileMeta](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta) or [BatchIndexFileMeta](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta)).
- * - The returned results are for reference only. Based on different [workflow template configurations](https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators), the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group number 21714099 in DingTalk to join the group and provide feedback.
+ * - The return results are for reference only. Depending on the [workflow template configurations](https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators), the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group number 21714099 in DingTalk to join the group and provide feedback.
  * ### Limits
  * - The maximum length of the conversation history is 100, including user messages and assistant messages.
  * - The length of each message cannot exceed 1,000 Chinese characters.
@@ -881,14 +886,14 @@ ContextualRetrievalResponse Client::contextualRetrieval(const ContextualRetrieva
 }
 
 /**
- * @summary Creates a task to inspect a compressed file and retrieve a list of its contents without decompressing the file.
+ * @summary Creates an archive preview and parsing task to retrieve the list of files in an archive without decompressing it.
  *
- * @description > This API is in public preview. If you have any questions, join the DingTalk group to provide feedback. For the DingTalk group number, see [Contact us](https://help.aliyun.com/document_detail/84454.html).
- * - **Before using this API, make sure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM)**.
- *   >Notice: The completion time of asynchronous tasks is not guaranteed.
- * - File count limit: A compressed file can contain a maximum of 80,000 files.
- * - File size limit: The maximum size is 200 GB for ZIP and RAR files, and 50 GB for 7z files.
- * - This is an asynchronous API. Task information is saved for 7 days after a task starts and is then deleted. To view the task information, call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation with the returned `TaskId`. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through notification messages.
+ * @description > This API operation is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to [Contact us](https://help.aliyun.com/document_detail/84454.html).
+ * * **Before calling this API operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * >Notice: Asynchronous tasks do not guarantee timeliness.
+ * * File count limit: An archive can contain up to 80,000 files.
+ * * File size limit: The maximum size is 200 GB for ZIP and RAR formats, and 50 GB for 7z format.
+ * * This API operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after this period. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) API operation to obtain the returned `TaskId` and view the task information. You can also configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through message notifications.
  *
  * @param tmpReq CreateArchiveFileInspectionTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -949,14 +954,14 @@ CreateArchiveFileInspectionTaskResponse Client::createArchiveFileInspectionTaskW
 }
 
 /**
- * @summary Creates a task to inspect a compressed file and retrieve a list of its contents without decompressing the file.
+ * @summary Creates an archive preview and parsing task to retrieve the list of files in an archive without decompressing it.
  *
- * @description > This API is in public preview. If you have any questions, join the DingTalk group to provide feedback. For the DingTalk group number, see [Contact us](https://help.aliyun.com/document_detail/84454.html).
- * - **Before using this API, make sure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM)**.
- *   >Notice: The completion time of asynchronous tasks is not guaranteed.
- * - File count limit: A compressed file can contain a maximum of 80,000 files.
- * - File size limit: The maximum size is 200 GB for ZIP and RAR files, and 50 GB for 7z files.
- * - This is an asynchronous API. Task information is saved for 7 days after a task starts and is then deleted. To view the task information, call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation with the returned `TaskId`. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through notification messages.
+ * @description > This API operation is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to [Contact us](https://help.aliyun.com/document_detail/84454.html).
+ * * **Before calling this API operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * >Notice: Asynchronous tasks do not guarantee timeliness.
+ * * File count limit: An archive can contain up to 80,000 files.
+ * * File size limit: The maximum size is 200 GB for ZIP and RAR formats, and 50 GB for 7z format.
+ * * This API operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after this period. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) API operation to obtain the returned `TaskId` and view the task information. You can also configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through message notifications.
  *
  * @param request CreateArchiveFileInspectionTaskRequest
  * @return CreateArchiveFileInspectionTaskResponse
@@ -967,9 +972,9 @@ CreateArchiveFileInspectionTaskResponse Client::createArchiveFileInspectionTask(
 }
 
 /**
- * @summary Creates a batch processing task that performs specified operations, such as transcoding and format conversion, on multiple existing files.
+ * @summary Creates a batch task to perform specified operations, such as transcoding and format conversion, on multiple existing files in a storage service in batches.
  *
- * @description If you want to process data using [Object Storage Service (OSS) data processing](https://help.aliyun.com/document_detail/99372.html), make sure you [bind an OSS bucket](https://help.aliyun.com/document_detail/478206.html) before you create a batch processing task.
+ * @description Creates a batch task. If you need to process data by using the [OSS data processing method](https://help.aliyun.com/document_detail/99372.html), make sure that you have [bound an OSS bucket](https://help.aliyun.com/document_detail/478206.html).
  *
  * @param tmpReq CreateBatchRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1038,9 +1043,9 @@ CreateBatchResponse Client::createBatchWithOptions(const CreateBatchRequest &tmp
 }
 
 /**
- * @summary Creates a batch processing task that performs specified operations, such as transcoding and format conversion, on multiple existing files.
+ * @summary Creates a batch task to perform specified operations, such as transcoding and format conversion, on multiple existing files in a storage service in batches.
  *
- * @description If you want to process data using [Object Storage Service (OSS) data processing](https://help.aliyun.com/document_detail/99372.html), make sure you [bind an OSS bucket](https://help.aliyun.com/document_detail/478206.html) before you create a batch processing task.
+ * @description Creates a batch task. If you need to process data by using the [OSS data processing method](https://help.aliyun.com/document_detail/99372.html), make sure that you have [bound an OSS bucket](https://help.aliyun.com/document_detail/478206.html).
  *
  * @param request CreateBatchRequest
  * @return CreateBatchResponse
@@ -1051,15 +1056,15 @@ CreateBatchResponse Client::createBatch(const CreateBatchRequest &request) {
 }
 
 /**
- * @summary Creates a binding relationship between a dataset and an Object Storage Service (OSS) bucket. This allows for the automatic synchronization of incremental and full data and indexing.
+ * @summary Attaches a dataset to an Object Storage Service (OSS) bucket for automatic synchronization and indexing of full and incremental files.
  *
- * @description Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/2743997.html) of Intelligent Media Management (IMM).\\*\\*\\*\\*
- * > Asynchronous processing does not guarantee timely task completion.
- * Before you create a binding, make sure that the project and the dataset that you want to use exist.
- * - For information about how to create a project, see [CreateProject](https://help.aliyun.com/document_detail/478153.html).
- * - For information about how to create a dataset, see [CreateDataset](https://help.aliyun.com/document_detail/478160.html).
- * > The CreateBinding operation works by using the [workflow template](https://help.aliyun.com/document_detail/466304.html) that is specified when you created the project or dataset.
- * After you create a binding between a dataset and an OSS bucket, IMM scans the existing objects in the bucket and extracts metadata based on the scanning result. Then, IMM creates an index from the extracted metadata. If new objects are uploaded to the OSS bucket, IMM tracks and scans the objects and updates the index. For objects whose metadata index is created by calling this operation, you can call query operations, such as [SimpleQuery](https://help.aliyun.com/document_detail/478175.html), to query objects, manage objects, and collect statistics on objects.
+ * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/2743997.html) of Intelligent Media Management (IMM) before you call this operation.**
+ * >Notice: Asynchronous tasks do not guarantee immediate completion.
+ * Before you create a binding relationship, make sure that you have created the corresponding project and dataset.
+ * * [Create a project](https://help.aliyun.com/document_detail/478153.html)
+ * * [Create a dataset](https://help.aliyun.com/document_detail/478160.html)
+ * > Data binding uses the [workflow template](https://help.aliyun.com/document_detail/466304.html) specified when the project or dataset is created to process files.
+ * After the binding relationship is created, IMM first performs a full scan on the existing data in the OSS bucket and extracts file metadata for indexing. After the full scan is complete, IMM continues to perform near real-time incremental tracking, extraction, and indexing for new files in the OSS bucket. After files are indexed in this way, you can use file query operations such as [SimpleQuery](https://help.aliyun.com/document_detail/478175.html) to query, manage, and collect statistics on the files.
  *
  * @param request CreateBindingRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1098,15 +1103,15 @@ CreateBindingResponse Client::createBindingWithOptions(const CreateBindingReques
 }
 
 /**
- * @summary Creates a binding relationship between a dataset and an Object Storage Service (OSS) bucket. This allows for the automatic synchronization of incremental and full data and indexing.
+ * @summary Attaches a dataset to an Object Storage Service (OSS) bucket for automatic synchronization and indexing of full and incremental files.
  *
- * @description Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/2743997.html) of Intelligent Media Management (IMM).\\*\\*\\*\\*
- * > Asynchronous processing does not guarantee timely task completion.
- * Before you create a binding, make sure that the project and the dataset that you want to use exist.
- * - For information about how to create a project, see [CreateProject](https://help.aliyun.com/document_detail/478153.html).
- * - For information about how to create a dataset, see [CreateDataset](https://help.aliyun.com/document_detail/478160.html).
- * > The CreateBinding operation works by using the [workflow template](https://help.aliyun.com/document_detail/466304.html) that is specified when you created the project or dataset.
- * After you create a binding between a dataset and an OSS bucket, IMM scans the existing objects in the bucket and extracts metadata based on the scanning result. Then, IMM creates an index from the extracted metadata. If new objects are uploaded to the OSS bucket, IMM tracks and scans the objects and updates the index. For objects whose metadata index is created by calling this operation, you can call query operations, such as [SimpleQuery](https://help.aliyun.com/document_detail/478175.html), to query objects, manage objects, and collect statistics on objects.
+ * @description **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/2743997.html) of Intelligent Media Management (IMM) before you call this operation.**
+ * >Notice: Asynchronous tasks do not guarantee immediate completion.
+ * Before you create a binding relationship, make sure that you have created the corresponding project and dataset.
+ * * [Create a project](https://help.aliyun.com/document_detail/478153.html)
+ * * [Create a dataset](https://help.aliyun.com/document_detail/478160.html)
+ * > Data binding uses the [workflow template](https://help.aliyun.com/document_detail/466304.html) specified when the project or dataset is created to process files.
+ * After the binding relationship is created, IMM first performs a full scan on the existing data in the OSS bucket and extracts file metadata for indexing. After the full scan is complete, IMM continues to perform near real-time incremental tracking, extraction, and indexing for new files in the OSS bucket. After files are indexed in this way, you can use file query operations such as [SimpleQuery](https://help.aliyun.com/document_detail/478175.html) to query, manage, and collect statistics on the files.
  *
  * @param request CreateBindingRequest
  * @return CreateBindingResponse
@@ -1239,10 +1244,10 @@ CreateCompressPointCloudTaskResponse Client::createCompressPointCloudTask(const 
 }
 
 /**
- * @summary Creates a story based on the specified images and videos.
+ * @summary Creates a story using selected images and videos.
  *
- * @description *   Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).****
- * *   Before you call this operation, make sure that you have indexed file metadata into the dataset automatically by calling the [CreateBinding](https://help.aliyun.com/document_detail/478202.html) operation or manually by calling the [IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html) operation.
+ * @description - **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * - Before calling this operation, make sure that you have indexed files into a dataset by creating a binding ([CreateBinding](https://help.aliyun.com/document_detail/478202.html)) or actively indexing files ([IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html)).
  *
  * @param tmpReq CreateCustomizedStoryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1315,10 +1320,10 @@ CreateCustomizedStoryResponse Client::createCustomizedStoryWithOptions(const Cre
 }
 
 /**
- * @summary Creates a story based on the specified images and videos.
+ * @summary Creates a story using selected images and videos.
  *
- * @description *   Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).****
- * *   Before you call this operation, make sure that you have indexed file metadata into the dataset automatically by calling the [CreateBinding](https://help.aliyun.com/document_detail/478202.html) operation or manually by calling the [IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html) operation.
+ * @description - **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * - Before calling this operation, make sure that you have indexed files into a dataset by creating a binding ([CreateBinding](https://help.aliyun.com/document_detail/478202.html)) or actively indexing files ([IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html)).
  *
  * @param request CreateCustomizedStoryRequest
  * @return CreateCustomizedStoryResponse
@@ -1519,14 +1524,12 @@ CreateDecodeBlindWatermarkTaskResponse Client::createDecodeBlindWatermarkTask(co
 }
 
 /**
- * @summary Searches a media set for the top N images most similar to a specified image or face ID. The operation returns the corresponding face IDs and bounding boxes, sorted by similarity in descending order.
+ * @summary Searches a media set for the top N images that are most similar to a specified image or face ID, and returns the corresponding face IDs and bounding boxes. The results are sorted in descending order of similarity.
  *
- * @description - **Before you use this operation, review the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html)**
- *   >Notice: 
- *   The execution time of asynchronous tasks is not guaranteed.
- *   
- * - For each input image, only the face with the largest bounding box is used for the face search.
- * - This is an asynchronous operation. After a task starts, the task information is retained for 7 days and cannot be retrieved after this period. To retrieve task information, you can call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation with the returned `TaskId`. Alternatively, you can configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive asynchronous notifications that contain task information.
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * >Notice: Asynchronous tasks do not guarantee immediate completion.
+ * - For each input image, only the face with the largest bounding box is selected for the face search.
+ * - This operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after this period. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation to obtain the returned `TaskId` and view the task information. You can also configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through message notifications.
  *
  * @param tmpReq CreateFacesSearchingTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1587,14 +1590,12 @@ CreateFacesSearchingTaskResponse Client::createFacesSearchingTaskWithOptions(con
 }
 
 /**
- * @summary Searches a media set for the top N images most similar to a specified image or face ID. The operation returns the corresponding face IDs and bounding boxes, sorted by similarity in descending order.
+ * @summary Searches a media set for the top N images that are most similar to a specified image or face ID, and returns the corresponding face IDs and bounding boxes. The results are sorted in descending order of similarity.
  *
- * @description - **Before you use this operation, review the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html)**
- *   >Notice: 
- *   The execution time of asynchronous tasks is not guaranteed.
- *   
- * - For each input image, only the face with the largest bounding box is used for the face search.
- * - This is an asynchronous operation. After a task starts, the task information is retained for 7 days and cannot be retrieved after this period. To retrieve task information, you can call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation with the returned `TaskId`. Alternatively, you can configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive asynchronous notifications that contain task information.
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * >Notice: Asynchronous tasks do not guarantee immediate completion.
+ * - For each input image, only the face with the largest bounding box is selected for the face search.
+ * - This operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after this period. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation to obtain the returned `TaskId` and view the task information. You can also configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through message notifications.
  *
  * @param request CreateFacesSearchingTaskRequest
  * @return CreateFacesSearchingTaskResponse
@@ -1885,15 +1886,15 @@ CreateFileCompressionTaskResponse Client::createFileCompressionTask(const Create
 }
 
 /**
- * @summary A file decompression task lets you decompress specific files or an entire compressed package to a specified location. Supported formats include Zip, RAR, and 7z.
+ * @summary Creates a file extraction task to decompress specified files from an archive to a specific location, or decompress the entire archive. Supported compression formats include ZIP, RAR, and 7z.
  *
- * @description > This API is in public preview. If you have any questions, join our DingTalk group to provide feedback. For the group number, see [Contact us](https://help.aliyun.com/document_detail/84454.html).
- * - **Before you use this API, review the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) for Intelligent Media Management.**
- *   >Notice: Timeliness is not guaranteed for asynchronous tasks.
- * - File count limit: A compressed package can contain a maximum of 80,000 files.
- * - File size limit: 200 GB for Zip and RAR formats, and 50 GB for 7z format.
- * - File decompression tasks use stream decompression, which outputs files as they are decompressed. If an operation is aborted due to file corruption, the files that have already been decompressed are not deleted.
- * - This is an asynchronous API. Task information is stored for only 7 days and cannot be retrieved after this period. To view the task information, you can call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation with the returned `TaskId`. Alternatively, you can set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through an asynchronous notification message.
+ * @description > This API operation is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to [Contact us](https://help.aliyun.com/document_detail/84454.html).
+ * * **Before you call this API operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * <notice>Asynchronous tasks do not guarantee timeliness.</notice>
+ * * File count limit: An archive can contain up to 80,000 files.
+ * * File size limit: ZIP and RAR formats support up to 200 GB, and the 7z format supports up to 50 GB.
+ * * File extraction tasks use streaming decompression, decompressing and outputting files simultaneously during processing. If file corruption occurs during decompression, causing the decompression operation to abort, the already decompressed files are not deleted.
+ * * This API operation is asynchronous. After a task starts, task information is retained for only 7 days. You cannot retrieve the information after 7 days. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) API operation to obtain the returned `TaskId` and view the task information. You can also configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through message notifications.
  *
  * @param tmpReq CreateFileUncompressionTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1966,15 +1967,15 @@ CreateFileUncompressionTaskResponse Client::createFileUncompressionTaskWithOptio
 }
 
 /**
- * @summary A file decompression task lets you decompress specific files or an entire compressed package to a specified location. Supported formats include Zip, RAR, and 7z.
+ * @summary Creates a file extraction task to decompress specified files from an archive to a specific location, or decompress the entire archive. Supported compression formats include ZIP, RAR, and 7z.
  *
- * @description > This API is in public preview. If you have any questions, join our DingTalk group to provide feedback. For the group number, see [Contact us](https://help.aliyun.com/document_detail/84454.html).
- * - **Before you use this API, review the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) for Intelligent Media Management.**
- *   >Notice: Timeliness is not guaranteed for asynchronous tasks.
- * - File count limit: A compressed package can contain a maximum of 80,000 files.
- * - File size limit: 200 GB for Zip and RAR formats, and 50 GB for 7z format.
- * - File decompression tasks use stream decompression, which outputs files as they are decompressed. If an operation is aborted due to file corruption, the files that have already been decompressed are not deleted.
- * - This is an asynchronous API. Task information is stored for only 7 days and cannot be retrieved after this period. To view the task information, you can call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation with the returned `TaskId`. Alternatively, you can set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through an asynchronous notification message.
+ * @description > This API operation is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to [Contact us](https://help.aliyun.com/document_detail/84454.html).
+ * * **Before you call this API operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * <notice>Asynchronous tasks do not guarantee timeliness.</notice>
+ * * File count limit: An archive can contain up to 80,000 files.
+ * * File size limit: ZIP and RAR formats support up to 200 GB, and the 7z format supports up to 50 GB.
+ * * File extraction tasks use streaming decompression, decompressing and outputting files simultaneously during processing. If file corruption occurs during decompression, causing the decompression operation to abort, the already decompressed files are not deleted.
+ * * This API operation is asynchronous. After a task starts, task information is retained for only 7 days. You cannot retrieve the information after 7 days. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) API operation to obtain the returned `TaskId` and view the task information. You can also configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through message notifications.
  *
  * @param request CreateFileUncompressionTaskRequest
  * @return CreateFileUncompressionTaskResponse
@@ -1985,11 +1986,11 @@ CreateFileUncompressionTaskResponse Client::createFileUncompressionTask(const Cr
 }
 
 /**
- * @summary Creates a video highlight task. This feature is in invitational preview.
+ * @summary Creates a highlight task. This feature is in invitational preview.
  *
- * @description - **Before you call this operation, make sure that you fully understand the billing methods and** [pricing](https://www.alibabacloud.com/help/en/imm/product-overview/billing-overview) **of Intelligent Media Management (IMM). Fees are charged for highlight extraction and media processing.**
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and **[pricing](https://www.alibabacloud.com/help/en/imm/product-overview/billing-overview)** of Intelligent Media Management. You will be charged for highlight extraction and media processing.
  * - Before you call this operation, make sure that an available project exists in the current region. For more information, see [Project management](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createproject).
- * >Notice: Asynchronous tasks do not guarantee timeliness.</notice>
+ * >Notice: Asynchronous tasks do not guarantee immediate completion.
  *
  * @param tmpReq CreateHighlightTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2092,11 +2093,11 @@ CreateHighlightTaskResponse Client::createHighlightTaskWithOptions(const CreateH
 }
 
 /**
- * @summary Creates a video highlight task. This feature is in invitational preview.
+ * @summary Creates a highlight task. This feature is in invitational preview.
  *
- * @description - **Before you call this operation, make sure that you fully understand the billing methods and** [pricing](https://www.alibabacloud.com/help/en/imm/product-overview/billing-overview) **of Intelligent Media Management (IMM). Fees are charged for highlight extraction and media processing.**
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and **[pricing](https://www.alibabacloud.com/help/en/imm/product-overview/billing-overview)** of Intelligent Media Management. You will be charged for highlight extraction and media processing.
  * - Before you call this operation, make sure that an available project exists in the current region. For more information, see [Project management](https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createproject).
- * >Notice: Asynchronous tasks do not guarantee timeliness.</notice>
+ * >Notice: Asynchronous tasks do not guarantee immediate completion.
  *
  * @param request CreateHighlightTaskRequest
  * @return CreateHighlightTaskResponse
@@ -2107,27 +2108,22 @@ CreateHighlightTaskResponse Client::createHighlightTask(const CreateHighlightTas
 }
 
 /**
- * @summary Detects non-compliant content in images, such as pornography, terrorism, undesirable scenes, logos, and text-in-image violations.
+ * @summary Checks whether image content is compliant, including detection scenarios such as pornography, terrorism and political content, undesirable scenes, logos, and text and image violations.
  *
- * @description - **Before you use this operation, make sure that you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
- *   >Notice: 
- *   The execution time of asynchronous tasks is not guaranteed.
- *   
- * - Image requirements:
- *   - Image URLs support the HTTP and HTTPS protocols.
- *   - The following image formats are supported: PNG, JPG, JPEG, BMP, GIF, and WEBP.
- *   - The image size cannot exceed 20 MB for both synchronous and asynchronous invocations. The height or width cannot exceed 30,000 pixels, and the total number of pixels cannot exceed 250 million. For GIF images, the total number of pixels cannot exceed 4,194,304, and the height or width cannot exceed 30,000 pixels.
- *   - The image download timeout period is 3 seconds. If the download takes longer than 3 seconds, a timeout error is returned.
- *   - For best results, the image resolution should be at least 256 × 256 pixels. Low resolution may affect detection accuracy.
- *   - The response time for image detection depends on the image download time. Ensure the storage service where the image is stored is stable and reliable. Use Alibaba Cloud Object Storage Service (OSS) or CDN.
- * - This is an asynchronous operation. After a task starts, its information is saved for only 7 days. You cannot query the information after this period. To view task information, you can call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation and use the returned `TaskId`. Alternatively, you can set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through asynchronous notification messages.
- * > The detection results are returned in an asynchronous notification message. The Suggestion field in the message has one of the following values:
- * >
- * > - pass: The image passed the review. No non-compliant content was detected.
- * >
- * > - block: The image failed the review. Non-compliant content was detected. The Categories field indicates the non-compliant category. For more information about the categories, see Content Moderation detection results.
- * >
- * > - review: The image requires manual review. After the manual review is complete, another asynchronous notification message is sent to inform you of the result.
+ * @description * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * <notice>Asynchronous tasks do not guarantee timeliness.</notice>
+ * * Image requirements:
+ *   - Image URLs support the following protocols: HTTP and HTTPS.
+ *   - Images support the following formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.
+ *   - The image size is limited to 20 MB (applicable to both synchronous and asynchronous calls). The height or width cannot exceed 30,000 pixels (px), and the total number of pixels cannot exceed 250 million (px). For GIF images, the total number of pixels cannot exceed 4,194,304 (px), and the height or width cannot exceed 30,000 pixels (px).
+ *   - The image download time is limited to 3 seconds. If the download time exceeds 3 seconds, a download timeout error is returned.
+ *   - We recommend that the image resolution be no less than 256 × 256 px. A low resolution may affect the recognition effect.
+ *   - The response time of the image detection API operation depends on the image download time. Make sure that the storage service where the detected images are stored is stable and reliable. We recommend that you use Alibaba Cloud OSS or CDN caching.
+ * * This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation to obtain the returned `TaskId` and view the task information. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to obtain the task information through message notifications.
+ * > Detection results are returned through asynchronous message notifications. Valid values of the Suggestion field in asynchronous message notifications:
+ * > - pass: The image passes the check. No non-compliant content is detected.
+ * > - block: Non-compliant content is detected. The Categories field indicates the non-compliant categories. For more information, see content moderation results.
+ * > - review: Manual review is required. After the manual review is completed, another asynchronous message notification is sent to inform you of the review result.>
  *
  * @param tmpReq CreateImageModerationTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2208,27 +2204,22 @@ CreateImageModerationTaskResponse Client::createImageModerationTaskWithOptions(c
 }
 
 /**
- * @summary Detects non-compliant content in images, such as pornography, terrorism, undesirable scenes, logos, and text-in-image violations.
+ * @summary Checks whether image content is compliant, including detection scenarios such as pornography, terrorism and political content, undesirable scenes, logos, and text and image violations.
  *
- * @description - **Before you use this operation, make sure that you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
- *   >Notice: 
- *   The execution time of asynchronous tasks is not guaranteed.
- *   
- * - Image requirements:
- *   - Image URLs support the HTTP and HTTPS protocols.
- *   - The following image formats are supported: PNG, JPG, JPEG, BMP, GIF, and WEBP.
- *   - The image size cannot exceed 20 MB for both synchronous and asynchronous invocations. The height or width cannot exceed 30,000 pixels, and the total number of pixels cannot exceed 250 million. For GIF images, the total number of pixels cannot exceed 4,194,304, and the height or width cannot exceed 30,000 pixels.
- *   - The image download timeout period is 3 seconds. If the download takes longer than 3 seconds, a timeout error is returned.
- *   - For best results, the image resolution should be at least 256 × 256 pixels. Low resolution may affect detection accuracy.
- *   - The response time for image detection depends on the image download time. Ensure the storage service where the image is stored is stable and reliable. Use Alibaba Cloud Object Storage Service (OSS) or CDN.
- * - This is an asynchronous operation. After a task starts, its information is saved for only 7 days. You cannot query the information after this period. To view task information, you can call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation and use the returned `TaskId`. Alternatively, you can set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through asynchronous notification messages.
- * > The detection results are returned in an asynchronous notification message. The Suggestion field in the message has one of the following values:
- * >
- * > - pass: The image passed the review. No non-compliant content was detected.
- * >
- * > - block: The image failed the review. Non-compliant content was detected. The Categories field indicates the non-compliant category. For more information about the categories, see Content Moderation detection results.
- * >
- * > - review: The image requires manual review. After the manual review is complete, another asynchronous notification message is sent to inform you of the result.
+ * @description * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * <notice>Asynchronous tasks do not guarantee timeliness.</notice>
+ * * Image requirements:
+ *   - Image URLs support the following protocols: HTTP and HTTPS.
+ *   - Images support the following formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.
+ *   - The image size is limited to 20 MB (applicable to both synchronous and asynchronous calls). The height or width cannot exceed 30,000 pixels (px), and the total number of pixels cannot exceed 250 million (px). For GIF images, the total number of pixels cannot exceed 4,194,304 (px), and the height or width cannot exceed 30,000 pixels (px).
+ *   - The image download time is limited to 3 seconds. If the download time exceeds 3 seconds, a download timeout error is returned.
+ *   - We recommend that the image resolution be no less than 256 × 256 px. A low resolution may affect the recognition effect.
+ *   - The response time of the image detection API operation depends on the image download time. Make sure that the storage service where the detected images are stored is stable and reliable. We recommend that you use Alibaba Cloud OSS or CDN caching.
+ * * This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation to obtain the returned `TaskId` and view the task information. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to obtain the task information through message notifications.
+ * > Detection results are returned through asynchronous message notifications. Valid values of the Suggestion field in asynchronous message notifications:
+ * > - pass: The image passes the check. No non-compliant content is detected.
+ * > - block: Non-compliant content is detected. The Categories field indicates the non-compliant categories. For more information, see content moderation results.
+ * > - review: Manual review is required. After the manual review is completed, another asynchronous message notification is sent to inform you of the review result.>
  *
  * @param request CreateImageModerationTaskRequest
  * @return CreateImageModerationTaskResponse
@@ -2459,15 +2450,15 @@ CreateImageToPDFTaskResponse Client::createImageToPDFTask(const CreateImageToPDF
 }
 
 /**
- * @summary The spatio-temporal clustering feature classifies files in a dataset based on their time and location. This feature works on indexed files, such as images and videos, that contain shooting time and location data. These classifications can represent content from a user\\"s trip, where files have similar timestamps and locations. The classifications can also represent content shot at different places where a user lives or works. Analyzing the locations and time ranges of these classifications lets you categorize media files, create highlight reels, and generate photo and video stories.
+ * @summary Creates a spatiotemporal clustering task. It classifies files such as images and videos that are indexed in a dataset and contain capture time and location information based on time and geographic location. These clusters can represent content captured during a trip or at different living and working places. By analyzing the locations and time ranges of these clusters, you can classify and select media files, and generate photo and video stories.
  *
- * @description - **Before you use this operation, you must understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM)**.
- *   >Notice: Asynchronous tasks do not have a guaranteed processing time.
- * - Before you call this operation, you must index files into a dataset. You can index files by binding data sources using [CreateBinding](https://help.aliyun.com/document_detail/478202.html) or by indexing files using [IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html).
- * - Each call to this operation processes the files in the specified `Dataset` **incrementally**. You can call this operation periodically to process new files.
- * - After clustering is complete, you can call the [QueryLocationDateClusters](https://help.aliyun.com/document_detail/478189.html) operation to retrieve the clustering results.
- * - Deleting a file from a dataset does not change the spatio-temporal clusters. To delete existing spatio-temporal clusters, you can call the [DeleteLocationDateCluster](https://help.aliyun.com/document_detail/478191.html) operation.
- * - This is an asynchronous operation. After a task starts, its information is saved for only 7 days. You cannot retrieve task information after 7 days. You can call the [GetTask](~~GetTask~~) or [ListTasks](~~ListTasks~~) operation to view task information using the returned `TaskId`. You can also configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through message notifications.
+ * @description * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * >Notice: The completion time of asynchronous tasks is not guaranteed.
+ * * Before you call this operation, make sure that you have indexed files into a dataset by using the binding method ([CreateBinding](https://help.aliyun.com/document_detail/478202.html)) or the active indexing method ([IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html)).
+ * * Each time you call this operation, the files in the dataset are processed **incrementally**. You can call this operation on a regular basis to process new files based on the newly added files.
+ * * After the clustering is complete, you can call the [QueryLocationDateClusters](https://help.aliyun.com/document_detail/478189.html) operation to obtain the clustering results.
+ * * Deleting files from a dataset does not change the spatiotemporal clusters. To delete existing spatiotemporal clusters, call the [DeleteLocationDateCluster](https://help.aliyun.com/document_detail/478191.html) operation. 
+ * * This operation is asynchronous. After the task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the [GetTask](~~GetTask~~) or [ListTasks](~~ListTasks~~) operation to obtain the returned TaskId and view the task information. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to obtain the task information through message notifications.
  *
  * @param tmpReq CreateLocationDateClusteringTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2540,15 +2531,15 @@ CreateLocationDateClusteringTaskResponse Client::createLocationDateClusteringTas
 }
 
 /**
- * @summary The spatio-temporal clustering feature classifies files in a dataset based on their time and location. This feature works on indexed files, such as images and videos, that contain shooting time and location data. These classifications can represent content from a user\\"s trip, where files have similar timestamps and locations. The classifications can also represent content shot at different places where a user lives or works. Analyzing the locations and time ranges of these classifications lets you categorize media files, create highlight reels, and generate photo and video stories.
+ * @summary Creates a spatiotemporal clustering task. It classifies files such as images and videos that are indexed in a dataset and contain capture time and location information based on time and geographic location. These clusters can represent content captured during a trip or at different living and working places. By analyzing the locations and time ranges of these clusters, you can classify and select media files, and generate photo and video stories.
  *
- * @description - **Before you use this operation, you must understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM)**.
- *   >Notice: Asynchronous tasks do not have a guaranteed processing time.
- * - Before you call this operation, you must index files into a dataset. You can index files by binding data sources using [CreateBinding](https://help.aliyun.com/document_detail/478202.html) or by indexing files using [IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html).
- * - Each call to this operation processes the files in the specified `Dataset` **incrementally**. You can call this operation periodically to process new files.
- * - After clustering is complete, you can call the [QueryLocationDateClusters](https://help.aliyun.com/document_detail/478189.html) operation to retrieve the clustering results.
- * - Deleting a file from a dataset does not change the spatio-temporal clusters. To delete existing spatio-temporal clusters, you can call the [DeleteLocationDateCluster](https://help.aliyun.com/document_detail/478191.html) operation.
- * - This is an asynchronous operation. After a task starts, its information is saved for only 7 days. You cannot retrieve task information after 7 days. You can call the [GetTask](~~GetTask~~) or [ListTasks](~~ListTasks~~) operation to view task information using the returned `TaskId`. You can also configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through message notifications.
+ * @description * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * >Notice: The completion time of asynchronous tasks is not guaranteed.
+ * * Before you call this operation, make sure that you have indexed files into a dataset by using the binding method ([CreateBinding](https://help.aliyun.com/document_detail/478202.html)) or the active indexing method ([IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html)).
+ * * Each time you call this operation, the files in the dataset are processed **incrementally**. You can call this operation on a regular basis to process new files based on the newly added files.
+ * * After the clustering is complete, you can call the [QueryLocationDateClusters](https://help.aliyun.com/document_detail/478189.html) operation to obtain the clustering results.
+ * * Deleting files from a dataset does not change the spatiotemporal clusters. To delete existing spatiotemporal clusters, call the [DeleteLocationDateCluster](https://help.aliyun.com/document_detail/478191.html) operation. 
+ * * This operation is asynchronous. After the task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the [GetTask](~~GetTask~~) or [ListTasks](~~ListTasks~~) operation to obtain the returned TaskId and view the task information. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to obtain the task information through message notifications.
  *
  * @param request CreateLocationDateClusteringTaskRequest
  * @return CreateLocationDateClusteringTaskResponse
@@ -2559,16 +2550,14 @@ CreateLocationDateClusteringTaskResponse Client::createLocationDateClusteringTas
 }
 
 /**
- * @summary Create an asynchronous media transcoding task. This task processes audio and video files for media transcoding, media concatenation, video frame capture, and animated GIF generation.
+ * @summary Creates an asynchronous media transcoding task. Provides audio and video media file processing capabilities such as media transcoding, media concatenation, video frame extraction, and video-to-animated-image conversion.
  *
- * @description - **Before you call this operation, ensure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/88317.html) for Intelligent Media Management.**
- * - Before calling this operation, ensure a project is available in the current region. For more information, see [Project Management](https://help.aliyun.com/document_detail/478152.html).
- *   >Notice: 
- *   The completion time of an asynchronous task is not guaranteed.
- *   
- * - When you use this operation for media transcoding, it processes only one video, audio, or subtitle stream by default. You can also configure the number of streams to process.
- * - When you use this operation for media concatenation, you can specify a maximum of 11 media files. Parameters for operations such as media transcoding and frame capture apply to the final concatenated output.
- * - This operation is asynchronous. After a task starts, its information is retained for only 7 days. After this period, you cannot retrieve it. To view task information, call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation with the returned `TaskId`. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information via message notifications.
+ * @description - **Before using this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/88317.html) of Intelligent Media Management.**
+ * - Before calling this operation, make sure that an available project exists in the current region. For more information, see [Project management](https://help.aliyun.com/document_detail/478152.html).
+ * >Notice: Asynchronous tasks do not guarantee immediate execution.
+ * - When you use this operation for media transcoding, only one video, audio, or subtitle stream is processed by default. You can configure the number of video, audio, or subtitle streams to be processed.
+ * - When you use this operation for media concatenation, a maximum of 11 media files are supported. The configured parameters such as transcoding and frame extraction apply to the concatenated media data.
+ * - This operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after 7 days. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation to obtain the returned TaskId and view the task information. You can also configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to obtain the task information through message notifications.
  *
  * @param tmpReq CreateMediaConvertTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2657,16 +2646,14 @@ CreateMediaConvertTaskResponse Client::createMediaConvertTaskWithOptions(const C
 }
 
 /**
- * @summary Create an asynchronous media transcoding task. This task processes audio and video files for media transcoding, media concatenation, video frame capture, and animated GIF generation.
+ * @summary Creates an asynchronous media transcoding task. Provides audio and video media file processing capabilities such as media transcoding, media concatenation, video frame extraction, and video-to-animated-image conversion.
  *
- * @description - **Before you call this operation, ensure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/88317.html) for Intelligent Media Management.**
- * - Before calling this operation, ensure a project is available in the current region. For more information, see [Project Management](https://help.aliyun.com/document_detail/478152.html).
- *   >Notice: 
- *   The completion time of an asynchronous task is not guaranteed.
- *   
- * - When you use this operation for media transcoding, it processes only one video, audio, or subtitle stream by default. You can also configure the number of streams to process.
- * - When you use this operation for media concatenation, you can specify a maximum of 11 media files. Parameters for operations such as media transcoding and frame capture apply to the final concatenated output.
- * - This operation is asynchronous. After a task starts, its information is retained for only 7 days. After this period, you cannot retrieve it. To view task information, call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation with the returned `TaskId`. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information via message notifications.
+ * @description - **Before using this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/88317.html) of Intelligent Media Management.**
+ * - Before calling this operation, make sure that an available project exists in the current region. For more information, see [Project management](https://help.aliyun.com/document_detail/478152.html).
+ * >Notice: Asynchronous tasks do not guarantee immediate execution.
+ * - When you use this operation for media transcoding, only one video, audio, or subtitle stream is processed by default. You can configure the number of video, audio, or subtitle streams to be processed.
+ * - When you use this operation for media concatenation, a maximum of 11 media files are supported. The configured parameters such as transcoding and frame extraction apply to the concatenated media data.
+ * - This operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after 7 days. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation to obtain the returned TaskId and view the task information. You can also configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to obtain the task information through message notifications.
  *
  * @param request CreateMediaConvertTaskRequest
  * @return CreateMediaConvertTaskResponse
@@ -3011,15 +2998,15 @@ CreateProjectResponse Client::createProject(const CreateProjectRequest &request)
 }
 
 /**
- * @summary The similar image clustering feature groups images that you have indexed in a dataset into clusters based on visual similarity. This feature is useful for scenarios such as deduplicating images or selecting the best shots. For example, you can use it to filter burst photos in an album.
+ * @summary Creates a similar image clustering task that groups images indexed in a dataset by similarity for scenarios such as image deduplication and selection. For example, you can use this feature to filter burst photos in an album.
  *
- * @description - **Before calling this operation, review the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).**
- *   >Notice: The execution time of asynchronous tasks is not guaranteed.
- * - Before calling this operation, index files to a dataset. You can index files by attaching a data source using [CreateBinding](https://help.aliyun.com/document_detail/478202.html), or by actively indexing files using [IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html).
- * - Each call to this operation **incrementally** processes the files in the specified `Dataset`. You can call this operation periodically to process new files.
- * - After clustering completes, call the [QuerySimilarImageClusters](https://help.aliyun.com/document_detail/611304.html) operation to retrieve the clustering results.
- * - Each similar image cluster must contain at least two images. Deleting a file from a dataset changes the similar image clusters. If deleting an image reduces a cluster to fewer than two images, the cluster is automatically deleted.
- * - This operation is asynchronous. After a task starts, its information is retained for only seven days. You cannot query the information after this period. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation and use the returned `TaskId` to view task information. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive asynchronous notification messages about the task.
+ * @description * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * >Notice: Asynchronous tasks do not guarantee timeliness.
+ * * Before you call this operation, make sure that you have indexed files into a dataset by using bindings ([CreateBinding](https://help.aliyun.com/document_detail/478202.html)) or active indexing ([IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html)).
+ * * Each time you call this operation, the files in the `Dataset` are processed **incrementally**. You can call this operation on a regular basis to process new files as they are added.
+ * * After the clustering is complete, you can call the [QuerySimilarImageClusters](https://help.aliyun.com/document_detail/611304.html) operation to obtain the clustering results.
+ * * Each similar image cluster must contain at least two images. Deleting files from the dataset causes changes to the similar image clusters. If the number of images in a cluster drops below two after you delete images from the dataset, the cluster is automatically deleted.
+ * * This operation is asynchronous. After the task starts, the task information is retained for only 7 days and cannot be retrieved after 7 days. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation to obtain the returned `TaskId` and view the task information. You can also configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to obtain the task information through message notifications.
  *
  * @param tmpReq CreateSimilarImageClusteringTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3076,15 +3063,15 @@ CreateSimilarImageClusteringTaskResponse Client::createSimilarImageClusteringTas
 }
 
 /**
- * @summary The similar image clustering feature groups images that you have indexed in a dataset into clusters based on visual similarity. This feature is useful for scenarios such as deduplicating images or selecting the best shots. For example, you can use it to filter burst photos in an album.
+ * @summary Creates a similar image clustering task that groups images indexed in a dataset by similarity for scenarios such as image deduplication and selection. For example, you can use this feature to filter burst photos in an album.
  *
- * @description - **Before calling this operation, review the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).**
- *   >Notice: The execution time of asynchronous tasks is not guaranteed.
- * - Before calling this operation, index files to a dataset. You can index files by attaching a data source using [CreateBinding](https://help.aliyun.com/document_detail/478202.html), or by actively indexing files using [IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html).
- * - Each call to this operation **incrementally** processes the files in the specified `Dataset`. You can call this operation periodically to process new files.
- * - After clustering completes, call the [QuerySimilarImageClusters](https://help.aliyun.com/document_detail/611304.html) operation to retrieve the clustering results.
- * - Each similar image cluster must contain at least two images. Deleting a file from a dataset changes the similar image clusters. If deleting an image reduces a cluster to fewer than two images, the cluster is automatically deleted.
- * - This operation is asynchronous. After a task starts, its information is retained for only seven days. You cannot query the information after this period. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation and use the returned `TaskId` to view task information. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive asynchronous notification messages about the task.
+ * @description * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * >Notice: Asynchronous tasks do not guarantee timeliness.
+ * * Before you call this operation, make sure that you have indexed files into a dataset by using bindings ([CreateBinding](https://help.aliyun.com/document_detail/478202.html)) or active indexing ([IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html)).
+ * * Each time you call this operation, the files in the `Dataset` are processed **incrementally**. You can call this operation on a regular basis to process new files as they are added.
+ * * After the clustering is complete, you can call the [QuerySimilarImageClusters](https://help.aliyun.com/document_detail/611304.html) operation to obtain the clustering results.
+ * * Each similar image cluster must contain at least two images. Deleting files from the dataset causes changes to the similar image clusters. If the number of images in a cluster drops below two after you delete images from the dataset, the cluster is automatically deleted.
+ * * This operation is asynchronous. After the task starts, the task information is retained for only 7 days and cannot be retrieved after 7 days. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation to obtain the returned `TaskId` and view the task information. You can also configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to obtain the task information through message notifications.
  *
  * @param request CreateSimilarImageClusteringTaskRequest
  * @return CreateSimilarImageClusteringTaskResponse
@@ -3229,9 +3216,9 @@ CreateStoryResponse Client::createStory(const CreateStoryRequest &request) {
 }
 
 /**
- * @summary Creates a trigger to start data processing in Intelligent Media Management (IMM). The trigger is activated by event sources, such as Object Storage Service (OSS), and uses data processing templates to process media files, such as images, videos, and documents.
+ * @summary Creates a trigger task that uses event sources such as OSS to trigger Intelligent Media Management (IMM) data processing, and supports multiple data processing templates to process media files such as images, videos, and documents.
  *
- * @description To process data from [Object Storage Service](https://help.aliyun.com/document_detail/99372.html), ensure that you have [attached an OSS bucket](https://help.aliyun.com/document_detail/478206.html).
+ * @description Creates a trigger task. If you need to process data by using the [OSS data processing method](https://help.aliyun.com/document_detail/99372.html), make sure that you have [bound an OSS bucket](https://help.aliyun.com/document_detail/478206.html).
  *
  * @param tmpReq CreateTriggerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3300,9 +3287,9 @@ CreateTriggerResponse Client::createTriggerWithOptions(const CreateTriggerReques
 }
 
 /**
- * @summary Creates a trigger to start data processing in Intelligent Media Management (IMM). The trigger is activated by event sources, such as Object Storage Service (OSS), and uses data processing templates to process media files, such as images, videos, and documents.
+ * @summary Creates a trigger task that uses event sources such as OSS to trigger Intelligent Media Management (IMM) data processing, and supports multiple data processing templates to process media files such as images, videos, and documents.
  *
- * @description To process data from [Object Storage Service](https://help.aliyun.com/document_detail/99372.html), ensure that you have [attached an OSS bucket](https://help.aliyun.com/document_detail/478206.html).
+ * @description Creates a trigger task. If you need to process data by using the [OSS data processing method](https://help.aliyun.com/document_detail/99372.html), make sure that you have [bound an OSS bucket](https://help.aliyun.com/document_detail/478206.html).
  *
  * @param request CreateTriggerRequest
  * @return CreateTriggerResponse
@@ -3313,16 +3300,14 @@ CreateTriggerResponse Client::createTrigger(const CreateTriggerRequest &request)
 }
 
 /**
- * @summary Detects labels for scenarios, objects, and events in video content. This feature supports more than 30 categories and thousands of labels. Scenario labels include natural landscapes, life scenes, and disaster scenes. Event labels include talent shows, office work, performances, and production. Object labels include tableware, electronic products, furniture, and vehicles.
+ * @summary Detects scene, object, and event label information in video content. Scene information includes major categories such as natural landscapes, daily life scenes, and disaster scenes. Event information includes major categories such as talent shows, office work, performances, and production. Object information includes major categories such as tableware, electronic products, furniture, and vehicles. Video label detection currently supports more than 30 categories and thousands of labels.
  *
- * @description - **Before you call this operation, make sure that you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/2747104.html) of Intelligent Media Management.**
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/2747104.html) of Intelligent Media Management.**
  * - Before you call this operation, make sure that you have created a project in Intelligent Media Management. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
- *   >Notice: 
- *   The completion time of asynchronous tasks is not guaranteed.
- *   
+ * >Notice: Asynchronous tasks do not guarantee real-time processing.
  * - For more information about the features of this operation, see [Video label detection](https://help.aliyun.com/document_detail/477189.html).
  * - This operation supports multiple video formats, such as MP4, MPEG-TS, MKV, MOV, AVI, FLV, and M3U8.
- * - This is an asynchronous operation. After a task starts, its information is stored for seven days. You cannot retrieve the information after this period. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation with the returned `TaskId` to view task information. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through message notifications.
+ * - This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation to obtain the returned `TaskId` and view the task information. You can also configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to obtain the task information through message notifications.
  *
  * @param tmpReq CreateVideoLabelClassificationTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3387,16 +3372,14 @@ CreateVideoLabelClassificationTaskResponse Client::createVideoLabelClassificatio
 }
 
 /**
- * @summary Detects labels for scenarios, objects, and events in video content. This feature supports more than 30 categories and thousands of labels. Scenario labels include natural landscapes, life scenes, and disaster scenes. Event labels include talent shows, office work, performances, and production. Object labels include tableware, electronic products, furniture, and vehicles.
+ * @summary Detects scene, object, and event label information in video content. Scene information includes major categories such as natural landscapes, daily life scenes, and disaster scenes. Event information includes major categories such as talent shows, office work, performances, and production. Object information includes major categories such as tableware, electronic products, furniture, and vehicles. Video label detection currently supports more than 30 categories and thousands of labels.
  *
- * @description - **Before you call this operation, make sure that you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/2747104.html) of Intelligent Media Management.**
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/2747104.html) of Intelligent Media Management.**
  * - Before you call this operation, make sure that you have created a project in Intelligent Media Management. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
- *   >Notice: 
- *   The completion time of asynchronous tasks is not guaranteed.
- *   
+ * >Notice: Asynchronous tasks do not guarantee real-time processing.
  * - For more information about the features of this operation, see [Video label detection](https://help.aliyun.com/document_detail/477189.html).
  * - This operation supports multiple video formats, such as MP4, MPEG-TS, MKV, MOV, AVI, FLV, and M3U8.
- * - This is an asynchronous operation. After a task starts, its information is stored for seven days. You cannot retrieve the information after this period. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation with the returned `TaskId` to view task information. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through message notifications.
+ * - This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation to obtain the returned `TaskId` and view the task information. You can also configure the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to obtain the task information through message notifications.
  *
  * @param request CreateVideoLabelClassificationTaskRequest
  * @return CreateVideoLabelClassificationTaskResponse
@@ -3407,23 +3390,21 @@ CreateVideoLabelClassificationTaskResponse Client::createVideoLabelClassificatio
 }
 
 /**
- * @summary Detects threats or non-compliant content in videos. This operation can be used in scenarios such as pornography detection, terrorism and politically sensitive content detection, text and image violation detection, undesirable scene detection, and logo detection.
+ * @summary Detects risky or non-compliant content in videos, including intelligent pornography detection, terrorism and political content detection, text and image violation detection, undesirable scene detection, and logo detection.
  *
- * @description - **Before you use this operation, make sure that you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/88317.html) of Intelligent Media Management.**
- *   >Notice: 
- *   The completion time of asynchronous tasks is not guaranteed.
- *   
- * - The detection results are returned in an asynchronous notification message. The Suggestion field in the asynchronous notification message can have the following values:
- *   - pass: The video passed the review. No non-compliant content was detected.
- *   - block: The video must be blocked. This value is returned when non-compliant content is detected. The Categories field indicates the category of the non-compliant content. For more information about the categories, see [Content Moderation detection results](https://help.aliyun.com/document_detail/2743995.html).
- *   - review: The video requires manual review. After the manual review is complete, another asynchronous notification message is sent with the result.
- * - Video snapshot requirements:
- *   - Video frame URLs support the HTTP and HTTPS protocols.
- *   - Supported video frame formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/88317.html) of Intelligent Media Management.**
+ * <notice>Asynchronous tasks do not guarantee timeliness.</notice>
+ * - Detection results are returned through asynchronous message notifications. Valid values of the Suggestion field in the asynchronous message notification:
+ *   - pass: Approved. No non-compliant content is detected.
+ *   - block: Blocked. Non-compliant content is detected. The Categories field indicates the non-compliant categories. For more information about the categories, see [Content moderation results](https://help.aliyun.com/document_detail/2743995.html).
+ *   - review: Manual review required. After the manual review is completed, another asynchronous message notification is sent to inform you of the manual review result.
+ * - Requirements for video frame capture:
+ *   - Video frame URLs support the following protocols: HTTP and HTTPS.
+ *   - Video frames support the following formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.
  *   - The size of a video frame cannot exceed 10 MB.
- *   - The recommended resolution for video frames is at least 256 × 256 pixels. A lower resolution may affect detection accuracy.
- *   - The response time for the video detection operation depends on the download time of the video frames. Make sure that the storage service for your video frames is stable and reliable. We recommend that you use Alibaba Cloud Object Storage Service (OSS) or cache frames with Alibaba Cloud CDN.
- * - This is an asynchronous operation. After a task is created, the task information is saved for only 7 days. After this period, the information cannot be retrieved. You can call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation to query the task information using the returned `TaskId`. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through asynchronous notification messages.
+ *   - The resolution of a video frame should be no less than 256 × 256 pixels. A lower resolution may affect the recognition accuracy.
+ *   - The response time of the video detection API operation depends on the download time of video frames. Make sure that the storage service where the video frames are stored is stable and reliable. We recommend that you use Alibaba Cloud Object Storage Service (OSS) or Content Delivery Network (CDN) caching.
+ * - This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation to obtain the returned TaskId and view the task information. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to obtain the task information through message notifications.>
  *
  * @param tmpReq CreateVideoModerationTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3504,23 +3485,21 @@ CreateVideoModerationTaskResponse Client::createVideoModerationTaskWithOptions(c
 }
 
 /**
- * @summary Detects threats or non-compliant content in videos. This operation can be used in scenarios such as pornography detection, terrorism and politically sensitive content detection, text and image violation detection, undesirable scene detection, and logo detection.
+ * @summary Detects risky or non-compliant content in videos, including intelligent pornography detection, terrorism and political content detection, text and image violation detection, undesirable scene detection, and logo detection.
  *
- * @description - **Before you use this operation, make sure that you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/88317.html) of Intelligent Media Management.**
- *   >Notice: 
- *   The completion time of asynchronous tasks is not guaranteed.
- *   
- * - The detection results are returned in an asynchronous notification message. The Suggestion field in the asynchronous notification message can have the following values:
- *   - pass: The video passed the review. No non-compliant content was detected.
- *   - block: The video must be blocked. This value is returned when non-compliant content is detected. The Categories field indicates the category of the non-compliant content. For more information about the categories, see [Content Moderation detection results](https://help.aliyun.com/document_detail/2743995.html).
- *   - review: The video requires manual review. After the manual review is complete, another asynchronous notification message is sent with the result.
- * - Video snapshot requirements:
- *   - Video frame URLs support the HTTP and HTTPS protocols.
- *   - Supported video frame formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/88317.html) of Intelligent Media Management.**
+ * <notice>Asynchronous tasks do not guarantee timeliness.</notice>
+ * - Detection results are returned through asynchronous message notifications. Valid values of the Suggestion field in the asynchronous message notification:
+ *   - pass: Approved. No non-compliant content is detected.
+ *   - block: Blocked. Non-compliant content is detected. The Categories field indicates the non-compliant categories. For more information about the categories, see [Content moderation results](https://help.aliyun.com/document_detail/2743995.html).
+ *   - review: Manual review required. After the manual review is completed, another asynchronous message notification is sent to inform you of the manual review result.
+ * - Requirements for video frame capture:
+ *   - Video frame URLs support the following protocols: HTTP and HTTPS.
+ *   - Video frames support the following formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.
  *   - The size of a video frame cannot exceed 10 MB.
- *   - The recommended resolution for video frames is at least 256 × 256 pixels. A lower resolution may affect detection accuracy.
- *   - The response time for the video detection operation depends on the download time of the video frames. Make sure that the storage service for your video frames is stable and reliable. We recommend that you use Alibaba Cloud Object Storage Service (OSS) or cache frames with Alibaba Cloud CDN.
- * - This is an asynchronous operation. After a task is created, the task information is saved for only 7 days. After this period, the information cannot be retrieved. You can call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation to query the task information using the returned `TaskId`. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to receive task information through asynchronous notification messages.
+ *   - The resolution of a video frame should be no less than 256 × 256 pixels. A lower resolution may affect the recognition accuracy.
+ *   - The response time of the video detection API operation depends on the download time of video frames. Make sure that the storage service where the video frames are stored is stable and reliable. We recommend that you use Alibaba Cloud Object Storage Service (OSS) or Content Delivery Network (CDN) caching.
+ * - This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the [GetTask](https://help.aliyun.com/document_detail/478241.html) or [ListTasks](https://help.aliyun.com/document_detail/478242.html) operation to obtain the returned TaskId and view the task information. You can also set the [Notification](https://help.aliyun.com/document_detail/2743997.html) parameter to obtain the task information through message notifications.>
  *
  * @param request CreateVideoModerationTaskRequest
  * @return CreateVideoModerationTaskResponse
@@ -3531,10 +3510,10 @@ CreateVideoModerationTaskResponse Client::createVideoModerationTask(const Create
 }
 
 /**
- * @summary Deletes a batch processing task.
+ * @summary Deletes a specified batch task.
  *
- * @description *   You can delete only a batch processing task that is in one of the following states: Ready, Failed, Suspended, and Succeeded.
- * *   Before you delete a batch processing task, you can call the [GetBatch](https://help.aliyun.com/document_detail/479922.html) operation to query the task status. This ensures a successful deletion.
+ * @description - You can delete a batch task only when it is in the Ready, Failed, Suspended, or Succeeded state. You cannot delete tasks in other running states.
+ * - Before deleting a batch task, call [GetBatch](https://help.aliyun.com/document_detail/479922.html) to query the batch task status and ensure that the task can be successfully deleted.
  *
  * @param request DeleteBatchRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3569,10 +3548,10 @@ DeleteBatchResponse Client::deleteBatchWithOptions(const DeleteBatchRequest &req
 }
 
 /**
- * @summary Deletes a batch processing task.
+ * @summary Deletes a specified batch task.
  *
- * @description *   You can delete only a batch processing task that is in one of the following states: Ready, Failed, Suspended, and Succeeded.
- * *   Before you delete a batch processing task, you can call the [GetBatch](https://help.aliyun.com/document_detail/479922.html) operation to query the task status. This ensures a successful deletion.
+ * @description - You can delete a batch task only when it is in the Ready, Failed, Suspended, or Succeeded state. You cannot delete tasks in other running states.
+ * - Before deleting a batch task, call [GetBatch](https://help.aliyun.com/document_detail/479922.html) to query the batch task status and ensure that the task can be successfully deleted.
  *
  * @param request DeleteBatchRequest
  * @return DeleteBatchResponse
@@ -3641,8 +3620,8 @@ DeleteBindingResponse Client::deleteBinding(const DeleteBindingRequest &request)
 /**
  * @summary Deletes a dataset.
  *
- * @description *   Before you delete a dataset, make sure that you have deleted all indexes in the dataset. For more information about how to delete indexes, see [DeleteFileMeta](https://help.aliyun.com/document_detail/478172.html) and [BatchDeleteFileMeta](https://help.aliyun.com/document_detail/478173.html).
- * *   Before you [delete a dataset](https://help.aliyun.com/document_detail/478160.html), make sure that you have deleted all bindings between the dataset and Object Storage Service (OSS) buckets. For more information about how to delete a binding, see [DeleteBinding](https://help.aliyun.com/document_detail/478205.html). The [DeleteBinding](https://help.aliyun.com/document_detail/478205.html) operation does not delete an index that is manually created, even if you set the `Cleanup` parameter to `true`. To delete indexes that are manually created, you must call the [DeleteFileMeta](https://help.aliyun.com/document_detail/478172.html) or [BatchDeleteFileMeta](https://help.aliyun.com/document_detail/478173.html) operation. For more information about the differences between automatically and manually created indexes, see [Create a metadata index](https://help.aliyun.com/document_detail/478166.html).
+ * @description - Before you delete a dataset, make sure that you have deleted all index files created in the dataset. For more information about how to delete index files, refer to [DeleteFileMeta](https://help.aliyun.com/document_detail/478172.html) and [BatchDeleteFileMeta](https://help.aliyun.com/document_detail/478173.html).
+ * - Before you delete a [dataset](https://help.aliyun.com/document_detail/478160.html), make sure that you have dissociated the dataset from the OSS bucket. For more information about how to dissociate the dataset, refer to [DeleteBinding](https://help.aliyun.com/document_detail/478205.html). Even if you set the ``Cleanup`` request parameter of [DeleteBinding](https://help.aliyun.com/document_detail/478205.html) to ``true``, manually added index files are not deleted. In this case, you must still use [DeleteFileMeta](https://help.aliyun.com/document_detail/478172.html) and [BatchDeleteFileMeta](https://help.aliyun.com/document_detail/478173.html) to manually delete the index files. For more information about the differences between automatically and manually created index files, refer to [Create metadata indexes](https://help.aliyun.com/document_detail/478166.html).
  *
  * @param request DeleteDatasetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3679,8 +3658,8 @@ DeleteDatasetResponse Client::deleteDatasetWithOptions(const DeleteDatasetReques
 /**
  * @summary Deletes a dataset.
  *
- * @description *   Before you delete a dataset, make sure that you have deleted all indexes in the dataset. For more information about how to delete indexes, see [DeleteFileMeta](https://help.aliyun.com/document_detail/478172.html) and [BatchDeleteFileMeta](https://help.aliyun.com/document_detail/478173.html).
- * *   Before you [delete a dataset](https://help.aliyun.com/document_detail/478160.html), make sure that you have deleted all bindings between the dataset and Object Storage Service (OSS) buckets. For more information about how to delete a binding, see [DeleteBinding](https://help.aliyun.com/document_detail/478205.html). The [DeleteBinding](https://help.aliyun.com/document_detail/478205.html) operation does not delete an index that is manually created, even if you set the `Cleanup` parameter to `true`. To delete indexes that are manually created, you must call the [DeleteFileMeta](https://help.aliyun.com/document_detail/478172.html) or [BatchDeleteFileMeta](https://help.aliyun.com/document_detail/478173.html) operation. For more information about the differences between automatically and manually created indexes, see [Create a metadata index](https://help.aliyun.com/document_detail/478166.html).
+ * @description - Before you delete a dataset, make sure that you have deleted all index files created in the dataset. For more information about how to delete index files, refer to [DeleteFileMeta](https://help.aliyun.com/document_detail/478172.html) and [BatchDeleteFileMeta](https://help.aliyun.com/document_detail/478173.html).
+ * - Before you delete a [dataset](https://help.aliyun.com/document_detail/478160.html), make sure that you have dissociated the dataset from the OSS bucket. For more information about how to dissociate the dataset, refer to [DeleteBinding](https://help.aliyun.com/document_detail/478205.html). Even if you set the ``Cleanup`` request parameter of [DeleteBinding](https://help.aliyun.com/document_detail/478205.html) to ``true``, manually added index files are not deleted. In this case, you must still use [DeleteFileMeta](https://help.aliyun.com/document_detail/478172.html) and [BatchDeleteFileMeta](https://help.aliyun.com/document_detail/478173.html) to manually delete the index files. For more information about the differences between automatically and manually created index files, refer to [Create metadata indexes](https://help.aliyun.com/document_detail/478166.html).
  *
  * @param request DeleteDatasetRequest
  * @return DeleteDatasetResponse
@@ -3691,13 +3670,12 @@ DeleteDatasetResponse Client::deleteDataset(const DeleteDatasetRequest &request)
 }
 
 /**
- * @summary Removes the metadata of a file from a dataset.
+ * @summary Deletes the metadata of a file from a dataset.
  *
- * @description *   Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).****
- * *   A successful deletion message is returned regardless of whether the metadata of the file exists in the dataset.
- * > 
- * *   The objects stored in Object Storage Service (OSS) or Photo and Drive Service are **not** deleted if you delete metadata from a dataset. If you want to delete the file, call the corresponding operations of OSS and Photo and Drive Service.
- * *   When you delete file metadata, the corresponding face clustering group information and story (if any) are changed, but the spatiotemporal clustering is not changed.
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * - A success response is returned regardless of whether the metadata of the file exists in the dataset.
+ * > - Deleting metadata in a dataset **does not** delete the files stored in OSS or PDS. To delete the files, use the operations provided by OSS or PDS.
+ * - When you delete the metadata of a file, the corresponding face clustering group information and stories (if any) are updated accordingly, but the spatiotemporal clustering remains unchanged.
  *
  * @param request DeleteFileMetaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3736,13 +3714,12 @@ DeleteFileMetaResponse Client::deleteFileMetaWithOptions(const DeleteFileMetaReq
 }
 
 /**
- * @summary Removes the metadata of a file from a dataset.
+ * @summary Deletes the metadata of a file from a dataset.
  *
- * @description *   Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).****
- * *   A successful deletion message is returned regardless of whether the metadata of the file exists in the dataset.
- * > 
- * *   The objects stored in Object Storage Service (OSS) or Photo and Drive Service are **not** deleted if you delete metadata from a dataset. If you want to delete the file, call the corresponding operations of OSS and Photo and Drive Service.
- * *   When you delete file metadata, the corresponding face clustering group information and story (if any) are changed, but the spatiotemporal clustering is not changed.
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * - A success response is returned regardless of whether the metadata of the file exists in the dataset.
+ * > - Deleting metadata in a dataset **does not** delete the files stored in OSS or PDS. To delete the files, use the operations provided by OSS or PDS.
+ * - When you delete the metadata of a file, the corresponding face clustering group information and stories (if any) are updated accordingly, but the spatiotemporal clustering remains unchanged.
  *
  * @param request DeleteFileMetaRequest
  * @return DeleteFileMetaResponse
@@ -3753,11 +3730,11 @@ DeleteFileMetaResponse Client::deleteFileMeta(const DeleteFileMetaRequest &reque
 }
 
 /**
- * @summary Deletes a spatiotemporal cluster.
+ * @summary Deletes a spatiotemporal clustering group.
  *
- * @description *   Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/477042.html) of IMM.****
- * *   Before you call this operation, you must call the [CreateLocationDateClusteringTask](https://help.aliyun.com/document_detail/478188.html) operation to perform spatiotemporal clustering.
- * *   A successful deletion is returned regardless of whether a spatiotemporal clustering group ID exists.
+ * @description - **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management before you call this operation.**
+ * - Before you call this operation, call the [CreateLocationDateClusteringTask](https://help.aliyun.com/document_detail/478188.html) operation to perform spatiotemporal clustering.
+ * - A success response is returned regardless of whether the specified spatiotemporal clustering group ID exists.
  *
  * @param request DeleteLocationDateClusterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3798,11 +3775,11 @@ DeleteLocationDateClusterResponse Client::deleteLocationDateClusterWithOptions(c
 }
 
 /**
- * @summary Deletes a spatiotemporal cluster.
+ * @summary Deletes a spatiotemporal clustering group.
  *
- * @description *   Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/477042.html) of IMM.****
- * *   Before you call this operation, you must call the [CreateLocationDateClusteringTask](https://help.aliyun.com/document_detail/478188.html) operation to perform spatiotemporal clustering.
- * *   A successful deletion is returned regardless of whether a spatiotemporal clustering group ID exists.
+ * @description - **Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management before you call this operation.**
+ * - Before you call this operation, call the [CreateLocationDateClusteringTask](https://help.aliyun.com/document_detail/478188.html) operation to perform spatiotemporal clustering.
+ * - A success response is returned regardless of whether the specified spatiotemporal clustering group ID exists.
  *
  * @param request DeleteLocationDateClusterRequest
  * @return DeleteLocationDateClusterResponse
@@ -3919,9 +3896,9 @@ DeleteStoryResponse Client::deleteStory(const DeleteStoryRequest &request) {
 }
 
 /**
- * @summary Deletes a trigger.
+ * @summary Deletes a specified trigger.
  *
- * @description You can delete a trigger only if the trigger is in one of the following states: Ready, Failed, Suspended, and Succeeded. You cannot delete a trigger that is in the Running state.
+ * @description You can delete a trigger when the task is in the Ready, Failed, Suspended, or Succeeded state. You cannot delete a trigger for a task that is in the Running state.
  *
  * @param request DeleteTriggerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3956,9 +3933,9 @@ DeleteTriggerResponse Client::deleteTriggerWithOptions(const DeleteTriggerReques
 }
 
 /**
- * @summary Deletes a trigger.
+ * @summary Deletes a specified trigger.
  *
- * @description You can delete a trigger only if the trigger is in one of the following states: Ready, Failed, Suspended, and Succeeded. You cannot delete a trigger that is in the Running state.
+ * @description You can delete a trigger when the task is in the Ready, Failed, Suspended, or Succeeded state. You cannot delete a trigger for a task that is in the Running state.
  *
  * @param request DeleteTriggerRequest
  * @return DeleteTriggerResponse
@@ -4403,11 +4380,11 @@ DetectImageLabelsResponse Client::detectImageLabels(const DetectImageLabelsReque
 }
 
 /**
- * @summary Calculates the aesthetics quality score of an image based on metrics such as the composition, brightness, contrast, color, and resolution. The operation returns a score within the range from 0 to 1. A higher score indicates better image quality.
+ * @summary Evaluates the visual quality of an image based on subjective aesthetics, considering factors such as composition, brightness, contrast, color, and clarity. This feature returns an image quality score ranging from 0 to 1, where a higher score indicates better visual quality.
  *
- * @description *   Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/88317.html) of Intelligent Media Management (IMM).****
- * *   Make sure that the specified project exists in the current region. For more information, see [Project management](https://help.aliyun.com/document_detail/478273.html).[](~~478152~~)
- * *   For information about the image encoding formats supported by this operation, see [Limits](https://help.aliyun.com/document_detail/475569.html).
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/88317.html) of Intelligent Media Management.**
+ * - Before you call this operation, make sure that an available project ([Project](https://help.aliyun.com/document_detail/478273.html)) exists in the current region. For more information, see [Project management](https://help.aliyun.com/document_detail/478152.html).
+ * - For more information about the input images supported by this feature, see [Image limits](https://help.aliyun.com/document_detail/475569.html).
  *
  * @param tmpReq DetectImageScoreRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4452,11 +4429,11 @@ DetectImageScoreResponse Client::detectImageScoreWithOptions(const DetectImageSc
 }
 
 /**
- * @summary Calculates the aesthetics quality score of an image based on metrics such as the composition, brightness, contrast, color, and resolution. The operation returns a score within the range from 0 to 1. A higher score indicates better image quality.
+ * @summary Evaluates the visual quality of an image based on subjective aesthetics, considering factors such as composition, brightness, contrast, color, and clarity. This feature returns an image quality score ranging from 0 to 1, where a higher score indicates better visual quality.
  *
- * @description *   Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/88317.html) of Intelligent Media Management (IMM).****
- * *   Make sure that the specified project exists in the current region. For more information, see [Project management](https://help.aliyun.com/document_detail/478273.html).[](~~478152~~)
- * *   For information about the image encoding formats supported by this operation, see [Limits](https://help.aliyun.com/document_detail/475569.html).
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/88317.html) of Intelligent Media Management.**
+ * - Before you call this operation, make sure that an available project ([Project](https://help.aliyun.com/document_detail/478273.html)) exists in the current region. For more information, see [Project management](https://help.aliyun.com/document_detail/478152.html).
+ * - For more information about the input images supported by this feature, see [Image limits](https://help.aliyun.com/document_detail/475569.html).
  *
  * @param request DetectImageScoreRequest
  * @return DetectImageScoreResponse
@@ -4597,10 +4574,10 @@ DetectMediaMetaResponse Client::detectMediaMeta(const DetectMediaMetaRequest &re
 }
 
 /**
- * @summary Detects whether specified text contains anomalies, such as pornography, advertisements, excessive junk content, politically sensitive content, and abuse.
+ * @summary Detects whether the specified text content contains non-compliant content such as pornography, advertising, spam, political content, or abuse.
  *
- * @description *   Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).****
- * >  The text compliance detection feature only supports Chinese characters.
+ * @description - **Before you use this API operation, make sure that you fully understand the billing method and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * > Text compliance detection supports only Chinese.
  *
  * @param request DetectTextAnomalyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4635,10 +4612,10 @@ DetectTextAnomalyResponse Client::detectTextAnomalyWithOptions(const DetectTextA
 }
 
 /**
- * @summary Detects whether specified text contains anomalies, such as pornography, advertisements, excessive junk content, politically sensitive content, and abuse.
+ * @summary Detects whether the specified text content contains non-compliant content such as pornography, advertising, spam, political content, or abuse.
  *
- * @description *   Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).****
- * >  The text compliance detection feature only supports Chinese characters.
+ * @description - **Before you use this API operation, make sure that you fully understand the billing method and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * > Text compliance detection supports only Chinese.
  *
  * @param request DetectTextAnomalyRequest
  * @return DetectTextAnomalyResponse
@@ -5215,10 +5192,10 @@ GetBatchResponse Client::getBatch(const GetBatchRequest &request) {
 }
 
 /**
- * @summary Queries the binding relationship between a specific dataset and an Object Storage Service (OSS) bucket.
+ * @summary Queries the details of the binding relationship between a specified dataset and an Object Storage Service (OSS) bucket.
  *
- * @description - **Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).**
- * - Make sure that the binding relationship that you want to query exists. For information about how to create a binding relationship, see [CreateBinding](https://help.aliyun.com/document_detail/478202.html).
+ * @description - **Ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management before you call this operation.**
+ * - Ensure that you have created the corresponding binding relationship by calling the [CreateBinding](https://help.aliyun.com/document_detail/478202.html) operation.
  *
  * @param request GetBindingRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5257,10 +5234,10 @@ GetBindingResponse Client::getBindingWithOptions(const GetBindingRequest &reques
 }
 
 /**
- * @summary Queries the binding relationship between a specific dataset and an Object Storage Service (OSS) bucket.
+ * @summary Queries the details of the binding relationship between a specified dataset and an Object Storage Service (OSS) bucket.
  *
- * @description - **Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).**
- * - Make sure that the binding relationship that you want to query exists. For information about how to create a binding relationship, see [CreateBinding](https://help.aliyun.com/document_detail/478202.html).
+ * @description - **Ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management before you call this operation.**
+ * - Ensure that you have created the corresponding binding relationship by calling the [CreateBinding](https://help.aliyun.com/document_detail/478202.html) operation.
  *
  * @param request GetBindingRequest
  * @return GetBindingResponse
@@ -5389,10 +5366,10 @@ GetDatasetResponse Client::getDataset(const GetDatasetRequest &request) {
 }
 
 /**
- * @summary Retrieves the result of a blind watermark extraction task for an image.
+ * @summary Retrieves the result of an image blind watermark extraction task.
  *
- * @description - Before you call this operation, make sure that you have created a project in Intelligent Media Management (IMM). For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
- * - Before you call this operation, make sure that you have created a blind watermark extraction task for an image and obtained the `TaskId` of the task.
+ * @description - Before calling this operation, ensure that you have created a project in Intelligent Media Management. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+ * - Before calling this operation, ensure that you have created an image blind watermark extraction task and obtained the `TaskId` of the task.
  *
  * @param request GetDecodeBlindWatermarkResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5431,10 +5408,10 @@ GetDecodeBlindWatermarkResultResponse Client::getDecodeBlindWatermarkResultWithO
 }
 
 /**
- * @summary Retrieves the result of a blind watermark extraction task for an image.
+ * @summary Retrieves the result of an image blind watermark extraction task.
  *
- * @description - Before you call this operation, make sure that you have created a project in Intelligent Media Management (IMM). For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
- * - Before you call this operation, make sure that you have created a blind watermark extraction task for an image and obtained the `TaskId` of the task.
+ * @description - Before calling this operation, ensure that you have created a project in Intelligent Media Management. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+ * - Before calling this operation, ensure that you have created an image blind watermark extraction task and obtained the `TaskId` of the task.
  *
  * @param request GetDecodeBlindWatermarkResultRequest
  * @return GetDecodeBlindWatermarkResultResponse
@@ -5569,7 +5546,7 @@ GetFileMetaResponse Client::getFileMeta(const GetFileMetaRequest &request) {
 }
 
 /**
- * @summary Retrieves an image content moderation task.
+ * @summary Retrieves an image moderation task.
  *
  * @param request GetImageModerationResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5608,7 +5585,7 @@ GetImageModerationResultResponse Client::getImageModerationResultWithOptions(con
 }
 
 /**
- * @summary Retrieves an image content moderation task.
+ * @summary Retrieves an image moderation task.
  *
  * @param request GetImageModerationResultRequest
  * @return GetImageModerationResultResponse
@@ -5619,10 +5596,10 @@ GetImageModerationResultResponse Client::getImageModerationResult(const GetImage
 }
 
 /**
- * @summary Retrieves the project name of a project that is bound to a specified OSS bucket in the same region.
+ * @summary Retrieves the name of the project that is bound to a specified OSS bucket in the same region.
  *
- * @description - **Before you use this operation, make sure that you are familiar with the billing of Intelligent Media Management (IMM) and its [pricing](https://help.aliyun.com/document_detail/477042.html).**
- * - Before you call this operation, make sure that you have called the [AttachOSSBucket](https://help.aliyun.com/document_detail/478206.html) operation to bind a project to an OSS bucket.
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * - Before you call this operation, make sure that you have called the [Bind an OSS bucket](https://help.aliyun.com/document_detail/478206.html) operation to bind the project to an OSS bucket.
  *
  * @param request GetOSSBucketAttachmentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5653,10 +5630,10 @@ GetOSSBucketAttachmentResponse Client::getOSSBucketAttachmentWithOptions(const G
 }
 
 /**
- * @summary Retrieves the project name of a project that is bound to a specified OSS bucket in the same region.
+ * @summary Retrieves the name of the project that is bound to a specified OSS bucket in the same region.
  *
- * @description - **Before you use this operation, make sure that you are familiar with the billing of Intelligent Media Management (IMM) and its [pricing](https://help.aliyun.com/document_detail/477042.html).**
- * - Before you call this operation, make sure that you have called the [AttachOSSBucket](https://help.aliyun.com/document_detail/478206.html) operation to bind a project to an OSS bucket.
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * - Before you call this operation, make sure that you have called the [Bind an OSS bucket](https://help.aliyun.com/document_detail/478206.html) operation to bind the project to an OSS bucket.
  *
  * @param request GetOSSBucketAttachmentRequest
  * @return GetOSSBucketAttachmentResponse
@@ -5722,8 +5699,8 @@ GetProjectResponse Client::getProject(const GetProjectRequest &request) {
  * @summary Retrieves the information about a story.
  *
  * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
- * - Before you call this operation, make sure that you have indexed files into a dataset by using bindings ([CreateBinding](https://help.aliyun.com/document_detail/478202.html)) or active indexing ([IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html)).
- * - Before you call this operation, make sure that you have generated album stories by calling the [Create a story](https://help.aliyun.com/document_detail/478193.html) or [Create a custom story](https://help.aliyun.com/document_detail/478196.html) operation.
+ * - Before calling this operation, make sure that you have indexed files into a dataset by using bindings ([CreateBinding](https://help.aliyun.com/document_detail/478202.html)) or active indexing ([IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html)).
+ * - Before calling this operation, make sure that you have generated album stories by using the [Create a story](https://help.aliyun.com/document_detail/478193.html) or [Create a custom story](https://help.aliyun.com/document_detail/478196.html) operation.
  *
  * @param request GetStoryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5765,8 +5742,8 @@ GetStoryResponse Client::getStoryWithOptions(const GetStoryRequest &request, con
  * @summary Retrieves the information about a story.
  *
  * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
- * - Before you call this operation, make sure that you have indexed files into a dataset by using bindings ([CreateBinding](https://help.aliyun.com/document_detail/478202.html)) or active indexing ([IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html)).
- * - Before you call this operation, make sure that you have generated album stories by calling the [Create a story](https://help.aliyun.com/document_detail/478193.html) or [Create a custom story](https://help.aliyun.com/document_detail/478196.html) operation.
+ * - Before calling this operation, make sure that you have indexed files into a dataset by using bindings ([CreateBinding](https://help.aliyun.com/document_detail/478202.html)) or active indexing ([IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html)).
+ * - Before calling this operation, make sure that you have generated album stories by using the [Create a story](https://help.aliyun.com/document_detail/478193.html) or [Create a custom story](https://help.aliyun.com/document_detail/478196.html) operation.
  *
  * @param request GetStoryRequest
  * @return GetStoryResponse
@@ -5777,9 +5754,9 @@ GetStoryResponse Client::getStory(const GetStoryRequest &request) {
 }
 
 /**
- * @summary Queries the information about a specified asynchronous task. Intelligent Media Management (IMM) supports various asynchronous data processing capabilities, each with its own task creation operation, such as CreateFigureClusteringTask for creating figure clustering tasks and CreateFileCompressionTask for creating file compression tasks. This operation is a general-purpose operation that allows you to query the details of an asynchronous task by task ID and type.
+ * @summary Queries the details of a specified asynchronous task. Intelligent Media Management (IMM) supports various asynchronous data processing capabilities, each with its own task creation API operation, such as CreateFigureClusteringTask for face clustering tasks and CreateFileCompressionTask for file compression tasks. This general-purpose API operation allows you to query the details of an asynchronous task by using the task ID and task type.
  *
- * @description **Before you use this operation, make sure that you are familiar with the billing of Intelligent Media Management and its [pricing](https://help.aliyun.com/document_detail/477042.html).**.
+ * @description **Before you call this API operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
  *
  * @param request GetTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5822,9 +5799,9 @@ GetTaskResponse Client::getTaskWithOptions(const GetTaskRequest &request, const 
 }
 
 /**
- * @summary Queries the information about a specified asynchronous task. Intelligent Media Management (IMM) supports various asynchronous data processing capabilities, each with its own task creation operation, such as CreateFigureClusteringTask for creating figure clustering tasks and CreateFileCompressionTask for creating file compression tasks. This operation is a general-purpose operation that allows you to query the details of an asynchronous task by task ID and type.
+ * @summary Queries the details of a specified asynchronous task. Intelligent Media Management (IMM) supports various asynchronous data processing capabilities, each with its own task creation API operation, such as CreateFigureClusteringTask for face clustering tasks and CreateFileCompressionTask for file compression tasks. This general-purpose API operation allows you to query the details of an asynchronous task by using the task ID and task type.
  *
- * @description **Before you use this operation, make sure that you are familiar with the billing of Intelligent Media Management and its [pricing](https://help.aliyun.com/document_detail/477042.html).**.
+ * @description **Before you call this API operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
  *
  * @param request GetTaskRequest
  * @return GetTaskResponse
@@ -5881,10 +5858,10 @@ GetTriggerResponse Client::getTrigger(const GetTriggerRequest &request) {
 }
 
 /**
- * @summary Retrieves the result of a video label detection task.
+ * @summary Retrieves the results of a video tagging task.
  *
- * @description - Before you call this operation, make sure that you have created a project ([Project](https://help.aliyun.com/document_detail/478273.html)) in Intelligent Media Management. For more information, see [CreateProject](https://help.aliyun.com/document_detail/478153.html).
- * - Before you call this operation, make sure that you have created a [video label detection task](https://help.aliyun.com/document_detail/478223.html) and obtained the `TaskId` of the task.
+ * @description - Before calling this operation, ensure that you have created a project ([Project](https://help.aliyun.com/document_detail/478273.html)) in Intelligent Media Management. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+ * - Before calling this operation, ensure that you have created a [video tagging task](https://help.aliyun.com/document_detail/478223.html) and obtained the `TaskId` of the task.
  *
  * @param request GetVideoLabelClassificationResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5923,10 +5900,10 @@ GetVideoLabelClassificationResultResponse Client::getVideoLabelClassificationRes
 }
 
 /**
- * @summary Retrieves the result of a video label detection task.
+ * @summary Retrieves the results of a video tagging task.
  *
- * @description - Before you call this operation, make sure that you have created a project ([Project](https://help.aliyun.com/document_detail/478273.html)) in Intelligent Media Management. For more information, see [CreateProject](https://help.aliyun.com/document_detail/478153.html).
- * - Before you call this operation, make sure that you have created a [video label detection task](https://help.aliyun.com/document_detail/478223.html) and obtained the `TaskId` of the task.
+ * @description - Before calling this operation, ensure that you have created a project ([Project](https://help.aliyun.com/document_detail/478273.html)) in Intelligent Media Management. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+ * - Before calling this operation, ensure that you have created a [video tagging task](https://help.aliyun.com/document_detail/478223.html) and obtained the `TaskId` of the task.
  *
  * @param request GetVideoLabelClassificationResultRequest
  * @return GetVideoLabelClassificationResultResponse
@@ -5937,7 +5914,7 @@ GetVideoLabelClassificationResultResponse Client::getVideoLabelClassificationRes
 }
 
 /**
- * @summary Retrieves a video content moderation task.
+ * @summary Retrieves a video moderation task.
  *
  * @param request GetVideoModerationResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5976,7 +5953,7 @@ GetVideoModerationResultResponse Client::getVideoModerationResultWithOptions(con
 }
 
 /**
- * @summary Retrieves a video content moderation task.
+ * @summary Retrieves a video moderation task.
  *
  * @param request GetVideoModerationResultRequest
  * @return GetVideoModerationResultResponse
@@ -6125,7 +6102,7 @@ ListAttachedOSSBucketsResponse Client::listAttachedOSSBuckets(const ListAttached
 }
 
 /**
- * @summary Queries batch processing tasks. You can query batch processing tasks based on conditions such task tags and status. The results can be sorted.
+ * @summary Queries a list of batch nodes. Supports sorting and conditional query based on conditions such as node labels and node status.
  *
  * @param request ListBatchesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6180,7 +6157,7 @@ ListBatchesResponse Client::listBatchesWithOptions(const ListBatchesRequest &req
 }
 
 /**
- * @summary Queries batch processing tasks. You can query batch processing tasks based on conditions such task tags and status. The results can be sorted.
+ * @summary Queries a list of batch nodes. Supports sorting and conditional query based on conditions such as node labels and node status.
  *
  * @param request ListBatchesRequest
  * @return ListBatchesResponse
@@ -6191,9 +6168,9 @@ ListBatchesResponse Client::listBatches(const ListBatchesRequest &request) {
 }
 
 /**
- * @summary Query the list of bindings between datasets and Object Storage Service (OSS) buckets.
+ * @summary Queries the list of bindings between datasets and Object Storage Service (OSS) buckets.
  *
- * @description **Before you use this operation, make sure that you are familiar with the billing method and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).**
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
  *
  * @param request ListBindingsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6222,6 +6199,10 @@ ListBindingsResponse Client::listBindingsWithOptions(const ListBindingsRequest &
     query["ProjectName"] = request.getProjectName();
   }
 
+  if (!!request.hasURI()) {
+    query["URI"] = request.getURI();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -6240,9 +6221,9 @@ ListBindingsResponse Client::listBindingsWithOptions(const ListBindingsRequest &
 }
 
 /**
- * @summary Query the list of bindings between datasets and Object Storage Service (OSS) buckets.
+ * @summary Queries the list of bindings between datasets and Object Storage Service (OSS) buckets.
  *
- * @description **Before you use this operation, make sure that you are familiar with the billing method and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).**
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
  *
  * @param request ListBindingsRequest
  * @return ListBindingsResponse
@@ -6413,9 +6394,9 @@ ListRegionsResponse Client::listRegions(const ListRegionsRequest &request) {
 }
 
 /**
- * @summary Lists tasks based on specific conditions, such as by time range and by tag.
+ * @summary Queries a list of nodes based on various conditions. You can use this operation to query nodes within a specified time range or search for nodes by using the tags specified during node creation.
  *
- * @description Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
  *
  * @param tmpReq ListTasksRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6500,9 +6481,9 @@ ListTasksResponse Client::listTasksWithOptions(const ListTasksRequest &tmpReq, c
 }
 
 /**
- * @summary Lists tasks based on specific conditions, such as by time range and by tag.
+ * @summary Queries a list of nodes based on various conditions. You can use this operation to query nodes within a specified time range or search for nodes by using the tags specified during node creation.
  *
- * @description Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).
+ * @description **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
  *
  * @param request ListTasksRequest
  * @return ListTasksResponse
@@ -6513,7 +6494,7 @@ ListTasksResponse Client::listTasks(const ListTasksRequest &request) {
 }
 
 /**
- * @summary Queries triggers by tag or status.
+ * @summary Queries a list of trigger nodes, and supports sorting and conditional query based on conditions such as node labels and node status.
  *
  * @param request ListTriggersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6568,7 +6549,7 @@ ListTriggersResponse Client::listTriggersWithOptions(const ListTriggersRequest &
 }
 
 /**
- * @summary Queries triggers by tag or status.
+ * @summary Queries a list of trigger nodes, and supports sorting and conditional query based on conditions such as node labels and node status.
  *
  * @param request ListTriggersRequest
  * @return ListTriggersResponse
@@ -6581,8 +6562,8 @@ ListTriggersResponse Client::listTriggers(const ListTriggersRequest &request) {
 /**
  * @summary Queries figure clustering and its information based on a conditional query.
  *
- * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
- * - Before you call this operation, make sure that you have grouped all faces in the dataset ([CreateDataset](~~CreateDataset~~)) by creating a face clustering task ([CreateFigureClusteringTask](~~CreateFigureClusteringTask~~)).
+ * @description - **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * - Before calling this operation, make sure that you have grouped all faces in the dataset ([CreateDataset](~~CreateDataset~~)) by creating a face clustering task ([CreateFigureClusteringTask](~~CreateFigureClusteringTask~~)).
  *
  * @param tmpReq QueryFigureClustersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6661,8 +6642,8 @@ QueryFigureClustersResponse Client::queryFigureClustersWithOptions(const QueryFi
 /**
  * @summary Queries figure clustering and its information based on a conditional query.
  *
- * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
- * - Before you call this operation, make sure that you have grouped all faces in the dataset ([CreateDataset](~~CreateDataset~~)) by creating a face clustering task ([CreateFigureClusteringTask](~~CreateFigureClusteringTask~~)).
+ * @description - **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * - Before calling this operation, make sure that you have grouped all faces in the dataset ([CreateDataset](~~CreateDataset~~)) by creating a face clustering task ([CreateFigureClusteringTask](~~CreateFigureClusteringTask~~)).
  *
  * @param request QueryFigureClustersRequest
  * @return QueryFigureClustersResponse
@@ -6803,10 +6784,10 @@ QueryLocationDateClustersResponse Client::queryLocationDateClusters(const QueryL
 }
 
 /**
- * @summary You can call this operation to query the list of similar image clusters.
+ * @summary Queries the list of similar image clusters.
  *
- * @description *   Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).****
- * *   Before you call this operation, you must call the [CreateSimilarImageClusteringTask](https://help.aliyun.com/document_detail/611302.html) operation to cluster similar images in the dataset.
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * - Before you call this operation, call the [CreateSimilarImageClusteringTask](https://help.aliyun.com/document_detail/611302.html) operation to cluster similar images in the dataset.
  *
  * @param request QuerySimilarImageClustersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6861,10 +6842,10 @@ QuerySimilarImageClustersResponse Client::querySimilarImageClustersWithOptions(c
 }
 
 /**
- * @summary You can call this operation to query the list of similar image clusters.
+ * @summary Queries the list of similar image clusters.
  *
- * @description *   Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management (IMM).****
- * *   Before you call this operation, you must call the [CreateSimilarImageClusteringTask](https://help.aliyun.com/document_detail/611302.html) operation to cluster similar images in the dataset.
+ * @description - **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
+ * - Before you call this operation, call the [CreateSimilarImageClusteringTask](https://help.aliyun.com/document_detail/611302.html) operation to cluster similar images in the dataset.
  *
  * @param request QuerySimilarImageClustersRequest
  * @return QuerySimilarImageClustersResponse
@@ -6875,10 +6856,10 @@ QuerySimilarImageClustersResponse Client::querySimilarImageClusters(const QueryS
 }
 
 /**
- * @summary Retrieves stories and their information by using a conditional query.
+ * @summary Performs a conditional query for stories and their information.
  *
  * @description - **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
- * - Before calling this operation, make sure that you have indexed files into a dataset by using bindings ([CreateBinding](https://help.aliyun.com/document_detail/478202.html)) or active indexing ([IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html)).
+ * - Before calling this operation, make sure that you have indexed files into a dataset by using the binding method ([CreateBinding](https://help.aliyun.com/document_detail/478202.html)) or the active indexing method ([IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html)).
  * - Before calling this operation, make sure that you have generated album stories by using the [Create a story](https://help.aliyun.com/document_detail/478193.html) or [Create a custom story](https://help.aliyun.com/document_detail/478196.html) operation.
  *
  * @param tmpReq QueryStoriesRequest
@@ -6988,10 +6969,10 @@ QueryStoriesResponse Client::queryStoriesWithOptions(const QueryStoriesRequest &
 }
 
 /**
- * @summary Retrieves stories and their information by using a conditional query.
+ * @summary Performs a conditional query for stories and their information.
  *
  * @description - **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/477042.html) of Intelligent Media Management.**
- * - Before calling this operation, make sure that you have indexed files into a dataset by using bindings ([CreateBinding](https://help.aliyun.com/document_detail/478202.html)) or active indexing ([IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html)).
+ * - Before calling this operation, make sure that you have indexed files into a dataset by using the binding method ([CreateBinding](https://help.aliyun.com/document_detail/478202.html)) or the active indexing method ([IndexFileMeta](https://help.aliyun.com/document_detail/478166.html) or [BatchIndexFileMeta](https://help.aliyun.com/document_detail/478167.html)).
  * - Before calling this operation, make sure that you have generated album stories by using the [Create a story](https://help.aliyun.com/document_detail/478193.html) or [Create a custom story](https://help.aliyun.com/document_detail/478196.html) operation.
  *
  * @param request QueryStoriesRequest
@@ -7139,9 +7120,9 @@ RemoveStoryFilesResponse Client::removeStoryFiles(const RemoveStoryFilesRequest 
 }
 
 /**
- * @summary Resumes a batch processing task that is in the Suspended or Failed state.
+ * @summary Resumes a suspended or failed batch task.
  *
- * @description You can resume a batch processing task only when the task is in the Suspended or Failed state. A batch processing task continues to provide services after you resume the task.
+ * @description Only batch tasks in the Suspended or Failed state can be resumed. After a batch task is resumed, it continues to execute unfinished tasks.
  *
  * @param request ResumeBatchRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7176,9 +7157,9 @@ ResumeBatchResponse Client::resumeBatchWithOptions(const ResumeBatchRequest &req
 }
 
 /**
- * @summary Resumes a batch processing task that is in the Suspended or Failed state.
+ * @summary Resumes a suspended or failed batch task.
  *
- * @description You can resume a batch processing task only when the task is in the Suspended or Failed state. A batch processing task continues to provide services after you resume the task.
+ * @description Only batch tasks in the Suspended or Failed state can be resumed. After a batch task is resumed, it continues to execute unfinished tasks.
  *
  * @param request ResumeBatchRequest
  * @return ResumeBatchResponse
@@ -7191,7 +7172,7 @@ ResumeBatchResponse Client::resumeBatch(const ResumeBatchRequest &request) {
 /**
  * @summary Resumes a trigger that is in the Suspended or Failed state.
  *
- * @description You can resume only a trigger that is in the Suspended or Failed state. After you resume a trigger, the trigger continues to provide services as expected.
+ * @description Only triggers in the Suspended or Failed state can be resumed. After a trigger is resumed, it continues to execute unfinished tasks.
  *
  * @param request ResumeTriggerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7228,7 +7209,7 @@ ResumeTriggerResponse Client::resumeTriggerWithOptions(const ResumeTriggerReques
 /**
  * @summary Resumes a trigger that is in the Suspended or Failed state.
  *
- * @description You can resume only a trigger that is in the Suspended or Failed state. After you resume a trigger, the trigger continues to provide services as expected.
+ * @description Only triggers in the Suspended or Failed state can be resumed. After a trigger is resumed, it continues to execute unfinished tasks.
  *
  * @param request ResumeTriggerRequest
  * @return ResumeTriggerResponse
@@ -7239,10 +7220,10 @@ ResumeTriggerResponse Client::resumeTrigger(const ResumeTriggerRequest &request)
 }
 
 /**
- * @summary Queries face clusters that contain a specific face in an image. Each face cluster contains information such as bounding boxes and similarity.
+ * @summary Queries the figure clusters for all faces in a specified image. Each figure cluster includes information such as the face bounding box and similarity.
  *
- * @description *   Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/88317.html) of Intelligent Media Management (IMM).****
- * *   Before you call this operation, make sure that you have created a face clustering task by calling the [CreateFigureClusteringTask](https://help.aliyun.com/document_detail/478180.html) operation to cluster all faces in the dataset.
+ * @description - **Before you use this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/88317.html) of Intelligent Media Management.**
+ * - Before you call this operation, make sure that you have clustered all faces in the dataset by creating a figure clustering task ([CreateFigureClusteringTask](https://help.aliyun.com/document_detail/478180.html)).
  *
  * @param tmpReq SearchImageFigureClusterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7291,10 +7272,10 @@ SearchImageFigureClusterResponse Client::searchImageFigureClusterWithOptions(con
 }
 
 /**
- * @summary Queries face clusters that contain a specific face in an image. Each face cluster contains information such as bounding boxes and similarity.
+ * @summary Queries the figure clusters for all faces in a specified image. Each figure cluster includes information such as the face bounding box and similarity.
  *
- * @description *   Before you call this operation, make sure that you are familiar with the [billing](https://help.aliyun.com/document_detail/88317.html) of Intelligent Media Management (IMM).****
- * *   Before you call this operation, make sure that you have created a face clustering task by calling the [CreateFigureClusteringTask](https://help.aliyun.com/document_detail/478180.html) operation to cluster all faces in the dataset.
+ * @description - **Before you use this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/88317.html) of Intelligent Media Management.**
+ * - Before you call this operation, make sure that you have clustered all faces in the dataset by creating a figure clustering task ([CreateFigureClusteringTask](https://help.aliyun.com/document_detail/478180.html)).
  *
  * @param request SearchImageFigureClusterRequest
  * @return SearchImageFigureClusterResponse
@@ -7723,9 +7704,9 @@ SimpleQueryResponse Client::simpleQuery(const SimpleQueryRequest &request) {
 }
 
 /**
- * @summary Suspends a batch processing task.
+ * @summary Pauses a running batch task.
  *
- * @description You can suspend a batch processing task that is in the Running state. You can call the [ResumeBatch](https://help.aliyun.com/document_detail/479914.html) operation to resume a batch processing task that is suspended.
+ * @description You can pause a task when it is in the Running state. To resume the task, call the [ResumeBatch](https://help.aliyun.com/document_detail/479914.html) operation.
  *
  * @param request SuspendBatchRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7760,9 +7741,9 @@ SuspendBatchResponse Client::suspendBatchWithOptions(const SuspendBatchRequest &
 }
 
 /**
- * @summary Suspends a batch processing task.
+ * @summary Pauses a running batch task.
  *
- * @description You can suspend a batch processing task that is in the Running state. You can call the [ResumeBatch](https://help.aliyun.com/document_detail/479914.html) operation to resume a batch processing task that is suspended.
+ * @description You can pause a task when it is in the Running state. To resume the task, call the [ResumeBatch](https://help.aliyun.com/document_detail/479914.html) operation.
  *
  * @param request SuspendBatchRequest
  * @return SuspendBatchResponse
@@ -7773,9 +7754,9 @@ SuspendBatchResponse Client::suspendBatch(const SuspendBatchRequest &request) {
 }
 
 /**
- * @summary Suspends a running trigger.
+ * @summary Pauses a trigger that is in the Running state.
  *
- * @description The operation can be used to suspend a trigger only in the Running state. If you want to resume a suspended trigger, call the [ResumeTrigger](https://help.aliyun.com/document_detail/479919.html) operation.
+ * @description You can pause a trigger when it is in the Running state. To resume execution, call the [ResumeTrigger](https://help.aliyun.com/document_detail/479919.html) operation.
  *
  * @param request SuspendTriggerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7810,9 +7791,9 @@ SuspendTriggerResponse Client::suspendTriggerWithOptions(const SuspendTriggerReq
 }
 
 /**
- * @summary Suspends a running trigger.
+ * @summary Pauses a trigger that is in the Running state.
  *
- * @description The operation can be used to suspend a trigger only in the Running state. If you want to resume a suspended trigger, call the [ResumeTrigger](https://help.aliyun.com/document_detail/479919.html) operation.
+ * @description You can pause a trigger when it is in the Running state. To resume execution, call the [ResumeTrigger](https://help.aliyun.com/document_detail/479919.html) operation.
  *
  * @param request SuspendTriggerRequest
  * @return SuspendTriggerResponse
@@ -7823,10 +7804,10 @@ SuspendTriggerResponse Client::suspendTrigger(const SuspendTriggerRequest &reque
 }
 
 /**
- * @summary Updates information for a batch processing task, such as the data source configuration, data processing configuration, and tags.
+ * @summary Updates the information of a batch task, such as the input datasource config, data processing configurations, and batch task tags.
  *
- * @description - You can update a batch processing task only when its status is Ready or Failed. The update does not change the current status of the task.
- * - After the update, an incomplete batch processing task does not automatically resume. To resume the task, call the [ResumeBatch](https://help.aliyun.com/document_detail/479914.html) operation.
+ * @description - When you update a batch task, the task can be updated only when its status is Ready or Failed. The update does not change the current task status.
+ * - After the update is complete, the previously unfinished batch task does not automatically resume execution. You can call the [ResumeBatch](https://help.aliyun.com/document_detail/479914.html) operation to resume the execution of the batch task.
  *
  * @param tmpReq UpdateBatchRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7887,10 +7868,10 @@ UpdateBatchResponse Client::updateBatchWithOptions(const UpdateBatchRequest &tmp
 }
 
 /**
- * @summary Updates information for a batch processing task, such as the data source configuration, data processing configuration, and tags.
+ * @summary Updates the information of a batch task, such as the input datasource config, data processing configurations, and batch task tags.
  *
- * @description - You can update a batch processing task only when its status is Ready or Failed. The update does not change the current status of the task.
- * - After the update, an incomplete batch processing task does not automatically resume. To resume the task, call the [ResumeBatch](https://help.aliyun.com/document_detail/479914.html) operation.
+ * @description - When you update a batch task, the task can be updated only when its status is Ready or Failed. The update does not change the current task status.
+ * - After the update is complete, the previously unfinished batch task does not automatically resume execution. You can call the [ResumeBatch](https://help.aliyun.com/document_detail/479914.html) operation to resume the execution of the batch task.
  *
  * @param request UpdateBatchRequest
  * @return UpdateBatchResponse
@@ -8293,7 +8274,7 @@ UpdateProjectResponse Client::updateProject(const UpdateProjectRequest &request)
 }
 
 /**
- * @summary Updates the information about a story, such as the story name and cover image.
+ * @summary Updates story information, such as the name and cover.
  *
  * @param tmpReq UpdateStoryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8358,7 +8339,7 @@ UpdateStoryResponse Client::updateStoryWithOptions(const UpdateStoryRequest &tmp
 }
 
 /**
- * @summary Updates the information about a story, such as the story name and cover image.
+ * @summary Updates story information, such as the name and cover.
  *
  * @param request UpdateStoryRequest
  * @return UpdateStoryResponse
@@ -8369,10 +8350,10 @@ UpdateStoryResponse Client::updateStory(const UpdateStoryRequest &request) {
 }
 
 /**
- * @summary Updates information about a trigger, such as the input data source, data processing settings, and tags.
+ * @summary Updates trigger information, such as the input datasource config, data processing configurations, and trigger labels.
  *
- * @description *   You can update only a trigger that is in the Ready or Failed state. The update operation does not change the trigger status.
- * *   After you update a trigger, the uncompleted tasks under the original trigger are no longer executed. You can call the [ResumeTrigger](https://help.aliyun.com/document_detail/479916.html) operation to resume the execution of the trigger.
+ * @description - Only trigger tasks in the Ready or Failed state can be updated. The update does not change the task status.
+ * - After the update is complete, previously unfinished trigger tasks are no longer executed. You can call the [ResumeTrigger](https://help.aliyun.com/document_detail/479916.html) operation to resume the execution of the trigger task.
  *
  * @param tmpReq UpdateTriggerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8433,10 +8414,10 @@ UpdateTriggerResponse Client::updateTriggerWithOptions(const UpdateTriggerReques
 }
 
 /**
- * @summary Updates information about a trigger, such as the input data source, data processing settings, and tags.
+ * @summary Updates trigger information, such as the input datasource config, data processing configurations, and trigger labels.
  *
- * @description *   You can update only a trigger that is in the Ready or Failed state. The update operation does not change the trigger status.
- * *   After you update a trigger, the uncompleted tasks under the original trigger are no longer executed. You can call the [ResumeTrigger](https://help.aliyun.com/document_detail/479916.html) operation to resume the execution of the trigger.
+ * @description - Only trigger tasks in the Ready or Failed state can be updated. The update does not change the task status.
+ * - After the update is complete, previously unfinished trigger tasks are no longer executed. You can call the [ResumeTrigger](https://help.aliyun.com/document_detail/479916.html) operation to resume the execution of the trigger task.
  *
  * @param request UpdateTriggerRequest
  * @return UpdateTriggerResponse

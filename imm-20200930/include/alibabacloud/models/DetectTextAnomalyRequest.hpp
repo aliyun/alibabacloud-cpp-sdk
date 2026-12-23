@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The text to be detected. It can contain up to 10,000 characters (including punctuation marks). Only Chinese text can be detected.
+    // The text to be detected. The text can be up to 10,000 characters in length, including punctuation marks. Only Chinese text is supported.
     // 
     // This parameter is required.
     shared_ptr<string> content_ {};
-    // The name of the project. For more information, see [CreateProject](https://help.aliyun.com/document_detail/478153.html).
+    // The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};

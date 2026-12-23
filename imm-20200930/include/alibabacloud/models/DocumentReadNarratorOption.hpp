@@ -38,7 +38,6 @@ namespace Models
 
 
   protected:
-    // Specifies whether to fetch.
     shared_ptr<bool> narrate_ {};
   };
 

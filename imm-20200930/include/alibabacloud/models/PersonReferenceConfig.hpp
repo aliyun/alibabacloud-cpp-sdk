@@ -38,7 +38,6 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable character reference configuration. Default value: false.
     shared_ptr<bool> enable_ {};
   };
 

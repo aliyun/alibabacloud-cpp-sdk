@@ -61,11 +61,11 @@ namespace Models
 
 
   protected:
-    // The list of binding information between datasets and OSS buckets.
+    // The list of bindings between datasets and OSS buckets.
     shared_ptr<vector<Binding>> bindings_ {};
-    // - The pagination token that is used when the total number of bindings exceeds the MaxResults value.
-    // - Use this value as the NextToken in the next request to return the remaining results.
-    // - This parameter has a value only when not all bindings are returned.
+    // - The token used to return the next page when the total number of bindings exceeds the value of MaxResults.
+    // - Use this value as NextToken to obtain the remaining bindings in the next request.
+    // - This parameter is returned only when not all bindings are returned.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

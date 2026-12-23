@@ -54,7 +54,7 @@ namespace Models
   protected:
     // The list of figure clusters.
     shared_ptr<vector<FigureCluster>> figureClusters_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -79,17 +79,15 @@ namespace Models
 
 
   protected:
-    // The height. Unit: pixel.
+    // Height
     shared_ptr<int64_t> height_ {};
-    // The distance from the X-coordinate of the vertex to the left edge.
+    // Left
     shared_ptr<int64_t> left_ {};
-    // The polygon formed by a number of points. This parameter takes effect only when the boundary describes a polygon rather than a rectangle.
-    // 
-    // >  This parameter is mutually exclusive to the following parameters that form a rectangle: Width, Height, Left, and Top. A boundary describes only a rectangle or a polygon.
+    // The polygon coordinate list.
     shared_ptr<vector<PointInt64>> polygon_ {};
-    // The distance from the Y-coordinate of the vertex to the top.
+    // Top
     shared_ptr<int64_t> top_ {};
-    // The width. Unit: pixel.
+    // Width
     shared_ptr<int64_t> width_ {};
   };
 

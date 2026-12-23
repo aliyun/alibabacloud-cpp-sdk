@@ -107,21 +107,19 @@ namespace Models
 
 
   protected:
-    // The centric score of the tag. This indicates whether the tag is the main subject in the image. The value ranges from 0 to 1. A higher value indicates higher confidence that the tag is the main subject of the image.
+    // The centric score of the label, which indicates whether the label represents the main subject in the image. Valid values: 0 to 1. A higher value indicates a higher confidence level that the label is the main subject of the image.
     shared_ptr<float> centricScore_ {};
-    // Event clips.
     shared_ptr<vector<Clip>> clips_ {};
-    // The tag alias.
     shared_ptr<string> labelAlias_ {};
-    // The tag confidence level. The value ranges from 0 (lowest confidence) to 1 (highest confidence).
+    // The confidence level of the label. Valid values: 0 (lowest confidence level) to 1 (highest confidence level).
     shared_ptr<float> labelConfidence_ {};
-    // The tag level. Valid values are 1, 2, and 3, representing first-level, second-level, and third-level tags, respectively.
+    // The level of the label. Valid values: 1, 2, and 3, which indicate a first-level, second-level, and third-level label, respectively.
     shared_ptr<int64_t> labelLevel_ {};
-    // The tag name.
+    // The name of the label.
     shared_ptr<string> labelName_ {};
-    // The tag language, in BCP 47 format.
+    // The language of the label, in BCP 47 format.
     shared_ptr<string> language_ {};
-    // The parent tag name.
+    // The name of the parent label.
     shared_ptr<string> parentLabelName_ {};
   };
 

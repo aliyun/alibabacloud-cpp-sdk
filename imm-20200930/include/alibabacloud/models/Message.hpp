@@ -140,29 +140,17 @@ namespace Models
 
 
   protected:
-    // Assistant type.
     shared_ptr<string> assistantType_ {};
-    // The content of the question.
     shared_ptr<string> content_ {};
-    // The time when the message was created.
     shared_ptr<string> createTime_ {};
-    // The dataset that the answer references to.
     shared_ptr<string> datasetName_ {};
-    // The language of the answer.
     shared_ptr<string> language_ {};
-    // Indicates whether the message is a regenerated answer.
     shared_ptr<bool> regenerate_ {};
-    // The answer.
     shared_ptr<string> reply_ {};
-    // Rate
     shared_ptr<double> score_ {};
-    // The URI of the source file from which the answer was generated.
     shared_ptr<string> sourceURI_ {};
-    // The compliance check results. Valid values: pass block
     shared_ptr<string> suggestion_ {};
-    // The tone of the answer.
     shared_ptr<string> tone_ {};
-    // The topic in the question.
     shared_ptr<string> topic_ {};
   };
 

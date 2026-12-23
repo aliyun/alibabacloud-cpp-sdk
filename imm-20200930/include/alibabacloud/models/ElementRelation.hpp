@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the element.
+    // The ID of the document snippet.
     shared_ptr<string> objectId_ {};
     // The type.
     shared_ptr<string> type_ {};

@@ -69,18 +69,13 @@ namespace Models
 
 
   protected:
-    // The boundary of the code.
+    // The boundary information of the code.
     shared_ptr<Boundary> boundary_ {};
-    // The confidence level of the code. A greater value indicates a higher confidence level. A value exceeding 0.8 signifies a high degree of confidence in the result.
+    // The confidence level of the code. A higher confidence level indicates higher reliability. A value greater than 0.8 is considered reliable.
     shared_ptr<float> confidence_ {};
-    // The content of the code.
+    // The code content.
     shared_ptr<string> content_ {};
-    // The type of the code.
-    // 
-    // Enumerated values:
-    // 
-    // *   qrcode
-    // *   barcode
+    // The code type.
     shared_ptr<string> type_ {};
   };
 

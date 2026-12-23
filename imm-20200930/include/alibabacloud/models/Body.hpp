@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The boundary of the human body.
+    // The human body boundary object.
     shared_ptr<Boundary> boundary_ {};
-    // The confidence level of the result. A higher value indicates greater confidence. Specifically, a value exceeding 0.8 signifies a high degree of confidence in the result.
+    // The confidence level of the human body. A higher confidence level indicates greater reliability. A value greater than 0.8 is considered reliable.
     shared_ptr<float> confidence_ {};
   };
 

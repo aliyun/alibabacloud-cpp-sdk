@@ -64,9 +64,7 @@ namespace Models
 
 
     protected:
-      // The URI of the Object Storage Service (OSS) bucket where you store the files that you want to delete.
-      // 
-      // Specify the value in the oss://${Bucket}/${Object} format. `${Bucket}` specifies the name of the OSS bucket that resides in the same region as the current project. `${Object}` specifies the complete path to the files that have an extension.
+      // The storage location of the file. The OSS address format is oss://${Bucket}/${Object}, where `${Bucket}` is the name of the OSS bucket that resides in the same region as the current project, and `${Object}` is the full path of the file including the file name extension.
       shared_ptr<string> URI_ {};
     };
 
@@ -107,7 +105,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> datasetName_ {};
-    // The files that you want to delete.
+    // The list of files to delete.
     // 
     // This parameter is required.
     shared_ptr<vector<RemoveStoryFilesRequest::Files>> files_ {};

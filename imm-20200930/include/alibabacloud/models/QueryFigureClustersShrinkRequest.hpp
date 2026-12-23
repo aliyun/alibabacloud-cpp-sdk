@@ -139,7 +139,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
-    // The field used for sorting. By default, this parameter is left empty, which indicates that the results are sorted by cluster ID.
+    // The field by which to sort. By default, this parameter is empty, which indicates that the results are sorted by cluster ID.
     shared_ptr<string> sort_ {};
     // The time range during which the face clusters were updated.
     shared_ptr<string> updateTimeRangeShrink_ {};

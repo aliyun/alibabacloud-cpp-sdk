@@ -140,29 +140,29 @@ namespace Models
 
 
   protected:
-    // The bitrate. Unit: bit/s.
+    // The bitrate, in bits per second (bit/s).
     shared_ptr<int64_t> bitrate_ {};
     // The full name of the codec.
     shared_ptr<string> codecLongName_ {};
-    // The abbreviated name of the codec.
+    // The codec name.
     shared_ptr<string> codecName_ {};
-    // The tag of the codec.
+    // The codec tag.
     shared_ptr<string> codecTag_ {};
     // The description of the codec tag.
     shared_ptr<string> codecTagString_ {};
     // The subtitle content.
     shared_ptr<string> content_ {};
-    // The duration of the subtitle stream in seconds.
+    // The duration of the subtitle stream, in seconds (s).
     shared_ptr<double> duration_ {};
-    // The height of the subtitles. Unit: pixels.
+    // The height of the subtitle, in pixels (px).
     shared_ptr<int64_t> height_ {};
-    // The index number of the subtitle stream.
+    // The index of the subtitle stream.
     shared_ptr<int64_t> index_ {};
-    // The subtitle language in the BCP 47 standard.
+    // The subtitle language, in BCP 47 format.
     shared_ptr<string> language_ {};
-    // The start time of the subtitle stream in seconds.
+    // The start time of the subtitle stream, in seconds (s).
     shared_ptr<double> startTime_ {};
-    // The width of the subtitles. Unit: pixels.
+    // The width of the subtitle, in pixels (px).
     shared_ptr<int64_t> width_ {};
   };
 

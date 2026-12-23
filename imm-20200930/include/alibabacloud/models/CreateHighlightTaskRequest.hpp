@@ -101,9 +101,9 @@ namespace Models
 
 
     protected:
-      // The duration of the media clip. Unit: seconds. Default value: 0, which indicates the end time of the video. This parameter is valid only when Type is set to Concat.
+      // The duration of the media clip. Unit: seconds. Default value: 0, which indicates the end time of the video. This parameter takes effect only when Type is set to Concat.
       shared_ptr<double> duration_ {};
-      // The start time of the media resource. Valid values: [0, video duration]. This parameter is valid only when Type is set to Concat. Unit: seconds.
+      // The start time of the media resource. Valid values: [0, video duration]. This parameter takes effect only when Type is set to Concat. Unit: seconds.
       shared_ptr<double> startTime_ {};
       // The URI of the media resource, which is an OSS URI. Only videos are supported.
       // 
@@ -191,13 +191,15 @@ namespace Models
 
 
       protected:
-        // The length of each segment. Unit: seconds.
+        // The segment duration. Unit: seconds.
         shared_ptr<double> duration_ {};
         // The media segmentation format. Valid values:
+        // 
         // - hls
+        // 
         // - dash
         shared_ptr<string> format_ {};
-        // The start number. This parameter is supported only for hls. Default value: 0.
+        // The start number. Only hls is supported. Default value: 0.
         shared_ptr<int64_t> startNumber_ {};
       };
 
@@ -267,28 +269,31 @@ namespace Models
 
 
     protected:
-      // The audio processing parameter settings. >Notice: If Audio is empty, the first audio stream (if any) is directly copied to the output file.</notice>
+      // The audio processing parameter settings.
+      // >Notice: If Audio is empty, the first audio stream (if any) is directly copied to the output file.
       shared_ptr<TargetAudio> audio_ {};
       // The media container type. This parameter is required when Type is set to Concat or Compose. Valid values:
+      // 
       // - Audio and video containers: mp4, mkv, mov, asf, avi, mxf, ts, and flv
       // 
-      // >Notice: You must specify both Container and URI.</notice>
+      // >Notice: The Container and URI parameters must be set at the same time.
       shared_ptr<string> container_ {};
       // The maximum duration of the edited video. Unit: seconds.
       shared_ptr<double> maxDuration_ {};
       // The media segmentation settings. By default, segmentation is not performed.
       shared_ptr<Output::Segment> segment_ {};
-      // The playback speed multiplier for the media. Valid values: [0.5, 1.0]. Default value: 1.0.
+      // The playback speed of the media. Valid values: [0.5, 1.0]. Default value: 1.0.
       // 
       // > The ratio of the default playback speed of the transcoded media file to that of the source media file. This is not speed-adjusted transcoding.
       shared_ptr<double> speed_ {};
-      // The target duration of the video. Unit: seconds.
+      // The target video duration. Unit: seconds.
       shared_ptr<double> targetDuration_ {};
       // The URI of the output file.
       // 
       // This parameter is required.
       shared_ptr<string> URI_ {};
-      // The video processing parameter settings. >Notice: If Video is empty, the first video stream (if any) is directly copied to the output file.</notice>
+      // The video processing parameter settings.
+      // >Notice: If Video is empty, the first video stream (if any) is directly copied to the output file.
       shared_ptr<TargetVideo> video_ {};
     };
 
@@ -321,9 +326,13 @@ namespace Models
 
     protected:
       // The highlight content. Valid values:
+      // 
       // - Pet
+      // 
       // - Person
+      // 
       // - Sports
+      // 
       // - Meeting
       // 
       // The value cannot exceed 100 characters in length.
@@ -401,11 +410,12 @@ namespace Models
 
 
       protected:
-        // The visual effect. For more information, see [Visual effects](https://www.alibabacloud.com/help/en/imm/developer-reference/effects).
+        // The visual effect. For more information, see [Visual effect list](https://www.alibabacloud.com/help/en/imm/developer-reference/effects).
         // 
         // This parameter is required.
         shared_ptr<string> vfxEffect_ {};
-        // The weight of the visual effect. Valid values: [1, 100]. Default value: 50. This parameter is valid only when VfxEffectMode is set to Random.
+        // The weight of the visual effect. Valid values: [1, 100]. Default value: 50.
+        // This parameter takes effect when VfxEffectMode is set to Random.
         shared_ptr<int64_t> weight_ {};
       };
 
@@ -456,13 +466,15 @@ namespace Models
 
 
       protected:
-        // The duration of the transition. Unit: seconds. If the transition duration is greater than the clip duration minus 1, the transition effect on the clip does not take effect. Valid values: [0, 5].
+        // The duration of the transition. Unit: seconds. If the transition duration is greater than the clip duration minus 1, the transition effect on the clip does not take effect.
+        // Valid values: [0, 5].
         shared_ptr<double> duration_ {};
-        // The transition effect. For more information, see [Transition effects](https://www.alibabacloud.com/help/en/imm/developer-reference/transition-effect).
+        // The transition effect. For more information, see [Transition list](https://www.alibabacloud.com/help/en/imm/developer-reference/transition-effect).
         // 
         // This parameter is required.
         shared_ptr<string> transition_ {};
-        // The weight of the transition. Valid values: [1, 100]. Default value: 50. This parameter is valid only when TransitionMode is set to Random.
+        // The weight of the transition. Valid values: [1, 100]. Default value: 50.
+        // This parameter takes effect when TransitionMode is set to Random.
         shared_ptr<int64_t> weight_ {};
       };
 
@@ -504,7 +516,7 @@ namespace Models
 
 
       protected:
-        // The URI of the background music, which is an OSS URI. Only audio files are supported.
+        // The URI of the background music, which is an OSS URI. Only audio is supported.
         // 
         // This parameter is required.
         shared_ptr<string> URI_ {};
@@ -571,36 +583,48 @@ namespace Models
 
 
     protected:
-      // The background music mode. Valid values:
-      // - Random: custom background music, randomly selected based on weights
+      // The background music mode. Default value: Closed. Valid values:
+      // 
+      // - Random: custom background music, randomly selected based on weight
+      // 
       // - Sequential: custom background music, applied in sequence
+      // 
       // - Closed: no background music
-      // Default value: Closed.
       shared_ptr<string> backgroundMusicMode_ {};
-      // The background music. This parameter is valid only when BackgroundMusicMode is set to Random or Sequential. **The current maximum number of background music tracks is 1.**
+      // The background music. This parameter takes effect when BackgroundMusicMode is set to Random or Sequential.
+      // **The current maximum number is 1.**
       shared_ptr<vector<Edit::BackgroundMusics>> backgroundMusics_ {};
       // The editing mode. Valid values:
+      // 
       // - Sequential: sequential mode
       // 
       // This parameter is required.
       shared_ptr<string> mode_ {};
-      // The transition mode. Valid values:
+      // The transition mode. Default value: Closed. Valid values:
+      // 
       // - Auto: automatic transition
-      // - Random: custom transition, randomly selected based on weights
+      // 
+      // - Random: custom transition, randomly selected based on weight
+      // 
       // - Sequential: custom transition, applied in sequence
+      // 
       // - Closed: no transition
-      // Default value: Closed.
       shared_ptr<string> transitionMode_ {};
-      // The transition effects. This parameter is valid only when TransitionMode is set to Random or Sequential. You can specify up to 10 transition effects.
+      // The transition effects. This parameter takes effect when TransitionMode is set to Random or Sequential.
+      // Maximum number: 10.
       shared_ptr<vector<Edit::Transitions>> transitions_ {};
-      // The visual effect mode. Valid values:
+      // The visual effect mode. Default value: Closed. Valid values:
+      // 
       // - Auto: automatic visual effect
-      // - Random: custom visual effect, randomly selected based on weights
+      // 
+      // - Random: custom visual effect, randomly selected based on weight
+      // 
       // - Sequential: custom visual effect, applied in sequence
+      // 
       // - Closed: no visual effect
-      // Default value: Closed.
       shared_ptr<string> vfxEffectMode_ {};
-      // The visual effects. This parameter is valid only when VfxEffectMode is set to Random or Sequential. You can specify up to 10 visual effects.
+      // The visual effects. This parameter takes effect when VfxEffectMode is set to Random or Sequential.
+      // Maximum number: 10.
       shared_ptr<vector<Edit::VfxEffects>> vfxEffects_ {};
     };
 
@@ -706,11 +730,12 @@ namespace Models
     // The highlight configuration.
     shared_ptr<CreateHighlightTaskRequest::Highlight> highlight_ {};
     // The highlight recognition mode. Valid values:
+    // 
     // - Scene: scene and frame recognition
-    // - Average: average clip recognition
-    // Default value: Average.
+    // 
+    // - Average: average clip recognition. This is the default value.
     shared_ptr<string> mode_ {};
-    // The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples).
+    // The message notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://www.alibabacloud.com/help/en/imm/developer-reference/asynchronous-notification-message-examples).
     shared_ptr<Notification> notification_ {};
     // The output configuration.
     // 
@@ -720,15 +745,18 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
-    // The list of media resources to be processed. You can specify up to 10 videos.
+    // The list of media resources to be processed. A maximum of 10 videos are supported.
     // 
     // This parameter is required.
     shared_ptr<vector<CreateHighlightTaskRequest::Sources>> sources_ {};
     // The custom tags used to search and filter asynchronous tasks.
     Darabonba::Json tags_ {};
     // The processing type. Valid values:
+    // 
     // - Retrieval: highlight extraction
+    // 
     // - Concat: video composition
+    // 
     // - Compose: one-click video creation
     // 
     // This parameter is required.

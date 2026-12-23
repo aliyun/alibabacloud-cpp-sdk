@@ -145,7 +145,7 @@ namespace Models
       shared_ptr<int64_t> rotate_ {};
       // The OSS address of the source image.
       // 
-      // The OSS address must be in the oss\\://${Bucket}/${Object} format. ${Bucket} is the name of the OSS bucket that is in the same region as the current project. ${Object} is the full path of the file, including the file name extension.
+      // The OSS address must be in the oss\://${Bucket}/${Object} format. ${Bucket} is the name of the OSS bucket that is in the same region as the current project. ${Object} is the full path of the file, including the file name extension.
       // 
       // Supported image formats: jpg, jp2, png, tiff, webp, bmp, and svg.
       shared_ptr<string> URI_ {};
@@ -400,7 +400,7 @@ namespace Models
     shared_ptr<CredentialConfig> credentialConfig_ {};
     // The end page for the document conversion. The default value is -1, which indicates that all pages from the start page to the last page are converted.
     // 
-    // > - If the source file is a spreadsheet, you must specify the worksheet number (\\`SheetIndex\\`).
+    // > - If the source file is a spreadsheet, you must specify the worksheet number (\`SheetIndex\`).
     // >
     // > - If the document has many pages, we recommend that you convert them in batches. Otherwise, the conversion may time out.
     // >
@@ -458,7 +458,7 @@ namespace Models
     shared_ptr<int64_t> maxSheetRow_ {};
     // The message notification configuration. For more information, click Notification. For more information about the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
     shared_ptr<Notification> notification_ {};
-    // The page numbers to convert. This parameter has a higher priority than the \\`StartPage\\` and \\`EndPage\\` parameters. The format is as follows:
+    // The page numbers to convert. This parameter has a higher priority than the \`StartPage\` and \`EndPage\` parameters. The format is as follows:
     // 
     // - Separate multiple page numbers with commas (,), for example, 1,2.
     // 
@@ -514,7 +514,7 @@ namespace Models
     shared_ptr<string> sourceType_ {};
     // The storage address of the source data.
     // 
-    // The OSS address must be in the oss\\://${Bucket}/${Object} format. \\`${Bucket}\\` is the name of the OSS bucket that is in the same region as the current project. \\`${Object}\\` is the full path of the file, including the file name extension.
+    // The OSS address must be in the oss\://${Bucket}/${Object} format. \`${Bucket}\` is the name of the OSS bucket that is in the same region as the current project. \`${Object}\` is the full path of the file, including the file name extension.
     shared_ptr<string> sourceURI_ {};
     // A list of input images. The images are converted in the order of their URIs in the list. (**This parameter is not yet published. Do not use it.**)
     shared_ptr<vector<CreateOfficeConversionTaskRequest::Sources>> sources_ {};
@@ -542,13 +542,13 @@ namespace Models
     // 
     // The address must be in the `oss://{bucket}/{tags.custom}/{dirname}/{barename}.{autoext}` format. For more information, see [TargetURI templates](https://help.aliyun.com/document_detail/465762.html).
     // 
-    // > Specify either this parameter or \\`TargetURIPrefix\\`.
+    // > Specify either this parameter or \`TargetURIPrefix\`.
     shared_ptr<string> targetURI_ {};
     // The prefix of the storage address for the output file after document conversion.
     // 
-    // The prefix must be in the `oss://${Bucket}/${Prefix}/` format. \\`${Bucket}\\` is the name of the OSS bucket that is in the same region as the current project. \\`${Prefix}\\` is the prefix of the storage address for the output file.
+    // The prefix must be in the `oss://${Bucket}/${Prefix}/` format. \`${Bucket}\` is the name of the OSS bucket that is in the same region as the current project. \`${Prefix}\` is the prefix of the storage address for the output file.
     // 
-    // > Specify either this parameter or \\`TargetURI\\`.
+    // > Specify either this parameter or \`TargetURI\`.
     shared_ptr<string> targetURIPrefix_ {};
     // The trimming policy for spreadsheet conversion. For example, if a spreadsheet contains many empty rows and columns, a large amount of white space may be generated if no trimming policy is specified.
     shared_ptr<TrimPolicy> trimPolicy_ {};

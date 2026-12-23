@@ -221,64 +221,64 @@ namespace Models
 
 
     protected:
-      // Specifies whether to enable adaptive long/short side mode. Valid values:
+      // Specifies whether to enable adaptive long and short sides. Valid values:
       // 
-      // - true: Enabled. The format of the **Resolution** parameter is `long side × short side`.
-      // - false (default): Disabled. The format of the **Resolution** parameter is `width × height`.
+      // - true: Enables adaptive long and short sides. In this case, the format of the **Resolution** parameter is `long side × short side`.
+      // - false: Disables adaptive long and short sides. In this case, the format of the **Resolution** parameter is `width × height`. This is the default value.
       shared_ptr<bool> adaptiveResolutionDirection_ {};
       // The number of consecutive B-frames. Default value: 3.
       shared_ptr<int32_t> BFrames_ {};
-      // The video stream bitrate, in bits per second (bit/s).
+      // The bitrate of the video stream, in bit/s.
       // 
-      // > This parameter is mutually exclusive with **CRF**. If both this parameter and **CRF** are empty, encoding is performed with a **CRF** value of 23.
+      // > This parameter is mutually exclusive with **CRF**. If both this parameter and **CRF** are empty, the video is encoded with **CRF** set to 23.
       shared_ptr<int32_t> bitrate_ {};
       // The video bitrate option. Valid values:
       // 
       // - fixed: Always uses the specified target video bitrate.
-      // - adaptive: Uses the source video bitrate when it is lower than the specified target video bitrate.
-      // - fall: Returns a failure when the source video bitrate is lower than the specified target video bitrate.
+      // - adaptive: Uses the source video bitrate if it is less than the specified target video bitrate.
+      // - fall: Returns a failure if the source video bitrate is less than the specified target video bitrate.
       // 
       // Default value:
-      // - For the CreateMediaConvert API, the default value is fixed.
-      // - For the GenerateVideoPlaylist API, the default value is adaptive.
+      // - When the API is CreateMediaConvert, the default value is fixed.
+      // - When the API is GenerateVideoPlaylist, the default value is adaptive.
       // 
       // > This parameter must be set together with the **Bitrate** parameter.
       shared_ptr<string> bitrateOption_ {};
-      // The decoding buffer size for variable bitrate, in bits per second (bps).
+      // The decode buffer size for variable bitrate, in bps.
       // 
-      // > This parameter takes effect only when used together with the **CRF** parameter.
+      // > This parameter is valid only when used together with the **CRF** parameter.
       shared_ptr<int32_t> bufferSize_ {};
-      // Specifies the constant quality mode. This parameter is mutually exclusive with the **Bitrate** parameter. The value range is [0,51]. A larger value results in lower video quality. The recommended value range is [18,38].
+      // Specifies the constant quality mode. This parameter is mutually exclusive with the **Bitrate** parameter. Valid values: [0, 51]. A larger value indicates lower image quality. Recommended values: [18, 38].
       shared_ptr<float> CRF_ {};
-      // The video encoding format. Valid values:
+      // The video codec. Valid values:
       // 
-      // - For the CreateMediaConvert API: copy (default), h264, h265, vp9.
-      // <warning>When this parameter is set to copy, the video streams to be processed are directly copied to the output file, and other parameters under **TranscodeVideo** do not take effect. copy cannot be used for video concatenation and is typically used for container format conversion scenarios.</warning>
-      // - For the GenerateVideoPlaylist API: h264 (default), h265.
+      // - When the API is CreateMediaConvert: copy (default), h264, h265, and vp9.
+      // <warning>When this parameter is set to copy, the video stream to be processed is directly copied to the output file, and the other parameters under **TranscodeVideo** become invalid. The copy value cannot be used for video concatenation and is typically used in remuxing scenarios.
+      // - When the API is GenerateVideoPlaylist: h264 (default) and h265.
       shared_ptr<string> codec_ {};
-      // The video frame rate. The default value is the same as the source video.
+      // The video frame rate. By default, this parameter is consistent with the source video.
       shared_ptr<float> frameRate_ {};
       // The frame rate option. Valid values:
       // 
       // - fixed: Always uses the specified target video frame rate.
-      // - adaptive: Uses the source video frame rate when it is lower than the specified target video frame rate.
-      // - fall: Returns a failure when the source video frame rate is lower than the specified target video frame rate.
+      // - adaptive: Uses the source video frame rate if it is less than the specified target video frame rate.
+      // - fall: Returns a failure if the source video frame rate is less than the specified target video frame rate.
       // 
       // Default value:
-      // - For the CreateMediaConvert API, the default value is fixed.
-      // - For the GenerateVideoPlaylist API, the default value is adaptive.
+      // - When the API is CreateMediaConvert, the default value is fixed.
+      // - When the API is GenerateVideoPlaylist, the default value is adaptive.
       // 
       // > This parameter must be set together with the **FrameRate** parameter.
       shared_ptr<string> frameRateOption_ {};
       // The number of frames between keyframes. Default value: 150.
       // 
-      // > This parameter is not supported for the GenerateVideoPlaylist API.
+      // > This parameter is not supported when the API is GenerateVideoPlaylist.
       shared_ptr<int32_t> GOPSize_ {};
-      // The maximum bitrate limit for variable bitrate. When using this parameter, the BufferSize parameter must be specified.
+      // The maximum bitrate limit for variable bitrate. When this parameter is used, the BufferSize parameter must be specified.
       // 
-      // > This parameter takes effect only when used together with the **CRF** parameter.
+      // > This parameter is valid only when used together with the **CRF** parameter.
       shared_ptr<int32_t> maxBitrate_ {};
-      // The pixel format. The default value is the same as the source video. Valid values:
+      // The pixel format. By default, this parameter is consistent with the source video. Valid values:
       // 
       // - yuv420p
       // - yuv422p
@@ -288,53 +288,54 @@ namespace Models
       // - yuv444p10le
       // - yuva420p
       // 
-      // > yuva420p is available only for the CreateMediaConvert API, and the **Codec** parameter must be set to vp9.
+      // > yuva420p is available only when the API is CreateMediaConvert and the **Codec** parameter is set to vp9.
       shared_ptr<string> pixelFormat_ {};
       // The number of reference frames. Default value: 2.
       shared_ptr<int32_t> refs_ {};
-      // The resolution of the output video in the format of `widthxheight`. The default value is the same as the playback resolution of the source video. You can specify both width and height, or specify only width or height. You can also use the **AdaptiveResolutionDirection** parameter to specify both long and short sides, or only the long side or short side. The value range for a single side is (0,4096].
+      // The resolution of the output video. Format: `width x height`. By default, this parameter is consistent with the playback resolution of the source video. You can configure both width and height, or configure only width or height. You can also configure both long and short sides, or configure only the long side or short side together with the **AdaptiveResolutionDirection** parameter. The valid value for a single side is (0, 4096].
       // 
-      // - Example 1: If **AdaptiveResolutionDirection** is false, `1280x720` sets the width to 1280 and height to 720. `1280x` sets the width to 1280 and keeps the height the same as the source video. `x720` sets the height to 720 and keeps the width the same as the source video.
-      // - Example 2: If **AdaptiveResolutionDirection** is true, `1280x720` sets the long side to 1280 and short side to 720. `1280x` sets the long side to 1280 and keeps the short side the same as the source video. `x720` sets the short side to 720 and keeps the long side the same as the source video.
+      // - Example 1: If **AdaptiveResolutionDirection** is false, `1280x720` sets the width to 1280 and the height to 720; `1280x` sets the width to 1280 and keeps the height the same as the source video; `x720` sets the height to 720 and keeps the width the same as the source video.
+      // - Example 2: If **AdaptiveResolutionDirection** is true, `1280x720` sets the long side to 1280 and the short side to 720; `1280x` sets the long side to 1280 and keeps the short side the same as the source video; `x720` sets the short side to 720 and keeps the long side the same as the source video.
       // 
-      // > If the source video contains rotation information, the width/height and long/short side determination is based on the post-rotation state, which is the playback resolution.
+      // > If the source video contains rotation information, the width, height, long side, and short side are determined based on the rotated state, which is the playback resolution.
       shared_ptr<string> resolution_ {};
       // The resolution option. Valid values:
       // 
       // - fixed: Always uses the specified target video resolution.
-      // - adaptive: Uses the source video resolution when the source video resolution area is smaller than the specified target video resolution area.
-      // - fall: Returns a failure when the source video resolution area is smaller than the specified target video resolution area.
+      // - adaptive: Uses the source video resolution if its area is less than the area of the specified target video resolution.
+      // - fall: Returns a failure if the area of the source video resolution is less than the area of the specified target video resolution.
       // 
       // Default value:
-      // - For the CreateMediaConvert API, the default value is fixed.
-      // - For the GenerateVideoPlaylist API, the default value is adaptive.
+      // - When the API is CreateMediaConvert, the default value is fixed.
+      // - When the API is GenerateVideoPlaylist, the default value is adaptive.
       // 
       // > This parameter must be set together with the **Resolution** parameter.
       shared_ptr<string> resolutionOption_ {};
-      // The clockwise rotation degree of the video. Valid values:
+      // The clockwise rotation angle of the video. Valid values:
       // 
-      // - 0 (default)
+      // - 0: Default value.
       // - 90
       // - 180
       // - 270
       shared_ptr<int32_t> rotation_ {};
       // The scaling mode. Valid values:
       // 
-      // - stretch (default): Fixed width/height or long/short sides. Forces scaling and stretches to fill blank areas.
-      // - crop: Proportional scaling. Scales to the minimum resolution that extends beyond the specified width/height or long/short side rectangle, then center-crops the excess.
-      // - fill: Proportional scaling. Scales to the maximum resolution within the specified width/height or long/short side rectangle, then fills blank areas with black using center alignment.
-      // - fit: Proportional scaling. Scales to the maximum resolution within the specified width/height or long/short side rectangle.
+      // - stretch: Fixes the width and height or the long and short sides, forces scaling, and stretches the video to fill the blank areas. This is the default value.
+      // - crop: Scales the video proportionally to the minimum resolution that extends beyond the rectangular frame of the specified width and height or long and short sides, and then crops the excess part from the center.
+      // - fill: Scales the video proportionally to the maximum resolution within the rectangular frame of the specified width and height or long and short sides, and then fills the blank areas with black from the center.
+      // - fit: Scales the video proportionally to the maximum resolution within the rectangular frame of the specified width and height or long and short sides.
       // 
       // > This parameter must be set together with the **Resolution** parameter.
       shared_ptr<string> scaleType_ {};
-      // Enables the lightweight HD mode. Valid values:
+      // Specifies whether to enable the lightweight high-definition mode. Valid values:
       // 
-      // 0: Default value. Disabled.
+      // 0: Disables the lightweight high-definition mode. This is the default value.
       // 
-      // 1: Uses the lightweight HD mode for transcoding.
-      // > For optimal results, use the officially recommended Bitrate or CRF parameters for video transcoding encoding with lightweight HD.
+      // 1: Enables the lightweight high-definition mode for transcoding.
+      // > For the best results, use the officially recommended Bitrate or CRF parameter for video transcoding in lightweight high-definition mode.
       // >
-      // >Notice: Lightweight HD supports only h.264/h.265 formats, only yuv420p, 8-bit depth, and does not support multi-target video transcoding output or video concatenation. For more information, see [Lightweight HD product introduction](https://help.aliyun.com/document_detail/2984556.html).
+      // >Notice: The lightweight high-definition mode supports only the H.264 and H.265 formats, yuv420p, and 8-bit depth. It does not support multi-target video transcoding output or video concatenation. For more information, refer to [Lightweight high-definition mode product introduction](https://help.aliyun.com/document_detail/2984556.html).
+      // </notice>
       shared_ptr<int32_t> videoSlim_ {};
     };
 
@@ -344,12 +345,14 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Delogos, delogos_);
         DARABONBA_PTR_TO_JSON(Desensitization, desensitization_);
         DARABONBA_PTR_TO_JSON(Speed, speed_);
+        DARABONBA_PTR_TO_JSON(SuperResolution, superResolution_);
         DARABONBA_PTR_TO_JSON(Watermarks, watermarks_);
       };
       friend void from_json(const Darabonba::Json& j, FilterVideo& obj) { 
         DARABONBA_PTR_FROM_JSON(Delogos, delogos_);
         DARABONBA_PTR_FROM_JSON(Desensitization, desensitization_);
         DARABONBA_PTR_FROM_JSON(Speed, speed_);
+        DARABONBA_PTR_FROM_JSON(SuperResolution, superResolution_);
         DARABONBA_PTR_FROM_JSON(Watermarks, watermarks_);
       };
       FilterVideo() = default ;
@@ -529,85 +532,127 @@ namespace Models
 
 
       protected:
-        // The border color of the watermark text. The format is #RRGGBB. Default value: #000000. Values such as "red" and "green" are also supported.
+        // The stroke color of the text watermark. Format: #RRGGBB. Default value: #000000. Values such as red and green are also supported.
         // 
-        // >Notice:  This parameter takes effect when the `Type` parameter is set to `text`.</notice>
+        // >Notice:  This parameter takes effect only when the Type parameter is set to text.
         shared_ptr<string> borderColor_ {};
-        // The border width of the text watermark, in pixels (px). The value must be an integer. Value range: [0,4096]. Default value: 0.
+        // The stroke width of the text watermark, in pixels (px). The value must be an integer. Valid values: [0, 4096]. Default value: 0.
         // 
-        // >Notice:  This parameter takes effect when the `Type` parameter is set to `text`.</notice>
+        // >Notice:  This parameter takes effect only when the Type parameter is set to text.
         shared_ptr<int32_t> borderWidth_ {};
-        // The content of the text watermark. The default value is empty.
+        // The content of the text watermark. Default value: empty.
         // 
-        // >Notice:  This parameter takes effect when the `Type` parameter is set to `text`.</notice>
+        // >Notice:  This parameter takes effect only when the Type parameter is set to text.
         shared_ptr<string> content_ {};
-        // The duration for which the watermark is displayed, in seconds (s). The default value is until the end of the video.
+        // The duration of the watermark, in seconds. By default, the watermark lasts until the end of the video.
         shared_ptr<double> duration_ {};
-        // The meanings differ depending on whether the value is an integer or decimal:
+        // The horizontal offset. The meaning varies based on whether the value is an integer or a decimal:
         // 
-        // - 0 (default): Both the offset in pixels and the ratio of horizontal offset to output resolution height are 0.
-        // - Integer: The offset in pixels (px). Value range: [1,4096].
-        // - Decimal: The ratio of horizontal offset to output resolution height. Value range: (0,1).
+        // - 0: The offset in pixels and the ratio of the horizontal offset to the output resolution height are both 0. This is the default value.
+        // - Integer: The offset in pixels (px). Valid values: [1, 4096].
+        // - Decimal: The ratio of the horizontal offset to the output resolution height. Valid values: (0, 1).
         shared_ptr<float> dx_ {};
-        // The meanings differ depending on whether the value is an integer or decimal:
+        // The vertical offset. The meaning varies based on whether the value is an integer or a decimal:
         // 
-        // - 0 (default): Both the offset in pixels and the ratio of vertical offset to output resolution height are 0.
+        // - 0: The offset in pixels and the ratio of the vertical offset to the output resolution height are both 0. This is the default value.
         // 
-        // - Integer: The offset in pixels (px). Value range: [1,4096].
+        // - Integer: The offset in pixels (px). Valid values: [1, 4096].
         // 
-        // - Decimal: The ratio of vertical offset to output resolution height. Value range: (0,1).
+        // - Decimal: The ratio of the vertical offset to the output resolution height. Valid values: (0, 1).
         shared_ptr<float> dy_ {};
-        // The font transparency of the text watermark. Value range: (0,1]. Default value: 1, which indicates fully opaque.
+        // The font transparency of the text watermark. Valid values: (0, 1]. Default value: 1, which indicates completely opaque.
         // 
-        // >Notice:  This parameter takes effect when the `Type` parameter is set to `text`.</notice>
+        // >Notice:  This parameter takes effect only when the Type parameter is set to text.
         shared_ptr<float> fontApha_ {};
-        // The font color of the watermark text. The format is #RRGGBB. Default value: #000000. Values such as "red" and "green" are also supported.
+        // The font color of the text watermark. Format: #RRGGBB. Default value: #000000. Values such as red and green are also supported.
         // 
-        // >Notice:  This parameter takes effect when the `Type` parameter is set to `text`.</notice>
+        // >Notice:  This parameter takes effect only when the Type parameter is set to text.
         shared_ptr<string> fontColor_ {};
         // The font name of the text watermark. Valid values:
         // 
-        // - SourceHanSans-Regular (default)
+        // - SourceHanSans-Regular: Default value.
         // - SourceHanSans-Bold
         // - SourceHanSerif-Regular
         // - SourceHanSerif-Bold
         // 
-        // >Notice:  This parameter takes effect when the `Type` parameter is set to `text`.</notice>
+        // >Notice:  This parameter takes effect only when the Type parameter is set to text.
         shared_ptr<string> fontName_ {};
-        // The font size of the text watermark. Default value: 16. The value must be an integer. Value range: (4,120).
+        // The font size of the text watermark. Default value: 16. The value must be an integer. Valid values: (4, 120).
         // 
-        // >Notice:  This parameter takes effect when the `Type` parameter is set to `text`.</notice>
+        // >Notice:  This parameter takes effect only when the Type parameter is set to text.
         shared_ptr<int32_t> fontSize_ {};
-        // The height of the watermark image. The default value is the original height of the watermark image. The meanings differ depending on whether the value is an integer or decimal:
+        // The height of the watermark image. Default value: the height of the original watermark image. The meaning varies based on whether the value is an integer or a decimal:
         // 
-        // - Integer: The pixel value of the logo removal height, in pixels (px). Value range: [1,4096].
-        // - Decimal: The ratio relative to the output video resolution height. Value range: (0,1).
+        // - Integer: The height in pixels (px). Valid values: [1, 4096].
+        // - Decimal: The ratio of the watermark height to the output video resolution height. Valid values: (0, 1).
         shared_ptr<float> height_ {};
         // The reference position for adding the watermark. Valid values:
         // 
-        // - topleft (default): top-left corner
-        // - topright: top-right corner
-        // - bottomright: bottom-right corner
-        // - bottomleft: bottom-left corner
+        // - topleft: Top-left corner. This is the default value.
+        // - topright: Top-right corner.
+        // - bottomright: Bottom-right corner.
+        // - bottomleft: Bottom-left corner.
         shared_ptr<string> referPos_ {};
-        // The start time for adding the watermark, in seconds (s). The default value is the start time of the video.
+        // The start time for adding the watermark, in seconds. By default, the watermark is added from the start of the video.
         shared_ptr<double> startTime_ {};
         // The watermark type. Valid values:
         // 
-        // - text (default): text watermark.
-        // - file: image or animated image watermark.
+        // - text: Text watermark. This is the default value.
+        // - file: Image or animated image watermark.
         shared_ptr<string> type_ {};
-        // The OSS URI of the watermark file. Supported formats are PNG and MOV.
+        // The OSS URL of the watermark file. Supported formats are PNG and MOV.
         // 
-        // The OSS URI format is `oss://<bucket>/<object>`, where `<bucket>` is the name of an OSS bucket in the same region as the current project, and `<object>` is the full path of the file including the file name extension.
+        // The OSS URL format is `oss://<bucket>/<object>`, where `<bucket>` is the name of the OSS bucket that resides in the same region as the current project, and `<object>` is the full path of the file including the file name extension.
         // 
-        // >Notice:  This parameter takes effect when the `Type` parameter is set to `file`.</notice>
+        // >Notice:  This parameter takes effect only when the Type parameter is set to file.
         shared_ptr<string> URI_ {};
-        // The width of the watermark image. The default value is the original width of the watermark image. The meanings differ depending on whether the value is an integer or decimal:
+        // The width of the watermark image. Default value: the width of the original watermark image. The meaning varies based on whether the value is an integer or a decimal:
         // 
-        // - Integer: The pixel value of the logo removal width, in pixels (px). Value range: [1,4096].
-        // - Decimal: The ratio relative to the output video resolution width. Value range: (0,1).
+        // - Integer: The width in pixels (px). Valid values: [1, 4096].
+        // - Decimal: The ratio of the watermark width to the output video resolution width. Valid values: (0, 1).
         shared_ptr<float> width_ {};
+      };
+
+      class SuperResolution : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const SuperResolution& obj) { 
+          DARABONBA_PTR_TO_JSON(Strength, strength_);
+          DARABONBA_PTR_TO_JSON(Type, type_);
+        };
+        friend void from_json(const Darabonba::Json& j, SuperResolution& obj) { 
+          DARABONBA_PTR_FROM_JSON(Strength, strength_);
+          DARABONBA_PTR_FROM_JSON(Type, type_);
+        };
+        SuperResolution() = default ;
+        SuperResolution(const SuperResolution &) = default ;
+        SuperResolution(SuperResolution &&) = default ;
+        SuperResolution(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~SuperResolution() = default ;
+        SuperResolution& operator=(const SuperResolution &) = default ;
+        SuperResolution& operator=(SuperResolution &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->strength_ == nullptr
+        && this->type_ == nullptr; };
+        // strength Field Functions 
+        bool hasStrength() const { return this->strength_ != nullptr;};
+        void deleteStrength() { this->strength_ = nullptr;};
+        inline string getStrength() const { DARABONBA_PTR_GET_DEFAULT(strength_, "") };
+        inline SuperResolution& setStrength(string strength) { DARABONBA_PTR_SET_VALUE(strength_, strength) };
+
+
+        // type Field Functions 
+        bool hasType() const { return this->type_ != nullptr;};
+        void deleteType() { this->type_ = nullptr;};
+        inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+        inline SuperResolution& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
+      protected:
+        shared_ptr<string> strength_ {};
+        shared_ptr<string> type_ {};
       };
 
       class Desensitization : public Darabonba::Model {
@@ -696,23 +741,29 @@ namespace Models
 
 
         protected:
-          // The blur radius. Value range: 1 to 100. A larger value typically results in a more blurred area.
+          // The blur radius. Valid values: 1 to 100. Generally, a larger value results in a more blurred license plate area.
           shared_ptr<int32_t> blurRadius_ {};
-          // The license plate confidence threshold, which sets the lower limit of confidence for license plate recognition. If the confidence value of a detected license plate is lower than this threshold, the license plate is not desensitized.
-          // - Value range: 0.0 to 1.0.
-          // - Default value: 0.0 (no confidence filtering is performed).
+          // The license plate confidence threshold, which specifies the lower limit of confidence for license plate recognition. If the confidence of a detected license plate is less than this threshold, the license plate is not desensitized.
+          // - Valid values: 0.0 to 1.0.
+          // - Default value: 0.0, which indicates that confidence filtering is not performed.
           shared_ptr<float> confidence_ {};
-          // The minimum license plate size threshold, which sets the minimum size of license plates to be desensitized. If the width or height of a detected license plate is smaller than this threshold, the license plate is not desensitized. Unit: pixels. Default value: 0, which indicates no restriction on license plate size.
+          // The minimum license plate size threshold, which specifies the minimum size of a license plate to be desensitized. If the width or height of a detected license plate is less than this threshold, the license plate is not desensitized. Unit: pixels. Default value: 0, which indicates that no limit is imposed on the license plate size.
           shared_ptr<int32_t> minSize_ {};
-          // The detection box scaling ratio. Value range: 0.1 to 5.0. Scales both the width and height of the detection box based on its center.
-          // • > 1.0: Enlarges the blur area.
-          // • < 1.0: Reduces the blur area.
-          // • = 1.0: Uses the original detection box.
+          // The scaling ratio of the detection box. Valid values: 0.1 to 5.0. The width and height of the detection box are scaled simultaneously based on the center of the detection box.
+          // • > 1.0
+          // : Expands the blurred area.
+          // • < 1.0
+          // : Shrinks the blurred area.
+          // • = 1.0
+          // : Uses the original detection box.
           shared_ptr<float> scaleRatio_ {};
-          // The transparency and edge feathering intensity of the blur area. Value range: 0.0 to 1.0.
-          // • 0.0: Displays the full blur effect.
-          // • 1.0: No blur processing is performed. Only the original image is displayed.
-          // • 0.0 to 1.0: A larger value results in a higher proportion of the original image, a smaller actual blur radius, and typically a larger edge feathering range.
+          // The transparency of the blurred area and the edge feathering intensity. Valid values: 0.0 to 1.0.
+          // • 0.0
+          // : Displays the full blur effect.
+          // • 1.0
+          // : Does not apply blur and displays only the original image.
+          // • 0.0 to 1.0
+          // : A larger value indicates a higher proportion of the original image, a smaller actual blur radius, and generally a larger edge feathering range.
           shared_ptr<float> transparency_ {};
         };
 
@@ -781,23 +832,29 @@ namespace Models
 
 
         protected:
-          // The blur radius. Value range: 1 to 100. A larger value typically results in a more blurred area.
+          // The blur radius. Valid values: 1 to 100. Generally, a larger value results in a more blurred license plate area.
           shared_ptr<int32_t> blurRadius_ {};
-          // The face confidence threshold, which sets the lower limit of confidence for face recognition. If the confidence value of a detected face is lower than this threshold, the face is not desensitized.
-          // - Value range: 0.0 to 1.0.
-          // - Default value: 0.0 (no confidence filtering is performed).
+          // The face confidence threshold, which specifies the lower limit of confidence for face recognition. If the confidence of a detected face is less than this threshold, the face is not desensitized.
+          // - Valid values: 0.0 to 1.0.
+          // - Default value: 0.0, which indicates that confidence filtering is not performed.
           shared_ptr<float> confidence_ {};
-          // The minimum face size threshold, which sets the minimum size of faces to be desensitized. If the width or height of a detected face is smaller than this threshold, the face is not desensitized. Unit: pixels. Default value: 0, which indicates no restriction on face size.
+          // The minimum face size threshold, which specifies the minimum size of a face to be desensitized. If the width or height of a detected face is less than this threshold, the face is not desensitized. Unit: pixels. Default value: 0, which indicates that no limit is imposed on the face size.
           shared_ptr<int32_t> minSize_ {};
-          // The detection box scaling ratio. Value range: 0.1 to 5.0. Scales both the width and height of the detection box based on its center.
-          // • > 1.0: Enlarges the blur area.
-          // • < 1.0: Reduces the blur area.
-          // • = 1.0: Uses the original detection box.
+          // The scaling ratio of the detection box. Valid values: 0.1 to 5.0. The width and height of the detection box are scaled simultaneously based on the center of the detection box.
+          // • > 1.0
+          // : Expands the blurred area.
+          // • < 1.0
+          // : Shrinks the blurred area.
+          // • = 1.0
+          // : Uses the original detection box.
           shared_ptr<float> scaleRatio_ {};
-          // The transparency and edge feathering intensity of the blur area. Value range: 0.0 to 1.0.
-          // • 0.0: Displays the full blur effect.
-          // • 1.0: No blur processing is performed. Only the original image is displayed.
-          // • 0.0 to 1.0: A larger value results in a higher proportion of the original image, a smaller actual blur radius, and typically a larger edge feathering range.
+          // The transparency of the blurred area and the edge feathering intensity. Valid values: 0.0 to 1.0.
+          // • 0.0
+          // : Displays the full blur effect.
+          // • 1.0
+          // : Does not apply blur and displays only the original image.
+          // • 0.0 to 1.0
+          // : A larger value indicates a higher proportion of the original image, a smaller actual blur radius, and generally a larger edge feathering range.
           shared_ptr<float> transparency_ {};
         };
 
@@ -823,10 +880,10 @@ namespace Models
 
       protected:
         // The face desensitization configuration.
-        // > This feature is in public preview. If you have any questions, join the DingTalk group for feedback. For the DingTalk group number, see [Contact us](https://help.aliyun.com/document_detail/84454.html).
+        // > This feature is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to [Contact us](https://help.aliyun.com/document_detail/84454.html).
         shared_ptr<Desensitization::Face> face_ {};
         // The license plate desensitization configuration.
-        // > This feature is in public preview. If you have any questions, join the DingTalk group for feedback. For the DingTalk group number, see [Contact us](https://help.aliyun.com/document_detail/84454.html).
+        // > This feature is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to [Contact us](https://help.aliyun.com/document_detail/84454.html).
         shared_ptr<Desensitization::LicensePlate> licensePlate_ {};
       };
 
@@ -914,43 +971,43 @@ namespace Models
 
 
       protected:
-        // The duration for which the mosaic is applied, in seconds (s). The default value is until the end of the video.
+        // The duration of the mosaic effect, in seconds. By default, the effect lasts until the end of the video.
         shared_ptr<double> duration_ {};
-        // The meanings differ depending on whether the value is an integer or decimal:
+        // The horizontal offset. The meaning varies based on whether the value is an integer or a decimal:
         // 
-        // - 0 (default): Both the offset in pixels and the ratio of horizontal offset to output resolution height are 0.
-        // - Integer: The offset in pixels (px). Value range: [1,4096].
-        // - Decimal: The ratio of horizontal offset to output resolution height. Value range: (0,1).
+        // - 0: The offset in pixels and the ratio of the horizontal offset to the output resolution height are both 0. This is the default value.
+        // - Integer: The offset in pixels (px). Valid values: [1, 4096].
+        // - Decimal: The ratio of the horizontal offset to the output resolution height. Valid values: (0, 1).
         shared_ptr<float> dx_ {};
-        // Default value: 0. The meanings differ depending on whether the value is an integer or decimal:
+        // The vertical offset. Default value: 0. The meaning varies based on whether the value is an integer or a decimal:
         // 
-        // - 0 (default): Both the offset in pixels and the ratio of vertical offset to output resolution height are 0.
-        // - Integer: The offset in pixels (px). Value range: [1,4096].
-        // - Decimal: The ratio of vertical offset to output resolution height. Value range: (0,1).
+        // - 0: The offset in pixels and the ratio of the vertical offset to the output resolution height are both 0. This is the default value.
+        // - Integer: The offset in pixels (px). Valid values: [1, 4096].
+        // - Decimal: The ratio of the vertical offset to the output resolution height. Valid values: (0, 1).
         shared_ptr<float> dy_ {};
-        // The height of the mosaic. The default value is the decimal 1.0, which fills the entire output video height. The meanings differ depending on whether the value is an integer or decimal:
+        // The height of the mosaic. Default value: 1.0 (decimal), which means the mosaic fills the height of the output video. The meaning varies based on whether the value is an integer or a decimal:
         // 
-        // - Integer: The pixel value, in pixels (px). Value range: [1,4096].
-        // - Decimal: The ratio relative to the output video resolution height. Value range: (0,1).
+        // - Integer: The height in pixels (px). Valid values: [1, 4096].
+        // - Decimal: The ratio of the mosaic height to the output video resolution height. Valid values: (0, 1).
         shared_ptr<float> height_ {};
         // The reference position for adding the mosaic. Valid values:
         // 
-        // - topleft (default): top-left corner
-        // - topright: top-right corner
-        // - bottomright: bottom-right corner
-        // - bottomleft: bottom-left corner
+        // - topleft: Top-left corner. This is the default value.
+        // - topright: Top-right corner.
+        // - bottomright: Bottom-right corner.
+        // - bottomleft: Bottom-left corner.
         shared_ptr<string> referPos_ {};
-        // The start time for adding the mosaic, in seconds (s). The default value is the start time of the video.
+        // The start time for adding the mosaic, in seconds. By default, the mosaic is added from the start of the video.
         shared_ptr<double> startTime_ {};
-        // The width of the mosaic. The default value is the decimal 1.0, which fills the entire output video width. The meanings differ depending on whether the value is an integer or decimal:
+        // The width of the mosaic. Default value: 1.0 (decimal), which means the mosaic fills the width of the output video. The meaning varies based on whether the value is an integer or a decimal:
         // 
-        // - Integer: The pixel value, in pixels (px). Value range: [1,4096].
-        // - Decimal: The ratio relative to the output video resolution width. Value range: (0,1).
+        // - Integer: The width in pixels (px). Valid values: [1, 4096].
+        // - Decimal: The ratio of the mosaic width to the output video resolution width. Valid values: (0, 1).
         shared_ptr<float> width_ {};
       };
 
       virtual bool empty() const override { return this->delogos_ == nullptr
-        && this->desensitization_ == nullptr && this->speed_ == nullptr && this->watermarks_ == nullptr; };
+        && this->desensitization_ == nullptr && this->speed_ == nullptr && this->superResolution_ == nullptr && this->watermarks_ == nullptr; };
       // delogos Field Functions 
       bool hasDelogos() const { return this->delogos_ != nullptr;};
       void deleteDelogos() { this->delogos_ = nullptr;};
@@ -976,6 +1033,15 @@ namespace Models
       inline FilterVideo& setSpeed(float speed) { DARABONBA_PTR_SET_VALUE(speed_, speed) };
 
 
+      // superResolution Field Functions 
+      bool hasSuperResolution() const { return this->superResolution_ != nullptr;};
+      void deleteSuperResolution() { this->superResolution_ = nullptr;};
+      inline const FilterVideo::SuperResolution & getSuperResolution() const { DARABONBA_PTR_GET_CONST(superResolution_, FilterVideo::SuperResolution) };
+      inline FilterVideo::SuperResolution getSuperResolution() { DARABONBA_PTR_GET(superResolution_, FilterVideo::SuperResolution) };
+      inline FilterVideo& setSuperResolution(const FilterVideo::SuperResolution & superResolution) { DARABONBA_PTR_SET_VALUE(superResolution_, superResolution) };
+      inline FilterVideo& setSuperResolution(FilterVideo::SuperResolution && superResolution) { DARABONBA_PTR_SET_RVALUE(superResolution_, superResolution) };
+
+
       // watermarks Field Functions 
       bool hasWatermarks() const { return this->watermarks_ != nullptr;};
       void deleteWatermarks() { this->watermarks_ = nullptr;};
@@ -986,22 +1052,23 @@ namespace Models
 
 
     protected:
-      // Blurs a rectangular area of the video to remove logos, station marks, and similar elements.
+      // Blurs a rectangular area of the video to remove logos, station logos, and other watermarks.
       shared_ptr<vector<FilterVideo::Delogos>> delogos_ {};
       // The video desensitization configuration.
       // 
       // >Notice: 
       // 
-      // - This parameter is applicable only to the CreateMediaConvertTask API.
+      // - Only applicable to the CreateMediaConvertTask API.
       shared_ptr<FilterVideo::Desensitization> desensitization_ {};
-      // The video playback speed setting. Value range: [0.5,1.0]. Default value: 1.0.
+      // The video playback speed setting. Valid values: [0.5, 1.0]. Default value: 1.0.
       // 
-      // > - This is the ratio of the transcoded media file playback speed to the source media file default playback speed, not speed-up transcoding.
+      // > - The ratio of the default playback speed of the transcoded media file to that of the source media file. This is not speed-adjusted transcoding.
       // 
       // >Notice: 
       // 
-      // - This parameter is applicable only to the CreateMediaConvertTask API.
+      // - Only applicable to the CreateMediaConvertTask API.
       shared_ptr<float> speed_ {};
+      shared_ptr<FilterVideo::SuperResolution> superResolution_ {};
       // The list of video watermarks.
       shared_ptr<vector<FilterVideo::Watermarks>> watermarks_ {};
     };
@@ -1045,22 +1112,22 @@ namespace Models
   protected:
     // Specifies whether to disable video stream generation. Valid values:
     // 
-    // - true: Disabled. The output file does not contain a video stream.
-    // - false (default): Not disabled.
+    // - true: Disables video stream generation. The output file will not contain a video stream.
+    // - false: Does not disable video stream generation. This is the default value.
     shared_ptr<bool> disableVideo_ {};
-    // The video processing parameters. This parameter does not take effect when the **TranscodeVideo** parameter is empty or when **TranscodeVideo.Codec** is set to copy.
+    // The video processing parameters. This parameter is invalid when the **TranscodeVideo** parameter is empty or **TranscodeVideo.Codec** is set to copy.
     // 
-    // > This parameter is not supported for the GenerateVideoPlaylist API.
+    // > This parameter is not supported when the API is GenerateVideoPlaylist.
     shared_ptr<TargetVideo::FilterVideo> filterVideo_ {};
-    // The list of video stream index numbers to process from the source file. An empty value (default) indicates that the video stream with the smallest index number (the first video stream) is processed. An index number greater than 100 indicates that all video streams are processed.
+    // The list of index numbers of the video streams in the source file to be processed. An empty value (default) indicates that the video stream with the smallest index number (the first video stream) is processed. An index number greater than 100 indicates that all video streams are processed.
     // 
-    // - Example: `[0,1]` processes video streams with index numbers 0 and 1. `[1]` processes the video stream with index number 1. `[101]` processes all video streams.
+    // - Example: `[0,1]` processes the video streams with index numbers 0 and 1; `[1]` processes the video stream with index number 1; `[101]` processes all video streams.
     // 
-    // > Only video streams with existing index numbers are processed. If a video stream corresponding to an index number does not exist, that index number is ignored.
+    // > Only video streams with existing index numbers are processed. If a video stream corresponding to an index number does not exist, the index number is ignored.
     shared_ptr<vector<int32_t>> stream_ {};
-    // The video transcoding parameters. An empty value indicates that video processing is disabled and the output file does not contain a video stream.
+    // The video transcoding parameters. An empty value indicates that video processing is disabled, and the output file will not contain a video stream.
     // 
-    // > Setting this parameter to an empty value to disable video processing is not recommended.
+    // > Do not disable video processing by setting this parameter to an empty value.
     shared_ptr<TargetVideo::TranscodeVideo> transcodeVideo_ {};
   };
 

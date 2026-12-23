@@ -94,29 +94,29 @@ namespace Models
 
 
   protected:
-    // The dataset name. For more information, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
+    // The name of the dataset. For more information about how to obtain the dataset name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
     // 
     // This parameter is required.
     shared_ptr<string> datasetName_ {};
     // The date clustering settings.
-    // >Notice: Modifying this setting also affects existing spatio-temporal clusters in your `Dataset`.
+    // >Notice: Adjusting these settings also affects existing spatiotemporal clusters in your dataset.
     // 
     // This parameter is required.
     shared_ptr<string> dateOptionsShrink_ {};
     // The location clustering settings.
-    // >Notice: Modifying this setting also affects existing spatio-temporal clusters in your `Dataset`.
+    // >Notice: Adjusting these settings also affects existing spatiotemporal clusters in your dataset.
     // 
     // This parameter is required.
     shared_ptr<string> locationOptionsShrink_ {};
-    // The message notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
+    // The message notification configuration. For more information, see Notification. For more information about the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
     shared_ptr<string> notificationShrink_ {};
-    // The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+    // The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
-    // Custom tags used to search for and filter asynchronous tasks.
+    // The custom tags used to search for and filter asynchronous tasks.
     shared_ptr<string> tagsShrink_ {};
-    // Custom information that is returned in the asynchronous notification message. This helps you associate the notification message with your system. The maximum length is 2,048 bytes.
+    // The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. The maximum length is 2,048 bytes.
     shared_ptr<string> userData_ {};
   };
 

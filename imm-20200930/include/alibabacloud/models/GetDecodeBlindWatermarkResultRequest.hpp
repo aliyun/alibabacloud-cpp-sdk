@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The project name. For information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+    // The name of the project. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
-    // The task ID. You can obtain the task ID from the response parameters of the blind watermark extraction task creation operation.
+    // The task ID. You can obtain the task ID from the response parameters of the operation that creates an image blind watermark extraction task.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};

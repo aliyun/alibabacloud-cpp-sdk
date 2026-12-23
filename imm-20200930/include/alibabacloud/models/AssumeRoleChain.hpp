@@ -52,9 +52,9 @@ namespace Models
 
 
   protected:
-    // The authorization chains.
+    // The list of authorization links.
     shared_ptr<vector<AssumeRoleChainNode>> chain_ {};
-    // The policy.
+    // The authorization policy.
     shared_ptr<string> policy_ {};
   };
 

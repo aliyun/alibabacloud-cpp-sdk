@@ -38,7 +38,6 @@ namespace Models
 
 
   protected:
-    // The article reading guide.
     shared_ptr<bool> narrate_ {};
   };
 

@@ -274,61 +274,56 @@ namespace Models
 
 
   protected:
-    // The age.
+    // Age
     shared_ptr<int64_t> age_ {};
-    // The age standard deviation.
+    // AgeSD
     shared_ptr<float> ageSD_ {};
-    // The face attractiveness score. A higher score indicates greater attractiveness. Valid values: 0 to 1.
+    // Attractive
     shared_ptr<float> attractive_ {};
-    // Indicates whether the person has a beard.
+    // Beard
     shared_ptr<string> beard_ {};
-    // The confidence score for whether the person has a beard. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+    // BeardConfidence
     shared_ptr<float> beardConfidence_ {};
-    // The face boundary information.
+    // Boundary
     shared_ptr<Boundary> boundary_ {};
-    // The emotion.
+    // Emotion
     shared_ptr<string> emotion_ {};
-    // The emotion confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+    // EmotionConfidence
     shared_ptr<float> emotionConfidence_ {};
-    // The face quality score, which evaluates whether the image quality is suitable for face recognition. A higher score indicates better quality. Valid values: 0 to 1.
+    // FaceQuality
     shared_ptr<float> faceQuality_ {};
-    // The clustering confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+    // FigureClusterConfidence
     shared_ptr<float> figureClusterConfidence_ {};
-    // The figure cluster ID. The following reserved special cluster ID names are included:
-    // 
-    // - figure-cluster-id-independent: The face does not currently belong to any suitable group. After new images are added to the dataset and face clustering is performed, the face may be assigned to a group.
-    // 
-    // - figure-cluster-id-unavailable: The face has not been clustered yet. This means that after new images were added to the dataset, face clustering has not been performed.
+    // FigureClusterId
     shared_ptr<string> figureClusterId_ {};
-    // The confidence score of the figure object. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+    // FigureConfidence
     shared_ptr<float> figureConfidence_ {};
-    // The ID of the figure object.
+    // FigureId
     shared_ptr<string> figureId_ {};
-    // The figure type.
+    // FigureType
     shared_ptr<string> figureType_ {};
-    // The gender.
+    // Gender
     shared_ptr<string> gender_ {};
-    // The gender confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+    // GenderConfidence
     shared_ptr<float> genderConfidence_ {};
-    // Indicates whether the person is wearing glasses.
+    // Glasses
     shared_ptr<string> glasses_ {};
-    // The confidence score for whether the person is wearing glasses. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+    // GlassesConfidence
     shared_ptr<float> glassesConfidence_ {};
-    // Indicates whether the person is wearing a hat.
+    // Hat
     shared_ptr<string> hat_ {};
-    // The confidence score for whether the person is wearing a hat. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+    // HatConfidence
     shared_ptr<float> hatConfidence_ {};
-    // The head pose information.
     shared_ptr<HeadPose> headPose_ {};
-    // Indicates whether the person is wearing a mask.
+    // Mask
     shared_ptr<string> mask_ {};
-    // The confidence score for whether the person is wearing a mask. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+    // MaskConfidence
     shared_ptr<float> maskConfidence_ {};
-    // Indicates whether the mouth is open.
+    // Mouth
     shared_ptr<string> mouth_ {};
-    // The confidence score for whether the mouth is open. Valid values: 0 (lowest confidence) to 1 (highest confidence).
+    // MouthConfidence
     shared_ptr<float> mouthConfidence_ {};
-    // The sharpness score. A higher score indicates a clearer face. Valid values: 0 to 1.
+    // Sharpness
     shared_ptr<float> sharpness_ {};
   };
 

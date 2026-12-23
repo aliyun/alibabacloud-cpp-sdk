@@ -69,13 +69,13 @@ namespace Models
 
 
   protected:
-    // The boundary information.
+    // The boundary.
     shared_ptr<Boundary> boundary_ {};
-    // The confidence level of the content. Valid values: 0 to 1. The value 0 indicates the lowest confidence level. The value 1 indicates the highest confidence level.
+    // The confidence level of the text. Valid values range from 0 (lowest confidence) to 1 (highest confidence).
     shared_ptr<float> confidence_ {};
-    // The content.
+    // The text content.
     shared_ptr<string> contents_ {};
-    // The BCP 47 language code. This parameter is not supported in the current version.
+    // The language in BCP 47 format. This parameter is not supported in the current version.
     shared_ptr<string> language_ {};
   };
 

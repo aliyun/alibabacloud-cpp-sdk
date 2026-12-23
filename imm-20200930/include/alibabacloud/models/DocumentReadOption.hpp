@@ -78,13 +78,9 @@ namespace Models
 
 
   protected:
-    // The document intensive reading keyword extraction options.
     shared_ptr<DocumentReadKeywordOption> keyword_ {};
-    // The document intensive reading guide options.
     shared_ptr<DocumentReadNarratorOption> narrator_ {};
-    // The document intensive reading question guide options.
     shared_ptr<DocumentReadQuestionOption> question_ {};
-    // The document intensive reading summary options.
     shared_ptr<DocumentReadSummaryOption> summary_ {};
   };
 

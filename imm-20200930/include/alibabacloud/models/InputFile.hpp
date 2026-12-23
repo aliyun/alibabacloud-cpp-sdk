@@ -113,14 +113,11 @@ namespace Models
 
 
     protected:
-      // The ID of the face cluster. The following IDs of special face clusters are reserved:
-      // 
-      // *   figure-cluster-id-independent: indicates that the face does not belong to any face cluster. The face may be added to a face cluster in subsequent face clustering tasks after new images are added to the dataset.
-      // *   figure-cluster-id-unavailable: indicates that the face has not been included in a face clustering task since a new image was added to the dataset.
+      // FigureClusterId
       shared_ptr<string> figureClusterId_ {};
-      // The person ID.
+      // FigureId
       shared_ptr<string> figureId_ {};
-      // The figure type. Set this parameter to `face`.
+      // FigureType
       shared_ptr<string> figureType_ {};
     };
 
@@ -264,60 +261,41 @@ namespace Models
 
 
   protected:
-    // The addresses.
+    // Addresses
     shared_ptr<vector<Address>> addresses_ {};
-    // The album.
+    // Album
     shared_ptr<string> album_ {};
-    // The album artist.
+    // AlbumArtist
     shared_ptr<string> albumArtist_ {};
-    // The artist.
+    // Artist
     shared_ptr<string> artist_ {};
-    // The composer.
+    // Composer
     shared_ptr<string> composer_ {};
-    // In most cases, you can leave this parameter empty. The Multipurpose Internet Mail Extensions (MIME) type of the file.
+    // ContentType
     shared_ptr<string> contentType_ {};
-    // The custom ID of the file. This parameter is optional. When the metadata of the file is indexed into the dataset, the custom ID is stored as the data attribute. You can map the custom ID to other data in your business system. You can configure this parameter based on your business requirements. For example, you can associate a URI with an ID in your business system. We recommend that you set this parameter to a unique value.
-    // 
-    // This parameter supports prefix searches and sorting during queries. For more information, see [Supported fields and operators](https://help.aliyun.com/document_detail/252856.html).
+    // CustomId
     shared_ptr<string> customId_ {};
-    // The custom labels of the file. This parameter is optional. The parameter stores custom key-value labels, which can be used to filter data. For more information, see [Supported fields and operators](https://help.aliyun.com/document_detail/252856.html).
+    // CustomLabels
     Darabonba::Json customLabels_ {};
-    // This parameter is optional. The persons. This parameter is used to remove a face from a face group or modify a face group. For more information, see [Face clustering](https://help.aliyun.com/document_detail/477175.html).
-    // 
-    // >  This parameter takes effect only for the UpdateFileMeta or BatchUpdateFileMeta operation.
+    // Figures
     shared_ptr<vector<InputFile::Figures>> figures_ {};
-    // The file hash. In most cases, you can leave this parameter empty. This parameter is required only when the URI parameter specifies a file in Photo and Drive Service.
+    // FileHash
     shared_ptr<string> fileHash_ {};
-    // The intelligent labels.
+    // Labels
     shared_ptr<vector<Label>> labels_ {};
-    // The GPS latitude and longitude information.
+    // LatLong
     shared_ptr<string> latLong_ {};
-    // In most cases, you can leave this parameter empty. The media type of the file.
-    // 
-    // Enumerated values:
-    // 
-    // *   image
-    // *   other
-    // *   document
-    // *   archive
-    // *   video
-    // *   audio
+    // MediaType
     shared_ptr<string> mediaType_ {};
-    // The path of the OSS object. In most cases, you can leave this parameter empty. You can specify this parameter only if the URI parameter specifies a file in Photo and Drive Service.
+    // OSSURI
     shared_ptr<string> OSSURI_ {};
-    // The performer.
+    // Performer
     shared_ptr<string> performer_ {};
-    // The time when the image was taken.
+    // ProduceTime
     shared_ptr<string> produceTime_ {};
-    // The file title.
+    // Title
     shared_ptr<string> title_ {};
-    // The URI of the file for which you want to create or update an index in the request. This parameter is required. The URI can represent an object in Object Storage Service (OSS) or a file in Photo and Drive Service.
-    // 
-    // The OSS URI must be in the oss://${Bucket}/${Object} format. `${Bucket}` specifies the name of the OSS bucket that is in the same region as the current project. `${Object}` specifies the full file path that contains the object name extension.
-    // 
-    // The URI of a file in Photo and Drive Service must be in the `pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}` format.
-    // 
-    // >  URIs that start with HTTP are not supported.
+    // URI
     shared_ptr<string> URI_ {};
   };
 

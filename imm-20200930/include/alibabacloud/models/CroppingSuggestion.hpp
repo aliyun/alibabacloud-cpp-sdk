@@ -60,11 +60,11 @@ namespace Models
 
 
   protected:
-    // The aspect ratio.
+    // AspectRatio
     shared_ptr<string> aspectRatio_ {};
-    // The boundary of the cropping.
+    // Boundary
     shared_ptr<Boundary> boundary_ {};
-    // The confidence score. Valid values: 0 to 1. A higher score indicates greater confidence in the result.
+    // Confidence
     shared_ptr<float> confidence_ {};
   };
 

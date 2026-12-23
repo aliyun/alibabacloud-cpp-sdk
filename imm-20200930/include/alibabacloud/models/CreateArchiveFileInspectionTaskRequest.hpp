@@ -90,25 +90,26 @@ namespace Models
 
 
   protected:
-    // **Leave this parameter empty if you do not have special requirements.**
+    // **Leave this parameter empty unless otherwise required.**
     // 
-    // The configuration for chained authorization. This parameter is not required. For more information, see [Use chained authorization to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
+    // The chain authorization configuration. This parameter is optional. For more information, see [Use chain authorization to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
     shared_ptr<CredentialConfig> credentialConfig_ {};
-    // The notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
+    // The message notification configuration. For details, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
     // 
-    // > Currently, API callbacks in IMM do not support custom webhook addresses. Use MNS instead.
+    // > Currently, Intelligent Media Management does not support specifying a callback URL for API call callbacks. Use MNS.
+    // >
     shared_ptr<Notification> notification_ {};
-    // The password of the compressed file. If the file is encrypted, provide the password to inspect its contents.
+    // The password to compress the file. If the file is encrypted and compressed, you must provide the password to view the information in the compressed file.
     shared_ptr<string> password_ {};
-    // The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+    // The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
-    // The location of the compressed file.
+    // The storage location of the archive.
     // 
-    // The Object Storage Service (OSS) URI must be in the oss\\://${Bucket}/${Object} format. In this format, `${Bucket}` is the name of the OSS bucket that is in the same region as the current project, and `${Object}` is the full path of the file, including the file name extension.
+    // The OSS address format is oss://${Bucket}/${Object}, where `${Bucket}` is the name of the OSS bucket that resides in the same region as the current project, and `${Object}` is the full path of compressed file, including compressed file name extension.
     shared_ptr<string> sourceURI_ {};
-    // Custom information that is returned in the asynchronous notification message. You can use this information to associate the notification message with your services. The maximum length is 2,048 bytes.
+    // The custom user data. This data is returned in asynchronous message notifications to help you associate and process the notifications in your system. The maximum length is 2,048 bytes.
     shared_ptr<string> userData_ {};
   };
 

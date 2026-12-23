@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The ID of the story.
+    // The object ID.
     shared_ptr<string> objectId_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

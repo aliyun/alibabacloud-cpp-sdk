@@ -107,9 +107,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> datasetName_ {};
-    // The ID of the source clustering group. You must specify a value for either \\`From\\` or \\`Froms\\`. You cannot specify values for both parameters.
+    // The ID of the source clustering group. You must specify a value for either \`From\` or \`Froms\`. You cannot specify values for both parameters.
     shared_ptr<string> from_ {};
-    // A list of the IDs of the source clustering groups. You must specify a value for either \\`From\\` or \\`Froms\\`. You cannot specify values for both parameters. The list can contain up to 100 IDs.
+    // A list of the IDs of the source clustering groups. You must specify a value for either \`From\` or \`Froms\`. You cannot specify values for both parameters. The list can contain up to 100 IDs.
     shared_ptr<string> fromsShrink_ {};
     // The configuration of the notification message. For more information, click Notification. For more information about the format of an asynchronous notification message, see [Asynchronous notification messages](https://help.aliyun.com/document_detail/2743997.html).
     shared_ptr<string> notificationShrink_ {};

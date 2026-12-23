@@ -69,13 +69,9 @@ namespace Models
 
 
   protected:
-    // Specifies whether to allow IMM to perform classification tasks on files in the dataset. Default value: False.
     shared_ptr<bool> autoClustering_ {};
-    // Indicates whether IMM is allowed to perform automatic creation of new groups. Default value: False.
     shared_ptr<bool> autoGenerate_ {};
-    // The features supported by figure clustering.
     shared_ptr<vector<string>> enabledFeatures_ {};
-    // The minimum threshold for the number of entities when automatic generation of new groups is allowed. Default value: 3.
     shared_ptr<int64_t> minEntityCount_ {};
   };
 

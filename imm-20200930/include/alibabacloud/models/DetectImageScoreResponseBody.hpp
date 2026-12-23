@@ -59,7 +59,7 @@ namespace Models
 
 
     protected:
-      // The overall quality score.
+      // The overall visual quality score of the image.
       shared_ptr<float> overallQualityScore_ {};
     };
 
@@ -82,9 +82,9 @@ namespace Models
 
 
   protected:
-    // The quality score of the image.
+    // The image score.
     shared_ptr<DetectImageScoreResponseBody::ImageScore> imageScore_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

@@ -61,7 +61,7 @@ namespace Models
 
 
   protected:
-    // The pagination token. An empty value indicates that all data has been read.
+    // The pagination token returned for the current call. An empty value indicates that all data has been read.
     shared_ptr<string> nextToken_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

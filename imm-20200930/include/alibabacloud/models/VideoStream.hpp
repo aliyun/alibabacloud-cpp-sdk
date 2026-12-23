@@ -287,61 +287,61 @@ namespace Models
 
 
   protected:
-    // The average frame rate of the video stream.
+    // AverageFrameRate
     shared_ptr<string> averageFrameRate_ {};
-    // The bit depth.
+    // BitDepth
     shared_ptr<int64_t> bitDepth_ {};
-    // The bitrate. Unit: bit/s.
+    // Bitrate
     shared_ptr<int64_t> bitrate_ {};
-    // The full name of the codec.
+    // CodecLongName
     shared_ptr<string> codecLongName_ {};
-    // The abbreviated name of the codec.
+    // CodecName
     shared_ptr<string> codecName_ {};
-    // The tag of the codec.
+    // CodecTag
     shared_ptr<string> codecTag_ {};
-    // The description of the codec tag.
+    // CodecTagString
     shared_ptr<string> codecTagString_ {};
-    // The time base of the codec.
+    // CodecTimeBase
     shared_ptr<string> codecTimeBase_ {};
-    // The primary colors.
+    // ColorPrimaries
     shared_ptr<string> colorPrimaries_ {};
-    // The color range.
+    // ColorRange
     shared_ptr<string> colorRange_ {};
-    // The color space.
+    // ColorSpace
     shared_ptr<string> colorSpace_ {};
-    // The color transfer function.
+    // ColorTransfer
     shared_ptr<string> colorTransfer_ {};
-    // The display aspect ratio of the video stream.
+    // DisplayAspectRatio
     shared_ptr<string> displayAspectRatio_ {};
-    // The duration of the video stream. Unit: seconds.
+    // Duration
     shared_ptr<double> duration_ {};
-    // The number of frames.
+    // FrameCount
     shared_ptr<int64_t> frameCount_ {};
-    // The frame rate of the video stream.
+    // FrameRate
     shared_ptr<string> frameRate_ {};
-    // Specifies whether the video stream contains B frames.
+    // HasBFrames
     shared_ptr<int64_t> hasBFrames_ {};
-    // The image height of the video stream. Unit: pixels.
+    // Height
     shared_ptr<int64_t> height_ {};
-    // The index number of the video stream.
+    // Index
     shared_ptr<int64_t> index_ {};
-    // The language used in the video stream. The language is indicated by using a BCP 47 language tag.
+    // Language
     shared_ptr<string> language_ {};
-    // The level.
+    // Level
     shared_ptr<int64_t> level_ {};
-    // The pixel format of the video stream.
+    // PixelFormat
     shared_ptr<string> pixelFormat_ {};
-    // The profile.
+    // Profile
     shared_ptr<string> profile_ {};
-    // The image rotation angle of the video stream.
+    // Rotate
     shared_ptr<string> rotate_ {};
-    // The sampling aspect ratio of the video stream.
+    // SampleAspectRatio
     shared_ptr<string> sampleAspectRatio_ {};
-    // The start time of the video stream. Unit: seconds.
+    // StartTime
     shared_ptr<double> startTime_ {};
-    // The time base.
+    // TimeBase
     shared_ptr<string> timeBase_ {};
-    // The image width of the video stream. Unit: pixels.
+    // Width
     shared_ptr<int64_t> width_ {};
   };
 

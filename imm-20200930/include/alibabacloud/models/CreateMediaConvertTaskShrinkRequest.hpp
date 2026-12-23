@@ -112,29 +112,29 @@ namespace Models
 
 
   protected:
-    // When concatenating media files, this specifies the index of the primary file in the Sources list. The default transcoding parameters (such as resolution and frame rate from the `Video` and `Audio` objects) are taken from this primary file. The default index is 0.
+    // The index of the primary media file in the concatenation list during media concatenation. The primary media file provides the default transcoding parameters such as resolution and frame rate in Video and Audio. Default value: 0, which aligns with the first media file in the concatenation list.
     shared_ptr<int32_t> alignmentIndex_ {};
-    // **You can leave this parameter empty if you do not have special requirements.**
+    // **Leave this parameter empty unless otherwise required.**
     // 
-    // The chained authorization configuration. For more information, see [Use chained authorization to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
+    // The chained authorization configurations. For more information, see [Use chained authorization to access resources of other entities](https://help.aliyun.com/document_detail/465340.html).
     shared_ptr<string> credentialConfigShrink_ {};
-    // The message notification settings. For more information, click Notification. For information about the format of asynchronous notifications, see [Asynchronous notification format](https://help.aliyun.com/document_detail/2743997.html).
+    // The message notification configurations. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
     shared_ptr<string> notificationShrink_ {};
     // The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
-    // A list of media files. If you provide more than one file, they are concatenated in the order of their URIs.
+    // The list of media files. If the list contains more than one element, the concatenation feature is enabled. The concatenation order is the same as the order of the input video file URIs.
     // 
     // This parameter is required.
     shared_ptr<string> sourcesShrink_ {};
-    // Custom tags for searching and filtering asynchronous tasks.
+    // The custom tags used to search and filter asynchronous tasks.
     shared_ptr<string> tagsShrink_ {};
-    // A list of media packaging tasks to convert and package the input media into HLS outputs. Each TargetGroup corresponds to one HLS master playlist.
+    // The list of media packaging tasks. Input media files are converted and packaged into HLS outputs. Each TargetGroup corresponds to an HLS Master Playlist. Multiple tasks can be configured.
     shared_ptr<string> targetGroupsShrink_ {};
-    // A list of media processing tasks.
+    // The list of media processing tasks. Multiple tasks can be configured.
     shared_ptr<string> targetsShrink_ {};
-    // The custom user data. This data is returned in the asynchronous notification, allowing you to associate the notification with your internal system. The maximum length is 2,048 bytes.
+    // The custom user information. This information is returned in asynchronous message notifications to help you associate and process message notifications in your system. Maximum length: 2048 bytes.
     shared_ptr<string> userData_ {};
   };
 

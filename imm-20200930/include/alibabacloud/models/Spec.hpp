@@ -121,25 +121,15 @@ namespace Models
 
 
   protected:
-    // The custom parameters for model training.
     shared_ptr<CustomParams> backbone_ {};
-    // The number of output classes of the last layer.
     shared_ptr<int64_t> classNum_ {};
-    // The custom parameters for model training.
     shared_ptr<CustomParams> head_ {};
-    // 3
     shared_ptr<int64_t> inputChannel_ {};
-    // The custom parameters for model training.
     shared_ptr<CustomParams> loss_ {};
-    // The name of the model. The available model names vary with the model category.
-    // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The custom parameters for model training.
     shared_ptr<CustomParams> neck_ {};
-    // The number of face landmarks. This parameter is required for face detection. In most cases, you can set the parameter to 5.
     shared_ptr<int64_t> numLandmarks_ {};
-    // The path to the pretrained model.
     shared_ptr<string> pretrainedPath_ {};
   };
 

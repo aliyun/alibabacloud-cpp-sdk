@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The project name. For information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+    // The project name. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
     // Specifies whether to return the original request parameters used to create the task. Valid values:
-    // - true
-    // - false (default)
+    // - true: Returns the original request parameters.
+    // - false: Does not return the original request parameters. This is the default value.
     // 
     // This parameter takes effect only for the following task types:
     // 
@@ -87,13 +87,13 @@ namespace Models
     // - StoryCreation
     // - LocationDateClustering
     // - ImageSplicing
-    // - FacesSearching.
+    // - FacesSearching
     shared_ptr<bool> requestDefinition_ {};
-    // The ID of the task that you want to query. This value is returned when you create the task.
+    // The ID of the task to query. This value is returned as a response parameter when the task is created.
     // 
     // This parameter is required.
     shared_ptr<string> taskId_ {};
-    // The type of the task. For valid values, see [Task type list](https://help.aliyun.com/document_detail/2743993.html).
+    // The task type. For valid values, see [Task types](https://help.aliyun.com/document_detail/2743993.html).
     // 
     // This parameter is required.
     shared_ptr<string> taskType_ {};

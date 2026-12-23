@@ -57,11 +57,8 @@ namespace Models
 
 
   protected:
-    // The image path of the PPT frame capture.
     shared_ptr<string> imagePath_ {};
-    // The index of the PPT frame capture.
     shared_ptr<int64_t> PPTShotIndex_ {};
-    // The time in the video.
     shared_ptr<int64_t> startTime_ {};
   };
 

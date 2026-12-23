@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The ID of the batch processing task.
+    // The ID of the batch task.
     // 
     // This parameter is required.
     shared_ptr<string> id_ {};
-    // The name of the project. You can obtain the name of the project from the response of the [CreateProject](https://help.aliyun.com/document_detail/478153.html) operation.
+    // The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};

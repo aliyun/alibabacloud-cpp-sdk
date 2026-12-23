@@ -54,12 +54,8 @@ namespace Models
 
 
   protected:
-    // The basic model information.
-    // 
     // This parameter is required.
     shared_ptr<MetaData> metaData_ {};
-    // The model specification information.
-    // 
     // This parameter is required.
     shared_ptr<Spec> spec_ {};
   };

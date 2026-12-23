@@ -103,21 +103,13 @@ namespace Models
 
 
   protected:
-    // Specifies whether to retrieve the chapter-based summary of the video.
     shared_ptr<bool> chapterSummary_ {};
-    // Specifies whether to retrieve keywords.
     shared_ptr<bool> keyword_ {};
-    // Specifies whether to retrieve the PPT from the video. Default value: false.
     shared_ptr<bool> PPT_ {};
-    // Specifies whether to retrieve the generated questions and corresponding answers.
     shared_ptr<bool> question_ {};
-    // Specifies whether to retrieve the full-text summary.
     shared_ptr<bool> summary_ {};
-    // Specifies whether to retrieve the dialogue in the video. Default value: false.
     shared_ptr<bool> transcript_ {};
-    // Specifies whether to retrieve the segmented summary generated from the dialogue in the video. Default value: false.
     shared_ptr<bool> transcriptChapterSummary_ {};
-    // Specifies whether to retrieve the summary generated from the dialogue in the video. Default value: false.
     shared_ptr<bool> transcriptSummary_ {};
   };
 

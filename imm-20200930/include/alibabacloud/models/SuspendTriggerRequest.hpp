@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The ID of the trigger.[](~~479912~~)
+    // The data integration ID. For more information, see [Create a trigger](https://help.aliyun.com/document_detail/479912.html).
     // 
     // This parameter is required.
     shared_ptr<string> id_ {};
-    // The name of the project.[](~~478153~~)
+    // The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};

@@ -70,7 +70,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> datasetName_ {};
-    // The files that you want to delete.
+    // The list of files to delete.
     // 
     // This parameter is required.
     shared_ptr<string> filesShrink_ {};

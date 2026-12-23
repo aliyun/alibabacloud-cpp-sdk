@@ -122,33 +122,19 @@ namespace Models
 
 
   protected:
-    // Name of the dataset
     shared_ptr<string> datasetName_ {};
-    // The endpoint of the storage where the dataset is stored.
-    // 
     // This parameter is required.
     shared_ptr<string> endpoint_ {};
-    // The model specification details.
-    // 
     // This parameter is required.
     shared_ptr<ModelSpecification> modelSpecification_ {};
-    // The information about the runtime for model training.
-    // 
     // This parameter is required.
     shared_ptr<Runtime> runtime_ {};
-    // URI of the dataset
-    // 
     // This parameter is required.
     shared_ptr<string> sourceURI_ {};
-    // The storage path to the model data. Only an Object Storage Service (OSS) path is supported.
-    // 
     // This parameter is required.
     shared_ptr<string> targetURI_ {};
-    // Local preprocessing parameters for the dataset.
     shared_ptr<vector<CustomParams>> transforms_ {};
-    // The URI of the evaluation dataset. You must specify this parameter or the ValidationSplit parameter.
     shared_ptr<string> validationSourceURI_ {};
-    // The ratio for splitting the training dataset into the evaluation dataset. You must specify this parameter or the ValidationSourceURI parameter.
     shared_ptr<float> validationSplit_ {};
   };
 

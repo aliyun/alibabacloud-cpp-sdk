@@ -57,11 +57,8 @@ namespace Models
 
 
   protected:
-    // The learning rate decay. This parameter takes effect only when LRScheduler is set to StepLR.
     shared_ptr<float> gamma_ {};
-    // The learning rate scheduler.
     shared_ptr<string> LRScheduler_ {};
-    // The number of epochs the learning rate is changed after. This parameter takes effect only when LRScheduler is set to StepLR.
     shared_ptr<int64_t> stepSize_ {};
   };
 

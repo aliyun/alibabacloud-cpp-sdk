@@ -48,9 +48,7 @@ namespace Models
 
 
   protected:
-    // Similarity
     shared_ptr<float> similarity_ {};
-    // SmartClusterId
     shared_ptr<string> smartClusterId_ {};
   };
 

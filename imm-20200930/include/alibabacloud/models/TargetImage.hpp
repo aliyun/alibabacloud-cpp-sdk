@@ -182,33 +182,64 @@ namespace Models
 
 
     protected:
-      // Format
+      // The format of the sprite. Valid values:
+      // 
+      // - jpg
+      // 
+      // - png
       // 
       // This parameter is required.
       shared_ptr<string> format_ {};
-      // Interval
+      // The time interval for extracting video snapshots, in seconds.
       shared_ptr<double> interval_ {};
-      // Margin
+      // The margin between the sub-images and the edge of the sprite. Default value: 2.
       shared_ptr<int32_t> margin_ {};
+      // The snapshot extraction mode for sprite sub-images. Valid values:
+      // - interval (default): the fixed time interval mode. The snapshot interval is determined by the Interval parameter.
+      // - keyframe: the keyframe mode. Only IDR frames in the source video are extracted. In this mode, the Interval parameter is invalid.
+      // - average: the average mode. Snapshots are extracted at uniform time intervals based on the Number parameter. In this mode, the Interval parameter is invalid.
+      // - dhash: the dhash mode. Based on the Number parameter, this mode extracts the top N frames whose content changes exceed the Threshold parameter on the basis of fixed time interval snapshot extraction.
+      //    > If the Number parameter is set to 0, all frames whose content changes exceed the Threshold parameter are extracted.
       shared_ptr<string> mode_ {};
-      // Number
+      // The number of sub-images. Default value: 0, which indicates that snapshots are extracted until the end of the video.
       shared_ptr<int32_t> number_ {};
-      // Pad
+      // The spacing between sub-images. Default value: 2.
       shared_ptr<int32_t> pad_ {};
-      // ScaleHeight
+      // The height of a single image. Default value: 1. The meaning varies based on whether the value is an integer or a decimal:
+      // 
+      // - Integer: the pixel value, in pixels (px). Valid values: (1,4096).
+      // 
+      // - Decimal: the ratio relative to the height of the output video resolution. Valid values: (0,1].
       shared_ptr<float> scaleHeight_ {};
-      // ScaleType
+      // The scaling mode. Valid values:
+      // 
+      // - stretch (default): stretches the image to fill the area.
+      // 
+      // - crop: scales and crops the image.
+      // 
+      // - fill: scales the image and retains black borders.
+      // 
+      // - fit: scales the image without retaining black borders.
       shared_ptr<string> scaleType_ {};
-      // ScaleWidth
+      // The width of a single image. Default value: 1. The meaning varies based on whether the value is an integer or a decimal:
+      // 
+      // - Integer: the pixel value, in pixels (px). Valid values: (1,4096).
+      // 
+      // - Decimal: the ratio relative to the width of the output video resolution. Valid values: (0,1].
       shared_ptr<float> scaleWidth_ {};
-      // StartTime
+      // The start time for extracting video snapshots, in seconds. Default value: 0, which indicates that the extraction starts from the beginning of the video.
       shared_ptr<double> startTime_ {};
+      // The snapshot extraction threshold. A larger value results in fewer extracted snapshots. Valid values: 0 to 100. Default value: 0.
+      // > - This parameter is valid only when the dhash snapshot extraction mode is used.
+      // > - The dhash mode is sensitive to the threshold. Set this parameter to 25 or less and adjust it based on the specific scenario.
       shared_ptr<int32_t> threshold_ {};
-      // TileHeight
+      // The number of images contained in each column. Default value: 6.
       shared_ptr<int32_t> tileHeight_ {};
-      // TileWidth
+      // The number of images contained in each row. Default value: 6.
       shared_ptr<int32_t> tileWidth_ {};
-      // URI
+      // The OSS URL where the sprite is saved.
+      // 
+      // The URL format is oss://bucket/object, where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the full path of the file including the file name extension.
       // 
       // This parameter is required.
       shared_ptr<string> URI_ {};
@@ -325,27 +356,58 @@ namespace Models
 
 
     protected:
-      // Format
+      // The format of the snapshots. Valid values:
+      // 
+      // - jpg
+      // 
+      // - png
       // 
       // This parameter is required.
       shared_ptr<string> format_ {};
-      // Height
+      // The height of the image. By default, the height of the source video is retained. The meaning varies based on whether the value is an integer or a decimal:
+      // 
+      // - Integer: the pixel value, in pixels (px). Valid values: [1,4096].
+      // 
+      // - Decimal: the ratio relative to the height of the output image resolution. Valid values: (0,1).
       shared_ptr<double> height_ {};
-      // Interval
+      // The time interval for extracting video snapshots, in seconds.
       shared_ptr<double> interval_ {};
+      // The snapshot extraction mode for sprite sub-images. Valid values:
+      // - interval (default): the fixed time interval mode. The snapshot interval is determined by the Interval parameter.
+      // - keyframe: the keyframe mode. Only IDR frames in the source video are extracted. In this mode, the Interval parameter is invalid.
+      // - average: the average mode. Snapshots are extracted at uniform time intervals based on the Number parameter. In this mode, the Interval parameter is invalid.
+      // - dhash: the dhash mode. Based on the Number parameter, this mode extracts the top N frames whose content changes exceed the Threshold parameter on the basis of fixed time interval snapshot extraction.
+      //     > If the Number parameter is set to 0, all frames whose content changes exceed the Threshold parameter are extracted.
       shared_ptr<string> mode_ {};
-      // Number
+      // The number of snapshots to extract. Default value: 0, which indicates that snapshots are extracted until the end of the video.
       shared_ptr<int32_t> number_ {};
-      // ScaleType
+      // The scaling mode. Valid values:
+      // 
+      // - stretch (default): stretches the image to fill the area.
+      // 
+      // - crop: scales and crops the image.
+      // 
+      // - fill: scales the image and retains black borders.
+      // 
+      // - fit: scales the image without retaining black borders.
       shared_ptr<string> scaleType_ {};
-      // StartTime
+      // The start time for extracting video snapshots, in seconds. Default value: 0, which indicates that the extraction starts from the beginning of the video.
       shared_ptr<double> startTime_ {};
+      // The snapshot extraction threshold. A larger value results in fewer extracted snapshots. Valid values: 0 to 100. Default value: 0.
+      // > - This parameter is valid only when the dhash snapshot extraction mode is used.
+      // > - The dhash mode is sensitive to the threshold. Set this parameter to 25 or less and adjust it based on the specific scenario.
       shared_ptr<int32_t> threshold_ {};
-      // URI
+      // The OSS URL where the snapshots are saved.
+      // 
+      // The URL format is oss://bucket/object, where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the full path of the file including the file name extension.
       // 
       // This parameter is required.
       shared_ptr<string> URI_ {};
-      // Width
+      // The width of the image. By default, the width of the source video is retained. The meaning varies based on whether the value is an integer or a decimal:
+      // 
+      // - Integer: the pixel value, in pixels (px). Valid values: [1,4096].
+      // 
+      // - Decimal: the ratio relative to the width of the output image resolution. Valid values: (0,1).
       shared_ptr<double> width_ {};
     };
 
@@ -451,27 +513,47 @@ namespace Models
 
 
     protected:
-      // Format
+      // The format of the output animated image. Valid values:
+      // 
+      // - gif
+      // - webp
       // 
       // This parameter is required.
       shared_ptr<string> format_ {};
-      // FrameRate
+      // The frame rate of the animated image. You can use this parameter together with the Interval parameter to speed up or slow down the animated image.
       shared_ptr<double> frameRate_ {};
-      // Height
+      // The height of the animated image. By default, the original height is retained. The meaning varies based on whether the value is an integer or a decimal:
+      // 
+      // 
+      // - Integer: the pixel value, in pixels (px). Valid values: [1,4096].
+      // - Decimal: the ratio relative to the height of the output image resolution. Valid values: (0,1).
       shared_ptr<double> height_ {};
-      // Interval
+      // The frame extraction interval, in seconds.
       shared_ptr<double> interval_ {};
-      // Number
+      // The number of frames to extract. A value of 0 indicates that frames are extracted until the end of the video. Default value: 0.
       shared_ptr<int32_t> number_ {};
-      // ScaleType
+      // The scaling mode. Valid values:
+      // 
+      // - stretch (default): stretches the image to fill the area.
+      // 
+      // - crop: scales and crops the image.
+      // 
+      // - fill: scales the image and retains black borders.
+      // 
+      // - fit: scales the image without retaining black borders.
       shared_ptr<string> scaleType_ {};
-      // StartTime
+      // The start time for extracting frames for the animated image, in seconds. Default value: 0.
       shared_ptr<double> startTime_ {};
-      // URI
+      // The OSS URL where the animated image is saved.
+      // 
+      // The URL format is oss://bucket/object, where bucket is the name of the OSS bucket that resides in the same region as the current project, and object is the full path of the file including the file name extension.
       // 
       // This parameter is required.
       shared_ptr<string> URI_ {};
-      // Width
+      // The width of the animated image. By default, the original width is retained. The meaning varies based on whether the value is an integer or a decimal:
+      // 
+      // - Integer: the pixel value, in pixels (px). Valid values: [1,4096].
+      // - Decimal: the ratio relative to the width of the output image resolution. Valid values: (0,1).
       shared_ptr<double> width_ {};
     };
 
@@ -505,11 +587,11 @@ namespace Models
 
 
   protected:
-    // Animations
+    // The list of animated image processing configurations.
     shared_ptr<vector<TargetImage::Animations>> animations_ {};
-    // Snapshots
+    // The list of snapshot processing configurations.
     shared_ptr<vector<TargetImage::Snapshots>> snapshots_ {};
-    // Sprites
+    // The sprite processing list.
     shared_ptr<vector<TargetImage::Sprites>> sprites_ {};
   };
 

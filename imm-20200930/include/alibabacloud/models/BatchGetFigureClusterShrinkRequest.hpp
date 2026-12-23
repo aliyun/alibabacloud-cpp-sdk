@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The name of the dataset.
+    // The dataset name.
     // 
     // This parameter is required.
     shared_ptr<string> datasetName_ {};
@@ -65,7 +65,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> objectIdsShrink_ {};
-    // The name of the project.
+    // The project name.
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};

@@ -178,7 +178,7 @@ namespace Models
   protected:
     // The creation time range of the story.
     shared_ptr<string> createTimeRangeShrink_ {};
-    // The custom label key-value pairs. Only stories that match the specified label pairs are returned.
+    // The custom label key-value pairs. Only stories that match the specified label pairs are queried.
     shared_ptr<string> customLabels_ {};
     // The name of the dataset. For more information about how to obtain the name, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
     // 
@@ -188,7 +188,7 @@ namespace Models
     shared_ptr<string> figureClusterIdsShrink_ {};
     // The maximum number of entries to return in a single call. Valid values: 1 to 100. Default value: 100.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token. If this parameter is left empty, the query starts from the beginning. To query the next page, set this parameter to the NextToken value returned in the previous call.
+    // The pagination token. If the query results are paginated, this parameter specifies the position from which the query starts. If this parameter is left empty, the query starts from the beginning. If you query the next page, you must set this parameter to the value of NextToken returned from the previous call.
     shared_ptr<string> nextToken_ {};
     // The ID of the story object.
     shared_ptr<string> objectId_ {};
@@ -224,9 +224,11 @@ namespace Models
     shared_ptr<string> storyType_ {};
     // Specifies whether to return empty stories. Valid values:
     // 
-    // - true: Returns empty stories. This is the default value.
+    // - true: Returns empty stories.
     // 
     // - false: Does not return empty stories.
+    // 
+    // Default value: true.
     shared_ptr<bool> withEmptyStories_ {};
   };
 

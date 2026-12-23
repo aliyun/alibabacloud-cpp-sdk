@@ -57,11 +57,8 @@ namespace Models
 
 
   protected:
-    // The time of the last completion.
     shared_ptr<string> lastSucceededTime_ {};
-    // The start time of the task.
     shared_ptr<string> startTime_ {};
-    // The status of the task.
     shared_ptr<string> status_ {};
   };
 

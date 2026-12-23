@@ -61,9 +61,9 @@ namespace Models
 
 
   protected:
-    // The pagination token. If the total number of clusters is greater than the value of MaxResults, this token can be used to retrieve the next page. This parameter has a value only if not all the clusters that meet the condition are returned.
+    // The pagination token. If the total number of clusters exceeds the value of MaxResults, this token is used for pagination. This parameter is returned only when not all eligible clusters are returned.
     // 
-    // Pass this value as the value of NextToken in the next query to return the subsequent clusters.
+    // Pass this value as NextToken in the next query to return the subsequent clusters.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

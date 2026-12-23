@@ -83,13 +83,13 @@ namespace Models
   protected:
     // The creation time.
     shared_ptr<string> createTime_ {};
-    // The custom tag.
+    // The custom labels.
     Darabonba::Json customLabels_ {};
-    // The similar images.
+    // The list of similar image files.
     shared_ptr<vector<SimilarImage>> files_ {};
-    // The ID of the cluster.
+    // The similar image classification ID.
     shared_ptr<string> objectId_ {};
-    // The time when the cluster was updated.
+    // The update time.
     shared_ptr<string> updateTime_ {};
   };
 

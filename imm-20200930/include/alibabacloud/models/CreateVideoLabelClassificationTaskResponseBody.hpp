@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The event ID of the task. You can use this ID to query task information notifications in the [EventBridge](https://www.aliyun.com/product/aliware/eventbridge) service.
+    // The event ID of the task. You can use the [EventBridge](https://www.aliyun.com/product/aliware/eventbridge) service to query this ID and obtain task information notifications.
     shared_ptr<string> eventId_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The ID of the task. You can use the [GetTask](https://help.aliyun.com/document_detail/478241.html) operation to view task information or the [GetVideoLabelClassificationResult](https://help.aliyun.com/document_detail/478224.html) operation to obtain the results of the video label detection task.
+    // The ID of the task. You can call the [GetTask](~~GetTask~~) operation to view the task information or call the [GetVideoLabelClassificationResult](https://help.aliyun.com/document_detail/478224.html) operation to obtain the results of the video label detection task.
     shared_ptr<string> taskId_ {};
   };
 

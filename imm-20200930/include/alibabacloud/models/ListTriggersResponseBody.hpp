@@ -61,13 +61,15 @@ namespace Models
 
 
   protected:
-    // A pagination token. It can be used in the next request to retrieve a new page of results.
+    // The pagination token.
     // 
-    // If NextToken is empty, no next page exists.
+    // If the total number of files exceeds the value of MaxResults, this token is used for pagination. The list of file information is returned in lexicographical order starting from NextToken.
+    // 
+    // Leave this parameter empty when you call this operation for the first time.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The triggers.
+    // The list of triggers.
     shared_ptr<vector<DataIngestion>> triggers_ {};
   };
 

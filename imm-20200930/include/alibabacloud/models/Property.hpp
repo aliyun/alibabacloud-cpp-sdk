@@ -66,13 +66,9 @@ namespace Models
 
 
   protected:
-    // If you set the ValueType field to array, you must specify the type of the elements within the array. The enumerated values include float, integer, and string.
     shared_ptr<string> itemsType_ {};
-    // The property name.
     shared_ptr<string> name_ {};
-    // The value.
     shared_ptr<string> value_ {};
-    // The type of the property. Supported enumerated values: float, integer, string, and array.
     shared_ptr<string> valueType_ {};
   };
 

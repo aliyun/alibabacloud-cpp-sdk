@@ -85,7 +85,7 @@ namespace Models
 
 
       protected:
-        // The person ID.
+        // The figure object ID.
         shared_ptr<string> figureId_ {};
       };
 
@@ -100,7 +100,7 @@ namespace Models
 
 
     protected:
-      // The persons.
+      // The list of figures.
       shared_ptr<vector<Cover::Figures>> figures_ {};
     };
 
@@ -146,15 +146,15 @@ namespace Models
 
 
   protected:
-    // The cover.
+    // The cover information object.
     shared_ptr<ClusterForReq::Cover> cover_ {};
     // The custom ID.
     shared_ptr<string> customId_ {};
     // The custom labels.
     Darabonba::Json customLabels_ {};
-    // The name of the cluster.
+    // The group name.
     shared_ptr<string> name_ {};
-    // The ID of the cluster.
+    // The group object ID.
     shared_ptr<string> objectId_ {};
   };
 

@@ -61,9 +61,11 @@ namespace Models
 
 
   protected:
+    // The short description of the image content.
     shared_ptr<string> caption_ {};
+    // The image description.
     shared_ptr<string> description_ {};
-    // The multilingual image content.
+    // The multilingual image information content.
     shared_ptr<map<string, MultilingualContentEntry>> multilingualContent_ {};
   };
 

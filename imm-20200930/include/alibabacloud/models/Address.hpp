@@ -102,7 +102,7 @@ namespace Models
     shared_ptr<string> country_ {};
     // The district.
     shared_ptr<string> district_ {};
-    // The BCP 47 language code.
+    // The language, in BCP 47 format.
     shared_ptr<string> language_ {};
     // The province.
     shared_ptr<string> province_ {};

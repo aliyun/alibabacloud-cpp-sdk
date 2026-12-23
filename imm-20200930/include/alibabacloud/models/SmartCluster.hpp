@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
       DARABONBA_PTR_TO_JSON(DatasetName, datasetName_);
       DARABONBA_PTR_TO_JSON(Description, description_);
+      DARABONBA_PTR_TO_JSON(MetaLockVersion, metaLockVersion_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(ObjectId, objectId_);
       DARABONBA_PTR_TO_JSON(ObjectStatus, objectStatus_);
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
       DARABONBA_PTR_FROM_JSON(DatasetName, datasetName_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
+      DARABONBA_PTR_FROM_JSON(MetaLockVersion, metaLockVersion_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(ObjectId, objectId_);
       DARABONBA_PTR_FROM_JSON(ObjectStatus, objectStatus_);
@@ -58,9 +60,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clusterType_ == nullptr
-        && this->createTime_ == nullptr && this->datasetName_ == nullptr && this->description_ == nullptr && this->name_ == nullptr && this->objectId_ == nullptr
-        && this->objectStatus_ == nullptr && this->objectType_ == nullptr && this->ownerId_ == nullptr && this->projectName_ == nullptr && this->reason_ == nullptr
-        && this->rule_ == nullptr && this->rules_ == nullptr && this->updateTime_ == nullptr; };
+        && this->createTime_ == nullptr && this->datasetName_ == nullptr && this->description_ == nullptr && this->metaLockVersion_ == nullptr && this->name_ == nullptr
+        && this->objectId_ == nullptr && this->objectStatus_ == nullptr && this->objectType_ == nullptr && this->ownerId_ == nullptr && this->projectName_ == nullptr
+        && this->reason_ == nullptr && this->rule_ == nullptr && this->rules_ == nullptr && this->updateTime_ == nullptr; };
     // clusterType Field Functions 
     bool hasClusterType() const { return this->clusterType_ != nullptr;};
     void deleteClusterType() { this->clusterType_ = nullptr;};
@@ -87,6 +89,13 @@ namespace Models
     void deleteDescription() { this->description_ = nullptr;};
     inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
     inline SmartCluster& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+    // metaLockVersion Field Functions 
+    bool hasMetaLockVersion() const { return this->metaLockVersion_ != nullptr;};
+    void deleteMetaLockVersion() { this->metaLockVersion_ = nullptr;};
+    inline int64_t getMetaLockVersion() const { DARABONBA_PTR_GET_DEFAULT(metaLockVersion_, 0L) };
+    inline SmartCluster& setMetaLockVersion(int64_t metaLockVersion) { DARABONBA_PTR_SET_VALUE(metaLockVersion_, metaLockVersion) };
 
 
     // name Field Functions 
@@ -164,33 +173,20 @@ namespace Models
 
 
   protected:
-    // The category of the grouping.
     shared_ptr<string> clusterType_ {};
-    // The time when the grouping was created.
     shared_ptr<string> createTime_ {};
-    // The dataset name.
     shared_ptr<string> datasetName_ {};
-    // The description of the grouping.
     shared_ptr<string> description_ {};
-    // The grouping name.
+    shared_ptr<int64_t> metaLockVersion_ {};
     shared_ptr<string> name_ {};
-    // The intelligent grouping ID.
     shared_ptr<string> objectId_ {};
-    // The status of the grouping.
     shared_ptr<string> objectStatus_ {};
-    // The grouping type.
     shared_ptr<string> objectType_ {};
-    // The user ID.
     shared_ptr<string> ownerId_ {};
-    // The project name.
     shared_ptr<string> projectName_ {};
-    // The reason why the grouping failed.
     shared_ptr<string> reason_ {};
-    // The grouping rule. This parameter is deprecated. Use the Rules parameter instead.
     shared_ptr<SmartClusterRule> rule_ {};
-    // The list of grouping rules.
     shared_ptr<vector<SmartClusterRule>> rules_ {};
-    // The time when the grouping was last updated.
     shared_ptr<string> updateTime_ {};
   };
 

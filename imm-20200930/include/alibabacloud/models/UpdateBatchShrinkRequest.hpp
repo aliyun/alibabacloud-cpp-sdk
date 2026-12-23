@@ -75,19 +75,19 @@ namespace Models
 
 
   protected:
-    // A list of data processing templates.
+    // The list of processing templates.
     shared_ptr<string> actionsShrink_ {};
-    // The ID of the batch processing task. For more information, see [Create a batch processing task](https://help.aliyun.com/document_detail/606694.html).
+    // The ID of the batch task. For more information about how to obtain the batch task ID, see [Create a batch task](https://help.aliyun.com/document_detail/606694.html).
     // 
     // This parameter is required.
     shared_ptr<string> id_ {};
-    // The data source configuration.
+    // The input datasource config.
     shared_ptr<string> inputShrink_ {};
-    // The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+    // The name of the project. For more information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
     // 
     // This parameter is required.
     shared_ptr<string> projectName_ {};
-    // Custom tags used to search for and filter asynchronous tasks.
+    // The custom tags used to search and filter asynchronous tasks.
     shared_ptr<string> tagsShrink_ {};
   };
 

@@ -103,41 +103,35 @@ namespace Models
 
 
   protected:
-    // The timestamp when the binding between the dataset and the OSS bucket was created. The format is RFC3339Nano.
+    // The timestamp when the association between the dataset and the OSS bucket was created, in RFC3339Nano format.
     shared_ptr<string> createTime_ {};
     // The name of the dataset.
     shared_ptr<string> datasetName_ {};
     // The scan type. Valid values:
     // 
     // - FullScanning: A full scan is in progress.
-    // 
     // - IncrementalScanning: An incremental scan is in progress.
     shared_ptr<string> phase_ {};
     // The name of the project.
     shared_ptr<string> projectName_ {};
     // Reason
     shared_ptr<string> reason_ {};
-    // The state of the binding between the dataset and the OSS bucket. Valid values:
+    // The state of the association between the dataset and the OSS bucket. Valid values:
     // 
-    // - Ready: The binding is being prepared after it is created.
-    // 
-    // - Stopped: The binding is paused.
-    // 
-    // - Running: The binding is running.
-    // 
-    // - Retrying: The binding is being retried after it is created.
-    // 
-    // - Failed: The binding failed to be created.
-    // 
-    // - Deleted: The binding is deleted.
+    // - Ready: The association is being prepared after creation.
+    // - Stopped: The association is suspended.
+    // - Running: The association is running.
+    // - Retrying: The association creation is being retried.
+    // - Failed: The association failed to be created.
+    // - Deleted: The association is deleted.
     shared_ptr<string> state_ {};
-    // The URI of the Object Storage Service (OSS) bucket attached to the dataset.
+    // The URI of the Object Storage Service (OSS) bucket associated with the dataset.
     // 
-    // The format of an OSS bucket URI is `oss://${bucketname}`. The `bucketname` is the name of an OSS bucket that is in the same region as the current project.
+    // The OSS bucket URI is in the `oss://${bucketname}` format, where `bucketname` is the name of the OSS bucket that resides in the same region as the current project.
     shared_ptr<string> URI_ {};
-    // The timestamp when the binding between the dataset and the OSS bucket was last modified. The format is RFC3339Nano.
+    // The timestamp when the association between the dataset and the OSS bucket was updated, in RFC3339Nano format.
     // 
-    // > After a binding is created, if the binding has not been paused or restarted, this timestamp is the same as the creation timestamp.
+    // >After an association is created, if it has not been suspended or restarted, the update timestamp is the same as the creation timestamp.
     shared_ptr<string> updateTime_ {};
   };
 
