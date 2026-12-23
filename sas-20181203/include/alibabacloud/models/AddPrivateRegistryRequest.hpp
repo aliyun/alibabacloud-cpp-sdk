@@ -23,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RegistryRegionId, registryRegionId_);
       DARABONBA_PTR_TO_JSON(RegistryType, registryType_);
       DARABONBA_PTR_TO_JSON(RegistryVersion, registryVersion_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TransPerHour, transPerHour_);
       DARABONBA_PTR_TO_JSON(UserName, userName_);
       DARABONBA_PTR_TO_JSON(VpcId, vpcId_);
@@ -38,6 +39,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RegistryRegionId, registryRegionId_);
       DARABONBA_PTR_FROM_JSON(RegistryType, registryType_);
       DARABONBA_PTR_FROM_JSON(RegistryVersion, registryVersion_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TransPerHour, transPerHour_);
       DARABONBA_PTR_FROM_JSON(UserName, userName_);
       DARABONBA_PTR_FROM_JSON(VpcId, vpcId_);
@@ -55,8 +57,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->domainName_ == nullptr
         && this->extraParam_ == nullptr && this->netType_ == nullptr && this->password_ == nullptr && this->port_ == nullptr && this->protocolType_ == nullptr
-        && this->registryHostIp_ == nullptr && this->registryRegionId_ == nullptr && this->registryType_ == nullptr && this->registryVersion_ == nullptr && this->transPerHour_ == nullptr
-        && this->userName_ == nullptr && this->vpcId_ == nullptr; };
+        && this->registryHostIp_ == nullptr && this->registryRegionId_ == nullptr && this->registryType_ == nullptr && this->registryVersion_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->transPerHour_ == nullptr && this->userName_ == nullptr && this->vpcId_ == nullptr; };
     // domainName Field Functions 
     bool hasDomainName() const { return this->domainName_ != nullptr;};
     void deleteDomainName() { this->domainName_ = nullptr;};
@@ -125,6 +127,13 @@ namespace Models
     void deleteRegistryVersion() { this->registryVersion_ = nullptr;};
     inline string getRegistryVersion() const { DARABONBA_PTR_GET_DEFAULT(registryVersion_, "") };
     inline AddPrivateRegistryRequest& setRegistryVersion(string registryVersion) { DARABONBA_PTR_SET_VALUE(registryVersion_, registryVersion) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline AddPrivateRegistryRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // transPerHour Field Functions 
@@ -198,6 +207,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> registryVersion_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The number of images scanned per hour.
     shared_ptr<int32_t> transPerHour_ {};
     // The username of the image repository.

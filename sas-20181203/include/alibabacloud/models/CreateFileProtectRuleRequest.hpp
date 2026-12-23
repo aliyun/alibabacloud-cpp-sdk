@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(FilePaths, filePaths_);
       DARABONBA_PTR_TO_JSON(Platform, platform_);
       DARABONBA_PTR_TO_JSON(ProcPaths, procPaths_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleAction, ruleAction_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
       DARABONBA_PTR_TO_JSON(Status, status_);
@@ -30,6 +31,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(FilePaths, filePaths_);
       DARABONBA_PTR_FROM_JSON(Platform, platform_);
       DARABONBA_PTR_FROM_JSON(ProcPaths, procPaths_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleAction, ruleAction_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
@@ -47,8 +49,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->alertLevel_ == nullptr
-        && this->fileOps_ == nullptr && this->filePaths_ == nullptr && this->platform_ == nullptr && this->procPaths_ == nullptr && this->ruleAction_ == nullptr
-        && this->ruleName_ == nullptr && this->status_ == nullptr && this->switchId_ == nullptr; };
+        && this->fileOps_ == nullptr && this->filePaths_ == nullptr && this->platform_ == nullptr && this->procPaths_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->ruleAction_ == nullptr && this->ruleName_ == nullptr && this->status_ == nullptr && this->switchId_ == nullptr; };
     // alertLevel Field Functions 
     bool hasAlertLevel() const { return this->alertLevel_ != nullptr;};
     void deleteAlertLevel() { this->alertLevel_ = nullptr;};
@@ -90,6 +92,13 @@ namespace Models
     inline CreateFileProtectRuleRequest& setProcPaths(vector<string> && procPaths) { DARABONBA_PTR_SET_RVALUE(procPaths_, procPaths) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateFileProtectRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleAction Field Functions 
     bool hasRuleAction() const { return this->ruleAction_ != nullptr;};
     void deleteRuleAction() { this->ruleAction_ = nullptr;};
@@ -121,36 +130,39 @@ namespace Models
   protected:
     // The alert notification level. Valid values:
     // 
-    // - 0: no alert
+    // - 0: No alert.
     // 
-    // - 1: reminder
+    // - 1: Reminder.
     // 
-    // - 2: suspicious
+    // - 2: Suspicious.
     // 
-    // - 3: high-risk
+    // - 3: High-risk.
     shared_ptr<int32_t> alertLevel_ {};
-    // The list of file operations.
+    // The list of operations performed on files.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> fileOps_ {};
-    // The list of file paths to monitor. Wildcards are supported.
+    // The list of monitored file paths. Wildcards are supported.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> filePaths_ {};
     // The operating system type. Valid values:
     // 
-    // - **windows**: Windows
-    // - **linux**: Linux
+    // - **windows**: Windows.
+    // - **linux**: Linux.
     shared_ptr<string> platform_ {};
-    // The list of process paths to monitor. Wildcards are supported.
+    // The list of paths monitored by processes. Wildcards are supported.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> procPaths_ {};
-    // The action that the rule takes on the client. Valid values:
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The action of the rule on the client. Valid values:
     // 
-    // - pass: allow
+    // - pass: Allow.
     // 
-    // - alert: alert
+    // - alert: Alert.
     // 
     // This parameter is required.
     shared_ptr<string> ruleAction_ {};
@@ -158,11 +170,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> ruleName_ {};
-    // The rule status. Valid values:
+    // The status of the rule.
     // - **1**: Enabled.
     // - **0**: Disabled.
     shared_ptr<int32_t> status_ {};
-    // The switch ID associated with the rule.
+    // The ID of the switch associated with the rule.
     shared_ptr<string> switchId_ {};
   };
 

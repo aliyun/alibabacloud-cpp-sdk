@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_ANY_TO_JSON(Policy, policy_);
       DARABONBA_PTR_TO_JSON(PolicyRegionId, policyRegionId_);
       DARABONBA_PTR_TO_JSON(PolicyVersion, policyVersion_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SelectType, selectType_);
       DARABONBA_PTR_TO_JSON(ServerType, serverType_);
       DARABONBA_PTR_TO_JSON(UuidList, uuidList_);
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_ANY_FROM_JSON(Policy, policy_);
       DARABONBA_PTR_FROM_JSON(PolicyRegionId, policyRegionId_);
       DARABONBA_PTR_FROM_JSON(PolicyVersion, policyVersion_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SelectType, selectType_);
       DARABONBA_PTR_FROM_JSON(ServerType, serverType_);
       DARABONBA_PTR_FROM_JSON(UuidList, uuidList_);
@@ -43,8 +45,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->name_ == nullptr
-        && this->policy_ == nullptr && this->policyRegionId_ == nullptr && this->policyVersion_ == nullptr && this->selectType_ == nullptr && this->serverType_ == nullptr
-        && this->uuidList_ == nullptr; };
+        && this->policy_ == nullptr && this->policyRegionId_ == nullptr && this->policyVersion_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->selectType_ == nullptr
+        && this->serverType_ == nullptr && this->uuidList_ == nullptr; };
     // name Field Functions 
     bool hasName() const { return this->name_ != nullptr;};
     void deleteName() { this->name_ = nullptr;};
@@ -73,6 +75,13 @@ namespace Models
     void deletePolicyVersion() { this->policyVersion_ = nullptr;};
     inline string getPolicyVersion() const { DARABONBA_PTR_GET_DEFAULT(policyVersion_, "") };
     inline CreateBackupPolicyRequest& setPolicyVersion(string policyVersion) { DARABONBA_PTR_SET_VALUE(policyVersion_, policyVersion) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateBackupPolicyRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // selectType Field Functions 
@@ -133,6 +142,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> policyVersion_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The asset selection method. Valid values:
     // - **ALL_MACHINE**: all assets
     // > If you want to protect all assets of the specified server type, set this parameter to **ALL_MACHINE**. In this case, the **UuidList** parameter does not take effect. You can create only one policy that covers all assets of the same server type.

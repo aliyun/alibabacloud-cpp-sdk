@@ -16,10 +16,12 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateAttackPathSensitiveAssetConfigRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AttackPathAssetList, attackPathAssetList_);
       DARABONBA_PTR_TO_JSON(ConfigType, configType_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, CreateAttackPathSensitiveAssetConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AttackPathAssetList, attackPathAssetList_);
       DARABONBA_PTR_FROM_JSON(ConfigType, configType_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     CreateAttackPathSensitiveAssetConfigRequest() = default ;
     CreateAttackPathSensitiveAssetConfigRequest(const CreateAttackPathSensitiveAssetConfigRequest &) = default ;
@@ -130,7 +132,7 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->attackPathAssetList_ == nullptr
-        && this->configType_ == nullptr; };
+        && this->configType_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // attackPathAssetList Field Functions 
     bool hasAttackPathAssetList() const { return this->attackPathAssetList_ != nullptr;};
     void deleteAttackPathAssetList() { this->attackPathAssetList_ = nullptr;};
@@ -147,6 +149,13 @@ namespace Models
     inline CreateAttackPathSensitiveAssetConfigRequest& setConfigType(string configType) { DARABONBA_PTR_SET_VALUE(configType_, configType) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateAttackPathSensitiveAssetConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The list of cloud service assets.
     // 
@@ -157,6 +166,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> configType_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

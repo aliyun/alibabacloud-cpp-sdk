@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PolicyId, policyId_);
       DARABONBA_PTR_TO_JSON(ResetScn, resetScn_);
       DARABONBA_PTR_TO_JSON(ResetTime, resetTime_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RestoreInfo, restoreInfo_);
       DARABONBA_PTR_TO_JSON(TimePoint, timePoint_);
     };
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PolicyId, policyId_);
       DARABONBA_PTR_FROM_JSON(ResetScn, resetScn_);
       DARABONBA_PTR_FROM_JSON(ResetTime, resetTime_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RestoreInfo, restoreInfo_);
       DARABONBA_PTR_FROM_JSON(TimePoint, timePoint_);
     };
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->database_ == nullptr
-        && this->instanceUuid_ == nullptr && this->policyId_ == nullptr && this->resetScn_ == nullptr && this->resetTime_ == nullptr && this->restoreInfo_ == nullptr
-        && this->timePoint_ == nullptr; };
+        && this->instanceUuid_ == nullptr && this->policyId_ == nullptr && this->resetScn_ == nullptr && this->resetTime_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->restoreInfo_ == nullptr && this->timePoint_ == nullptr; };
     // database Field Functions 
     bool hasDatabase() const { return this->database_ != nullptr;};
     void deleteDatabase() { this->database_ = nullptr;};
@@ -77,6 +79,13 @@ namespace Models
     void deleteResetTime() { this->resetTime_ = nullptr;};
     inline string getResetTime() const { DARABONBA_PTR_GET_DEFAULT(resetTime_, "") };
     inline CreateUniRestorePlanRequest& setResetTime(string resetTime) { DARABONBA_PTR_SET_VALUE(resetTime_, resetTime) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateUniRestorePlanRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // restoreInfo Field Functions 
@@ -119,6 +128,7 @@ namespace Models
     // The **reset_time** value of the selected record among the queried recoverable points in time for an Oracle database backup.
     // > You can call the [DescribeUniRecoverableList](~~DescribeUniRecoverableList~~) operation to obtain this parameter. The format is YYYY-MM-DD HH:mm:ss.
     shared_ptr<string> resetTime_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The database recovery information when the recovered database type is MSSQL. The value is a JSON string that contains the following fields:
     // - **name**: the name of the database.
     // - **files**: the path of the database files.

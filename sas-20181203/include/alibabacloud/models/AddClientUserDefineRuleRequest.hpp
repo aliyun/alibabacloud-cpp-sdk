@@ -30,6 +30,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ProcPath, procPath_);
       DARABONBA_PTR_TO_JSON(RegistryContent, registryContent_);
       DARABONBA_PTR_TO_JSON(RegistryKey, registryKey_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TargetDefault, targetDefault_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
@@ -51,6 +52,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ProcPath, procPath_);
       DARABONBA_PTR_FROM_JSON(RegistryContent, registryContent_);
       DARABONBA_PTR_FROM_JSON(RegistryKey, registryKey_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TargetDefault, targetDefault_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
@@ -69,7 +71,7 @@ namespace Models
         && this->cmdline_ == nullptr && this->direction_ == nullptr && this->domain_ == nullptr && this->filePath_ == nullptr && this->IP_ == nullptr
         && this->md5List_ == nullptr && this->name_ == nullptr && this->newFilePath_ == nullptr && this->parentCmdline_ == nullptr && this->parentProcPath_ == nullptr
         && this->platform_ == nullptr && this->port_ == nullptr && this->portStr_ == nullptr && this->procPath_ == nullptr && this->registryContent_ == nullptr
-        && this->registryKey_ == nullptr && this->targetDefault_ == nullptr && this->type_ == nullptr; };
+        && this->registryKey_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->targetDefault_ == nullptr && this->type_ == nullptr; };
     // actionType Field Functions 
     bool hasActionType() const { return this->actionType_ != nullptr;};
     void deleteActionType() { this->actionType_ = nullptr;};
@@ -189,6 +191,13 @@ namespace Models
     inline AddClientUserDefineRuleRequest& setRegistryKey(string registryKey) { DARABONBA_PTR_SET_VALUE(registryKey_, registryKey) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline AddClientUserDefineRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // targetDefault Field Functions 
     bool hasTargetDefault() const { return this->targetDefault_ != nullptr;};
     void deleteTargetDefault() { this->targetDefault_ = nullptr;};
@@ -248,6 +257,7 @@ namespace Models
     shared_ptr<string> registryContent_ {};
     // The registry key.
     shared_ptr<string> registryKey_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:
     // 
     // - **add**: Added by default.

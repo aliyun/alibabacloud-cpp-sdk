@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(GroupIdList, groupIdList_);
       DARABONBA_PTR_TO_JSON(Id, id_);
       DARABONBA_PTR_TO_JSON(IntervalTime, intervalTime_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleActionName, ruleActionName_);
       DARABONBA_PTR_TO_JSON(SendUrl, sendUrl_);
     };
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(GroupIdList, groupIdList_);
       DARABONBA_PTR_FROM_JSON(Id, id_);
       DARABONBA_PTR_FROM_JSON(IntervalTime, intervalTime_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleActionName, ruleActionName_);
       DARABONBA_PTR_FROM_JSON(SendUrl, sendUrl_);
     };
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->configList_ == nullptr
-        && this->dingTalkLang_ == nullptr && this->groupIdList_ == nullptr && this->id_ == nullptr && this->intervalTime_ == nullptr && this->ruleActionName_ == nullptr
-        && this->sendUrl_ == nullptr; };
+        && this->dingTalkLang_ == nullptr && this->groupIdList_ == nullptr && this->id_ == nullptr && this->intervalTime_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->ruleActionName_ == nullptr && this->sendUrl_ == nullptr; };
     // configList Field Functions 
     bool hasConfigList() const { return this->configList_ != nullptr;};
     void deleteConfigList() { this->configList_ = nullptr;};
@@ -77,6 +79,13 @@ namespace Models
     void deleteIntervalTime() { this->intervalTime_ = nullptr;};
     inline int64_t getIntervalTime() const { DARABONBA_PTR_GET_DEFAULT(intervalTime_, 0L) };
     inline CreateOrUpdateDingTalkRequest& setIntervalTime(int64_t intervalTime) { DARABONBA_PTR_SET_VALUE(intervalTime_, intervalTime) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateOrUpdateDingTalkRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // ruleActionName Field Functions 
@@ -122,6 +131,7 @@ namespace Models
     // 
     // > The value **0** indicates unlimited.
     shared_ptr<int64_t> intervalTime_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The name of the chatbot.
     // 
     // > The name of a chatbot must be 2 to 64 characters in length.

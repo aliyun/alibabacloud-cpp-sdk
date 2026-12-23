@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(IncPlan, incPlanShrink_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(PolicyName, policyName_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Retention, retention_);
       DARABONBA_PTR_TO_JSON(SpeedLimiter, speedLimiter_);
       DARABONBA_PTR_TO_JSON(UniRegionId, uniRegionId_);
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(IncPlan, incPlanShrink_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(PolicyName, policyName_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Retention, retention_);
       DARABONBA_PTR_FROM_JSON(SpeedLimiter, speedLimiter_);
       DARABONBA_PTR_FROM_JSON(UniRegionId, uniRegionId_);
@@ -53,8 +55,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->accountName_ == nullptr
         && this->accountPassword_ == nullptr && this->databaseAddByUser_ == nullptr && this->databaseType_ == nullptr && this->fullPlanShrink_ == nullptr && this->incPlanShrink_ == nullptr
-        && this->instanceId_ == nullptr && this->policyName_ == nullptr && this->retention_ == nullptr && this->speedLimiter_ == nullptr && this->uniRegionId_ == nullptr
-        && this->uuid_ == nullptr; };
+        && this->instanceId_ == nullptr && this->policyName_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->retention_ == nullptr && this->speedLimiter_ == nullptr
+        && this->uniRegionId_ == nullptr && this->uuid_ == nullptr; };
     // accountName Field Functions 
     bool hasAccountName() const { return this->accountName_ != nullptr;};
     void deleteAccountName() { this->accountName_ = nullptr;};
@@ -109,6 +111,13 @@ namespace Models
     void deletePolicyName() { this->policyName_ = nullptr;};
     inline string getPolicyName() const { DARABONBA_PTR_GET_DEFAULT(policyName_, "") };
     inline CreateUniBackupPolicyShrinkRequest& setPolicyName(string policyName) { DARABONBA_PTR_SET_VALUE(policyName_, policyName) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateUniBackupPolicyShrinkRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // retention Field Functions 
@@ -183,6 +192,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> policyName_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The number of days for which backups are retained.
     // 
     // This parameter is required.

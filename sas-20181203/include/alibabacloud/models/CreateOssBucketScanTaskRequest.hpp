@@ -23,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(KeyPrefixList, keyPrefixList_);
       DARABONBA_PTR_TO_JSON(KeySuffixList, keySuffixList_);
       DARABONBA_PTR_TO_JSON(LastModifiedStartTime, lastModifiedStartTime_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ScanMode, scanMode_);
       DARABONBA_PTR_TO_JSON(Source, source_);
     };
@@ -36,6 +37,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(KeyPrefixList, keyPrefixList_);
       DARABONBA_PTR_FROM_JSON(KeySuffixList, keySuffixList_);
       DARABONBA_PTR_FROM_JSON(LastModifiedStartTime, lastModifiedStartTime_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ScanMode, scanMode_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
     };
@@ -52,7 +54,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->allKeyPrefix_ == nullptr
         && this->bucketNameList_ == nullptr && this->decompressMaxFileCount_ == nullptr && this->decompressMaxLayer_ == nullptr && this->decryptionList_ == nullptr && this->excludeKeySuffixList_ == nullptr
-        && this->keyPrefixList_ == nullptr && this->keySuffixList_ == nullptr && this->lastModifiedStartTime_ == nullptr && this->scanMode_ == nullptr && this->source_ == nullptr; };
+        && this->keyPrefixList_ == nullptr && this->keySuffixList_ == nullptr && this->lastModifiedStartTime_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->scanMode_ == nullptr
+        && this->source_ == nullptr; };
     // allKeyPrefix Field Functions 
     bool hasAllKeyPrefix() const { return this->allKeyPrefix_ != nullptr;};
     void deleteAllKeyPrefix() { this->allKeyPrefix_ = nullptr;};
@@ -126,6 +129,13 @@ namespace Models
     inline CreateOssBucketScanTaskRequest& setLastModifiedStartTime(int64_t lastModifiedStartTime) { DARABONBA_PTR_SET_VALUE(lastModifiedStartTime_, lastModifiedStartTime) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateOssBucketScanTaskRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // scanMode Field Functions 
     bool hasScanMode() const { return this->scanMode_ != nullptr;};
     void deleteScanMode() { this->scanMode_ = nullptr;};
@@ -161,6 +171,7 @@ namespace Models
     shared_ptr<vector<string>> keySuffixList_ {};
     // The start time used to filter files whose last modification time is later than the specified timestamp. Unit: milliseconds.
     shared_ptr<int64_t> lastModifiedStartTime_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The detection mode. Valid values:
     // 
     // - **1**: full file detection

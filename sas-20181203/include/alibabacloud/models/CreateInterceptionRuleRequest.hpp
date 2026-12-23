@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_ANY_TO_JSON(DstTargetList, dstTargetList_);
       DARABONBA_PTR_TO_JSON(InterceptType, interceptType_);
       DARABONBA_PTR_TO_JSON(OrderIndex, orderIndex_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
       DARABONBA_PTR_TO_JSON(RuleSwitch, ruleSwitch_);
       DARABONBA_PTR_TO_JSON(RuleType, ruleType_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_ANY_FROM_JSON(DstTargetList, dstTargetList_);
       DARABONBA_PTR_FROM_JSON(InterceptType, interceptType_);
       DARABONBA_PTR_FROM_JSON(OrderIndex, orderIndex_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
       DARABONBA_PTR_FROM_JSON(RuleSwitch, ruleSwitch_);
       DARABONBA_PTR_FROM_JSON(RuleType, ruleType_);
@@ -46,8 +48,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clusterId_ == nullptr
-        && this->clusterName_ == nullptr && this->dstTargetList_ == nullptr && this->interceptType_ == nullptr && this->orderIndex_ == nullptr && this->ruleName_ == nullptr
-        && this->ruleSwitch_ == nullptr && this->ruleType_ == nullptr && this->srcTarget_ == nullptr; };
+        && this->clusterName_ == nullptr && this->dstTargetList_ == nullptr && this->interceptType_ == nullptr && this->orderIndex_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->ruleName_ == nullptr && this->ruleSwitch_ == nullptr && this->ruleType_ == nullptr && this->srcTarget_ == nullptr; };
     // clusterId Field Functions 
     bool hasClusterId() const { return this->clusterId_ != nullptr;};
     void deleteClusterId() { this->clusterId_ = nullptr;};
@@ -83,6 +85,13 @@ namespace Models
     void deleteOrderIndex() { this->orderIndex_ = nullptr;};
     inline int64_t getOrderIndex() const { DARABONBA_PTR_GET_DEFAULT(orderIndex_, 0L) };
     inline CreateInterceptionRuleRequest& setOrderIndex(int64_t orderIndex) { DARABONBA_PTR_SET_VALUE(orderIndex_, orderIndex) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateInterceptionRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // ruleName Field Functions 
@@ -145,6 +154,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> orderIndex_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The name of the rule.
     // 
     // This parameter is required.

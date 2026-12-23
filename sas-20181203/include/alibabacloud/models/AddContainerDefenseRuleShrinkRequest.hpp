@@ -15,6 +15,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const AddContainerDefenseRuleShrinkRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Description, description_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleAction, ruleAction_);
       DARABONBA_PTR_TO_JSON(RuleId, ruleId_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
@@ -25,6 +26,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, AddContainerDefenseRuleShrinkRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Description, description_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleAction, ruleAction_);
       DARABONBA_PTR_FROM_JSON(RuleId, ruleId_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
@@ -95,25 +97,32 @@ namespace Models
     protected:
       // Specifies whether to include all namespaces. Valid values:
       // 
-      // - **0**: Specifies the namespaces to include by using the Namespaces parameter.
+      // - **0**: Specify the namespaces to include by using the Namespaces parameter.
       // 
-      // - **1**: Includes all namespaces.
+      // - **1**: Include all namespaces.
       shared_ptr<int32_t> allNamespace_ {};
-      // The cluster ID.
-      // > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain this parameter.
+      // The ID of the cluster.
+      // > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to query this parameter.
       shared_ptr<string> clusterId_ {};
-      // The list of included namespaces.
+      // The list of namespaces to include.
       shared_ptr<vector<string>> namespaces_ {};
     };
 
     virtual bool empty() const override { return this->description_ == nullptr
-        && this->ruleAction_ == nullptr && this->ruleId_ == nullptr && this->ruleName_ == nullptr && this->ruleSwitch_ == nullptr && this->ruleType_ == nullptr
-        && this->scope_ == nullptr && this->whitelistShrink_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->ruleAction_ == nullptr && this->ruleId_ == nullptr && this->ruleName_ == nullptr && this->ruleSwitch_ == nullptr
+        && this->ruleType_ == nullptr && this->scope_ == nullptr && this->whitelistShrink_ == nullptr; };
     // description Field Functions 
     bool hasDescription() const { return this->description_ != nullptr;};
     void deleteDescription() { this->description_ = nullptr;};
     inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
     inline AddContainerDefenseRuleShrinkRequest& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline AddContainerDefenseRuleShrinkRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // ruleAction Field Functions 
@@ -168,30 +177,33 @@ namespace Models
 
 
   protected:
-    // The description.
+    // The description of the rule.
     shared_ptr<string> description_ {};
-    // The action to take when the rule is matched. Valid values:
+    // The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The action to perform when the rule is matched. Valid values:
     // 
     // - **1**: Alert.
     // 
     // - **2**: Block.
     shared_ptr<int32_t> ruleAction_ {};
-    // The rule ID. You do not need to specify this parameter when creating a rule.
+    // The ID of the rule. You do not need to specify this parameter when creating a rule.
     shared_ptr<int64_t> ruleId_ {};
-    // The rule name.
+    // The name of the rule.
     shared_ptr<string> ruleName_ {};
-    // The rule switch. Valid values:
+    // Specifies whether to enable the rule. Valid values:
     // 
     // - **0**: Disabled.
     // 
     // - **1**: Enabled.
     shared_ptr<int32_t> ruleSwitch_ {};
-    // The rule type. Valid values:
-    // - 2: user rule
+    // The type of the rule. Valid values:
+    // - 2: Custom rule
     // 
     // >Notice: Only the value 2 is supported.
     shared_ptr<int32_t> ruleType_ {};
-    // The scope. This parameter is required. Specify at least one Scope entry, such as Scope.1.AllNamespace=1, which indicates that the rule applies to all namespaces. If this parameter is not specified, the API returns a 400 error.
+    // The scope. This parameter is required. You must specify at least one scope entry, such as Scope.1.AllNamespace=1, which indicates that the rule applies to all namespaces. If this parameter is not specified, the API returns a 400 error.
     shared_ptr<vector<AddContainerDefenseRuleShrinkRequest::Scope>> scope_ {};
     // The whitelist.
     shared_ptr<string> whitelistShrink_ {};

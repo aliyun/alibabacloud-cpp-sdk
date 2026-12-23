@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ClusterName, clusterName_);
       DARABONBA_PTR_TO_JSON(ImageList, imageList_);
       DARABONBA_PTR_TO_JSON(Namespace, namespace_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TagList, tagList_);
       DARABONBA_PTR_TO_JSON(TargetName, targetName_);
       DARABONBA_PTR_TO_JSON(TargetType, targetType_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ClusterName, clusterName_);
       DARABONBA_PTR_FROM_JSON(ImageList, imageList_);
       DARABONBA_PTR_FROM_JSON(Namespace, namespace_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TagList, tagList_);
       DARABONBA_PTR_FROM_JSON(TargetName, targetName_);
       DARABONBA_PTR_FROM_JSON(TargetType, targetType_);
@@ -45,8 +47,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->appName_ == nullptr
-        && this->clusterId_ == nullptr && this->clusterName_ == nullptr && this->imageList_ == nullptr && this->namespace_ == nullptr && this->tagList_ == nullptr
-        && this->targetName_ == nullptr && this->targetType_ == nullptr; };
+        && this->clusterId_ == nullptr && this->clusterName_ == nullptr && this->imageList_ == nullptr && this->namespace_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->tagList_ == nullptr && this->targetName_ == nullptr && this->targetType_ == nullptr; };
     // appName Field Functions 
     bool hasAppName() const { return this->appName_ != nullptr;};
     void deleteAppName() { this->appName_ = nullptr;};
@@ -84,6 +86,13 @@ namespace Models
     inline CreateInterceptionTargetRequest& setNamespace(string _namespace) { DARABONBA_PTR_SET_VALUE(namespace_, _namespace) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateInterceptionTargetRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // tagList Field Functions 
     bool hasTagList() const { return this->tagList_ != nullptr;};
     void deleteTagList() { this->tagList_ = nullptr;};
@@ -108,27 +117,29 @@ namespace Models
 
 
   protected:
-    // The name of the application to which the network object belongs.
+    // Specifies the application name included in the network object.
     shared_ptr<string> appName_ {};
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
     // The cluster name.
     shared_ptr<string> clusterName_ {};
-    // An array that consists of the images of the network object.
+    // Specifies the list of images included in the network object.
     shared_ptr<vector<string>> imageList_ {};
-    // The namespace to which the network object belongs.
+    // Specifies the namespace included in the network object.
     // 
     // This parameter is required.
     shared_ptr<string> namespace_ {};
-    // An array that consists of the labels specified for the network object.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // Specifies the list of tags included in the network object.
     shared_ptr<vector<string>> tagList_ {};
-    // The name of the object to be blocked.
+    // The name of the interception target.
     // 
     // This parameter is required.
     shared_ptr<string> targetName_ {};
-    // The object type. Valid value:
-    // 
-    // *   **IMAGE**
+    // The object type. Valid values:
+    // - **IMAGE**: image
     // 
     // This parameter is required.
     shared_ptr<string> targetType_ {};

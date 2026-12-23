@@ -15,9 +15,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const BatchCreateMaliciousNoteRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ImageMaliciousFileList, imageMaliciousFileList_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, BatchCreateMaliciousNoteRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ImageMaliciousFileList, imageMaliciousFileList_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     BatchCreateMaliciousNoteRequest() = default ;
     BatchCreateMaliciousNoteRequest(const BatchCreateMaliciousNoteRequest &) = default ;
@@ -68,13 +70,14 @@ namespace Models
 
 
     protected:
-      // The alert ID. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to query this parameter.
+      // The ID of the alert. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to query the ID.
       shared_ptr<int64_t> eventId_ {};
       // The note.
       shared_ptr<string> note_ {};
     };
 
-    virtual bool empty() const override { return this->imageMaliciousFileList_ == nullptr; };
+    virtual bool empty() const override { return this->imageMaliciousFileList_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // imageMaliciousFileList Field Functions 
     bool hasImageMaliciousFileList() const { return this->imageMaliciousFileList_ != nullptr;};
     void deleteImageMaliciousFileList() { this->imageMaliciousFileList_ = nullptr;};
@@ -84,9 +87,18 @@ namespace Models
     inline BatchCreateMaliciousNoteRequest& setImageMaliciousFileList(vector<BatchCreateMaliciousNoteRequest::ImageMaliciousFileList> && imageMaliciousFileList) { DARABONBA_PTR_SET_RVALUE(imageMaliciousFileList_, imageMaliciousFileList) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline BatchCreateMaliciousNoteRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The batch list.
     shared_ptr<vector<BatchCreateMaliciousNoteRequest::ImageMaliciousFileList>> imageMaliciousFileList_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

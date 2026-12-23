@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PathName, pathName_);
       DARABONBA_PTR_TO_JSON(PathType, pathType_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(WhitelistName, whitelistName_);
       DARABONBA_PTR_TO_JSON(WhitelistType, whitelistType_);
     };
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PathName, pathName_);
       DARABONBA_PTR_FROM_JSON(PathType, pathType_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(WhitelistName, whitelistName_);
       DARABONBA_PTR_FROM_JSON(WhitelistType, whitelistType_);
     };
@@ -141,7 +143,8 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->attackPathAssetList_ == nullptr
-        && this->pathName_ == nullptr && this->pathType_ == nullptr && this->remark_ == nullptr && this->whitelistName_ == nullptr && this->whitelistType_ == nullptr; };
+        && this->pathName_ == nullptr && this->pathType_ == nullptr && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->whitelistName_ == nullptr
+        && this->whitelistType_ == nullptr; };
     // attackPathAssetList Field Functions 
     bool hasAttackPathAssetList() const { return this->attackPathAssetList_ != nullptr;};
     void deleteAttackPathAssetList() { this->attackPathAssetList_ = nullptr;};
@@ -170,6 +173,13 @@ namespace Models
     void deleteRemark() { this->remark_ = nullptr;};
     inline string getRemark() const { DARABONBA_PTR_GET_DEFAULT(remark_, "") };
     inline CreateAttackPathWhitelistRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateAttackPathWhitelistRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // whitelistName Field Functions 
@@ -201,6 +211,7 @@ namespace Models
     shared_ptr<string> pathType_ {};
     // The remarks.
     shared_ptr<string> remark_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The whitelist name.
     // 
     // This parameter is required.

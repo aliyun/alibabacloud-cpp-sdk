@@ -15,11 +15,13 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const CreateVulAutoRepairConfigRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Reason, reason_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Type, type_);
       DARABONBA_PTR_TO_JSON(VulAutoRepairConfigList, vulAutoRepairConfigList_);
     };
     friend void from_json(const Darabonba::Json& j, CreateVulAutoRepairConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Reason, reason_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
       DARABONBA_PTR_FROM_JSON(VulAutoRepairConfigList, vulAutoRepairConfigList_);
     };
@@ -83,12 +85,19 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->reason_ == nullptr
-        && this->type_ == nullptr && this->vulAutoRepairConfigList_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->type_ == nullptr && this->vulAutoRepairConfigList_ == nullptr; };
     // reason Field Functions 
     bool hasReason() const { return this->reason_ != nullptr;};
     void deleteReason() { this->reason_ = nullptr;};
     inline string getReason() const { DARABONBA_PTR_GET_DEFAULT(reason_, "") };
     inline CreateVulAutoRepairConfigRequest& setReason(string reason) { DARABONBA_PTR_SET_VALUE(reason_, reason) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateVulAutoRepairConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // type Field Functions 
@@ -108,11 +117,14 @@ namespace Models
 
 
   protected:
-    // The reason for adding the vulnerabilities that can be automatically fixed.
+    // The reason for adding the auto-fixable vulnerability.
     shared_ptr<string> reason_ {};
-    // The type of the vulnerability. Valid values:
-    // - **cve**: Linux software vulnerability.
-    // - **sys**: Windows system vulnerability.
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The vulnerability type. Valid values:
+    // - **cve**: Linux software vulnerability
+    // - **sys**: Windows system vulnerability
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

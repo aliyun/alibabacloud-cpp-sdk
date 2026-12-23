@@ -149,7 +149,7 @@ AddAssetSelectionCriteriaResponse Client::addAssetSelectionCriteria(const AddAss
 }
 
 /**
- * @summary Creates a baseline whitelist record.
+ * @summary Adds a baseline whitelist record.
  *
  * @param request AddBaselineCheckWhiteRecordRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -168,6 +168,10 @@ AddBaselineCheckWhiteRecordResponse Client::addBaselineCheckWhiteRecordWithOptio
 
   if (!!request.hasReason()) {
     query["Reason"] = request.getReason();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasSource()) {
@@ -196,7 +200,7 @@ AddBaselineCheckWhiteRecordResponse Client::addBaselineCheckWhiteRecordWithOptio
 }
 
 /**
- * @summary Creates a baseline whitelist record.
+ * @summary Adds a baseline whitelist record.
  *
  * @param request AddBaselineCheckWhiteRecordRequest
  * @return AddBaselineCheckWhiteRecordResponse
@@ -448,6 +452,10 @@ AddClientUserDefineRuleResponse Client::addClientUserDefineRuleWithOptions(const
     query["RegistryKey"] = request.getRegistryKey();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasTargetDefault()) {
     query["TargetDefault"] = request.getTargetDefault();
   }
@@ -596,6 +604,10 @@ AddCloudVendorTrialConfigResponse Client::addCloudVendorTrialConfigWithOptions(c
     query["AuthInfo"] = request.getAuthInfo();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasVendor()) {
     query["Vendor"] = request.getVendor();
   }
@@ -629,7 +641,7 @@ AddCloudVendorTrialConfigResponse Client::addCloudVendorTrialConfig(const AddClo
 }
 
 /**
- * @summary Creates a non-image process defense rule.
+ * @summary Creates a non-image program defense rule.
  *
  * @param tmpReq AddContainerDefenseRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -646,6 +658,10 @@ AddContainerDefenseRuleResponse Client::addContainerDefenseRuleWithOptions(const
   json query = {};
   if (!!request.hasDescription()) {
     query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRuleAction()) {
@@ -694,7 +710,7 @@ AddContainerDefenseRuleResponse Client::addContainerDefenseRuleWithOptions(const
 }
 
 /**
- * @summary Creates a non-image process defense rule.
+ * @summary Creates a non-image program defense rule.
  *
  * @param request AddContainerDefenseRuleRequest
  * @return AddContainerDefenseRuleResponse
@@ -705,7 +721,7 @@ AddContainerDefenseRuleResponse Client::addContainerDefenseRule(const AddContain
 }
 
 /**
- * @summary Creates a defense rule against container escapes.
+ * @summary Creates a container escape prevention rule.
  *
  * @param request AddContainerPluginRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -720,6 +736,10 @@ AddContainerPluginRuleResponse Client::addContainerPluginRuleWithOptions(const A
 
   if (!!request.hasMode()) {
     query["Mode"] = request.getMode();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRuleName()) {
@@ -760,7 +780,7 @@ AddContainerPluginRuleResponse Client::addContainerPluginRuleWithOptions(const A
 }
 
 /**
- * @summary Creates a defense rule against container escapes.
+ * @summary Creates a container escape prevention rule.
  *
  * @param request AddContainerPluginRuleRequest
  * @return AddContainerPluginRuleResponse
@@ -790,6 +810,10 @@ AddFileProtectBindMachineResponse Client::addFileProtectBindMachineWithOptions(c
 
   if (!!request.hasNoneUuids()) {
     query["NoneUuids"] = request.getNoneUuids();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -854,6 +878,10 @@ AddIdcProbeResponse Client::addIdcProbeWithOptions(const AddIdcProbeRequest &req
 
   if (!!request.hasPeriodUnit()) {
     query["PeriodUnit"] = request.getPeriodUnit();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasUuids()) {
@@ -928,6 +956,10 @@ AddImageEventOperationResponse Client::addImageEventOperationWithOptions(const A
     query["OperationCode"] = request.getOperationCode();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasScenarios()) {
     query["Scenarios"] = request.getScenarios();
   }
@@ -965,7 +997,7 @@ AddImageEventOperationResponse Client::addImageEventOperation(const AddImageEven
 }
 
 /**
- * @summary Adds image vulnerabilities to the whitelist.
+ * @summary Adds image vulnerabilities to a whitelist.
  *
  * @param request AddImageVulWhiteListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -980,6 +1012,10 @@ AddImageVulWhiteListResponse Client::addImageVulWhiteListWithOptions(const AddIm
 
   if (!!request.hasReason()) {
     query["Reason"] = request.getReason();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasSource()) {
@@ -1016,7 +1052,7 @@ AddImageVulWhiteListResponse Client::addImageVulWhiteListWithOptions(const AddIm
 }
 
 /**
- * @summary Adds image vulnerabilities to the whitelist.
+ * @summary Adds image vulnerabilities to a whitelist.
  *
  * @param request AddImageVulWhiteListRequest
  * @return AddImageVulWhiteListResponse
@@ -1027,7 +1063,7 @@ AddImageVulWhiteListResponse Client::addImageVulWhiteList(const AddImageVulWhite
 }
 
 /**
- * @summary Creates a command that is used to install the Security Center agent.
+ * @summary Generates the installation command for the agent.
  *
  * @param request AddInstallCodeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1060,6 +1096,10 @@ AddInstallCodeResponse Client::addInstallCodeWithOptions(const AddInstallCodeReq
     query["ProxyCluster"] = request.getProxyCluster();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasVendorName()) {
     query["VendorName"] = request.getVendorName();
   }
@@ -1082,7 +1122,7 @@ AddInstallCodeResponse Client::addInstallCodeWithOptions(const AddInstallCodeReq
 }
 
 /**
- * @summary Creates a command that is used to install the Security Center agent.
+ * @summary Generates the installation command for the agent.
  *
  * @param request AddInstallCodeRequest
  * @return AddInstallCodeResponse
@@ -1238,6 +1278,10 @@ AddPrivateRegistryResponse Client::addPrivateRegistryWithOptions(const AddPrivat
     query["RegistryVersion"] = request.getRegistryVersion();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasTransPerHour()) {
     query["TransPerHour"] = request.getTransPerHour();
   }
@@ -1281,7 +1325,7 @@ AddPrivateRegistryResponse Client::addPrivateRegistry(const AddPrivateRegistryRe
 }
 
 /**
- * @summary Add or update the whitelist for VPC purchases
+ * @summary Adds or updates the VPC purchase whitelist.
  *
  * @param request AddProtectVpcListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1296,6 +1340,10 @@ AddProtectVpcListResponse Client::addProtectVpcListWithOptions(const AddProtectV
 
   if (!!request.hasDelVpcInstanceIdList()) {
     query["DelVpcInstanceIdList"] = request.getDelVpcInstanceIdList();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1316,7 +1364,7 @@ AddProtectVpcListResponse Client::addProtectVpcListWithOptions(const AddProtectV
 }
 
 /**
- * @summary Add or update the whitelist for VPC purchases
+ * @summary Adds or updates the VPC purchase whitelist.
  *
  * @param request AddProtectVpcListRequest
  * @return AddProtectVpcListResponse
@@ -1348,6 +1396,10 @@ AddPublishBatchResponse Client::addPublishBatchWithOptions(const AddPublishBatch
 
   if (!!request.hasOperationBase()) {
     query["OperationBase"] = request.getOperationBase();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasUpgradeVersion()) {
@@ -1385,9 +1437,9 @@ AddPublishBatchResponse Client::addPublishBatch(const AddPublishBatchRequest &re
 }
 
 /**
- * @summary Creates a rule for container tamper-proofing.
+ * @summary Adds a container file defense rule.
  *
- * @description 调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。
+ * @description Before calling this operation, make sure that the container file defense module is enabled for the current account. You can verify this by checking the IsNewContainerVersion field returned by the DescribeVersionConfig operation. If the module is not enabled, this operation returns error code -107.
  *
  * @param request AddSasContainerWebDefenseRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1398,6 +1450,10 @@ AddSasContainerWebDefenseRuleResponse Client::addSasContainerWebDefenseRuleWithO
   json query = {};
   if (!!request.hasPathConfDTOList()) {
     query["PathConfDTOList"] = request.getPathConfDTOList();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRuleName()) {
@@ -1422,9 +1478,9 @@ AddSasContainerWebDefenseRuleResponse Client::addSasContainerWebDefenseRuleWithO
 }
 
 /**
- * @summary Creates a rule for container tamper-proofing.
+ * @summary Adds a container file defense rule.
  *
- * @description 调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。
+ * @description Before calling this operation, make sure that the container file defense module is enabled for the current account. You can verify this by checking the IsNewContainerVersion field returned by the DescribeVersionConfig operation. If the module is not enabled, this operation returns error code -107.
  *
  * @param request AddSasContainerWebDefenseRuleRequest
  * @return AddSasContainerWebDefenseRuleResponse
@@ -1435,7 +1491,7 @@ AddSasContainerWebDefenseRuleResponse Client::addSasContainerWebDefenseRule(cons
 }
 
 /**
- * @summary Adds a trial for the value-added modules of Security Center, including vulnerability remediation and threat analysis and response.
+ * @summary Activates a trial for the value-added features of Security Center, including vulnerability fixing and threat analysis and response.
  *
  * @param request AddSasModuleTrialRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1450,6 +1506,10 @@ AddSasModuleTrialResponse Client::addSasModuleTrialWithOptions(const AddSasModul
 
   if (!!request.hasModuleCode()) {
     query["ModuleCode"] = request.getModuleCode();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -1470,7 +1530,7 @@ AddSasModuleTrialResponse Client::addSasModuleTrialWithOptions(const AddSasModul
 }
 
 /**
- * @summary Adds a trial for the value-added modules of Security Center, including vulnerability remediation and threat analysis and response.
+ * @summary Activates a trial for the value-added features of Security Center, including vulnerability fixing and threat analysis and response.
  *
  * @param request AddSasModuleTrialRequest
  * @return AddSasModuleTrialResponse
@@ -1610,6 +1670,10 @@ AddUnknownThreatDetectProcessResponse Client::addUnknownThreatDetectProcessWithO
     query["ProcessList"] = request.getProcessList();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasUuidList()) {
     query["UuidList"] = request.getUuidList();
   }
@@ -1652,6 +1716,10 @@ AddUnknownThreatDetectProcessResponse Client::addUnknownThreatDetectProcess(cons
 AddVpcHoneyPotResponse Client::addVpcHoneyPotWithOptions(const AddVpcHoneyPotRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasVpcId()) {
     query["VpcId"] = request.getVpcId();
   }
@@ -1756,6 +1824,10 @@ BatchCreateMaliciousNoteResponse Client::batchCreateMaliciousNoteWithOptions(con
     query["ImageMaliciousFileList"] = request.getImageMaliciousFileList();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -1798,6 +1870,10 @@ BatchDeleteMaliciousFileWhitelistConfigResponse Client::batchDeleteMaliciousFile
     query["ConfigIdList"] = request.getConfigIdList();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -1827,7 +1903,7 @@ BatchDeleteMaliciousFileWhitelistConfigResponse Client::batchDeleteMaliciousFile
 }
 
 /**
- * @summary Enables or disables multiple features in proactive defense at a time.
+ * @summary Modifies the status of defense switches in batches.
  *
  * @param request BatchOperateCommonOverallConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1838,6 +1914,10 @@ BatchOperateCommonOverallConfigResponse Client::batchOperateCommonOverallConfigW
   json query = {};
   if (!!request.hasConfig()) {
     query["Config"] = request.getConfig();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasTypeList()) {
@@ -1862,7 +1942,7 @@ BatchOperateCommonOverallConfigResponse Client::batchOperateCommonOverallConfigW
 }
 
 /**
- * @summary Enables or disables multiple features in proactive defense at a time.
+ * @summary Modifies the status of defense switches in batches.
  *
  * @param request BatchOperateCommonOverallConfigRequest
  * @return BatchOperateCommonOverallConfigResponse
@@ -1884,6 +1964,10 @@ BatchUpdateMaliciousFileWhitelistConfigResponse Client::batchUpdateMaliciousFile
   json query = {};
   if (!!request.hasConfigList()) {
     query["ConfigList"] = request.getConfigList();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -2055,7 +2139,7 @@ BindHybridProxyResponse Client::bindHybridProxy(const BindHybridProxyRequest &re
 }
 
 /**
- * @summary Cancels the main task.
+ * @summary Cancels the execution of a main task.
  *
  * @param request CancelOnceTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2064,6 +2148,10 @@ BindHybridProxyResponse Client::bindHybridProxy(const BindHybridProxyRequest &re
 CancelOnceTaskResponse Client::cancelOnceTaskWithOptions(const CancelOnceTaskRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasTaskId()) {
     query["TaskId"] = request.getTaskId();
   }
@@ -2086,7 +2174,7 @@ CancelOnceTaskResponse Client::cancelOnceTaskWithOptions(const CancelOnceTaskReq
 }
 
 /**
- * @summary Cancels the main task.
+ * @summary Cancels the execution of a main task.
  *
  * @param request CancelOnceTaskRequest
  * @return CancelOnceTaskResponse
@@ -2465,7 +2553,7 @@ ChangeSecurityScoreRuleResponse Client::changeSecurityScoreRule(const ChangeSecu
 }
 
 /**
- * @summary Modifies the language settings of log analysis. The modification on the language settings takes effect within 12 hours and affects only the language of the descriptions for security events in security logs.
+ * @summary Modifies the language settings for log analysis. Log language updates may be delayed by up to 12 hours and only affect the description language of security events in security logs.
  *
  * @param request ChangeUserLangRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2474,6 +2562,10 @@ ChangeSecurityScoreRuleResponse Client::changeSecurityScoreRule(const ChangeSecu
 ChangeUserLangResponse Client::changeUserLangWithOptions(const ChangeUserLangRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasUserLang()) {
     query["UserLang"] = request.getUserLang();
   }
@@ -2496,7 +2588,7 @@ ChangeUserLangResponse Client::changeUserLangWithOptions(const ChangeUserLangReq
 }
 
 /**
- * @summary Modifies the language settings of log analysis. The modification on the language settings takes effect within 12 hours and affects only the language of the descriptions for security events in security logs.
+ * @summary Modifies the language settings for log analysis. Log language updates may be delayed by up to 12 hours and only affect the description language of security events in security logs.
  *
  * @param request ChangeUserLangRequest
  * @return ChangeUserLangResponse
@@ -2516,6 +2608,10 @@ ChangeUserLangResponse Client::changeUserLang(const ChangeUserLangRequest &reque
 CheckSecurityEventIdResponse Client::checkSecurityEventIdWithOptions(const CheckSecurityEventIdRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSecurityEventIds()) {
     query["SecurityEventIds"] = request.getSecurityEventIds();
   }
@@ -2595,9 +2691,9 @@ CheckStsTokenAuthResponse Client::checkStsTokenAuth(const CheckStsTokenAuthReque
 }
 
 /**
- * @summary Checks whether the remaining quota of the vulnerability fixing feature is sufficient for a free trial user of Security Center and queries the quota usage required for the current fix operation.
+ * @summary Checks whether the remaining free fix quota for Security Center trial users is sufficient to fix vulnerabilities, and queries the estimated number of fix operations to be consumed.
  *
- * @description You can call this operation to check whether the remaining quota of the vulnerability fixing feature is sufficient in free trial scenarios. This operation does not trigger vulnerability fixing.
+ * @description Checks the remaining free fix quota for trial users without actually triggering vulnerability fixes.
  *
  * @param request CheckTrialFixCountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2608,6 +2704,10 @@ CheckTrialFixCountResponse Client::checkTrialFixCountWithOptions(const CheckTria
   json query = {};
   if (!!request.hasInfo()) {
     query["Info"] = request.getInfo();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasType()) {
@@ -2640,9 +2740,9 @@ CheckTrialFixCountResponse Client::checkTrialFixCountWithOptions(const CheckTria
 }
 
 /**
- * @summary Checks whether the remaining quota of the vulnerability fixing feature is sufficient for a free trial user of Security Center and queries the quota usage required for the current fix operation.
+ * @summary Checks whether the remaining free fix quota for Security Center trial users is sufficient to fix vulnerabilities, and queries the estimated number of fix operations to be consumed.
  *
- * @description You can call this operation to check whether the remaining quota of the vulnerability fixing feature is sufficient in free trial scenarios. This operation does not trigger vulnerability fixing.
+ * @description Checks the remaining free fix quota for trial users without actually triggering vulnerability fixes.
  *
  * @param request CheckTrialFixCountRequest
  * @return CheckTrialFixCountResponse
@@ -2653,7 +2753,7 @@ CheckTrialFixCountResponse Client::checkTrialFixCount(const CheckTrialFixCountRe
 }
 
 /**
- * @summary Checks whether Elastic Compute Service (ECS) instances exist.
+ * @summary Checks whether the user has Elastic Compute Service (ECS) assets.
  *
  * @param request CheckUserHasEcsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2664,6 +2764,10 @@ CheckUserHasEcsResponse Client::checkUserHasEcsWithOptions(const CheckUserHasEcs
   json query = {};
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -2684,7 +2788,7 @@ CheckUserHasEcsResponse Client::checkUserHasEcsWithOptions(const CheckUserHasEcs
 }
 
 /**
- * @summary Checks whether Elastic Compute Service (ECS) instances exist.
+ * @summary Checks whether the user has Elastic Compute Service (ECS) assets.
  *
  * @param request CheckUserHasEcsRequest
  * @return CheckUserHasEcsResponse
@@ -2714,6 +2818,10 @@ ConfirmVirusEventsResponse Client::confirmVirusEventsWithOptions(const ConfirmVi
 
   if (!!request.hasOperationRange()) {
     query["OperationRange"] = request.getOperationRange();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -2760,6 +2868,10 @@ CopyCustomizeReportConfigResponse Client::copyCustomizeReportConfigWithOptions(c
 
   if (!!request.hasReportId()) {
     query["ReportId"] = request.getReportId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasSourceIp()) {
@@ -2828,6 +2940,10 @@ CreateAgentlessScanTaskResponse Client::createAgentlessScanTaskWithOptions(const
     query["ReleaseAfterScan"] = request.getReleaseAfterScan();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasResourceRegionId()) {
     query["ResourceRegionId"] = request.getResourceRegionId();
   }
@@ -2877,7 +2993,7 @@ CreateAgentlessScanTaskResponse Client::createAgentlessScanTask(const CreateAgen
 }
 
 /**
- * @summary Creates a defense rule against brute-force attacks.
+ * @summary Creates a protection rule against brute-force attacks.
  *
  * @param tmpReq CreateAntiBruteForceRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2910,6 +3026,10 @@ CreateAntiBruteForceRuleResponse Client::createAntiBruteForceRuleWithOptions(con
 
   if (!!request.hasProtocolTypeShrink()) {
     query["ProtocolType"] = request.getProtocolTypeShrink();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasResourceOwnerId()) {
@@ -2946,7 +3066,7 @@ CreateAntiBruteForceRuleResponse Client::createAntiBruteForceRuleWithOptions(con
 }
 
 /**
- * @summary Creates a defense rule against brute-force attacks.
+ * @summary Creates a protection rule against brute-force attacks.
  *
  * @param request CreateAntiBruteForceRuleRequest
  * @return CreateAntiBruteForceRuleResponse
@@ -3036,6 +3156,10 @@ CreateAttackPathSensitiveAssetConfigResponse Client::createAttackPathSensitiveAs
     query["ConfigType"] = request.getConfigType();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -3088,6 +3212,10 @@ CreateAttackPathWhitelistResponse Client::createAttackPathWhitelistWithOptions(c
 
   if (!!request.hasRemark()) {
     query["Remark"] = request.getRemark();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasWhitelistName()) {
@@ -3154,6 +3282,10 @@ CreateAttestorResponse Client::createAttestorWithOptions(const CreateAttestorReq
 
   if (!!request.hasRemark()) {
     query["Remark"] = request.getRemark();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasResourceOwnerId()) {
@@ -3224,6 +3356,10 @@ CreateBackupPolicyResponse Client::createBackupPolicyWithOptions(const CreateBac
     query["PolicyVersion"] = request.getPolicyVersion();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSelectType()) {
     query["SelectType"] = request.getSelectType();
   }
@@ -3276,6 +3412,10 @@ CreateBatchUploadUrlResponse Client::createBatchUploadUrlWithOptions(const Creat
   json query = {};
   if (!!request.hasMd5List()) {
     query["Md5List"] = request.getMd5List();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasType()) {
@@ -3334,6 +3474,10 @@ CreateBinarySecurityPolicyResponse Client::createBinarySecurityPolicyWithOptions
 
   if (!!request.hasRemark()) {
     query["Remark"] = request.getRemark();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasResourceOwnerId()) {
@@ -3684,6 +3828,10 @@ CreateContainerScanTaskResponse Client::createContainerScanTaskWithOptions(const
     query["Lang"] = request.getLang();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -3736,6 +3884,10 @@ CreateContainerScanTaskByAppNameResponse Client::createContainerScanTaskByAppNam
     query["Lang"] = request.getLang();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -3786,6 +3938,10 @@ CreateCustomBlockRecordResponse Client::createCustomBlockRecordWithOptions(const
 
   if (!!request.hasExpireTime()) {
     query["ExpireTime"] = request.getExpireTime();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasResourceOwnerId()) {
@@ -3842,6 +3998,10 @@ CreateCustomizedDictResponse Client::createCustomizedDictWithOptions(const Creat
 
   if (!!request.hasOverride()) {
     query["Override"] = request.getOverride();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasSourceIp()) {
@@ -4219,6 +4379,10 @@ CreateFileDetectResponse Client::createFileDetectWithOptions(const CreateFileDet
     query["OssKey"] = request.getOssKey();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSourceIp()) {
     query["SourceIp"] = request.getSourceIp();
   }
@@ -4409,6 +4573,10 @@ CreateFileDetectUploadUrlResponse Client::createFileDetectUploadUrlWithOptions(c
     query["HashKeyList"] = request.getHashKeyList();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasType()) {
     query["Type"] = request.getType();
   }
@@ -4484,6 +4652,10 @@ CreateFileProtectClientRuleResponse Client::createFileProtectClientRuleWithOptio
 
   if (!!request.hasProcPaths()) {
     query["ProcPaths"] = request.getProcPaths();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRuleAction()) {
@@ -4564,6 +4736,10 @@ CreateFileProtectRuleResponse Client::createFileProtectRuleWithOptions(const Cre
 
   if (!!request.hasProcPaths()) {
     query["ProcPaths"] = request.getProcPaths();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRuleAction()) {
@@ -4659,8 +4835,8 @@ CreateFileUploadLimitResponse Client::createFileUploadLimit(const CreateFileUplo
 /**
  * @summary Creates a honeypot instance.
  *
- * @description Before calling this operation to create a honeypot instance, complete the following steps:
- * 1. If no honeypot management node exists in your account, call the CreateHoneypotNode operation to create a honeypot management node.
+ * @description Before you call this operation to create a honeypot instance, complete the following prerequisites:
+ * 1. If no honeypot management node exists under your account, call the CreateHoneypotNode operation to create a honeypot management node.
  * 2. Call the ListHoneypotNode operation to obtain the NodeId of the honeypot management node.
  * 3. Use the obtained NodeId to call this operation (CreateHoneypot) to create a honeypot instance.
  *
@@ -4691,6 +4867,10 @@ CreateHoneypotResponse Client::createHoneypotWithOptions(const CreateHoneypotReq
     query["NodeId"] = request.getNodeId();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -4711,8 +4891,8 @@ CreateHoneypotResponse Client::createHoneypotWithOptions(const CreateHoneypotReq
 /**
  * @summary Creates a honeypot instance.
  *
- * @description Before calling this operation to create a honeypot instance, complete the following steps:
- * 1. If no honeypot management node exists in your account, call the CreateHoneypotNode operation to create a honeypot management node.
+ * @description Before you call this operation to create a honeypot instance, complete the following prerequisites:
+ * 1. If no honeypot management node exists under your account, call the CreateHoneypotNode operation to create a honeypot management node.
  * 2. Call the ListHoneypotNode operation to obtain the NodeId of the honeypot management node.
  * 3. Use the obtained NodeId to call this operation (CreateHoneypot) to create a honeypot instance.
  *
@@ -4746,6 +4926,10 @@ CreateHoneypotNodeResponse Client::createHoneypotNodeWithOptions(const CreateHon
 
   if (!!request.hasNodeName()) {
     query["NodeName"] = request.getNodeName();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasSecurityGroupProbeIpList()) {
@@ -4810,6 +4994,10 @@ CreateHoneypotPresetResponse Client::createHoneypotPresetWithOptions(const Creat
 
   if (!!request.hasPresetName()) {
     query["PresetName"] = request.getPresetName();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -4886,6 +5074,10 @@ CreateHoneypotProbeResponse Client::createHoneypotProbeWithOptions(const CreateH
     query["ProxyIp"] = request.getProxyIp();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasUuid()) {
     query["Uuid"] = request.getUuid();
   }
@@ -4950,6 +5142,10 @@ CreateHoneypotProbeBindResponse Client::createHoneypotProbeBindWithOptions(const
     query["ProbeId"] = request.getProbeId();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasServiceIpList()) {
     query["ServiceIpList"] = request.getServiceIpList();
   }
@@ -5004,6 +5200,10 @@ CreateHybridProxyClusterResponse Client::createHybridProxyClusterWithOptions(con
 
   if (!!request.hasRemark()) {
     query["Remark"] = request.getRemark();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -5074,6 +5274,10 @@ CreateInterceptionRuleResponse Client::createInterceptionRuleWithOptions(const C
     query["OrderIndex"] = request.getOrderIndex();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasRuleName()) {
     query["RuleName"] = request.getRuleName();
   }
@@ -5119,7 +5323,7 @@ CreateInterceptionRuleResponse Client::createInterceptionRule(const CreateInterc
 }
 
 /**
- * @summary Creates a defense object.
+ * @summary Creates an interception target object.
  *
  * @param request CreateInterceptionTargetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5146,6 +5350,10 @@ CreateInterceptionTargetResponse Client::createInterceptionTargetWithOptions(con
 
   if (!!request.hasNamespace()) {
     query["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasTagList()) {
@@ -5178,7 +5386,7 @@ CreateInterceptionTargetResponse Client::createInterceptionTargetWithOptions(con
 }
 
 /**
- * @summary Creates a defense object.
+ * @summary Creates an interception target object.
  *
  * @param request CreateInterceptionTargetRequest
  * @return CreateInterceptionTargetResponse
@@ -5189,7 +5397,7 @@ CreateInterceptionTargetResponse Client::createInterceptionTarget(const CreateIn
 }
 
 /**
- * @summary Creates a Jenkins image repository.
+ * @summary Creates a Jenkins image repository and token.
  *
  * @param request CreateJenkinsImageRegistryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5198,6 +5406,10 @@ CreateInterceptionTargetResponse Client::createInterceptionTarget(const CreateIn
 CreateJenkinsImageRegistryResponse Client::createJenkinsImageRegistryWithOptions(const CreateJenkinsImageRegistryRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSourceIp()) {
     query["SourceIp"] = request.getSourceIp();
   }
@@ -5282,7 +5494,7 @@ CreateJenkinsImageRegistryResponse Client::createJenkinsImageRegistryWithOptions
 }
 
 /**
- * @summary Creates a Jenkins image repository.
+ * @summary Creates a Jenkins image repository and token.
  *
  * @param request CreateJenkinsImageRegistryRequest
  * @return CreateJenkinsImageRegistryResponse
@@ -5304,6 +5516,10 @@ CreateJenkinsImageScanTaskResponse Client::createJenkinsImageScanTaskWithOptions
   json query = {};
   if (!!request.hasJenkinsEnv()) {
     query["JenkinsEnv"] = request.getJenkinsEnv();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasSourceIp()) {
@@ -5381,7 +5597,7 @@ CreateJenkinsImageScanTaskResponse Client::createJenkinsImageScanTask(const Crea
 }
 
 /**
- * @summary Get alert whitelist configuration details
+ * @summary Creates a whitelist rule for sensitive file alerts detected by agentless detection.
  *
  * @param request CreateMaliciousFileWhitelistConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5408,6 +5624,10 @@ CreateMaliciousFileWhitelistConfigResponse Client::createMaliciousFileWhitelistC
 
   if (!!request.hasRemark()) {
     query["Remark"] = request.getRemark();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasSource()) {
@@ -5440,7 +5660,7 @@ CreateMaliciousFileWhitelistConfigResponse Client::createMaliciousFileWhitelistC
 }
 
 /**
- * @summary Get alert whitelist configuration details
+ * @summary Creates a whitelist rule for sensitive file alerts detected by agentless detection.
  *
  * @param request CreateMaliciousFileWhitelistConfigRequest
  * @return CreateMaliciousFileWhitelistConfigResponse
@@ -5451,7 +5671,7 @@ CreateMaliciousFileWhitelistConfigResponse Client::createMaliciousFileWhitelistC
 }
 
 /**
- * @summary Adds remarks to alert events for agentless detection.
+ * @summary Creates a note for an agentless detection alert.
  *
  * @param request CreateMaliciousNoteRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5466,6 +5686,10 @@ CreateMaliciousNoteResponse Client::createMaliciousNoteWithOptions(const CreateM
 
   if (!!request.hasNote()) {
     query["Note"] = request.getNote();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -5486,7 +5710,7 @@ CreateMaliciousNoteResponse Client::createMaliciousNoteWithOptions(const CreateM
 }
 
 /**
- * @summary Adds remarks to alert events for agentless detection.
+ * @summary Creates a note for an agentless detection alert.
  *
  * @param request CreateMaliciousNoteRequest
  * @return CreateMaliciousNoteResponse
@@ -5497,9 +5721,10 @@ CreateMaliciousNoteResponse Client::createMaliciousNote(const CreateMaliciousNot
 }
 
 /**
- * @summary Creates a list of members of the account monitored by Security Center type by using the multi-account management feature.
+ * @summary Creates the list of monitored accounts in Security Center for the multi-account management feature.
  *
- * @description You can call this operation only by using the management account of a resource directory or a delegated administrator account of Security Center.
+ * @description You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
+ * Before you use this operation for the first time, call EnableServiceAccessResourceDirectory to enable the multi-account management feature.
  *
  * @param request CreateMonitorAccountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5510,6 +5735,10 @@ CreateMonitorAccountResponse Client::createMonitorAccountWithOptions(const Creat
   json query = {};
   if (!!request.hasAccountIds()) {
     query["AccountIds"] = request.getAccountIds();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -5530,9 +5759,10 @@ CreateMonitorAccountResponse Client::createMonitorAccountWithOptions(const Creat
 }
 
 /**
- * @summary Creates a list of members of the account monitored by Security Center type by using the multi-account management feature.
+ * @summary Creates the list of monitored accounts in Security Center for the multi-account management feature.
  *
- * @description You can call this operation only by using the management account of a resource directory or a delegated administrator account of Security Center.
+ * @description You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
+ * Before you use this operation for the first time, call EnableServiceAccessResourceDirectory to enable the multi-account management feature.
  *
  * @param request CreateMonitorAccountRequest
  * @return CreateMonitorAccountResponse
@@ -5543,7 +5773,7 @@ CreateMonitorAccountResponse Client::createMonitorAccount(const CreateMonitorAcc
 }
 
 /**
- * @summary Installs the components that are required by at-risk image blocking. The components are policy-template-controller, gatekeeper, and logtail-ds.
+ * @summary Installs the policy-template-controller, gatekeeper, and logtail-ds policy governance components required for the risky image blocking feature in a cluster.
  *
  * @param request CreateOpaClusterPluginRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5554,6 +5784,10 @@ CreateOpaClusterPluginResponse Client::createOpaClusterPluginWithOptions(const C
   json query = {};
   if (!!request.hasClusterIds()) {
     query["ClusterIds"] = request.getClusterIds();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -5574,7 +5808,7 @@ CreateOpaClusterPluginResponse Client::createOpaClusterPluginWithOptions(const C
 }
 
 /**
- * @summary Installs the components that are required by at-risk image blocking. The components are policy-template-controller, gatekeeper, and logtail-ds.
+ * @summary Installs the policy-template-controller, gatekeeper, and logtail-ds policy governance components required for the risky image blocking feature in a cluster.
  *
  * @param request CreateOpaClusterPluginRequest
  * @return CreateOpaClusterPluginResponse
@@ -5636,6 +5870,10 @@ CreateOpaStrategyNewResponse Client::createOpaStrategyNewWithOptions(const Creat
     query["RegistryScope"] = request.getRegistryScopeShrink();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasRuleAction()) {
     query["RuleAction"] = request.getRuleAction();
   }
@@ -5693,9 +5931,9 @@ CreateOpaStrategyNewResponse Client::createOpaStrategyNew(const CreateOpaStrateg
 }
 
 /**
- * @summary Modifies the mapping between an asset and an asset group. For example, you can call this operation to modify the server group to which the asset belongs or the asset list of the asset group.
+ * @summary Modifies the relationship between assets and asset groups by changing the group to which an asset belongs or updating the list of assets in a specific asset group.
  *
- * @description A server can belong only to one server group. If you call the CreateOrUpdateAssetGroup operation and the server specified in request parameters belongs to Server Group A, the server is removed from Server Group A and then added to the newly created or specified server group after the call is complete.
+ * @description A server can belong to only one asset group. If the server specified in the request parameters of this operation belongs to another group, the server is removed from the original asset group and added to the newly created or specified asset group after the operation is complete.
  *
  * @param request CreateOrUpdateAssetGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5710,6 +5948,10 @@ CreateOrUpdateAssetGroupResponse Client::createOrUpdateAssetGroupWithOptions(con
 
   if (!!request.hasGroupName()) {
     query["GroupName"] = request.getGroupName();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasUuids()) {
@@ -5734,9 +5976,9 @@ CreateOrUpdateAssetGroupResponse Client::createOrUpdateAssetGroupWithOptions(con
 }
 
 /**
- * @summary Modifies the mapping between an asset and an asset group. For example, you can call this operation to modify the server group to which the asset belongs or the asset list of the asset group.
+ * @summary Modifies the relationship between assets and asset groups by changing the group to which an asset belongs or updating the list of assets in a specific asset group.
  *
- * @description A server can belong only to one server group. If you call the CreateOrUpdateAssetGroup operation and the server specified in request parameters belongs to Server Group A, the server is removed from Server Group A and then added to the newly created or specified server group after the call is complete.
+ * @description A server can belong to only one asset group. If the server specified in the request parameters of this operation belongs to another group, the server is removed from the original asset group and added to the newly created or specified asset group after the operation is complete.
  *
  * @param request CreateOrUpdateAssetGroupRequest
  * @return CreateOrUpdateAssetGroupResponse
@@ -5762,6 +6004,10 @@ CreateOrUpdateAutoTagRuleResponse Client::createOrUpdateAutoTagRuleWithOptions(c
 
   if (!!request.hasExpression()) {
     query["Expression"] = request.getExpression();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRuleDesc()) {
@@ -5840,6 +6086,10 @@ CreateOrUpdateDingTalkResponse Client::createOrUpdateDingTalkWithOptions(const C
 
   if (!!request.hasIntervalTime()) {
     query["IntervalTime"] = request.getIntervalTime();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRuleActionName()) {
@@ -5929,6 +6179,10 @@ CreateOssBucketScanTaskResponse Client::createOssBucketScanTaskWithOptions(const
 
   if (!!request.hasLastModifiedStartTime()) {
     query["LastModifiedStartTime"] = request.getLastModifiedStartTime();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasScanMode()) {
@@ -6046,6 +6300,10 @@ CreateOssScanConfigResponse Client::createOssScanConfigWithOptions(const CreateO
     query["RealTimeIncr"] = request.getRealTimeIncr();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasScanDayList()) {
     query["ScanDayList"] = request.getScanDayList();
   }
@@ -6104,6 +6362,10 @@ CreateRdDefaultSyncListResponse Client::createRdDefaultSyncListWithOptions(const
     query["FolderIds"] = request.getFolderIds();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -6135,9 +6397,9 @@ CreateRdDefaultSyncListResponse Client::createRdDefaultSyncList(const CreateRdDe
 }
 
 /**
- * @summary Creates a restoration task.
+ * @summary Creates an anti-ransomware restoration task.
  *
- * @description 调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。
+ * @description Before you call this operation, make sure that the backup client is installed on the target server by calling InstallBackupClient and at least one backup is completed. You can call DescribeBackupClients to query the online status of the backup client. You can call DescribeSnapshots to query the generated snapshots and obtain parameters such as SnapshotId, SnapshotHash, and VaultId.
  *
  * @param request CreateRestoreJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6148,6 +6410,10 @@ CreateRestoreJobResponse Client::createRestoreJobWithOptions(const CreateRestore
   json query = {};
   if (!!request.hasIncludes()) {
     query["Includes"] = request.getIncludes();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasSnapshotHash()) {
@@ -6196,9 +6462,9 @@ CreateRestoreJobResponse Client::createRestoreJobWithOptions(const CreateRestore
 }
 
 /**
- * @summary Creates a restoration task.
+ * @summary Creates an anti-ransomware restoration task.
  *
- * @description 调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。
+ * @description Before you call this operation, make sure that the backup client is installed on the target server by calling InstallBackupClient and at least one backup is completed. You can call DescribeBackupClients to query the online status of the backup client. You can call DescribeSnapshots to query the generated snapshots and obtain parameters such as SnapshotId, SnapshotHash, and VaultId.
  *
  * @param request CreateRestoreJobRequest
  * @return CreateRestoreJobResponse
@@ -6232,6 +6498,10 @@ CreateSasTrialResponse Client::createSasTrialWithOptions(const CreateSasTrialReq
 
   if (!!request.hasDryRun()) {
     query["DryRun"] = request.getDryRun();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   json body = {};
@@ -6634,6 +6904,10 @@ CreateUniBackupPolicyResponse Client::createUniBackupPolicyWithOptions(const Cre
     query["PolicyName"] = request.getPolicyName();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasRetention()) {
     query["Retention"] = request.getRetention();
   }
@@ -6712,6 +6986,10 @@ CreateUniRestorePlanResponse Client::createUniRestorePlanWithOptions(const Creat
     query["ResetTime"] = request.getResetTime();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasRestoreInfo()) {
     query["RestoreInfo"] = request.getRestoreInfo();
   }
@@ -6772,6 +7050,10 @@ CreateUnknownThreatDetectStrategyResponse Client::createUnknownThreatDetectStrat
 
   if (!!request.hasName()) {
     query["Name"] = request.getName();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasStudyMode()) {
@@ -6963,6 +7245,10 @@ CreateVirusScanOnceTaskResponse Client::createVirusScanOnceTaskWithOptions(const
     query["Param"] = request.getParam();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasScanPath()) {
     query["ScanPath"] = request.getScanPath();
   }
@@ -7004,7 +7290,7 @@ CreateVirusScanOnceTaskResponse Client::createVirusScanOnceTask(const CreateViru
 }
 
 /**
- * @summary Creates a batch list of vulnerabilities that can be automatically fixed. After creation, the list is used for vulnerability selection in vulnerability fix tasks in the task center.
+ * @summary Creates a batch list of vulnerabilities that can be automatically fixed. The created list can be used to select vulnerabilities for fix tasks in the task center.
  *
  * @param request CreateVulAutoRepairConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7015,6 +7301,10 @@ CreateVulAutoRepairConfigResponse Client::createVulAutoRepairConfigWithOptions(c
   json query = {};
   if (!!request.hasReason()) {
     query["Reason"] = request.getReason();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasType()) {
@@ -7043,7 +7333,7 @@ CreateVulAutoRepairConfigResponse Client::createVulAutoRepairConfigWithOptions(c
 }
 
 /**
- * @summary Creates a batch list of vulnerabilities that can be automatically fixed. After creation, the list is used for vulnerability selection in vulnerability fix tasks in the task center.
+ * @summary Creates a batch list of vulnerabilities that can be automatically fixed. The created list can be used to select vulnerabilities for fix tasks in the task center.
  *
  * @param request CreateVulAutoRepairConfigRequest
  * @return CreateVulAutoRepairConfigResponse
@@ -7065,6 +7355,10 @@ DeleteAntiBruteForceRuleResponse Client::deleteAntiBruteForceRuleWithOptions(con
   json query = {};
   if (!!request.hasIds()) {
     query["Ids"] = request.getIds();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -7109,6 +7403,10 @@ DeleteAttackPathSensitiveAssetConfigResponse Client::deleteAttackPathSensitiveAs
     query["AttackPathSensitiveAssetConfigId"] = request.getAttackPathSensitiveAssetConfigId();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -7151,6 +7449,10 @@ DeleteAttackPathWhitelistResponse Client::deleteAttackPathWhitelistWithOptions(c
     query["AttackPathWhitelistId"] = request.getAttackPathWhitelistId();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -7191,6 +7493,10 @@ DeleteAttestorResponse Client::deleteAttestorWithOptions(const DeleteAttestorReq
   json query = {};
   if (!!request.hasName()) {
     query["Name"] = request.getName();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasResourceOwnerId()) {
@@ -7239,6 +7545,10 @@ DeleteAttestorResponse Client::deleteAttestor(const DeleteAttestorRequest &reque
 DeleteAutoTagRulesResponse Client::deleteAutoTagRulesWithOptions(const DeleteAutoTagRulesRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasRuleIdList()) {
     query["RuleIdList"] = request.getRuleIdList();
   }
@@ -7272,7 +7582,7 @@ DeleteAutoTagRulesResponse Client::deleteAutoTagRules(const DeleteAutoTagRulesRe
 }
 
 /**
- * @summary Deletes ransomware mitigation policies.
+ * @summary Deletes an anti-ransomware protection policy.
  *
  * @param request DeleteBackupPolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7287,6 +7597,10 @@ DeleteBackupPolicyResponse Client::deleteBackupPolicyWithOptions(const DeleteBac
 
   if (!!request.hasPolicyVersion()) {
     query["PolicyVersion"] = request.getPolicyVersion();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -7307,7 +7621,7 @@ DeleteBackupPolicyResponse Client::deleteBackupPolicyWithOptions(const DeleteBac
 }
 
 /**
- * @summary Deletes ransomware mitigation policies.
+ * @summary Deletes an anti-ransomware protection policy.
  *
  * @param request DeleteBackupPolicyRequest
  * @return DeleteBackupPolicyResponse
@@ -7318,7 +7632,7 @@ DeleteBackupPolicyResponse Client::deleteBackupPolicy(const DeleteBackupPolicyRe
 }
 
 /**
- * @summary Deletes a server from a specified anti-ransomware policy.
+ * @summary Deletes the backup policy and client from a server. If the backup vault associated with the server contains only the backup data of the server to be deleted, the backup vault is also deleted.
  *
  * @param request DeleteBackupPolicyMachineRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7333,6 +7647,10 @@ DeleteBackupPolicyMachineResponse Client::deleteBackupPolicyMachineWithOptions(c
 
   if (!!request.hasPolicyVersion()) {
     query["PolicyVersion"] = request.getPolicyVersion();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasUuid()) {
@@ -7361,7 +7679,7 @@ DeleteBackupPolicyMachineResponse Client::deleteBackupPolicyMachineWithOptions(c
 }
 
 /**
- * @summary Deletes a server from a specified anti-ransomware policy.
+ * @summary Deletes the backup policy and client from a server. If the backup vault associated with the server contains only the backup data of the server to be deleted, the backup vault is also deleted.
  *
  * @param request DeleteBackupPolicyMachineRequest
  * @return DeleteBackupPolicyMachineResponse
@@ -7387,6 +7705,10 @@ DeleteBackupSnapshotResponse Client::deleteBackupSnapshotWithOptions(const Delet
 
   if (!!request.hasBackupSnapshotList()) {
     query["BackupSnapshotList"] = request.getBackupSnapshotList();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRetainLatestSnapshot()) {
@@ -7443,6 +7765,10 @@ DeleteBaselineCheckWhiteRecordResponse Client::deleteBaselineCheckWhiteRecordWit
     query["RecordIds"] = request.getRecordIds();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSource()) {
     query["Source"] = request.getSource();
   }
@@ -7487,6 +7813,10 @@ DeleteBinarySecurityPolicyResponse Client::deleteBinarySecurityPolicyWithOptions
   json query = {};
   if (!!request.hasName()) {
     query["Name"] = request.getName();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasResourceOwnerId()) {
@@ -7672,7 +8002,7 @@ DeleteCheckPolicyResponse Client::deleteCheckPolicy(const DeleteCheckPolicyReque
 }
 
 /**
- * @summary Deletes specified custom defense rules.
+ * @summary Deletes the specified user-defined rules.
  *
  * @param request DeleteClientUserDefineRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7683,6 +8013,10 @@ DeleteClientUserDefineRuleResponse Client::deleteClientUserDefineRuleWithOptions
   json query = {};
   if (!!request.hasIdList()) {
     query["IdList"] = request.getIdList();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -7703,7 +8037,7 @@ DeleteClientUserDefineRuleResponse Client::deleteClientUserDefineRuleWithOptions
 }
 
 /**
- * @summary Deletes specified custom defense rules.
+ * @summary Deletes the specified user-defined rules.
  *
  * @param request DeleteClientUserDefineRuleRequest
  * @return DeleteClientUserDefineRuleResponse
@@ -7714,7 +8048,7 @@ DeleteClientUserDefineRuleResponse Client::deleteClientUserDefineRule(const Dele
 }
 
 /**
- * @summary Delete multi-cloud asset synchronization configuration.
+ * @summary Deletes the multi-cloud asset synchronization configuration.
  *
  * @param request DeleteCloudVendorAccountAKRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7729,6 +8063,10 @@ DeleteCloudVendorAccountAKResponse Client::deleteCloudVendorAccountAKWithOptions
 
   if (!!request.hasAuthModules()) {
     query["AuthModules"] = request.getAuthModules();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -7749,7 +8087,7 @@ DeleteCloudVendorAccountAKResponse Client::deleteCloudVendorAccountAKWithOptions
 }
 
 /**
- * @summary Delete multi-cloud asset synchronization configuration.
+ * @summary Deletes the multi-cloud asset synchronization configuration.
  *
  * @param request DeleteCloudVendorAccountAKRequest
  * @return DeleteCloudVendorAccountAKResponse
@@ -7760,7 +8098,7 @@ DeleteCloudVendorAccountAKResponse Client::deleteCloudVendorAccountAK(const Dele
 }
 
 /**
- * @summary Deletes a rule for non-image program defense.
+ * @summary Deletes defense rules for non-image programs.
  *
  * @param request DeleteContainerDefenseRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7769,6 +8107,10 @@ DeleteCloudVendorAccountAKResponse Client::deleteCloudVendorAccountAK(const Dele
 DeleteContainerDefenseRuleResponse Client::deleteContainerDefenseRuleWithOptions(const DeleteContainerDefenseRuleRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasRuleIds()) {
     query["RuleIds"] = request.getRuleIds();
   }
@@ -7791,7 +8133,7 @@ DeleteContainerDefenseRuleResponse Client::deleteContainerDefenseRuleWithOptions
 }
 
 /**
- * @summary Deletes a rule for non-image program defense.
+ * @summary Deletes defense rules for non-image programs.
  *
  * @param request DeleteContainerDefenseRuleRequest
  * @return DeleteContainerDefenseRuleResponse
@@ -7813,6 +8155,10 @@ DeleteContainerPluginRuleResponse Client::deleteContainerPluginRuleWithOptions(c
   json query = {};
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRuleId()) {
@@ -7861,6 +8207,10 @@ DeleteCustomBlockRecordResponse Client::deleteCustomBlockRecordWithOptions(const
     query["Id"] = request.getId();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasResourceOwnerId()) {
     query["ResourceOwnerId"] = request.getResourceOwnerId();
   }
@@ -7907,6 +8257,10 @@ DeleteCustomizeReportResponse Client::deleteCustomizeReportWithOptions(const Del
     query["ReportId"] = request.getReportId();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -7945,6 +8299,10 @@ DeleteCustomizeReportResponse Client::deleteCustomizeReport(const DeleteCustomiz
 DeleteCustomizedDictResponse Client::deleteCustomizedDictWithOptions(const DeleteCustomizedDictRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSourceIp()) {
     query["SourceIp"] = request.getSourceIp();
   }
@@ -8020,7 +8378,7 @@ DeleteCycleTaskResponse Client::deleteCycleTask(const DeleteCycleTaskRequest &re
 }
 
 /**
- * @summary Deletes a DingTalk chatbot on the DingTalk Chatbot tab of the Notification Settings page.
+ * @summary Deletes a DingTalk chatbot notification in Security Center.
  *
  * @param request DeleteDingTalkRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8031,6 +8389,10 @@ DeleteDingTalkResponse Client::deleteDingTalkWithOptions(const DeleteDingTalkReq
   json query = {};
   if (!!request.hasIds()) {
     query["Ids"] = request.getIds();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -8051,7 +8413,7 @@ DeleteDingTalkResponse Client::deleteDingTalkWithOptions(const DeleteDingTalkReq
 }
 
 /**
- * @summary Deletes a DingTalk chatbot on the DingTalk Chatbot tab of the Notification Settings page.
+ * @summary Deletes a DingTalk chatbot notification in Security Center.
  *
  * @param request DeleteDingTalkRequest
  * @return DeleteDingTalkResponse
@@ -8133,6 +8495,10 @@ DeleteFileProtectClientRuleResponse Client::deleteFileProtectClientRuleWithOptio
     query["Platform"] = request.getPlatform();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasRuleAction()) {
     query["RuleAction"] = request.getRuleAction();
   }
@@ -8174,7 +8540,7 @@ DeleteFileProtectClientRuleResponse Client::deleteFileProtectClientRule(const De
 }
 
 /**
- * @summary Deletes core file protection rules.
+ * @summary Deletes the rules for the core file protection feature.
  *
  * @param request DeleteFileProtectRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8185,6 +8551,10 @@ DeleteFileProtectRuleResponse Client::deleteFileProtectRuleWithOptions(const Del
   json query = {};
   if (!!request.hasId()) {
     query["Id"] = request.getId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -8205,7 +8575,7 @@ DeleteFileProtectRuleResponse Client::deleteFileProtectRuleWithOptions(const Del
 }
 
 /**
- * @summary Deletes core file protection rules.
+ * @summary Deletes the rules for the core file protection feature.
  *
  * @param request DeleteFileProtectRuleRequest
  * @return DeleteFileProtectRuleResponse
@@ -8229,6 +8599,10 @@ DeleteGroupResponse Client::deleteGroupWithOptions(const DeleteGroupRequest &req
   json query = {};
   if (!!request.hasGroupId()) {
     query["GroupId"] = request.getGroupId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasSourceIp()) {
@@ -8283,6 +8657,10 @@ DeleteHoneypotResponse Client::deleteHoneypotWithOptions(const DeleteHoneypotReq
     query["Lang"] = request.getLang();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -8327,6 +8705,10 @@ DeleteHoneypotNodeResponse Client::deleteHoneypotNodeWithOptions(const DeleteHon
 
   if (!!request.hasNodeId()) {
     query["NodeId"] = request.getNodeId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -8375,6 +8757,10 @@ DeleteHoneypotPresetResponse Client::deleteHoneypotPresetWithOptions(const Delet
     query["Lang"] = request.getLang();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -8419,6 +8805,10 @@ DeleteHoneypotProbeResponse Client::deleteHoneypotProbeWithOptions(const DeleteH
 
   if (!!request.hasProbeId()) {
     query["ProbeId"] = request.getProbeId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -8471,6 +8861,10 @@ DeleteHoneypotProbeBindResponse Client::deleteHoneypotProbeBindWithOptions(const
     query["ProbeId"] = request.getProbeId();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -8513,6 +8907,10 @@ DeleteHybridProxyResponse Client::deleteHybridProxyWithOptions(const DeleteHybri
     query["ClusterName"] = request.getClusterName();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasUuid()) {
     query["Uuid"] = request.getUuid();
   }
@@ -8546,7 +8944,7 @@ DeleteHybridProxyResponse Client::deleteHybridProxy(const DeleteHybridProxyReque
 }
 
 /**
- * @summary Deletes a proxy cluster by cluster name.
+ * @summary Deletes a proxy cluster by name.
  *
  * @param request DeleteHybridProxyClusterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8557,6 +8955,10 @@ DeleteHybridProxyClusterResponse Client::deleteHybridProxyClusterWithOptions(con
   json query = {};
   if (!!request.hasClusterName()) {
     query["ClusterName"] = request.getClusterName();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -8577,7 +8979,7 @@ DeleteHybridProxyClusterResponse Client::deleteHybridProxyClusterWithOptions(con
 }
 
 /**
- * @summary Deletes a proxy cluster by cluster name.
+ * @summary Deletes a proxy cluster by name.
  *
  * @param request DeleteHybridProxyClusterRequest
  * @return DeleteHybridProxyClusterResponse
@@ -27001,7 +27403,7 @@ DescribeVulListPageResponse Client::describeVulListPage(const DescribeVulListPag
 }
 
 /**
- * @summary Queries the statistics of vulnerabilities in Security Center.
+ * @summary Queries the statistics of the vulnerability library in Security Center.
  *
  * @param request DescribeVulMetaCountStatisticsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -27032,7 +27434,7 @@ DescribeVulMetaCountStatisticsResponse Client::describeVulMetaCountStatisticsWit
 }
 
 /**
- * @summary Queries the statistics of vulnerabilities in Security Center.
+ * @summary Queries the statistics of the vulnerability library in Security Center.
  *
  * @param request DescribeVulMetaCountStatisticsRequest
  * @return DescribeVulMetaCountStatisticsResponse
@@ -34729,7 +35131,7 @@ GetOnceTaskResultInfoResponse Client::getOnceTaskResultInfo(const GetOnceTaskRes
 }
 
 /**
- * @summary Queries the baselines that are supported by at-risk image blocking.
+ * @summary Queries the baselines supported for detection by the risky image blocking feature.
  *
  * @param request GetOpaClusterBaseLineListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -34760,7 +35162,7 @@ GetOpaClusterBaseLineListResponse Client::getOpaClusterBaseLineListWithOptions(c
 }
 
 /**
- * @summary Queries the baselines that are supported by at-risk image blocking.
+ * @summary Queries the baselines supported for detection by the risky image blocking feature.
  *
  * @param request GetOpaClusterBaseLineListRequest
  * @return GetOpaClusterBaseLineListResponse
@@ -38104,7 +38506,7 @@ ListAiBomResponse Client::listAiBom(const ListAiBomRequest &request) {
 }
 
 /**
- * @summary Queries the configurations for cleaning offline hosts whose provider cannot be identified.
+ * @summary Queries the cleanup configurations for external hosts.
  *
  * @param request ListAssetCleanConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -38135,7 +38537,7 @@ ListAssetCleanConfigResponse Client::listAssetCleanConfigWithOptions(const ListA
 }
 
 /**
- * @summary Queries the configurations for cleaning offline hosts whose provider cannot be identified.
+ * @summary Queries the cleanup configurations for external hosts.
  *
  * @param request ListAssetCleanConfigRequest
  * @return ListAssetCleanConfigResponse
@@ -38296,7 +38698,7 @@ ListAssetSelectionSelectedTargetResponse Client::listAssetSelectionSelectedTarge
 }
 
 /**
- * @summary Queries the required asset.
+ * @summary Queries the selected assets.
  *
  * @param request ListAssetSelectionTargetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -38339,7 +38741,7 @@ ListAssetSelectionTargetResponse Client::listAssetSelectionTargetWithOptions(con
 }
 
 /**
- * @summary Queries the required asset.
+ * @summary Queries the selected assets.
  *
  * @param request ListAssetSelectionTargetRequest
  * @return ListAssetSelectionTargetResponse
@@ -39852,7 +40254,7 @@ ListClientAlertModeResponse Client::listClientAlertMode(const ListClientAlertMod
 }
 
 /**
- * @summary Queries the supported types of custom defense rules.
+ * @summary Queries the supported custom rule types.
  *
  * @param request ListClientUserDefineRuleTypesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -39883,7 +40285,7 @@ ListClientUserDefineRuleTypesResponse Client::listClientUserDefineRuleTypesWithO
 }
 
 /**
- * @summary Queries the supported types of custom defense rules.
+ * @summary Queries the supported custom rule types.
  *
  * @param request ListClientUserDefineRuleTypesRequest
  * @return ListClientUserDefineRuleTypesResponse

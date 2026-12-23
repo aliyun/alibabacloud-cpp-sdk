@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const AddContainerPluginRuleRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(Mode, mode_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
       DARABONBA_PTR_TO_JSON(RuleTemplateId, ruleTemplateId_);
       DARABONBA_PTR_TO_JSON(RuleType, ruleType_);
@@ -25,6 +26,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, AddContainerPluginRuleRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(Mode, mode_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
       DARABONBA_PTR_FROM_JSON(RuleTemplateId, ruleTemplateId_);
       DARABONBA_PTR_FROM_JSON(RuleType, ruleType_);
@@ -43,8 +45,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->lang_ == nullptr
-        && this->mode_ == nullptr && this->ruleName_ == nullptr && this->ruleTemplateId_ == nullptr && this->ruleType_ == nullptr && this->selectedPolicy_ == nullptr
-        && this->whiteImages_ == nullptr; };
+        && this->mode_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->ruleName_ == nullptr && this->ruleTemplateId_ == nullptr && this->ruleType_ == nullptr
+        && this->selectedPolicy_ == nullptr && this->whiteImages_ == nullptr; };
     // lang Field Functions 
     bool hasLang() const { return this->lang_ != nullptr;};
     void deleteLang() { this->lang_ = nullptr;};
@@ -57,6 +59,13 @@ namespace Models
     void deleteMode() { this->mode_ = nullptr;};
     inline int32_t getMode() const { DARABONBA_PTR_GET_DEFAULT(mode_, 0) };
     inline AddContainerPluginRuleRequest& setMode(int32_t mode) { DARABONBA_PTR_SET_VALUE(mode_, mode) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline AddContainerPluginRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // ruleName Field Functions 
@@ -99,36 +108,34 @@ namespace Models
 
 
   protected:
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
-    // 
-    // *   **zh**: Chinese
-    // *   **en**: English
+    // The language of the request and response messages. Default value: **zh**. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The action that you want to specify for the rule. Valid values:
-    // 
-    // *   **1**: triggers alerts.
-    // *   **2**: blocks escapes.
+    // The action mode of the rule. Valid values:
+    // - **1**: Alert.
+    // - **2**: Block.
     // 
     // This parameter is required.
     shared_ptr<int32_t> mode_ {};
-    // The name of the rule. The name must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_). The names of rules that are created for the same user must be unique.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The name of the rule. The name must be 1 to 80 characters in length and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_). Note: The rule name must be unique within the same account.
     // 
     // This parameter is required.
     shared_ptr<string> ruleName_ {};
-    // The ID of the rule template. You can call the ListSystemClientRules operation to query the ID of the rule template.
+    // The ID of the rule template. You can call the ListSystemClientRules operation to obtain the template ID.
     // 
     // This parameter is required.
     shared_ptr<int32_t> ruleTemplateId_ {};
     // The type of the rule. Valid values:
-    // 
-    // *   **0**: custom rule
-    // *   **1**: system rule
+    // - **0**: Custom.
+    // - **1**: Built-in.
     shared_ptr<int32_t> ruleType_ {};
-    // The check items that are enabled for the rule.
+    // The access policy information used to enable the rule.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> selectedPolicy_ {};
-    // The images that are added to the whitelist.
+    // The list of whitelisted images.
     shared_ptr<vector<string>> whiteImages_ {};
   };
 

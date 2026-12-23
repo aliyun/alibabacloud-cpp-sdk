@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Os, os_);
       DARABONBA_PTR_TO_JSON(PrivateLinkId, privateLinkId_);
       DARABONBA_PTR_TO_JSON(ProxyCluster, proxyCluster_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(VendorName, vendorName_);
     };
     friend void from_json(const Darabonba::Json& j, AddInstallCodeRequest& obj) { 
@@ -28,6 +29,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Os, os_);
       DARABONBA_PTR_FROM_JSON(PrivateLinkId, privateLinkId_);
       DARABONBA_PTR_FROM_JSON(ProxyCluster, proxyCluster_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(VendorName, vendorName_);
     };
     AddInstallCodeRequest() = default ;
@@ -43,7 +45,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->expiredDate_ == nullptr
         && this->groupId_ == nullptr && this->onlyImage_ == nullptr && this->os_ == nullptr && this->privateLinkId_ == nullptr && this->proxyCluster_ == nullptr
-        && this->vendorName_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->vendorName_ == nullptr; };
     // expiredDate Field Functions 
     bool hasExpiredDate() const { return this->expiredDate_ != nullptr;};
     void deleteExpiredDate() { this->expiredDate_ = nullptr;};
@@ -86,6 +88,13 @@ namespace Models
     inline AddInstallCodeRequest& setProxyCluster(string proxyCluster) { DARABONBA_PTR_SET_VALUE(proxyCluster_, proxyCluster) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline AddInstallCodeRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // vendorName Field Functions 
     bool hasVendorName() const { return this->vendorName_ != nullptr;};
     void deleteVendorName() { this->vendorName_ = nullptr;};
@@ -94,31 +103,32 @@ namespace Models
 
 
   protected:
-    // The validity period of the installation command. The value is a 13-digit timestamp.
-    // 
-    // >  The installation command is valid only within the validity period. An expired installation command cannot be used to install the Security Center agent.
+    // The expiration date of the installation verification code. The value is a 13-digit timestamp.
+    // >The installation verification code can only be used within its validity period. An expired installation verification code cannot be used.
     shared_ptr<int64_t> expiredDate_ {};
-    // The ID of the asset group to which you want to add the asset.
-    // 
-    // > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the IDs of asset groups.
+    // The ID of the group to which the asset is to be bound.
+    // >You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the value of this parameter.
     shared_ptr<int64_t> groupId_ {};
     // Specifies whether to create an image. Default value: **false**. Valid values:
     // 
-    // *   **false**: does not create an image.
-    // *   **true**: creates an image.
-    shared_ptr<bool> onlyImage_ {};
-    // The operating system of the asset. Default value: **linux**. Valid values:
+    // - **false**: No
     // 
-    // *   **linux**
-    // *   **windows**
+    // - **true**: Yes
+    shared_ptr<bool> onlyImage_ {};
+    // The operating system of the instance. Default value: **linux**. Valid values:
+    // 
+    // - **linux**: Linux
+    // 
+    // - **windows**: Windows
     shared_ptr<string> os_ {};
     // The ID of the PrivateLink endpoint.
     shared_ptr<int64_t> privateLinkId_ {};
     // The name of the proxy cluster.
     shared_ptr<string> proxyCluster_ {};
-    // The name of the service provider for the asset. Default value: **ALIYUN**.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The name of the service provider of the asset. Default value: **ALIYUN**.
     // 
-    // >  You can call the [DescribeVendorList](~~DescribeVendorList~~) operation to query the names of service providers.
+    // >You can call the [DescribeVendorList](~~DescribeVendorList~~) operation to query the value of this parameter.
     shared_ptr<string> vendorName_ {};
   };
 

@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(Param, param_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ScanPath, scanPath_);
       DARABONBA_PTR_TO_JSON(ScanType, scanType_);
       DARABONBA_PTR_TO_JSON(SelectionKey, selectionKey_);
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(Param, param_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ScanPath, scanPath_);
       DARABONBA_PTR_FROM_JSON(ScanType, scanType_);
       DARABONBA_PTR_FROM_JSON(SelectionKey, selectionKey_);
@@ -41,7 +43,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clientToken_ == nullptr
-        && this->dryRun_ == nullptr && this->param_ == nullptr && this->scanPath_ == nullptr && this->scanType_ == nullptr && this->selectionKey_ == nullptr; };
+        && this->dryRun_ == nullptr && this->param_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->scanPath_ == nullptr && this->scanType_ == nullptr
+        && this->selectionKey_ == nullptr; };
     // clientToken Field Functions 
     bool hasClientToken() const { return this->clientToken_ != nullptr;};
     void deleteClientToken() { this->clientToken_ = nullptr;};
@@ -61,6 +64,13 @@ namespace Models
     void deleteParam() { this->param_ = nullptr;};
     inline string getParam() const { DARABONBA_PTR_GET_DEFAULT(param_, "") };
     inline CreateVirusScanOnceTaskRequest& setParam(string param) { DARABONBA_PTR_SET_VALUE(param_, param) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateVirusScanOnceTaskRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // scanPath Field Functions 
@@ -87,20 +97,25 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
-    // Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.
+    // Specifies whether to perform a dry run on this request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.
     shared_ptr<bool> dryRun_ {};
-    // The extended information fields:
-    // - **additionType**: The extended scan type.
+    // The extended information field:
+    // - **additionType**: extended scan type
     shared_ptr<string> param_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The scan path information required for a custom scan.
     shared_ptr<vector<string>> scanPath_ {};
     // The scan type of the virus scan. Valid values:
-    // - **system**: System scan.
-    // - **user**: Custom scan.
+    // - **system**: system scan
+    // - **user**: custom scan
     shared_ptr<string> scanType_ {};
-    // The key that stores asset information. You can call the [GetAssetSelectionConfig](~~GetAssetSelectionConfig~~) operation to obtain this parameter.
+    // The key that stores the asset information.
+    // > You can call the [GetAssetSelectionConfig](~~GetAssetSelectionConfig~~) operation to obtain this parameter.
+    // > Note: This parameter is actually required. If it is not provided, the operation returns a param_error (HTTP 400) with the error message \"selectionKey can not be null\".
     shared_ptr<string> selectionKey_ {};
   };
 

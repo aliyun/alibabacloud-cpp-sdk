@@ -23,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ProbeType, probeType_);
       DARABONBA_PTR_TO_JSON(ProbeVersion, probeVersion_);
       DARABONBA_PTR_TO_JSON(ProxyIp, proxyIp_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
       DARABONBA_PTR_TO_JSON(VpcId, vpcId_);
     };
@@ -36,6 +37,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ProbeType, probeType_);
       DARABONBA_PTR_FROM_JSON(ProbeVersion, probeVersion_);
       DARABONBA_PTR_FROM_JSON(ProxyIp, proxyIp_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
       DARABONBA_PTR_FROM_JSON(VpcId, vpcId_);
     };
@@ -183,7 +185,8 @@ namespace Models
 
     virtual bool empty() const override { return this->arp_ == nullptr
         && this->businessGroupId_ == nullptr && this->controlNodeId_ == nullptr && this->displayName_ == nullptr && this->honeypotBindList_ == nullptr && this->ping_ == nullptr
-        && this->probeType_ == nullptr && this->probeVersion_ == nullptr && this->proxyIp_ == nullptr && this->uuid_ == nullptr && this->vpcId_ == nullptr; };
+        && this->probeType_ == nullptr && this->probeVersion_ == nullptr && this->proxyIp_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->uuid_ == nullptr
+        && this->vpcId_ == nullptr; };
     // arp Field Functions 
     bool hasArp() const { return this->arp_ != nullptr;};
     void deleteArp() { this->arp_ = nullptr;};
@@ -249,6 +252,13 @@ namespace Models
     inline CreateHoneypotProbeRequest& setProxyIp(string proxyIp) { DARABONBA_PTR_SET_VALUE(proxyIp_, proxyIp) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateHoneypotProbeRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // uuid Field Functions 
     bool hasUuid() const { return this->uuid_ != nullptr;};
     void deleteUuid() { this->uuid_ = nullptr;};
@@ -298,6 +308,7 @@ namespace Models
     shared_ptr<string> probeVersion_ {};
     // The proxy IP address.
     shared_ptr<string> proxyIp_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The UUID of the instance.
     // > This parameter is required when **ProbeType** is set to **host_probe**.
     shared_ptr<string> uuid_ {};

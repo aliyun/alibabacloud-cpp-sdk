@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(From, from_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
       DARABONBA_PTR_TO_JSON(ReleaseAfterScan, releaseAfterScan_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ResourceRegionId, resourceRegionId_);
       DARABONBA_PTR_TO_JSON(ScanDataDisk, scanDataDisk_);
       DARABONBA_PTR_TO_JSON(TargetType, targetType_);
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(From, from_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
       DARABONBA_PTR_FROM_JSON(ReleaseAfterScan, releaseAfterScan_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ResourceRegionId, resourceRegionId_);
       DARABONBA_PTR_FROM_JSON(ScanDataDisk, scanDataDisk_);
       DARABONBA_PTR_FROM_JSON(TargetType, targetType_);
@@ -131,7 +133,8 @@ namespace Models
 
     virtual bool empty() const override { return this->assetSelectionType_ == nullptr
         && this->autoDeleteDays_ == nullptr && this->clientToken_ == nullptr && this->from_ == nullptr && this->regionId_ == nullptr && this->releaseAfterScan_ == nullptr
-        && this->resourceRegionId_ == nullptr && this->scanDataDisk_ == nullptr && this->targetType_ == nullptr && this->targets_ == nullptr && this->uuidList_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->resourceRegionId_ == nullptr && this->scanDataDisk_ == nullptr && this->targetType_ == nullptr && this->targets_ == nullptr
+        && this->uuidList_ == nullptr; };
     // assetSelectionType Field Functions 
     bool hasAssetSelectionType() const { return this->assetSelectionType_ != nullptr;};
     void deleteAssetSelectionType() { this->assetSelectionType_ = nullptr;};
@@ -172,6 +175,13 @@ namespace Models
     void deleteReleaseAfterScan() { this->releaseAfterScan_ = nullptr;};
     inline bool getReleaseAfterScan() const { DARABONBA_PTR_GET_DEFAULT(releaseAfterScan_, false) };
     inline CreateAgentlessScanTaskRequest& setReleaseAfterScan(bool releaseAfterScan) { DARABONBA_PTR_SET_VALUE(releaseAfterScan_, releaseAfterScan) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateAgentlessScanTaskRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // resourceRegionId Field Functions 
@@ -229,6 +239,7 @@ namespace Models
     // - **true**: Enable.
     // - **false**: Disable.
     shared_ptr<bool> releaseAfterScan_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The region ID of the resource to be detected, such as cn-hangzhou.
     shared_ptr<string> resourceRegionId_ {};
     // Specifies whether to detect data cloud disks. Valid values:

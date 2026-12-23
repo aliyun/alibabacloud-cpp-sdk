@@ -15,11 +15,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const AddCloudVendorTrialConfigRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AuthId, authId_);
       DARABONBA_PTR_TO_JSON(AuthInfo, authInfo_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Vendor, vendor_);
     };
     friend void from_json(const Darabonba::Json& j, AddCloudVendorTrialConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AuthId, authId_);
       DARABONBA_PTR_FROM_JSON(AuthInfo, authInfo_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Vendor, vendor_);
     };
     AddCloudVendorTrialConfigRequest() = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->authId_ == nullptr
-        && this->authInfo_ == nullptr && this->vendor_ == nullptr; };
+        && this->authInfo_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->vendor_ == nullptr; };
     // authId Field Functions 
     bool hasAuthId() const { return this->authId_ != nullptr;};
     void deleteAuthId() { this->authId_ = nullptr;};
@@ -49,6 +51,13 @@ namespace Models
     inline AddCloudVendorTrialConfigRequest& setAuthInfo(string authInfo) { DARABONBA_PTR_SET_VALUE(authInfo_, authInfo) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline AddCloudVendorTrialConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // vendor Field Functions 
     bool hasVendor() const { return this->vendor_ != nullptr;};
     void deleteVendor() { this->vendor_ = nullptr;};
@@ -57,31 +66,11 @@ namespace Models
 
 
   protected:
-    // The unique ID of the AccessKey.
-    // 
-    // > You can call [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) to retrieve the AuthId.
-    // > -
-    // 
     // This parameter is required.
     shared_ptr<int64_t> authId_ {};
-    // The multi-cloud configuration information:
-    // - *AWS*: Specify the sqsQueueName and sqsRegion parameters.
-    // - *Tencent*: Specify the kafkaUserName, kafkaBootstrapServers, and kafkaTopic parameters.
-    // 
     // This parameter is required.
     shared_ptr<string> authInfo_ {};
-    // The cloud asset vendor. Valid values:
-    // 
-    // - **Tencent**: Tencent Cloud
-    // - **HUAWEICLOUD**: Huawei Cloud
-    // - **Azure**: Azure
-    // - **AWS**: AWS
-    // - **VOLCENGINE**: Volcengine
-    // - **google**: Google Cloud
-    // - **CHAITIN**: Chaitin Tech
-    // - **FORTINET**: Fortinet
-    // - **THREATBOOK**: ThreatBook
-    // 
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // This parameter is required.
     shared_ptr<string> vendor_ {};
   };

@@ -15,6 +15,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateOrUpdateAutoTagRuleRequest& obj) { 
       DARABONBA_PTR_TO_JSON(CheckAll, checkAll_);
       DARABONBA_PTR_TO_JSON(Expression, expression_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleDesc, ruleDesc_);
       DARABONBA_PTR_TO_JSON(RuleId, ruleId_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
@@ -24,6 +25,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, CreateOrUpdateAutoTagRuleRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CheckAll, checkAll_);
       DARABONBA_PTR_FROM_JSON(Expression, expression_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleDesc, ruleDesc_);
       DARABONBA_PTR_FROM_JSON(RuleId, ruleId_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->checkAll_ == nullptr
-        && this->expression_ == nullptr && this->ruleDesc_ == nullptr && this->ruleId_ == nullptr && this->ruleName_ == nullptr && this->tagContext_ == nullptr
-        && this->tagType_ == nullptr; };
+        && this->expression_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->ruleDesc_ == nullptr && this->ruleId_ == nullptr && this->ruleName_ == nullptr
+        && this->tagContext_ == nullptr && this->tagType_ == nullptr; };
     // checkAll Field Functions 
     bool hasCheckAll() const { return this->checkAll_ != nullptr;};
     void deleteCheckAll() { this->checkAll_ = nullptr;};
@@ -56,6 +58,13 @@ namespace Models
     void deleteExpression() { this->expression_ = nullptr;};
     inline string getExpression() const { DARABONBA_PTR_GET_DEFAULT(expression_, "") };
     inline CreateOrUpdateAutoTagRuleRequest& setExpression(string expression) { DARABONBA_PTR_SET_VALUE(expression_, expression) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateOrUpdateAutoTagRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // ruleDesc Field Functions 
@@ -101,6 +110,7 @@ namespace Models
     shared_ptr<bool> checkAll_ {};
     // The expression of the rule.
     shared_ptr<string> expression_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The description of the rule.
     shared_ptr<string> ruleDesc_ {};
     // The ID of the rule.

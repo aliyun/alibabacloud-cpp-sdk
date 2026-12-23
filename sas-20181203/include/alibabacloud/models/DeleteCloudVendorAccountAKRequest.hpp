@@ -16,10 +16,12 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const DeleteCloudVendorAccountAKRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AuthId, authId_);
       DARABONBA_PTR_TO_JSON(AuthModules, authModules_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, DeleteCloudVendorAccountAKRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AuthId, authId_);
       DARABONBA_PTR_FROM_JSON(AuthModules, authModules_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     DeleteCloudVendorAccountAKRequest() = default ;
     DeleteCloudVendorAccountAKRequest(const DeleteCloudVendorAccountAKRequest &) = default ;
@@ -33,7 +35,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->authId_ == nullptr
-        && this->authModules_ == nullptr; };
+        && this->authModules_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // authId Field Functions 
     bool hasAuthId() const { return this->authId_ != nullptr;};
     void deleteAuthId() { this->authId_ = nullptr;};
@@ -50,13 +52,24 @@ namespace Models
     inline DeleteCloudVendorAccountAKRequest& setAuthModules(vector<string> && authModules) { DARABONBA_PTR_SET_RVALUE(authModules_, authModules) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DeleteCloudVendorAccountAKRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The unique ID of the AccessKey pair.
+    // The unique ID of the AccessKey (AK).
+    // 
+    // > You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain the AuthId.
+    // > -
     // 
     // This parameter is required.
     shared_ptr<int64_t> authId_ {};
-    // The modules that are associated with the AccessKey pair.
+    // The list of modules associated with the AK.
     shared_ptr<vector<string>> authModules_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

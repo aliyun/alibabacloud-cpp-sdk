@@ -24,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RegistryName, registryName_);
       DARABONBA_PTR_TO_JSON(RegistryType, registryType_);
       DARABONBA_PTR_TO_JSON(RegistryVersion, registryVersion_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(TransPerHour, transPerHour_);
       DARABONBA_PTR_TO_JSON(UserName, userName_);
@@ -42,6 +43,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RegistryName, registryName_);
       DARABONBA_PTR_FROM_JSON(RegistryType, registryType_);
       DARABONBA_PTR_FROM_JSON(RegistryVersion, registryVersion_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(TransPerHour, transPerHour_);
       DARABONBA_PTR_FROM_JSON(UserName, userName_);
@@ -62,7 +64,8 @@ namespace Models
     virtual bool empty() const override { return this->domainName_ == nullptr
         && this->extraParam_ == nullptr && this->netType_ == nullptr && this->password_ == nullptr && this->persistenceDay_ == nullptr && this->protocolType_ == nullptr
         && this->regionId_ == nullptr && this->registryHostIp_ == nullptr && this->registryName_ == nullptr && this->registryType_ == nullptr && this->registryVersion_ == nullptr
-        && this->sourceIp_ == nullptr && this->transPerHour_ == nullptr && this->userName_ == nullptr && this->vpcId_ == nullptr && this->whiteList_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->sourceIp_ == nullptr && this->transPerHour_ == nullptr && this->userName_ == nullptr && this->vpcId_ == nullptr
+        && this->whiteList_ == nullptr; };
     // domainName Field Functions 
     bool hasDomainName() const { return this->domainName_ != nullptr;};
     void deleteDomainName() { this->domainName_ = nullptr;};
@@ -140,6 +143,13 @@ namespace Models
     inline CreateJenkinsImageRegistryRequest& setRegistryVersion(string registryVersion) { DARABONBA_PTR_SET_VALUE(registryVersion_, registryVersion) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateJenkinsImageRegistryRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // sourceIp Field Functions 
     bool hasSourceIp() const { return this->sourceIp_ != nullptr;};
     void deleteSourceIp() { this->sourceIp_ = nullptr;};
@@ -176,52 +186,53 @@ namespace Models
 
 
   protected:
-    // The domain name of the image repository.
+    // The domain name of the repository.
     shared_ptr<string> domainName_ {};
-    // The additional parameters of the image repository. The value of this parameter contains the following fields:
+    // The additional parameters for the image repository. Parameters include:
     // 
-    // *   **namespace**: the namespace
-    // *   **authToken**: the authorization token
+    // - **namespace**: The namespace.
+    // - **authToken**: The authorization token.
     shared_ptr<string> extraParam_ {};
     // The network type. Valid values:
     // 
-    // *   **1**: Internet
-    // *   **2**: Virtual Private Cloud (VPC)
+    // - **1**: Internet.
+    // - **2**: VPC.
     shared_ptr<int32_t> netType_ {};
     // The password.
     shared_ptr<string> password_ {};
-    // The number of days during which assets can be retained.
+    // The validity period of the asset in days.
     shared_ptr<int32_t> persistenceDay_ {};
-    // The type of the protocol. Valid values:
+    // The protocol type. Valid values:
     // 
-    // *   **1**: HTTP
-    // *   **2**: HTTPS
+    // - **1**: HTTP.
+    // - **2**: HTTPS.
     shared_ptr<int32_t> protocolType_ {};
-    // The region ID of the image repository.
+    // The region ID of the repository.
     shared_ptr<string> regionId_ {};
-    // The IP address of the image repository.
+    // The IP address of the repository.
     shared_ptr<string> registryHostIp_ {};
     // The alias of the image repository.
     shared_ptr<string> registryName_ {};
     // The type of the image repository. Valid values:
     // 
-    // *   **CI/CD**: Jenkins
+    // - **CI/CD**: Jenkins environment.
     shared_ptr<string> registryType_ {};
-    // The version of the image repository. Default value: -. Valid values:
+    // The version of the image repository. Default value: **-**. Valid values:
     // 
-    // *   **-**: the default version
-    // *   **V1**: V1.0
-    // *   **V2**: V2.0
+    // - **-**: Default.
+    // - **V1**: Version 1.0.
+    // - **V2**: Version 2.0.
     shared_ptr<string> registryVersion_ {};
-    // The source IP address of the request.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The IP address of the request source.
     shared_ptr<string> sourceIp_ {};
-    // The number of images that can be scanned per hour.
+    // The number of images scanned per hour.
     shared_ptr<int32_t> transPerHour_ {};
     // The username.
     shared_ptr<string> userName_ {};
-    // The ID of the VPC.
+    // The instance ID of the VPC.
     shared_ptr<string> vpcId_ {};
-    // The whitelist of IP addresses.
+    // The IP address whitelist.
     shared_ptr<string> whiteList_ {};
   };
 

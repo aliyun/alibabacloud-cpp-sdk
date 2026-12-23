@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EventIdList, eventIdList_);
       DARABONBA_PTR_TO_JSON(HandleRemark, handleRemark_);
       DARABONBA_PTR_TO_JSON(ProcessList, processList_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(UuidList, uuidList_);
     };
     friend void from_json(const Darabonba::Json& j, AddUnknownThreatDetectProcessRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(EventIdList, eventIdList_);
       DARABONBA_PTR_FROM_JSON(HandleRemark, handleRemark_);
       DARABONBA_PTR_FROM_JSON(ProcessList, processList_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(UuidList, uuidList_);
     };
     AddUnknownThreatDetectProcessRequest() = default ;
@@ -103,7 +105,7 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->eventIdList_ == nullptr
-        && this->handleRemark_ == nullptr && this->processList_ == nullptr && this->uuidList_ == nullptr; };
+        && this->handleRemark_ == nullptr && this->processList_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->uuidList_ == nullptr; };
     // eventIdList Field Functions 
     bool hasEventIdList() const { return this->eventIdList_ != nullptr;};
     void deleteEventIdList() { this->eventIdList_ = nullptr;};
@@ -129,6 +131,13 @@ namespace Models
     inline AddUnknownThreatDetectProcessRequest& setProcessList(vector<AddUnknownThreatDetectProcessRequest::ProcessList> && processList) { DARABONBA_PTR_SET_RVALUE(processList_, processList) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline AddUnknownThreatDetectProcessRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // uuidList Field Functions 
     bool hasUuidList() const { return this->uuidList_ != nullptr;};
     void deleteUuidList() { this->uuidList_ = nullptr;};
@@ -145,6 +154,7 @@ namespace Models
     shared_ptr<string> handleRemark_ {};
     // The list of processes.
     shared_ptr<vector<AddUnknownThreatDetectProcessRequest::ProcessList>> processList_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of asset UUIDs to which the processes are to be added.
     shared_ptr<vector<string>> uuidList_ {};
   };

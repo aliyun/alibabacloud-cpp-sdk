@@ -66,16 +66,18 @@ namespace Models
 
 
   protected:
-    // The number of the page to return. Pages start from page 1. Default value: 1.
+    // The page number of the current page. Pages start from 1. Default value: 1.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // The number of entries to return on each page.
+    // The maximum number of entries to return on each page during paging.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member account in the resource folder (Alibaba Cloud account).
+    // >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The globally unique identifier (GUID) of the asset.
+    // The unique identifier of the current asset selection.
     // 
     // This parameter is required.
     shared_ptr<string> selectionKey_ {};

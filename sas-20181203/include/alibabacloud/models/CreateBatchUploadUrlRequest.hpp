@@ -15,10 +15,12 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const CreateBatchUploadUrlRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Md5List, md5List_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, CreateBatchUploadUrlRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Md5List, md5List_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
     CreateBatchUploadUrlRequest() = default ;
@@ -33,7 +35,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->md5List_ == nullptr
-        && this->type_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->type_ == nullptr; };
     // md5List Field Functions 
     bool hasMd5List() const { return this->md5List_ != nullptr;};
     void deleteMd5List() { this->md5List_ = nullptr;};
@@ -41,6 +43,13 @@ namespace Models
     inline vector<string> getMd5List() { DARABONBA_PTR_GET(md5List_, vector<string>) };
     inline CreateBatchUploadUrlRequest& setMd5List(const vector<string> & md5List) { DARABONBA_PTR_SET_VALUE(md5List_, md5List) };
     inline CreateBatchUploadUrlRequest& setMd5List(vector<string> && md5List) { DARABONBA_PTR_SET_RVALUE(md5List_, md5List) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateBatchUploadUrlRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // type Field Functions 
@@ -55,6 +64,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> md5List_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The file type. Valid values:
     // 
     // - **0**: Unknown file type.

@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CheckIds, checkIds_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(RecordIds, recordIds_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Source, source_);
     };
     friend void from_json(const Darabonba::Json& j, DeleteBaselineCheckWhiteRecordRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CheckIds, checkIds_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(RecordIds, recordIds_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
     };
     DeleteBaselineCheckWhiteRecordRequest() = default ;
@@ -37,7 +39,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->checkIds_ == nullptr
-        && this->lang_ == nullptr && this->recordIds_ == nullptr && this->source_ == nullptr; };
+        && this->lang_ == nullptr && this->recordIds_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->source_ == nullptr; };
     // checkIds Field Functions 
     bool hasCheckIds() const { return this->checkIds_ != nullptr;};
     void deleteCheckIds() { this->checkIds_ = nullptr;};
@@ -63,6 +65,13 @@ namespace Models
     inline DeleteBaselineCheckWhiteRecordRequest& setRecordIds(vector<int64_t> && recordIds) { DARABONBA_PTR_SET_RVALUE(recordIds_, recordIds) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DeleteBaselineCheckWhiteRecordRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // source Field Functions 
     bool hasSource() const { return this->source_ != nullptr;};
     void deleteSource() { this->source_ = nullptr;};
@@ -80,6 +89,7 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The list of whitelist record IDs.
     shared_ptr<vector<int64_t>> recordIds_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The data source. Valid values:
     // - **default**: server baseline
     // - **agentless**: agentless baseline

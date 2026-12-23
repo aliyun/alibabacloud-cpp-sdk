@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Meta, meta_);
       DARABONBA_PTR_TO_JSON(NodeId, nodeId_);
       DARABONBA_PTR_TO_JSON(PresetName, presetName_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, CreateHoneypotPresetRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(HoneypotImageName, honeypotImageName_);
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Meta, meta_);
       DARABONBA_PTR_FROM_JSON(NodeId, nodeId_);
       DARABONBA_PTR_FROM_JSON(PresetName, presetName_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     CreateHoneypotPresetRequest() = default ;
     CreateHoneypotPresetRequest(const CreateHoneypotPresetRequest &) = default ;
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->honeypotImageName_ == nullptr
-        && this->lang_ == nullptr && this->meta_ == nullptr && this->nodeId_ == nullptr && this->presetName_ == nullptr; };
+        && this->lang_ == nullptr && this->meta_ == nullptr && this->nodeId_ == nullptr && this->presetName_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // honeypotImageName Field Functions 
     bool hasHoneypotImageName() const { return this->honeypotImageName_ != nullptr;};
     void deleteHoneypotImageName() { this->honeypotImageName_ = nullptr;};
@@ -74,6 +76,13 @@ namespace Models
     inline CreateHoneypotPresetRequest& setPresetName(string presetName) { DARABONBA_PTR_SET_VALUE(presetName_, presetName) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateHoneypotPresetRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The name of the honeypot image.
     // 
@@ -99,6 +108,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> presetName_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

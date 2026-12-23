@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EventType, eventType_);
       DARABONBA_PTR_TO_JSON(Note, note_);
       DARABONBA_PTR_TO_JSON(OperationCode, operationCode_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Scenarios, scenarios_);
       DARABONBA_PTR_TO_JSON(Source, source_);
     };
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EventType, eventType_);
       DARABONBA_PTR_FROM_JSON(Note, note_);
       DARABONBA_PTR_FROM_JSON(OperationCode, operationCode_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Scenarios, scenarios_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
     };
@@ -45,7 +47,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->conditions_ == nullptr
         && this->eventKey_ == nullptr && this->eventName_ == nullptr && this->eventType_ == nullptr && this->note_ == nullptr && this->operationCode_ == nullptr
-        && this->scenarios_ == nullptr && this->source_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->scenarios_ == nullptr && this->source_ == nullptr; };
     // conditions Field Functions 
     bool hasConditions() const { return this->conditions_ != nullptr;};
     void deleteConditions() { this->conditions_ = nullptr;};
@@ -88,6 +90,13 @@ namespace Models
     inline AddImageEventOperationRequest& setOperationCode(string operationCode) { DARABONBA_PTR_SET_VALUE(operationCode_, operationCode) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline AddImageEventOperationRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // scenarios Field Functions 
     bool hasScenarios() const { return this->scenarios_ != nullptr;};
     void deleteScenarios() { this->scenarios_ = nullptr;};
@@ -120,6 +129,7 @@ namespace Models
     // The operation code. Valid values:
     // - **whitelist**: Whitelist.
     shared_ptr<string> operationCode_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The rule scope in JSON format. Valid keys:
     // - **type**: The scope type.
     // - **value**: The scope value.

@@ -14,6 +14,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const CreateRestoreJobRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Includes, includes_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SnapshotHash, snapshotHash_);
       DARABONBA_PTR_TO_JSON(SnapshotId, snapshotId_);
       DARABONBA_PTR_TO_JSON(SnapshotVersion, snapshotVersion_);
@@ -24,6 +25,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, CreateRestoreJobRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Includes, includes_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SnapshotHash, snapshotHash_);
       DARABONBA_PTR_FROM_JSON(SnapshotId, snapshotId_);
       DARABONBA_PTR_FROM_JSON(SnapshotVersion, snapshotVersion_);
@@ -44,13 +46,20 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->includes_ == nullptr
-        && this->snapshotHash_ == nullptr && this->snapshotId_ == nullptr && this->snapshotVersion_ == nullptr && this->sourceType_ == nullptr && this->target_ == nullptr
-        && this->uuid_ == nullptr && this->vaultId_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->snapshotHash_ == nullptr && this->snapshotId_ == nullptr && this->snapshotVersion_ == nullptr && this->sourceType_ == nullptr
+        && this->target_ == nullptr && this->uuid_ == nullptr && this->vaultId_ == nullptr; };
     // includes Field Functions 
     bool hasIncludes() const { return this->includes_ != nullptr;};
     void deleteIncludes() { this->includes_ = nullptr;};
     inline string getIncludes() const { DARABONBA_PTR_GET_DEFAULT(includes_, "") };
     inline CreateRestoreJobRequest& setIncludes(string includes) { DARABONBA_PTR_SET_VALUE(includes_, includes) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateRestoreJobRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // snapshotHash Field Functions 
@@ -103,44 +112,40 @@ namespace Models
 
 
   protected:
-    // The directory in which the files included in the restoration task are located. This parameter is specified when you create the anti-ransomware policy. The value is a directory that requires protection.
+    // The directories included in the restored files. These directories are specified when the anti-ransomware protection policy is created and indicate the directories to be protected.
     // 
     // This parameter is required.
     shared_ptr<string> includes_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The hash value of the snapshot.
-    // 
-    // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+    // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> snapshotHash_ {};
-    // The ID of the snapshot that you want to use for restoration.
-    // 
-    // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+    // The ID of the snapshot to be restored.
+    // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> snapshotId_ {};
-    // The version of the backup data.
-    // 
-    // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+    // The restoration version of the server data, which is the backup version.
+    // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> snapshotVersion_ {};
-    // The type of the data source. Valid values:
-    // 
-    // *   **ECS_FILE**: backup snapshots for Elastic Compute Service (ECS) files
-    // *   **File**: backup snapshots for on-premises servers
+    // The data source type. Valid values:
+    // * **ECS_FILE**: Backup snapshots of ECS files.
+    // * **File**: Backup snapshots of on-premises servers.
     shared_ptr<string> sourceType_ {};
-    // The path to which you want to restore data.
+    // The restoration path.
     // 
     // This parameter is required.
     shared_ptr<string> target_ {};
-    // The UUID of the server whose data you want to restore.
+    // The UUID of the server to be restored.
     // 
     // This parameter is required.
     shared_ptr<string> uuid_ {};
-    // The ID of the backup vault that is used in the restoration task.
-    // 
-    // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain the value of this parameter.
+    // The ID of the backup vault for the restoration task.
+    // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> vaultId_ {};

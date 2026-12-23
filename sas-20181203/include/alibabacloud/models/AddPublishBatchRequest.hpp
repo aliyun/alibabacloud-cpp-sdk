@@ -16,12 +16,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(BatchName, batchName_);
       DARABONBA_PTR_TO_JSON(Interval, interval_);
       DARABONBA_PTR_TO_JSON(OperationBase, operationBase_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(UpgradeVersion, upgradeVersion_);
     };
     friend void from_json(const Darabonba::Json& j, AddPublishBatchRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(BatchName, batchName_);
       DARABONBA_PTR_FROM_JSON(Interval, interval_);
       DARABONBA_PTR_FROM_JSON(OperationBase, operationBase_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(UpgradeVersion, upgradeVersion_);
     };
     AddPublishBatchRequest() = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->batchName_ == nullptr
-        && this->interval_ == nullptr && this->operationBase_ == nullptr && this->upgradeVersion_ == nullptr; };
+        && this->interval_ == nullptr && this->operationBase_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->upgradeVersion_ == nullptr; };
     // batchName Field Functions 
     bool hasBatchName() const { return this->batchName_ != nullptr;};
     void deleteBatchName() { this->batchName_ = nullptr;};
@@ -56,6 +58,13 @@ namespace Models
     void deleteOperationBase() { this->operationBase_ = nullptr;};
     inline int32_t getOperationBase() const { DARABONBA_PTR_GET_DEFAULT(operationBase_, 0) };
     inline AddPublishBatchRequest& setOperationBase(int32_t operationBase) { DARABONBA_PTR_SET_VALUE(operationBase_, operationBase) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline AddPublishBatchRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // upgradeVersion Field Functions 
@@ -80,6 +89,7 @@ namespace Models
     // - **1**: server group
     // - **2**: VPC-connected instance ID
     shared_ptr<int32_t> operationBase_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // Specifies the target upgrade version.
     // 
     // This parameter is required.

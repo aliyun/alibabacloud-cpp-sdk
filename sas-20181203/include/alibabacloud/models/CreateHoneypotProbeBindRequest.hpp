@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(HoneypotId, honeypotId_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(ProbeId, probeId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ServiceIpList, serviceIpList_);
     };
     friend void from_json(const Darabonba::Json& j, CreateHoneypotProbeBindRequest& obj) { 
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(HoneypotId, honeypotId_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(ProbeId, probeId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ServiceIpList, serviceIpList_);
     };
     CreateHoneypotProbeBindRequest() = default ;
@@ -136,7 +138,7 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->bindPortList_ == nullptr
-        && this->honeypotId_ == nullptr && this->lang_ == nullptr && this->probeId_ == nullptr && this->serviceIpList_ == nullptr; };
+        && this->honeypotId_ == nullptr && this->lang_ == nullptr && this->probeId_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->serviceIpList_ == nullptr; };
     // bindPortList Field Functions 
     bool hasBindPortList() const { return this->bindPortList_ != nullptr;};
     void deleteBindPortList() { this->bindPortList_ = nullptr;};
@@ -167,6 +169,13 @@ namespace Models
     inline CreateHoneypotProbeBindRequest& setProbeId(string probeId) { DARABONBA_PTR_SET_VALUE(probeId_, probeId) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateHoneypotProbeBindRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // serviceIpList Field Functions 
     bool hasServiceIpList() const { return this->serviceIpList_ != nullptr;};
     void deleteServiceIpList() { this->serviceIpList_ = nullptr;};
@@ -191,6 +200,7 @@ namespace Models
     // > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain the value of this parameter.
     // This parameter is required. If you do not specify this parameter, the API returns InvalidParam(400).
     shared_ptr<string> probeId_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of listening IP addresses.
     shared_ptr<vector<string>> serviceIpList_ {};
   };

@@ -16,11 +16,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const DeleteBackupSnapshotRequest& obj) { 
       DARABONBA_PTR_TO_JSON(BackupRegionIdList, backupRegionIdList_);
       DARABONBA_PTR_TO_JSON(BackupSnapshotList, backupSnapshotList_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RetainLatestSnapshot, retainLatestSnapshot_);
     };
     friend void from_json(const Darabonba::Json& j, DeleteBackupSnapshotRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(BackupRegionIdList, backupRegionIdList_);
       DARABONBA_PTR_FROM_JSON(BackupSnapshotList, backupSnapshotList_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RetainLatestSnapshot, retainLatestSnapshot_);
     };
     DeleteBackupSnapshotRequest() = default ;
@@ -148,7 +150,7 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->backupRegionIdList_ == nullptr
-        && this->backupSnapshotList_ == nullptr && this->retainLatestSnapshot_ == nullptr; };
+        && this->backupSnapshotList_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->retainLatestSnapshot_ == nullptr; };
     // backupRegionIdList Field Functions 
     bool hasBackupRegionIdList() const { return this->backupRegionIdList_ != nullptr;};
     void deleteBackupRegionIdList() { this->backupRegionIdList_ = nullptr;};
@@ -167,6 +169,13 @@ namespace Models
     inline DeleteBackupSnapshotRequest& setBackupSnapshotList(vector<DeleteBackupSnapshotRequest::BackupSnapshotList> && backupSnapshotList) { DARABONBA_PTR_SET_RVALUE(backupSnapshotList_, backupSnapshotList) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DeleteBackupSnapshotRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // retainLatestSnapshot Field Functions 
     bool hasRetainLatestSnapshot() const { return this->retainLatestSnapshot_ != nullptr;};
     void deleteRetainLatestSnapshot() { this->retainLatestSnapshot_ = nullptr;};
@@ -179,6 +188,7 @@ namespace Models
     shared_ptr<vector<string>> backupRegionIdList_ {};
     // The backup snapshots.
     shared_ptr<vector<DeleteBackupSnapshotRequest::BackupSnapshotList>> backupSnapshotList_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // Specifies whether to retain the latest snapshot. Valid values:
     // - **true**: Yes.
     // - **false**: No.

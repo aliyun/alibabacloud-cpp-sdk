@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ForbiddenTime, forbiddenTime_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(ProtocolType, protocolType_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(Span, span_);
@@ -30,6 +31,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ForbiddenTime, forbiddenTime_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(ProtocolType, protocolType_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(Span, span_);
@@ -93,23 +95,23 @@ namespace Models
 
 
     protected:
-      // Whether to enable RDP interception, default is on. Values: 
-      // - **on**: Enable 
-      // - **off**: Disable
+      // Specifies whether to enable RDP interception. Enabled by default. Valid values:
+      //   - **on**: Enabled.
+      //   - **off**: Disabled.
       shared_ptr<string> rdp_ {};
-      // Whether to enable the SqlServer interception method, default is off. Values: 
-      // - **on**: Enable 
-      // - **off**: Disable
+      // Specifies whether to enable SQL Server interception. Disabled by default. Valid values:
+      //   - **on**: Enabled.
+      //   - **off**: Disabled.
       shared_ptr<string> sqlServer_ {};
-      // Whether to enable SSH interception, default is on. Values: 
-      // - **on**: Enable 
-      // - **off**: Disable
+      // Specifies whether to enable SSH interception. Enabled by default. Valid values:
+      //   - **on**: Enabled.
+      //   - **off**: Disabled.
       shared_ptr<string> ssh_ {};
     };
 
     virtual bool empty() const override { return this->defaultRule_ == nullptr
-        && this->failCount_ == nullptr && this->forbiddenTime_ == nullptr && this->name_ == nullptr && this->protocolType_ == nullptr && this->resourceOwnerId_ == nullptr
-        && this->sourceIp_ == nullptr && this->span_ == nullptr && this->uuidList_ == nullptr; };
+        && this->failCount_ == nullptr && this->forbiddenTime_ == nullptr && this->name_ == nullptr && this->protocolType_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->resourceOwnerId_ == nullptr && this->sourceIp_ == nullptr && this->span_ == nullptr && this->uuidList_ == nullptr; };
     // defaultRule Field Functions 
     bool hasDefaultRule() const { return this->defaultRule_ != nullptr;};
     void deleteDefaultRule() { this->defaultRule_ = nullptr;};
@@ -147,6 +149,13 @@ namespace Models
     inline CreateAntiBruteForceRuleRequest& setProtocolType(CreateAntiBruteForceRuleRequest::ProtocolType && protocolType) { DARABONBA_PTR_SET_RVALUE(protocolType_, protocolType) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateAntiBruteForceRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // resourceOwnerId Field Functions 
     bool hasResourceOwnerId() const { return this->resourceOwnerId_ != nullptr;};
     void deleteResourceOwnerId() { this->resourceOwnerId_ = nullptr;};
@@ -178,52 +187,55 @@ namespace Models
 
 
   protected:
-    // Specifies whether to set the defense rule as the default rule. Valid values:
+    // Specifies whether the protection rule against brute-force attacks is configured in the Settings as the default rule. Valid values:
     // 
-    // *   **true**: yes
-    // *   **false**: no
+    // - **true**: Yes.
+    // - **false**: No.
+    // 
+    // > If an asset is not covered by other rules, the default rule is applied.
     shared_ptr<bool> defaultRule_ {};
-    // The maximum number of failed logon attempts from an account. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.
+    // Specifies the threshold for the number of account logon failures. Unit: attempts. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.
     // 
     // This parameter is required.
     shared_ptr<int32_t> failCount_ {};
-    // The period of time during which logons from an account are not allowed. Unit: minutes. Valid values:
+    // Specifies the duration for which an account is blocked from logging on, in minutes. Valid values:
     // 
-    // *   **5**
-    // *   **15**
-    // *   **30**
-    // *   **60**
-    // *   **120**
-    // *   **360**
-    // *   **720**
-    // *   **1440**
-    // *   **10080**
-    // *   **52560000**: permanent
+    // - **5**: 5 minutes
+    // - **15**: 15 minutes
+    // - **30**: 30 minutes
+    // - **60**: 1 hour
+    // - **120**: 2 hours
+    // - **360**: 6 hours
+    // - **720**: 12 hours
+    // - **1440**: 24 hours
+    // - **10080**: 7 days
+    // - **52560000**: Permanent (100 years)
     // 
     // This parameter is required.
     shared_ptr<int32_t> forbiddenTime_ {};
-    // The name of the defense rule.
+    // The name of the protection rule against brute-force attacks.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The types of protocols supported for interception by the brute force attack rule creation.
+    // The protocol types supported for interception by the protection rule against brute-force attacks.
     shared_ptr<CreateAntiBruteForceRuleRequest::ProtocolType> protocolType_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The source IP address of the request.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The maximum period of time during which failed logon attempts from an account can occur. Unit: minutes. Valid values:
+    // The Settings for the time threshold when account logon failed, in minutes. Valid values:
     // 
-    // *   **1**
-    // *   **2**
-    // *   **5**
-    // *   **10**
-    // *   **15**
+    // - **1**: 1 minute
+    // - **2**: 2 minutes
+    // - **5**: 5 minutes
+    // - **10**: 10 minutes
+    // - **15**: 15 minutes
     // 
-    // >  To configure a defense rule, you must specify the Span, FailCount, and ForbiddenTime parameters. If the number of failed logon attempts from an account within the minutes specified by Span exceeds the value specified by FailCount, the account cannot be used for logons within the minutes specified by ForbiddenTime.
+    // > The Span, FailCount, and ForbiddenTime parameters form an array that combines into a protection rule against brute-force attacks. This rule specifies that if an account exceeds the allowed number of times when account logon failed within a specified time span, the account is blocked from logging on for a specified duration.
     // 
     // This parameter is required.
     shared_ptr<int32_t> span_ {};
-    // The UUIDs of the servers to which you want to apply the defense rule.
+    // The list of UUIDs of the servers to which the protection rule against brute-force attacks applies.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> uuidList_ {};

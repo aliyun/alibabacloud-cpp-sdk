@@ -85,22 +85,20 @@ namespace Models
 
   protected:
     // Indicates whether the vulnerability can be fixed. Valid values:
-    // 
-    // *   **true**
-    // *   **false**
+    // - **true**: Supported.
+    // - **false**: Not supported.
     shared_ptr<bool> canFix_ {};
-    // The quota usage required for the current fix operation.
+    // The number of fix operations to be consumed by this fix.
     shared_ptr<int32_t> expendCount_ {};
-    // The quota that remains after the current fix operation is complete.
+    // The number of remaining available fix operations after the current fix verification passes.
     shared_ptr<int32_t> remainCount_ {};
-    // The number of the vulnerabilities that are fixed.
+    // The number of fixed vulnerabilities.
     shared_ptr<int32_t> repairedCount_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether Security Center is in free trial. Valid values:
-    // 
-    // *   **true**
-    // *   **false**
+    // Indicates whether the edition is a trial edition. Valid values:
+    // - **true**: Trial edition.
+    // - **false**: Non-trial edition.
     shared_ptr<bool> isTrial_ {};
   };
 

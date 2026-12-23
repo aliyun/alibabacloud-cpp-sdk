@@ -14,10 +14,12 @@ namespace Models
   class CheckSecurityEventIdRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const CheckSecurityEventIdRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SecurityEventIds, securityEventIds_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
     };
     friend void from_json(const Darabonba::Json& j, CheckSecurityEventIdRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SecurityEventIds, securityEventIds_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
     };
@@ -32,8 +34,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->securityEventIds_ == nullptr
-        && this->uuid_ == nullptr; };
+    virtual bool empty() const override { return this->resourceDirectoryAccountId_ == nullptr
+        && this->securityEventIds_ == nullptr && this->uuid_ == nullptr; };
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CheckSecurityEventIdRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // securityEventIds Field Functions 
     bool hasSecurityEventIds() const { return this->securityEventIds_ != nullptr;};
     void deleteSecurityEventIds() { this->securityEventIds_ = nullptr;};
@@ -51,11 +60,14 @@ namespace Models
 
 
   protected:
-    // The IDs of the alert events to be verified. You can specify up to 100 alert event IDs. If this parameter is left empty, the verification result **Data** defaults to **false**, indicating that the events do not belong to the specified server.
-    // > Call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to retrieve this parameter.
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The IDs of the alert events to verify. You can specify up to 100 alert event IDs. If this parameter is left empty, the verification result **Data** defaults to **false**, which indicates that the events do not belong to the server.
+    // > Call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to query this parameter.
     shared_ptr<vector<string>> securityEventIds_ {};
-    // The UUID of the server to be verified.
-    // > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
+    // The UUID of the server to verify.
+    // > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> uuid_ {};

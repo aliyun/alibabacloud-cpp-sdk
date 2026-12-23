@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(HoneypotName, honeypotName_);
       DARABONBA_PTR_TO_JSON(Meta, meta_);
       DARABONBA_PTR_TO_JSON(NodeId, nodeId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, CreateHoneypotRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(HoneypotImageId, honeypotImageId_);
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(HoneypotName, honeypotName_);
       DARABONBA_PTR_FROM_JSON(Meta, meta_);
       DARABONBA_PTR_FROM_JSON(NodeId, nodeId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     CreateHoneypotRequest() = default ;
     CreateHoneypotRequest(const CreateHoneypotRequest &) = default ;
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->honeypotImageId_ == nullptr
-        && this->honeypotImageName_ == nullptr && this->honeypotName_ == nullptr && this->meta_ == nullptr && this->nodeId_ == nullptr; };
+        && this->honeypotImageName_ == nullptr && this->honeypotName_ == nullptr && this->meta_ == nullptr && this->nodeId_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // honeypotImageId Field Functions 
     bool hasHoneypotImageId() const { return this->honeypotImageId_ != nullptr;};
     void deleteHoneypotImageId() { this->honeypotImageId_ = nullptr;};
@@ -74,13 +76,20 @@ namespace Models
     inline CreateHoneypotRequest& setNodeId(string nodeId) { DARABONBA_PTR_SET_VALUE(nodeId_, nodeId) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateHoneypotRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The honeypot image ID.
+    // The ID of the honeypot image.
     // > You can obtain this value from the **HoneypotImageId** field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
     // 
     // This parameter is required.
     shared_ptr<string> honeypotImageId_ {};
-    // The honeypot image name.
+    // The name of the honeypot image.
     // > You can obtain this value from the **HoneypotImageName** field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
     // 
     // This parameter is required.
@@ -89,26 +98,29 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> honeypotName_ {};
-    // The custom configuration of the honeypot in JSON format. The following fields are included:
+    // The custom configurations of the honeypot. The value is in JSON format and includes the following fields:
     // 
-    // - **trojan_git**: The Git counter-intelligence method. Valid values:
-    //     -   **zip**: Git source code package.
-    //     -  **web**: .git folder leak.
-    //     -  **close**: Shutdown.
-    // - **trojan_git_addr**: The Git counter-intelligence endpoint.
-    // - **trojan_git.zip**: The Git counter-intelligence trojan package.
-    // - **burp**: The Burp counter-intelligence method. Valid values:
-    //      - **open**: Enabled.
-    //     - **close**: Shutdown.
-    // - **portrait_option**: The tracing configuration. Valid values:
-    //     - **false**: Shutdown.
-    //     - **true**: Enabled.
+    // - **trojan_git**: the Git countermeasure. Valid values:
+    //     -   **zip**: Git source code package
+    //     -  **web**: .git folder leak
+    //     -  **close**: shutdown
+    // - **trojan_git_addr**: the endpoint for the Git countermeasure
+    // - **trojan_git.zip**: the trojan package for the Git countermeasure
+    // - **burp**: the Burp countermeasure. Valid values:
+    //      - **open**: enabled
+    //     - **close**: shutdown
+    // - **portrait_option**: the tracing configuration. Valid values:
+    //     - **false**: disabled
+    //     - **true**: enabled
     shared_ptr<string> meta_ {};
     // The ID of the honeypot management node.
-    // > Call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
+    // > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
     // 
     // This parameter is required.
     shared_ptr<string> nodeId_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

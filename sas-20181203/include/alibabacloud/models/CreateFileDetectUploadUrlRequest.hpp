@@ -16,11 +16,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateFileDetectUploadUrlRequest& obj) { 
       DARABONBA_PTR_TO_JSON(HashKeyContextList, hashKeyContextList_);
       DARABONBA_PTR_TO_JSON(HashKeyList, hashKeyList_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, CreateFileDetectUploadUrlRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(HashKeyContextList, hashKeyContextList_);
       DARABONBA_PTR_FROM_JSON(HashKeyList, hashKeyList_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
     CreateFileDetectUploadUrlRequest() = default ;
@@ -79,7 +81,7 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->hashKeyContextList_ == nullptr
-        && this->hashKeyList_ == nullptr && this->type_ == nullptr; };
+        && this->hashKeyList_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->type_ == nullptr; };
     // hashKeyContextList Field Functions 
     bool hasHashKeyContextList() const { return this->hashKeyContextList_ != nullptr;};
     void deleteHashKeyContextList() { this->hashKeyContextList_ = nullptr;};
@@ -98,6 +100,13 @@ namespace Models
     inline CreateFileDetectUploadUrlRequest& setHashKeyList(vector<string> && hashKeyList) { DARABONBA_PTR_SET_RVALUE(hashKeyList_, hashKeyList) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateFileDetectUploadUrlRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // type Field Functions 
     bool hasType() const { return this->type_ != nullptr;};
     void deleteType() { this->type_ = nullptr;};
@@ -112,6 +121,7 @@ namespace Models
     // The unique identifier of the file. You can specify up to 100 elements in the list.
     // > **HashKeyList** and **HashKeyContextList** cannot be empty at the same time.
     shared_ptr<vector<string>> hashKeyList_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The file type. Valid values:
     // - **0**: Uncertain file type.
     // 

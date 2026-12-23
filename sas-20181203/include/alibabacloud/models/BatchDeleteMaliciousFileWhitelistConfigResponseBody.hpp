@@ -75,18 +75,18 @@ namespace Models
 
 
   protected:
-    // The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
+    // The result code. A value of **200** indicates success. Other values indicate failure. You can use this field to determine the cause of the failure.
     shared_ptr<string> code_ {};
-    // The HTTP status code. A value of 200 indicates that the request is successful.
+    // The HTTP status code. A value of 200 indicates that the request was successful.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The additional message returned for the request result.
+    // The additional message returned for the request.
     shared_ptr<string> message_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the API call is successful. Valid values:
+    // Indicates whether the API call was successful. Valid values:
     // 
-    // - **true**: The API call is successful.
-    // - **false**: The API call fails.
+    // - **true**: The API call was successful.
+    // - **false**: The API call failed.
     shared_ptr<bool> success_ {};
   };
 

@@ -15,12 +15,14 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const CheckTrialFixCountRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Info, info_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Type, type_);
       DARABONBA_PTR_TO_JSON(Uuids, uuids_);
       DARABONBA_PTR_TO_JSON(VulNames, vulNames_);
     };
     friend void from_json(const Darabonba::Json& j, CheckTrialFixCountRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Info, info_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
       DARABONBA_PTR_FROM_JSON(Uuids, uuids_);
       DARABONBA_PTR_FROM_JSON(VulNames, vulNames_);
@@ -37,12 +39,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->info_ == nullptr
-        && this->type_ == nullptr && this->uuids_ == nullptr && this->vulNames_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->type_ == nullptr && this->uuids_ == nullptr && this->vulNames_ == nullptr; };
     // info Field Functions 
     bool hasInfo() const { return this->info_ != nullptr;};
     void deleteInfo() { this->info_ = nullptr;};
     inline string getInfo() const { DARABONBA_PTR_GET_DEFAULT(info_, "") };
     inline CheckTrialFixCountRequest& setInfo(string info) { DARABONBA_PTR_SET_VALUE(info_, info) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CheckTrialFixCountRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // type Field Functions 
@@ -71,31 +80,29 @@ namespace Models
 
 
   protected:
-    // The information about the vulnerability. The value of this parameter is in the JSON format and contains the following fields:
+    // The information about the vulnerability to be handled. This parameter is in JSON format and contains the following fields:
     // 
-    // *   **name**: the name of the vulnerability.
+    // - **name**: The name of the vulnerability.
+    // - **uuid**: The UUID of the server where the vulnerability exists.
+    // - **tag**: The tag of the vulnerability. Valid values:
+    //     - **oval**: Linux software vulnerability
+    //     - **system**: Windows system vulnerability
+    //     - **cms**: Web-CMS vulnerability
     // 
-    // *   **uuid**: the UUID of the server on which the vulnerability is detected.
-    // 
-    // *   **tag**: the tag that is added to the vulnerability. Valid values:
-    // 
-    //     *   **oval**: Linux software vulnerability.
-    //     *   **system**: Windows system vulnerability.
-    //     *   **cms**: Web-CMS vulnerability.
-    // 
-    // >  You must specify a value for Info or values for VulNames and Uuids to identify a vulnerability.
+    // > Pass this parameter by using Info or by using a combination of VulNames and Uuids.
     shared_ptr<string> info_ {};
-    // The type of the vulnerability that you want to fix. Valid values:
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The type of the vulnerability to be fixed. Valid values:
     // 
-    // *   **cve**: Linux software vulnerability.
-    // *   **sys**: Windows system vulnerability.
-    // *   **cms**: Web-CMS vulnerability.
+    // - **cve**: Linux vulnerability
+    // - **sys**: Windows vulnerability
+    // - **cms**: Web-CMS vulnerability
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};
-    // The UUIDs of the servers.
+    // The list of server UUIDs.
     shared_ptr<vector<string>> uuids_ {};
-    // The names of the vulnerabilities.
+    // The list of vulnerability names.
     shared_ptr<vector<string>> vulNames_ {};
   };
 

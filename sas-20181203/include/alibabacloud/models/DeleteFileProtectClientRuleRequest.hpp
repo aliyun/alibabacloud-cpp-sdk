@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(FileName, fileName_);
       DARABONBA_PTR_TO_JSON(IdList, idList_);
       DARABONBA_PTR_TO_JSON(Platform, platform_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleAction, ruleAction_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
       DARABONBA_PTR_TO_JSON(SelectAll, selectAll_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(FileName, fileName_);
       DARABONBA_PTR_FROM_JSON(IdList, idList_);
       DARABONBA_PTR_FROM_JSON(Platform, platform_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleAction, ruleAction_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
       DARABONBA_PTR_FROM_JSON(SelectAll, selectAll_);
@@ -45,8 +47,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->alertLevel_ == nullptr
-        && this->excludeIdList_ == nullptr && this->fileName_ == nullptr && this->idList_ == nullptr && this->platform_ == nullptr && this->ruleAction_ == nullptr
-        && this->ruleName_ == nullptr && this->selectAll_ == nullptr; };
+        && this->excludeIdList_ == nullptr && this->fileName_ == nullptr && this->idList_ == nullptr && this->platform_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->ruleAction_ == nullptr && this->ruleName_ == nullptr && this->selectAll_ == nullptr; };
     // alertLevel Field Functions 
     bool hasAlertLevel() const { return this->alertLevel_ != nullptr;};
     void deleteAlertLevel() { this->alertLevel_ = nullptr;};
@@ -84,6 +86,13 @@ namespace Models
     void deletePlatform() { this->platform_ = nullptr;};
     inline string getPlatform() const { DARABONBA_PTR_GET_DEFAULT(platform_, "") };
     inline DeleteFileProtectClientRuleRequest& setPlatform(string platform) { DARABONBA_PTR_SET_VALUE(platform_, platform) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DeleteFileProtectClientRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // ruleAction Field Functions 
@@ -126,6 +135,7 @@ namespace Models
     // - **windows**: Windows
     // - **linux**: Linux
     shared_ptr<string> platform_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The action to be performed by the policy. Valid values:
     // 
     // - **monitor**: alert

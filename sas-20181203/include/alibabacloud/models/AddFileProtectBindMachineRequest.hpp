@@ -17,11 +17,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AlertUuids, alertUuids_);
       DARABONBA_PTR_TO_JSON(BlockUuids, blockUuids_);
       DARABONBA_PTR_TO_JSON(NoneUuids, noneUuids_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, AddFileProtectBindMachineRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AlertUuids, alertUuids_);
       DARABONBA_PTR_FROM_JSON(BlockUuids, blockUuids_);
       DARABONBA_PTR_FROM_JSON(NoneUuids, noneUuids_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     AddFileProtectBindMachineRequest() = default ;
     AddFileProtectBindMachineRequest(const AddFileProtectBindMachineRequest &) = default ;
@@ -35,7 +37,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->alertUuids_ == nullptr
-        && this->blockUuids_ == nullptr && this->noneUuids_ == nullptr; };
+        && this->blockUuids_ == nullptr && this->noneUuids_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // alertUuids Field Functions 
     bool hasAlertUuids() const { return this->alertUuids_ != nullptr;};
     void deleteAlertUuids() { this->alertUuids_ = nullptr;};
@@ -63,6 +65,13 @@ namespace Models
     inline AddFileProtectBindMachineRequest& setNoneUuids(vector<string> && noneUuids) { DARABONBA_PTR_SET_RVALUE(noneUuids_, noneUuids) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline AddFileProtectBindMachineRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The list of servers for which the alert protection level is enabled.
     shared_ptr<vector<string>> alertUuids_ {};
@@ -70,6 +79,7 @@ namespace Models
     shared_ptr<vector<string>> blockUuids_ {};
     // The list of servers for which the file protection feature is disabled.
     shared_ptr<vector<string>> noneUuids_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

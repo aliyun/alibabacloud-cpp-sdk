@@ -29,6 +29,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(LastModifiedStartTime, lastModifiedStartTime_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(RealTimeIncr, realTimeIncr_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ScanDayList, scanDayList_);
       DARABONBA_PTR_TO_JSON(Source, source_);
       DARABONBA_PTR_TO_JSON(StartTime, startTime_);
@@ -49,6 +50,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(LastModifiedStartTime, lastModifiedStartTime_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(RealTimeIncr, realTimeIncr_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ScanDayList, scanDayList_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
       DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
@@ -67,8 +69,8 @@ namespace Models
     virtual bool empty() const override { return this->allKeyPrefix_ == nullptr
         && this->autoAdd_ == nullptr && this->bucketNameList_ == nullptr && this->clientToken_ == nullptr && this->decompressMaxFileCount_ == nullptr && this->decompressMaxLayer_ == nullptr
         && this->decryptionList_ == nullptr && this->dryRun_ == nullptr && this->enable_ == nullptr && this->endTime_ == nullptr && this->keyPrefixList_ == nullptr
-        && this->keySuffixList_ == nullptr && this->lastModifiedStartTime_ == nullptr && this->name_ == nullptr && this->realTimeIncr_ == nullptr && this->scanDayList_ == nullptr
-        && this->source_ == nullptr && this->startTime_ == nullptr; };
+        && this->keySuffixList_ == nullptr && this->lastModifiedStartTime_ == nullptr && this->name_ == nullptr && this->realTimeIncr_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->scanDayList_ == nullptr && this->source_ == nullptr && this->startTime_ == nullptr; };
     // allKeyPrefix Field Functions 
     bool hasAllKeyPrefix() const { return this->allKeyPrefix_ != nullptr;};
     void deleteAllKeyPrefix() { this->allKeyPrefix_ = nullptr;};
@@ -182,6 +184,13 @@ namespace Models
     inline CreateOssScanConfigRequest& setRealTimeIncr(bool realTimeIncr) { DARABONBA_PTR_SET_VALUE(realTimeIncr_, realTimeIncr) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateOssScanConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // scanDayList Field Functions 
     bool hasScanDayList() const { return this->scanDayList_ != nullptr;};
     void deleteScanDayList() { this->scanDayList_ = nullptr;};
@@ -243,6 +252,7 @@ namespace Models
     shared_ptr<string> name_ {};
     // Specifies whether to enable real-time incremental scanning. If this parameter is set to true, the ScanDayList, StartTime, and EndTime parameters do not take effect.
     shared_ptr<bool> realTimeIncr_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The days of the week when the scan is performed, represented by numbers.
     shared_ptr<vector<int32_t>> scanDayList_ {};
     // The source service. Valid values:

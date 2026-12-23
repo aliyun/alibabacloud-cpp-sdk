@@ -81,16 +81,14 @@ namespace Models
 
 
     protected:
-      // The number of days before hosts whose provider cannot be identified are automatically cleaned after they enter the offline state. Valid value: an integer that ranges from 1 to 30.
+      // The number of days an external host can remain offline before it is automatically cleaned up. Valid values: integers from 1 to 30.
       shared_ptr<int32_t> cleanDays_ {};
-      // Indicates whether the configuration takes effect. Valid values:
-      // 
-      // *   **0**: The configuration does not take effect.
-      // *   **1**: The configuration takes effect.
+      // Indicates whether the configuration is effective. Valid values:
+      // - **0**: invalid
+      // - **1**: valid
       shared_ptr<int32_t> status_ {};
-      // The type of hosts that are cleaned.
-      // 
-      // *   The value is set to **1**, which indicates hosts whose provider cannot be identified.
+      // The type of host to clean up. Valid values:
+      // - **1**: external host
       shared_ptr<int32_t> type_ {};
     };
 
@@ -122,9 +120,9 @@ namespace Models
   protected:
     // The number of cleanup configurations.
     shared_ptr<int32_t> count_ {};
-    // The asset cleanup configurations.
+    // The list of host cleanup configurations.
     shared_ptr<vector<ListAssetCleanConfigResponseBody::Data>> data_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

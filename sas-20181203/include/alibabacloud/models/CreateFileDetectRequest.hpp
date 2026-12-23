@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DownloadUrl, downloadUrl_);
       DARABONBA_PTR_TO_JSON(HashKey, hashKey_);
       DARABONBA_PTR_TO_JSON(OssKey, ossKey_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DownloadUrl, downloadUrl_);
       DARABONBA_PTR_FROM_JSON(HashKey, hashKey_);
       DARABONBA_PTR_FROM_JSON(OssKey, ossKey_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
@@ -45,7 +47,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->decompress_ == nullptr
         && this->decompressMaxFileCount_ == nullptr && this->decompressMaxLayer_ == nullptr && this->downloadUrl_ == nullptr && this->hashKey_ == nullptr && this->ossKey_ == nullptr
-        && this->sourceIp_ == nullptr && this->type_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->sourceIp_ == nullptr && this->type_ == nullptr; };
     // decompress Field Functions 
     bool hasDecompress() const { return this->decompress_ != nullptr;};
     void deleteDecompress() { this->decompress_ = nullptr;};
@@ -88,6 +90,13 @@ namespace Models
     inline CreateFileDetectRequest& setOssKey(string ossKey) { DARABONBA_PTR_SET_VALUE(ossKey_, ossKey) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateFileDetectRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // sourceIp Field Functions 
     bool hasSourceIp() const { return this->sourceIp_ != nullptr;};
     void deleteSourceIp() { this->sourceIp_ = nullptr;};
@@ -125,6 +134,7 @@ namespace Models
     // 
     // Note: If Type is set to 0 and DownloadUrl is not provided, this parameter is required and must be obtained by calling the CreateFileDetectUploadUrl operation.
     shared_ptr<string> ossKey_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The IP address of the access source.
     shared_ptr<string> sourceIp_ {};
     // The type of the file to be detected. Valid values:

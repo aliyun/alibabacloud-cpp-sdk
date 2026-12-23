@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(FromEcs, fromEcs_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(RequestForm, requestFormShrink_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TryType, tryType_);
       DARABONBA_PTR_TO_JSON(TryVersion, tryVersion_);
     };
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(FromEcs, fromEcs_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(RequestForm, requestFormShrink_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TryType, tryType_);
       DARABONBA_PTR_FROM_JSON(TryVersion, tryVersion_);
     };
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clientToken_ == nullptr
-        && this->dryRun_ == nullptr && this->fromEcs_ == nullptr && this->lang_ == nullptr && this->requestFormShrink_ == nullptr && this->tryType_ == nullptr
-        && this->tryVersion_ == nullptr; };
+        && this->dryRun_ == nullptr && this->fromEcs_ == nullptr && this->lang_ == nullptr && this->requestFormShrink_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->tryType_ == nullptr && this->tryVersion_ == nullptr; };
     // clientToken Field Functions 
     bool hasClientToken() const { return this->clientToken_ != nullptr;};
     void deleteClientToken() { this->clientToken_ = nullptr;};
@@ -79,6 +81,13 @@ namespace Models
     inline CreateSasTrialShrinkRequest& setRequestFormShrink(string requestFormShrink) { DARABONBA_PTR_SET_VALUE(requestFormShrink_, requestFormShrink) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline CreateSasTrialShrinkRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // tryType Field Functions 
     bool hasTryType() const { return this->tryType_ != nullptr;};
     void deleteTryType() { this->tryType_ = nullptr;};
@@ -108,6 +117,7 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The reason for applying for the trial. You must specify a reason for a second trial.
     shared_ptr<string> requestFormShrink_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The trial type. Valid values:
     // - **0**: Trial not allowed.
     // - **1**: First trial.

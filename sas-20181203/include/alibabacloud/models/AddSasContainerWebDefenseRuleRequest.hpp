@@ -15,10 +15,12 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const AddSasContainerWebDefenseRuleRequest& obj) { 
       DARABONBA_PTR_TO_JSON(PathConfDTOList, pathConfDTOList_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
     };
     friend void from_json(const Darabonba::Json& j, AddSasContainerWebDefenseRuleRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(PathConfDTOList, pathConfDTOList_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
     };
     AddSasContainerWebDefenseRuleRequest() = default ;
@@ -147,40 +149,38 @@ namespace Models
     protected:
       // The backup path.
       shared_ptr<string> backupPath_ {};
-      // The prevention mode. Valid values:
-      // 
-      // *   **block**
-      // *   **audit**
+      // The action to perform. Valid values:
+      // - **block**: Block.
+      // - **audit**: Alert.
       shared_ptr<string> defenseMode_ {};
-      // The path that you want to protect.
+      // The defense path.
       // 
       // This parameter is required.
       shared_ptr<string> defensePath_ {};
-      // The file that you want to exclude.
+      // The excluded files.
       shared_ptr<string> excludeFile_ {};
-      // The path to the file that you want to exclude.
+      // The excluded file path.
       shared_ptr<string> excludeFilePath_ {};
-      // The type of the file that you want to exclude.
+      // The excluded file type.
       shared_ptr<string> excludeFileType_ {};
-      // The protecion mode. Valid values:
-      // 
-      // *   **0**: basic mode (whitelist)
-      // *   **1**: complex mode (blacklist)
+      // Defense mode. Valid values:
+      // - **0**: Basic pattern (whitelist).
+      // - **1**: Complex pattern (blacklist).
       // 
       // This parameter is required.
       shared_ptr<int32_t> guardType_ {};
-      // The file that you want to include.
+      // The included files.
       shared_ptr<string> includeFile_ {};
-      // The type of the file that you want to include.
+      // The included file type.
       shared_ptr<string> includeFileType_ {};
-      // The processes that you want to add to the whitelist.
+      // The list of whitelisted processes.
       // 
       // This parameter is required.
       shared_ptr<vector<string>> processPathList_ {};
     };
 
     virtual bool empty() const override { return this->pathConfDTOList_ == nullptr
-        && this->ruleName_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->ruleName_ == nullptr; };
     // pathConfDTOList Field Functions 
     bool hasPathConfDTOList() const { return this->pathConfDTOList_ != nullptr;};
     void deletePathConfDTOList() { this->pathConfDTOList_ = nullptr;};
@@ -188,6 +188,13 @@ namespace Models
     inline vector<AddSasContainerWebDefenseRuleRequest::PathConfDTOList> getPathConfDTOList() { DARABONBA_PTR_GET(pathConfDTOList_, vector<AddSasContainerWebDefenseRuleRequest::PathConfDTOList>) };
     inline AddSasContainerWebDefenseRuleRequest& setPathConfDTOList(const vector<AddSasContainerWebDefenseRuleRequest::PathConfDTOList> & pathConfDTOList) { DARABONBA_PTR_SET_VALUE(pathConfDTOList_, pathConfDTOList) };
     inline AddSasContainerWebDefenseRuleRequest& setPathConfDTOList(vector<AddSasContainerWebDefenseRuleRequest::PathConfDTOList> && pathConfDTOList) { DARABONBA_PTR_SET_RVALUE(pathConfDTOList_, pathConfDTOList) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline AddSasContainerWebDefenseRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // ruleName Field Functions 
@@ -198,8 +205,9 @@ namespace Models
 
 
   protected:
-    // The paths that you want to protect.
+    // The list of defense paths for the rule.
     shared_ptr<vector<AddSasContainerWebDefenseRuleRequest::PathConfDTOList>> pathConfDTOList_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The name of the rule.
     shared_ptr<string> ruleName_ {};
   };

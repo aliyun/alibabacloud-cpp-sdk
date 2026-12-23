@@ -222,45 +222,45 @@ namespace Models
     protected:
       // The blacklist.
       shared_ptr<string> blackList_ {};
-      // The domain name of the image repository.
+      // The domain name of the repository.
       shared_ptr<string> domainName_ {};
-      // The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.
+      // The time when the repository was created. The time is in the yyyy-MM-dd HH:mm:ss format.
       shared_ptr<string> gmtCreate_ {};
-      // The update time. The time is in the yyyy-MM-dd HH:mm:ss format.
+      // The time when the repository was updated. The time is in the yyyy-MM-dd HH:mm:ss format.
       shared_ptr<string> gmtModified_ {};
-      // The ID of the image repository.
+      // The unique ID.
       shared_ptr<int64_t> id_ {};
       // The network type. Valid values:
       // 
-      // *   **1**: Internet
-      // *   **2**: VPC
+      // - **1**: Internet.
+      // - **2**: VPC.
       shared_ptr<int32_t> netType_ {};
       // The password.
       shared_ptr<string> password_ {};
-      // The number of days during which assets can be retained.
+      // The retention period of the asset in days.
       shared_ptr<int32_t> persistenceDay_ {};
-      // The type of the protocol. Valid values:
+      // The protocol type. Valid values:
       // 
-      // *   **1**: HTTP
-      // *   **2**: HTTPS
+      // - **1**: HTTP.
+      // - **2**: HTTPS.
       shared_ptr<int32_t> protocolType_ {};
-      // The region ID of the image repository.
+      // The region ID of the repository.
       shared_ptr<string> regionId_ {};
-      // The IP address of the image repository.
+      // The IP address of the repository.
       shared_ptr<string> registryHostIp_ {};
       // The alias of the image repository.
       shared_ptr<string> registryName_ {};
       // The type of the image repository. Valid values:
       // 
-      // *   **CI/CD**: Jenkins
+      // - **CI/CD**: Jenkins environment.
       shared_ptr<string> registryType_ {};
       // The authentication token of the user.
       shared_ptr<string> token_ {};
-      // The number of images that can be scanned per hour.
+      // The number of scan tasks per hour.
       shared_ptr<int32_t> transPerHour_ {};
       // The username.
       shared_ptr<string> userName_ {};
-      // The ID of the VPC.
+      // The instance ID of the VPC.
       shared_ptr<string> vpcId_ {};
       // The whitelist.
       shared_ptr<string> whiteList_ {};
@@ -299,13 +299,13 @@ namespace Models
 
 
   protected:
-    // The result of creating the image repository.
+    // The repository creation result.
     shared_ptr<CreateJenkinsImageRegistryResponseBody::Data> data_ {};
-    // The HTTP status code returned.
+    // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The time consumed. Unit: seconds.
+    // The time taken to create the repository, in seconds.
     shared_ptr<int64_t> timeCost_ {};
   };
 

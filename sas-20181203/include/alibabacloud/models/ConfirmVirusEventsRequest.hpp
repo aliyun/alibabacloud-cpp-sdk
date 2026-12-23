@@ -16,11 +16,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(OperationAll, operationAll_);
       DARABONBA_PTR_TO_JSON(OperationCode, operationCode_);
       DARABONBA_PTR_TO_JSON(OperationRange, operationRange_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, ConfirmVirusEventsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(OperationAll, operationAll_);
       DARABONBA_PTR_FROM_JSON(OperationCode, operationCode_);
       DARABONBA_PTR_FROM_JSON(OperationRange, operationRange_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     ConfirmVirusEventsRequest() = default ;
     ConfirmVirusEventsRequest(const ConfirmVirusEventsRequest &) = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->operationAll_ == nullptr
-        && this->operationCode_ == nullptr && this->operationRange_ == nullptr; };
+        && this->operationCode_ == nullptr && this->operationRange_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // operationAll Field Functions 
     bool hasOperationAll() const { return this->operationAll_ != nullptr;};
     void deleteOperationAll() { this->operationAll_ = nullptr;};
@@ -56,6 +58,13 @@ namespace Models
     inline ConfirmVirusEventsRequest& setOperationRange(string operationRange) { DARABONBA_PTR_SET_VALUE(operationRange_, operationRange) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ConfirmVirusEventsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // Specifies whether to handle all alerts. Valid values:
     // - **1**: Yes.
@@ -74,6 +83,7 @@ namespace Models
     shared_ptr<string> operationCode_ {};
     // The scope of the trojan scan alert handling. This parameter is required when OperationAll is set to 0. This parameter is ignored when OperationAll is set to 1.
     shared_ptr<string> operationRange_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

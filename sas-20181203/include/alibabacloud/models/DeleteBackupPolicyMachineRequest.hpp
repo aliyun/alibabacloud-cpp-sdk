@@ -16,12 +16,14 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const DeleteBackupPolicyMachineRequest& obj) { 
       DARABONBA_PTR_TO_JSON(PolicyId, policyId_);
       DARABONBA_PTR_TO_JSON(PolicyVersion, policyVersion_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
       DARABONBA_PTR_TO_JSON(UuidList, uuidList_);
     };
     friend void from_json(const Darabonba::Json& j, DeleteBackupPolicyMachineRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(PolicyId, policyId_);
       DARABONBA_PTR_FROM_JSON(PolicyVersion, policyVersion_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
       DARABONBA_PTR_FROM_JSON(UuidList, uuidList_);
     };
@@ -37,7 +39,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->policyId_ == nullptr
-        && this->policyVersion_ == nullptr && this->uuid_ == nullptr && this->uuidList_ == nullptr; };
+        && this->policyVersion_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->uuid_ == nullptr && this->uuidList_ == nullptr; };
     // policyId Field Functions 
     bool hasPolicyId() const { return this->policyId_ != nullptr;};
     void deletePolicyId() { this->policyId_ = nullptr;};
@@ -50,6 +52,13 @@ namespace Models
     void deletePolicyVersion() { this->policyVersion_ = nullptr;};
     inline string getPolicyVersion() const { DARABONBA_PTR_GET_DEFAULT(policyVersion_, "") };
     inline DeleteBackupPolicyMachineRequest& setPolicyVersion(string policyVersion) { DARABONBA_PTR_SET_VALUE(policyVersion_, policyVersion) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DeleteBackupPolicyMachineRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // uuid Field Functions 
@@ -69,28 +78,26 @@ namespace Models
 
 
   protected:
-    // The ID of the anti-ransomware policy.
-    // 
-    // > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to query the IDs of anti-ransomware policies.
+    // The ID of the anti-ransomware backup policy.
+    // > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> policyId_ {};
-    // The version of the anti-ransomware policy. Valid values:
-    // 
-    // *   **1.0.0**
-    // *   **2.0.0**
-    // 
-    // >  You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to query the versions of anti-ransomware policies.
+    // The version of the policy. Valid values:
+    // - **1.0.0**
+    // - **2.0.0**
+    // > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> policyVersion_ {};
-    // The UUID of the server to which the anti-ransomware policy is applied.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The UUID of the server protected by the anti-ransomware backup policy.
     // 
-    // > You must specify at least one of the `UuidList` and `Uuid` parameters.
+    // > Either UuidList or UUID must be specified.
     shared_ptr<string> uuid_ {};
-    // The UUIDs of the servers to which the anti-ransomware policy is applied.
+    // The list of UUIDs of the servers protected by the anti-ransomware backup policy.
     // 
-    // > You must specify at least one of the `UuidList` and `Uuid` parameters.
+    // > Either UuidList or UUID must be specified.
     shared_ptr<vector<string>> uuidList_ {};
   };
 

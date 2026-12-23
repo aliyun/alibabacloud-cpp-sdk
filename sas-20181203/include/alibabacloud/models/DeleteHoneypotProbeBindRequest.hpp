@@ -16,11 +16,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(BindId, bindId_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(ProbeId, probeId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, DeleteHoneypotProbeBindRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(BindId, bindId_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(ProbeId, probeId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     DeleteHoneypotProbeBindRequest() = default ;
     DeleteHoneypotProbeBindRequest(const DeleteHoneypotProbeBindRequest &) = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->bindId_ == nullptr
-        && this->lang_ == nullptr && this->probeId_ == nullptr; };
+        && this->lang_ == nullptr && this->probeId_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // bindId Field Functions 
     bool hasBindId() const { return this->bindId_ != nullptr;};
     void deleteBindId() { this->bindId_ = nullptr;};
@@ -56,6 +58,13 @@ namespace Models
     inline DeleteHoneypotProbeBindRequest& setProbeId(string probeId) { DARABONBA_PTR_SET_VALUE(probeId_, probeId) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DeleteHoneypotProbeBindRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The unique ID of the service binding record.
     shared_ptr<string> bindId_ {};
@@ -65,6 +74,7 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The probe ID. >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
     shared_ptr<string> probeId_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

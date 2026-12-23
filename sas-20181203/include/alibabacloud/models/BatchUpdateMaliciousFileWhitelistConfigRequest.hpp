@@ -15,9 +15,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const BatchUpdateMaliciousFileWhitelistConfigRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ConfigList, configList_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, BatchUpdateMaliciousFileWhitelistConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ConfigList, configList_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     BatchUpdateMaliciousFileWhitelistConfigRequest() = default ;
     BatchUpdateMaliciousFileWhitelistConfigRequest(const BatchUpdateMaliciousFileWhitelistConfigRequest &) = default ;
@@ -126,29 +128,30 @@ namespace Models
       // The ID of the whitelist rule for sensitive file alerts in agentless detection. This parameter is optional. If you do not specify this parameter, a new rule is created. You can call the [ListMaliciousFileWhitelistConfigs](~~ListMaliciousFileWhitelistConfigs~~) operation to obtain the ID of the whitelist rule for sensitive files.
       shared_ptr<int64_t> configId_ {};
       // The alerting name. Valid values:
-      // - **ALL**: all Alarm Metrics.
+      // - **ALL**: All Alarm Metrics.
       shared_ptr<string> eventName_ {};
-      // The field used to determine the whitelist for sensitive file alerts.
+      // The field used for whitelist determination in sensitive file alerts.
       shared_ptr<string> field_ {};
       // The expected field value to be whitelisted.
       shared_ptr<string> fieldValue_ {};
-      // The operator used to evaluate the rule. Valid values:
-      // - strEqual: equal to.
+      // The operator used for rule determination. Valid values:
+      // - strEqual: String equality.
       shared_ptr<string> operator_ {};
       // The business source. Valid values:
-      // - agentless: agentless detection.
+      // - agentless: Agentless detection.
       shared_ptr<string> source_ {};
       // The type of the target to which the rule applies. Valid values:
-      // - ALL: all assets.
-      // - SELECTION_KEY: assets selected by using the asset selection component.
+      // - ALL: All assets.
+      // - SELECTION_KEY: Assets selected by using the asset selection component.
       shared_ptr<string> targetType_ {};
-      // The scope of the target to which the rule applies. Valid values:
-      // - ALL: all assets.
-      // - Other values: the key of the asset scope selected by using the asset selection component.
+      // The target scope to which the rule applies. Valid values:
+      // - ALL: All assets.
+      // - Other values: The key of the asset scope selected by using the asset selection component.
       shared_ptr<string> targetValue_ {};
     };
 
-    virtual bool empty() const override { return this->configList_ == nullptr; };
+    virtual bool empty() const override { return this->configList_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // configList Field Functions 
     bool hasConfigList() const { return this->configList_ != nullptr;};
     void deleteConfigList() { this->configList_ = nullptr;};
@@ -158,9 +161,19 @@ namespace Models
     inline BatchUpdateMaliciousFileWhitelistConfigRequest& setConfigList(vector<BatchUpdateMaliciousFileWhitelistConfigRequest::ConfigList> && configList) { DARABONBA_PTR_SET_RVALUE(configList_, configList) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline BatchUpdateMaliciousFileWhitelistConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The list of whitelist rules for sensitive file alerts in agentless detection.
     shared_ptr<vector<BatchUpdateMaliciousFileWhitelistConfigRequest::ConfigList>> configList_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models
