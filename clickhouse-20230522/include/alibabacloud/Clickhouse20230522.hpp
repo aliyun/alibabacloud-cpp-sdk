@@ -142,11 +142,11 @@ namespace Clickhouse20230522
       /**
        * @summary Creates a Langfuse instance.
        *
-       * @param request CreateLangfuseInstanceRequest
+       * @param tmpReq CreateLangfuseInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return CreateLangfuseInstanceResponse
        */
-      Models::CreateLangfuseInstanceResponse createLangfuseInstanceWithOptions(const Models::CreateLangfuseInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::CreateLangfuseInstanceResponse createLangfuseInstanceWithOptions(const Models::CreateLangfuseInstanceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
        * @summary Creates a Langfuse instance.
@@ -701,7 +701,7 @@ namespace Clickhouse20230522
       Models::DescribeLangfuseProjectsResponse describeLangfuseProjects(const Models::DescribeLangfuseProjectsRequest &request);
 
       /**
-       * @summary Queries the SSO logon configuration of a Langfuse instance.
+       * @summary Queries the SSO logon configuration information of a Langfuse instance.
        *
        * @param request DescribeLangfuseSSOSettingsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -710,7 +710,7 @@ namespace Clickhouse20230522
       Models::DescribeLangfuseSSOSettingsResponse describeLangfuseSSOSettingsWithOptions(const Models::DescribeLangfuseSSOSettingsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the SSO logon configuration of a Langfuse instance.
+       * @summary Queries the SSO logon configuration information of a Langfuse instance.
        *
        * @param request DescribeLangfuseSSOSettingsRequest
        * @return DescribeLangfuseSSOSettingsResponse
@@ -1089,7 +1089,7 @@ namespace Clickhouse20230522
       Models::ModifyDBInstanceConnectionStringResponse modifyDBInstanceConnectionString(const Models::ModifyDBInstanceConnectionStringRequest &request);
 
       /**
-       * @summary Updates the logon configuration of a Langfuse instance.
+       * @summary Modifies the logon configuration of a Langfuse instance.
        *
        * @param request ModifyLangfuseLoginSettingsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1098,7 +1098,7 @@ namespace Clickhouse20230522
       Models::ModifyLangfuseLoginSettingsResponse modifyLangfuseLoginSettingsWithOptions(const Models::ModifyLangfuseLoginSettingsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the logon configuration of a Langfuse instance.
+       * @summary Modifies the logon configuration of a Langfuse instance.
        *
        * @param request ModifyLangfuseLoginSettingsRequest
        * @return ModifyLangfuseLoginSettingsResponse

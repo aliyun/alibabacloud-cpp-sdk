@@ -238,9 +238,9 @@ namespace Models
       protected:
         // Indicates whether accounts registered with the same email address through different methods can be merged into a single account.
         shared_ptr<string> authAllowAccountLinking_ {};
-        // The authentication check parameters of the SSO configuration. Valid values: pkce, state, nonce, and none. Separate multiple parameters with commas (,).
+        // The authentication check parameter of the SSO configuration. Valid values: pkce, state, nonce, and none. Separate multiple values with commas (,).
         shared_ptr<string> authChecks_ {};
-        // The email domain names that require SSO logon. Separate multiple domain names with commas (,).
+        // The email address domains that require SSO logon. Separate multiple domains with commas (,).
         shared_ptr<string> authDomainsWithSSOEnforcement_ {};
         // The SSO authentication type. Valid values:
         // - **OIDC**
@@ -252,23 +252,23 @@ namespace Models
         shared_ptr<string> clientAuthMethod_ {};
         // The Client ID parameter of the SSO configuration.
         shared_ptr<string> clientID_ {};
-        // The parameter in the SSO endpoint response used to retrieve the user\"s email address.
+        // The parameter in the response from the SSO endpoint used to retrieve the user\"s email address.
         shared_ptr<string> emailClaim_ {};
         // Indicates whether logon through this SSO configuration is enabled.
         shared_ptr<string> enableSSOAuth_ {};
-        // Indicates whether to use the ID token. This parameter must be set to true for OIDC SSO logon.
+        // Indicates whether the ID token is used. This parameter must be set to true for OIDC SSO logon.
         shared_ptr<string> idToken_ {};
         // The Issuer URL parameter of the SSO configuration.
         shared_ptr<string> issuer_ {};
-        // The parameter in the SSO endpoint response used to retrieve the username.
+        // The parameter in the response from the SSO endpoint used to retrieve the username.
         shared_ptr<string> nameClaim_ {};
-        // The scope parameter of the SSO configuration. Separate multiple parameters with spaces.
+        // The scope parameter of the SSO configuration. Separate multiple values with spaces.
         shared_ptr<string> scope_ {};
         // The ID of the SSO configuration.
         shared_ptr<string> ssoConfigId_ {};
         // The name of the SSO configuration. This name is displayed on the Langfuse UI logon page.
         shared_ptr<string> ssoConfigName_ {};
-        // The parameter in the SSO endpoint response used to retrieve the unique ID of the user.
+        // The parameter in the response from the SSO endpoint used to retrieve the unique ID of the user.
         shared_ptr<string> subClaim_ {};
         // The Token URL parameter of the SSO configuration.
         shared_ptr<string> tokenUrl_ {};

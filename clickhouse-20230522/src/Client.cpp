@@ -577,12 +577,18 @@ CreateEndpointResponse Client::createEndpoint(const CreateEndpointRequest &reque
 /**
  * @summary Creates a Langfuse instance.
  *
- * @param request CreateLangfuseInstanceRequest
+ * @param tmpReq CreateLangfuseInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return CreateLangfuseInstanceResponse
  */
-CreateLangfuseInstanceResponse Client::createLangfuseInstanceWithOptions(const CreateLangfuseInstanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+CreateLangfuseInstanceResponse Client::createLangfuseInstanceWithOptions(const CreateLangfuseInstanceRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateLangfuseInstanceShrinkRequest request = CreateLangfuseInstanceShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasMultiZone()) {
+    request.setMultiZoneShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getMultiZone(), "MultiZone", "json"));
+  }
+
   json query = {};
   if (!!request.hasClickHouseInstanceId()) {
     query["ClickHouseInstanceId"] = request.getClickHouseInstanceId();
@@ -594,6 +600,10 @@ CreateLangfuseInstanceResponse Client::createLangfuseInstanceWithOptions(const C
 
   if (!!request.hasClientToken()) {
     query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasMultiZoneShrink()) {
+    query["MultiZone"] = request.getMultiZoneShrink();
   }
 
   if (!!request.hasRegionId()) {
@@ -2315,7 +2325,7 @@ DescribeLangfuseProjectsResponse Client::describeLangfuseProjects(const Describe
 }
 
 /**
- * @summary Queries the SSO logon configuration of a Langfuse instance.
+ * @summary Queries the SSO logon configuration information of a Langfuse instance.
  *
  * @param request DescribeLangfuseSSOSettingsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2350,7 +2360,7 @@ DescribeLangfuseSSOSettingsResponse Client::describeLangfuseSSOSettingsWithOptio
 }
 
 /**
- * @summary Queries the SSO logon configuration of a Langfuse instance.
+ * @summary Queries the SSO logon configuration information of a Langfuse instance.
  *
  * @param request DescribeLangfuseSSOSettingsRequest
  * @return DescribeLangfuseSSOSettingsResponse
@@ -3557,7 +3567,7 @@ ModifyDBInstanceConnectionStringResponse Client::modifyDBInstanceConnectionStrin
 }
 
 /**
- * @summary Updates the logon configuration of a Langfuse instance.
+ * @summary Modifies the logon configuration of a Langfuse instance.
  *
  * @param request ModifyLangfuseLoginSettingsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3604,7 +3614,7 @@ ModifyLangfuseLoginSettingsResponse Client::modifyLangfuseLoginSettingsWithOptio
 }
 
 /**
- * @summary Updates the logon configuration of a Langfuse instance.
+ * @summary Modifies the logon configuration of a Langfuse instance.
  *
  * @param request ModifyLangfuseLoginSettingsRequest
  * @return ModifyLangfuseLoginSettingsResponse

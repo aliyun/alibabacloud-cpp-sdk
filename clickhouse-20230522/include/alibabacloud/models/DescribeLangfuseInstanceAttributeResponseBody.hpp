@@ -375,7 +375,7 @@ namespace Models
 
 
     protected:
-      // The name of the associated AI gateway instance, in the format of cgw- followed by 16 hexadecimal characters. This parameter is empty if no AI gateway is associated.
+      // The name of the associated AI gateway instance. The format is cgw- followed by 16 hexadecimal characters. If no AI gateway is associated, an empty value is returned.
       shared_ptr<string> aiGatewayInstanceName_ {};
       // The billing method.
       shared_ptr<string> chargeType_ {};
@@ -385,34 +385,38 @@ namespace Models
       shared_ptr<string> clickhouseInstanceId_ {};
       // The type of the ApsaraDB for ClickHouse instance used by Langfuse, such as Enterprise Edition or Community Edition.
       shared_ptr<string> clickhouseInstanceType_ {};
-      // The creation time of the cluster in the yyyy-MM-ddTHH:mm:ssZ format.
+      // The creation time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.
       shared_ptr<string> createTime_ {};
       // The cluster ID.
       shared_ptr<string> DBInstanceId_ {};
       // The zone deployment status of the cluster. Valid values:
-      // - single_az: The server is deployed in the primary zone specified by ZoneId.
-      // - multi_az: The server is deployed in multiple zones specified by MultiZones.
-      // The keeper is always deployed in multiple zones specified by MultiZones.
+      // 
+      // - single_az: The server is deployed to the primary zone specified by ZoneId.
+      // - multi_az: The server is deployed to multiple zones specified by MultiZones.
+      // 
+      // The keeper is always deployed to multiple zones specified by MultiZones.
       shared_ptr<string> deploySchema_ {};
       // The cluster description.
       shared_ptr<string> description_ {};
       // Specifies whether registration through the Langfuse UI is disabled. Valid values:
       // - true: Registration is disabled.
       // - false: Registration is allowed.
-      // Default value: false.
+      // If this parameter is not specified, false is returned.
       shared_ptr<bool> disableSignup_ {};
-      // Specifies whether username and password logon is disabled. Valid values:
-      // - true: Disabled.
-      // - false: Allowed.
-      // Default value: false. If username and password logon is disabled, users can only log on through SSO.
+      // Specifies whether logon with a username and password is disabled. Valid values:
+      // - true: Logon with a username and password is disabled.
+      // - false: Logon with a username and password is allowed.
+      // If this parameter is not specified, false is returned. After logon with a username and password is disabled, users can only log on through SSO.
       shared_ptr<bool> disableUsernamePassword_ {};
       // The engine type.
       shared_ptr<string> engine_ {};
       // The DPI engine version.
       shared_ptr<string> engineVersion_ {};
-      // The expiration time of the cluster in the yyyy-MM-ddTHH:mm:ssZ format. This parameter is empty for pay-as-you-go clusters.
+      // The expiration time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.
+      // > For pay-as-you-go clusters, no expiration time is available and an empty value is returned.
       shared_ptr<string> expireTime_ {};
       // The instance class. Valid values:
+      // 
       // - enterprise: Enterprise Edition.
       shared_ptr<string> instanceClass_ {};
       // The latest minor engine version.
@@ -421,10 +425,10 @@ namespace Models
       shared_ptr<string> lockMode_ {};
       // The reason why the cluster is locked.
       shared_ptr<string> lockReason_ {};
-      // The type of the logon access endpoint, which determines whether the SSO callback base URL uses a public endpoint or a VPC internal endpoint. Valid values:
-      // - public: Public network.
-      // - vpc: VPC internal network.
-      // Default value: public.
+      // The type of the logon access endpoint, which determines whether the public endpoint or the VPC internal endpoint is used as the base URL for SSO callbacks. Valid values:
+      // - public: The public endpoint.
+      // - vpc: The VPC internal endpoint.
+      // If this parameter is not specified, public is returned.
       shared_ptr<string> loginEndpointType_ {};
       // The end time of the maintenance window.
       shared_ptr<string> maintainEndTime_ {};
@@ -440,7 +444,7 @@ namespace Models
       shared_ptr<string> resourceGroupId_ {};
       // The instance status.
       shared_ptr<string> status_ {};
-      // The scheduled switchover time for the upgrade last requested by calling UpgradeLangfuseMinorVersion, in the yyyy-MM-ddTHH:mm:ssZ format (UTC time). This parameter is empty if no upgrade is scheduled.
+      // The scheduled switchover time for the upgrade last requested by calling UpgradeLangfuseMinorVersion. Format: yyyy-MM-ddTHH:mm:ssZ (UTC). If no upgrade is scheduled, an empty value is returned.
       shared_ptr<string> upgradeSwitchTime_ {};
       // The vSwitch ID.
       shared_ptr<string> vSwitchId_ {};

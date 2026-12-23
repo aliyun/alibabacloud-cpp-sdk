@@ -26,6 +26,7 @@
 #include <alibabacloud/models/CreateEndpointResponseBody.hpp>
 #include <alibabacloud/models/CreateEndpointResponse.hpp>
 #include <alibabacloud/models/CreateLangfuseInstanceRequest.hpp>
+#include <alibabacloud/models/CreateLangfuseInstanceShrinkRequest.hpp>
 #include <alibabacloud/models/CreateLangfuseInstanceResponseBody.hpp>
 #include <alibabacloud/models/CreateLangfuseInstanceResponse.hpp>
 #include <alibabacloud/models/CreateLangfuseOrgRequest.hpp>
