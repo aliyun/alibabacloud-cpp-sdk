@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Limit, limit_);
       DARABONBA_PTR_TO_JSON(ModelIds, modelIds_);
       DARABONBA_PTR_TO_JSON(Month, month_);
+      DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_TO_JSON(Sources, sources_);
     };
     friend void from_json(const Darabonba::Json& j, ListAgentUsageConversationsRequest& obj) { 
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Limit, limit_);
       DARABONBA_PTR_FROM_JSON(ModelIds, modelIds_);
       DARABONBA_PTR_FROM_JSON(Month, month_);
+      DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_FROM_JSON(Sources, sources_);
     };
     ListAgentUsageConversationsRequest() = default ;
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->channelIds_ == nullptr
-        && this->cursor_ == nullptr && this->limit_ == nullptr && this->modelIds_ == nullptr && this->month_ == nullptr && this->sources_ == nullptr; };
+        && this->cursor_ == nullptr && this->limit_ == nullptr && this->modelIds_ == nullptr && this->month_ == nullptr && this->pageNumber_ == nullptr
+        && this->sources_ == nullptr; };
     // channelIds Field Functions 
     bool hasChannelIds() const { return this->channelIds_ != nullptr;};
     void deleteChannelIds() { this->channelIds_ = nullptr;};
@@ -76,6 +79,13 @@ namespace Models
     inline ListAgentUsageConversationsRequest& setMonth(string month) { DARABONBA_PTR_SET_VALUE(month_, month) };
 
 
+    // pageNumber Field Functions 
+    bool hasPageNumber() const { return this->pageNumber_ != nullptr;};
+    void deletePageNumber() { this->pageNumber_ = nullptr;};
+    inline int32_t getPageNumber() const { DARABONBA_PTR_GET_DEFAULT(pageNumber_, 0) };
+    inline ListAgentUsageConversationsRequest& setPageNumber(int32_t pageNumber) { DARABONBA_PTR_SET_VALUE(pageNumber_, pageNumber) };
+
+
     // sources Field Functions 
     bool hasSources() const { return this->sources_ != nullptr;};
     void deleteSources() { this->sources_ = nullptr;};
@@ -84,17 +94,19 @@ namespace Models
 
 
   protected:
-    // The UUIDs of the IM channels. Separate multiple values with commas. This parameter takes effect only when the IM source is selected.
+    // The UUIDs of the IM channels. Separate multiple UUIDs with commas (,). This parameter takes effect only when the IM source is selected.
     shared_ptr<string> channelIds_ {};
-    // The cursor returned by the previous query.
+    // The NextCursor returned by the previous query.
     shared_ptr<string> cursor_ {};
     // The number of entries per page. Valid values: 1 to 100. Default value: 50.
     shared_ptr<int32_t> limit_ {};
-    // The model IDs. Separate multiple values with commas. If a match is found, the total consumption of the session or message is displayed.
+    // The model IDs. Separate multiple IDs with commas (,). If a match is found, the total consumption of the session or message is displayed.
     shared_ptr<string> modelIds_ {};
     // The calendar month in the YYYY-MM format. If omitted, the current month is queried.
     shared_ptr<string> month_ {};
-    // The sources. Separate multiple values with commas. Valid values: chat, im, scheduled_task, and ai_post.
+    // The page number. Pages start from 1. Maximum value: 2147483647. If you specify this parameter, the corresponding page is directly queried. This parameter cannot be used together with a non-empty Cursor. If this parameter is omitted, cursor-based pagination is used.
+    shared_ptr<int32_t> pageNumber_ {};
+    // The sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas (,).
     shared_ptr<string> sources_ {};
   };
 

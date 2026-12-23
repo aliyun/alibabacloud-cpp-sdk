@@ -1634,7 +1634,7 @@ namespace RdsAi20250507
       Models::GetStandAloneReportsResponse getStandAloneReports(const Models::GetStandAloneReportsRequest &request);
 
       /**
-       * @summary Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.
+       * @summary Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.
        *
        * @param request ListAgentUsageConversationsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1643,7 +1643,7 @@ namespace RdsAi20250507
       Models::ListAgentUsageConversationsResponse listAgentUsageConversationsWithOptions(const Models::ListAgentUsageConversationsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.
+       * @summary Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.
        *
        * @param request ListAgentUsageConversationsRequest
        * @return ListAgentUsageConversationsResponse
@@ -2226,7 +2226,7 @@ namespace RdsAi20250507
       /**
        * @summary Modifies the SSL configuration of an RDS AI application instance.
        *
-       * @description ### Supported engine
+       * @description ### Supported engines
        * RDS PostgreSQL
        * ### Related documentation
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
@@ -2240,7 +2240,7 @@ namespace RdsAi20250507
       /**
        * @summary Modifies the SSL configuration of an RDS AI application instance.
        *
-       * @description ### Supported engine
+       * @description ### Supported engines
        * RDS PostgreSQL
        * ### Related documentation
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
@@ -2280,10 +2280,10 @@ namespace RdsAi20250507
       Models::ModifyInstanceStorageConfigResponse modifyInstanceStorageConfig(const Models::ModifyInstanceStorageConfigRequest &request);
 
       /**
-       * @summary Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.
+       * @summary Modifies the SSL configurations of multiple RDS AI application instances.
        *
        * @description ### Supported engines
-       * ApsaraDB RDS for PostgreSQL
+       * RDS PostgreSQL
        * ### Related documentation
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
        *
@@ -2294,10 +2294,10 @@ namespace RdsAi20250507
       Models::ModifyInstancesSSLResponse modifyInstancesSSLWithOptions(const Models::ModifyInstancesSSLRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.
+       * @summary Modifies the SSL configurations of multiple RDS AI application instances.
        *
        * @description ### Supported engines
-       * ApsaraDB RDS for PostgreSQL
+       * RDS PostgreSQL
        * ### Related documentation
        * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
        *

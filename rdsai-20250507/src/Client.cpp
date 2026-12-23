@@ -4605,7 +4605,7 @@ GetStandAloneReportsResponse Client::getStandAloneReports(const GetStandAloneRep
 }
 
 /**
- * @summary Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.
+ * @summary Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.
  *
  * @param request ListAgentUsageConversationsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4634,6 +4634,10 @@ ListAgentUsageConversationsResponse Client::listAgentUsageConversationsWithOptio
     query["Month"] = request.getMonth();
   }
 
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
   if (!!request.hasSources()) {
     query["Sources"] = request.getSources();
   }
@@ -4656,7 +4660,7 @@ ListAgentUsageConversationsResponse Client::listAgentUsageConversationsWithOptio
 }
 
 /**
- * @summary Performs a paged query with paging to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis records are aggregated each time you execute a node.
+ * @summary Queries the settled credit usage aggregated by session through paging. Inspection and alert analysis records are aggregated by each node execution.
  *
  * @param request ListAgentUsageConversationsRequest
  * @return ListAgentUsageConversationsResponse
@@ -6307,7 +6311,7 @@ ModifyInstanceRAGConfigResponse Client::modifyInstanceRAGConfig(const ModifyInst
 /**
  * @summary Modifies the SSL configuration of an RDS AI application instance.
  *
- * @description ### Supported engine
+ * @description ### Supported engines
  * RDS PostgreSQL
  * ### Related documentation
  * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
@@ -6367,7 +6371,7 @@ ModifyInstanceSSLResponse Client::modifyInstanceSSLWithOptions(const ModifyInsta
 /**
  * @summary Modifies the SSL configuration of an RDS AI application instance.
  *
- * @description ### Supported engine
+ * @description ### Supported engines
  * RDS PostgreSQL
  * ### Related documentation
  * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
@@ -6457,10 +6461,10 @@ ModifyInstanceStorageConfigResponse Client::modifyInstanceStorageConfig(const Mo
 }
 
 /**
- * @summary Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.
+ * @summary Modifies the SSL configurations of multiple RDS AI application instances.
  *
  * @description ### Supported engines
- * ApsaraDB RDS for PostgreSQL
+ * RDS PostgreSQL
  * ### Related documentation
  * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
  *
@@ -6519,10 +6523,10 @@ ModifyInstancesSSLResponse Client::modifyInstancesSSLWithOptions(const ModifyIns
 }
 
 /**
- * @summary Modifies the SSL configurations of multiple ApsaraDB RDS AI application instances in batches.
+ * @summary Modifies the SSL configurations of multiple RDS AI application instances.
  *
  * @description ### Supported engines
- * ApsaraDB RDS for PostgreSQL
+ * RDS PostgreSQL
  * ### Related documentation
  * [RDS Supabase](https://help.aliyun.com/document_detail/2938735.html)
  *
