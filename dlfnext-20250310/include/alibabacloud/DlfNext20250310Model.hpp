@@ -91,6 +91,8 @@
 #include <alibabacloud/models/AlterDatabaseRequest.hpp>
 #include <alibabacloud/models/AlterDatabaseResponseBody.hpp>
 #include <alibabacloud/models/AlterDatabaseResponse.hpp>
+#include <alibabacloud/models/AlterPartitionStorageRequest.hpp>
+#include <alibabacloud/models/AlterPartitionStorageResponse.hpp>
 #include <alibabacloud/models/AlterReceiverRequest.hpp>
 #include <alibabacloud/models/AlterReceiverResponse.hpp>
 #include <alibabacloud/models/AlterShareRequest.hpp>
@@ -103,6 +105,8 @@
 #include <alibabacloud/models/AlterTableResponse.hpp>
 #include <alibabacloud/models/AlterTableSchemaRequest.hpp>
 #include <alibabacloud/models/AlterTableSchemaResponse.hpp>
+#include <alibabacloud/models/AlterTableStorageRequest.hpp>
+#include <alibabacloud/models/AlterTableStorageResponse.hpp>
 #include <alibabacloud/models/BatchGrantPermissionsRequest.hpp>
 #include <alibabacloud/models/BatchGrantPermissionsResponseBody.hpp>
 #include <alibabacloud/models/BatchGrantPermissionsResponse.hpp>

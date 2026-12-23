@@ -48,9 +48,7 @@ namespace Models
 
 
   protected:
-    // The resource type.
     shared_ptr<string> resourceType_ {};
-    // The resource path.
     shared_ptr<string> uri_ {};
   };
 

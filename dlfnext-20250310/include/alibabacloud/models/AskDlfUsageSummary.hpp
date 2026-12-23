@@ -208,39 +208,39 @@ namespace Models
 
 
     protected:
-      // The number of cache creation input tokens, as a decimal integer string. This field can be empty if unknown.
+      // 缓存写入输入 Token，十进制整数字符串。未知时可为空。
       shared_ptr<string> cacheCreationTokens_ {};
-      // The cache mode.
+      // 缓存模式。
       shared_ptr<string> cacheMode_ {};
-      // The number of cache hit input tokens, as a decimal integer string. This field can be empty if unknown.
+      // 缓存命中输入 Token，十进制整数字符串。未知时可为空。
       shared_ptr<string> cachedTokens_ {};
-      // The calendar day in UTC+8 when grouped by day, in the YYYY-MM-DD format.
+      // 按日分组时返回 UTC+8 的自然日，格式为 YYYY-MM-DD。
       shared_ptr<string> date_ {};
-      // The deployment scope of Model Studio.
+      // 百炼部署范围。
       shared_ptr<string> deploymentScope_ {};
-      // The number of image input tokens, as a decimal integer string. This field can be empty if unknown.
+      // 图像输入 Token，十进制整数字符串。未知时可为空。
       shared_ptr<string> imageTokens_ {};
-      // The input volume range for a single call.
+      // 单次调用的输入量区间。
       shared_ptr<string> inputTier_ {};
-      // The total number of input tokens, as a decimal integer string. This field can be empty if unknown.
+      // 总输入 Token，十进制整数字符串。未知时可为空。
       shared_ptr<string> inputTokens_ {};
-      // The model name in the response. If omitted, the requested model name is used.
+      // 回包模型名，缺省时使用请求模型名。
       shared_ptr<string> model_ {};
-      // The number of output tokens, as a decimal integer string. This field can be empty if unknown.
+      // 输出 Token，十进制整数字符串。未知时可为空。
       shared_ptr<string> outputTokens_ {};
-      // The protocol used for the call.
+      // 调用协议。
       shared_ptr<string> protocol_ {};
-      // The region of the Model Studio service.
+      // 百炼服务地域。
       shared_ptr<string> providerRegion_ {};
-      // The number of regular input tokens, as a decimal integer string. This field can be empty if unknown.
+      // 普通输入 Token，十进制整数字符串，未知时可为空。
       shared_ptr<string> regularInputTokens_ {};
-      // The number of confirmed calls for this group, as a decimal integer string.
+      // 此分组的确认调用次数，十进制整数字符串。
       shared_ptr<string> requestCount_ {};
-      // The service source that uses Model Studio.
+      // 使用百炼的服务来源。
       shared_ptr<string> sourceSystem_ {};
-      // The number of text input tokens, as a decimal integer string. This field can be empty if unknown.
+      // 文本输入 Token，十进制整数字符串。未知时可为空。
       shared_ptr<string> textTokens_ {};
-      // The usage scenario returned when grouped by scenario, or UNCLASSIFIED if unclassified.
+      // 按场景分组时返回业务场景，未分类返回 UNCLASSIFIED。
       shared_ptr<string> usageScene_ {};
     };
 
@@ -263,11 +263,11 @@ namespace Models
 
 
   protected:
-    // The time of this query, in UNIX milliseconds.
+    // 本次查询时间，Unix 毫秒。
     // 
     // This parameter is required.
     shared_ptr<int64_t> dataAsOf_ {};
-    // The grouping details of the confirmed usage.
+    // 已确认用量的分组明细。
     // 
     // This parameter is required.
     shared_ptr<vector<AskDlfUsageSummary::Groups>> groups_ {};

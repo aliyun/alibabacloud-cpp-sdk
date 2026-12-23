@@ -189,39 +189,22 @@ namespace Models
 
 
   protected:
-    // The data catalog ID.
     shared_ptr<string> catalogId_ {};
-    // The number of files for which cache loading is completed.
     shared_ptr<int64_t> completedFiles_ {};
-    // The database name.
     shared_ptr<string> database_ {};
-    // The number of enumerated files.
     shared_ptr<int64_t> enumeratedFiles_ {};
-    // The file enumeration completion status.
     shared_ptr<bool> enumerationDone_ {};
-    // The additional parameters.
     shared_ptr<map<string, string>> extraOptions_ {};
-    // The number of files for which cache loading failed.
     shared_ptr<int64_t> failedFiles_ {};
-    // The most recent error message, which is empty when the task runs normally.
     shared_ptr<string> lastError_ {};
-    // The number of bytes loaded into the cache.
     shared_ptr<int64_t> loadedBytes_ {};
-    // The storage location.
     shared_ptr<string> path_ {};
-    // The start time of the task execution, in milliseconds.
     shared_ptr<int64_t> startedAt_ {};
-    // The task execution status.
     shared_ptr<string> status_ {};
-    // The table name.
     shared_ptr<string> table_ {};
-    // The task ID.
     shared_ptr<string> taskId_ {};
-    // The time when the task was updated, in milliseconds.
     shared_ptr<int64_t> taskUpdatedAt_ {};
-    // The total number of bytes.
     shared_ptr<int64_t> totalBytes_ {};
-    // The total number of files.
     shared_ptr<int64_t> totalFiles_ {};
   };
 

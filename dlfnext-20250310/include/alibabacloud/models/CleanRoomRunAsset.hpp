@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The asset version frozen at runtime.
+    // 运行启动时冻结的资产可见范围版本号。
     shared_ptr<int32_t> assetVersion_ {};
-    // The asset referenced at runtime, in the format of <participant alias>.<asset alias>.
+    // 资产引用名称，格式为 <参与方别名>.<资产别名>。
     shared_ptr<string> ref_ {};
-    // The Paimon snapshot ID frozen at runtime.
+    // 运行启动时冻结的源托管 Paimon 表快照 ID，确保整次运行读取一致的数据视图。
     shared_ptr<int64_t> snapshotId_ {};
   };
 

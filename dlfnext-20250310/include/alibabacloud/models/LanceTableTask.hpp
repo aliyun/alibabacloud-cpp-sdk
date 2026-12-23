@@ -170,35 +170,21 @@ namespace Models
 
 
   protected:
-    // The Lance branch name. It is empty for the main branch.
     shared_ptr<string> branch_ {};
-    // LANCE catalog ID
     shared_ptr<string> catalogId_ {};
-    // Specifies whether periodic small file compaction is enabled.
     shared_ptr<bool> compactEnabled_ {};
-    // The JSON object where both keys and values are strings. An empty object {} is returned when not configured.
+    // JSON object，键和值均为字符串；未配置时返回空对象 {}。
     shared_ptr<map<string, string>> config_ {};
-    // The configuration version. This value must be passed when updating or deleting.
     shared_ptr<int64_t> configVersion_ {};
-    // The Morax job deployment ID. It is empty when the job has not been submitted.
     shared_ptr<string> deploymentId_ {};
-    // Specifies whether the nextRunAt time has been reached based on the current database time. This does not indicate that the job has started.
     shared_ptr<bool> due_ {};
-    // Specifies whether periodic index building is enabled.
     shared_ptr<bool> indexEnabled_ {};
-    // The maintenance interval in seconds.
     shared_ptr<int32_t> intervalSeconds_ {};
-    // The Lance namespace. It is case-sensitive and can be up to 2,048 characters in length. An empty string indicates the root namespace. Multiple levels are separated by $.
     shared_ptr<string> namespaceName_ {};
-    // The next allowed scheduling time in Unix epoch milliseconds.
     shared_ptr<int64_t> nextRunAt_ {};
-    // The execution status. SUSPEND indicates idle, and RUNNING indicates that the job is being submitted or tracked.
     shared_ptr<string> status_ {};
-    // The Lance table name. It is case-sensitive and can be up to 2,048 characters in length, excluding the .lance suffix.
     shared_ptr<string> tableName_ {};
-    // The OSS URI of the Lance dataset.
     shared_ptr<string> tableUri_ {};
-    // The last update time in Unix epoch milliseconds.
     shared_ptr<int64_t> updatedAt_ {};
   };
 

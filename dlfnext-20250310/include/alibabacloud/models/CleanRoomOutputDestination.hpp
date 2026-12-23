@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The ID of the managed Paimon catalog under the creator\"s account.
+    // 创建者账号下托管 Paimon catalog 的 ID。
     shared_ptr<string> catalogId_ {};
-    // The name of the destination Paimon catalog under the creator\"s account.
+    // 创建者账号下目标 Paimon catalog 的名称。
     shared_ptr<string> catalogName_ {};
-    // The ID of the destination Paimon database.
+    // 目标 Paimon 数据库的 databaseId。
     shared_ptr<string> databaseId_ {};
-    // The name of the destination Paimon database, which is located in the creator\"s account and is not the system database.
+    // 目标 Paimon 数据库名称（位于创建者账号内且非 system 库）。
     shared_ptr<string> databaseName_ {};
-    // The output destination type. Valid values: TABLE.
+    // 输出目标类型，当前取值：TABLE。
     shared_ptr<string> destinationType_ {};
-    // The result table format. The value is fixed to PAIMON.
+    // 结果表格式，当前固定为 PAIMON。
     shared_ptr<string> tableFormat_ {};
   };
 

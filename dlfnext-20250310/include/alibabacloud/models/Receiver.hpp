@@ -102,7 +102,7 @@ namespace Models
     shared_ptr<string> createdBy_ {};
     // The name of the receiver.
     shared_ptr<string> receiverName_ {};
-    // The receiver\"s account ID.
+    // The ID of the receiver\"s account.
     shared_ptr<int64_t> receiverTenantId_ {};
     // The time when the receiver was last updated.
     shared_ptr<int64_t> updatedAt_ {};

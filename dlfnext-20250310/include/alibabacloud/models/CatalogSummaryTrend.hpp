@@ -98,17 +98,17 @@ namespace Models
 
 
   protected:
-    // The trend of total metadata requests.
+    // The trend of the total number of metadata requests.
     shared_ptr<vector<DateSummary>> apiVisitCount_ {};
-    // The trend of file access count.
+    // The trend of the file access count.
     shared_ptr<vector<DateSummary>> fileAccessCount_ {};
     // The data access traffic trend.
     shared_ptr<vector<DateSummary>> throughput_ {};
-    // The trend of total file count.
+    // The trend of the total number of files.
     shared_ptr<vector<DateSummary>> totalFileCount_ {};
-    // The trend of total storage capacity.
+    // The trend of the total storage capacity.
     shared_ptr<vector<DateSummary>> totalFileSizeInBytes_ {};
-    // The trend of total metadata object count.
+    // The trend of the total number of metadata objects.
     shared_ptr<vector<DateSummary>> totalMetaCount_ {};
   };
 

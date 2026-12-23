@@ -100,7 +100,7 @@ namespace Models
     shared_ptr<string> createdBy_ {};
     // The database name.
     shared_ptr<string> databaseName_ {};
-    // The shared resource type.
+    // The share type.
     shared_ptr<string> shareType_ {};
     // The table name.
     shared_ptr<string> tableName_ {};

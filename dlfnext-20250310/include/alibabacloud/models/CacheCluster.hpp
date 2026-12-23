@@ -95,9 +95,7 @@ namespace Models
 
 
     protected:
-      // The vSwitch ID.
       shared_ptr<string> vSwitchId_ {};
-      // The zone of the instance.
       shared_ptr<string> zone_ {};
     };
 
@@ -208,42 +206,19 @@ namespace Models
 
 
   protected:
-    // The cluster ID.
     shared_ptr<string> clusterId_ {};
-    // The cluster name.
     shared_ptr<string> clusterName_ {};
-    // The creation time.
     shared_ptr<int64_t> createdAt_ {};
-    // The name of the creator.
     shared_ptr<string> createdBy_ {};
-    // The deployed instance version.
     shared_ptr<string> deployInstanceVersion_ {};
-    // The deployed options version.
     shared_ptr<int64_t> deployOptionsVersion_ {};
-    // The instance version.
     shared_ptr<string> instanceVersion_ {};
-    // The cache cluster configuration.
     shared_ptr<map<string, string>> options_ {};
-    // The options version.
     shared_ptr<int64_t> optionsVersion_ {};
-    // The cache cluster status. Valid values:
-    // - NEW: The cluster is created but not started.
-    // - STARTING: The cluster is starting.
-    // - START_FAILED: The cluster failed to start.
-    // - RUNNING: The cluster is running.
-    // - PENDING_RESTART: The cluster is pending a restart.
-    // - PENDING_TERMINATE: The cluster is pending termination.
-    // - TERMINATING: The cluster is being terminated.
-    // - TERMINATE_FAILED: The cluster failed to terminate.
-    // - TERMINATED: The cluster is terminated.
     shared_ptr<string> status_ {};
-    // The update time.
     shared_ptr<int64_t> updatedAt_ {};
-    // The name of the updater.
     shared_ptr<string> updatedBy_ {};
-    // The list of vSwitches.
     shared_ptr<vector<CacheCluster::VSwitches>> vSwitches_ {};
-    // VPC ID
     shared_ptr<string> vpcId_ {};
   };
 

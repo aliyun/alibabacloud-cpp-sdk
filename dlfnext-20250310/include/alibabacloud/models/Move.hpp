@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The name of the column.
+    // The name of the field.
     shared_ptr<string> fieldName_ {};
-    // The name of the reference column.
+    // The name of the reference field.
     shared_ptr<string> referenceFieldName_ {};
-    // The move type.
+    // The type of shift.
     shared_ptr<string> type_ {};
   };
 

@@ -57,11 +57,8 @@ namespace Models
 
 
   protected:
-    // Consumer ID
     shared_ptr<string> consumerId_ {};
-    // The last modified time of the consumer file in Unix milliseconds.
     shared_ptr<int64_t> lastModifiedTime_ {};
-    // The ID of the next snapshot to be consumed.
     shared_ptr<int64_t> nextSnapshot_ {};
   };
 

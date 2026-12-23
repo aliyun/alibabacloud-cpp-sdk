@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The name of the field in the source table.
+    // 源表中的字段名称。
     shared_ptr<string> name_ {};
-    // The data type string of the field in the source table, such as STRING, BIGINT, INT, or DOUBLE.
+    // 源表字段的数据类型字符串（例如 STRING、BIGINT、INT、DOUBLE 等）。
     shared_ptr<string> type_ {};
   };
 

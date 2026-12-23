@@ -213,15 +213,14 @@ namespace Models
 
 
   protected:
-    // The creation time.
+    // The time when the table was created.
     shared_ptr<int64_t> createdAt_ {};
-    // The creator.
+    // The user who created the table.
     shared_ptr<string> createdBy_ {};
-    // The Iceberg table metadata.
     shared_ptr<IcebergTableMetadata> icebergTableMetadata_ {};
     // The UUID of the table.
     shared_ptr<string> id_ {};
-    // Specifies whether the table is an external table.
+    // Indicates whether the table is an external table.
     shared_ptr<bool> isExternal_ {};
     // The name of the table.
     shared_ptr<string> name_ {};
@@ -229,27 +228,20 @@ namespace Models
     shared_ptr<string> owner_ {};
     // The path of the table.
     shared_ptr<string> path_ {};
-    // The table schema information.
+    // The table schema.
     shared_ptr<Schema> schema_ {};
-    // The ID of the table schema information.
+    // The ID of the table schema.
     shared_ptr<int64_t> schemaId_ {};
-    // The table status. A value of active indicates that the table is normal. A value of retained indicates that the table is soft-deleted but still retained in the recycle bin. A value of releasing indicates that the table is about to be permanently purged.
     shared_ptr<string> status_ {};
-    // The storage class transition status.
     shared_ptr<string> storageAction_ {};
-    // The parameters for the storage action.
     shared_ptr<map<string, string>> storageActionParams_ {};
-    // The time of the storage class transition.
     shared_ptr<int64_t> storageActionTimestamp_ {};
-    // The storage class.
     shared_ptr<string> storageClass_ {};
-    // The refresh status of the storage class.
     shared_ptr<string> storageRefreshStatus_ {};
-    // The type.
     shared_ptr<string> type_ {};
-    // The update time.
+    // The time when the table was last updated.
     shared_ptr<int64_t> updatedAt_ {};
-    // The updater.
+    // The user who last updated the table.
     shared_ptr<string> updatedBy_ {};
   };
 

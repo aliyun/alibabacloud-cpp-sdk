@@ -77,11 +77,11 @@ namespace Models
   protected:
     // The comment.
     shared_ptr<string> doc_ {};
-    // id
+    // The ID.
     shared_ptr<int64_t> id_ {};
     // The column name.
     shared_ptr<string> name_ {};
-    // Specifies whether the column is optional.
+    // Indicates whether the field is optional.
     shared_ptr<bool> optional_ {};
     // The type.
     shared_ptr<string> type_ {};

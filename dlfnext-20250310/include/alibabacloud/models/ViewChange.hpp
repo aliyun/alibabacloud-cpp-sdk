@@ -84,17 +84,16 @@ namespace Models
 
 
   protected:
-    // The type of the view change operation.
     shared_ptr<string> action_ {};
-    // The view comment. Required when you perform the updateComment operation.
+    // required in UpdateComment
     shared_ptr<string> comment_ {};
-    // The dialect used in the view query statement. Required when you perform the addDialect, updateDialect, or dropDialect operation.
+    // required in AddDialect/UpdateDialect/DropDialect
     shared_ptr<string> dialect_ {};
-    // The key of the view property. Required when you perform the setOption or removeOption operation.
+    // required in SetOption/RemoveOption
     shared_ptr<string> key_ {};
-    // The view query statement. Required when you perform the addDialect or updateDialect operation.
+    // required in AddDialect/UpdateDialect
     shared_ptr<string> query_ {};
-    // The value of the view property. Required when you perform the setOption operation.
+    // required in SetOption
     shared_ptr<string> value_ {};
   };
 

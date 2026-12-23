@@ -179,37 +179,29 @@ namespace Models
 
 
   protected:
-    // The creation time of the partition.
+    // The time when the partition was created.
     shared_ptr<int64_t> createdAt_ {};
     // The name of the database.
     shared_ptr<string> databaseName_ {};
     // The time when the data was last accessed.
     shared_ptr<int64_t> lastAccessTime_ {};
-    // The last requester.
     shared_ptr<string> lastRequester_ {};
     // The name of the partition.
     shared_ptr<string> partitionName_ {};
-    // The storage action parameters.
     shared_ptr<map<string, string>> storageActionParams_ {};
-    // The time when the storage class was changed.
     shared_ptr<int64_t> storageActionTimestamp_ {};
-    // The storage class.
     shared_ptr<string> storageClass_ {};
     // The name of the table.
     shared_ptr<string> tableName_ {};
-    // The top requester of the day.
     shared_ptr<string> topRequester_ {};
-    // The total number of file accesses.
     shared_ptr<int64_t> totalFileAccessNum_ {};
-    // The total number of file accesses in the last 30 days.
     shared_ptr<int64_t> totalFileAccessNum30d_ {};
-    // The total number of file accesses in the last 7 days.
     shared_ptr<int64_t> totalFileAccessNum7d_ {};
     // The total number of files.
     shared_ptr<int64_t> totalFileCount_ {};
     // The storage capacity in bytes.
     shared_ptr<int64_t> totalFileSizeInBytes_ {};
-    // The last update time.
+    // The time of the last update.
     shared_ptr<int64_t> updatedAt_ {};
   };
 

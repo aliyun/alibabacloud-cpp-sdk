@@ -90,11 +90,10 @@ namespace Models
 
 
   protected:
-    // The latest Iceberg snapshot.
+    // The latest snapshot of the Iceberg table.
     shared_ptr<IcebergSnapshot> currentSnapshot_ {};
     // The column fields.
     shared_ptr<vector<IcebergNestedField>> fields_ {};
-    // The list of field IDs for the Iceberg identifier fields. Array elements are integer IDs of identifier fields in the Iceberg schema.
     shared_ptr<vector<int32_t>> identifierFieldIds_ {};
     // The list of partition fields.
     shared_ptr<vector<IcebergPartitionField>> partitionFields_ {};

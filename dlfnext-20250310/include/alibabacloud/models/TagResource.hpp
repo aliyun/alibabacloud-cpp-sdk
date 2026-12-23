@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The resource ID, which is the catalog ID.
+    // 资源 ID,即数据目录 ID
     shared_ptr<string> resourceId_ {};
-    // The resource type, which is fixed to CATALOGRESOURCE.
+    // 资源类型,固定为 CATALOGRESOURCE
     shared_ptr<string> resourceType_ {};
-    // The tag key.
+    // 标签键
     shared_ptr<string> tagKey_ {};
-    // The tag value.
+    // 标签值
     shared_ptr<string> tagValue_ {};
   };
 

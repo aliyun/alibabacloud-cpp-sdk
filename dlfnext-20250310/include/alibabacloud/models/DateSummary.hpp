@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The date.
+    // The date of the storage overview.
     shared_ptr<string> date_ {};
-    // The value.
+    // The value of the storage overview.
     shared_ptr<int64_t> value_ {};
   };
 

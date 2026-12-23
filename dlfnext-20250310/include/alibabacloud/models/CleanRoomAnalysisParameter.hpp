@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The default value of the parameter. This value is optional, can be up to 4,096 characters in length, and must meet the format requirements of the corresponding data type. If omitted, the parameter must be explicitly provided when running the analysis.
+    // 参数默认值（可选），最长 4096 个字符，须满足对应 type 的格式要求；省略时运行该分析必须显式传入该参数。
     shared_ptr<string> defaultValue_ {};
-    // The parameter name. It must be unique within the same analysis and match the pattern [A-Za-z_][A-Za-z0-9_]{0,63}.
+    // 参数名，在同一分析内唯一，匹配 [A-Za-z_][A-Za-z0-9_]{0,63}。
     shared_ptr<string> name_ {};
-    // The data type of the parameter. Valid values: STRING, INT, BIGINT, DOUBLE, and BOOLEAN.
+    // 参数数据类型，支持：STRING、INT、BIGINT、DOUBLE、BOOLEAN。
     shared_ptr<string> type_ {};
   };
 

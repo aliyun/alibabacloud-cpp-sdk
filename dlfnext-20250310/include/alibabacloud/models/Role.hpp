@@ -129,11 +129,11 @@ namespace Models
     shared_ptr<int64_t> createdAt_ {};
     // The name of the user who created the role.
     shared_ptr<string> createdBy_ {};
-    // The role description.
+    // The description of the role.
     shared_ptr<string> description_ {};
     // The display name of the role.
     shared_ptr<string> displayName_ {};
-    // Indicates whether the role is a system role.
+    // Indicates whether the role is a predefined role.
     shared_ptr<string> isPredefined_ {};
     // The name of the role.
     shared_ptr<string> roleName_ {};
@@ -143,7 +143,7 @@ namespace Models
     shared_ptr<int64_t> updatedAt_ {};
     // The name of the user who last updated the role.
     shared_ptr<string> updatedBy_ {};
-    // The users for the role.
+    // A list of user information.
     shared_ptr<vector<User>> users_ {};
   };
 

@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The tag key, up to 128 characters in length.
+    // 标签键,最长 128 个字符
     shared_ptr<string> key_ {};
-    // The tag value, up to 256 characters in length.
+    // 标签值,最长 256 个字符
     shared_ptr<string> value_ {};
   };
 

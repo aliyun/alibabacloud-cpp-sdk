@@ -57,6 +57,32 @@ namespace DlfNext20250310
       Models::AlterDatabaseResponse alterDatabase(const string &catalogId, const string &database, const Models::AlterDatabaseRequest &request);
 
       /**
+       * @summary Transitions the storage class of a specified partition or restores the partition.
+       *
+       * @description Performs an asynchronous commit for a restore (TO_RESTORE) or storage class transform (TO_STANDARD, TO_IA, TO_ARCHIVE, or TO_COLD_ARCHIVE) action for a specified registered partition.
+       * For automatic transitions between hot and cold partitions, configure lifecycle rules in the console to automatically execute them. This operation is primarily used to manually restore cold archive or archive partitions on demand before reading, or to occasionally adjust the storage class of a single partition.
+       * If a partition was transitioned to archive or cold archive less than 2 days ago and requires early restoration, invoke RefreshPartitionStorage to confirm that archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+       *
+       * @param request AlterPartitionStorageRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return AlterPartitionStorageResponse
+       */
+      Models::AlterPartitionStorageResponse alterPartitionStorageWithOptions(const string &catalogId, const string &database, const string &table, const Models::AlterPartitionStorageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Transitions the storage class of a specified partition or restores the partition.
+       *
+       * @description Performs an asynchronous commit for a restore (TO_RESTORE) or storage class transform (TO_STANDARD, TO_IA, TO_ARCHIVE, or TO_COLD_ARCHIVE) action for a specified registered partition.
+       * For automatic transitions between hot and cold partitions, configure lifecycle rules in the console to automatically execute them. This operation is primarily used to manually restore cold archive or archive partitions on demand before reading, or to occasionally adjust the storage class of a single partition.
+       * If a partition was transitioned to archive or cold archive less than 2 days ago and requires early restoration, invoke RefreshPartitionStorage to confirm that archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+       *
+       * @param request AlterPartitionStorageRequest
+       * @return AlterPartitionStorageResponse
+       */
+      Models::AlterPartitionStorageResponse alterPartitionStorage(const string &catalogId, const string &database, const string &table, const Models::AlterPartitionStorageRequest &request);
+
+      /**
        * @summary Updates a receiver.
        *
        * @param request AlterReceiverRequest
@@ -163,6 +189,28 @@ namespace DlfNext20250310
        * @return AlterTableSchemaResponse
        */
       Models::AlterTableSchemaResponse alterTableSchema(const string &catalogId, const string &database, const string &table, const Models::AlterTableSchemaRequest &request);
+
+      /**
+       * @summary Converts the storage class of a specified non-partitioned table or restores the table.
+       *
+       * @description Submits a restore or storage class conversion action for a non-partitioned table. Valid actions include TO_RESTORE, TO_STANDARD, TO_IA, TO_ARCHIVE, and TO_COLD_ARCHIVE. If the table was converted to Archive or Cold Archive less than 2 days ago and needs to be restored in advance, call RefreshTableStorage to confirm that the archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+       *
+       * @param request AlterTableStorageRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return AlterTableStorageResponse
+       */
+      Models::AlterTableStorageResponse alterTableStorageWithOptions(const string &catalogId, const string &database, const string &table, const Models::AlterTableStorageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Converts the storage class of a specified non-partitioned table or restores the table.
+       *
+       * @description Submits a restore or storage class conversion action for a non-partitioned table. Valid actions include TO_RESTORE, TO_STANDARD, TO_IA, TO_ARCHIVE, and TO_COLD_ARCHIVE. If the table was converted to Archive or Cold Archive less than 2 days ago and needs to be restored in advance, call RefreshTableStorage to confirm that the archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+       *
+       * @param request AlterTableStorageRequest
+       * @return AlterTableStorageResponse
+       */
+      Models::AlterTableStorageResponse alterTableStorage(const string &catalogId, const string &database, const string &table, const Models::AlterTableStorageRequest &request);
 
       /**
        * @summary Grants permissions in batches.

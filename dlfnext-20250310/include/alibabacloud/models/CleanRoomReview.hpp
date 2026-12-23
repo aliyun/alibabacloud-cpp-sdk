@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The approval comments or rejection reasons provided by the reviewer, up to 1,024 characters in length.
+    // 审批方填写的审批意见或拒绝原因，最长 1024 个字符。
     shared_ptr<string> comment_ {};
-    // The time when the approval record was submitted. The value is a UNIX timestamp in milliseconds.
+    // 提交该审批记录的时间，Unix 毫秒时间戳。
     shared_ptr<int64_t> createdAt_ {};
-    // The approval decision made by the participant. Valid values: APPROVE (approved) and REJECT (rejected).
+    // 参与方给出的审批决定，取值：APPROVE（同意）、REJECT（拒绝）。
     shared_ptr<string> decision_ {};
-    // The alias of the participant who submitted the approval record.
+    // 提交该审批记录的参与方别名。
     shared_ptr<string> reviewerAlias_ {};
-    // The revision number of the analysis corresponding to this approval record.
+    // 该审批记录对应的分析修订版本号。
     shared_ptr<int32_t> revision_ {};
   };
 

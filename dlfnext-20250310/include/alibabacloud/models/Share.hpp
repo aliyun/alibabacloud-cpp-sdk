@@ -121,13 +121,12 @@ namespace Models
 
 
   protected:
-    // The comment information of the share.
+    // The comment on the share.
     shared_ptr<string> comment_ {};
-    // The creation time of the share.
+    // The time when the share was created.
     shared_ptr<int64_t> createdAt_ {};
-    // The creator.
+    // The user who created the share.
     shared_ptr<string> createdBy_ {};
-    // Specifies whether write operations are allowed on shared resources.
     shared_ptr<bool> enableWrite_ {};
     // The owner of the share.
     shared_ptr<string> owner_ {};
@@ -137,9 +136,9 @@ namespace Models
     shared_ptr<string> shareId_ {};
     // The share name.
     shared_ptr<string> shareName_ {};
-    // The update time.
+    // The time when the share was last updated.
     shared_ptr<int64_t> updatedAt_ {};
-    // The updater.
+    // The user who last updated the share.
     shared_ptr<string> updatedBy_ {};
   };
 

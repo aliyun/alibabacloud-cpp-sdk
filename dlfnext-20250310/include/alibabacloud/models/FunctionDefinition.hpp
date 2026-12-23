@@ -98,7 +98,6 @@ namespace Models
     shared_ptr<string> functionName_ {};
     // required in LambdaFunctionDefinition/FileFunctionDefinition
     shared_ptr<string> language_ {};
-    // The type.
     shared_ptr<string> type_ {};
   };
 

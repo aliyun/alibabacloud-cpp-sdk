@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The database name.
+    // Database name.
     shared_ptr<string> database_ {};
-    // The table name.
+    // Table name.
     shared_ptr<string> object_ {};
   };
 

@@ -153,27 +153,27 @@ namespace Models
   protected:
     // The type of change.
     shared_ptr<string> action_ {};
-    // The description. This parameter is required when `action` is `UpdateComment` or `AddColumn`.
+    // The description. This parameter is required when action is UpdateComment or AddColumn.
     shared_ptr<string> comment_ {};
-    // The column type. This parameter is required when `action` is `AddColumn`.
+    // The data type of the field. This parameter is required when action is AddColumn.
     shared_ptr<FullDataType> dataType_ {};
-    // The table column names. This parameter is required when `action` is `AddColumn`, `RenameColumn`, `DropColumn`, `UpdateColumnComment`, `UpdateColumnType`, or `UpdateColumnNullability`.
+    // A list of table field names. This parameter is required when action is AddColumn, RenameColumn, DropColumn, UpdateColumnComment, UpdateColumnType, or UpdateColumnNullability.
     shared_ptr<vector<string>> fieldNames_ {};
-    // Specifies whether the column is nullable. This parameter is required when the `action` is `UpdateColumnType`.
+    // Specifies whether the field can be null. This parameter is required when action is UpdateColumnType.
     shared_ptr<bool> keepNullability_ {};
-    // The key for the configuration. This parameter is required when `action` is `SetOption` or `RemoveOption`.
+    // The key for the configuration. This parameter is required when action is SetOption or RemoveOption.
     shared_ptr<string> key_ {};
-    // The column to move. This parameter is required when `action` is `AddColumn` or `UpdateColumnPosition`.
+    // The column to shift. This parameter is required when action is AddColumn or UpdateColumnPosition.
     shared_ptr<Move> move_ {};
-    // The new description for the column. This parameter is required when `action` is `UpdateColumnComment`.
+    // The new description of the field. This parameter is required when action is UpdateColumnComment.
     shared_ptr<string> newComment_ {};
-    // The new column type. This parameter is required when `action` is `UpdateColumnType`.
+    // The new data type of the field. This parameter is required when action is UpdateColumnType.
     shared_ptr<FullDataType> newDataType_ {};
-    // The new name of the column. This parameter is required when `action` is `RenameColumn`.
+    // The new name of the field. This parameter is required when action is RenameColumn.
     shared_ptr<string> newName_ {};
-    // Specifies whether the new column is nullable. This parameter is required when `action` is `UpdateColumnType`.
+    // Specifies whether the new field can be null. This parameter is required when action is UpdateColumnType.
     shared_ptr<bool> newNullability_ {};
-    // The value of the configuration. This parameter is required when `action` is `SetOption`.
+    // The value of the configuration. This parameter is required when action is SetOption.
     shared_ptr<string> value_ {};
   };
 

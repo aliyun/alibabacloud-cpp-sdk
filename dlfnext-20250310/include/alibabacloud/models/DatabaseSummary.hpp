@@ -158,21 +158,17 @@ namespace Models
 
 
   protected:
-    // The database creation time.
+    // The time when the database was created.
     shared_ptr<int64_t> createdAt_ {};
-    // The database name.
+    // The name of the database.
     shared_ptr<string> databaseName_ {};
     // The date when the storage overview data was updated.
     shared_ptr<string> generatedDate_ {};
     // The storage location.
     shared_ptr<string> location_ {};
-    // The storage size of Archive data files.
     shared_ptr<int64_t> objTypeArchiveSize_ {};
-    // The storage size of Cold Archive data files.
     shared_ptr<int64_t> objTypeColdArchiveSize_ {};
-    // The storage size of Infrequent Access data files.
     shared_ptr<int64_t> objTypeIaSize_ {};
-    // The storage size of Standard data files.
     shared_ptr<int64_t> objTypeStandardSize_ {};
     // The total number of partitions.
     shared_ptr<int64_t> partitionCount_ {};
@@ -182,9 +178,7 @@ namespace Models
     shared_ptr<int64_t> totalFileCount_ {};
     // The storage capacity.
     shared_ptr<int64_t> totalFileSizeInBytes_ {};
-    // The total number of metadata files.
     shared_ptr<int64_t> totalMetaFileCount_ {};
-    // The storage size of metadata files, in bytes.
     shared_ptr<int64_t> totalMetaSizeInBytes_ {};
   };
 

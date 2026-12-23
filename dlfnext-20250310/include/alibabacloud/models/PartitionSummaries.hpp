@@ -54,7 +54,7 @@ namespace Models
   protected:
     // The token to retrieve the next page of results. A null value indicates that the last page of results has been returned.
     shared_ptr<string> nextPageToken_ {};
-    // The partitions.
+    // A list of partition storage overviews.
     shared_ptr<vector<PartitionSummary>> partitions_ {};
   };
 

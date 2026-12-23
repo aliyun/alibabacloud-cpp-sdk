@@ -124,19 +124,19 @@ namespace Models
 
 
   protected:
-    // The table creation time.
+    // The time when the table was created.
     shared_ptr<int64_t> createdAt_ {};
-    // The table creator.
+    // The user who created the table.
     shared_ptr<string> createdBy_ {};
     // The metadata of the table.
     shared_ptr<IcebergTableMetadata> icebergTableMetadata_ {};
-    // The table UUID.
+    // The universally unique identifier (UUID) of the table.
     shared_ptr<string> id_ {};
-    // The table name.
+    // The name of the table.
     shared_ptr<string> name_ {};
     // The owner of the table.
     shared_ptr<string> owner_ {};
-    // The table URI.
+    // The path of the table.
     shared_ptr<string> path_ {};
     // The time when the table was last updated.
     shared_ptr<int64_t> updatedAt_ {};

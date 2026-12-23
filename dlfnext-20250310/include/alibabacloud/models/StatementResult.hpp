@@ -84,9 +84,9 @@ namespace Models
 
 
     protected:
-      // The column name.
+      // The name of the column.
       shared_ptr<string> name_ {};
-      // The data type.
+      // The data type of the column.
       shared_ptr<string> type_ {};
     };
 
@@ -159,23 +159,23 @@ namespace Models
 
 
   protected:
-    // The presigned URL of the Arrow IPC file. This parameter is returned when a result set exists. The URL is valid for 1 hour and contains full data. The value is null for an empty result set (rowCount == 0).
+    // A temporary URL to download the result set, provided only when the result set is too large to return directly.
     shared_ptr<string> downloadUrl_ {};
-    // The error message. This parameter is returned only when the status is FAILED.
+    // The error message, present only if the execution fails.
     shared_ptr<string> error_ {};
-    // The error code. This parameter is returned only when the status is FAILED.
+    // The error code, present only if the execution fails.
     shared_ptr<string> errorCode_ {};
-    // The execution duration of the statement, in milliseconds.
+    // The statement\"s total execution time, in milliseconds.
     shared_ptr<int64_t> executionTime_ {};
-    // The statement sequence number (0-based).
+    // The zero-based index of the SQL statement in a batch execution.
     shared_ptr<int32_t> index_ {};
-    // The total number of rows in the result. The value is 0 for statements that do not return a result set.
+    // The number of rows affected or returned by the statement.
     shared_ptr<int32_t> rowCount_ {};
-    // The result column information. This parameter is returned when a result set exists.
+    // An array of objects describing the result set\"s schema. Each object defines a column.
     shared_ptr<vector<StatementResult::Schema>> schema_ {};
-    // The SQL text of the statement.
+    // The original SQL statement.
     shared_ptr<string> sql_ {};
-    // The status of the statement. Valid values: COMPLETED and FAILED.
+    // The statement\"s execution status. Possible values are `RUNNING`, `FINISHED`, `CANCELED`, or `FAILED`.
     shared_ptr<string> status_ {};
   };
 

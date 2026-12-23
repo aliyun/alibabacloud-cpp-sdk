@@ -60,11 +60,8 @@ namespace Models
 
 
   protected:
-    // The data sequence of the field.
     shared_ptr<int32_t> index_ {};
-    // The field name.
     shared_ptr<string> name_ {};
-    // The data type of the field.
     shared_ptr<FullDataType> type_ {};
   };
 

@@ -133,27 +133,25 @@ namespace Models
 
 
   protected:
-    // The creation time.
+    // The time when the database was created.
     shared_ptr<int64_t> createdAt_ {};
-    // The creator.
+    // The user who created the database.
     shared_ptr<string> createdBy_ {};
-    // The database UUID.
+    // The UUID of the database.
     shared_ptr<string> id_ {};
-    // The database storage path.
+    // The storage path of the database.
     shared_ptr<string> location_ {};
-    // The database name.
+    // The name of the database.
     shared_ptr<string> name_ {};
-    // The extended options.
+    // The extension options.
     shared_ptr<map<string, string>> options_ {};
-    // The database owner.
+    // The owner of the database.
     shared_ptr<string> owner_ {};
-    // The database status.
     shared_ptr<string> status_ {};
-    // The number of tables in the database.
     shared_ptr<int64_t> tableCount_ {};
-    // The update time.
+    // The time when the database was last updated.
     shared_ptr<int64_t> updatedAt_ {};
-    // The updater.
+    // The user who last updated the database.
     shared_ptr<string> updatedBy_ {};
   };
 

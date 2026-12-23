@@ -121,25 +121,15 @@ namespace Models
 
 
   protected:
-    // The catalog ID.
     shared_ptr<string> catalogId_ {};
-    // The comment.
     shared_ptr<string> comment_ {};
-    // The creation time. UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createdAt_ {};
-    // The data storage directory.
     shared_ptr<string> location_ {};
-    // The file system mount address.
     shared_ptr<string> metaAddress_ {};
-    // The JuiceMeta instance name.
     shared_ptr<string> name_ {};
-    // The instance status. Valid values: CREATING, RUNNING, CREATE_FAILED, DELETING, and DELETE_FAILED.
     shared_ptr<string> status_ {};
-    // The VPC ID.
     shared_ptr<string> vpcId_ {};
-    // The vSwitch ID.
     shared_ptr<string> vswitchId_ {};
-    // The zone ID.
     shared_ptr<string> zoneId_ {};
   };
 

@@ -75,7 +75,7 @@ namespace Models
     shared_ptr<int32_t> id_ {};
     // The name of the table field.
     shared_ptr<string> name_ {};
-    // The type of the table field.
+    // The data type of the table field.
     shared_ptr<FullDataType> type_ {};
   };
 

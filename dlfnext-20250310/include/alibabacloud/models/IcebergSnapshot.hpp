@@ -124,25 +124,23 @@ namespace Models
 
 
   protected:
-    // The number of added rows.
+    // Number of added rows
     shared_ptr<int64_t> addedRows_ {};
-    // id
+    // ID
     shared_ptr<int64_t> id_ {};
-    // The string representation of the snapshot ID.
     shared_ptr<string> idString_ {};
-    // The operation.
+    // Operation
     shared_ptr<string> operation_ {};
-    // The parent ID.
+    // Parent ID
     shared_ptr<int64_t> parentId_ {};
-    // The string representation of the parent snapshot ID.
     shared_ptr<string> parentIdString_ {};
-    // The schema ID.
+    // Schema ordinal number
     shared_ptr<int64_t> schemaId_ {};
-    // The sequence number.
+    // Sequence number
     shared_ptr<int64_t> sequenceNumber_ {};
-    // The summary.
+    // Summary
     shared_ptr<map<string, string>> summary_ {};
-    // The timestamp.
+    // Timestamp
     shared_ptr<int64_t> timestampMillis_ {};
   };
 

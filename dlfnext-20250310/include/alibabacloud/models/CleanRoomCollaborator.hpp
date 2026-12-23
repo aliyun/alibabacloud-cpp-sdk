@@ -103,25 +103,21 @@ namespace Models
 
 
   protected:
-    // The unique alias of the participant in the Clean Room, which also serves as the database prefix for referencing assets in analytical SQL statements (<participant alias>.<asset alias>).
+    // 参与方在 Clean Room 中的唯一别名，同时作为分析 SQL 中引用资产的数据库前缀（<参与方别名>.<资产别名>）。
     shared_ptr<string> alias_ {};
-    // The time when the participant record was created. The value is a UNIX timestamp in milliseconds.
+    // 参与方记录创建时间，Unix 毫秒时间戳。
     shared_ptr<int64_t> createdAt_ {};
-    // The ARN of the caller principal that invited or added the participant.
+    // 邀请或添加该参与方的调用方主体 ARN。
     shared_ptr<string> createdBy_ {};
-    // The role of the participant. Valid values:
-    // - CREATOR: The creator.
-    // - COLLABORATOR: The collaborator.
+    // 参与方角色，取值：CREATOR（创建者）、COLLABORATOR（协作方）。
     shared_ptr<string> role_ {};
-    // The current join status of the participant. Valid values:
-    // - INVITED: The participant is invited and pending to join.
-    // - JOINED: The participant has joined.
+    // 参与方当前加入状态，取值：INVITED（已邀请待加入）、JOINED（已加入）。
     shared_ptr<string> status_ {};
-    // The ID of the Alibaba Cloud account to which the participant belongs.
+    // 参与方所属阿里云主账号 ID。
     shared_ptr<int64_t> tenantId_ {};
-    // The time when the participant status was last updated. The value is a UNIX timestamp in milliseconds.
+    // 参与方状态最近一次更新时间，Unix 毫秒时间戳。
     shared_ptr<int64_t> updatedAt_ {};
-    // The ARN of the caller principal that last updated the participant record.
+    // 最近一次更新该参与方记录的调用方主体 ARN。
     shared_ptr<string> updatedBy_ {};
   };
 

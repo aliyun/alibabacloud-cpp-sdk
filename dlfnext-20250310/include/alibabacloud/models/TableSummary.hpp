@@ -281,59 +281,43 @@ namespace Models
 
 
   protected:
-    // The table creation time.
+    // The time when the table was created.
     shared_ptr<int64_t> createdAt_ {};
     // The database name.
     shared_ptr<string> databaseName_ {};
-    // The update date of the storage overview data.
+    // The date when the storage overview data was updated.
     shared_ptr<string> generatedDate_ {};
-    // The last data access time of the table.
+    // The time when the table data was last accessed.
     shared_ptr<int64_t> lastAccessTime_ {};
-    // The last requester.
     shared_ptr<string> lastRequester_ {};
-    // The storage size of the latest snapshot, in bytes.
     shared_ptr<int64_t> latestSnapshotDataSizeInBytes_ {};
-    // The storage size of archived data files.
     shared_ptr<int64_t> objTypeArchiveSize_ {};
-    // The storage size of cold archive data files.
     shared_ptr<int64_t> objTypeColdArchiveSize_ {};
-    // The storage size of infrequently accessed data files.
     shared_ptr<int64_t> objTypeIaSize_ {};
-    // The storage size of standard data files.
     shared_ptr<int64_t> objTypeStandardSize_ {};
     // The total number of partitions.
     shared_ptr<int64_t> partitionCount_ {};
     // The storage location.
     shared_ptr<string> path_ {};
-    // The storage action parameters.
     shared_ptr<map<string, string>> storageActionParams_ {};
-    // The storage class conversion time.
     shared_ptr<int64_t> storageActionTimestamp_ {};
-    // The storage class.
     shared_ptr<string> storageClass_ {};
     // The table name.
     shared_ptr<string> tableName_ {};
-    // The top requester of the day.
     shared_ptr<string> topRequester_ {};
-    // The total number of file accesses.
     shared_ptr<int64_t> totalFileAccessNum_ {};
-    // The total number of file accesses in the last 7 days.
     shared_ptr<int64_t> totalFileAccessNum30d_ {};
-    // The total number of file accesses in the last 30 days.
     shared_ptr<int64_t> totalFileAccessNum7d_ {};
-    // The total number of table files.
+    // The total number of files in the table.
     shared_ptr<int64_t> totalFileCount_ {};
     // The storage capacity of the table, in bytes.
     shared_ptr<int64_t> totalFileSizeInBytes_ {};
-    // The number of metadata files.
     shared_ptr<int64_t> totalMetaFileCount_ {};
-    // The storage size of metadata files.
     shared_ptr<int64_t> totalMetaSizeInBytes_ {};
-    // The number of standard or infrequently accessed partitions that have not been accessed in the last 180 days.
+    // Creation timestamp in milliseconds
     shared_ptr<int64_t> unaccessedStdIaPartitionCount180d_ {};
-    // The number of standard storage partitions that have not been accessed in the last 30 days.
+    // Creation timestamp in milliseconds
     shared_ptr<int64_t> unaccessedStdPartitionCount30d_ {};
-    // The update time.
     shared_ptr<int64_t> updatedAt_ {};
   };
 

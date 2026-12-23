@@ -72,7 +72,7 @@ namespace Models
     shared_ptr<string> name_ {};
     // The ID of the corresponding column.
     shared_ptr<int64_t> sourceId_ {};
-    // The transform rule.
+    // The transformation rule.
     shared_ptr<string> transform_ {};
   };
 

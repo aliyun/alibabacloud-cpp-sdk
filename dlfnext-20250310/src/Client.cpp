@@ -140,6 +140,71 @@ AlterDatabaseResponse Client::alterDatabase(const string &catalogId, const strin
 }
 
 /**
+ * @summary Transitions the storage class of a specified partition or restores the partition.
+ *
+ * @description Performs an asynchronous commit for a restore (TO_RESTORE) or storage class transform (TO_STANDARD, TO_IA, TO_ARCHIVE, or TO_COLD_ARCHIVE) action for a specified registered partition.
+ * For automatic transitions between hot and cold partitions, configure lifecycle rules in the console to automatically execute them. This operation is primarily used to manually restore cold archive or archive partitions on demand before reading, or to occasionally adjust the storage class of a single partition.
+ * If a partition was transitioned to archive or cold archive less than 2 days ago and requires early restoration, invoke RefreshPartitionStorage to confirm that archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+ *
+ * @param request AlterPartitionStorageRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AlterPartitionStorageResponse
+ */
+AlterPartitionStorageResponse Client::alterPartitionStorageWithOptions(const string &catalogId, const string &database, const string &table, const AlterPartitionStorageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasPartitionName()) {
+    body["partitionName"] = request.getPartitionName();
+  }
+
+  if (!!request.hasStorageAction()) {
+    body["storageAction"] = request.getStorageAction();
+  }
+
+  if (!!request.hasStorageActionParams()) {
+    body["storageActionParams"] = request.getStorageActionParams();
+  }
+
+  if (!!request.hasStorageClass()) {
+    body["storageClass"] = request.getStorageClass();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "AlterPartitionStorage"},
+    {"version" , "2025-03-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/dlf/v1/" , Darabonba::Encode::Encoder::percentEncode(catalogId) , "/databases/" , Darabonba::Encode::Encoder::percentEncode(database) , "/tables/" , Darabonba::Encode::Encoder::percentEncode(table) , "/partitions/storage")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "none"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AlterPartitionStorageResponse>();
+}
+
+/**
+ * @summary Transitions the storage class of a specified partition or restores the partition.
+ *
+ * @description Performs an asynchronous commit for a restore (TO_RESTORE) or storage class transform (TO_STANDARD, TO_IA, TO_ARCHIVE, or TO_COLD_ARCHIVE) action for a specified registered partition.
+ * For automatic transitions between hot and cold partitions, configure lifecycle rules in the console to automatically execute them. This operation is primarily used to manually restore cold archive or archive partitions on demand before reading, or to occasionally adjust the storage class of a single partition.
+ * If a partition was transitioned to archive or cold archive less than 2 days ago and requires early restoration, invoke RefreshPartitionStorage to confirm that archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+ *
+ * @param request AlterPartitionStorageRequest
+ * @return AlterPartitionStorageResponse
+ */
+AlterPartitionStorageResponse Client::alterPartitionStorage(const string &catalogId, const string &database, const string &table, const AlterPartitionStorageRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return alterPartitionStorageWithOptions(catalogId, database, table, request, headers, runtime);
+}
+
+/**
  * @summary Updates a receiver.
  *
  * @param request AlterReceiverRequest
@@ -427,6 +492,63 @@ AlterTableSchemaResponse Client::alterTableSchema(const string &catalogId, const
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   map<string, string> headers = {};
   return alterTableSchemaWithOptions(catalogId, database, table, request, headers, runtime);
+}
+
+/**
+ * @summary Converts the storage class of a specified non-partitioned table or restores the table.
+ *
+ * @description Submits a restore or storage class conversion action for a non-partitioned table. Valid actions include TO_RESTORE, TO_STANDARD, TO_IA, TO_ARCHIVE, and TO_COLD_ARCHIVE. If the table was converted to Archive or Cold Archive less than 2 days ago and needs to be restored in advance, call RefreshTableStorage to confirm that the archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+ *
+ * @param request AlterTableStorageRequest
+ * @param headers map
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AlterTableStorageResponse
+ */
+AlterTableStorageResponse Client::alterTableStorageWithOptions(const string &catalogId, const string &database, const string &table, const AlterTableStorageRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasStorageAction()) {
+    body["storageAction"] = request.getStorageAction();
+  }
+
+  if (!!request.hasStorageActionParams()) {
+    body["storageActionParams"] = request.getStorageActionParams();
+  }
+
+  if (!!request.hasStorageClass()) {
+    body["storageClass"] = request.getStorageClass();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"headers" , headers},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "AlterTableStorage"},
+    {"version" , "2025-03-10"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , DARA_STRING_TEMPLATE("/dlf/v1/" , Darabonba::Encode::Encoder::percentEncode(catalogId) , "/databases/" , Darabonba::Encode::Encoder::percentEncode(database) , "/tables/" , Darabonba::Encode::Encoder::percentEncode(table) , "/storage")},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "ROA"},
+    {"reqBodyType" , "json"},
+    {"bodyType" , "none"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AlterTableStorageResponse>();
+}
+
+/**
+ * @summary Converts the storage class of a specified non-partitioned table or restores the table.
+ *
+ * @description Submits a restore or storage class conversion action for a non-partitioned table. Valid actions include TO_RESTORE, TO_STANDARD, TO_IA, TO_ARCHIVE, and TO_COLD_ARCHIVE. If the table was converted to Archive or Cold Archive less than 2 days ago and needs to be restored in advance, call RefreshTableStorage to confirm that the archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+ *
+ * @param request AlterTableStorageRequest
+ * @return AlterTableStorageResponse
+ */
+AlterTableStorageResponse Client::alterTableStorage(const string &catalogId, const string &database, const string &table, const AlterTableStorageRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  map<string, string> headers = {};
+  return alterTableStorageWithOptions(catalogId, database, table, request, headers, runtime);
 }
 
 /**

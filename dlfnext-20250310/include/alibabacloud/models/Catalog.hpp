@@ -143,29 +143,26 @@ namespace Models
 
 
   protected:
-    // The creation time.
+    // The time when the catalog was created.
     shared_ptr<int64_t> createdAt_ {};
-    // The creator.
+    // The user who created the catalog.
     shared_ptr<string> createdBy_ {};
     // The ID of the data catalog.
     shared_ptr<string> id_ {};
-    // Indicates whether the data catalog is shared.
     shared_ptr<bool> isShared_ {};
     // The name of the data catalog.
     shared_ptr<string> name_ {};
-    // The extended options.
+    // The extension options.
     shared_ptr<map<string, string>> options_ {};
     // The owner.
     shared_ptr<string> owner_ {};
-    // The share ID.
     shared_ptr<string> shareId_ {};
-    // The status.
+    // The status of the catalog.
     shared_ptr<string> status_ {};
-    // The type.
     shared_ptr<string> type_ {};
-    // The last update time.
+    // The time when the catalog was last modified.
     shared_ptr<int64_t> updatedAt_ {};
-    // The last updater.
+    // The user who last modified the catalog.
     shared_ptr<string> updatedBy_ {};
   };
 
