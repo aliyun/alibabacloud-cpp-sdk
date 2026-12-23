@@ -3499,6 +3499,64 @@ GetExportTaskResponse Client::getExportTask(const GetExportTaskRequest &request)
 }
 
 /**
+ * @summary Queries the global configuration values of the current account by configuration item name.
+ *
+ * @description To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.
+ *
+ * @param request GetGlobalConfigRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetGlobalConfigResponse
+ */
+GetGlobalConfigResponse Client::getGlobalConfigWithOptions(const GetGlobalConfigRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasGlobalConfigName()) {
+    body["GlobalConfigName"] = request.getGlobalConfigName();
+  }
+
+  if (!!request.hasLang()) {
+    body["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasRoleFor()) {
+    body["RoleFor"] = request.getRoleFor();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetGlobalConfig"},
+    {"version" , "2024-12-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetGlobalConfigResponse>();
+}
+
+/**
+ * @summary Queries the global configuration values of the current account by configuration item name.
+ *
+ * @description To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.
+ *
+ * @param request GetGlobalConfigRequest
+ * @return GetGlobalConfigResponse
+ */
+GetGlobalConfigResponse Client::getGlobalConfig(const GetGlobalConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getGlobalConfigWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the details of an event.
  *
  * @description The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
@@ -3876,6 +3934,68 @@ GetNormalizationSchemaResponse Client::getNormalizationSchemaWithOptions(const G
 GetNormalizationSchemaResponse Client::getNormalizationSchema(const GetNormalizationSchemaRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getNormalizationSchemaWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.
+ *
+ * @description For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
+ *
+ * @param request GetRemoteConfigRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetRemoteConfigResponse
+ */
+GetRemoteConfigResponse Client::getRemoteConfigWithOptions(const GetRemoteConfigRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasLang()) {
+    body["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasRemoteConfigParameter()) {
+    body["RemoteConfigParameter"] = request.getRemoteConfigParameter();
+  }
+
+  if (!!request.hasRemoteConfigType()) {
+    body["RemoteConfigType"] = request.getRemoteConfigType();
+  }
+
+  if (!!request.hasRoleFor()) {
+    body["RoleFor"] = request.getRoleFor();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "GetRemoteConfig"},
+    {"version" , "2024-12-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetRemoteConfigResponse>();
+}
+
+/**
+ * @summary Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.
+ *
+ * @description For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
+ *
+ * @param request GetRemoteConfigRequest
+ * @return GetRemoteConfigResponse
+ */
+GetRemoteConfigResponse Client::getRemoteConfig(const GetRemoteConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getRemoteConfigWithOptions(request, runtime);
 }
 
 /**
@@ -5156,6 +5276,80 @@ ListDetectionRulesResponse Client::listDetectionRulesWithOptions(const ListDetec
 ListDetectionRulesResponse Client::listDetectionRules(const ListDetectionRulesRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listDetectionRulesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.
+ *
+ * @description The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.
+ *
+ * @param request ListIncidentInvestigationsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListIncidentInvestigationsResponse
+ */
+ListIncidentInvestigationsResponse Client::listIncidentInvestigationsWithOptions(const ListIncidentInvestigationsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasIncidentUuid()) {
+    body["IncidentUuid"] = request.getIncidentUuid();
+  }
+
+  if (!!request.hasLang()) {
+    body["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasMaxResults()) {
+    body["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasNextToken()) {
+    body["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasPageNumber()) {
+    body["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    body["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasRoleFor()) {
+    body["RoleFor"] = request.getRoleFor();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "ListIncidentInvestigations"},
+    {"version" , "2024-12-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListIncidentInvestigationsResponse>();
+}
+
+/**
+ * @summary Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.
+ *
+ * @description The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.
+ *
+ * @param request ListIncidentInvestigationsRequest
+ * @return ListIncidentInvestigationsResponse
+ */
+ListIncidentInvestigationsResponse Client::listIncidentInvestigations(const ListIncidentInvestigationsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listIncidentInvestigationsWithOptions(request, runtime);
 }
 
 /**
@@ -8354,6 +8548,68 @@ UpdateDetectionRuleResponse Client::updateDetectionRule(const UpdateDetectionRul
 }
 
 /**
+ * @summary Updates the global configuration of the current account by configuration item name.
+ *
+ * @description When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.
+ *
+ * @param request UpdateGlobalConfigRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateGlobalConfigResponse
+ */
+UpdateGlobalConfigResponse Client::updateGlobalConfigWithOptions(const UpdateGlobalConfigRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json body = {};
+  if (!!request.hasGlobalConfigName()) {
+    body["GlobalConfigName"] = request.getGlobalConfigName();
+  }
+
+  if (!!request.hasGlobalConfigValue()) {
+    body["GlobalConfigValue"] = request.getGlobalConfigValue();
+  }
+
+  if (!!request.hasLang()) {
+    body["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasRoleFor()) {
+    body["RoleFor"] = request.getRoleFor();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "UpdateGlobalConfig"},
+    {"version" , "2024-12-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateGlobalConfigResponse>();
+}
+
+/**
+ * @summary Updates the global configuration of the current account by configuration item name.
+ *
+ * @description When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.
+ *
+ * @param request UpdateGlobalConfigRequest
+ * @return UpdateGlobalConfigResponse
+ */
+UpdateGlobalConfigResponse Client::updateGlobalConfig(const UpdateGlobalConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateGlobalConfigWithOptions(request, runtime);
+}
+
+/**
  * @summary Updates a normalization rule.
  *
  * @description The JsonConfig request parameter contains complex JSON configurations. We provide a utility class to help with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
@@ -8713,6 +8969,90 @@ UpdateResponseRuleResponse Client::updateResponseRuleWithOptions(const UpdateRes
 UpdateResponseRuleResponse Client::updateResponseRule(const UpdateResponseRuleRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateResponseRuleWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the custom tags and remarks for a specified alert, incident, or entity.
+ *
+ * @description Pass the complete list of tags to be retained after the update. Failing to provide tags or passing an empty list may clear existing custom tags. When updating entity tags, you must also specify the associated incident through TargetRelation.
+ *
+ * @param tmpReq UpdateTagsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateTagsResponse
+ */
+UpdateTagsResponse Client::updateTagsWithOptions(const UpdateTagsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateTagsShrinkRequest request = UpdateTagsShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasTags()) {
+    request.setTagsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getTags(), "Tags", "simple"));
+  }
+
+  json body = {};
+  if (!!request.hasLang()) {
+    body["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasRegionId()) {
+    body["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasRemark()) {
+    body["Remark"] = request.getRemark();
+  }
+
+  if (!!request.hasRoleFor()) {
+    body["RoleFor"] = request.getRoleFor();
+  }
+
+  if (!!request.hasRoleType()) {
+    body["RoleType"] = request.getRoleType();
+  }
+
+  if (!!request.hasTagsShrink()) {
+    body["Tags"] = request.getTagsShrink();
+  }
+
+  if (!!request.hasTargetRelation()) {
+    body["TargetRelation"] = request.getTargetRelation();
+  }
+
+  if (!!request.hasTargetType()) {
+    body["TargetType"] = request.getTargetType();
+  }
+
+  if (!!request.hasTargetUuid()) {
+    body["TargetUuid"] = request.getTargetUuid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "UpdateTags"},
+    {"version" , "2024-12-12"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateTagsResponse>();
+}
+
+/**
+ * @summary Updates the custom tags and remarks for a specified alert, incident, or entity.
+ *
+ * @description Pass the complete list of tags to be retained after the update. Failing to provide tags or passing an empty list may clear existing custom tags. When updating entity tags, you must also specify the associated incident through TargetRelation.
+ *
+ * @param request UpdateTagsRequest
+ * @return UpdateTagsResponse
+ */
+UpdateTagsResponse Client::updateTags(const UpdateTagsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateTagsWithOptions(request, runtime);
 }
 
 /**

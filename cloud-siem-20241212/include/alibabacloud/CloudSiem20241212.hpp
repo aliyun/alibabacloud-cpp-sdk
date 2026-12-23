@@ -1007,6 +1007,27 @@ namespace CloudSiem20241212
       Models::GetExportTaskResponse getExportTask(const Models::GetExportTaskRequest &request);
 
       /**
+       * @summary Queries the global configuration values of the current account by configuration item name.
+       *
+       * @description To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.
+       *
+       * @param request GetGlobalConfigRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetGlobalConfigResponse
+       */
+      Models::GetGlobalConfigResponse getGlobalConfigWithOptions(const Models::GetGlobalConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the global configuration values of the current account by configuration item name.
+       *
+       * @description To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.
+       *
+       * @param request GetGlobalConfigRequest
+       * @return GetGlobalConfigResponse
+       */
+      Models::GetGlobalConfigResponse getGlobalConfig(const Models::GetGlobalConfigRequest &request);
+
+      /**
        * @summary Retrieves the details of an event.
        *
        * @description The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
@@ -1143,6 +1164,27 @@ namespace CloudSiem20241212
        * @return GetNormalizationSchemaResponse
        */
       Models::GetNormalizationSchemaResponse getNormalizationSchema(const Models::GetNormalizationSchemaRequest &request);
+
+      /**
+       * @summary Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.
+       *
+       * @description For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
+       *
+       * @param request GetRemoteConfigRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetRemoteConfigResponse
+       */
+      Models::GetRemoteConfigResponse getRemoteConfigWithOptions(const Models::GetRemoteConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.
+       *
+       * @description For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
+       *
+       * @param request GetRemoteConfigRequest
+       * @return GetRemoteConfigResponse
+       */
+      Models::GetRemoteConfigResponse getRemoteConfig(const Models::GetRemoteConfigRequest &request);
 
       /**
        * @summary Retrieves the count of automated response rules.
@@ -1435,6 +1477,27 @@ namespace CloudSiem20241212
        * @return ListDetectionRulesResponse
        */
       Models::ListDetectionRulesResponse listDetectionRules(const Models::ListDetectionRulesRequest &request);
+
+      /**
+       * @summary Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.
+       *
+       * @description The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.
+       *
+       * @param request ListIncidentInvestigationsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListIncidentInvestigationsResponse
+       */
+      Models::ListIncidentInvestigationsResponse listIncidentInvestigationsWithOptions(const Models::ListIncidentInvestigationsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.
+       *
+       * @description The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.
+       *
+       * @param request ListIncidentInvestigationsRequest
+       * @return ListIncidentInvestigationsResponse
+       */
+      Models::ListIncidentInvestigationsResponse listIncidentInvestigations(const Models::ListIncidentInvestigationsRequest &request);
 
       /**
        * @summary Retrieves a list of events.
@@ -2271,6 +2334,27 @@ namespace CloudSiem20241212
       Models::UpdateDetectionRuleResponse updateDetectionRule(const Models::UpdateDetectionRuleRequest &request);
 
       /**
+       * @summary Updates the global configuration of the current account by configuration item name.
+       *
+       * @description When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.
+       *
+       * @param request UpdateGlobalConfigRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateGlobalConfigResponse
+       */
+      Models::UpdateGlobalConfigResponse updateGlobalConfigWithOptions(const Models::UpdateGlobalConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the global configuration of the current account by configuration item name.
+       *
+       * @description When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.
+       *
+       * @param request UpdateGlobalConfigRequest
+       * @return UpdateGlobalConfigResponse
+       */
+      Models::UpdateGlobalConfigResponse updateGlobalConfig(const Models::UpdateGlobalConfigRequest &request);
+
+      /**
        * @summary Updates a normalization rule.
        *
        * @description The JsonConfig request parameter contains complex JSON configurations. We provide a utility class to help with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
@@ -2353,6 +2437,27 @@ namespace CloudSiem20241212
        * @return UpdateResponseRuleResponse
        */
       Models::UpdateResponseRuleResponse updateResponseRule(const Models::UpdateResponseRuleRequest &request);
+
+      /**
+       * @summary Updates the custom tags and remarks for a specified alert, incident, or entity.
+       *
+       * @description Pass the complete list of tags to be retained after the update. Failing to provide tags or passing an empty list may clear existing custom tags. When updating entity tags, you must also specify the associated incident through TargetRelation.
+       *
+       * @param tmpReq UpdateTagsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateTagsResponse
+       */
+      Models::UpdateTagsResponse updateTagsWithOptions(const Models::UpdateTagsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the custom tags and remarks for a specified alert, incident, or entity.
+       *
+       * @description Pass the complete list of tags to be retained after the update. Failing to provide tags or passing an empty list may clear existing custom tags. When updating entity tags, you must also specify the associated incident through TargetRelation.
+       *
+       * @param request UpdateTagsRequest
+       * @return UpdateTagsResponse
+       */
+      Models::UpdateTagsResponse updateTags(const Models::UpdateTagsRequest &request);
 
       /**
        * @summary Updates a vendor.

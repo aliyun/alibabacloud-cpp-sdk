@@ -145,6 +145,9 @@
 #include <alibabacloud/models/GetExportTaskRequest.hpp>
 #include <alibabacloud/models/GetExportTaskResponseBody.hpp>
 #include <alibabacloud/models/GetExportTaskResponse.hpp>
+#include <alibabacloud/models/GetGlobalConfigRequest.hpp>
+#include <alibabacloud/models/GetGlobalConfigResponseBody.hpp>
+#include <alibabacloud/models/GetGlobalConfigResponse.hpp>
 #include <alibabacloud/models/GetIncidentRequest.hpp>
 #include <alibabacloud/models/GetIncidentResponseBody.hpp>
 #include <alibabacloud/models/GetIncidentResponse.hpp>
@@ -163,6 +166,9 @@
 #include <alibabacloud/models/GetNormalizationSchemaRequest.hpp>
 #include <alibabacloud/models/GetNormalizationSchemaResponseBody.hpp>
 #include <alibabacloud/models/GetNormalizationSchemaResponse.hpp>
+#include <alibabacloud/models/GetRemoteConfigRequest.hpp>
+#include <alibabacloud/models/GetRemoteConfigResponseBody.hpp>
+#include <alibabacloud/models/GetRemoteConfigResponse.hpp>
 #include <alibabacloud/models/GetResponseRuleStatisticRequest.hpp>
 #include <alibabacloud/models/GetResponseRuleStatisticResponseBody.hpp>
 #include <alibabacloud/models/GetResponseRuleStatisticResponse.hpp>
@@ -212,6 +218,9 @@
 #include <alibabacloud/models/ListDetectionRulesShrinkRequest.hpp>
 #include <alibabacloud/models/ListDetectionRulesResponseBody.hpp>
 #include <alibabacloud/models/ListDetectionRulesResponse.hpp>
+#include <alibabacloud/models/ListIncidentInvestigationsRequest.hpp>
+#include <alibabacloud/models/ListIncidentInvestigationsResponseBody.hpp>
+#include <alibabacloud/models/ListIncidentInvestigationsResponse.hpp>
 #include <alibabacloud/models/ListIncidentsRequest.hpp>
 #include <alibabacloud/models/ListIncidentsShrinkRequest.hpp>
 #include <alibabacloud/models/ListIncidentsResponseBody.hpp>
@@ -338,6 +347,9 @@
 #include <alibabacloud/models/UpdateDetectionRuleRequest.hpp>
 #include <alibabacloud/models/UpdateDetectionRuleResponseBody.hpp>
 #include <alibabacloud/models/UpdateDetectionRuleResponse.hpp>
+#include <alibabacloud/models/UpdateGlobalConfigRequest.hpp>
+#include <alibabacloud/models/UpdateGlobalConfigResponseBody.hpp>
+#include <alibabacloud/models/UpdateGlobalConfigResponse.hpp>
 #include <alibabacloud/models/UpdateNormalizationRuleRequest.hpp>
 #include <alibabacloud/models/UpdateNormalizationRuleShrinkRequest.hpp>
 #include <alibabacloud/models/UpdateNormalizationRuleResponseBody.hpp>
@@ -351,6 +363,10 @@
 #include <alibabacloud/models/UpdateResponseRuleRequest.hpp>
 #include <alibabacloud/models/UpdateResponseRuleResponseBody.hpp>
 #include <alibabacloud/models/UpdateResponseRuleResponse.hpp>
+#include <alibabacloud/models/UpdateTagsRequest.hpp>
+#include <alibabacloud/models/UpdateTagsShrinkRequest.hpp>
+#include <alibabacloud/models/UpdateTagsResponseBody.hpp>
+#include <alibabacloud/models/UpdateTagsResponse.hpp>
 #include <alibabacloud/models/UpdateVendorRequest.hpp>
 #include <alibabacloud/models/UpdateVendorResponseBody.hpp>
 #include <alibabacloud/models/UpdateVendorResponse.hpp>
