@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(MerchantBizId, merchantBizId_);
       DARABONBA_PTR_TO_JSON(MerchantUserId, merchantUserId_);
       DARABONBA_PTR_TO_JSON(ProductCode, productCode_);
+      DARABONBA_PTR_TO_JSON(SceneId, sceneId_);
     };
     friend void from_json(const Darabonba::Json& j, FaceLivenessV2AdvanceRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(FaceAttributeCheck, faceAttributeCheck_);
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(MerchantBizId, merchantBizId_);
       DARABONBA_PTR_FROM_JSON(MerchantUserId, merchantUserId_);
       DARABONBA_PTR_FROM_JSON(ProductCode, productCode_);
+      DARABONBA_PTR_FROM_JSON(SceneId, sceneId_);
     };
     FaceLivenessV2AdvanceRequest() = default ;
     FaceLivenessV2AdvanceRequest(const FaceLivenessV2AdvanceRequest &) = default ;
@@ -45,7 +47,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->faceAttributeCheck_ == nullptr
         && this->facePictureBase64_ == nullptr && this->facePictureFileObject_ == nullptr && this->facePictureUrl_ == nullptr && this->faceQualityCheck_ == nullptr && this->merchantBizId_ == nullptr
-        && this->merchantUserId_ == nullptr && this->productCode_ == nullptr; };
+        && this->merchantUserId_ == nullptr && this->productCode_ == nullptr && this->sceneId_ == nullptr; };
     // faceAttributeCheck Field Functions 
     bool hasFaceAttributeCheck() const { return this->faceAttributeCheck_ != nullptr;};
     void deleteFaceAttributeCheck() { this->faceAttributeCheck_ = nullptr;};
@@ -102,6 +104,13 @@ namespace Models
     inline FaceLivenessV2AdvanceRequest& setProductCode(string productCode) { DARABONBA_PTR_SET_VALUE(productCode_, productCode) };
 
 
+    // sceneId Field Functions 
+    bool hasSceneId() const { return this->sceneId_ != nullptr;};
+    void deleteSceneId() { this->sceneId_ = nullptr;};
+    inline string getSceneId() const { DARABONBA_PTR_GET_DEFAULT(sceneId_, "") };
+    inline FaceLivenessV2AdvanceRequest& setSceneId(string sceneId) { DARABONBA_PTR_SET_VALUE(sceneId_, sceneId) };
+
+
   protected:
     // Specifies whether to detect face attributes.
     shared_ptr<string> faceAttributeCheck_ {};
@@ -128,6 +137,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> productCode_ {};
+    shared_ptr<string> sceneId_ {};
   };
 
   } // namespace Models

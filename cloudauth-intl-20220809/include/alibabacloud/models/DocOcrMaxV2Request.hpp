@@ -27,6 +27,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(OcrValueStandard, ocrValueStandard_);
       DARABONBA_PTR_TO_JSON(ProductCode, productCode_);
       DARABONBA_PTR_TO_JSON(SceneCode, sceneCode_);
+      DARABONBA_PTR_TO_JSON(SceneId, sceneId_);
     };
     friend void from_json(const Darabonba::Json& j, DocOcrMaxV2Request& obj) { 
       DARABONBA_PTR_FROM_JSON(Authorize, authorize_);
@@ -43,6 +44,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(OcrValueStandard, ocrValueStandard_);
       DARABONBA_PTR_FROM_JSON(ProductCode, productCode_);
       DARABONBA_PTR_FROM_JSON(SceneCode, sceneCode_);
+      DARABONBA_PTR_FROM_JSON(SceneId, sceneId_);
     };
     DocOcrMaxV2Request() = default ;
     DocOcrMaxV2Request(const DocOcrMaxV2Request &) = default ;
@@ -58,7 +60,7 @@ namespace Models
     virtual bool empty() const override { return this->authorize_ == nullptr
         && this->docPage_ == nullptr && this->docType_ == nullptr && this->idOcrPictureBase64_ == nullptr && this->idOcrPictureFile_ == nullptr && this->idOcrPictureUrl_ == nullptr
         && this->idSpoof_ == nullptr && this->idThreshold_ == nullptr && this->merchantBizId_ == nullptr && this->merchantUserId_ == nullptr && this->ocrModel_ == nullptr
-        && this->ocrValueStandard_ == nullptr && this->productCode_ == nullptr && this->sceneCode_ == nullptr; };
+        && this->ocrValueStandard_ == nullptr && this->productCode_ == nullptr && this->sceneCode_ == nullptr && this->sceneId_ == nullptr; };
     // authorize Field Functions 
     bool hasAuthorize() const { return this->authorize_ != nullptr;};
     void deleteAuthorize() { this->authorize_ = nullptr;};
@@ -157,6 +159,13 @@ namespace Models
     inline DocOcrMaxV2Request& setSceneCode(string sceneCode) { DARABONBA_PTR_SET_VALUE(sceneCode_, sceneCode) };
 
 
+    // sceneId Field Functions 
+    bool hasSceneId() const { return this->sceneId_ != nullptr;};
+    void deleteSceneId() { this->sceneId_ = nullptr;};
+    inline string getSceneId() const { DARABONBA_PTR_GET_DEFAULT(sceneId_, "") };
+    inline DocOcrMaxV2Request& setSceneId(string sceneId) { DARABONBA_PTR_SET_VALUE(sceneId_, sceneId) };
+
+
   protected:
     // Specifies whether to enable authoritative data source verification to enhance the ID document anti-counterfeiting capability. Valid values:
     // - **T**: enabled.
@@ -211,6 +220,7 @@ namespace Models
     shared_ptr<string> productCode_ {};
     // The custom authentication scene ID, which is used to query related records by entering this scene ID in the console later. The value can be up to 10 characters in length and can contain letters, digits, and underscores.
     shared_ptr<string> sceneCode_ {};
+    shared_ptr<string> sceneId_ {};
   };
 
   } // namespace Models

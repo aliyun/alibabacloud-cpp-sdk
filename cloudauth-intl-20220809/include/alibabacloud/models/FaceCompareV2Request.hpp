@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(FacePictureQualityCheck, facePictureQualityCheck_);
       DARABONBA_PTR_TO_JSON(FaceQualityCheck, faceQualityCheck_);
       DARABONBA_PTR_TO_JSON(MerchantBizId, merchantBizId_);
+      DARABONBA_PTR_TO_JSON(SceneId, sceneId_);
       DARABONBA_PTR_TO_JSON(SourceFacePicture, sourceFacePicture_);
       DARABONBA_PTR_TO_JSON(SourceFacePictureFile, sourceFacePictureFile_);
       DARABONBA_PTR_TO_JSON(SourceFacePictureUrl, sourceFacePictureUrl_);
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(FacePictureQualityCheck, facePictureQualityCheck_);
       DARABONBA_PTR_FROM_JSON(FaceQualityCheck, faceQualityCheck_);
       DARABONBA_PTR_FROM_JSON(MerchantBizId, merchantBizId_);
+      DARABONBA_PTR_FROM_JSON(SceneId, sceneId_);
       DARABONBA_PTR_FROM_JSON(SourceFacePicture, sourceFacePicture_);
       DARABONBA_PTR_FROM_JSON(SourceFacePictureFile, sourceFacePictureFile_);
       DARABONBA_PTR_FROM_JSON(SourceFacePictureUrl, sourceFacePictureUrl_);
@@ -46,8 +48,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->facePictureQualityCheck_ == nullptr
-        && this->faceQualityCheck_ == nullptr && this->merchantBizId_ == nullptr && this->sourceFacePicture_ == nullptr && this->sourceFacePictureFile_ == nullptr && this->sourceFacePictureUrl_ == nullptr
-        && this->targetFacePicture_ == nullptr && this->targetFacePictureFile_ == nullptr && this->targetFacePictureUrl_ == nullptr; };
+        && this->faceQualityCheck_ == nullptr && this->merchantBizId_ == nullptr && this->sceneId_ == nullptr && this->sourceFacePicture_ == nullptr && this->sourceFacePictureFile_ == nullptr
+        && this->sourceFacePictureUrl_ == nullptr && this->targetFacePicture_ == nullptr && this->targetFacePictureFile_ == nullptr && this->targetFacePictureUrl_ == nullptr; };
     // facePictureQualityCheck Field Functions 
     bool hasFacePictureQualityCheck() const { return this->facePictureQualityCheck_ != nullptr;};
     void deleteFacePictureQualityCheck() { this->facePictureQualityCheck_ = nullptr;};
@@ -67,6 +69,13 @@ namespace Models
     void deleteMerchantBizId() { this->merchantBizId_ = nullptr;};
     inline string getMerchantBizId() const { DARABONBA_PTR_GET_DEFAULT(merchantBizId_, "") };
     inline FaceCompareV2Request& setMerchantBizId(string merchantBizId) { DARABONBA_PTR_SET_VALUE(merchantBizId_, merchantBizId) };
+
+
+    // sceneId Field Functions 
+    bool hasSceneId() const { return this->sceneId_ != nullptr;};
+    void deleteSceneId() { this->sceneId_ = nullptr;};
+    inline string getSceneId() const { DARABONBA_PTR_GET_DEFAULT(sceneId_, "") };
+    inline FaceCompareV2Request& setSceneId(string sceneId) { DARABONBA_PTR_SET_VALUE(sceneId_, sceneId) };
 
 
     // sourceFacePicture Field Functions 
@@ -119,6 +128,7 @@ namespace Models
     shared_ptr<string> faceQualityCheck_ {};
     // The custom unique business identifier on the merchant side, which is used for subsequent troubleshooting. It supports a combination of letters and digits, with a maximum length of 32 characters. Ensure that the value is unique.
     shared_ptr<string> merchantBizId_ {};
+    shared_ptr<string> sceneId_ {};
     // The Base64-encoded portrait photo.
     // 
     // Note

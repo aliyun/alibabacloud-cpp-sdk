@@ -22,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(MerchantUserId, merchantUserId_);
       DARABONBA_PTR_TO_JSON(ProductCode, productCode_);
       DARABONBA_PTR_TO_JSON(ReturnFaces, returnFaces_);
+      DARABONBA_PTR_TO_JSON(SceneId, sceneId_);
       DARABONBA_PTR_TO_JSON(SourceFacePicture, sourceFacePicture_);
       DARABONBA_PTR_TO_JSON(SourceFacePictureFile, sourceFacePictureFile_);
       DARABONBA_PTR_TO_JSON(SourceFacePictureUrl, sourceFacePictureUrl_);
@@ -41,6 +42,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(MerchantUserId, merchantUserId_);
       DARABONBA_PTR_FROM_JSON(ProductCode, productCode_);
       DARABONBA_PTR_FROM_JSON(ReturnFaces, returnFaces_);
+      DARABONBA_PTR_FROM_JSON(SceneId, sceneId_);
       DARABONBA_PTR_FROM_JSON(SourceFacePicture, sourceFacePicture_);
       DARABONBA_PTR_FROM_JSON(SourceFacePictureFile, sourceFacePictureFile_);
       DARABONBA_PTR_FROM_JSON(SourceFacePictureUrl, sourceFacePictureUrl_);
@@ -63,9 +65,9 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->autoRegistration_ == nullptr
         && this->faceAttributeCheck_ == nullptr && this->faceGroupCodes_ == nullptr && this->faceQualityCheck_ == nullptr && this->faceRegisterGroupCode_ == nullptr && this->merchantBizId_ == nullptr
-        && this->merchantUserId_ == nullptr && this->productCode_ == nullptr && this->returnFaces_ == nullptr && this->sourceFacePicture_ == nullptr && this->sourceFacePictureFile_ == nullptr
-        && this->sourceFacePictureUrl_ == nullptr && this->targetFacePicture_ == nullptr && this->targetFacePictureFile_ == nullptr && this->targetFacePictureUrl_ == nullptr && this->updateFaceIfUserExists_ == nullptr
-        && this->verifyModel_ == nullptr; };
+        && this->merchantUserId_ == nullptr && this->productCode_ == nullptr && this->returnFaces_ == nullptr && this->sceneId_ == nullptr && this->sourceFacePicture_ == nullptr
+        && this->sourceFacePictureFile_ == nullptr && this->sourceFacePictureUrl_ == nullptr && this->targetFacePicture_ == nullptr && this->targetFacePictureFile_ == nullptr && this->targetFacePictureUrl_ == nullptr
+        && this->updateFaceIfUserExists_ == nullptr && this->verifyModel_ == nullptr; };
     // autoRegistration Field Functions 
     bool hasAutoRegistration() const { return this->autoRegistration_ != nullptr;};
     void deleteAutoRegistration() { this->autoRegistration_ = nullptr;};
@@ -127,6 +129,13 @@ namespace Models
     void deleteReturnFaces() { this->returnFaces_ = nullptr;};
     inline string getReturnFaces() const { DARABONBA_PTR_GET_DEFAULT(returnFaces_, "") };
     inline FaceVerifyIntlRequest& setReturnFaces(string returnFaces) { DARABONBA_PTR_SET_VALUE(returnFaces_, returnFaces) };
+
+
+    // sceneId Field Functions 
+    bool hasSceneId() const { return this->sceneId_ != nullptr;};
+    void deleteSceneId() { this->sceneId_ = nullptr;};
+    inline string getSceneId() const { DARABONBA_PTR_GET_DEFAULT(sceneId_, "") };
+    inline FaceVerifyIntlRequest& setSceneId(string sceneId) { DARABONBA_PTR_SET_VALUE(sceneId_, sceneId) };
 
 
     // sourceFacePicture Field Functions 
@@ -220,6 +229,7 @@ namespace Models
     // 
     // The custom number of faces to return when multiple faces exceed the matching threshold. Default value: 1. Maximum value: 5.
     shared_ptr<string> returnFaces_ {};
+    shared_ptr<string> sceneId_ {};
     // The Base64-encoded portrait photo.
     // 
     // Note

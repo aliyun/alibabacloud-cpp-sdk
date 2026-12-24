@@ -26,6 +26,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ReturnFaces, returnFaces_);
       DARABONBA_PTR_TO_JSON(SaveFacePicture, saveFacePicture_);
       DARABONBA_PTR_TO_JSON(SceneCode, sceneCode_);
+      DARABONBA_PTR_TO_JSON(SceneId, sceneId_);
       DARABONBA_PTR_TO_JSON(SourceFacePicture, sourceFacePicture_);
       DARABONBA_PTR_TO_JSON(SourceFacePictureUrl, sourceFacePictureUrl_);
       DARABONBA_PTR_TO_JSON(TargetFacePicture, targetFacePicture_);
@@ -47,6 +48,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ReturnFaces, returnFaces_);
       DARABONBA_PTR_FROM_JSON(SaveFacePicture, saveFacePicture_);
       DARABONBA_PTR_FROM_JSON(SceneCode, sceneCode_);
+      DARABONBA_PTR_FROM_JSON(SceneId, sceneId_);
       DARABONBA_PTR_FROM_JSON(SourceFacePicture, sourceFacePicture_);
       DARABONBA_PTR_FROM_JSON(SourceFacePictureUrl, sourceFacePictureUrl_);
       DARABONBA_PTR_FROM_JSON(TargetFacePicture, targetFacePicture_);
@@ -68,8 +70,8 @@ namespace Models
     virtual bool empty() const override { return this->autoRegistration_ == nullptr
         && this->faceAttributeCheck_ == nullptr && this->faceGroupCodes_ == nullptr && this->faceQualityCheck_ == nullptr && this->faceRegisterGroupCode_ == nullptr && this->faceVerifyThreshold_ == nullptr
         && this->liveness_ == nullptr && this->merchantBizId_ == nullptr && this->merchantUserId_ == nullptr && this->productCode_ == nullptr && this->returnFaces_ == nullptr
-        && this->saveFacePicture_ == nullptr && this->sceneCode_ == nullptr && this->sourceFacePicture_ == nullptr && this->sourceFacePictureUrl_ == nullptr && this->targetFacePicture_ == nullptr
-        && this->targetFacePictureUrl_ == nullptr && this->updateFaceIfUserExists_ == nullptr && this->verifyModel_ == nullptr; };
+        && this->saveFacePicture_ == nullptr && this->sceneCode_ == nullptr && this->sceneId_ == nullptr && this->sourceFacePicture_ == nullptr && this->sourceFacePictureUrl_ == nullptr
+        && this->targetFacePicture_ == nullptr && this->targetFacePictureUrl_ == nullptr && this->updateFaceIfUserExists_ == nullptr && this->verifyModel_ == nullptr; };
     // autoRegistration Field Functions 
     bool hasAutoRegistration() const { return this->autoRegistration_ != nullptr;};
     void deleteAutoRegistration() { this->autoRegistration_ = nullptr;};
@@ -161,6 +163,13 @@ namespace Models
     inline FaceDuplicationCheckIntlRequest& setSceneCode(string sceneCode) { DARABONBA_PTR_SET_VALUE(sceneCode_, sceneCode) };
 
 
+    // sceneId Field Functions 
+    bool hasSceneId() const { return this->sceneId_ != nullptr;};
+    void deleteSceneId() { this->sceneId_ = nullptr;};
+    inline string getSceneId() const { DARABONBA_PTR_GET_DEFAULT(sceneId_, "") };
+    inline FaceDuplicationCheckIntlRequest& setSceneId(string sceneId) { DARABONBA_PTR_SET_VALUE(sceneId_, sceneId) };
+
+
     // sourceFacePicture Field Functions 
     bool hasSourceFacePicture() const { return this->sourceFacePicture_ != nullptr;};
     void deleteSourceFacePicture() { this->sourceFacePicture_ = nullptr;};
@@ -245,6 +254,7 @@ namespace Models
     shared_ptr<string> saveFacePicture_ {};
     // The custom authentication scene ID.
     shared_ptr<string> sceneCode_ {};
+    shared_ptr<string> sceneId_ {};
     // The Base64-encoded portrait photo.
     shared_ptr<string> sourceFacePicture_ {};
     // The URL of the portrait image. The URL must be a publicly accessible HTTP or HTTPS link.

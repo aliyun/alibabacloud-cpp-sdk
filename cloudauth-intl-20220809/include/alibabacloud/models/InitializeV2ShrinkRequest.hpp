@@ -62,6 +62,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ReturnUrl, returnUrl_);
       DARABONBA_PTR_TO_JSON(SaveFacePicture, saveFacePicture_);
       DARABONBA_PTR_TO_JSON(SceneCode, sceneCode_);
+      DARABONBA_PTR_TO_JSON(SceneId, sceneId_);
       DARABONBA_PTR_TO_JSON(SecurityLevel, securityLevel_);
       DARABONBA_PTR_TO_JSON(ShowAlbumIcon, showAlbumIcon_);
       DARABONBA_PTR_TO_JSON(ShowGuidePage, showGuidePage_);
@@ -127,6 +128,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ReturnUrl, returnUrl_);
       DARABONBA_PTR_FROM_JSON(SaveFacePicture, saveFacePicture_);
       DARABONBA_PTR_FROM_JSON(SceneCode, sceneCode_);
+      DARABONBA_PTR_FROM_JSON(SceneId, sceneId_);
       DARABONBA_PTR_FROM_JSON(SecurityLevel, securityLevel_);
       DARABONBA_PTR_FROM_JSON(ShowAlbumIcon, showAlbumIcon_);
       DARABONBA_PTR_FROM_JSON(ShowGuidePage, showGuidePage_);
@@ -163,10 +165,10 @@ namespace Models
         && this->languageConfig_ == nullptr && this->MRTDInput_ == nullptr && this->merchantBizId_ == nullptr && this->merchantUserId_ == nullptr && this->metaInfo_ == nullptr
         && this->mobile_ == nullptr && this->model_ == nullptr && this->needMultiFaceCheck_ == nullptr && this->ocr_ == nullptr && this->ocrValueStandard_ == nullptr
         && this->pages_ == nullptr && this->procedurePriority_ == nullptr && this->productCode_ == nullptr && this->productFlow_ == nullptr && this->returnFaces_ == nullptr
-        && this->returnUrl_ == nullptr && this->saveFacePicture_ == nullptr && this->sceneCode_ == nullptr && this->securityLevel_ == nullptr && this->showAlbumIcon_ == nullptr
-        && this->showGuidePage_ == nullptr && this->showOcrResult_ == nullptr && this->styleConfig_ == nullptr && this->targetFacePicture_ == nullptr && this->targetFacePictureFile_ == nullptr
-        && this->targetFacePictureUrl_ == nullptr && this->templateConfig_ == nullptr && this->templateRanCount_ == nullptr && this->templateType_ == nullptr && this->updateFaceIfUserExists_ == nullptr
-        && this->useNFC_ == nullptr && this->verifyModel_ == nullptr; };
+        && this->returnUrl_ == nullptr && this->saveFacePicture_ == nullptr && this->sceneCode_ == nullptr && this->sceneId_ == nullptr && this->securityLevel_ == nullptr
+        && this->showAlbumIcon_ == nullptr && this->showGuidePage_ == nullptr && this->showOcrResult_ == nullptr && this->styleConfig_ == nullptr && this->targetFacePicture_ == nullptr
+        && this->targetFacePictureFile_ == nullptr && this->targetFacePictureUrl_ == nullptr && this->templateConfig_ == nullptr && this->templateRanCount_ == nullptr && this->templateType_ == nullptr
+        && this->updateFaceIfUserExists_ == nullptr && this->useNFC_ == nullptr && this->verifyModel_ == nullptr; };
     // appQualityCheck Field Functions 
     bool hasAppQualityCheck() const { return this->appQualityCheck_ != nullptr;};
     void deleteAppQualityCheck() { this->appQualityCheck_ = nullptr;};
@@ -510,6 +512,13 @@ namespace Models
     inline InitializeV2ShrinkRequest& setSceneCode(string sceneCode) { DARABONBA_PTR_SET_VALUE(sceneCode_, sceneCode) };
 
 
+    // sceneId Field Functions 
+    bool hasSceneId() const { return this->sceneId_ != nullptr;};
+    void deleteSceneId() { this->sceneId_ = nullptr;};
+    inline string getSceneId() const { DARABONBA_PTR_GET_DEFAULT(sceneId_, "") };
+    inline InitializeV2ShrinkRequest& setSceneId(string sceneId) { DARABONBA_PTR_SET_VALUE(sceneId_, sceneId) };
+
+
     // securityLevel Field Functions 
     bool hasSecurityLevel() const { return this->securityLevel_ != nullptr;};
     void deleteSecurityLevel() { this->securityLevel_ = nullptr;};
@@ -793,6 +802,7 @@ namespace Models
     shared_ptr<string> saveFacePicture_ {};
     // The scene code. This parameter is applicable to IDV products.
     shared_ptr<string> sceneCode_ {};
+    shared_ptr<string> sceneId_ {};
     // The pattern that represents different security levels of the authentication flow. Valid values:
     // 
     // 01: Normal pattern. This is the default value.

@@ -2209,6 +2209,10 @@ DocOcrMaxV2Response Client::docOcrMaxV2WithOptions(const DocOcrMaxV2Request &req
     body["SceneCode"] = request.getSceneCode();
   }
 
+  if (!!request.hasSceneId()) {
+    body["SceneId"] = request.getSceneId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)},
     {"body" , Utils::Utils::parseToMap(body)}
@@ -3326,6 +3330,10 @@ FaceCompareV2Response Client::faceCompareV2WithOptions(const FaceCompareV2Reques
     query["MerchantBizId"] = request.getMerchantBizId();
   }
 
+  if (!!request.hasSceneId()) {
+    query["SceneId"] = request.getSceneId();
+  }
+
   if (!!request.hasSourceFacePictureUrl()) {
     query["SourceFacePictureUrl"] = request.getSourceFacePictureUrl();
   }
@@ -3636,6 +3644,10 @@ FaceDuplicationCheckIntlResponse Client::faceDuplicationCheckIntlWithOptions(con
     body["SceneCode"] = request.getSceneCode();
   }
 
+  if (!!request.hasSceneId()) {
+    body["SceneId"] = request.getSceneId();
+  }
+
   if (!!request.hasSourceFacePicture()) {
     body["SourceFacePicture"] = request.getSourceFacePicture();
   }
@@ -3865,6 +3877,10 @@ FaceLivenessV2Response Client::faceLivenessV2WithOptions(const FaceLivenessV2Req
 
   if (!!request.hasProductCode()) {
     query["ProductCode"] = request.getProductCode();
+  }
+
+  if (!!request.hasSceneId()) {
+    query["SceneId"] = request.getSceneId();
   }
 
   json body = {};
@@ -4335,6 +4351,10 @@ FaceVerifyIntlResponse Client::faceVerifyIntlWithOptions(const FaceVerifyIntlReq
 
   if (!!request.hasReturnFaces()) {
     query["ReturnFaces"] = request.getReturnFaces();
+  }
+
+  if (!!request.hasSceneId()) {
+    query["SceneId"] = request.getSceneId();
   }
 
   if (!!request.hasSourceFacePictureFile()) {
@@ -5370,6 +5390,10 @@ InitializeV2Response Client::initializeV2WithOptions(const InitializeV2Request &
 
   if (!!request.hasSceneCode()) {
     query["SceneCode"] = request.getSceneCode();
+  }
+
+  if (!!request.hasSceneId()) {
+    query["SceneId"] = request.getSceneId();
   }
 
   if (!!request.hasSecurityLevel()) {
