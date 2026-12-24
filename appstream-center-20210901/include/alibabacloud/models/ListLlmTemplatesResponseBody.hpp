@@ -41,6 +41,7 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(Capabilities, capabilities_);
         DARABONBA_PTR_TO_JSON(Config, config_);
         DARABONBA_PTR_TO_JSON(CreditMultiplier, creditMultiplier_);
         DARABONBA_PTR_TO_JSON(Description, description_);
@@ -59,6 +60,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Status, status_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(Capabilities, capabilities_);
         DARABONBA_PTR_FROM_JSON(Config, config_);
         DARABONBA_PTR_FROM_JSON(CreditMultiplier, creditMultiplier_);
         DARABONBA_PTR_FROM_JSON(Description, description_);
@@ -280,10 +282,20 @@ namespace Models
         shared_ptr<float> min_ {};
       };
 
-      virtual bool empty() const override { return this->config_ == nullptr
-        && this->creditMultiplier_ == nullptr && this->description_ == nullptr && this->features_ == nullptr && this->inferenceMetadata_ == nullptr && this->isDefaultModel_ == nullptr
-        && this->llmCode_ == nullptr && this->llmTemplateId_ == nullptr && this->modelInfo_ == nullptr && this->name_ == nullptr && this->prices_ == nullptr
-        && this->providerTemplateId_ == nullptr && this->publishedTime_ == nullptr && this->refScope_ == nullptr && this->routePolicyCount_ == nullptr && this->status_ == nullptr; };
+      virtual bool empty() const override { return this->capabilities_ == nullptr
+        && this->config_ == nullptr && this->creditMultiplier_ == nullptr && this->description_ == nullptr && this->features_ == nullptr && this->inferenceMetadata_ == nullptr
+        && this->isDefaultModel_ == nullptr && this->llmCode_ == nullptr && this->llmTemplateId_ == nullptr && this->modelInfo_ == nullptr && this->name_ == nullptr
+        && this->prices_ == nullptr && this->providerTemplateId_ == nullptr && this->publishedTime_ == nullptr && this->refScope_ == nullptr && this->routePolicyCount_ == nullptr
+        && this->status_ == nullptr; };
+      // capabilities Field Functions 
+      bool hasCapabilities() const { return this->capabilities_ != nullptr;};
+      void deleteCapabilities() { this->capabilities_ = nullptr;};
+      inline const vector<string> & getCapabilities() const { DARABONBA_PTR_GET_CONST(capabilities_, vector<string>) };
+      inline vector<string> getCapabilities() { DARABONBA_PTR_GET(capabilities_, vector<string>) };
+      inline Data& setCapabilities(const vector<string> & capabilities) { DARABONBA_PTR_SET_VALUE(capabilities_, capabilities) };
+      inline Data& setCapabilities(vector<string> && capabilities) { DARABONBA_PTR_SET_RVALUE(capabilities_, capabilities) };
+
+
       // config Field Functions 
       bool hasConfig() const { return this->config_ != nullptr;};
       void deleteConfig() { this->config_ = nullptr;};
@@ -407,6 +419,8 @@ namespace Models
 
 
     protected:
+      // When querying by model group, only wuying-plan returns capability codes consistent with the model catalog. An empty array is returned if no matching capabilities are found, and the field is omitted if no model pool data is matched.
+      shared_ptr<vector<string>> capabilities_ {};
       // The model configuration JSON object.
       shared_ptr<string> config_ {};
       // The credit consumption multiplier. If this field is empty, the model does not participate in credit billing.
