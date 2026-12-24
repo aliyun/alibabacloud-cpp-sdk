@@ -165,33 +165,19 @@ namespace Models
 
 
   protected:
-    // The automatic recovery time.
     shared_ptr<int64_t> autoRecoverTime_ {};
-    // The content.
     shared_ptr<string> content_ {};
-    // The count.
     shared_ptr<int32_t> count_ {};
-    // The dimension.
     shared_ptr<map<string, string>> dimension_ {};
-    // The dimension used for grouping.
     shared_ptr<map<string, string>> groupBy_ {};
-    // The incident event ID.
     shared_ptr<string> incidentEventId_ {};
-    // The incident ID.
     shared_ptr<string> incidentId_ {};
-    // The last time.
     shared_ptr<int64_t> lastTime_ {};
-    // The manual recovery time.
     shared_ptr<int64_t> recoverTime_ {};
-    // The resource information associated with the event.
     shared_ptr<map<string, string>> resource_ {};
-    // The status.
     shared_ptr<int64_t> status_ {};
-    // The time.
     shared_ptr<string> time_ {};
-    // The title.
     shared_ptr<string> title_ {};
-    // The user ID.
     shared_ptr<string> userId_ {};
   };
 

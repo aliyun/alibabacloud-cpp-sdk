@@ -48,9 +48,7 @@ namespace Models
 
 
   protected:
-    // The channel name.
     shared_ptr<string> channel_ {};
-    // The unique ID of the robot.
     shared_ptr<string> robotId_ {};
   };
 

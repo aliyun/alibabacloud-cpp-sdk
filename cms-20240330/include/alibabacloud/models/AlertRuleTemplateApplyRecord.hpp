@@ -112,23 +112,14 @@ namespace Models
 
 
   protected:
-    // The effective configuration for the rule application.
     shared_ptr<string> applyConfig_ {};
-    // The time when the record was created.
     shared_ptr<int64_t> gmtCreate_ {};
-    // The time when the record was updated.
     shared_ptr<int64_t> gmtModified_ {};
-    // The record ID.
     shared_ptr<int64_t> id_ {};
-    // The region ID.
     shared_ptr<string> regionId_ {};
-    // The rule ID.
     shared_ptr<string> ruleId_ {};
-    // The status.
     shared_ptr<string> status_ {};
-    // The UUID of the alert rule template.
     shared_ptr<string> templateUuid_ {};
-    // The user ID.
     shared_ptr<string> userId_ {};
   };
 

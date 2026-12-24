@@ -60,11 +60,10 @@ namespace Models
 
 
   protected:
-    // The operation type.
     shared_ptr<string> op_ {};
-    // Required for create and update operations.
+    // create/update 必填
     shared_ptr<SubscriptionForModify> payload_ {};
-    // Required for update and remove operations.
+    // update/remove 必填
     shared_ptr<string> uuid_ {};
   };
 

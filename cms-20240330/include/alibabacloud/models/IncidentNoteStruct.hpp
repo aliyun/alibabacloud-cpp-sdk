@@ -97,13 +97,9 @@ namespace Models
 
 
     protected:
-      // The contact.
       shared_ptr<string> contact_ {};
-      // The contact ID.
       shared_ptr<string> contactId_ {};
-      // The name.
       shared_ptr<string> name_ {};
-      // The user ID.
       shared_ptr<int64_t> userId_ {};
     };
 
@@ -162,19 +158,12 @@ namespace Models
 
 
   protected:
-    // The content.
     shared_ptr<string> content_ {};
-    // The content format.
     shared_ptr<string> format_ {};
-    // The event ID.
     shared_ptr<string> incidentId_ {};
-    // The record ID.
     shared_ptr<string> noteId_ {};
-    // The operator.
     shared_ptr<IncidentNoteStruct::Operator> operator_ {};
-    // The time.
     shared_ptr<int64_t> time_ {};
-    // The type.
     shared_ptr<string> type_ {};
   };
 

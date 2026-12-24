@@ -57,19 +57,10 @@ namespace Models
 
 
   protected:
-    // The name of the dimension key for the APM query filter condition, which specifies the dimension to filter by, such as the hostname or service name.
-    // 
     // This parameter is required.
     shared_ptr<string> key_ {};
-    // The match type of the APM query filter condition. Valid values:
-    // - ALL: Matches all values.
-    // - EQ: Matches the exact value.
-    // - NE: Does not match the value.
-    // - DISABLED: Disables the filter condition.
-    // 
     // This parameter is required.
     shared_ptr<string> type_ {};
-    // The filter value. This parameter can be empty when the type is ALL or DISABLED.
     shared_ptr<string> value_ {};
   };
 

@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The number of conflicting objects of the ALERT_ROBOT type.
+    // ALERT_ROBOT 类型的冲突对象数。
     shared_ptr<int64_t> alertRobot_ {};
-    // The number of conflicting objects of the CONTACT type.
+    // CONTACT 类型的冲突对象数。
     shared_ptr<int64_t> contact_ {};
-    // The number of conflicting objects of the CONTACT_GROUP type.
+    // CONTACT_GROUP 类型的冲突对象数。
     shared_ptr<int64_t> contactGroup_ {};
-    // The number of conflicting objects of the WEBHOOK type.
+    // WEBHOOK 类型的冲突对象数。
     shared_ptr<int64_t> webhook_ {};
   };
 

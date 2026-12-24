@@ -107,21 +107,13 @@ namespace Models
 
 
   protected:
-    // The creation time.
     shared_ptr<int64_t> createTime_ {};
-    // The description.
     shared_ptr<string> description_ {};
-    // The incident escalation ID.
     shared_ptr<string> incidentEscalationId_ {};
-    // The modification time.
     shared_ptr<int64_t> modifyTime_ {};
-    // The name.
     shared_ptr<string> name_ {};
-    // The region ID.
     shared_ptr<string> regionId_ {};
-    // The stage.
     shared_ptr<vector<IncidentEscalationStageStruct>> stage_ {};
-    // The workspace.
     shared_ptr<string> workspace_ {};
   };
 

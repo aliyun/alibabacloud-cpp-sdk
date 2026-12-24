@@ -66,13 +66,13 @@ namespace Models
 
 
   protected:
-    // The number of deduplicated primary entities.
+    // 去重后的主实体数量。
     shared_ptr<int64_t> mainCount_ {};
-    // The number of deduplicated associated child entities.
+    // 去重后的关联子实体数量。
     shared_ptr<int64_t> relatedCount_ {};
-    // The stable ID of the managed rule.
+    // 纳管规则稳定 ID。
     shared_ptr<string> ruleId_ {};
-    // The total number of deduplicated entities.
+    // 去重后的实体总数。
     shared_ptr<int64_t> totalCount_ {};
   };
 

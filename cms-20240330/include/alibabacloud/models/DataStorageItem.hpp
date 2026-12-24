@@ -75,15 +75,10 @@ namespace Models
 
 
   protected:
-    // The category of the stored data. For example, trace indicates Tracing Analysis data, and metric indicates metric data.
     shared_ptr<string> dataType_ {};
-    // The name of the Simple Log Service (SLS) project to which the data belongs.
     shared_ptr<string> project_ {};
-    // The ID of the region where the storage project is located.
     shared_ptr<string> regionId_ {};
-    // The name of the store, which represents the name of a Logstore or Metricstore. The storage type is specified by storeType.
     shared_ptr<string> storeName_ {};
-    // The storage type. For example, logStore indicates a Logstore, and metricStore indicates a Metricstore.
     shared_ptr<string> storeType_ {};
   };
 

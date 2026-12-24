@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The check result code, where NAME_ indicates a naming issue and UNSUPPORTED_ indicates an unsupported resource.
+    // 检查结果码，NAME_ 表示名称问题，UNSUPPORTED_ 表示资源不支持。
     shared_ptr<string> code_ {};
-    // The check result description.
+    // 检查结果说明。
     shared_ptr<string> message_ {};
   };
 

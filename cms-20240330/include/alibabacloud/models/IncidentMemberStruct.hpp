@@ -84,9 +84,7 @@ namespace Models
 
 
     protected:
-      // The contact ID.
       shared_ptr<string> contactId_ {};
-      // The name.
       shared_ptr<string> name_ {};
     };
 
@@ -155,15 +153,10 @@ namespace Models
 
 
     protected:
-      // The description.
       shared_ptr<string> description_ {};
-      // The incident escalation ID.
       shared_ptr<string> incidentEscalationId_ {};
-      // The name.
       shared_ptr<string> name_ {};
-      // The escalation stage index.
       shared_ptr<string> stageIndex_ {};
-      // The title.
       shared_ptr<string> title_ {};
     };
 
@@ -205,9 +198,7 @@ namespace Models
 
 
     protected:
-      // The channel.
       shared_ptr<string> channel_ {};
-      // The contact ID (masked).
       shared_ptr<string> contactMask_ {};
     };
 
@@ -249,9 +240,7 @@ namespace Models
 
 
     protected:
-      // The acknowledgment level.
       shared_ptr<string> breakLevel_ {};
-      // The verification time.
       shared_ptr<int64_t> verifyTime_ {};
     };
 
@@ -330,23 +319,14 @@ namespace Models
 
 
   protected:
-    // The acknowledgment information struct.
     shared_ptr<IncidentMemberStruct::Acknowledge> acknowledge_ {};
-    // The contact ID.
     shared_ptr<string> contactId_ {};
-    // The contact list.
     shared_ptr<vector<IncidentMemberStruct::Contacts>> contacts_ {};
-    // The escalation stage information.
     shared_ptr<IncidentMemberStruct::Escalation> escalation_ {};
-    // The incident ID.
     shared_ptr<string> incidentId_ {};
-    // The incident member ID.
     shared_ptr<string> incidentMemberId_ {};
-    // The scheduling group.
     shared_ptr<IncidentMemberStruct::ScheduleGroup> scheduleGroup_ {};
-    // The time.
     shared_ptr<int64_t> time_ {};
-    // The user ID.
     shared_ptr<int64_t> userId_ {};
   };
 

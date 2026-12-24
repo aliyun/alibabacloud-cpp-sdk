@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The state that ends the management event.
+    // The end incident state.
     shared_ptr<string> endIncidentState_ {};
-    // The interval between repeated notifications.
+    // The interval for recurring notifications.
     shared_ptr<string> repeatInterval_ {};
   };
 

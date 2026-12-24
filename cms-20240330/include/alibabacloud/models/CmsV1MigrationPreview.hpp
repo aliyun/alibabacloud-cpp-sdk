@@ -116,23 +116,23 @@ namespace Models
 
 
   protected:
-    // The itemized check results for name and resource support.
+    // 名称和资源支持等分项检查结果。
     shared_ptr<vector<CmsV1MigrationCheck>> checks_ {};
-    // The name of the source application group.
+    // 源应用分组名称。
     shared_ptr<string> groupName_ {};
-    // Indicates whether the dry run is passed.
+    // 是否通过预检。
     shared_ptr<bool> migratable_ {};
-    // The ID of the target observation group.
+    // 目标观测分组 ID。
     shared_ptr<string> observeGroupId_ {};
-    // The ID of the source CloudMonitor 1.0 application group.
+    // 源云监控 1.0 应用分组 ID。
     shared_ptr<string> originGroupId_ {};
-    // The reason for the dry run failure.
+    // 预检失败原因。
     shared_ptr<string> reason_ {};
-    // Indicates whether the source 1.0 group is persistently read-only.
+    // 源 1.0 分组是否已持久只读。
     shared_ptr<bool> sourceReadOnly_ {};
-    // The type of the source application group. custom indicates a custom group, tag indicates a tag-based group, and regMgr indicates a resource group-based group.
+    // 来源应用分组类型。custom 为自定义分组，tag 为标签分组，regMgr 为资源组分组。
     shared_ptr<string> sourceType_ {};
-    // The name of the target observation group.
+    // 目标观测分组名称。
     shared_ptr<string> targetGroupName_ {};
   };
 

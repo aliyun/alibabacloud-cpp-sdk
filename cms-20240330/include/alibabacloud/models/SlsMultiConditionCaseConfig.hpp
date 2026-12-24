@@ -121,25 +121,15 @@ namespace Models
 
 
   protected:
-    // The match expression (corresponds to V1 condition, preserved as-is without structured parsing).
     shared_ptr<string> condition_ {};
-    // The count match expression (corresponds to V1 countCondition, preserved as-is without structured parsing).
     shared_ptr<string> countCondition_ {};
-    // **[Deprecated]** The write path is disabled. Use countCondition instead.
     shared_ptr<string> countOperator_ {};
-    // **[Deprecated]** The write path is disabled. Use countCondition instead.
     shared_ptr<int64_t> countThreshold_ {};
-    // **[Deprecated]** The write path is disabled. Use condition instead.
     shared_ptr<string> matchField_ {};
-    // **[Deprecated]** The write path is disabled. Use condition instead.
     shared_ptr<string> matchOperator_ {};
-    // **[Deprecated]** The write path is disabled. Use condition instead.
     shared_ptr<string> matchValue_ {};
-    // The detection operator (aligned with V1 caseList.type): HAS_DATA / HAS_DATA_COUNT / HAS_DATA_MATCH / HAS_DATA_MATCH_COUNT.
     shared_ptr<string> operator_ {};
-    // **[Deprecated]** The write path is disabled. Use condition instead.
     shared_ptr<string> rawCondition_ {};
-    // The severity level (corresponds to V1 level).
     shared_ptr<string> severity_ {};
   };
 

@@ -140,27 +140,27 @@ namespace Models
 
 
   protected:
-    // The global association catalog version used for this preview.
+    // 本次预览使用的全局关联目录版本。
     shared_ptr<string> catalogRevision_ {};
-    // The number of entities returned on this page.
+    // 本页返回实体数量。
     shared_ptr<int32_t> count_ {};
-    // The primary entities, associated sub-entities, and total count by entity type.
+    // 按实体类型统计的主实体、关联子实体及总数。
     shared_ptr<vector<ObserveGroupEntitySummary>> entitySummaries_ {};
-    // The total count after filtering by entity role, type, and keyword.
+    // 经实体角色、类型与关键词过滤后的总数。
     shared_ptr<int32_t> filteredCount_ {};
-    // The list of matched entities on this page.
+    // 本页匹配实体列表。
     shared_ptr<vector<ObserveGroupInstance>> instances_ {};
-    // The deduplicated count of primary entities.
+    // 去重后的主实体数量。
     shared_ptr<int64_t> mainCount_ {};
-    // The maximum number of entities returned on this page.
+    // 本页最多返回实体数量。
     shared_ptr<int32_t> maxResults_ {};
-    // The next page token, which is empty if there is no next page.
+    // 下一页令牌，空表示无下一页。
     shared_ptr<string> nextToken_ {};
-    // The deduplicated count of associated sub-entities.
+    // 去重后的关联子实体数量。
     shared_ptr<int64_t> relatedCount_ {};
-    // The primary entities, associated sub-entities, and total count by rule.
+    // 按规则分别统计的主实体、关联子实体及总数。
     shared_ptr<vector<ObserveGroupRuleCount>> ruleCounts_ {};
-    // The deduplicated total count of entities.
+    // 去重后的实体总数。
     shared_ptr<int64_t> totalCount_ {};
   };
 

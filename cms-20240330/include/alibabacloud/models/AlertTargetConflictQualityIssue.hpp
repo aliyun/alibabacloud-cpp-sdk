@@ -140,29 +140,29 @@ namespace Models
 
 
   protected:
-    // The security candidate reference where the configuration quality issue occurs.
+    // 发生配置质量问题的安全候选引用。
     shared_ptr<string> candidateRef_ {};
-    // The secure opaque reference to the associated field, which can be empty.
+    // 关联字段的安全不透明引用，可为空。
     shared_ptr<string> fieldRef_ {};
-    // The business identifier saved and returned as-is by the new detection without masking.
+    // 新检测原样保存并返回业务标识，不脱敏。
     shared_ptr<string> identifier_ {};
-    // The security configuration quality rule code, which does not include the original configuration or parsing exceptions.
+    // 安全配置质量规则码，不包含原始配置或解析异常。
     shared_ptr<string> issueCode_ {};
-    // The opaque quality prompt key bound to the current version.
+    // 绑定当前版本的不透明质量提示键。
     shared_ptr<string> issueKey_ {};
-    // The general security description, which does not include URLs, dynamic sensitive keys, credentials, or original configurations.
+    // 安全通用说明，不包含 URL、动态敏感键、凭证或原始配置。
     shared_ptr<string> message_ {};
-    // The object name saved and returned as-is by the new detection without masking and displayed in plain text.
+    // 新检测原样保存并返回对象名称，不脱敏；按纯文本展示。
     shared_ptr<string> name_ {};
-    // The opaque key associated with the target identity, which does not prove that this object simultaneously has content conflicts.
+    // 关联目标身份的不透明键，不证明本对象同时有内容冲突。
     shared_ptr<string> objectKey_ {};
-    // The object type. Valid values: CONTACT, CONTACT_GROUP, ALERT_ROBOT, and WEBHOOK.
+    // CONTACT、CONTACT_GROUP、ALERT_ROBOT 或 WEBHOOK。
     shared_ptr<string> objectType_ {};
-    // The complete observation time when this prompt is generated, in ISO 8601 format including the time zone.
+    // ISO 8601 格式，包含时区；生成本提示的完整观察时间。
     shared_ptr<string> observedAt_ {};
-    // The security origin type that distinguishes independent objects from contact derivatives.
+    // 区分独立对象和联系人派生产物的安全原点类型。
     shared_ptr<string> originKind_ {};
-    // The CMS or ARMS source read in the current round or its derivatives, which does not drive OBS-only quality scans.
+    // 本轮读取的 CMS/ARMS 来源或其派生产物；不驱动 OBS-only 质量扫描。
     shared_ptr<string> source_ {};
   };
 

@@ -149,29 +149,18 @@ namespace Models
 
 
   protected:
-    // The auto-recovery time when no events occur, in seconds.
     shared_ptr<int64_t> autoRecoverSeconds_ {};
-    // The description.
     shared_ptr<string> description_ {};
-    // Indicates whether the response plan is enabled.
     shared_ptr<bool> enabled_ {};
-    // The list of escalation plan IDs.
     shared_ptr<vector<string>> escalationId_ {};
-    // The lifecycle mode.
     shared_ptr<string> mode_ {};
-    // The name.
     shared_ptr<string> name_ {};
-    // The push settings.
     shared_ptr<PushingSetting> pushingSetting_ {};
-    // The repeat notification configuration.
     shared_ptr<RepeatNotifySetting> repeatNotifySetting_ {};
-    // The source.
     shared_ptr<string> source_ {};
-    // The synchronization source type.
     shared_ptr<string> syncFromType_ {};
-    // The type.
     shared_ptr<string> type_ {};
-    // Required for Update. Can be omitted for Create, in which case the backend generates it. Shared with NotifyStrategy.
+    // Update 必填；Create 可省略由后端生成；与 NotifyStrategy 共享 uuid
     shared_ptr<string> uuid_ {};
   };
 

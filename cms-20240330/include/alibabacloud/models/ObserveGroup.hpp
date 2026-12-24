@@ -25,6 +25,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(extraInfo, extraInfo_);
       DARABONBA_PTR_TO_JSON(favorited, favorited_);
       DARABONBA_PTR_TO_JSON(groupId, groupId_);
+      DARABONBA_PTR_TO_JSON(groupKind, groupKind_);
       DARABONBA_PTR_TO_JSON(groupName, groupName_);
       DARABONBA_PTR_TO_JSON(groupType, groupType_);
       DARABONBA_PTR_TO_JSON(health, health_);
@@ -48,6 +49,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(extraInfo, extraInfo_);
       DARABONBA_PTR_FROM_JSON(favorited, favorited_);
       DARABONBA_PTR_FROM_JSON(groupId, groupId_);
+      DARABONBA_PTR_FROM_JSON(groupKind, groupKind_);
       DARABONBA_PTR_FROM_JSON(groupName, groupName_);
       DARABONBA_PTR_FROM_JSON(groupType, groupType_);
       DARABONBA_PTR_FROM_JSON(health, health_);
@@ -119,9 +121,10 @@ namespace Models
 
     virtual bool empty() const override { return this->aliUid_ == nullptr
         && this->createTime_ == nullptr && this->description_ == nullptr && this->discoverRules_ == nullptr && this->entityCounts_ == nullptr && this->extraInfo_ == nullptr
-        && this->favorited_ == nullptr && this->groupId_ == nullptr && this->groupName_ == nullptr && this->groupType_ == nullptr && this->health_ == nullptr
-        && this->modifyTime_ == nullptr && this->ogEntityInfoEnabled_ == nullptr && this->ogEntityInfoPromInstances_ == nullptr && this->originGroupId_ == nullptr && this->regionId_ == nullptr
-        && this->resourceGroupId_ == nullptr && this->sourceOrigin_ == nullptr && this->sourceReadOnly_ == nullptr && this->tags_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->favorited_ == nullptr && this->groupId_ == nullptr && this->groupKind_ == nullptr && this->groupName_ == nullptr && this->groupType_ == nullptr
+        && this->health_ == nullptr && this->modifyTime_ == nullptr && this->ogEntityInfoEnabled_ == nullptr && this->ogEntityInfoPromInstances_ == nullptr && this->originGroupId_ == nullptr
+        && this->regionId_ == nullptr && this->resourceGroupId_ == nullptr && this->sourceOrigin_ == nullptr && this->sourceReadOnly_ == nullptr && this->tags_ == nullptr
+        && this->workspaceId_ == nullptr; };
     // aliUid Field Functions 
     bool hasAliUid() const { return this->aliUid_ != nullptr;};
     void deleteAliUid() { this->aliUid_ = nullptr;};
@@ -180,6 +183,13 @@ namespace Models
     void deleteGroupId() { this->groupId_ = nullptr;};
     inline string getGroupId() const { DARABONBA_PTR_GET_DEFAULT(groupId_, "") };
     inline ObserveGroup& setGroupId(string groupId) { DARABONBA_PTR_SET_VALUE(groupId_, groupId) };
+
+
+    // groupKind Field Functions 
+    bool hasGroupKind() const { return this->groupKind_ != nullptr;};
+    void deleteGroupKind() { this->groupKind_ = nullptr;};
+    inline string getGroupKind() const { DARABONBA_PTR_GET_DEFAULT(groupKind_, "") };
+    inline ObserveGroup& setGroupKind(string groupKind) { DARABONBA_PTR_SET_VALUE(groupKind_, groupKind) };
 
 
     // groupName Field Functions 
@@ -294,6 +304,8 @@ namespace Models
     shared_ptr<bool> favorited_ {};
     // 观测分组全局唯一 ID，格式 og-<16位hash>，指标/告警/控制台统一使用。
     shared_ptr<string> groupId_ {};
+    // og 为旧版观测分组（默认）；wog 为仅在所属 workspace Entity Store 内生效的观测分组。创建后不可变。
+    shared_ptr<string> groupKind_ {};
     // 观测分组名称（同 workspace 下唯一）。
     shared_ptr<string> groupName_ {};
     // 观测分组类型。

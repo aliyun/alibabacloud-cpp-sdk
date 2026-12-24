@@ -62,7 +62,7 @@ namespace Models
 
 
   protected:
-    // The type of the notification channel.
+    // The notification channel type.
     shared_ptr<string> channelType_ {};
     // The list of enabled sub-channels.
     shared_ptr<vector<string>> enabledSubChannels_ {};

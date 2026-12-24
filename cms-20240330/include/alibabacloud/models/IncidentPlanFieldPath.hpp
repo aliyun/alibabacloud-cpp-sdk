@@ -51,9 +51,7 @@ namespace Models
 
 
   protected:
-    // The field alias.
     shared_ptr<string> fieldAlias_ {};
-    // A list of field paths.
     shared_ptr<vector<string>> fieldPath_ {};
   };
 

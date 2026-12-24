@@ -130,27 +130,27 @@ namespace Models
 
 
   protected:
-    // The migration batch ID.
+    // 迁移批次 ID。
     shared_ptr<string> batchId_ {};
-    // Indicates whether to provide a recovery prompt for existing frozen tasks. This field does not grant authorization. Each recovery re-verifies the original bindings. Tasks with the SUCCESS status are not retried.
+    // 仅为已有冻结任务提供恢复提示，不代表授权；每次恢复仍重新核验原绑定。SUCCESS 不重试。
     shared_ptr<bool> canRecover_ {};
-    // The task failure description.
+    // 任务失败说明。
     shared_ptr<string> errorMessage_ {};
-    // The source application group name.
+    // 源应用分组名称。
     shared_ptr<string> groupName_ {};
-    // The target observation group ID.
+    // 目标观测分组 ID。
     shared_ptr<string> observeGroupId_ {};
-    // The source CloudMonitor 1.0 application group ID.
+    // 源云监控 1.0 应用分组 ID。
     shared_ptr<string> originGroupId_ {};
-    // Indicates whether the source 1.0 group is persistently set to read-only.
+    // 源 1.0 分组是否已持久只读。
     shared_ptr<bool> sourceReadOnly_ {};
-    // The migration task status. Valid values: PENDING, RUNNING, SUCCESS, SKIPPED, and FAILED.
+    // 迁移任务状态，PENDING / RUNNING / SUCCESS / SKIPPED / FAILED。
     shared_ptr<string> status_ {};
-    // The takeover stage. Valid values: PENDING, SOURCE_LOCKED, TARGET_CREATED, READ_ONLY, and NEEDS_REVIEW.
+    // 接管阶段，PENDING / SOURCE_LOCKED / TARGET_CREATED / READ_ONLY / NEEDS_REVIEW。
     shared_ptr<string> takeoverStage_ {};
-    // The target observation group name.
+    // 目标观测分组名称。
     shared_ptr<string> targetGroupName_ {};
-    // The migration task ID.
+    // 迁移任务 ID。
     shared_ptr<int64_t> taskId_ {};
   };
 

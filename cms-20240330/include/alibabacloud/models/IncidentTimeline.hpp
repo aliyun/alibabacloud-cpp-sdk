@@ -112,23 +112,14 @@ namespace Models
 
 
   protected:
-    // The child type.
     shared_ptr<string> childType_ {};
-    // The content.
     shared_ptr<string> content_ {};
-    // The ID of the event.
     shared_ptr<string> incidentId_ {};
-    // The unique ID of the timeline node.
     shared_ptr<string> incidentTimelineId_ {};
-    // The timestamp.
     shared_ptr<int64_t> time_ {};
-    // The ID of the timeline.
     shared_ptr<string> timelineId_ {};
-    // The timeline title.
     shared_ptr<string> title_ {};
-    // The type.
     shared_ptr<string> type_ {};
-    // The user ID.
     shared_ptr<string> userId_ {};
   };
 

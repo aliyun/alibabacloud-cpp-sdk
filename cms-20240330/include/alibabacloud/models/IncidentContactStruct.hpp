@@ -60,11 +60,8 @@ namespace Models
 
 
   protected:
-    // The channel list.
     shared_ptr<vector<string>> channel_ {};
-    // The contact ID.
     shared_ptr<string> contactId_ {};
-    // The contact type.
     shared_ptr<string> contactType_ {};
   };
 

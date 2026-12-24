@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // Description
+    // The description.
     shared_ptr<string> description_ {};
-    // Extraction prompt
+    // The extraction prompt.
     shared_ptr<string> extractionPrompt_ {};
-    // Policy Name
+    // The policy name.
     shared_ptr<string> strategyName_ {};
-    // Policy type. Supports "Episodic", "Summary", and "Fact".
+    // The policy type. Valid values: Episodic, Summary, and Fact.
     shared_ptr<string> strategyType_ {};
-    // Update prompt
+    // The update prompt.
     shared_ptr<string> updatePrompt_ {};
   };
 

@@ -59,11 +59,8 @@ namespace Models
 
 
   protected:
-    // An additional resource identifier.
     shared_ptr<string> extraId_ {};
-    // The resource ID object.
     Darabonba::Json resourceId_ {};
-    // The resource type. This indicates the cloud product to which the resource belongs.
     shared_ptr<string> type_ {};
   };
 

@@ -116,23 +116,14 @@ namespace Models
 
 
   protected:
-    // The list of contacts.
     shared_ptr<vector<IncidentContactStruct>> contact_ {};
-    // The number of notifications sent per cycle.
     shared_ptr<int32_t> cycleNotifyCount_ {};
-    // The notification interval.
     shared_ptr<int32_t> cycleNotifyTime_ {};
-    // The description.
     shared_ptr<string> description_ {};
-    // The effective time.
     shared_ptr<string> effectTime_ {};
-    // The name.
     shared_ptr<string> name_ {};
-    // The stage index.
     shared_ptr<int32_t> stageIndex_ {};
-    // The time zone.
     shared_ptr<string> timeZone_ {};
-    // The waiting time before the next stage begins.
     shared_ptr<int32_t> waitToNextStageTime_ {};
   };
 

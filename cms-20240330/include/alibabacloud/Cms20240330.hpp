@@ -75,6 +75,24 @@ namespace Cms20240330
       Models::AddMemoriesResponse addMemories(const string &workspace, const string &memoryStoreName, const Models::AddMemoriesRequest &request);
 
       /**
+       * @summary Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
+       *
+       * @param request ApplyAlertRuleTemplateRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ApplyAlertRuleTemplateResponse
+       */
+      Models::ApplyAlertRuleTemplateResponse applyAlertRuleTemplateWithOptions(const Models::ApplyAlertRuleTemplateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
+       *
+       * @param request ApplyAlertRuleTemplateRequest
+       * @return ApplyAlertRuleTemplateResponse
+       */
+      Models::ApplyAlertRuleTemplateResponse applyAlertRuleTemplate(const Models::ApplyAlertRuleTemplateRequest &request);
+
+      /**
        * @summary Modifies the resource group of a resource.
        *
        * @param request ChangeResourceGroupRequest
@@ -109,6 +127,60 @@ namespace Cms20240330
        * @return CountAlertHistoriesByFieldsResponse
        */
       Models::CountAlertHistoriesByFieldsResponse countAlertHistoriesByFields(const Models::CountAlertHistoriesByFieldsRequest &request);
+
+      /**
+       * @summary Aggregates the count distribution of historical alert events based on the specified time range and conditions.
+       *
+       * @param tmpReq CountAlertHistoriesByTimeRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CountAlertHistoriesByTimeResponse
+       */
+      Models::CountAlertHistoriesByTimeResponse countAlertHistoriesByTimeWithOptions(const Models::CountAlertHistoriesByTimeRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Aggregates the count distribution of historical alert events based on the specified time range and conditions.
+       *
+       * @param request CountAlertHistoriesByTimeRequest
+       * @return CountAlertHistoriesByTimeResponse
+       */
+      Models::CountAlertHistoriesByTimeResponse countAlertHistoriesByTime(const Models::CountAlertHistoriesByTimeRequest &request);
+
+      /**
+       * @summary Groups and aggregates alert rules based on specified conditions.
+       *
+       * @param tmpReq CountAlertRulesByFieldsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CountAlertRulesByFieldsResponse
+       */
+      Models::CountAlertRulesByFieldsResponse countAlertRulesByFieldsWithOptions(const Models::CountAlertRulesByFieldsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Groups and aggregates alert rules based on specified conditions.
+       *
+       * @param request CountAlertRulesByFieldsRequest
+       * @return CountAlertRulesByFieldsResponse
+       */
+      Models::CountAlertRulesByFieldsResponse countAlertRulesByFields(const Models::CountAlertRulesByFieldsRequest &request);
+
+      /**
+       * @summary 统计单个集成接入事件量
+       *
+       * @param request CountIntegrationEventRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CountIntegrationEventResponse
+       */
+      Models::CountIntegrationEventResponse countIntegrationEventWithOptions(const string &alertEventIntegrationPolicyId, const Models::CountIntegrationEventRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 统计单个集成接入事件量
+       *
+       * @param request CountIntegrationEventRequest
+       * @return CountIntegrationEventResponse
+       */
+      Models::CountIntegrationEventResponse countIntegrationEvent(const string &alertEventIntegrationPolicyId, const Models::CountIntegrationEventRequest &request);
 
       /**
        * @summary Installs an integration component to perform an integration.
@@ -225,6 +297,24 @@ namespace Cms20240330
        * @return CreateAlertRobotResponse
        */
       Models::CreateAlertRobotResponse createAlertRobot(const Models::CreateAlertRobotRequest &request);
+
+      /**
+       * @summary Creates an alert rule for CloudMonitor 2.0.
+       *
+       * @param request CreateAlertRuleRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateAlertRuleResponse
+       */
+      Models::CreateAlertRuleResponse createAlertRuleWithOptions(const Models::CreateAlertRuleRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates an alert rule for CloudMonitor 2.0.
+       *
+       * @param request CreateAlertRuleRequest
+       * @return CreateAlertRuleResponse
+       */
+      Models::CreateAlertRuleResponse createAlertRule(const Models::CreateAlertRuleRequest &request);
 
       /**
        * @summary Creates a webhook.
@@ -719,6 +809,24 @@ namespace Cms20240330
       Models::CreatePrometheusVirtualInstanceResponse createPrometheusVirtualInstance(const Models::CreatePrometheusVirtualInstanceRequest &request);
 
       /**
+       * @summary Creates a root cause analysis (RCA) task for an initiated digital employee conversation. Pass `incidentUuid` when initiating by event, and pass both `alertRuleId` and `transId` when initiating by alert.
+       *
+       * @param request CreateRcaTaskRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateRcaTaskResponse
+       */
+      Models::CreateRcaTaskResponse createRcaTaskWithOptions(const Models::CreateRcaTaskRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a root cause analysis (RCA) task for an initiated digital employee conversation. Pass `incidentUuid` when initiating by event, and pass both `alertRuleId` and `transId` when initiating by alert.
+       *
+       * @param request CreateRcaTaskRequest
+       * @return CreateRcaTaskResponse
+       */
+      Models::CreateRcaTaskResponse createRcaTask(const Models::CreateRcaTaskRequest &request);
+
+      /**
        * @summary Creates an application observability service.
        *
        * @param request CreateServiceRequest
@@ -823,6 +931,28 @@ namespace Cms20240330
        * @return CreateSubscriptionResponse
        */
       Models::CreateSubscriptionResponse createSubscription(const Models::CreateSubscriptionRequest &request);
+
+      /**
+       * @summary Creates a session.
+       *
+       * @description Creates a session.
+       *
+       * @param request CreateThreadRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateThreadResponse
+       */
+      Models::CreateThreadResponse createThreadWithOptions(const string &name, const Models::CreateThreadRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a session.
+       *
+       * @description Creates a session.
+       *
+       * @param request CreateThreadRequest
+       * @return CreateThreadResponse
+       */
+      Models::CreateThreadResponse createThread(const string &name, const Models::CreateThreadRequest &request);
 
       /**
        * @summary Creates a ticket for password-free access. You can use the ticket to construct a password-free URL to share console pages with other users or embed them into third-party systems.
@@ -997,6 +1127,24 @@ namespace Cms20240330
        * @return DeleteAlertRobotsResponse
        */
       Models::DeleteAlertRobotsResponse deleteAlertRobots(const Models::DeleteAlertRobotsRequest &request);
+
+      /**
+       * @summary Deletes CloudMonitor 2.0 alert rules.
+       *
+       * @param tmpReq DeleteAlertRulesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteAlertRulesResponse
+       */
+      Models::DeleteAlertRulesResponse deleteAlertRulesWithOptions(const Models::DeleteAlertRulesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes CloudMonitor 2.0 alert rules.
+       *
+       * @param request DeleteAlertRulesRequest
+       * @return DeleteAlertRulesResponse
+       */
+      Models::DeleteAlertRulesResponse deleteAlertRules(const Models::DeleteAlertRulesRequest &request);
 
       /**
        * @summary Deletes a webhook.
@@ -1301,6 +1449,24 @@ namespace Cms20240330
       Models::DeleteEntityStoreResponse deleteEntityStore(const string &workspaceName, const Models::DeleteEntityStoreRequest &request);
 
       /**
+       * @summary Deletes an event escalation policy in a specified workspace.
+       *
+       * @param request DeleteEscalationPolicyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteEscalationPolicyResponse
+       */
+      Models::DeleteEscalationPolicyResponse deleteEscalationPolicyWithOptions(const string &uuid, const Models::DeleteEscalationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes an event escalation policy in a specified workspace.
+       *
+       * @param request DeleteEscalationPolicyRequest
+       * @return DeleteEscalationPolicyResponse
+       */
+      Models::DeleteEscalationPolicyResponse deleteEscalationPolicy(const string &uuid, const Models::DeleteEscalationPolicyRequest &request);
+
+      /**
        * @summary Deletes an Integration Center policy.
        *
        * @param request DeleteIntegrationPolicyRequest
@@ -1417,6 +1583,24 @@ namespace Cms20240330
       Models::DeleteMemoryStoreResponse deleteMemoryStore(const string &workspace, const string &memoryStoreName, const Models::DeleteMemoryStoreRequest &request);
 
       /**
+       * @summary Deletes a mission with the specified name.
+       *
+       * @param request DeleteMissionRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteMissionResponse
+       */
+      Models::DeleteMissionResponse deleteMissionWithOptions(const string &name, const Models::DeleteMissionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a mission with the specified name.
+       *
+       * @param request DeleteMissionRequest
+       * @return DeleteMissionResponse
+       */
+      Models::DeleteMissionResponse deleteMission(const string &name, const Models::DeleteMissionRequest &request);
+
+      /**
        * @summary Deletes a notification policy in a specified workspace. After the policy is deleted, it no longer sends notifications for subscribed events.
        *
        * @description Deletes a notification policy by specifying the workspace and UUID. Returns a success flag to indicate the deletion result and the UUID of the deleted policy.
@@ -1437,6 +1621,24 @@ namespace Cms20240330
        * @return DeleteNotifyPolicyResponse
        */
       Models::DeleteNotifyPolicyResponse deleteNotifyPolicy(const Models::DeleteNotifyPolicyRequest &request);
+
+      /**
+       * @summary Deletes a notification policy.
+       *
+       * @param request DeleteNotifyStrategyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteNotifyStrategyResponse
+       */
+      Models::DeleteNotifyStrategyResponse deleteNotifyStrategyWithOptions(const string &notifyStrategyId, const Models::DeleteNotifyStrategyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a notification policy.
+       *
+       * @param request DeleteNotifyStrategyRequest
+       * @return DeleteNotifyStrategyResponse
+       */
+      Models::DeleteNotifyStrategyResponse deleteNotifyStrategy(const string &notifyStrategyId, const Models::DeleteNotifyStrategyRequest &request);
 
       /**
        * @summary Deletes an on-call schedule.
@@ -1577,6 +1779,24 @@ namespace Cms20240330
       Models::DeleteServiceResponse deleteService(const string &workspace, const string &serviceId, const Models::DeleteServiceRequest &request);
 
       /**
+       * @summary Deletes an application observability instance.
+       *
+       * @param request DeleteServiceObservabilityRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteServiceObservabilityResponse
+       */
+      Models::DeleteServiceObservabilityResponse deleteServiceObservabilityWithOptions(const string &workspace, const string &type, const Models::DeleteServiceObservabilityRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes an application observability instance.
+       *
+       * @param request DeleteServiceObservabilityRequest
+       * @return DeleteServiceObservabilityResponse
+       */
+      Models::DeleteServiceObservabilityResponse deleteServiceObservability(const string &workspace, const string &type, const Models::DeleteServiceObservabilityRequest &request);
+
+      /**
        * @summary Deletes a service association entry.
        *
        * @description Deletes an existing service association entry.
@@ -1641,6 +1861,24 @@ namespace Cms20240330
        * @return DeleteSubscriptionResponse
        */
       Models::DeleteSubscriptionResponse deleteSubscription(const string &subscriptionId, const Models::DeleteSubscriptionRequest &request);
+
+      /**
+       * @summary Deletes a specified subscription and notification policy based on the workspace identifier and policy UUID.
+       *
+       * @param request DeleteSubscriptionAndNotifyStrategyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteSubscriptionAndNotifyStrategyResponse
+       */
+      Models::DeleteSubscriptionAndNotifyStrategyResponse deleteSubscriptionAndNotifyStrategyWithOptions(const Models::DeleteSubscriptionAndNotifyStrategyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a specified subscription and notification policy based on the workspace identifier and policy UUID.
+       *
+       * @param request DeleteSubscriptionAndNotifyStrategyRequest
+       * @return DeleteSubscriptionAndNotifyStrategyResponse
+       */
+      Models::DeleteSubscriptionAndNotifyStrategyResponse deleteSubscriptionAndNotifyStrategy(const Models::DeleteSubscriptionAndNotifyStrategyRequest &request);
 
       /**
        * @summary Deletes a session.
@@ -1767,6 +2005,24 @@ namespace Cms20240330
       Models::DeleteWorkspaceResponse deleteWorkspace(const string &workspaceName, const Models::DeleteWorkspaceRequest &request);
 
       /**
+       * @summary Retrieves the regions that support internal network probing.
+       *
+       * @param request DescribeIntranetRegionsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeIntranetRegionsResponse
+       */
+      Models::DescribeIntranetRegionsResponse describeIntranetRegionsWithOptions(const Models::DescribeIntranetRegionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the regions that support internal network probing.
+       *
+       * @param request DescribeIntranetRegionsRequest
+       * @return DescribeIntranetRegionsResponse
+       */
+      Models::DescribeIntranetRegionsResponse describeIntranetRegions(const Models::DescribeIntranetRegionsRequest &request);
+
+      /**
        * @summary Previews the monitoring metrics data within a specified time range.
        *
        * @param request DescribeMetricDataForAlertPreviewRequest
@@ -1807,6 +2063,24 @@ namespace Cms20240330
       Models::DescribeMetricMetaListResponse describeMetricMetaList(const Models::DescribeMetricMetaListRequest &request);
 
       /**
+       * @summary 查询通知目标
+       *
+       * @param request DescribeNotificationTargetsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeNotificationTargetsResponse
+       */
+      Models::DescribeNotificationTargetsResponse describeNotificationTargetsWithOptions(const Models::DescribeNotificationTargetsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 查询通知目标
+       *
+       * @param request DescribeNotificationTargetsRequest
+       * @return DescribeNotificationTargetsResponse
+       */
+      Models::DescribeNotificationTargetsResponse describeNotificationTargets(const Models::DescribeNotificationTargetsRequest &request);
+
+      /**
        * @summary Queries the list of regions.
        *
        * @param request DescribeRegionsRequest
@@ -1823,6 +2097,24 @@ namespace Cms20240330
        * @return DescribeRegionsResponse
        */
       Models::DescribeRegionsResponse describeRegions(const Models::DescribeRegionsRequest &request);
+
+      /**
+       * @summary Queries the vSwitches in a specified region and virtual private cloud (VPC), and returns whether each vSwitch supports internal network probing.
+       *
+       * @param request DescribeVswitchForIntranetSyntheticRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeVswitchForIntranetSyntheticResponse
+       */
+      Models::DescribeVswitchForIntranetSyntheticResponse describeVswitchForIntranetSyntheticWithOptions(const Models::DescribeVswitchForIntranetSyntheticRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the vSwitches in a specified region and virtual private cloud (VPC), and returns whether each vSwitch supports internal network probing.
+       *
+       * @param request DescribeVswitchForIntranetSyntheticRequest
+       * @return DescribeVswitchForIntranetSyntheticResponse
+       */
+      Models::DescribeVswitchForIntranetSyntheticResponse describeVswitchForIntranetSynthetic(const Models::DescribeVswitchForIntranetSyntheticRequest &request);
 
       /**
        * @summary Pauses an integration.
@@ -1845,6 +2137,42 @@ namespace Cms20240330
        * @return DisableAlertEventIntegrationPolicyResponse
        */
       Models::DisableAlertEventIntegrationPolicyResponse disableAlertEventIntegrationPolicy(const string &alertEventIntegrationPolicyId, const Models::DisableAlertEventIntegrationPolicyRequest &request);
+
+      /**
+       * @summary Disables CloudMonitor 2.0 alert rules.
+       *
+       * @param tmpReq DisableAlertRulesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DisableAlertRulesResponse
+       */
+      Models::DisableAlertRulesResponse disableAlertRulesWithOptions(const Models::DisableAlertRulesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Disables CloudMonitor 2.0 alert rules.
+       *
+       * @param request DisableAlertRulesRequest
+       * @return DisableAlertRulesResponse
+       */
+      Models::DisableAlertRulesResponse disableAlertRules(const Models::DisableAlertRulesRequest &request);
+
+      /**
+       * @summary 暂停升级
+       *
+       * @param request DisableEscalationPolicyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DisableEscalationPolicyResponse
+       */
+      Models::DisableEscalationPolicyResponse disableEscalationPolicyWithOptions(const string &uuid, const Models::DisableEscalationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 暂停升级
+       *
+       * @param request DisableEscalationPolicyRequest
+       * @return DisableEscalationPolicyResponse
+       */
+      Models::DisableEscalationPolicyResponse disableEscalationPolicy(const string &uuid, const Models::DisableEscalationPolicyRequest &request);
 
       /**
        * @summary Pauses a silence policy.
@@ -1927,6 +2255,24 @@ namespace Cms20240330
       Models::DisableSubscriptionResponse disableSubscription(const string &subscriptionId, const Models::DisableSubscriptionRequest &request);
 
       /**
+       * @summary Disables the subscription and notification policies in a specified workspace.
+       *
+       * @param request DisableSubscriptionAndNotifyStrategyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DisableSubscriptionAndNotifyStrategyResponse
+       */
+      Models::DisableSubscriptionAndNotifyStrategyResponse disableSubscriptionAndNotifyStrategyWithOptions(const string &uuid, const Models::DisableSubscriptionAndNotifyStrategyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Disables the subscription and notification policies in a specified workspace.
+       *
+       * @param request DisableSubscriptionAndNotifyStrategyRequest
+       * @return DisableSubscriptionAndNotifyStrategyResponse
+       */
+      Models::DisableSubscriptionAndNotifyStrategyResponse disableSubscriptionAndNotifyStrategy(const string &uuid, const Models::DisableSubscriptionAndNotifyStrategyRequest &request);
+
+      /**
        * @summary Disables an event processing flow.
        *
        * @param request DisableTransformerRequest
@@ -1965,6 +2311,42 @@ namespace Cms20240330
        * @return EnableAlertEventIntegrationPolicyResponse
        */
       Models::EnableAlertEventIntegrationPolicyResponse enableAlertEventIntegrationPolicy(const string &alertEventIntegrationPolicyId, const Models::EnableAlertEventIntegrationPolicyRequest &request);
+
+      /**
+       * @summary Enables CloudMonitor 2.0 alert rules.
+       *
+       * @param tmpReq EnableAlertRulesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return EnableAlertRulesResponse
+       */
+      Models::EnableAlertRulesResponse enableAlertRulesWithOptions(const Models::EnableAlertRulesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Enables CloudMonitor 2.0 alert rules.
+       *
+       * @param request EnableAlertRulesRequest
+       * @return EnableAlertRulesResponse
+       */
+      Models::EnableAlertRulesResponse enableAlertRules(const Models::EnableAlertRulesRequest &request);
+
+      /**
+       * @summary Enables an upgrade policy in a workspace by policy ID.
+       *
+       * @param request EnableEscalationPolicyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return EnableEscalationPolicyResponse
+       */
+      Models::EnableEscalationPolicyResponse enableEscalationPolicyWithOptions(const string &uuid, const Models::EnableEscalationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Enables an upgrade policy in a workspace by policy ID.
+       *
+       * @param request EnableEscalationPolicyRequest
+       * @return EnableEscalationPolicyResponse
+       */
+      Models::EnableEscalationPolicyResponse enableEscalationPolicy(const string &uuid, const Models::EnableEscalationPolicyRequest &request);
 
       /**
        * @summary Enables a silence policy.
@@ -2047,6 +2429,42 @@ namespace Cms20240330
       Models::EnableSubscriptionResponse enableSubscription(const string &subscriptionId, const Models::EnableSubscriptionRequest &request);
 
       /**
+       * @summary Enable SubscriptionAndNotifyStrategy
+       *
+       * @param request EnableSubscriptionAndNotifyStrategyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return EnableSubscriptionAndNotifyStrategyResponse
+       */
+      Models::EnableSubscriptionAndNotifyStrategyResponse enableSubscriptionAndNotifyStrategyWithOptions(const string &uuid, const Models::EnableSubscriptionAndNotifyStrategyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Enable SubscriptionAndNotifyStrategy
+       *
+       * @param request EnableSubscriptionAndNotifyStrategyRequest
+       * @return EnableSubscriptionAndNotifyStrategyResponse
+       */
+      Models::EnableSubscriptionAndNotifyStrategyResponse enableSubscriptionAndNotifyStrategy(const string &uuid, const Models::EnableSubscriptionAndNotifyStrategyRequest &request);
+
+      /**
+       * @summary Reports one or more custom events to CloudMonitor through event integration.
+       *
+       * @param request EnqueueCustomEventRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return EnqueueCustomEventResponse
+       */
+      Models::EnqueueCustomEventResponse enqueueCustomEventWithOptions(const string &enqueueId, const Models::EnqueueCustomEventRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Reports one or more custom events to CloudMonitor through event integration.
+       *
+       * @param request EnqueueCustomEventRequest
+       * @return EnqueueCustomEventResponse
+       */
+      Models::EnqueueCustomEventResponse enqueueCustomEvent(const string &enqueueId, const Models::EnqueueCustomEventRequest &request);
+
+      /**
        * @summary Retrieves or creates a shared Prometheus instance for a workspace.
        *
        * @description Retrieves or creates a shared Prometheus instance for a workspace. If the instance does not exist, it is created. If it already exists, the existing instance is returned. Currently, only shareScope=Workspace is supported. A workspace corresponds to only one shared instance in the requested region, and the instance name is generated by the server. The caller identity is the user. If the workspace does not exist, a 404 error is returned.
@@ -2087,6 +2505,24 @@ namespace Cms20240330
       Models::ExecuteQueryResponse executeQuery(const string &workspace, const string &datasetName, const Models::ExecuteQueryRequest &request);
 
       /**
+       * @summary Exports CloudMonitor 2.0 alert rules in batches based on the specified list of alert rule IDs.
+       *
+       * @param tmpReq ExportAlertRulesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ExportAlertRulesResponse
+       */
+      Models::ExportAlertRulesResponse exportAlertRulesWithOptions(const Models::ExportAlertRulesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Exports CloudMonitor 2.0 alert rules in batches based on the specified list of alert rule IDs.
+       *
+       * @param request ExportAlertRulesRequest
+       * @return ExportAlertRulesResponse
+       */
+      Models::ExportAlertRulesResponse exportAlertRules(const Models::ExportAlertRulesRequest &request);
+
+      /**
        * @summary Retrieves the details of an add-on.
        *
        * @description Retrieves the details of an add-on.
@@ -2107,6 +2543,24 @@ namespace Cms20240330
        * @return GetAddonResponse
        */
       Models::GetAddonResponse getAddon(const string &addonName, const Models::GetAddonRequest &request);
+
+      /**
+       * @summary Queries alert rule templates by add-on name and returns information such as the rule name, alert severity, PromQL expression for the conditional trigger, and duration.
+       *
+       * @param request GetAddonAlertTemplatesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAddonAlertTemplatesResponse
+       */
+      Models::GetAddonAlertTemplatesResponse getAddonAlertTemplatesWithOptions(const string &addonName, const Models::GetAddonAlertTemplatesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries alert rule templates by add-on name and returns information such as the rule name, alert severity, PromQL expression for the conditional trigger, and duration.
+       *
+       * @param request GetAddonAlertTemplatesRequest
+       * @return GetAddonAlertTemplatesResponse
+       */
+      Models::GetAddonAlertTemplatesResponse getAddonAlertTemplates(const string &addonName, const Models::GetAddonAlertTemplatesRequest &request);
 
       /**
        * @summary Retrieves the schema details of an add-on.
@@ -2227,6 +2681,60 @@ namespace Cms20240330
        * @return GetAlertEventIntegrationPolicyResponse
        */
       Models::GetAlertEventIntegrationPolicyResponse getAlertEventIntegrationPolicy(const string &alertEventIntegrationPolicyId, const Models::GetAlertEventIntegrationPolicyRequest &request);
+
+      /**
+       * @summary Queries the details of an alert rule template by template ID or unique identifier.
+       *
+       * @param request GetAlertRuleTemplateRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAlertRuleTemplateResponse
+       */
+      Models::GetAlertRuleTemplateResponse getAlertRuleTemplateWithOptions(const Models::GetAlertRuleTemplateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of an alert rule template by template ID or unique identifier.
+       *
+       * @param request GetAlertRuleTemplateRequest
+       * @return GetAlertRuleTemplateResponse
+       */
+      Models::GetAlertRuleTemplateResponse getAlertRuleTemplate(const Models::GetAlertRuleTemplateRequest &request);
+
+      /**
+       * @summary Queries the number of alert rule templates in a specified ARMS source region for the current account to evaluate the template scale before synchronization to CloudMonitor 2.0.
+       *
+       * @param request GetAlertRuleTemplateArmsCountRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAlertRuleTemplateArmsCountResponse
+       */
+      Models::GetAlertRuleTemplateArmsCountResponse getAlertRuleTemplateArmsCountWithOptions(const Models::GetAlertRuleTemplateArmsCountRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the number of alert rule templates in a specified ARMS source region for the current account to evaluate the template scale before synchronization to CloudMonitor 2.0.
+       *
+       * @param request GetAlertRuleTemplateArmsCountRequest
+       * @return GetAlertRuleTemplateArmsCountResponse
+       */
+      Models::GetAlertRuleTemplateArmsCountResponse getAlertRuleTemplateArmsCount(const Models::GetAlertRuleTemplateArmsCountRequest &request);
+
+      /**
+       * @summary Downloads a specified file and returns the file content based on the digital human name and the relative path of the artifact file.
+       *
+       * @param request GetArtifactRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetArtifactResponse
+       */
+      Models::GetArtifactResponse getArtifactWithOptions(const string &name, const Models::GetArtifactRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Downloads a specified file and returns the file content based on the digital human name and the relative path of the artifact file.
+       *
+       * @param request GetArtifactRequest
+       * @return GetArtifactResponse
+       */
+      Models::GetArtifactResponse getArtifact(const string &name, const Models::GetArtifactRequest &request);
 
       /**
        * @summary Queries the business trace.
@@ -2545,6 +3053,24 @@ namespace Cms20240330
       Models::GetEntityStoreDataResponse getEntityStoreData(const string &workspace, const Models::GetEntityStoreDataRequest &request);
 
       /**
+       * @summary Retrieves the upgrade policy.
+       *
+       * @param request GetEscalationPolicyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetEscalationPolicyResponse
+       */
+      Models::GetEscalationPolicyResponse getEscalationPolicyWithOptions(const string &uuid, const Models::GetEscalationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the upgrade policy.
+       *
+       * @param request GetEscalationPolicyRequest
+       * @return GetEscalationPolicyResponse
+       */
+      Models::GetEscalationPolicyResponse getEscalationPolicy(const string &uuid, const Models::GetEscalationPolicyRequest &request);
+
+      /**
        * @summary Retrieves the details of an incident.
        *
        * @description Retrieves the details of a specified incident.
@@ -2729,6 +3255,24 @@ namespace Cms20240330
        * @return GetMemoryStoreResponse
        */
       Models::GetMemoryStoreResponse getMemoryStore(const string &workspace, const string &memoryStoreName, const Models::GetMemoryStoreRequest &request);
+
+      /**
+       * @summary Queries the details of a long-term task (Mission) by name, including associated digital workers, scheduling blueprints, runtime configurations, and notification configurations.
+       *
+       * @param request GetMissionRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetMissionResponse
+       */
+      Models::GetMissionResponse getMissionWithOptions(const string &name, const Models::GetMissionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of a long-term task (Mission) by name, including associated digital workers, scheduling blueprints, runtime configurations, and notification configurations.
+       *
+       * @param request GetMissionRequest
+       * @return GetMissionResponse
+       */
+      Models::GetMissionResponse getMission(const string &name, const Models::GetMissionRequest &request);
 
       /**
        * @summary Retrieves the details of a notification policy.
@@ -3025,6 +3569,24 @@ namespace Cms20240330
       Models::GetServiceTaskResponse getServiceTask(const string &workspace, const string &serviceId, const string &taskId, const Models::GetServiceTaskRequest &request);
 
       /**
+       * @summary Queries the configuration and status of a single site monitoring task by task ID.
+       *
+       * @param request GetSiteMonitorRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetSiteMonitorResponse
+       */
+      Models::GetSiteMonitorResponse getSiteMonitorWithOptions(const string &taskId, const Models::GetSiteMonitorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the configuration and status of a single site monitoring task by task ID.
+       *
+       * @param request GetSiteMonitorRequest
+       * @return GetSiteMonitorResponse
+       */
+      Models::GetSiteMonitorResponse getSiteMonitor(const string &taskId, const Models::GetSiteMonitorRequest &request);
+
+      /**
        * @summary Retrieves a subscription.
        *
        * @param request GetSubscriptionRequest
@@ -3041,6 +3603,46 @@ namespace Cms20240330
        * @return GetSubscriptionResponse
        */
       Models::GetSubscriptionResponse getSubscription(const string &subscriptionId, const Models::GetSubscriptionRequest &request);
+
+      /**
+       * @summary Queries the details of a specified subscription and notification policy based on the workspace and policy ID.
+       *
+       * @param request GetSubscriptionAndNotifyStrategyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetSubscriptionAndNotifyStrategyResponse
+       */
+      Models::GetSubscriptionAndNotifyStrategyResponse getSubscriptionAndNotifyStrategyWithOptions(const Models::GetSubscriptionAndNotifyStrategyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of a specified subscription and notification policy based on the workspace and policy ID.
+       *
+       * @param request GetSubscriptionAndNotifyStrategyRequest
+       * @return GetSubscriptionAndNotifyStrategyResponse
+       */
+      Models::GetSubscriptionAndNotifyStrategyResponse getSubscriptionAndNotifyStrategy(const Models::GetSubscriptionAndNotifyStrategyRequest &request);
+
+      /**
+       * @summary Retrieves a session.
+       *
+       * @description Retrieves a session.
+       *
+       * @param request GetThreadRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetThreadResponse
+       */
+      Models::GetThreadResponse getThreadWithOptions(const string &name, const string &threadId, const Models::GetThreadRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves a session.
+       *
+       * @description Retrieves a session.
+       *
+       * @param request GetThreadRequest
+       * @return GetThreadResponse
+       */
+      Models::GetThreadResponse getThread(const string &name, const string &threadId, const Models::GetThreadRequest &request);
 
       /**
        * @summary Retrieves session data.
@@ -3145,6 +3747,24 @@ namespace Cms20240330
       Models::GetWorkspaceResponse getWorkspace(const string &workspaceName, const Models::GetWorkspaceRequest &request);
 
       /**
+       * @summary Initializes the synthetic monitoring resources in a workspace.
+       *
+       * @param request InitializeSyntheticsResourcesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return InitializeSyntheticsResourcesResponse
+       */
+      Models::InitializeSyntheticsResourcesResponse initializeSyntheticsResourcesWithOptions(const Models::InitializeSyntheticsResourcesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Initializes the synthetic monitoring resources in a workspace.
+       *
+       * @param request InitializeSyntheticsResourcesRequest
+       * @return InitializeSyntheticsResourcesResponse
+       */
+      Models::InitializeSyntheticsResourcesResponse initializeSyntheticsResources(const Models::InitializeSyntheticsResourcesRequest &request);
+
+      /**
        * @summary Lists the releases of an add-on.
        *
        * @description Queries the list of integration configurations.
@@ -3205,6 +3825,24 @@ namespace Cms20240330
        * @return ListAggTaskGroupsResponse
        */
       Models::ListAggTaskGroupsResponse listAggTaskGroups(const string &instanceId, const Models::ListAggTaskGroupsRequest &request);
+
+      /**
+       * @summary Performs a paging query for available AI Agent registration records for selection when you subscribe to events.
+       *
+       * @param request ListAiAgentRegistrationsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAiAgentRegistrationsResponse
+       */
+      Models::ListAiAgentRegistrationsResponse listAiAgentRegistrationsWithOptions(const Models::ListAiAgentRegistrationsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paging query for available AI Agent registration records for selection when you subscribe to events.
+       *
+       * @param request ListAiAgentRegistrationsRequest
+       * @return ListAiAgentRegistrationsResponse
+       */
+      Models::ListAiAgentRegistrationsResponse listAiAgentRegistrations(const Models::ListAiAgentRegistrationsRequest &request);
 
       /**
        * @summary Queries alert action integrations.
@@ -3343,6 +3981,42 @@ namespace Cms20240330
        * @return ListAlertRobotsResponse
        */
       Models::ListAlertRobotsResponse listAlertRobots(const Models::ListAlertRobotsRequest &request);
+
+      /**
+       * @summary Queries a list of alert rule templates.
+       *
+       * @param request ListAlertRuleTemplatesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAlertRuleTemplatesResponse
+       */
+      Models::ListAlertRuleTemplatesResponse listAlertRuleTemplatesWithOptions(const Models::ListAlertRuleTemplatesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries a list of alert rule templates.
+       *
+       * @param request ListAlertRuleTemplatesRequest
+       * @return ListAlertRuleTemplatesResponse
+       */
+      Models::ListAlertRuleTemplatesResponse listAlertRuleTemplates(const Models::ListAlertRuleTemplatesRequest &request);
+
+      /**
+       * @summary 查询云监控2.0告警规则
+       *
+       * @param tmpReq ListAlertRulesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAlertRulesResponse
+       */
+      Models::ListAlertRulesResponse listAlertRulesWithOptions(const Models::ListAlertRulesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 查询云监控2.0告警规则
+       *
+       * @param request ListAlertRulesRequest
+       * @return ListAlertRulesResponse
+       */
+      Models::ListAlertRulesResponse listAlertRules(const Models::ListAlertRulesRequest &request);
 
       /**
        * @summary Queries webhooks.
@@ -3487,6 +4161,24 @@ namespace Cms20240330
       Models::ListContextStoresResponse listContextStores(const string &workspace, const Models::ListContextStoresRequest &request);
 
       /**
+       * @summary Lists the most recent raw events reported by users.
+       *
+       * @param request ListCustomRawEventTopNRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListCustomRawEventTopNResponse
+       */
+      Models::ListCustomRawEventTopNResponse listCustomRawEventTopNWithOptions(const string &enqueueId, const Models::ListCustomRawEventTopNRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists the most recent raw events reported by users.
+       *
+       * @param request ListCustomRawEventTopNRequest
+       * @return ListCustomRawEventTopNResponse
+       */
+      Models::ListCustomRawEventTopNResponse listCustomRawEventTopN(const string &enqueueId, const Models::ListCustomRawEventTopNRequest &request);
+
+      /**
        * @summary Queries the list of data pipelines.
        *
        * @description Queries data pipelines in a specified workspace by using paging.
@@ -3589,6 +4281,24 @@ namespace Cms20240330
       Models::ListDigitalEmployeeSkillsResponse listDigitalEmployeeSkills(const string &name, const Models::ListDigitalEmployeeSkillsRequest &request);
 
       /**
+       * @summary Performs a paged query of alert upgrade policies in a specified workspace. Supports paging and filtering by policy name, policy ID, and enabling status.
+       *
+       * @param request ListEscalationPoliciesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListEscalationPoliciesResponse
+       */
+      Models::ListEscalationPoliciesResponse listEscalationPoliciesWithOptions(const Models::ListEscalationPoliciesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paged query of alert upgrade policies in a specified workspace. Supports paging and filtering by policy name, policy ID, and enabling status.
+       *
+       * @param request ListEscalationPoliciesRequest
+       * @return ListEscalationPoliciesResponse
+       */
+      Models::ListEscalationPoliciesResponse listEscalationPolicies(const Models::ListEscalationPoliciesRequest &request);
+
+      /**
        * @summary Queries the list of event tag cache keys.
        *
        * @param request ListEventLabelCacheKeysRequest
@@ -3623,6 +4333,94 @@ namespace Cms20240330
        * @return ListEventLabelCacheValuesResponse
        */
       Models::ListEventLabelCacheValuesResponse listEventLabelCacheValues(const Models::ListEventLabelCacheValuesRequest &request);
+
+      /**
+       * @summary Queries event metadata cache keys, grouped by label, annotation, and resource tag. The number of keys returned per group is limited by maxResults.
+       *
+       * @description Returns the lists of keys for all field types (label, annotation, and resource.tag) at once, grouped by type. This is suitable for loading all autocomplete options on the frontend.
+       *
+       * @param request ListEventMetaCacheAllKeysRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListEventMetaCacheAllKeysResponse
+       */
+      Models::ListEventMetaCacheAllKeysResponse listEventMetaCacheAllKeysWithOptions(const Models::ListEventMetaCacheAllKeysRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries event metadata cache keys, grouped by label, annotation, and resource tag. The number of keys returned per group is limited by maxResults.
+       *
+       * @description Returns the lists of keys for all field types (label, annotation, and resource.tag) at once, grouped by type. This is suitable for loading all autocomplete options on the frontend.
+       *
+       * @param request ListEventMetaCacheAllKeysRequest
+       * @return ListEventMetaCacheAllKeysResponse
+       */
+      Models::ListEventMetaCacheAllKeysResponse listEventMetaCacheAllKeys(const Models::ListEventMetaCacheAllKeysRequest &request);
+
+      /**
+       * @summary Queries the values in the event metadata cache by field type and key name, with support for pagination and fuzzy search.
+       *
+       * @description Queries the values for a specified key in user event metadata by field type and key, with support for pagination and fuzzy search.
+       *
+       * @param request ListEventMetaCacheValuesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListEventMetaCacheValuesResponse
+       */
+      Models::ListEventMetaCacheValuesResponse listEventMetaCacheValuesWithOptions(const Models::ListEventMetaCacheValuesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the values in the event metadata cache by field type and key name, with support for pagination and fuzzy search.
+       *
+       * @description Queries the values for a specified key in user event metadata by field type and key, with support for pagination and fuzzy search.
+       *
+       * @param request ListEventMetaCacheValuesRequest
+       * @return ListEventMetaCacheValuesResponse
+       */
+      Models::ListEventMetaCacheValuesResponse listEventMetaCacheValues(const Models::ListEventMetaCacheValuesRequest &request);
+
+      /**
+       * @summary Queries the events associated with an incident.
+       *
+       * @description Queries the events associated with a specified incident.
+       *
+       * @param request ListIncidentEventsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListIncidentEventsResponse
+       */
+      Models::ListIncidentEventsResponse listIncidentEventsWithOptions(const Models::ListIncidentEventsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the events associated with an incident.
+       *
+       * @description Queries the events associated with a specified incident.
+       *
+       * @param request ListIncidentEventsRequest
+       * @return ListIncidentEventsResponse
+       */
+      Models::ListIncidentEventsResponse listIncidentEvents(const Models::ListIncidentEventsRequest &request);
+
+      /**
+       * @summary Queries the timeline of a specified incident.
+       *
+       * @description Queries the timeline of a specified incident. If no time range is specified, the timeline of the last 30 days is queried by default.
+       *
+       * @param request ListIncidentTimelinesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListIncidentTimelinesResponse
+       */
+      Models::ListIncidentTimelinesResponse listIncidentTimelinesWithOptions(const Models::ListIncidentTimelinesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the timeline of a specified incident.
+       *
+       * @description Queries the timeline of a specified incident. If no time range is specified, the timeline of the last 30 days is queried by default.
+       *
+       * @param request ListIncidentTimelinesRequest
+       * @return ListIncidentTimelinesResponse
+       */
+      Models::ListIncidentTimelinesResponse listIncidentTimelines(const Models::ListIncidentTimelinesRequest &request);
 
       /**
        * @summary Queries the list of incidents.
@@ -3915,6 +4713,24 @@ namespace Cms20240330
       Models::ListMemoryStoresResponse listMemoryStores(const string &workspace, const Models::ListMemoryStoresRequest &request);
 
       /**
+       * @summary Executes a paged query for missions visible to the invoker, supporting paging and exact filtering by digital employee name.
+       *
+       * @param request ListMissionsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListMissionsResponse
+       */
+      Models::ListMissionsResponse listMissionsWithOptions(const Models::ListMissionsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Executes a paged query for missions visible to the invoker, supporting paging and exact filtering by digital employee name.
+       *
+       * @param request ListMissionsRequest
+       * @return ListMissionsResponse
+       */
+      Models::ListMissionsResponse listMissions(const Models::ListMissionsRequest &request);
+
+      /**
        * @summary Lists notification policies.
        *
        * @description Queries notification policies in a specified workspace by using paging and supports fuzzy filtering by name. The response contains a list of NotifyPolicySummary lightweight views.
@@ -3995,6 +4811,28 @@ namespace Cms20240330
       Models::ListPipelinesResponse listPipelines(const string &workspace, const Models::ListPipelinesRequest &request);
 
       /**
+       * @summary Retrieves a list of Prometheus clusters.
+       *
+       * @description Retrieves a list of Prometheus view instances.
+       *
+       * @param tmpReq ListPrometheusClustersRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListPrometheusClustersResponse
+       */
+      Models::ListPrometheusClustersResponse listPrometheusClustersWithOptions(const Models::ListPrometheusClustersRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves a list of Prometheus clusters.
+       *
+       * @description Retrieves a list of Prometheus view instances.
+       *
+       * @param request ListPrometheusClustersRequest
+       * @return ListPrometheusClustersResponse
+       */
+      Models::ListPrometheusClustersResponse listPrometheusClusters(const Models::ListPrometheusClustersRequest &request);
+
+      /**
        * @summary Retrieves the list of dashboards for a Managed Service for Prometheus instance.
        *
        * @description Retrieves the list of dashboards for a Managed Service for Prometheus instance.
@@ -4039,6 +4877,28 @@ namespace Cms20240330
       Models::ListPrometheusInstancesResponse listPrometheusInstances(const Models::ListPrometheusInstancesRequest &request);
 
       /**
+       * @summary Retrieves the top N metrics of a Prometheus instance.
+       *
+       * @description Creates a site monitoring task.
+       *
+       * @param request ListPrometheusMetricsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListPrometheusMetricsResponse
+       */
+      Models::ListPrometheusMetricsResponse listPrometheusMetricsWithOptions(const string &prometheusInstanceId, const Models::ListPrometheusMetricsRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the top N metrics of a Prometheus instance.
+       *
+       * @description Creates a site monitoring task.
+       *
+       * @param request ListPrometheusMetricsRequest
+       * @return ListPrometheusMetricsResponse
+       */
+      Models::ListPrometheusMetricsResponse listPrometheusMetrics(const string &prometheusInstanceId, const Models::ListPrometheusMetricsRequest &request);
+
+      /**
        * @summary Retrieves a list of Prometheus view instances.
        *
        * @description Retrieves a list of Prometheus view instances.
@@ -4077,6 +4937,24 @@ namespace Cms20240330
        * @return ListPrometheusVirtualInstancesResponse
        */
       Models::ListPrometheusVirtualInstancesResponse listPrometheusVirtualInstances(const Models::ListPrometheusVirtualInstancesRequest &request);
+
+      /**
+       * @summary Queries root cause analysis (RCA) tasks in a specified workspace. Provide a task ID to query a single task. Pagination is supported when querying by incident ID, or by specifying both an alert rule ID and an alert flow ID.
+       *
+       * @param request ListRcaTasksRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListRcaTasksResponse
+       */
+      Models::ListRcaTasksResponse listRcaTasksWithOptions(const Models::ListRcaTasksRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries root cause analysis (RCA) tasks in a specified workspace. Provide a task ID to query a single task. Pagination is supported when querying by incident ID, or by specifying both an alert rule ID and an alert flow ID.
+       *
+       * @param request ListRcaTasksRequest
+       * @return ListRcaTasksResponse
+       */
+      Models::ListRcaTasksResponse listRcaTasks(const Models::ListRcaTasksRequest &request);
 
       /**
        * @summary Lists service association entries.
@@ -4185,6 +5063,24 @@ namespace Cms20240330
       Models::ListSubscriptionsResponse listSubscriptions(const Models::ListSubscriptionsRequest &request);
 
       /**
+       * @summary Lists tag keys.
+       *
+       * @param request ListTagKeysRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListTagKeysResponse
+       */
+      Models::ListTagKeysResponse listTagKeysWithOptions(const Models::ListTagKeysRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists tag keys.
+       *
+       * @param request ListTagKeysRequest
+       * @return ListTagKeysResponse
+       */
+      Models::ListTagKeysResponse listTagKeys(const Models::ListTagKeysRequest &request);
+
+      /**
        * @summary Queries tags.
        *
        * @param tmpReq ListTagResourcesRequest
@@ -4201,6 +5097,46 @@ namespace Cms20240330
        * @return ListTagResourcesResponse
        */
       Models::ListTagResourcesResponse listTagResources(const Models::ListTagResourcesRequest &request);
+
+      /**
+       * @summary Queries tag values by resource type and tag key, and supports filtering by tag category and pagination.
+       *
+       * @param request ListTagValuesRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListTagValuesResponse
+       */
+      Models::ListTagValuesResponse listTagValuesWithOptions(const Models::ListTagValuesRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries tag values by resource type and tag key, and supports filtering by tag category and pagination.
+       *
+       * @param request ListTagValuesRequest
+       * @return ListTagValuesResponse
+       */
+      Models::ListTagValuesResponse listTagValues(const Models::ListTagValuesRequest &request);
+
+      /**
+       * @summary Lists sessions.
+       *
+       * @description Lists sessions.
+       *
+       * @param tmpReq ListThreadsRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListThreadsResponse
+       */
+      Models::ListThreadsResponse listThreadsWithOptions(const string &name, const Models::ListThreadsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists sessions.
+       *
+       * @description Lists sessions.
+       *
+       * @param request ListThreadsRequest
+       * @return ListThreadsResponse
+       */
+      Models::ListThreadsResponse listThreads(const string &name, const Models::ListThreadsRequest &request);
 
       /**
        * @summary Queries event processing flows.
@@ -4297,6 +5233,24 @@ namespace Cms20240330
       Models::ManageAlertRulesResponse manageAlertRules(const Models::ManageAlertRulesRequest &request);
 
       /**
+       * @summary Simulates a CloudMonitor system event and returns the ID generated for the event.
+       *
+       * @param request MockSystemEventRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return MockSystemEventResponse
+       */
+      Models::MockSystemEventResponse mockSystemEventWithOptions(const Models::MockSystemEventRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Simulates a CloudMonitor system event and returns the ID generated for the event.
+       *
+       * @param request MockSystemEventRequest
+       * @return MockSystemEventResponse
+       */
+      Models::MockSystemEventResponse mockSystemEvent(const Models::MockSystemEventRequest &request);
+
+      /**
        * @summary Activates CloudMonitor services, including Hybrid Cloud Monitoring, Managed Service for Prometheus, and Simple Log Service.
        *
        * @param request OpenCmsServiceRequest
@@ -4313,6 +5267,24 @@ namespace Cms20240330
        * @return OpenCmsServiceResponse
        */
       Models::OpenCmsServiceResponse openCmsService(const Models::OpenCmsServiceRequest &request);
+
+      /**
+       * @summary Partially updates a CloudMonitor 2.0 alert rule. You do not need to specify all fields of the rule. Only the fields with specified values are updated, and the fields without specified values remain unchanged.
+       *
+       * @param request PatchAlertRuleRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return PatchAlertRuleResponse
+       */
+      Models::PatchAlertRuleResponse patchAlertRuleWithOptions(const string &alertRuleId, const Models::PatchAlertRuleRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Partially updates a CloudMonitor 2.0 alert rule. You do not need to specify all fields of the rule. Only the fields with specified values are updated, and the fields without specified values remain unchanged.
+       *
+       * @param request PatchAlertRuleRequest
+       * @return PatchAlertRuleResponse
+       */
+      Models::PatchAlertRuleResponse patchAlertRule(const string &alertRuleId, const Models::PatchAlertRuleRequest &request);
 
       /**
        * @summary Previews a data pipeline.
@@ -4357,6 +5329,42 @@ namespace Cms20240330
        * @return PreviewNotifyTemplateResponse
        */
       Models::PreviewNotifyTemplateResponse previewNotifyTemplate(const Models::PreviewNotifyTemplateRequest &request);
+
+      /**
+       * @summary Proxies API access for member accounts.
+       *
+       * @param request ProxyApiForMemberAccountRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ProxyApiForMemberAccountResponse
+       */
+      Models::ProxyApiForMemberAccountResponse proxyApiForMemberAccountWithOptions(const string &proxyApi, const string &memberAccountId, const Models::ProxyApiForMemberAccountRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Proxies API access for member accounts.
+       *
+       * @param request ProxyApiForMemberAccountRequest
+       * @return ProxyApiForMemberAccountResponse
+       */
+      Models::ProxyApiForMemberAccountResponse proxyApiForMemberAccount(const string &proxyApi, const string &memberAccountId, const Models::ProxyApiForMemberAccountRequest &request);
+
+      /**
+       * @summary Executes handling commands such as claiming, unclaiming, or closing a specified event, or queries event details or a list of events based on the command.
+       *
+       * @param request PutIncidentCommandRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return PutIncidentCommandResponse
+       */
+      Models::PutIncidentCommandResponse putIncidentCommandWithOptions(const string &uuid, const Models::PutIncidentCommandRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Executes handling commands such as claiming, unclaiming, or closing a specified event, or queries event details or a list of events based on the command.
+       *
+       * @param request PutIncidentCommandRequest
+       * @return PutIncidentCommandResponse
+       */
+      Models::PutIncidentCommandResponse putIncidentCommand(const string &uuid, const Models::PutIncidentCommandRequest &request);
 
       /**
        * @summary Creates a workspace.
@@ -4541,6 +5549,60 @@ namespace Cms20240330
        * @return SearchMemoriesResponse
        */
       Models::SearchMemoriesResponse searchMemories(const string &workspace, const string &memoryStoreName, const Models::SearchMemoriesRequest &request);
+
+      /**
+       * @summary Sends a text message verification code to the mobile phone number of an ITSM operator. The recipient can be identified by a contact ID, or a verified contact can be matched by mobile phone number in an H5 session.
+       *
+       * @param request SendItsmVerifyCodeRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SendItsmVerifyCodeResponse
+       */
+      Models::SendItsmVerifyCodeResponse sendItsmVerifyCodeWithOptions(const Models::SendItsmVerifyCodeRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Sends a text message verification code to the mobile phone number of an ITSM operator. The recipient can be identified by a contact ID, or a verified contact can be matched by mobile phone number in an H5 session.
+       *
+       * @param request SendItsmVerifyCodeRequest
+       * @return SendItsmVerifyCodeResponse
+       */
+      Models::SendItsmVerifyCodeResponse sendItsmVerifyCode(const Models::SendItsmVerifyCodeRequest &request);
+
+      /**
+       * @summary Synchronizes alert rules in batches by group. The system creates or updates the rules in the provided list and deletes existing rules in the group that are not included in the list.
+       *
+       * @param request SyncAlertRulesByGroupRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SyncAlertRulesByGroupResponse
+       */
+      Models::SyncAlertRulesByGroupResponse syncAlertRulesByGroupWithOptions(const Models::SyncAlertRulesByGroupRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Synchronizes alert rules in batches by group. The system creates or updates the rules in the provided list and deletes existing rules in the group that are not included in the list.
+       *
+       * @param request SyncAlertRulesByGroupRequest
+       * @return SyncAlertRulesByGroupResponse
+       */
+      Models::SyncAlertRulesByGroupResponse syncAlertRulesByGroup(const Models::SyncAlertRulesByGroupRequest &request);
+
+      /**
+       * @summary Manually synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0 and returns the merged recipients and detected conflicts.
+       *
+       * @param request SyncNotifyTargetFromV1ManuallyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SyncNotifyTargetFromV1ManuallyResponse
+       */
+      Models::SyncNotifyTargetFromV1ManuallyResponse syncNotifyTargetFromV1ManuallyWithOptions(const Models::SyncNotifyTargetFromV1ManuallyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Manually synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0 and returns the merged recipients and detected conflicts.
+       *
+       * @param request SyncNotifyTargetFromV1ManuallyRequest
+       * @return SyncNotifyTargetFromV1ManuallyResponse
+       */
+      Models::SyncNotifyTargetFromV1ManuallyResponse syncNotifyTargetFromV1Manually(const Models::SyncNotifyTargetFromV1ManuallyRequest &request);
 
       /**
        * @summary Attaches tags to resources.
@@ -4729,6 +5791,24 @@ namespace Cms20240330
        * @return UpdateAlertRobotResponse
        */
       Models::UpdateAlertRobotResponse updateAlertRobot(const string &robotId, const Models::UpdateAlertRobotRequest &request);
+
+      /**
+       * @summary Fully updates a CloudMonitor 2.0 alert rule. You must specify values for all updatable fields of the alert rule when you call this operation. Fields for which no values are provided are set to empty.
+       *
+       * @param request UpdateAlertRuleRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateAlertRuleResponse
+       */
+      Models::UpdateAlertRuleResponse updateAlertRuleWithOptions(const string &alertRuleId, const Models::UpdateAlertRuleRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Fully updates a CloudMonitor 2.0 alert rule. You must specify values for all updatable fields of the alert rule when you call this operation. Fields for which no values are provided are set to empty.
+       *
+       * @param request UpdateAlertRuleRequest
+       * @return UpdateAlertRuleResponse
+       */
+      Models::UpdateAlertRuleResponse updateAlertRule(const string &alertRuleId, const Models::UpdateAlertRuleRequest &request);
 
       /**
        * @summary Updates a webhook.
@@ -5025,6 +6105,24 @@ namespace Cms20240330
       Models::UpdateMemoryStoreResponse updateMemoryStore(const string &workspace, const string &memoryStoreName, const Models::UpdateMemoryStoreRequest &request);
 
       /**
+       * @summary 更新 Mission
+       *
+       * @param request UpdateMissionRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateMissionResponse
+       */
+      Models::UpdateMissionResponse updateMissionWithOptions(const string &name, const Models::UpdateMissionRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 更新 Mission
+       *
+       * @param request UpdateMissionRequest
+       * @return UpdateMissionResponse
+       */
+      Models::UpdateMissionResponse updateMission(const string &name, const Models::UpdateMissionRequest &request);
+
+      /**
        * @summary Updates a notification policy.
        *
        * @description Updates a notification policy by using the workspace and the request body that includes the UUID and version. The version is an optimistic lock version number and must match the current record in the backend. Otherwise, an OptimisticLockFailed error is returned. After the update succeeds, the latest policy details are returned.
@@ -5223,6 +6321,28 @@ namespace Cms20240330
        * @return UpdateSubscriptionResponse
        */
       Models::UpdateSubscriptionResponse updateSubscription(const string &subscriptionId, const Models::UpdateSubscriptionRequest &request);
+
+      /**
+       * @summary Updates a session.
+       *
+       * @description Updates a session.
+       *
+       * @param request UpdateThreadRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateThreadResponse
+       */
+      Models::UpdateThreadResponse updateThreadWithOptions(const string &name, const string &threadId, const Models::UpdateThreadRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates a session.
+       *
+       * @description Updates a session.
+       *
+       * @param request UpdateThreadRequest
+       * @return UpdateThreadResponse
+       */
+      Models::UpdateThreadResponse updateThread(const string &name, const string &threadId, const Models::UpdateThreadRequest &request);
 
       /**
        * @summary Updates an event processing flow.

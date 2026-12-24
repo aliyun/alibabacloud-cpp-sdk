@@ -131,25 +131,15 @@ namespace Models
 
 
   protected:
-    // The content of the event.
     shared_ptr<string> content_ {};
-    // The list of escalation policies.
     shared_ptr<vector<IncidentEscalationStruct>> escalations_ {};
-    // The unique ID of the event.
     shared_ptr<string> incidentId_ {};
-    // The associated incident plan.
     shared_ptr<IncidentPlanStruct> incidentPlan_ {};
-    // The details of the associated resource.
     shared_ptr<IncidentResourceDetail> resource_ {};
-    // The severity level of the event.
     shared_ptr<string> severity_ {};
-    // The current status.
     shared_ptr<string> status_ {};
-    // The timestamp.
     shared_ptr<int64_t> time_ {};
-    // The title of the event.
     shared_ptr<string> title_ {};
-    // The user ID.
     shared_ptr<string> userId_ {};
   };
 

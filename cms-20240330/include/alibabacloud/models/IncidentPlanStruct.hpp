@@ -169,33 +169,19 @@ namespace Models
 
 
   protected:
-    // The wait time for automatic recovery.
     shared_ptr<int32_t> autoRecoverSeconds_ {};
-    // The timeout period for closing the incident.
     shared_ptr<int64_t> closeExpire_ {};
-    // The list of teams or roles involved in the collaboration.
     shared_ptr<vector<IncidentPlanCorporationStruct>> corporation_ {};
-    // The plan description.
     shared_ptr<string> description_ {};
-    // The list of escalation policy IDs.
     shared_ptr<vector<string>> escalationId_ {};
-    // The creation time.
     shared_ptr<int64_t> gmtCreate_ {};
-    // The last modification time.
     shared_ptr<int64_t> gmtModified_ {};
-    // The grouping field path.
     shared_ptr<vector<IncidentPlanFieldPath>> groupBy_ {};
-    // The incident plan ID.
     shared_ptr<string> incidentPlanId_ {};
-    // The plan name.
     shared_ptr<string> name_ {};
-    // The list of resource field mapping paths.
     shared_ptr<vector<IncidentPlanFieldPath>> resourceFiled_ {};
-    // The status.
     shared_ptr<string> status_ {};
-    // The user ID.
     shared_ptr<int64_t> userId_ {};
-    // The workspace name.
     shared_ptr<string> workspace_ {};
   };
 

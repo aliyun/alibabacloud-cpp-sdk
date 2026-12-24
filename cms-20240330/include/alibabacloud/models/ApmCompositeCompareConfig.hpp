@@ -75,21 +75,13 @@ namespace Models
 
 
   protected:
-    // The aggregate functions.
-    // 
     // This parameter is required.
     shared_ptr<string> aggregate_ {};
-    // The comparison operator.
-    // 
     // This parameter is required.
     shared_ptr<string> operator_ {};
-    // The threshold.
-    // 
     // This parameter is required.
     shared_ptr<float> threshold_ {};
-    // The year-over-year time unit. This parameter takes effect only when operator is set to YOY_UP or YOY_DOWN.
     shared_ptr<string> yoyTimeUnit_ {};
-    // The year-over-year time value. This parameter takes effect only when operator is set to YOY_UP or YOY_DOWN.
     shared_ptr<int32_t> yoyTimeValue_ {};
   };
 

@@ -57,11 +57,8 @@ namespace Models
 
 
   protected:
-    // The field name.
     shared_ptr<string> field_ {};
-    // The operator.
     shared_ptr<string> op_ {};
-    // The comparison value.
     shared_ptr<string> value_ {};
   };
 

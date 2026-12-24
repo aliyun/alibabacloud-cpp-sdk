@@ -103,21 +103,21 @@ namespace Models
 
 
   protected:
-    // The Chinese name of the entity.
+    // 实体中文名称。
     shared_ptr<string> cnName_ {};
-    // The association direction, which is currently fixed as outgoing, indicating that associated entities are searched along the direct outgoing edges of the primary entity.
+    // 关联方向，当前固定为 outgoing，表示沿主实体的直接出边查找关联实体。
     shared_ptr<string> direction_ {};
-    // The entity domain.
+    // 实体域。
     shared_ptr<string> domain_ {};
-    // The English name of the entity.
+    // 实体英文名称。
     shared_ptr<string> enName_ {};
-    // The CommonSchema group to which the entity belongs.
+    // 实体所属 CommonSchema group。
     shared_ptr<string> entityGroup_ {};
-    // The direct outgoing edge relationship, such as use, run_on, calls, or contains.
+    // 直接出边关系，use / run_on / calls / contains。
     shared_ptr<string> relation_ {};
-    // The associated entity type.
+    // 关联实体类型。
     shared_ptr<string> type_ {};
-    // The effective CommonSchema version.
+    // 生效 CommonSchema 版本。
     shared_ptr<string> version_ {};
   };
 

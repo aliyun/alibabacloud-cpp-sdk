@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The entity category.
+    // 实体分类。
     shared_ptr<string> entityCategory_ {};
-    // The total count of entities of this type.
+    // 该类型实体总数。
     shared_ptr<int32_t> entityCount_ {};
-    // The entity domain.
+    // 实体域。
     shared_ptr<string> entityDomain_ {};
-    // The entity type.
+    // 实体类型。
     shared_ptr<string> entityType_ {};
-    // The count of primary entities of this type.
+    // 该类型主实体数量。
     shared_ptr<int64_t> mainCount_ {};
-    // The count of associated child entities of this type.
+    // 该类型关联子实体数量。
     shared_ptr<int64_t> relatedCount_ {};
   };
 

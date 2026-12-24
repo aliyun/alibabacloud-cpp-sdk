@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // The security failure code during the detection phase, which is not an API call error code.
+    // 检测阶段的安全失败码，不是接口调用错误码。
     shared_ptr<string> code_ {};
-    // The general security failure description, which does not contain customer configurations, SQL statements, URLs, or credentials.
+    // 安全通用失败说明，不包含客户配置、SQL、URL 或凭证。
     shared_ptr<string> message_ {};
   };
 
