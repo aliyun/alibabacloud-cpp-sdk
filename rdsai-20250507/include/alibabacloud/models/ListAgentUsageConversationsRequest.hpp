@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Month, month_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_TO_JSON(Sources, sources_);
+      DARABONBA_PTR_TO_JSON(UsageTypes, usageTypes_);
     };
     friend void from_json(const Darabonba::Json& j, ListAgentUsageConversationsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ChannelIds, channelIds_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Month, month_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_FROM_JSON(Sources, sources_);
+      DARABONBA_PTR_FROM_JSON(UsageTypes, usageTypes_);
     };
     ListAgentUsageConversationsRequest() = default ;
     ListAgentUsageConversationsRequest(const ListAgentUsageConversationsRequest &) = default ;
@@ -43,7 +45,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->channelIds_ == nullptr
         && this->cursor_ == nullptr && this->limit_ == nullptr && this->modelIds_ == nullptr && this->month_ == nullptr && this->pageNumber_ == nullptr
-        && this->sources_ == nullptr; };
+        && this->sources_ == nullptr && this->usageTypes_ == nullptr; };
     // channelIds Field Functions 
     bool hasChannelIds() const { return this->channelIds_ != nullptr;};
     void deleteChannelIds() { this->channelIds_ = nullptr;};
@@ -93,6 +95,13 @@ namespace Models
     inline ListAgentUsageConversationsRequest& setSources(string sources) { DARABONBA_PTR_SET_VALUE(sources_, sources) };
 
 
+    // usageTypes Field Functions 
+    bool hasUsageTypes() const { return this->usageTypes_ != nullptr;};
+    void deleteUsageTypes() { this->usageTypes_ = nullptr;};
+    inline string getUsageTypes() const { DARABONBA_PTR_GET_DEFAULT(usageTypes_, "") };
+    inline ListAgentUsageConversationsRequest& setUsageTypes(string usageTypes) { DARABONBA_PTR_SET_VALUE(usageTypes_, usageTypes) };
+
+
   protected:
     // The UUIDs of the IM channels. Separate multiple UUIDs with commas (,). This parameter takes effect only when the IM source is selected.
     shared_ptr<string> channelIds_ {};
@@ -108,6 +117,8 @@ namespace Models
     shared_ptr<int32_t> pageNumber_ {};
     // The sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas (,).
     shared_ptr<string> sources_ {};
+    // Filters the usage types aggregated by session or task. Valid values: free, postpay, included, and mixed. Separate multiple values with commas. Only the specified types are matched. The total count is calculated and the results are paginated after filtering.
+    shared_ptr<string> usageTypes_ {};
   };
 
   } // namespace Models

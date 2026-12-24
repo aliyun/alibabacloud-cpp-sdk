@@ -4642,6 +4642,10 @@ ListAgentUsageConversationsResponse Client::listAgentUsageConversationsWithOptio
     query["Sources"] = request.getSources();
   }
 
+  if (!!request.hasUsageTypes()) {
+    query["UsageTypes"] = request.getUsageTypes();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
