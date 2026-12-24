@@ -41,6 +41,7 @@ namespace Models
     class Approvals : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Approvals& obj) { 
+        DARABONBA_PTR_TO_JSON(AgentScene, agentScene_);
         DARABONBA_PTR_TO_JSON(ApprovalReqId, approvalReqId_);
         DARABONBA_PTR_TO_JSON(ClientAgentName, clientAgentName_);
         DARABONBA_PTR_TO_JSON(CreatedAt, createdAt_);
@@ -54,6 +55,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Title, title_);
       };
       friend void from_json(const Darabonba::Json& j, Approvals& obj) { 
+        DARABONBA_PTR_FROM_JSON(AgentScene, agentScene_);
         DARABONBA_PTR_FROM_JSON(ApprovalReqId, approvalReqId_);
         DARABONBA_PTR_FROM_JSON(ClientAgentName, clientAgentName_);
         DARABONBA_PTR_FROM_JSON(CreatedAt, createdAt_);
@@ -77,9 +79,17 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->approvalReqId_ == nullptr
-        && this->clientAgentName_ == nullptr && this->createdAt_ == nullptr && this->expiredAt_ == nullptr && this->regionId_ == nullptr && this->requesterPrincipalId_ == nullptr
-        && this->requesterPrincipalType_ == nullptr && this->riskSummary_ == nullptr && this->serverAgentName_ == nullptr && this->status_ == nullptr && this->title_ == nullptr; };
+      virtual bool empty() const override { return this->agentScene_ == nullptr
+        && this->approvalReqId_ == nullptr && this->clientAgentName_ == nullptr && this->createdAt_ == nullptr && this->expiredAt_ == nullptr && this->regionId_ == nullptr
+        && this->requesterPrincipalId_ == nullptr && this->requesterPrincipalType_ == nullptr && this->riskSummary_ == nullptr && this->serverAgentName_ == nullptr && this->status_ == nullptr
+        && this->title_ == nullptr; };
+      // agentScene Field Functions 
+      bool hasAgentScene() const { return this->agentScene_ != nullptr;};
+      void deleteAgentScene() { this->agentScene_ = nullptr;};
+      inline string getAgentScene() const { DARABONBA_PTR_GET_DEFAULT(agentScene_, "") };
+      inline Approvals& setAgentScene(string agentScene) { DARABONBA_PTR_SET_VALUE(agentScene_, agentScene) };
+
+
       // approvalReqId Field Functions 
       bool hasApprovalReqId() const { return this->approvalReqId_ != nullptr;};
       void deleteApprovalReqId() { this->approvalReqId_ = nullptr;};
@@ -158,6 +168,10 @@ namespace Models
 
 
     protected:
+      // The execution scenario of the agent.
+      // - Chat
+      // - ScheduledTask
+      shared_ptr<string> agentScene_ {};
       // The approval ID. Use this ID to query approval details or process the approval.
       shared_ptr<string> approvalReqId_ {};
       // The name of the client agent that initiated the operation.

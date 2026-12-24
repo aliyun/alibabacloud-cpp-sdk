@@ -15,6 +15,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const GetApprovalResponseBody& obj) { 
       DARABONBA_PTR_TO_JSON(ActionPlan, actionPlan_);
+      DARABONBA_PTR_TO_JSON(AgentScene, agentScene_);
       DARABONBA_PTR_TO_JSON(ApprovalReqId, approvalReqId_);
       DARABONBA_PTR_TO_JSON(ApprovedAt, approvedAt_);
       DARABONBA_PTR_TO_JSON(ApproverPrincipalId, approverPrincipalId_);
@@ -37,6 +38,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, GetApprovalResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(ActionPlan, actionPlan_);
+      DARABONBA_PTR_FROM_JSON(AgentScene, agentScene_);
       DARABONBA_PTR_FROM_JSON(ApprovalReqId, approvalReqId_);
       DARABONBA_PTR_FROM_JSON(ApprovedAt, approvedAt_);
       DARABONBA_PTR_FROM_JSON(ApproverPrincipalId, approverPrincipalId_);
@@ -158,15 +160,22 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->actionPlan_ == nullptr
-        && this->approvalReqId_ == nullptr && this->approvedAt_ == nullptr && this->approverPrincipalId_ == nullptr && this->approverPrincipalName_ == nullptr && this->approverPrincipalType_ == nullptr
-        && this->assignedApproverInfo_ == nullptr && this->clientAgentName_ == nullptr && this->createdAt_ == nullptr && this->description_ == nullptr && this->expiredAt_ == nullptr
-        && this->regionId_ == nullptr && this->requestId_ == nullptr && this->requesterPrincipalId_ == nullptr && this->requesterPrincipalName_ == nullptr && this->requesterPrincipalType_ == nullptr
-        && this->riskSummary_ == nullptr && this->serverAgentName_ == nullptr && this->status_ == nullptr && this->title_ == nullptr; };
+        && this->agentScene_ == nullptr && this->approvalReqId_ == nullptr && this->approvedAt_ == nullptr && this->approverPrincipalId_ == nullptr && this->approverPrincipalName_ == nullptr
+        && this->approverPrincipalType_ == nullptr && this->assignedApproverInfo_ == nullptr && this->clientAgentName_ == nullptr && this->createdAt_ == nullptr && this->description_ == nullptr
+        && this->expiredAt_ == nullptr && this->regionId_ == nullptr && this->requestId_ == nullptr && this->requesterPrincipalId_ == nullptr && this->requesterPrincipalName_ == nullptr
+        && this->requesterPrincipalType_ == nullptr && this->riskSummary_ == nullptr && this->serverAgentName_ == nullptr && this->status_ == nullptr && this->title_ == nullptr; };
     // actionPlan Field Functions 
     bool hasActionPlan() const { return this->actionPlan_ != nullptr;};
     void deleteActionPlan() { this->actionPlan_ = nullptr;};
     inline string getActionPlan() const { DARABONBA_PTR_GET_DEFAULT(actionPlan_, "") };
     inline GetApprovalResponseBody& setActionPlan(string actionPlan) { DARABONBA_PTR_SET_VALUE(actionPlan_, actionPlan) };
+
+
+    // agentScene Field Functions 
+    bool hasAgentScene() const { return this->agentScene_ != nullptr;};
+    void deleteAgentScene() { this->agentScene_ = nullptr;};
+    inline string getAgentScene() const { DARABONBA_PTR_GET_DEFAULT(agentScene_, "") };
+    inline GetApprovalResponseBody& setAgentScene(string agentScene) { DARABONBA_PTR_SET_VALUE(agentScene_, agentScene) };
 
 
     // approvalReqId Field Functions 
@@ -307,6 +316,11 @@ namespace Models
   protected:
     // The action plan submitted for approval, which lists the actions to be executed.
     shared_ptr<string> actionPlan_ {};
+    // The execution scenario of the agent.
+    // 
+    // - Chat
+    // - ScheduledTask
+    shared_ptr<string> agentScene_ {};
     // The ID of the approval ticket. You can use this ID to query the details of the approval ticket or process the approval ticket.
     shared_ptr<string> approvalReqId_ {};
     // The time when the approval ticket was actually processed. This field may have a value when the ticket is approved, rejected, or recalled. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.
