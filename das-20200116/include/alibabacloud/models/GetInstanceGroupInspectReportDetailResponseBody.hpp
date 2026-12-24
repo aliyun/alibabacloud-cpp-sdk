@@ -75,7 +75,7 @@ namespace Models
 
 
     protected:
-      // The content of the operations report, which mainly includes the report date and diagnostic details of managed instances.
+      // The content of the O&M report, which mainly includes the report date and the diagnostic details of the managed instances.
       shared_ptr<string> reportDetail_ {};
       // The report ID.
       shared_ptr<string> reportId_ {};

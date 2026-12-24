@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The ID of the agent that the user purchased.
+    // The ID of the purchased agent.
     shared_ptr<string> agentId_ {};
-    // The ID of the operations report.
+    // The O&M report ID.
     // 
     // This parameter is required.
     shared_ptr<string> reportId_ {};
-    // The type of the report.
+    // The report type.
     shared_ptr<string> reportType_ {};
   };
 
