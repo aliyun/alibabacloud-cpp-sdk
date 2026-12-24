@@ -271,6 +271,10 @@
 #include <alibabacloud/models/RunCompletionMessageShrinkRequest.hpp>
 #include <alibabacloud/models/RunCompletionMessageResponseBody.hpp>
 #include <alibabacloud/models/RunCompletionMessageResponse.hpp>
+#include <alibabacloud/models/RunDecisionModelRequest.hpp>
+#include <alibabacloud/models/RunDecisionModelShrinkRequest.hpp>
+#include <alibabacloud/models/RunDecisionModelResponseBody.hpp>
+#include <alibabacloud/models/RunDecisionModelResponse.hpp>
 #include <alibabacloud/models/SaveConfigDataSetRequest.hpp>
 #include <alibabacloud/models/SaveConfigDataSetResponseBody.hpp>
 #include <alibabacloud/models/SaveConfigDataSetResponse.hpp>

@@ -1960,7 +1960,7 @@ namespace Models
       shared_ptr<float> artificialScore_ {};
       // The protocol of the audio URL. Valid values: http and https.
       shared_ptr<string> audioScheme_ {};
-      // The audio URL, excluding http:// and https://. This value and AudioScheme form the complete URL.
+      // The audio URL. This value does not include http:// or https:// and forms a complete URL with AudioScheme.
       shared_ptr<string> audioURL_ {};
       // The review comments.
       shared_ptr<string> comments_ {};
@@ -1975,10 +1975,10 @@ namespace Models
       shared_ptr<Data::ReviewTypeIdList> reviewTypeIdList_ {};
       // The automated check score.
       shared_ptr<float> smartCheckScore_ {};
-      // The current status of the task. Valid values:
-      // - 0: The task is not completed.
-      // - 1: The task is completed.
-      // You can use this field to determine whether the task is completed. Any other value indicates an error.
+      // The current status of the task. You can use this field to determine whether the task is complete. Valid values:
+      // - 0: The task is not complete.
+      // - 1: The task is complete.
+      // Any other value indicates an error.
       shared_ptr<int32_t> status_ {};
       // The quality inspection score.
       shared_ptr<int32_t> totalScore_ {};
@@ -2026,15 +2026,15 @@ namespace Models
 
 
   protected:
-    // The result code. A value of **200** indicates success, and any other value indicates failure. You can use this field to determine the cause of the failure.
+    // The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
     shared_ptr<string> code_ {};
     // The detailed response data.
     shared_ptr<GetResultToReviewResponseBody::Data> data_ {};
-    // The error details when an error occurs, or **successful** when the request is successful.
+    // The error message. This field displays the error details when an error occurs, or **successful** when the request succeeds.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. **true** indicates success, and **false** or **null** indicates failure.
+    // Indicates whether the request is successful. You can use this field to determine the request status. A value of **true** indicates success, whereas **false** or **null** indicates failure.
     shared_ptr<bool> success_ {};
   };
 

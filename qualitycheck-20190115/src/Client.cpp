@@ -2673,7 +2673,7 @@ GetResultResponse Client::getResult(const GetResultRequest &request) {
 }
 
 /**
- * @summary Retrieves the quality check result details of a specified file for review. The details include the transcribed text, recording URL, and information about matched check items. You can use this information to listen to the recording, view the transcribed text, and locate the matched check items to review the file.
+ * @summary Retrieves the quality check result details of a specified file for file review. The details include the transcribed text, recording URL, and hit detection item information. With this information, you can listen to the recording, view the transcribed text, and check the hit locations of the detection items to review the file.
  *
  * @param request GetResultToReviewRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2708,7 +2708,7 @@ GetResultToReviewResponse Client::getResultToReviewWithOptions(const GetResultTo
 }
 
 /**
- * @summary Retrieves the quality check result details of a specified file for review. The details include the transcribed text, recording URL, and information about matched check items. You can use this information to listen to the recording, view the transcribed text, and locate the matched check items to review the file.
+ * @summary Retrieves the quality check result details of a specified file for file review. The details include the transcribed text, recording URL, and hit detection item information. With this information, you can listen to the recording, view the transcribed text, and check the hit locations of the detection items to review the file.
  *
  * @param request GetResultToReviewRequest
  * @return GetResultToReviewResponse
@@ -4419,6 +4419,68 @@ RunCompletionMessageResponse Client::runCompletionMessageWithOptions(const RunCo
 RunCompletionMessageResponse Client::runCompletionMessage(const RunCompletionMessageRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return runCompletionMessageWithOptions(request, runtime);
+}
+
+/**
+ * @summary Invokes the Lingque decision model and returns structured decision results and token usage based on the input context and questions.
+ *
+ * @description Uses a single synchronous call to classify, make binary judgments, or score the same material. For example, you can pass in an after-sales conversation to simultaneously determine the refund status, whether the refund is completed, and the processing progress. You do not need to create quality inspection rules or submit quality inspection tasks.
+ * 1. **Select a model.** Explicitly specify `ModelCode` in the request and set it to `JEV_PLUS` or `JEV_TURBO`. Do not specify `model` in `Input`.
+ * 2. **Ask questions.** Place the business material in `Input.state` and the questions in `Input.questions`. To perform a single classification, pass only one `choice` question.
+ * 3. **Read the results.** After a successful call, retrieve the structured results from `Data.answers` by question ID. The API returns all results at once and does not support streaming text.
+ *
+ * @param tmpReq RunDecisionModelRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return RunDecisionModelResponse
+ */
+RunDecisionModelResponse Client::runDecisionModelWithOptions(const RunDecisionModelRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  RunDecisionModelShrinkRequest request = RunDecisionModelShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasInput()) {
+    request.setInputShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getInput(), "Input", "json"));
+  }
+
+  json body = {};
+  if (!!request.hasInputShrink()) {
+    body["Input"] = request.getInputShrink();
+  }
+
+  if (!!request.hasModelCode()) {
+    body["ModelCode"] = request.getModelCode();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"body" , Utils::Utils::parseToMap(body)}
+  }).get<map<string, json>>());
+  Params params = Params(json({
+    {"action" , "RunDecisionModel"},
+    {"version" , "2019-01-15"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<RunDecisionModelResponse>();
+}
+
+/**
+ * @summary Invokes the Lingque decision model and returns structured decision results and token usage based on the input context and questions.
+ *
+ * @description Uses a single synchronous call to classify, make binary judgments, or score the same material. For example, you can pass in an after-sales conversation to simultaneously determine the refund status, whether the refund is completed, and the processing progress. You do not need to create quality inspection rules or submit quality inspection tasks.
+ * 1. **Select a model.** Explicitly specify `ModelCode` in the request and set it to `JEV_PLUS` or `JEV_TURBO`. Do not specify `model` in `Input`.
+ * 2. **Ask questions.** Place the business material in `Input.state` and the questions in `Input.questions`. To perform a single classification, pass only one `choice` question.
+ * 3. **Read the results.** After a successful call, retrieve the structured results from `Data.answers` by question ID. The API returns all results at once and does not support streaming text.
+ *
+ * @param request RunDecisionModelRequest
+ * @return RunDecisionModelResponse
+ */
+RunDecisionModelResponse Client::runDecisionModel(const RunDecisionModelRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return runDecisionModelWithOptions(request, runtime);
 }
 
 /**
