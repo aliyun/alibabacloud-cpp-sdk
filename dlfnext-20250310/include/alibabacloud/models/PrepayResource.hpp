@@ -94,19 +94,19 @@ namespace Models
 
 
   protected:
-    // The catalog ID.
+    // The ID of the data catalog.
     shared_ptr<string> catalogId_ {};
-    // The catalog name.
+    // The name of the data catalog.
     shared_ptr<string> catalogName_ {};
-    // The number of CUs.
+    // The current number of subscription CUs.
     shared_ptr<int32_t> cu_ {};
-    // The time when the subscription expires.
+    // The expiration time of the subscription.
     shared_ptr<int64_t> expireTime_ {};
-    // The time when the resources are purchased.
+    // The purchase time of the subscription.
     shared_ptr<int64_t> gmtCreate_ {};
-    // The instance ID of computing resource.
+    // The instance ID of the subscription compute resource.
     shared_ptr<string> instanceId_ {};
-    // The status of the computing resource.
+    // The status of the subscription compute resource.
     shared_ptr<string> instanceStatus_ {};
   };
 

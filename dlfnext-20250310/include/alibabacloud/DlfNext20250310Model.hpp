@@ -251,6 +251,10 @@
 #include <alibabacloud/models/ListViewsRequest.hpp>
 #include <alibabacloud/models/ListViewsResponseBody.hpp>
 #include <alibabacloud/models/ListViewsResponse.hpp>
+#include <alibabacloud/models/RefreshPartitionStorageRequest.hpp>
+#include <alibabacloud/models/RefreshPartitionStorageResponse.hpp>
+#include <alibabacloud/models/RefreshTableStorageRequest.hpp>
+#include <alibabacloud/models/RefreshTableStorageResponse.hpp>
 #include <alibabacloud/models/RefreshUserSyncResponse.hpp>
 #include <alibabacloud/models/RevokeRoleFromUsersRequest.hpp>
 #include <alibabacloud/models/RevokeRoleFromUsersResponse.hpp>

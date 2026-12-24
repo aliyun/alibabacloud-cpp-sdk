@@ -110,17 +110,17 @@ namespace Models
     shared_ptr<int64_t> createdAt_ {};
     // The creator.
     shared_ptr<string> createdBy_ {};
-    // The UUID of the view.
+    // The view UUID.
     shared_ptr<string> id_ {};
-    // The name of the view.
+    // The view name.
     shared_ptr<string> name_ {};
-    // The owner of the view.
+    // The view owner.
     shared_ptr<string> owner_ {};
-    // The view schema.
+    // The view structure information.
     shared_ptr<ViewSchema> schema_ {};
-    // The time of the last update.
+    // The update time.
     shared_ptr<int64_t> updatedAt_ {};
-    // The user who last updated the view.
+    // The updater.
     shared_ptr<string> updatedBy_ {};
   };
 
