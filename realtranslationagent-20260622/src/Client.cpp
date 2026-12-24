@@ -387,6 +387,10 @@ ListTranslationTasksResponse Client::listTranslationTasksWithOptions(const ListT
     query["TaskId"] = request.getTaskId();
   }
 
+  if (!!request.hasUseNewCommercialFlow()) {
+    query["UseNewCommercialFlow"] = request.getUseNewCommercialFlow();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -464,6 +468,10 @@ SubmitTranslationTaskResponse Client::submitTranslationTaskWithOptions(const Sub
 
   if (!!request.hasTaskId()) {
     body["TaskId"] = request.getTaskId();
+  }
+
+  if (!!request.hasUseNewCommercialFlow()) {
+    body["UseNewCommercialFlow"] = request.getUseNewCommercialFlow();
   }
 
   OpenApiRequest req = OpenApiRequest(json({

@@ -49,6 +49,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Config, config_);
         DARABONBA_PTR_TO_JSON(CostCredits, costCredits_);
         DARABONBA_PTR_TO_JSON(CostTime, costTime_);
+        DARABONBA_PTR_TO_JSON(CreditsDeducted, creditsDeducted_);
         DARABONBA_PTR_TO_JSON(ErrorMessage, errorMessage_);
         DARABONBA_PTR_TO_JSON(EstimatedCostCredits, estimatedCostCredits_);
         DARABONBA_PTR_TO_JSON(EstimatedTime, estimatedTime_);
@@ -57,6 +58,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(FileName, fileName_);
         DARABONBA_PTR_TO_JSON(FinishedAt, finishedAt_);
         DARABONBA_PTR_TO_JSON(Fonts, fonts_);
+        DARABONBA_PTR_TO_JSON(FullPreviewAllowed, fullPreviewAllowed_);
         DARABONBA_PTR_TO_JSON(OrgId, orgId_);
         DARABONBA_PTR_TO_JSON(OriginalFileName, originalFileName_);
         DARABONBA_PTR_TO_JSON(PageCount, pageCount_);
@@ -75,6 +77,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Config, config_);
         DARABONBA_PTR_FROM_JSON(CostCredits, costCredits_);
         DARABONBA_PTR_FROM_JSON(CostTime, costTime_);
+        DARABONBA_PTR_FROM_JSON(CreditsDeducted, creditsDeducted_);
         DARABONBA_PTR_FROM_JSON(ErrorMessage, errorMessage_);
         DARABONBA_PTR_FROM_JSON(EstimatedCostCredits, estimatedCostCredits_);
         DARABONBA_PTR_FROM_JSON(EstimatedTime, estimatedTime_);
@@ -83,6 +86,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(FileName, fileName_);
         DARABONBA_PTR_FROM_JSON(FinishedAt, finishedAt_);
         DARABONBA_PTR_FROM_JSON(Fonts, fonts_);
+        DARABONBA_PTR_FROM_JSON(FullPreviewAllowed, fullPreviewAllowed_);
         DARABONBA_PTR_FROM_JSON(OrgId, orgId_);
         DARABONBA_PTR_FROM_JSON(OriginalFileName, originalFileName_);
         DARABONBA_PTR_FROM_JSON(PageCount, pageCount_);
@@ -231,10 +235,10 @@ namespace Models
 
       virtual bool empty() const override { return this->agentRequestId_ == nullptr
         && this->agentSessionId_ == nullptr && this->agentTraceId_ == nullptr && this->baseTaskId_ == nullptr && this->config_ == nullptr && this->costCredits_ == nullptr
-        && this->costTime_ == nullptr && this->errorMessage_ == nullptr && this->estimatedCostCredits_ == nullptr && this->estimatedTime_ == nullptr && this->extractedTerms_ == nullptr
-        && this->fileFormat_ == nullptr && this->fileName_ == nullptr && this->finishedAt_ == nullptr && this->fonts_ == nullptr && this->orgId_ == nullptr
-        && this->originalFileName_ == nullptr && this->pageCount_ == nullptr && this->progress_ == nullptr && this->status_ == nullptr && this->taskId_ == nullptr
-        && this->taskType_ == nullptr && this->wordCount_ == nullptr && this->workSpaceId_ == nullptr; };
+        && this->costTime_ == nullptr && this->creditsDeducted_ == nullptr && this->errorMessage_ == nullptr && this->estimatedCostCredits_ == nullptr && this->estimatedTime_ == nullptr
+        && this->extractedTerms_ == nullptr && this->fileFormat_ == nullptr && this->fileName_ == nullptr && this->finishedAt_ == nullptr && this->fonts_ == nullptr
+        && this->fullPreviewAllowed_ == nullptr && this->orgId_ == nullptr && this->originalFileName_ == nullptr && this->pageCount_ == nullptr && this->progress_ == nullptr
+        && this->status_ == nullptr && this->taskId_ == nullptr && this->taskType_ == nullptr && this->wordCount_ == nullptr && this->workSpaceId_ == nullptr; };
       // agentRequestId Field Functions 
       bool hasAgentRequestId() const { return this->agentRequestId_ != nullptr;};
       void deleteAgentRequestId() { this->agentRequestId_ = nullptr;};
@@ -284,6 +288,13 @@ namespace Models
       void deleteCostTime() { this->costTime_ = nullptr;};
       inline int64_t getCostTime() const { DARABONBA_PTR_GET_DEFAULT(costTime_, 0L) };
       inline Data& setCostTime(int64_t costTime) { DARABONBA_PTR_SET_VALUE(costTime_, costTime) };
+
+
+      // creditsDeducted Field Functions 
+      bool hasCreditsDeducted() const { return this->creditsDeducted_ != nullptr;};
+      void deleteCreditsDeducted() { this->creditsDeducted_ = nullptr;};
+      inline bool getCreditsDeducted() const { DARABONBA_PTR_GET_DEFAULT(creditsDeducted_, false) };
+      inline Data& setCreditsDeducted(bool creditsDeducted) { DARABONBA_PTR_SET_VALUE(creditsDeducted_, creditsDeducted) };
 
 
       // errorMessage Field Functions 
@@ -344,6 +355,13 @@ namespace Models
       inline map<string, vector<string>> getFonts() { DARABONBA_PTR_GET(fonts_, map<string, vector<string>>) };
       inline Data& setFonts(const map<string, vector<string>> & fonts) { DARABONBA_PTR_SET_VALUE(fonts_, fonts) };
       inline Data& setFonts(map<string, vector<string>> && fonts) { DARABONBA_PTR_SET_RVALUE(fonts_, fonts) };
+
+
+      // fullPreviewAllowed Field Functions 
+      bool hasFullPreviewAllowed() const { return this->fullPreviewAllowed_ != nullptr;};
+      void deleteFullPreviewAllowed() { this->fullPreviewAllowed_ = nullptr;};
+      inline bool getFullPreviewAllowed() const { DARABONBA_PTR_GET_DEFAULT(fullPreviewAllowed_, false) };
+      inline Data& setFullPreviewAllowed(bool fullPreviewAllowed) { DARABONBA_PTR_SET_VALUE(fullPreviewAllowed_, fullPreviewAllowed) };
 
 
       // orgId Field Functions 
@@ -424,6 +442,7 @@ namespace Models
       shared_ptr<double> costCredits_ {};
       // The time consumed, in milliseconds.
       shared_ptr<int64_t> costTime_ {};
+      shared_ptr<bool> creditsDeducted_ {};
       // The error message returned when the task fails.
       shared_ptr<string> errorMessage_ {};
       // The estimated number of credits to be consumed.
@@ -440,6 +459,7 @@ namespace Models
       shared_ptr<string> finishedAt_ {};
       // The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently, the supported languages are English, French, Indonesian, and Japanese.
       shared_ptr<map<string, vector<string>>> fonts_ {};
+      shared_ptr<bool> fullPreviewAllowed_ {};
       // The ID of the organization to which the task belongs.
       shared_ptr<string> orgId_ {};
       // The URL of the source file.

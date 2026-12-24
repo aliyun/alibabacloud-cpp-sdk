@@ -41,12 +41,14 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(Concurrency, concurrency_);
         DARABONBA_PTR_TO_JSON(List, list_);
         DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
         DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
         DARABONBA_PTR_TO_JSON(Total, total_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(Concurrency, concurrency_);
         DARABONBA_PTR_FROM_JSON(List, list_);
         DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
         DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
@@ -340,8 +342,113 @@ namespace Models
         shared_ptr<string> workSpaceId_ {};
       };
 
-      virtual bool empty() const override { return this->list_ == nullptr
-        && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->total_ == nullptr; };
+      class Concurrency : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Concurrency& obj) { 
+          DARABONBA_PTR_TO_JSON(Categories, categories_);
+          DARABONBA_PTR_TO_JSON(SeatTier, seatTier_);
+        };
+        friend void from_json(const Darabonba::Json& j, Concurrency& obj) { 
+          DARABONBA_PTR_FROM_JSON(Categories, categories_);
+          DARABONBA_PTR_FROM_JSON(SeatTier, seatTier_);
+        };
+        Concurrency() = default ;
+        Concurrency(const Concurrency &) = default ;
+        Concurrency(Concurrency &&) = default ;
+        Concurrency(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Concurrency() = default ;
+        Concurrency& operator=(const Concurrency &) = default ;
+        Concurrency& operator=(Concurrency &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class Categories : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Categories& obj) { 
+            DARABONBA_PTR_TO_JSON(Limit, limit_);
+            DARABONBA_PTR_TO_JSON(ProcessingTaskCount, processingTaskCount_);
+            DARABONBA_PTR_TO_JSON(Type, type_);
+          };
+          friend void from_json(const Darabonba::Json& j, Categories& obj) { 
+            DARABONBA_PTR_FROM_JSON(Limit, limit_);
+            DARABONBA_PTR_FROM_JSON(ProcessingTaskCount, processingTaskCount_);
+            DARABONBA_PTR_FROM_JSON(Type, type_);
+          };
+          Categories() = default ;
+          Categories(const Categories &) = default ;
+          Categories(Categories &&) = default ;
+          Categories(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Categories() = default ;
+          Categories& operator=(const Categories &) = default ;
+          Categories& operator=(Categories &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->limit_ == nullptr
+        && this->processingTaskCount_ == nullptr && this->type_ == nullptr; };
+          // limit Field Functions 
+          bool hasLimit() const { return this->limit_ != nullptr;};
+          void deleteLimit() { this->limit_ = nullptr;};
+          inline int32_t getLimit() const { DARABONBA_PTR_GET_DEFAULT(limit_, 0) };
+          inline Categories& setLimit(int32_t limit) { DARABONBA_PTR_SET_VALUE(limit_, limit) };
+
+
+          // processingTaskCount Field Functions 
+          bool hasProcessingTaskCount() const { return this->processingTaskCount_ != nullptr;};
+          void deleteProcessingTaskCount() { this->processingTaskCount_ = nullptr;};
+          inline int64_t getProcessingTaskCount() const { DARABONBA_PTR_GET_DEFAULT(processingTaskCount_, 0L) };
+          inline Categories& setProcessingTaskCount(int64_t processingTaskCount) { DARABONBA_PTR_SET_VALUE(processingTaskCount_, processingTaskCount) };
+
+
+          // type Field Functions 
+          bool hasType() const { return this->type_ != nullptr;};
+          void deleteType() { this->type_ = nullptr;};
+          inline string getType() const { DARABONBA_PTR_GET_DEFAULT(type_, "") };
+          inline Categories& setType(string type) { DARABONBA_PTR_SET_VALUE(type_, type) };
+
+
+        protected:
+          shared_ptr<int32_t> limit_ {};
+          shared_ptr<int64_t> processingTaskCount_ {};
+          shared_ptr<string> type_ {};
+        };
+
+        virtual bool empty() const override { return this->categories_ == nullptr
+        && this->seatTier_ == nullptr; };
+        // categories Field Functions 
+        bool hasCategories() const { return this->categories_ != nullptr;};
+        void deleteCategories() { this->categories_ = nullptr;};
+        inline const vector<Concurrency::Categories> & getCategories() const { DARABONBA_PTR_GET_CONST(categories_, vector<Concurrency::Categories>) };
+        inline vector<Concurrency::Categories> getCategories() { DARABONBA_PTR_GET(categories_, vector<Concurrency::Categories>) };
+        inline Concurrency& setCategories(const vector<Concurrency::Categories> & categories) { DARABONBA_PTR_SET_VALUE(categories_, categories) };
+        inline Concurrency& setCategories(vector<Concurrency::Categories> && categories) { DARABONBA_PTR_SET_RVALUE(categories_, categories) };
+
+
+        // seatTier Field Functions 
+        bool hasSeatTier() const { return this->seatTier_ != nullptr;};
+        void deleteSeatTier() { this->seatTier_ = nullptr;};
+        inline string getSeatTier() const { DARABONBA_PTR_GET_DEFAULT(seatTier_, "") };
+        inline Concurrency& setSeatTier(string seatTier) { DARABONBA_PTR_SET_VALUE(seatTier_, seatTier) };
+
+
+      protected:
+        shared_ptr<vector<Concurrency::Categories>> categories_ {};
+        shared_ptr<string> seatTier_ {};
+      };
+
+      virtual bool empty() const override { return this->concurrency_ == nullptr
+        && this->list_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->total_ == nullptr; };
+      // concurrency Field Functions 
+      bool hasConcurrency() const { return this->concurrency_ != nullptr;};
+      void deleteConcurrency() { this->concurrency_ = nullptr;};
+      inline const Data::Concurrency & getConcurrency() const { DARABONBA_PTR_GET_CONST(concurrency_, Data::Concurrency) };
+      inline Data::Concurrency getConcurrency() { DARABONBA_PTR_GET(concurrency_, Data::Concurrency) };
+      inline Data& setConcurrency(const Data::Concurrency & concurrency) { DARABONBA_PTR_SET_VALUE(concurrency_, concurrency) };
+      inline Data& setConcurrency(Data::Concurrency && concurrency) { DARABONBA_PTR_SET_RVALUE(concurrency_, concurrency) };
+
+
       // list Field Functions 
       bool hasList() const { return this->list_ != nullptr;};
       void deleteList() { this->list_ = nullptr;};
@@ -373,6 +480,7 @@ namespace Models
 
 
     protected:
+      shared_ptr<Data::Concurrency> concurrency_ {};
       // The data list.
       shared_ptr<vector<Data::List>> list_ {};
       // The maximum number of results returned per request when using the NextToken-based pagination.

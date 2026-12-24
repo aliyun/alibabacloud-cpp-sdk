@@ -43,11 +43,13 @@ namespace Models
         DARABONBA_PTR_TO_JSON(DownloadUrl, downloadUrl_);
         DARABONBA_PTR_TO_JSON(ExpireTime, expireTime_);
         DARABONBA_PTR_TO_JSON(FileName, fileName_);
+        DARABONBA_PTR_TO_JSON(TopUpRequired, topUpRequired_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(DownloadUrl, downloadUrl_);
         DARABONBA_PTR_FROM_JSON(ExpireTime, expireTime_);
         DARABONBA_PTR_FROM_JSON(FileName, fileName_);
+        DARABONBA_PTR_FROM_JSON(TopUpRequired, topUpRequired_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -61,7 +63,7 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->downloadUrl_ == nullptr
-        && this->expireTime_ == nullptr && this->fileName_ == nullptr; };
+        && this->expireTime_ == nullptr && this->fileName_ == nullptr && this->topUpRequired_ == nullptr; };
       // downloadUrl Field Functions 
       bool hasDownloadUrl() const { return this->downloadUrl_ != nullptr;};
       void deleteDownloadUrl() { this->downloadUrl_ = nullptr;};
@@ -83,6 +85,13 @@ namespace Models
       inline Data& setFileName(string fileName) { DARABONBA_PTR_SET_VALUE(fileName_, fileName) };
 
 
+      // topUpRequired Field Functions 
+      bool hasTopUpRequired() const { return this->topUpRequired_ != nullptr;};
+      void deleteTopUpRequired() { this->topUpRequired_ = nullptr;};
+      inline bool getTopUpRequired() const { DARABONBA_PTR_GET_DEFAULT(topUpRequired_, false) };
+      inline Data& setTopUpRequired(bool topUpRequired) { DARABONBA_PTR_SET_VALUE(topUpRequired_, topUpRequired) };
+
+
     protected:
       // The download URL of the file.
       shared_ptr<string> downloadUrl_ {};
@@ -90,6 +99,7 @@ namespace Models
       shared_ptr<int64_t> expireTime_ {};
       // The name of the file.
       shared_ptr<string> fileName_ {};
+      shared_ptr<bool> topUpRequired_ {};
     };
 
     virtual bool empty() const override { return this->code_ == nullptr

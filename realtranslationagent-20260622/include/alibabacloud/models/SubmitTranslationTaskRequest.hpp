@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Config, config_);
       DARABONBA_PTR_TO_JSON(CustomTerms, customTerms_);
       DARABONBA_PTR_TO_JSON(TaskId, taskId_);
+      DARABONBA_PTR_TO_JSON(UseNewCommercialFlow, useNewCommercialFlow_);
     };
     friend void from_json(const Darabonba::Json& j, SubmitTranslationTaskRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(APIKey, APIKey_);
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Config, config_);
       DARABONBA_PTR_FROM_JSON(CustomTerms, customTerms_);
       DARABONBA_PTR_FROM_JSON(TaskId, taskId_);
+      DARABONBA_PTR_FROM_JSON(UseNewCommercialFlow, useNewCommercialFlow_);
     };
     SubmitTranslationTaskRequest() = default ;
     SubmitTranslationTaskRequest(const SubmitTranslationTaskRequest &) = default ;
@@ -176,7 +178,7 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->APIKey_ == nullptr
-        && this->baseTaskId_ == nullptr && this->config_ == nullptr && this->customTerms_ == nullptr && this->taskId_ == nullptr; };
+        && this->baseTaskId_ == nullptr && this->config_ == nullptr && this->customTerms_ == nullptr && this->taskId_ == nullptr && this->useNewCommercialFlow_ == nullptr; };
     // APIKey Field Functions 
     bool hasAPIKey() const { return this->APIKey_ != nullptr;};
     void deleteAPIKey() { this->APIKey_ = nullptr;};
@@ -216,6 +218,13 @@ namespace Models
     inline SubmitTranslationTaskRequest& setTaskId(string taskId) { DARABONBA_PTR_SET_VALUE(taskId_, taskId) };
 
 
+    // useNewCommercialFlow Field Functions 
+    bool hasUseNewCommercialFlow() const { return this->useNewCommercialFlow_ != nullptr;};
+    void deleteUseNewCommercialFlow() { this->useNewCommercialFlow_ = nullptr;};
+    inline bool getUseNewCommercialFlow() const { DARABONBA_PTR_GET_DEFAULT(useNewCommercialFlow_, false) };
+    inline SubmitTranslationTaskRequest& setUseNewCommercialFlow(bool useNewCommercialFlow) { DARABONBA_PTR_SET_VALUE(useNewCommercialFlow_, useNewCommercialFlow) };
+
+
   protected:
     // The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.
     shared_ptr<string> APIKey_ {};
@@ -233,6 +242,7 @@ namespace Models
     // - The task ID obtained from UploadTranslationFile.
     // - Specify either this parameter or BaseTaskId.
     shared_ptr<string> taskId_ {};
+    shared_ptr<bool> useNewCommercialFlow_ {};
   };
 
   } // namespace Models
