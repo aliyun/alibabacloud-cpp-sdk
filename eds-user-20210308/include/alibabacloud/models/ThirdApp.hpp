@@ -74,7 +74,7 @@ namespace Models
 
 
     protected:
-      // Specifies whether it is enabled.
+      // Specifies whether the secret is enabled.
       shared_ptr<bool> enable_ {};
       // The ciphertext.
       shared_ptr<string> secret_ {};
@@ -325,13 +325,13 @@ namespace Models
       shared_ptr<int32_t> accessTokenEffectiveTime_ {};
       // 1
       shared_ptr<int32_t> codeEffectiveTime_ {};
-      // Specifies whether to enable authorized logon.
+      // Specifies whether authorization logon is enabled.
       shared_ptr<bool> enableAuthLogin_ {};
-      // The endpoints.
+      // The domain name.
       shared_ptr<OidcSsoConfig::Endpoints> endpoints_ {};
-      // The grant scopes.
+      // The authorization.
       shared_ptr<vector<string>> grantScopes_ {};
-      // The grant types.
+      // The type.
       shared_ptr<vector<string>> grantTypes_ {};
       // The signature type.
       shared_ptr<string> idTokenAlgorithmType_ {};

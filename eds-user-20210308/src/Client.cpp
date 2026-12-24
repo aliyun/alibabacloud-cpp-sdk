@@ -99,7 +99,14 @@ AttachUserLoginPolicyUserGroupsResponse Client::attachUserLoginPolicyUserGroups(
  */
 AuthorizeSaseResponse Client::authorizeSaseWithOptions(const AuthorizeSaseRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
-  OpenApiRequest req = OpenApiRequest();
+  json query = {};
+  if (!!request.hasBusinessChannel()) {
+    query["BusinessChannel"] = request.getBusinessChannel();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
   Params params = Params(json({
     {"action" , "AuthorizeSase"},
     {"version" , "2021-03-08"},
