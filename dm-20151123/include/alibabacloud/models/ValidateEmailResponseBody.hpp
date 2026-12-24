@@ -14,6 +14,7 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ValidateEmailResponseBody& obj) { 
       DARABONBA_PTR_TO_JSON(DomainPart, domainPart_);
+      DARABONBA_PTR_TO_JSON(IsAsync, isAsync_);
       DARABONBA_PTR_TO_JSON(IsFreeMail, isFreeMail_);
       DARABONBA_PTR_TO_JSON(LocalPart, localPart_);
       DARABONBA_PTR_TO_JSON(Provider, provider_);
@@ -23,6 +24,7 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, ValidateEmailResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(DomainPart, domainPart_);
+      DARABONBA_PTR_FROM_JSON(IsAsync, isAsync_);
       DARABONBA_PTR_FROM_JSON(IsFreeMail, isFreeMail_);
       DARABONBA_PTR_FROM_JSON(LocalPart, localPart_);
       DARABONBA_PTR_FROM_JSON(Provider, provider_);
@@ -42,13 +44,20 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->domainPart_ == nullptr
-        && this->isFreeMail_ == nullptr && this->localPart_ == nullptr && this->provider_ == nullptr && this->requestId_ == nullptr && this->status_ == nullptr
-        && this->subStatus_ == nullptr; };
+        && this->isAsync_ == nullptr && this->isFreeMail_ == nullptr && this->localPart_ == nullptr && this->provider_ == nullptr && this->requestId_ == nullptr
+        && this->status_ == nullptr && this->subStatus_ == nullptr; };
     // domainPart Field Functions 
     bool hasDomainPart() const { return this->domainPart_ != nullptr;};
     void deleteDomainPart() { this->domainPart_ = nullptr;};
     inline string getDomainPart() const { DARABONBA_PTR_GET_DEFAULT(domainPart_, "") };
     inline ValidateEmailResponseBody& setDomainPart(string domainPart) { DARABONBA_PTR_SET_VALUE(domainPart_, domainPart) };
+
+
+    // isAsync Field Functions 
+    bool hasIsAsync() const { return this->isAsync_ != nullptr;};
+    void deleteIsAsync() { this->isAsync_ = nullptr;};
+    inline bool getIsAsync() const { DARABONBA_PTR_GET_DEFAULT(isAsync_, false) };
+    inline ValidateEmailResponseBody& setIsAsync(bool isAsync) { DARABONBA_PTR_SET_VALUE(isAsync_, isAsync) };
 
 
     // isFreeMail Field Functions 
@@ -96,6 +105,7 @@ namespace Models
   protected:
     // The domain part of the email address parsed through syntax validation. The value is converted to lowercase.
     shared_ptr<string> domainPart_ {};
+    shared_ptr<bool> isAsync_ {};
     // Indicates whether the address is a free email address.
     shared_ptr<bool> isFreeMail_ {};
     // The local part of the email address parsed through syntax validation. The value is converted to lowercase and the plus sign part is removed.

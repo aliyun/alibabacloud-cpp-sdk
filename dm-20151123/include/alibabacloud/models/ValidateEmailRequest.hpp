@@ -13,12 +13,14 @@ namespace Models
   class ValidateEmailRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ValidateEmailRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(AsyncOnRateLimit, asyncOnRateLimit_);
       DARABONBA_PTR_TO_JSON(CheckGraylist, checkGraylist_);
       DARABONBA_PTR_TO_JSON(Email, email_);
       DARABONBA_PTR_TO_JSON(ProbeType, probeType_);
       DARABONBA_PTR_TO_JSON(Timeout, timeout_);
     };
     friend void from_json(const Darabonba::Json& j, ValidateEmailRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(AsyncOnRateLimit, asyncOnRateLimit_);
       DARABONBA_PTR_FROM_JSON(CheckGraylist, checkGraylist_);
       DARABONBA_PTR_FROM_JSON(Email, email_);
       DARABONBA_PTR_FROM_JSON(ProbeType, probeType_);
@@ -35,8 +37,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->checkGraylist_ == nullptr
-        && this->email_ == nullptr && this->probeType_ == nullptr && this->timeout_ == nullptr; };
+    virtual bool empty() const override { return this->asyncOnRateLimit_ == nullptr
+        && this->checkGraylist_ == nullptr && this->email_ == nullptr && this->probeType_ == nullptr && this->timeout_ == nullptr; };
+    // asyncOnRateLimit Field Functions 
+    bool hasAsyncOnRateLimit() const { return this->asyncOnRateLimit_ != nullptr;};
+    void deleteAsyncOnRateLimit() { this->asyncOnRateLimit_ = nullptr;};
+    inline bool getAsyncOnRateLimit() const { DARABONBA_PTR_GET_DEFAULT(asyncOnRateLimit_, false) };
+    inline ValidateEmailRequest& setAsyncOnRateLimit(bool asyncOnRateLimit) { DARABONBA_PTR_SET_VALUE(asyncOnRateLimit_, asyncOnRateLimit) };
+
+
     // checkGraylist Field Functions 
     bool hasCheckGraylist() const { return this->checkGraylist_ != nullptr;};
     void deleteCheckGraylist() { this->checkGraylist_ = nullptr;};
@@ -66,6 +75,7 @@ namespace Models
 
 
   protected:
+    shared_ptr<bool> asyncOnRateLimit_ {};
     // Specifies whether to check the graylist. Default value: false. The result is asynchronously notified through EventBridge.
     shared_ptr<bool> checkGraylist_ {};
     // The email address to be validated.

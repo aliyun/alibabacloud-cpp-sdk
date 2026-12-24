@@ -337,9 +337,9 @@ namespace Dm20151123
        *
        * @description ## Request description
        * - The **templateType** field specifies the type of the template to create. A value of 0 indicates an email template.
-       * - For an email template, you must specify `templateSubject` (email subject), `templateNickName` (sender nickname), and `templateText` (HTML body of the email).
+       * - For an email template, you must specify `templateSubject` (the email subject), `templateNickName` (the sender nickname), and `templateText` (the HTML body of the email).
        * - The template name (`templateName`) must be unique within the same account.
-       * - The default status of a newly created template is Pending Review.
+       * - After creation, the template status is draft (TemplateStatus=0) by default. You must go to the DirectMail console > Template Management and click Submit for Review. After the template is approved (TemplateStatus=2), it can be used for BatchSendMail or batch sending in the console.
        *
        * @param request CreateTemplateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -352,9 +352,9 @@ namespace Dm20151123
        *
        * @description ## Request description
        * - The **templateType** field specifies the type of the template to create. A value of 0 indicates an email template.
-       * - For an email template, you must specify `templateSubject` (email subject), `templateNickName` (sender nickname), and `templateText` (HTML body of the email).
+       * - For an email template, you must specify `templateSubject` (the email subject), `templateNickName` (the sender nickname), and `templateText` (the HTML body of the email).
        * - The template name (`templateName`) must be unique within the same account.
-       * - The default status of a newly created template is Pending Review.
+       * - After creation, the template status is draft (TemplateStatus=0) by default. You must go to the DirectMail console > Template Management and click Submit for Review. After the template is approved (TemplateStatus=2), it can be used for BatchSendMail or batch sending in the console.
        *
        * @param request CreateTemplateRequest
        * @return CreateTemplateResponse
