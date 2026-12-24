@@ -15,11 +15,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const DescribeDingTalkRequest& obj) { 
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleActionName, ruleActionName_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeDingTalkRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleActionName, ruleActionName_);
     };
     DescribeDingTalkRequest() = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->pageSize_ == nullptr && this->ruleActionName_ == nullptr; };
+        && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->ruleActionName_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -49,6 +51,13 @@ namespace Models
     inline DescribeDingTalkRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeDingTalkRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleActionName Field Functions 
     bool hasRuleActionName() const { return this->ruleActionName_ != nullptr;};
     void deleteRuleActionName() { this->ruleActionName_ = nullptr;};
@@ -61,6 +70,7 @@ namespace Models
     shared_ptr<int32_t> currentPage_ {};
     // The maximum number of notifications to display per page in a paged query. Default value: **20**, which indicates that up to 20 entries are displayed per page.
     shared_ptr<int32_t> pageSize_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The notification name.
     shared_ptr<string> ruleActionName_ {};
   };

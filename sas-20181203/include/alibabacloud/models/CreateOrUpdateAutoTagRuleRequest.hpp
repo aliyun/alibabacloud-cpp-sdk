@@ -103,33 +103,30 @@ namespace Models
 
 
   protected:
-    // Specifies whether to check the rule on the backend. Valid values:
-    // 
-    // *   **true**
-    // *   **false**
+    // Specifies whether to perform a backend check. Valid values:
+    // - **true**: yes
+    // - **false**: no
     shared_ptr<bool> checkAll_ {};
     // The expression of the rule.
     shared_ptr<string> expression_ {};
+    // The ID of the member accounts in a resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The description of the rule.
     shared_ptr<string> ruleDesc_ {};
-    // The ID of the rule.
-    // 
-    // >  You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to query the ID.
+    // The rule ID. You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to obtain the value.
     shared_ptr<int64_t> ruleId_ {};
-    // The name of the rule.
+    // The rule name.
     // 
     // This parameter is required.
     shared_ptr<string> ruleName_ {};
-    // The tag specified by the operation type of the rule.
+    // The tagging content.
     // 
-    // *   If TagType is set to group, set this parameter to {"groupId":XXX}. XXX specifies the ID of the group. You can call the [DescribeGroupStruct](~~DescribeGroupStruct~~) operation to query the ID.
-    // *   If TagType is set to tag, set this parameter to {"tagId":XXX}. XXX specifies the ID of the tag. You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to query the ID.
+    // * If TagType is set to group, set this parameter to {"groupId":XXX}, where XXX is the group ID. You can call the [DescribeGroupStruct](~~DescribeGroupStruct~~) operation to obtain the value.
+    // * If TagType is set to tag, set this parameter to {"tagId":XXX}, where XXX is the tag ID. You can call the [DescribeGroupedTags](~~DescribeGroupedTags~~) operation to obtain the value.
     shared_ptr<string> tagContext_ {};
-    // The operation type of the rule. Valid values:
-    // 
-    // *   **group**
-    // *   **tag**
+    // The tagging type. Valid values:
+    // - **group**: group
+    // - **tag**: tag
     // 
     // This parameter is required.
     shared_ptr<string> tagType_ {};

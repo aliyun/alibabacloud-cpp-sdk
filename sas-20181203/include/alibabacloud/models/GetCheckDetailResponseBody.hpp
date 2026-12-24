@@ -91,14 +91,14 @@ namespace Models
 
 
     protected:
-      // The link to the Solutions when the Solutions type is link.
+      // The link when the Solutions type is link.
       shared_ptr<string> link_ {};
-      // The type of the Solutions for the check item risk. Valid values:
+      // The type of the Solutions to the check item risk. Valid values:
       // 
-      // - **text**: text
-      // - **link**: link
+      // - **text**: Text
+      // - **link**: Link
       shared_ptr<string> type_ {};
-      // The text content of the Solutions when the Solutions type is text.
+      // The text content when the Solutions type is text.
       shared_ptr<string> value_ {};
     };
 
@@ -262,11 +262,11 @@ namespace Models
 
       protected:
         // Specifies whether the parameter type is displayed in the console. Valid values:
-        // - 0: Displays the parameter values for rollback and real-time assets.
-        // - 1: Displays only the real-time values of the corresponding parameters for the asset.
+        // - 0: Displays the rollback and real-time parameter values of the asset.
+        // - 1: Displays only the real-time value of the corresponding parameter for the asset.
         // - 2: Not displayed in the console.
         shared_ptr<string> consoleParamType_ {};
-        // Specifies whether the repair parameter supports custom user configuration. Valid values:
+        // Specifies whether the repair parameter supports custom configuration. Valid values:
         // 
         // - **true**: Supported.
         // - **false**: Not supported.
@@ -274,29 +274,29 @@ namespace Models
         // Specifies whether the data is encrypted. Valid values:
         // - 0: No encryption is required.
         // - 1: Encrypted transmission is required. 
-        // - 2: Encrypted transmission and secondary user confirmation are required.
+        // - 2: Encrypted transmission is required, and secondary confirmation from the user is required.
         shared_ptr<string> dataTransformType_ {};
-        // The default string value of the repair configuration parameter.
+        // The default value string of the repair configuration parameter.
         shared_ptr<string> defaultValue_ {};
         // Specifies whether the user needs to fill in this parameter. Valid values:
         // - 0: The parameter has a default value.
-        // - 1: The parameter does not have a default value, and the user must fill it in.
+        // - 1: The parameter has no default value, and the user must fill it in.
         // - 2: The parameter can be empty.
         shared_ptr<string> emptyParamSwitch_ {};
         // The array of other repair configuration parameters that are incompatible with this parameter.
         shared_ptr<vector<string>> exclusiveName_ {};
         // The ID of the repair configuration flow.
         shared_ptr<string> flowId_ {};
-        // The name of the custom repair parameter. The name is unique within the same check item.
+        // The name of the custom repair parameter. It is unique within the same check item.
         shared_ptr<string> name_ {};
         // The display name of the user repair parameter settings.
         shared_ptr<string> showName_ {};
         // The JSON string that defines the type of the custom configuration item.
         shared_ptr<string> typeDefine_ {};
         // The usage type of the parameter. Valid values:
-        // - 1: Asset parameter required for repair.
-        // - 2: Parameter transmitted by the user during repair.
-        // - 3: Temporary parameter passed by the user.
+        // - 1: The asset parameter required for repair.
+        // - 2: The parameter that the user needs to transmit during repair.
+        // - 3: The temporary parameter passed by the user.
         shared_ptr<string> usageType_ {};
         // The user-configured string value of the repair parameter.
         shared_ptr<string> value_ {};
@@ -392,15 +392,15 @@ namespace Models
       shared_ptr<vector<RepairSetting::FlowStep>> flowStep_ {};
       // The input parameter configuration information supported for the check item repair.
       shared_ptr<vector<RepairSetting::RepairConfigs>> repairConfigs_ {};
-      // Specifies whether a restart is required after the repair operation for the check item. Valid values:
+      // Specifies whether a restart is required after the repair. Valid values:
       // 
       // - **true**: A restart is required.
       // - **false**: No restart is required.
       shared_ptr<bool> repairReset_ {};
       // Specifies whether the check item supports the repair feature. Valid values:
       // 
-      // - **true**: Supported.
-      // - **false**: Not supported.
+      // - **true**: Yes.
+      // - **false**: No.
       shared_ptr<bool> repairSupport_ {};
       // The type of repair supported by the check item. Valid values:
       // 
@@ -457,9 +457,9 @@ namespace Models
 
 
     protected:
-      // The link to the check item description.
+      // The link in the description of the check item.
       shared_ptr<string> link_ {};
-      // The type of the description. The value is fixed to text.
+      // The type of the description. Fixed value: text.
       shared_ptr<string> type_ {};
       // The detailed information of the check item description.
       shared_ptr<string> value_ {};
@@ -530,15 +530,15 @@ namespace Models
 
 
     protected:
-      // The default string value of the custom configuration item.
+      // The default value string of the custom configuration item.
       shared_ptr<string> defaultValue_ {};
-      // The name of the custom configuration item. The name is unique within the same check item.
+      // The name of the custom configuration item. It is unique within the same check item.
       shared_ptr<string> name_ {};
       // The internationalized display name of the custom configuration item.
       shared_ptr<string> showName_ {};
       // The JSON string that defines the type of the custom configuration item.
       shared_ptr<string> typeDefine_ {};
-      // The user-configured string value of the custom configuration item.
+      // The user-configured value string of the custom configuration item.
       shared_ptr<string> value_ {};
     };
 
@@ -589,14 +589,14 @@ namespace Models
 
 
     protected:
-      // The link to the help information when the help information type is link.
+      // The link when the help information type is link.
       shared_ptr<string> link_ {};
       // The type of the help information for the check item risk. Valid values:
       // 
-      // - **text**: text
-      // - **link**: link
+      // - **text**: Text
+      // - **link**: Link
       shared_ptr<string> type_ {};
-      // The text content of the help information when the help information type is text.
+      // The text content when the help information type is text.
       shared_ptr<string> value_ {};
     };
 
@@ -676,15 +676,15 @@ namespace Models
     shared_ptr<vector<GetCheckDetailResponseBody::CustomConfigs>> customConfigs_ {};
     // The description of the check item.
     shared_ptr<GetCheckDetailResponseBody::Description> description_ {};
-    // >Notice: This parameter is deprecated.</notice>
+    // >Notice: **[Deprecated]** This parameter is deprecated.</notice>
     shared_ptr<string> repairReset_ {};
     // The detailed repair settings for the check item.
     shared_ptr<GetCheckDetailResponseBody::RepairSetting> repairSetting_ {};
-    // >Notice: This parameter is deprecated.</notice>
+    // >Notice: **[Deprecated]** This parameter is deprecated.</notice>
     shared_ptr<int32_t> repairSupportType_ {};
-    // The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
+    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The Solutions for the check item risk.
+    // The Solutions to the check item risk.
     shared_ptr<GetCheckDetailResponseBody::Solution> solution_ {};
   };
 

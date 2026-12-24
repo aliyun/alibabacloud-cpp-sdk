@@ -106,23 +106,11 @@ namespace Models
 
 
     protected:
-      // The total number of security alerts on the asset.
       shared_ptr<int32_t> count_ {};
-      // The instance ID of the server.
-      // > This parameter is returned only when the **StatisticsKeyType** request parameter is set to **uuid**.
       shared_ptr<string> instanceId_ {};
-      // The name of the server.
-      // > This parameter is returned only when the **StatisticsKeyType** request parameter is set to **uuid**.
       shared_ptr<string> instanceName_ {};
-      // The queried Asset Type. Valid values:
-      // - **vpcInstanceId**: VPC-connected instance
-      // - **uuid**: server
       shared_ptr<string> type_ {};
-      // The instance ID of the VPC-connected instance.
-      // > This parameter is returned only when the **StatisticsKeyType** request parameter is set to **vpcInstanceId**.
       shared_ptr<string> vpcId_ {};
-      // The name of the VPC-connected instance.
-      // > This parameter is returned only when the **StatisticsKeyType** request parameter is set to **vpcInstanceId**.
       shared_ptr<string> vpcName_ {};
     };
 
@@ -145,9 +133,7 @@ namespace Models
 
 
   protected:
-    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The list of the top 5 VPCs or assets ranked by the number of security alerts.
     shared_ptr<vector<DescribeHoneyPotSuspStatisticsResponseBody::SuspHoneyPotStatisticsResponse>> suspHoneyPotStatisticsResponse_ {};
   };
 

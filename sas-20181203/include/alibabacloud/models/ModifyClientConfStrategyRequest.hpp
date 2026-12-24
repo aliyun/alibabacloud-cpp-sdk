@@ -87,6 +87,8 @@ namespace Models
 
 
   protected:
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The client configuration tag.
     // 
@@ -101,7 +103,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> tagValue_ {};
-    // The UUID of the asset to query. You must specify either the Uuid parameter for a single asset or the Uuids parameter for multiple assets. Otherwise, the API returns a 400 error.
+    // The UUID of the asset. You must specify either the Uuid parameter for a single asset or the Uuids parameter for multiple assets. Otherwise, the API returns a 400 error.
     shared_ptr<string> uuid_ {};
     // The UUIDs of the asset instances. You can specify up to 500 UUIDs at a time. You must specify either the Uuids parameter for multiple assets or the Uuid parameter for a single asset. Otherwise, the API returns a 400 error.
     shared_ptr<vector<string>> uuids_ {};

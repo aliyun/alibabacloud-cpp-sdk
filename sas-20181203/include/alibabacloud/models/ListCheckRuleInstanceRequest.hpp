@@ -77,10 +77,10 @@ namespace Models
 
     protected:
       // The instance ID of the asset.
-      // > You can invoke the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+      // > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
       shared_ptr<string> instanceId_ {};
-      // The region where the asset resides.
-      // > You can call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+      // The region where the asset is located.
+      // > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
       shared_ptr<string> regionId_ {};
     };
 
@@ -124,14 +124,16 @@ namespace Models
 
 
   protected:
-    // The page number of the current page for a paged query.
+    // The page number of the current page for paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
-    // The list of instances.
+    // The instance list.
     shared_ptr<vector<ListCheckRuleInstanceRequest::InstanceList>> instanceList_ {};
-    // The maximum number of entries to return on each page for a paged query. Default value: **20**.
+    // The maximum number of entries to return on each page for paging in a paged query. Default value: **20**.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The ID of the rule.
+    // The rule ID.
     // > You can call the [LisCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
     // 
     // This parameter is required.

@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(Path, path_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SnapshotHash, snapshotHash_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
     };
@@ -23,6 +24,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(Path, path_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SnapshotHash, snapshotHash_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
     };
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->pageSize_ == nullptr && this->path_ == nullptr && this->snapshotHash_ == nullptr && this->uuid_ == nullptr; };
+        && this->pageSize_ == nullptr && this->path_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->snapshotHash_ == nullptr && this->uuid_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -58,6 +60,13 @@ namespace Models
     void deletePath() { this->path_ = nullptr;};
     inline string getPath() const { DARABONBA_PTR_GET_DEFAULT(path_, "") };
     inline DescribeBackupFilesRequest& setPath(string path) { DARABONBA_PTR_SET_VALUE(path_, path) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeBackupFilesRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // snapshotHash Field Functions 
@@ -85,6 +94,7 @@ namespace Models
     shared_ptr<string> pageSize_ {};
     // The path of the backup policy file.
     shared_ptr<string> path_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The hash value of the backup file version.
     // > You can first call the [DescribeUserBackupMachines](~~DescribeUserBackupMachines~~) operation to obtain the server UUID, and then call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query snapshots. You can obtain this parameter from the Snapshots[].SnapshotHash field in the response.
     // 

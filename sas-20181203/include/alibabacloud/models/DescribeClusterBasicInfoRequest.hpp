@@ -14,11 +14,13 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const DescribeClusterBasicInfoRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ClusterId, clusterId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TargetType, targetType_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeClusterBasicInfoRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClusterId, clusterId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TargetType, targetType_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
@@ -34,12 +36,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clusterId_ == nullptr
-        && this->targetType_ == nullptr && this->type_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->targetType_ == nullptr && this->type_ == nullptr; };
     // clusterId Field Functions 
     bool hasClusterId() const { return this->clusterId_ != nullptr;};
     void deleteClusterId() { this->clusterId_ = nullptr;};
     inline string getClusterId() const { DARABONBA_PTR_GET_DEFAULT(clusterId_, "") };
     inline DescribeClusterBasicInfoRequest& setClusterId(string clusterId) { DARABONBA_PTR_SET_VALUE(clusterId_, clusterId) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeClusterBasicInfoRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // targetType Field Functions 
@@ -57,19 +66,22 @@ namespace Models
 
 
   protected:
-    // The ID of the cluster that you want to query.
+    // The ID of the cluster to query.
     // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // The operation dimension of the target switch configuration. Valid values:
-    // - **Cluster**: cluster ID.
+    // The ID of the member accounts of the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The operation dimension for the target switch configuration. Valid values:
+    // - **Cluster**: cluster ID
     // 
     // This parameter is required.
     shared_ptr<string> targetType_ {};
     // The configuration type. Valid values:
     // - **containerNetwork**: container network topology switch
-    // - **interceptionSwitch**: cluster microsegmentation switch.
+    // - **interceptionSwitch**: cluster micro-segmentation switch
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

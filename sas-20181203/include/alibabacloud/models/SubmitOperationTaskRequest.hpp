@@ -80,9 +80,9 @@ namespace Models
 
 
     protected:
-      // The name of the temporary remediation parameter.
+      // The name of the temporary repair parameter.
       shared_ptr<string> name_ {};
-      // The value of the temporary remediation parameter.
+      // The value of the temporary repair parameter.
       shared_ptr<string> value_ {};
     };
 
@@ -144,17 +144,17 @@ namespace Models
     protected:
       // The instance ID of the server.
       shared_ptr<string> instanceId_ {};
-      // The region ID of the server.
+      // The ID of the region where the server resides.
       shared_ptr<string> regionId_ {};
-      // The task ID to roll back when performing a rollback task.
+      // The ID of the task to roll back.
       shared_ptr<string> taskId_ {};
       // The asset vendor. Valid values:
       // 
       // - **0**: Alibaba Cloud asset
-      // - **1**: asset outside the cloud
+      // - **1**: Non-cloud asset
       // - **2**: IDC asset
-      // - **3**, **4**, **5**, **7**: asset from another cloud provider
-      // - **8**: lightweight asset
+      // - **3**, **4**, **5**, **7**: Assets on other clouds
+      // - **8**: Lightweight asset
       shared_ptr<string> vendor_ {};
     };
 
@@ -217,25 +217,29 @@ namespace Models
   protected:
     // The ID of the check item.
     // 
-    // > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the check item ID.
+    // > You can call the [ListCheckResult](~~ListCheckResult~~) operation to retrieve the check item ID.
     // 
     // This parameter is required.
     shared_ptr<int64_t> checkId_ {};
-    // The task dimension for the submitted operation task. Valid values:
-    // - INSTANCE: instance dimension
-    // - CHECK_ID: check item dimension
+    // The dimension of the operation task to submit. Valid values:
+    // - INSTANCE: Instance dimension.
+    // - CHECK_ID: Check item dimension.
+    // 
+    // This parameter is required. If this parameter is not specified, the service returns CspmParamIllegal (HTTP 400).
     shared_ptr<string> dimensionType_ {};
-    // The asset information required to submit instance tasks.
+    // The asset information required to submit the instance task.
     shared_ptr<vector<SubmitOperationTaskRequest::OperationTaskInstances>> operationTaskInstances_ {};
-    // The relation key associated with cross-page selection when submitting the operation.
-    // > Call the [CreateAssetSelectionConfig](~~CreateAssetSelectionConfig~~) operation and use the BusinessType field to obtain the relation key.
+    // The association key for cross-page selection when submitting the operation.
+    // > You can call the [CreateAssetSelectionConfig](~~CreateAssetSelectionConfig~~) operation and use the BusinessType field to obtain the association key.
     shared_ptr<string> relationKey_ {};
-    // The temporary parameters required for the remediation task.
+    // The temporary parameters required for the repair task.
     shared_ptr<vector<SubmitOperationTaskRequest::RepairTempParam>> repairTempParam_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The task type for the submitted task. Valid values:
-    // - REPAIR: remediation task
-    // - ROLLBACK: rollback task
+    // The type of the task to submit. Valid values:
+    // - REPAIR: Repair task.
+    // - ROLLBACK: Rollback task.
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

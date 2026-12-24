@@ -16,11 +16,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const DescribeClusterScannerListRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ClusterIdList, clusterIdList_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(StatusList, statusList_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeClusterScannerListRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClusterIdList, clusterIdList_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(StatusList, statusList_);
     };
     DescribeClusterScannerListRequest() = default ;
@@ -35,7 +37,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clusterIdList_ == nullptr
-        && this->lang_ == nullptr && this->statusList_ == nullptr; };
+        && this->lang_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->statusList_ == nullptr; };
     // clusterIdList Field Functions 
     bool hasClusterIdList() const { return this->clusterIdList_ != nullptr;};
     void deleteClusterIdList() { this->clusterIdList_ = nullptr;};
@@ -50,6 +52,13 @@ namespace Models
     void deleteLang() { this->lang_ = nullptr;};
     inline string getLang() const { DARABONBA_PTR_GET_DEFAULT(lang_, "") };
     inline DescribeClusterScannerListRequest& setLang(string lang) { DARABONBA_PTR_SET_VALUE(lang_, lang) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeClusterScannerListRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // statusList Field Functions 
@@ -72,6 +81,7 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of scanner statuses. Valid values:
     // - **online**: Running
     // - **offline**: Offline

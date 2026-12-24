@@ -15,11 +15,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const DescribeBackupMachineStatusRequest& obj) { 
       DARABONBA_PTR_TO_JSON(PolicyId, policyId_);
       DARABONBA_PTR_TO_JSON(PolicyVersion, policyVersion_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeBackupMachineStatusRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(PolicyId, policyId_);
       DARABONBA_PTR_FROM_JSON(PolicyVersion, policyVersion_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
     };
     DescribeBackupMachineStatusRequest() = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->policyId_ == nullptr
-        && this->policyVersion_ == nullptr && this->uuid_ == nullptr; };
+        && this->policyVersion_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->uuid_ == nullptr; };
     // policyId Field Functions 
     bool hasPolicyId() const { return this->policyId_ != nullptr;};
     void deletePolicyId() { this->policyId_ = nullptr;};
@@ -47,6 +49,13 @@ namespace Models
     void deletePolicyVersion() { this->policyVersion_ = nullptr;};
     inline string getPolicyVersion() const { DARABONBA_PTR_GET_DEFAULT(policyVersion_, "") };
     inline DescribeBackupMachineStatusRequest& setPolicyVersion(string policyVersion) { DARABONBA_PTR_SET_VALUE(policyVersion_, policyVersion) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeBackupMachineStatusRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // uuid Field Functions 
@@ -67,6 +76,7 @@ namespace Models
     // - **1.0.0**: The version of the mitigation policies is 1.0.0.
     // - **2.0.0**: The version of the mitigation policies is 2.0.0.
     shared_ptr<string> policyVersion_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The UUID of the server to query.
     // >Call the [DescribeBackupPolicy](~~DescribeBackupPolicy~~) operation to obtain this parameter.
     // 

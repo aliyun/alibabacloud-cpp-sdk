@@ -64,6 +64,8 @@ namespace Models
     shared_ptr<int64_t> checkId_ {};
     // The instance IDs to query. Separate multiple instance IDs with commas (,).
     shared_ptr<vector<string>> instanceIds_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

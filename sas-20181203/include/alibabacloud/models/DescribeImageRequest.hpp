@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ImageRegionId, imageRegionId_);
       DARABONBA_PTR_TO_JSON(ImageRepoId, imageRepoId_);
       DARABONBA_PTR_TO_JSON(ImageTag, imageTag_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeImageRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ImageInstanceId, imageInstanceId_);
       DARABONBA_PTR_FROM_JSON(ImageRegionId, imageRegionId_);
       DARABONBA_PTR_FROM_JSON(ImageRepoId, imageRepoId_);
       DARABONBA_PTR_FROM_JSON(ImageTag, imageTag_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     DescribeImageRequest() = default ;
     DescribeImageRequest(const DescribeImageRequest &) = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->imageInstanceId_ == nullptr
-        && this->imageRegionId_ == nullptr && this->imageRepoId_ == nullptr && this->imageTag_ == nullptr; };
+        && this->imageRegionId_ == nullptr && this->imageRepoId_ == nullptr && this->imageTag_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // imageInstanceId Field Functions 
     bool hasImageInstanceId() const { return this->imageInstanceId_ != nullptr;};
     void deleteImageInstanceId() { this->imageInstanceId_ = nullptr;};
@@ -65,6 +67,13 @@ namespace Models
     inline DescribeImageRequest& setImageTag(string imageTag) { DARABONBA_PTR_SET_VALUE(imageTag_, imageTag) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeImageRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The ID of the Container Registry Enterprise Edition instance. The ID is in the cri-xxx format.
     // > You can obtain the instance ID by calling the ListInstance operation of Container Registry. The SAS asset ID returned by DescribeImageInstances is not applicable to this parameter.
@@ -86,6 +95,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> imageTag_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

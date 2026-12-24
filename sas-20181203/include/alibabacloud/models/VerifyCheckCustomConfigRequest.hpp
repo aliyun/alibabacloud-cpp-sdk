@@ -98,9 +98,9 @@ namespace Models
     protected:
       // The ID of the repair flow corresponding to the repair operation.
       shared_ptr<string> flowId_ {};
-      // The name of the repair parameter for the check item. The name is unique within the same check item.
+      // The name of the repair parameter for the check item. The name must be unique within the same check item.
       shared_ptr<string> name_ {};
-      // The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+      // The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
       shared_ptr<string> operation_ {};
       // The user-configured value string of the repair configuration item for the check item.
       shared_ptr<string> value_ {};
@@ -153,9 +153,9 @@ namespace Models
 
 
     protected:
-      // The name of the custom configuration item for the check item. The name is unique within the same check item.
+      // The name of the custom configuration item for the check item. The name must be unique within the same check item.
       shared_ptr<string> name_ {};
-      // The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+      // The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
       shared_ptr<string> operation_ {};
       // The user-configured value string of the custom configuration item for the check item.
       shared_ptr<string> value_ {};
@@ -272,7 +272,7 @@ namespace Models
 
 
     protected:
-      // The definition rule for the custom check item.
+      // The definition rule of the custom check item.
       shared_ptr<string> checkRule_ {};
       // The asset instance used to test the rule.
       shared_ptr<CustomCheckConfig::CloudAssetInstance> cloudAssetInstance_ {};
@@ -280,35 +280,35 @@ namespace Models
       shared_ptr<string> instanceSubType_ {};
       // The asset type of the cloud service. Valid values:
       // 
-      // - **ECS**: cloud server.
-      // - **SLB**: load balancing.
-      // - **RDS**: RDS database.
-      // - **MONGODB**: MongoDB database.
-      // - **KVSTORE**: Redis database.
-      // - **ACR**: Container Registry (ACR).
-      // - **CSK**: Container Service for Kubernetes (CSK).
-      // - **VPC**: Virtual Private Cloud (VPC).
-      // - **ACTIONTRAIL**: ActionTrail.
-      // - **CDN**: Content Delivery Network (CDN).
-      // - **CAS**: SSL Certificates Service.
-      // - **RDC**: Apsara Devops.
-      // - **RAM**: Resource Access Management (RAM).
-      // - **DDOS**: distributed denial of service.
-      // - **WAF**: Web Application Firewall (WAF).
-      // - **OSS**: Object Storage Service (OSS).
-      // - **POLARDB**: PolarDB.
-      // - **POSTGRESQL**: PostgreSQL.
-      // - **MSE**: Microservices Engine (MSE).
-      // - **NAS**: File Storage NAS.
-      // - **SDDP**: Sensitive Data Discovery and Protection (SDDP).
-      // - **EIP**: Elastic IP Address (EIP).
+      // - **ECS**: Elastic Compute Service (ECS)
+      // - **SLB**: Server Load Balancer (SLB)
+      // - **RDS**: ApsaraDB RDS
+      // - **MONGODB**: MongoDB database
+      // - **KVSTORE**: Redis database
+      // - **ACR**: Container Registry (ACR)
+      // - **CSK**: Container Service for Kubernetes (CSK)
+      // - **VPC**: Virtual Private Cloud (VPC)
+      // - **ACTIONTRAIL**: ActionTrail
+      // - **CDN**: Content Delivery Network (CDN)
+      // - **CAS**: Certificate Management Service (formerly SSL Certificates Service)
+      // - **RDC**: Apsara DevOps
+      // - **RAM**: Resource Access Management (RAM)
+      // - **DDOS**: Anti-DDoS
+      // - **WAF**: Web Application Firewall (WAF)
+      // - **OSS**: Object Storage Service (OSS)
+      // - **POLARDB**: PolarDB
+      // - **POSTGRESQL**: ApsaraDB RDS for PostgreSQL
+      // - **MSE**: Microservices Engine (MSE)
+      // - **NAS**: File Storage NAS (NAS)
+      // - **SDDP**: Sensitive Data Discovery and Protection (SDDP)
+      // - **EIP**: Elastic IP Address (EIP)
       shared_ptr<string> instanceType_ {};
       // The cloud asset vendor. Valid values:
-      // - **ALIYUN**: Alibaba Cloud.
-      // - **Tencent**: Tencent Cloud.
-      // - **HUAWEICLOUD**: Huawei Cloud.
-      // - **Azure**: Microsoft Azure.
-      // - **AWS**: Amazon Web Services (AWS).
+      // - **ALIYUN**: Alibaba Cloud
+      // - **Tencent**: Tencent Cloud
+      // - **HUAWEICLOUD**: Huawei Cloud
+      // - **Azure**: Microsoft Azure
+      // - **AWS**: Amazon Web Services (AWS)
       shared_ptr<string> vendor_ {};
     };
 
@@ -371,10 +371,12 @@ namespace Models
     shared_ptr<vector<VerifyCheckCustomConfigRequest::CustomConfigs>> customConfigs_ {};
     // The repair parameters supported by the repair feature of the check item.
     shared_ptr<vector<VerifyCheckCustomConfigRequest::RepairConfigs>> repairConfigs_ {};
+    // The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The parameter validation type for Threat Detection Service. Valid values:
-    // - **REPAIR_CONFIG**: repair and custom parameter validation (default).
-    // - **CHECK_ITEM_CONFIG**: custom check item validation.
+    // - **REPAIR_CONFIG**: repair and custom parameter validation (default)
+    // - **CHECK_ITEM_CONFIG**: custom check item validation
     shared_ptr<string> type_ {};
   };
 

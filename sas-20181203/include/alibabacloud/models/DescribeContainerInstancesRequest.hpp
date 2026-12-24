@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(LogicalExp, logicalExp_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeContainerInstancesRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Criteria, criteria_);
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(LogicalExp, logicalExp_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     DescribeContainerInstancesRequest() = default ;
     DescribeContainerInstancesRequest(const DescribeContainerInstancesRequest &) = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->criteria_ == nullptr
-        && this->currentPage_ == nullptr && this->logicalExp_ == nullptr && this->pageSize_ == nullptr; };
+        && this->currentPage_ == nullptr && this->logicalExp_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // criteria Field Functions 
     bool hasCriteria() const { return this->criteria_ != nullptr;};
     void deleteCriteria() { this->criteria_ = nullptr;};
@@ -65,25 +67,35 @@ namespace Models
     inline DescribeContainerInstancesRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeContainerInstancesRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The search conditions for assets. This parameter is in JSON format. Note that field names are case-sensitive. The following fields are included:
+    // Specifies the conditions for searching for assets. This parameter is in JSON format. Pay attention to the case sensitivity when you specify this parameter. The parameter includes the following fields:
     // 
     // - **name**: the search item.
     // - **value**: the value of the search item.
-    // - **logicalExp**: the logical relationship between multiple conditions. Valid values:
-    //     - **OR**: The conditions are in an OR relationship.
-    //     - **AND**: The conditions are in an AND relationship.
-    // > You can search for assets by container ID, cluster ID, cluster name, cluster type, risk level, region, and other conditions. Call the [DescribeContainerCriteria](~~DescribeContainerCriteria~~) operation to query the supported search conditions.
+    // - **logicalExp**: the logical relationship between multiple search items. Valid values:
+    //     - **OR**: specifies an OR relationship between multiple conditions.
+    //     - **AND**: specifies an AND relationship between multiple conditions.
+    // > You can search for assets by using conditions such as container ID, cluster ID, cluster name, cluster type, risk level, and region. You can call the [DescribeContainerCriteria](~~DescribeContainerCriteria~~) operation to query the supported search conditions.
     shared_ptr<string> criteria_ {};
-    // The page number of the page to return. Default value: **1**.
+    // Specifies the page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The logical relationship between multiple search conditions. Valid values:
-    // - **OR**: The conditions are in an OR relationship.
-    // - **AND**: The conditions are in an AND relationship.
+    // Specifies the logical relationship between multiple search conditions. Valid values:
+    // - **OR**: specifies an OR relationship between multiple conditions.
+    // - **AND**: specifies an AND relationship between multiple conditions.
     shared_ptr<string> logicalExp_ {};
-    // The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-    // > Do not leave PageSize empty.
+    // Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+    // > Specify a value for this parameter.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

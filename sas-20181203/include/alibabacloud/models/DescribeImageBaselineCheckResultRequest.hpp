@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ImageUuid, imageUuid_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RiskLevel, riskLevel_);
       DARABONBA_PTR_TO_JSON(ScanRange, scanRange_);
     };
@@ -30,6 +31,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ImageUuid, imageUuid_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RiskLevel, riskLevel_);
       DARABONBA_PTR_FROM_JSON(ScanRange, scanRange_);
     };
@@ -46,7 +48,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->criteria_ == nullptr
         && this->criteriaType_ == nullptr && this->currentPage_ == nullptr && this->imageUuid_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr
-        && this->riskLevel_ == nullptr && this->scanRange_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->riskLevel_ == nullptr && this->scanRange_ == nullptr; };
     // criteria Field Functions 
     bool hasCriteria() const { return this->criteria_ != nullptr;};
     void deleteCriteria() { this->criteria_ = nullptr;};
@@ -89,6 +91,13 @@ namespace Models
     inline DescribeImageBaselineCheckResultRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeImageBaselineCheckResultRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // riskLevel Field Functions 
     bool hasRiskLevel() const { return this->riskLevel_ != nullptr;};
     void deleteRiskLevel() { this->riskLevel_ = nullptr;};
@@ -114,9 +123,9 @@ namespace Models
     // 
     // - **BaselineClassAlias**: baseline category
     shared_ptr<string> criteriaType_ {};
-    // The page number of the current page when paging in a paged query. Default value: 20, which indicates the first page.
+    // The page number of the current page during a paging query. Default value: 20, which indicates the first page.
     shared_ptr<int32_t> currentPage_ {};
-    // The UUID of the image.
+    // The image UUID.
     // 
     // This parameter is required.
     shared_ptr<string> imageUuid_ {};
@@ -124,15 +133,18 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The number of logon configuration entries to return on each page when paging in a paged query. Default value: **20**, which indicates that 20 logon configuration entries are displayed on each page.
+    // The number of logon configuration entries to return on each page during a paging query. Default value: **20**, which indicates that 20 logon configuration entries are returned on each page.
     shared_ptr<int32_t> pageSize_ {};
-    // The risk level of the baselines to query. Separate multiple risk levels with commas (,). By default, all risk levels are queried. Valid values:
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The risk level of the baseline to query. Separate multiple levels with commas (,). By default, all levels are queried. Valid values:
     // 
-    // - **high**: high risk
+    // - **high**: high-risk
     // 
-    // - **medium**: medium risk
+    // - **medium**: medium-risk
     // 
-    // - **low**: low risk
+    // - **low**: low-risk
     shared_ptr<string> riskLevel_ {};
     // The scan ranges.
     shared_ptr<vector<string>> scanRange_ {};

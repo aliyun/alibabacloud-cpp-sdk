@@ -60,6 +60,8 @@ namespace Models
 
 
   protected:
+    // The ID of the member account in the resource folder (Alibaba Cloud account).
+    // >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The unique identifier for this asset selection.
     // 

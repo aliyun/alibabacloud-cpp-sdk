@@ -51,10 +51,12 @@ namespace Models
 
 
   protected:
-    // The IDs of the check items.
+    // The list of check item IDs.
     // 
     // This parameter is required.
     shared_ptr<vector<int64_t>> checkIds_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

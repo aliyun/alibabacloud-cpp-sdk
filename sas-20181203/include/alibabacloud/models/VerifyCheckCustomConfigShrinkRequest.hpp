@@ -98,9 +98,9 @@ namespace Models
     protected:
       // The ID of the repair flow corresponding to the repair operation.
       shared_ptr<string> flowId_ {};
-      // The name of the repair parameter for the check item. The name is unique within the same check item.
+      // The name of the repair parameter for the check item. The name must be unique within the same check item.
       shared_ptr<string> name_ {};
-      // The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+      // The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
       shared_ptr<string> operation_ {};
       // The user-configured value string of the repair configuration item for the check item.
       shared_ptr<string> value_ {};
@@ -153,9 +153,9 @@ namespace Models
 
 
     protected:
-      // The name of the custom configuration item for the check item. The name is unique within the same check item.
+      // The name of the custom configuration item for the check item. The name must be unique within the same check item.
       shared_ptr<string> name_ {};
-      // The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
+      // The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.
       shared_ptr<string> operation_ {};
       // The user-configured value string of the custom configuration item for the check item.
       shared_ptr<string> value_ {};
@@ -218,10 +218,12 @@ namespace Models
     shared_ptr<vector<VerifyCheckCustomConfigShrinkRequest::CustomConfigs>> customConfigs_ {};
     // The repair parameters supported by the repair feature of the check item.
     shared_ptr<vector<VerifyCheckCustomConfigShrinkRequest::RepairConfigs>> repairConfigs_ {};
+    // The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The parameter validation type for Threat Detection Service. Valid values:
-    // - **REPAIR_CONFIG**: repair and custom parameter validation (default).
-    // - **CHECK_ITEM_CONFIG**: custom check item validation.
+    // - **REPAIR_CONFIG**: repair and custom parameter validation (default)
+    // - **CHECK_ITEM_CONFIG**: custom check item validation
     shared_ptr<string> type_ {};
   };
 

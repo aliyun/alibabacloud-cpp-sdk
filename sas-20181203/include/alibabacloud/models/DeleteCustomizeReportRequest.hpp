@@ -49,10 +49,12 @@ namespace Models
 
   protected:
     // The report ID.
-    // >Call [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) to obtain this parameter.
+    // > Call the [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> reportId_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

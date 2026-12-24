@@ -185,9 +185,9 @@ namespace Models
 
     protected:
       // The type of authorization consumed during binding. Valid values:
-      // - ASSET: Consumes the number of authorizations.
-      // - CORE: Consumes the number of authorization cores.
-      // - ASSET_AND_CORE: Consumes both the number of authorizations and the number of authorization cores.
+      // - ASSET: Consumes asset authorizations.
+      // - CORE: Consumes core authorizations.
+      // - ASSET_AND_CORE: Consumes both asset and core authorizations.
       shared_ptr<string> authBindType_ {};
       // The index of the current edition. A larger value indicates a higher edition. This parameter is used for sorting. Valid values:
       // - **1**: Free Edition 
@@ -196,28 +196,28 @@ namespace Models
       // - **4**: Enterprise Edition
       // - **5**: Ultimate Edition
       shared_ptr<int32_t> index_ {};
-      // The total number of authorization cores.
+      // The total number of core authorizations.
       // > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
       shared_ptr<int32_t> totalCoreAuthCount_ {};
-      // The total number of authorizations for the current edition.
+      // The total number of asset authorizations for the current edition.
       // > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
       shared_ptr<int32_t> totalCount_ {};
-      // The total number of authorizations.
+      // The total number of asset authorizations.
       // > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
       shared_ptr<int32_t> totalEcsAuthCount_ {};
-      // The number of unused authorizations.
+      // The number of unused asset authorizations.
       // > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
       shared_ptr<int32_t> unUsedCount_ {};
-      // The number of unused authorization cores.
+      // The number of unused core authorizations.
       // > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
       shared_ptr<int32_t> unusedCoreAuthCount_ {};
-      // The number of unused authorizations.
+      // The number of unused asset authorizations.
       // > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
       shared_ptr<int32_t> unusedEcsAuthCount_ {};
-      // The number of used authorization cores.
+      // The number of used core authorizations.
       // > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
       shared_ptr<int32_t> usedCoreCount_ {};
-      // The number of used authorizations.
+      // The number of used asset authorizations.
       // > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
       shared_ptr<int32_t> usedEcsCount_ {};
       // The purchased edition of Security Center. Valid values:  
@@ -325,13 +325,13 @@ namespace Models
 
     protected:
       // The type of authorization consumed during binding. Valid values:
-      // - **ASSET**: Consumes the number of authorizations.
-      // - **CORE**: Consumes the number of authorization cores.
-      // - **ASSET_AND_CORE**: Consumes both the number of authorizations and the number of authorization cores.
+      // - **ASSET**: Consumes asset authorizations.
+      // - **CORE**: Consumes core authorizations.
+      // - **ASSET_AND_CORE**: Consumes both asset and core authorizations.
       shared_ptr<string> authBindType_ {};
-      // The number of free authorization cores.
+      // The number of free core authorizations.
       shared_ptr<int32_t> freeCoreCount_ {};
-      // The number of free authorizations.
+      // The number of free asset authorizations.
       shared_ptr<int32_t> freeEcsCount_ {};
       // The category identifier of the free quota.
       shared_ptr<string> freeType_ {};
@@ -342,13 +342,13 @@ namespace Models
       // - **4**: Enterprise Edition
       // - **5**: Ultimate Edition
       shared_ptr<int32_t> index_ {};
-      // The number of used authorization cores.
+      // The number of used core authorizations.
       // > This parameter is valid only when AuthBindType is set to CORE or ASSET_AND_CORE.
       shared_ptr<int64_t> usedCoreCount_ {};
-      // The number of used authorizations.
+      // The number of used asset authorizations.
       // > This parameter is valid only when AuthBindType is set to ASSET or ASSET_AND_CORE.
       shared_ptr<int64_t> usedEcsCount_ {};
-      // The pay-as-you-go edition bound to the host asset. Valid values:  
+      // The pay-as-you-go edition bound to the host assets. Valid values:  
       // - **1**: Free Edition 
       // - **3**: Enterprise Edition
       // - **5**: Premium Edition
@@ -468,25 +468,25 @@ namespace Models
 
 
     protected:
-      // The number of cores for assets that are bound to authorizations.
+      // The number of cores for assets bound with authorization.
       shared_ptr<int32_t> bindCoreCount_ {};
-      // The number of assets that are bound to authorizations.
+      // The number of bound assets.
       shared_ptr<int32_t> bindEcsCount_ {};
-      // The number of cores for assets that are bound to pay-as-you-go authorizations.
+      // The number of cores for assets bound with pay-as-you-go authorization.
       shared_ptr<int32_t> postPaidBindCoreCount_ {};
-      // The number of assets that are bound to pay-as-you-go authorizations.
+      // The number of assets bound with pay-as-you-go authorization.
       shared_ptr<int32_t> postPaidBindEcsCount_ {};
       // The number of cores for assets with security risks.
       shared_ptr<int32_t> riskCoreCount_ {};
       // The number of assets with security risks.
       shared_ptr<int32_t> riskEcsCount_ {};
-      // The total number of cores for assets.
+      // The total number of cores for all assets.
       shared_ptr<int32_t> totalCoreCount_ {};
       // The total number of assets.
       shared_ptr<int32_t> totalEcsCount_ {};
-      // The number of cores for assets that are not bound to authorizations.
+      // The number of cores for unbound assets.
       shared_ptr<int32_t> unBindCoreCount_ {};
-      // The number of assets that are not bound to authorizations.
+      // The number of unbound assets.
       shared_ptr<int32_t> unBindEcsCount_ {};
     };
 
@@ -685,28 +685,27 @@ namespace Models
 
 
   protected:
-    // Specifies whether to allow pay-as-you-go authorization when you make a new purchase. Valid values:
+    // Specifies whether pay-as-you-go authorization is allowed for new purchases. Valid values:
     // - **0**: Not allowed.
     // - **1**: Allowed.
     shared_ptr<int32_t> allowPartialBuy_ {};
-    // Specifies whether to allow upgrading to pay-as-you-go authorization during an upgrade. Valid values:
+    // Specifies whether upgrading to pay-as-you-go authorization is allowed during an upgrade. Valid values:
     // - **0**: Not allowed.
     // - **1**: Allowed.
     shared_ptr<int32_t> allowUpgradePartialBuy_ {};
-    // Specifies whether to allow immediate unbinding of all bound assets. Valid values:
+    // Specifies whether all bound assets can be immediately unbound. Valid values:
     // - **0**: No.
     // - **1**: Yes.
     shared_ptr<int32_t> allowUserUnbind_ {};
-    // Specifies whether to automatically bind new assets when you activate the subscription service for Security Center. Valid values:
-    // 
+    // Specifies whether newly added assets are automatically bound when the subscription Host and Container Security service is activated. Valid values:
     // - **0**: Disabled.
     // - **1**: Enabled.
     shared_ptr<int32_t> autoBind_ {};
-    // Specifies whether to verify the machine version for cluster nodes. Valid values:
+    // Specifies whether cluster nodes need to verify the machine version. Valid values:
     // - **0**: No.
     // - **1**: Yes.
     shared_ptr<int32_t> clusterNodeCheck_ {};
-    // Specifies whether to authorize all assets by default. Valid values:
+    // Specifies whether default authorization is applied to all assets. Valid values:
     // - **0**: No.
     // - **1**: Yes.
     shared_ptr<int32_t> defaultAuthToAll_ {};
@@ -716,7 +715,7 @@ namespace Models
     // - **0**: Does not exist.
     // - **1**: Exists.
     shared_ptr<bool> hasPreBindSetting_ {};
-    // The highest edition of Security Center that you purchased. Valid values:
+    // The highest purchased edition of Security Center. Valid values:
     // - **1**: Free Edition
     // - **3**: Enterprise Edition
     // - **5**: Premium Edition
@@ -729,33 +728,33 @@ namespace Models
     // - **NORMAL**: Valid.
     // - **INVALID_NODE_VERSION**: Invalid.
     shared_ptr<string> invalidBindStatus_ {};
-    // Specifies whether multiple editions are used. Valid values:
+    // Specifies whether multiple versions are used. Valid values:
     // - **0**: No.
     // - **1**: Yes.
     shared_ptr<int32_t> isMultiVersion_ {};
     // The asset authorization statistics information.
     shared_ptr<GetAuthSummaryResponseBody::Machine> machine_ {};
-    // The protection edition of the pay-as-you-go service for Security Center. This is the highest protection edition among all bound hosts. Valid values:  
+    // The protection edition of the pay-as-you-go Host and Container Security service. This is the highest protection edition among all bound hosts. Valid values:  
     // - **1**: Free Edition 
     // - **3**: Enterprise Edition
     // - **5**: Premium Edition
     // - **6**: Anti-virus Edition    
     // - **7**: Ultimate Edition
     shared_ptr<string> postPaidHighestVersion_ {};
-    // Specifies whether to automatically bind new hosts for the pay-as-you-go service of Security Center. Valid values:
+    // Specifies whether newly added hosts are automatically bound for the pay-as-you-go Host and Container Security service. Valid values:
     // - **0**: Disabled.
     // - **1**: Enabled.
     shared_ptr<string> postPaidHostAutoBind_ {};
-    // The edition to which new assets are automatically bound for the pay-as-you-go service of Security Center. Valid values:
+    // The edition to which newly added assets are automatically bound for the pay-as-you-go Host and Container Security service. Valid values:
     // - **1**: Free Edition 
     // - **3**: Enterprise Edition
     // - **5**: Premium Edition
     // - **6**: Anti-virus Edition    
     // - **7**: Ultimate Edition
     shared_ptr<string> postPaidHostAutoBindVersion_ {};
-    // The pay-as-you-go service authorization statistics for Security Center.
+    // The service authorization statistics for the pay-as-you-go Host and Container Security.
     shared_ptr<vector<GetAuthSummaryResponseBody::PostPaidVersionSummary>> postPaidVersionSummary_ {};
-    // The ID of the request. This ID is generated by Alibaba Cloud and can be used to troubleshoot issues.
+    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // The authorization usage statistics information.
     shared_ptr<vector<GetAuthSummaryResponseBody::VersionSummary>> versionSummary_ {};

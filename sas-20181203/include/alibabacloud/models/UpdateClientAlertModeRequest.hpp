@@ -62,8 +62,10 @@ namespace Models
   protected:
     // Specifies the protection mode. Valid values:
     // - **strict**: Strict mode. Defense mode has a certain risk of false positives and is recommended during critical event protection.
-    // - **balance**: Balanced mode. Defense mode detects more suspicious risks while reducing false positives.
+    // - **balance**: Balance mode. Defense mode detects more suspicious risks while reducing false positives.
     shared_ptr<string> mode_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of server UUIDs.
     shared_ptr<vector<string>> uuids_ {};

@@ -15,11 +15,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const DescribeContainerCriteriaRequest& obj) { 
       DARABONBA_PTR_TO_JSON(GroupField, groupField_);
       DARABONBA_PTR_TO_JSON(IncludeMulticloud, includeMulticloud_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Value, value_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeContainerCriteriaRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(GroupField, groupField_);
       DARABONBA_PTR_FROM_JSON(IncludeMulticloud, includeMulticloud_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Value, value_);
     };
     DescribeContainerCriteriaRequest() = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->groupField_ == nullptr
-        && this->includeMulticloud_ == nullptr && this->value_ == nullptr; };
+        && this->includeMulticloud_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->value_ == nullptr; };
     // groupField Field Functions 
     bool hasGroupField() const { return this->groupField_ != nullptr;};
     void deleteGroupField() { this->groupField_ = nullptr;};
@@ -47,6 +49,13 @@ namespace Models
     void deleteIncludeMulticloud() { this->includeMulticloud_ = nullptr;};
     inline bool getIncludeMulticloud() const { DARABONBA_PTR_GET_DEFAULT(includeMulticloud_, false) };
     inline DescribeContainerCriteriaRequest& setIncludeMulticloud(bool includeMulticloud) { DARABONBA_PTR_SET_VALUE(includeMulticloud_, includeMulticloud) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeContainerCriteriaRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // value Field Functions 
@@ -67,6 +76,7 @@ namespace Models
     shared_ptr<string> groupField_ {};
     // Specifies whether to include connected multi-cloud clusters in the cluster search criteria. If this parameter is set to true, GroupField must be set to clusterId. If this parameter is not specified or is set to false, the original search criteria are used.
     shared_ptr<bool> includeMulticloud_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The value of the search field. Fuzzy search is supported for application names, node names, namespaces, cluster names, public IP addresses, pod IP addresses, regions, pods, instance IDs, cluster IDs, and container IDs.
     shared_ptr<string> value_ {};
   };

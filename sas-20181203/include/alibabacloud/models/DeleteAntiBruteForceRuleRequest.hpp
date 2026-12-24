@@ -51,10 +51,12 @@ namespace Models
 
 
   protected:
-    // The IDs of the brute-force attacks defense rules that you want to delete.
+    // The IDs of the rules against brute-force attacks to delete.
     // 
     // This parameter is required.
     shared_ptr<vector<int64_t>> ids_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

@@ -99,33 +99,33 @@ namespace Models
 
 
     protected:
-      // The subtype of the cloud service asset.
+      // The subtype of the cloud asset.
       // 
-      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud service asset.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud asset.
       // 
       // This parameter is required.
       shared_ptr<int32_t> assetSubType_ {};
-      // The type of the cloud service asset.
+      // The type of the cloud asset.
       // 
-      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud asset.
       // 
       // This parameter is required.
       shared_ptr<int32_t> assetType_ {};
-      // The instance ID of the cloud service asset.
+      // Instance ID of the cloud asset instance.
       // 
-      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the instance ID of the cloud service asset.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query instance ID of the cloud asset instance.
       // 
       // This parameter is required.
       shared_ptr<string> instanceId_ {};
-      // The region ID of the cloud service asset instance.
+      // The region ID of the cloud asset instance.
       // 
-      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud service asset instance.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud asset instance.
       // 
       // This parameter is required.
       shared_ptr<string> regionId_ {};
-      // The vendor of the cloud service asset.
+      // The vendor of the cloud asset.
       // 
-      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud service asset.
+      // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud asset.
       // 
       // This parameter is required.
       shared_ptr<int32_t> vendor_ {};
@@ -157,7 +157,7 @@ namespace Models
 
 
   protected:
-    // The list of cloud service assets.
+    // The list of cloud assets.
     // 
     // This parameter is required.
     shared_ptr<vector<CreateAttackPathSensitiveAssetConfigRequest::AttackPathAssetList>> attackPathAssetList_ {};
@@ -166,6 +166,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> configType_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

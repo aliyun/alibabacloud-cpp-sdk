@@ -92,9 +92,9 @@ namespace Models
     protected:
       // The number of entries returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paging query.
+      // The page number of the current page during paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries returned per page in a paging query.
+      // The maximum number of entries per page during paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries returned.
       shared_ptr<int32_t> totalCount_ {};
@@ -221,9 +221,9 @@ namespace Models
       shared_ptr<string> clusterName_ {};
       // The installation command for the nodes in the current proxy cluster.
       shared_ptr<string> installCommand_ {};
-      // The access address of the cluster, which can be an IP address or a domain name.
+      // The access address of the cluster, which is an IP address or a domain name.
       shared_ptr<string> ip_ {};
-      // The timestamp of the last heartbeat from the cluster. Unit: milliseconds.
+      // The timestamp of the last heartbeat of the cluster. Unit: milliseconds.
       shared_ptr<int64_t> lastHeartTime_ {};
       // The number of proxy nodes.
       shared_ptr<int32_t> proxyCount_ {};

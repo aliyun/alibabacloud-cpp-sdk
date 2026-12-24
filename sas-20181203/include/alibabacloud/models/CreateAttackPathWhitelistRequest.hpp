@@ -124,13 +124,13 @@ namespace Models
       // 
       // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud service asset.
       shared_ptr<int32_t> assetType_ {};
-      // The instance ID of the cloud service asset.
+      // Instance ID of the cloud service asset instance.
       // 
-      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the instance ID of the cloud service asset.
+      // > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
       shared_ptr<string> instanceId_ {};
       // The node type. Valid values:
-      // - **start**: start node.
-      // - **end**: end node.
+      // - **start**: Start node.
+      // - **end**: End node.
       shared_ptr<string> nodeType_ {};
       // The region ID of the cloud service asset instance.
       // 
@@ -202,7 +202,7 @@ namespace Models
     // The path name.
     // 
     // > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path name.
-    // > This parameter is required. If this parameter is not specified, the API returns a 400 InvalidParam error.
+    // > This parameter is required. If you do not specify this parameter, the API returns a 400 InvalidParam error.
     shared_ptr<string> pathName_ {};
     // The path type.
     // > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
@@ -211,6 +211,8 @@ namespace Models
     shared_ptr<string> pathType_ {};
     // The remarks.
     shared_ptr<string> remark_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The whitelist name.
     // 
@@ -218,8 +220,8 @@ namespace Models
     shared_ptr<string> whitelistName_ {};
     // The whitelist type. Valid values:
     // 
-    // - **ALL_ASSET**: all assets.
-    // - **PART_ASSET**: partial assets.
+    // - **ALL_ASSET**: All assets.
+    // - **PART_ASSET**: Partial assets.
     // 
     // This parameter is required.
     shared_ptr<string> whitelistType_ {};

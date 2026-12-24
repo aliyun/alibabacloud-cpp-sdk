@@ -3139,7 +3139,7 @@ CreateAssetSelectionConfigResponse Client::createAssetSelectionConfig(const Crea
 }
 
 /**
- * @summary Creates the sensitive asset configuration for attack paths.
+ * @summary Creates the attack path sensitive asset configuration.
  *
  * @param request CreateAttackPathSensitiveAssetConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3178,7 +3178,7 @@ CreateAttackPathSensitiveAssetConfigResponse Client::createAttackPathSensitiveAs
 }
 
 /**
- * @summary Creates the sensitive asset configuration for attack paths.
+ * @summary Creates the attack path sensitive asset configuration.
  *
  * @param request CreateAttackPathSensitiveAssetConfigRequest
  * @return CreateAttackPathSensitiveAssetConfigResponse
@@ -3325,7 +3325,7 @@ CreateAttestorResponse Client::createAttestor(const CreateAttestorRequest &reque
 }
 
 /**
- * @summary Creates an anti-ransomware policy for servers.
+ * @summary Creates an anti-ransomware protection policy for servers.
  *
  * @param tmpReq CreateBackupPolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3390,7 +3390,7 @@ CreateBackupPolicyResponse Client::createBackupPolicyWithOptions(const CreateBac
 }
 
 /**
- * @summary Creates an anti-ransomware policy for servers.
+ * @summary Creates an anti-ransomware protection policy for servers.
  *
  * @param request CreateBackupPolicyRequest
  * @return CreateBackupPolicyResponse
@@ -5989,7 +5989,7 @@ CreateOrUpdateAssetGroupResponse Client::createOrUpdateAssetGroup(const CreateOr
 }
 
 /**
- * @summary Creates an asset auto-tagging rule or modifies an asset auto-tagging rule that is created on the Asset Management Rule tab.
+ * @summary Creates or updates an asset management rule.
  *
  * @param request CreateOrUpdateAutoTagRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6048,7 +6048,7 @@ CreateOrUpdateAutoTagRuleResponse Client::createOrUpdateAutoTagRuleWithOptions(c
 }
 
 /**
- * @summary Creates an asset auto-tagging rule or modifies an asset auto-tagging rule that is created on the Asset Management Rule tab.
+ * @summary Creates or updates an asset management rule.
  *
  * @param request CreateOrUpdateAutoTagRuleRequest
  * @return CreateOrUpdateAutoTagRuleResponse
@@ -7344,7 +7344,7 @@ CreateVulAutoRepairConfigResponse Client::createVulAutoRepairConfig(const Create
 }
 
 /**
- * @summary Deletes a specified anti-brute-force attacks rule.
+ * @summary Deletes the specified rules against brute-force attacks.
  *
  * @param request DeleteAntiBruteForceRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7379,7 +7379,7 @@ DeleteAntiBruteForceRuleResponse Client::deleteAntiBruteForceRuleWithOptions(con
 }
 
 /**
- * @summary Deletes a specified anti-brute-force attacks rule.
+ * @summary Deletes the specified rules against brute-force attacks.
  *
  * @param request DeleteAntiBruteForceRuleRequest
  * @return DeleteAntiBruteForceRuleResponse
@@ -7906,7 +7906,7 @@ DeleteCheckConfigResponse Client::deleteCheckConfig(const DeleteCheckConfigReque
 }
 
 /**
- * @summary Deletes one or more custom check items in Cloud Security Posture Management (CSPM).
+ * @summary Deletes custom check items in Cloud Security Posture Management (CSPM).
  *
  * @param request DeleteCheckItemRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7941,7 +7941,7 @@ DeleteCheckItemResponse Client::deleteCheckItemWithOptions(const DeleteCheckItem
 }
 
 /**
- * @summary Deletes one or more custom check items in Cloud Security Posture Management (CSPM).
+ * @summary Deletes custom check items in Cloud Security Posture Management (CSPM).
  *
  * @param request DeleteCheckItemRequest
  * @return DeleteCheckItemResponse
@@ -8999,6 +8999,10 @@ DeleteHybridProxyClusterResponse Client::deleteHybridProxyCluster(const DeleteHy
 DeleteIdcProbeResponse Client::deleteIdcProbeWithOptions(const DeleteIdcProbeRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasUuid()) {
     query["Uuid"] = request.getUuid();
   }
@@ -9045,6 +9049,10 @@ DeleteImageEventOperationResponse Client::deleteImageEventOperationWithOptions(c
     query["Id"] = request.getId();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -9074,7 +9082,7 @@ DeleteImageEventOperationResponse Client::deleteImageEventOperation(const Delete
 }
 
 /**
- * @summary Deletes image vulnerability whitelists.
+ * @summary Deletes an image vulnerability whitelist.
  *
  * @param request DeleteImageVulWhitelistRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9089,6 +9097,10 @@ DeleteImageVulWhitelistResponse Client::deleteImageVulWhitelistWithOptions(const
 
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -9109,7 +9121,7 @@ DeleteImageVulWhitelistResponse Client::deleteImageVulWhitelistWithOptions(const
 }
 
 /**
- * @summary Deletes image vulnerability whitelists.
+ * @summary Deletes an image vulnerability whitelist.
  *
  * @param request DeleteImageVulWhitelistRequest
  * @return DeleteImageVulWhitelistResponse
@@ -9131,6 +9143,10 @@ DeleteInstallCodeResponse Client::deleteInstallCodeWithOptions(const DeleteInsta
   json query = {};
   if (!!request.hasCaptchaCode()) {
     query["CaptchaCode"] = request.getCaptchaCode();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -9162,7 +9178,7 @@ DeleteInstallCodeResponse Client::deleteInstallCode(const DeleteInstallCodeReque
 }
 
 /**
- * @summary Deletes a microsegmentation interception rule.
+ * @summary Deletes microsegmentation interception rules.
  *
  * @param request DeleteInterceptionRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9173,6 +9189,10 @@ DeleteInterceptionRuleResponse Client::deleteInterceptionRuleWithOptions(const D
   json query = {};
   if (!!request.hasClusterId()) {
     query["ClusterId"] = request.getClusterId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRuleIds()) {
@@ -9197,7 +9217,7 @@ DeleteInterceptionRuleResponse Client::deleteInterceptionRuleWithOptions(const D
 }
 
 /**
- * @summary Deletes a microsegmentation interception rule.
+ * @summary Deletes microsegmentation interception rules.
  *
  * @param request DeleteInterceptionRuleRequest
  * @return DeleteInterceptionRuleResponse
@@ -9208,7 +9228,7 @@ DeleteInterceptionRuleResponse Client::deleteInterceptionRule(const DeleteInterc
 }
 
 /**
- * @summary Deletes active network objects from the container firewall.
+ * @summary Deletes active network objects in the container firewall.
  *
  * @param request DeleteInterceptionTargetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9217,6 +9237,10 @@ DeleteInterceptionRuleResponse Client::deleteInterceptionRule(const DeleteInterc
 DeleteInterceptionTargetResponse Client::deleteInterceptionTargetWithOptions(const DeleteInterceptionTargetRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasTargetIds()) {
     query["TargetIds"] = request.getTargetIds();
   }
@@ -9239,7 +9263,7 @@ DeleteInterceptionTargetResponse Client::deleteInterceptionTargetWithOptions(con
 }
 
 /**
- * @summary Deletes active network objects from the container firewall.
+ * @summary Deletes active network objects in the container firewall.
  *
  * @param request DeleteInterceptionTargetRequest
  * @return DeleteInterceptionTargetResponse
@@ -9279,6 +9303,10 @@ DeleteK8sAccessInfoResponse Client::deleteK8sAccessInfoWithOptions(const DeleteK
     query["Id"] = request.getId();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -9308,7 +9336,7 @@ DeleteK8sAccessInfoResponse Client::deleteK8sAccessInfo(const DeleteK8sAccessInf
 }
 
 /**
- * @summary Deletes the basic configuration information from the logon security configurations for a specific asset.
+ * @summary Deletes the basic logon security settings for a single asset.
  *
  * @param request DeleteLoginBaseConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9319,6 +9347,10 @@ DeleteLoginBaseConfigResponse Client::deleteLoginBaseConfigWithOptions(const Del
   json query = {};
   if (!!request.hasConfig()) {
     query["Config"] = request.getConfig();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasTarget()) {
@@ -9347,7 +9379,7 @@ DeleteLoginBaseConfigResponse Client::deleteLoginBaseConfigWithOptions(const Del
 }
 
 /**
- * @summary Deletes the basic configuration information from the logon security configurations for a specific asset.
+ * @summary Deletes the basic logon security settings for a single asset.
  *
  * @param request DeleteLoginBaseConfigRequest
  * @return DeleteLoginBaseConfigResponse
@@ -9369,6 +9401,10 @@ DeleteMaliciousFileWhitelistConfigResponse Client::deleteMaliciousFileWhitelistC
   json query = {};
   if (!!request.hasConfigId()) {
     query["ConfigId"] = request.getConfigId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -9400,7 +9436,7 @@ DeleteMaliciousFileWhitelistConfigResponse Client::deleteMaliciousFileWhitelistC
 }
 
 /**
- * @summary Deletes a note for an agentless detection alert event.
+ * @summary Deletes the note for an agentless detection alert event.
  *
  * @param request DeleteMaliciousNoteRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9411,6 +9447,10 @@ DeleteMaliciousNoteResponse Client::deleteMaliciousNoteWithOptions(const DeleteM
   json query = {};
   if (!!request.hasNoteId()) {
     query["NoteId"] = request.getNoteId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -9431,7 +9471,7 @@ DeleteMaliciousNoteResponse Client::deleteMaliciousNoteWithOptions(const DeleteM
 }
 
 /**
- * @summary Deletes a note for an agentless detection alert event.
+ * @summary Deletes the note for an agentless detection alert event.
  *
  * @param request DeleteMaliciousNoteRequest
  * @return DeleteMaliciousNoteResponse
@@ -9455,6 +9495,10 @@ DeleteMonitorAccountResponse Client::deleteMonitorAccountWithOptions(const Delet
   json query = {};
   if (!!request.hasAccountId()) {
     query["AccountId"] = request.getAccountId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -9497,6 +9541,10 @@ DeleteMonitorAccountResponse Client::deleteMonitorAccount(const DeleteMonitorAcc
 DeleteOpaStrategyNewResponse Client::deleteOpaStrategyNewWithOptions(const DeleteOpaStrategyNewRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasStrategyIds()) {
     query["StrategyIds"] = request.getStrategyIds();
   }
@@ -9530,7 +9578,7 @@ DeleteOpaStrategyNewResponse Client::deleteOpaStrategyNew(const DeleteOpaStrateg
 }
 
 /**
- * @summary Deletes the configuration of an Object Storage Service (OSS) file detection policy.
+ * @summary Deletes the OSS file scan policy configuration.
  *
  * @param request DeleteOssScanConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9541,6 +9589,10 @@ DeleteOssScanConfigResponse Client::deleteOssScanConfigWithOptions(const DeleteO
   json query = {};
   if (!!request.hasId()) {
     query["Id"] = request.getId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -9561,7 +9613,7 @@ DeleteOssScanConfigResponse Client::deleteOssScanConfigWithOptions(const DeleteO
 }
 
 /**
- * @summary Deletes the configuration of an Object Storage Service (OSS) file detection policy.
+ * @summary Deletes the OSS file scan policy configuration.
  *
  * @param request DeleteOssScanConfigRequest
  * @return DeleteOssScanConfigResponse
@@ -9572,7 +9624,7 @@ DeleteOssScanConfigResponse Client::deleteOssScanConfig(const DeleteOssScanConfi
 }
 
 /**
- * @summary Deletes a private image repository by image repository ID.
+ * @summary Deletes a private repository by image repository ID.
  *
  * @param request DeletePrivateRegistryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9583,6 +9635,10 @@ DeletePrivateRegistryResponse Client::deletePrivateRegistryWithOptions(const Del
   json query = {};
   if (!!request.hasRegistryId()) {
     query["RegistryId"] = request.getRegistryId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -9603,7 +9659,7 @@ DeletePrivateRegistryResponse Client::deletePrivateRegistryWithOptions(const Del
 }
 
 /**
- * @summary Deletes a private image repository by image repository ID.
+ * @summary Deletes a private repository by image repository ID.
  *
  * @param request DeletePrivateRegistryRequest
  * @return DeletePrivateRegistryResponse
@@ -9623,6 +9679,10 @@ DeletePrivateRegistryResponse Client::deletePrivateRegistry(const DeletePrivateR
 DeleteSasContainerWebDefenseRuleResponse Client::deleteSasContainerWebDefenseRuleWithOptions(const DeleteSasContainerWebDefenseRuleRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasRuleId()) {
     query["RuleId"] = request.getRuleId();
   }
@@ -9656,7 +9716,7 @@ DeleteSasContainerWebDefenseRuleResponse Client::deleteSasContainerWebDefenseRul
 }
 
 /**
- * @summary Deletes a saved search condition from the Assets module of Security Center.
+ * @summary Deletes a frequently used search condition when you use the asset center and host asset features of Security Center.
  *
  * @param request DeleteSearchConditionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9667,6 +9727,10 @@ DeleteSearchConditionResponse Client::deleteSearchConditionWithOptions(const Del
   json query = {};
   if (!!request.hasName()) {
     query["Name"] = request.getName();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasSourceIp()) {
@@ -9695,7 +9759,7 @@ DeleteSearchConditionResponse Client::deleteSearchConditionWithOptions(const Del
 }
 
 /**
- * @summary Deletes a saved search condition from the Assets module of Security Center.
+ * @summary Deletes a frequently used search condition when you use the asset center and host asset features of Security Center.
  *
  * @param request DeleteSearchConditionRequest
  * @return DeleteSearchConditionResponse
@@ -10015,6 +10079,10 @@ DeleteUniBackupPolicyResponse Client::deleteUniBackupPolicyWithOptions(const Del
     query["PolicyIds"] = request.getPolicyIds();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -10057,6 +10125,10 @@ DeleteUnknownThreatDetectProcessResponse Client::deleteUnknownThreatDetectProces
     query["ProcessIdList"] = request.getProcessIdList();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -10097,6 +10169,10 @@ DeleteUnknownThreatDetectStrategyResponse Client::deleteUnknownThreatDetectStrat
   json query = {};
   if (!!request.hasIdList()) {
     query["IdList"] = request.getIdList();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -10179,6 +10255,10 @@ DeleteUserClawResponse Client::deleteUserClaw(const DeleteUserClawRequest &reque
 DeleteVpcHoneyPotResponse Client::deleteVpcHoneyPotWithOptions(const DeleteVpcHoneyPotRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasVpcId()) {
     query["VpcId"] = request.getVpcId();
   }
@@ -10227,6 +10307,10 @@ DeleteVulAutoRepairConfigResponse Client::deleteVulAutoRepairConfigWithOptions(c
 
   if (!!request.hasConfigIdList()) {
     query["ConfigIdList"] = request.getConfigIdList();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasType()) {
@@ -10483,6 +10567,10 @@ DescribeAffectedAssetsResponse Client::describeAffectedAssetsWithOptions(const D
     query["PageSize"] = request.getPageSize();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -10597,6 +10685,10 @@ DescribeAffectedMaliciousFileImagesResponse Client::describeAffectedMaliciousFil
     query["RepoRegionId"] = request.getRepoRegionId();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasScanRange()) {
     query["ScanRange"] = request.getScanRange();
   }
@@ -10684,7 +10776,7 @@ DescribeAgentInstallStatusResponse Client::describeAgentInstallStatus(const Desc
 }
 
 /**
- * @summary Queries the list of assets that contain a specific type of sensitive file detected by the agentless detection feature.
+ * @summary Retrieves a list of assets that contain a specific type of sensitive file detected by the agentless detection feature.
  *
  * @description Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation.
  *
@@ -10719,7 +10811,7 @@ DescribeAgentlessSensitiveFileByKeyResponse Client::describeAgentlessSensitiveFi
 }
 
 /**
- * @summary Queries the list of assets that contain a specific type of sensitive file detected by the agentless detection feature.
+ * @summary Retrieves a list of assets that contain a specific type of sensitive file detected by the agentless detection feature.
  *
  * @description Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation.
  *
@@ -11011,6 +11103,10 @@ DescribeAllImageBaselineResponse Client::describeAllImageBaselineWithOptions(con
     query["Lang"] = request.getLang();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -11121,6 +11217,10 @@ DescribeAntiBruteForceRulesResponse Client::describeAntiBruteForceRulesWithOptio
 
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasResourceOwnerId()) {
@@ -11410,7 +11510,7 @@ DescribeAssetSummaryResponse Client::describeAssetSummary(const DescribeAssetSum
 }
 
 /**
- * @summary Queries the number of Java processes in an asset by using the asset fingerprints feature of Security Center.
+ * @summary Queries the number of Java processes in assets by using the Asset Fingerprints feature of Security Center.
  *
  * @param request DescribeAssetsScaProcessNumRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11421,6 +11521,10 @@ DescribeAssetsScaProcessNumResponse Client::describeAssetsScaProcessNumWithOptio
   json query = {};
   if (!!request.hasBizType()) {
     query["BizType"] = request.getBizType();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasUuidList()) {
@@ -11445,7 +11549,7 @@ DescribeAssetsScaProcessNumResponse Client::describeAssetsScaProcessNumWithOptio
 }
 
 /**
- * @summary Queries the number of Java processes in an asset by using the asset fingerprints feature of Security Center.
+ * @summary Queries the number of Java processes in assets by using the Asset Fingerprints feature of Security Center.
  *
  * @param request DescribeAssetsScaProcessNumRequest
  * @return DescribeAssetsScaProcessNumResponse
@@ -11475,6 +11579,10 @@ DescribeAssetsSecurityEventSummaryResponse Client::describeAssetsSecurityEventSu
 
   if (!!request.hasContainerFieldValue()) {
     query["ContainerFieldValue"] = request.getContainerFieldValue();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasResourceOwnerId()) {
@@ -11657,6 +11765,10 @@ DescribeAttestorsResponse Client::describeAttestorsWithOptions(const DescribeAtt
 
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasResourceOwnerId()) {
@@ -11871,6 +11983,10 @@ DescribeBackUpExportInfoResponse Client::describeBackUpExportInfoWithOptions(con
     query["PageSize"] = request.getPageSize();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -11911,6 +12027,10 @@ DescribeBackUpExportInfoResponse Client::describeBackUpExportInfo(const Describe
 DescribeBackupClientsResponse Client::describeBackupClientsWithOptions(const DescribeBackupClientsRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSupportRegionId()) {
     query["SupportRegionId"] = request.getSupportRegionId();
   }
@@ -11969,6 +12089,10 @@ DescribeBackupFilesResponse Client::describeBackupFilesWithOptions(const Describ
     query["Path"] = request.getPath();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSnapshotHash()) {
     query["SnapshotHash"] = request.getSnapshotHash();
   }
@@ -12023,6 +12147,10 @@ DescribeBackupMachineStatusResponse Client::describeBackupMachineStatusWithOptio
 
   if (!!request.hasPolicyVersion()) {
     query["PolicyVersion"] = request.getPolicyVersion();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasUuid()) {
@@ -12083,6 +12211,10 @@ DescribeBackupPoliciesResponse Client::describeBackupPoliciesWithOptions(const D
     query["PageSize"] = request.getPageSize();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasStatus()) {
     query["Status"] = request.getStatus();
   }
@@ -12116,7 +12248,7 @@ DescribeBackupPoliciesResponse Client::describeBackupPolicies(const DescribeBack
 }
 
 /**
- * @summary Queries the details of an anti-ransomware protection policy for servers.
+ * @summary Queries the details of the anti-ransomware protection policy for a server.
  *
  * @param request DescribeBackupPolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12127,6 +12259,10 @@ DescribeBackupPolicyResponse Client::describeBackupPolicyWithOptions(const Descr
   json query = {};
   if (!!request.hasId()) {
     query["Id"] = request.getId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -12147,7 +12283,7 @@ DescribeBackupPolicyResponse Client::describeBackupPolicyWithOptions(const Descr
 }
 
 /**
- * @summary Queries the details of an anti-ransomware protection policy for servers.
+ * @summary Queries the details of the anti-ransomware protection policy for a server.
  *
  * @param request DescribeBackupPolicyRequest
  * @return DescribeBackupPolicyResponse
@@ -12223,6 +12359,10 @@ DescribeBinarySecurityPoliciesResponse Client::describeBinarySecurityPoliciesWit
 
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasResourceOwnerId()) {
@@ -12316,7 +12456,7 @@ DescribeBinarySecurityPolicyResponse Client::describeBinarySecurityPolicy(const 
 }
 
 /**
- * @summary Queries the IP addresses that are blocked by a defense rule against brute-force attacks.
+ * @summary Queries the records of IP addresses blocked by the anti-brute-force policy. These records represent successful blocks based on the anti-brute-force policy configured by the user.
  *
  * @param request DescribeBruteForceRecordsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12345,6 +12485,10 @@ DescribeBruteForceRecordsResponse Client::describeBruteForceRecordsWithOptions(c
     query["Remark"] = request.getRemark();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasResourceOwnerId()) {
     query["ResourceOwnerId"] = request.getResourceOwnerId();
   }
@@ -12371,7 +12515,7 @@ DescribeBruteForceRecordsResponse Client::describeBruteForceRecordsWithOptions(c
 }
 
 /**
- * @summary Queries the IP addresses that are blocked by a defense rule against brute-force attacks.
+ * @summary Queries the records of IP addresses blocked by the anti-brute-force policy. These records represent successful blocks based on the anti-brute-force policy configured by the user.
  *
  * @param request DescribeBruteForceRecordsRequest
  * @return DescribeBruteForceRecordsResponse
@@ -12391,6 +12535,10 @@ DescribeBruteForceRecordsResponse Client::describeBruteForceRecords(const Descri
 DescribeBruteForceSummaryResponse Client::describeBruteForceSummaryWithOptions(const DescribeBruteForceSummaryRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasResourceOwnerId()) {
     query["ResourceOwnerId"] = request.getResourceOwnerId();
   }
@@ -12759,6 +12907,10 @@ DescribeChartListResponse Client::describeChartListWithOptions(const DescribeCha
     query["ReportId"] = request.getReportId();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -12797,6 +12949,10 @@ DescribeChartListResponse Client::describeChartList(const DescribeChartListReque
 DescribeCheckEcsWarningsResponse Client::describeCheckEcsWarningsWithOptions(const DescribeCheckEcsWarningsRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSourceIp()) {
     query["SourceIp"] = request.getSourceIp();
   }
@@ -12845,6 +13001,10 @@ DescribeCheckFixDetailsResponse Client::describeCheckFixDetailsWithOptions(const
 
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRiskId()) {
@@ -12923,6 +13083,10 @@ DescribeCheckWarningCountResponse Client::describeCheckWarningCountWithOptions(c
   json query = {};
   if (!!request.hasCheckId()) {
     query["CheckId"] = request.getCheckId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRiskId()) {
@@ -13145,6 +13309,10 @@ DescribeCheckWarningSummaryResponse Client::describeCheckWarningSummaryWithOptio
 
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRiskName()) {
@@ -13632,7 +13800,7 @@ DescribeCloudVendorAccountAKListResponse Client::describeCloudVendorAccountAKLis
 }
 
 /**
- * @summary Get the cloud product access template for vendors
+ * @summary Queries the product integration template configurations for cloud vendors in Agentic SOC.
  *
  * @param request DescribeCloudVendorProductTemplateConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13643,6 +13811,10 @@ DescribeCloudVendorProductTemplateConfigResponse Client::describeCloudVendorProd
   json query = {};
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasVendor()) {
@@ -13667,7 +13839,7 @@ DescribeCloudVendorProductTemplateConfigResponse Client::describeCloudVendorProd
 }
 
 /**
- * @summary Get the cloud product access template for vendors
+ * @summary Queries the product integration template configurations for cloud vendors in Agentic SOC.
  *
  * @param request DescribeCloudVendorProductTemplateConfigRequest
  * @return DescribeCloudVendorProductTemplateConfigResponse
@@ -13716,7 +13888,7 @@ DescribeCloudVendorTrialConfigResponse Client::describeCloudVendorTrialConfig(co
 }
 
 /**
- * @summary Queries cluster information by cluster ID.
+ * @summary Queries cluster information based on the cluster ID.
  *
  * @param request DescribeClusterBasicInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13727,6 +13899,10 @@ DescribeClusterBasicInfoResponse Client::describeClusterBasicInfoWithOptions(con
   json query = {};
   if (!!request.hasClusterId()) {
     query["ClusterId"] = request.getClusterId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasTargetType()) {
@@ -13755,7 +13931,7 @@ DescribeClusterBasicInfoResponse Client::describeClusterBasicInfoWithOptions(con
 }
 
 /**
- * @summary Queries cluster information by cluster ID.
+ * @summary Queries cluster information based on the cluster ID.
  *
  * @param request DescribeClusterBasicInfoRequest
  * @return DescribeClusterBasicInfoResponse
@@ -13785,6 +13961,10 @@ DescribeClusterHostSecuritySummaryResponse Client::describeClusterHostSecuritySu
 
   if (!!request.hasContainerFieldValue()) {
     query["ContainerFieldValue"] = request.getContainerFieldValue();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasResourceOwnerId()) {
@@ -13865,6 +14045,10 @@ DescribeClusterImageSecuritySummaryResponse Client::describeClusterImageSecurity
     query["ImageTag"] = request.getImageTag();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasResourceOwnerId()) {
     query["ResourceOwnerId"] = request.getResourceOwnerId();
   }
@@ -13911,6 +14095,10 @@ DescribeClusterImageSecuritySummaryResponse Client::describeClusterImageSecurity
 DescribeClusterInfoListResponse Client::describeClusterInfoListWithOptions(const DescribeClusterInfoListRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasTarget()) {
     query["Target"] = request.getTarget();
   }
@@ -13965,6 +14153,10 @@ DescribeClusterNetworkResponse Client::describeClusterNetworkWithOptions(const D
     query["EndTime"] = request.getEndTime();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasStartTime()) {
     query["StartTime"] = request.getStartTime();
   }
@@ -14015,6 +14207,10 @@ DescribeClusterScannerListResponse Client::describeClusterScannerListWithOptions
     query["Lang"] = request.getLang();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasStatusList()) {
     query["StatusList"] = request.getStatusList();
   }
@@ -14059,6 +14255,10 @@ DescribeClusterVulStatisticsResponse Client::describeClusterVulStatisticsWithOpt
   json query = {};
   if (!!request.hasClusterId()) {
     query["ClusterId"] = request.getClusterId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasTypes()) {
@@ -14144,7 +14344,7 @@ DescribeCommonOverallConfigResponse Client::describeCommonOverallConfig(const De
 }
 
 /**
- * @summary Queries the configurations of features in proactive defense.
+ * @summary Queries the configuration of defense switches.
  *
  * @param request DescribeCommonOverallConfigListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14153,6 +14353,10 @@ DescribeCommonOverallConfigResponse Client::describeCommonOverallConfig(const De
 DescribeCommonOverallConfigListResponse Client::describeCommonOverallConfigListWithOptions(const DescribeCommonOverallConfigListRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSourceIp()) {
     query["SourceIp"] = request.getSourceIp();
   }
@@ -14179,7 +14383,7 @@ DescribeCommonOverallConfigListResponse Client::describeCommonOverallConfigListW
 }
 
 /**
- * @summary Queries the configurations of features in proactive defense.
+ * @summary Queries the configuration of defense switches.
  *
  * @param request DescribeCommonOverallConfigListRequest
  * @return DescribeCommonOverallConfigListResponse
@@ -14199,6 +14403,10 @@ DescribeCommonOverallConfigListResponse Client::describeCommonOverallConfigList(
 DescribeCommonTargetConfigResponse Client::describeCommonTargetConfigWithOptions(const DescribeCommonTargetConfigRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasType()) {
     query["Type"] = request.getType();
   }
@@ -14349,6 +14557,10 @@ DescribeContainerAppsResponse Client::describeContainerAppsWithOptions(const Des
     query["PageSize"] = request.getPageSize();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -14393,6 +14605,10 @@ DescribeContainerCriteriaResponse Client::describeContainerCriteriaWithOptions(c
 
   if (!!request.hasIncludeMulticloud()) {
     query["IncludeMulticloud"] = request.getIncludeMulticloud();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasValue()) {
@@ -14487,6 +14703,10 @@ DescribeContainerGroupedFieldDetailResponse Client::describeContainerGroupedFiel
     query["GroupField"] = request.getGroupField();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -14516,7 +14736,7 @@ DescribeContainerGroupedFieldDetailResponse Client::describeContainerGroupedFiel
 }
 
 /**
- * @summary Retrieves the list of container instance information.
+ * @summary Queries a list of container instances.
  *
  * @param request DescribeContainerInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14541,6 +14761,10 @@ DescribeContainerInstancesResponse Client::describeContainerInstancesWithOptions
     query["PageSize"] = request.getPageSize();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -14559,7 +14783,7 @@ DescribeContainerInstancesResponse Client::describeContainerInstancesWithOptions
 }
 
 /**
- * @summary Retrieves the list of container instance information.
+ * @summary Queries a list of container instances.
  *
  * @param request DescribeContainerInstancesRequest
  * @return DescribeContainerInstancesResponse
@@ -14581,6 +14805,10 @@ DescribeContainerScanConfigResponse Client::describeContainerScanConfigWithOptio
   json query = {};
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -14625,6 +14853,10 @@ DescribeContainerServiceK8sClusterKritisStatusResponse Client::describeContainer
   json query = {};
   if (!!request.hasClusterId()) {
     query["ClusterId"] = request.getClusterId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasResourceOwnerId()) {
@@ -14681,6 +14913,10 @@ DescribeContainerServiceK8sClusterNamespacesResponse Client::describeContainerSe
     query["ClusterId"] = request.getClusterId();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasResourceOwnerId()) {
     query["ResourceOwnerId"] = request.getResourceOwnerId();
   }
@@ -14729,6 +14965,10 @@ DescribeContainerServiceK8sClusterNamespacesResponse Client::describeContainerSe
 DescribeContainerServiceK8sClustersResponse Client::describeContainerServiceK8sClustersWithOptions(const DescribeContainerServiceK8sClustersRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasResourceOwnerId()) {
     query["ResourceOwnerId"] = request.getResourceOwnerId();
   }
@@ -14779,6 +15019,10 @@ DescribeContainerStatisticsResponse Client::describeContainerStatisticsWithOptio
   json query = {};
   if (!!request.hasClusterId()) {
     query["ClusterId"] = request.getClusterId();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -14847,6 +15091,10 @@ DescribeContainerTagsResponse Client::describeContainerTagsWithOptions(const Des
 
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -15016,7 +15264,7 @@ DescribeCriteriaResponse Client::describeCriteria(const DescribeCriteriaRequest 
 }
 
 /**
- * @summary Queries the list of servers on which the custom defense rule against brute-force attacks takes effect.
+ * @summary Queries the list of servers on which custom rules against brute-force attacks take effect.
  *
  * @param request DescribeCustomBlockInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15039,6 +15287,10 @@ DescribeCustomBlockInstancesResponse Client::describeCustomBlockInstancesWithOpt
 
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasResourceOwnerId()) {
@@ -15067,7 +15319,7 @@ DescribeCustomBlockInstancesResponse Client::describeCustomBlockInstancesWithOpt
 }
 
 /**
- * @summary Queries the list of servers on which the custom defense rule against brute-force attacks takes effect.
+ * @summary Queries the list of servers on which custom rules against brute-force attacks take effect.
  *
  * @param request DescribeCustomBlockInstancesRequest
  * @return DescribeCustomBlockInstancesResponse
@@ -15097,6 +15349,10 @@ DescribeCustomBlockRecordsResponse Client::describeCustomBlockRecordsWithOptions
 
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasResourceOwnerId()) {
@@ -15265,6 +15521,10 @@ DescribeCustomizeReportListResponse Client::describeCustomizeReportList(const De
 DescribeCustomizedDictResponse Client::describeCustomizedDictWithOptions(const DescribeCustomizedDictRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSourceIp()) {
     query["SourceIp"] = request.getSourceIp();
   }
@@ -15307,6 +15567,10 @@ DescribeCustomizedDictResponse Client::describeCustomizedDict(const DescribeCust
 DescribeCustomizedDictUploadInfoResponse Client::describeCustomizedDictUploadInfoWithOptions(const DescribeCustomizedDictUploadInfoRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSourceIp()) {
     query["SourceIp"] = request.getSourceIp();
   }
@@ -15461,6 +15725,10 @@ DescribeDataSourceResponse Client::describeDataSourceWithOptions(const DescribeD
     query["Lang"] = request.getLang();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSourceIp()) {
     query["SourceIp"] = request.getSourceIp();
   }
@@ -15503,6 +15771,10 @@ DescribeDataSourceResponse Client::describeDataSource(const DescribeDataSourceRe
 DescribeDefaultKeyInfoResponse Client::describeDefaultKeyInfoWithOptions(const DescribeDefaultKeyInfoRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSourceIp()) {
     query["SourceIp"] = request.getSourceIp();
   }
@@ -15595,6 +15867,10 @@ DescribeDingTalkResponse Client::describeDingTalkWithOptions(const DescribeDingT
     query["PageSize"] = request.getPageSize();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasRuleActionName()) {
     query["RuleActionName"] = request.getRuleActionName();
   }
@@ -15637,6 +15913,10 @@ DescribeDingTalkResponse Client::describeDingTalk(const DescribeDingTalkRequest 
 DescribeDomainCountResponse Client::describeDomainCountWithOptions(const DescribeDomainCountRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSourceIp()) {
     query["SourceIp"] = request.getSourceIp();
   }
@@ -15683,6 +15963,10 @@ DescribeDomainDetailResponse Client::describeDomainDetailWithOptions(const Descr
   json query = {};
   if (!!request.hasDomainName()) {
     query["DomainName"] = request.getDomainName();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasSourceIp()) {
@@ -15745,6 +16029,10 @@ DescribeDomainListResponse Client::describeDomainListWithOptions(const DescribeD
     query["PageSize"] = request.getPageSize();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSourceIp()) {
     query["SourceIp"] = request.getSourceIp();
   }
@@ -15795,6 +16083,10 @@ DescribeDomainSecureAlarmListResponse Client::describeDomainSecureAlarmListWithO
     query["Lang"] = request.getLang();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSourceIp()) {
     query["SourceIp"] = request.getSourceIp();
   }
@@ -15843,6 +16135,10 @@ DescribeDomainSecureRiskListResponse Client::describeDomainSecureRiskListWithOpt
 
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasSourceIp()) {
@@ -15941,6 +16237,10 @@ DescribeDomainSecureStatisticsResponse Client::describeDomainSecureStatisticsWit
     query["Lang"] = request.getLang();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasSourceIp()) {
     query["SourceIp"] = request.getSourceIp();
   }
@@ -15985,6 +16285,10 @@ DescribeDomainSecureSuggestsResponse Client::describeDomainSecureSuggestsWithOpt
   json query = {};
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasSourceIp()) {
@@ -16035,6 +16339,10 @@ DescribeDomainSecureVulListResponse Client::describeDomainSecureVulListWithOptio
 
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasSourceIp()) {
@@ -16411,6 +16719,10 @@ DescribeExcludeSystemPathResponse Client::describeExcludeSystemPathWithOptions(c
     query["PageSize"] = request.getPageSize();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -16486,7 +16798,7 @@ DescribeExportInfoResponse Client::describeExportInfo(const DescribeExportInfoRe
 }
 
 /**
- * @summary Queries the weak password risks of a specified exposed server.
+ * @summary Queries the weak password risks of specified exposed servers.
  *
  * @param request DescribeExposedCheckWarningRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16497,6 +16809,10 @@ DescribeExposedCheckWarningResponse Client::describeExposedCheckWarningWithOptio
   json query = {};
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasTypeName()) {
@@ -16525,7 +16841,7 @@ DescribeExposedCheckWarningResponse Client::describeExposedCheckWarningWithOptio
 }
 
 /**
- * @summary Queries the weak password risks of a specified exposed server.
+ * @summary Queries the weak password risks of specified exposed servers.
  *
  * @param request DescribeExposedCheckWarningRequest
  * @return DescribeExposedCheckWarningResponse
@@ -16938,7 +17254,7 @@ DescribeFixUsedCountResponse Client::describeFixUsedCount(const DescribeFixUsedC
 }
 
 /**
- * @summary Queries the list of prerequisite patches that must be installed for a specified Windows system vulnerability.
+ * @summary Queries the list of prerequisite patches required for a specified Windows system vulnerability.
  *
  * @param request DescribeFrontVulPatchListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16957,6 +17273,10 @@ DescribeFrontVulPatchListResponse Client::describeFrontVulPatchListWithOptions(c
 
   if (!!request.hasOperateType()) {
     query["OperateType"] = request.getOperateType();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasType()) {
@@ -16981,7 +17301,7 @@ DescribeFrontVulPatchListResponse Client::describeFrontVulPatchListWithOptions(c
 }
 
 /**
- * @summary Queries the list of prerequisite patches that must be installed for a specified Windows system vulnerability.
+ * @summary Queries the list of prerequisite patches required for a specified Windows system vulnerability.
  *
  * @param request DescribeFrontVulPatchListRequest
  * @return DescribeFrontVulPatchListResponse
@@ -17015,6 +17335,10 @@ DescribeGraph4InvestigationOnlineResponse Client::describeGraph4InvestigationOnl
 
   if (!!request.hasNamespace()) {
     query["Namespace"] = request.getNamespace();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasVertexId()) {
@@ -17061,6 +17385,10 @@ DescribeGroupStructResponse Client::describeGroupStructWithOptions(const Describ
   json query = {};
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -17127,6 +17455,10 @@ DescribeGroupedContainerInstancesResponse Client::describeGroupedContainerInstan
 
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -17309,6 +17641,10 @@ DescribeGroupedMaliciousFilesResponse Client::describeGroupedMaliciousFilesWithO
     query["RepoRegionId"] = request.getRepoRegionId();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasScanRange()) {
     query["ScanRange"] = request.getScanRange();
   }
@@ -17353,6 +17689,10 @@ DescribeGroupedTagsResponse Client::describeGroupedTagsWithOptions(const Describ
   json query = {};
   if (!!request.hasMachineTypes()) {
     query["MachineTypes"] = request.getMachineTypes();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -17511,6 +17851,10 @@ DescribeHcExportInfoResponse Client::describeHcExportInfoWithOptions(const Descr
     query["ExportId"] = request.getExportId();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -17540,7 +17884,7 @@ DescribeHcExportInfoResponse Client::describeHcExportInfo(const DescribeHcExport
 }
 
 /**
- * @summary Queries the number of honeypot instance authorizations.
+ * @summary Queries the number of authorizations for honeypot instances.
  *
  * @param request DescribeHoneyPotAuthRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17551,6 +17895,10 @@ DescribeHoneyPotAuthResponse Client::describeHoneyPotAuthWithOptions(const Descr
   json query = {};
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -17571,7 +17919,7 @@ DescribeHoneyPotAuthResponse Client::describeHoneyPotAuthWithOptions(const Descr
 }
 
 /**
- * @summary Queries the number of honeypot instance authorizations.
+ * @summary Queries the number of authorizations for honeypot instances.
  *
  * @param request DescribeHoneyPotAuthRequest
  * @return DescribeHoneyPotAuthResponse
@@ -17597,6 +17945,10 @@ DescribeHoneyPotSuspStatisticsResponse Client::describeHoneyPotSuspStatisticsWit
 
   if (!!request.hasLang()) {
     query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasStatisticsDays()) {
@@ -17636,7 +17988,7 @@ DescribeHoneyPotSuspStatisticsResponse Client::describeHoneyPotSuspStatistics(co
 }
 
 /**
- * @summary Queries the list of proxy clusters by using paging.
+ * @summary Queries the proxy cluster list by using paging in a paged query.
  *
  * @param request DescribeHybridProxyClusterListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17657,6 +18009,10 @@ DescribeHybridProxyClusterListResponse Client::describeHybridProxyClusterListWit
     query["PageSize"] = request.getPageSize();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -17675,7 +18031,7 @@ DescribeHybridProxyClusterListResponse Client::describeHybridProxyClusterListWit
 }
 
 /**
- * @summary Queries the list of proxy clusters by using paging.
+ * @summary Queries the proxy cluster list by using paging in a paged query.
  *
  * @param request DescribeHybridProxyClusterListRequest
  * @return DescribeHybridProxyClusterListResponse
@@ -17713,6 +18069,10 @@ DescribeHybridProxyLinkedClientListResponse Client::describeHybridProxyLinkedCli
 
   if (!!request.hasRemark()) {
     query["Remark"] = request.getRemark();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasUuid()) {
@@ -17769,6 +18129,10 @@ DescribeHybridProxyListResponse Client::describeHybridProxyListWithOptions(const
     query["PageSize"] = request.getPageSize();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -17811,6 +18175,10 @@ DescribeHybridProxyPolicyResponse Client::describeHybridProxyPolicyWithOptions(c
     query["ClusterName"] = request.getClusterName();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -17849,6 +18217,10 @@ DescribeHybridProxyPolicyResponse Client::describeHybridProxyPolicy(const Descri
 DescribeIdcAssetCriteriaResponse Client::describeIdcAssetCriteriaWithOptions(const DescribeIdcAssetCriteriaRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasStatus()) {
     query["Status"] = request.getStatus();
   }
@@ -17905,6 +18277,10 @@ DescribeIdcProbeListResponse Client::describeIdcProbeListWithOptions(const Descr
 
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasStatus()) {
@@ -17973,6 +18349,10 @@ DescribeIdcProbeScanResultListResponse Client::describeIdcProbeScanResultListWit
     query["PageSize"] = request.getPageSize();
   }
 
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
+  }
+
   if (!!request.hasStatus()) {
     query["Status"] = request.getStatus();
   }
@@ -18031,6 +18411,10 @@ DescribeImageResponse Client::describeImageWithOptions(const DescribeImageReques
 
   if (!!request.hasImageTag()) {
     query["ImageTag"] = request.getImageTag();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -18095,6 +18479,10 @@ DescribeImageBaselineCheckResultResponse Client::describeImageBaselineCheckResul
 
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRiskLevel()) {
@@ -18165,6 +18553,10 @@ DescribeImageBaselineCheckSummaryResponse Client::describeImageBaselineCheckSumm
 
   if (!!request.hasPageSize()) {
     query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasResourceDirectoryAccountId()) {
+    query["ResourceDirectoryAccountId"] = request.getResourceDirectoryAccountId();
   }
 
   if (!!request.hasRiskLevel()) {
@@ -31893,7 +32285,7 @@ GetCheckCountStatisticResponse Client::getCheckCountStatistic(const GetCheckCoun
 }
 
 /**
- * @summary Queries the details of a cloud platform configuration check item.
+ * @summary Retrieves the details of a cloud platform configuration check item.
  *
  * @param request GetCheckDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -31936,7 +32328,7 @@ GetCheckDetailResponse Client::getCheckDetailWithOptions(const GetCheckDetailReq
 }
 
 /**
- * @summary Queries the details of a cloud platform configuration check item.
+ * @summary Retrieves the details of a cloud platform configuration check item.
  *
  * @param request GetCheckDetailRequest
  * @return GetCheckDetailResponse
@@ -33123,7 +33515,7 @@ GetDataTrendResponse Client::getDataTrend(const GetDataTrendRequest &request) {
 }
 
 /**
- * @summary Queries the number of alerts handled by precision defense and web tamper-proofing.
+ * @summary Queries the number of alerts handled by precise defense and web tamper-proofing.
  *
  * @param request GetDefenceCountRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -33154,7 +33546,7 @@ GetDefenceCountResponse Client::getDefenceCountWithOptions(const GetDefenceCount
 }
 
 /**
- * @summary Queries the number of alerts handled by precision defense and web tamper-proofing.
+ * @summary Queries the number of alerts handled by precise defense and web tamper-proofing.
  *
  * @param request GetDefenceCountRequest
  * @return GetDefenceCountResponse
@@ -39996,7 +40388,7 @@ ListCheckRuleResponse Client::listCheckRule(const ListCheckRuleRequest &request)
 }
 
 /**
- * @summary Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.
+ * @summary Queries all instances under a Cloud Security Posture Management (CSPM) rule.
  *
  * @param request ListCheckRuleInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -40023,7 +40415,7 @@ ListCheckRuleInstanceResponse Client::listCheckRuleInstanceWithOptions(const Lis
 }
 
 /**
- * @summary Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.
+ * @summary Queries all instances under a Cloud Security Posture Management (CSPM) rule.
  *
  * @param request ListCheckRuleInstanceRequest
  * @return ListCheckRuleInstanceResponse
@@ -40428,9 +40820,9 @@ ListCloudAssetInstancesResponse Client::listCloudAssetInstances(const ListCloudA
 }
 
 /**
- * @summary Gets the list of cloud product configuration rule operators.
+ * @summary Retrieves the list of cloud product configuration rule operators.
  *
- * @description Gets the list of cloud asset data operators.
+ * @description Get the list of cloud asset data operators.
  *
  * @param request ListCloudAssetMatchOperatorsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -40465,9 +40857,9 @@ ListCloudAssetMatchOperatorsResponse Client::listCloudAssetMatchOperatorsWithOpt
 }
 
 /**
- * @summary Gets the list of cloud product configuration rule operators.
+ * @summary Retrieves the list of cloud product configuration rule operators.
  *
- * @description Gets the list of cloud asset data operators.
+ * @description Get the list of cloud asset data operators.
  *
  * @param request ListCloudAssetMatchOperatorsRequest
  * @return ListCloudAssetMatchOperatorsResponse
@@ -51213,7 +51605,7 @@ OperateSuspiciousOverallConfigResponse Client::operateSuspiciousOverallConfig(co
 }
 
 /**
- * @summary Manages the defense scope of proactive defense.
+ * @summary Manages the protection scope of proactive defense.
  *
  * @param request OperateSuspiciousTargetConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -51264,7 +51656,7 @@ OperateSuspiciousTargetConfigResponse Client::operateSuspiciousTargetConfigWithO
 }
 
 /**
- * @summary Manages the defense scope of proactive defense.
+ * @summary Manages the protection scope of proactive defense.
  *
  * @param request OperateSuspiciousTargetConfigRequest
  * @return OperateSuspiciousTargetConfigResponse
@@ -52755,7 +53147,7 @@ ReleaseSasInstanceResponse Client::releaseSasInstance(const ReleaseSasInstanceRe
 }
 
 /**
- * @summary Removes the instance-level whitelist status.
+ * @summary Removes the instance-level allowlist status.
  *
  * @param request RemoveCheckInstanceResultWhiteListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -52794,7 +53186,7 @@ RemoveCheckInstanceResultWhiteListResponse Client::removeCheckInstanceResultWhit
 }
 
 /**
- * @summary Removes the instance-level whitelist status.
+ * @summary Removes the instance-level allowlist status.
  *
  * @param request RemoveCheckInstanceResultWhiteListRequest
  * @return RemoveCheckInstanceResultWhiteListResponse
@@ -54435,7 +54827,7 @@ SubmitFeedbackResponse Client::submitFeedback(const SubmitFeedbackRequest &reque
 }
 
 /**
- * @summary Submits a remediation task for risky check items in cloud product configuration checks, or rolls back a remediation task that has been executed.
+ * @summary Submits a repair task for risky check items in cloud service configuration checks, or rolls back an executed repair task.
  *
  * @param request SubmitOperationTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -54490,7 +54882,7 @@ SubmitOperationTaskResponse Client::submitOperationTaskWithOptions(const SubmitO
 }
 
 /**
- * @summary Submits a remediation task for risky check items in cloud product configuration checks, or rolls back a remediation task that has been executed.
+ * @summary Submits a repair task for risky check items in cloud service configuration checks, or rolls back an executed repair task.
  *
  * @param request SubmitOperationTaskRequest
  * @return SubmitOperationTaskResponse
@@ -55495,7 +55887,7 @@ UpdateCheckScopeConfigResponse Client::updateCheckScopeConfig(const UpdateCheckS
 }
 
 /**
- * @summary Modifies the alert settings for a server.
+ * @summary Modifies the alert settings for servers.
  *
  * @param request UpdateClientAlertModeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -55534,7 +55926,7 @@ UpdateClientAlertModeResponse Client::updateClientAlertModeWithOptions(const Upd
 }
 
 /**
- * @summary Modifies the alert settings for a server.
+ * @summary Modifies the alert settings for servers.
  *
  * @param request UpdateClientAlertModeRequest
  * @return UpdateClientAlertModeResponse
@@ -55545,7 +55937,7 @@ UpdateClientAlertModeResponse Client::updateClientAlertMode(const UpdateClientAl
 }
 
 /**
- * @summary Modifies the general switch configuration.
+ * @summary Modifies the configuration of a general switch.
  *
  * @param request UpdateCommonSwitchConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -55584,7 +55976,7 @@ UpdateCommonSwitchConfigResponse Client::updateCommonSwitchConfigWithOptions(con
 }
 
 /**
- * @summary Modifies the general switch configuration.
+ * @summary Modifies the configuration of a general switch.
  *
  * @param request UpdateCommonSwitchConfigRequest
  * @return UpdateCommonSwitchConfigResponse
@@ -58109,7 +58501,7 @@ ValidateHcWarningsResponse Client::validateHcWarnings(const ValidateHcWarningsRe
 }
 
 /**
- * @summary Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.
+ * @summary Validates whether the configuration information entered by the user meets the requirements of the corresponding parameter configurations.
  *
  * @param tmpReq VerifyCheckCustomConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -58166,7 +58558,7 @@ VerifyCheckCustomConfigResponse Client::verifyCheckCustomConfigWithOptions(const
 }
 
 /**
- * @summary Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.
+ * @summary Validates whether the configuration information entered by the user meets the requirements of the corresponding parameter configurations.
  *
  * @param request VerifyCheckCustomConfigRequest
  * @return VerifyCheckCustomConfigResponse

@@ -71,7 +71,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> checkId_ {};
-    // Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
     // - **en**: English
@@ -79,6 +79,8 @@ namespace Models
     // The ID of the region where the instance resides.
     // > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to retrieve this data.
     shared_ptr<string> regionId_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

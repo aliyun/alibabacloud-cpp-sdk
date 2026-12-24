@@ -15,12 +15,14 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const DescribeHoneyPotSuspStatisticsRequest& obj) { 
       DARABONBA_PTR_TO_JSON(From, from_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(StatisticsDays, statisticsDays_);
       DARABONBA_PTR_TO_JSON(StatisticsKeyType, statisticsKeyType_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeHoneyPotSuspStatisticsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(From, from_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(StatisticsDays, statisticsDays_);
       DARABONBA_PTR_FROM_JSON(StatisticsKeyType, statisticsKeyType_);
     };
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->from_ == nullptr
-        && this->lang_ == nullptr && this->statisticsDays_ == nullptr && this->statisticsKeyType_ == nullptr; };
+        && this->lang_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->statisticsDays_ == nullptr && this->statisticsKeyType_ == nullptr; };
     // from Field Functions 
     bool hasFrom() const { return this->from_ != nullptr;};
     void deleteFrom() { this->from_ = nullptr;};
@@ -49,6 +51,13 @@ namespace Models
     void deleteLang() { this->lang_ = nullptr;};
     inline string getLang() const { DARABONBA_PTR_GET_DEFAULT(lang_, "") };
     inline DescribeHoneyPotSuspStatisticsRequest& setLang(string lang) { DARABONBA_PTR_SET_VALUE(lang_, lang) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeHoneyPotSuspStatisticsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // statisticsDays Field Functions 
@@ -66,22 +75,12 @@ namespace Models
 
 
   protected:
-    // Specifies the source of the request. Set the value to **honeypot**.
-    // 
     // This parameter is required.
     shared_ptr<string> from_ {};
-    // Specifies the language of the request and response. Default value: **zh**. Valid values:
-    // - **zh**: Chinese
-    // - **en**: English
     shared_ptr<string> lang_ {};
-    // Specifies the time range of the data to query. Unit: days.
-    // 
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // This parameter is required.
     shared_ptr<int32_t> statisticsDays_ {};
-    // Specifies the Asset Type to query. Valid values:
-    // - **vpcInstanceId**: VPC-connected instance
-    // - **uuid**: server
-    // 
     // This parameter is required.
     shared_ptr<string> statisticsKeyType_ {};
   };

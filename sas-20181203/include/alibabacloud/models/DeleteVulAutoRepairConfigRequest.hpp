@@ -16,11 +16,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const DeleteVulAutoRepairConfigRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AliasName, aliasName_);
       DARABONBA_PTR_TO_JSON(ConfigIdList, configIdList_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, DeleteVulAutoRepairConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AliasName, aliasName_);
       DARABONBA_PTR_FROM_JSON(ConfigIdList, configIdList_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
     DeleteVulAutoRepairConfigRequest() = default ;
@@ -35,7 +37,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->aliasName_ == nullptr
-        && this->configIdList_ == nullptr && this->type_ == nullptr; };
+        && this->configIdList_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->type_ == nullptr; };
     // aliasName Field Functions 
     bool hasAliasName() const { return this->aliasName_ != nullptr;};
     void deleteAliasName() { this->aliasName_ = nullptr;};
@@ -52,6 +54,13 @@ namespace Models
     inline DeleteVulAutoRepairConfigRequest& setConfigIdList(vector<int64_t> && configIdList) { DARABONBA_PTR_SET_RVALUE(configIdList_, configIdList) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DeleteVulAutoRepairConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // type Field Functions 
     bool hasType() const { return this->type_ != nullptr;};
     void deleteType() { this->type_ = nullptr;};
@@ -65,6 +74,7 @@ namespace Models
     // The list of configuration IDs to delete.
     // > You can call the [ListVulAutoRepairConfig](~~ListVulAutoRepairConfig~~) operation to retrieve the configuration IDs.
     shared_ptr<vector<int64_t>> configIdList_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The vulnerability type. Valid values: 
     // - cve: Linux software vulnerability. 
     // - sys: Windows system vulnerability.

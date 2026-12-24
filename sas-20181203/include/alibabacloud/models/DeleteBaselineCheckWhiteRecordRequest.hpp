@@ -89,9 +89,11 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The list of whitelist record IDs.
     shared_ptr<vector<int64_t>> recordIds_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The data source. Valid values:
-    // - **default**: server baseline
+    // - **default**: host baseline
     // - **agentless**: agentless baseline
     shared_ptr<string> source_ {};
   };

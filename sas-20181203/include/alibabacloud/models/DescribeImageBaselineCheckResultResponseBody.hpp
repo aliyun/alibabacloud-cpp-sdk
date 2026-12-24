@@ -90,11 +90,11 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page when paging in a paged query.
+      // The number of entries returned on the current page for a paging query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page when paging in a paged query.
+      // The page number of the current page for a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries returned per page when paging in a paged query.
+      // The maximum number of entries to return on each page for a paging query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries returned.
       shared_ptr<int32_t> totalCount_ {};
@@ -229,9 +229,9 @@ namespace Models
       // The key of the baseline item name.
       shared_ptr<string> baselineNameKey_ {};
       // The risk level of the baseline. Valid values:
-      // - **high**: high risk
-      // - **medium**: medium risk
-      // - **low**: low risk
+      // - **high**: high-risk
+      // - **medium**: medium-risk
+      // - **low**: low-risk
       shared_ptr<string> baselineNameLevel_ {};
       // The timestamp of the first scan. Unit: milliseconds.
       shared_ptr<int64_t> firstScanTime_ {};
@@ -277,9 +277,9 @@ namespace Models
 
 
   protected:
-    // The details of the image baseline check results.
+    // The details of the image baseline check list.
     shared_ptr<vector<DescribeImageBaselineCheckResultResponseBody::BaselineResult>> baselineResult_ {};
-    // The paging information for a paged query.
+    // The page information for a paging query.
     shared_ptr<DescribeImageBaselineCheckResultResponseBody::PageInfo> pageInfo_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

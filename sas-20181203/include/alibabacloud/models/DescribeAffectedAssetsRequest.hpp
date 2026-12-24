@@ -16,11 +16,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Current, current_);
       DARABONBA_PTR_TO_JSON(Levels, levels_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeAffectedAssetsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Current, current_);
       DARABONBA_PTR_FROM_JSON(Levels, levels_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     DescribeAffectedAssetsRequest() = default ;
     DescribeAffectedAssetsRequest(const DescribeAffectedAssetsRequest &) = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->current_ == nullptr
-        && this->levels_ == nullptr && this->pageSize_ == nullptr; };
+        && this->levels_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // current Field Functions 
     bool hasCurrent() const { return this->current_ != nullptr;};
     void deleteCurrent() { this->current_ = nullptr;};
@@ -56,6 +58,13 @@ namespace Models
     inline DescribeAffectedAssetsRequest& setPageSize(string pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeAffectedAssetsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The current page number.
     shared_ptr<string> current_ {};
@@ -67,6 +76,7 @@ namespace Models
     // The maximum number of entries per page in a paginated query. Default value: 20. If this parameter is left empty, 20 entries are returned.
     // >Do not leave PageSize empty.
     shared_ptr<string> pageSize_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

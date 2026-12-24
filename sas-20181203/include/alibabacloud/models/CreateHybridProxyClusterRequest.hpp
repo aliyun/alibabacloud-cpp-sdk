@@ -66,15 +66,19 @@ namespace Models
 
 
   protected:
-    // The cluster name.
+    // The name of the cluster. This parameter is required. The cluster name must be unique within the same account. If a duplicate name is used, DataExists is returned.
     // 
     // This parameter is required.
     shared_ptr<string> clusterName_ {};
     // The access address of the cluster.
     // > The access IP address or domain name.
+    // 
+    // This parameter is required. If it is not provided, ILLEGAL_PARAM is returned.
     shared_ptr<string> ip_ {};
-    // The cluster remark.
+    // The description of the cluster.
     shared_ptr<string> remark_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

@@ -16,12 +16,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Info, info_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(OperateType, operateType_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeFrontVulPatchListRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Info, info_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(OperateType, operateType_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
     DescribeFrontVulPatchListRequest() = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->info_ == nullptr
-        && this->lang_ == nullptr && this->operateType_ == nullptr && this->type_ == nullptr; };
+        && this->lang_ == nullptr && this->operateType_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->type_ == nullptr; };
     // info Field Functions 
     bool hasInfo() const { return this->info_ != nullptr;};
     void deleteInfo() { this->info_ = nullptr;};
@@ -58,6 +60,13 @@ namespace Models
     inline DescribeFrontVulPatchListRequest& setOperateType(string operateType) { DARABONBA_PTR_SET_VALUE(operateType_, operateType) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeFrontVulPatchListRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // type Field Functions 
     bool hasType() const { return this->type_ != nullptr;};
     void deleteType() { this->type_ = nullptr;};
@@ -67,22 +76,25 @@ namespace Models
 
   protected:
     // The information about the Windows system vulnerability to query. The value is a JSON string that contains the following fields:
-    // - **name**: the vulnerability name.
-    // - **uuid**: the UUID of the server that has the vulnerability.
-    // - **tag**: the vulnerability tag. Set this field to **system**, which indicates a system vulnerability.
+    // - **name**: the name of the vulnerability.
+    // - **uuid**: the UUID of the server where the vulnerability exists.
+    // - **tag**: the tag of the vulnerability. Set the value to **system**, which indicates a system vulnerability.
     // 
     // This parameter is required.
     shared_ptr<string> info_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The method to handle the vulnerability. Set this parameter to **vul_fix**, which indicates fixing the vulnerability.
+    // The operation type for the vulnerability. Set the value to **vul_fix**, which indicates fixing the vulnerability.
     // 
     // This parameter is required.
     shared_ptr<string> operateType_ {};
-    // The type of vulnerability to query. Set this parameter to **sys**, which indicates a Windows vulnerability.
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The type of the vulnerability to query. Set the value to **sys**, which indicates a Windows system vulnerability.
     // 
     // This parameter is required.
     shared_ptr<string> type_ {};

@@ -33,6 +33,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RepoName, repoName_);
       DARABONBA_PTR_TO_JSON(RepoNamespace, repoNamespace_);
       DARABONBA_PTR_TO_JSON(RepoRegionId, repoRegionId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ScanRange, scanRange_);
       DARABONBA_PTR_TO_JSON(Status, status_);
     };
@@ -56,6 +57,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RepoName, repoName_);
       DARABONBA_PTR_FROM_JSON(RepoNamespace, repoNamespace_);
       DARABONBA_PTR_FROM_JSON(RepoRegionId, repoRegionId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ScanRange, scanRange_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
     };
@@ -74,7 +76,8 @@ namespace Models
         && this->clusterName_ == nullptr && this->containerId_ == nullptr && this->currentPage_ == nullptr && this->image_ == nullptr && this->imageDigest_ == nullptr
         && this->imageLayer_ == nullptr && this->imageTag_ == nullptr && this->lang_ == nullptr && this->levels_ == nullptr && this->maliciousMd5_ == nullptr
         && this->namespace_ == nullptr && this->pageSize_ == nullptr && this->pod_ == nullptr && this->repoId_ == nullptr && this->repoInstanceId_ == nullptr
-        && this->repoName_ == nullptr && this->repoNamespace_ == nullptr && this->repoRegionId_ == nullptr && this->scanRange_ == nullptr && this->status_ == nullptr; };
+        && this->repoName_ == nullptr && this->repoNamespace_ == nullptr && this->repoRegionId_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->scanRange_ == nullptr
+        && this->status_ == nullptr; };
     // clusterId Field Functions 
     bool hasClusterId() const { return this->clusterId_ != nullptr;};
     void deleteClusterId() { this->clusterId_ = nullptr;};
@@ -208,6 +211,13 @@ namespace Models
     inline DescribeAffectedMaliciousFileImagesRequest& setRepoRegionId(string repoRegionId) { DARABONBA_PTR_SET_VALUE(repoRegionId_, repoRegionId) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeAffectedMaliciousFileImagesRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // scanRange Field Functions 
     bool hasScanRange() const { return this->scanRange_ != nullptr;};
     void deleteScanRange() { this->scanRange_ = nullptr;};
@@ -290,6 +300,7 @@ namespace Models
     // - **eu-central-1**: Germany (Frankfurt)
     // - **eu-west-1**: UK (London).
     shared_ptr<string> repoRegionId_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The collection of scan ranges.
     shared_ptr<vector<string>> scanRange_ {};
     // The processing status of the malicious image sample. Valid values:

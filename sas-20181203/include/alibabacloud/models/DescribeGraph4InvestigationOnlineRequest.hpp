@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AnomalyUuid, anomalyUuid_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(Namespace, namespace_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(VertexId, vertexId_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeGraph4InvestigationOnlineRequest& obj) { 
@@ -24,6 +25,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AnomalyUuid, anomalyUuid_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(Namespace, namespace_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(VertexId, vertexId_);
     };
     DescribeGraph4InvestigationOnlineRequest() = default ;
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->anomalyId_ == nullptr
-        && this->anomalyUuid_ == nullptr && this->lang_ == nullptr && this->namespace_ == nullptr && this->vertexId_ == nullptr; };
+        && this->anomalyUuid_ == nullptr && this->lang_ == nullptr && this->namespace_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->vertexId_ == nullptr; };
     // anomalyId Field Functions 
     bool hasAnomalyId() const { return this->anomalyId_ != nullptr;};
     void deleteAnomalyId() { this->anomalyId_ = nullptr;};
@@ -67,6 +69,13 @@ namespace Models
     inline DescribeGraph4InvestigationOnlineRequest& setNamespace(string _namespace) { DARABONBA_PTR_SET_VALUE(namespace_, _namespace) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeGraph4InvestigationOnlineRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // vertexId Field Functions 
     bool hasVertexId() const { return this->vertexId_ != nullptr;};
     void deleteVertexId() { this->vertexId_ = nullptr;};
@@ -92,6 +101,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> namespace_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The vertex ID. You do not need to specify this parameter.
     shared_ptr<string> vertexId_ {};
   };
