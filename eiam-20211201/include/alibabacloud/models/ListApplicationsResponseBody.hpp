@@ -254,7 +254,7 @@ namespace Models
       shared_ptr<string> applicationIdentityType_ {};
       // The name of the application.
       shared_ptr<string> applicationName_ {};
-      // The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.
+      // The scenarios of the application. A value of standard indicates a standard application, and a value of model_service indicates a model service application.
       shared_ptr<string> applicationSceneType_ {};
       // The source from which the application is created. Valid values:
       // - urn:alibaba:idaas:app:source:template: application template.
@@ -268,11 +268,11 @@ namespace Models
       shared_ptr<int64_t> createTime_ {};
       // The description of the application.
       shared_ptr<string> description_ {};
-      // The features supported by the application. The value is returned as a JSON array string. Valid values:
+      // The features supported by the application, returned as a JSON array string. Valid values:
       // - sso: single sign-on.
       // - slo: single logout.
       // - provision: account synchronization.
-      // - api_invoke: API publication. 
+      // - api_invoke: API invocation. 
       // - m2m_client: M2M client capability.
       // - resource_server: API service capability.
       // - other: fallback.
@@ -281,7 +281,7 @@ namespace Models
       shared_ptr<string> instanceId_ {};
       // The URL of the application logo.
       shared_ptr<string> logoUrl_ {};
-      // The ServiceCode of the cloud service that manages the application template.
+      // The service code of the cloud service that manages the application template.
       shared_ptr<string> managedServiceCode_ {};
       // The unique identifier of the resource server.
       shared_ptr<string> resourceServerIdentifier_ {};

@@ -202,9 +202,9 @@ namespace Models
 
 
       protected:
-        // The conditional access license status.
+        // The license status of conditional access.
         shared_ptr<string> conditionalAccessPolicyLicenseStatus_ {};
-        // 一级identity_gateway模块状态，enabled表示已开通，disabled表示未开通。
+        // The license status of the identity security gateway.
         shared_ptr<string> identityGatewayLicenseStatus_ {};
         // The M2M license status.
         shared_ptr<string> m2mApplicationLicenseStatus_ {};
@@ -218,11 +218,11 @@ namespace Models
         shared_ptr<int64_t> pamActiveUserBaseQuota_ {};
         // The additional quota of monthly active users purchased for PAM.
         shared_ptr<int64_t> pamActiveUserPurchasedQuota_ {};
-        // Specifies whether elastic billing for PAM is enabled.
+        // Specifies whether elastic billing is enabled for PAM.
         shared_ptr<bool> pamElasticBillingEnabled_ {};
-        // The Privileged Access Management (PAM) license status.
+        // The license status of Privileged Access Management (PAM).
         shared_ptr<string> pamLicenseStatus_ {};
-        // The number of active users in the subscription plan.
+        // The number of active subscription users.
         shared_ptr<int64_t> prepaidActiveUserNumber_ {};
         // The user quota of the license.
         shared_ptr<int64_t> userQuota_ {};
@@ -364,7 +364,7 @@ namespace Models
 
 
   protected:
-    // The license information.
+    // The returned result.
     shared_ptr<GetInstanceLicenseResponseBody::License> license_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

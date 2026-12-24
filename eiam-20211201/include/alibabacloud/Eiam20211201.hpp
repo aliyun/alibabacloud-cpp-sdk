@@ -3314,9 +3314,9 @@ namespace Eiam20211201
       Models::GetInstanceGlobalizationConfigResponse getInstanceGlobalizationConfig(const Models::GetInstanceGlobalizationConfigRequest &request);
 
       /**
-       * @summary Queries the active license information for an instance.
+       * @summary Queries the active license information of an instance.
        *
-       * @description Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+       * @description Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
        *
        * @param request GetInstanceLicenseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3325,9 +3325,9 @@ namespace Eiam20211201
       Models::GetInstanceLicenseResponse getInstanceLicenseWithOptions(const Models::GetInstanceLicenseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the active license information for an instance.
+       * @summary Queries the active license information of an instance.
        *
-       * @description Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+       * @description Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
        *
        * @param request GetInstanceLicenseRequest
        * @return GetInstanceLicenseResponse
@@ -3802,7 +3802,7 @@ namespace Eiam20211201
       Models::ListApplicationTokensResponse listApplicationTokens(const Models::ListApplicationTokensRequest &request);
 
       /**
-       * @summary Queries the details of one or more EIAM applications by using paging.
+       * @summary Queries the information of one or more EIAM applications by paging.
        *
        * @param request ListApplicationsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3811,7 +3811,7 @@ namespace Eiam20211201
       Models::ListApplicationsResponse listApplicationsWithOptions(const Models::ListApplicationsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of one or more EIAM applications by using paging.
+       * @summary Queries the information of one or more EIAM applications by paging.
        *
        * @param request ListApplicationsRequest
        * @return ListApplicationsResponse

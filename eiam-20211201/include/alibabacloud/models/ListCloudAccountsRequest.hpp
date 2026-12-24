@@ -14,16 +14,22 @@ namespace Models
   class ListCloudAccountsRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ListCloudAccountsRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(CloudAccountHealth, cloudAccountHealth_);
+      DARABONBA_PTR_TO_JSON(CloudAccountNameStartsWith, cloudAccountNameStartsWith_);
       DARABONBA_PTR_TO_JSON(Filter, filter_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
+      DARABONBA_PTR_TO_JSON(PrivilegeStatus, privilegeStatus_);
     };
     friend void from_json(const Darabonba::Json& j, ListCloudAccountsRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(CloudAccountHealth, cloudAccountHealth_);
+      DARABONBA_PTR_FROM_JSON(CloudAccountNameStartsWith, cloudAccountNameStartsWith_);
       DARABONBA_PTR_FROM_JSON(Filter, filter_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
+      DARABONBA_PTR_FROM_JSON(PrivilegeStatus, privilegeStatus_);
     };
     ListCloudAccountsRequest() = default ;
     ListCloudAccountsRequest(const ListCloudAccountsRequest &) = default ;
@@ -85,8 +91,23 @@ namespace Models
       shared_ptr<vector<string>> value_ {};
     };
 
-    virtual bool empty() const override { return this->filter_ == nullptr
-        && this->instanceId_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr; };
+    virtual bool empty() const override { return this->cloudAccountHealth_ == nullptr
+        && this->cloudAccountNameStartsWith_ == nullptr && this->filter_ == nullptr && this->instanceId_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr
+        && this->privilegeStatus_ == nullptr; };
+    // cloudAccountHealth Field Functions 
+    bool hasCloudAccountHealth() const { return this->cloudAccountHealth_ != nullptr;};
+    void deleteCloudAccountHealth() { this->cloudAccountHealth_ = nullptr;};
+    inline string getCloudAccountHealth() const { DARABONBA_PTR_GET_DEFAULT(cloudAccountHealth_, "") };
+    inline ListCloudAccountsRequest& setCloudAccountHealth(string cloudAccountHealth) { DARABONBA_PTR_SET_VALUE(cloudAccountHealth_, cloudAccountHealth) };
+
+
+    // cloudAccountNameStartsWith Field Functions 
+    bool hasCloudAccountNameStartsWith() const { return this->cloudAccountNameStartsWith_ != nullptr;};
+    void deleteCloudAccountNameStartsWith() { this->cloudAccountNameStartsWith_ = nullptr;};
+    inline string getCloudAccountNameStartsWith() const { DARABONBA_PTR_GET_DEFAULT(cloudAccountNameStartsWith_, "") };
+    inline ListCloudAccountsRequest& setCloudAccountNameStartsWith(string cloudAccountNameStartsWith) { DARABONBA_PTR_SET_VALUE(cloudAccountNameStartsWith_, cloudAccountNameStartsWith) };
+
+
     // filter Field Functions 
     bool hasFilter() const { return this->filter_ != nullptr;};
     void deleteFilter() { this->filter_ = nullptr;};
@@ -117,7 +138,18 @@ namespace Models
     inline ListCloudAccountsRequest& setNextToken(string nextToken) { DARABONBA_PTR_SET_VALUE(nextToken_, nextToken) };
 
 
+    // privilegeStatus Field Functions 
+    bool hasPrivilegeStatus() const { return this->privilegeStatus_ != nullptr;};
+    void deletePrivilegeStatus() { this->privilegeStatus_ = nullptr;};
+    inline string getPrivilegeStatus() const { DARABONBA_PTR_GET_DEFAULT(privilegeStatus_, "") };
+    inline ListCloudAccountsRequest& setPrivilegeStatus(string privilegeStatus) { DARABONBA_PTR_SET_VALUE(privilegeStatus_, privilegeStatus) };
+
+
   protected:
+    // The health status of the cloud account. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.
+    shared_ptr<string> cloudAccountHealth_ {};
+    // The prefix of the cloud account name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.
+    shared_ptr<string> cloudAccountNameStartsWith_ {};
     // The filter conditions.
     shared_ptr<vector<ListCloudAccountsRequest::Filter>> filter_ {};
     // The instance ID.
@@ -131,6 +163,8 @@ namespace Models
     // The token that specifies the starting position of the next page.
     // - If this parameter is not specified, the query starts from the first page by default.
     shared_ptr<string> nextToken_ {};
+    // The privilege status. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.
+    shared_ptr<string> privilegeStatus_ {};
   };
 
   } // namespace Models

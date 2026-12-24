@@ -15,17 +15,23 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ListCloudAccountRolesRequest& obj) { 
       DARABONBA_PTR_TO_JSON(CloudAccountId, cloudAccountId_);
+      DARABONBA_PTR_TO_JSON(CloudAccountRoleHealth, cloudAccountRoleHealth_);
+      DARABONBA_PTR_TO_JSON(CloudAccountRoleNameStartsWith, cloudAccountRoleNameStartsWith_);
       DARABONBA_PTR_TO_JSON(Filter, filter_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
+      DARABONBA_PTR_TO_JSON(Status, status_);
     };
     friend void from_json(const Darabonba::Json& j, ListCloudAccountRolesRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CloudAccountId, cloudAccountId_);
+      DARABONBA_PTR_FROM_JSON(CloudAccountRoleHealth, cloudAccountRoleHealth_);
+      DARABONBA_PTR_FROM_JSON(CloudAccountRoleNameStartsWith, cloudAccountRoleNameStartsWith_);
       DARABONBA_PTR_FROM_JSON(Filter, filter_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
+      DARABONBA_PTR_FROM_JSON(Status, status_);
     };
     ListCloudAccountRolesRequest() = default ;
     ListCloudAccountRolesRequest(const ListCloudAccountRolesRequest &) = default ;
@@ -89,12 +95,27 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->cloudAccountId_ == nullptr
-        && this->filter_ == nullptr && this->instanceId_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr; };
+        && this->cloudAccountRoleHealth_ == nullptr && this->cloudAccountRoleNameStartsWith_ == nullptr && this->filter_ == nullptr && this->instanceId_ == nullptr && this->maxResults_ == nullptr
+        && this->nextToken_ == nullptr && this->status_ == nullptr; };
     // cloudAccountId Field Functions 
     bool hasCloudAccountId() const { return this->cloudAccountId_ != nullptr;};
     void deleteCloudAccountId() { this->cloudAccountId_ = nullptr;};
     inline string getCloudAccountId() const { DARABONBA_PTR_GET_DEFAULT(cloudAccountId_, "") };
     inline ListCloudAccountRolesRequest& setCloudAccountId(string cloudAccountId) { DARABONBA_PTR_SET_VALUE(cloudAccountId_, cloudAccountId) };
+
+
+    // cloudAccountRoleHealth Field Functions 
+    bool hasCloudAccountRoleHealth() const { return this->cloudAccountRoleHealth_ != nullptr;};
+    void deleteCloudAccountRoleHealth() { this->cloudAccountRoleHealth_ = nullptr;};
+    inline string getCloudAccountRoleHealth() const { DARABONBA_PTR_GET_DEFAULT(cloudAccountRoleHealth_, "") };
+    inline ListCloudAccountRolesRequest& setCloudAccountRoleHealth(string cloudAccountRoleHealth) { DARABONBA_PTR_SET_VALUE(cloudAccountRoleHealth_, cloudAccountRoleHealth) };
+
+
+    // cloudAccountRoleNameStartsWith Field Functions 
+    bool hasCloudAccountRoleNameStartsWith() const { return this->cloudAccountRoleNameStartsWith_ != nullptr;};
+    void deleteCloudAccountRoleNameStartsWith() { this->cloudAccountRoleNameStartsWith_ = nullptr;};
+    inline string getCloudAccountRoleNameStartsWith() const { DARABONBA_PTR_GET_DEFAULT(cloudAccountRoleNameStartsWith_, "") };
+    inline ListCloudAccountRolesRequest& setCloudAccountRoleNameStartsWith(string cloudAccountRoleNameStartsWith) { DARABONBA_PTR_SET_VALUE(cloudAccountRoleNameStartsWith_, cloudAccountRoleNameStartsWith) };
 
 
     // filter Field Functions 
@@ -127,11 +148,22 @@ namespace Models
     inline ListCloudAccountRolesRequest& setNextToken(string nextToken) { DARABONBA_PTR_SET_VALUE(nextToken_, nextToken) };
 
 
+    // status Field Functions 
+    bool hasStatus() const { return this->status_ != nullptr;};
+    void deleteStatus() { this->status_ = nullptr;};
+    inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+    inline ListCloudAccountRolesRequest& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
   protected:
     // The cloud account ID.
     // 
     // This parameter is required.
     shared_ptr<string> cloudAccountId_ {};
+    // The health status of the cloud role. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.
+    shared_ptr<string> cloudAccountRoleHealth_ {};
+    // The prefix of the cloud role name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.
+    shared_ptr<string> cloudAccountRoleNameStartsWith_ {};
     // The filter conditions.
     shared_ptr<vector<ListCloudAccountRolesRequest::Filter>> filter_ {};
     // The instance ID.
@@ -148,6 +180,8 @@ namespace Models
     // 
     // - If you do not specify this parameter, the query starts from the first page by default.
     shared_ptr<string> nextToken_ {};
+    // The status of the cloud role. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.
+    shared_ptr<string> status_ {};
   };
 
   } // namespace Models

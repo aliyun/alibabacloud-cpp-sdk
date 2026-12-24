@@ -13,6 +13,7 @@ namespace Models
   class ListCloudPermissionTemplatesRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ListCloudPermissionTemplatesRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ApprovalExemptStatus, approvalExemptStatus_);
       DARABONBA_PTR_TO_JSON(CloudAccountId, cloudAccountId_);
       DARABONBA_PTR_TO_JSON(CloudPermissionTemplateNamePrefix, cloudPermissionTemplateNamePrefix_);
       DARABONBA_PTR_TO_JSON(CloudPermissionTemplateSharingMode, cloudPermissionTemplateSharingMode_);
@@ -21,8 +22,10 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
+      DARABONBA_PTR_TO_JSON(Status, status_);
     };
     friend void from_json(const Darabonba::Json& j, ListCloudPermissionTemplatesRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ApprovalExemptStatus, approvalExemptStatus_);
       DARABONBA_PTR_FROM_JSON(CloudAccountId, cloudAccountId_);
       DARABONBA_PTR_FROM_JSON(CloudPermissionTemplateNamePrefix, cloudPermissionTemplateNamePrefix_);
       DARABONBA_PTR_FROM_JSON(CloudPermissionTemplateSharingMode, cloudPermissionTemplateSharingMode_);
@@ -31,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
+      DARABONBA_PTR_FROM_JSON(Status, status_);
     };
     ListCloudPermissionTemplatesRequest() = default ;
     ListCloudPermissionTemplatesRequest(const ListCloudPermissionTemplatesRequest &) = default ;
@@ -43,9 +47,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->cloudAccountId_ == nullptr
-        && this->cloudPermissionTemplateNamePrefix_ == nullptr && this->cloudPermissionTemplateSharingMode_ == nullptr && this->cloudPermissionTemplateUsageType_ == nullptr && this->creatorType_ == nullptr && this->instanceId_ == nullptr
-        && this->maxResults_ == nullptr && this->nextToken_ == nullptr; };
+    virtual bool empty() const override { return this->approvalExemptStatus_ == nullptr
+        && this->cloudAccountId_ == nullptr && this->cloudPermissionTemplateNamePrefix_ == nullptr && this->cloudPermissionTemplateSharingMode_ == nullptr && this->cloudPermissionTemplateUsageType_ == nullptr && this->creatorType_ == nullptr
+        && this->instanceId_ == nullptr && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->status_ == nullptr; };
+    // approvalExemptStatus Field Functions 
+    bool hasApprovalExemptStatus() const { return this->approvalExemptStatus_ != nullptr;};
+    void deleteApprovalExemptStatus() { this->approvalExemptStatus_ = nullptr;};
+    inline string getApprovalExemptStatus() const { DARABONBA_PTR_GET_DEFAULT(approvalExemptStatus_, "") };
+    inline ListCloudPermissionTemplatesRequest& setApprovalExemptStatus(string approvalExemptStatus) { DARABONBA_PTR_SET_VALUE(approvalExemptStatus_, approvalExemptStatus) };
+
+
     // cloudAccountId Field Functions 
     bool hasCloudAccountId() const { return this->cloudAccountId_ != nullptr;};
     void deleteCloudAccountId() { this->cloudAccountId_ = nullptr;};
@@ -102,7 +113,16 @@ namespace Models
     inline ListCloudPermissionTemplatesRequest& setNextToken(string nextToken) { DARABONBA_PTR_SET_VALUE(nextToken_, nextToken) };
 
 
+    // status Field Functions 
+    bool hasStatus() const { return this->status_ != nullptr;};
+    void deleteStatus() { this->status_ = nullptr;};
+    inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
+    inline ListCloudPermissionTemplatesRequest& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
   protected:
+    // The status of the approval exemption configuration. Valid values: enabled and disabled. If this parameter is omitted, this condition is not restricted and intersects with other conditions.
+    shared_ptr<string> approvalExemptStatus_ {};
     // The ID of the cloud account.
     // 
     // This parameter is required.
@@ -123,6 +143,8 @@ namespace Models
     shared_ptr<int64_t> maxResults_ {};
     // The query token. The value is the NextToken parameter value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
+    // The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is omitted, this condition is not restricted and intersects with other conditions.
+    shared_ptr<string> status_ {};
   };
 
   } // namespace Models

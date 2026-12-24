@@ -9806,9 +9806,9 @@ GetInstanceGlobalizationConfigResponse Client::getInstanceGlobalizationConfig(co
 }
 
 /**
- * @summary Queries the active license information for an instance.
+ * @summary Queries the active license information of an instance.
  *
- * @description Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+ * @description Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
  *
  * @param request GetInstanceLicenseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9839,9 +9839,9 @@ GetInstanceLicenseResponse Client::getInstanceLicenseWithOptions(const GetInstan
 }
 
 /**
- * @summary Queries the active license information for an instance.
+ * @summary Queries the active license information of an instance.
  *
- * @description Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
+ * @description Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.
  *
  * @param request GetInstanceLicenseRequest
  * @return GetInstanceLicenseResponse
@@ -11142,7 +11142,7 @@ ListApplicationTokensResponse Client::listApplicationTokens(const ListApplicatio
 }
 
 /**
- * @summary Queries the details of one or more EIAM applications by using paging.
+ * @summary Queries the information of one or more EIAM applications by paging.
  *
  * @param request ListApplicationsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11233,7 +11233,7 @@ ListApplicationsResponse Client::listApplicationsWithOptions(const ListApplicati
 }
 
 /**
- * @summary Queries the details of one or more EIAM applications by using paging.
+ * @summary Queries the information of one or more EIAM applications by paging.
  *
  * @param request ListApplicationsRequest
  * @return ListApplicationsResponse
@@ -12173,6 +12173,14 @@ ListCloudAccountRolesResponse Client::listCloudAccountRolesWithOptions(const Lis
     query["CloudAccountId"] = request.getCloudAccountId();
   }
 
+  if (!!request.hasCloudAccountRoleHealth()) {
+    query["CloudAccountRoleHealth"] = request.getCloudAccountRoleHealth();
+  }
+
+  if (!!request.hasCloudAccountRoleNameStartsWith()) {
+    query["CloudAccountRoleNameStartsWith"] = request.getCloudAccountRoleNameStartsWith();
+  }
+
   if (!!request.hasFilter()) {
     query["Filter"] = request.getFilter();
   }
@@ -12187,6 +12195,10 @@ ListCloudAccountRolesResponse Client::listCloudAccountRolesWithOptions(const Lis
 
   if (!!request.hasNextToken()) {
     query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasStatus()) {
+    query["Status"] = request.getStatus();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -12227,6 +12239,14 @@ ListCloudAccountRolesResponse Client::listCloudAccountRoles(const ListCloudAccou
 ListCloudAccountsResponse Client::listCloudAccountsWithOptions(const ListCloudAccountsRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasCloudAccountHealth()) {
+    query["CloudAccountHealth"] = request.getCloudAccountHealth();
+  }
+
+  if (!!request.hasCloudAccountNameStartsWith()) {
+    query["CloudAccountNameStartsWith"] = request.getCloudAccountNameStartsWith();
+  }
+
   if (!!request.hasFilter()) {
     query["Filter"] = request.getFilter();
   }
@@ -12241,6 +12261,10 @@ ListCloudAccountsResponse Client::listCloudAccountsWithOptions(const ListCloudAc
 
   if (!!request.hasNextToken()) {
     query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasPrivilegeStatus()) {
+    query["PrivilegeStatus"] = request.getPrivilegeStatus();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -12281,6 +12305,10 @@ ListCloudAccountsResponse Client::listCloudAccounts(const ListCloudAccountsReque
 ListCloudPermissionTemplatesResponse Client::listCloudPermissionTemplatesWithOptions(const ListCloudPermissionTemplatesRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasApprovalExemptStatus()) {
+    query["ApprovalExemptStatus"] = request.getApprovalExemptStatus();
+  }
+
   if (!!request.hasCloudAccountId()) {
     query["CloudAccountId"] = request.getCloudAccountId();
   }
@@ -12311,6 +12339,10 @@ ListCloudPermissionTemplatesResponse Client::listCloudPermissionTemplatesWithOpt
 
   if (!!request.hasNextToken()) {
     query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasStatus()) {
+    query["Status"] = request.getStatus();
   }
 
   OpenApiRequest req = OpenApiRequest(json({

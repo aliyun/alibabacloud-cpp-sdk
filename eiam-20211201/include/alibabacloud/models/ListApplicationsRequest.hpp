@@ -232,12 +232,12 @@ namespace Models
     shared_ptr<string> applicationIdentityType_ {};
     // The application IDs.
     shared_ptr<vector<string>> applicationIds_ {};
-    // The application name. Only left-side fuzzy matching is supported.
+    // The application name. Only left fuzzy matching is supported.
     shared_ptr<string> applicationName_ {};
     // The application template ID.
     shared_ptr<string> applicationTemplateId_ {};
     // The application access authorization type. Valid values:
-    // - authorize_required: Explicit authorization is required for access.
+    // - authorize_required: Explicit authorization is required.
     // - default_all: All members have access permissions by default.
     shared_ptr<string> authorizationType_ {};
     // The extended fields.
@@ -248,7 +248,7 @@ namespace Models
     shared_ptr<string> instanceId_ {};
     // Specifies whether the M2M client identity is enabled.
     shared_ptr<string> m2MClientStatus_ {};
-    // The ServiceCode of the cloud service that manages the application template.
+    // The service code of the cloud service that manages the application template.
     shared_ptr<string> managedServiceCode_ {};
     // The page number.
     shared_ptr<int64_t> pageNumber_ {};
@@ -258,7 +258,7 @@ namespace Models
     shared_ptr<string> resourceServerStatus_ {};
     // Specifies whether the application template is managed by a cloud service.
     shared_ptr<bool> serviceManaged_ {};
-    // The SSO type search condition. Multiple types can be separated by commas (example: oauth2/m2m,oidc+oauth2/m2m).
+    // The SSO type search condition. Multiple types can be separated by commas (,). Example: oauth2/m2m,oidc+oauth2/m2m.
     shared_ptr<string> ssoType_ {};
     // The application status. Valid values:
     // - enabled: Enabled.
