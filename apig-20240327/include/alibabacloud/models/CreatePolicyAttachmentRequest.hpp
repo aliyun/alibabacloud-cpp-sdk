@@ -84,12 +84,8 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> attachResourceType_ {};
     // The environment ID.
-    // 
-    // This parameter is required.
     shared_ptr<string> environmentId_ {};
     // The gateway instance ID.
-    // 
-    // This parameter is required.
     shared_ptr<string> gatewayId_ {};
     // The policy ID.
     // 
