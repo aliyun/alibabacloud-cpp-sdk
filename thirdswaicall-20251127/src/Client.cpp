@@ -82,6 +82,10 @@ CreateCallOutboundInstantResponse Client::createCallOutboundInstantWithOptions(c
     body["EncryptCall"] = request.getEncryptCall();
   }
 
+  if (!!request.hasOutBizId()) {
+    body["OutBizId"] = request.getOutBizId();
+  }
+
   if (!!request.hasPromptVariables()) {
     body["PromptVariables"] = request.getPromptVariables();
   }

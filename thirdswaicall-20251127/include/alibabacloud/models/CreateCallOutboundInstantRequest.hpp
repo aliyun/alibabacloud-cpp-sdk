@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CustomerLineCode, customerLineCode_);
       DARABONBA_PTR_TO_JSON(CustomerName, customerName_);
       DARABONBA_PTR_TO_JSON(EncryptCall, encryptCall_);
+      DARABONBA_PTR_TO_JSON(OutBizId, outBizId_);
       DARABONBA_PTR_TO_JSON(PromptVariables, promptVariables_);
       DARABONBA_PTR_TO_JSON(TaskId, taskId_);
     };
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CustomerLineCode, customerLineCode_);
       DARABONBA_PTR_FROM_JSON(CustomerName, customerName_);
       DARABONBA_PTR_FROM_JSON(EncryptCall, encryptCall_);
+      DARABONBA_PTR_FROM_JSON(OutBizId, outBizId_);
       DARABONBA_PTR_FROM_JSON(PromptVariables, promptVariables_);
       DARABONBA_PTR_FROM_JSON(TaskId, taskId_);
     };
@@ -49,7 +51,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->calledNumber_ == nullptr
         && this->callerNumber_ == nullptr && this->callerUacAccountId_ == nullptr && this->currentWorkspaceCode_ == nullptr && this->currentWorkspaceId_ == nullptr && this->customerLineCode_ == nullptr
-        && this->customerName_ == nullptr && this->encryptCall_ == nullptr && this->promptVariables_ == nullptr && this->taskId_ == nullptr; };
+        && this->customerName_ == nullptr && this->encryptCall_ == nullptr && this->outBizId_ == nullptr && this->promptVariables_ == nullptr && this->taskId_ == nullptr; };
     // calledNumber Field Functions 
     bool hasCalledNumber() const { return this->calledNumber_ != nullptr;};
     void deleteCalledNumber() { this->calledNumber_ = nullptr;};
@@ -106,6 +108,13 @@ namespace Models
     inline CreateCallOutboundInstantRequest& setEncryptCall(bool encryptCall) { DARABONBA_PTR_SET_VALUE(encryptCall_, encryptCall) };
 
 
+    // outBizId Field Functions 
+    bool hasOutBizId() const { return this->outBizId_ != nullptr;};
+    void deleteOutBizId() { this->outBizId_ = nullptr;};
+    inline string getOutBizId() const { DARABONBA_PTR_GET_DEFAULT(outBizId_, "") };
+    inline CreateCallOutboundInstantRequest& setOutBizId(string outBizId) { DARABONBA_PTR_SET_VALUE(outBizId_, outBizId) };
+
+
     // promptVariables Field Functions 
     bool hasPromptVariables() const { return this->promptVariables_ != nullptr;};
     void deletePromptVariables() { this->promptVariables_ = nullptr;};
@@ -129,6 +138,7 @@ namespace Models
     shared_ptr<string> customerLineCode_ {};
     shared_ptr<string> customerName_ {};
     shared_ptr<bool> encryptCall_ {};
+    shared_ptr<string> outBizId_ {};
     shared_ptr<string> promptVariables_ {};
     shared_ptr<int64_t> taskId_ {};
   };

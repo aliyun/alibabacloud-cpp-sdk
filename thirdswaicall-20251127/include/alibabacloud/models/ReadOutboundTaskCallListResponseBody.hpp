@@ -74,6 +74,8 @@ namespace Models
         DARABONBA_PTR_TO_JSON(RecordUrl, recordUrl_);
         DARABONBA_PTR_TO_JSON(Remark, remark_);
         DARABONBA_PTR_TO_JSON(RetryCount, retryCount_);
+        DARABONBA_PTR_TO_JSON(Robot, robot_);
+        DARABONBA_PTR_TO_JSON(RobotReason, robotReason_);
         DARABONBA_PTR_TO_JSON(SceneId, sceneId_);
         DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(StructuredLabelTags, structuredLabelTags_);
@@ -107,6 +109,8 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(RecordUrl, recordUrl_);
         DARABONBA_PTR_FROM_JSON(Remark, remark_);
         DARABONBA_PTR_FROM_JSON(RetryCount, retryCount_);
+        DARABONBA_PTR_FROM_JSON(Robot, robot_);
+        DARABONBA_PTR_FROM_JSON(RobotReason, robotReason_);
         DARABONBA_PTR_FROM_JSON(SceneId, sceneId_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(StructuredLabelTags, structuredLabelTags_);
@@ -238,8 +242,9 @@ namespace Models
         && this->customerName_ == nullptr && this->customerPhone_ == nullptr && this->dialogueList_ == nullptr && this->displayStatus_ == nullptr && this->duration_ == nullptr
         && this->durationText_ == nullptr && this->extInfo_ == nullptr && this->gmtCreate_ == nullptr && this->gmtModified_ == nullptr && this->hangupDirection_ == nullptr
         && this->id_ == nullptr && this->instanceId_ == nullptr && this->labelTags_ == nullptr && this->recordDetailReady_ == nullptr && this->recordUrl_ == nullptr
-        && this->remark_ == nullptr && this->retryCount_ == nullptr && this->sceneId_ == nullptr && this->status_ == nullptr && this->structuredLabelTags_ == nullptr
-        && this->taskId_ == nullptr && this->tenantId_ == nullptr && this->ttsVoiceCode_ == nullptr && this->ttsVoiceDesc_ == nullptr && this->userId_ == nullptr; };
+        && this->remark_ == nullptr && this->retryCount_ == nullptr && this->robot_ == nullptr && this->robotReason_ == nullptr && this->sceneId_ == nullptr
+        && this->status_ == nullptr && this->structuredLabelTags_ == nullptr && this->taskId_ == nullptr && this->tenantId_ == nullptr && this->ttsVoiceCode_ == nullptr
+        && this->ttsVoiceDesc_ == nullptr && this->userId_ == nullptr; };
       // billingDuration Field Functions 
       bool hasBillingDuration() const { return this->billingDuration_ != nullptr;};
       void deleteBillingDuration() { this->billingDuration_ = nullptr;};
@@ -405,6 +410,20 @@ namespace Models
       inline Records& setRetryCount(int32_t retryCount) { DARABONBA_PTR_SET_VALUE(retryCount_, retryCount) };
 
 
+      // robot Field Functions 
+      bool hasRobot() const { return this->robot_ != nullptr;};
+      void deleteRobot() { this->robot_ = nullptr;};
+      inline bool getRobot() const { DARABONBA_PTR_GET_DEFAULT(robot_, false) };
+      inline Records& setRobot(bool robot) { DARABONBA_PTR_SET_VALUE(robot_, robot) };
+
+
+      // robotReason Field Functions 
+      bool hasRobotReason() const { return this->robotReason_ != nullptr;};
+      void deleteRobotReason() { this->robotReason_ = nullptr;};
+      inline string getRobotReason() const { DARABONBA_PTR_GET_DEFAULT(robotReason_, "") };
+      inline Records& setRobotReason(string robotReason) { DARABONBA_PTR_SET_VALUE(robotReason_, robotReason) };
+
+
       // sceneId Field Functions 
       bool hasSceneId() const { return this->sceneId_ != nullptr;};
       void deleteSceneId() { this->sceneId_ = nullptr;};
@@ -487,6 +506,8 @@ namespace Models
       shared_ptr<string> recordUrl_ {};
       shared_ptr<string> remark_ {};
       shared_ptr<int32_t> retryCount_ {};
+      shared_ptr<bool> robot_ {};
+      shared_ptr<string> robotReason_ {};
       shared_ptr<string> sceneId_ {};
       shared_ptr<string> status_ {};
       shared_ptr<vector<Records::StructuredLabelTags>> structuredLabelTags_ {};
