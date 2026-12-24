@@ -87,11 +87,11 @@ namespace Models
 
 
     protected:
-      // The business error code for the client to identify the failure type.
+      // The business error code used by the client to identify the failure type.
       Darabonba::Json code_ {};
       // The descriptive text of the business error.
       shared_ptr<string> message_ {};
-      // The business request correlation ID of the failed call, used for troubleshooting.
+      // The business request correlation ID of the failed call, used to troubleshoot the issue.
       shared_ptr<string> requestId_ {};
     };
 
@@ -219,11 +219,11 @@ namespace Models
 
 
           protected:
-            // The optional additional item content.
+            // The content of the optional additional item.
             Darabonba::Json content_ {};
-            // The optional additional item correlation identifier.
+            // The correlation ID of the optional additional item.
             shared_ptr<string> sourceSeq_ {};
-            // The optional additional item type.
+            // The type of the optional additional item.
             shared_ptr<string> type_ {};
           };
 
@@ -273,9 +273,9 @@ namespace Models
           shared_ptr<string> barTitle_ {};
           // The metadata content.
           Darabonba::Json content_ {};
-          // The optional additional list in compatible responses.
+          // The optional additional list in the compatibility response.
           shared_ptr<vector<MetaData::MultiLoad>> multiLoad_ {};
-          // The optional message correlation identifier.
+          // The optional message correlation ID.
           shared_ptr<string> sourceSeq_ {};
           // The metadata type.
           shared_ptr<string> type_ {};
@@ -318,7 +318,7 @@ namespace Models
       protected:
         // The text or content of the corresponding message type.
         Darabonba::Json content_ {};
-        // The extension metadata associated with this message.
+        // The extended metadata associated with this message.
         shared_ptr<Messages::MetaData> metaData_ {};
         // The message type.
         shared_ptr<string> mimeType_ {};
@@ -410,15 +410,15 @@ namespace Models
 
 
         protected:
-          // The original content block index.
+          // The index of the original content block.
           shared_ptr<int32_t> contentIndex_ {};
-          // The resource file name.
+          // The name of the resource file.
           shared_ptr<string> fileName_ {};
-          // The resource ID after transfer.
+          // The ID of the transferred resource.
           shared_ptr<string> resourceId_ {};
           // The input resource type.
           shared_ptr<string> type_ {};
-          // The resource URL after transfer.
+          // The URL of the transferred resource.
           shared_ptr<string> url_ {};
         };
 
@@ -433,7 +433,7 @@ namespace Models
 
 
       protected:
-        // The transfer results of the input resources for the current round.
+        // The transfer results of the input resources for this round.
         shared_ptr<vector<ExtraInfo::InputResources>> inputResources_ {};
       };
 
@@ -469,7 +469,7 @@ namespace Models
     protected:
       // The optional business debug information.
       Darabonba::Json debug_ {};
-      // The business extension information, which may include inputResources.
+      // The business extended information, which may include inputResources.
       shared_ptr<Data::ExtraInfo> extraInfo_ {};
       // The list of messages returned in this business response or the current streaming response frame.
       shared_ptr<vector<Data::Messages>> messages_ {};
@@ -522,9 +522,9 @@ namespace Models
 
 
     protected:
-      // The same as the business request ID when present.
+      // The business request ID, which is the same as the original request ID when present.
       shared_ptr<string> requestId_ {};
-      // The business response frame identifier.
+      // The business response frame ID.
       shared_ptr<int64_t> responseId_ {};
       // The session ID.
       shared_ptr<string> sessionId_ {};
@@ -608,13 +608,13 @@ namespace Models
       shared_ptr<string> code_ {};
       // The encoded audio data.
       shared_ptr<string> data_ {};
-      // Indicates whether it is the last audio frame.
+      // Indicates whether this is the last audio frame.
       shared_ptr<bool> last_ {};
       // The error description.
       shared_ptr<string> message_ {};
       // The business request correlation ID.
       shared_ptr<string> requestId_ {};
-      // The audio or error frame type.
+      // The type of the audio or error frame.
       shared_ptr<string> type_ {};
     };
 
@@ -664,15 +664,15 @@ namespace Models
 
 
   protected:
-    // The optional list of audio frames in the response. It can be empty or omitted when no audio is present.
+    // The optional list of audio frames in the response. This list can be empty or omitted when no audio is present.
     shared_ptr<vector<MedicalModelInferenceResponseBody::AudioFrames>> audioFrames_ {};
-    // The information used to associate response frames with the original business request and session.
+    // The information used to associate the response frame with the original business request and session.
     shared_ptr<MedicalModelInferenceResponseBody::Communication> communication_ {};
-    // The business data returned in this response, including messages and optional extension information.
+    // The business data returned in this response, including messages and optional extended information.
     shared_ptr<MedicalModelInferenceResponseBody::Data> data_ {};
     // The error details returned when a business call fails.
     shared_ptr<MedicalModelInferenceResponseBody::Error> error_ {};
-    // The optional business request correlation ID. For the POP request ID, see x-acs-request-id.
+    // The optional business request correlation ID. For the POP request ID, refer to x-acs-request-id.
     shared_ptr<string> requestId_ {};
   };
 

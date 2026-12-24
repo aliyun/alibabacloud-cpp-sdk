@@ -90,15 +90,15 @@ namespace Models
 
 
     protected:
-      // Optional. For medical Q&A that supports deep thinking, set to the string "true" to enable it or "false" to disable it.
+      // The deep thinking switch. The value is a string.
       shared_ptr<string> deepthink_ {};
-      // Required. Set to med_qa for medical Q&A. Set to medical_report for physical examination report interpretation. You must have activated this capability and submitted a text question and a PDF file in the current turn.
+      // Required. The type of medical service. Set to med_qa for medical Q&A, and medical_report for single-turn PDF health report interpretation.
       // 
       // This parameter is required.
       shared_ptr<string> directAgent_ {};
-      // Optional. After you activate voice output, set to true to read the response aloud. Set to false or omit this parameter to skip audio requests.
+      // The HTTP audio output switch.
       shared_ptr<bool> outputAudio_ {};
-      // Explicitly specify a JSON Boolean value. Set to false to return a complete JSON response or true to return an SSE stream. If omitted, the service returns an SSE stream if the received Accept header includes text/event-stream or X-DashScope-SSE is set to enable. Otherwise, it returns a complete JSON response.
+      // Specifies whether to return an SSE stream. A value of true selects SSE, and false selects complete JSON. Explicit values take precedence. If omitted, you can select SSE by using the Accept: text/event-stream header. We recommend that you explicitly specify this parameter.
       shared_ptr<bool> responseStreaming_ {};
     };
 
@@ -161,11 +161,11 @@ namespace Models
 
 
       protected:
-        // Required. For medical Q&A, you can specify a text or image-text content block. For report interpretation, use an array and provide both a non-empty text block and a file block with type set to file_url. Specify the PDF URL in fileUrl.url.
+        // The text or image-text content block. For medical Q&A, you can pass text or image-text content blocks. For report interpretation, you must pass an array of content blocks that includes both non-empty text and at least one file_url. Images are not supported.
         // 
         // This parameter is required.
         Darabonba::Json content_ {};
-        // Required. Set to user for the current message. For historical messages, set to user or assistant in conversational order.
+        // The sender of the message.
         // 
         // This parameter is required.
         shared_ptr<string> role_ {};
@@ -182,7 +182,7 @@ namespace Models
 
 
     protected:
-      // Required. Provide a non-empty array of messages in conversational order. Each item must include role and content. The last message must be the user message for the current turn.
+      // The list of messages arranged in conversation order.
       // 
       // This parameter is required.
       shared_ptr<vector<Data::Messages>> messages_ {};
@@ -273,13 +273,13 @@ namespace Models
 
 
       protected:
-        // Optional string. The value can be up to 256 UTF-16 code units in length. For media requests, the value must be non-empty and cannot contain control characters.
+        // The device ID on the customer side.
         shared_ptr<string> deviceId_ {};
-        // Optional. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.
+        // The business user ID in the customer application.
         shared_ptr<string> userId_ {};
-        // Optional string. If omitted, no default value is added.
+        // The user IP address declared by the customer.
         shared_ptr<string> userIp_ {};
-        // Optional string. If omitted, no default value is added.
+        // The username on the customer side.
         shared_ptr<string> userName_ {};
       };
 
@@ -330,23 +330,23 @@ namespace Models
 
 
     protected:
-      // Conditionally required. You can omit this parameter if the credential is bound to a fixed application. If you specify this parameter, the value must match the bound value. This parameter is required if the credential is not bound to an application. If the credential restricts available applications, specify an authorized application ID. Otherwise, you can customize the name. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.
+      // The business application ID, such as my-app. This parameter is required for standard OpenAPI calls. You can omit it only when the service provider has configured a fixed application binding and allows omission. The value must comply with the binding and authorization. This value is not issued by the activation API.
       shared_ptr<string> appId_ {};
-      // Optional string. If omitted, no default value is added and the parameter is passed as is. It is not used for authentication.
+      // The optional business scenario tag.
       shared_ptr<string> appScene_ {};
-      // Required. GATEWAY indicates that the service manages the history. CLIENT indicates that you provide the history. Ensure session persistence by keeping the value consistent within the same session.
+      // Required for each request. Valid values: CLIENT and GATEWAY. When using medical_report, we recommend using a new sessionId and specifying CLIENT to pass only the current question and PDF. For follow-up conversations in med_qa, the history owner must remain unchanged.
       // 
       // This parameter is required.
       shared_ptr<string> historyOwner_ {};
-      // Required. Use the same value as the X-Request-Id request header. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed. The value cannot start with gw-ingress-.
+      // The business request ID for each request. The value must match the regular expression [A-Za-z0-9._-]{1,128} and cannot start with gw-ingress-. If X-Request-Id is also passed, it must be consistent with the body. For troubleshooting, refer to the x-acs-request-id response header.
       // 
       // This parameter is required.
       shared_ptr<string> requestId_ {};
-      // Required. Generate the value for the first call and reuse it for subsequent calls in the same session. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed.
+      // The session ID. The value must match the regular expression [A-Za-z0-9._-]{1,128}. For follow-up conversations, keep the account, application, user ID (communication.userInfo.userId), and session ID consistent. For anonymous calls, assign different session IDs to different end users.
       // 
       // This parameter is required.
       shared_ptr<string> sessionId_ {};
-      // Optional object. If omitted, the user identity remains anonymous. If explicitly provided, it is validated against the credential rules.
+      // The business user and device information provided by the customer.
       shared_ptr<Communication::UserInfo> userInfo_ {};
     };
 
@@ -380,15 +380,15 @@ namespace Models
 
 
   protected:
-    // Required. Specify requestId, sessionId, and historyOwner. If the credential is not bound to a fixed application, you must also specify appId.
+    // The correlation ID, session ID, and application identity information for the current request.
     // 
     // This parameter is required.
     shared_ptr<MedicalAgentChatRequest::Communication> communication_ {};
-    // Required. Pass an object that contains messages.
+    // The business data that carries the messages for the current request.
     // 
     // This parameter is required.
     shared_ptr<MedicalAgentChatRequest::Data> data_ {};
-    // Required. Specify directAgent. Explicitly specify the Boolean value for responseStreaming.
+    // The medical service parameters.
     // 
     // This parameter is required.
     shared_ptr<MedicalAgentChatRequest::Params> params_ {};
