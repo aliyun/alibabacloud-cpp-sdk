@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CaEnabled, caEnabled_);
       DARABONBA_PTR_TO_JSON(Certificates, certificates_);
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_TO_JSON(ConnectTimeout, connectTimeout_);
       DARABONBA_PTR_TO_JSON(DefaultActions, defaultActions_);
       DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(GzipEnabled, gzipEnabled_);
@@ -35,6 +36,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CaEnabled, caEnabled_);
       DARABONBA_PTR_FROM_JSON(Certificates, certificates_);
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_FROM_JSON(ConnectTimeout, connectTimeout_);
       DARABONBA_PTR_FROM_JSON(DefaultActions, defaultActions_);
       DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(GzipEnabled, gzipEnabled_);
@@ -579,9 +581,9 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->caCertificates_ == nullptr
-        && this->caEnabled_ == nullptr && this->certificates_ == nullptr && this->clientToken_ == nullptr && this->defaultActions_ == nullptr && this->dryRun_ == nullptr
-        && this->gzipEnabled_ == nullptr && this->http2Enabled_ == nullptr && this->idleTimeout_ == nullptr && this->listenerDescription_ == nullptr && this->listenerId_ == nullptr
-        && this->quicConfig_ == nullptr && this->requestTimeout_ == nullptr && this->securityPolicyId_ == nullptr && this->XForwardedForConfig_ == nullptr; };
+        && this->caEnabled_ == nullptr && this->certificates_ == nullptr && this->clientToken_ == nullptr && this->connectTimeout_ == nullptr && this->defaultActions_ == nullptr
+        && this->dryRun_ == nullptr && this->gzipEnabled_ == nullptr && this->http2Enabled_ == nullptr && this->idleTimeout_ == nullptr && this->listenerDescription_ == nullptr
+        && this->listenerId_ == nullptr && this->quicConfig_ == nullptr && this->requestTimeout_ == nullptr && this->securityPolicyId_ == nullptr && this->XForwardedForConfig_ == nullptr; };
     // caCertificates Field Functions 
     bool hasCaCertificates() const { return this->caCertificates_ != nullptr;};
     void deleteCaCertificates() { this->caCertificates_ = nullptr;};
@@ -612,6 +614,13 @@ namespace Models
     void deleteClientToken() { this->clientToken_ = nullptr;};
     inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
     inline UpdateListenerAttributeRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
+    // connectTimeout Field Functions 
+    bool hasConnectTimeout() const { return this->connectTimeout_ != nullptr;};
+    void deleteConnectTimeout() { this->connectTimeout_ = nullptr;};
+    inline int32_t getConnectTimeout() const { DARABONBA_PTR_GET_DEFAULT(connectTimeout_, 0) };
+    inline UpdateListenerAttributeRequest& setConnectTimeout(int32_t connectTimeout) { DARABONBA_PTR_SET_VALUE(connectTimeout_, connectTimeout) };
 
 
     // defaultActions Field Functions 
@@ -712,6 +721,7 @@ namespace Models
     // 
     // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
     shared_ptr<string> clientToken_ {};
+    shared_ptr<int32_t> connectTimeout_ {};
     // The list of default rule actions.
     shared_ptr<vector<UpdateListenerAttributeRequest::DefaultActions>> defaultActions_ {};
     // Specifies whether to perform a dry run. Valid values:

@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateServerGroupRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(ConnectionDrainConfig, connectionDrainConfig_);
+      DARABONBA_PTR_TO_JSON(ConnectionSettings, connectionSettings_);
       DARABONBA_PTR_TO_JSON(CrossZoneEnabled, crossZoneEnabled_);
       DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(HealthCheckConfig, healthCheckConfig_);
@@ -37,6 +38,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, CreateServerGroupRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(ConnectionDrainConfig, connectionDrainConfig_);
+      DARABONBA_PTR_FROM_JSON(ConnectionSettings, connectionSettings_);
       DARABONBA_PTR_FROM_JSON(CrossZoneEnabled, crossZoneEnabled_);
       DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(HealthCheckConfig, healthCheckConfig_);
@@ -522,6 +524,48 @@ namespace Models
       shared_ptr<int32_t> unhealthyThreshold_ {};
     };
 
+    class ConnectionSettings : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const ConnectionSettings& obj) { 
+        DARABONBA_PTR_TO_JSON(Key, key_);
+        DARABONBA_PTR_TO_JSON(Value, value_);
+      };
+      friend void from_json(const Darabonba::Json& j, ConnectionSettings& obj) { 
+        DARABONBA_PTR_FROM_JSON(Key, key_);
+        DARABONBA_PTR_FROM_JSON(Value, value_);
+      };
+      ConnectionSettings() = default ;
+      ConnectionSettings(const ConnectionSettings &) = default ;
+      ConnectionSettings(ConnectionSettings &&) = default ;
+      ConnectionSettings(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~ConnectionSettings() = default ;
+      ConnectionSettings& operator=(const ConnectionSettings &) = default ;
+      ConnectionSettings& operator=(ConnectionSettings &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->key_ == nullptr
+        && this->value_ == nullptr; };
+      // key Field Functions 
+      bool hasKey() const { return this->key_ != nullptr;};
+      void deleteKey() { this->key_ = nullptr;};
+      inline string getKey() const { DARABONBA_PTR_GET_DEFAULT(key_, "") };
+      inline ConnectionSettings& setKey(string key) { DARABONBA_PTR_SET_VALUE(key_, key) };
+
+
+      // value Field Functions 
+      bool hasValue() const { return this->value_ != nullptr;};
+      void deleteValue() { this->value_ = nullptr;};
+      inline string getValue() const { DARABONBA_PTR_GET_DEFAULT(value_, "") };
+      inline ConnectionSettings& setValue(string value) { DARABONBA_PTR_SET_VALUE(value_, value) };
+
+
+    protected:
+      shared_ptr<string> key_ {};
+      shared_ptr<string> value_ {};
+    };
+
     class ConnectionDrainConfig : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const ConnectionDrainConfig& obj) { 
@@ -574,10 +618,10 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->clientToken_ == nullptr
-        && this->connectionDrainConfig_ == nullptr && this->crossZoneEnabled_ == nullptr && this->dryRun_ == nullptr && this->healthCheckConfig_ == nullptr && this->ipVersionAffinityMode_ == nullptr
-        && this->ipv6Enabled_ == nullptr && this->protocol_ == nullptr && this->resourceGroupId_ == nullptr && this->scheduler_ == nullptr && this->serverGroupName_ == nullptr
-        && this->serverGroupType_ == nullptr && this->serviceName_ == nullptr && this->slowStartConfig_ == nullptr && this->stickySessionConfig_ == nullptr && this->tag_ == nullptr
-        && this->uchConfig_ == nullptr && this->upstreamKeepaliveEnabled_ == nullptr && this->vpcId_ == nullptr; };
+        && this->connectionDrainConfig_ == nullptr && this->connectionSettings_ == nullptr && this->crossZoneEnabled_ == nullptr && this->dryRun_ == nullptr && this->healthCheckConfig_ == nullptr
+        && this->ipVersionAffinityMode_ == nullptr && this->ipv6Enabled_ == nullptr && this->protocol_ == nullptr && this->resourceGroupId_ == nullptr && this->scheduler_ == nullptr
+        && this->serverGroupName_ == nullptr && this->serverGroupType_ == nullptr && this->serviceName_ == nullptr && this->slowStartConfig_ == nullptr && this->stickySessionConfig_ == nullptr
+        && this->tag_ == nullptr && this->uchConfig_ == nullptr && this->upstreamKeepaliveEnabled_ == nullptr && this->vpcId_ == nullptr; };
     // clientToken Field Functions 
     bool hasClientToken() const { return this->clientToken_ != nullptr;};
     void deleteClientToken() { this->clientToken_ = nullptr;};
@@ -592,6 +636,15 @@ namespace Models
     inline CreateServerGroupRequest::ConnectionDrainConfig getConnectionDrainConfig() { DARABONBA_PTR_GET(connectionDrainConfig_, CreateServerGroupRequest::ConnectionDrainConfig) };
     inline CreateServerGroupRequest& setConnectionDrainConfig(const CreateServerGroupRequest::ConnectionDrainConfig & connectionDrainConfig) { DARABONBA_PTR_SET_VALUE(connectionDrainConfig_, connectionDrainConfig) };
     inline CreateServerGroupRequest& setConnectionDrainConfig(CreateServerGroupRequest::ConnectionDrainConfig && connectionDrainConfig) { DARABONBA_PTR_SET_RVALUE(connectionDrainConfig_, connectionDrainConfig) };
+
+
+    // connectionSettings Field Functions 
+    bool hasConnectionSettings() const { return this->connectionSettings_ != nullptr;};
+    void deleteConnectionSettings() { this->connectionSettings_ = nullptr;};
+    inline const vector<CreateServerGroupRequest::ConnectionSettings> & getConnectionSettings() const { DARABONBA_PTR_GET_CONST(connectionSettings_, vector<CreateServerGroupRequest::ConnectionSettings>) };
+    inline vector<CreateServerGroupRequest::ConnectionSettings> getConnectionSettings() { DARABONBA_PTR_GET(connectionSettings_, vector<CreateServerGroupRequest::ConnectionSettings>) };
+    inline CreateServerGroupRequest& setConnectionSettings(const vector<CreateServerGroupRequest::ConnectionSettings> & connectionSettings) { DARABONBA_PTR_SET_VALUE(connectionSettings_, connectionSettings) };
+    inline CreateServerGroupRequest& setConnectionSettings(vector<CreateServerGroupRequest::ConnectionSettings> && connectionSettings) { DARABONBA_PTR_SET_RVALUE(connectionSettings_, connectionSettings) };
 
 
     // crossZoneEnabled Field Functions 
@@ -738,6 +791,7 @@ namespace Models
     // > - Basic Edition instances do not support graceful connection break. Only Standard Edition and WAF-enhanced Edition instances support this feature.
     // > - Server type and IP type server groups support graceful connection break. Function Compute type server groups do not support this feature.
     shared_ptr<CreateServerGroupRequest::ConnectionDrainConfig> connectionDrainConfig_ {};
+    shared_ptr<vector<CreateServerGroupRequest::ConnectionSettings>> connectionSettings_ {};
     // Specifies whether to enable cross-zone load balancing for the server group. Valid values:
     // 
     // - **true**: enables cross-zone load balancing (default).

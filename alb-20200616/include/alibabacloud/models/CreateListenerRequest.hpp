@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CaEnabled, caEnabled_);
       DARABONBA_PTR_TO_JSON(Certificates, certificates_);
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_TO_JSON(ConnectTimeout, connectTimeout_);
       DARABONBA_PTR_TO_JSON(DefaultActions, defaultActions_);
       DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(GzipEnabled, gzipEnabled_);
@@ -38,6 +39,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CaEnabled, caEnabled_);
       DARABONBA_PTR_FROM_JSON(Certificates, certificates_);
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
+      DARABONBA_PTR_FROM_JSON(ConnectTimeout, connectTimeout_);
       DARABONBA_PTR_FROM_JSON(DefaultActions, defaultActions_);
       DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(GzipEnabled, gzipEnabled_);
@@ -240,59 +242,50 @@ namespace Models
 
 
     protected:
-      // The custom header name. This parameter takes effect only when **XForwardedForClientCertClientVerifyEnabled** is set to **true**.
-      // 
-      // The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
+      // The custom header name. This parameter takes effect only when **XForwardedForClientCertClientVerifyEnabled** is set to **true**. The value must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
       // 
       // > This parameter is supported only by HTTPS listeners.
       shared_ptr<string> XForwardedForClientCertClientVerifyAlias_ {};
-      // Specifies whether to use the `X-Forwarded-Clientcert-clientverify` header to obtain the verification result of the client certificate that is used to access the load balancing instance. Valid values:
+      // Specifies whether to use the `X-Forwarded-Clientcert-clientverify` header field to obtain the verification result of the client certificate that accesses the load balancing instance. Valid values:
       // 
       // - **true**: yes.
       // - **false** (default): no.
       // 
       // > This parameter is supported only by HTTPS listeners.
       shared_ptr<bool> XForwardedForClientCertClientVerifyEnabled_ {};
-      // The custom header name. This parameter takes effect only when **XForwardedForClientCertFingerprintEnabled** is set to **true**.
-      // 
-      // The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
+      // The custom header name. This parameter takes effect only when **XForwardedForClientCertFingerprintEnabled** is set to **true**. The value must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
       // 
       // > This parameter is supported only by HTTPS listeners.
       shared_ptr<string> XForwardedForClientCertFingerprintAlias_ {};
-      // Specifies whether to use the `X-Forwarded-Clientcert-fingerprint` header to obtain the fingerprint of the client certificate that is used to access the load balancing instance. Valid values:
+      // Specifies whether to use the `X-Forwarded-Clientcert-fingerprint` header field to obtain the fingerprint of the client certificate that accesses the load balancing instance. Valid values:
       // 
       // - **true**: yes.
       // - **false** (default): no.
       // 
       // > This parameter is supported only by HTTPS listeners.
       shared_ptr<bool> XForwardedForClientCertFingerprintEnabled_ {};
-      // The custom header name. This parameter takes effect only when **XForwardedForClientCertIssuerDNEnabled** is set to **true**.
-      // 
-      // The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
+      // The custom header name. This parameter takes effect only when **XForwardedForClientCertIssuerDNEnabled** is set to **true**. The value must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
       // 
       // > This parameter is supported only by HTTPS listeners.
       shared_ptr<string> XForwardedForClientCertIssuerDNAlias_ {};
-      // Specifies whether to use the `X-Forwarded-Clientcert-issuerdn` header to obtain the issuer information of the client certificate that is used to access the load balancing instance. Valid values:
+      // Specifies whether to use the `X-Forwarded-Clientcert-issuerdn` header field to obtain the issuer information of the client certificate that accesses the load balancing instance. Valid values:
       // 
       // - **true**: yes.
       // - **false** (default): no.
       // 
       // > This parameter is supported only by HTTPS listeners.
       shared_ptr<bool> XForwardedForClientCertIssuerDNEnabled_ {};
-      // The custom header name. This parameter takes effect only when **XForwardedForClientCertSubjectDNEnabled** is set to **true**.
-      // 
-      // The name must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
+      // The custom header name. This parameter takes effect only when **XForwardedForClientCertSubjectDNEnabled** is set to **true**. The value must be 1 to 40 characters in length, and can contain lowercase letters, hyphens (-), underscores (_), and digits.
       // 
       // > This parameter is supported only by HTTPS listeners.
       shared_ptr<string> XForwardedForClientCertSubjectDNAlias_ {};
-      // Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header to obtain the subject information of the client certificate that is used to access the load balancing instance. Valid values:
-      // 
+      // Specifies whether to use the `X-Forwarded-Clientcert-subjectdn` header field to obtain the subject information of the client certificate that accesses the load balancing instance. Valid values:
       // - **true**: yes.
       // - **false** (default): no.
       // 
       // > This parameter is supported only by HTTPS listeners.
       shared_ptr<bool> XForwardedForClientCertSubjectDNEnabled_ {};
-      // Specifies whether to allow ALB to obtain the real IP address of the client from the X-Forwarded-For header. Valid values:
+      // Specifies whether to allow ALB to retrieve the real client IP address from the `X-Forwarded-For` header field. Valid values:
       // 
       // - **true**: yes.
       // - **false** (default): no.
@@ -301,56 +294,49 @@ namespace Models
       shared_ptr<bool> XForwardedForClientSourceIpsEnabled_ {};
       // The trusted proxy IP addresses.
       // 
-      // Application Load Balancing (ALB) traverses the `X-Forwarded-For` header from back to front and selects the first IP address that is not in the trusted IP address list as the real IP address of the client. This IP address is used for source IP address-based throttling.
+      // Application Load Balancing (ALB) traverses the `X-Forwarded-For` header field from back to front and selects the first IP address that is not in the trusted IP address list as the real client IP address. This IP address is used for source IP address-based rate limiting.
       shared_ptr<string> XForwardedForClientSourceIpsTrusted_ {};
-      // Specifies whether to use the `X-Forwarded-Client-srcport` header to obtain the port of the client that accesses the load balancing instance. Valid values:
-      // 
+      // Specifies whether to use the `X-Forwarded-Client-srcport` header field to obtain the port of the client that accesses the load balancing instance. Valid values:
       // - **true**: yes.
       // - **false** (default): no.
       // 
       // > This parameter is supported by HTTP and HTTPS listeners.
       shared_ptr<bool> XForwardedForClientSrcPortEnabled_ {};
-      // Specifies whether to use the `X-Forwarded-For` header to obtain the real IP address of the client. Valid values:
-      // 
+      // Specifies whether to use the `X-Forwarded-For` header field to obtain the real IP address of the client. Valid values:
       // - **true** (default): yes.
       // - **false**: no.
       // 
-      // > 1. If you set this parameter to **true**, the default value of **XForwardedForProcessingMode** is **append**. You can change the value to **remove**.
-      // > 2. If you set this parameter to **false**, ALB retains the `X-Forwarded-For` header before forwarding the request to the backend server and does not perform additional processing.
+      // > 1. If you set this parameter to **true**, the default value of **XForwardedForProcessingMode** is **append**, and you can change it to **remove**.
+      // > 2. If you set this parameter to **false**, ALB retains the `X-Forwarded-For` header field before sending the request to the backend server and does not perform additional processing.
       // > 3. This parameter is supported by HTTP and HTTPS listeners.
       shared_ptr<bool> XForwardedForEnabled_ {};
-      // Specifies whether to use the `X-Forwarded-Host` header to obtain the domain name of the client that accesses the load balancing instance. Valid values:
-      // 
+      // Specifies whether to use the `X-Forwarded-Host` header field to obtain the domain name of the client that accesses the load balancing instance. Valid values:
       // - **true**: yes.
       // - **false** (default): no.
       // 
       // > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
       shared_ptr<bool> XForwardedForHostEnabled_ {};
-      // The processing mode of the `X-Forwarded-For` header. This parameter takes effect only when **XForwardedForEnabled** is set to **true**. Valid values:
-      // 
+      // The processing mode of the `X-Forwarded-For` header field. This parameter takes effect only when **XForwardedForEnabled** is set to **true**. Valid values:
       // - **append** (default): appends the IP address.
-      // - **remove**: removes the header.
+      // - **remove**: removes the header field.
       // 
-      // > 1. If you set this parameter to **append**, ALB adds the IP address of the last hop to the `X-Forwarded-For` header before forwarding the request to the backend server.
-      // > 2. If you set this parameter to **remove**, ALB removes the `X-Forwarded-For` header before forwarding the request to the backend server, regardless of whether the request contains the `X-Forwarded-For` header.
+      // > 1. If you set this parameter to **append**, the IP address of the last hop is added to the `X-Forwarded-For` header field before the request is sent to the backend server.
+      // > 2. If you set this parameter to **remove**, the `X-Forwarded-For` header field is removed before the request is sent to the backend server, regardless of whether the request carries the `X-Forwarded-For` header field.
       // > 3. This parameter is supported by HTTP and HTTPS listeners.
       shared_ptr<string> XForwardedForProcessingMode_ {};
-      // Specifies whether to use the `X-Forwarded-Proto` header to obtain the listener protocol of the load balancing instance. Valid values:
-      // 
+      // Specifies whether to use the `X-Forwarded-Proto` header field to obtain the listener protocol of the load balancing instance. Valid values:
       // - **true**: yes.
       // - **false** (default): no.
       // 
       // > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
       shared_ptr<bool> XForwardedForProtoEnabled_ {};
-      // Specifies whether to use the `SLB-ID` header to obtain the instance ID of the load balancing instance. Valid values:
-      // 
+      // Specifies whether to use the `SLB-ID` header field to obtain the instance ID of the load balancing. Valid values:
       // - **true**: yes.
       // - **false** (default): no.
       // 
       // > This parameter is supported by HTTP, HTTPS, and QUIC listeners.
       shared_ptr<bool> XForwardedForSLBIdEnabled_ {};
-      // Specifies whether to use the `X-Forwarded-Port` header to obtain the listener port of the load balancing instance. Valid values:
-      // 
+      // Specifies whether to use the `X-Forwarded-Port` header field to obtain the listener port of the load balancing instance. Valid values:
       // - **true**: yes.
       // - **false** (default): no.
       // 
@@ -396,9 +382,9 @@ namespace Models
 
 
     protected:
-      // The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+      // The tag key. The key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
       shared_ptr<string> key_ {};
-      // The tag value. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+      // The tag value. The value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
       shared_ptr<string> value_ {};
     };
 
@@ -445,7 +431,6 @@ namespace Models
       // > The original listener and the associated QUIC listener must belong to the same ALB instance, and the QUIC listener must not have been associated before.
       shared_ptr<string> quicListenerId_ {};
       // Specifies whether to enable QUIC upgrade. Valid values:
-      // 
       // - **true**: yes.
       // - **false** (default): no.
       // 
@@ -538,7 +523,7 @@ namespace Models
 
 
       protected:
-        // The destination server group tuples for forwarding.
+        // The destination server tuples for forwarding.
         // 
         // This parameter is required.
         shared_ptr<vector<ForwardGroupConfig::ServerGroupTuples>> serverGroupTuples_ {};
@@ -563,11 +548,13 @@ namespace Models
 
 
     protected:
-      // The configuration for the forward action. You can add up to 20 forward action configurations.
+      // The configuration for the forward action. You can add up to 20 configurations for forward actions.
       // 
       // This parameter is required.
       shared_ptr<DefaultActions::ForwardGroupConfig> forwardGroupConfig_ {};
-      // The action type. You can add only one action type. Valid values: **ForwardGroup**: forwards requests to multiple server groups.
+      // The action type. You can specify only one action type.
+      // 
+      // Valid values: **ForwardGroup**, which indicates that requests are forwarded to multiple server groups.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
@@ -603,8 +590,8 @@ namespace Models
     protected:
       // The ID of the default certificate. You can add only one default server certificate.
       // 
-      // > - This parameter is required when the **ListenerProtocol** parameter is set to **HTTPS** or **QUIC**.
-      // > - To add more server certificates, call the [AssociateAdditionalCertificatesWithListener](https://help.aliyun.com/document_detail/2254830.html) operation to configure additional certificates after the listener is created.
+      // > - This parameter is required when **ListenerProtocol** is set to **HTTPS** or **QUIC**.
+      // > - To add more server certificates, call [AssociateAdditionalCertificatesWithListener](https://help.aliyun.com/document_detail/2254830.html) to configure additional certificates after the listener is created.
       shared_ptr<string> certificateId_ {};
     };
 
@@ -638,15 +625,15 @@ namespace Models
     protected:
       // The ID of the CA certificate.
       // 
-      // > This parameter is required when the **CaEnabled** parameter is set to **true**.
+      // > This parameter is required when **CaEnabled** is set to **true**.
       shared_ptr<string> certificateId_ {};
     };
 
     virtual bool empty() const override { return this->caCertificates_ == nullptr
-        && this->caEnabled_ == nullptr && this->certificates_ == nullptr && this->clientToken_ == nullptr && this->defaultActions_ == nullptr && this->dryRun_ == nullptr
-        && this->gzipEnabled_ == nullptr && this->http2Enabled_ == nullptr && this->idleTimeout_ == nullptr && this->listenerDescription_ == nullptr && this->listenerPort_ == nullptr
-        && this->listenerProtocol_ == nullptr && this->loadBalancerId_ == nullptr && this->quicConfig_ == nullptr && this->requestTimeout_ == nullptr && this->securityPolicyId_ == nullptr
-        && this->tag_ == nullptr && this->XForwardedForConfig_ == nullptr; };
+        && this->caEnabled_ == nullptr && this->certificates_ == nullptr && this->clientToken_ == nullptr && this->connectTimeout_ == nullptr && this->defaultActions_ == nullptr
+        && this->dryRun_ == nullptr && this->gzipEnabled_ == nullptr && this->http2Enabled_ == nullptr && this->idleTimeout_ == nullptr && this->listenerDescription_ == nullptr
+        && this->listenerPort_ == nullptr && this->listenerProtocol_ == nullptr && this->loadBalancerId_ == nullptr && this->quicConfig_ == nullptr && this->requestTimeout_ == nullptr
+        && this->securityPolicyId_ == nullptr && this->tag_ == nullptr && this->XForwardedForConfig_ == nullptr; };
     // caCertificates Field Functions 
     bool hasCaCertificates() const { return this->caCertificates_ != nullptr;};
     void deleteCaCertificates() { this->caCertificates_ = nullptr;};
@@ -677,6 +664,13 @@ namespace Models
     void deleteClientToken() { this->clientToken_ = nullptr;};
     inline string getClientToken() const { DARABONBA_PTR_GET_DEFAULT(clientToken_, "") };
     inline CreateListenerRequest& setClientToken(string clientToken) { DARABONBA_PTR_SET_VALUE(clientToken_, clientToken) };
+
+
+    // connectTimeout Field Functions 
+    bool hasConnectTimeout() const { return this->connectTimeout_ != nullptr;};
+    void deleteConnectTimeout() { this->connectTimeout_ = nullptr;};
+    inline int32_t getConnectTimeout() const { DARABONBA_PTR_GET_DEFAULT(connectTimeout_, 0) };
+    inline CreateListenerRequest& setConnectTimeout(int32_t connectTimeout) { DARABONBA_PTR_SET_VALUE(connectTimeout_, connectTimeout) };
 
 
     // defaultActions Field Functions 
@@ -790,34 +784,35 @@ namespace Models
     shared_ptr<vector<CreateListenerRequest::CaCertificates>> caCertificates_ {};
     // Specifies whether to enable mutual authentication. Valid values:
     // 
-    // - **true**: yes.
-    // - **false** (default): no.
+    // - **true**: enables mutual authentication.
+    // - **false** (default): disables mutual authentication.
     shared_ptr<bool> caEnabled_ {};
-    // The certificate list.
+    // The certificate list information.
     shared_ptr<vector<CreateListenerRequest::Certificates>> certificates_ {};
     // The client token that is used to ensure the idempotence of the request.
     // 
-    // You can generate the parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.
+    // You can generate a value for this parameter from your client to ensure that the value is unique among different requests. The client token only supports ASCII characters.
     // 
-    // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
+    // > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is different.
     shared_ptr<string> clientToken_ {};
+    // The connection timeout period between ALB and the backend server. Unit: seconds. Valid values: 5 to 120. Default value: 5. If the timeout period is exceeded, an HTTP 502 error code is recorded and the system retries the next backend server. Set this value greater than the health check timeout period.
+    shared_ptr<int32_t> connectTimeout_ {};
     // The list of rule actions.
     // 
     // This parameter is required.
     shared_ptr<vector<CreateListenerRequest::DefaultActions>> defaultActions_ {};
     // Specifies whether to perform a dry run. Valid values:
     // 
-    // - **true**: performs a dry run and does not create the listener. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the `DryRunOperation` error code.
+    // - **true**: performs a dry run and does not create the listener. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the dry run, an error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
     // 
-    // - **false** (default): performs a dry run and sends the request. If the request passes the dry run, the system returns an HTTP 2xx status code and creates the listener.
+    // - **false** (default): sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.
     shared_ptr<bool> dryRun_ {};
     // Specifies whether to enable `Gzip` compression to compress specific file types. Valid values:
     // 
     // - **true** (default): yes.
     // - **false**: no.
     shared_ptr<bool> gzipEnabled_ {};
-    // Specifies whether to enable `HTTP/2`. Valid values:
-    // 
+    // Specifies whether to enable the `HTTP/2` feature. Valid values:
     // - **true** (default): yes.
     // - **false**: no.
     // 
@@ -829,13 +824,13 @@ namespace Models
     // 
     // Default value: **15**.
     // 
-    // If there is no access request within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request arrives.
+    // If no access request is received within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request arrives.
     // 
     // > You can apply to increase the quota to extend the maximum idle connection timeout period to 3,600 seconds.
     shared_ptr<int32_t> idleTimeout_ {};
     // The custom name of the listener.
     // 
-    // The name must be 2 to 256 characters in length, and can contain letters, digits, Chinese characters, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+    // The name must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
     shared_ptr<string> listenerDescription_ {};
     // The frontend port used by the load balancing instance.
     // 
@@ -849,7 +844,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> listenerProtocol_ {};
-    // The instance ID of the application load balancing instance.
+    // The instance ID of the Application Load Balancing (ALB).
     // 
     // This parameter is required.
     shared_ptr<string> loadBalancerId_ {};
@@ -861,7 +856,7 @@ namespace Models
     // 
     // Default value: **60**.
     // 
-    // If there is no response from the backend server within the timeout period, load balancing stops waiting and returns an `HTTP 504` error code to the client.
+    // If the backend server does not return a response within the timeout period, load balancing stops waiting and returns an `HTTP 504` error code to the client.
     // 
     // > You can apply to increase the quota to extend the maximum request timeout period to 3,600 seconds.
     shared_ptr<int32_t> requestTimeout_ {};
@@ -873,7 +868,7 @@ namespace Models
     shared_ptr<string> securityPolicyId_ {};
     // The tags.
     shared_ptr<vector<CreateListenerRequest::Tag>> tag_ {};
-    // The X-Forwarded-For configuration.
+    // The configuration of the X-Forwarded-For header fields.
     shared_ptr<CreateListenerRequest::XForwardedForConfig> XForwardedForConfig_ {};
   };
 

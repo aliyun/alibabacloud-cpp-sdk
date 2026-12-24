@@ -16,6 +16,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const UpdateServerGroupAttributeRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_TO_JSON(ConnectionDrainConfig, connectionDrainConfig_);
+      DARABONBA_PTR_TO_JSON(ConnectionSettings, connectionSettings_);
       DARABONBA_PTR_TO_JSON(CrossZoneEnabled, crossZoneEnabled_);
       DARABONBA_PTR_TO_JSON(DryRun, dryRun_);
       DARABONBA_PTR_TO_JSON(HealthCheckConfig, healthCheckConfig_);
@@ -33,6 +34,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, UpdateServerGroupAttributeRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClientToken, clientToken_);
       DARABONBA_PTR_FROM_JSON(ConnectionDrainConfig, connectionDrainConfig_);
+      DARABONBA_PTR_FROM_JSON(ConnectionSettings, connectionSettings_);
       DARABONBA_PTR_FROM_JSON(CrossZoneEnabled, crossZoneEnabled_);
       DARABONBA_PTR_FROM_JSON(DryRun, dryRun_);
       DARABONBA_PTR_FROM_JSON(HealthCheckConfig, healthCheckConfig_);
@@ -458,6 +460,54 @@ namespace Models
       shared_ptr<int32_t> unhealthyThreshold_ {};
     };
 
+    class ConnectionSettings : public Darabonba::Model {
+    public:
+      friend void to_json(Darabonba::Json& j, const ConnectionSettings& obj) { 
+        DARABONBA_PTR_TO_JSON(Key, key_);
+        DARABONBA_PTR_TO_JSON(Value, value_);
+      };
+      friend void from_json(const Darabonba::Json& j, ConnectionSettings& obj) { 
+        DARABONBA_PTR_FROM_JSON(Key, key_);
+        DARABONBA_PTR_FROM_JSON(Value, value_);
+      };
+      ConnectionSettings() = default ;
+      ConnectionSettings(const ConnectionSettings &) = default ;
+      ConnectionSettings(ConnectionSettings &&) = default ;
+      ConnectionSettings(const Darabonba::Json & obj) { from_json(obj, *this); };
+      virtual ~ConnectionSettings() = default ;
+      ConnectionSettings& operator=(const ConnectionSettings &) = default ;
+      ConnectionSettings& operator=(ConnectionSettings &&) = default ;
+      virtual void validate() const override {
+      };
+      virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+      virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      virtual bool empty() const override { return this->key_ == nullptr
+        && this->value_ == nullptr; };
+      // key Field Functions 
+      bool hasKey() const { return this->key_ != nullptr;};
+      void deleteKey() { this->key_ = nullptr;};
+      inline string getKey() const { DARABONBA_PTR_GET_DEFAULT(key_, "") };
+      inline ConnectionSettings& setKey(string key) { DARABONBA_PTR_SET_VALUE(key_, key) };
+
+
+      // value Field Functions 
+      bool hasValue() const { return this->value_ != nullptr;};
+      void deleteValue() { this->value_ = nullptr;};
+      inline string getValue() const { DARABONBA_PTR_GET_DEFAULT(value_, "") };
+      inline ConnectionSettings& setValue(string value) { DARABONBA_PTR_SET_VALUE(value_, value) };
+
+
+    protected:
+      // The name of the supported setting. Maximum length: 256 characters. Valid values: 
+      // - **RequestTimeout**: The request timeout period. This specifies the timeout period for Application Load Balancer (ALB) to read a response from the backend server. This timeout period applies only between two consecutive read operations, not the entire response transmission procedure. If the backend server does not respond within the timeout period, the load balancer stops waiting and returns an HTTP 504 error code to the client.
+      // 
+      // > You can apply for a quota increase to extend the request timeout period to a maximum of 3,600 seconds.
+      shared_ptr<string> key_ {};
+      // The value of the setting. Maximum length: 1,024 characters. Valid values: 
+      // - **RequestTimeout**: 1 to 600. Unit: seconds. Default value: the request timeout period at the listener level.
+      shared_ptr<string> value_ {};
+    };
+
     class ConnectionDrainConfig : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const ConnectionDrainConfig& obj) { 
@@ -508,9 +558,9 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->clientToken_ == nullptr
-        && this->connectionDrainConfig_ == nullptr && this->crossZoneEnabled_ == nullptr && this->dryRun_ == nullptr && this->healthCheckConfig_ == nullptr && this->ipVersionAffinityMode_ == nullptr
-        && this->ipv6Enabled_ == nullptr && this->scheduler_ == nullptr && this->serverGroupId_ == nullptr && this->serverGroupName_ == nullptr && this->serviceName_ == nullptr
-        && this->slowStartConfig_ == nullptr && this->stickySessionConfig_ == nullptr && this->uchConfig_ == nullptr && this->upstreamKeepaliveEnabled_ == nullptr; };
+        && this->connectionDrainConfig_ == nullptr && this->connectionSettings_ == nullptr && this->crossZoneEnabled_ == nullptr && this->dryRun_ == nullptr && this->healthCheckConfig_ == nullptr
+        && this->ipVersionAffinityMode_ == nullptr && this->ipv6Enabled_ == nullptr && this->scheduler_ == nullptr && this->serverGroupId_ == nullptr && this->serverGroupName_ == nullptr
+        && this->serviceName_ == nullptr && this->slowStartConfig_ == nullptr && this->stickySessionConfig_ == nullptr && this->uchConfig_ == nullptr && this->upstreamKeepaliveEnabled_ == nullptr; };
     // clientToken Field Functions 
     bool hasClientToken() const { return this->clientToken_ != nullptr;};
     void deleteClientToken() { this->clientToken_ = nullptr;};
@@ -525,6 +575,15 @@ namespace Models
     inline UpdateServerGroupAttributeRequest::ConnectionDrainConfig getConnectionDrainConfig() { DARABONBA_PTR_GET(connectionDrainConfig_, UpdateServerGroupAttributeRequest::ConnectionDrainConfig) };
     inline UpdateServerGroupAttributeRequest& setConnectionDrainConfig(const UpdateServerGroupAttributeRequest::ConnectionDrainConfig & connectionDrainConfig) { DARABONBA_PTR_SET_VALUE(connectionDrainConfig_, connectionDrainConfig) };
     inline UpdateServerGroupAttributeRequest& setConnectionDrainConfig(UpdateServerGroupAttributeRequest::ConnectionDrainConfig && connectionDrainConfig) { DARABONBA_PTR_SET_RVALUE(connectionDrainConfig_, connectionDrainConfig) };
+
+
+    // connectionSettings Field Functions 
+    bool hasConnectionSettings() const { return this->connectionSettings_ != nullptr;};
+    void deleteConnectionSettings() { this->connectionSettings_ = nullptr;};
+    inline const vector<UpdateServerGroupAttributeRequest::ConnectionSettings> & getConnectionSettings() const { DARABONBA_PTR_GET_CONST(connectionSettings_, vector<UpdateServerGroupAttributeRequest::ConnectionSettings>) };
+    inline vector<UpdateServerGroupAttributeRequest::ConnectionSettings> getConnectionSettings() { DARABONBA_PTR_GET(connectionSettings_, vector<UpdateServerGroupAttributeRequest::ConnectionSettings>) };
+    inline UpdateServerGroupAttributeRequest& setConnectionSettings(const vector<UpdateServerGroupAttributeRequest::ConnectionSettings> & connectionSettings) { DARABONBA_PTR_SET_VALUE(connectionSettings_, connectionSettings) };
+    inline UpdateServerGroupAttributeRequest& setConnectionSettings(vector<UpdateServerGroupAttributeRequest::ConnectionSettings> && connectionSettings) { DARABONBA_PTR_SET_RVALUE(connectionSettings_, connectionSettings) };
 
 
     // crossZoneEnabled Field Functions 
@@ -640,6 +699,8 @@ namespace Models
     // > - Basic Edition instances do not support connection draining. Only Standard Edition and WAF-enhanced Edition instances support it.
     // > - Server groups of the server type and IP type support connection draining. Function Compute types do not support it.
     shared_ptr<UpdateServerGroupAttributeRequest::ConnectionDrainConfig> connectionDrainConfig_ {};
+    // The server group connection settings.
+    shared_ptr<vector<UpdateServerGroupAttributeRequest::ConnectionSettings>> connectionSettings_ {};
     // Specifies whether to enable cross-AZ load balancing for the server group. Valid values:
     // 
     // - **true**: enables cross-AZ load balancing (default).
