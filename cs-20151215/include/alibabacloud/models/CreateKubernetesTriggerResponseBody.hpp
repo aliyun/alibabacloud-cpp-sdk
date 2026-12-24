@@ -75,17 +75,21 @@ namespace Models
 
 
   protected:
-    // The action of the trigger. For example, `redeploy`: Redeploys the resources.
+    // The action of the trigger. For example, `redeploy` indicates redeployment.
     shared_ptr<string> action_ {};
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
     // The trigger ID.
     shared_ptr<string> id_ {};
-    // The project name of the trigger.
+    // The name of the trigger project.
     shared_ptr<string> projectId_ {};
-    // The type of the trigger. Valid values:
-    // - `deployment`: The trigger for stateless applications.
-    // - `application`: The trigger for applications in Hybrid Cloud Application Center.
+    // The type of the trigger.
+    // 
+    // Valid values:
+    // 
+    // - `deployment`: the trigger for stateless applications. 
+    // 
+    // - `application`: the trigger for Hybrid Cloud Application Center applications.
     shared_ptr<string> type_ {};
   };
 

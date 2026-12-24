@@ -83,7 +83,7 @@ namespace Models
     protected:
       // The page number.
       shared_ptr<int64_t> pageNumber_ {};
-      // The maximum number of results to display per page.
+      // The maximum number of results to display on each page.
       shared_ptr<int64_t> pageSize_ {};
       // The total number of results.
       shared_ptr<int64_t> totalCount_ {};
@@ -240,7 +240,7 @@ namespace Models
       shared_ptr<string> source_ {};
       // The object associated with the event.
       shared_ptr<string> subject_ {};
-      // The time when the event was generated. The time follows the ISO 8601 standard and includes time zone information.
+      // The time when the event was generated. The time is in ISO 8601 format and includes time zone information.
       shared_ptr<string> time_ {};
       // The event type.
       shared_ptr<string> type_ {};

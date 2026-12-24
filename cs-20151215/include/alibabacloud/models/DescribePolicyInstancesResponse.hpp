@@ -192,7 +192,7 @@ namespace Models
 
 
     protected:
-      // The UID of the policy instance enforcer.
+      // The UID of the policy instance implementer.
       shared_ptr<string> aliUid_ {};
       // The ID of the target cluster.
       shared_ptr<string> clusterId_ {};
@@ -208,7 +208,11 @@ namespace Models
       shared_ptr<string> policyParameters_ {};
       // The governance level of the rule instance.
       shared_ptr<string> policySeverity_ {};
-      // The enforcement scope of the policy instance. A value of "*" indicates all namespaces in the cluster. Otherwise, the names of the target namespaces are returned, separated by commas (,).
+      // The enforcement scope of the policy instance.
+      // 
+      // A value of * indicates all namespaces in the cluster.
+      // 
+      // Otherwise, the names of the affected namespaces are returned. Multiple namespaces are separated by commas (,).
       shared_ptr<string> policyScope_ {};
       // The governance action of the rule. Valid values:
       // 
@@ -216,15 +220,15 @@ namespace Models
       // 
       // - `warn`: Triggers an alert.
       shared_ptr<string> policyAction_ {};
-      // **[Deprecated]** The creation time. Do not use this parameter.
+      // **[Deprecated]** The creation time. Do not use this field.
       shared_ptr<string> created_ {};
-      // **[Deprecated]** The update time. Do not use this parameter.
+      // **[Deprecated]** The update time. Do not use this field.
       shared_ptr<string> updated_ {};
-      // **[Deprecated]** The resource ID. Do not use this parameter.
+      // **[Deprecated]** The resource ID. Do not use this field.
       shared_ptr<string> resourceId_ {};
-      // **[Deprecated]** The count of processed violations in the cluster. Do not use this parameter.
+      // **[Deprecated]** The count of processed violations in the cluster. Do not use this field.
       shared_ptr<int64_t> totalViolations_ {};
-      // **[Deprecated]** The deletion status. Do not use this parameter.
+      // **[Deprecated]** The deletion status. Do not use this field.
       shared_ptr<int64_t> isDeleted_ {};
     };
 

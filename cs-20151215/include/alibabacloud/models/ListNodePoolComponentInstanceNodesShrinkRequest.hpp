@@ -75,13 +75,13 @@ namespace Models
 
 
   protected:
-    // Filters nodes by the specified configuration revision of the node component.
+    // Filters nodes by the specified configuration version number of the node component.
     shared_ptr<string> configRevision_ {};
     // The maximum number of records to return in a single response for pagination. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination cursor. Do not specify this parameter for the first request. For subsequent requests, specify the token returned in the previous response.
     shared_ptr<string> nextToken_ {};
-    // Specifies the list of node names to query.
+    // The list of node names to query.
     shared_ptr<string> nodeNamesShrink_ {};
     // Filters nodes by the specified node component version.
     shared_ptr<string> version_ {};

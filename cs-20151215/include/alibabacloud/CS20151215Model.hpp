@@ -274,6 +274,9 @@
 #include <alibabacloud/models/ListOperationPlansForRegionRequest.hpp>
 #include <alibabacloud/models/ListOperationPlansForRegionResponseBody.hpp>
 #include <alibabacloud/models/ListOperationPlansForRegionResponse.hpp>
+#include <alibabacloud/models/ListSessionsRequest.hpp>
+#include <alibabacloud/models/ListSessionsResponseBody.hpp>
+#include <alibabacloud/models/ListSessionsResponse.hpp>
 #include <alibabacloud/models/ListTagResourcesRequest.hpp>
 #include <alibabacloud/models/ListTagResourcesShrinkRequest.hpp>
 #include <alibabacloud/models/ListTagResourcesResponseBody.hpp>

@@ -84,11 +84,17 @@ namespace Models
 
 
   protected:
+    // The amount of time that khugepaged waits before retrying after failing to allocate a large page. Unit: milliseconds.
     shared_ptr<int64_t> khugepagedAllocSleepMillisecs_ {};
+    // Specifies whether khugepaged is allowed to defragment memory when attempting to merge large pages. 0 indicates disabled, and 1 indicates enabled.
     shared_ptr<int64_t> khugepagedDefrag_ {};
+    // The number of memory pages that khugepaged scans in each cycle. Unit: pages.
     shared_ptr<int64_t> khugepagedPagesToScan_ {};
+    // The wait time between two scan cycles of khugepaged. Unit: milliseconds.
     shared_ptr<int64_t> khugepagedScanSleepMillisecs_ {};
+    // The memory defragmentation policy used when allocating transparent huge pages. For example, `madvise` indicates that synchronous defragmentation is performed only on memory regions marked by applications with `MADV_HUGEPAGE`.
     shared_ptr<string> transparentDefrag_ {};
+    // The enablement mode for transparent huge pages. For example, `always` indicates that transparent huge pages are enabled system-wide.
     shared_ptr<string> transparentEnabled_ {};
   };
 

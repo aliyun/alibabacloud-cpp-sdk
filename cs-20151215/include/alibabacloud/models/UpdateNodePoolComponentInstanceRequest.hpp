@@ -100,7 +100,7 @@ namespace Models
       shared_ptr<int64_t> maxFailedNodes_ {};
       // The maximum number of parallel updates per batch. Default value: 1.
       shared_ptr<int64_t> maxParallelism_ {};
-      // The automatic pause policy during the node upgrade process. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.
+      // The automatic pause policy during the node upgrade. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.
       shared_ptr<string> pausePolicy_ {};
     };
 
@@ -240,7 +240,7 @@ namespace Models
 
 
   protected:
-    // The node component configuration.
+    // The configuration of the node component.
     shared_ptr<UpdateNodePoolComponentInstanceRequest::Config> config_ {};
     // Specifies whether to disable the rolling update. Default value: false. Updating the baseline configuration synchronously triggers a rolling update of the nodes.
     shared_ptr<bool> disableRolling_ {};
@@ -248,7 +248,7 @@ namespace Models
     shared_ptr<vector<string>> nodeNames_ {};
     // The rolling update configuration.
     shared_ptr<UpdateNodePoolComponentInstanceRequest::RollingPolicy> rollingPolicy_ {};
-    // The node component version.
+    // The version of the node component.
     shared_ptr<string> version_ {};
   };
 

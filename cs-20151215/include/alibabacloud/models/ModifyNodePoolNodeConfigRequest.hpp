@@ -81,7 +81,7 @@ namespace Models
     protected:
       // The maximum number of nodes that are allowed to fail during a rolling update. Default value: 0. A value of 0 indicates that the task fails if any node fails. A value greater than 0 indicates that the task fails and stops if the cumulative number of failed nodes exceeds this value.
       shared_ptr<int64_t> maxFailedNodes_ {};
-      // Nodes in the node pool are updated in batches. This parameter specifies the maximum number of nodes that can be updated in parallel in each batch.
+      // Node updates in the node pool are performed in batches. This parameter specifies the maximum number of nodes that can be updated in parallel in each batch.
       // 
       // Valid values: 1 to 10.
       // 
@@ -131,7 +131,7 @@ namespace Models
 
 
     protected:
-      // The hugepage configurations.
+      // The hugepage configuration.
       shared_ptr<Hugepage> hugepage_ {};
       // The custom sysctl parameter settings.
       Darabonba::Json sysctl_ {};
@@ -185,7 +185,7 @@ namespace Models
 
 
   protected:
-    // The containerd runtime configurations.
+    // The containerd runtime configuration.
     shared_ptr<ContainerdConfig> containerdConfig_ {};
     // The kubelet parameter settings.
     shared_ptr<KubeletConfig> kubeletConfig_ {};

@@ -106,7 +106,7 @@ namespace Models
 
 
   protected:
-    // The list of node addition information.
+    // The list of node addition results.
     shared_ptr<vector<AttachInstancesResponseBody::List>> list_ {};
     // The task ID.
     shared_ptr<string> taskId_ {};

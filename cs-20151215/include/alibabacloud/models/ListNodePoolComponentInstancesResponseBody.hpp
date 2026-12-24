@@ -195,7 +195,7 @@ namespace Models
     protected:
       // The configuration of the component.
       shared_ptr<ComponentInstances::Config> config_ {};
-      // The version number of the component configuration.
+      // The configuration revision of the component.
       shared_ptr<string> configRevision_ {};
       // The name of the component.
       shared_ptr<string> name_ {};

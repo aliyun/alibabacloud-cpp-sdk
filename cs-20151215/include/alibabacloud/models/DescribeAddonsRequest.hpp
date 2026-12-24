@@ -75,22 +75,22 @@ namespace Models
 
 
   protected:
-    // The cluster profile. Valid values:
-    // - Default: managed cluster.
-    // - Serverless: Serverless cluster.
-    // - Edge: edge cluster.
+    // The cluster type. Valid values:
+    // - `Default`: managed cluster.
+    // - `Serverless`: Serverless cluster.
+    // - `Edge`: edge cluster.
     shared_ptr<string> clusterProfile_ {};
-    // The cluster specifications. You can specify this parameter when you set cluster_type to ManagedKubernetes and configure profile. Valid values:
+    // If you set `cluster_type` to `ManagedKubernetes` and configure `profile`, you can further specify the cluster specifications.
     // 
-    // - ack.pro.small: ACK Pro.
+    // - `ack.pro.small`: ACK Pro.
     // 
-    // - ack.standard: ACK Basic. This is the default value if this parameter is left empty.
+    // - `ack.standard`: ACK Basic. This is the default value if the parameter is left empty.
     shared_ptr<string> clusterSpec_ {};
-    // - Kubernetes: ACK dedicated cluster.
+    // - `Kubernetes`: ACK dedicated cluster.
     // 
-    // - ManagedKubernetes: ACK ACK clusters, including ACK ACK clusters (ACK Pro and ACK Basic), ACK Serverless clusters (Pro and Basic), ACK Edge clusters (Pro and Basic), and ACK Lingjun clusters (Pro).
+    // - `ManagedKubernetes`: ACK managed clusters, including ACK managed clusters (ACK Pro and ACK Basic), ACK Serverless clusters (Pro and Basic editions), ACK Edge clusters (Pro and Basic editions), and ACK Lingjun clusters (Pro edition).
     // 
-    // - ExternalKubernetes: registered cluster.
+    // - `ExternalKubernetes`: registered cluster.
     shared_ptr<string> clusterType_ {};
     // The cluster version.
     shared_ptr<string> clusterVersion_ {};

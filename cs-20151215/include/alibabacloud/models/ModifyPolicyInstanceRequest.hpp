@@ -74,13 +74,13 @@ namespace Models
     // The governance action of the rule. Valid values:
     // 
     // - `deny`: Blocks non-compliant deployments.
-    // - `warn`: Generates an alert.
+    // - `warn`: Triggers an alert.
     shared_ptr<string> action_ {};
     // The instance ID of the policy rule.
     shared_ptr<string> instanceName_ {};
     // The namespaces where the policy is enforced. If this parameter is left empty, the policy is enforced in all namespaces.
     shared_ptr<vector<string>> namespaces_ {};
-    // The configuration parameters of the current rule instance. For more information about the rules for parameter settings, see [Container security policy rule library](https://help.aliyun.com/document_detail/359819.html).
+    // The configuration parameters of the current rule instance. For more information about parameter settings rules, see [Container security policy rule library](https://help.aliyun.com/document_detail/359819.html).
     Darabonba::Json parameters_ {};
   };
 

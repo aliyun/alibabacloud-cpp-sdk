@@ -75,24 +75,22 @@ namespace Models
 
 
   protected:
-    // The token for the next query.
+    // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The region ID.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The list of resource IDs to query.
+    // The IDs of the resources to query.
     // 
     // This parameter is required.
     shared_ptr<string> resourceIdsShrink_ {};
-    // The resource type.
-    // 
-    // Valid values:
+    // The resource type. Valid values:
     // - CLUSTER: cluster.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The list of tags to query. You can specify a maximum of 20 tags.
+    // The tags to query. You can specify up to 20 tags.
     shared_ptr<string> tagsShrink_ {};
   };
 

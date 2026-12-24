@@ -113,9 +113,9 @@ namespace Models
         shared_ptr<string> resourceId_ {};
         // The resource type.
         shared_ptr<string> resourceType_ {};
-        // The tag key.
+        // The key of the tag.
         shared_ptr<string> tagKey_ {};
-        // The tag value.
+        // The value of the tag.
         shared_ptr<string> tagValue_ {};
       };
 
@@ -130,7 +130,7 @@ namespace Models
 
 
     protected:
-      // The tagged resource.
+      // The tag resource.
       shared_ptr<vector<TagResources::TagResource>> tagResource_ {};
     };
 
@@ -160,11 +160,11 @@ namespace Models
 
 
   protected:
-    // The token for the next query.
+    // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The collection of tagged resources.
+    // The tag resources.
     shared_ptr<ListTagResourcesResponseBody::TagResources> tagResources_ {};
   };
 

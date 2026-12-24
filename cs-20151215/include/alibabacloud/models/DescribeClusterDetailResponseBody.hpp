@@ -215,15 +215,15 @@ namespace Models
 
 
     protected:
-      // The default audience of the OpenID Connect (OIDC) token. If multiple values are specified, they are separated by commas (,). The values are used as an array for the `aud` field in the OIDC token.
+      // The default audience of the OpenID Connect (OIDC) token. If multiple values are included, they are separated by commas (,). This value is used as an array for the `aud` field in the OIDC token.
       shared_ptr<string> audience_ {};
-      // Specifies whether to enable RRSA.
+      // Specifies whether RRSA is enabled.
       shared_ptr<bool> enabled_ {};
-      // The issuer of the OIDC token. If multiple values are specified, they are separated by commas (,). The first value is used as the `iss` field in the OIDC token and the issuer URL of the OIDC identity provider (IdP).
+      // The issuer of the OIDC token. If multiple values are included, they are separated by commas (,). The first value is used as the `iss` field in the OIDC token and the issuer URL of the OIDC identity provider (IdP).
       shared_ptr<string> issuer_ {};
-      // The URL of the OIDC public key.
+      // The URL of the JSON Web Key Set (JWKS) for the OIDC IdP.
       shared_ptr<string> jwksUrl_ {};
-      // The maximum validity period that can be configured for the OIDC token.
+      // The maximum configurable expiration time of the OIDC token.
       shared_ptr<string> maxOidcTokenExpiration_ {};
       // The Alibaba Cloud Resource Name (ARN) of the OIDC IdP.
       shared_ptr<string> oidcArn_ {};
@@ -290,12 +290,14 @@ namespace Models
 
 
       protected:
-        // The automatic upgrade channel of the cluster. For more information, see [Upgrade channels](https://help.aliyun.com/document_detail/2712866.html). Valid values:
-        // - patch: the latest patch version.
-        // - stable: the second latest minor version.
-        // - rapid: the latest minor version.
+        // The automatic upgrade channel for the cluster. For more information, see [Upgrade channels](https://help.aliyun.com/document_detail/2712866.html).
+        // 
+        // Valid values:
+        // - patch: the latest patch version
+        // - stable: the second latest minor version
+        // - rapid: the latest minor version
         shared_ptr<string> channel_ {};
-        // Specifies whether to enable automatic cluster upgrade.
+        // Specifies whether automatic upgrade is enabled for the cluster.
         shared_ptr<bool> enabled_ {};
       };
 
@@ -310,7 +312,7 @@ namespace Models
 
 
     protected:
-      // The automatic upgrade configuration of the cluster.
+      // The automatic upgrade configuration for the cluster.
       shared_ptr<OperationPolicy::ClusterAutoUpgrade> clusterAutoUpgrade_ {};
     };
 
@@ -386,7 +388,7 @@ namespace Models
         shared_ptr<string> endpoint_ {};
         // The endpoint type.
         shared_ptr<string> endpointType_ {};
-        // The Server Load Balancer (SLB) instance associated with the endpoint.
+        // The SLB instance associated with the endpoint.
         shared_ptr<string> loadBalancerId_ {};
       };
 
@@ -430,10 +432,10 @@ namespace Models
 
 
       protected:
-        // The VPCs where the resolution of the internal domain name records takes effect. By default, this includes the VPC where the cluster is deployed.
+        // The VPC scope where the resolution of internal DNS records takes effect. By default, this includes the VPC where the cluster is deployed.
         shared_ptr<vector<string>> bindVpcs_ {};
-        // Specifies whether internal domain name access is enabled for the cluster. Valid values: 
-        // - true: Internal domain name access is enabled. Node-side components such as kubelet and kube-proxy access the API server by using the internal domain name.
+        // Specifies whether to enable internal DNS access for the cluster. Valid values: 
+        // - true: Internal DNS access is enabled. Node-side components such as kubelet and kube-proxy access the API server by using the internal domain name of the cluster.
         shared_ptr<bool> enabled_ {};
       };
 
@@ -458,7 +460,7 @@ namespace Models
 
 
     protected:
-      // The internal DNS configuration of the cluster, which applies to ACK managed clusters. The internal domain name is used by node-side system components such as kubelet and kube-proxy to access the API server. If internal domain name access is not enabled, node-side system components access the API server by using the CLB IP address.
+      // The internal DNS configuration of the cluster, which applies to ACK managed clusters. The internal domain name of the cluster is used by node-side system components such as kubelet and kube-proxy to access the API server. If internal domain name access is not enabled, node-side system components access the API server by using the IP address of the CLB instance.
       shared_ptr<ControlPlaneEndpointsConfig::InternalDnsConfig> internalDnsConfig_ {};
       // The load balancing configuration for cluster access.
       shared_ptr<vector<ControlPlaneEndpointsConfig::LoadBalancersConfig>> loadBalancersConfig_ {};
@@ -708,15 +710,15 @@ namespace Models
 
 
     protected:
-      // Specifies whether auto-renewal is enabled for the node.
+      // Specifies whether to enable auto-renewal for the nodes.
       shared_ptr<bool> autoRenew_ {};
-      // The auto-renewal period for the node.
+      // The auto-renewal period for the nodes.
       shared_ptr<int64_t> autoRenewPeriod_ {};
-      // The billing method for the control plane node.
+      // The billing method for the control plane nodes.
       shared_ptr<string> chargeType_ {};
-      // Specifies whether CloudMonitor is installed on the node.
+      // Specifies whether to install the CloudMonitor agent on the nodes.
       shared_ptr<bool> cloudMonitorFlags_ {};
-      // The CPU management policy for the node.
+      // The CPU management policy for the nodes.
       shared_ptr<string> cpuPolicy_ {};
       // The ID of the deployment set.
       shared_ptr<string> deploymentsetId_ {};
@@ -724,37 +726,37 @@ namespace Models
       shared_ptr<string> imageId_ {};
       // The type of the operating system image.
       shared_ptr<string> imageType_ {};
-      // The metadata access configuration for the ECS instance.
+      // The metadata access configuration for the ECS instances.
       shared_ptr<InstanceMetadataOptions> instanceMetadataOptions_ {};
-      // The instance types of the node.
+      // The instance types of the nodes.
       shared_ptr<vector<string>> instanceTypes_ {};
       // The name of the key pair. You must specify either this parameter or login_password.
       shared_ptr<string> keyPair_ {};
-      // The service port range for nodes.
+      // The service port range for the nodes.
       shared_ptr<string> nodePortRange_ {};
-      // The subscription period for the node.
+      // The subscription period for the nodes.
       shared_ptr<int64_t> period_ {};
-      // The unit of the subscription period for the node.
+      // The unit of the subscription period for the nodes.
       shared_ptr<string> periodUnit_ {};
       // The name of the container runtime.
       shared_ptr<string> runtime_ {};
-      // Specifies whether Alibaba Cloud OS security hardening is enabled.
+      // Specifies whether to enable security hardening for Alibaba Cloud OS.
       shared_ptr<bool> securityHardeningOs_ {};
       // The number of control plane nodes.
       shared_ptr<int64_t> size_ {};
-      // Specifies whether MLPS 2.0 security hardening is enabled.
+      // Specifies whether to enable MLPS 2.0 security hardening.
       shared_ptr<bool> socEnabled_ {};
-      // Specifies whether performance bursting is enabled for the system cloud disk of the node.
+      // Specifies whether to enable bursting for the system cloud disks of the nodes.
       shared_ptr<bool> systemDiskBurstingEnabled_ {};
-      // The category of the system cloud disk for the node.
+      // The category of the system cloud disks for the nodes.
       shared_ptr<string> systemDiskCategory_ {};
-      // The performance level of the system cloud disk for the node. This parameter takes effect only for ESSDs.
+      // The performance level of the system cloud disks for the nodes. This parameter takes effect only for ESSDs.
       shared_ptr<string> systemDiskPerformanceLevel_ {};
-      // The provisioned read and write IOPS for the system cloud disk of the node.
+      // The provisioned read and write IOPS for the system cloud disks of the nodes.
       shared_ptr<int64_t> systemDiskProvisionedIops_ {};
-      // The size of the system cloud disk for the node. The minimum value is 40.
+      // The size of the system cloud disks for the nodes. Minimum value: 40.
       shared_ptr<int64_t> systemDiskSize_ {};
-      // The ID of the automatic snapshot policy for the node.
+      // The ID of the automatic snapshot policy for the system cloud disks of the nodes.
       shared_ptr<string> systemDiskSnapshotPolicyId_ {};
     };
 
@@ -786,7 +788,7 @@ namespace Models
 
 
     protected:
-      // Specifies whether auto mode is enabled.
+      // Specifies whether to enable the intelligent managed mode.
       shared_ptr<bool> enable_ {};
     };
 
@@ -1136,33 +1138,35 @@ namespace Models
 
 
   protected:
-    // The auto mode configuration.
+    // The intelligent managed mode configuration.
     shared_ptr<DescribeClusterDetailResponseBody::AutoMode> autoMode_ {};
     // The local domain name of the cluster.
     shared_ptr<string> clusterDomain_ {};
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
-    // The specifications of the cluster when cluster_type is set to ManagedKubernetes and profile is configured. Valid values:
+    // The specification of the cluster when `cluster_type` is set to `ManagedKubernetes` and `profile` is configured. Valid values:
     // 
-    // - ack.standard: Basic Edition. This is the default value if this parameter is left empty.
-    // - ack.pro.small: Pro Edition.
-    // - ack.pro.xlarge: Pro XL.
-    // - ack.pro.2xlarge: Pro 2XL.
-    // - ack.pro.4xlarge: Pro 4XL. You must contact customer service to apply for whitelist access.
+    // - `ack.standard`: Basic Edition. This is the default value if this parameter is left empty.
+    // - `ack.pro.small`: Pro Edition.
+    // - `ack.pro.xlarge`: Pro XL.
+    // - `ack.pro.2xlarge`: Pro 2XL.
+    // - `ack.pro.4xlarge`: Pro 4XL. To use this specification, contact customer service to apply for whitelist access.
     // 
-    // Pro XL, Pro 2XL, and Pro 4XL are the three tiers provided by the <props="china">[ACK Pro provisioned control plane](https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane)<props="intl">[ACK Pro provisioned control plane](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane). By pre-allocating and dedicating control plane resources, these tiers ensure consistently high levels of API concurrency and pod scheduling capabilities. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.
+    // Pro XL, Pro 2XL, and Pro 4XL are three tiers provided by the <props="china">[ACK Pro provisioned control plane](https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane)<props="intl">[ACK Pro provisioned control plane](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane). By pre-allocating and dedicating control plane resources, these tiers ensure consistently high levels of API concurrency and pod scheduling capabilities. They are suitable for AI training and inference, ultra-large-scale clusters, and mission-critical workloads.
     // 
     // For more information about the cluster management fees for Pro Edition and provisioned control plane editions, see <props="china">[Cluster management fees](https://help.aliyun.com/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee)<props="intl">[Cluster management fees](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee).
     shared_ptr<string> clusterSpec_ {};
     // The cluster type. Valid values:
     // 
-    // - Kubernetes: ACK dedicated cluster.
-    // - ManagedKubernetes: ACK ACK cluster, including ACK ACK clusters (Pro Edition and Basic Edition), ACK Serverless clusters (Pro Edition and Basic Edition), ACK Edge clusters (Pro Edition and Basic Edition), and ACK Lingjun clusters (Pro Edition).
-    // - ExternalKubernetes: registered cluster.
+    // - `Kubernetes`: ACK dedicated cluster.
+    //  
+    // - `ManagedKubernetes`: ACK ACK clusters, including ACK ACK clusters (Pro Edition and Basic Edition), ACK Serverless clusters (Pro Edition and Basic Edition), ACK Edge clusters (Pro Edition and Basic Edition), and ACK Lingjun clusters (Pro Edition).
+    //  
+    // - `ExternalKubernetes`: registered cluster.
     shared_ptr<string> clusterType_ {};
-    // The Pod CIDR block for Flannel network configuration.
+    // The pod CIDR block for Flannel network configuration.
     shared_ptr<string> containerCidr_ {};
-    // The control plane configuration for an ACK dedicated cluster.
+    // The control plane configuration for dedicated clusters.
     shared_ptr<DescribeClusterDetailResponseBody::ControlPlaneConfig> controlPlaneConfig_ {};
     // The connection configuration of the cluster.
     shared_ptr<DescribeClusterDetailResponseBody::ControlPlaneEndpointsConfig> controlPlaneEndpointsConfig_ {};
@@ -1177,55 +1181,57 @@ namespace Models
     shared_ptr<bool> deletionProtection_ {};
     // The Docker version in the cluster.
     shared_ptr<string> dockerVersion_ {};
-    // The instance ID of the Ingress LB for the cluster.
+    // The instance ID of the Server Load Balancer (SLB) used for the cluster Ingress.
     shared_ptr<string> externalLoadbalancerId_ {};
-    // The custom Subject Alternative Names (SANs) for the API server certificate.
+    // The custom Subject Alternative Names (SANs) of the API server certificate.
     shared_ptr<vector<string>> extraSans_ {};
     // The initial version of the cluster.
     shared_ptr<string> initVersion_ {};
-    // The IP protocol stack of the cluster. Valid values:
-    // - ipv4: The cluster supports only the IPv4 protocol stack.
-    // - dual: The cluster supports both IPv4 and IPv6 protocol stacks.
+    // The IP stack of the cluster. Valid values:
+    // - ipv4: Creates a cluster that supports only the IPv4 stack.
+    // - dual: Creates a cluster that supports both IPv4 and IPv6 stacks.
     shared_ptr<string> ipStack_ {};
-    // The maintenance window configuration of the cluster. This parameter takes effect only for managed clusters, namely ACK Pro clusters.
+    // The maintenance window configuration of the cluster. This configuration takes effect only for managed clusters, namely ACK Pro clusters.
     shared_ptr<MaintenanceWindow> maintenanceWindow_ {};
-    // The access endpoint of the cluster, including the internal network access endpoint and the public network access endpoint.
+    // The access endpoints of the cluster, including the internal network access endpoint and the public network access endpoint.
     shared_ptr<string> masterUrl_ {};
     // The metadata of the cluster.
     shared_ptr<string> metaData_ {};
     // The name of the cluster.
     shared_ptr<string> name_ {};
-    // The network type of the cluster, such as VPC.
+    // The network type used by the cluster, such as VPC.
     shared_ptr<string> networkMode_ {};
     // The version to which the cluster can be upgraded.
     shared_ptr<string> nextVersion_ {};
-    // The size of the subnet mask allocated to nodes, which determines the number of IP addresses that can be allocated to each node. This parameter applies only to the Flannel network plugin.
+    // Applicable only to the Flannel network plugin. 
+    // 
+    // The size of the subnet mask allocated to nodes, which determines the number of IP addresses that can be allocated to each node.
     shared_ptr<string> nodeCidrMask_ {};
     // The automatic O&M policy of the cluster.
     shared_ptr<DescribeClusterDetailResponseBody::OperationPolicy> operationPolicy_ {};
     // The collection of Resource Orchestration Service (ROS) parameters for the cluster.
     shared_ptr<map<string, string>> parameters_ {};
-    // Specifies whether to enable PrivateZone for the cluster. Valid values:  
+    // Specifies whether PrivateZone is enabled for the cluster.  
     // 
-    // - `true`: enabled.
-    // - `false`: disabled.
+    // Valid values:
+    // - `true`: Enabled.
+    // - `false`: Disabled.
     // 
-    // Default value: false.
+    // Default value: `false`.
     shared_ptr<bool> privateZone_ {};
-    // The subtype of the cluster. Valid values:
+    // The child class of the cluster.
     // 
-    // - `Default`: ACK managed cluster, including ACK cluster Pro and ACK cluster Basic.
-    //  
-    // - `Edge`: ACK Edge cluster, including ACK Edge cluster Pro and ACK Edge cluster Basic.
-    //  
-    // - `Serverless`: ACK Serverless cluster, including ACK Serverless cluster Pro and ACK Serverless cluster Basic.
-    //  
-    // - `Lingjun`: ACK Lingjun cluster, which provides only the Pro edition.
+    // Valid values:
+    // - `Default`: ACK managed clusters, including ACK cluster Pro Edition and ACK cluster Basic Edition.
+    // - `Edge`: ACK Edge clusters, including ACK Edge cluster Pro Edition and ACK Edge cluster Basic Edition.
+    // - `Serverless`: ACK Serverless clusters, including ACK Serverless cluster Pro Edition and ACK Serverless cluster Basic Edition.
+    // - `Lingjun`: ACK Lingjun clusters, providing only the Pro edition.
     shared_ptr<string> profile_ {};
-    // The kube-proxy mode. Valid values:
+    // The kube-proxy mode.
     // 
-    // - `iptables`: the mature and stable kube-proxy mode. Service discovery and load balancing for Kubernetes Services are configured by using iptables rules. This mode provides average performance and is significantly affected by the cluster scale. It is suitable for clusters with a small number of Services.
-    // - `ipvs`: the high-performance kube-proxy mode. Service discovery and load balancing for Kubernetes Services are configured by using the Linux IPVS module. This mode is suitable for clusters with a large number of Services and scenarios that require high-performance load balancing.
+    // Valid values:
+    // - `iptables`: Uses the mature and stable kube-proxy mode, where service discovery and load balancing for Kubernetes Services are configured by using iptables rules. This mode provides average performance and is significantly affected by the cluster scale. It is suitable for clusters with a small number of Services.
+    // - `ipvs`: Uses the high-performance kube-proxy mode, where service discovery and load balancing for Kubernetes Services are configured by using the Linux IPVS module. This mode is suitable for clusters with a large number of Services and scenarios that require high-performance load balancing.
     shared_ptr<string> proxyMode_ {};
     // The ID of the region where the cluster is deployed.
     shared_ptr<string> regionId_ {};
@@ -1235,13 +1241,13 @@ namespace Models
     shared_ptr<DescribeClusterDetailResponseBody::RrsaConfig> rrsaConfig_ {};
     // The ID of the security group to which the cluster belongs.
     shared_ptr<string> securityGroupId_ {};
-    // The CIDR block of the Service network.
+    // The CIDR block of the service network.
     // 
     // This parameter is required.
     shared_ptr<string> serviceCidr_ {};
     // The number of nodes in the cluster, including master nodes and worker nodes.
     shared_ptr<int64_t> size_ {};
-    // The cluster status. Valid values:
+    // The running status of the cluster. Valid values:
     // 
     // - `initial`: The cluster is being created.
     // - `failed`: The cluster creation failed.
@@ -1259,14 +1265,14 @@ namespace Models
     // - `waiting`: The cluster is waiting for the accessed state.
     // - `disconnected`: The cluster is disconnected.
     shared_ptr<string> state_ {};
-    // **[Deprecated]** Use container_cidr to obtain the Pod CIDR block. The Pod CIDR block. It must be a valid private CIDR block, specifically one of the following CIDR blocks or their subnets: 10.0.0.0/8, 172.16.0.0/12 to 172.31.0.0/16, and 192.168.0.0/16. It cannot overlap with the CIDR block of the VPC or the CIDR blocks used by existing Kubernetes clusters in the VPC. It cannot be modified after the cluster is created. For more information about cluster network planning, see [Plan CIDR blocks for Kubernetes clusters in a VPC](https://help.aliyun.com/document_detail/~~86500~~).
+    // The Pod CIDR block.
     shared_ptr<string> subnetCidr_ {};
-    // The cluster version support policy. The value is case-sensitive. Valid values:
+    // The cluster version support policy. Valid values (case-sensitive):
     // - Standard: Standard support.
     // - Extended: Extended support. After the standard support period ends, the cluster enters the extended support period and continues to receive CVE patch updates.
     // If this policy is not set for an existing cluster, Standard is returned.
     shared_ptr<string> supportPolicy_ {};
-    // The cluster resource tags.
+    // The resource tags of the cluster.
     shared_ptr<vector<Tag>> tags_ {};
     // The time zone.
     shared_ptr<string> timezone_ {};
@@ -1274,11 +1280,11 @@ namespace Models
     shared_ptr<string> updated_ {};
     // The ID of the virtual private cloud (VPC) where the cluster is deployed. This parameter is required when you create a cluster.
     shared_ptr<string> vpcId_ {};
-    // **[Deprecated]** To query the vSwitches for the control plane, use vswitch_ids. To query the vSwitches for the data plane, use the vswitch_ids of the node pool. The vSwitch ID.
+    // The vSwitch ID. **[Deprecated]** To query the vSwitches for the control plane, use vswitch_ids. To query the vSwitches for the data plane, query the vswitch_ids of the node pool.
     shared_ptr<string> vswitchId_ {};
     // The vSwitches for the cluster control plane.
     shared_ptr<vector<string>> vswitchIds_ {};
-    // The name of the RAM role for worker nodes. It is used to authorize ECS instances as worker nodes in the cluster.
+    // The name of the Resource Access Management (RAM) role for worker nodes, which provides authorization for an ECS instance to serve as a worker node in the cluster.
     shared_ptr<string> workerRamRoleName_ {};
     // The ID of the zone where the cluster is deployed.
     shared_ptr<string> zoneId_ {};

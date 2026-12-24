@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // Filters the returned results by language, such as Chinese or English.
+    // Filters the returned results by Chinese or English.
     shared_ptr<string> acceptLanguage_ {};
     // The cluster type.
     shared_ptr<string> clusterType_ {};

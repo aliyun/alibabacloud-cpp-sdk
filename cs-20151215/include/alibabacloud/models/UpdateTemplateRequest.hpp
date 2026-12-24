@@ -85,9 +85,9 @@ namespace Models
     shared_ptr<string> template_ {};
     // The templatetype.
     // 
-    // - If you set the value to `kubernetes`, the template is displayed on the Orchestration Templates page in the console.
+    // - If you set this parameter to `kubernetes`, the template is displayed on the Orchestration Templates page in the console.
     // 
-    // - If you do not specify this parameter or set the value to other values, the template is not displayed on the Orchestration Templates page in the console.
+    // - If you do not specify this parameter or set it to another value, the template is not displayed on the Orchestration Templates page in the console.
     // 
     // Recommended Settings: `kubernetes`.
     shared_ptr<string> templateType_ {};

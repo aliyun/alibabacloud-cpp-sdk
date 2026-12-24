@@ -71,14 +71,13 @@ namespace Models
     // The name of the add-on.
     shared_ptr<string> name_ {};
     // The state of the add-on. Valid values:
-    // 
-    // - initial: The add-on is being installed.
-    // - active: The add-on is installed.
-    // - unhealthy: The add-on is in an abnormal state.
-    // - upgrading: The add-on is being upgraded.
-    // - updating: The add-on is being updated.
-    // - deleting: The add-on is being uninstalled.
-    // - deleted: The add-on is deleted.
+    // - initial: Installing.
+    // - active: Installed.
+    // - unhealthy: Abnormal state.
+    // - upgrading: Upgrading.
+    // - updating: Updating.
+    // - deleting: Uninstalling.
+    // - deleted: Deleted.
     shared_ptr<string> state_ {};
     // The version of the add-on.
     shared_ptr<string> version_ {};

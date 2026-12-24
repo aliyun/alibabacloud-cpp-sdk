@@ -153,7 +153,7 @@ namespace Models
       protected:
         // The configuration of the node component.
         shared_ptr<Component::Config> config_ {};
-        // The custom configuration revision of the component on the node.
+        // The custom configuration version number of the component on the node.
         shared_ptr<string> configRevision_ {};
         // The name of the component on the node.
         shared_ptr<string> name_ {};
@@ -187,7 +187,7 @@ namespace Models
 
 
     protected:
-      // The detailed information about the component on the node.
+      // The details object of the component on the node.
       shared_ptr<NodeList::Component> component_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
@@ -228,11 +228,11 @@ namespace Models
 
 
   protected:
-    // The maximum number of records returned in a single response for pagination.
+    // The maximum number of records to return in a single response for pagination.
     shared_ptr<int32_t> maxResults_ {};
     // The pagination cursor. Do not specify this parameter for the first request. For subsequent requests, specify the token returned in the previous response.
     shared_ptr<string> nextToken_ {};
-    // The list of nodes.
+    // The node list.
     shared_ptr<vector<ListNodePoolComponentInstanceNodesResponseBody::NodeList>> nodeList_ {};
     // The total number of nodes.
     shared_ptr<int32_t> totalCount_ {};

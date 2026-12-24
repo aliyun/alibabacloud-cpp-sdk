@@ -81,9 +81,9 @@ namespace Models
     shared_ptr<int64_t> maxFailedNodes_ {};
     // The maximum number of parallel operations per batch. Default value: 1.
     shared_ptr<int64_t> maxParallelism_ {};
-    // The list of nodes to be rotated. Default value: all nodes.
+    // The list of nodes to rotate. Default value: all nodes.
     shared_ptr<string> nodeNamesShrink_ {};
-    // The automatic pause policy during node upgrades. Valid values:
+    // The auto-pause policy during a node upgrade. Valid values:
     // - NotPause
     // - FirstBatch
     // - EveryBatch

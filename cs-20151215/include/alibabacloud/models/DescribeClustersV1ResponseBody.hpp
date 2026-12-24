@@ -83,9 +83,9 @@ namespace Models
     protected:
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};
-      // The number of entries per page.
+      // The page size.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries.
+      // The total count.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -237,14 +237,14 @@ namespace Models
 
 
         protected:
-          // The cluster auto-upgrade channel. For more information, see [Upgrade channels](https://help.aliyun.com/document_detail/2712866.html).
+          // The cluster auto upgrade channel. For more information, see [Upgrade channels](https://help.aliyun.com/document_detail/2712866.html).
           // 
           // Valid values:
           // - patch: The latest patch version.
           // - stable: The second latest minor version.
           // - rapid: The latest minor version.
           shared_ptr<string> channel_ {};
-          // Indicates whether cluster auto-upgrade is enabled.
+          // Indicates whether cluster auto upgrade is enabled.
           shared_ptr<bool> enabled_ {};
         };
 
@@ -259,7 +259,7 @@ namespace Models
 
 
       protected:
-        // The cluster auto-upgrade.
+        // The cluster auto upgrade.
         shared_ptr<OperationPolicy::ClusterAutoUpgrade> clusterAutoUpgrade_ {};
       };
 
@@ -542,40 +542,42 @@ namespace Models
     protected:
       // The local domain name of the cluster.
       shared_ptr<string> clusterDomain_ {};
-      // The ID of the cluster.
+      // The cluster ID.
       shared_ptr<string> clusterId_ {};
-      // The cluster specifications.
+      // The specification of the cluster.
       shared_ptr<string> clusterSpec_ {};
       // The cluster type.
       shared_ptr<string> clusterType_ {};
-      // The Pod network CIDR block for Flannel network configuration.
+      // The CIDR block for pods in the Flannel network configuration.
       shared_ptr<string> containerCidr_ {};
-      // The cluster creation time.
+      // The time when the cluster was created.
       shared_ptr<string> created_ {};
       // The current version of the cluster.
       shared_ptr<string> currentVersion_ {};
-      // Indicates whether deletion protection is enabled for the cluster to prevent accidental deletion through the console or API operations. Valid values:
+      // Indicates whether deletion protection is enabled for the cluster to prevent accidental deletion through the console or API. Valid values:
       // 
-      // - `true`: Deletion protection is enabled. The cluster cannot be deleted through the console or API operations.
-      // - `false`: Deletion protection is disabled. The cluster can be deleted through the console or API operations.
+      // - `true`: Deletion protection is enabled. The cluster cannot be deleted through the console or API.
+      // - `false`: Deletion protection is disabled. The cluster can be deleted through the console or API.
       shared_ptr<bool> deletionProtection_ {};
-      // The Docker version of the cluster.
+      // The Docker version used by the cluster.
       shared_ptr<string> dockerVersion_ {};
-      // The Ingress Server Load Balancer (SLB) instance in the cluster. Default instance type: guaranteed-performance (slb.s1.small).
+      // The ID of the Server Load Balancer (SLB) instance used for the Ingress in the cluster.
+      // 
+      // Default instance type: guaranteed-performance (slb.s1.small).
       shared_ptr<string> externalLoadbalancerId_ {};
-      // The cluster version. For the Kubernetes versions supported by ACK, see [Kubernetes version overview](https://help.aliyun.com/document_detail/185269.html).
+      // The cluster version. For the Kubernetes versions supported by ACK, see [Overview of Kubernetes versions](https://help.aliyun.com/document_detail/185269.html).
       shared_ptr<string> initVersion_ {};
-      // The IP protocol stack of the cluster. Valid values:
-      // - `ipv4`: Creates a cluster that supports only the IPv4 protocol stack.
-      // - `dual`: Creates a cluster that supports the dual-stack IPv4/IPv6 protocol stack.
+      // The IP stack of the cluster. Valid values:
+      // - ipv4: Creates a cluster that supports only the IPv4 stack.
+      // - dual: Creates a cluster that supports both IPv4 and IPv6 stacks.
       shared_ptr<string> ipStack_ {};
-      // The cluster maintenance window. This feature takes effect only in ACK managed clusters and ACK Serverless clusters.
+      // The maintenance window of the cluster. This feature takes effect only in ACK managed clusters and ACK Serverless clusters.
       shared_ptr<MaintenanceWindow> maintenanceWindow_ {};
-      // The access addresses of the cluster API server, including the internal network access address and the public network access address.
+      // The access endpoints of the cluster API server, including the internal network access address and the public network access address.
       shared_ptr<string> masterUrl_ {};
-      // The metadata information of the cluster.
+      // The metadata of the cluster.
       shared_ptr<string> metaData_ {};
-      // The cluster name. Fuzzy match is supported.
+      // The cluster name. You can use this parameter to perform a fuzzy search.
       shared_ptr<string> name_ {};
       // The network mode of the cluster. Valid values:
       // 
@@ -586,18 +588,18 @@ namespace Models
       shared_ptr<string> networkMode_ {};
       // The version to which the cluster can be upgraded.
       shared_ptr<string> nextVersion_ {};
-      // The automated O&M policy of the cluster.
+      // The cluster auto O&M policy.
       shared_ptr<Clusters::OperationPolicy> operationPolicy_ {};
-      // The Private Zone configuration of the cluster. Valid values:
+      // Indicates whether Private Zone is enabled for the cluster. Valid values:
       // 
       // - `true`: Private Zone is enabled.
       // - `false`: Private Zone is disabled.
       shared_ptr<bool> privateZone_ {};
-      // The cluster subtype.
+      // The subtype of the cluster.
       shared_ptr<string> profile_ {};
       // The kube-proxy mode. Valid values:
       // 
-      // - `iptables`: The mature and stable kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using iptables rules. However, the performance is average and heavily affected by the scale. This mode is suitable for clusters with a small number of services.
+      // - `iptables`: The mature and stable kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using iptables rules. This mode provides average performance and is significantly affected by the scale of services. It is suitable for clusters with a small number of services.
       // - `ipvs`: The high-performance kube-proxy mode. Service discovery and load balancing for Kubernetes services are configured by using the Linux IPVS module. This mode is suitable for clusters with a large number of services and scenarios that require high-performance load balancing.
       shared_ptr<string> proxyMode_ {};
       // The ID of the region where the cluster is deployed.
@@ -606,13 +608,13 @@ namespace Models
       shared_ptr<string> resourceGroupId_ {};
       // The ID of the security group to which the cluster belongs.
       shared_ptr<string> securityGroupId_ {};
-      // The service network CIDR block.
+      // The CIDR block for services.
       // 
       // This parameter is required.
       shared_ptr<string> serviceCidr_ {};
-      // The current number of nodes in the cluster, including master nodes and worker nodes.
+      // The current number of nodes in the cluster, including the master node and worker nodes.
       shared_ptr<int64_t> size_ {};
-      // The running status of the cluster. Valid values:
+      // The running state of the cluster. Valid values:
       // 
       // - `initial`: The cluster is being created.
       // - `failed`: The cluster failed to be created.
@@ -627,10 +629,10 @@ namespace Models
       // - `deleting`: The cluster is being deleted.
       // - `deleted`: The cluster is deleted.
       // - `delete_failed`: The cluster failed to be deleted.
-      // - `waiting`: The cluster is waiting to be connected.
+      // - `waiting`: Waiting for the accessed state.
       // - `disconnected`: The cluster is disconnected.
       shared_ptr<string> state_ {};
-      // **[Deprecated]** Use container_cidr to obtain the Pod network CIDR block.
+      // **[Deprecated]** Use container_cidr to obtain the pod CIDR block.
       shared_ptr<string> subnetCidr_ {};
       // The resource tags of the cluster.
       shared_ptr<vector<Tag>> tags_ {};
@@ -644,7 +646,7 @@ namespace Models
       shared_ptr<string> vswitchId_ {};
       // The vSwitches for the cluster control plane.
       shared_ptr<vector<string>> vswitchIds_ {};
-      // The name of the worker RAM role, which is used to authorize ECS instances as worker nodes of the cluster.
+      // The name of the Resource Access Management (RAM) role for worker nodes, which is used for the authorization of an ECS instance to serve as a worker node in the cluster.
       shared_ptr<string> workerRamRoleName_ {};
       // The ID of the zone where the cluster is deployed.
       shared_ptr<string> zoneId_ {};
@@ -671,7 +673,7 @@ namespace Models
 
 
   protected:
-    // The list of cluster information.
+    // The list of cluster details.
     shared_ptr<vector<DescribeClustersV1ResponseBody::Clusters>> clusters_ {};
     // The pagination information.
     shared_ptr<DescribeClustersV1ResponseBody::PageInfo> pageInfo_ {};
