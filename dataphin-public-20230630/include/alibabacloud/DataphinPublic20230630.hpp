@@ -2336,6 +2336,48 @@ namespace DataphinPublic20230630
       Models::GetAssetTypeAttributeCodesResponse getAssetTypeAttributeCodes(const Models::GetAssetTypeAttributeCodesRequest &request);
 
       /**
+       * @summary Retrieves the details of an atomic metric.
+       *
+       * @description Queries an atomic metric by using the object ID returned by ListAtomicIndex. Set QueryDraft to true to query a newly created and unsubmitted metric. If this parameter is omitted, the submitted content in the current environment is queried. Use AtomIndexType to distinguish between common and derived atomic metrics, and view the calculation logic for each period based on AtomicIndexLogics. To query historical versions, first call GetObjectVersions to obtain the version number, and then call GetAtomicIndexVersion.
+       *
+       * @param request GetAtomicIndexRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAtomicIndexResponse
+       */
+      Models::GetAtomicIndexResponse getAtomicIndexWithOptions(const Models::GetAtomicIndexRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the details of an atomic metric.
+       *
+       * @description Queries an atomic metric by using the object ID returned by ListAtomicIndex. Set QueryDraft to true to query a newly created and unsubmitted metric. If this parameter is omitted, the submitted content in the current environment is queried. Use AtomIndexType to distinguish between common and derived atomic metrics, and view the calculation logic for each period based on AtomicIndexLogics. To query historical versions, first call GetObjectVersions to obtain the version number, and then call GetAtomicIndexVersion.
+       *
+       * @param request GetAtomicIndexRequest
+       * @return GetAtomicIndexResponse
+       */
+      Models::GetAtomicIndexResponse getAtomicIndex(const Models::GetAtomicIndexRequest &request);
+
+      /**
+       * @summary Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+       *
+       * @description Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+       *
+       * @param request GetAtomicIndexVersionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetAtomicIndexVersionResponse
+       */
+      Models::GetAtomicIndexVersionResponse getAtomicIndexVersionWithOptions(const Models::GetAtomicIndexVersionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+       *
+       * @description Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+       *
+       * @param request GetAtomicIndexVersionRequest
+       * @return GetAtomicIndexVersionResponse
+       */
+      Models::GetAtomicIndexVersionResponse getAtomicIndexVersion(const Models::GetAtomicIndexVersionRequest &request);
+
+      /**
        * @summary Retrieves the details of an offline computing task.
        *
        * @param request GetBatchTaskInfoRequest
@@ -2436,6 +2478,48 @@ namespace DataphinPublic20230630
        * @return GetBelongAssetMappingResponse
        */
       Models::GetBelongAssetMappingResponse getBelongAssetMapping(const Models::GetBelongAssetMappingRequest &request);
+
+      /**
+       * @summary Queries a business filter by using the object ID returned by ListBizCondition.
+       *
+       * @description Queries a business filter by using the object ID returned by ListBizCondition. Set QueryDraft to true to query an object that is created but not submitted. If this parameter is omitted, the submitted content in the current environment is queried. Use BizConditionType to distinguish between basic and composite filters, and view filter expressions or composite relationships in BizConditionLogics. To query a historical version, call GetObjectVersions to obtain the version number, and then call GetBizConditionVersion.
+       *
+       * @param request GetBizConditionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetBizConditionResponse
+       */
+      Models::GetBizConditionResponse getBizConditionWithOptions(const Models::GetBizConditionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries a business filter by using the object ID returned by ListBizCondition.
+       *
+       * @description Queries a business filter by using the object ID returned by ListBizCondition. Set QueryDraft to true to query an object that is created but not submitted. If this parameter is omitted, the submitted content in the current environment is queried. Use BizConditionType to distinguish between basic and composite filters, and view filter expressions or composite relationships in BizConditionLogics. To query a historical version, call GetObjectVersions to obtain the version number, and then call GetBizConditionVersion.
+       *
+       * @param request GetBizConditionRequest
+       * @return GetBizConditionResponse
+       */
+      Models::GetBizConditionResponse getBizCondition(const Models::GetBizConditionRequest &request);
+
+      /**
+       * @summary Retrieves the snapshot of a business condition saved in a commit.
+       *
+       * @description Retrieves the snapshot of a business condition saved in a commit. First, call GetObjectVersions with Type=BIZ_CONDITION. After selecting a record, set Id and ModelVersion to the values of ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetBizCondition and pass QueryDraft=true instead.
+       *
+       * @param request GetBizConditionVersionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetBizConditionVersionResponse
+       */
+      Models::GetBizConditionVersionResponse getBizConditionVersionWithOptions(const Models::GetBizConditionVersionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the snapshot of a business condition saved in a commit.
+       *
+       * @description Retrieves the snapshot of a business condition saved in a commit. First, call GetObjectVersions with Type=BIZ_CONDITION. After selecting a record, set Id and ModelVersion to the values of ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetBizCondition and pass QueryDraft=true instead.
+       *
+       * @param request GetBizConditionVersionRequest
+       * @return GetBizConditionVersionResponse
+       */
+      Models::GetBizConditionVersionResponse getBizConditionVersion(const Models::GetBizConditionVersionRequest &request);
 
       /**
        * @summary Retrieves the details of a business entity.
@@ -2934,6 +3018,27 @@ namespace DataphinPublic20230630
       Models::GetDatasetResponse getDataset(const Models::GetDatasetRequest &request);
 
       /**
+       * @summary Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+       *
+       * @description Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+       *
+       * @param request GetDerivedIndexRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetDerivedIndexResponse
+       */
+      Models::GetDerivedIndexResponse getDerivedIndexWithOptions(const Models::GetDerivedIndexRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+       *
+       * @description Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+       *
+       * @param request GetDerivedIndexRequest
+       * @return GetDerivedIndexResponse
+       */
+      Models::GetDerivedIndexResponse getDerivedIndex(const Models::GetDerivedIndexRequest &request);
+
+      /**
        * @summary Queries the optional configurations for a derived metric. Release version: v6.5.0.
        *
        * @description Before creating a derived metric, query the available sources, business conditions, and dimension paths based on a submitted atomic metric and a statistical period. A native atomic metric returns itself, while a derived atomic metric can return multiple deduplicated sources. Place the input parameters AtomicIndexId and StatPeriodId in each Items element of BatchCreateDerivedIndexes, and then configure the conditions and dimensions by using the AtomicIndexId of each source in Data.Parents. Re-query after changing the statistical period or atomic metric.
@@ -2955,6 +3060,27 @@ namespace DataphinPublic20230630
       Models::GetDerivedIndexOptionsResponse getDerivedIndexOptions(const Models::GetDerivedIndexOptionsRequest &request);
 
       /**
+       * @summary Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+       *
+       * @description Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+       *
+       * @param request GetDerivedIndexVersionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetDerivedIndexVersionResponse
+       */
+      Models::GetDerivedIndexVersionResponse getDerivedIndexVersionWithOptions(const Models::GetDerivedIndexVersionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+       *
+       * @description Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+       *
+       * @param request GetDerivedIndexVersionRequest
+       * @return GetDerivedIndexVersionResponse
+       */
+      Models::GetDerivedIndexVersionResponse getDerivedIndexVersion(const Models::GetDerivedIndexVersionRequest &request);
+
+      /**
        * @summary Queries the upstream dependencies of a development object.
        *
        * @param request GetDevObjectDependencyRequest
@@ -2972,6 +3098,27 @@ namespace DataphinPublic20230630
       Models::GetDevObjectDependencyResponse getDevObjectDependency(const Models::GetDevObjectDependencyRequest &request);
 
       /**
+       * @summary Retrieves the ModelId from CreateDimTable or ListLogicalTables. Checks the dimension type and primary key in DimDTO, and refers to EnumDimensionValueList for enum values. Specifies QueryDraft=true for a newly created but unsubmitted table. Retains the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specifies RefMainSourceFieldName for each source instead of directly returning the entire details.
+       *
+       * @description Obtain the ModelId from CreateDimTable or ListLogicalTables. Check the dimension type and primary key in DimDTO. For enum values, see EnumDimensionValueList. Specify QueryDraft=true when querying a newly created but unsubmitted table. Retain the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specify RefMainSourceFieldName for each source instead of directly passing back the entire details.
+       *
+       * @param request GetDimTableRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetDimTableResponse
+       */
+      Models::GetDimTableResponse getDimTableWithOptions(const Models::GetDimTableRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the ModelId from CreateDimTable or ListLogicalTables. Checks the dimension type and primary key in DimDTO, and refers to EnumDimensionValueList for enum values. Specifies QueryDraft=true for a newly created but unsubmitted table. Retains the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specifies RefMainSourceFieldName for each source instead of directly returning the entire details.
+       *
+       * @description Obtain the ModelId from CreateDimTable or ListLogicalTables. Check the dimension type and primary key in DimDTO. For enum values, see EnumDimensionValueList. Specify QueryDraft=true when querying a newly created but unsubmitted table. Retain the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specify RefMainSourceFieldName for each source instead of directly passing back the entire details.
+       *
+       * @param request GetDimTableRequest
+       * @return GetDimTableResponse
+       */
+      Models::GetDimTableResponse getDimTable(const Models::GetDimTableRequest &request);
+
+      /**
        * @summary Retrieves the folder directory tree.
        *
        * @param request GetDirectoryTreeRequest
@@ -2987,6 +3134,27 @@ namespace DataphinPublic20230630
        * @return GetDirectoryTreeResponse
        */
       Models::GetDirectoryTreeResponse getDirectoryTree(const Models::GetDirectoryTreeRequest &request);
+
+      /**
+       * @summary Queries the details of a fact table.
+       *
+       * @description Obtain the ModelId from CreateFactTable or ListLogicalTables. Check the business activity, main table, and primary key in FactTableDTO. Set QueryDraft to true when querying an unsubmitted newly created table. When calling UpdateFactTable to save the full structure, retain the existing field IDs in AttributeList. For tables with a primary key, you must also specify RefMainSourceFieldName for each source, and you cannot directly pass back the entire details.
+       *
+       * @param request GetFactTableRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetFactTableResponse
+       */
+      Models::GetFactTableResponse getFactTableWithOptions(const Models::GetFactTableRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of a fact table.
+       *
+       * @description Obtain the ModelId from CreateFactTable or ListLogicalTables. Check the business activity, main table, and primary key in FactTableDTO. Set QueryDraft to true when querying an unsubmitted newly created table. When calling UpdateFactTable to save the full structure, retain the existing field IDs in AttributeList. For tables with a primary key, you must also specify RefMainSourceFieldName for each source, and you cannot directly pass back the entire details.
+       *
+       * @param request GetFactTableRequest
+       * @return GetFactTableResponse
+       */
+      Models::GetFactTableResponse getFactTable(const Models::GetFactTableRequest &request);
 
       /**
        * @summary Obtains temporary read and write authorization for file storage.
@@ -3046,6 +3214,48 @@ namespace DataphinPublic20230630
        * @return GetGranularityBySummaryIdResponse
        */
       Models::GetGranularityBySummaryIdResponse getGranularityBySummaryId(const Models::GetGranularityBySummaryIdRequest &request);
+
+      /**
+       * @summary Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+       *
+       * @description Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+       *
+       * @param request GetHomoAtomicIndexRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetHomoAtomicIndexResponse
+       */
+      Models::GetHomoAtomicIndexResponse getHomoAtomicIndexWithOptions(const Models::GetHomoAtomicIndexRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+       *
+       * @description Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+       *
+       * @param request GetHomoAtomicIndexRequest
+       * @return GetHomoAtomicIndexResponse
+       */
+      Models::GetHomoAtomicIndexResponse getHomoAtomicIndex(const Models::GetHomoAtomicIndexRequest &request);
+
+      /**
+       * @summary Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+       *
+       * @description Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+       *
+       * @param request GetHomoBizConditionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetHomoBizConditionResponse
+       */
+      Models::GetHomoBizConditionResponse getHomoBizConditionWithOptions(const Models::GetHomoBizConditionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+       *
+       * @description Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+       *
+       * @param request GetHomoBizConditionRequest
+       * @return GetHomoBizConditionResponse
+       */
+      Models::GetHomoBizConditionResponse getHomoBizCondition(const Models::GetHomoBizConditionRequest &request);
 
       /**
        * @summary Queries the downstream instances of a specified starting instance.
@@ -3288,6 +3498,27 @@ namespace DataphinPublic20230630
        * @return GetNodeUpDownStreamResponse
        */
       Models::GetNodeUpDownStreamResponse getNodeUpDownStream(const Models::GetNodeUpDownStreamRequest &request);
+
+      /**
+       * @summary Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+       *
+       * @description Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+       *
+       * @param request GetObjectVersionsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetObjectVersionsResponse
+       */
+      Models::GetObjectVersionsResponse getObjectVersionsWithOptions(const Models::GetObjectVersionsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+       *
+       * @description Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+       *
+       * @param request GetObjectVersionsRequest
+       * @return GetObjectVersionsResponse
+       */
+      Models::GetObjectVersionsResponse getObjectVersions(const Models::GetObjectVersionsRequest &request);
 
       /**
        * @summary Queries an execution record by ID. Available since version 6.2.0.
@@ -4627,6 +4858,27 @@ namespace DataphinPublic20230630
       Models::ListAssetTopicsResponse listAssetTopics(const Models::ListAssetTopicsRequest &request);
 
       /**
+       * @summary Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+       *
+       * @description Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+       *
+       * @param tmpReq ListAtomicIndexRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAtomicIndexResponse
+       */
+      Models::ListAtomicIndexResponse listAtomicIndexWithOptions(const Models::ListAtomicIndexRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+       *
+       * @description Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+       *
+       * @param request ListAtomicIndexRequest
+       * @return ListAtomicIndexResponse
+       */
+      Models::ListAtomicIndexResponse listAtomicIndex(const Models::ListAtomicIndexRequest &request);
+
+      /**
        * @summary Queries the specific field list of APIs applied for by an application.
        *
        * @description ## Request description
@@ -4682,6 +4934,27 @@ namespace DataphinPublic20230630
        * @return ListBatchTemplatesResponse
        */
       Models::ListBatchTemplatesResponse listBatchTemplates(const Models::ListBatchTemplatesRequest &request);
+
+      /**
+       * @summary Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+       *
+       * @description Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+       *
+       * @param tmpReq ListBizConditionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListBizConditionResponse
+       */
+      Models::ListBizConditionResponse listBizConditionWithOptions(const Models::ListBizConditionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+       *
+       * @description Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+       *
+       * @param request ListBizConditionRequest
+       * @return ListBizConditionResponse
+       */
+      Models::ListBizConditionResponse listBizCondition(const Models::ListBizConditionRequest &request);
 
       /**
        * @summary Queries a list of business entities.
@@ -4964,6 +5237,27 @@ namespace DataphinPublic20230630
        * @return ListDatasetsResponse
        */
       Models::ListDatasetsResponse listDatasets(const Models::ListDatasetsRequest &request);
+
+      /**
+       * @summary Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+       *
+       * @description Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+       *
+       * @param tmpReq ListDerivedIndexRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListDerivedIndexResponse
+       */
+      Models::ListDerivedIndexResponse listDerivedIndexWithOptions(const Models::ListDerivedIndexRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+       *
+       * @description Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+       *
+       * @param request ListDerivedIndexRequest
+       * @return ListDerivedIndexResponse
+       */
+      Models::ListDerivedIndexResponse listDerivedIndex(const Models::ListDerivedIndexRequest &request);
 
       /**
        * @summary Queries the list of files in a directory tree.
@@ -5960,9 +6254,9 @@ namespace DataphinPublic20230630
       Models::OfflineDimTableResponse offlineDimTable(const Models::OfflineDimTableRequest &request);
 
       /**
-       * @summary 下线事实表
+       * @summary Takes a fact table offline. Available since v6.5.0.
        *
-       * @description 下线已提交的事实表。仅有草稿时不能下线。适用于事实逻辑表。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+       * @description Takes a submitted fact table offline. A fact table cannot be taken offline if it only has a draft. This operation applies to logical fact tables. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult by using the same tenant, operation user, and ProjectId. If the status is RUNNING, query the result later. Do not initiate the operation repeatedly.
        *
        * @param request OfflineFactTableRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5971,9 +6265,9 @@ namespace DataphinPublic20230630
       Models::OfflineFactTableResponse offlineFactTableWithOptions(const Models::OfflineFactTableRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 下线事实表
+       * @summary Takes a fact table offline. Available since v6.5.0.
        *
-       * @description 下线已提交的事实表。仅有草稿时不能下线。适用于事实逻辑表。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+       * @description Takes a submitted fact table offline. A fact table cannot be taken offline if it only has a draft. This operation applies to logical fact tables. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult by using the same tenant, operation user, and ProjectId. If the status is RUNNING, query the result later. Do not initiate the operation repeatedly.
        *
        * @param request OfflineFactTableRequest
        * @return OfflineFactTableResponse

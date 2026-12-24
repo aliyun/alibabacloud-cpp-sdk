@@ -7695,6 +7695,138 @@ GetAssetTypeAttributeCodesResponse Client::getAssetTypeAttributeCodes(const GetA
 }
 
 /**
+ * @summary Retrieves the details of an atomic metric.
+ *
+ * @description Queries an atomic metric by using the object ID returned by ListAtomicIndex. Set QueryDraft to true to query a newly created and unsubmitted metric. If this parameter is omitted, the submitted content in the current environment is queried. Use AtomIndexType to distinguish between common and derived atomic metrics, and view the calculation logic for each period based on AtomicIndexLogics. To query historical versions, first call GetObjectVersions to obtain the version number, and then call GetAtomicIndexVersion.
+ *
+ * @param request GetAtomicIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAtomicIndexResponse
+ */
+GetAtomicIndexResponse Client::getAtomicIndexWithOptions(const GetAtomicIndexRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasQueryDraft()) {
+    query["QueryDraft"] = request.getQueryDraft();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAtomicIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAtomicIndexResponse>();
+}
+
+/**
+ * @summary Retrieves the details of an atomic metric.
+ *
+ * @description Queries an atomic metric by using the object ID returned by ListAtomicIndex. Set QueryDraft to true to query a newly created and unsubmitted metric. If this parameter is omitted, the submitted content in the current environment is queried. Use AtomIndexType to distinguish between common and derived atomic metrics, and view the calculation logic for each period based on AtomicIndexLogics. To query historical versions, first call GetObjectVersions to obtain the version number, and then call GetAtomicIndexVersion.
+ *
+ * @param request GetAtomicIndexRequest
+ * @return GetAtomicIndexResponse
+ */
+GetAtomicIndexResponse Client::getAtomicIndex(const GetAtomicIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getAtomicIndexWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+ *
+ * @description Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+ *
+ * @param request GetAtomicIndexVersionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetAtomicIndexVersionResponse
+ */
+GetAtomicIndexVersionResponse Client::getAtomicIndexVersionWithOptions(const GetAtomicIndexVersionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasModelVersion()) {
+    query["ModelVersion"] = request.getModelVersion();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetAtomicIndexVersion"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetAtomicIndexVersionResponse>();
+}
+
+/**
+ * @summary Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+ *
+ * @description Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.
+ *
+ * @param request GetAtomicIndexVersionRequest
+ * @return GetAtomicIndexVersionResponse
+ */
+GetAtomicIndexVersionResponse Client::getAtomicIndexVersion(const GetAtomicIndexVersionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getAtomicIndexVersionWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the details of an offline computing task.
  *
  * @param request GetBatchTaskInfoRequest
@@ -8036,6 +8168,138 @@ GetBelongAssetMappingResponse Client::getBelongAssetMappingWithOptions(const Get
 GetBelongAssetMappingResponse Client::getBelongAssetMapping(const GetBelongAssetMappingRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getBelongAssetMappingWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries a business filter by using the object ID returned by ListBizCondition.
+ *
+ * @description Queries a business filter by using the object ID returned by ListBizCondition. Set QueryDraft to true to query an object that is created but not submitted. If this parameter is omitted, the submitted content in the current environment is queried. Use BizConditionType to distinguish between basic and composite filters, and view filter expressions or composite relationships in BizConditionLogics. To query a historical version, call GetObjectVersions to obtain the version number, and then call GetBizConditionVersion.
+ *
+ * @param request GetBizConditionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetBizConditionResponse
+ */
+GetBizConditionResponse Client::getBizConditionWithOptions(const GetBizConditionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasQueryDraft()) {
+    query["QueryDraft"] = request.getQueryDraft();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetBizCondition"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetBizConditionResponse>();
+}
+
+/**
+ * @summary Queries a business filter by using the object ID returned by ListBizCondition.
+ *
+ * @description Queries a business filter by using the object ID returned by ListBizCondition. Set QueryDraft to true to query an object that is created but not submitted. If this parameter is omitted, the submitted content in the current environment is queried. Use BizConditionType to distinguish between basic and composite filters, and view filter expressions or composite relationships in BizConditionLogics. To query a historical version, call GetObjectVersions to obtain the version number, and then call GetBizConditionVersion.
+ *
+ * @param request GetBizConditionRequest
+ * @return GetBizConditionResponse
+ */
+GetBizConditionResponse Client::getBizCondition(const GetBizConditionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getBizConditionWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the snapshot of a business condition saved in a commit.
+ *
+ * @description Retrieves the snapshot of a business condition saved in a commit. First, call GetObjectVersions with Type=BIZ_CONDITION. After selecting a record, set Id and ModelVersion to the values of ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetBizCondition and pass QueryDraft=true instead.
+ *
+ * @param request GetBizConditionVersionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetBizConditionVersionResponse
+ */
+GetBizConditionVersionResponse Client::getBizConditionVersionWithOptions(const GetBizConditionVersionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasModelVersion()) {
+    query["ModelVersion"] = request.getModelVersion();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetBizConditionVersion"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetBizConditionVersionResponse>();
+}
+
+/**
+ * @summary Retrieves the snapshot of a business condition saved in a commit.
+ *
+ * @description Retrieves the snapshot of a business condition saved in a commit. First, call GetObjectVersions with Type=BIZ_CONDITION. After selecting a record, set Id and ModelVersion to the values of ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetBizCondition and pass QueryDraft=true instead.
+ *
+ * @param request GetBizConditionVersionRequest
+ * @return GetBizConditionVersionResponse
+ */
+GetBizConditionVersionResponse Client::getBizConditionVersion(const GetBizConditionVersionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getBizConditionVersionWithOptions(request, runtime);
 }
 
 /**
@@ -9539,6 +9803,72 @@ GetDatasetResponse Client::getDataset(const GetDatasetRequest &request) {
 }
 
 /**
+ * @summary Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+ *
+ * @description Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+ *
+ * @param request GetDerivedIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetDerivedIndexResponse
+ */
+GetDerivedIndexResponse Client::getDerivedIndexWithOptions(const GetDerivedIndexRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasQueryDraft()) {
+    query["QueryDraft"] = request.getQueryDraft();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetDerivedIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetDerivedIndexResponse>();
+}
+
+/**
+ * @summary Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+ *
+ * @description Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.
+ *
+ * @param request GetDerivedIndexRequest
+ * @return GetDerivedIndexResponse
+ */
+GetDerivedIndexResponse Client::getDerivedIndex(const GetDerivedIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getDerivedIndexWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the optional configurations for a derived metric. Release version: v6.5.0.
  *
  * @description Before creating a derived metric, query the available sources, business conditions, and dimension paths based on a submitted atomic metric and a statistical period. A native atomic metric returns itself, while a derived atomic metric can return multiple deduplicated sources. Place the input parameters AtomicIndexId and StatPeriodId in each Items element of BatchCreateDerivedIndexes, and then configure the conditions and dimensions by using the AtomicIndexId of each source in Data.Parents. Re-query after changing the statistical period or atomic metric.
@@ -9598,6 +9928,72 @@ GetDerivedIndexOptionsResponse Client::getDerivedIndexOptionsWithOptions(const G
 GetDerivedIndexOptionsResponse Client::getDerivedIndexOptions(const GetDerivedIndexOptionsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getDerivedIndexOptionsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+ *
+ * @description Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+ *
+ * @param request GetDerivedIndexVersionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetDerivedIndexVersionResponse
+ */
+GetDerivedIndexVersionResponse Client::getDerivedIndexVersionWithOptions(const GetDerivedIndexVersionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasModelVersion()) {
+    query["ModelVersion"] = request.getModelVersion();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetDerivedIndexVersion"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetDerivedIndexVersionResponse>();
+}
+
+/**
+ * @summary Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+ *
+ * @description Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.
+ *
+ * @param request GetDerivedIndexVersionRequest
+ * @return GetDerivedIndexVersionResponse
+ */
+GetDerivedIndexVersionResponse Client::getDerivedIndexVersion(const GetDerivedIndexVersionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getDerivedIndexVersionWithOptions(request, runtime);
 }
 
 /**
@@ -9663,6 +10059,72 @@ GetDevObjectDependencyResponse Client::getDevObjectDependency(const GetDevObject
 }
 
 /**
+ * @summary Retrieves the ModelId from CreateDimTable or ListLogicalTables. Checks the dimension type and primary key in DimDTO, and refers to EnumDimensionValueList for enum values. Specifies QueryDraft=true for a newly created but unsubmitted table. Retains the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specifies RefMainSourceFieldName for each source instead of directly returning the entire details.
+ *
+ * @description Obtain the ModelId from CreateDimTable or ListLogicalTables. Check the dimension type and primary key in DimDTO. For enum values, see EnumDimensionValueList. Specify QueryDraft=true when querying a newly created but unsubmitted table. Retain the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specify RefMainSourceFieldName for each source instead of directly passing back the entire details.
+ *
+ * @param request GetDimTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetDimTableResponse
+ */
+GetDimTableResponse Client::getDimTableWithOptions(const GetDimTableRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasQueryDraft()) {
+    query["QueryDraft"] = request.getQueryDraft();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetDimTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetDimTableResponse>();
+}
+
+/**
+ * @summary Retrieves the ModelId from CreateDimTable or ListLogicalTables. Checks the dimension type and primary key in DimDTO, and refers to EnumDimensionValueList for enum values. Specifies QueryDraft=true for a newly created but unsubmitted table. Retains the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specifies RefMainSourceFieldName for each source instead of directly returning the entire details.
+ *
+ * @description Obtain the ModelId from CreateDimTable or ListLogicalTables. Check the dimension type and primary key in DimDTO. For enum values, see EnumDimensionValueList. Specify QueryDraft=true when querying a newly created but unsubmitted table. Retain the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specify RefMainSourceFieldName for each source instead of directly passing back the entire details.
+ *
+ * @param request GetDimTableRequest
+ * @return GetDimTableResponse
+ */
+GetDimTableResponse Client::getDimTable(const GetDimTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getDimTableWithOptions(request, runtime);
+}
+
+/**
  * @summary Retrieves the folder directory tree.
  *
  * @param request GetDirectoryTreeRequest
@@ -9714,6 +10176,72 @@ GetDirectoryTreeResponse Client::getDirectoryTreeWithOptions(const GetDirectoryT
 GetDirectoryTreeResponse Client::getDirectoryTree(const GetDirectoryTreeRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getDirectoryTreeWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the details of a fact table.
+ *
+ * @description Obtain the ModelId from CreateFactTable or ListLogicalTables. Check the business activity, main table, and primary key in FactTableDTO. Set QueryDraft to true when querying an unsubmitted newly created table. When calling UpdateFactTable to save the full structure, retain the existing field IDs in AttributeList. For tables with a primary key, you must also specify RefMainSourceFieldName for each source, and you cannot directly pass back the entire details.
+ *
+ * @param request GetFactTableRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetFactTableResponse
+ */
+GetFactTableResponse Client::getFactTableWithOptions(const GetFactTableRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasModelId()) {
+    query["ModelId"] = request.getModelId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasQueryDraft()) {
+    query["QueryDraft"] = request.getQueryDraft();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetFactTable"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetFactTableResponse>();
+}
+
+/**
+ * @summary Queries the details of a fact table.
+ *
+ * @description Obtain the ModelId from CreateFactTable or ListLogicalTables. Check the business activity, main table, and primary key in FactTableDTO. Set QueryDraft to true when querying an unsubmitted newly created table. When calling UpdateFactTable to save the full structure, retain the existing field IDs in AttributeList. For tables with a primary key, you must also specify RefMainSourceFieldName for each source, and you cannot directly pass back the entire details.
+ *
+ * @param request GetFactTableRequest
+ * @return GetFactTableResponse
+ */
+GetFactTableResponse Client::getFactTable(const GetFactTableRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getFactTableWithOptions(request, runtime);
 }
 
 /**
@@ -9904,6 +10432,138 @@ GetGranularityBySummaryIdResponse Client::getGranularityBySummaryIdWithOptions(c
 GetGranularityBySummaryIdResponse Client::getGranularityBySummaryId(const GetGranularityBySummaryIdRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getGranularityBySummaryIdWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+ *
+ * @description Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+ *
+ * @param request GetHomoAtomicIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetHomoAtomicIndexResponse
+ */
+GetHomoAtomicIndexResponse Client::getHomoAtomicIndexWithOptions(const GetHomoAtomicIndexRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasQueryDraft()) {
+    query["QueryDraft"] = request.getQueryDraft();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetHomoAtomicIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetHomoAtomicIndexResponse>();
+}
+
+/**
+ * @summary Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+ *
+ * @description Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.
+ *
+ * @param request GetHomoAtomicIndexRequest
+ * @return GetHomoAtomicIndexResponse
+ */
+GetHomoAtomicIndexResponse Client::getHomoAtomicIndex(const GetHomoAtomicIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getHomoAtomicIndexWithOptions(request, runtime);
+}
+
+/**
+ * @summary Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+ *
+ * @description Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+ *
+ * @param request GetHomoBizConditionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetHomoBizConditionResponse
+ */
+GetHomoBizConditionResponse Client::getHomoBizConditionWithOptions(const GetHomoBizConditionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasQueryDraft()) {
+    query["QueryDraft"] = request.getQueryDraft();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetHomoBizCondition"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetHomoBizConditionResponse>();
+}
+
+/**
+ * @summary Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+ *
+ * @description Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.
+ *
+ * @param request GetHomoBizConditionRequest
+ * @return GetHomoBizConditionResponse
+ */
+GetHomoBizConditionResponse Client::getHomoBizCondition(const GetHomoBizConditionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getHomoBizConditionWithOptions(request, runtime);
 }
 
 /**
@@ -10724,6 +11384,72 @@ GetNodeUpDownStreamResponse Client::getNodeUpDownStreamWithOptions(const GetNode
 GetNodeUpDownStreamResponse Client::getNodeUpDownStream(const GetNodeUpDownStreamRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getNodeUpDownStreamWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+ *
+ * @description Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+ *
+ * @param request GetObjectVersionsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetObjectVersionsResponse
+ */
+GetObjectVersionsResponse Client::getObjectVersionsWithOptions(const GetObjectVersionsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  if (!!request.hasType()) {
+    query["Type"] = request.getType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetObjectVersions"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetObjectVersionsResponse>();
+}
+
+/**
+ * @summary Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+ *
+ * @description Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.
+ *
+ * @param request GetObjectVersionsRequest
+ * @return GetObjectVersionsResponse
+ */
+GetObjectVersionsResponse Client::getObjectVersions(const GetObjectVersionsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getObjectVersionsWithOptions(request, runtime);
 }
 
 /**
@@ -15005,6 +15731,96 @@ ListAssetTopicsResponse Client::listAssetTopics(const ListAssetTopicsRequest &re
 }
 
 /**
+ * @summary Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+ *
+ * @description Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+ *
+ * @param tmpReq ListAtomicIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAtomicIndexResponse
+ */
+ListAtomicIndexResponse Client::listAtomicIndexWithOptions(const ListAtomicIndexRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListAtomicIndexShrinkRequest request = ListAtomicIndexShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAtomicIndexFilterCriteria()) {
+    request.setAtomicIndexFilterCriteriaShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAtomicIndexFilterCriteria(), "AtomicIndexFilterCriteria", "json"));
+  }
+
+  if (!!tmpReq.hasPaginationCriteria()) {
+    request.setPaginationCriteriaShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getPaginationCriteria(), "PaginationCriteria", "json"));
+  }
+
+  if (!!tmpReq.hasSearchCriteria()) {
+    request.setSearchCriteriaShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSearchCriteria(), "SearchCriteria", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizUnitId()) {
+    query["BizUnitId"] = request.getBizUnitId();
+  }
+
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasAtomicIndexFilterCriteriaShrink()) {
+    body["AtomicIndexFilterCriteria"] = request.getAtomicIndexFilterCriteriaShrink();
+  }
+
+  if (!!request.hasPaginationCriteriaShrink()) {
+    body["PaginationCriteria"] = request.getPaginationCriteriaShrink();
+  }
+
+  if (!!request.hasSearchCriteriaShrink()) {
+    body["SearchCriteria"] = request.getSearchCriteriaShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "ListAtomicIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAtomicIndexResponse>();
+}
+
+/**
+ * @summary Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+ *
+ * @description Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.
+ *
+ * @param request ListAtomicIndexRequest
+ * @return ListAtomicIndexResponse
+ */
+ListAtomicIndexResponse Client::listAtomicIndex(const ListAtomicIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listAtomicIndexWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the specific field list of APIs applied for by an application.
  *
  * @description ## Request description
@@ -15190,6 +16006,96 @@ ListBatchTemplatesResponse Client::listBatchTemplatesWithOptions(const ListBatch
 ListBatchTemplatesResponse Client::listBatchTemplates(const ListBatchTemplatesRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listBatchTemplatesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+ *
+ * @description Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+ *
+ * @param tmpReq ListBizConditionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListBizConditionResponse
+ */
+ListBizConditionResponse Client::listBizConditionWithOptions(const ListBizConditionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListBizConditionShrinkRequest request = ListBizConditionShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasBizConditionFilterCriteria()) {
+    request.setBizConditionFilterCriteriaShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getBizConditionFilterCriteria(), "BizConditionFilterCriteria", "json"));
+  }
+
+  if (!!tmpReq.hasPaginationCriteria()) {
+    request.setPaginationCriteriaShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getPaginationCriteria(), "PaginationCriteria", "json"));
+  }
+
+  if (!!tmpReq.hasSearchCriteria()) {
+    request.setSearchCriteriaShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSearchCriteria(), "SearchCriteria", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizUnitId()) {
+    query["BizUnitId"] = request.getBizUnitId();
+  }
+
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasBizConditionFilterCriteriaShrink()) {
+    body["BizConditionFilterCriteria"] = request.getBizConditionFilterCriteriaShrink();
+  }
+
+  if (!!request.hasPaginationCriteriaShrink()) {
+    body["PaginationCriteria"] = request.getPaginationCriteriaShrink();
+  }
+
+  if (!!request.hasSearchCriteriaShrink()) {
+    body["SearchCriteria"] = request.getSearchCriteriaShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "ListBizCondition"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListBizConditionResponse>();
+}
+
+/**
+ * @summary Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+ *
+ * @description Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.
+ *
+ * @param request ListBizConditionRequest
+ * @return ListBizConditionResponse
+ */
+ListBizConditionResponse Client::listBizCondition(const ListBizConditionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listBizConditionWithOptions(request, runtime);
 }
 
 /**
@@ -16152,6 +17058,96 @@ ListDatasetsResponse Client::listDatasetsWithOptions(const ListDatasetsRequest &
 ListDatasetsResponse Client::listDatasets(const ListDatasetsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listDatasetsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+ *
+ * @description Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+ *
+ * @param tmpReq ListDerivedIndexRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListDerivedIndexResponse
+ */
+ListDerivedIndexResponse Client::listDerivedIndexWithOptions(const ListDerivedIndexRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  ListDerivedIndexShrinkRequest request = ListDerivedIndexShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasDerivedIndexFilterCriteria()) {
+    request.setDerivedIndexFilterCriteriaShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getDerivedIndexFilterCriteria(), "DerivedIndexFilterCriteria", "json"));
+  }
+
+  if (!!tmpReq.hasPaginationCriteria()) {
+    request.setPaginationCriteriaShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getPaginationCriteria(), "PaginationCriteria", "json"));
+  }
+
+  if (!!tmpReq.hasSearchCriteria()) {
+    request.setSearchCriteriaShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSearchCriteria(), "SearchCriteria", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasBizUnitId()) {
+    query["BizUnitId"] = request.getBizUnitId();
+  }
+
+  if (!!request.hasEnv()) {
+    query["Env"] = request.getEnv();
+  }
+
+  if (!!request.hasOpTenantId()) {
+    query["OpTenantId"] = request.getOpTenantId();
+  }
+
+  if (!!request.hasOpUserId()) {
+    query["OpUserId"] = request.getOpUserId();
+  }
+
+  if (!!request.hasProjectId()) {
+    query["ProjectId"] = request.getProjectId();
+  }
+
+  json body = {};
+  if (!!request.hasDerivedIndexFilterCriteriaShrink()) {
+    body["DerivedIndexFilterCriteria"] = request.getDerivedIndexFilterCriteriaShrink();
+  }
+
+  if (!!request.hasPaginationCriteriaShrink()) {
+    body["PaginationCriteria"] = request.getPaginationCriteriaShrink();
+  }
+
+  if (!!request.hasSearchCriteriaShrink()) {
+    body["SearchCriteria"] = request.getSearchCriteriaShrink();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)},
+    {"body" , Utils::Utils::parseToMap(body)}
+  }));
+  Params params = Params(json({
+    {"action" , "ListDerivedIndex"},
+    {"version" , "2023-06-30"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListDerivedIndexResponse>();
+}
+
+/**
+ * @summary Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+ *
+ * @description Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.
+ *
+ * @param request ListDerivedIndexRequest
+ * @return ListDerivedIndexResponse
+ */
+ListDerivedIndexResponse Client::listDerivedIndex(const ListDerivedIndexRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listDerivedIndexWithOptions(request, runtime);
 }
 
 /**
@@ -19363,9 +20359,9 @@ OfflineDimTableResponse Client::offlineDimTable(const OfflineDimTableRequest &re
 }
 
 /**
- * @summary 下线事实表
+ * @summary Takes a fact table offline. Available since v6.5.0.
  *
- * @description 下线已提交的事实表。仅有草稿时不能下线。适用于事实逻辑表。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+ * @description Takes a submitted fact table offline. A fact table cannot be taken offline if it only has a draft. This operation applies to logical fact tables. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult by using the same tenant, operation user, and ProjectId. If the status is RUNNING, query the result later. Do not initiate the operation repeatedly.
  *
  * @param request OfflineFactTableRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19412,9 +20408,9 @@ OfflineFactTableResponse Client::offlineFactTableWithOptions(const OfflineFactTa
 }
 
 /**
- * @summary 下线事实表
+ * @summary Takes a fact table offline. Available since v6.5.0.
  *
- * @description 下线已提交的事实表。仅有草稿时不能下线。适用于事实逻辑表。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。
+ * @description Takes a submitted fact table offline. A fact table cannot be taken offline if it only has a draft. This operation applies to logical fact tables. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult by using the same tenant, operation user, and ProjectId. If the status is RUNNING, query the result later. Do not initiate the operation repeatedly.
  *
  * @param request OfflineFactTableRequest
  * @return OfflineFactTableResponse
