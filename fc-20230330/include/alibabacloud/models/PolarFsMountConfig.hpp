@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The additional mount parameter settings.
+    // The other mount parameter settings.
     shared_ptr<string> extraOptions_ {};
-    // The PolarFS instance ID.
+    // The PolarFs instance ID.
     shared_ptr<string> instanceId_ {};
     // The local mount directory.
     shared_ptr<string> mountDir_ {};
     // The read-only mount.
     shared_ptr<bool> readOnly_ {};
-    // The PolarFS directory.
+    // The PolarFs directory.
     shared_ptr<string> remoteDir_ {};
   };
 

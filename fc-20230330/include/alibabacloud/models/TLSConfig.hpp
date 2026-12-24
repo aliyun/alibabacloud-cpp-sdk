@@ -60,7 +60,7 @@ namespace Models
 
 
   protected:
-    // The TLS cipher suites.
+    // The list of TLS cipher suites.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> cipherSuites_ {};

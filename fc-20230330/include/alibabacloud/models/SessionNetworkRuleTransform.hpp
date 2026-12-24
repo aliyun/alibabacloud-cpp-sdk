@@ -55,9 +55,9 @@ namespace Models
 
 
   protected:
-    // The list of rules for replacing placeholders in HTTP header values before the request is forwarded to the matched host.
+    // The list of rules for replacing placeholders in HTTP header values before forwarding requests to the matched host.
     shared_ptr<vector<SessionNetworkHeaderValueReplacement>> headerValueReplacements_ {};
-    // The HTTP headers injected or overwritten before the request is forwarded to the matched host. Header values are returned in plaintext in GetSession and ListSessions.
+    // The HTTP headers injected or overwritten before forwarding requests to the matched host. Header values are returned in plaintext in GetSession and ListSessions.
     shared_ptr<map<string, string>> headers_ {};
   };
 

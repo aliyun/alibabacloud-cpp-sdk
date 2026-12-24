@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The number of custom domain names to return.
+    // The number of custom domain names returned.
     shared_ptr<int32_t> limit_ {};
     // The pagination start token.
     shared_ptr<string> nextToken_ {};

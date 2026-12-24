@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(bucketPath, bucketPath_);
       DARABONBA_PTR_TO_JSON(endpoint, endpoint_);
       DARABONBA_PTR_TO_JSON(mountDir, mountDir_);
+      DARABONBA_PTR_TO_JSON(nonempty, nonempty_);
       DARABONBA_PTR_TO_JSON(readOnly, readOnly_);
     };
     friend void from_json(const Darabonba::Json& j, OSSMountPoint& obj) { 
@@ -24,6 +25,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(bucketPath, bucketPath_);
       DARABONBA_PTR_FROM_JSON(endpoint, endpoint_);
       DARABONBA_PTR_FROM_JSON(mountDir, mountDir_);
+      DARABONBA_PTR_FROM_JSON(nonempty, nonempty_);
       DARABONBA_PTR_FROM_JSON(readOnly, readOnly_);
     };
     OSSMountPoint() = default ;
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->bucketName_ == nullptr
-        && this->bucketPath_ == nullptr && this->endpoint_ == nullptr && this->mountDir_ == nullptr && this->readOnly_ == nullptr; };
+        && this->bucketPath_ == nullptr && this->endpoint_ == nullptr && this->mountDir_ == nullptr && this->nonempty_ == nullptr && this->readOnly_ == nullptr; };
     // bucketName Field Functions 
     bool hasBucketName() const { return this->bucketName_ != nullptr;};
     void deleteBucketName() { this->bucketName_ = nullptr;};
@@ -67,6 +69,13 @@ namespace Models
     inline OSSMountPoint& setMountDir(string mountDir) { DARABONBA_PTR_SET_VALUE(mountDir_, mountDir) };
 
 
+    // nonempty Field Functions 
+    bool hasNonempty() const { return this->nonempty_ != nullptr;};
+    void deleteNonempty() { this->nonempty_ = nullptr;};
+    inline bool getNonempty() const { DARABONBA_PTR_GET_DEFAULT(nonempty_, false) };
+    inline OSSMountPoint& setNonempty(bool nonempty) { DARABONBA_PTR_SET_VALUE(nonempty_, nonempty) };
+
+
     // readOnly Field Functions 
     bool hasReadOnly() const { return this->readOnly_ != nullptr;};
     void deleteReadOnly() { this->readOnly_ = nullptr;};
@@ -75,15 +84,17 @@ namespace Models
 
 
   protected:
-    // The OSS bucket that you want to mount.
+    // The mounted OSS bucket.
     shared_ptr<string> bucketName_ {};
-    // The path of the mounted OSS bucket.
+    // The mounted OSS bucket path.
     shared_ptr<string> bucketPath_ {};
     // The OSS endpoint.
     shared_ptr<string> endpoint_ {};
     // The mount directory.
     shared_ptr<string> mountDir_ {};
-    // Specifies whether it is read-only.
+    // Specifies whether to allow mounting OSS to a local directory that contains existing files or subdirectories.
+    shared_ptr<bool> nonempty_ {};
+    // Specifies whether the mount is read-only.
     shared_ptr<bool> readOnly_ {};
   };
 

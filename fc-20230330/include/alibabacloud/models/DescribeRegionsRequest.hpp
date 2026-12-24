@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // Specifies the language of the returned region list, such as Chinese or English. For more information, see RFC 7231. Valid values:
+    // Specifies the language of the returned region list, such as Simplified Chinese or English. For more information, see RFC 7231. Valid values:
     // 
     // - zh-CN: Simplified Chinese.
     // 

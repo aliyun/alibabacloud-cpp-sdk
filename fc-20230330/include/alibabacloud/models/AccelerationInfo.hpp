@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The status of image acceleration.
+    // The image acceleration status.
     shared_ptr<string> status_ {};
   };
 

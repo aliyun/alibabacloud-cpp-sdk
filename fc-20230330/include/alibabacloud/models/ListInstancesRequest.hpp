@@ -108,21 +108,21 @@ namespace Models
 
 
   protected:
-    // The end time of the query range, specified as a UNIX timestamp in milliseconds.
+    // The end time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> endTimeMs_ {};
-    // A list of instance IDs to return.
+    // The list of instance IDs.
     shared_ptr<vector<string>> instanceIds_ {};
-    // An array of instance statuses. The operation returns only instances whose status is in this array.
+    // The list of instance statuses.
     shared_ptr<vector<string>> instanceStatus_ {};
     // The maximum number of instances to return.
     shared_ptr<string> limit_ {};
-    // The function version or alias.
+    // The version or alias of the function.
     shared_ptr<string> qualifier_ {};
-    // The token that specifies where to start the query. It is returned in a truncated response and can be used to retrieve the next page of results.
+    // The start marker.
     shared_ptr<string> startKey_ {};
-    // The start time of the query range, specified as a UNIX timestamp in milliseconds.
+    // The start time. The value is a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> startTimeMs_ {};
-    // Specifies whether to list all active instances.
+    // Specifies whether to list all instances. Valid values: true, false.
     shared_ptr<bool> withAllActive_ {};
   };
 

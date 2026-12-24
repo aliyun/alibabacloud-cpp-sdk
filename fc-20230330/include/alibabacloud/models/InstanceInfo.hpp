@@ -94,14 +94,19 @@ namespace Models
 
 
   protected:
+    // The time when the instance was created, represented as a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createdTimeMs_ {};
+    // The time when the instance was destroyed, represented as a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> destroyedTimeMs_ {};
-    // Instance ID.
+    // The instance ID.
     shared_ptr<string> instanceId_ {};
+    // The version or alias of the function to which the instance belongs.
     shared_ptr<string> qualifier_ {};
+    // The resource type of the instance.
     shared_ptr<string> resourceType_ {};
+    // The instance status.
     shared_ptr<string> status_ {};
-    // The version of the function to which the instance belongs. If the instance is under the LATEST alias of the function, the returned version number is 0.
+    // The version of the function to which the instance belongs. If the function instance belongs to the LATEST alias, 0 is returned as the version ID.
     shared_ptr<string> versionId_ {};
   };
 

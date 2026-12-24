@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The description of the snapshot. It cannot contain control characters and is limited to 256 UTF-8 bytes in length.
     shared_ptr<string> description_ {};
+    // The unique identifier of the function session.
     shared_ptr<string> sessionId_ {};
   };
 

@@ -41,7 +41,6 @@ namespace Models
 
 
   protected:
-    // Description of event filter rules.
     shared_ptr<Key> key_ {};
   };
 

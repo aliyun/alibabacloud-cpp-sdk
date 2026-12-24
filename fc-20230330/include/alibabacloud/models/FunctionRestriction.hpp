@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // Specifies whether invocations are disabled.
     shared_ptr<bool> disable_ {};
+    // The last modification time of the function invocation limit configuration.
     shared_ptr<string> lastModifiedTime_ {};
+    // The reason for disabling function invocations.
     shared_ptr<string> reason_ {};
   };
 

@@ -52,9 +52,9 @@ namespace Models
 
 
   protected:
-    // The information about aliases.
+    // The alias list.
     shared_ptr<vector<Alias>> aliases_ {};
-    // The next version.
+    // The next version name.
     shared_ptr<string> nextToken_ {};
   };
 

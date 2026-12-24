@@ -57,15 +57,15 @@ namespace Models
 
 
   protected:
-    // The name of the certificate.
+    // The certificate name.
     // 
     // This parameter is required.
     shared_ptr<string> certName_ {};
-    // The certificate in the .pem format.
+    // The PEM format certificate.
     // 
     // This parameter is required.
     shared_ptr<string> certificate_ {};
-    // The private key in the .pem format.
+    // The PEM format private key.
     // 
     // This parameter is required.
     shared_ptr<string> privateKey_ {};

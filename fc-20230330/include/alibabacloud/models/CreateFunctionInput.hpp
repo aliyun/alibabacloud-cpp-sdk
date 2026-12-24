@@ -16,6 +16,7 @@
 #include <alibabacloud/models/NASConfig.hpp>
 #include <alibabacloud/models/OSSMountConfig.hpp>
 #include <alibabacloud/models/PolarFsConfig.hpp>
+#include <alibabacloud/models/SecurityGuardConfig.hpp>
 #include <alibabacloud/models/Tag.hpp>
 #include <alibabacloud/models/TracingConfig.hpp>
 #include <alibabacloud/models/VPCConfig.hpp>
@@ -60,6 +61,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(resourceGroupId, resourceGroupId_);
       DARABONBA_PTR_TO_JSON(role, role_);
       DARABONBA_PTR_TO_JSON(runtime, runtime_);
+      DARABONBA_PTR_TO_JSON(securityGuardConfig, securityGuardConfig_);
       DARABONBA_PTR_TO_JSON(sessionAffinity, sessionAffinity_);
       DARABONBA_PTR_TO_JSON(sessionAffinityConfig, sessionAffinityConfig_);
       DARABONBA_PTR_TO_JSON(tags, tags_);
@@ -98,6 +100,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(resourceGroupId, resourceGroupId_);
       DARABONBA_PTR_FROM_JSON(role, role_);
       DARABONBA_PTR_FROM_JSON(runtime, runtime_);
+      DARABONBA_PTR_FROM_JSON(securityGuardConfig, securityGuardConfig_);
       DARABONBA_PTR_FROM_JSON(sessionAffinity, sessionAffinity_);
       DARABONBA_PTR_FROM_JSON(sessionAffinityConfig, sessionAffinityConfig_);
       DARABONBA_PTR_FROM_JSON(tags, tags_);
@@ -122,8 +125,9 @@ namespace Models
         && this->functionName_ == nullptr && this->gpuConfig_ == nullptr && this->handler_ == nullptr && this->idleTimeout_ == nullptr && this->instanceConcurrency_ == nullptr
         && this->instanceIsolationMode_ == nullptr && this->instanceLifecycleConfig_ == nullptr && this->internetAccess_ == nullptr && this->juiceFsConfig_ == nullptr && this->layers_ == nullptr
         && this->logConfig_ == nullptr && this->memorySize_ == nullptr && this->microSandboxConfig_ == nullptr && this->nasConfig_ == nullptr && this->ossMountConfig_ == nullptr
-        && this->polarFsConfig_ == nullptr && this->resourceGroupId_ == nullptr && this->role_ == nullptr && this->runtime_ == nullptr && this->sessionAffinity_ == nullptr
-        && this->sessionAffinityConfig_ == nullptr && this->tags_ == nullptr && this->timeout_ == nullptr && this->tracingConfig_ == nullptr && this->vpcConfig_ == nullptr; };
+        && this->polarFsConfig_ == nullptr && this->resourceGroupId_ == nullptr && this->role_ == nullptr && this->runtime_ == nullptr && this->securityGuardConfig_ == nullptr
+        && this->sessionAffinity_ == nullptr && this->sessionAffinityConfig_ == nullptr && this->tags_ == nullptr && this->timeout_ == nullptr && this->tracingConfig_ == nullptr
+        && this->vpcConfig_ == nullptr; };
     // code Field Functions 
     bool hasCode() const { return this->code_ != nullptr;};
     void deleteCode() { this->code_ = nullptr;};
@@ -362,6 +366,15 @@ namespace Models
     inline CreateFunctionInput& setRuntime(string runtime) { DARABONBA_PTR_SET_VALUE(runtime_, runtime) };
 
 
+    // securityGuardConfig Field Functions 
+    bool hasSecurityGuardConfig() const { return this->securityGuardConfig_ != nullptr;};
+    void deleteSecurityGuardConfig() { this->securityGuardConfig_ = nullptr;};
+    inline const SecurityGuardConfig & getSecurityGuardConfig() const { DARABONBA_PTR_GET_CONST(securityGuardConfig_, SecurityGuardConfig) };
+    inline SecurityGuardConfig getSecurityGuardConfig() { DARABONBA_PTR_GET(securityGuardConfig_, SecurityGuardConfig) };
+    inline CreateFunctionInput& setSecurityGuardConfig(const SecurityGuardConfig & securityGuardConfig) { DARABONBA_PTR_SET_VALUE(securityGuardConfig_, securityGuardConfig) };
+    inline CreateFunctionInput& setSecurityGuardConfig(SecurityGuardConfig && securityGuardConfig) { DARABONBA_PTR_SET_RVALUE(securityGuardConfig_, securityGuardConfig) };
+
+
     // sessionAffinity Field Functions 
     bool hasSessionAffinity() const { return this->sessionAffinity_ != nullptr;};
     void deleteSessionAffinity() { this->sessionAffinity_ = nullptr;};
@@ -411,11 +424,11 @@ namespace Models
 
 
   protected:
-    // The ZIP package of the function code. Specify either code or customContainerConfig.
+    // The function code ZIP package. Specify either code or customContainerConfig.
     shared_ptr<InputCodeLocation> code_ {};
-    // The CPU specification of the function in vCPU. The value must be a multiple of 0.05 vCPU. The minimum value is 0.05 and the maximum value is 16. The ratio of cpu to memorySize (in GB) must be between 1:1 and 1:4.
+    // The CPU specification of the function, in vCPUs. The value must be a multiple of 0.05 vCPU. Minimum value: 0.05. Maximum value: 16. The ratio of CPU to memorySize (in GB) must be between 1:1 and 1:4.
     shared_ptr<float> cpu_ {};
-    // The configuration of the custom container runtime. After successful configuration, the function can use a custom container image to execute the function. Specify either code or customContainerConfig.
+    // The configuration for the custom container runtime. After successful configuration, the function can use a custom container image for execution. Specify either code or customContainerConfig.
     shared_ptr<CustomContainerConfig> customContainerConfig_ {};
     // The custom DNS configuration.
     shared_ptr<CustomDNS> customDNS_ {};
@@ -424,72 +437,76 @@ namespace Models
     // The description of the function.
     shared_ptr<string> description_ {};
     // Specifies whether to disable STS token injection. Valid values:
-    // - None: Injects STS tokens in all methods.
-    // - Env: Does not inject STS tokens into environment variables.
-    // - Request: Does not inject STS tokens into requests, including context and headers.
-    // - All: Does not inject STS tokens in any method.
+    // - None: Injects tokens into both environment variables and requests.
+    // - Env: Does not inject tokens into environment variables.
+    // - Request: Does not inject tokens into requests, including context and headers.
+    // - All: Does not inject tokens into either environment variables or requests.
     shared_ptr<string> disableInjectCredentials_ {};
-    // Specifies whether to disable the creation of on-demand instances. After this feature is enabled, on-demand instances are not created and only provisioned instances can be used.
+    // Specifies whether to disable the creation of on-demand instances. After this feature is enabled, on-demand instances are not created, and only provisioned instances can be used.
     shared_ptr<bool> disableOndemand_ {};
-    // The disk specification of the function in MB. Valid values: 512 and 10240.
+    // The disk specification of the function, in MB. Valid values: 512 and 10240.
     shared_ptr<int32_t> diskSize_ {};
-    // Specifies whether to allow provisioned instances of GPU functions to be long-running. When this feature is enabled, function instances that are created are not injected with STS tokens.
+    // Specifies whether to allow provisioned instances of GPU functions to remain long-running. When this feature is enabled, STS tokens are not injected into the created function instances.
     shared_ptr<bool> enableLongLiving_ {};
     // The environment variables of the function. You can access the configured environment variables in the runtime environment.
     shared_ptr<map<string, string>> environmentVariables_ {};
-    // The name of the function. The name can contain only letters, digits, underscores (_), and hyphens (-). It cannot start with a digit or hyphen (-). The name must be 1 to 64 characters in length.
+    // The name of the function. The name can contain only letters, digits, underscores (_), and hyphens (-). It cannot start with a digit or a hyphen (-). The name must be 1 to 64 characters in length.
     // 
     // This parameter is required.
     shared_ptr<string> functionName_ {};
     // The GPU configuration of the function.
     shared_ptr<GPUConfig> gpuConfig_ {};
-    // The function entry point. The specific format is related to the runtime.
+    // The function entry point. The specific format depends on the runtime.
     // 
     // This parameter is required.
     shared_ptr<string> handler_ {};
-    // The instance deferred release time.
+    // The idle timeout before an instance is released.
     shared_ptr<int32_t> idleTimeout_ {};
-    // The maximum concurrency of an instance.
+    // The maximum concurrency of the instance.
     shared_ptr<int32_t> instanceConcurrency_ {};
     // The instance isolation mode.
     shared_ptr<string> instanceIsolationMode_ {};
-    // The instance lifecycle hook method configuration.
+    // The instance lifecycle hook configuration.
     shared_ptr<InstanceLifecycleConfig> instanceLifecycleConfig_ {};
-    // Specifies whether the function can access the Internet. Default value: true.
+    // Specifies whether to allow the function to access the Internet. Default value: true.
     shared_ptr<bool> internetAccess_ {};
-    // The JuiceFs mount configuration.
+    // The JuiceFS mount configuration.
     shared_ptr<JuiceFsConfig> juiceFsConfig_ {};
-    // The list of layers. Multiple layers are merged in descending order of array index. Content from a layer with a smaller index overwrites files with the same name from a layer with a larger index.
+    // The list of layers. Multiple layers are merged in descending order of array index. The content of a layer with a smaller index overwrites files with the same name in layers with larger indexes.
     shared_ptr<vector<string>> layers_ {};
     // The log configuration. Logs generated by the function are written to the configured Logstore.
     shared_ptr<LogConfig> logConfig_ {};
-    // The memory specification of the function in MB. The value must be a multiple of 64 MB. The minimum value is 128 MB and the maximum value is 32 GB. The ratio of cpu to memorySize (in GB) must be between 1:1 and 1:4.
+    // The memory specification of the function, in MB. The value must be a multiple of 64 MB. Minimum value: 128 MB. Maximum value: 32 GB. The ratio of CPU to memorySize (in GB) must be between 1:1 and 1:4. Memory specifications vary based on the function instance type.
     shared_ptr<int32_t> memorySize_ {};
+    // The MicroSandbox configuration.
     shared_ptr<MicroSandboxConfig> microSandboxConfig_ {};
-    // The NAS configuration. After you configure this parameter, the function can access the specified NAS resources.
+    // The NAS configuration. After this parameter is configured, the function can access the specified NAS resources.
     shared_ptr<NASConfig> nasConfig_ {};
     // The OSS mount configuration.
     shared_ptr<OSSMountConfig> ossMountConfig_ {};
-    // The PolarFs configuration. After you configure this parameter, the function can access the specified PolarFs resources.
+    // The PolarFS configuration. After this parameter is configured, the function can access the specified PolarFS resources.
     shared_ptr<PolarFsConfig> polarFsConfig_ {};
+    // The ID of the resource group to which the function belongs.
     shared_ptr<string> resourceGroupId_ {};
-    // The RAM role that you grant to Function Compute. After the role is configured, Function Compute assumes this role to generate temporary access credentials. You can use the temporary access credentials of this role in the function to access specified Alibaba Cloud services such as OSS and OTS.
+    // The RAM role authorized by the user for Function Compute. After this role is configured, Function Compute assumes the role to generate temporary access credentials. The function can use the temporary access credentials of this role to access specified Alibaba Cloud services, such as OSS and Tablestore.
     shared_ptr<string> role_ {};
-    // The runtime environment of the function. Currently supported runtime environments include: nodejs12, nodejs14, nodejs16, nodejs18, nodejs20, go1, python3, python3.9, python3.10, python3.12, java8, java11, php7.2, dotnetcore3.1, custom, custom.debian10, custom.debian11, custom.debian12, and custom-container.
+    // The runtime environment of the function. Supported runtime environments include nodejs12, nodejs14, nodejs16, nodejs18, nodejs20, go1, python3, python3.9, python3.10, python3.12, java8, java11, php7.2, dotnetcore3.1, custom, custom.debian10, custom.debian11, custom.debian12, and custom-container.
     // 
     // This parameter is required.
     shared_ptr<string> runtime_ {};
-    // The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this parameter to MCP_SSE. To use cookie-based affinity, set this parameter to GENERATED_COOKIE. To use header-based affinity, set this parameter to HEADER_FIELD. If this parameter is not set or is set to NONE, no affinity is applied and requests are routed based on the default scheduling policy of Function Compute.
+    // The function Server Guard configuration.
+    shared_ptr<SecurityGuardConfig> securityGuardConfig_ {};
+    // The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this parameter to MCP_SSE. To use cookie affinity, set this parameter to GENERATED_COOKIE. To use header affinity, set this parameter to HEADER_FIELD. If this parameter is not set or is set to NONE, no affinity is applied, and requests are routed based on the default scheduling policy of Function Compute.
     shared_ptr<string> sessionAffinity_ {};
-    // The session affinity configuration that corresponds to the sessionAffinity type. For MCP_SSE affinity, configure MCPSSESessionAffinityConfig. For cookie-based affinity, configure CookieSessionAffinityConfig. For header field affinity, configure HeaderFieldSessionAffinityConfig.
+    // The session affinity configuration. When a sessionAffinity type is set, you must configure the corresponding affinity settings. For MCP_SSE affinity, specify the MCPSSESessionAffinityConfig configuration. For cookie affinity, specify the CookieSessionAffinityConfig configuration. For header field affinity, specify the HeaderFieldSessionAffinityConfig configuration.
     shared_ptr<string> sessionAffinityConfig_ {};
     // The list of tags.
     shared_ptr<vector<Tag>> tags_ {};
-    // The timeout period for function execution in seconds. The minimum value is 1, the maximum value is 86400, and the default value is 3. The function is terminated if it exceeds this time limit.
+    // The timeout period for function execution, in seconds. Minimum value: 1. Maximum value: 86400. Default value: 3. If the execution exceeds this period, the function is terminated.
     shared_ptr<int32_t> timeout_ {};
-    // The tracing configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed by internal operations of functions.
+    // The Tracing Analysis configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed within functions.
     shared_ptr<TracingConfig> tracingConfig_ {};
-    // The VPC configuration. After you configure this parameter, the function can access the specified VPC resources.
+    // The VPC configuration. After this parameter is configured, the function can access the specified VPC resources.
     shared_ptr<VPCConfig> vpcConfig_ {};
   };
 

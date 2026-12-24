@@ -136,21 +136,22 @@ namespace Models
     shared_ptr<CertConfig> certConfig_ {};
     // The CORS configuration.
     shared_ptr<CORSConfig> corsConfig_ {};
-    // The domain name. Specify a custom domain name that has an ICP filing obtained through Alibaba Cloud or has been added to Alibaba Cloud for ICP filing.
+    // The domain name. Enter a custom domain name that has an ICP filing or has been transferred for ICP filing on Alibaba Cloud.
     // 
     // This parameter is required.
     shared_ptr<string> domainName_ {};
+    // Specifies whether the custom domain name is used for the E2B micro-sandbox.
     shared_ptr<bool> isE2B_ {};
     // The protocol types supported by the domain name. Valid values:
-    // - HTTP: Only the HTTP protocol is supported.
-    // - HTTPS: Only the HTTPS protocol is supported.
-    // - HTTP,HTTPS: Both the HTTP and HTTPS protocols are supported.
+    // - HTTP: Supports only the HTTP protocol.
+    // - HTTPS: Supports only the HTTPS protocol.
+    // - HTTP,HTTPS: Supports both the HTTP and HTTPS protocols.
     shared_ptr<string> protocol_ {};
     // The route table that maps paths to functions when the custom domain name is accessed.
     shared_ptr<RouteConfig> routeConfig_ {};
     // The TLS configuration information.
     shared_ptr<TLSConfig> tlsConfig_ {};
-    // The WAF configuration information.
+    // The Web Application Firewall (WAF) configuration information.
     shared_ptr<WAFConfig> wafConfig_ {};
   };
 

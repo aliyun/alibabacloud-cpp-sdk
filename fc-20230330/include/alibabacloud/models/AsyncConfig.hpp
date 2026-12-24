@@ -97,19 +97,19 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable the asynchronous task feature.
+    // Specifies whether the asynchronous task is enabled.
     shared_ptr<bool> asyncTask_ {};
-    // The time when the asynchronous invocation configuration was created.
+    // The creation time.
     shared_ptr<string> createdTime_ {};
     // The destination configuration.
     shared_ptr<DestinationConfig> destinationConfig_ {};
-    // The Alibaba Cloud Resource Name (ARN) of the function.
+    // The function ARN.
     shared_ptr<string> functionArn_ {};
-    // The time when the asynchronous invocation was last modified.
+    // The last modified time.
     shared_ptr<string> lastModifiedTime_ {};
-    // The maximum time to live (TTL) value of an event.
+    // The maximum event age in seconds.
     shared_ptr<int64_t> maxAsyncEventAgeInSeconds_ {};
-    // The number of times when an asynchronous invocation is retried.
+    // The maximum number of retries for asynchronous invocations.
     shared_ptr<int64_t> maxAsyncRetryAttempts_ {};
   };
 

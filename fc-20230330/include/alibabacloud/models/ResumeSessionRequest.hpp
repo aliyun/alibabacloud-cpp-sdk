@@ -48,6 +48,7 @@ namespace Models
 
 
   protected:
+    // Specifies whether to save only the file system.
     shared_ptr<bool> fileSystemOnly_ {};
     // The alias or version of the function associated with the session ID to be resumed.
     shared_ptr<string> qualifier_ {};

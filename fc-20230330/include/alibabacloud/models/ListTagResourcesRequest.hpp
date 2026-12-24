@@ -78,11 +78,11 @@ namespace Models
     protected:
       // The tag key.
       // 
-      // The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+      // The key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
       shared_ptr<string> key_ {};
       // The tag value.
       // 
-      // The tag value can be up to 128 characters in length. It can be an empty string.
+      // The value can be up to 128 characters in length and can be an empty string.
       shared_ptr<string> value_ {};
     };
 
@@ -128,9 +128,9 @@ namespace Models
 
 
   protected:
-    // The number of resources to return.
+    // The resource count.
     shared_ptr<int32_t> limit_ {};
-    // The token that is used to retrieve the next page of results.
+    // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The list of resource IDs.
     shared_ptr<vector<string>> resourceId_ {};
@@ -140,7 +140,7 @@ namespace Models
     shared_ptr<string> resourceType_ {};
     // The list of tags.
     // 
-    // You can specify up to 20 tags.
+    // You can specify up to 20 tags in a single query.
     shared_ptr<vector<ListTagResourcesRequest::Tag>> tag_ {};
   };
 

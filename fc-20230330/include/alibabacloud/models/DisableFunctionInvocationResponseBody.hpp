@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // Indicates whether the function invocation was successfully disabled.
+    // Indicates whether the function invocations are successfully disabled.
     shared_ptr<bool> success_ {};
   };
 

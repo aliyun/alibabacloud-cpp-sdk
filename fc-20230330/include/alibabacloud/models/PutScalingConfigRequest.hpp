@@ -51,9 +51,9 @@ namespace Models
 
 
   protected:
-    // The elastic configuration for the function.
+    // The elastic configuration of the function.
     shared_ptr<PutScalingConfigInput> body_ {};
-    // The function alias.
+    // The alias of the function.
     shared_ptr<string> qualifier_ {};
   };
 

@@ -102,17 +102,11 @@ namespace Models
 
 
   protected:
-    // Custom parameter settings when the event source is Data Transmission Service DTS.
     shared_ptr<SourceDTSParameters> sourceDTSParameters_ {};
-    // Custom parameter settings when the event source is Kafka.
     shared_ptr<SourceKafkaParameters> sourceKafkaParameters_ {};
-    // Custom parameter settings when the event source is Simple Message Queue (formerly MNS).
     shared_ptr<SourceMNSParameters> sourceMNSParameters_ {};
-    // Custom parameter settings when the event source is ApsaraMQ for MQTT.
     shared_ptr<SourceMQTTParameters> sourceMQTTParameters_ {};
-    // Custom parameter settings when the event source is Message Queue for RabbitMQ.
     shared_ptr<SourceRabbitMQParameters> sourceRabbitMQParameters_ {};
-    // Custom parameter settings when the event source is Message Queue for RocketMQ.
     shared_ptr<SourceRocketMQParameters> sourceRocketMQParameters_ {};
   };
 

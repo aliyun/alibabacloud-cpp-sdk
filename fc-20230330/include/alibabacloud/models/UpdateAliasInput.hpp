@@ -60,11 +60,11 @@ namespace Models
 
 
   protected:
-    // Weight of the canary release version
+    // The weight of the canary release version.
     shared_ptr<map<string, float>> additionalVersionWeight_ {};
-    // Description of the alias
+    // The description of the alias.
     shared_ptr<string> description_ {};
-    // Version that the alias points to
+    // The version pointed to by the alias.
     shared_ptr<string> versionId_ {};
   };
 

@@ -69,11 +69,11 @@ namespace Models
 
 
   protected:
-    // The RAM role that is assumed by Function Compute to access VPC.
+    // The RAM role that grants Function Compute the required permissions to access the user VPC.
     shared_ptr<string> role_ {};
     // The security group ID.
     shared_ptr<string> securityGroupId_ {};
-    // The list of vSwitches.
+    // The vSwitch list.
     shared_ptr<vector<string>> vSwitchIds_ {};
     // The VPC ID.
     shared_ptr<string> vpcId_ {};

@@ -60,11 +60,8 @@ namespace Models
 
 
   protected:
-    // The name of the resource type. For a function in Function Compute 3.0, use ALIYUN::FC::FUNCTION. For a service in an earlier version of Function Compute, use ALIYUN::FC::SERVICE.
     shared_ptr<string> resouceType_ {};
-    // The Alibaba Cloud resource descriptor.
     shared_ptr<string> resourceArn_ {};
-    // The tag dictionary.
     shared_ptr<map<string, string>> tags_ {};
   };
 

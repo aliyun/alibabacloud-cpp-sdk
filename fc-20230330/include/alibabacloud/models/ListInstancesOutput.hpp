@@ -52,8 +52,9 @@ namespace Models
 
 
   protected:
-    // List of instance information.
+    // The instance list information.
     shared_ptr<vector<InstanceInfo>> instances_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
   };
 

@@ -75,9 +75,9 @@ namespace Models
 
 
   protected:
-    // The number of resources to return.
+    // The resource count.
     shared_ptr<int32_t> limit_ {};
-    // The token that is used to retrieve the next page of results.
+    // The token used to start the next query.
     shared_ptr<string> nextToken_ {};
     // The list of resource IDs.
     shared_ptr<string> resourceIdShrink_ {};
@@ -87,7 +87,7 @@ namespace Models
     shared_ptr<string> resourceType_ {};
     // The list of tags.
     // 
-    // You can specify up to 20 tags.
+    // You can specify up to 20 tags in a single query.
     shared_ptr<string> tagShrink_ {};
   };
 

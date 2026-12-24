@@ -103,7 +103,7 @@ namespace Models
     shared_ptr<vector<string>> allowOrigins_ {};
     // The list of exposed response headers.
     shared_ptr<vector<string>> exposeHeaders_ {};
-    // The cache time for preflight requests, in seconds.
+    // The cache duration for preflight requests, in seconds.
     shared_ptr<int32_t> maxAge_ {};
   };
 

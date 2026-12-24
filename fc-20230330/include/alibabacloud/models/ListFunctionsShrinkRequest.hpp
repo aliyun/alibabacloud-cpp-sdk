@@ -121,19 +121,19 @@ namespace Models
 
 
   protected:
-    // The description used to filter functions.
+    // The function descriptions used for filtering.
     shared_ptr<string> description_ {};
-    // The version of the function. Valid values:
+    // The version to which the function belongs. Valid values:
     // - v3: Lists only Function Compute 3.0 functions.
     // - v2: Lists only Function Compute 2.0 functions.
     // 
-    // Default value: empty. An empty value indicates that both Function Compute 3.0 and Function Compute 2.0 functions are listed.
+    // If you leave this parameter empty, both Function Compute 3.0 and Function Compute 2.0 functions are listed.
     shared_ptr<string> fcVersion_ {};
     // The name of the function.
     shared_ptr<string> functionName_ {};
-    // The GPU type used to filter functions.
+    // The GPU types of the functions used for filtering.
     shared_ptr<string> gpuType_ {};
-    // The number of functions to return. Valid values: 1 to 100.
+    // The number of functions to return. Minimum value: 1. Maximum value: 100.
     shared_ptr<int32_t> limit_ {};
     // The pagination token.
     shared_ptr<string> nextToken_ {};
@@ -141,9 +141,9 @@ namespace Models
     shared_ptr<string> prefix_ {};
     // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The runtime used to filter functions.
+    // The function runtimes used for filtering.
     shared_ptr<string> runtime_ {};
-    // The tags used to filter functions.
+    // The function tags used for filtering.
     shared_ptr<string> tagsShrink_ {};
   };
 

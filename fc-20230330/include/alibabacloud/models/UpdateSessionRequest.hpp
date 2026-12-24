@@ -53,7 +53,7 @@ namespace Models
   protected:
     // The session update configuration.
     shared_ptr<UpdateSessionInput> body_ {};
-    // The alias or version of the function associated with the session ID to update.
+    // The alias or version of the function associated with the session ID to be updated.
     shared_ptr<string> qualifier_ {};
   };
 

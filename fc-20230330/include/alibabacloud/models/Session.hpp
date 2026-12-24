@@ -31,6 +31,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(nasConfig, nasConfig_);
       DARABONBA_PTR_TO_JSON(network, network_);
       DARABONBA_PTR_TO_JSON(ossMountConfig, ossMountConfig_);
+      DARABONBA_PTR_TO_JSON(pausedExpirationSeconds, pausedExpirationSeconds_);
       DARABONBA_PTR_TO_JSON(polarFsConfig, polarFsConfig_);
       DARABONBA_PTR_TO_JSON(qualifier, qualifier_);
       DARABONBA_PTR_TO_JSON(sessionAffinityType, sessionAffinityType_);
@@ -38,6 +39,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(sessionIdleTimeoutInSeconds, sessionIdleTimeoutInSeconds_);
       DARABONBA_PTR_TO_JSON(sessionStatus, sessionStatus_);
       DARABONBA_PTR_TO_JSON(sessionTTLInSeconds, sessionTTLInSeconds_);
+      DARABONBA_PTR_TO_JSON(snapshotExpirationSeconds, snapshotExpirationSeconds_);
       DARABONBA_PTR_TO_JSON(trafficAccessToken, trafficAccessToken_);
     };
     friend void from_json(const Darabonba::Json& j, Session& obj) { 
@@ -54,6 +56,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(nasConfig, nasConfig_);
       DARABONBA_PTR_FROM_JSON(network, network_);
       DARABONBA_PTR_FROM_JSON(ossMountConfig, ossMountConfig_);
+      DARABONBA_PTR_FROM_JSON(pausedExpirationSeconds, pausedExpirationSeconds_);
       DARABONBA_PTR_FROM_JSON(polarFsConfig, polarFsConfig_);
       DARABONBA_PTR_FROM_JSON(qualifier, qualifier_);
       DARABONBA_PTR_FROM_JSON(sessionAffinityType, sessionAffinityType_);
@@ -61,6 +64,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(sessionIdleTimeoutInSeconds, sessionIdleTimeoutInSeconds_);
       DARABONBA_PTR_FROM_JSON(sessionStatus, sessionStatus_);
       DARABONBA_PTR_FROM_JSON(sessionTTLInSeconds, sessionTTLInSeconds_);
+      DARABONBA_PTR_FROM_JSON(snapshotExpirationSeconds, snapshotExpirationSeconds_);
       DARABONBA_PTR_FROM_JSON(trafficAccessToken, trafficAccessToken_);
     };
     Session() = default ;
@@ -77,8 +81,9 @@ namespace Models
     virtual bool empty() const override { return this->allowInternetAccess_ == nullptr
         && this->autoPauseFileSystemOnly_ == nullptr && this->containerId_ == nullptr && this->createdTime_ == nullptr && this->disableSessionIdReuse_ == nullptr && this->enableAutoPause_ == nullptr
         && this->enableAutoResume_ == nullptr && this->functionName_ == nullptr && this->juiceFsConfig_ == nullptr && this->lastModifiedTime_ == nullptr && this->nasConfig_ == nullptr
-        && this->network_ == nullptr && this->ossMountConfig_ == nullptr && this->polarFsConfig_ == nullptr && this->qualifier_ == nullptr && this->sessionAffinityType_ == nullptr
-        && this->sessionId_ == nullptr && this->sessionIdleTimeoutInSeconds_ == nullptr && this->sessionStatus_ == nullptr && this->sessionTTLInSeconds_ == nullptr && this->trafficAccessToken_ == nullptr; };
+        && this->network_ == nullptr && this->ossMountConfig_ == nullptr && this->pausedExpirationSeconds_ == nullptr && this->polarFsConfig_ == nullptr && this->qualifier_ == nullptr
+        && this->sessionAffinityType_ == nullptr && this->sessionId_ == nullptr && this->sessionIdleTimeoutInSeconds_ == nullptr && this->sessionStatus_ == nullptr && this->sessionTTLInSeconds_ == nullptr
+        && this->snapshotExpirationSeconds_ == nullptr && this->trafficAccessToken_ == nullptr; };
     // allowInternetAccess Field Functions 
     bool hasAllowInternetAccess() const { return this->allowInternetAccess_ != nullptr;};
     void deleteAllowInternetAccess() { this->allowInternetAccess_ = nullptr;};
@@ -178,6 +183,13 @@ namespace Models
     inline Session& setOssMountConfig(OSSMountConfig && ossMountConfig) { DARABONBA_PTR_SET_RVALUE(ossMountConfig_, ossMountConfig) };
 
 
+    // pausedExpirationSeconds Field Functions 
+    bool hasPausedExpirationSeconds() const { return this->pausedExpirationSeconds_ != nullptr;};
+    void deletePausedExpirationSeconds() { this->pausedExpirationSeconds_ = nullptr;};
+    inline int64_t getPausedExpirationSeconds() const { DARABONBA_PTR_GET_DEFAULT(pausedExpirationSeconds_, 0L) };
+    inline Session& setPausedExpirationSeconds(int64_t pausedExpirationSeconds) { DARABONBA_PTR_SET_VALUE(pausedExpirationSeconds_, pausedExpirationSeconds) };
+
+
     // polarFsConfig Field Functions 
     bool hasPolarFsConfig() const { return this->polarFsConfig_ != nullptr;};
     void deletePolarFsConfig() { this->polarFsConfig_ = nullptr;};
@@ -229,6 +241,13 @@ namespace Models
     inline Session& setSessionTTLInSeconds(int64_t sessionTTLInSeconds) { DARABONBA_PTR_SET_VALUE(sessionTTLInSeconds_, sessionTTLInSeconds) };
 
 
+    // snapshotExpirationSeconds Field Functions 
+    bool hasSnapshotExpirationSeconds() const { return this->snapshotExpirationSeconds_ != nullptr;};
+    void deleteSnapshotExpirationSeconds() { this->snapshotExpirationSeconds_ = nullptr;};
+    inline int64_t getSnapshotExpirationSeconds() const { DARABONBA_PTR_GET_DEFAULT(snapshotExpirationSeconds_, 0L) };
+    inline Session& setSnapshotExpirationSeconds(int64_t snapshotExpirationSeconds) { DARABONBA_PTR_SET_VALUE(snapshotExpirationSeconds_, snapshotExpirationSeconds) };
+
+
     // trafficAccessToken Field Functions 
     bool hasTrafficAccessToken() const { return this->trafficAccessToken_ != nullptr;};
     void deleteTrafficAccessToken() { this->trafficAccessToken_ = nullptr;};
@@ -237,44 +256,51 @@ namespace Models
 
 
   protected:
+    // Specifies whether to allow the session to access the Internet.
     shared_ptr<bool> allowInternetAccess_ {};
+    // Specifies whether to save only the file system during auto-pause.
     shared_ptr<bool> autoPauseFileSystemOnly_ {};
     // The instance ID of the function associated with the session.
     shared_ptr<string> containerId_ {};
     // The time when the session was created.
     shared_ptr<string> createdTime_ {};
-    // Specifies whether to disable session ID reuse after the session expires. Valid values:
-    // - False: After the session expires, you can use the same session ID to initiate requests. The system treats it as a new session and binds it to a new instance.
-    // - True: After the session expires, the session ID cannot be reused.
-    // 
-    // Default value: False.
+    // Specifies whether to disable session ID reuse. Default value: false. A value of false indicates that after a session expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. A value of true indicates that the session ID cannot be reused after the session expires.
     shared_ptr<bool> disableSessionIdReuse_ {};
+    // Specifies whether to enable auto-pause for the session.
     shared_ptr<bool> enableAutoPause_ {};
+    // Specifies whether to enable auto-resume for the session.
     shared_ptr<bool> enableAutoResume_ {};
     // The name of the function to which the session belongs.
     shared_ptr<string> functionName_ {};
+    // The JuiceFS mount configuration.
     shared_ptr<JuiceFsConfig> juiceFsConfig_ {};
     // The time when the session was last updated.
     shared_ptr<string> lastModifiedTime_ {};
-    // The NAS configuration. After configuration, the instance associated with the session can access the specified NAS resource.
+    // The NAS configuration. After this configuration is applied, the instance associated with the session can access specified NAS resources.
     shared_ptr<NASConfig> nasConfig_ {};
+    // The network configuration of the session.
     shared_ptr<CreateSessionNetworkConfig> network_ {};
+    // The OSS mount configuration, which allows the associated function instance to access specified OSS resources.
     shared_ptr<OSSMountConfig> ossMountConfig_ {};
+    // The retention duration for the session in deep hibernation, in seconds. The minimum value is 600. The timing starts each time the session successfully enters deep hibernation. If not configured, this field may not be returned.
+    shared_ptr<int64_t> pausedExpirationSeconds_ {};
+    // The PolarFS mount configuration, which allows the associated function instance to access specified PolarFS resources.
     shared_ptr<PolarFsConfig> polarFsConfig_ {};
-    // The qualifier passed when the customer created the session. If not specified, the default value is LATEST.
+    // The qualifier passed when the session is created. If not specified, the default value LATEST is used.
     shared_ptr<string> qualifier_ {};
     // The session affinity type.
     shared_ptr<string> sessionAffinityType_ {};
     // The unique identifier of the function session.
     shared_ptr<string> sessionId_ {};
-    // The session idle timeout.
+    // The idle timeout of the session.
     shared_ptr<int64_t> sessionIdleTimeoutInSeconds_ {};
-    // The session status. Valid values:
-    // - Active: The session is valid.
-    // - Expired: The session has expired.
+    // The status of the session. Valid values: Active: The session is valid. Expired: The session has expired.
     shared_ptr<string> sessionStatus_ {};
-    // The maximum session lifetime.
+    // The maximum time-to-live (TTL) of the session.
     shared_ptr<int64_t> sessionTTLInSeconds_ {};
+    // The retention duration for subsequent user snapshots saved by the session, in seconds. The minimum value is 600. Updating this policy only affects newly created user snapshots and does not modify the expiration time of existing snapshots.
+    shared_ptr<int64_t> snapshotExpirationSeconds_ {};
+    // The traffic access token of the session.
     shared_ptr<string> trafficAccessToken_ {};
   };
 

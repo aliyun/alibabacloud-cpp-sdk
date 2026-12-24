@@ -62,7 +62,7 @@ namespace Models
   protected:
     // The lock time.
     shared_ptr<string> lockedAt_ {};
-    // The name of the locking entity.
+    // The name of the lock owner.
     shared_ptr<string> lockedBy_ {};
     // The list of locked resource types.
     shared_ptr<vector<string>> lockedResources_ {};

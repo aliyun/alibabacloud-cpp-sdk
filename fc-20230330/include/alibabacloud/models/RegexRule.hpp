@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // The matching rule.
+    // The match rule.
     // 
     // This parameter is required.
     shared_ptr<string> match_ {};

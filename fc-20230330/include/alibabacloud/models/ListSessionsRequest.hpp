@@ -75,15 +75,15 @@ namespace Models
 
 
   protected:
-    // The maximum number of sessions to return. Default value: 20.
+    // The number of sessions to return. Default value: 20.
     shared_ptr<int32_t> limit_ {};
     // The pagination token.
     shared_ptr<string> nextToken_ {};
     // The alias or version of the function.
     shared_ptr<string> qualifier_ {};
-    // The ID of the session used for filtering. If you specify this parameter, all active or expired status information associated with the session is returned.
+    // The session ID used for filtering. If specified, all active and expired status information associated with this session is returned.
     shared_ptr<string> sessionId_ {};
-    // The session status to filter. By default, all session information in the Active or Expired state is returned. You can specify Active to retrieve only active session information, or specify Expired to retrieve only expired session information.
+    // The session status to filter. By default, session information for all active and expired sessions is returned. You can specify Active to retrieve only active session information, or specify Expired to retrieve only expired session information.
     shared_ptr<string> sessionStatus_ {};
   };
 

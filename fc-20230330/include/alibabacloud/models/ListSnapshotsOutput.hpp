@@ -52,9 +52,9 @@ namespace Models
 
 
   protected:
-    // The token used to retrieve the next page of results. This parameter is not returned if no more results are available.
+    // The token for querying the next page. This parameter is not returned when no more results are available.
     shared_ptr<string> nextToken_ {};
-    // The list of snapshots.
+    // The snapshot list.
     // 
     // This parameter is required.
     shared_ptr<vector<Snapshot>> snapshots_ {};

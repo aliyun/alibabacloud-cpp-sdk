@@ -93,29 +93,11 @@ namespace Models
 
 
   protected:
-    // The method used by the trigger to invoke the function. Valid values:
-    // 
-    // - **true**: synchronous call.
-    // 
-    // - **false**: asynchronous invocation.
-    // 
-    // > Default value: **false**
     shared_ptr<bool> asyncInvocationType_ {};
-    // Event pattern. Use JSON format. For detailed rules, see [event pattern](https://help.aliyun.com/document_detail/181432.html).
     shared_ptr<string> eventRuleFilterPattern_ {};
-    // Event target configuration
     shared_ptr<EventSinkConfig> eventSinkConfig_ {};
-    // Event source configuration.
     shared_ptr<EventSourceConfig> eventSourceConfig_ {};
-    // Environment parameter configuration
     shared_ptr<RunOptions> runOptions_ {};
-    // Whether to enable the trigger. Valid values:
-    // 
-    // - **true**: enable the trigger.
-    // 
-    // - **false**: disable the trigger.
-    // 
-    // > Default value: **true**
     shared_ptr<bool> triggerEnable_ {};
   };
 

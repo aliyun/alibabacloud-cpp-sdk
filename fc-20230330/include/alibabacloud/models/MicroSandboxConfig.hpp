@@ -101,7 +101,7 @@ namespace Models
 
 
   protected:
-    // The ID of the ACR Enterprise Edition image repository instance. It is used in combination with MicroSandbox images. This parameter is optional. If it is not provided, the server resolves it on demand.
+    // The ID of the ACR Enterprise Edition image repository instance. It is used in pair with the MicroSandbox image. This parameter is optional. If it is not provided, the server resolves it on demand.
     shared_ptr<string> acrInstanceId_ {};
     // The image address.
     shared_ptr<string> image_ {};
@@ -111,7 +111,7 @@ namespace Models
     shared_ptr<string> readyCommand_ {};
     // The image repository configuration.
     shared_ptr<RegistryConfig> registryConfig_ {};
-    // The startup command.
+    // The start command.
     shared_ptr<string> startCommand_ {};
     // The build steps.
     shared_ptr<vector<Step>> steps_ {};

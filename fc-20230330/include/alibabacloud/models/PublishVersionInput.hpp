@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The description of the layer version.
+    // The version description.
     shared_ptr<string> description_ {};
   };
 

@@ -27,10 +27,12 @@ namespace Models
       DARABONBA_PTR_TO_JSON(nasConfig, nasConfig_);
       DARABONBA_PTR_TO_JSON(network, network_);
       DARABONBA_PTR_TO_JSON(ossMountConfig, ossMountConfig_);
+      DARABONBA_PTR_TO_JSON(pausedExpirationSeconds, pausedExpirationSeconds_);
       DARABONBA_PTR_TO_JSON(polarFsConfig, polarFsConfig_);
       DARABONBA_PTR_TO_JSON(sessionId, sessionId_);
       DARABONBA_PTR_TO_JSON(sessionIdleTimeoutInSeconds, sessionIdleTimeoutInSeconds_);
       DARABONBA_PTR_TO_JSON(sessionTTLInSeconds, sessionTTLInSeconds_);
+      DARABONBA_PTR_TO_JSON(snapshotExpirationSeconds, snapshotExpirationSeconds_);
       DARABONBA_PTR_TO_JSON(snapshotId, snapshotId_);
     };
     friend void from_json(const Darabonba::Json& j, CreateSessionInput& obj) { 
@@ -43,10 +45,12 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(nasConfig, nasConfig_);
       DARABONBA_PTR_FROM_JSON(network, network_);
       DARABONBA_PTR_FROM_JSON(ossMountConfig, ossMountConfig_);
+      DARABONBA_PTR_FROM_JSON(pausedExpirationSeconds, pausedExpirationSeconds_);
       DARABONBA_PTR_FROM_JSON(polarFsConfig, polarFsConfig_);
       DARABONBA_PTR_FROM_JSON(sessionId, sessionId_);
       DARABONBA_PTR_FROM_JSON(sessionIdleTimeoutInSeconds, sessionIdleTimeoutInSeconds_);
       DARABONBA_PTR_FROM_JSON(sessionTTLInSeconds, sessionTTLInSeconds_);
+      DARABONBA_PTR_FROM_JSON(snapshotExpirationSeconds, snapshotExpirationSeconds_);
       DARABONBA_PTR_FROM_JSON(snapshotId, snapshotId_);
     };
     CreateSessionInput() = default ;
@@ -62,8 +66,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->allowInternetAccess_ == nullptr
         && this->autoPauseFileSystemOnly_ == nullptr && this->disableSessionIdReuse_ == nullptr && this->enableAutoPause_ == nullptr && this->enableAutoResume_ == nullptr && this->juiceFsConfig_ == nullptr
-        && this->nasConfig_ == nullptr && this->network_ == nullptr && this->ossMountConfig_ == nullptr && this->polarFsConfig_ == nullptr && this->sessionId_ == nullptr
-        && this->sessionIdleTimeoutInSeconds_ == nullptr && this->sessionTTLInSeconds_ == nullptr && this->snapshotId_ == nullptr; };
+        && this->nasConfig_ == nullptr && this->network_ == nullptr && this->ossMountConfig_ == nullptr && this->pausedExpirationSeconds_ == nullptr && this->polarFsConfig_ == nullptr
+        && this->sessionId_ == nullptr && this->sessionIdleTimeoutInSeconds_ == nullptr && this->sessionTTLInSeconds_ == nullptr && this->snapshotExpirationSeconds_ == nullptr && this->snapshotId_ == nullptr; };
     // allowInternetAccess Field Functions 
     bool hasAllowInternetAccess() const { return this->allowInternetAccess_ != nullptr;};
     void deleteAllowInternetAccess() { this->allowInternetAccess_ = nullptr;};
@@ -135,6 +139,13 @@ namespace Models
     inline CreateSessionInput& setOssMountConfig(OSSMountConfig && ossMountConfig) { DARABONBA_PTR_SET_RVALUE(ossMountConfig_, ossMountConfig) };
 
 
+    // pausedExpirationSeconds Field Functions 
+    bool hasPausedExpirationSeconds() const { return this->pausedExpirationSeconds_ != nullptr;};
+    void deletePausedExpirationSeconds() { this->pausedExpirationSeconds_ = nullptr;};
+    inline int64_t getPausedExpirationSeconds() const { DARABONBA_PTR_GET_DEFAULT(pausedExpirationSeconds_, 0L) };
+    inline CreateSessionInput& setPausedExpirationSeconds(int64_t pausedExpirationSeconds) { DARABONBA_PTR_SET_VALUE(pausedExpirationSeconds_, pausedExpirationSeconds) };
+
+
     // polarFsConfig Field Functions 
     bool hasPolarFsConfig() const { return this->polarFsConfig_ != nullptr;};
     void deletePolarFsConfig() { this->polarFsConfig_ = nullptr;};
@@ -165,6 +176,13 @@ namespace Models
     inline CreateSessionInput& setSessionTTLInSeconds(int64_t sessionTTLInSeconds) { DARABONBA_PTR_SET_VALUE(sessionTTLInSeconds_, sessionTTLInSeconds) };
 
 
+    // snapshotExpirationSeconds Field Functions 
+    bool hasSnapshotExpirationSeconds() const { return this->snapshotExpirationSeconds_ != nullptr;};
+    void deleteSnapshotExpirationSeconds() { this->snapshotExpirationSeconds_ = nullptr;};
+    inline int64_t getSnapshotExpirationSeconds() const { DARABONBA_PTR_GET_DEFAULT(snapshotExpirationSeconds_, 0L) };
+    inline CreateSessionInput& setSnapshotExpirationSeconds(int64_t snapshotExpirationSeconds) { DARABONBA_PTR_SET_VALUE(snapshotExpirationSeconds_, snapshotExpirationSeconds) };
+
+
     // snapshotId Field Functions 
     bool hasSnapshotId() const { return this->snapshotId_ != nullptr;};
     void deleteSnapshotId() { this->snapshotId_ = nullptr;};
@@ -173,27 +191,37 @@ namespace Models
 
 
   protected:
+    // Specifies whether to allow the session to access the Internet.
     shared_ptr<bool> allowInternetAccess_ {};
+    // Specifies whether to save only the file system during auto-pause.
     shared_ptr<bool> autoPauseFileSystemOnly_ {};
-    // Specifies whether to disable session ID reuse. Default value: False, which indicates that after a session expires, you can use the same SessionID to initiate requests. The system treats this as a new session and binds it to a new instance. If set to True, the SessionID cannot be reused after the session expires.
+    // Specifies whether to disable session ID reuse. Default value: false. A value of false indicates that after a session expires, you can continue to send requests with the same session ID. The system treats the request as a new session and binds it to a new instance. A value of true indicates that the session ID cannot be reused after the session expires.
     shared_ptr<bool> disableSessionIdReuse_ {};
+    // Specifies whether to enable automatic session pause.
     shared_ptr<bool> enableAutoPause_ {};
+    // Specifies whether to enable automatic session resume.
     shared_ptr<bool> enableAutoResume_ {};
-    // The JuiceFs mount configuration.
+    // The JuiceFS mount configuration.
     shared_ptr<JuiceFsConfig> juiceFsConfig_ {};
-    // The NAS configuration. After this parameter is configured, instances associated with the session can access the specified NAS resources.
+    // The NAS configuration. If configured, the instance associated with the session can access the specified NAS resources.
     shared_ptr<NASConfig> nasConfig_ {};
+    // The network configuration used when creating the session.
     shared_ptr<CreateSessionNetworkConfig> network_ {};
-    // The OSS configuration. After this parameter is configured, instances associated with the session can access the specified OSS resources.
+    // The OSS configuration. If configured, the instance associated with the session can access the specified OSS resources.
     shared_ptr<OSSMountConfig> ossMountConfig_ {};
-    // The PolarFs configuration. After this parameter is configured, instances associated with the session can access the specified PolarFs resources.
+    // The deep hibernation retention period, in seconds.
+    shared_ptr<int64_t> pausedExpirationSeconds_ {};
+    // The PolarFS configuration. If configured, the instance associated with the session can access the specified PolarFS resources.
     shared_ptr<PolarFsConfig> polarFsConfig_ {};
-    // The custom session ID. If not configured, the server generates one. If configured, this value is used as the session ID. This parameter is applicable only to the HEADER_FIELD affinity mode. Format: The length is limited to [0,64]. The first character must be from **a-zA-Z0-9_**. Subsequent characters can be from **a-zA-Z0-9_-**.
+    // The custom session ID. If you do not specify this parameter, the server generates a session ID. If you specify this parameter, the specified value is used as the session ID. This parameter applies only to the HEADER_FIELD affinity mode. Format requirements: The length is limited to 0 to 64 characters. The first character must be **a-zA-Z0-9_**, and subsequent characters can be **a-zA-Z0-9_-**.
     shared_ptr<string> sessionId_ {};
     // The session idle timeout.
     shared_ptr<int64_t> sessionIdleTimeoutInSeconds_ {};
-    // The session lifetime.
+    // The session TTL.
     shared_ptr<int64_t> sessionTTLInSeconds_ {};
+    // The user snapshot retention period, in seconds.
+    shared_ptr<int64_t> snapshotExpirationSeconds_ {};
+    // The snapshot ID, which is generated by the server as a standard UUID string.
     shared_ptr<string> snapshotId_ {};
   };
 

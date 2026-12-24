@@ -184,23 +184,25 @@ namespace Models
     shared_ptr<AuthConfig> authConfig_ {};
     // The HTTPS certificate information.
     shared_ptr<CertConfig> certConfig_ {};
+    // The Cross-Origin Resource Sharing (CORS) configuration of the custom domain name.
     shared_ptr<CORSConfig> corsConfig_ {};
     // The time when the custom domain name was created.
     shared_ptr<string> createdTime_ {};
     // The domain name.
     shared_ptr<string> domainName_ {};
+    // Specifies whether the custom domain name is used for E2B micro-sandboxes.
     shared_ptr<bool> isE2B_ {};
     // The time when the custom domain name was last updated.
     shared_ptr<string> lastModifiedTime_ {};
-    // The protocol types supported by the domain name. HTTP: supports only the HTTP protocol. HTTPS: supports only the HTTPS protocol. HTTP,HTTPS: supports both the HTTP and HTTPS protocols.
+    // The protocol types supported by the domain name. HTTP: supports only the HTTP protocol. HTTPS: supports only the HTTPS protocol. HTTP,HTTPS: supports both HTTP and HTTPS protocols.
     shared_ptr<string> protocol_ {};
-    // The route table that maps paths to functions when the custom domain name is accessed.
+    // The route table that maps the PATH to the function when the custom domain name is accessed.
     shared_ptr<RouteConfig> routeConfig_ {};
     // The number of subdomains.
     shared_ptr<string> subdomainCount_ {};
-    // The TLS configuration.
+    // The TLS configuration information.
     shared_ptr<TLSConfig> tlsConfig_ {};
-    // The Web Application Firewall (WAF) configuration.
+    // The Web Application Firewall configuration information.
     shared_ptr<WAFConfig> wafConfig_ {};
   };
 

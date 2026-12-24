@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The name of the function.
+    // The function name.
     shared_ptr<string> functionName_ {};
     // The number of elastic configurations to return.
     shared_ptr<int32_t> limit_ {};

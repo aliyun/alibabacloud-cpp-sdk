@@ -78,6 +78,7 @@ namespace Models
 
 
   protected:
+    // The additional JuiceFS mount parameters.
     shared_ptr<vector<string>> args_ {};
     // The directory mounted to the function.
     shared_ptr<string> mountDir_ {};

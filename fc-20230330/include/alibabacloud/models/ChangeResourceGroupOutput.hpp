@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The ID of the new resource group.
     shared_ptr<string> newResourceGroupId_ {};
+    // The ID of the original resource group.
     shared_ptr<string> oldResourceGroupId_ {};
+    // The ID of the resource whose resource group is changed.
     shared_ptr<string> resourceId_ {};
   };
 

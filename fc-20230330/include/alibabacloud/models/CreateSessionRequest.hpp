@@ -51,7 +51,7 @@ namespace Models
 
 
   protected:
-    // The session configuration.
+    // The configuration for creating a session.
     shared_ptr<CreateSessionInput> body_ {};
     // The version or alias of the function.
     shared_ptr<string> qualifier_ {};

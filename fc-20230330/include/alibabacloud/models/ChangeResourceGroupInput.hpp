@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The ID of the new resource group.
     shared_ptr<string> newResourceGroupId_ {};
+    // The ID of the resource to be transferred.
     shared_ptr<string> resourceId_ {};
+    // The name of the resource type. For functions in Function Compute 3.0, the resource type is ALIYUN::FC::FUNCTION, which can be abbreviated as function.
     shared_ptr<string> resourceType_ {};
   };
 
