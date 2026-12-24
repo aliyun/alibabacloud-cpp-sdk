@@ -1,0 +1,4 @@
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/alibabacloud_qwen2_b_scan20261109Targets.cmake")
+check_required_components("alibabacloud_qwen2_b_scan20261109")
