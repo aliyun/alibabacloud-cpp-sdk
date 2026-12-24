@@ -66,13 +66,9 @@ namespace Models
 
 
   protected:
-    // The excerpt from the original text used to support brand analysis.
     shared_ptr<string> excerpt_ {};
-    // The brand profile field corresponding to the evidence.
     shared_ptr<string> field_ {};
-    // The ID of the web page in the collection batch.
     shared_ptr<string> pageId_ {};
-    // The original web address.
     shared_ptr<string> url_ {};
   };
 

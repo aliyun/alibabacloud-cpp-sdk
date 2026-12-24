@@ -247,49 +247,27 @@ namespace Models
 
 
   protected:
-    // The number of articles distributed, aggregated by channel.
     shared_ptr<vector<MarketingChannelDistribution>> channelDistribution_ {};
-    // The number of items for which content generation failed.
     shared_ptr<int64_t> contentGenerationFailedCount_ {};
-    // The number of content to-do items.
     shared_ptr<int64_t> contentTodoCount_ {};
-    // The number of distributed articles.
     shared_ptr<int64_t> distributedArticles_ {};
-    // The number of ended creation plans.
     shared_ptr<int64_t> endedPlanCount_ {};
-    // The list of ended creation plans.
     shared_ptr<vector<MarketingEndedPlan>> endedPlans_ {};
-    // The number of tasks for which articles have been generated.
     shared_ptr<int64_t> generatedArticleTasks_ {};
-    // The number of tasks for which images have been generated.
     shared_ptr<int64_t> generatedImageTasks_ {};
-    // The number of tasks for which videos have been generated.
     shared_ptr<int64_t> generatedVideoTasks_ {};
-    // The daily content generation trend.
     shared_ptr<vector<MarketingGenerationDay>> generationTrend_ {};
-    // The list of recently completed single diagnoses.
     shared_ptr<vector<MarketingDiagnosisSummary>> latestSingleDiagnoses_ {};
-    // The number of items pending distribution.
     shared_ptr<int64_t> pendingDistributionCount_ {};
-    // The number of pending plan drafts.
     shared_ptr<int64_t> pendingPlanDrafts_ {};
-    // The cumulative number of completed single GEO diagnostic nodes, which is not limited by the 30-day window and excludes project monitoring.
     shared_ptr<int64_t> singleDiagnosisCount_ {};
-    // The IANA time zone used for the statistical window.
     shared_ptr<string> timezone_ {};
-    // The number of records that are missing an available generation time.
     shared_ptr<int64_t> unknownGeneratedTimeCount_ {};
-    // The number of records that are missing an available publish time.
     shared_ptr<int64_t> unknownPublishedTimeCount_ {};
-    // The list of unread diagnoses.
     shared_ptr<vector<MarketingDiagnosisSummary>> unreadDiagnoses_ {};
-    // The number of unread diagnosis records.
     shared_ptr<int64_t> unreadDiagnosisCount_ {};
-    // The number of items for which publishing to the official website failed.
     shared_ptr<int64_t> websitePublishFailedCount_ {};
-    // The end time of the statistical window, as a Unix timestamp in milliseconds.
     shared_ptr<int64_t> windowEnd_ {};
-    // The start time of the statistical window, as a Unix timestamp in milliseconds.
     shared_ptr<int64_t> windowStart_ {};
   };
 

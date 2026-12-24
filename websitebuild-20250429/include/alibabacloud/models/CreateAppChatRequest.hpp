@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ChatId, chatId_);
       DARABONBA_PTR_TO_JSON(ConversationId, conversationId_);
       DARABONBA_PTR_TO_JSON(Messages, messages_);
+      DARABONBA_PTR_TO_JSON(MetaData, metaData_);
       DARABONBA_PTR_TO_JSON(SiteId, siteId_);
     };
     friend void from_json(const Darabonba::Json& j, CreateAppChatRequest& obj) { 
@@ -24,6 +25,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ChatId, chatId_);
       DARABONBA_PTR_FROM_JSON(ConversationId, conversationId_);
       DARABONBA_PTR_FROM_JSON(Messages, messages_);
+      DARABONBA_PTR_FROM_JSON(MetaData, metaData_);
       DARABONBA_PTR_FROM_JSON(SiteId, siteId_);
     };
     CreateAppChatRequest() = default ;
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->botId_ == nullptr
-        && this->chatId_ == nullptr && this->conversationId_ == nullptr && this->messages_ == nullptr && this->siteId_ == nullptr; };
+        && this->chatId_ == nullptr && this->conversationId_ == nullptr && this->messages_ == nullptr && this->metaData_ == nullptr && this->siteId_ == nullptr; };
     // botId Field Functions 
     bool hasBotId() const { return this->botId_ != nullptr;};
     void deleteBotId() { this->botId_ = nullptr;};
@@ -67,6 +69,13 @@ namespace Models
     inline CreateAppChatRequest& setMessages(string messages) { DARABONBA_PTR_SET_VALUE(messages_, messages) };
 
 
+    // metaData Field Functions 
+    bool hasMetaData() const { return this->metaData_ != nullptr;};
+    void deleteMetaData() { this->metaData_ = nullptr;};
+    inline string getMetaData() const { DARABONBA_PTR_GET_DEFAULT(metaData_, "") };
+    inline CreateAppChatRequest& setMetaData(string metaData) { DARABONBA_PTR_SET_VALUE(metaData_, metaData) };
+
+
     // siteId Field Functions 
     bool hasSiteId() const { return this->siteId_ != nullptr;};
     void deleteSiteId() { this->siteId_ = nullptr;};
@@ -83,6 +92,8 @@ namespace Models
     shared_ptr<string> conversationId_ {};
     // The list of conversation messages in JSON array format.
     shared_ptr<string> messages_ {};
+    // The JSON object string for the article writing source. Only Wxz3Article supports knowledgeBaseId, projectId, and siteId, which must be consistent with the source in the user message.
+    shared_ptr<string> metaData_ {};
     // The site ID.
     shared_ptr<string> siteId_ {};
   };

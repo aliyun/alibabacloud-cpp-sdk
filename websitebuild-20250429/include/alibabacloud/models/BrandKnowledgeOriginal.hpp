@@ -48,9 +48,7 @@ namespace Models
 
 
   protected:
-    // The temporary download URL used to access the original document.
     shared_ptr<string> downloadUrl_ {};
-    // The expiration time of the temporary link, represented as a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> expiresAt_ {};
   };
 

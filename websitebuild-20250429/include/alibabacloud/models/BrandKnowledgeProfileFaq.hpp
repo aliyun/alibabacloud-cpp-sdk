@@ -48,9 +48,7 @@ namespace Models
 
 
   protected:
-    // The answer to the FAQ question.
     shared_ptr<string> answer_ {};
-    // The text of the FAQ question.
     shared_ptr<string> question_ {};
   };
 

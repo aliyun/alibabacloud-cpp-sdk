@@ -57,11 +57,8 @@ namespace Models
 
 
   protected:
-    // The knowledge base document ID.
     shared_ptr<string> documentId_ {};
-    // The processing status after the material operation.
     shared_ptr<string> status_ {};
-    // The task ID used to query the processing progress.
     shared_ptr<string> taskId_ {};
   };
 

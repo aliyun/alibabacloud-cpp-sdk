@@ -130,27 +130,16 @@ namespace Models
 
 
   protected:
-    // The time when the web page was captured.
     shared_ptr<string> capturedAt_ {};
-    // The description displayed when a failure occurs.
     shared_ptr<string> errorMessage_ {};
-    // The ID of the existing material with the same URL in the same knowledge base.
     shared_ptr<string> existingMaterialId_ {};
-    // The final web page address obtained after following redirects.
     shared_ptr<string> finalUrl_ {};
-    // The business error code when a single-page import fails.
     shared_ptr<string> importErrorCode_ {};
-    // The description displayed when a single-page import fails.
     shared_ptr<string> importErrorMessage_ {};
-    // The import status of the web page material.
     shared_ptr<string> importStatus_ {};
-    // The ID of the web page in the collection batch.
     shared_ptr<string> pageId_ {};
-    // The fetch result of the web page.
     shared_ptr<string> status_ {};
-    // The title of the web page or content.
     shared_ptr<string> title_ {};
-    // The original web page address.
     shared_ptr<string> url_ {};
   };
 

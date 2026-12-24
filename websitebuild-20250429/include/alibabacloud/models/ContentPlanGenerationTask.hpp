@@ -132,11 +132,8 @@ namespace Models
 
 
       protected:
-        // The module content.
         shared_ptr<string> content_ {};
-        // The key questions.
         shared_ptr<vector<string>> keyQuestions_ {};
-        // The module title.
         shared_ptr<string> title_ {};
       };
 
@@ -168,11 +165,8 @@ namespace Models
 
 
     protected:
-      // The analysis modules.
       shared_ptr<vector<Analysis::Modules>> modules_ {};
-      // The reference article writing guidelines, which include only structure and perspective, excluding third-party facts.
       shared_ptr<vector<string>> referenceWritingNotes_ {};
-      // The analysis summary.
       shared_ptr<string> summary_ {};
     };
 
@@ -295,37 +289,21 @@ namespace Models
 
 
   protected:
-    // The analysis conclusions, returned only after the analysis task succeeds.
     shared_ptr<ContentPlanGenerationTask::Analysis> analysis_ {};
-    // The ID of the analysis task on which the scheduling task is based.
     shared_ptr<string> analysisTaskId_ {};
-    // The current configuration version of the workspace when the analysis is initiated.
     shared_ptr<int64_t> configRevision_ {};
-    // The ID of the GEO diagnostic task used by the analysis node.
     shared_ptr<string> diagnosisTaskId_ {};
-    // The error code for the failure.
     shared_ptr<string> errorCode_ {};
-    // The error message for the failure.
     shared_ptr<string> errorMessage_ {};
-    // The ID of the content plan generated after the scheduling task succeeds.
     shared_ptr<string> planId_ {};
-    // The task progress, ranging from 0 to 10000.
     shared_ptr<int32_t> progress_ {};
-    // The ID of the workspace, which refers to the GEO workspace for brand marketing, namely the appWorkspaceId.
     shared_ptr<string> projectId_ {};
-    // The workspace configuration version on which the diagnostic report is based. The analysis, scheduling, and article generation processes always read this version.
     shared_ptr<int64_t> reportConfigRevision_ {};
-    // Indicates whether the diagnostic report is generated based on an outdated configuration. If the value is true, the frontend should prompt the user.
     shared_ptr<bool> staleConfig_ {};
-    // The task status.
     shared_ptr<string> status_ {};
-    // The submission time, in milliseconds.
     shared_ptr<int64_t> submittedAt_ {};
-    // The ID of the generation task.
     shared_ptr<string> taskId_ {};
-    // The task type. Valid values: ANALYSIS and SCHEDULE.
     shared_ptr<string> taskType_ {};
-    // The last update time, in milliseconds.
     shared_ptr<int64_t> updatedAt_ {};
   };
 

@@ -62,11 +62,8 @@ namespace Models
 
 
   protected:
-    // The statement in the first material.
     shared_ptr<BrandKnowledgeClaim> a_ {};
-    // The statement in the second material.
     shared_ptr<BrandKnowledgeClaim> b_ {};
-    // The conflicting item.
     shared_ptr<string> topic_ {};
   };
 

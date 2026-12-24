@@ -66,13 +66,9 @@ namespace Models
 
 
   protected:
-    // The full question used for monitoring.
     shared_ptr<string> prompt_ {};
-    // The purpose of the monitoring issue.
     shared_ptr<string> purpose_ {};
-    // The optional GEO question type. This field is empty if it is not recorded in history.
     shared_ptr<string> questionType_ {};
-    // The topic of the monitoring issue.
     shared_ptr<string> topic_ {};
   };
 

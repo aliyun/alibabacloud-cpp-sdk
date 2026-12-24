@@ -79,15 +79,10 @@ namespace Models
 
 
   protected:
-    // The current page number, starting from 1.
     shared_ptr<int32_t> currentPageNum_ {};
-    // The list of records on the current page.
     shared_ptr<vector<BrandKnowledgeBase>> data_ {};
-    // The maximum number of records returned per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The total count of matching records.
     shared_ptr<int32_t> totalItemNum_ {};
-    // The total number of pages for matching records.
     shared_ptr<int32_t> totalPageNum_ {};
   };
 

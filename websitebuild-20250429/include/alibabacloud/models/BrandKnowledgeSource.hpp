@@ -66,13 +66,9 @@ namespace Models
 
 
   protected:
-    // The extracted or parsed content.
     shared_ptr<string> content_ {};
-    // The content hash of the material body.
     shared_ptr<string> contentHash_ {};
-    // The knowledge base document ID.
     shared_ptr<string> documentId_ {};
-    // The source web address of the material.
     shared_ptr<string> sourceUrl_ {};
   };
 

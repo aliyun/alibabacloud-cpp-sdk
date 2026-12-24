@@ -79,15 +79,10 @@ namespace Models
 
 
   protected:
-    // The extracted or parsed body text.
     shared_ptr<string> content_ {};
-    // The brand or collection target profile.
     shared_ptr<string> description_ {};
-    // The list of web pages discovered or processed.
     shared_ptr<vector<BrandKnowledgePageLink>> pages_ {};
-    // The source web address of the data.
     shared_ptr<string> sourceUrl_ {};
-    // The web page or content title.
     shared_ptr<string> title_ {};
   };
 

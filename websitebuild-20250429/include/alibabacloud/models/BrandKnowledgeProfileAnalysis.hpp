@@ -218,41 +218,23 @@ namespace Models
 
 
   protected:
-    // The differentiating advantages of the brand.
     shared_ptr<string> advantages_ {};
-    // The knowledge base version at the start of the analysis.
     shared_ptr<int64_t> baseVersion_ {};
-    // The profile of the brand or collected object.
     shared_ptr<string> description_ {};
-    // The list of source evidence used to support the analysis results.
     shared_ptr<vector<BrandKnowledgeProfileEvidence>> evidence_ {};
-    // The materials not read during this analysis and the corresponding reasons.
     shared_ptr<vector<string>> excludedMaterials_ {};
-    // The list of brand FAQs with answers.
     shared_ptr<vector<BrandKnowledgeProfileFaq>> faqs_ {};
-    // The independent brand impression, saved after a successful analysis.
     shared_ptr<BrandKnowledgeProfile> impression_ {};
-    // The list of core brand keywords.
     shared_ptr<vector<string>> keywords_ {};
-    // The brand name.
     shared_ptr<string> name_ {};
-    // The one-sentence positioning statement of the brand.
     shared_ptr<string> positioning_ {};
-    // The main products and services of the brand.
     shared_ptr<string> products_ {};
-    // The list of suggested questions for GEO monitoring.
     shared_ptr<vector<BrandKnowledgeQuestion>> questions_ {};
-    // The list of web page IDs successfully read during the analysis.
     shared_ptr<vector<string>> readPageIds_ {};
-    // The list of source document IDs used for the analysis.
     shared_ptr<vector<string>> sourceDocumentIds_ {};
-    // The target audience of the brand.
     shared_ptr<string> targetAudience_ {};
-    // The brand analysis batch ID.
     shared_ptr<string> taskId_ {};
-    // The list of web page IDs from which the main content was not read during the analysis.
     shared_ptr<vector<string>> unreadPageIds_ {};
-    // The writing tone used for content creation.
     shared_ptr<string> writingTone_ {};
   };
 

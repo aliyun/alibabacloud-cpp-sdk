@@ -172,33 +172,19 @@ namespace Models
 
 
   protected:
-    // The differentiated advantages of the brand.
     shared_ptr<string> advantages_ {};
-    // The confirmed competitors.
     shared_ptr<vector<BrandKnowledgeCompetitor>> competitors_ {};
-    // The target customer description.
     shared_ptr<string> customers_ {};
-    // The list of brand FAQs with answers.
     shared_ptr<vector<BrandKnowledgeFaq>> faqs_ {};
-    // The profile gaps and obvious conflicts.
     shared_ptr<BrandKnowledgeGaps> gaps_ {};
-    // The confirmed brand aliases.
     shared_ptr<vector<string>> identifierList_ {};
-    // The brand identity description.
     shared_ptr<string> identity_ {};
-    // The list of core brand keywords.
     shared_ptr<vector<string>> keywords_ {};
-    // The products and services description.
     shared_ptr<string> offerings_ {};
-    // The brand perception based on the profile.
     shared_ptr<string> perception_ {};
-    // The one-sentence brand positioning.
     shared_ptr<string> positioning_ {};
-    // The main brand products and services.
     shared_ptr<string> products_ {};
-    // The target audience of the brand.
     shared_ptr<string> targetAudience_ {};
-    // The writing tone for content creation.
     shared_ptr<string> writingTone_ {};
   };
 

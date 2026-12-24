@@ -57,11 +57,8 @@ namespace Models
 
 
   protected:
-    // The end date of the plan, in yyyy-MM-dd format.
     shared_ptr<string> endDate_ {};
-    // The creation plan ID.
     shared_ptr<string> planId_ {};
-    // The GEO project ID.
     shared_ptr<string> projectId_ {};
   };
 

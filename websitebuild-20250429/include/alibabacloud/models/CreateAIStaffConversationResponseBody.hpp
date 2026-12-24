@@ -132,7 +132,7 @@ namespace Models
       shared_ptr<string> conversationId_ {};
       // The section ID of the check item.
       shared_ptr<string> sectionId_ {};
-      // The site ID. You can obtain this ID by calling the [ListSites](~~ListSites~~) operation.
+      // The site ID.
       shared_ptr<string> siteId_ {};
       // The current viewpoint, which is equivalent to the news title.
       shared_ptr<string> title_ {};

@@ -121,25 +121,15 @@ namespace Models
 
 
   protected:
-    // The article ID.
     shared_ptr<string> articleId_ {};
-    // The article creation session ID.
     shared_ptr<string> conversationId_ {};
-    // The content creation plan ID.
     shared_ptr<string> planId_ {};
-    // The GEO project ID.
     shared_ptr<string> projectId_ {};
-    // The reason for adding the entry to the to-do list.
     shared_ptr<string> reason_ {};
-    // The scheduled publication date of the entry in yyyy-MM-dd format.
     shared_ptr<string> scheduledAt_ {};
-    // The distribution status of the social media channel.
     shared_ptr<string> socialStatus_ {};
-    // The web page or content title.
     shared_ptr<string> title_ {};
-    // The calendar topic ID.
     shared_ptr<string> topicId_ {};
-    // The distribution status of the official website channel.
     shared_ptr<string> websiteStatus_ {};
   };
 

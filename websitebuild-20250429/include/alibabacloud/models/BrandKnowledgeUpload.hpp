@@ -89,17 +89,11 @@ namespace Models
 
 
   protected:
-    // The knowledge base document ID.
     shared_ptr<string> documentId_ {};
-    // The expiration time of the temporary URL, in UNIX milliseconds.
     shared_ptr<int64_t> expiresAt_ {};
-    // The fields to be submitted as-is during form upload.
     shared_ptr<map<string, string>> formFields_ {};
-    // The HTTP request headers included in the upload request.
     shared_ptr<map<string, string>> headers_ {};
-    // The HTTP method used for uploading original documents.
     shared_ptr<string> method_ {};
-    // The temporary destination URL for uploading original documents.
     shared_ptr<string> uploadUrl_ {};
   };
 

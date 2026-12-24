@@ -66,13 +66,9 @@ namespace Models
 
 
   protected:
-    // The knowledge base chunk ID.
     shared_ptr<string> chunkId_ {};
-    // The extracted or parsed content.
     shared_ptr<string> content_ {};
-    // The hierarchical title of the chunk in the original document.
     shared_ptr<string> hierarchicalTitle_ {};
-    // The page number of the chunk in the source document.
     shared_ptr<int32_t> pageNumber_ {};
   };
 

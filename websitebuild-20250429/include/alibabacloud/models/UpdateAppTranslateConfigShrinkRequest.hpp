@@ -100,17 +100,17 @@ namespace Models
     shared_ptr<string> bizId_ {};
     // The display mode of the frontend switcher. Valid values: floating (default), selector, and preset.
     shared_ptr<string> displayMode_ {};
-    // Specifies whether to enable the translation feature.
+    // Specifies whether the translation feature is enabled.
     // 
     // This parameter is required.
     shared_ptr<bool> enabled_ {};
-    // Specifies whether to skip real-time translation when a crawler user agent is matched. Default value: false.
+    // Specifies whether to skip real-time translation when a crawler user agent is detected. Default value: false.
     shared_ptr<bool> skipBotTranslate_ {};
     // The standard code of the website source language, such as zh-CN. This parameter is required when translation is enabled.
     shared_ptr<string> sourceLanguage_ {};
     // The list of standard codes for enabled target languages. This parameter is required when translation is enabled and must contain at least one item.
     shared_ptr<string> targetLanguagesShrink_ {};
-    // The target DOM CSS selector when DisplayMode is set to selector.
+    // The target DOM CSS selector when displayMode is set to selector.
     shared_ptr<string> targetSelector_ {};
   };
 

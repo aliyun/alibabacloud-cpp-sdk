@@ -244,51 +244,28 @@ namespace Models
 
 
   protected:
-    // Specifies whether the content is sufficient to be included as a candidate for plan summaries.
     shared_ptr<bool> contentSufficient_ {};
-    // The MIME type of the file.
     shared_ptr<string> contentType_ {};
-    // The creation time in UNIX milliseconds.
     shared_ptr<int64_t> createdAt_ {};
-    // Specifies whether deletion is currently allowed.
     shared_ptr<bool> deletable_ {};
-    // The display title.
     shared_ptr<string> displayTitle_ {};
-    // The document category.
     shared_ptr<string> docCategory_ {};
-    // The brand knowledge document ID.
     shared_ptr<string> documentId_ {};
-    // Specifies whether the brand material corresponding to the document is enabled for retrieval.
     shared_ptr<bool> enabled_ {};
-    // The stable error code for main processing failures.
     shared_ptr<string> errorCode_ {};
-    // The desensitized error message for main processing failures.
     shared_ptr<string> errorMessage_ {};
-    // The file size in bytes.
     shared_ptr<int64_t> fileSize_ {};
-    // The summary keywords.
     shared_ptr<vector<string>> keyTopics_ {};
-    // The ID of the brand knowledge base to which the document belongs.
     shared_ptr<string> knowledgeBaseId_ {};
-    // The brand material ID.
     shared_ptr<string> materialId_ {};
-    // The one-line summary, which is used only to construct retrieval queries and cannot be used as factual evidence.
     shared_ptr<string> oneLineSummary_ {};
-    // The original file name.
     shared_ptr<string> originalName_ {};
-    // The workspace ID, which is the GEO workspace for brand marketing, namely appWorkspaceId.
     shared_ptr<string> projectId_ {};
-    // The time when the document is ready for citation, in UNIX milliseconds.
     shared_ptr<int64_t> readyAt_ {};
-    // The document processing status.
     shared_ptr<string> status_ {};
-    // The text displayed on the status page.
     shared_ptr<string> statusMessage_ {};
-    // The stable error code for summary failures.
     shared_ptr<string> summaryErrorCode_ {};
-    // The summary status.
     shared_ptr<string> summaryStatus_ {};
-    // The last update time in UNIX milliseconds.
     shared_ptr<int64_t> updatedAt_ {};
   };
 

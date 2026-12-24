@@ -88,6 +88,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(ChannelType, channelType_);
           DARABONBA_PTR_TO_JSON(CoverImages, coverImages_);
           DARABONBA_PTR_TO_JSON(DraftId, draftId_);
+          DARABONBA_PTR_TO_JSON(DraftVersion, draftVersion_);
           DARABONBA_PTR_TO_JSON(ExternalId, externalId_);
           DARABONBA_PTR_TO_JSON(ExternalUrl, externalUrl_);
           DARABONBA_PTR_TO_JSON(FailReason, failReason_);
@@ -106,6 +107,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(ChannelType, channelType_);
           DARABONBA_PTR_FROM_JSON(CoverImages, coverImages_);
           DARABONBA_PTR_FROM_JSON(DraftId, draftId_);
+          DARABONBA_PTR_FROM_JSON(DraftVersion, draftVersion_);
           DARABONBA_PTR_FROM_JSON(ExternalId, externalId_);
           DARABONBA_PTR_FROM_JSON(ExternalUrl, externalUrl_);
           DARABONBA_PTR_FROM_JSON(FailReason, failReason_);
@@ -181,8 +183,9 @@ namespace Models
 
         virtual bool empty() const override { return this->adaptStatus_ == nullptr
         && this->adaptedContent_ == nullptr && this->adaptedTitle_ == nullptr && this->channel_ == nullptr && this->channelAccount_ == nullptr && this->channelAccountName_ == nullptr
-        && this->channelName_ == nullptr && this->channelType_ == nullptr && this->coverImages_ == nullptr && this->draftId_ == nullptr && this->externalId_ == nullptr
-        && this->externalUrl_ == nullptr && this->failReason_ == nullptr && this->publishConfig_ == nullptr && this->publishedAt_ == nullptr && this->status_ == nullptr; };
+        && this->channelName_ == nullptr && this->channelType_ == nullptr && this->coverImages_ == nullptr && this->draftId_ == nullptr && this->draftVersion_ == nullptr
+        && this->externalId_ == nullptr && this->externalUrl_ == nullptr && this->failReason_ == nullptr && this->publishConfig_ == nullptr && this->publishedAt_ == nullptr
+        && this->status_ == nullptr; };
         // adaptStatus Field Functions 
         bool hasAdaptStatus() const { return this->adaptStatus_ != nullptr;};
         void deleteAdaptStatus() { this->adaptStatus_ = nullptr;};
@@ -255,6 +258,13 @@ namespace Models
         inline Drafts& setDraftId(string draftId) { DARABONBA_PTR_SET_VALUE(draftId_, draftId) };
 
 
+        // draftVersion Field Functions 
+        bool hasDraftVersion() const { return this->draftVersion_ != nullptr;};
+        void deleteDraftVersion() { this->draftVersion_ = nullptr;};
+        inline int64_t getDraftVersion() const { DARABONBA_PTR_GET_DEFAULT(draftVersion_, 0L) };
+        inline Drafts& setDraftVersion(int64_t draftVersion) { DARABONBA_PTR_SET_VALUE(draftVersion_, draftVersion) };
+
+
         // externalId Field Functions 
         bool hasExternalId() const { return this->externalId_ != nullptr;};
         void deleteExternalId() { this->externalId_ = nullptr;};
@@ -318,6 +328,8 @@ namespace Models
         shared_ptr<vector<Drafts::CoverImages>> coverImages_ {};
         // The channel draft ID.
         shared_ptr<string> draftId_ {};
+        // The current website draft version. This value is empty or 0 for old batches.
+        shared_ptr<int64_t> draftVersion_ {};
         // The ID returned by the platform.
         shared_ptr<string> externalId_ {};
         // The redirect URL of the platform.

@@ -66,13 +66,9 @@ namespace Models
 
 
   protected:
-    // The claim in the material.
     shared_ptr<string> claim_ {};
-    // The source text excerpt.
     shared_ptr<string> excerpt_ {};
-    // The source material ID.
     shared_ptr<string> sourceId_ {};
-    // The source material name.
     shared_ptr<string> sourceTitle_ {};
   };
 

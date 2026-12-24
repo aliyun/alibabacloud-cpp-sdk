@@ -216,45 +216,25 @@ namespace Models
 
 
   protected:
-    // The additional requirements provided by the user.
     shared_ptr<string> additionalRequirements_ {};
-    // The ID of the analysis task used for scheduling.
     shared_ptr<string> analysisTaskId_ {};
-    // The current configuration version of the business workspace when the analysis is initiated.
     shared_ptr<int64_t> configRevision_ {};
-    // The delivery mode. Valid values: SOCIAL, WEBSITE, and BOTH. Historical plans use SOCIAL.
     shared_ptr<string> deliveryMode_ {};
-    // The completion time of the GEO diagnosis, in milliseconds.
     shared_ptr<int64_t> diagnosisCompletedAt_ {};
-    // The GEO diagnosis node ID.
     shared_ptr<string> diagnosisTaskId_ {};
-    // The GEO diagnosis type.
     shared_ptr<string> diagnosisType_ {};
-    // The end date of the plan in yyyy-MM-dd format.
     shared_ptr<string> endDate_ {};
-    // The generation task ID.
     shared_ptr<string> generationTaskId_ {};
-    // The content plan ID.
     shared_ptr<string> planId_ {};
-    // The business workspace ID, which is the appWorkspaceId for GEO business workspaces of the brand marketing type.
     shared_ptr<string> projectId_ {};
-    // The number of scheduled articles, which corresponds to the number of matched generation days.
     shared_ptr<int32_t> publishFrequency_ {};
-    // The business workspace configuration version used for the diagnostic report. Article generation always reads this version.
     shared_ptr<int64_t> reportConfigRevision_ {};
-    // The start date of the plan in yyyy-MM-dd format.
     shared_ptr<string> startDate_ {};
-    // The status of the plan. Valid values: ACTIVE, SUPERSEDED, COMPLETED, and FAILED.
     shared_ptr<string> status_ {};
-    // The overall strategy summary of the plan.
     shared_ptr<string> summary_ {};
-    // The ID of the new plan that supersedes the current plan.
     shared_ptr<string> supersededBy_ {};
-    // The IANA time zone used for scheduling.
     shared_ptr<string> timezone_ {};
-    // The ID of the website where the entire plan is published.
     shared_ptr<string> websiteId_ {};
-    // The weekly generation days, where ISO weekday 1 represents Monday and 7 represents Sunday.
     shared_ptr<vector<int32_t>> weekdays_ {};
   };
 

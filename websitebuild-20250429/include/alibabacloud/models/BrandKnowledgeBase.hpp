@@ -128,25 +128,15 @@ namespace Models
 
 
   protected:
-    // The creation time, represented as a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> createdAt_ {};
-    // The profile of the brand or collection object.
     shared_ptr<string> description_ {};
-    // The ID of the brand knowledge base.
     shared_ptr<string> knowledgeBaseId_ {};
-    // The brand name.
     shared_ptr<string> name_ {};
-    // The URL of the official brand website.
     shared_ptr<string> officialSiteUrl_ {};
-    // The structured brand profile.
     shared_ptr<BrandKnowledgeProfile> profile_ {};
-    // The list of suggested questions for GEO monitoring.
     shared_ptr<vector<BrandKnowledgeQuestion>> questions_ {};
-    // The status of the brand knowledge base.
     shared_ptr<string> status_ {};
-    // The last update time, represented as a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> updatedAt_ {};
-    // The record version number used to detect concurrent modifications.
     shared_ptr<int64_t> version_ {};
   };
 

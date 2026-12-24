@@ -24,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(NeedsAttention, needsAttention_);
       DARABONBA_PTR_TO_JSON(OriginType, originType_);
       DARABONBA_PTR_TO_JSON(PlanId, planId_);
+      DARABONBA_PTR_TO_JSON(PlannedWebsiteId, plannedWebsiteId_);
       DARABONBA_PTR_TO_JSON(ProjectId, projectId_);
       DARABONBA_PTR_TO_JSON(Rationale, rationale_);
       DARABONBA_PTR_TO_JSON(RecommendedChannels, recommendedChannels_);
@@ -34,6 +35,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Title, title_);
       DARABONBA_PTR_TO_JSON(TopicId, topicId_);
       DARABONBA_PTR_TO_JSON(WebsiteDraftId, websiteDraftId_);
+      DARABONBA_PTR_TO_JSON(WebsiteDraftVersion, websiteDraftVersion_);
       DARABONBA_PTR_TO_JSON(WebsiteId, websiteId_);
       DARABONBA_PTR_TO_JSON(WebsiteStatus, websiteStatus_);
       DARABONBA_PTR_TO_JSON(WritingDirection, writingDirection_);
@@ -49,6 +51,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(NeedsAttention, needsAttention_);
       DARABONBA_PTR_FROM_JSON(OriginType, originType_);
       DARABONBA_PTR_FROM_JSON(PlanId, planId_);
+      DARABONBA_PTR_FROM_JSON(PlannedWebsiteId, plannedWebsiteId_);
       DARABONBA_PTR_FROM_JSON(ProjectId, projectId_);
       DARABONBA_PTR_FROM_JSON(Rationale, rationale_);
       DARABONBA_PTR_FROM_JSON(RecommendedChannels, recommendedChannels_);
@@ -59,6 +62,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Title, title_);
       DARABONBA_PTR_FROM_JSON(TopicId, topicId_);
       DARABONBA_PTR_FROM_JSON(WebsiteDraftId, websiteDraftId_);
+      DARABONBA_PTR_FROM_JSON(WebsiteDraftVersion, websiteDraftVersion_);
       DARABONBA_PTR_FROM_JSON(WebsiteId, websiteId_);
       DARABONBA_PTR_FROM_JSON(WebsiteStatus, websiteStatus_);
       DARABONBA_PTR_FROM_JSON(WritingDirection, writingDirection_);
@@ -76,10 +80,10 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->articleConversationId_ == nullptr
         && this->articleId_ == nullptr && this->articleStatus_ == nullptr && this->deliveryMode_ == nullptr && this->diagnosisReferences_ == nullptr && this->direction_ == nullptr
-        && this->failReason_ == nullptr && this->needsAttention_ == nullptr && this->originType_ == nullptr && this->planId_ == nullptr && this->projectId_ == nullptr
-        && this->rationale_ == nullptr && this->recommendedChannels_ == nullptr && this->scheduledAt_ == nullptr && this->skipReason_ == nullptr && this->socialStatus_ == nullptr
-        && this->status_ == nullptr && this->title_ == nullptr && this->topicId_ == nullptr && this->websiteDraftId_ == nullptr && this->websiteId_ == nullptr
-        && this->websiteStatus_ == nullptr && this->writingDirection_ == nullptr; };
+        && this->failReason_ == nullptr && this->needsAttention_ == nullptr && this->originType_ == nullptr && this->planId_ == nullptr && this->plannedWebsiteId_ == nullptr
+        && this->projectId_ == nullptr && this->rationale_ == nullptr && this->recommendedChannels_ == nullptr && this->scheduledAt_ == nullptr && this->skipReason_ == nullptr
+        && this->socialStatus_ == nullptr && this->status_ == nullptr && this->title_ == nullptr && this->topicId_ == nullptr && this->websiteDraftId_ == nullptr
+        && this->websiteDraftVersion_ == nullptr && this->websiteId_ == nullptr && this->websiteStatus_ == nullptr && this->writingDirection_ == nullptr; };
     // articleConversationId Field Functions 
     bool hasArticleConversationId() const { return this->articleConversationId_ != nullptr;};
     void deleteArticleConversationId() { this->articleConversationId_ = nullptr;};
@@ -150,6 +154,13 @@ namespace Models
     void deletePlanId() { this->planId_ = nullptr;};
     inline string getPlanId() const { DARABONBA_PTR_GET_DEFAULT(planId_, "") };
     inline ContentPlanTopic& setPlanId(string planId) { DARABONBA_PTR_SET_VALUE(planId_, planId) };
+
+
+    // plannedWebsiteId Field Functions 
+    bool hasPlannedWebsiteId() const { return this->plannedWebsiteId_ != nullptr;};
+    void deletePlannedWebsiteId() { this->plannedWebsiteId_ = nullptr;};
+    inline string getPlannedWebsiteId() const { DARABONBA_PTR_GET_DEFAULT(plannedWebsiteId_, "") };
+    inline ContentPlanTopic& setPlannedWebsiteId(string plannedWebsiteId) { DARABONBA_PTR_SET_VALUE(plannedWebsiteId_, plannedWebsiteId) };
 
 
     // projectId Field Functions 
@@ -224,6 +235,13 @@ namespace Models
     inline ContentPlanTopic& setWebsiteDraftId(string websiteDraftId) { DARABONBA_PTR_SET_VALUE(websiteDraftId_, websiteDraftId) };
 
 
+    // websiteDraftVersion Field Functions 
+    bool hasWebsiteDraftVersion() const { return this->websiteDraftVersion_ != nullptr;};
+    void deleteWebsiteDraftVersion() { this->websiteDraftVersion_ = nullptr;};
+    inline int64_t getWebsiteDraftVersion() const { DARABONBA_PTR_GET_DEFAULT(websiteDraftVersion_, 0L) };
+    inline ContentPlanTopic& setWebsiteDraftVersion(int64_t websiteDraftVersion) { DARABONBA_PTR_SET_VALUE(websiteDraftVersion_, websiteDraftVersion) };
+
+
     // websiteId Field Functions 
     bool hasWebsiteId() const { return this->websiteId_ != nullptr;};
     void deleteWebsiteId() { this->websiteId_ = nullptr;};
@@ -246,51 +264,30 @@ namespace Models
 
 
   protected:
-    // The session ID for article generation.
     shared_ptr<string> articleConversationId_ {};
-    // The ID of the generated article.
     shared_ptr<string> articleId_ {};
-    // The status of the associated article. Valid values: DRAFT, PUBLISHED, and PUBLISH_FAILED. This field is empty if no article is generated.
     shared_ptr<string> articleStatus_ {};
-    // The delivery mode inherited from the plan. Valid values: SOCIAL, WEBSITE, and BOTH. Historical and unplanned manual entries default to SOCIAL.
     shared_ptr<string> deliveryMode_ {};
-    // The GEO diagnostic references.
     shared_ptr<vector<string>> diagnosisReferences_ {};
-    // The content direction.
     shared_ptr<string> direction_ {};
-    // The reason for execution failure.
     shared_ptr<string> failReason_ {};
-    // Specifies whether user action is still required. Ignored or successful channels are not counted as pending tasks.
     shared_ptr<bool> needsAttention_ {};
-    // The origin type. Valid values: PLAN for full-term plans and MANUAL for manual scheduling.
     shared_ptr<string> originType_ {};
-    // The content plan ID.
     shared_ptr<string> planId_ {};
-    // The workspace ID, which refers to the appWorkspaceId for GEO workspaces of the brand marketing type.
+    shared_ptr<string> plannedWebsiteId_ {};
     shared_ptr<string> projectId_ {};
-    // The topic rationale.
     shared_ptr<string> rationale_ {};
-    // The recommended publishing channels.
     shared_ptr<vector<string>> recommendedChannels_ {};
-    // The scheduled publish date in the yyyy-MM-dd format.
     shared_ptr<string> scheduledAt_ {};
-    // The reason for skipping.
     shared_ptr<string> skipReason_ {};
-    // The social media delivery status. Valid values: PENDING, RUNNING, FAILED, SUCCESS, and IGNORED. This field is empty if no record exists. Platform drafts are not considered successful.
     shared_ptr<string> socialStatus_ {};
-    // The topic status.
     shared_ptr<string> status_ {};
-    // The content title.
     shared_ptr<string> title_ {};
-    // The topic ID.
     shared_ptr<string> topicId_ {};
-    // The channel draft ID bound to the website delivery. This field is empty if no draft is created or no record exists.
     shared_ptr<string> websiteDraftId_ {};
-    // The website target ID for the entry. If delivery exists, the bound website is used. If no article is generated, the plan configuration is inherited.
+    shared_ptr<int64_t> websiteDraftVersion_ {};
     shared_ptr<string> websiteId_ {};
-    // The website delivery status. Valid values: PENDING, RUNNING, UNKNOWN, FAILED, SUCCESS, and IGNORED. This field is empty if no record exists.
     shared_ptr<string> websiteStatus_ {};
-    // The writing direction, which describes only the structure and perspective.
     shared_ptr<string> writingDirection_ {};
   };
 

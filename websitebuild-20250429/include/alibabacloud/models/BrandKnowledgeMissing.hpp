@@ -48,9 +48,7 @@ namespace Models
 
 
   protected:
-    // The content not covered in the materials.
     shared_ptr<string> missing_ {};
-    // The suggested supplementary materials.
     shared_ptr<string> suggestMaterial_ {};
   };
 

@@ -163,13 +163,13 @@ namespace Models
         shared_ptr<vector<string>> aliases_ {};
         // The standard BCP-47 language code.
         shared_ptr<string> code_ {};
-        // The English name.
+        // The English name of the language.
         shared_ptr<string> englishName_ {};
         // Indicates whether the language is commonly used.
         shared_ptr<bool> isCommon_ {};
-        // The native name.
+        // The native name of the language.
         shared_ptr<string> nativeName_ {};
-        // The Chinese name.
+        // The Chinese name of the language.
         shared_ptr<string> zhName_ {};
       };
 
@@ -235,7 +235,7 @@ namespace Models
         shared_ptr<int32_t> maxLanguageCount_ {};
         // The billing mode. Valid values: None, PerLanguageInspiration, and PerToken.
         shared_ptr<string> mode_ {};
-        // Specifies whether actual fees are charged for newly enabled and unlocked languages in the current request.
+        // Specifies whether actual charges apply to newly enabled and unlocked languages in this request.
         shared_ptr<bool> shouldCharge_ {};
         // The list of unlocked or exempted language codes.
         shared_ptr<vector<string>> unlockedLanguages_ {};
@@ -414,14 +414,14 @@ namespace Models
     shared_ptr<string> accessDeniedDetail_ {};
     // Indicates whether retries are allowed.
     shared_ptr<bool> allowRetry_ {};
-    // The app name.
+    // The application name.
     shared_ptr<string> appName_ {};
     // The dynamic error code.
     shared_ptr<string> dynamicCode_ {};
-    // The dynamic error message, which is used to replace `%s` in the **ErrMessage** error message.
-    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the request parameter **DtsJobId** is invalid.
+    // The dynamic error message, which is used to replace `%s` in the **ErrMessage** response parameter.
+    // > If **ErrMessage** returns **The Value of Input Parameter %s is not valid** and **DynamicMessage** returns **DtsJobId**, it indicates that the **DtsJobId** request parameter is invalid.
     shared_ptr<string> dynamicMessage_ {};
-    // The returned error parameters.
+    // The error arguments returned.
     shared_ptr<vector<Darabonba::Json>> errorArgs_ {};
     // The response data.
     shared_ptr<GetAppTranslateConfigResponseBody::Module> module_ {};

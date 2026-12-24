@@ -48,9 +48,7 @@ namespace Models
 
 
   protected:
-    // The web page or content title.
     shared_ptr<string> title_ {};
-    // The original web address.
     shared_ptr<string> url_ {};
   };
 

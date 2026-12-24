@@ -55,9 +55,7 @@ namespace Models
 
 
   protected:
-    // The material conflicts.
     shared_ptr<vector<BrandKnowledgeConflict>> conflicts_ {};
-    // The missing materials.
     shared_ptr<vector<BrandKnowledgeMissing>> missing_ {};
   };
 

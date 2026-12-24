@@ -84,17 +84,11 @@ namespace Models
 
 
   protected:
-    // The brand mention rate, as a percentage from 0 to 100, where 25 indicates 25%. This field is empty when the value is missing.
     shared_ptr<double> brandMentionRate_ {};
-    // The brand name used for analysis or diagnosis.
     shared_ptr<string> brandName_ {};
-    // The diagnosis completion time, as a UNIX timestamp in milliseconds.
     shared_ptr<int64_t> completedAt_ {};
-    // The ID of the diagnosis record.
     shared_ptr<string> diagnosisId_ {};
-    // The web address of the diagnosis target.
     shared_ptr<string> targetUrl_ {};
-    // The task ID used to query the processing progress.
     shared_ptr<string> taskId_ {};
   };
 

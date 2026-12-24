@@ -60,11 +60,8 @@ namespace Models
 
 
   protected:
-    // The competitor aliases.
     shared_ptr<vector<string>> identifierList_ {};
-    // The competitor name.
     shared_ptr<string> name_ {};
-    // The competitor official website.
     shared_ptr<string> url_ {};
   };
 

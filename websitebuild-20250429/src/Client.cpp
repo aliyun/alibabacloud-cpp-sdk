@@ -1073,6 +1073,10 @@ CreateAIStaffChatResponse Client::createAIStaffChat(const CreateAIStaffChatReque
 CreateAIStaffConversationResponse Client::createAIStaffConversationWithOptions(const CreateAIStaffConversationRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json body = {};
+  if (!!request.hasKnowledgeBaseId()) {
+    body["KnowledgeBaseId"] = request.getKnowledgeBaseId();
+  }
+
   if (!!request.hasText()) {
     body["Text"] = request.getText();
   }
@@ -1241,6 +1245,10 @@ FutureGenerator<CreateAppChatResponse> Client::createAppChatWithSSE(const Create
     body["Messages"] = request.getMessages();
   }
 
+  if (!!request.hasMetaData()) {
+    body["MetaData"] = request.getMetaData();
+  }
+
   if (!!request.hasSiteId()) {
     body["SiteId"] = request.getSiteId();
   }
@@ -1300,6 +1308,10 @@ CreateAppChatResponse Client::createAppChatWithOptions(const CreateAppChatReques
 
   if (!!request.hasMessages()) {
     body["Messages"] = request.getMessages();
+  }
+
+  if (!!request.hasMetaData()) {
+    body["MetaData"] = request.getMetaData();
   }
 
   if (!!request.hasSiteId()) {
@@ -1922,6 +1934,18 @@ CreateDistributionResponse Client::createDistributionWithOptions(const CreateDis
 
   if (!!request.hasChannelsShrink()) {
     query["Channels"] = request.getChannelsShrink();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasExpectedWebsiteDraftVersion()) {
+    query["ExpectedWebsiteDraftVersion"] = request.getExpectedWebsiteDraftVersion();
+  }
+
+  if (!!request.hasTakeOverWebsite()) {
+    query["TakeOverWebsite"] = request.getTakeOverWebsite();
   }
 
   if (!!request.hasWebsiteId()) {
@@ -10145,6 +10169,14 @@ RetryChannelPublishResponse Client::retryChannelPublishWithOptions(const RetryCh
     query["DraftId"] = request.getDraftId();
   }
 
+  if (!!request.hasExpectedWebsiteDraftVersion()) {
+    query["ExpectedWebsiteDraftVersion"] = request.getExpectedWebsiteDraftVersion();
+  }
+
+  if (!!request.hasWebsiteId()) {
+    query["WebsiteId"] = request.getWebsiteId();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -10241,8 +10273,16 @@ RewriteChannelTitleResponse Client::rewriteChannelTitleWithOptions(const Rewrite
     query["DraftId"] = request.getDraftId();
   }
 
+  if (!!request.hasExpectedWebsiteDraftVersion()) {
+    query["ExpectedWebsiteDraftVersion"] = request.getExpectedWebsiteDraftVersion();
+  }
+
   if (!!request.hasUserRequirement()) {
     query["UserRequirement"] = request.getUserRequirement();
+  }
+
+  if (!!request.hasWebsiteId()) {
+    query["WebsiteId"] = request.getWebsiteId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -10655,12 +10695,24 @@ SaveChannelDraftResponse Client::saveChannelDraftWithOptions(const SaveChannelDr
     query["ChannelAccountName"] = request.getChannelAccountName();
   }
 
+  if (!!request.hasClearCoverImages()) {
+    query["ClearCoverImages"] = request.getClearCoverImages();
+  }
+
   if (!!request.hasCoverImagesShrink()) {
     query["CoverImages"] = request.getCoverImagesShrink();
   }
 
   if (!!request.hasDraftId()) {
     query["DraftId"] = request.getDraftId();
+  }
+
+  if (!!request.hasExpectedWebsiteDraftVersion()) {
+    query["ExpectedWebsiteDraftVersion"] = request.getExpectedWebsiteDraftVersion();
+  }
+
+  if (!!request.hasWebsiteId()) {
+    query["WebsiteId"] = request.getWebsiteId();
   }
 
   if (!!request.hasWebsiteNavName()) {
@@ -11299,6 +11351,14 @@ TranslateChannelDraftResponse Client::translateChannelDraftWithOptions(const Tra
   json query = {};
   if (!!request.hasDraftId()) {
     query["DraftId"] = request.getDraftId();
+  }
+
+  if (!!request.hasExpectedWebsiteDraftVersion()) {
+    query["ExpectedWebsiteDraftVersion"] = request.getExpectedWebsiteDraftVersion();
+  }
+
+  if (!!request.hasWebsiteId()) {
+    query["WebsiteId"] = request.getWebsiteId();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -12020,7 +12080,7 @@ UpdateAppSupabaseSecretResponse Client::updateAppSupabaseSecret(const UpdateAppS
 /**
  * @summary Updates the intelligent translation configuration for an application.
  *
- * @description Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+ * @description Updates the AutoTranslate configuration for a website. This includes the switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, sourceLanguage and targetLanguages are required. After saving, the platform automatically refreshes the website translation configuration. When disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account that owns the application instance corresponding to the BizId.
  *
  * @param tmpReq UpdateAppTranslateConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12083,7 +12143,7 @@ UpdateAppTranslateConfigResponse Client::updateAppTranslateConfigWithOptions(con
 /**
  * @summary Updates the intelligent translation configuration for an application.
  *
- * @description Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+ * @description Updates the AutoTranslate configuration for a website. This includes the switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, sourceLanguage and targetLanguages are required. After saving, the platform automatically refreshes the website translation configuration. When disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account that owns the application instance corresponding to the BizId.
  *
  * @param request UpdateAppTranslateConfigRequest
  * @return UpdateAppTranslateConfigResponse

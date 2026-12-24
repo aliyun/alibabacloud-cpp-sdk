@@ -48,9 +48,7 @@ namespace Models
 
 
   protected:
-    // The number of articles in the channel.
     shared_ptr<int64_t> articleCount_ {};
-    // The content distribution channel.
     shared_ptr<string> channel_ {};
   };
 

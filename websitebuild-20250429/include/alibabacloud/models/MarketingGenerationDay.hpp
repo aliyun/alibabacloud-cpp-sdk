@@ -66,13 +66,9 @@ namespace Models
 
 
   protected:
-    // The number of article generation tasks on the day.
     shared_ptr<int64_t> articleTasks_ {};
-    // The statistical date. Format: yyyy-MM-dd.
     shared_ptr<string> date_ {};
-    // The number of image generation tasks on the day.
     shared_ptr<int64_t> imageTasks_ {};
-    // The number of video generation tasks on the day.
     shared_ptr<int64_t> videoTasks_ {};
   };
 

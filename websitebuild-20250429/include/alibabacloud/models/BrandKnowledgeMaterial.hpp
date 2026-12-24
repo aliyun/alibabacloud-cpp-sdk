@@ -149,31 +149,18 @@ namespace Models
 
 
   protected:
-    // The document ID of the current available version.
     shared_ptr<string> currentDocumentId_ {};
-    // Specifies whether the material is enabled for retrieval.
     shared_ptr<bool> enabled_ {};
-    // The error message displayed when a single page fails to be imported.
     shared_ptr<string> importErrorMessage_ {};
-    // The import status of the web material.
     shared_ptr<string> importStatus_ {};
-    // The ID of the brand knowledge base.
     shared_ptr<string> knowledgeBaseId_ {};
-    // The ID of the brand material.
     shared_ptr<string> materialId_ {};
-    // The name of the material.
     shared_ptr<string> name_ {};
-    // The document ID of the new version being processed.
     shared_ptr<string> pendingDocumentId_ {};
-    // The source type of the material.
     shared_ptr<string> sourceType_ {};
-    // The source web address of the material.
     shared_ptr<string> sourceUrl_ {};
-    // The business status of the material.
     shared_ptr<string> status_ {};
-    // The version number of the record, which is used to detect concurrent modifications.
     shared_ptr<int64_t> version_ {};
-    // The ID of the Wanxiaozhi site.
     shared_ptr<string> websiteId_ {};
   };
 
