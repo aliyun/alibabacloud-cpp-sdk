@@ -14,6 +14,8 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const UpdateKnowledgeSpaceShrinkRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Description, description_);
+      DARABONBA_PTR_TO_JSON(EmbeddingDimension, embeddingDimension_);
+      DARABONBA_PTR_TO_JSON(EmbeddingModel, embeddingModel_);
       DARABONBA_PTR_TO_JSON(KnowledgeSpaceId, knowledgeSpaceId_);
       DARABONBA_PTR_TO_JSON(LLMModel, LLMModel_);
       DARABONBA_PTR_TO_JSON(Name, name_);
@@ -23,6 +25,8 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, UpdateKnowledgeSpaceShrinkRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Description, description_);
+      DARABONBA_PTR_FROM_JSON(EmbeddingDimension, embeddingDimension_);
+      DARABONBA_PTR_FROM_JSON(EmbeddingModel, embeddingModel_);
       DARABONBA_PTR_FROM_JSON(KnowledgeSpaceId, knowledgeSpaceId_);
       DARABONBA_PTR_FROM_JSON(LLMModel, LLMModel_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
@@ -42,13 +46,27 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->description_ == nullptr
-        && this->knowledgeSpaceId_ == nullptr && this->LLMModel_ == nullptr && this->name_ == nullptr && this->regionId_ == nullptr && this->rerankModel_ == nullptr
-        && this->shardingStrategyConfigShrink_ == nullptr; };
+        && this->embeddingDimension_ == nullptr && this->embeddingModel_ == nullptr && this->knowledgeSpaceId_ == nullptr && this->LLMModel_ == nullptr && this->name_ == nullptr
+        && this->regionId_ == nullptr && this->rerankModel_ == nullptr && this->shardingStrategyConfigShrink_ == nullptr; };
     // description Field Functions 
     bool hasDescription() const { return this->description_ != nullptr;};
     void deleteDescription() { this->description_ = nullptr;};
     inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
     inline UpdateKnowledgeSpaceShrinkRequest& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+    // embeddingDimension Field Functions 
+    bool hasEmbeddingDimension() const { return this->embeddingDimension_ != nullptr;};
+    void deleteEmbeddingDimension() { this->embeddingDimension_ = nullptr;};
+    inline int32_t getEmbeddingDimension() const { DARABONBA_PTR_GET_DEFAULT(embeddingDimension_, 0) };
+    inline UpdateKnowledgeSpaceShrinkRequest& setEmbeddingDimension(int32_t embeddingDimension) { DARABONBA_PTR_SET_VALUE(embeddingDimension_, embeddingDimension) };
+
+
+    // embeddingModel Field Functions 
+    bool hasEmbeddingModel() const { return this->embeddingModel_ != nullptr;};
+    void deleteEmbeddingModel() { this->embeddingModel_ = nullptr;};
+    inline string getEmbeddingModel() const { DARABONBA_PTR_GET_DEFAULT(embeddingModel_, "") };
+    inline UpdateKnowledgeSpaceShrinkRequest& setEmbeddingModel(string embeddingModel) { DARABONBA_PTR_SET_VALUE(embeddingModel_, embeddingModel) };
 
 
     // knowledgeSpaceId Field Functions 
@@ -96,6 +114,10 @@ namespace Models
   protected:
     // The description of the knowledge space. The description can be up to 512 characters in length.
     shared_ptr<string> description_ {};
+    // The new vector dimensions. If only the vector dimensions are modified, the current embedding model is retained.
+    shared_ptr<int32_t> embeddingDimension_ {};
+    // The name of the new embedding model for the knowledge base. If omitted, the current model is retained. Changing this value triggers a rebuild of the affected vector indexes.
+    shared_ptr<string> embeddingModel_ {};
     // The unique identifier of the knowledge space.
     // 
     // This parameter is required.
@@ -110,7 +132,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The name of the reranking model.
     shared_ptr<string> rerankModel_ {};
-    // The default chunking strategy configuration for the knowledge space. Simple strategies and composite strategies matched by content type are supported.
+    // The default chunking strategy configuration for the knowledge base. If omitted, the existing chunking strategy is retained. Supports simple strategies and composite strategies matched by content type.
     shared_ptr<string> shardingStrategyConfigShrink_ {};
   };
 

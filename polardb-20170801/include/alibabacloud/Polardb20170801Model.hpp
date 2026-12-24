@@ -237,6 +237,7 @@
 #include <alibabacloud/models/CreateKBSyncLinkResponseBody.hpp>
 #include <alibabacloud/models/CreateKBSyncLinkResponse.hpp>
 #include <alibabacloud/models/CreateKnowledgeBaseRequest.hpp>
+#include <alibabacloud/models/CreateKnowledgeBaseShrinkRequest.hpp>
 #include <alibabacloud/models/CreateKnowledgeBaseResponseBody.hpp>
 #include <alibabacloud/models/CreateKnowledgeBaseResponse.hpp>
 #include <alibabacloud/models/CreateKnowledgeSpaceRequest.hpp>
@@ -1685,6 +1686,7 @@
 #include <alibabacloud/models/UpdateKBSyncLinkResponseBody.hpp>
 #include <alibabacloud/models/UpdateKBSyncLinkResponse.hpp>
 #include <alibabacloud/models/UpdateKnowledgeBaseRequest.hpp>
+#include <alibabacloud/models/UpdateKnowledgeBaseShrinkRequest.hpp>
 #include <alibabacloud/models/UpdateKnowledgeBaseResponseBody.hpp>
 #include <alibabacloud/models/UpdateKnowledgeBaseResponse.hpp>
 #include <alibabacloud/models/UpdateKnowledgeBaseFileShardingStrategyRequest.hpp>

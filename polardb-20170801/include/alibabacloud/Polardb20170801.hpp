@@ -1513,11 +1513,11 @@ namespace Polardb20170801
       /**
        * @summary Creates a knowledge base.
        *
-       * @param request CreateKnowledgeBaseRequest
+       * @param tmpReq CreateKnowledgeBaseRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return CreateKnowledgeBaseResponse
        */
-      Models::CreateKnowledgeBaseResponse createKnowledgeBaseWithOptions(const Models::CreateKnowledgeBaseRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::CreateKnowledgeBaseResponse createKnowledgeBaseWithOptions(const Models::CreateKnowledgeBaseRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
        * @summary Creates a knowledge base.
@@ -10454,11 +10454,11 @@ namespace Polardb20170801
       /**
        * @summary Updates a knowledge base.
        *
-       * @param request UpdateKnowledgeBaseRequest
+       * @param tmpReq UpdateKnowledgeBaseRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return UpdateKnowledgeBaseResponse
        */
-      Models::UpdateKnowledgeBaseResponse updateKnowledgeBaseWithOptions(const Models::UpdateKnowledgeBaseRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::UpdateKnowledgeBaseResponse updateKnowledgeBaseWithOptions(const Models::UpdateKnowledgeBaseRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
        * @summary Updates a knowledge base.

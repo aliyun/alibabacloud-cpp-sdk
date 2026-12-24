@@ -15,6 +15,8 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const UpdateKnowledgeSpaceRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Description, description_);
+      DARABONBA_PTR_TO_JSON(EmbeddingDimension, embeddingDimension_);
+      DARABONBA_PTR_TO_JSON(EmbeddingModel, embeddingModel_);
       DARABONBA_PTR_TO_JSON(KnowledgeSpaceId, knowledgeSpaceId_);
       DARABONBA_PTR_TO_JSON(LLMModel, LLMModel_);
       DARABONBA_PTR_TO_JSON(Name, name_);
@@ -24,6 +26,8 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, UpdateKnowledgeSpaceRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Description, description_);
+      DARABONBA_PTR_FROM_JSON(EmbeddingDimension, embeddingDimension_);
+      DARABONBA_PTR_FROM_JSON(EmbeddingModel, embeddingModel_);
       DARABONBA_PTR_FROM_JSON(KnowledgeSpaceId, knowledgeSpaceId_);
       DARABONBA_PTR_FROM_JSON(LLMModel, LLMModel_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
@@ -168,9 +172,9 @@ namespace Models
 
 
         protected:
-          // The chunking strategy parameters for the override rule. MaxTokens takes effect only when Type is set to hybrid. MarkdownTables supports auto, on, or off.
+          // The chunking strategy parameters for the override rule. MaxTokens can be specified only when Type is set to hybrid. MarkdownTables supports auto, on, or off.
           shared_ptr<Strategy::Parameters> parameters_ {};
-          // The type of the chunking strategy used after a rule is matched. Valid values: hybrid and hierarchical.
+          // The type of the chunking strategy for the rule. Required when Strategy is specified. Valid values: hybrid or hierarchical.
           shared_ptr<string> type_ {};
         };
 
@@ -202,7 +206,7 @@ namespace Models
 
 
         protected:
-          // The content type. Currently, only table is supported.
+          // The content type. Required when Match is specified. Currently, only table is supported.
           shared_ptr<string> contentType_ {};
         };
 
@@ -227,9 +231,9 @@ namespace Models
 
 
       protected:
-        // The match conditions of the rule. Currently, only exact match for table content by content type is supported.
+        // The match condition for the rule. Required when a rule is specified. Matches table content by exact match on content type.
         shared_ptr<Rules::Match> match_ {};
-        // The chunking strategy used after a successful match.
+        // The chunking strategy for the rule. Required when a rule is specified. This strategy is used after a successful match.
         shared_ptr<Rules::Strategy> strategy_ {};
       };
 
@@ -317,9 +321,9 @@ namespace Models
 
 
       protected:
-        // The parameters of the default chunking strategy. MaxTokens and MergePeers take effect only when Type is set to hybrid.
+        // The parameters for the default chunking strategy. MaxTokens and MergePeers can be specified only when Type is set to hybrid.
         shared_ptr<DefaultStrategy::Parameters> parameters_ {};
-        // The type of the default chunking strategy. Valid values: hybrid and hierarchical.
+        // The type of the default chunking strategy. Required when DefaultStrategy is specified. Valid values: hybrid or hierarchical.
         shared_ptr<string> type_ {};
       };
 
@@ -344,20 +348,34 @@ namespace Models
 
 
     protected:
-      // The default chunking strategy. This strategy is used when no rules are matched.
+      // The default chunking strategy. Required when ShardingStrategyConfig is specified. This strategy is used when no rules are matched.
       shared_ptr<ShardingStrategyConfig::DefaultStrategy> defaultStrategy_ {};
-      // The list of override rules matched in sequence. Currently, a maximum of one exact match rule with ContentType set to table is supported.
+      // The list of optional override rules. Currently, a maximum of one rule is supported. Each rule must specify both Match and Strategy.
       shared_ptr<vector<ShardingStrategyConfig::Rules>> rules_ {};
     };
 
     virtual bool empty() const override { return this->description_ == nullptr
-        && this->knowledgeSpaceId_ == nullptr && this->LLMModel_ == nullptr && this->name_ == nullptr && this->regionId_ == nullptr && this->rerankModel_ == nullptr
-        && this->shardingStrategyConfig_ == nullptr; };
+        && this->embeddingDimension_ == nullptr && this->embeddingModel_ == nullptr && this->knowledgeSpaceId_ == nullptr && this->LLMModel_ == nullptr && this->name_ == nullptr
+        && this->regionId_ == nullptr && this->rerankModel_ == nullptr && this->shardingStrategyConfig_ == nullptr; };
     // description Field Functions 
     bool hasDescription() const { return this->description_ != nullptr;};
     void deleteDescription() { this->description_ = nullptr;};
     inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
     inline UpdateKnowledgeSpaceRequest& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+    // embeddingDimension Field Functions 
+    bool hasEmbeddingDimension() const { return this->embeddingDimension_ != nullptr;};
+    void deleteEmbeddingDimension() { this->embeddingDimension_ = nullptr;};
+    inline int32_t getEmbeddingDimension() const { DARABONBA_PTR_GET_DEFAULT(embeddingDimension_, 0) };
+    inline UpdateKnowledgeSpaceRequest& setEmbeddingDimension(int32_t embeddingDimension) { DARABONBA_PTR_SET_VALUE(embeddingDimension_, embeddingDimension) };
+
+
+    // embeddingModel Field Functions 
+    bool hasEmbeddingModel() const { return this->embeddingModel_ != nullptr;};
+    void deleteEmbeddingModel() { this->embeddingModel_ = nullptr;};
+    inline string getEmbeddingModel() const { DARABONBA_PTR_GET_DEFAULT(embeddingModel_, "") };
+    inline UpdateKnowledgeSpaceRequest& setEmbeddingModel(string embeddingModel) { DARABONBA_PTR_SET_VALUE(embeddingModel_, embeddingModel) };
 
 
     // knowledgeSpaceId Field Functions 
@@ -407,6 +425,10 @@ namespace Models
   protected:
     // The description of the knowledge space. The description can be up to 512 characters in length.
     shared_ptr<string> description_ {};
+    // The new vector dimensions. If only the vector dimensions are modified, the current embedding model is retained.
+    shared_ptr<int32_t> embeddingDimension_ {};
+    // The name of the new embedding model for the knowledge base. If omitted, the current model is retained. Changing this value triggers a rebuild of the affected vector indexes.
+    shared_ptr<string> embeddingModel_ {};
     // The unique identifier of the knowledge space.
     // 
     // This parameter is required.
@@ -421,7 +443,7 @@ namespace Models
     shared_ptr<string> regionId_ {};
     // The name of the reranking model.
     shared_ptr<string> rerankModel_ {};
-    // The default chunking strategy configuration for the knowledge space. Simple strategies and composite strategies matched by content type are supported.
+    // The default chunking strategy configuration for the knowledge base. If omitted, the existing chunking strategy is retained. Supports simple strategies and composite strategies matched by content type.
     shared_ptr<UpdateKnowledgeSpaceRequest::ShardingStrategyConfig> shardingStrategyConfig_ {};
   };
 

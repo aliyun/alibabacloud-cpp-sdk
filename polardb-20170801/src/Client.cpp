@@ -6213,15 +6213,37 @@ CreateKBSyncLinkResponse Client::createKBSyncLink(const CreateKBSyncLinkRequest 
 /**
  * @summary Creates a knowledge base.
  *
- * @param request CreateKnowledgeBaseRequest
+ * @param tmpReq CreateKnowledgeBaseRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return CreateKnowledgeBaseResponse
  */
-CreateKnowledgeBaseResponse Client::createKnowledgeBaseWithOptions(const CreateKnowledgeBaseRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+CreateKnowledgeBaseResponse Client::createKnowledgeBaseWithOptions(const CreateKnowledgeBaseRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateKnowledgeBaseShrinkRequest request = CreateKnowledgeBaseShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasShardingStrategyConfig()) {
+    request.setShardingStrategyConfigShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getShardingStrategyConfig(), "ShardingStrategyConfig", "json"));
+  }
+
   json query = {};
+  if (!!request.hasAdministrators()) {
+    query["Administrators"] = request.getAdministrators();
+  }
+
   if (!!request.hasDescription()) {
     query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasEmbeddingDimension()) {
+    query["EmbeddingDimension"] = request.getEmbeddingDimension();
+  }
+
+  if (!!request.hasEmbeddingModel()) {
+    query["EmbeddingModel"] = request.getEmbeddingModel();
+  }
+
+  if (!!request.hasIndexMode()) {
+    query["IndexMode"] = request.getIndexMode();
   }
 
   if (!!request.hasKnowledgeBaseType()) {
@@ -6240,12 +6262,24 @@ CreateKnowledgeBaseResponse Client::createKnowledgeBaseWithOptions(const CreateK
     query["RegionId"] = request.getRegionId();
   }
 
+  if (!!request.hasRerankModel()) {
+    query["RerankModel"] = request.getRerankModel();
+  }
+
   if (!!request.hasSearchMode()) {
     query["SearchMode"] = request.getSearchMode();
   }
 
+  if (!!request.hasShardingStrategyConfigShrink()) {
+    query["ShardingStrategyConfig"] = request.getShardingStrategyConfigShrink();
+  }
+
   if (!!request.hasSourceDeleteSyncEnabled()) {
     query["SourceDeleteSyncEnabled"] = request.getSourceDeleteSyncEnabled();
+  }
+
+  if (!!request.hasStagingEnabled()) {
+    query["StagingEnabled"] = request.getStagingEnabled();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -37914,15 +37948,29 @@ UpdateKBSyncLinkResponse Client::updateKBSyncLink(const UpdateKBSyncLinkRequest 
 /**
  * @summary Updates a knowledge base.
  *
- * @param request UpdateKnowledgeBaseRequest
+ * @param tmpReq UpdateKnowledgeBaseRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return UpdateKnowledgeBaseResponse
  */
-UpdateKnowledgeBaseResponse Client::updateKnowledgeBaseWithOptions(const UpdateKnowledgeBaseRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+UpdateKnowledgeBaseResponse Client::updateKnowledgeBaseWithOptions(const UpdateKnowledgeBaseRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  UpdateKnowledgeBaseShrinkRequest request = UpdateKnowledgeBaseShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasShardingStrategyConfig()) {
+    request.setShardingStrategyConfigShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getShardingStrategyConfig(), "ShardingStrategyConfig", "json"));
+  }
+
   json query = {};
+  if (!!request.hasAdministrators()) {
+    query["Administrators"] = request.getAdministrators();
+  }
+
   if (!!request.hasDescription()) {
     query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasInheritSpaceStrategy()) {
+    query["InheritSpaceStrategy"] = request.getInheritSpaceStrategy();
   }
 
   if (!!request.hasKnowledgeBaseId()) {
@@ -37941,8 +37989,16 @@ UpdateKnowledgeBaseResponse Client::updateKnowledgeBaseWithOptions(const UpdateK
     query["SearchMode"] = request.getSearchMode();
   }
 
+  if (!!request.hasShardingStrategyConfigShrink()) {
+    query["ShardingStrategyConfig"] = request.getShardingStrategyConfigShrink();
+  }
+
   if (!!request.hasSourceDeleteSyncEnabled()) {
     query["SourceDeleteSyncEnabled"] = request.getSourceDeleteSyncEnabled();
+  }
+
+  if (!!request.hasStagingEnabled()) {
+    query["StagingEnabled"] = request.getStagingEnabled();
   }
 
   OpenApiRequest req = OpenApiRequest(json({
@@ -38055,6 +38111,14 @@ UpdateKnowledgeSpaceResponse Client::updateKnowledgeSpaceWithOptions(const Updat
   json query = {};
   if (!!request.hasDescription()) {
     query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasEmbeddingDimension()) {
+    query["EmbeddingDimension"] = request.getEmbeddingDimension();
+  }
+
+  if (!!request.hasEmbeddingModel()) {
+    query["EmbeddingModel"] = request.getEmbeddingModel();
   }
 
   if (!!request.hasKnowledgeSpaceId()) {
