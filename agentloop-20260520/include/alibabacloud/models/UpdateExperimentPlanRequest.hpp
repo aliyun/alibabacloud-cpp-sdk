@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_ANY_TO_JSON(config, config_);
       DARABONBA_PTR_TO_JSON(datasetId, datasetId_);
       DARABONBA_PTR_TO_JSON(datasetProject, datasetProject_);
+      DARABONBA_PTR_TO_JSON(datasetVersion, datasetVersion_);
       DARABONBA_PTR_TO_JSON(description, description_);
       DARABONBA_PTR_TO_JSON(evaluators, evaluators_);
       DARABONBA_PTR_TO_JSON(experimentType, experimentType_);
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_ANY_FROM_JSON(config, config_);
       DARABONBA_PTR_FROM_JSON(datasetId, datasetId_);
       DARABONBA_PTR_FROM_JSON(datasetProject, datasetProject_);
+      DARABONBA_PTR_FROM_JSON(datasetVersion, datasetVersion_);
       DARABONBA_PTR_FROM_JSON(description, description_);
       DARABONBA_PTR_FROM_JSON(evaluators, evaluators_);
       DARABONBA_PTR_FROM_JSON(experimentType, experimentType_);
@@ -55,9 +57,9 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->config_ == nullptr
-        && this->datasetId_ == nullptr && this->datasetProject_ == nullptr && this->description_ == nullptr && this->evaluators_ == nullptr && this->experimentType_ == nullptr
-        && this->experiments_ == nullptr && this->input_ == nullptr && this->pipelineName_ == nullptr && this->planName_ == nullptr && this->querySql_ == nullptr
-        && this->selectedItemIds_ == nullptr; };
+        && this->datasetId_ == nullptr && this->datasetProject_ == nullptr && this->datasetVersion_ == nullptr && this->description_ == nullptr && this->evaluators_ == nullptr
+        && this->experimentType_ == nullptr && this->experiments_ == nullptr && this->input_ == nullptr && this->pipelineName_ == nullptr && this->planName_ == nullptr
+        && this->querySql_ == nullptr && this->selectedItemIds_ == nullptr; };
     // config Field Functions 
     bool hasConfig() const { return this->config_ != nullptr;};
     void deleteConfig() { this->config_ = nullptr;};
@@ -79,6 +81,13 @@ namespace Models
     void deleteDatasetProject() { this->datasetProject_ = nullptr;};
     inline string getDatasetProject() const { DARABONBA_PTR_GET_DEFAULT(datasetProject_, "") };
     inline UpdateExperimentPlanRequest& setDatasetProject(string datasetProject) { DARABONBA_PTR_SET_VALUE(datasetProject_, datasetProject) };
+
+
+    // datasetVersion Field Functions 
+    bool hasDatasetVersion() const { return this->datasetVersion_ != nullptr;};
+    void deleteDatasetVersion() { this->datasetVersion_ = nullptr;};
+    inline string getDatasetVersion() const { DARABONBA_PTR_GET_DEFAULT(datasetVersion_, "") };
+    inline UpdateExperimentPlanRequest& setDatasetVersion(string datasetVersion) { DARABONBA_PTR_SET_VALUE(datasetVersion_, datasetVersion) };
 
 
     // description Field Functions 
@@ -159,6 +168,8 @@ namespace Models
     shared_ptr<string> datasetId_ {};
     // Optional.
     shared_ptr<string> datasetProject_ {};
+    // Optional. If omitted, the original value is retained. If an empty string or an explicit null is specified, the system reverts to the current real-time data.
+    shared_ptr<string> datasetVersion_ {};
     // The description.
     shared_ptr<string> description_ {};
     // The list of evaluators. If omitted, the list is not modified. If an empty array is passed, the list is cleared.

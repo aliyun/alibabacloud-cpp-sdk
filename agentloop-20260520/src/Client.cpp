@@ -917,6 +917,10 @@ CreateExperimentPlanResponse Client::createExperimentPlanWithOptions(const strin
     body["datasetId"] = request.getDatasetId();
   }
 
+  if (!!request.hasDatasetVersion()) {
+    body["datasetVersion"] = request.getDatasetVersion();
+  }
+
   if (!!request.hasDescription()) {
     body["description"] = request.getDescription();
   }
@@ -3071,9 +3075,9 @@ GetLoopieAgentResponse Client::getLoopieAgent(const string &name, const GetLoopi
 }
 
 /**
- * @summary 为指定的 Loopie 产物文件生成临时下载地址。
+ * @summary Generates a temporary download URL for a specified Loopie artifact file.
  *
- * @description 请在返回的 `expire` 时间前使用下载地址。`artifactPath` 须指向具体文件（不能以 `/` 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。
+ * @description Use the download URL before the returned `expire` time. The `artifactPath` must point to a specific file and cannot end with a slash (`/`). The URL contains signature information. Do not write it to logs or forward it to unauthorized personnel. If the URL expires, you can request a new one.
  *
  * @param request GetLoopieArtifactDownloadUrlRequest
  * @param headers map
@@ -3110,9 +3114,9 @@ GetLoopieArtifactDownloadUrlResponse Client::getLoopieArtifactDownloadUrlWithOpt
 }
 
 /**
- * @summary 为指定的 Loopie 产物文件生成临时下载地址。
+ * @summary Generates a temporary download URL for a specified Loopie artifact file.
  *
- * @description 请在返回的 `expire` 时间前使用下载地址。`artifactPath` 须指向具体文件（不能以 `/` 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。
+ * @description Use the download URL before the returned `expire` time. The `artifactPath` must point to a specific file and cannot end with a slash (`/`). The URL contains signature information. Do not write it to logs or forward it to unauthorized personnel. If the URL expires, you can request a new one.
  *
  * @param request GetLoopieArtifactDownloadUrlRequest
  * @return GetLoopieArtifactDownloadUrlResponse
@@ -6061,6 +6065,10 @@ UpdateExperimentPlanResponse Client::updateExperimentPlanWithOptions(const strin
 
   if (!!request.hasDatasetProject()) {
     body["datasetProject"] = request.getDatasetProject();
+  }
+
+  if (!!request.hasDatasetVersion()) {
+    body["datasetVersion"] = request.getDatasetVersion();
   }
 
   if (!!request.hasDescription()) {

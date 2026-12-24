@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // The expiration time of the download URL. The value is a UNIX timestamp in seconds.
     shared_ptr<int64_t> expire_ {};
+    // The unique identifier of the request, which is used for troubleshooting.
     shared_ptr<string> requestId_ {};
+    // The signed temporary download URL. Use the URL within its validity period and keep it secure to prevent leakage.
     shared_ptr<string> url_ {};
   };
 

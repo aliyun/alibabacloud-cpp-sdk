@@ -22,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(dataSourceType, dataSourceType_);
       DARABONBA_PTR_TO_JSON(datasetId, datasetId_);
       DARABONBA_PTR_TO_JSON(datasetProject, datasetProject_);
+      DARABONBA_PTR_TO_JSON(datasetVersion, datasetVersion_);
       DARABONBA_PTR_TO_JSON(errorMessage, errorMessage_);
       DARABONBA_PTR_TO_JSON(evaluationTaskId, evaluationTaskId_);
       DARABONBA_PTR_TO_JSON(evaluators, evaluators_);
@@ -47,6 +48,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(dataSourceType, dataSourceType_);
       DARABONBA_PTR_FROM_JSON(datasetId, datasetId_);
       DARABONBA_PTR_FROM_JSON(datasetProject, datasetProject_);
+      DARABONBA_PTR_FROM_JSON(datasetVersion, datasetVersion_);
       DARABONBA_PTR_FROM_JSON(errorMessage, errorMessage_);
       DARABONBA_PTR_FROM_JSON(evaluationTaskId, evaluationTaskId_);
       DARABONBA_PTR_FROM_JSON(evaluators, evaluators_);
@@ -78,10 +80,10 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->completedAt_ == nullptr
         && this->completedTasks_ == nullptr && this->config_ == nullptr && this->dataSourceType_ == nullptr && this->datasetId_ == nullptr && this->datasetProject_ == nullptr
-        && this->errorMessage_ == nullptr && this->evaluationTaskId_ == nullptr && this->evaluators_ == nullptr && this->executedAt_ == nullptr && this->experimentConfig_ == nullptr
-        && this->experimentPlanId_ == nullptr && this->failedTasks_ == nullptr && this->input_ == nullptr && this->modelNames_ == nullptr && this->planName_ == nullptr
-        && this->progress_ == nullptr && this->querySql_ == nullptr && this->recordId_ == nullptr && this->recordName_ == nullptr && this->selectedItemIds_ == nullptr
-        && this->status_ == nullptr && this->totalTasks_ == nullptr; };
+        && this->datasetVersion_ == nullptr && this->errorMessage_ == nullptr && this->evaluationTaskId_ == nullptr && this->evaluators_ == nullptr && this->executedAt_ == nullptr
+        && this->experimentConfig_ == nullptr && this->experimentPlanId_ == nullptr && this->failedTasks_ == nullptr && this->input_ == nullptr && this->modelNames_ == nullptr
+        && this->planName_ == nullptr && this->progress_ == nullptr && this->querySql_ == nullptr && this->recordId_ == nullptr && this->recordName_ == nullptr
+        && this->selectedItemIds_ == nullptr && this->status_ == nullptr && this->totalTasks_ == nullptr; };
     // completedAt Field Functions 
     bool hasCompletedAt() const { return this->completedAt_ != nullptr;};
     void deleteCompletedAt() { this->completedAt_ = nullptr;};
@@ -124,6 +126,13 @@ namespace Models
     void deleteDatasetProject() { this->datasetProject_ = nullptr;};
     inline string getDatasetProject() const { DARABONBA_PTR_GET_DEFAULT(datasetProject_, "") };
     inline ExperimentRecord& setDatasetProject(string datasetProject) { DARABONBA_PTR_SET_VALUE(datasetProject_, datasetProject) };
+
+
+    // datasetVersion Field Functions 
+    bool hasDatasetVersion() const { return this->datasetVersion_ != nullptr;};
+    void deleteDatasetVersion() { this->datasetVersion_ = nullptr;};
+    inline string getDatasetVersion() const { DARABONBA_PTR_GET_DEFAULT(datasetVersion_, "") };
+    inline ExperimentRecord& setDatasetVersion(string datasetVersion) { DARABONBA_PTR_SET_VALUE(datasetVersion_, datasetVersion) };
 
 
     // errorMessage Field Functions 
@@ -268,6 +277,8 @@ namespace Models
     shared_ptr<string> datasetId_ {};
     // The Simple Log Service (SLS) project where the dataset is located.
     shared_ptr<string> datasetProject_ {};
+    // The dataset historical version number.
+    shared_ptr<string> datasetVersion_ {};
     // The error message.
     shared_ptr<string> errorMessage_ {};
     // The ID of the associated evaluation task.

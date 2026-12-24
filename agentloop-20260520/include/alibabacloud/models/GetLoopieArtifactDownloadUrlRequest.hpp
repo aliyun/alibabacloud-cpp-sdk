@@ -48,8 +48,12 @@ namespace Models
 
 
   protected:
+    // The path of the artifact file. Specify a file under threads/{threadId}/ or upload/. The maximum length of the path is 1,024 bytes.
+    // 
     // This parameter is required.
     shared_ptr<string> artifactPath_ {};
+    // The service name of the Loopie assistant. Set this parameter to agentloop_bot.
+    // 
     // This parameter is required.
     shared_ptr<string> name_ {};
   };

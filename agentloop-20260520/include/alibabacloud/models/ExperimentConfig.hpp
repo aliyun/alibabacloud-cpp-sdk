@@ -128,11 +128,11 @@ namespace Models
 
 
   protected:
-    // The endpoint connector ID, which is required in user or agent mode.
+    // The ID of the endpoint connector. This parameter is required when the mode is set to user or agent.
     shared_ptr<string> endpointConnectorId_ {};
-    // The experiment label (A, B, C, D, or E).
+    // The experiment label (A/B/C/D/E).
     shared_ptr<string> label_ {};
-    // The model name, which can be set to agent for agent scenarios.
+    // The model name. Set this parameter to agent for agent scenarios.
     shared_ptr<string> modelName_ {};
     // The model parameters.
     shared_ptr<ModelParameters> modelParameters_ {};
@@ -140,13 +140,13 @@ namespace Models
     shared_ptr<string> modelProvider_ {};
     // The experiment name.
     shared_ptr<string> name_ {};
-    // The prompt message template, which supports {{variable name}} placeholders.
+    // The prompt message template. This template supports the {{variable name}} placeholder.
     shared_ptr<vector<PromptTemplateItem>> promptTemplate_ {};
-    // The agent request body template, which is required in agent mode and supports {{variable name}} placeholders.
+    // The request body template for the agent. This parameter is required in agent mode and supports the {{variable name}} placeholder.
     shared_ptr<string> requestBodyTemplate_ {};
-    // The agent request header template, which is optional in agent mode and supports {{variable name}} placeholders.
+    // The request header template for the agent. This parameter is optional in agent mode and supports the {{variable name}} placeholder.
     shared_ptr<string> requestHeaderTemplate_ {};
-    // The agent request method. Valid values: POST (default) and GET.
+    // The request method for the agent. Valid values: POST (default) and GET.
     shared_ptr<string> requestMethod_ {};
   };
 
