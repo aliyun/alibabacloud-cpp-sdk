@@ -219,7 +219,7 @@ namespace Models
 
 
       protected:
-        // The percentage of CPU usage by the process.
+        // The CPU usage percentage of the process.
         shared_ptr<double> cpu_ {};
         // The description of the running process.
         shared_ptr<string> description_ {};
@@ -267,9 +267,9 @@ namespace Models
 
 
       protected:
-        // The MAC address of the NIC.
+        // The MAC address of the network interface.
         shared_ptr<string> mac_ {};
-        // The name of the NIC.
+        // The name of the network interface. Windows returns the device description of the network interface, while macOS and Linux return the network interface name.
         shared_ptr<string> name_ {};
       };
 
@@ -739,17 +739,17 @@ namespace Models
 
     protected:
       // The client status. Valid values:
-      // - **Online**: online
-      // - **Offline**: offline
+      // - **Online**: Online.
+      // - **Offline**: Offline.
       shared_ptr<string> appStatus_ {};
       // The client version.
       shared_ptr<string> appVersion_ {};
-      // The passwordless login status of the device. Valid values:
-      // - **Enabled**: enabled
-      // - **Disabled**: disabled
-      // - **Unprovisioned**: unprovisioned
+      // The passwordless logon status of the device. Valid values:
+      // - Enabled: Active.
+      // - Disabled: Inactive.
+      // - Unprovisioned: Not enabled.
       shared_ptr<string> autoLoginStatus_ {};
-      // The battery health.
+      // The battery health percentage.
       shared_ptr<int32_t> batteryHealthPercentage_ {};
       // The remaining battery percentage.
       shared_ptr<int32_t> batteryRemainingPercentage_ {};
@@ -773,33 +773,33 @@ namespace Models
       shared_ptr<string> countryEn_ {};
       // The country in Chinese.
       shared_ptr<string> countryZh_ {};
-      // The registration time of the endpoint device. The format is YYYY-MM-DD HH:mm:ss.
+      // The registration time of the endpoint device. Format: YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> createTime_ {};
       // The department to which the user belongs.
       shared_ptr<string> department_ {};
       // The ownership of the endpoint device. Valid values:
-      // - **Personal**: personal device
-      // - **Company**: company device
+      // - **Personal**: Personal device.
+      // - **Company**: Corporate device.
       shared_ptr<string> deviceBelong_ {};
       // The model of the endpoint device.
       shared_ptr<string> deviceModel_ {};
       // The status of the endpoint device. Valid values:
-      // - **Online**: online
-      // - **Offline**: offline
-      // - **LongTermOffline**: long-term offline
-      // - **Locked**: locked
-      // - **Lost**: lost
-      // - **Unbound**: unbound
+      // - **Online**: Online.
+      // - **Offline**: Offline.
+      // - **LongTermOffline**: Long-term offline.
+      // - **Locked**: Locked.
+      // - **Lost**: Reported as lost.
+      // - **Unbound**: Unbound.
       shared_ptr<string> deviceStatus_ {};
       // The ID of the endpoint device.
       shared_ptr<string> deviceTag_ {};
       // The operating system type of the endpoint device. Valid values:
-      // - **Windows**: Windows
-      // - **macOS**: macOS
-      // - **Linux**: Linux
-      // - **Android**: Android
-      // - **iOS**: iOS
-      // - **Windows_Wuying**: WUYING Workspace
+      // - **Windows**: Windows.
+      // - **macOS**: macOS.
+      // - **Linux**: Linux.
+      // - **Android**: Android.
+      // - **iOS**: iOS.
+      // - **Windows_Wuying**: WUYING Workspace.
       shared_ptr<string> deviceType_ {};
       // The operating system version of the endpoint device.
       shared_ptr<string> deviceVersion_ {};
@@ -807,54 +807,54 @@ namespace Models
       shared_ptr<string> disk_ {};
       // The available disk space. Unit: GB.
       shared_ptr<int32_t> diskAvailable_ {};
-      // The disk encryption status of the user endpoint device. Valid values: Unsupported (encryption not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.
+      // The disk encryption status of the endpoint device. Valid values: Unsupported (encryption not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.
       shared_ptr<string> diskEncryptStatus_ {};
-      // The reason why disk encryption failed or is not supported on the user endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
+      // The reason why disk encryption failed or is not supported on the endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
       shared_ptr<string> diskEncryptStatusReason_ {};
       // The used disk space. Unit: GB.
       shared_ptr<int32_t> diskUsed_ {};
       // The office data protection status. Valid values:
-      // - **Enabled**: enabled
-      // - **Disabled**: disabled
-      // - **Unprovisioned**: unprovisioned
-      // - **Unauthorized**: unauthorized
+      // - **Enabled**: Enabled.
+      // - **Disabled**: Shutdown.
+      // - **Unprovisioned**: Unprovisioned.
+      // - **Unauthorized**: No authorization.
       shared_ptr<string> dlpStatus_ {};
       // The anti-intrusion status. Valid values:
-      // - **Enabled**: enabled
-      // - **Disabled**: disabled
+      // - **Enabled**: Enabled.
+      // - **Disabled**: Disabled.
       shared_ptr<string> edrStatus_ {};
       // The collection of historical users of the endpoint device.
       shared_ptr<vector<Device::HistoryUsers>> historyUsers_ {};
-      // The name of the endpoint device.
+      // The hostname of the endpoint device.
       shared_ptr<string> hostname_ {};
       // The Internet access status. Valid values:
-      // - **Enabled**: enabled
-      // - **Disabled**: disabled
-      // - **Unprovisioned**: unprovisioned
+      // - **Enabled**: Enabled.
+      // - **Disabled**: Disabled.
+      // - **Unprovisioned**: Unprovisioned.
       shared_ptr<string> iaStatus_ {};
       // The internal IP address of the endpoint device.
       shared_ptr<string> innerIP_ {};
-      // Indicates whether the endpoint has joined an Active Directory (AD) domain.
+      // Specifies whether the endpoint is joined to an Active Directory (AD) domain.
       shared_ptr<bool> joinAdDomain_ {};
       // The MAC address of the endpoint device.
       shared_ptr<string> mac_ {};
       // The collection of matched device group IDs.
       shared_ptr<vector<string>> matchDeviceGroupIds_ {};
-      // The memory capacity of the terminal device. Unit: GB.
+      // The memory capacity of the endpoint. Unit: GB.
       shared_ptr<string> memory_ {};
       // The network access control status. Valid values:
       // - **Enabled**: Enabled.
       // - **Disabled**: Disabled.
       // - **Unprovisioned**: Unprovisioned.
       shared_ptr<string> nacStatus_ {};
-      // The list of network interface controllers (NICs) of the terminal device.
+      // The list of network interfaces on the endpoint.
       shared_ptr<vector<Device::NetInterfaceInfo>> netInterfaceInfo_ {};
       // The internal network access status. Valid values:
       // - **Enabled**: Enabled.
       // - **Disabled**: Disabled.
       // - **Unprovisioned**: Unprovisioned.
       shared_ptr<string> paStatus_ {};
-      // The list of running processes on the terminal device.
+      // The list of running processes on the endpoint.
       shared_ptr<vector<Device::Processes>> processes_ {};
       // The province to which the public IP address belongs.
       shared_ptr<string> province_ {};
@@ -864,7 +864,7 @@ namespace Models
       shared_ptr<string> provinceZh_ {};
       // The user ID.
       shared_ptr<string> saseUserId_ {};
-      // Indicates whether sharing is enabled for the device. Valid values:
+      // Specifies whether sharing is enabled for the device. Valid values:
       // - **true**: Sharing is enabled.
       // - **false**: Sharing is disabled.
       shared_ptr<bool> sharingStatus_ {};
@@ -878,11 +878,11 @@ namespace Models
       shared_ptr<string> snProcessor_ {};
       // The serial number of the system.
       shared_ptr<string> snSystem_ {};
-      // The logon IP address of the terminal device.
+      // The logon IP address of the endpoint.
       shared_ptr<string> srcIP_ {};
-      // The timestamp when the terminal process information was collected.
+      // The timestamp when the endpoint process information was collected.
       shared_ptr<int64_t> terminalInfoCollectTime_ {};
-      // The last online time of the terminal device. Format: YYYY-MM-DD HH:mm:ss.
+      // The last online time of the endpoint. Format: YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> updateTime_ {};
       // The username.
       shared_ptr<string> username_ {};

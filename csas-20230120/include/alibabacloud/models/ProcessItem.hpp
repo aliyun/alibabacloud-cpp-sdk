@@ -66,16 +66,9 @@ namespace Models
 
 
   protected:
-    // The bundle identifier of the application to which the process belongs. For example, com.apple.Terminal is the bundle identifier of the macOS Terminal application.
     shared_ptr<string> bundleId_ {};
-    // The operating system type of the user terminal device to which the process belongs. Valid values:
-    // - windows: Windows.
-    // - macOS: macOS.
-    // - linux: Linux.
     shared_ptr<string> devType_ {};
-    // The process directory path.
     shared_ptr<string> directory_ {};
-    // The process name.
     shared_ptr<string> process_ {};
   };
 

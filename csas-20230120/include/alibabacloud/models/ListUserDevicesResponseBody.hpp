@@ -191,9 +191,9 @@ namespace Models
 
 
       protected:
-        // The MAC address of the network interface.
+        // The MAC address of the NIC.
         shared_ptr<string> mac_ {};
-        // The name of the network interface.
+        // The name of the NIC. Windows returns the device description of the NIC, while macOS and Linux return the network interface name.
         shared_ptr<string> name_ {};
       };
 
@@ -604,7 +604,7 @@ namespace Models
       shared_ptr<string> createTime_ {};
       // The department to which the user belongs.
       shared_ptr<string> department_ {};
-      // The ownership of the terminal device. Valid values:
+      // The ownership of the endpoint device. Valid values:
       // - **Personal**: Personal device.
       // - **Company**: Corporate device.
       shared_ptr<string> deviceBelong_ {};
@@ -620,19 +620,19 @@ namespace Models
       shared_ptr<string> deviceStatus_ {};
       // The ID of the endpoint device.
       shared_ptr<string> deviceTag_ {};
-      // The terminal device operating system type. Valid values:
+      // The operating system type of the endpoint device. Valid values:
       // - **Windows**: Windows.
       // - **macOS**: macOS.
       // - **Linux**: Linux.
       // - **Android**: Android.
       // - **iOS**: iOS.
-      // - **Windows_Wuying**: Wuying cloud desktop.
+      // - **Windows_Wuying**: WUYING Workspace.
       shared_ptr<string> deviceType_ {};
       // The operating system version of the endpoint device.
       shared_ptr<string> deviceVersion_ {};
       // The disk model of the endpoint device.
       shared_ptr<string> disk_ {};
-      // The disk encryption status of the user endpoint device. Valid values: Unsupported (encryption is not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.
+      // The disk encryption status of the user endpoint device. Valid values: Unsupported (not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.
       shared_ptr<string> diskEncryptStatus_ {};
       // The reason why disk encryption failed or is not supported on the user endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
       shared_ptr<string> diskEncryptStatusReason_ {};
@@ -655,11 +655,11 @@ namespace Models
       // - **Disabled**: Disabled.
       // - **Unprovisioned**: Unprovisioned.
       shared_ptr<string> iaStatus_ {};
-      // The internal IP address of the terminal device.
+      // The internal IP address of the endpoint device.
       shared_ptr<string> innerIP_ {};
-      // Indicates whether the device is joined to an AD domain.
+      // Indicates whether the device is added to an Active Directory (AD) domain.
       shared_ptr<bool> joinAdDomain_ {};
-      // The MAC address of the terminal device.
+      // The MAC address of the endpoint device.
       shared_ptr<string> mac_ {};
       // The IDs of the matched device groups.
       shared_ptr<vector<string>> matchDeviceGroupIds_ {};
@@ -670,7 +670,7 @@ namespace Models
       // - **Disabled**: Disabled.
       // - **Unprovisioned**: Unprovisioned.
       shared_ptr<string> nacStatus_ {};
-      // The list of network interfaces.
+      // The list of network interface cards (NICs) on the endpoint.
       shared_ptr<vector<Devices::NetInterfaceInfo>> netInterfaceInfo_ {};
       // The internal network access status. Valid values:
       // - **Enabled**: Enabled.
@@ -686,8 +686,8 @@ namespace Models
       // The user ID.
       shared_ptr<string> saseUserId_ {};
       // Specifies whether sharing is enabled for the device. Valid values:
-      // - **true**: Sharing is enabled.
-      // - **false**: Sharing is disabled.
+      // - **true**: Enabled.
+      // - **false**: Disabled.
       shared_ptr<bool> sharingStatus_ {};
       // The serial number of the baseboard.
       shared_ptr<string> snBaseBoard_ {};
@@ -699,13 +699,13 @@ namespace Models
       shared_ptr<string> snProcessor_ {};
       // The system serial number.
       shared_ptr<string> snSystem_ {};
-      // The logon IP address of the terminal device.
+      // The logon IP address of the endpoint.
       shared_ptr<string> srcIP_ {};
-      // The last online time of the terminal device, in the YYYY-MM-DD HH:mm:ss format.
+      // The last time the endpoint was online, in the YYYY-MM-DD HH:mm:ss format.
       shared_ptr<string> updateTime_ {};
       // The username.
       shared_ptr<string> username_ {};
-      // The name of the office area.
+      // The name of the office zone.
       shared_ptr<string> workshop_ {};
     };
 
@@ -739,7 +739,7 @@ namespace Models
     shared_ptr<vector<ListUserDevicesResponseBody::Devices>> devices_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The total number of terminal devices.
+    // The total number of endpoints.
     shared_ptr<int64_t> totalNum_ {};
   };
 

@@ -295,59 +295,59 @@ namespace Models
     shared_ptr<vector<string>> appStatuses_ {};
     // The client versions.
     shared_ptr<vector<string>> appVersions_ {};
-    // Filters the results by the automatic logon status of the user terminal devices.
+    // The passwordless logon statuses of user endpoint devices.
     shared_ptr<vector<string>> autoLoginStatuses_ {};
-    // The page number of the current page for paging in a paged query. Valid values: 1 to 10000.
+    // The page number of the current page for paging. Valid values: 1 to 10000.
     // 
     // This parameter is required.
     shared_ptr<int64_t> currentPage_ {};
     // The department to which the user belongs. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces.
     shared_ptr<string> department_ {};
-    // The ownership of the terminal device. Valid values:
+    // The ownership of the endpoint device. Valid values:
     // - **Personal**: Personal device.
     // - **Company**: Corporate device.
     shared_ptr<string> deviceBelong_ {};
     // The device group ID.
     shared_ptr<string> deviceGroupId_ {};
-    // The terminal device statuses.
+    // The endpoint device statuses.
     shared_ptr<vector<string>> deviceStatuses_ {};
-    // The terminal device IDs.
+    // The endpoint device IDs.
     shared_ptr<vector<string>> deviceTags_ {};
-    // The terminal device operating system types.
+    // The operating system types of the endpoint devices.
     shared_ptr<vector<string>> deviceTypes_ {};
-    // Filters the results by the disk encryption status of the user terminal devices. You can select multiple statuses, which are evaluated with an OR logical operator. If you select Unencrypted, the result includes user terminal devices that have not reported their disk encryption status.
+    // Filters user endpoint devices by disk encryption status. You can select multiple statuses, which are evaluated with an OR logical operator. If you select Unencrypted, the result includes user endpoint devices that have not reported their disk encryption status.
     shared_ptr<vector<string>> diskEncryptStatuses_ {};
     // The office data protection statuses.
     shared_ptr<vector<string>> dlpStatuses_ {};
-    // The name of the terminal device. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces. If you enter only an underscore (_), the system also queries all terminal devices whose names contain 4-byte UTF-8 characters.
+    // The name of the endpoint device. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces. If you enter only an underscore (_), the system also queries all endpoint devices whose names contain 4-byte UTF-8 characters.
     shared_ptr<string> hostname_ {};
     // The Internet access statuses.
     shared_ptr<vector<string>> iaStatuses_ {};
-    // The internal IP address of the terminal device.
+    // The internal IP address of the endpoint device.
     shared_ptr<string> innerIp_ {};
-    // The MAC address of the terminal device.
+    // The MAC address of the endpoint device.
     shared_ptr<string> mac_ {};
     // The network access control statuses.
     shared_ptr<vector<string>> nacStatuses_ {};
     // The internal network access statuses.
     shared_ptr<vector<string>> paStatuses_ {};
-    // The number of entries per page in a paged query. Valid values: 1 to 500.
+    // The number of entries per page for paging. Valid values: 1 to 500.
     // 
     // This parameter is required.
     shared_ptr<int64_t> pageSize_ {};
     // The user ID. You can obtain the value from the following operations:
-    // - [GetUserDevice](~~GetUserDevice~~): Queries the details of a user terminal device.
-    // - [ListUserDevices](~~ListUserDevices~~): Lists user terminal devices.
+    // - [GetUserDevice](~~GetUserDevice~~): Queries the details of a user endpoint device.
+    // - [ListUserDevices](~~ListUserDevices~~): Queries user endpoint devices in batches.
     shared_ptr<string> saseUserId_ {};
     // Specifies whether sharing is enabled for the device. Valid values:
-    // - **true**: Sharing is enabled.
-    // - **false**: Sharing is disabled.
+    // - **true**: Enabled.
+    // - **false**: Disabled.
     shared_ptr<bool> sharingStatus_ {};
     // The BIOS system serial number.
     shared_ptr<string> snBios_ {};
     // The system serial number.
     shared_ptr<string> snSystem_ {};
-    // The sorting parameter. Valid values:
+    // The sort parameter. Valid values:
     // - **Username**: Sorts by Username in ascending order.
     // - **AppVersion**: Sorts by AppVersion in descending order.
     // - **UpdateTime**: Sorts by UpdateTime in descending order.
@@ -355,7 +355,7 @@ namespace Models
     shared_ptr<string> sortBy_ {};
     // The username. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), hyphens (-), asterisks (*), at signs (@), and spaces.
     shared_ptr<string> username_ {};
-    // The name of the office area.
+    // The name of the office zone.
     shared_ptr<string> workshop_ {};
   };
 

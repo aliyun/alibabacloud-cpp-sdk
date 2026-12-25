@@ -97,29 +97,27 @@ namespace Models
 
 
   protected:
-    // The ID of the internal access application. You can obtain the application ID by calling the following operations:
-    // 
-    // *   [ListPrivateAccessApplications](~~ListPrivateAccessApplications~~): queries all internal access applications.
-    // *   [CreatePrivateAccessApplication](~~CreatePrivateAccessApplication~~): creates an internal access application.
+    // The ID of the private access application. You can obtain the value from the following operations:
+    // - [ListPrivateAccessApplications](~~ListPrivateAccessApplications~~): List private access applications.
+    // - [CreatePrivateAccessApplication](~~CreatePrivateAccessApplication~~): Create a private access application.
     shared_ptr<string> applicationId_ {};
-    // The page number. Valid values: 1 to 10000.
+    // The page number for paging in a paged query. Valid values: 1 to 10000.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // The name of the internal access tag. The name must be 1 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).
+    // The name of the private access tag. The name must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), underscores (_), and hyphens (-).
     shared_ptr<string> name_ {};
-    // The number of entries per page. Valid values: 1 to 1000.
+    // The page size Settings for paging in a paged query. Valid values: 1 to 1000.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the internal access policy. You can obtain the policy ID by calling the following operations:
-    // 
-    // *   [ListPrivateAccessPolices](~~ListPrivateAccessPolices~~): queries all internal access policies.
-    // *   [CreatePrivateAccessPolicy](~~CreatePrivateAccessPolicy~~): creates an internal access policy.
+    // The ID of the private access policy. You can obtain the value from the following operations:
+    // - [ListPrivateAccessPolices](~~ListPrivateAccessPolices~~): List private access policies.
+    // - [CreatePrivateAccessPolicy](~~CreatePrivateAccessPolicy~~): Create a private access policy.
     shared_ptr<string> policyId_ {};
-    // Specifies whether to enable the simple query mode. A value of true specifies that policy IDs are not queried.
+    // Specifies whether to enable the simple query mode. A value of true indicates that the PolicyId field is not queried.
     shared_ptr<bool> simpleMode_ {};
-    // The IDs of internal access tags. You can specify up to 100 tag IDs.
+    // The IDs of the private access tags. You can specify up to 100 private access tag IDs.
     shared_ptr<vector<string>> tagIds_ {};
   };
 

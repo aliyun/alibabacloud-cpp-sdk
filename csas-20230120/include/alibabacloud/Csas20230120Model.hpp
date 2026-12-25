@@ -8,6 +8,13 @@
 #include <alibabacloud/models/CommonConfig.hpp>
 #include <alibabacloud/models/DeviceGroupDynamicRule.hpp>
 #include <alibabacloud/models/DisposalContent.hpp>
+#include <alibabacloud/models/DownloadControlFileType.hpp>
+#include <alibabacloud/models/DownloadControlFileTypeGroup.hpp>
+#include <alibabacloud/models/DownloadControlHintText.hpp>
+#include <alibabacloud/models/DownloadControlHintConfig.hpp>
+#include <alibabacloud/models/DownloadControlMatchExpressionCondition.hpp>
+#include <alibabacloud/models/DownloadControlMatchExpression.hpp>
+#include <alibabacloud/models/DownloadControlPolicy.hpp>
 #include <alibabacloud/models/ExecutePeriod.hpp>
 #include <alibabacloud/models/HealthCheckConfig.hpp>
 #include <alibabacloud/models/IdpAttrMapConfigItem.hpp>

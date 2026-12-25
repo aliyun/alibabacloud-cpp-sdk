@@ -40,6 +40,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ApplicationIds, applicationIds_);
         DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
         DARABONBA_PTR_TO_JSON(Description, description_);
+        DARABONBA_PTR_TO_JSON(DownloadControlPolicyIds, downloadControlPolicyIds_);
         DARABONBA_PTR_TO_JSON(Name, name_);
         DARABONBA_PTR_TO_JSON(PolicyIds, policyIds_);
         DARABONBA_PTR_TO_JSON(TagId, tagId_);
@@ -49,6 +50,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ApplicationIds, applicationIds_);
         DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
         DARABONBA_PTR_FROM_JSON(Description, description_);
+        DARABONBA_PTR_FROM_JSON(DownloadControlPolicyIds, downloadControlPolicyIds_);
         DARABONBA_PTR_FROM_JSON(Name, name_);
         DARABONBA_PTR_FROM_JSON(PolicyIds, policyIds_);
         DARABONBA_PTR_FROM_JSON(TagId, tagId_);
@@ -66,8 +68,8 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->applicationIds_ == nullptr
-        && this->createTime_ == nullptr && this->description_ == nullptr && this->name_ == nullptr && this->policyIds_ == nullptr && this->tagId_ == nullptr
-        && this->tagType_ == nullptr; };
+        && this->createTime_ == nullptr && this->description_ == nullptr && this->downloadControlPolicyIds_ == nullptr && this->name_ == nullptr && this->policyIds_ == nullptr
+        && this->tagId_ == nullptr && this->tagType_ == nullptr; };
       // applicationIds Field Functions 
       bool hasApplicationIds() const { return this->applicationIds_ != nullptr;};
       void deleteApplicationIds() { this->applicationIds_ = nullptr;};
@@ -89,6 +91,15 @@ namespace Models
       void deleteDescription() { this->description_ = nullptr;};
       inline string getDescription() const { DARABONBA_PTR_GET_DEFAULT(description_, "") };
       inline Tags& setDescription(string description) { DARABONBA_PTR_SET_VALUE(description_, description) };
+
+
+      // downloadControlPolicyIds Field Functions 
+      bool hasDownloadControlPolicyIds() const { return this->downloadControlPolicyIds_ != nullptr;};
+      void deleteDownloadControlPolicyIds() { this->downloadControlPolicyIds_ = nullptr;};
+      inline const vector<string> & getDownloadControlPolicyIds() const { DARABONBA_PTR_GET_CONST(downloadControlPolicyIds_, vector<string>) };
+      inline vector<string> getDownloadControlPolicyIds() { DARABONBA_PTR_GET(downloadControlPolicyIds_, vector<string>) };
+      inline Tags& setDownloadControlPolicyIds(const vector<string> & downloadControlPolicyIds) { DARABONBA_PTR_SET_VALUE(downloadControlPolicyIds_, downloadControlPolicyIds) };
+      inline Tags& setDownloadControlPolicyIds(vector<string> && downloadControlPolicyIds) { DARABONBA_PTR_SET_RVALUE(downloadControlPolicyIds_, downloadControlPolicyIds) };
 
 
       // name Field Functions 
@@ -122,22 +133,23 @@ namespace Models
 
 
     protected:
-      // The IDs of the internal access applications.
+      // The IDs of the private access applications.
       shared_ptr<vector<string>> applicationIds_ {};
-      // The time when the internal access tag was created.
+      // The time when the private access tag was created.
       shared_ptr<string> createTime_ {};
-      // The description of the internal access tag.
+      // The description of the private access tag.
       shared_ptr<string> description_ {};
-      // The name of the internal access tag.
+      // The list of download control policy IDs associated with the label.
+      shared_ptr<vector<string>> downloadControlPolicyIds_ {};
+      // The name of the private access tag.
       shared_ptr<string> name_ {};
-      // The IDs of the internal access policies.
+      // The IDs of the private access policies.
       shared_ptr<vector<string>> policyIds_ {};
-      // The ID of the internal access tag.
+      // The ID of the private access tag.
       shared_ptr<string> tagId_ {};
-      // The type of the internal access tag. Valid values:
-      // 
-      // *   **Default**
-      // *   **Custom**
+      // The type of the private access tag. Valid values:
+      // - **Default**: Default.
+      // - **Custom**: Custom.
       shared_ptr<string> tagType_ {};
     };
 
@@ -167,11 +179,11 @@ namespace Models
 
 
   protected:
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The internal access tags.
+    // The list of private access tags.
     shared_ptr<vector<ListPrivateAccessTagsResponseBody::Tags>> tags_ {};
-    // The total number of internal access tags.
+    // The total number of private access tags.
     shared_ptr<int32_t> totalNum_ {};
   };
 

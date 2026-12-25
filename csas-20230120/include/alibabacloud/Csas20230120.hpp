@@ -1685,7 +1685,7 @@ namespace Csas20230120
       Models::GetPADiagnosisTaskResponse getPADiagnosisTask(const Models::GetPADiagnosisTaskRequest &request);
 
       /**
-       * @summary Queries the details of a private access application under the current Alibaba Cloud account.
+       * @summary Queries the details of a private access application within the current Alibaba Cloud account.
        *
        * @param request GetPrivateAccessApplicationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1694,7 +1694,7 @@ namespace Csas20230120
       Models::GetPrivateAccessApplicationResponse getPrivateAccessApplicationWithOptions(const Models::GetPrivateAccessApplicationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a private access application under the current Alibaba Cloud account.
+       * @summary Queries the details of a private access application within the current Alibaba Cloud account.
        *
        * @param request GetPrivateAccessApplicationRequest
        * @return GetPrivateAccessApplicationResponse
@@ -1787,7 +1787,7 @@ namespace Csas20230120
       Models::GetSaseUserTagResponse getSaseUserTag(const Models::GetSaseUserTagRequest &request);
 
       /**
-       * @summary Queries the details of user terminal devices in the current Alibaba Cloud account.
+       * @summary Queries the details of user terminal devices under the current Alibaba Cloud account.
        *
        * @param request GetUserDeviceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1796,7 +1796,7 @@ namespace Csas20230120
       Models::GetUserDeviceResponse getUserDeviceWithOptions(const Models::GetUserDeviceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of user terminal devices in the current Alibaba Cloud account.
+       * @summary Queries the details of user terminal devices under the current Alibaba Cloud account.
        *
        * @param request GetUserDeviceRequest
        * @return GetUserDeviceResponse
@@ -2616,7 +2616,7 @@ namespace Csas20230120
       Models::ListPrivateAccessApplicationL7SwitchesResponse listPrivateAccessApplicationL7Switches(const Models::ListPrivateAccessApplicationL7SwitchesRequest &request);
 
       /**
-       * @summary Queries the details of all private access applications within the current Alibaba Cloud account.
+       * @summary Queries the details of all private access applications in the current Alibaba Cloud account.
        *
        * @param request ListPrivateAccessApplicationsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2625,7 +2625,7 @@ namespace Csas20230120
       Models::ListPrivateAccessApplicationsResponse listPrivateAccessApplicationsWithOptions(const Models::ListPrivateAccessApplicationsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of all private access applications within the current Alibaba Cloud account.
+       * @summary Queries the details of all private access applications in the current Alibaba Cloud account.
        *
        * @param request ListPrivateAccessApplicationsRequest
        * @return ListPrivateAccessApplicationsResponse
@@ -2667,7 +2667,7 @@ namespace Csas20230120
       Models::ListPrivateAccessPolicesResponse listPrivateAccessPolices(const Models::ListPrivateAccessPolicesRequest &request);
 
       /**
-       * @summary Queries the information about all internal access tags within the current Alibaba Cloud account.
+       * @summary Queries the information about all private access tags under the current Alibaba Cloud account.
        *
        * @param request ListPrivateAccessTagsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2676,7 +2676,7 @@ namespace Csas20230120
       Models::ListPrivateAccessTagsResponse listPrivateAccessTagsWithOptions(const Models::ListPrivateAccessTagsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about all internal access tags within the current Alibaba Cloud account.
+       * @summary Queries the information about all private access tags under the current Alibaba Cloud account.
        *
        * @param request ListPrivateAccessTagsRequest
        * @return ListPrivateAccessTagsResponse
@@ -2946,7 +2946,7 @@ namespace Csas20230120
       Models::ListUserApplicationsResponse listUserApplications(const Models::ListUserApplicationsRequest &request);
 
       /**
-       * @summary Queries the list of user terminal devices under the current Alibaba Cloud account.
+       * @summary Queries the list of user endpoint devices under the current Alibaba Cloud account.
        *
        * @param request ListUserDevicesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2955,7 +2955,7 @@ namespace Csas20230120
       Models::ListUserDevicesResponse listUserDevicesWithOptions(const Models::ListUserDevicesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of user terminal devices under the current Alibaba Cloud account.
+       * @summary Queries the list of user endpoint devices under the current Alibaba Cloud account.
        *
        * @param request ListUserDevicesRequest
        * @return ListUserDevicesResponse
