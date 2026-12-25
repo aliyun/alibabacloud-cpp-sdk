@@ -50,11 +50,15 @@ namespace Models
         DARABONBA_PTR_TO_JSON(ImageName, imageName_);
         DARABONBA_PTR_TO_JSON(ImageRegionDistributeMap, imageRegionDistributeMap_);
         DARABONBA_PTR_TO_JSON(ImageRegionList, imageRegionList_);
+        DARABONBA_PTR_TO_JSON(ImageSource, imageSource_);
         DARABONBA_PTR_TO_JSON(ImageType, imageType_);
         DARABONBA_PTR_TO_JSON(ImageVersion, imageVersion_);
         DARABONBA_PTR_TO_JSON(Language, language_);
         DARABONBA_PTR_TO_JSON(ReleaseTime, releaseTime_);
         DARABONBA_PTR_TO_JSON(RenderingType, renderingType_);
+        DARABONBA_PTR_TO_JSON(SnapshotAssociated, snapshotAssociated_);
+        DARABONBA_PTR_TO_JSON(SnapshotId, snapshotId_);
+        DARABONBA_PTR_TO_JSON(SnapshotSizeGb, snapshotSizeGb_);
         DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(SystemType, systemType_);
       };
@@ -68,11 +72,15 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(ImageName, imageName_);
         DARABONBA_PTR_FROM_JSON(ImageRegionDistributeMap, imageRegionDistributeMap_);
         DARABONBA_PTR_FROM_JSON(ImageRegionList, imageRegionList_);
+        DARABONBA_PTR_FROM_JSON(ImageSource, imageSource_);
         DARABONBA_PTR_FROM_JSON(ImageType, imageType_);
         DARABONBA_PTR_FROM_JSON(ImageVersion, imageVersion_);
         DARABONBA_PTR_FROM_JSON(Language, language_);
         DARABONBA_PTR_FROM_JSON(ReleaseTime, releaseTime_);
         DARABONBA_PTR_FROM_JSON(RenderingType, renderingType_);
+        DARABONBA_PTR_FROM_JSON(SnapshotAssociated, snapshotAssociated_);
+        DARABONBA_PTR_FROM_JSON(SnapshotId, snapshotId_);
+        DARABONBA_PTR_FROM_JSON(SnapshotSizeGb, snapshotSizeGb_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(SystemType, systemType_);
       };
@@ -133,8 +141,9 @@ namespace Models
 
       virtual bool empty() const override { return this->aliUid_ == nullptr
         && this->description_ == nullptr && this->gmtCreate_ == nullptr && this->gmtModified_ == nullptr && this->imageBizTags_ == nullptr && this->imageId_ == nullptr
-        && this->imageName_ == nullptr && this->imageRegionDistributeMap_ == nullptr && this->imageRegionList_ == nullptr && this->imageType_ == nullptr && this->imageVersion_ == nullptr
-        && this->language_ == nullptr && this->releaseTime_ == nullptr && this->renderingType_ == nullptr && this->status_ == nullptr && this->systemType_ == nullptr; };
+        && this->imageName_ == nullptr && this->imageRegionDistributeMap_ == nullptr && this->imageRegionList_ == nullptr && this->imageSource_ == nullptr && this->imageType_ == nullptr
+        && this->imageVersion_ == nullptr && this->language_ == nullptr && this->releaseTime_ == nullptr && this->renderingType_ == nullptr && this->snapshotAssociated_ == nullptr
+        && this->snapshotId_ == nullptr && this->snapshotSizeGb_ == nullptr && this->status_ == nullptr && this->systemType_ == nullptr; };
       // aliUid Field Functions 
       bool hasAliUid() const { return this->aliUid_ != nullptr;};
       void deleteAliUid() { this->aliUid_ = nullptr;};
@@ -204,6 +213,13 @@ namespace Models
       inline Data& setImageRegionList(vector<string> && imageRegionList) { DARABONBA_PTR_SET_RVALUE(imageRegionList_, imageRegionList) };
 
 
+      // imageSource Field Functions 
+      bool hasImageSource() const { return this->imageSource_ != nullptr;};
+      void deleteImageSource() { this->imageSource_ = nullptr;};
+      inline string getImageSource() const { DARABONBA_PTR_GET_DEFAULT(imageSource_, "") };
+      inline Data& setImageSource(string imageSource) { DARABONBA_PTR_SET_VALUE(imageSource_, imageSource) };
+
+
       // imageType Field Functions 
       bool hasImageType() const { return this->imageType_ != nullptr;};
       void deleteImageType() { this->imageType_ = nullptr;};
@@ -239,6 +255,27 @@ namespace Models
       inline Data& setRenderingType(string renderingType) { DARABONBA_PTR_SET_VALUE(renderingType_, renderingType) };
 
 
+      // snapshotAssociated Field Functions 
+      bool hasSnapshotAssociated() const { return this->snapshotAssociated_ != nullptr;};
+      void deleteSnapshotAssociated() { this->snapshotAssociated_ = nullptr;};
+      inline bool getSnapshotAssociated() const { DARABONBA_PTR_GET_DEFAULT(snapshotAssociated_, false) };
+      inline Data& setSnapshotAssociated(bool snapshotAssociated) { DARABONBA_PTR_SET_VALUE(snapshotAssociated_, snapshotAssociated) };
+
+
+      // snapshotId Field Functions 
+      bool hasSnapshotId() const { return this->snapshotId_ != nullptr;};
+      void deleteSnapshotId() { this->snapshotId_ = nullptr;};
+      inline string getSnapshotId() const { DARABONBA_PTR_GET_DEFAULT(snapshotId_, "") };
+      inline Data& setSnapshotId(string snapshotId) { DARABONBA_PTR_SET_VALUE(snapshotId_, snapshotId) };
+
+
+      // snapshotSizeGb Field Functions 
+      bool hasSnapshotSizeGb() const { return this->snapshotSizeGb_ != nullptr;};
+      void deleteSnapshotSizeGb() { this->snapshotSizeGb_ = nullptr;};
+      inline int32_t getSnapshotSizeGb() const { DARABONBA_PTR_GET_DEFAULT(snapshotSizeGb_, 0) };
+      inline Data& setSnapshotSizeGb(int32_t snapshotSizeGb) { DARABONBA_PTR_SET_VALUE(snapshotSizeGb_, snapshotSizeGb) };
+
+
       // status Field Functions 
       bool hasStatus() const { return this->status_ != nullptr;};
       void deleteStatus() { this->status_ = nullptr;};
@@ -268,10 +305,12 @@ namespace Models
       shared_ptr<string> imageId_ {};
       // The image name.
       shared_ptr<string> imageName_ {};
-      // The image distribution information by region. The key is the region, and the value is the distribution information.
+      // The image distribution region information. The key is the region and the value is the distribution information.
       shared_ptr<map<string, DataImageRegionDistributeMapValue>> imageRegionDistributeMap_ {};
       // The list of available regions.
       shared_ptr<vector<string>> imageRegionList_ {};
+      // The image source: user creation, import, or push.
+      shared_ptr<string> imageSource_ {};
       // The image type.
       shared_ptr<string> imageType_ {};
       // The image version.
@@ -282,6 +321,12 @@ namespace Models
       shared_ptr<string> releaseTime_ {};
       // The rendering type.
       shared_ptr<string> renderingType_ {};
+      // Indicates whether an available data cloud disk snapshot is associated.
+      shared_ptr<bool> snapshotAssociated_ {};
+      // The centralized ID of the associated data cloud disk snapshot. This parameter is empty if no snapshot is associated.
+      shared_ptr<string> snapshotId_ {};
+      // The snapshot size (GB).
+      shared_ptr<int32_t> snapshotSizeGb_ {};
       // The image status.
       shared_ptr<string> status_ {};
       // The operating system type.

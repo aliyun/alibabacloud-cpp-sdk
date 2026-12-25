@@ -182,9 +182,9 @@ namespace Models
     shared_ptr<string> imageType_ {};
     // The instance type.
     shared_ptr<string> instanceType_ {};
-    // The maximum number of entries to return per page during paging in a paged query. Valid values: 1 to 100. Default value: 20.
+    // The maximum number of entries to return on each page in a paged query. Valid values: 1 to 100. Default value: 20.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that specifies the starting position for the query. If this parameter is empty, the query starts from the beginning.
+    // The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
     shared_ptr<string> nextToken_ {};
     // The status of the image.
     shared_ptr<string> status_ {};

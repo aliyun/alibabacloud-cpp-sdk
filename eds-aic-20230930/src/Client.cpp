@@ -3593,7 +3593,7 @@ DescribeEdgeMobileAgentPackagesResponse Client::describeEdgeMobileAgentPackages(
 }
 
 /**
- * @summary Queries images.
+ * @summary Queries the list of images.
  *
  * @param request DescribeImageListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3662,7 +3662,7 @@ DescribeImageListResponse Client::describeImageListWithOptions(const DescribeIma
 }
 
 /**
- * @summary Queries images.
+ * @summary Queries the list of images.
  *
  * @param request DescribeImageListRequest
  * @return DescribeImageListResponse

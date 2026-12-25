@@ -1024,7 +1024,7 @@ namespace EdsAic20230930
       Models::DescribeEdgeMobileAgentPackagesResponse describeEdgeMobileAgentPackages(const Models::DescribeEdgeMobileAgentPackagesRequest &request);
 
       /**
-       * @summary Queries images.
+       * @summary Queries the list of images.
        *
        * @param request DescribeImageListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1033,7 +1033,7 @@ namespace EdsAic20230930
       Models::DescribeImageListResponse describeImageListWithOptions(const Models::DescribeImageListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries images.
+       * @summary Queries the list of images.
        *
        * @param request DescribeImageListRequest
        * @return DescribeImageListResponse
