@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The number of abnormal IP addresses (such as those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as a cloud server ECS instance, a Server Load Balancer (SLB) instance, and an elastic IP address (EIP)).
+    // The number of abnormal IP addresses (for example, those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as cloud server ECS instances, Server Load Balancer (SLB) instances, and Elastic IP Address (EIP) instances).
     shared_ptr<int32_t> exceptionIpCount_ {};
     // The number of Anti-DDoS Origin instances that are about to expire (with a remaining validity period of less than 7 days).
     shared_ptr<int32_t> expireTimeCount_ {};

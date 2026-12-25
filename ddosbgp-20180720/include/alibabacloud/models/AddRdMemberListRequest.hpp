@@ -58,7 +58,7 @@ namespace Models
 
 
     protected:
-      // The Alibaba Cloud account ID of the member.
+      // The ID of the member account. The account must have been added to the member tree of the current resource directory. You can call the ListAccounts API of Resource Manager to query the Uids of available member accounts.
       shared_ptr<string> uid_ {};
     };
 
@@ -73,7 +73,7 @@ namespace Models
 
 
   protected:
-    // The list of the members.
+    // The list of member accounts.
     // 
     // This parameter is required.
     shared_ptr<vector<AddRdMemberListRequest::MemberList>> memberList_ {};

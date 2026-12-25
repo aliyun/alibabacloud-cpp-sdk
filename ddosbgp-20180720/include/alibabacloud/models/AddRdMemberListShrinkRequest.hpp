@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The list of the members.
+    // The list of member accounts.
     // 
     // This parameter is required.
     shared_ptr<string> memberListShrink_ {};

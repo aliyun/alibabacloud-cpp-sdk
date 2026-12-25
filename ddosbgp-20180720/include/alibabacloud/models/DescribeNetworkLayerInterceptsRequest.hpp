@@ -144,7 +144,7 @@ namespace Models
     shared_ptr<string> destinationIp_ {};
     // The destination port.
     shared_ptr<int64_t> destinationPort_ {};
-    // The end time of the DDoS attack event to query. The value is a UNIX timestamp. Unit: seconds.
+    // The end time of the DDoS attack event to query. The value is a UNIX timestamp in seconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> endTime_ {};
@@ -156,17 +156,17 @@ namespace Models
     shared_ptr<string> interceptModule_ {};
     // The network protocol.
     shared_ptr<string> networkProtocol_ {};
-    // The page number.
+    // The pagination information.
     shared_ptr<int64_t> page_ {};
-    // The number of interception log entries per page in a paged query.
+    // Settings for the number of interception logs to return on each page during a paged query. This parameter is used for paging.
     shared_ptr<int64_t> pageSize_ {};
-    // The network protocol number. This is a standard network protocol number.
+    // The standard network protocol number.
     shared_ptr<int64_t> protocolNumber_ {};
     // The source port.
     shared_ptr<int64_t> sourcePort_ {};
     // The source IP address.
     shared_ptr<string> srcIp_ {};
-    // The start time of the DDoS attack event to query. The value is a UNIX timestamp. Unit: seconds.
+    // The start time of the DDoS attack event to query. The value is a UNIX timestamp in seconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> startTime_ {};

@@ -37,6 +37,7 @@ namespace Models
     class InstanceList : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const InstanceList& obj) { 
+        DARABONBA_PTR_TO_JSON(AgenticSpec, agenticSpec_);
         DARABONBA_PTR_TO_JSON(AutoProtectCondition, autoProtectCondition_);
         DARABONBA_PTR_TO_JSON(AutoRenewal, autoRenewal_);
         DARABONBA_PTR_TO_JSON(BlackholdingCount, blackholdingCount_);
@@ -55,6 +56,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Status, status_);
       };
       friend void from_json(const Darabonba::Json& j, InstanceList& obj) { 
+        DARABONBA_PTR_FROM_JSON(AgenticSpec, agenticSpec_);
         DARABONBA_PTR_FROM_JSON(AutoProtectCondition, autoProtectCondition_);
         DARABONBA_PTR_FROM_JSON(AutoRenewal, autoRenewal_);
         DARABONBA_PTR_FROM_JSON(BlackholdingCount, blackholdingCount_);
@@ -113,14 +115,22 @@ namespace Models
 
 
       protected:
-        // The events on which automatic binding is based.
+        // The events based on which automatic association is triggered.
         shared_ptr<vector<string>> events_ {};
       };
 
-      virtual bool empty() const override { return this->autoProtectCondition_ == nullptr
-        && this->autoRenewal_ == nullptr && this->blackholdingCount_ == nullptr && this->commodityType_ == nullptr && this->coverageType_ == nullptr && this->debtStatus_ == nullptr
-        && this->expireTime_ == nullptr && this->gmtCreate_ == nullptr && this->instanceId_ == nullptr && this->instanceType_ == nullptr && this->ipType_ == nullptr
-        && this->logExt_ == nullptr && this->product_ == nullptr && this->remark_ == nullptr && this->resourceGroupId_ == nullptr && this->status_ == nullptr; };
+      virtual bool empty() const override { return this->agenticSpec_ == nullptr
+        && this->autoProtectCondition_ == nullptr && this->autoRenewal_ == nullptr && this->blackholdingCount_ == nullptr && this->commodityType_ == nullptr && this->coverageType_ == nullptr
+        && this->debtStatus_ == nullptr && this->expireTime_ == nullptr && this->gmtCreate_ == nullptr && this->instanceId_ == nullptr && this->instanceType_ == nullptr
+        && this->ipType_ == nullptr && this->logExt_ == nullptr && this->product_ == nullptr && this->remark_ == nullptr && this->resourceGroupId_ == nullptr
+        && this->status_ == nullptr; };
+      // agenticSpec Field Functions 
+      bool hasAgenticSpec() const { return this->agenticSpec_ != nullptr;};
+      void deleteAgenticSpec() { this->agenticSpec_ = nullptr;};
+      inline int32_t getAgenticSpec() const { DARABONBA_PTR_GET_DEFAULT(agenticSpec_, 0) };
+      inline InstanceList& setAgenticSpec(int32_t agenticSpec) { DARABONBA_PTR_SET_VALUE(agenticSpec_, agenticSpec) };
+
+
       // autoProtectCondition Field Functions 
       bool hasAutoProtectCondition() const { return this->autoProtectCondition_ != nullptr;};
       void deleteAutoProtectCondition() { this->autoProtectCondition_ = nullptr;};
@@ -236,68 +246,70 @@ namespace Models
 
 
     protected:
-      // The automatic binding condition.
+      // Specifies whether the instance is an Agentic instance.
+      shared_ptr<int32_t> agenticSpec_ {};
+      // The conditions for automatic association.
       shared_ptr<InstanceList::AutoProtectCondition> autoProtectCondition_ {};
-      // Indicates whether auto-renewal is enabled for the instance. Valid values:
+      // Specifies whether auto-renewal is enabled for the instance. Valid values:
       // 
-      // - **true**: Enabled.
-      // - **false**: Disabled.
+      // - **true**: enabled.
+      // - **false**: disabled.
       shared_ptr<bool> autoRenewal_ {};
-      // The number of IP addresses that are in blackhole filtering status among the assets that are assigned public IP addresses protected by the instance.
+      // The number of assets that are assigned public IP addresses and protected by the instance that are in the blackhole filtering status.
       // 
-      // > You can invoke [DeleteBlackhole](https://help.aliyun.com/document_detail/118692.html) to deactivate blackhole filtering for a single protected IP address.
+      // > You can invoke the [DeleteBlackhole](https://help.aliyun.com/document_detail/118692.html) operation to deactivate the blackhole filtering status for a single protected IP address.
       shared_ptr<string> blackholdingCount_ {};
-      // The commodity type of the instance.
+      // The commodity type of the instance. Valid values:
       // 
-      // - **ddos_ddosorigin_public_cn**: Anti-DDoS Origin 2.0 (Pay-as-you-go) China site.
-      // - **ddos_ddosorigin_public_intl**: Anti-DDoS Origin 2.0 (Pay-as-you-go) International site.
+      // - **ddos_ddosorigin_public_cn**: Anti-DDoS Origin 2.0 (Pay-as-you-go) on the Alibaba Cloud China site.
+      // - **ddos_ddosorigin_public_intl**: Anti-DDoS Origin 2.0 (Pay-as-you-go) on the Alibaba Cloud International site.
       shared_ptr<string> commodityType_ {};
-      // The asset overwrite type of the instance.
+      // The Asset overwrite type of the instance. Valid values:
       // 
-      // - **1**: Supports assets that are assigned public IP addresses in multiple regions globally.
-      // - **2**: Supports assets that are assigned public IP addresses in multiple regions in the Chinese mainland.
-      // - **3**: Supports assets that are assigned public IP addresses in multiple regions outside the Chinese mainland.
-      // - **4**: Supports assets that are assigned public IP addresses in a single region globally.
+      // - **1**: assets that are assigned public IP addresses across multiple regions worldwide.
+      // - **2**: assets that are assigned public IP addresses across multiple regions in the Chinese mainland.
+      // - **3**: assets that are assigned public IP addresses across multiple regions outside the Chinese mainland.
+      // - **4**: assets that are assigned public IP addresses in a single region worldwide.
       shared_ptr<int32_t> coverageType_ {};
       // The overdue payment status. Valid values:
       // 
-      // - **0**: No overdue payment.
-      // - **1**: Overdue payment.
+      // - **0**: no overdue payments.
+      // - **1**: overdue payment.
       shared_ptr<int64_t> debtStatus_ {};
-      // The expiration time of the instance. The value is a UNIX timestamp. Unit: milliseconds.
+      // The expiration time of the instance. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> expireTime_ {};
-      // The purchase time of the instance. The value is a UNIX timestamp. Unit: milliseconds.
+      // The purchase time of the instance. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> gmtCreate_ {};
       // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The mitigation plan type of the instance. Valid values:
+      // The protection plan type of the instance. Valid values:
       // 
-      // - **0**: Professional.
-      // - **1**: Enterprise.
+      // - **0**: Professional Edition.
+      // - **1**: Enterprise Edition.
       shared_ptr<string> instanceType_ {};
       // The protocol type of the IP assets protected by the instance. Valid values:
       // 
-      // - **IPv4**: IPv4 protocol.
-      // - **IPv6**: IPv6 protocol.
+      // - **IPv4**: IPv4.
+      // - **IPv6**: IPv6.
       shared_ptr<string> ipType_ {};
-      // The full logs property.
+      // The properties of full logs.
       shared_ptr<string> logExt_ {};
-      // The type of the cloud service associated with the instance. This parameter is not returned by default. It is returned only when the Anti-DDoS Origin instance is created by another cloud service, with the corresponding cloud service code.
+      // The type of the cloud service associated with the instance. By default, this parameter is not returned. This parameter is returned only when the Anti-DDoS Origin instance is created by using another cloud service. In this case, the code of the cloud service is returned.
       // 
       // Valid values:
       // 
-      // - **gamebox**: The Anti-DDoS Origin instance is created by Game Security Box.
-      // - **eip**: The Anti-DDoS Origin instance is created by an EIP with Anti-DDoS (Enhanced) enabled.
+      // - **gamebox**: The Anti-DDoS Origin instance is created by using the Game Security Box service.
+      // - **eip**: The Anti-DDoS Origin instance is created by using an Elastic IP Address (EIP) with Anti-DDoS (Enhanced) enabled.
       shared_ptr<string> product_ {};
       // The remark of the instance.
       shared_ptr<string> remark_ {};
-      // The resource group ID.
+      // The ID of the resource group.
       shared_ptr<string> resourceGroupId_ {};
       // The status of the instance. Valid values:
       // 
-      // - **1**: Normal.
-      // - **2**: Expired.
-      // - **3**: Released.
+      // - **1**: normal.
+      // - **2**: expired.
+      // - **3**: released.
       shared_ptr<string> status_ {};
     };
 

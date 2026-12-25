@@ -162,19 +162,19 @@ namespace Models
       shared_ptr<string> destinationPort_ {};
       // The interception action.
       shared_ptr<string> interceptAction_ {};
-      // The number of interceptions within the specified time range.
+      // The number of interceptions between the start time and the end time.
       shared_ptr<int64_t> interceptCount_ {};
-      // The interception end time.
-      //  > The value is a Unix/POSIX timestamp. Unit: seconds.
+      // The end time of the interception.
+      // > The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> interceptEndTime_ {};
       // The packet interception module.
       shared_ptr<string> interceptModule_ {};
-      // The interception start time.
-      // > The value is a Unix/POSIX timestamp. Unit: seconds.
+      // The start time of the interception.
+      // > The value is a UNIX timestamp in seconds.
       shared_ptr<int64_t> interceptStartTime_ {};
       // The network protocol.
       shared_ptr<string> networkProtocol_ {};
-      // The network protocol number. This is a standard network protocol number.
+      // The standard network protocol number.
       shared_ptr<string> protocolNumber_ {};
       // The source IP address.
       shared_ptr<string> sourceIp_ {};
@@ -217,11 +217,11 @@ namespace Models
   protected:
     // The number of interception log records.
     shared_ptr<int64_t> interceptionRecordCount_ {};
-    // The interception record details.
+    // The details of the interception records.
     shared_ptr<vector<DescribeNetworkLayerInterceptsResponseBody::InterceptionRecords>> interceptionRecords_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // The total number of interception log entries that match the current filter conditions.
+    // The total number of interception logs that meet the current filter conditions.
     shared_ptr<string> totalCnt_ {};
   };
 

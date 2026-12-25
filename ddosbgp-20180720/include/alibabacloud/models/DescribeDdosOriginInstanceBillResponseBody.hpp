@@ -118,23 +118,23 @@ namespace Models
 
 
     protected:
-      // The traffic distribution by region. The JSON struct contains the following fields:
-      // - **bytes**: the traffic of the Regular Alibaba Cloud service in the corresponding region. Unit: bytes.
-      // - **memberUid**: the account to which the traffic belongs.
-      // - **instanceId**: the ID of the global pay-as-you-go instance associated with the Regular Alibaba Cloud service.
-      // - **ip**: the instance ID associated with the Regular Alibaba Cloud service.
+      // The traffic distribution by region. The JSON field structure is as follows:
+      // - **bytes**: the traffic volume of the regular Alibaba Cloud service in the corresponding region. Unit: bytes.
+      // - **memberUid**: the member account.
+      // - **instanceId**: the ID of the global pay-as-you-go instance corresponding to the regular Alibaba Cloud service.
+      // - **ip**: the instance ID of the regular Alibaba Cloud service.
       // - **region**: the region.
-      // > If memberUid is empty in the JSON, it indicates the current account information. The bytes field at the outermost level of the JSON represents the total traffic, and the inner bytes field represents the traffic for the corresponding account.
+      // > If memberUid in the JSON is empty, it indicates the current account information. The outermost bytes in the JSON represents the total traffic, and the inner bytes represents the traffic corresponding to the account.
       shared_ptr<string> memberFlow_ {};
-      // The traffic distribution by region. The JSON struct contains the following fields:
-      // - **bytes**: the traffic of the Regular Alibaba Cloud service in the corresponding region. Unit: bytes.
-      // - **instanceId**: the ID of the global pay-as-you-go instance associated with the Regular Alibaba Cloud service.
-      // - **ip**: the instance ID associated with the Anti-DDoS Origin instance.
+      // The traffic distribution by region. The JSON field structure is as follows:
+      // - **bytes**: the traffic volume of the regular Alibaba Cloud service in the corresponding region. Unit: bytes.
+      // - **instanceId**: the ID of the global pay-as-you-go instance corresponding to the regular Alibaba Cloud service.
+      // - **ip**: the instance ID corresponding to the Anti-DDoS Origin instance.
       // - **region**: the region.
       shared_ptr<string> regionFlow_ {};
       // The timestamp. Unit: milliseconds.
       shared_ptr<int64_t> time_ {};
-      // The traffic of Regular Alibaba Cloud services. Unit: bytes.
+      // The traffic of regular Alibaba Cloud services. Unit: bytes.
       shared_ptr<int64_t> totalFlow_ {};
     };
 
@@ -247,16 +247,16 @@ namespace Models
       // The total traffic of EIPs with Anti-DDoS (Enhanced) enabled outside the Chinese mainland. Unit: bytes.
       shared_ptr<int64_t> flowIntl_ {};
       // The total number of protected IP addresses in the Chinese mainland.
-      // > The daily count of protected IP addresses is accumulated.
+      // > The number of protected IP addresses is accumulated daily.
       shared_ptr<int32_t> ipCountCn_ {};
       // The total number of protected IP addresses outside the Chinese mainland.
-      // > The daily count of protected IP addresses is accumulated.
+      // > The number of protected IP addresses is accumulated daily.
       shared_ptr<int32_t> ipCountIntl_ {};
       // The UID of the member accounts.
       shared_ptr<string> memberUid_ {};
-      // The total traffic of Regular Alibaba Cloud services in the Chinese mainland. Unit: bytes.
+      // The total traffic of regular Alibaba Cloud services in the Chinese mainland. Unit: bytes.
       shared_ptr<int64_t> standardAssetsFlowCn_ {};
-      // The total traffic of Regular Alibaba Cloud services outside the Chinese mainland. Unit: bytes.
+      // The total traffic of regular Alibaba Cloud services outside the Chinese mainland. Unit: bytes.
       shared_ptr<int64_t> standardAssetsFlowIntl_ {};
       // The UID of the management account.
       shared_ptr<string> uid_ {};
@@ -327,7 +327,7 @@ namespace Models
 
 
     protected:
-      // The protected asset region. Valid values:
+      // The region of the protected assets. Valid values:
       // - **only_mainland_china**: the Chinese mainland only.
       // - **global**: global.
       // - **international_and_hmt**: outside the Chinese mainland, including international regions and Hong Kong (China), Macao (China), and Taiwan (China).
@@ -336,13 +336,13 @@ namespace Models
       shared_ptr<int64_t> ipCntCn_ {};
       // The number of pay-as-you-go protected IP addresses outside the Chinese mainland.
       shared_ptr<int64_t> ipCntOv_ {};
-      // The account distribution of the bill. The JSON struct contains the following fields:
+      // The accounts associated with the bill distribution. The JSON field structure is as follows:
       // - **eipCnIpCount**: the number of EIPs with Anti-DDoS (Enhanced) enabled in the Chinese mainland.
       // - **eipOvIpCount**: the number of EIPs with Anti-DDoS (Enhanced) enabled outside the Chinese mainland.
-      // - **memberUid**: the account to which the IP addresses belong.
-      // - **standardAssetsCnIpCount**: the number of Regular Alibaba Cloud service IP addresses in the Chinese mainland.
-      // - **standardAssetsOvIpCount**: the number of Regular Alibaba Cloud service IP addresses outside the Chinese mainland.
-      // > If memberUid is empty in the JSON, it indicates the current account information.
+      // - **memberUid**: the member account.
+      // - **standardAssetsCnIpCount**: the number of IP addresses of regular Alibaba Cloud services in the Chinese mainland.
+      // - **standardAssetsOvIpCount**: the number of IP addresses of regular Alibaba Cloud services outside the Chinese mainland.
+      // > If memberUid in the JSON is empty, it indicates the current account information.
       shared_ptr<string> memberIpCnt_ {};
       // The billing time. Unit: milliseconds.
       shared_ptr<int64_t> time_ {};
@@ -413,23 +413,23 @@ namespace Models
 
 
     protected:
-      // The traffic distribution by area. The JSON structure contains the following fields:
-      // - **bytes**: the traffic of the EIP with Anti-DDoS (Enhanced) enabled in the corresponding region. Unit: bytes.
-      // - **memberUid**: the account to which the traffic belongs.
-      // - **instanceId**: the instance ID of the global pay-as-you-go instance associated with the EIP with Anti-DDoS (Enhanced) enabled.
+      // The traffic distribution by region. The JSON field structure is as follows:
+      // - **bytes**: the traffic volume of the EIP with Anti-DDoS (Enhanced) enabled in the corresponding region. Unit: bytes.
+      // - **memberUid**: the member account.
+      // - **instanceId**: the instance ID of the global pay-as-you-go instance corresponding to the EIP with Anti-DDoS (Enhanced) enabled.
       // - **ip**: the corresponding elastic IP addresses (EIPs) with Anti-DDoS Proxy Enabled.
       // - **region**: the area.
-      // > If memberUid is empty in the JSON, it indicates the current account information. The bytes field at the outermost level of the JSON represents the total traffic, and the inner bytes field represents the traffic for the corresponding account.
+      // > If memberUid in the JSON is empty, it indicates the current account information. The outermost bytes in the JSON represents the total traffic, and the inner bytes represents the traffic corresponding to the account.
       shared_ptr<string> memberFlow_ {};
-      // The traffic distribution by area. The JSON structure contains the following fields:
-      // - **bytes**: the traffic of the EIP with Anti-DDoS (Enhanced) enabled in the corresponding region. Unit: bytes.
-      // - **instanceId**: the instance ID of the global pay-as-you-go instance associated with the EIP with Anti-DDoS (Enhanced) enabled.
+      // The traffic distribution by region. The JSON field structure is as follows:
+      // - **bytes**: the traffic volume of the EIP with Anti-DDoS (Enhanced) enabled in the corresponding region. Unit: bytes.
+      // - **instanceId**: the instance ID of the global pay-as-you-go instance corresponding to the EIP with Anti-DDoS (Enhanced) enabled.
       // - **ip**: the corresponding elastic IP addresses (EIPs) with Anti-DDoS Proxy Enabled.
       // - **region**: the area.
       shared_ptr<string> regionFlow_ {};
       // The timestamp. Unit: milliseconds.
       shared_ptr<int64_t> time_ {};
-      // The total traffic of Regular Alibaba Cloud service IP addresses.
+      // The total IP traffic of regular Alibaba Cloud services.
       shared_ptr<int64_t> totalBillFlow_ {};
       // The IP Traffic of EIPs with Anti-DDoS (Enhanced) enabled. Unit: bytes.
       shared_ptr<int64_t> totalFlow_ {};
@@ -573,17 +573,17 @@ namespace Models
 
   protected:
     // The asset status. Valid values:
-    // - **0**: No assets have been associated with the current instance.
-    // - **1**: Assets have been associated with the current instance.
+    // - **0**: No assets have been added to the current instance.
+    // - **1**: Assets have been added to the current instance.
     shared_ptr<int32_t> assetStatus_ {};
     // The overdue payment status. Valid values:
     // 
-    // - **0**: No overdue payment.
-    // - **1**: Overdue payment exists.
+    // - **0**: No overdue payments.
+    // - **1**: Overdue payment.
     shared_ptr<int64_t> debtStatus_ {};
     // The IP Traffic details of EIPs with Anti-DDoS (Enhanced) enabled.
     shared_ptr<vector<DescribeDdosOriginInstanceBillResponseBody::FlowList>> flowList_ {};
-    // The regional traffic distribution information of EIPs with Anti-DDoS (Enhanced) enabled.
+    // The traffic distribution information by region for EIPs with Anti-DDoS (Enhanced) enabled.
     Darabonba::Json flowRegion_ {};
     // The instance ID of the pay-as-you-go Anti-DDoS Origin instance to query.
     shared_ptr<string> instanceId_ {};
@@ -591,23 +591,23 @@ namespace Models
     shared_ptr<int64_t> ipCount_ {};
     // The details of the protected IP address count and feature activation list.
     shared_ptr<vector<DescribeDdosOriginInstanceBillResponseBody::IpCountOrFunctionList>> ipCountOrFunctionList_ {};
-    // The IP distribution details. The JSON structure contains the following fields:
+    // The IP address distribution details. The JSON structure contains the following fields:
     // - **eipCnIpCount**: the number of elastic IP addresses (EIPs) with Anti-DDoS Proxy Enabled in the Chinese mainland.
     // - **eipOvIpCount**: the number of elastic IP addresses (EIPs) with Anti-DDoS Proxy Enabled outside the Chinese mainland.
-    // - **standardAssetsCnIpCount**: the number of Regular Alibaba Cloud service IP addresses in the Chinese mainland.
-    // - **standardAssetsOvIpCount**: the number of Regular Alibaba Cloud service IP addresses outside the Chinese mainland.
+    // - **standardAssetsCnIpCount**: the number of IP addresses of regular Alibaba Cloud services in the Chinese mainland.
+    // - **standardAssetsOvIpCount**: the number of IP addresses of regular Alibaba Cloud services outside the Chinese mainland.
     shared_ptr<string> ipInfo_ {};
     // The monthly summary information list.
     shared_ptr<vector<DescribeDdosOriginInstanceBillResponseBody::MonthlySummaryList>> monthlySummaryList_ {};
-    // The request ID, which is a unique identifier generated by Alibaba Cloud for this request. You can use it to troubleshoot issues.
+    // The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
     shared_ptr<string> requestId_ {};
-    // The traffic information of Regular Alibaba Cloud services.
+    // The traffic information of regular Alibaba Cloud services.
     shared_ptr<vector<DescribeDdosOriginInstanceBillResponseBody::StandardAssetsFlowList>> standardAssetsFlowList_ {};
-    // The regional traffic distribution information of Regular Alibaba Cloud services.
+    // The traffic distribution information by region for regular Alibaba Cloud services.
     Darabonba::Json standardAssetsFlowRegion_ {};
-    // The total traffic of Regular Alibaba Cloud services in the Chinese mainland for the current month.
+    // The total traffic of regular Alibaba Cloud services in the Chinese mainland for the current month.
     shared_ptr<int64_t> standardAssetsTotalFlowCn_ {};
-    // The total traffic of Regular Alibaba Cloud services outside the Chinese mainland for the current month.
+    // The total traffic of regular Alibaba Cloud services outside the Chinese mainland for the current month.
     shared_ptr<int64_t> standardAssetsTotalFlowOv_ {};
     // The activation status. Valid values:
     // 

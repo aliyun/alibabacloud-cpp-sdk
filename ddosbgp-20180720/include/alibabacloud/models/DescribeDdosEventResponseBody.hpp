@@ -108,22 +108,22 @@ namespace Models
 
 
     protected:
-      // The end time of the attack. The time is a UNIX timestamp in seconds.
+      // The end time of the attack. The value is a UNIX timestamp. Unit: seconds.
       shared_ptr<int32_t> endTime_ {};
       // The attacked IP address.
       shared_ptr<string> ip_ {};
-      // The traffic volume at the start of the attack. Unit: Mbit/s.
+      // The size of the request traffic at the start of the attack. Unit: Mbit/s.
       shared_ptr<int32_t> mbps_ {};
-      // The packet rate at the start of the attack. Unit: pps.
+      // The number of packets at the start of the attack. Unit: pps.
       shared_ptr<int32_t> pps_ {};
-      // The end time of the attack. The time is a UNIX timestamp in seconds.
+      // The start time of the attack. The value is a UNIX timestamp. Unit: seconds.
       shared_ptr<int32_t> startTime_ {};
       // The current status of the attack event. Valid values:
       // 
       // - **hole_begin**: Indicates that the attacked IP address is in the blackhole filtering status.
-      // - **hole_end**: Indicates that the attacked IP address is removed from the blackhole filtering status.
-      // - **defense_begin**: Indicates that the system scrubs traffic.
-      // - **defense_end**: Indicates that the attack ends and the system scrubs traffic no more.
+      // - **hole_end**: Indicates that the attacked IP address is released from the blackhole filtering status.
+      // - **defense_begin**: Indicates that the system scrubs attack traffic.
+      // - **defense_end**: Indicates that the system has finished scrubbing attack traffic.
       shared_ptr<string> status_ {};
     };
 
@@ -153,7 +153,7 @@ namespace Models
 
 
   protected:
-    // The details of the DDoS attack events.
+    // The list of DDoS attack event details.
     shared_ptr<vector<DescribeDdosEventResponseBody::Events>> events_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

@@ -76,11 +76,11 @@ namespace Models
 
 
     protected:
-      // The key of the tag to add.
+      // The key of the tag that you want to attach.
       // 
-      // > If the specified key does not exist, a key is created.
+      // > If the specified tag key does not exist, the tag key is created.
       shared_ptr<string> key_ {};
-      // The value of the tag to add.
+      // The value of the tag that you want to attach.
       // 
       // > If the specified tag value does not exist, the tag value is created.
       shared_ptr<string> value_ {};
@@ -128,25 +128,25 @@ namespace Models
 
 
   protected:
-    // The ID of the region in which the instance resides.
+    // The region ID of the Anti-DDoS Origin instance.
     // 
-    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query the most recent region list.
+    // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query all region IDs supported by Anti-DDoS Origin.
     // 
     // This parameter is required.
     shared_ptr<string> regionId_ {};
-    // The ID of the resource group to which the instance belongs in Resource Management.
+    // The ID of the resource group to which the Anti-DDoS Origin instance belongs in Resource Management.
     // 
-    // If you do not specify this parameter, the instance belongs to the default resource group.
+    // If you do not specify this parameter, the default resource group is used.
     shared_ptr<string> resourceGroupId_ {};
-    // The IDs of the instances to which you want to add tags. You can specify up to 51 IDs.
+    // The IDs of the Anti-DDoS Origin instances to which you want to attach tags. You can specify up to 51 instance IDs.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> resourceId_ {};
-    // The type of the resource to which you want to add tags. Set the value to **INSTANCE**, which indicates instances.
+    // The type of the resource to which you want to attach tags. Set the value to **INSTANCE**, which specifies an instance.
     // 
     // This parameter is required.
     shared_ptr<string> resourceType_ {};
-    // The tags to add. You can specify up to 21 tags.
+    // The tags (key-value pairs) that you want to attach. This parameter is required. You must specify at least one Tag.Key and Tag.Value pair. You can specify up to 21 tag pairs.
     shared_ptr<vector<TagResourcesRequest::Tag>> tag_ {};
   };
 

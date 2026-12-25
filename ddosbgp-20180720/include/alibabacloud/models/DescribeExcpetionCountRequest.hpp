@@ -51,6 +51,8 @@ namespace Models
     // The region ID of the Anti-DDoS Origin instance.
     // 
     // > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query all region IDs supported by Anti-DDoS Origin.
+    // 
+    // Note: This parameter is actually required. If it is not provided, the service returns the `DDosBgp.CheckError.InvalidRegion` (HTTP 400) error.
     shared_ptr<string> regionId_ {};
     // The ID of the resource group to which the Anti-DDoS Origin instance belongs in Resource Management.
     // 
