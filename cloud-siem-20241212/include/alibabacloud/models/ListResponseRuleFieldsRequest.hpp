@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
       DARABONBA_PTR_TO_JSON(RegionId, regionId_);
+      DARABONBA_PTR_TO_JSON(ResponseTriggerType, responseTriggerType_);
       DARABONBA_PTR_TO_JSON(RoleFor, roleFor_);
       DARABONBA_PTR_TO_JSON(RoleType, roleType_);
     };
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(MaxResults, maxResults_);
       DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
       DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
+      DARABONBA_PTR_FROM_JSON(ResponseTriggerType, responseTriggerType_);
       DARABONBA_PTR_FROM_JSON(RoleFor, roleFor_);
       DARABONBA_PTR_FROM_JSON(RoleType, roleType_);
     };
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->lang_ == nullptr
-        && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->regionId_ == nullptr && this->roleFor_ == nullptr && this->roleType_ == nullptr; };
+        && this->maxResults_ == nullptr && this->nextToken_ == nullptr && this->regionId_ == nullptr && this->responseTriggerType_ == nullptr && this->roleFor_ == nullptr
+        && this->roleType_ == nullptr; };
     // lang Field Functions 
     bool hasLang() const { return this->lang_ != nullptr;};
     void deleteLang() { this->lang_ = nullptr;};
@@ -69,6 +72,13 @@ namespace Models
     inline ListResponseRuleFieldsRequest& setRegionId(string regionId) { DARABONBA_PTR_SET_VALUE(regionId_, regionId) };
 
 
+    // responseTriggerType Field Functions 
+    bool hasResponseTriggerType() const { return this->responseTriggerType_ != nullptr;};
+    void deleteResponseTriggerType() { this->responseTriggerType_ = nullptr;};
+    inline string getResponseTriggerType() const { DARABONBA_PTR_GET_DEFAULT(responseTriggerType_, "") };
+    inline ListResponseRuleFieldsRequest& setResponseTriggerType(string responseTriggerType) { DARABONBA_PTR_SET_VALUE(responseTriggerType_, responseTriggerType) };
+
+
     // roleFor Field Functions 
     bool hasRoleFor() const { return this->roleFor_ != nullptr;};
     void deleteRoleFor() { this->roleFor_ = nullptr;};
@@ -84,20 +94,27 @@ namespace Models
 
 
   protected:
-    // The language of the response. Valid values:
+    // The language of the response message. Valid values:
     // - **zh** (default): Chinese.
     // - **en**: English.
-    // > This parameter is required. If you do not specify this parameter, the API returns a 400 error.
+    // Note: This parameter is actually required. If it is not provided, the API returns a 400 error.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return in this request.
+    // The maximum number of entries to return for this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that marks the current position for reading. Leave this parameter empty to read from the beginning.
+    // The token that specifies the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.
     shared_ptr<string> nextToken_ {};
-    // The region in which the data management center of the threat analysis feature resides. Specify this parameter based on the region where your assets reside. Valid values:
-    // - cn-hangzhou: Your assets reside in the Chinese mainland.
-    // - ap-southeast-1: Your assets reside outside China.
+    // The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+    // - cn-hangzhou: The assets are located in the Chinese mainland.
+    // - ap-southeast-1: The assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The ID of the member to which the administrator switches the view.
+    // The trigger type of the response rule. If this parameter is not specified, common fields are returned.
+    // 
+    // - **alert**: An alert is triggered.
+    // - **event**: An event occurs.
+    // - **event_update**: An alert is associated when an event is updated.
+    // - **incident_info_changed**: Event information is changed. The event fields and the change fields of the event severity, status, and AI analysis conclusion are returned.
+    shared_ptr<string> responseTriggerType_ {};
+    // The ID of the user whose view the administrator switches to.
     shared_ptr<int64_t> roleFor_ {};
     // The view type. Valid values:
     // 

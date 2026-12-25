@@ -194,15 +194,16 @@ namespace Models
       shared_ptr<string> contentHash_ {};
       // The creation time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> createTime_ {};
-      // The action configuration of the automatic response rule.
+      // The configuration of the action executed by the automated response rule. For changeOwner, the owner is the numeric user ID of the RAM user. For addEventTag and deleteEventTag, the eventTag is a JSON array string.
       shared_ptr<string> responseActionConfig_ {};
-      // The action type of the automatic response rule. Valid values:
-      // - doPlaybook: Execute a playbook.
-      // - changeEventStatus: Update the event status.
-      // - changeThreatLevel: Update the event threat level.
-      // - addEventTag: Add an event tag.
-      // - deleteEventTag: Delete an event tag.
-      // - alertWhitelist: Add an alert to the whitelist.
+      // The action type of the automated response rule. Valid values:
+      // - doPlaybook: Executes a playbook.
+      // - changeEventStatus: Updates the event status.
+      // - changeThreatLevel: Updates the threat level of the event.
+      // - addEventTag: Adds an event tag.
+      // - deleteEventTag: Deletes an event tag.
+      // - alertWhitelist: Adds an alert to the whitelist.
+      // - changeOwner: Changes the event owner.
       shared_ptr<string> responseActionType_ {};
       // The trigger condition configuration of the rule.
       shared_ptr<string> responseExecutionCondition_ {};
@@ -298,7 +299,7 @@ namespace Models
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The list of automatic response rules.
     shared_ptr<vector<ListResponseRulesResponseBody::ResponseRules>> responseRules_ {};

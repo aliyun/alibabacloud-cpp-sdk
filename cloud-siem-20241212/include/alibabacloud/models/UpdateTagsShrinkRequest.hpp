@@ -112,23 +112,23 @@ namespace Models
 
 
   protected:
-    // The language of the returned message. Set the value to zh for Chinese or en for English. Explicitly specify this parameter.
+    // The language of the returned message. Valid values: zh: Chinese. en: English. Specify this parameter explicitly.
     shared_ptr<string> lang_ {};
-    // The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside China.
+    // The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
     // The remark for this tag update.
     shared_ptr<string> remark_ {};
-    // The UID of the member accounts specified when the administrator switches to the member accounts perspective.
+    // The UID of the member accounts specified when an administrator switches to the member accounts perspective.
     shared_ptr<int64_t> roleFor_ {};
-    // The operation perspective. A value of 0 indicates the current account, and a value of 1 indicates all accounts in the enterprise.
+    // The operation perspective. Valid values: 0: the current account. 1: all accounts in the enterprise.
     shared_ptr<int32_t> roleType_ {};
     // The list of custom tags to be retained after the update. The service removes leading and trailing spaces, empty tags, and duplicates. Passing an empty list clears the custom tags of the target.
     shared_ptr<string> tagsShrink_ {};
     // The association information of the target. When updating entity tags, pass a JSON object string containing incident_uuid to specify the incident to which the entity belongs. If the associated incident is missing, the entity tags are not updated.
     shared_ptr<string> targetRelation_ {};
-    // The object type associated with the label. alert indicates alerting, incident indicates an event, and entity indicates an entity.
+    // The object type associated with the label. Valid values: alert: alerting. incident: event. entity: entity.
     shared_ptr<string> targetType_ {};
-    // The UUID of the object whose tags are to be updated. Specify the UUID of the alert, incident, or entity based on TargetType.
+    // The unique identifier of the object whose tags are to be updated. Specify the UUID of the alert, incident, or entity based on TargetType.
     shared_ptr<string> targetUuid_ {};
   };
 

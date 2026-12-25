@@ -1601,7 +1601,7 @@ CreateProductResponse Client::createProduct(const CreateProductRequest &request)
 /**
  * @summary Creates an automated response rule.
  *
- * @description The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter is a complex JSON configuration. To help you configure it, a utility class with specific configuration examples is provided. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request CreateResponseRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1686,7 +1686,7 @@ CreateResponseRuleResponse Client::createResponseRuleWithOptions(const CreateRes
 /**
  * @summary Creates an automated response rule.
  *
- * @description The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter is a complex JSON configuration. To help you configure it, a utility class with specific configuration examples is provided. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request CreateResponseRuleRequest
  * @return CreateResponseRuleResponse
@@ -3499,9 +3499,9 @@ GetExportTaskResponse Client::getExportTask(const GetExportTaskRequest &request)
 }
 
 /**
- * @summary Queries the global configuration values of the current account by configuration item name.
+ * @summary Queries the global configuration value of the current account by configuration item name.
  *
- * @description To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.
+ * @description To modify a configuration, first read the current configuration value, confirm the fields to modify, and then call UpdateGlobalConfig.
  *
  * @param request GetGlobalConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3544,9 +3544,9 @@ GetGlobalConfigResponse Client::getGlobalConfigWithOptions(const GetGlobalConfig
 }
 
 /**
- * @summary Queries the global configuration values of the current account by configuration item name.
+ * @summary Queries the global configuration value of the current account by configuration item name.
  *
- * @description To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.
+ * @description To modify a configuration, first read the current configuration value, confirm the fields to modify, and then call UpdateGlobalConfig.
  *
  * @param request GetGlobalConfigRequest
  * @return GetGlobalConfigResponse
@@ -3937,9 +3937,9 @@ GetNormalizationSchemaResponse Client::getNormalizationSchema(const GetNormaliza
 }
 
 /**
- * @summary Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.
+ * @summary Retrieves the list of resources required to configure data ingestion based on the resource type and query conditions.
  *
- * @description For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
+ * @description For example, set RemoteConfigType to oss_regions to retrieve the list of OSS regions, and then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
  *
  * @param request GetRemoteConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3986,9 +3986,9 @@ GetRemoteConfigResponse Client::getRemoteConfigWithOptions(const GetRemoteConfig
 }
 
 /**
- * @summary Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.
+ * @summary Retrieves the list of resources required to configure data ingestion based on the resource type and query conditions.
  *
- * @description For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
+ * @description For example, set RemoteConfigType to oss_regions to retrieve the list of OSS regions, and then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
  *
  * @param request GetRemoteConfigRequest
  * @return GetRemoteConfigResponse
@@ -5279,7 +5279,7 @@ ListDetectionRulesResponse Client::listDetectionRules(const ListDetectionRulesRe
 }
 
 /**
- * @summary Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.
+ * @summary Queries the successfully completed AI investigation records for a specified incident, including the investigation time, evaluation category, summary, and conclusion.
  *
  * @description The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.
  *
@@ -5340,7 +5340,7 @@ ListIncidentInvestigationsResponse Client::listIncidentInvestigationsWithOptions
 }
 
 /**
- * @summary Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.
+ * @summary Queries the successfully completed AI investigation records for a specified incident, including the investigation time, evaluation category, summary, and conclusion.
  *
  * @description The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.
  *
@@ -6399,7 +6399,7 @@ ListQueryViewsResponse Client::listQueryViews(const ListQueryViewsRequest &reque
 }
 
 /**
- * @summary Queries the match status and condition details of automatic response rules within a specified time range.
+ * @summary Queries the hit records and condition details of automatic response rules within a specified time period.
  *
  * @description You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
  * A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.
@@ -6487,7 +6487,7 @@ ListResponseRuleExecutionLogsResponse Client::listResponseRuleExecutionLogsWithO
 }
 
 /**
- * @summary Queries the match status and condition details of automatic response rules within a specified time range.
+ * @summary Queries the hit records and condition details of automatic response rules within a specified time period.
  *
  * @description You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
  * A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.
@@ -6501,10 +6501,10 @@ ListResponseRuleExecutionLogsResponse Client::listResponseRuleExecutionLogs(cons
 }
 
 /**
- * @summary Retrieves the field list of automated response rules.
+ * @summary Retrieves the list of fields for automated response rules.
  *
- * @description Notifications are subject to frequency and time restrictions.
- * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+ * @description Notifications are subject to frequency and time limits.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
  *
  * @param request ListResponseRuleFieldsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6527,6 +6527,10 @@ ListResponseRuleFieldsResponse Client::listResponseRuleFieldsWithOptions(const L
 
   if (!!request.hasRegionId()) {
     body["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasResponseTriggerType()) {
+    body["ResponseTriggerType"] = request.getResponseTriggerType();
   }
 
   if (!!request.hasRoleFor()) {
@@ -6555,10 +6559,10 @@ ListResponseRuleFieldsResponse Client::listResponseRuleFieldsWithOptions(const L
 }
 
 /**
- * @summary Retrieves the field list of automated response rules.
+ * @summary Retrieves the list of fields for automated response rules.
  *
- * @description Notifications are subject to frequency and time restrictions.
- * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+ * @description Notifications are subject to frequency and time limits.
+ * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
  *
  * @param request ListResponseRuleFieldsRequest
  * @return ListResponseRuleFieldsResponse
@@ -8550,7 +8554,7 @@ UpdateDetectionRuleResponse Client::updateDetectionRule(const UpdateDetectionRul
 /**
  * @summary Updates the global configuration of the current account by configuration item name.
  *
- * @description When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.
+ * @description When updating the observability configuration, first call GetGlobalConfig to retrieve the original values and retain the fields that do not require modification. You cannot change a configured storage region by using this operation. After the update, query the configuration again to verify the changes.
  *
  * @param request UpdateGlobalConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8599,7 +8603,7 @@ UpdateGlobalConfigResponse Client::updateGlobalConfigWithOptions(const UpdateGlo
 /**
  * @summary Updates the global configuration of the current account by configuration item name.
  *
- * @description When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.
+ * @description When updating the observability configuration, first call GetGlobalConfig to retrieve the original values and retain the fields that do not require modification. You cannot change a configured storage region by using this operation. After the update, query the configuration again to verify the changes.
  *
  * @param request UpdateGlobalConfigRequest
  * @return UpdateGlobalConfigResponse
@@ -8876,7 +8880,7 @@ UpdateProductResponse Client::updateProduct(const UpdateProductRequest &request)
 /**
  * @summary Updates an automated response rule.
  *
- * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help you with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter is a complex JSON configuration. A supporting utility class with specific configuration examples is provided to help you configure it. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request UpdateResponseRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8961,7 +8965,7 @@ UpdateResponseRuleResponse Client::updateResponseRuleWithOptions(const UpdateRes
 /**
  * @summary Updates an automated response rule.
  *
- * @description The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help you with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+ * @description The JsonConfig request parameter is a complex JSON configuration. A supporting utility class with specific configuration examples is provided to help you configure it. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
  *
  * @param request UpdateResponseRuleRequest
  * @return UpdateResponseRuleResponse
@@ -9278,10 +9282,10 @@ ValidateNormalizationRuleResponse Client::validateNormalizationRule(const Valida
 }
 
 /**
- * @summary Simulates an automatic response rule using samples to check whether each sample matches.
+ * @summary Simulates an automatic response rule by using samples to check whether each sample matches.
  *
  * @description You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
- * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+ * When you simulate by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
  *
  * @param request ValidateResponseRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9368,10 +9372,10 @@ ValidateResponseRuleResponse Client::validateResponseRuleWithOptions(const Valid
 }
 
 /**
- * @summary Simulates an automatic response rule using samples to check whether each sample matches.
+ * @summary Simulates an automatic response rule by using samples to check whether each sample matches.
  *
  * @description You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
- * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+ * When you simulate by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
  *
  * @param request ValidateResponseRuleRequest
  * @return ValidateResponseRuleResponse

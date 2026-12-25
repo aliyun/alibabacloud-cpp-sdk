@@ -150,7 +150,7 @@ namespace Models
       shared_ptr<string> incidentInvestigationId_ {};
       // The start time of the AI investigation. The value is a UNIX timestamp in seconds. If the execution start time is not recorded, the creation time of the investigation record is used. If neither is available, the value is empty.
       shared_ptr<int64_t> incidentInvestigationStartTime_ {};
-      // The evaluation category of the investigation report. Valid values: real_attack: real attack. blocked: blocked risk. false_positive: suspected false positive. insufficient_information_to_evaluate: insufficient information to evaluate.
+      // The evaluation category of the investigation report. Valid values: real_attack: Real attack. blocked: Risk blocked. false_positive: Suspected false positive. insufficient_information_to_evaluate: Insufficient information to evaluate.
       shared_ptr<string> incidentInvestigationStatus_ {};
       // The summary of the investigation report, which outlines the incident clues and analysis results.
       shared_ptr<string> incidentInvestigationSummary_ {};
@@ -193,9 +193,9 @@ namespace Models
   protected:
     // The list of AI investigation records for the current incident.
     shared_ptr<vector<ListIncidentInvestigationsResponseBody::IncidentInvestigations>> incidentInvestigations_ {};
-    // The reserved field for the number of entries per page. The current operation does not paginate based on this field, and the returned value may be empty.
+    // The reserved field for the number of records per page. The current operation does not paginate based on this field, and the return value may be empty.
     shared_ptr<int32_t> maxResults_ {};
-    // The reserved token for the next page. The current operation does not support pagination based on this token, and the returned value may be empty.
+    // The reserved token for the next page. The current operation does not support pagination based on this token, and the return value may be empty.
     shared_ptr<string> nextToken_ {};
     // The unique identifier of the request. You can use this ID to troubleshoot issues.
     shared_ptr<string> requestId_ {};

@@ -48,7 +48,7 @@ namespace Models
 
 
   protected:
-    // Id of the request
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // The ID of the automated response rule.
     shared_ptr<string> responseRuleId_ {};

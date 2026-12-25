@@ -200,13 +200,14 @@ namespace Models
     // - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
     // - ap-southeast-1: Assets are located outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The action type of the automatic response rule. Valid values:
-    // - doPlaybook: Execute a playbook.
-    // - changeEventStatus: Update the event status.
-    // - changeThreatLevel: Update the event threat level.
-    // - addEventTag: Add an event tag.
-    // - deleteEventTag: Delete an event tag.
-    // - alertWhitelist: Add an alert to the whitelist.
+    // The action type of the automated response rule. Valid values:
+    // - doPlaybook: Executes a playbook.
+    // - changeEventStatus: Updates the event status.
+    // - changeThreatLevel: Updates the threat level of the event.
+    // - addEventTag: Adds an event tag.
+    // - deleteEventTag: Deletes an event tag.
+    // - alertWhitelist: Adds an alert to the whitelist.
+    // - changeOwner: Changes the event owner.
     shared_ptr<string> responseActionType_ {};
     // Filters response rules by execution mode. EXECUTE indicates formal execution and includes legacy rules that do not have an execution mode configured. WATCH indicates observation only. If this parameter is not specified, response rules are not filtered by execution mode.
     shared_ptr<string> responseExecutionMode_ {};

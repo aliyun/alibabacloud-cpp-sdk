@@ -162,15 +162,15 @@ namespace Models
     // - **zh** (default): Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of data records to return in the current request.
+    // The maximum number of entries to return in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that marks the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.
+    // The pagination token that specifies the position from which to start reading data. If this parameter is left empty, the reading starts from the beginning.
     shared_ptr<string> nextToken_ {};
-    // The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
-    // - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
-    // - ap-southeast-1: Assets are located outside China.
+    // The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:
+    // - cn-hangzhou: Assets are deployed in the Chinese mainland and Hong Kong (China).
+    // - ap-southeast-1: Assets are deployed outside China.
     shared_ptr<string> regionId_ {};
-    // The action configuration of the automated response rule.
+    // The action configuration of the automated response rule. For the changeOwner action, the owner is the numeric user ID of the RAM user. For the addEventTag and deleteEventTag actions, the eventTag is a JSON array string.
     shared_ptr<string> responseActionConfig_ {};
     // The action type of the automated response rule. Valid values:
     // - doPlaybook: Executes a playbook.
@@ -179,16 +179,19 @@ namespace Models
     // - addEventTag: Adds an event tag.
     // - deleteEventTag: Deletes an event tag.
     // - alertWhitelist: Adds an alert to the whitelist.
+    // - changeOwner: Changes the owner of the event.
     shared_ptr<string> responseActionType_ {};
     // The trigger condition configuration of the rule.
     shared_ptr<string> responseExecutionCondition_ {};
-    // The execution mode of the response rule. EXECUTE (default) indicates formal execution, where the configured action is performed when a match occurs after the rule is enabled. WATCH indicates observation only, where match results are recorded without performing any action.
+    // The execution mode of the response rule. Valid values:
+    // - EXECUTE (default): Formal execution. After the rule is enabled, the configured actions are executed when the rule is matched.
+    // - WATCH: Observation only. Matching results are recorded, but no actions are executed.
     shared_ptr<string> responseExecutionMode_ {};
     // The name of the automated response rule.
     shared_ptr<string> responseRuleName_ {};
     // The execution priority of the automated response rule.
     shared_ptr<string> responseRulePriority_ {};
-    // The remarks of the response rule.
+    // The remark of the response rule.
     shared_ptr<string> responseRuleRemark_ {};
     // The trigger type of the automated response rule. Valid values:
     // - event: An event occurs.

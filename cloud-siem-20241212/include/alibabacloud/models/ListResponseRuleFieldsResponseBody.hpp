@@ -130,20 +130,20 @@ namespace Models
 
 
       protected:
-        // Indicates whether a right-side value is required. Valid values:
+        // Specifies whether a right value is required. Valid values:
         // - true: Required.
         // - false: Not required.
         shared_ptr<string> hasRightValue_ {};
         // The position of the operator in the operator list.
         shared_ptr<int32_t> index_ {};
-        // The aggregation method for the dispatch rule condition. Valid values:
+        // The aggregation method for the dispatch rule condition.
         // 
-        // - `=`: Equal to.
-        // - `<>`: Not equal to.
-        // - `in`: Contains.
-        // - `not in`: Does not contain.
-        // - `REGEXP`: Matches the regular expression.
-        // - `NOT REGEXP`: Does not match the regular expression.
+        // - `=`: Equal to
+        // - `<>`: Not equal to
+        // - `in`: Contains
+        // - `not in`: Does not contain
+        // - `REGEXP`: Matches the regular expression
+        // - `NOT REGEXP`: Does not match the regular expression
         shared_ptr<string> operator_ {};
         // The display name of the operator.
         shared_ptr<string> operatorName_ {};
@@ -189,7 +189,7 @@ namespace Models
 
 
       protected:
-        // The right-side value.
+        // The right value.
         shared_ptr<string> value_ {};
         // The display name of the enumeration value.
         shared_ptr<string> valueName_ {};
@@ -244,9 +244,9 @@ namespace Models
 
 
     protected:
-      // The data type of the automated response rule condition field.
+      // The data type of the condition field for the automated response rule.
       shared_ptr<string> dataType_ {};
-      // The whitelisted field.
+      // The allowlisted field.
       shared_ptr<string> field_ {};
       // The name of the rule field.
       shared_ptr<string> fieldName_ {};
@@ -254,7 +254,7 @@ namespace Models
       shared_ptr<string> fieldNormalization_ {};
       // The list of optional enumeration values for the field. This parameter is not returned if no enumeration values exist.
       shared_ptr<vector<ListResponseRuleFields::RightValue>> rightValue_ {};
-      // The English descriptions of the operators.
+      // The English description of the operators.
       shared_ptr<vector<ListResponseRuleFields::SupportOperators>> supportOperators_ {};
     };
 
@@ -293,9 +293,9 @@ namespace Models
   protected:
     // The list of response rule fields.
     shared_ptr<vector<ListResponseRuleFieldsResponseBody::ListResponseRuleFields>> listResponseRuleFields_ {};
-    // The maximum number of entries to return in this request.
+    // The maximum number of entries to return for this request.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token for the next query. You do not need to specify this parameter for the first query or if no more results exist. If a next query exists, set this parameter to the NextToken value returned by the previous API call.
+    // The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

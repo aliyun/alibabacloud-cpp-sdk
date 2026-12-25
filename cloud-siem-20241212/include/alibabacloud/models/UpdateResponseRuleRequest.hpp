@@ -164,13 +164,13 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The maximum number of data records to return in the current request.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that indicates the position from which to start reading. An empty value indicates that the reading starts from the beginning.
+    // The position from which to start reading. An empty value indicates that the reading starts from the beginning.
     shared_ptr<string> nextToken_ {};
     // The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
     // - cn-hangzhou: The assets are located in the Chinese mainland.
-    // - ap-southeast-1: The assets are located outside the Chinese mainland.
+    // - ap-southeast-1: The assets are located outside China.
     shared_ptr<string> regionId_ {};
-    // The action configuration of the automated response rule.
+    // The action configuration of the automated response rule. For changeOwner, the owner is the numeric user ID of the RAM user. For addEventTag and deleteEventTag, the eventTag is a JSON array string.
     shared_ptr<string> responseActionConfig_ {};
     // The action type of the automated response rule. Valid values:
     // - doPlaybook: Executes a playbook.
@@ -179,10 +179,11 @@ namespace Models
     // - addEventTag: Adds an event tag.
     // - deleteEventTag: Deletes an event tag.
     // - alertWhitelist: Adds an alert to the whitelist.
+    // - changeOwner: Changes the owner of the event.
     shared_ptr<string> responseActionType_ {};
     // The trigger condition configuration of the rule.
     shared_ptr<string> responseExecutionCondition_ {};
-    // The execution mode of the response rule. EXECUTE indicates that the rule is executed. WATCH indicates that only matching results are recorded and no actions are executed. If this parameter is not specified, the original execution mode is retained. Disable the rule before you modify the rule content.
+    // The execution mode of the response rule. EXECUTE indicates formal execution. WATCH indicates that only matching results are recorded and no actions are executed. If this parameter is not specified, the original execution mode is retained. You must disable the rule before modifying its content.
     shared_ptr<string> responseExecutionMode_ {};
     // The ID of the automated response rule.
     shared_ptr<string> responseRuleId_ {};
@@ -190,7 +191,7 @@ namespace Models
     shared_ptr<string> responseRuleName_ {};
     // The execution priority of the automated response rule.
     shared_ptr<int32_t> responseRulePriority_ {};
-    // The remarks for the response rule.
+    // The remark of the response rule.
     shared_ptr<string> responseRuleRemark_ {};
     // The status of the automated response rule. Valid values:
     // - 0: Disabled.
@@ -199,7 +200,7 @@ namespace Models
     // The trigger type of the automated response rule. Valid values:
     // - event: An event occurs.
     // - event_update: An event is updated.
-    // - alert: An alert is triggered.
+    // - alert: An alert occurs.
     shared_ptr<string> responseTriggerType_ {};
   };
 

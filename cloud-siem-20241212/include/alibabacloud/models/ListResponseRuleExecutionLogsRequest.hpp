@@ -201,9 +201,9 @@ namespace Models
     // The view type. Valid values:
     // 
     // - **0**: The current Alibaba Cloud account.
-    // - **1**: All accounts in the enterprise.
+    // - **1**: All accounts under the enterprise.
     shared_ptr<int32_t> roleType_ {};
-    // The alert ID or event ID. The maximum length is 256 characters.
+    // The alert ID or event ID. Maximum length: 256 characters.
     shared_ptr<string> sourceId_ {};
     // The start time of the query, inclusive. Use a UNIX timestamp in milliseconds.
     // 

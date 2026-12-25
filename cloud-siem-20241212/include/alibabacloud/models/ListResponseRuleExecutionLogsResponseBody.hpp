@@ -113,11 +113,11 @@ namespace Models
       shared_ptr<int64_t> executeCount_ {};
       // The number of matches.
       shared_ptr<int64_t> matched_ {};
-      // The number of mismatches, excluding records with evaluation errors and unknown results.
+      // The number of mismatches, excluding records with evaluation errors or unknown results.
       shared_ptr<int64_t> notMatched_ {};
       // The total number of evaluations.
       shared_ptr<int64_t> total_ {};
-      // The number of evaluations in the observation pattern.
+      // The number of evaluations in the monitor pattern.
       shared_ptr<int64_t> watchCount_ {};
     };
 
@@ -427,7 +427,7 @@ namespace Models
       // - **EXECUTE**: Formal execution.
       // - **WATCH**: Records only the evaluation results without executing actions.
       shared_ptr<string> executionMode_ {};
-      // The summary of action configurations planned to be executed when matched, with a maximum of 10 items. This list is empty when not matched.
+      // The summary of action configurations planned to be executed when matched. A maximum of 10 items are included. This list is empty when not matched.
       shared_ptr<vector<Darabonba::Json>> intendedActionDetails_ {};
       // The list of action types planned to be executed when matched. This list is empty when not matched.
       shared_ptr<vector<string>> intendedActions_ {};
@@ -535,9 +535,9 @@ namespace Models
     shared_ptr<string> requestId_ {};
     // The execution logs on the current page.
     shared_ptr<vector<ListResponseRuleExecutionLogsResponseBody::ResponseRuleExecutionLogs>> responseRuleExecutionLogs_ {};
-    // The statistics of all records that meet the query conditions, including all pages.
+    // The statistics of all entries that meet the query conditions, including all pages.
     shared_ptr<ListResponseRuleExecutionLogsResponseBody::Summary> summary_ {};
-    // The total number of records that meet the query conditions.
+    // The total number of entries that meet the query conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

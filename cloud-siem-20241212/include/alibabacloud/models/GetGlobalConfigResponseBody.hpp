@@ -71,7 +71,7 @@ namespace Models
     protected:
       // The name of the configuration item queried in this request.
       shared_ptr<string> globalConfigName_ {};
-      // The value of the configuration item. The observability configuration is returned as a JSON object string. This value may be empty if the configuration item has no corresponding value.
+      // The value of the configuration item. The observability configuration is returned as a JSON object string. This value may be empty if the configuration item does not have a corresponding value.
       shared_ptr<string> globalConfigValue_ {};
     };
 

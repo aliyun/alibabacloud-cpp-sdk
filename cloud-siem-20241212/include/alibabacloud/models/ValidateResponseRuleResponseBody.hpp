@@ -141,11 +141,11 @@ namespace Models
       protected:
         // The reason code for sample retrieval.
         // 
-        // - **PRODUCTION_INPUT_PREPARATION**: The sample is prepared in the same way as during rule execution.
+        // - **PRODUCTION_INPUT_PREPARATION**: Prepares samples in the same way as during rule execution.
         // - **BOUNDED_SAMPLE_LIMIT**: The maximum number of samples is reached.
         // - **SOURCE_UNAVAILABLE**: The source is unavailable.
         shared_ptr<string> reasonCode_ {};
-        // The number of samples provided by this source.
+        // The number of samples provided by the source.
         shared_ptr<int64_t> recordCount_ {};
         // The alert ID or event ID.
         shared_ptr<string> sourceId_ {};
@@ -315,12 +315,12 @@ namespace Models
         // 
         // - **DRAFT_NOT_SAVED**: The rule is not saved.
         // - **RULE_DISABLED**: The rule is disabled.
-        // - **WATCH_ONLY**: The rule is in monitor mode.
-        // - **EXECUTION_NOT_VERIFIED**: The rule is matched, but the action execution is not verified.
+        // - **WATCH_ONLY**: The rule is in the monitor pattern.
+        // - **EXECUTION_NOT_VERIFIED**: Matched, but the action execution is not authenticated.
         // - **CONDITION_NOT_MATCHED**: The condition is not matched.
         // - **CONDITION_UNKNOWN**: It cannot be determined whether the condition is met.
         shared_ptr<string> eligibility_ {};
-        // The list of action types configured for the rule. This field may also be returned when the condition is not matched.
+        // The list of action types configured in the rule. This parameter may also be returned when the rule is not matched.
         shared_ptr<vector<string>> intendedActions_ {};
         // The reason code for the simulation.
         // 
@@ -341,7 +341,7 @@ namespace Models
         shared_ptr<string> result_ {};
         // The sample index, starting from 0. The value is -1 when the source has no available samples.
         shared_ptr<int64_t> sampleIndex_ {};
-        // The source index in Sources, starting from 0. This field is returned only when simulating by source ID.
+        // The source index in Sources, starting from 0. This parameter is returned only when you simulate by source ID.
         shared_ptr<int64_t> sourceIndex_ {};
       };
 
@@ -476,11 +476,11 @@ namespace Models
 
 
     protected:
-      // The hash of the rule configuration before temporary adjustments. This field can be empty when simulating a new rule.
+      // The hash of the rule configuration before temporary adjustments. This parameter can be empty when you simulate a new rule.
       shared_ptr<string> baseContentHash_ {};
-      // The time when the source snapshot was read. The value is a UNIX timestamp in milliseconds.
+      // The time when the source snapshot is read. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> capturedAt_ {};
-      // The hash of the rule configuration used for this simulation.
+      // The hash of the rule configuration used in this simulation.
       shared_ptr<string> contentHash_ {};
       // The simulation coverage.
       // 
@@ -489,15 +489,15 @@ namespace Models
       shared_ptr<string> coverage_ {};
       // The simulation engine. backend indicates the server-side rule engine.
       shared_ptr<string> engine_ {};
-      // Specifies whether any samples were excluded from the simulation due to quantity limits.
+      // Specifies whether any samples are excluded from the simulation due to quantity limits.
       // 
       // - **true**: Yes.
       // - **false**: No.
       shared_ptr<bool> hasMore_ {};
       // The sample field parsing mode.
       // 
-      // - **PRESERVE_EXPLICIT_KEYS**: Retain the original field names.
-      // - **LEGACY_JSONPATH**: Parse fields by using JSONPath.
+      // - **PRESERVE_EXPLICIT_KEYS**: Retains the original field names.
+      // - **LEGACY_JSONPATH**: Parses fields by using JSONPath.
       shared_ptr<string> inputNormalizationMode_ {};
       // The result type. The value is fixed as SIMULATION, which indicates simulation.
       shared_ptr<string> kind_ {};
@@ -505,13 +505,13 @@ namespace Models
       shared_ptr<int64_t> matchedCount_ {};
       // The number of unmatched samples.
       shared_ptr<int64_t> notMatchedCount_ {};
-      // The itemized simulation results. An UNKNOWN record is also returned for sources with no available samples.
+      // The individual simulation results. An UNKNOWN record is also returned for sources without available samples.
       shared_ptr<vector<Data::Results>> results_ {};
-      // The ID of the saved rule. This field can be empty when simulating a new rule.
+      // The ID of the saved rule. This parameter can be empty when you simulate a new rule.
       shared_ptr<string> ruleId_ {};
       // The number of samples involved in the simulation.
       shared_ptr<int64_t> sampleCount_ {};
-      // The list of normalized samples. This field is returned only when ReturnSamples is set to true.
+      // The list of normalized samples. This parameter is returned only when ReturnSamples is set to true.
       shared_ptr<vector<Darabonba::Json>> samples_ {};
       // The sample source.
       // 
@@ -520,7 +520,7 @@ namespace Models
       shared_ptr<string> sourceState_ {};
       // The list of results for retrieving samples by source ID.
       shared_ptr<vector<Data::Sources>> sources_ {};
-      // The number of unknown results, including sources that failed to provide samples.
+      // The number of results that cannot be determined, including sources that failed to provide samples.
       shared_ptr<int64_t> unknownCount_ {};
     };
 
@@ -543,7 +543,7 @@ namespace Models
 
 
   protected:
-    // The simulation statistics and itemized results.
+    // The simulation statistics and individual results.
     shared_ptr<ValidateResponseRuleResponseBody::Data> data_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

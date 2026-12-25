@@ -70,11 +70,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> globalConfigName_ {};
-    // The language of the returned message. Set this parameter to zh for Chinese or en for English. Explicitly specify this parameter.
+    // The language of the returned message. Set the value to zh for Chinese and en for English. Explicitly specify this parameter.
     shared_ptr<string> lang_ {};
-    // The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Set this parameter to cn-hangzhou for the Chinese mainland or ap-southeast-1 for regions outside the Chinese mainland.
+    // The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside the Chinese mainland.
     shared_ptr<string> regionId_ {};
-    // The UID of the member accounts specified when the administrator switches to the member accounts perspective.
+    // The UID of the member accounts specified when the administrator switches to the member accounts view.
     shared_ptr<string> roleFor_ {};
   };
 

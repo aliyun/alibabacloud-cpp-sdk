@@ -80,9 +80,9 @@ namespace Models
     protected:
       // The resource query conditions specified in the request, in the format of a JSON object string.
       shared_ptr<string> remoteConfigParameter_ {};
-      // The JSON string of the query results. The content depends on the resource type. For example, when querying oss_buckets, an array of bucket names is returned.
+      // The JSON string of the query result. The content depends on the resource type. For example, when you query oss_buckets, an array of bucket names is returned.
       shared_ptr<string> remoteConfigResult_ {};
-      // The resource type queried in this request.
+      // The type of resource queried in this request.
       shared_ptr<string> remoteConfigType_ {};
     };
 
