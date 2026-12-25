@@ -16,11 +16,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(BaselineItemKey, baselineItemKey_);
       DARABONBA_PTR_TO_JSON(ImageUuid, imageUuid_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeImageBaselineDetailRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(BaselineItemKey, baselineItemKey_);
       DARABONBA_PTR_FROM_JSON(ImageUuid, imageUuid_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     DescribeImageBaselineDetailRequest() = default ;
     DescribeImageBaselineDetailRequest(const DescribeImageBaselineDetailRequest &) = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->baselineItemKey_ == nullptr
-        && this->imageUuid_ == nullptr && this->lang_ == nullptr; };
+        && this->imageUuid_ == nullptr && this->lang_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // baselineItemKey Field Functions 
     bool hasBaselineItemKey() const { return this->baselineItemKey_ != nullptr;};
     void deleteBaselineItemKey() { this->baselineItemKey_ = nullptr;};
@@ -56,18 +58,26 @@ namespace Models
     inline DescribeImageBaselineDetailRequest& setLang(string lang) { DARABONBA_PTR_SET_VALUE(lang_, lang) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeImageBaselineDetailRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The key of the baseline sub-item.
     // > You can call the [DescribeImageBaselineItemList](~~DescribeImageBaselineItemList~~) operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey field in the response.
-    // This parameter is required. If it is not provided, the API returns HTTP 400 and the error code -101.
+    // This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
     shared_ptr<string> baselineItemKey_ {};
-    // The UUID of the image.
+    // The image UUID.
     shared_ptr<string> imageUuid_ {};
-    // The language of the request and response. Default value: **zh**. Valid values:
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

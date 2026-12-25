@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(NodeName, nodeName_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(PresetName, presetName_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, ListHoneypotPresetRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(NodeName, nodeName_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(PresetName, presetName_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     ListHoneypotPresetRequest() = default ;
     ListHoneypotPresetRequest(const ListHoneypotPresetRequest &) = default ;
@@ -43,7 +45,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
         && this->honeypotImageName_ == nullptr && this->lang_ == nullptr && this->nodeId_ == nullptr && this->nodeName_ == nullptr && this->pageSize_ == nullptr
-        && this->presetName_ == nullptr; };
+        && this->presetName_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -93,6 +95,13 @@ namespace Models
     inline ListHoneypotPresetRequest& setPresetName(string presetName) { DARABONBA_PTR_SET_VALUE(presetName_, presetName) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListHoneypotPresetRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
@@ -111,6 +120,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The custom name of the honeypot template.
     shared_ptr<string> presetName_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(MachineRemark, machineRemark_);
       DARABONBA_PTR_TO_JSON(NextToken, nextToken_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(StatusList, statusList_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
     };
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(MachineRemark, machineRemark_);
       DARABONBA_PTR_FROM_JSON(NextToken, nextToken_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(StatusList, statusList_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
     };
@@ -47,7 +49,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->apiVersion_ == nullptr
         && this->currentPage_ == nullptr && this->isAliYunEcs_ == nullptr && this->machineRegion_ == nullptr && this->machineRemark_ == nullptr && this->nextToken_ == nullptr
-        && this->pageSize_ == nullptr && this->statusList_ == nullptr && this->uuid_ == nullptr; };
+        && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->statusList_ == nullptr && this->uuid_ == nullptr; };
     // apiVersion Field Functions 
     bool hasApiVersion() const { return this->apiVersion_ != nullptr;};
     void deleteApiVersion() { this->apiVersion_ = nullptr;};
@@ -97,6 +99,13 @@ namespace Models
     inline DescribeSnapshotsRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeSnapshotsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // statusList Field Functions 
     bool hasStatusList() const { return this->statusList_ != nullptr;};
     void deleteStatusList() { this->statusList_ = nullptr;};
@@ -140,6 +149,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The status of backup snapshots from which data can be restored. Valid values:
     // 
     // *   **COMPLETE**: complete

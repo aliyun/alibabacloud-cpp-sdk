@@ -66,11 +66,33 @@ namespace Models
 
 
   protected:
+    // The unique ID of the AccessKey.
+    // > You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain the AuthId.
+    // > -
+    // 
     // This parameter is required.
     shared_ptr<int64_t> authId_ {};
+    // The multi-cloud configuration information:
+    // - *AWS*: Specify the sqsQueueName and sqsRegion parameters.
+    // - *Tencent Cloud*: Specify the kafkaUserName, kafkaBootstrapServers, and kafkaTopic parameters.
+    // 
     // This parameter is required.
     shared_ptr<string> authInfo_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The cloud asset vendor. Valid values:
+    // 
+    // - **Tencent**: Tencent Cloud
+    // - **HUAWEICLOUD**: HUAWEI CLOUD
+    // - **Azure**: Azure
+    // - **AWS**: AWS
+    // - **VOLCENGINE**: Volcengine
+    // - **google**: Google Cloud
+    // - **CHAITIN**: Chaitin Tech
+    // - **FORTINET**: Fortinet
+    // - **THREATBOOK**: ThreatBook
+    // 
     // This parameter is required.
     shared_ptr<string> vendor_ {};
   };

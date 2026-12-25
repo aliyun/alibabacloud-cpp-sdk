@@ -15,9 +15,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const GetOpaPluginStatusRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ClusterIds, clusterIds_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, GetOpaPluginStatusRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClusterIds, clusterIds_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     GetOpaPluginStatusRequest() = default ;
     GetOpaPluginStatusRequest(const GetOpaPluginStatusRequest &) = default ;
@@ -30,7 +32,8 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->clusterIds_ == nullptr; };
+    virtual bool empty() const override { return this->clusterIds_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // clusterIds Field Functions 
     bool hasClusterIds() const { return this->clusterIds_ != nullptr;};
     void deleteClusterIds() { this->clusterIds_ = nullptr;};
@@ -40,12 +43,19 @@ namespace Models
     inline GetOpaPluginStatusRequest& setClusterIds(vector<string> && clusterIds) { DARABONBA_PTR_SET_RVALUE(clusterIds_, clusterIds) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline GetOpaPluginStatusRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The list of cluster IDs.
-    // > You can query this value by calling the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation.
+    // The list of cluster IDs. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query this value.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> clusterIds_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

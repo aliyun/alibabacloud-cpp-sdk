@@ -96,11 +96,11 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page in a paging query.
+      // The number of entries returned on the current page during paging in a paged query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paging query.
+      // The page number of the current page during paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of statistics entries returned on each page in a paging query.
+      // The number of statistics information entries returned on each page during paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of image repositories.
       shared_ptr<int32_t> totalCount_ {};
@@ -224,7 +224,7 @@ namespace Models
 
 
   protected:
-    // The number of added image repositories.
+    // The number of onboarded image repositories.
     shared_ptr<int32_t> addTargetCount_ {};
     // The total number of image repositories.
     shared_ptr<int32_t> allTargetCount_ {};

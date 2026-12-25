@@ -90,17 +90,16 @@ namespace Models
 
 
     protected:
-      // The type of the middleware, database, or web service. Valid values:
-      // 
-      // *   **system_service**: system service
-      // *   **software_library**: software library
-      // *   **docker_component**: container component
-      // *   **database**: database
-      // *   **web_container**: web container
-      // *   **jar**: JAR package
-      // *   **web_framework**: web framework
+      // The type of the middleware, database, or web service. Valid values:  
+      // - **system_service**: system service
+      // - **software_library**: software library
+      // - **docker_component**: container component
+      // - **database**: database
+      // - **web_container**: web container
+      // - **jar**: JAR package
+      // - **web_framework**: web framework
       shared_ptr<string> bizType_ {};
-      // The number of servers on which the middleware is run.
+      // The number of servers associated with the middleware.
       shared_ptr<int32_t> count_ {};
       // The name of the middleware.
       shared_ptr<string> name_ {};
@@ -164,13 +163,13 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page.
+      // The number of middleware Asset Fingerprints entries returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the returned page.
+      // The current page number during paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of entries returned per page.
+      // The number of middleware Asset Fingerprints entries returned on each page during paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of middleware Asset Fingerprints entries returned.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -204,9 +203,9 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<DescribePropertyScaItemResponseBody::PageInfo> pageInfo_ {};
-    // An array that consists of the information about middleware fingerprints.
+    // The middleware Asset Fingerprints entries.
     shared_ptr<vector<DescribePropertyScaItemResponseBody::PropertyItems>> propertyItems_ {};
-    // The ID of the request, which is used to locate and troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

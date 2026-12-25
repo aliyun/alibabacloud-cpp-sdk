@@ -57,14 +57,15 @@ namespace Models
 
 
   protected:
-    // The page number of the page to return. Default value: 1, which indicates that the first page is returned.
+    // Specifies the number of the page to return. Default value: 1.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of entries to return on each page when paging is used for a paged query.
+    // Specifies the maximum number of entries to return on each page during paging for a paged query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder, which is an Alibaba Cloud account. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

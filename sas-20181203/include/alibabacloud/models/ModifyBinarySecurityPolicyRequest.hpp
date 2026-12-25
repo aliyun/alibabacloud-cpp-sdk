@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(Policy, policy_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(Status, status_);
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(Policy, policy_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clusters_ == nullptr
-        && this->name_ == nullptr && this->policy_ == nullptr && this->remark_ == nullptr && this->resourceOwnerId_ == nullptr && this->sourceIp_ == nullptr
-        && this->status_ == nullptr; };
+        && this->name_ == nullptr && this->policy_ == nullptr && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->resourceOwnerId_ == nullptr
+        && this->sourceIp_ == nullptr && this->status_ == nullptr; };
     // clusters Field Functions 
     bool hasClusters() const { return this->clusters_ != nullptr;};
     void deleteClusters() { this->clusters_ = nullptr;};
@@ -72,6 +74,13 @@ namespace Models
     inline ModifyBinarySecurityPolicyRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyBinarySecurityPolicyRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // resourceOwnerId Field Functions 
     bool hasResourceOwnerId() const { return this->resourceOwnerId_ != nullptr;};
     void deleteResourceOwnerId() { this->resourceOwnerId_ = nullptr;};
@@ -98,23 +107,26 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusters_ {};
-    // The policy name.
+    // The policy name. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
     shared_ptr<string> name_ {};
     // The policy content in JSON format. Valid keys:
-    // - **policyMode**: The policy type. Default value: requireAttestor.
-    // - **requiredAttestors**: The required attestors.
+    // - **policyMode**: the policy type. Default value: requireAttestor.
+    // - **requiredAttestors**: the required attestors.
     // 
     // This parameter is required.
     shared_ptr<string> policy_ {};
-    // The remarks.
+    // The remark. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
     shared_ptr<string> remark_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The IP address of the access source.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
     // Settings to enable or disable the policy. Valid values:
     // 
-    // - **enabled**: Enables the mitigation policies.
-    // - **disabled**: Disables the mitigation policies.
+    // - **enabled**: enables the mitigation policies.
+    // - **disabled**: disables the mitigation policies.
+    // 
+    // This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
     shared_ptr<string> status_ {};
   };
 

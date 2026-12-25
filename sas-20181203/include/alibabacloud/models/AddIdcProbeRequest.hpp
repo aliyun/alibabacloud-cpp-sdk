@@ -133,14 +133,16 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> linuxPort_ {};
     // The unit of the scan interval. Valid values:
-    // - **day**: Day.
-    // - **hour**: Hour.
+    // - **day**: days
+    // - **hour**: hours
     // 
     // This parameter is required.
     shared_ptr<string> periodUnit_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The UUIDs of the servers. Separate multiple UUIDs with commas (,).
-    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
+    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs.
     // 
     // This parameter is required.
     shared_ptr<string> uuids_ {};

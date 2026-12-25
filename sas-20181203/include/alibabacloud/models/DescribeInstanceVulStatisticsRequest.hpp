@@ -13,10 +13,12 @@ namespace Models
   class DescribeInstanceVulStatisticsRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const DescribeInstanceVulStatisticsRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Types, types_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeInstanceVulStatisticsRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Types, types_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
     };
@@ -31,8 +33,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->types_ == nullptr
-        && this->uuid_ == nullptr; };
+    virtual bool empty() const override { return this->resourceDirectoryAccountId_ == nullptr
+        && this->types_ == nullptr && this->uuid_ == nullptr; };
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeInstanceVulStatisticsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // types Field Functions 
     bool hasTypes() const { return this->types_ != nullptr;};
     void deleteTypes() { this->types_ = nullptr;};
@@ -48,16 +57,17 @@ namespace Models
 
 
   protected:
-    // The vulnerability types for serverless assets. Valid values:
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The vulnerability types of serverless assets. Valid values:
     // 
     // - **sca**: middleware vulnerabilities
     // 
     // - **app**: scanner vulnerabilities
     // 
-    // >Serverless assets currently support only application vulnerability scanning.
+    // > Serverless assets support only application vulnerability scanning.
     shared_ptr<string> types_ {};
-    // The UUID of the asset instance to query.
-    // >You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+    // The UUID of the asset instance that you want to query.
+    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> uuid_ {};

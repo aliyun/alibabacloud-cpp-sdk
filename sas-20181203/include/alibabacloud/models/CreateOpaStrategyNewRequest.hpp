@@ -118,20 +118,21 @@ namespace Models
 
 
     protected:
-      // The instance ID of the policy in the cluster.
+      // The policy instance ID in the cluster.
       // 
-      // >Notice: This parameter is not required when creating a policy.</notice>
+      // >Notice: This parameter is not required when you create a policy.</notice>
       shared_ptr<string> ackPolicyInstanceId_ {};
       // Specifies whether all namespaces are included. Valid values:
       // 
-      // - **1**: Yes.
-      // - **0**: No.
+      // - **1**: yes
+      // - **0**: no
       shared_ptr<int32_t> allNamespace_ {};
-      // The ID of the cluster included in the policy. You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
+      // The ID of the cluster included in the policy.
+      // > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
       shared_ptr<string> clusterId_ {};
       // The list of namespaces.
       // 
-      // >Notice: This parameter takes effect only when AllNamespace is set to 0.</notice>
+      // >Notice: This parameter is valid only when AllNamespace is set to 0.</notice>
       shared_ptr<vector<string>> namespaceList_ {};
     };
 
@@ -205,7 +206,7 @@ namespace Models
       protected:
         // The name of the ACR namespace. If only the namespace is specified, the scope covers existing and future repositories in the namespace.
         shared_ptr<string> namespace_ {};
-        // The domain name of the repository in the image pull address, which can include a port. Use the domain name that is actually used when the image is pulled.
+        // The repository domain name in the image pull address, which can include a port. Use the domain name used when the image is actually pulled.
         shared_ptr<string> registry_ {};
         // The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.
         shared_ptr<string> repository_ {};
@@ -260,7 +261,7 @@ namespace Models
       protected:
         // The name of the ACR namespace. If only the namespace is specified, the scope covers existing and future repositories in the namespace.
         shared_ptr<string> namespace_ {};
-        // The domain name of the repository in the image pull address, which can include a port. Use the domain name that is actually used when the image is pulled.
+        // The repository domain name in the image pull address, which can include a port. Use the domain name used when the image is actually pulled.
         shared_ptr<string> registry_ {};
         // The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.
         shared_ptr<string> repository_ {};
@@ -287,9 +288,9 @@ namespace Models
 
 
     protected:
-      // The list of excluded sources. If an image matches both an included source and an excluded source, the exclusion takes precedence.
+      // The list of excluded sources. If an image matches both an included item and an excluded item, the exclusion takes precedence.
       shared_ptr<vector<RegistryScope::Exclude>> exclude_ {};
-      // The list of sources included in the check. If this parameter is left empty, all sources are included.
+      // The list of sources included in the check. If left empty, all sources are included.
       shared_ptr<vector<RegistryScope::Include>> include_ {};
     };
 
@@ -382,8 +383,8 @@ namespace Models
 
         protected:
           // The ID of the vulnerability type. Valid values:
-          // - **cve**: System vulnerability.
-          // - **app**: Application vulnerability.
+          // - **cve**: system vulnerability
+          // - **app**: application vulnerability
           shared_ptr<string> id_ {};
           // The name of the vulnerability type. Valid values:
           // - **System vulnerability**
@@ -429,9 +430,11 @@ namespace Models
 
 
         protected:
-          // The vulnerability ID. You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
+          // The vulnerability ID.
+          // > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
           shared_ptr<string> id_ {};
-          // The vulnerability name. You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
+          // The vulnerability name.
+          // > You can call the [DescribeVulListPage](https://help.aliyun.com/document_detail/471928.html) operation to query this value.
           shared_ptr<string> name_ {};
         };
 
@@ -532,9 +535,11 @@ namespace Models
 
 
         protected:
-          // The ID of the sensitive file type. You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
+          // The ID of the sensitive file type.
+          // > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
           shared_ptr<string> id_ {};
-          // The name of the sensitive file type. You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
+          // The name of the sensitive file type.
+          // > You can call the [GetSensitiveDefineRuleConfig](~~GetSensitiveDefineRuleConfig~~) operation to query this value.
           shared_ptr<string> name_ {};
         };
 
@@ -624,9 +629,11 @@ namespace Models
 
 
         protected:
-          // The ID of the malicious sample. You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
+          // The ID of the malicious sample.
+          // > You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
           shared_ptr<string> id_ {};
-          // The name of the malicious sample. You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
+          // The name of the malicious sample.
+          // > You can call the [DescribeMatchedMaliciousNames](~~DescribeMatchedMaliciousNames~~) operation to query this value.
           shared_ptr<string> name_ {};
         };
 
@@ -716,9 +723,11 @@ namespace Models
 
 
         protected:
-          // The ID of the risky image build command type. You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
+          // The ID of the risky image build command type.
+          // > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
           shared_ptr<string> id_ {};
-          // The name of the risky image build command type. You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
+          // The name of the risky image build command type.
+          // > You can call the [ListImageBuildRiskItem](~~ListImageBuildRiskItem~~) operation to query this value.
           shared_ptr<string> name_ {};
         };
 
@@ -808,9 +817,11 @@ namespace Models
 
 
         protected:
-          // The ID of the baseline check item. You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (ItemKey).
+          // The ID of the baseline check item.
+          // > You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (ItemKey).
           shared_ptr<string> id_ {};
-          // The name of the baseline check item. You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (Alias).
+          // The name of the baseline check item.
+          // > You can call the [GetOpaClusterBaseLineList](https://help.aliyun.com/document_detail/2539883.html) operation to query this value (Alias).
           shared_ptr<string> name_ {};
         };
 
@@ -897,7 +908,7 @@ namespace Models
       shared_ptr<AlarmDetail::MaliciousFile> maliciousFile_ {};
       // The sensitive file information.
       shared_ptr<AlarmDetail::SensitiveFile> sensitiveFile_ {};
-      // The vulnerability information.
+      // The vulnerability item information.
       shared_ptr<AlarmDetail::Vul> vul_ {};
     };
 
@@ -1045,31 +1056,35 @@ namespace Models
     shared_ptr<vector<string>> imageName_ {};
     // The list of container labels.
     shared_ptr<vector<string>> label_ {};
-    // Specifies whether the policy applies to malicious images from the Internet. Valid values:
+    // Specifies whether the policy supports malicious images from the Internet. Valid values:
     // 
     // - **true**: Supported.
     // - **false**: Not supported.
     shared_ptr<bool> maliciousImage_ {};
-    // The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.
+    // The list of sources included in the check. If left empty, all sources are included. Limits the ACR image sources to which the rule applies. If omitted, no filtering by source is performed.
     shared_ptr<CreateOpaStrategyNewRequest::RegistryScope> registryScope_ {};
+    // The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The action to perform when the policy is matched. Valid values:
     // 
-    // - **1**: Alert.
-    // - **2**: Block.
-    // - **3**: Allow.
+    // - **1**: alert
+    // - **2**: block
+    // - **3**: allow
     shared_ptr<int32_t> ruleAction_ {};
     // The list of policy scopes.
     shared_ptr<vector<CreateOpaStrategyNewRequest::Scopes>> scopes_ {};
-    // The policy ID. You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+    // The policy ID.
+    // > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
     // 
-    // <notice>This parameter is ignored when creating a policy.</notice>
+    // >Notice: This parameter is invalid when you create a policy.</notice>
     shared_ptr<int64_t> strategyId_ {};
     // The policy name.
     shared_ptr<string> strategyName_ {};
-    // The policy template ID. You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+    // The policy template ID.
+    // > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
     shared_ptr<int64_t> strategyTemplateId_ {};
-    // Specifies whether the policy applies to unscanned images. Valid values:
+    // Specifies whether the policy supports unscanned images. Valid values:
     // 
     // - **true**: Supported.
     // - **false**: Not supported.

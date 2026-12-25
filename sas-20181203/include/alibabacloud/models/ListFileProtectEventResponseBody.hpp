@@ -81,9 +81,9 @@ namespace Models
 
 
     protected:
-      // The number of the page to return in a paged query.
+      // The page number of the current page in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries returned per page in a paged query.
+      // The maximum number of entries returned on each page in a paged query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -286,9 +286,9 @@ namespace Models
       shared_ptr<int32_t> alertLevel_ {};
       // The command line of the event.
       shared_ptr<string> cmdLine_ {};
-      // The file path on which the process operated.
+      // The path of the file on which the process performed the operation.
       shared_ptr<string> filePath_ {};
-      // The time when the event was handled. This value is a UNIX timestamp in milliseconds.
+      // The time when the event was handled. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> handleTime_ {};
       // The event ID.
       shared_ptr<int64_t> id_ {};
@@ -296,9 +296,9 @@ namespace Models
       shared_ptr<string> instanceName_ {};
       // The public IP address of the server.
       shared_ptr<string> internetIp_ {};
-      // The private IP address of the asset.
+      // The private IP address of the current asset.
       shared_ptr<string> intranetIp_ {};
-      // The most recent time when the event occurred. This value is a UNIX timestamp in milliseconds.
+      // The time when the event last occurred. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> latestTime_ {};
       // The operation performed by the process on the file.
       shared_ptr<string> operation_ {};
@@ -309,11 +309,11 @@ namespace Models
       shared_ptr<string> platform_ {};
       // The process path.
       shared_ptr<string> procPath_ {};
-      // The process permission.
+      // The process permissions.
       shared_ptr<string> procPermission_ {};
       // The process ID of the event.
       shared_ptr<string> processId_ {};
-      // The remarks.
+      // The remark.
       shared_ptr<string> remark_ {};
       // The rule name.
       shared_ptr<string> ruleName_ {};
@@ -358,9 +358,9 @@ namespace Models
   protected:
     // The list of events.
     shared_ptr<vector<ListFileProtectEventResponseBody::EventList>> eventList_ {};
-    // The pagination information of the query result.
+    // The pagination information of the query results.
     shared_ptr<ListFileProtectEventResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

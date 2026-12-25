@@ -51,11 +51,13 @@ namespace Models
 
 
   protected:
-    // The IDs of the container clusters.
+    // The list of container cluster IDs.
     // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query this value.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> clusterIds_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

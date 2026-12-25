@@ -14,9 +14,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const DescribeWarningExportInfoRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ExportId, exportId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeWarningExportInfoRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ExportId, exportId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     DescribeWarningExportInfoRequest() = default ;
     DescribeWarningExportInfoRequest(const DescribeWarningExportInfoRequest &) = default ;
@@ -29,7 +31,8 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->exportId_ == nullptr; };
+    virtual bool empty() const override { return this->exportId_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // exportId Field Functions 
     bool hasExportId() const { return this->exportId_ != nullptr;};
     void deleteExportId() { this->exportId_ = nullptr;};
@@ -37,13 +40,20 @@ namespace Models
     inline DescribeWarningExportInfoRequest& setExportId(int64_t exportId) { DARABONBA_PTR_SET_VALUE(exportId_, exportId) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeWarningExportInfoRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The ID of the export task.
-    // 
-    // >  You can can call the [ExportWarning](~~ExportWarning~~) operation to query the IDs of export tasks.
+    // > The **ExportWarning** operation is deprecated. Call the [ExportRecord](~~ExportRecord~~) operation, set **ExportType** to **exportHcWarning** (system baseline risk list) to initiate the export, and use the returned **Id** as the value for this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> exportId_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(LogicalExp, logicalExp_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Scanned, scanned_);
       DARABONBA_PTR_TO_JSON(SortField, sortField_);
       DARABONBA_PTR_TO_JSON(SortOrder, sortOrder_);
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(LogicalExp, logicalExp_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Scanned, scanned_);
       DARABONBA_PTR_FROM_JSON(SortField, sortField_);
       DARABONBA_PTR_FROM_JSON(SortOrder, sortOrder_);
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->criteria_ == nullptr
-        && this->currentPage_ == nullptr && this->logicalExp_ == nullptr && this->pageSize_ == nullptr && this->scanned_ == nullptr && this->sortField_ == nullptr
-        && this->sortOrder_ == nullptr; };
+        && this->currentPage_ == nullptr && this->logicalExp_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->scanned_ == nullptr
+        && this->sortField_ == nullptr && this->sortOrder_ == nullptr; };
     // criteria Field Functions 
     bool hasCriteria() const { return this->criteria_ != nullptr;};
     void deleteCriteria() { this->criteria_ = nullptr;};
@@ -72,6 +74,13 @@ namespace Models
     inline DescribeImageInstancesRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeImageInstancesRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // scanned Field Functions 
     bool hasScanned() const { return this->scanned_ != nullptr;};
     void deleteScanned() { this->scanned_ = nullptr;};
@@ -95,29 +104,33 @@ namespace Models
 
   protected:
     // Sets the conditions for searching assets. This parameter is in JSON format and includes the following fields:
-    // - **name**: The search field.
-    // - **value**: The value of the search field.
-    // - **logicalExp**: The logical relationship between multiple values of the search field. Valid values:
-    //     - **OR**: The logical relationship between multiple values is OR.
-    //     - **AND**: The logical relationship between multiple values is AND.
+    // - **name**: The search item.
+    // - **value**: The value of the search item.
+    // - **logicalExp**: The logical relationship among multiple search item values. Valid values:
+    //     - **OR**: Indicates an **OR** logical relationship among multiple search item values.
+    //     - **AND**: Indicates an **AND** logical relationship among multiple search item values.
     // > You can call the [DescribeImageCriteria](~~DescribeImageCriteria~~) operation to query the supported search conditions.
     shared_ptr<string> criteria_ {};
     // The page number of the page to return. Pages start from page **1**. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // Sets the logical relationship between multiple search conditions. Valid values:
+    // Sets the logical relationship among multiple search conditions. Valid values:
     // 
-    // - **OR**: The logical relationship between multiple search conditions is OR.
-    // - **AND**: The logical relationship between multiple search conditions is AND.
+    // - **OR**: Indicates an **OR** logical relationship among multiple search conditions.
+    // - **AND**: Indicates an **AND** logical relationship among multiple search conditions.
     shared_ptr<string> logicalExp_ {};
-    // The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave this parameter empty.
+    // The maximum number of entries to return on each page in a paged query. The default paging size is 20 entries. If this parameter is left empty, 20 entries are returned by default.
+    // > Do not leave PageSize empty.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // Specifies whether the image has been scanned. Valid values:
-    // - **true**: Scanned.
-    // - **false**: Not scanned.
+    // - **true**: Processed.
+    // - **false**: Not processed.
     shared_ptr<bool> scanned_ {};
     // The sort field. Valid values: ALARM_COUNT, VUL_COUNT, HC_COUNT, and LAST_SUCCESSFUL_SCAN_TIME. If this parameter is not specified, the images are sorted in descending order of update time.
     shared_ptr<string> sortField_ {};
-    // The sort order. Valid values: ASC and DESC. This parameter must be specified together with SortField. If SortField is specified and this parameter is not, the default value is DESC.
+    // The sort order. Valid values: ASC and DESC. This parameter must be passed together with SortField. If SortField is specified, the default value is DESC.
     shared_ptr<string> sortOrder_ {};
   };
 

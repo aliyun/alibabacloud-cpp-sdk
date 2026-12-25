@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(IpSegments, ipSegments_);
       DARABONBA_PTR_TO_JSON(LinuxPort, linuxPort_);
       DARABONBA_PTR_TO_JSON(PeriodUnit, periodUnit_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(Uuids, uuids_);
       DARABONBA_PTR_TO_JSON(WinPort, winPort_);
@@ -30,6 +31,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(IpSegments, ipSegments_);
       DARABONBA_PTR_FROM_JSON(LinuxPort, linuxPort_);
       DARABONBA_PTR_FROM_JSON(PeriodUnit, periodUnit_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(Uuids, uuids_);
       DARABONBA_PTR_FROM_JSON(WinPort, winPort_);
@@ -47,7 +49,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->idcName_ == nullptr
         && this->idcRegion_ == nullptr && this->intervalPeriod_ == nullptr && this->ipSegments_ == nullptr && this->linuxPort_ == nullptr && this->periodUnit_ == nullptr
-        && this->status_ == nullptr && this->uuids_ == nullptr && this->winPort_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->status_ == nullptr && this->uuids_ == nullptr && this->winPort_ == nullptr; };
     // idcName Field Functions 
     bool hasIdcName() const { return this->idcName_ != nullptr;};
     void deleteIdcName() { this->idcName_ = nullptr;};
@@ -90,6 +92,13 @@ namespace Models
     inline ModifyIdcProbeRequest& setPeriodUnit(string periodUnit) { DARABONBA_PTR_SET_VALUE(periodUnit_, periodUnit) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyIdcProbeRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // status Field Functions 
     bool hasStatus() const { return this->status_ != nullptr;};
     void deleteStatus() { this->status_ = nullptr;};
@@ -112,31 +121,28 @@ namespace Models
 
 
   protected:
-    // The name of the data center.
+    // The name of the IDC data center.
     shared_ptr<string> idcName_ {};
-    // The region ID of the data center.
+    // The region.
     shared_ptr<string> idcRegion_ {};
     // The scan interval.
     shared_ptr<int32_t> intervalPeriod_ {};
-    // The settings of the CIDR block.
+    // The CIDR block settings.
     shared_ptr<string> ipSegments_ {};
     // The Linux port.
     shared_ptr<string> linuxPort_ {};
     // The unit of the scan interval. Valid values:
-    // 
-    // - **day**
-    // 
-    // - **hour**
+    // - **day**: days.
+    // - **hour**: hours.
     shared_ptr<string> periodUnit_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The usage status. Valid values:
     // 
     // - **0**: enabled.
-    // 
     // - **1**: disabled.
     shared_ptr<int32_t> status_ {};
-    // The UUID of the server. Separate multiple UUIDs with commas (,).
-    // 
-    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUID.
+    // The UUIDs of the servers. Separate multiple UUIDs with commas.
+    // > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> uuids_ {};

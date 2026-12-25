@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(BlockIp, blockIp_);
       DARABONBA_PTR_TO_JSON(Bound, bound_);
       DARABONBA_PTR_TO_JSON(ExpireTime, expireTime_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_TO_JSON(Uuids, uuids_);
     };
@@ -23,6 +24,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(BlockIp, blockIp_);
       DARABONBA_PTR_FROM_JSON(Bound, bound_);
       DARABONBA_PTR_FROM_JSON(ExpireTime, expireTime_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_FROM_JSON(Uuids, uuids_);
     };
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->blockIp_ == nullptr
-        && this->bound_ == nullptr && this->expireTime_ == nullptr && this->resourceOwnerId_ == nullptr && this->uuids_ == nullptr; };
+        && this->bound_ == nullptr && this->expireTime_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->resourceOwnerId_ == nullptr && this->uuids_ == nullptr; };
     // blockIp Field Functions 
     bool hasBlockIp() const { return this->blockIp_ != nullptr;};
     void deleteBlockIp() { this->blockIp_ = nullptr;};
@@ -58,6 +60,13 @@ namespace Models
     void deleteExpireTime() { this->expireTime_ = nullptr;};
     inline int64_t getExpireTime() const { DARABONBA_PTR_GET_DEFAULT(expireTime_, 0L) };
     inline ModifyCustomBlockRecordRequest& setExpireTime(int64_t expireTime) { DARABONBA_PTR_SET_VALUE(expireTime_, expireTime) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyCustomBlockRecordRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // resourceOwnerId Field Functions 
@@ -89,6 +98,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> expireTime_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The list of servers.
     // 

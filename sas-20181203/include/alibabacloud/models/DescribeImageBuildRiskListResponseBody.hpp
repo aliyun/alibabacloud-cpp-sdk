@@ -106,12 +106,12 @@ namespace Models
 
 
       protected:
-        // The page number of the current page when paging is used. Default value: **1**.
+        // The page number of the current page in paging. Default value: **1**.
         shared_ptr<int32_t> currentPage_ {};
-        // The maximum number of entries per page when paging is used. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-        // > Do not leave PageSize empty.
+        // The maximum number of entries to return on each page in paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+        // > Specify a value for PageSize.
         shared_ptr<int32_t> pageSize_ {};
-        // The total number of entries returned.
+        // The total number of entries.
         shared_ptr<int32_t> totalCount_ {};
       };
 
@@ -221,23 +221,20 @@ namespace Models
         shared_ptr<int32_t> count_ {};
         // The timestamp of the first scan. Unit: milliseconds.
         shared_ptr<int64_t> firstScanTime_ {};
-        // The timestamp of the most recent scan. Unit: milliseconds.
+        // The timestamp of the latest scan. Unit: milliseconds.
         shared_ptr<int64_t> lastScanTime_ {};
         // The key of the build risk rule category.
         shared_ptr<string> riskClass_ {};
-        // The category name of the build risk rule.
+        // The name of the build risk rule category.
         shared_ptr<string> riskClassName_ {};
-        // The key of the build risk rule. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the value of **RiskKey**.
+        // The key of the build risk rule. You can obtain the **RiskKey** by calling the [DescribeImageBuildRiskList](~~~~) operation.
         shared_ptr<string> riskKey_ {};
         // The name of the build risk rule.
         shared_ptr<string> riskKeyName_ {};
         // The risk level. Valid values:
-        // 
-        // - **high**: High.
-        // 
-        // - **medium**: Medium.
-        // 
-        // - **low**: Low.
+        // - **high**: High risk.
+        // - **medium**: Medium risk.
+        // - **low**: Low risk.
         shared_ptr<string> riskLevel_ {};
         // The number of unprocessed images.
         shared_ptr<int32_t> unprocessedNum_ {};
@@ -266,7 +263,7 @@ namespace Models
     protected:
       // The summary list of build risks.
       shared_ptr<vector<Data::List>> list_ {};
-      // The paging parameters.
+      // The paged query parameters.
       shared_ptr<Data::PageInfo> pageInfo_ {};
     };
 
@@ -310,17 +307,17 @@ namespace Models
 
 
   protected:
-    // The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
+    // The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<DescribeImageBuildRiskListResponseBody::Data> data_ {};
-    // The detailed information about the error code.
+    // The error message.
     shared_ptr<string> message_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
-    // - **true**: The call was successful.
-    // - **false**: The call failed.
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

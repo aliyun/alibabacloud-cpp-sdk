@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InstanceName, instanceName_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(QueryType, queryType_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(UniRegionId, uniRegionId_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeUniBackupDatabaseRequest& obj) { 
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(InstanceName, instanceName_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(QueryType, queryType_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(UniRegionId, uniRegionId_);
     };
     DescribeUniBackupDatabaseRequest() = default ;
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->databaseType_ == nullptr && this->instanceName_ == nullptr && this->pageSize_ == nullptr && this->queryType_ == nullptr && this->uniRegionId_ == nullptr; };
+        && this->databaseType_ == nullptr && this->instanceName_ == nullptr && this->pageSize_ == nullptr && this->queryType_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->uniRegionId_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -76,6 +79,13 @@ namespace Models
     inline DescribeUniBackupDatabaseRequest& setQueryType(string queryType) { DARABONBA_PTR_SET_VALUE(queryType_, queryType) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeUniBackupDatabaseRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // uniRegionId Field Functions 
     bool hasUniRegionId() const { return this->uniRegionId_ != nullptr;};
     void deleteUniRegionId() { this->uniRegionId_ = nullptr;};
@@ -84,24 +94,25 @@ namespace Models
 
 
   protected:
-    // The page number of the page to return. Default value: **1**, which indicates the first page.
+    // The page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The type of the database. Valid values:
+    // The database type. Valid values:
     // 
     // - **MYSQL**
     // - **MSSQL**
-    // - **Oracle**.
+    // - **Oracle**
     shared_ptr<string> databaseType_ {};
     // The name of the ECS instance.
     shared_ptr<string> instanceName_ {};
-    // The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page by default.
-    // > Do not leave PageSize empty.
+    // The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+    // > Specify a value for this parameter.
     shared_ptr<int32_t> pageSize_ {};
-    // The query type for the database. Valid values:
+    // The database query type. Valid values:
     // 
-    // - **create**: create
-    // - **restore**: restore.
+    // - **create**: creation
+    // - **restore**: restoration
     shared_ptr<string> queryType_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The region ID of the database server.
     shared_ptr<string> uniRegionId_ {};
   };

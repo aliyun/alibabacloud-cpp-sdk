@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RepoInstanceId, repoInstanceId_);
       DARABONBA_PTR_TO_JSON(RepoName, repoName_);
       DARABONBA_PTR_TO_JSON(RepoNamespace, repoNamespace_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RiskLevel, riskLevel_);
       DARABONBA_PTR_TO_JSON(ScanRange, scanRangeShrink_);
       DARABONBA_PTR_TO_JSON(SensitiveFileKey, sensitiveFileKey_);
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RepoInstanceId, repoInstanceId_);
       DARABONBA_PTR_FROM_JSON(RepoName, repoName_);
       DARABONBA_PTR_FROM_JSON(RepoNamespace, repoNamespace_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RiskLevel, riskLevel_);
       DARABONBA_PTR_FROM_JSON(ScanRange, scanRangeShrink_);
       DARABONBA_PTR_FROM_JSON(SensitiveFileKey, sensitiveFileKey_);
@@ -51,7 +53,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
         && this->imageDigest_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->repoInstanceId_ == nullptr && this->repoName_ == nullptr
-        && this->repoNamespace_ == nullptr && this->riskLevel_ == nullptr && this->scanRangeShrink_ == nullptr && this->sensitiveFileKey_ == nullptr && this->status_ == nullptr; };
+        && this->repoNamespace_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->riskLevel_ == nullptr && this->scanRangeShrink_ == nullptr && this->sensitiveFileKey_ == nullptr
+        && this->status_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -101,6 +104,13 @@ namespace Models
     inline DescribeImageListBySensitiveFileShrinkRequest& setRepoNamespace(string repoNamespace) { DARABONBA_PTR_SET_VALUE(repoNamespace_, repoNamespace) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeImageListBySensitiveFileShrinkRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // riskLevel Field Functions 
     bool hasRiskLevel() const { return this->riskLevel_ != nullptr;};
     void deleteRiskLevel() { this->riskLevel_ = nullptr;};
@@ -130,17 +140,17 @@ namespace Models
 
 
   protected:
-    // The page number of the returned page. Pages start from 1. Default value: 1.
+    // The page number of the current page. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
     // The image digest.
     // > Fuzzy match is supported.
     shared_ptr<string> imageDigest_ {};
-    // The language of the request and response. Default value: **zh**. Valid values:
+    // The language type of the request and response. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page during paging in a paged query. Default value: 20.
+    // During a paging query, the maximum number of entries to return on each page. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
     // The ID of the container image instance.
     // > You can call the [ListRepository](https://help.aliyun.com/document_detail/451339.html) operation of Container Registry to obtain the container image instance ID from the **InstanceId** response parameter.
@@ -151,18 +161,19 @@ namespace Models
     // The name of the namespace of the image repository.
     // > Fuzzy match is supported.
     shared_ptr<string> repoNamespace_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The risk level of the file. Separate multiple risk levels with commas (,). Valid values:
     // 
-    // - **high**: High.
-    // - **medium**: Medium.
-    // - **low**: Low.
+    // - **high**: high
+    // - **medium**: medium
+    // - **low**: low
     shared_ptr<string> riskLevel_ {};
     // The scan scope. Valid values:
     // 
-    // - **image**: Images.
-    // - **container**: Containers.
+    // - **image**: image
+    // - **container**: container
     shared_ptr<string> scanRangeShrink_ {};
-    // The alert type for sensitive files. Valid values:
+    // The alerting type of the sensitive file. Valid values:
     // 
     // - **npm_token**: NPM access token
     // - **ftp_cfg**: FTP configuration
@@ -181,7 +192,7 @@ namespace Models
     // - **esmtp_cfg**: ESMTP mail server configuration
     // - **docker_registry_cfg**: Docker image repository configuration
     // - **pem**: PEM
-    // - **common_cred**: Common credential
+    // - **common_cred**: common credential
     // - **sftp_cfg**: SFTP connection configuration
     // - **grafana_token**: Grafana token
     // - **slack_token**: Slack token
@@ -195,22 +206,22 @@ namespace Models
     // - **openssh_private_key**: OpenSSH private key
     // - **square_oauth**: Square OAuth credential
     // - **typeform_token**: Typeform token
-    // - **common_database_cfg**: Common database connection configuration
+    // - **common_database_cfg**: common database connection configuration
     // - **wordpress_database_cfg**: WordPress database configuration
     // - **googlecloud_api_key**: Google Cloud API key
     // - **vscode_sftp**: VSCode SFTP configuration
     // - **apache_htpasswd**: Apache htpasswd
     // - **planetscale_token**: PlanetScale token
     // - **contentful_preview_token**: Contentful preview token
-    // - **php_database_cfg**: PHP application database password
+    // - **php_database_cfg**: PHP application program database password
     // - **atom_remote_sync**: Atom remote synchronization configuration
     // - **aws_session_token**: AWS session token
     // - **atom_sftp_cfg**: Atom SFTP configuration
     // - **asana_client_private_key**: Asana project management platform client key
-    // - **tencentcloud_ak**: SecretId of other cloud providers
+    // - **tencentcloud_ak**: SecretId of another cloud provider
     // - **rsa_private_key**: RSA private key
     // - **github_personal_token**: GitHub personal access token
-    // - **pgp**: PGP encrypt file
+    // - **pgp**: PGP ciphertext file
     // - **stripe_skpk**: Stripe secret key
     // - **square_token**: Square access token
     // - **rails_carrierwave**: Rails Carrierwave file upload credential
@@ -226,7 +237,7 @@ namespace Models
     // - **microsoft_sdf**: Microsoft SQL CE database
     // - **kubernetes_dashboard_cred**: Kubernetes Dashboard user credential
     // - **atlassian_token**: Atlassian token
-    // - **rdp**: Remote Desktop Protocol (RDP) connection
+    // - **rdp**: remote desktop connection RDP
     // - **mailgun_key**: Mailgun webhook signing key
     // - **mailchimp_api_key**: Mailchimp API key
     // - **netrc_cfg**: .netrc configuration file
@@ -252,10 +263,10 @@ namespace Models
     // - **hashicorp_vault_token**: HashiCorp Vault token
     // - **pgp_private_key**: PGP private key
     // - **sshpasswd**: SSH password
-    // - **huaweicloud_ak**: Secret Access Key of other cloud providers
+    // - **huaweicloud_ak**: secret access key of another cloud provider
     // - **aws_s3cmd**: AWS S3cmd configuration
     // - **php_config**: PHP configuration
-    // - **common_private_key**: Common private key type
+    // - **common_private_key**: common private key type
     // - **microsoft_mdf**: Microsoft SQL database
     // - **mediawiki_cfg**: MediaWiki configuration
     // - **jenkins_cred**: Jenkins credential
@@ -274,14 +285,14 @@ namespace Models
     // - **rails_app_token**: Rails app token
     // - **git_cred**: Git user credential
     // - **newrelic_api_key**: New Relic user API key
-    // - **github_hub**: Hub configuration that stores GitHub tokens
+    // - **github_hub**: hub configuration that stores GitHub tokens
     // - **rubygem**: RubyGems token
-    // > This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code -101.
+    // > This parameter is required. If it is not specified, the API returns HTTP 400 and the fault code -101.
     shared_ptr<string> sensitiveFileKey_ {};
     // The status of the sensitive file. Valid values:
-    // - **0**: Unhandled.
-    // - **1**: Ignored.
-    // - **2**: False positive.
+    // - **0**: unhandled
+    // - **1**: ignored
+    // - **2**: false positive
     shared_ptr<string> status_ {};
   };
 

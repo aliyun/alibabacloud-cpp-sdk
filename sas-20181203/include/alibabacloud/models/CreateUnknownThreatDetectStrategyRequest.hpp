@@ -86,12 +86,14 @@ namespace Models
   protected:
     // The asset selection identifier.
     shared_ptr<string> assetSelectionType_ {};
-    // The number of days to learn after the model is initially created.
+    // The number of days to continue learning after the model is initially created.
     shared_ptr<int32_t> durationDaysAfterInit_ {};
     // The number of days without new processes before the model stops.
     shared_ptr<int32_t> durationDaysAfterStop_ {};
-    // The policy name.
+    // The Policy Name.
     shared_ptr<string> name_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The whitelist mode. Valid values:
     // 

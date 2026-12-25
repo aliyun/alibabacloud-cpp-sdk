@@ -90,13 +90,13 @@ namespace Models
 
 
     protected:
-      // The number of databases on the current page.
+      // The number of databases returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paging query.
+      // The current page number in a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of databases per page in a paging query.
+      // The number of databases returned per page in a paging query.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of databases.
+      // The total number of databases returned.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -212,37 +212,37 @@ namespace Models
 
     protected:
       // The status of the database client agent. Valid values:
-      // - **UNKNOWN**: unknown.
-      // - **INSTALLED**: installed.
-      // - **INSTALL_FAILED**: installation failed.
-      // - **UNINSTALL_FAILED**: uninstallation failed.
+      // - **UNKNOWN**: unknown
+      // - **INSTALLED**: installed
+      // - **INSTALL_FAILED**: installation failed
+      // - **UNINSTALL_FAILED**: uninstallation failed
       shared_ptr<string> agentStatus_ {};
-      // The method used to create the database. Valid values:
-      // - **HBR**: Cloud Backup.
-      // - **AEGIS**: Security Center.
+      // The product that created the database. Valid values:
+      // - **HBR**: Cloud Backup
+      // - **AEGIS**: Security Center
       shared_ptr<string> createdByProduct_ {};
-      // The name of the database.
+      // The database name.
       shared_ptr<string> databaseName_ {};
-      // The type of the database. Valid values:
+      // The database type. Valid values:
       // 
       // - **MYSQL**
       // - **MSSQL**
-      // - **Oracle**.
+      // - **Oracle**
       shared_ptr<string> databaseType_ {};
-      // The version of the database.
+      // The database version.
       shared_ptr<string> databaseVersion_ {};
       // The instance ID of the server.
       shared_ptr<string> instanceId_ {};
       // The name of the instance to which the database belongs.
       shared_ptr<string> instanceName_ {};
-      // The unique identifier of the database backup client on the server.
+      // The UUID of the database backup client on the server.
       shared_ptr<string> instanceUuid_ {};
       // The ID of the anti-ransomware backup policy for the database.
       shared_ptr<int64_t> policyId_ {};
-      // The instance status of the ECS instance. Valid values:
+      // The ECS instance status. Valid values:
       // 
-      // - **Stopped**: stopped.
-      // - **Running**: running.
+      // - **Stopped**: stopped
+      // - **Running**: running
       shared_ptr<string> status_ {};
     };
 
@@ -274,11 +274,11 @@ namespace Models
 
 
   protected:
-    // The list of database details.
+    // The list of databases.
     shared_ptr<vector<DescribeUniBackupDatabaseResponseBody::DatabaseList>> databaseList_ {};
     // The pagination information.
     shared_ptr<DescribeUniBackupDatabaseResponseBody::PageInfo> pageInfo_ {};
-    // The request ID. Alibaba Cloud generates a unique identifier for each request. You can use the request ID to troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

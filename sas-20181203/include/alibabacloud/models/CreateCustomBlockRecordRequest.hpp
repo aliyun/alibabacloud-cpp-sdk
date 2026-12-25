@@ -84,25 +84,25 @@ namespace Models
 
 
   protected:
-    // The IP address to block. Traffic from this IP address to the server is blocked.
+    // The single IP address to block. Traffic from this IP address to the server is blocked.
     // 
     // This parameter is required.
     shared_ptr<string> blockIp_ {};
-    // The direction of traffic to block between the custom IP address and the server.
-    // 
-    // Valid values:
-    // - **in**: inbound
-    // - **out**: outbound
+    // The direction of traffic to block between the custom IP address and the server. Valid values:
+    // - **in**: inbound traffic.
+    // - **out**: outbound traffic.
     // 
     // This parameter is required.
     shared_ptr<string> bound_ {};
-    // The expiration time of the policy. This value is a UNIX timestamp in milliseconds.
+    // The expiration time of the policy. The value is a UNIX timestamp in milliseconds.
     // 
     // This parameter is required.
     shared_ptr<int64_t> expireTime_ {};
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The UUIDs of the asset instances. Separate multiple UUIDs with commas (,). You can call DescribeCloudCenterInstances to obtain the UUIDs of asset instances.
+    // The list of UUIDs of the asset instances. Separate multiple UUIDs with commas (,). You can call the DescribeCloudCenterInstances operation to obtain the UUIDs of the asset instances.
     // 
     // This parameter is required.
     shared_ptr<string> uuids_ {};

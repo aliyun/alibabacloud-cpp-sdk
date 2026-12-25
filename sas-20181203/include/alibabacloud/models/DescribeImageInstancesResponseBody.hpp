@@ -92,11 +92,11 @@ namespace Models
     protected:
       // The number of images returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paging query.
+      // The current page number in a paged query. This parameter is used for paging.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of images returned on each page in a paging query.
+      // The number of image information entries returned on each page in a paged query. This parameter is used for paging.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of images returned.
+      // The total number of images queried.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -407,18 +407,18 @@ namespace Models
       shared_ptr<int32_t> deployed_ {};
       // The digest value of the image.
       shared_ptr<string> digest_ {};
-      // The endpoint of the image resource.
+      // The image resource address.
       shared_ptr<string> endpoints_ {};
       // The number of baseline risks.
       shared_ptr<int32_t> hcCount_ {};
       // The baseline risk status. Valid values:
       // 
-      // - **NO**: No baseline risks exist.
-      // - **YES**: Baseline risks exist.
+      // - **NO**: No.
+      // - **YES**: Yes.
       shared_ptr<string> hcStatus_ {};
       // The timestamp when the image was created. Unit: milliseconds.
       shared_ptr<string> imageCreate_ {};
-      // The ID of the image.
+      // The image ID.
       shared_ptr<string> imageId_ {};
       // The size of the image. Unit: MB.
       shared_ptr<string> imageSize_ {};
@@ -428,30 +428,30 @@ namespace Models
       shared_ptr<string> instanceId_ {};
       // The timestamp of the latest scan. Unit: milliseconds.
       shared_ptr<int64_t> lastScanTime_ {};
-      // The timestamp of the last successful scan. The value is a UNIX timestamp in milliseconds. If no successful scan records exist, this parameter is empty.
+      // The time of the last successful scan. The value is a UNIX timestamp in milliseconds. If no successful scan record exists, this parameter is empty.
       shared_ptr<int64_t> lastSuccessfulScanTime_ {};
       // The region ID of the image.
       shared_ptr<string> regionId_ {};
-      // The type of the image registry. Valid values:
-      // - **acr**: ACR.
-      // - **harbor**: Harbor.
-      // - **quay**: Quay.
+      // The image type. Valid values:
+      // - **acr**: acr.
+      // - **harbor**: harbor.
+      // - **quay**: quay.
       // - **CI/CD**: CI/CD repository.
       shared_ptr<string> registryType_ {};
-      // The ID of the image repository.
+      // The image repository ID.
       shared_ptr<string> repoId_ {};
-      // The name of the image repository.
+      // The image repository name.
       shared_ptr<string> repoName_ {};
       // The namespace of the image repository.
       shared_ptr<string> repoNamespace_ {};
-      // The type of the repository. Valid values:
+      // The repository type. Valid values:
       // 
       // - **private**: Private repository.
       // - **public**: Public repository.
       shared_ptr<string> repoType_ {};
       // Specifies whether risks exist. Valid values:
       // 
-      // - **NO**: No risks exist.
+      // - **NO**: No risks.
       // - **YES**: Risks exist.
       shared_ptr<string> riskStatus_ {};
       // The scan progress of the image. Valid values: 0 to 100.
@@ -459,33 +459,33 @@ namespace Models
       // The error code of the image scan result. Valid values:
       // 
       // - **TASK_NOT_EXISTS**: The task does not exist.
-      // - **TASK_NOT_SUPPORT_REGION**: The task is not supported in the region.
+      // - **TASK_NOT_SUPPORT_REGION**: The task does not support the region.
       // - **forbid_create_repeat_task**: Duplicate tasks are not allowed.
       shared_ptr<string> scaResult_ {};
       // The scan status of the image. Valid values:
       // - **INIT**: The image scan is pending.
-      // - **START**: The image scan is started.
-      // - **MESSAGE_SEND**: The image scan message is sent.
-      // - **START_RUN**: The image analysis task is started.
-      // - **DOWNLOAD**: The image is downloaded for scanning.
-      // - **PRE_ANALYZER**: The image pre-analysis is started.
-      // - **WEB_SHELL_ANALYZER**: The image webshell analysis is completed.
-      // - **CVE_ANALYZER**: The image CVE analysis is completed.
-      // - **BIN_ANALYZER**: The image binary analysis is completed.
-      // - **OTHER_ANALYZER**: The image extended analysis is completed.
-      // - **SUCCESS**: The image scan is completed.
-      // - **PRE_ANALYZER_SUCCESS**: The image pre-analysis is completed.
-      // - **FAIL**: The image scan failed.
-      // - **TIMEOUT**: The image scan timed out.
+      // - **START**: The image scan has started.
+      // - **MESSAGE_SEND**: The image scan message has been sent.
+      // - **START_RUN**: The image analysis task has started.
+      // - **DOWNLOAD**: The image has been downloaded.
+      // - **PRE_ANALYZER**: The image pre-analysis has started.
+      // - **WEB_SHELL_ANALYZER**: The image webshell analysis is complete.
+      // - **CVE_ANALYZER**: The image CVE analysis is complete.
+      // - **BIN_ANALYZER**: The image binary analysis is complete.
+      // - **OTHER_ANALYZER**: The image extended analysis is complete.
+      // - **SUCCESS**: The image scan is complete.
+      // - **PRE_ANALYZER_SUCCESS**: The image pre-analysis is complete.
+      // - **FAIL**: The image scan has failed.
+      // - **TIMEOUT**: The image scan has timed out.
       shared_ptr<string> scaStatus_ {};
       // The business purpose tag of the image.
       shared_ptr<string> sourceBizTag_ {};
-      // The status of the image. Valid values:
+      // The image status. Valid values:
       // - **NORMAL**: Normal.
       shared_ptr<string> status_ {};
       // The tag of the image.
       shared_ptr<string> tag_ {};
-      // The UUID of the server.
+      // The server UUID.
       shared_ptr<string> uuid_ {};
       // The number of vulnerabilities in the image.
       shared_ptr<int32_t> vulCount_ {};
@@ -523,11 +523,11 @@ namespace Models
 
 
   protected:
-    // The list of images.
+    // The list of image information.
     shared_ptr<vector<DescribeImageInstancesResponseBody::ImageInstanceList>> imageInstanceList_ {};
     // The pagination information of the query results.
     shared_ptr<DescribeImageInstancesResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request, which is generated by Alibaba Cloud to uniquely identify the request. You can use this ID to troubleshoot issues.
+    // The request ID. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(MachineName, machineName_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Risk, risk_);
       DARABONBA_PTR_TO_JSON(TargetName, targetName_);
       DARABONBA_PTR_TO_JSON(TargetType, targetType_);
@@ -34,6 +35,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(MachineName, machineName_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Risk, risk_);
       DARABONBA_PTR_FROM_JSON(TargetName, targetName_);
       DARABONBA_PTR_FROM_JSON(TargetType, targetType_);
@@ -51,7 +53,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
         && this->instanceId_ == nullptr && this->instanceName_ == nullptr && this->internetIp_ == nullptr && this->intranetIp_ == nullptr && this->lang_ == nullptr
-        && this->machineName_ == nullptr && this->pageSize_ == nullptr && this->risk_ == nullptr && this->targetName_ == nullptr && this->targetType_ == nullptr; };
+        && this->machineName_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->risk_ == nullptr && this->targetName_ == nullptr
+        && this->targetType_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -108,6 +111,13 @@ namespace Models
     inline ListAgentlessRiskUuidRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListAgentlessRiskUuidRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // risk Field Functions 
     bool hasRisk() const { return this->risk_ != nullptr;};
     void deleteRisk() { this->risk_ = nullptr;};
@@ -130,7 +140,7 @@ namespace Models
 
 
   protected:
-    // The page number of the current page for paging in a paged query.
+    // The page number of the current page for paging.
     shared_ptr<int32_t> currentPage_ {};
     // The ID of the asset instance.
     shared_ptr<string> instanceId_ {};
@@ -142,15 +152,16 @@ namespace Models
     shared_ptr<string> intranetIp_ {};
     // The language of the report. Valid values:
     // 
-    // - `zh`: Chinese.
-    // - `en`: English.
+    // - `zh`: Chinese
+    // - `en`: English
     // 
     // If this parameter is not specified or is left empty, a Chinese report is returned by default.
     shared_ptr<string> lang_ {};
-    // The name of the instance.
+    // The instance name.
     shared_ptr<string> machineName_ {};
-    // The maximum number of entries to return on each page for paging in a paged query.
+    // The maximum number of entries to return on each page for paging.
     shared_ptr<int32_t> pageSize_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // Specifies whether a risk exists. Valid values:
     // 
     // - **true**: A risk exists.

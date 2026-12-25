@@ -16,12 +16,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(MachineRemark, machineRemark_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Status, status_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeRestoreJobsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(MachineRemark, machineRemark_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
     };
     DescribeRestoreJobsRequest() = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->machineRemark_ == nullptr && this->pageSize_ == nullptr && this->status_ == nullptr; };
+        && this->machineRemark_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->status_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -58,6 +60,13 @@ namespace Models
     inline DescribeRestoreJobsRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeRestoreJobsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // status Field Functions 
     bool hasStatus() const { return this->status_ != nullptr;};
     void deleteStatus() { this->status_ = nullptr;};
@@ -66,28 +75,29 @@ namespace Models
 
 
   protected:
-    // The number of the page to return. Default value: **1**.
+    // The page number of the page to return. Default value: **1**.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // The unique identifier of the server on which the restoration task is run. For example, you can use the IP address or the name of the server.
+    // The identifier of the server on which the anti-ransomware restoration task is executed, such as the IP address or name of the server.
     shared_ptr<string> machineRemark_ {};
-    // The number of entries to return on each page. Default value: **10**.
+    // The number of restoration tasks displayed on each page. Default value: **10**, which indicates that 10 restoration tasks are displayed per page.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The status of the restoration task. Valid values:
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The restoration status. Valid values:
     // 
-    // *   **RUNNING**: The task is running.
-    // *   **COMPLETE**: The task is complete.
-    // *   **FAILED**: The task fails.
-    // *   **CANCELING**: The task is being canceled.
-    // *   **CANCELED**: The task is canceled.
-    // *   **PARTIAL_COMPLETE**: The task is partially successful.
-    // *   **CREATED**: The task is created but is not run.
-    // *   **EXPIRED**: The task is not updated.
-    // *   **QUEUED**: The task is waiting to be run.
-    // *   **CLIENT_DELETED**: The task fails because the anti-ransomware agent is uninstalled.
+    // - **RUNNING**: The restoration task is running.
+    // - **COMPLETE**: The restoration task is completed.
+    // - **FAILED**: The restoration task failed.
+    // - **CANCELING**: The restoration task is being canceled.
+    // - **CANCELED**: The restoration task is canceled.
+    // - **PARTIAL_COMPLETE**: The restoration task is partially completed.
+    // - **CREATED**: The restoration task is created but has not started.
+    // - **EXPIRED**: The restoration task is not updated.
+    // - **QUEUED**: The restoration task is queued.
+    // - **CLIENT_DELETED**: The anti-ransomware client is deleted, and the task failed.
     shared_ptr<string> status_ {};
   };
 

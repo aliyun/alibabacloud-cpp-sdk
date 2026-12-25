@@ -109,22 +109,24 @@ namespace Models
     shared_ptr<string> clusters_ {};
     // The policy name.
     shared_ptr<string> name_ {};
-    // The policy content in JSON format. Valid keys:
+    // The content of the policy. The value is in JSON format. Valid keys:
     // - **policyMode**: the policy type. Default value: requireAttestor.
     // - **requiredAttestors**: the required attestors.
     // 
     // This parameter is required.
     shared_ptr<string> policy_ {};
-    // The remark.
+    // The remarks.
     // > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter Remark should not be empty.
     shared_ptr<string> remark_ {};
+    // The ID of the member account in the resource folder (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The policy status. Valid values:
-    // - **enabled**: Enables the policy.
-    // - **disabled**: Disables the policy.
+    // The status of the policy. Valid values:
+    // - **enabled**: enables the policy.
+    // - **disabled**: disables the policy.
     shared_ptr<string> status_ {};
   };
 

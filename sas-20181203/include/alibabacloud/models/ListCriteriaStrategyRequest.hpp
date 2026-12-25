@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ImageName, imageName_);
       DARABONBA_PTR_TO_JSON(Label, label_);
       DARABONBA_PTR_TO_JSON(Namespace, namespace_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(StrategyName, strategyName_);
     };
     friend void from_json(const Darabonba::Json& j, ListCriteriaStrategyRequest& obj) { 
@@ -24,6 +25,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ImageName, imageName_);
       DARABONBA_PTR_FROM_JSON(Label, label_);
       DARABONBA_PTR_FROM_JSON(Namespace, namespace_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(StrategyName, strategyName_);
     };
     ListCriteriaStrategyRequest() = default ;
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clusterId_ == nullptr
-        && this->imageName_ == nullptr && this->label_ == nullptr && this->namespace_ == nullptr && this->strategyName_ == nullptr; };
+        && this->imageName_ == nullptr && this->label_ == nullptr && this->namespace_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->strategyName_ == nullptr; };
     // clusterId Field Functions 
     bool hasClusterId() const { return this->clusterId_ != nullptr;};
     void deleteClusterId() { this->clusterId_ = nullptr;};
@@ -67,6 +69,13 @@ namespace Models
     inline ListCriteriaStrategyRequest& setNamespace(string _namespace) { DARABONBA_PTR_SET_VALUE(namespace_, _namespace) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListCriteriaStrategyRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // strategyName Field Functions 
     bool hasStrategyName() const { return this->strategyName_ != nullptr;};
     void deleteStrategyName() { this->strategyName_ = nullptr;};
@@ -76,22 +85,23 @@ namespace Models
 
   protected:
     // The cluster ID.
+    // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query this value.
     // 
-    // >  You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+    // You must specify at least one of the following parameters: ClusterId, StrategyName, Namespace, ImageName, and Label. If none of these parameters are specified, the service returns HTTP 400 with the error code -101 and the error message "Param Not Null or Empty".
     shared_ptr<string> clusterId_ {};
     // The name of the image.
-    // 
-    // >  You can call the [GetOpaClusterImageList](~~GetOpaClusterImageList~~) operation to query the names of images.
+    // > You can call the [GetOpaClusterImageList](~~GetOpaClusterImageList~~) operation to query this value.
     shared_ptr<string> imageName_ {};
-    // The tag that is added to the container.
-    // 
-    // >  You can call the [GetOpaClusterLabelList](~~GetOpaClusterLabelList~~) operation to query the tags that are added to containers.
+    // The container label.
+    // > You can call the [GetOpaClusterLabelList](~~GetOpaClusterLabelList~~) operation to query this value.
     shared_ptr<string> label_ {};
     // The namespace of the cluster.
-    // 
-    // >  You can call the [GetOpaClusterNamespaceList](~~GetOpaClusterNamespaceList~~) operation to query the namespaces of clusters.
+    // > You can call the [GetOpaClusterNamespaceList](~~GetOpaClusterNamespaceList~~) operation to query this value.
     shared_ptr<string> namespace_ {};
-    // The name of the rule.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The name of the container proactive defense rule.
     shared_ptr<string> strategyName_ {};
   };
 

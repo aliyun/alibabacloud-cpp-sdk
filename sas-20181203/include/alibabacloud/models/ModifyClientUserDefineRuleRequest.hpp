@@ -31,6 +31,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ProcPath, procPath_);
       DARABONBA_PTR_TO_JSON(RegistryContent, registryContent_);
       DARABONBA_PTR_TO_JSON(RegistryKey, registryKey_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Type, type_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyClientUserDefineRuleRequest& obj) { 
@@ -52,6 +53,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ProcPath, procPath_);
       DARABONBA_PTR_FROM_JSON(RegistryContent, registryContent_);
       DARABONBA_PTR_FROM_JSON(RegistryKey, registryKey_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
     };
     ModifyClientUserDefineRuleRequest() = default ;
@@ -69,7 +71,7 @@ namespace Models
         && this->cmdline_ == nullptr && this->direction_ == nullptr && this->domain_ == nullptr && this->filePath_ == nullptr && this->IP_ == nullptr
         && this->id_ == nullptr && this->md5List_ == nullptr && this->name_ == nullptr && this->newFilePath_ == nullptr && this->parentCmdline_ == nullptr
         && this->parentProcPath_ == nullptr && this->platform_ == nullptr && this->port_ == nullptr && this->portStr_ == nullptr && this->procPath_ == nullptr
-        && this->registryContent_ == nullptr && this->registryKey_ == nullptr && this->type_ == nullptr; };
+        && this->registryContent_ == nullptr && this->registryKey_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->type_ == nullptr; };
     // actionType Field Functions 
     bool hasActionType() const { return this->actionType_ != nullptr;};
     void deleteActionType() { this->actionType_ = nullptr;};
@@ -196,6 +198,13 @@ namespace Models
     inline ModifyClientUserDefineRuleRequest& setRegistryKey(string registryKey) { DARABONBA_PTR_SET_VALUE(registryKey_, registryKey) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyClientUserDefineRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // type Field Functions 
     bool hasType() const { return this->type_ != nullptr;};
     void deleteType() { this->type_ = nullptr;};
@@ -213,7 +222,7 @@ namespace Models
     shared_ptr<int32_t> actionType_ {};
     // The command line.
     shared_ptr<string> cmdline_ {};
-    // The traffic direction for common IP rules (Type 9). in indicates the inbound direction, and out indicates the outbound direction.
+    // The traffic direction for common IP rules (Type 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.
     shared_ptr<string> direction_ {};
     // The domain name.
     shared_ptr<string> domain_ {};
@@ -223,14 +232,14 @@ namespace Models
     shared_ptr<string> IP_ {};
     // The ID of the custom rule.
     // 
-    // > You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to retrieve the value of this parameter.
+    // >You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
     // The list of process hashes.
     shared_ptr<string> md5List_ {};
     // The rule name.
-    // > Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message "The name of the custom rule is too long."
+    // > Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) and the error message The user-defined rule name is too long.
     shared_ptr<string> name_ {};
     // The new file path for file renaming.
     shared_ptr<string> newFilePath_ {};
@@ -244,7 +253,7 @@ namespace Models
     // - **windows**: Windows operating system. Supported rule types are 2, 3, 4, 5, 6, 7, 8, and 9.
     // - **all**: All operating systems. Supported rule types are 1 and 10.
     shared_ptr<string> platform_ {};
-    // **[Deprecated]** The port number.
+    // The port number. **[Deprecated]**
     shared_ptr<int32_t> port_ {};
     // The port number. Valid values: 1 to 65535.
     shared_ptr<string> portStr_ {};
@@ -254,17 +263,20 @@ namespace Models
     shared_ptr<string> registryContent_ {};
     // The registry key.
     shared_ptr<string> registryKey_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The rule type. Valid values:
     // 
-    // - **1**: Process hash.
-    // - **2**: Command line.
-    // - **3**: Process network.
-    // - **4**: File read and write.
-    // - **5**: Registry operation.
-    // - **6**: Dynamic-link library loading.
-    // - **7**: File renaming.
+    // - **1**: process hash
+    // - **2**: command line
+    // - **3**: process network
+    // - **4**: file read and write
+    // - **5**: registry operation
+    // - **6**: dynamic-link library loading
+    // - **7**: file renaming
     // 
-    // This parameter is required. If you do not specify this parameter, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message Invalid Type value.
+    // This parameter is required. If this parameter is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) and the error message Invalid Type value.
     shared_ptr<int32_t> type_ {};
   };
 

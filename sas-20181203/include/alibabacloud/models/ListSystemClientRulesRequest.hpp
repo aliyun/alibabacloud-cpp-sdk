@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(IsContainer, isContainer_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
       DARABONBA_PTR_TO_JSON(RuleTypes, ruleTypes_);
       DARABONBA_PTR_TO_JSON(SystemType, systemType_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(IsContainer, isContainer_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
       DARABONBA_PTR_FROM_JSON(RuleTypes, ruleTypes_);
       DARABONBA_PTR_FROM_JSON(SystemType, systemType_);
@@ -45,8 +47,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->aggregationIds_ == nullptr
-        && this->currentPage_ == nullptr && this->isContainer_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->ruleName_ == nullptr
-        && this->ruleTypes_ == nullptr && this->systemType_ == nullptr; };
+        && this->currentPage_ == nullptr && this->isContainer_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->ruleName_ == nullptr && this->ruleTypes_ == nullptr && this->systemType_ == nullptr; };
     // aggregationIds Field Functions 
     bool hasAggregationIds() const { return this->aggregationIds_ != nullptr;};
     void deleteAggregationIds() { this->aggregationIds_ = nullptr;};
@@ -84,6 +86,13 @@ namespace Models
     inline ListSystemClientRulesRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListSystemClientRulesRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleName Field Functions 
     bool hasRuleName() const { return this->ruleName_ != nullptr;};
     void deleteRuleName() { this->ruleName_ = nullptr;};
@@ -108,39 +117,35 @@ namespace Models
 
 
   protected:
-    // The IDs of the aggregation types for rules.
+    // The rule aggregation ID.
     shared_ptr<vector<int32_t>> aggregationIds_ {};
-    // The number of the page to return.
+    // The page number of the current page in a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
     // Specifies whether to query only container images. Valid values:
-    // 
-    // - **0**: no
-    // 
-    // - **1**: yes
+    // - **0**: No.
+    // - **1**: Yes.
     shared_ptr<int32_t> isContainer_ {};
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
+    // Specifies the language type for requests and responses. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese
-    // 
-    // - **en**: English
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The number of entries to return on each page.
+    // The maximum number of entries per page in a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The name of the system defense rule.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The name of the system rule.
     shared_ptr<string> ruleName_ {};
-    // The types of the system defense rules.
+    // The type of the system rule.
     shared_ptr<vector<int32_t>> ruleTypes_ {};
-    // The type of the OS. Valid values:
+    // The type of the operating system. Valid values:
     // 
-    // - **2**: Windows
-    // 
-    // - **1**: Linux
-    // 
-    // - **0**: all types
+    // - **2**: Windows.
+    // - **1**: Linux.
+    // - **0**: All.
     shared_ptr<int32_t> systemType_ {};
   };
 

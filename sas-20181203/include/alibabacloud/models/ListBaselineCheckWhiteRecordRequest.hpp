@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(RecordIds, recordIds_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Source, source_);
     };
     friend void from_json(const Darabonba::Json& j, ListBaselineCheckWhiteRecordRequest& obj) { 
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(RecordIds, recordIds_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
     };
     ListBaselineCheckWhiteRecordRequest() = default ;
@@ -44,7 +46,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->checkIds_ == nullptr
         && this->checkItemFuzzy_ == nullptr && this->currentPage_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->recordIds_ == nullptr
-        && this->source_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->source_ == nullptr; };
     // checkIds Field Functions 
     bool hasCheckIds() const { return this->checkIds_ != nullptr;};
     void deleteCheckIds() { this->checkIds_ = nullptr;};
@@ -91,6 +93,13 @@ namespace Models
     inline ListBaselineCheckWhiteRecordRequest& setRecordIds(vector<int64_t> && recordIds) { DARABONBA_PTR_SET_RVALUE(recordIds_, recordIds) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListBaselineCheckWhiteRecordRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // source Field Functions 
     bool hasSource() const { return this->source_ != nullptr;};
     void deleteSource() { this->source_ = nullptr;};
@@ -101,21 +110,22 @@ namespace Models
   protected:
     // The list of check item IDs.
     shared_ptr<vector<int64_t>> checkIds_ {};
-    // The check item name for fuzzy match.
+    // The keyword for fuzzy matching the check item name.
     shared_ptr<string> checkItemFuzzy_ {};
-    // The page number of the current page when using paging. The value starts from 1. Default value: 1.
+    // The page number of the current page returned for a paged query. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // The language type for requests and responses. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The number of entries per page when using paging.
+    // The number of entries to return on each page for a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The list of whitelist record IDs.
     shared_ptr<vector<int64_t>> recordIds_ {};
-    // The data source. If this parameter is left empty, host data is queried by default. Valid values:
-    // - **default**: host
-    // - **agentless**: agentless.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The data source. If this parameter is left empty, servers are queried by default. Valid values:
+    // - **default**: server
+    // - **agentless**: agentless
     shared_ptr<string> source_ {};
   };
 

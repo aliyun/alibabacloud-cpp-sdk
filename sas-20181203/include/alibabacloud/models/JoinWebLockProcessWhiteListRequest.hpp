@@ -15,10 +15,12 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const JoinWebLockProcessWhiteListRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ProcessPaths, processPaths_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Uuids, uuids_);
     };
     friend void from_json(const Darabonba::Json& j, JoinWebLockProcessWhiteListRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ProcessPaths, processPaths_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Uuids, uuids_);
     };
     JoinWebLockProcessWhiteListRequest() = default ;
@@ -33,7 +35,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->processPaths_ == nullptr
-        && this->uuids_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->uuids_ == nullptr; };
     // processPaths Field Functions 
     bool hasProcessPaths() const { return this->processPaths_ != nullptr;};
     void deleteProcessPaths() { this->processPaths_ = nullptr;};
@@ -41,6 +43,13 @@ namespace Models
     inline vector<string> getProcessPaths() { DARABONBA_PTR_GET(processPaths_, vector<string>) };
     inline JoinWebLockProcessWhiteListRequest& setProcessPaths(const vector<string> & processPaths) { DARABONBA_PTR_SET_VALUE(processPaths_, processPaths) };
     inline JoinWebLockProcessWhiteListRequest& setProcessPaths(vector<string> && processPaths) { DARABONBA_PTR_SET_RVALUE(processPaths_, processPaths) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline JoinWebLockProcessWhiteListRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // uuids Field Functions 
@@ -57,6 +66,7 @@ namespace Models
     // 
     // Note: The required flag in the schema is set to false, which does not match the actual behavior. You must provide this parameter when you call the operation.
     shared_ptr<vector<string>> processPaths_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of server UUIDs to be added to the tamper-proofing process whitelist. Separate multiple UUIDs with commas (,).
     // 
     // This parameter is required. If it is not provided, the service returns HTTP 400, error code -101, and the error message "illegal parameter, param is uuids".

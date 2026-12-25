@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ImageUuid, imageUuid_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ScanRange, scanRange_);
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(Uuids, uuids_);
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ImageUuid, imageUuid_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ScanRange, scanRange_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(Uuids, uuids_);
@@ -48,7 +50,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->baselineClassKey_ == nullptr
         && this->baselineNameKey_ == nullptr && this->currentPage_ == nullptr && this->imageUuid_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr
-        && this->scanRange_ == nullptr && this->status_ == nullptr && this->uuids_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->scanRange_ == nullptr && this->status_ == nullptr && this->uuids_ == nullptr; };
     // baselineClassKey Field Functions 
     bool hasBaselineClassKey() const { return this->baselineClassKey_ != nullptr;};
     void deleteBaselineClassKey() { this->baselineClassKey_ = nullptr;};
@@ -89,6 +91,13 @@ namespace Models
     void deletePageSize() { this->pageSize_ = nullptr;};
     inline int32_t getPageSize() const { DARABONBA_PTR_GET_DEFAULT(pageSize_, 0) };
     inline DescribeImageBaselineItemListRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeImageBaselineItemListRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // scanRange Field Functions 
@@ -133,6 +142,7 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The number of entries per page in a paged query.
     shared_ptr<int32_t> pageSize_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The scan scope collection.
     shared_ptr<vector<string>> scanRange_ {};
     // The fix status of the baseline risk. Valid values:

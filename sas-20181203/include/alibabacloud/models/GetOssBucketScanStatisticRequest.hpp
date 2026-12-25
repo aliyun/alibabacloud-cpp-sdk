@@ -15,10 +15,12 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const GetOssBucketScanStatisticRequest& obj) { 
       DARABONBA_PTR_TO_JSON(BucketNameList, bucketNameList_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Source, source_);
     };
     friend void from_json(const Darabonba::Json& j, GetOssBucketScanStatisticRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(BucketNameList, bucketNameList_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
     };
     GetOssBucketScanStatisticRequest() = default ;
@@ -33,7 +35,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->bucketNameList_ == nullptr
-        && this->source_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->source_ == nullptr; };
     // bucketNameList Field Functions 
     bool hasBucketNameList() const { return this->bucketNameList_ != nullptr;};
     void deleteBucketNameList() { this->bucketNameList_ = nullptr;};
@@ -41,6 +43,13 @@ namespace Models
     inline vector<string> getBucketNameList() { DARABONBA_PTR_GET(bucketNameList_, vector<string>) };
     inline GetOssBucketScanStatisticRequest& setBucketNameList(const vector<string> & bucketNameList) { DARABONBA_PTR_SET_VALUE(bucketNameList_, bucketNameList) };
     inline GetOssBucketScanStatisticRequest& setBucketNameList(vector<string> && bucketNameList) { DARABONBA_PTR_SET_RVALUE(bucketNameList_, bucketNameList) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline GetOssBucketScanStatisticRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // source Field Functions 
@@ -53,6 +62,7 @@ namespace Models
   protected:
     // The list of bucket names.
     shared_ptr<vector<string>> bucketNameList_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The data source. Valid values:
     // - **API**: API detection.
     // - **OSS**: OSS detection.

@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InterceptionTypes, interceptionTypes_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(StartTime, startTime_);
     };
     friend void from_json(const Darabonba::Json& j, ListInterceptionHistoryRequest& obj) { 
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(InterceptionTypes, interceptionTypes_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
     };
     ListInterceptionHistoryRequest() = default ;
@@ -46,7 +48,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clusterId_ == nullptr
         && this->currentPage_ == nullptr && this->endTime_ == nullptr && this->historyName_ == nullptr && this->interceptionTypes_ == nullptr && this->lang_ == nullptr
-        && this->pageSize_ == nullptr && this->startTime_ == nullptr; };
+        && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->startTime_ == nullptr; };
     // clusterId Field Functions 
     bool hasClusterId() const { return this->clusterId_ != nullptr;};
     void deleteClusterId() { this->clusterId_ = nullptr;};
@@ -98,6 +100,13 @@ namespace Models
     inline ListInterceptionHistoryRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListInterceptionHistoryRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // startTime Field Functions 
     bool hasStartTime() const { return this->startTime_ != nullptr;};
     void deleteStartTime() { this->startTime_ = nullptr;};
@@ -108,9 +117,9 @@ namespace Models
   protected:
     // The ID of the container cluster to query.
     shared_ptr<string> clusterId_ {};
-    // The page number of the current page in a paging query.
+    // The page number of the current page during paging in a paged query.
     shared_ptr<int32_t> currentPage_ {};
-    // The end timestamp of the query.
+    // The end timestamp for the query.
     shared_ptr<int64_t> endTime_ {};
     // The alert name.
     shared_ptr<string> historyName_ {};
@@ -121,9 +130,12 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page in a paging query.
+    // The maximum number of entries to return per page during paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
-    // The start timestamp of the query.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The start timestamp for the query.
     shared_ptr<int64_t> startTime_ {};
   };
 

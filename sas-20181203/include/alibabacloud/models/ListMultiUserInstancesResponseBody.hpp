@@ -127,9 +127,9 @@ namespace Models
 
 
       protected:
-        // The allocated web tamper-proofing authorization quota.
+        // The allocated number of web tamper proofing authorizations.
         shared_ptr<int64_t> count_ {};
-        // The used web tamper-proofing authorization quota.
+        // The used number of web tamper proofing authorizations.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -205,11 +205,11 @@ namespace Models
 
 
         protected:
-          // The allocated purchased instance quota.
+          // The allocated number of purchased authorized servers.
           shared_ptr<int64_t> assigned_ {};
-          // The allocated authorized instance quota.
+          // The allocated number of authorized servers.
           shared_ptr<int64_t> count_ {};
-          // The used authorized instance quota.
+          // The used number of authorized servers.
           shared_ptr<int64_t> used_ {};
         };
 
@@ -260,11 +260,11 @@ namespace Models
 
 
         protected:
-          // The assigned authorized core quota.
+          // The allocated number of authorized cores.
           shared_ptr<int64_t> assigned_ {};
-          // The allocated authorized core quota.
+          // The allocated number of authorized cores.
           shared_ptr<int64_t> count_ {};
-          // The used authorized core quota.
+          // The used number of authorized cores.
           shared_ptr<int64_t> used_ {};
         };
 
@@ -304,21 +304,21 @@ namespace Models
 
       protected:
         // The authorization type consumed during binding. Valid values:
-        // - **ASSET**: Consumes the authorized instance quota.
+        // - **ASSET**: Consumes the authorized server quota.
         // - **CORE**: Consumes the authorized core quota.
-        // - **ASSET_AND_CORE**: Consumes both the authorized instance quota and the authorized core quota.
+        // - **ASSET_AND_CORE**: Consumes both the authorized server and core quotas.
         shared_ptr<string> authBindType_ {};
-        // The usage of the core authorization quota for the member accounts.
+        // The authorization usage of the authorized cores for the member accounts.
         shared_ptr<VersionSummary::CoreCount> coreCount_ {};
-        // The usage of the authorization quota for the member accounts.
+        // The authorization usage of the authorized servers for the member accounts.
         shared_ptr<VersionSummary::EcsCount> ecsCount_ {};
-        // The Security Center edition of the member accounts. Valid values:  
-        // - **1**: Free Edition. 
+        // The Security Center edition of the member accounts. Valid values:
+        // - **1**: Free Edition.
         // - **3**: Enterprise Edition.
         // - **5**: Premium Edition.
-        // - **6**: Anti-virus Edition.    
-        // - **7**: Ultimate Edition.   
-        // - **8**: Multi-edition.   
+        // - **6**: Anti-virus Edition.
+        // - **7**: Ultimate Edition.
+        // - **8**: Multi-edition.
         // - **10**: Value-added services only.
         shared_ptr<int32_t> version_ {};
       };
@@ -361,9 +361,9 @@ namespace Models
 
 
       protected:
-        // The allocated log ingestion traffic for CTDR. Unit: GB/day.
+        // The allocated log ingestion traffic for CTDR. Unit: GB per day.
         shared_ptr<int64_t> count_ {};
-        // The used log ingestion traffic for CTDR. Unit: GB/day.
+        // The used log ingestion traffic for CTDR. Unit: GB per day.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -493,9 +493,9 @@ namespace Models
 
 
       protected:
-        // The allocated malicious file detection SDK authorization quota.
+        // The allocated number of malicious file detection SDK authorizations.
         shared_ptr<int64_t> count_ {};
-        // The used malicious file detection SDK authorization quota.
+        // The used number of malicious file detection SDK authorizations.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -537,9 +537,9 @@ namespace Models
 
 
       protected:
-        // The allocated application protection quota. Unit: quotas per month.
+        // The allocated number of application protection instances. Unit: instances per month.
         shared_ptr<int64_t> count_ {};
-        // The used application protection quota. Unit: quotas per month.
+        // The used number of application protection instances. Unit: instances per month.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -581,9 +581,9 @@ namespace Models
 
 
       protected:
-        // The allocated image scan authorization quota.
+        // The allocated number of image scan authorizations.
         shared_ptr<int64_t> count_ {};
-        // The used image scan authorization quota.
+        // The used number of image scan authorizations.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -625,9 +625,9 @@ namespace Models
 
 
       protected:
-        // The allocated honeypot authorization quota.
+        // The allocated number of cloud honeypot authorizations.
         shared_ptr<int64_t> count_ {};
-        // The used honeypot authorization quota.
+        // The used number of cloud honeypot authorizations.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -669,9 +669,9 @@ namespace Models
 
 
       protected:
-        // The authorized number of instances for cloud platform configuration checks.
+        // The number of authorized instances for cloud platform configuration checks.
         shared_ptr<int64_t> count_ {};
-        // The used number of authorized instances for cloud platform configuration checks.
+        // The number of used authorized instances for cloud platform configuration checks.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -713,9 +713,9 @@ namespace Models
 
 
       protected:
-        // The allocated cloud platform configuration check scan quota. Unit: scans per month.
+        // The allocated number of cloud platform configuration check scans. Unit: scans per month.
         shared_ptr<int64_t> count_ {};
-        // The used cloud platform configuration check scan quota. Unit: scans per month.
+        // The used number of cloud platform configuration check scans. Unit: scans per month.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -921,52 +921,52 @@ namespace Models
     protected:
       // The UID of the member accounts.
       shared_ptr<int64_t> aliUid_ {};
-      // The usage of the anti-ransomware capacity for the member accounts.
+      // The anti-ransomware capacity usage of the member accounts.
       shared_ptr<SaleInstanceList::AntiRansomwareCapacity> antiRansomwareCapacity_ {};
-      // The usage of the cloud platform configuration check scan quota for the member accounts.
+      // The cloud platform configuration check scan usage of the member accounts.
       shared_ptr<SaleInstanceList::CspmCapacity> cspmCapacity_ {};
       // The authorized instance capacity for cloud platform configuration checks.
       shared_ptr<SaleInstanceList::CspmInstanceCapacity> cspmInstanceCapacity_ {};
-      // The usage of the honeypot authorization quota for the member accounts.
+      // The cloud honeypot authorization usage of the member accounts.
       shared_ptr<SaleInstanceList::HoneypotCapacity> honeypotCapacity_ {};
-      // The usage of the image scan authorization quota for the member accounts.
+      // The image scan authorization usage of the member accounts.
       shared_ptr<SaleInstanceList::ImageScanCapacity> imageScanCapacity_ {};
-      // The Security Center instance ID purchased by the member accounts.
+      // The instance ID of the Security Center purchased by the member accounts.
       shared_ptr<string> instanceId_ {};
       // The purchase type of the instance. Valid values:
       // - **0**: Self-purchased.
       // - **1**: Allocated.
       shared_ptr<int32_t> instancePurchaseType_ {};
-      // The usage of the application protection quota for the member accounts.
+      // The application protection usage of the member accounts.
       shared_ptr<SaleInstanceList::RaspCapacity> raspCapacity_ {};
-      // The usage of the malicious file detection SDK authorization quota for the member accounts.
+      // The malicious file detection SDK authorization usage of the member accounts.
       shared_ptr<SaleInstanceList::SdkCapacity> sdkCapacity_ {};
-      // The usage of the log storage capacity for the member accounts.
+      // The log storage capacity usage of the member accounts.
       shared_ptr<SaleInstanceList::SlsCapacity> slsCapacity_ {};
       // The instance status of the member accounts. Valid values:
       // - **1**: Valid.
       // - **2**: Invalid.
       shared_ptr<int32_t> status_ {};
-      // The usage of the threat analysis capacity for the member accounts.
+      // The threat analysis capacity usage of the member accounts.
       shared_ptr<SaleInstanceList::ThreatAnalysisCapacity> threatAnalysisCapacity_ {};
-      // The usage of the log ingestion traffic for Cloud Threat Detection and Response (CTDR) for the member accounts.
+      // The Cloud Threat Detection and Response (CTDR) log ingestion traffic usage of the member accounts.
       shared_ptr<SaleInstanceList::ThreatAnalysisFlow> threatAnalysisFlow_ {};
       // The user type. Valid values:
-      // - **1**: Administrator.
-      // - **2**: Regular user.
+      // - **Administrator user**: 1.
+      // - **Regular user**: 2.
       shared_ptr<int32_t> userType_ {};
-      // The Security Center edition of the member accounts. Valid values:  
-      // - **1**: Free Edition. 
+      // The Security Center edition of the member accounts. Valid values:
+      // - **1**: Free Edition.
       // - **3**: Enterprise Edition.
       // - **5**: Premium Edition.
-      // - **6**: Anti-virus Edition.    
-      // - **7**: Ultimate Edition.   
-      // - **8**: Multi-edition.   
+      // - **6**: Anti-virus Edition.
+      // - **7**: Ultimate Edition.
+      // - **8**: Multi-edition.
       // - **10**: Value-added services only.
       shared_ptr<int32_t> version_ {};
-      // The statistics information of authorization usage for the member accounts.
+      // The authorization usage statistics information of the member accounts.
       shared_ptr<vector<SaleInstanceList::VersionSummary>> versionSummary_ {};
-      // The usage of the web tamper-proofing authorization quota for the member accounts.
+      // The web tamper proofing authorization usage of the member accounts.
       shared_ptr<SaleInstanceList::WebLockCapacity> webLockCapacity_ {};
     };
 
@@ -1035,13 +1035,13 @@ namespace Models
 
 
     protected:
-      // The current page number in a paging query.
+      // The current page number for paged query and paging.
       shared_ptr<int32_t> currentPage_ {};
       // The number of entries returned per batch.
       shared_ptr<int32_t> maxResults_ {};
-      // The NextToken value returned when the NextToken pagination method is used.
+      // The NextToken value returned for pagination.
       shared_ptr<string> nextToken_ {};
-      // The maximum number of entries per page in a paging query.
+      // The maximum number of entries per page for paged query and paging.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -1147,11 +1147,11 @@ namespace Models
 
 
       protected:
-        // The number of assigned web tamper-proofing authorizations.
+        // The number of allocated tamper-proofing authorizations.
         shared_ptr<int64_t> assigned_ {};
-        // The number of purchased web tamper-proofing authorizations.
+        // The number of purchased tamper-proofing authorizations.
         shared_ptr<int64_t> count_ {};
-        // The number of used web tamper-proofing authorizations.
+        // The number of used tamper-proofing authorizations.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -1227,11 +1227,11 @@ namespace Models
 
 
         protected:
-          // The allocated purchased instance quota.
+          // The allocated number of purchased authorized servers.
           shared_ptr<int64_t> assigned_ {};
-          // The number of purchased instance authorizations.
+          // The number of purchased ECS instance authorizations.
           shared_ptr<int64_t> count_ {};
-          // The number of used instance authorizations.
+          // The number of used ECS instance authorizations.
           shared_ptr<int64_t> used_ {};
         };
 
@@ -1282,11 +1282,11 @@ namespace Models
 
 
         protected:
-          // The assigned authorized core quota.
+          // The allocated number of authorized cores.
           shared_ptr<int64_t> assigned_ {};
           // The number of purchased core authorizations.
           shared_ptr<int64_t> count_ {};
-          // The used authorized core quota.
+          // The used number of authorized cores.
           shared_ptr<int64_t> used_ {};
         };
 
@@ -1332,7 +1332,7 @@ namespace Models
         shared_ptr<string> authBindType_ {};
         // The usage and allocation of core authorizations for the administrator account.
         shared_ptr<VersionSummary::CoreCount> coreCount_ {};
-        // The usage and allocation of instance authorizations for the administrator account.
+        // The usage and allocation of ECS instance authorizations for the administrator account.
         shared_ptr<VersionSummary::EcsCount> ecsCount_ {};
         // The purchased Security Center edition. Valid values:  
         // - **1**: Free Edition. 
@@ -1392,11 +1392,11 @@ namespace Models
 
 
       protected:
-        // The assigned Cloud Threat Detection and Response log ingestion traffic. Unit: GB/day.
+        // The allocated threat analysis and response log ingestion traffic. Unit: GB per day.
         shared_ptr<int64_t> assigned_ {};
-        // The purchased Cloud Threat Detection and Response log ingestion traffic. Unit: GB/day.
+        // The purchased threat analysis and response log ingestion traffic. Unit: GB per day.
         shared_ptr<int64_t> count_ {};
-        // The used log ingestion traffic for CTDR. Unit: GB/day.
+        // The used log ingestion traffic for CTDR. Unit: GB per day.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -1447,7 +1447,7 @@ namespace Models
 
 
       protected:
-        // The assigned threat analysis capacity. Unit: GB.
+        // The allocated threat analysis capacity. Unit: GB.
         shared_ptr<int64_t> assigned_ {};
         // The purchased threat analysis capacity. Unit: GB.
         shared_ptr<int64_t> count_ {};
@@ -1557,11 +1557,11 @@ namespace Models
 
 
       protected:
-        // The number of assigned malicious file detection SDK authorizations.
+        // The number of allocated malicious file detection SDK authorizations.
         shared_ptr<int64_t> assigned_ {};
         // The number of purchased malicious file detection SDK authorizations.
         shared_ptr<int64_t> count_ {};
-        // The used malicious file detection SDK authorization quota.
+        // The used number of malicious file detection SDK authorizations.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -1612,11 +1612,11 @@ namespace Models
 
 
       protected:
-        // The allocated application protection quota. Unit: quotas per month.
+        // The allocated number of application protection instances. Unit: instances per month.
         shared_ptr<int64_t> assigned_ {};
-        // The purchased application protection quota. Unit: quotas per month.
+        // The purchased number of application protection instances. Unit: instances per month.
         shared_ptr<int64_t> count_ {};
-        // The used application protection quota. Unit: quotas per month.
+        // The used number of application protection instances. Unit: instances per month.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -1667,7 +1667,7 @@ namespace Models
 
 
       protected:
-        // The number of assigned image scan authorizations.
+        // The number of allocated image scan authorizations.
         shared_ptr<int64_t> assigned_ {};
         // The number of purchased image scan authorizations.
         shared_ptr<int64_t> count_ {};
@@ -1722,11 +1722,11 @@ namespace Models
 
 
       protected:
-        // The number of assigned cloud honeypot authorizations.
+        // The number of allocated honeypot authorizations.
         shared_ptr<int64_t> assigned_ {};
-        // The number of purchased cloud honeypot authorizations.
+        // The number of purchased honeypot authorizations.
         shared_ptr<int64_t> count_ {};
-        // The used honeypot authorization quota.
+        // The used number of cloud honeypot authorizations.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -1777,11 +1777,11 @@ namespace Models
 
 
       protected:
-        // The number of assigned cloud platform configuration check instance authorizations.
+        // The number of allocated Cloud Security Posture Management (CSPM) instance authorizations.
         shared_ptr<int64_t> assigned_ {};
-        // The number of purchased cloud platform configuration check instance authorizations.
+        // The number of purchased Cloud Security Posture Management (CSPM) instance authorizations.
         shared_ptr<int64_t> count_ {};
-        // The used number of authorized instances for cloud platform configuration checks.
+        // The number of used authorized instances for cloud platform configuration checks.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -1832,11 +1832,11 @@ namespace Models
 
 
       protected:
-        // The number of assigned cloud platform configuration check scans. Unit: scans/month.
+        // The number of allocated Cloud Security Posture Management (CSPM) scans. Unit: scans per month.
         shared_ptr<int64_t> assigned_ {};
-        // The purchased cloud platform configuration check scan quota. Unit: scans per month.
+        // The purchased number of cloud platform configuration check scans. Unit: scans per month.
         shared_ptr<int64_t> count_ {};
-        // The used cloud platform configuration check scan quota. Unit: scans per month.
+        // The used number of cloud platform configuration check scans. Unit: scans per month.
         shared_ptr<int64_t> used_ {};
       };
 
@@ -2059,11 +2059,11 @@ namespace Models
       shared_ptr<DaInstance::CspmCapacity> cspmCapacity_ {};
       // The authorized instance capacity for cloud platform configuration checks.
       shared_ptr<DaInstance::CspmInstanceCapacity> cspmInstanceCapacity_ {};
-      // The usage and allocation of cloud honeypot authorizations for the administrator account.
+      // The usage and allocation of honeypot authorizations for the administrator account.
       shared_ptr<DaInstance::HoneypotCapacity> honeypotCapacity_ {};
       // The usage and allocation of image scan authorizations for the administrator account.
       shared_ptr<DaInstance::ImageScanCapacity> imageScanCapacity_ {};
-      // The Security Center instance ID purchased by the administrator account.
+      // The instance ID of the Security Center purchased by the administrator account.
       shared_ptr<string> instanceId_ {};
       // The purchase type of the instance. Valid values:
       // - **0**: Self-purchased.
@@ -2079,13 +2079,13 @@ namespace Models
       // - **1**: Valid.
       // - **2**: Invalid.
       shared_ptr<int32_t> status_ {};
-      // The usage and allocation of the threat analysis capacity for the administrator account.
+      // The usage and allocation of threat analysis capacity for the administrator account.
       shared_ptr<DaInstance::ThreatAnalysisCapacity> threatAnalysisCapacity_ {};
-      // The usage and allocation of Cloud Threat Detection and Response log ingestion traffic for the administrator account.
+      // The usage and allocation of threat analysis and response log ingestion traffic for the administrator account.
       shared_ptr<DaInstance::ThreatAnalysisFlow> threatAnalysisFlow_ {};
       // The user type. Valid values:
-      // - **1**: Administrator.
-      // - **2**: Regular user.
+      // - **Administrator user**: 1.
+      // - **Regular user**: 2.
       shared_ptr<int32_t> userType_ {};
       // The purchased Security Center edition. Valid values:  
       // - **1**: Free Edition. 
@@ -2098,7 +2098,7 @@ namespace Models
       shared_ptr<int32_t> version_ {};
       // The authorization usage statistics information for the administrator account.
       shared_ptr<vector<DaInstance::VersionSummary>> versionSummary_ {};
-      // The usage and allocation of web tamper-proofing authorizations for the administrator account.
+      // The usage and allocation of tamper-proofing authorizations for the administrator account.
       shared_ptr<DaInstance::WebLockCapacity> webLockCapacity_ {};
     };
 

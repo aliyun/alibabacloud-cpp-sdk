@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EventStatus, eventStatus_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(StudyMode, studyMode_);
       DARABONBA_PTR_TO_JSON(StudyTimeEnd, studyTimeEnd_);
@@ -28,6 +29,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EventStatus, eventStatus_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(StudyMode, studyMode_);
       DARABONBA_PTR_FROM_JSON(StudyTimeEnd, studyTimeEnd_);
@@ -46,8 +48,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->eventStatus_ == nullptr && this->pageSize_ == nullptr && this->remark_ == nullptr && this->status_ == nullptr && this->studyMode_ == nullptr
-        && this->studyTimeEnd_ == nullptr && this->studyTimeStart_ == nullptr && this->uuid_ == nullptr; };
+        && this->eventStatus_ == nullptr && this->pageSize_ == nullptr && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->status_ == nullptr
+        && this->studyMode_ == nullptr && this->studyTimeEnd_ == nullptr && this->studyTimeStart_ == nullptr && this->uuid_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -74,6 +76,13 @@ namespace Models
     void deleteRemark() { this->remark_ = nullptr;};
     inline string getRemark() const { DARABONBA_PTR_GET_DEFAULT(remark_, "") };
     inline ListUnknownThreatDetectMachineRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListUnknownThreatDetectMachineRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // status Field Functions 
@@ -128,6 +137,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The name or IP address of the server.
     shared_ptr<string> remark_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The running status of the server. Valid values:
     // 
     // - **monitoring**: alerting

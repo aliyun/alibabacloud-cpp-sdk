@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RiskLevel, riskLevel_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeImageBuildRiskListRequest& obj) { 
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RiskLevel, riskLevel_);
     };
     DescribeImageBuildRiskListRequest() = default ;
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->criteria_ == nullptr
-        && this->criteriaType_ == nullptr && this->currentPage_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->riskLevel_ == nullptr; };
+        && this->criteriaType_ == nullptr && this->currentPage_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->riskLevel_ == nullptr; };
     // criteria Field Functions 
     bool hasCriteria() const { return this->criteria_ != nullptr;};
     void deleteCriteria() { this->criteria_ = nullptr;};
@@ -76,6 +79,13 @@ namespace Models
     inline DescribeImageBuildRiskListRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeImageBuildRiskListRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // riskLevel Field Functions 
     bool hasRiskLevel() const { return this->riskLevel_ != nullptr;};
     void deleteRiskLevel() { this->riskLevel_ = nullptr;};
@@ -84,30 +94,28 @@ namespace Models
 
 
   protected:
-    // The **rule name** or **category name** of the build risk. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the value. Valid values:
+    // The **rule name** or **category name** of the build risk. You can obtain the value by calling the [DescribeImageBuildRiskList](~~~~) operation. This parameter is optional.
     // - If **CriteriaType** is set to **RiskKeyName**, the value is the **rule name** of the build risk.
     // - If **CriteriaType** is set to **RiskClassName**, the value is the **category name** of the build risk.
     shared_ptr<string> criteria_ {};
     // The query type of the build risk. Valid values:
-    // - **RiskKeyName**: build risk rule name.
-    // - **RiskClassName**: build risk category name.
+    // - **RiskKeyName**: the rule name of the build risk.
+    // - **RiskClassName**: the category name of the build risk.
     shared_ptr<string> criteriaType_ {};
-    // The page number of the current page when paging is used. Default value: **1**.
+    // The page number of the current page in paging. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The language of the content in the request and response. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries per page when paging is used. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-    // > Do not leave PageSize empty.
+    // The maximum number of entries to return on each page in paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+    // > Specify a value for PageSize.
     shared_ptr<int32_t> pageSize_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The risk level. Valid values:
-    // 
-    // - **high**: High.
-    // 
-    // - **medium**: Medium.
-    // 
-    // - **low**: Low.
+    // - **high**: High risk.
+    // - **medium**: Medium risk.
+    // - **low**: Low risk.
     shared_ptr<string> riskLevel_ {};
   };
 

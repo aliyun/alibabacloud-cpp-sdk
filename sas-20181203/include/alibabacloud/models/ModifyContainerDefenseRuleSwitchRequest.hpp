@@ -14,10 +14,12 @@ namespace Models
   class ModifyContainerDefenseRuleSwitchRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ModifyContainerDefenseRuleSwitchRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleIds, ruleIds_);
       DARABONBA_PTR_TO_JSON(RuleSwitch, ruleSwitch_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyContainerDefenseRuleSwitchRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleIds, ruleIds_);
       DARABONBA_PTR_FROM_JSON(RuleSwitch, ruleSwitch_);
     };
@@ -32,8 +34,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->ruleIds_ == nullptr
-        && this->ruleSwitch_ == nullptr; };
+    virtual bool empty() const override { return this->resourceDirectoryAccountId_ == nullptr
+        && this->ruleIds_ == nullptr && this->ruleSwitch_ == nullptr; };
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyContainerDefenseRuleSwitchRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleIds Field Functions 
     bool hasRuleIds() const { return this->ruleIds_ != nullptr;};
     void deleteRuleIds() { this->ruleIds_ = nullptr;};
@@ -51,12 +60,15 @@ namespace Models
 
 
   protected:
-    // The IDs of the rules that you want to modify.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The list of IDs of the rules to be modified.
     shared_ptr<vector<int64_t>> ruleIds_ {};
     // The switch status of the rule. Valid values:
     // 
-    // - **1**: enabled.
-    // - **0**: disabled.
+    // - **1**: Enabled.
+    // - **0**: Disabled.
     shared_ptr<int32_t> ruleSwitch_ {};
   };
 

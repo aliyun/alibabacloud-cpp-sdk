@@ -15,11 +15,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const GetValidDeductInstancesRequest& obj) { 
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(Modules, modules_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Status, status_);
     };
     friend void from_json(const Darabonba::Json& j, GetValidDeductInstancesRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(Modules, modules_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
     };
     GetValidDeductInstancesRequest() = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->instanceId_ == nullptr
-        && this->modules_ == nullptr && this->status_ == nullptr; };
+        && this->modules_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->status_ == nullptr; };
     // instanceId Field Functions 
     bool hasInstanceId() const { return this->instanceId_ != nullptr;};
     void deleteInstanceId() { this->instanceId_ = nullptr;};
@@ -49,6 +51,13 @@ namespace Models
     inline GetValidDeductInstancesRequest& setModules(string modules) { DARABONBA_PTR_SET_VALUE(modules_, modules) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline GetValidDeductInstancesRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // status Field Functions 
     bool hasStatus() const { return this->status_ != nullptr;};
     void deleteStatus() { this->status_ = nullptr;};
@@ -57,15 +66,16 @@ namespace Models
 
 
   protected:
-    // Instance ID of the resource plan instance. You can call [QueryResourcePackageInstances]() to query instance ID.
+    // Instance ID of the resource plan instance. You can call the [QueryResourcePackageInstances](https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2017-12-14-queryresourcepackageinstances) operation to query instance ID.
     shared_ptr<string> instanceId_ {};
-    // The code of the resource plan. Valid values:
+    // The code of the resource plan name. Valid values:
     // 
-    // - Vulnerability resource plan: **sas_vul_dp_cn**
-    // - CSPM resource plan: **sas_cspm_dp_cn**
-    // - Anti-virus Edition resource plan: **sas_viruspackage_dp_cn**
+    // - **sas_vul_dp_cn**: vulnerability resource plan
+    // - **sas_cspm_dp_cn**: CSPM resource plan
+    // - **sas_viruspackage_dp_cn**: Anti-virus Edition resource plan
     shared_ptr<string> modules_ {};
-    // The status of the resource plan. Default value: valid. This parameter does not support modification.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The status of the resource plan. Default value: valid. This parameter cannot be modified.
     shared_ptr<int32_t> status_ {};
   };
 

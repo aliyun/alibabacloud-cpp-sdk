@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SecurityEventId, securityEventId_);
     };
     friend void from_json(const Darabonba::Json& j, ListHoneypotEventFlowsRequest& obj) { 
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SecurityEventId, securityEventId_);
     };
     ListHoneypotEventFlowsRequest() = default ;
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->dealed_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->requestId_ == nullptr && this->securityEventId_ == nullptr; };
+        && this->dealed_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->requestId_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->securityEventId_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -76,6 +79,13 @@ namespace Models
     inline ListHoneypotEventFlowsRequest& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListHoneypotEventFlowsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // securityEventId Field Functions 
     bool hasSecurityEventId() const { return this->securityEventId_ != nullptr;};
     void deleteSecurityEventId() { this->securityEventId_ = nullptr;};
@@ -84,24 +94,28 @@ namespace Models
 
 
   protected:
-    // The page number of the current page for paging. Default value: **1**.
+    // The page number of the current page in a paging query. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies whether the event is handled. Valid values:
-    // - **y**: Handled. 
-    // - **n**: Unhandled. 
+    // Specifies whether the event is processed. Valid values:
+    // - **y**: Processed. 
+    // - **n**: Unprocessed. 
     // - **a**: All.
     shared_ptr<string> dealed_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page for paging. Default value: 100. If this parameter is left empty, 100 entries are returned by default.
-    // > Do not leave this parameter empty.
+    // The maximum number of entries to return on each page in a paging query. Default value: 100. If the PageSize parameter is left empty, 100 entries are returned by default.
+    // > Do not leave the PageSize parameter empty.
     shared_ptr<int32_t> pageSize_ {};
-    // An invalid parameter.
+    // An invalid request parameter.
     shared_ptr<string> requestId_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The ID of the alert event.
-    // > You can call the [ListHoneypotEvents](~~ListHoneypotEvents~~) operation to query this parameter.
+    // > You can call the [ListHoneypotEvents](~~ListHoneypotEvents~~) operation to obtain this parameter.
+    // > Note: This parameter is actually required. If it is not provided, the API returns IllegalParam (HTTP 400).
     shared_ptr<int64_t> securityEventId_ {};
   };
 

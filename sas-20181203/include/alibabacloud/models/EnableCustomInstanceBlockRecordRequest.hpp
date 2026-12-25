@@ -15,12 +15,14 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const EnableCustomInstanceBlockRecordRequest& obj) { 
       DARABONBA_PTR_TO_JSON(BlockIp, blockIp_);
       DARABONBA_PTR_TO_JSON(Bound, bound_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
     };
     friend void from_json(const Darabonba::Json& j, EnableCustomInstanceBlockRecordRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(BlockIp, blockIp_);
       DARABONBA_PTR_FROM_JSON(Bound, bound_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
     };
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->blockIp_ == nullptr
-        && this->bound_ == nullptr && this->resourceOwnerId_ == nullptr && this->uuid_ == nullptr; };
+        && this->bound_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->resourceOwnerId_ == nullptr && this->uuid_ == nullptr; };
     // blockIp Field Functions 
     bool hasBlockIp() const { return this->blockIp_ != nullptr;};
     void deleteBlockIp() { this->blockIp_ = nullptr;};
@@ -49,6 +51,13 @@ namespace Models
     void deleteBound() { this->bound_ = nullptr;};
     inline string getBound() const { DARABONBA_PTR_GET_DEFAULT(bound_, "") };
     inline EnableCustomInstanceBlockRecordRequest& setBound(string bound) { DARABONBA_PTR_SET_VALUE(bound_, bound) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline EnableCustomInstanceBlockRecordRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // resourceOwnerId Field Functions 
@@ -74,6 +83,7 @@ namespace Models
     // - **in**: Inbound.
     // - **out**: Outbound.
     shared_ptr<string> bound_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The UUID of the server.
     // 

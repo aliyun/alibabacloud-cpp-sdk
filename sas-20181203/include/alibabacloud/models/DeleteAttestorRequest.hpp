@@ -66,8 +66,12 @@ namespace Models
 
 
   protected:
-    // The name of the attester. This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400), and the fault message is "The parameter Name should not be empty."
+    // The name of the attester.
+    // 
+    // This parameter is required. If it is not provided, the service returns InvalidParam (HTTP 400) with the error message The parameter Name should not be empty.
     shared_ptr<string> name_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The source IP address.

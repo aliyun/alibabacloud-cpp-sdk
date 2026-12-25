@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AgentSecretKey, agentSecretKey_);
       DARABONBA_PTR_TO_JSON(ArgusVersion, argusVersion_);
       DARABONBA_PTR_TO_JSON(InstanceIdList, instanceIdList_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(UuidList, uuidList_);
     };
     friend void from_json(const Darabonba::Json& j, InstallCloudMonitorRequest& obj) { 
@@ -25,6 +26,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(AgentSecretKey, agentSecretKey_);
       DARABONBA_PTR_FROM_JSON(ArgusVersion, argusVersion_);
       DARABONBA_PTR_FROM_JSON(InstanceIdList, instanceIdList_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(UuidList, uuidList_);
     };
     InstallCloudMonitorRequest() = default ;
@@ -39,7 +41,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->agentAccessKey_ == nullptr
-        && this->agentSecretKey_ == nullptr && this->argusVersion_ == nullptr && this->instanceIdList_ == nullptr && this->uuidList_ == nullptr; };
+        && this->agentSecretKey_ == nullptr && this->argusVersion_ == nullptr && this->instanceIdList_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->uuidList_ == nullptr; };
     // agentAccessKey Field Functions 
     bool hasAgentAccessKey() const { return this->agentAccessKey_ != nullptr;};
     void deleteAgentAccessKey() { this->agentAccessKey_ = nullptr;};
@@ -70,6 +72,13 @@ namespace Models
     inline InstallCloudMonitorRequest& setInstanceIdList(vector<string> && instanceIdList) { DARABONBA_PTR_SET_RVALUE(instanceIdList_, instanceIdList) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline InstallCloudMonitorRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // uuidList Field Functions 
     bool hasUuidList() const { return this->uuidList_ != nullptr;};
     void deleteUuidList() { this->uuidList_ = nullptr;};
@@ -93,6 +102,7 @@ namespace Models
     shared_ptr<string> argusVersion_ {};
     // The list of instance IDs of the servers on which you want to install the CloudMonitor agent. Separate multiple IDs with commas (,).
     shared_ptr<vector<string>> instanceIdList_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of UUIDs of the servers on which you want to install the CloudMonitor agent. Separate multiple UUIDs with commas (,).
     shared_ptr<vector<string>> uuidList_ {};
   };

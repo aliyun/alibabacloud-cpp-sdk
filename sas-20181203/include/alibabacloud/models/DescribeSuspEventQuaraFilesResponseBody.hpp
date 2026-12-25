@@ -205,13 +205,13 @@ namespace Models
       shared_ptr<int32_t> id_ {};
       // The instance ID of the asset.
       shared_ptr<string> instanceId_ {};
-      // The name of the server where the quarantined file is located.
+      // The name of the server where the quarantined file resides.
       shared_ptr<string> instanceName_ {};
-      // The public IP address of the server where the quarantined file is located.
+      // The public IP address of the server where the quarantined file resides.
       shared_ptr<string> internetIp_ {};
-      // The private IP address of the server where the quarantined file is located.
+      // The private IP address of the server where the quarantined file resides.
       shared_ptr<string> intranetIp_ {};
-      // The public IP address of the server where the quarantined file is located.
+      // The public IP address of the server where the quarantined file resides.
       shared_ptr<string> ip_ {};
       // The download URL of the quarantined file.
       shared_ptr<string> link_ {};
@@ -284,9 +284,9 @@ namespace Models
   protected:
     // The number of quarantined files on the current page.
     shared_ptr<int32_t> count_ {};
-    // The page number of the returned file list.
+    // The current page number of the returned file list.
     shared_ptr<int32_t> currentPage_ {};
-    // The maximum number of quarantined files returned on each page.
+    // The maximum number of quarantined files returned per page.
     shared_ptr<int32_t> pageSize_ {};
     // The list of quarantined files.
     shared_ptr<vector<DescribeSuspEventQuaraFilesResponseBody::QuaraFiles>> quaraFiles_ {};

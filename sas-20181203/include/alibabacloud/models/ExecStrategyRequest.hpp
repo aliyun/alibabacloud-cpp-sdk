@@ -15,11 +15,13 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const ExecStrategyRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ExecAction, execAction_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(StrategyId, strategyId_);
     };
     friend void from_json(const Darabonba::Json& j, ExecStrategyRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ExecAction, execAction_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(StrategyId, strategyId_);
     };
     ExecStrategyRequest() = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->execAction_ == nullptr
-        && this->lang_ == nullptr && this->strategyId_ == nullptr; };
+        && this->lang_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->strategyId_ == nullptr; };
     // execAction Field Functions 
     bool hasExecAction() const { return this->execAction_ != nullptr;};
     void deleteExecAction() { this->execAction_ = nullptr;};
@@ -49,6 +51,13 @@ namespace Models
     inline ExecStrategyRequest& setLang(string lang) { DARABONBA_PTR_SET_VALUE(lang_, lang) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ExecStrategyRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // strategyId Field Functions 
     bool hasStrategyId() const { return this->strategyId_ != nullptr;};
     void deleteStrategyId() { this->strategyId_ = nullptr;};
@@ -59,16 +68,17 @@ namespace Models
   protected:
     // Specifies the action for this execution. Default value: **exec**. Valid values:
     // 
-    // - **exec**: Execute.
-    // - **terminate**: Stop.
+    // - **exec**: execute
+    // - **terminate**: stop
     shared_ptr<string> execAction_ {};
     // Specifies the language of the request and response. Default value: **zh**. Valid values:
     // 
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The ID of the baseline check policy.
-    // >You can call the [DescribeStrategy](~~DescribeStrategy~~) operation to obtain the policy ID.
+    // >You can call the [DescribeStrategy](~~DescribeStrategy~~) operation to query the ID.
     shared_ptr<int32_t> strategyId_ {};
   };
 

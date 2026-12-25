@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ContainerItems, containerItems_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(Reason, reason_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Source, source_);
       DARABONBA_PTR_TO_JSON(Type, type_);
       DARABONBA_PTR_TO_JSON(UuidList, uuidList_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ContainerItems, containerItems_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(Reason, reason_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
       DARABONBA_PTR_FROM_JSON(UuidList, uuidList_);
@@ -135,8 +137,8 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->checkAndRiskTypeList_ == nullptr
-        && this->checkIds_ == nullptr && this->containerItems_ == nullptr && this->lang_ == nullptr && this->reason_ == nullptr && this->source_ == nullptr
-        && this->type_ == nullptr && this->uuidList_ == nullptr; };
+        && this->checkIds_ == nullptr && this->containerItems_ == nullptr && this->lang_ == nullptr && this->reason_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->source_ == nullptr && this->type_ == nullptr && this->uuidList_ == nullptr; };
     // checkAndRiskTypeList Field Functions 
     bool hasCheckAndRiskTypeList() const { return this->checkAndRiskTypeList_ != nullptr;};
     void deleteCheckAndRiskTypeList() { this->checkAndRiskTypeList_ = nullptr;};
@@ -178,6 +180,13 @@ namespace Models
     inline IgnoreCheckItemsRequest& setReason(string reason) { DARABONBA_PTR_SET_VALUE(reason_, reason) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline IgnoreCheckItemsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // source Field Functions 
     bool hasSource() const { return this->source_ != nullptr;};
     void deleteSource() { this->source_ = nullptr;};
@@ -215,6 +224,7 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The reason why you add the risk item to the whitelist.
     shared_ptr<string> reason_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The data source. Valid values:
     // 
     // *   **default**: host baseline

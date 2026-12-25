@@ -22,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Path, path_);
       DARABONBA_PTR_TO_JSON(ProcessPath, processPath_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Sha256, sha256_);
       DARABONBA_PTR_TO_JSON(Tag, tag_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
@@ -36,6 +37,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Path, path_);
       DARABONBA_PTR_FROM_JSON(ProcessPath, processPath_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Sha256, sha256_);
       DARABONBA_PTR_FROM_JSON(Tag, tag_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
@@ -53,8 +55,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->analyzeResult_ == nullptr
         && this->currentPage_ == nullptr && this->firstTimeEnd_ == nullptr && this->firstTimeStart_ == nullptr && this->md5_ == nullptr && this->pageSize_ == nullptr
-        && this->path_ == nullptr && this->processPath_ == nullptr && this->remark_ == nullptr && this->sha256_ == nullptr && this->tag_ == nullptr
-        && this->uuid_ == nullptr; };
+        && this->path_ == nullptr && this->processPath_ == nullptr && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->sha256_ == nullptr
+        && this->tag_ == nullptr && this->uuid_ == nullptr; };
     // analyzeResult Field Functions 
     bool hasAnalyzeResult() const { return this->analyzeResult_ != nullptr;};
     void deleteAnalyzeResult() { this->analyzeResult_ = nullptr;};
@@ -118,6 +120,13 @@ namespace Models
     inline ListUnknownThreatDetectProcessRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListUnknownThreatDetectProcessRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // sha256 Field Functions 
     bool hasSha256() const { return this->sha256_ != nullptr;};
     void deleteSha256() { this->sha256_ = nullptr;};
@@ -161,6 +170,7 @@ namespace Models
     shared_ptr<string> processPath_ {};
     // The server name or IP address.
     shared_ptr<string> remark_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The SHA-256 hash of the file.
     shared_ptr<string> sha256_ {};
     // The tag.

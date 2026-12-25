@@ -81,11 +81,11 @@ namespace Models
 
 
     protected:
-      // The ID of the brute-force attacks defense rule.
+      // The ID of the defense rule against brute-force attacks.
       shared_ptr<int64_t> id_ {};
-      // The name of the brute-force attacks defense rule.
+      // The name of the defense rule against brute-force attacks.
       shared_ptr<string> name_ {};
-      // The UUID of the server on which the brute-force attacks defense rule takes effect.
+      // The UUID of the server to which the defense rule against brute-force attacks is applied.
       shared_ptr<string> uuid_ {};
     };
 
@@ -145,13 +145,13 @@ namespace Models
 
 
     protected:
-      // The number of servers on which brute-force attacks defense rules take effect on the current page.
+      // The number of servers to which defense rules against brute-force attacks are applied on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paging query.
+      // The current page number during paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries per page in a paging query.
+      // The maximum number of entries returned per page during paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of servers on which brute-force attacks defense rules take effect.
+      // The total number of servers to which defense rules against brute-force attacks are applied.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -185,9 +185,9 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<DescribeInstanceAntiBruteForceRulesResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request. The ID is a unique identifier that Alibaba Cloud generates for the request and can be used to troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The list of servers on which brute-force attacks defense rules take effect.
+    // The list of servers to which defense rules against brute-force attacks are applied.
     shared_ptr<vector<DescribeInstanceAntiBruteForceRulesResponseBody::Rules>> rules_ {};
   };
 

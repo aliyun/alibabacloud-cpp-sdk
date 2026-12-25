@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Namespace, namespace_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(PodName, podName_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, ListPodRiskRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AppName, appName_);
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Namespace, namespace_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(PodName, podName_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     ListPodRiskRequest() = default ;
     ListPodRiskRequest(const ListPodRiskRequest &) = default ;
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->appName_ == nullptr
-        && this->clusterId_ == nullptr && this->currentPage_ == nullptr && this->namespace_ == nullptr && this->pageSize_ == nullptr && this->podName_ == nullptr; };
+        && this->clusterId_ == nullptr && this->currentPage_ == nullptr && this->namespace_ == nullptr && this->pageSize_ == nullptr && this->podName_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // appName Field Functions 
     bool hasAppName() const { return this->appName_ != nullptr;};
     void deleteAppName() { this->appName_ = nullptr;};
@@ -83,20 +86,28 @@ namespace Models
     inline ListPodRiskRequest& setPodName(string podName) { DARABONBA_PTR_SET_VALUE(podName_, podName) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListPodRiskRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The application name.
+    // The name of the application.
     shared_ptr<string> appName_ {};
     // The ID of the container cluster to query.
     // > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/182997.html) operation to obtain this parameter.
     shared_ptr<string> clusterId_ {};
-    // The page number of the current page when paging is used.
+    // The page number of the current page in a paging query.
     shared_ptr<int64_t> currentPage_ {};
-    // The Kubernetes cluster namespace.
+    // The namespace of the Kubernetes cluster.
     shared_ptr<string> namespace_ {};
-    // The number of entries per page when paging is used. Default value: 20.
+    // The number of entries per page in a paging query. Default value: 20.
     shared_ptr<int64_t> pageSize_ {};
-    // The pod name.
+    // The name of the pod.
     shared_ptr<string> podName_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

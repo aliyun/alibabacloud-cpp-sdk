@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EndTimeStamp, endTimeStamp_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RiskLevelList, riskLevelList_);
       DARABONBA_PTR_TO_JSON(SrcIp, srcIp_);
       DARABONBA_PTR_TO_JSON(StartTimeStamp, startTimeStamp_);
@@ -28,6 +29,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EndTimeStamp, endTimeStamp_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RiskLevelList, riskLevelList_);
       DARABONBA_PTR_FROM_JSON(SrcIp, srcIp_);
       DARABONBA_PTR_FROM_JSON(StartTimeStamp, startTimeStamp_);
@@ -45,8 +47,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->endTimeStamp_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->riskLevelList_ == nullptr && this->srcIp_ == nullptr
-        && this->startTimeStamp_ == nullptr && this->statisticsType_ == nullptr; };
+        && this->endTimeStamp_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->riskLevelList_ == nullptr
+        && this->srcIp_ == nullptr && this->startTimeStamp_ == nullptr && this->statisticsType_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -73,6 +75,13 @@ namespace Models
     void deletePageSize() { this->pageSize_ = nullptr;};
     inline int32_t getPageSize() const { DARABONBA_PTR_GET_DEFAULT(pageSize_, 0) };
     inline GetHoneypotAttackStatisticsRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline GetHoneypotAttackStatisticsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // riskLevelList Field Functions 
@@ -106,29 +115,32 @@ namespace Models
 
 
   protected:
-    // The number of the page to return. Pages start from page **1**. Default value: **1**.
+    // The page number of the returned page. Pages start from page **1**. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The end time in the timestamp format.
+    // The end time. The value is a UNIX timestamp.
     shared_ptr<int64_t> endTimeStamp_ {};
-    // The language of the request and response messages. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese
-    // - **en**: English
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave the paging parameter empty.
+    // The maximum number of entries to return on each page during paging. In a paged query, the default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default. We recommend that you specify a value for the PageSize parameter.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of risk levels.
     shared_ptr<vector<string>> riskLevelList_ {};
-    // The IP address of the attack source.
+    // The source IP address of the attack.
     // 
     // This parameter is required.
     shared_ptr<string> srcIp_ {};
-    // The start time in the timestamp format.
+    // The start time. The value is a UNIX timestamp.
     shared_ptr<int64_t> startTimeStamp_ {};
     // The type of statistics information for the attack source. Valid values:
     // 
-    // - **TOP_ATTACKED_AGENT**: The top 5 most attacked probes.
-    // - **TOP_ATTACKED_IP**: The top 5 most attacked IP addresses.
+    // - **TOP_ATTACKED_AGENT**: The top 5 probes by number of attacks.
+    // - **TOP_ATTACKED_IP**: The top 5 IP addresses by number of attacks.
     // - **ATTACK_EVENT_TYPE**: The intrusion event type.
     // - **ATTACK_HONEYPOT_TYPE**: The type of the compromised honeypot.
     // 

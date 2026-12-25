@@ -13,10 +13,12 @@ namespace Models
   class DescribePropertyCountRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const DescribePropertyCountRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Type, type_);
       DARABONBA_PTR_TO_JSON(UuidList, uuidList_);
     };
     friend void from_json(const Darabonba::Json& j, DescribePropertyCountRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
       DARABONBA_PTR_FROM_JSON(UuidList, uuidList_);
     };
@@ -31,8 +33,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->type_ == nullptr
-        && this->uuidList_ == nullptr; };
+    virtual bool empty() const override { return this->resourceDirectoryAccountId_ == nullptr
+        && this->type_ == nullptr && this->uuidList_ == nullptr; };
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribePropertyCountRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // type Field Functions 
     bool hasType() const { return this->type_ != nullptr;};
     void deleteType() { this->type_ = nullptr;};
@@ -48,21 +57,22 @@ namespace Models
 
 
   protected:
-    // The type of the asset fingerprints. Separate multiple types with commas (,). Valid values:
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The fingerprint type. Separate multiple values with commas. Valid values:
     // 
-    // *   **port**: port
-    // *   **process**: process
-    // *   **software**: software
-    // *   **user**: account
-    // *   **cron**: scheduled task
-    // *   **sca**: middleware
-    // *   **web**: website
-    // *   **database**: database
-    // *   **lkm**: kernel module
-    // *   **autorun**: startup item
-    // *   **web_server**: web service
+    // - **port**: Port.
+    // - **process**: Process.
+    // - **software**: Software.
+    // - **user**: Account.
+    // - **cron**: Scheduled task.
+    // - **sca**: Middleware.
+    // - **web**: Website.
+    // - **database**: Database.
+    // - **lkm**: Kernel module.
+    // - **autorun**: Startup item.
+    // - **web_server**: Web service.
     shared_ptr<string> type_ {};
-    // The UUIDs of the assets. Separate multiple UUIDs with commas (,).
+    // The UUIDs of the assets to query. Separate multiple UUIDs with commas.
     shared_ptr<string> uuidList_ {};
   };
 

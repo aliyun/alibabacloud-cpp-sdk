@@ -430,101 +430,111 @@ namespace Models
 
 
     protected:
-      // The size of backup data. Unit: bytes.
+      // The size of the backup file. Unit: bytes.
       shared_ptr<int64_t> actualBytes_ {};
-      // The total size of data that is restored. Unit: bytes.
+      // The total amount of data that is successfully restored. Unit: bytes.
       shared_ptr<int64_t> bytesDone_ {};
-      // The total size of data that you want to restore. Unit: bytes.
+      // The total amount of data to be restored. Unit: bytes.
       shared_ptr<int64_t> bytesTotal_ {};
-      // The ID of the anti-ransomware agent that is used to perform the restoration task.
+      // The ID of the client for the restoration task.
       shared_ptr<string> clientId_ {};
-      // The timestamp when the restoration task is complete. Unit: milliseconds.
+      // The timestamp when the restoration task was completed. Unit: milliseconds.
       shared_ptr<int64_t> completeTime_ {};
-      // The timestamp when the restoration task is created. Unit: milliseconds.
+      // The timestamp when the restoration task was created. Unit: milliseconds.
       shared_ptr<int64_t> createdTime_ {};
       // The duration of the restoration task. Unit: seconds.
       shared_ptr<int64_t> duration_ {};
-      // The number of the restoration tasks on which errors occur.
+      // The number of restoration tasks that reported errors.
       shared_ptr<int64_t> errorCount_ {};
-      // The name of the CSV file. The CSV file contains the files that fail to be restored.
+      // The name of the CSV file that contains the list of files that failed to be restored.
       shared_ptr<string> errorFile_ {};
-      // The URL to download the CSV file. The CSV file contains the files that fail to be restored.
+      // The URL used to download the CSV file that contains the failed restoration tasks.
       shared_ptr<string> errorFileUrl_ {};
-      // The error code that is returned for the restoration task.
+      // The error code of the restoration task.
       shared_ptr<string> errorType_ {};
-      // The timestamp when the in-progress restoration task is expected to be complete. Unit: seconds.
+      // The estimated completion timestamp of the ongoing restoration task. Unit: seconds.
       shared_ptr<int64_t> eta_ {};
-      // The directory excluded from the anti-ransomware policy. The value is the directory that you specify to skip protection when you create the anti-ransomware policy.
+      // The directories excluded from the files to be restored. These directories are specified when the anti-ransomware protection policy is created, which are the directories that do not need to be protected.
       shared_ptr<string> excludes_ {};
-      // The return value of the restoration task.
+      // The exit code of the restoration task.
       shared_ptr<string> exitCode_ {};
-      // The time when the restoration task is created.
+      // The time when the restoration task was created.
       shared_ptr<string> gmtCreate_ {};
-      // The time when the restoration task is updated.
+      // The time when the restoration task was updated.
       shared_ptr<string> gmtModified_ {};
-      // The directory in which the restored file is stored. The value is the directory that you specify for protection when you create the anti-ransomware policy
+      // The original directory of the files to be restored. This directory is specified when the anti-ransomware protection policy is created, which is the directory to be protected.
       shared_ptr<string> includes_ {};
-      // The ID of the server whose data you want to restore.
+      // The instance ID of the server whose data needs to be restored.
       shared_ptr<string> instanceId_ {};
-      // The name of the server whose data you want to restore.
+      // The name of the server whose data needs to be restored.
       shared_ptr<string> instanceName_ {};
-      // The public IP address of the server whose data you want to restore.
+      // The public IP address of the server whose data is restored.
       shared_ptr<string> internetIp_ {};
-      // The internal IP address of the server whose data you want to restore.
+      // The internal IP address of the server whose data needs to be restored.
       shared_ptr<string> intranetIp_ {};
-      // The number of files that are restored.
+      // The number of files that are successfully restored.
       shared_ptr<int64_t> itemsDone_ {};
-      // The total number of files that need to be restored.
+      // The total number of files to be restored.
       shared_ptr<int64_t> itemsTotal_ {};
       // The error message.
       shared_ptr<string> message_ {};
-      // The progress of the restoration task in percentage.
+      // The progress percentage of the restoration task.
       shared_ptr<int32_t> percentage_ {};
-      // The request ID.
+      // The ID of the request.
       shared_ptr<string> requestId_ {};
       // The ID of the restoration task.
       shared_ptr<string> restoreId_ {};
       // The name of the restoration task.
       shared_ptr<string> restoreName_ {};
-      // The type of the file that is restored. Valid values:
+      // The type of the files to be restored. Valid values:
       // 
-      // *   **ECS_FILE**: files on Elastic Compute Service (ECS) instances
-      // *   **FILE**: files on servers in data centers
+      // - **ECS_FILE**: files from Elastic Compute Service (ECS) servers.
+      // 
+      // - **FILE**: files from on-premises servers.
       shared_ptr<string> restoreType_ {};
-      // The hash value of the snapshot that stores backup data when the data is backed up.
+      // The hash value of the snapshot that stores the backup data when the server data is backed up.
       shared_ptr<string> snapshotHash_ {};
-      // The hash value ID of the snapshot that stores backup data when the data is backed up.
+      // The ID of the snapshot hash value that stores the backup data when the server data is backed up.
       shared_ptr<string> snapshotId_ {};
-      // The version of the backup data.
+      // The restoration version of the server data, which is the backup version.
       shared_ptr<string> snapshotVersion_ {};
       // The restored content.
       shared_ptr<string> source_ {};
-      // The ID of the anti-ransomware agent that is used to back up data.
+      // The ID of the anti-ransomware client that generates the backup data.
       shared_ptr<string> sourceClientId_ {};
-      // The speed at which data is restored. Unit: byte/s.
+      // The data restoration speed. Unit: bytes/s.
       shared_ptr<int64_t> speed_ {};
-      // The status of the restoration task. Valid values:
+      // The status of the data backup. Valid values:
       // 
-      // *   **RUNNING**: The task is running.
-      // *   **COMPLETE**: The task is complete.
-      // *   **FAILED**: The task fails.
-      // *   **CANCELING**: The task is being canceled.
-      // *   **CANCELED**: The task is canceled.
-      // *   **PARTIAL_COMPLETE**: The task is partially successful.
-      // *   **CREATED**: The task was created but is not run.
-      // *   **EXPIRED**: The task is not updated.
-      // *   **QUEUED**: The task is waiting to be run.
-      // *   **CLIENT_DELETED**: The task fails because the anti-ransomware agent is uninstalled.
+      // - **RUNNING**: The restoration task is running.
+      // 
+      // - **COMPLETE**: The restoration task is completed.
+      // 
+      // - **FAILED**: The restoration task failed.
+      // 
+      // - **CANCELING**: The restoration task is being canceled.
+      // 
+      // - **CANCELED**: The restoration task is canceled.
+      // 
+      // - **PARTIAL_COMPLETE**: The restoration task is partially completed.
+      // 
+      // - **CREATED**: The restoration task is created but has not started.
+      // 
+      // - **EXPIRED**: The restoration task is not updated.
+      // 
+      // - **QUEUED**: The restoration task is queued.
+      // 
+      // - **CLIENT_DELETED**: The anti-ransomware client is deleted, and the task failed.
       shared_ptr<string> status_ {};
-      // The folder to which the backup data is restored. After you create the restoration task, the backup data is restored to the specified folder.
+      // The destination folder where the backup data is stored. After the restoration task is created, the backup data is restored to this folder.
       shared_ptr<string> target_ {};
-      // The timestamp when the restoration task was last updated. Unit: milliseconds.
+      // The timestamp when the backup task was last updated. Unit: milliseconds.
       shared_ptr<int64_t> updatedTime_ {};
-      // The UUID of the server whose data you want to restore.
+      // The UUID of the server whose backup data needs to be restored.
       shared_ptr<string> uuid_ {};
-      // The ID of the backup vault in which the backup data is stored.
+      // The ID of the vault where the backup data is stored.
       shared_ptr<string> vaultId_ {};
-      // The ID of the region where the backup vault resides.
+      // The region ID of the backup vault.
       shared_ptr<string> vaultRegionId_ {};
     };
 
@@ -586,9 +596,9 @@ namespace Models
     protected:
       // The number of restoration tasks returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the returned page.
+      // The current page number.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of entries returned per page. Default value: **10**.
+      // The number of restoration tasks displayed on each page. Default value: **10**, which indicates that 10 restoration tasks are displayed per page.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of restoration tasks returned.
       shared_ptr<int32_t> totalCount_ {};
@@ -624,9 +634,9 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<DescribeRestoreJobsResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request, which is used to locate and troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The details about the restoration tasks.
+    // The details of the restoration tasks.
     shared_ptr<vector<DescribeRestoreJobsResponseBody::RestoreJobs>> restoreJobs_ {};
   };
 

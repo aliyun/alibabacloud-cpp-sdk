@@ -64,10 +64,12 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<vector<string>> md5List_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The file type. Valid values:
     // 
-    // - **0**: Unknown file type.
+    // - **0**: unknown file type
     // 
     // This parameter is required.
     shared_ptr<int32_t> type_ {};

@@ -68,12 +68,14 @@ namespace Models
   protected:
     // The names of the container applications.
     shared_ptr<string> appNames_ {};
-    // The cluster ID.
+    // The ID of the cluster.
     shared_ptr<string> clusterId_ {};
     // The language of the request and response. Valid values:
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

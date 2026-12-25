@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(ProcessName, processName_);
       DARABONBA_PTR_TO_JSON(ProcessType, processType_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(StrategyId, strategyId_);
     };
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(ProcessName, processName_);
       DARABONBA_PTR_FROM_JSON(ProcessType, processType_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(StrategyId, strategyId_);
     };
@@ -47,7 +49,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
         && this->desc_ == nullptr && this->lang_ == nullptr && this->orderBy_ == nullptr && this->pageSize_ == nullptr && this->processName_ == nullptr
-        && this->processType_ == nullptr && this->sourceIp_ == nullptr && this->strategyId_ == nullptr; };
+        && this->processType_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->sourceIp_ == nullptr && this->strategyId_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -97,6 +99,13 @@ namespace Models
     inline DescribeWhiteListProcessRequest& setProcessType(int32_t processType) { DARABONBA_PTR_SET_VALUE(processType_, processType) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeWhiteListProcessRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // sourceIp Field Functions 
     bool hasSourceIp() const { return this->sourceIp_ != nullptr;};
     void deleteSourceIp() { this->sourceIp_ = nullptr;};
@@ -112,40 +121,36 @@ namespace Models
 
 
   protected:
-    // The page number. Default value: **1**. Pages start from page 1.
+    // The page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The sort order. Default value: descending order. Valid values:
-    // 
-    // *   **1**: ascending order
-    // *   **2**: descending order
+    // The sorting order. Default value: descending order. Valid values:
+    // - **1**: ascending order
+    // - **2**: descending order
     shared_ptr<int32_t> desc_ {};
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // 
-    // *   **zh**: Chinese
-    // *   **en**: English
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The item based on which you want to sort the returned results. Default value: **process type**. Valid values:
-    // 
-    // *   **1**: process type
-    // *   **2**: degree of trustability
+    // The sorting method of the returned results. By default, the results are sorted by **process type**. Valid values:
+    // - **1**: process type
+    // - **2**: trust level
     shared_ptr<int32_t> orderBy_ {};
-    // The number of entries per page. Maximum value: 1000. Default value: 20. If you leave this parameter empty, 20 data entries are returned per page.
-    // 
-    // >  We recommend that you do not leave this parameter empty.
+    // The maximum number of entries to return on each page in a paging query. Maximum value: 1000. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
+    // > Specify a value for the PageSize parameter.
     shared_ptr<int32_t> pageSize_ {};
     // The name of the process.
     shared_ptr<string> processName_ {};
     // The type of the process. Valid values:
-    // 
-    // *   **1**: trusted
-    // *   **2**: suspicious
-    // *   **3**: malicious
+    // - **1**: trusted
+    // - **2**: suspicious
+    // - **3**: malicious
     shared_ptr<int32_t> processType_ {};
-    // The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
     shared_ptr<string> sourceIp_ {};
     // The ID of the policy.
-    // 
-    // >  You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the ID.
+    // > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the value of this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> strategyId_ {};

@@ -15,11 +15,13 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const InstallBackupClientRequest& obj) { 
       DARABONBA_PTR_TO_JSON(PolicyVersion, policyVersion_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
       DARABONBA_PTR_TO_JSON(UuidList, uuidList_);
     };
     friend void from_json(const Darabonba::Json& j, InstallBackupClientRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(PolicyVersion, policyVersion_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
       DARABONBA_PTR_FROM_JSON(UuidList, uuidList_);
     };
@@ -35,12 +37,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->policyVersion_ == nullptr
-        && this->uuid_ == nullptr && this->uuidList_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->uuid_ == nullptr && this->uuidList_ == nullptr; };
     // policyVersion Field Functions 
     bool hasPolicyVersion() const { return this->policyVersion_ != nullptr;};
     void deletePolicyVersion() { this->policyVersion_ = nullptr;};
     inline string getPolicyVersion() const { DARABONBA_PTR_GET_DEFAULT(policyVersion_, "") };
     inline InstallBackupClientRequest& setPolicyVersion(string policyVersion) { DARABONBA_PTR_SET_VALUE(policyVersion_, policyVersion) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline InstallBackupClientRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // uuid Field Functions 
@@ -62,17 +71,18 @@ namespace Models
   protected:
     // The version of the mitigation policies. Valid values:
     // 
-    // - **1.0.0**: The version of the mitigation policies is 1.0.0.
-    // - **2.0.0**: The version of the mitigation policies is 2.0.0.
+    // - **1.0.0**: Version 1.0.0.
+    // - **2.0.0**: Version 2.0.0.
     // 
     // This parameter is required.
     shared_ptr<string> policyVersion_ {};
-    // The UUID of the server on which you want to install the anti-ransomware client.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The UUID of the server on which to install the anti-ransomware client.
     // 
     // > > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this value. UuidList and Uuid cannot both be empty.
     shared_ptr<string> uuid_ {};
-    // The list of UUIDs of the servers that you want to protect.
-    // > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+    // The UUIDs of the servers to be protected.
+    // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
     shared_ptr<vector<string>> uuidList_ {};
   };
 

@@ -59,8 +59,8 @@ namespace Models
   protected:
     // The processing result.
     // 
-    // - **true**: Succeeded.
-    // - **false**: Failed.
+    // - **true**: The processing succeeded.
+    // - **false**: The processing failed.
     shared_ptr<bool> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};

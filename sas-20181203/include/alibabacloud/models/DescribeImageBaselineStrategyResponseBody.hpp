@@ -192,15 +192,15 @@ namespace Models
       shared_ptr<int32_t> selectedItemCount_ {};
       // The ID of the baseline check policy.
       shared_ptr<int64_t> strategyId_ {};
-      // The policy name.
+      // The Policy Name.
       shared_ptr<string> strategyName_ {};
       // The total number of baseline check items.
       shared_ptr<int32_t> totalItemCount_ {};
       // The type of the baseline check policy. Valid values:
       // 
-      // - **default**: Default policy
-      // - **full**: Full baseline item policy
-      // - **normal**: Standard baseline item policy
+      // - **default**: default policy
+      // - **full**: full baseline item policy
+      // - **normal**: standard baseline item policy
       shared_ptr<string> type_ {};
     };
 

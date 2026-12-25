@@ -61,6 +61,8 @@ namespace Models
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >To obtain this parameter, invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};

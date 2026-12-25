@@ -79,14 +79,14 @@ namespace Models
 
 
     protected:
-      // The name of the query criterion.
+      // The name of the query condition.
       shared_ptr<string> name_ {};
-      // The type of the query criterion. Valid values:
-      // - **input**: Input type. You must manually enter the query content when using this query criterion.
-      // - **select**: Selection type. You must select a value from the options list (the **Values** field) when using this query criterion.
+      // The type of the query condition. Valid values:
+      // - **input**: Input type. Indicates that you must manually enter the query content when using this query condition.
+      // - **select**: Selection type. Indicates that you must select an option from the list of options (the **Values** parameter) when using this query condition.
       shared_ptr<string> type_ {};
-      // The available options when **Type** (the type of the query criterion) is set to **select** (selection type).
-      // > When **Type** (the type of the query criterion) is set to **input** (input type), this parameter returns an empty value.
+      // The values of the options when **Type** is set to **select**.
+      // > If **Type** is set to **input**, this parameter is empty.
       shared_ptr<string> values_ {};
     };
 
@@ -111,7 +111,7 @@ namespace Models
   protected:
     // The list of query criteria.
     shared_ptr<vector<GetSasContainerWebDefenseRuleCriteriaResponseBody::CriteriaList>> criteriaList_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

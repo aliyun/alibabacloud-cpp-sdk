@@ -15,6 +15,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const FixCheckWarningsRequest& obj) { 
       DARABONBA_PTR_TO_JSON(CheckParams, checkParams_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RetentionDays, retentionDays_);
       DARABONBA_PTR_TO_JSON(RiskId, riskId_);
       DARABONBA_PTR_TO_JSON(SnapshotName, snapshotName_);
@@ -24,6 +25,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, FixCheckWarningsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CheckParams, checkParams_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RetentionDays, retentionDays_);
       DARABONBA_PTR_FROM_JSON(RiskId, riskId_);
       DARABONBA_PTR_FROM_JSON(SnapshotName, snapshotName_);
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->checkParams_ == nullptr
-        && this->lang_ == nullptr && this->retentionDays_ == nullptr && this->riskId_ == nullptr && this->snapshotName_ == nullptr && this->sourceIp_ == nullptr
-        && this->uuids_ == nullptr; };
+        && this->lang_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->retentionDays_ == nullptr && this->riskId_ == nullptr && this->snapshotName_ == nullptr
+        && this->sourceIp_ == nullptr && this->uuids_ == nullptr; };
     // checkParams Field Functions 
     bool hasCheckParams() const { return this->checkParams_ != nullptr;};
     void deleteCheckParams() { this->checkParams_ = nullptr;};
@@ -56,6 +58,13 @@ namespace Models
     void deleteLang() { this->lang_ = nullptr;};
     inline string getLang() const { DARABONBA_PTR_GET_DEFAULT(lang_, "") };
     inline FixCheckWarningsRequest& setLang(string lang) { DARABONBA_PTR_SET_VALUE(lang_, lang) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline FixCheckWarningsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // retentionDays Field Functions 
@@ -94,21 +103,22 @@ namespace Models
 
 
   protected:
-    // The parameters of the baseline check items to be fixed. Parameter description:
+    // The parameters of the baseline check items to be fixed. The parameters are described as follows:
     // - **checkId**: The ID of the check item.
-    // - **rules**: The fix rules. This parameter is an array.
+    // - **rules**: The fix rules. Format: array.
     //     - **value**: Specifies whether the fix method is selected. Valid values: **0** (not selected) and **1** (selected).
     //     - **ruleId**: The ID of the fix method.
-    //     - **paramList**: The list of fix methods. This parameter is an array.  
-    //                 • **paramName**: The name of the fix method.  
-    //                 • **value**: The specific value of the fix method.
+    //     - **paramList**: The list of fix methods. Format: array.  
+    //         - **paramName**: The name of the fix method.  
+    //         - **value**: The specific value of the fix method.
     // 
     // This parameter is required.
     shared_ptr<string> checkParams_ {};
     // The language of the request and response. Valid values:
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The retention period of the snapshot created when the baseline fix operation is performed. Valid values: 1 to 365. Unit: days.
     shared_ptr<int32_t> retentionDays_ {};
     // The ID of the risk item.

@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(IdList, idList_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Source, source_);
     };
     friend void from_json(const Darabonba::Json& j, ListMaliciousFileWhitelistConfigsRequest& obj) { 
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(IdList, idList_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
     };
     ListMaliciousFileWhitelistConfigsRequest() = default ;
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->eventName_ == nullptr && this->idList_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->source_ == nullptr; };
+        && this->eventName_ == nullptr && this->idList_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->source_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -76,6 +79,13 @@ namespace Models
     inline ListMaliciousFileWhitelistConfigsRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListMaliciousFileWhitelistConfigsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // source Field Functions 
     bool hasSource() const { return this->source_ != nullptr;};
     void deleteSource() { this->source_ = nullptr;};
@@ -84,21 +94,22 @@ namespace Models
 
 
   protected:
-    // The page number of the current page to return. Minimum value: 1. Default value: 1.
+    // The page number of the returned page. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // The alerting name. Valid values:
-    // - ALL: all Alarm Metric values.
+    // The alert name. Valid values:
+    // - ALL: all alert types
     shared_ptr<string> eventName_ {};
-    // The event ID.
+    // The event IDs.
     // 
-    // >Notice: This field is deprecated..
+    // >Notice: **[Deprecated]**</notice>
     shared_ptr<int64_t> idList_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return per page in a paging query. Default value: 20.
+    // The maximum number of entries to return on each page in a paging query. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The business source. This parameter can be left empty. Default value: agentless.
     shared_ptr<string> source_ {};
   };

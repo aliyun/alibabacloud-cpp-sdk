@@ -16,11 +16,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EventId, eventId_);
       DARABONBA_PTR_TO_JSON(EventSource, eventSource_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, GetAttackPathEventDetailRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(EventId, eventId_);
       DARABONBA_PTR_FROM_JSON(EventSource, eventSource_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     GetAttackPathEventDetailRequest() = default ;
     GetAttackPathEventDetailRequest(const GetAttackPathEventDetailRequest &) = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->eventId_ == nullptr
-        && this->eventSource_ == nullptr && this->lang_ == nullptr; };
+        && this->eventSource_ == nullptr && this->lang_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // eventId Field Functions 
     bool hasEventId() const { return this->eventId_ != nullptr;};
     void deleteEventId() { this->eventId_ = nullptr;};
@@ -56,19 +58,27 @@ namespace Models
     inline GetAttackPathEventDetailRequest& setLang(string lang) { DARABONBA_PTR_SET_VALUE(lang_, lang) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline GetAttackPathEventDetailRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The event ID.
-    // > You can call the [ListAttackPathEvent](~~ListAttackPathEvent~~) operation to query the event ID.
+    // > You can call [ListAttackPathEvent](~~ListAttackPathEvent~~) to query the event ID.
     // > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message "The parameter EventId should not be null".
     shared_ptr<int64_t> eventId_ {};
     // The data source. Default value: **default**. Valid values:
-    // - **caasm**: Attack surface
-    // - **default**: Attack path
+    // - **caasm**: Attack surface.
+    // - **default**: Attack path.
     shared_ptr<string> eventSource_ {};
-    // The language of the request and response. Default value: **zh**. Valid values:
-    // - **zh**: Chinese
-    // - **en**: English
+    // The language of the request and response messages. Default value: **zh**. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

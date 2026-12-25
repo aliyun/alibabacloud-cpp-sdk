@@ -90,11 +90,11 @@ namespace Models
 
 
     protected:
-      // The number of entries on the current page in a paged query.
+      // The number of entries returned on the current page during paging in a paged query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paged query.
+      // The page number of the current page during paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries per page in a paged query.
+      // The maximum number of entries returned per page during paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries returned.
       shared_ptr<int32_t> totalCount_ {};
@@ -248,25 +248,25 @@ namespace Models
       protected:
         // The backup path.
         shared_ptr<string> backupPath_ {};
-        // The action to take. Valid values:
+        // The action to perform. Valid values:
         // - **block**: Block.
         // - **audit**: Alert.
         shared_ptr<string> defenseMode_ {};
         // The defense path.
         shared_ptr<string> defensePath_ {};
-        // The excluded file.
+        // The excluded files.
         shared_ptr<string> excludeFile_ {};
-        // The excluded file path.
+        // The paths of the excluded files.
         shared_ptr<string> excludeFilePath_ {};
-        // The excluded file type.
+        // The types of the excluded files.
         shared_ptr<string> excludeFileType_ {};
-        // The defense mode. Valid values:
-        // - **0**: Basic pattern (whitelist).
-        // - **1**: Advanced pattern (blacklist).
+        // The Defense mode. Valid values:
+        // - **0**: Basic pattern (whitelist). 
+        // - **1**: Complex pattern (blacklist).
         shared_ptr<int32_t> guardType_ {};
-        // The included file.
+        // The included files.
         shared_ptr<string> includeFile_ {};
-        // The type of the included file.
+        // The types of the included files.
         shared_ptr<string> includeFileType_ {};
         // The list of whitelisted processes.
         shared_ptr<vector<string>> processPathList_ {};
@@ -342,13 +342,13 @@ namespace Models
       shared_ptr<int64_t> gmtCreate_ {};
       // The timestamp when the alert event was last modified. Unit: milliseconds.
       shared_ptr<int64_t> gmtModified_ {};
-      // The rule ID.
+      // The ID of the rule.
       shared_ptr<int64_t> id_ {};
-      // The list of rule defense paths.
+      // The list of defense paths for the rule.
       shared_ptr<vector<ContainerWebDefenseRuleList::PathConfDTOList>> pathConfDTOList_ {};
-      // The rule name.
+      // The name of the rule.
       shared_ptr<string> ruleName_ {};
-      // The rule status. Valid values:
+      // The status of the rule. Valid values:
       // 
       // - **1**: Enabled.
       // - **0**: Disabled.
@@ -385,9 +385,9 @@ namespace Models
   protected:
     // The list of container file defense rules.
     shared_ptr<vector<ListSasContainerWebDefenseRuleResponseBody::ContainerWebDefenseRuleList>> containerWebDefenseRuleList_ {};
-    // The pagination information of the query result.
+    // The pagination information of the query results.
     shared_ptr<ListSasContainerWebDefenseRuleResponseBody::PageInfo> pageInfo_ {};
-    // The request ID. It is used to locate logs and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

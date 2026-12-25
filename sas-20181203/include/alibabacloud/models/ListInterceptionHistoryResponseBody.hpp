@@ -90,11 +90,11 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page in a paging query.
+      // The number of entries returned on the current page during paging in a paged query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page in a paging query.
+      // The page number of the current page during paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries to return on each page in a paging query.
+      // The maximum number of entries to return per page during paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries returned.
       shared_ptr<int32_t> totalCount_ {};
@@ -396,14 +396,14 @@ namespace Models
       // The alert name.
       // >Notice: The actual data type of this field is String.</notice>
       shared_ptr<int64_t> interceptionName_ {};
-      // The action type. Valid values:
+      // The processing type. Valid values:
       // 
       // - **0**: Monitor
       // - **1**: Block
       // - **2**: Alert
       // - **3**: Allow
       shared_ptr<int32_t> interceptionType_ {};
-      // The timestamp of the last occurrence on the current day.
+      // The timestamp of the latest occurrence on the current day.
       shared_ptr<int64_t> lastTime_ {};
       // The name of the destination application.
       shared_ptr<string> realDstAppName_ {};
@@ -413,7 +413,7 @@ namespace Models
       shared_ptr<string> realDstNamespace_ {};
       // The destination pod.
       shared_ptr<string> realDstPodName_ {};
-      // The actual action type that is triggered. Valid values:
+      // The actual processing type that is matched. Valid values:
       // 
       // - **0**: Monitor
       // - **1**: Block

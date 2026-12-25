@@ -188,22 +188,20 @@ namespace Models
   protected:
     // The domain name of the repository.
     shared_ptr<string> domainName_ {};
-    // The additional parameters for the image repository. Parameters include:
+    // The additional parameters for the image repository. Parameters:
     // 
     // - **namespace**: The namespace.
-    // - **authToken**: The authorization token.
+    // - **authToken**: The authentication token.
     shared_ptr<string> extraParam_ {};
     // The network type. Valid values:
-    // 
     // - **1**: Internet.
     // - **2**: VPC.
     shared_ptr<int32_t> netType_ {};
     // The password.
     shared_ptr<string> password_ {};
-    // The validity period of the asset in days.
+    // The validity period of the asset, in days.
     shared_ptr<int32_t> persistenceDay_ {};
     // The protocol type. Valid values:
-    // 
     // - **1**: HTTP.
     // - **2**: HTTPS.
     shared_ptr<int32_t> protocolType_ {};
@@ -217,12 +215,14 @@ namespace Models
     // 
     // - **CI/CD**: Jenkins environment.
     shared_ptr<string> registryType_ {};
-    // The version of the image repository. Default value: **-**. Valid values:
+    // The version of the image repository. Default value: -. Valid values:
     // 
     // - **-**: Default.
     // - **V1**: Version 1.0.
     // - **V2**: Version 2.0.
     shared_ptr<string> registryVersion_ {};
+    // The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The IP address of the request source.
     shared_ptr<string> sourceIp_ {};

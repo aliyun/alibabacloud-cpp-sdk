@@ -112,29 +112,31 @@ namespace Models
 
 
   protected:
-    // The directories included in the restored files. These directories are specified when the anti-ransomware protection policy is created and indicate the directories to be protected.
+    // The directories included in the recovered files. These directories are specified when the anti-ransomware protection policy is created and are the directories to be protected.
     // 
     // This parameter is required.
     shared_ptr<string> includes_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The hash value of the snapshot.
-    // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+    // >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> snapshotHash_ {};
     // The ID of the snapshot to be restored.
-    // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+    // >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> snapshotId_ {};
     // The restoration version of the server data, which is the backup version.
-    // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+    // >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> snapshotVersion_ {};
-    // The data source type. Valid values:
-    // * **ECS_FILE**: Backup snapshots of ECS files.
-    // * **File**: Backup snapshots of on-premises servers.
+    // The type of the data source. Valid values:
+    // * **ECS_FILE**: backup snapshots of ECS files
+    // * **File**: backup snapshots of local servers
     shared_ptr<string> sourceType_ {};
     // The restoration path.
     // 
@@ -145,7 +147,7 @@ namespace Models
     // This parameter is required.
     shared_ptr<string> uuid_ {};
     // The ID of the backup vault for the restoration task.
-    // > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+    // >You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> vaultId_ {};

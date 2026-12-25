@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(IsDefaultRule, isDefaultRule_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleType, ruleType_);
     };
     friend void from_json(const Darabonba::Json& j, ListContainerDefenseRuleRequest& obj) { 
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(IsDefaultRule, isDefaultRule_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleType, ruleType_);
     };
     ListContainerDefenseRuleRequest() = default ;
@@ -78,16 +80,17 @@ namespace Models
 
 
     protected:
-      // The condition type. The following types are supported:
+      // The condition type. Valid values:
       // 
-      // - **ruleName**: rule name
+      // - **ruleName**: The rule name.
       shared_ptr<string> type_ {};
       // The condition value.
       shared_ptr<string> value_ {};
     };
 
     virtual bool empty() const override { return this->conditions_ == nullptr
-        && this->currentPage_ == nullptr && this->isDefaultRule_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->ruleType_ == nullptr; };
+        && this->currentPage_ == nullptr && this->isDefaultRule_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->ruleType_ == nullptr; };
     // conditions Field Functions 
     bool hasConditions() const { return this->conditions_ != nullptr;};
     void deleteConditions() { this->conditions_ = nullptr;};
@@ -125,6 +128,13 @@ namespace Models
     inline ListContainerDefenseRuleRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListContainerDefenseRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleType Field Functions 
     bool hasRuleType() const { return this->ruleType_ != nullptr;};
     void deleteRuleType() { this->ruleType_ = nullptr;};
@@ -135,19 +145,23 @@ namespace Models
   protected:
     // The list of conditions.
     shared_ptr<vector<ListContainerDefenseRuleRequest::Conditions>> conditions_ {};
-    // The page number of the page to return. Default value: **1**.
+    // Specifies the page number of the returned results. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies whether the rule is a default system rule. >Notice: This parameter is deprecated.
+    // Specifies whether the rule is a default system rule. <notice>**[Deprecated]**</notice>
     shared_ptr<int32_t> isDefaultRule_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
-    // - **zh**: Chinese
-    // - **en**: English
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging. We recommend that you do not leave this parameter empty.
+    // Specifies the maximum number of entries to return on each page during a paged query. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default for paging.
+    // > Specify a value for PageSize.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The rule type. Valid values:
-    // - 1: system rule
-    // - 2: user rule
+    // - 1: System rule.
+    // - 2: User rule.
     shared_ptr<int32_t> ruleType_ {};
   };
 

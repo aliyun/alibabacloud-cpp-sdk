@@ -107,6 +107,8 @@ namespace Models
     shared_ptr<string> proxyUuid_ {};
     // The remarks.
     shared_ptr<string> remark_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The unique key of the Security Center client. You can query the asset to obtain the UUID of the Security Center client installed on the server.
     shared_ptr<string> uuid_ {};

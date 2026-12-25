@@ -48,12 +48,12 @@ namespace Models
 
 
   protected:
-    // Indicates whether the server can be restarted. Valid values:
+    // Indicates whether the machine can be restarted. Valid values:
     // 
-    // - **true**: The server can be restarted.
-    // - **false**: The server cannot be restarted.
+    // - **true**: The machine can be restarted.
+    // - **false**: The machine cannot be restarted.
     shared_ptr<bool> canReboot_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

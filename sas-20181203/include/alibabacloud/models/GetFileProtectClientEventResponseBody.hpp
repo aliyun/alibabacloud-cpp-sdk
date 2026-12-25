@@ -304,7 +304,7 @@ namespace Models
       shared_ptr<string> processId_ {};
       // The remarks.
       shared_ptr<string> remark_ {};
-      // The action of the interception rule.
+      // The action of the blocking rule.
       shared_ptr<string> ruleAction_ {};
       // The name of the rule.
       shared_ptr<string> ruleName_ {};

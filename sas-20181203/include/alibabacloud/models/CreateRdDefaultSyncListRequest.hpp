@@ -48,10 +48,12 @@ namespace Models
 
 
   protected:
-    // The IDs of the folders in the resource directory.
+    // The list of folder IDs in the resource directory.
     // 
-    // > You can call the [GetRdTree](~~GetRdTree~~) operation to obtain the folder IDs. Separate multiple folder IDs with commas (,). If you do not specify this parameter, the existing configuration list is cleared.
+    // > You can call [GetRdTree](~~GetRdTree~~) to obtain folder IDs. Separate multiple folder IDs with commas (,). If you do not specify this parameter, the existing configuration list is cleared.
     shared_ptr<string> folderIds_ {};
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

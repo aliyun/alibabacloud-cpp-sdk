@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(PathNameDesc, pathNameDesc_);
       DARABONBA_PTR_TO_JSON(PathType, pathType_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(WhitelistName, whitelistName_);
     };
     friend void from_json(const Darabonba::Json& j, ListAttackPathWhitelistRequest& obj) { 
@@ -26,6 +27,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(PathNameDesc, pathNameDesc_);
       DARABONBA_PTR_FROM_JSON(PathType, pathType_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(WhitelistName, whitelistName_);
     };
     ListAttackPathWhitelistRequest() = default ;
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->lang_ == nullptr && this->pageSize_ == nullptr && this->pathNameDesc_ == nullptr && this->pathType_ == nullptr && this->whitelistName_ == nullptr; };
+        && this->lang_ == nullptr && this->pageSize_ == nullptr && this->pathNameDesc_ == nullptr && this->pathType_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->whitelistName_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -76,6 +79,13 @@ namespace Models
     inline ListAttackPathWhitelistRequest& setPathType(string pathType) { DARABONBA_PTR_SET_VALUE(pathType_, pathType) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListAttackPathWhitelistRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // whitelistName Field Functions 
     bool hasWhitelistName() const { return this->whitelistName_ != nullptr;};
     void deleteWhitelistName() { this->whitelistName_ = nullptr;};
@@ -84,19 +94,21 @@ namespace Models
 
 
   protected:
-    // The page number Settings for the current page during paging in a paged query. Default value: **1**.
+    // The Settings of the page number for the current page during paging in a paged query. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries per page during paging in a paged query. Default value: 20.
+    // The maximum number of entries displayed per page during paging in a paged query. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
-    // The description of the path name. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path name descriptions.
+    // The path name description. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path name description.
     shared_ptr<string> pathNameDesc_ {};
-    // The path type. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path types.
+    // The path type. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
     shared_ptr<string> pathType_ {};
-    // The name of the whitelist.
+    // The member accounts ID in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The whitelist name.
     shared_ptr<string> whitelistName_ {};
   };
 

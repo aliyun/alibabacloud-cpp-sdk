@@ -181,20 +181,21 @@ namespace Models
 
 
     protected:
-      // The Alibaba Cloud user ID.
+      // The AliUid of the user.
       shared_ptr<int64_t> aliUid_ {};
-      // The SLS Logstore for the audit log.
+      // The Simple Log Service Logstore for audit logs.
       shared_ptr<string> auditLogStore_ {};
-      // The SLS project for the audit log.
+      // The Simple Log Service project for audit logs.
       shared_ptr<string> auditProject_ {};
-      // The ID of the region where the server is located.
+      // The region ID of the server.
       shared_ptr<string> auditRegionId_ {};
       // The ID of the cluster.
       shared_ptr<string> clusterId_ {};
       // The name of the cluster.
       shared_ptr<string> clusterName_ {};
-      // The CPU architecture, which can be the ARM architecture or the x86 architecture. Examples:
+      // The CPU architecture, which can be ARM or x86 architecture. Examples:
       // - arm64
+      // 
       // - x86
       shared_ptr<string> cpuArch_ {};
       // The normalized deployment JSON snapshot, which includes the template version, profile, and declarative node selection expression.
@@ -207,11 +208,11 @@ namespace Models
       // - **ASSIGN_SELECTED_GROUP**: Uses the selected group.
       // - **KEEP_EXISTING_DEFAULT_FOR_NEW**: Retains the existing group or uses the default group.
       shared_ptr<string> groupPolicy_ {};
-      // The key used for server installation.
+      // The installation key for the server.
       shared_ptr<string> installKey_ {};
-      // The installation policy version. If omitted, historical records retain the v1 semantics.
+      // The version of the installation policy. If this parameter is omitted, historical records maintain the v1 semantics.
       shared_ptr<string> installPolicyVersion_ {};
-      // The independent multi-cloud installation record ID. This ID does not replace the ClusterId.
+      // The ID of the independent multi-cloud installation record. This ID does not replace the ClusterId.
       shared_ptr<int64_t> installationId_ {};
     };
 

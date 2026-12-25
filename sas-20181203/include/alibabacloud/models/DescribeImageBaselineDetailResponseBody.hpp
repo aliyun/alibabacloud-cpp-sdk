@@ -133,7 +133,7 @@ namespace Models
 
 
     protected:
-      // The hardening suggestions for the baseline check risk items.
+      // The hardening suggestions for the baseline check risk item.
       shared_ptr<string> advice_ {};
       // The alias of the baseline main item category.
       shared_ptr<string> baselineClassAlias_ {};

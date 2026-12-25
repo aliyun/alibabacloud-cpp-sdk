@@ -13,10 +13,12 @@ namespace Models
   class DescribeMachineCanRebootRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const DescribeMachineCanRebootRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Type, type_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeMachineCanRebootRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
     };
@@ -31,8 +33,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->type_ == nullptr
-        && this->uuid_ == nullptr; };
+    virtual bool empty() const override { return this->resourceDirectoryAccountId_ == nullptr
+        && this->type_ == nullptr && this->uuid_ == nullptr; };
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeMachineCanRebootRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // type Field Functions 
     bool hasType() const { return this->type_ != nullptr;};
     void deleteType() { this->type_ = nullptr;};
@@ -48,11 +57,18 @@ namespace Models
 
 
   protected:
-    // The type of vulnerability that requires a restart to fix. Valid values:
-    // - cve: Linux software vulnerability
-    // - sys: Windows system vulnerability.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The type of vulnerability that requires a restart to take effect. Valid values:
+    // - cve: Linux system vulnerability
+    // - sys: Windows system vulnerability
+    // 
+    // This parameter is required. If you do not specify this parameter, the service returns an HTTP 400 fault with the error message "illegal parameter, param is type".
     shared_ptr<string> type_ {};
-    // The UUID of the server to restart.
+    // The UUID of the machine to be restarted.
+    // 
+    // This parameter is required. If you do not specify this parameter, the service returns an HTTP 400 fault with the error message "illegal parameter, param is uuid".
     shared_ptr<string> uuid_ {};
   };
 

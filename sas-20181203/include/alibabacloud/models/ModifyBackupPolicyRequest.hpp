@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_ANY_TO_JSON(Policy, policy_);
       DARABONBA_PTR_TO_JSON(PolicyRegionId, policyRegionId_);
       DARABONBA_PTR_TO_JSON(PolicyVersion, policyVersion_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SelectType, selectType_);
       DARABONBA_PTR_TO_JSON(ServerType, serverType_);
       DARABONBA_PTR_TO_JSON(UuidList, uuidList_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_ANY_FROM_JSON(Policy, policy_);
       DARABONBA_PTR_FROM_JSON(PolicyRegionId, policyRegionId_);
       DARABONBA_PTR_FROM_JSON(PolicyVersion, policyVersion_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SelectType, selectType_);
       DARABONBA_PTR_FROM_JSON(ServerType, serverType_);
       DARABONBA_PTR_FROM_JSON(UuidList, uuidList_);
@@ -45,8 +47,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->id_ == nullptr
-        && this->name_ == nullptr && this->policy_ == nullptr && this->policyRegionId_ == nullptr && this->policyVersion_ == nullptr && this->selectType_ == nullptr
-        && this->serverType_ == nullptr && this->uuidList_ == nullptr; };
+        && this->name_ == nullptr && this->policy_ == nullptr && this->policyRegionId_ == nullptr && this->policyVersion_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->selectType_ == nullptr && this->serverType_ == nullptr && this->uuidList_ == nullptr; };
     // id Field Functions 
     bool hasId() const { return this->id_ != nullptr;};
     void deleteId() { this->id_ = nullptr;};
@@ -84,6 +86,13 @@ namespace Models
     inline ModifyBackupPolicyRequest& setPolicyVersion(string policyVersion) { DARABONBA_PTR_SET_VALUE(policyVersion_, policyVersion) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyBackupPolicyRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // selectType Field Functions 
     bool hasSelectType() const { return this->selectType_ != nullptr;};
     void deleteSelectType() { this->selectType_ = nullptr;};
@@ -108,32 +117,32 @@ namespace Models
 
 
   protected:
-    // The ID of the anti-ransomware policy that you want to modify.
+    // The ID of the anti-ransomware policy to modify.
     // 
     // This parameter is required.
     shared_ptr<int64_t> id_ {};
-    // The name of the anti-ransomware policy that you want to modify.
+    // The name of the anti-ransomware policy to modify.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The content of the policy that you want to modify. The value is a JSON string that contains the following fields:
+    // The content of the policy to modify. The value is a JSON string that contains the following fields:
     // 
-    // - **Source**: the server directories to be protected. To protect all directories, set this field to [].
-    // - **Include**: the types of files to be protected. Examples: "\*.jpg" and "\*.doc".
-    // - **Exclude**: the custom directories to be excluded. To exclude the "/home/user" directory, call the DescribeExcludeSystemPath operation to obtain all directories and then add the directories to be excluded. Example: exclude the "/home/user" directory.
-    // - **Schedule**: the start time and interval of the data backup task. Specify a time during off-peak hours and avoid exact hours.
+    // - **Source**: the server directories to protect. To protect all directories, set this field to [].
+    // - **Include**: the file types to protect. Examples: "\*.jpg" and "\*.doc".
+    // - **Exclude**: the custom directories to exclude. To exclude a directory such as "/home/user", call the DescribeExcludeSystemPath operation to query all directories and then add the directory to exclude.
+    // - **Schedule**: the start time and interval for the data backup task. We recommend that you specify a time during off-peak hours and avoid the top of the hour.
     // 
     //     - Example 1: I|1583216092|P21D indicates that the start time is 2020-03-03 14:14:52 and the interval is 3 weeks.
     // 
     //     - Example 2: I|1583216092|PT24H indicates that the start time is 2020-03-03 14:14:52 and the interval is 24 hours.
     // 
     // - **Retention**: the retention period of backup data. Unit: days. A value of 7 indicates 1 week, 365 indicates 1 year, and -1 indicates permanent retention.
-    // - **SpeedLimiter**: the bandwidth limit for the backup network. Example: 12:15:15360|6:12:5120 indicates a limit of 15 MB from 12:00 to 15:00 and 5 MB from 06:00 to 12:00.
-    // If the cloud server is connected to the internal network, do not limit the backup network bandwidth. To remove the bandwidth limit, set this parameter to an empty string ("").
+    // - **SpeedLimiter**: the network bandwidth limit for backup. Example: 12:15:15360|6:12:5120 indicates a limit of 15 MB from 12:00 to 15:00 and 5 MB from 06:00 to 12:00.
+    // If the cloud server is connected to the internal network, we recommend that you do not limit the backup network bandwidth. To remove the network bandwidth limit, set this parameter to an empty string ("").
     // 
     // This parameter is required.
     Darabonba::Json policy_ {};
-    // The region where the server to which the policy applies resides.
+    // The region where the server protected by the policy resides.
     // 
     // You can call the [DescribeSupportRegion](~~DescribeSupportRegion~~) operation to query the regions supported by the anti-ransomware feature.
     shared_ptr<string> policyRegionId_ {};
@@ -142,16 +151,17 @@ namespace Models
     // - **1.0.0**
     // - **2.0.0**
     shared_ptr<string> policyVersion_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The method to cover assets. Valid values:
     // - **ALL_MACHINE**: all assets
-    // > To cover all assets of this type, set this parameter to **ALL_MACHINE**. In this case, **UuidList** does not take effect. Only one policy that covers all assets can exist for the same server type.
+    // > If you want to cover all assets of this type, set this parameter to **ALL_MACHINE**. In this case, **UuidList** is invalid. Only one policy that covers all assets can exist for the same server type.
     shared_ptr<string> selectType_ {};
     // The server type. Valid values:
-    // - **ALIYUN**: Alibaba Cloud server
-    // - **OUT_CLOUD**: third-party server
-    // - **TRIPARTITE**: simple application server
+    // - **ALIYUN**: Alibaba Cloud servers
+    // - **OUT_CLOUD**: servers outside Alibaba Cloud
+    // - **TRIPARTITE**: Simple Application Server instances
     shared_ptr<string> serverType_ {};
-    // The list of UUIDs of the servers protected by the policy.
+    // The UUIDs of the servers protected by the policy.
     shared_ptr<vector<string>> uuidList_ {};
   };
 

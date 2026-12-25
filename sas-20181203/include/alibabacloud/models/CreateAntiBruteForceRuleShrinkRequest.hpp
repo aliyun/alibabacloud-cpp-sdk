@@ -124,18 +124,18 @@ namespace Models
 
 
   protected:
-    // Specifies whether the protection rule against brute-force attacks is configured in the Settings as the default rule. Valid values:
+    // Specifies whether the anti-brute-force rule is set as the default rule. Valid values:
     // 
     // - **true**: Yes.
     // - **false**: No.
     // 
     // > If an asset is not covered by other rules, the default rule is applied.
     shared_ptr<bool> defaultRule_ {};
-    // Specifies the threshold for the number of account logon failures. Unit: attempts. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.
+    // Specifies the threshold for the number of account logon failures. Unit: times. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.
     // 
     // This parameter is required.
     shared_ptr<int32_t> failCount_ {};
-    // Specifies the duration for which an account is blocked from logging on, in minutes. Valid values:
+    // Specifies the duration for which an account is prohibited from logging on, in minutes. Valid values:
     // 
     // - **5**: 5 minutes
     // - **15**: 15 minutes
@@ -150,17 +150,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int32_t> forbiddenTime_ {};
-    // The name of the protection rule against brute-force attacks.
+    // The name of the anti-brute-force rule.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The protocol types supported for interception by the protection rule against brute-force attacks.
+    // The protocol types supported for interception by the anti-brute-force rule.
     shared_ptr<string> protocolTypeShrink_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The Settings for the time threshold when account logon failed, in minutes. Valid values:
+    // Specifies the time threshold for failed account logons, in minutes. Valid values:
     // 
     // - **1**: 1 minute
     // - **2**: 2 minutes
@@ -168,11 +170,11 @@ namespace Models
     // - **10**: 10 minutes
     // - **15**: 15 minutes
     // 
-    // > The Span, FailCount, and ForbiddenTime parameters form an array that combines into a protection rule against brute-force attacks. This rule specifies that if an account exceeds the allowed number of times when account logon failed within a specified time span, the account is blocked from logging on for a specified duration.
+    // > The Span, FailCount, and ForbiddenTime parameters combine to form an anti-brute-force rule. This rule specifies that if the number of failed account logons exceeds the specified threshold within the specified time span, the account is prohibited from logging on for the specified duration.
     // 
     // This parameter is required.
     shared_ptr<int32_t> span_ {};
-    // The list of UUIDs of the servers to which the protection rule against brute-force attacks applies.
+    // The array of UUIDs of the servers to which the anti-brute-force rule applies.
     // 
     // This parameter is required.
     shared_ptr<vector<string>> uuidList_ {};

@@ -72,9 +72,9 @@ namespace Models
 
 
     protected:
-      // The number of servers on which the process runs.
+      // The number of servers that run the process.
       shared_ptr<int32_t> count_ {};
-      // The name of the process.
+      // The process name.
       shared_ptr<string> name_ {};
     };
 
@@ -134,13 +134,13 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page.
+      // The number of entries returned on the current page for a paging query.
       shared_ptr<int32_t> count_ {};
-      // The page number of the returned page.
+      // The current page number for a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of entries returned per page.
+      // The maximum number of entries to return per page for a paging query.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of entries returned.
+      // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -174,7 +174,7 @@ namespace Models
   protected:
     // The pagination information.
     shared_ptr<DescribePropertyProcItemResponseBody::PageInfo> pageInfo_ {};
-    // An array that consists of the processes returned.
+    // The process information.
     shared_ptr<vector<DescribePropertyProcItemResponseBody::PropertyItems>> propertyItems_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

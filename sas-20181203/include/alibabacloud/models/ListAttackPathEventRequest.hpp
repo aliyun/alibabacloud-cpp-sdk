@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(PathNameDesc, pathNameDesc_);
       DARABONBA_PTR_TO_JSON(PathType, pathType_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RiskLevelList, riskLevelList_);
       DARABONBA_PTR_TO_JSON(StartTime, startTime_);
     };
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(PathNameDesc, pathNameDesc_);
       DARABONBA_PTR_FROM_JSON(PathType, pathType_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RiskLevelList, riskLevelList_);
       DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
     };
@@ -121,7 +123,7 @@ namespace Models
 
     virtual bool empty() const override { return this->attackPathAssetList_ == nullptr
         && this->currentPage_ == nullptr && this->endTime_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->pathNameDesc_ == nullptr
-        && this->pathType_ == nullptr && this->riskLevelList_ == nullptr && this->startTime_ == nullptr; };
+        && this->pathType_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->riskLevelList_ == nullptr && this->startTime_ == nullptr; };
     // attackPathAssetList Field Functions 
     bool hasAttackPathAssetList() const { return this->attackPathAssetList_ != nullptr;};
     void deleteAttackPathAssetList() { this->attackPathAssetList_ = nullptr;};
@@ -173,6 +175,13 @@ namespace Models
     inline ListAttackPathEventRequest& setPathType(string pathType) { DARABONBA_PTR_SET_VALUE(pathType_, pathType) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListAttackPathEventRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // riskLevelList Field Functions 
     bool hasRiskLevelList() const { return this->riskLevelList_ != nullptr;};
     void deleteRiskLevelList() { this->riskLevelList_ = nullptr;};
@@ -209,6 +218,7 @@ namespace Models
     // The path type.
     // > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
     shared_ptr<string> pathType_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of risk levels.
     shared_ptr<vector<string>> riskLevelList_ {};
     // The timestamp of the start time. Unit: milliseconds.

@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // Specifies the language for requests and responses. Default value: **zh**. Valid values:
+    // Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
@@ -74,6 +74,8 @@ namespace Models
     // - true: Overwrites the existing dictionary.
     // - false: Does not overwrite the existing dictionary.
     shared_ptr<bool> override_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source IP address.
     shared_ptr<string> sourceIp_ {};

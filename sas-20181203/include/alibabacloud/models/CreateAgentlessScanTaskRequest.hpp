@@ -127,7 +127,7 @@ namespace Models
       shared_ptr<string> outputImageName_ {};
       // The region ID of the source image to be remediated, such as cn-hangzhou.
       shared_ptr<string> regionId_ {};
-      // The list of vulnerability identifiers to be remediated in this task. You must specify at least one vulnerability identifier. The identifiers cannot be empty or duplicate.
+      // The list of vulnerability identifiers to be remediated in this task. You must specify at least one vulnerability identifier, and the identifiers cannot be empty or duplicate.
       shared_ptr<vector<string>> vulnerabilityIds_ {};
     };
 
@@ -230,22 +230,24 @@ namespace Models
     shared_ptr<int32_t> autoDeleteDays_ {};
     // The idempotency key.
     shared_ptr<string> clientToken_ {};
-    // The source of the API call. This parameter is used to collect statistics on the number of scan tasks and the amount of scanned data by source. If this parameter is not specified, it is left empty.
+    // The source of the API call, which is used to collect statistics on the number of scan tasks and the amount of scanned data by source. If this parameter is not specified, it is left empty.
     shared_ptr<string> from_ {};
     // The region ID. This parameter is usually automatically populated by the gateway.
     shared_ptr<string> regionId_ {};
     // Specifies whether to enable the cost-saving mode. Valid values:
     // 
-    // - **true**: Enable.
-    // - **false**: Disable.
+    // - **true**: Enables the cost-saving mode.
+    // - **false**: Disables the cost-saving mode.
     shared_ptr<bool> releaseAfterScan_ {};
+    // The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The region ID of the resource to be detected, such as cn-hangzhou.
+    // The region ID of the resource to be scanned, such as cn-hangzhou.
     shared_ptr<string> resourceRegionId_ {};
-    // Specifies whether to detect data cloud disks. Valid values:
+    // Specifies whether to scan data cloud disks. Valid values:
     // 
-    // - **true**: Yes.
-    // - **false**: No.
+    // - **true**: Scans data cloud disks.
+    // - **false**: Does not scan data cloud disks.
     shared_ptr<bool> scanDataDisk_ {};
     // The target type. Valid values:
     // 
@@ -258,7 +260,7 @@ namespace Models
     shared_ptr<int32_t> targetType_ {};
     // The list of targets for image security remediation. Each target specifies the source image, the region, the name of the remediated image, and the identifiers of the vulnerabilities to be remediated.
     shared_ptr<vector<CreateAgentlessScanTaskRequest::Targets>> targets_ {};
-    // The UUIDs of the assets to be detected.
+    // Specifies the UUIDs of the assets to be scanned.
     // 
     // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
     shared_ptr<vector<string>> uuidList_ {};

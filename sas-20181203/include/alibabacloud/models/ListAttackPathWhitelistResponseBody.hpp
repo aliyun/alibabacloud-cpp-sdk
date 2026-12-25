@@ -92,9 +92,9 @@ namespace Models
     protected:
       // The number of entries displayed on the current page during paging in a paged query.
       shared_ptr<int32_t> count_ {};
-      // The current page number during paging in a paged query.
+      // The page number of the current page during paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of entries per page.
+      // The number of entries returned per page.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
@@ -188,15 +188,15 @@ namespace Models
       shared_ptr<string> attackPathWhitelistId_ {};
       // The timestamp of the last modification. Unit: milliseconds.
       shared_ptr<int64_t> lastModifiedTimestamp_ {};
-      // The name of the path.
+      // The path name.
       shared_ptr<string> pathName_ {};
-      // The type of the path.
+      // The path type.
       shared_ptr<string> pathType_ {};
       // The remark.
       shared_ptr<string> remark_ {};
-      // The name of the whitelist.
+      // The whitelist name.
       shared_ptr<string> whitelistName_ {};
-      // The type of the whitelist.
+      // The whitelist type.
       shared_ptr<string> whitelistType_ {};
     };
 
@@ -228,7 +228,7 @@ namespace Models
 
 
   protected:
-    // The list of attack path whitelists.
+    // The attack path whitelists.
     shared_ptr<vector<ListAttackPathWhitelistResponseBody::AttackPathWhitelistList>> attackPathWhitelistList_ {};
     // The page information during paging in a paged query.
     shared_ptr<ListAttackPathWhitelistResponseBody::PageInfo> pageInfo_ {};

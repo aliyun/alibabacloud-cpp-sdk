@@ -76,7 +76,7 @@ namespace Models
     protected:
       // The file size. If the file size exceeds the limit, the upload parameters are not returned. Unit: bytes.
       shared_ptr<int32_t> fileSize_ {};
-      // The file hash value.
+      // The file hash.
       shared_ptr<string> hashKey_ {};
     };
 
@@ -121,6 +121,8 @@ namespace Models
     // The unique identifier of the file. You can specify up to 100 elements in the list.
     // > **HashKeyList** and **HashKeyContextList** cannot be empty at the same time.
     shared_ptr<vector<string>> hashKeyList_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The file type. Valid values:
     // - **0**: Uncertain file type.

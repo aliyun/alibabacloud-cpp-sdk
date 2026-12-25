@@ -215,14 +215,14 @@ namespace Models
   protected:
     // The action type. Valid values:
     // 
-    // - **0**: Whitelist
-    // - **1**: Blacklist
+    // - **0**: Add to whitelist
+    // - **1**: Add to blacklist
     // 
     // This parameter is required.
     shared_ptr<int32_t> actionType_ {};
     // The command line.
     shared_ptr<string> cmdline_ {};
-    // The traffic direction for common IP rules (Type is 9). in indicates inbound traffic, and out indicates outbound traffic.
+    // The traffic direction for standard IP rules (Type 9). A value of in indicates inbound traffic, and a value of out indicates outbound traffic.
     shared_ptr<string> direction_ {};
     // The domain name.
     shared_ptr<string> domain_ {};
@@ -236,7 +236,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The new file path after the file is renamed.
+    // The new file path for file renaming.
     shared_ptr<string> newFilePath_ {};
     // The parent command line.
     shared_ptr<string> parentCmdline_ {};
@@ -247,7 +247,7 @@ namespace Models
     // - **windows**: Windows operating system. Supported rule types are 2, 3, 4, 5, 6, 7, 8, and 9.
     // - **all**: All operating systems. Supported rule types are 1 and 10.
     shared_ptr<string> platform_ {};
-    // The port number. **[Deprecated]**
+    // **[Deprecated]** The port number.
     shared_ptr<int32_t> port_ {};
     // The port number. Valid values: **1** to **65535**.
     shared_ptr<string> portStr_ {};
@@ -257,24 +257,26 @@ namespace Models
     shared_ptr<string> registryContent_ {};
     // The registry key.
     shared_ptr<string> registryKey_ {};
+    // The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:
+    // Specifies whether machines are automatically added to the rule. Default value: add. Valid values:
     // 
     // - **add**: Added by default.
     // - **del**: Not added by default.
     shared_ptr<string> targetDefault_ {};
-    // The type of the rule. Valid values:
+    // The rule type. Valid values:
     // 
-    // - **1**: Process hash
-    // - **2**: Command line
-    // - **3**: Process network
-    // - **4**: File read and write
-    // - **5**: Registry operation
-    // - **6**: Dynamic-link library loading
-    // - **7**: File renaming
-    // - **8**: Network domain name
-    // - **9**: Network IP address
-    // - **10**: File path
+    // - **1**: Process hash.
+    // - **2**: Command line.
+    // - **3**: Process network.
+    // - **4**: File read and write.
+    // - **5**: Registry operation.
+    // - **6**: Dynamic-link library loading.
+    // - **7**: File renaming.
+    // - **8**: Network domain name.
+    // - **9**: Network IP address.
+    // - **10**: File path.
     // 
     // This parameter is required.
     shared_ptr<int32_t> type_ {};

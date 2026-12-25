@@ -15,9 +15,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ListInstanceRiskLevelsRequest& obj) { 
       DARABONBA_PTR_TO_JSON(InstanceList, instanceList_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, ListInstanceRiskLevelsRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(InstanceList, instanceList_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     ListInstanceRiskLevelsRequest() = default ;
     ListInstanceRiskLevelsRequest(const ListInstanceRiskLevelsRequest &) = default ;
@@ -68,13 +70,14 @@ namespace Models
 
 
     protected:
-      // The ID of the instance.
+      // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The serial number of the instance.
+      // The UUID of the instance. You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to obtain the UUID of the server.
       shared_ptr<string> uuid_ {};
     };
 
-    virtual bool empty() const override { return this->instanceList_ == nullptr; };
+    virtual bool empty() const override { return this->instanceList_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // instanceList Field Functions 
     bool hasInstanceList() const { return this->instanceList_ != nullptr;};
     void deleteInstanceList() { this->instanceList_ = nullptr;};
@@ -84,9 +87,17 @@ namespace Models
     inline ListInstanceRiskLevelsRequest& setInstanceList(vector<ListInstanceRiskLevelsRequest::InstanceList> && instanceList) { DARABONBA_PTR_SET_RVALUE(instanceList_, instanceList) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListInstanceRiskLevelsRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The instances.
+    // The instance list.
     shared_ptr<vector<ListInstanceRiskLevelsRequest::InstanceList>> instanceList_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

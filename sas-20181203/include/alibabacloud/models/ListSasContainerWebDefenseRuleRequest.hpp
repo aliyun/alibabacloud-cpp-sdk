@@ -17,12 +17,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(LogicalExp, logicalExp_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, ListSasContainerWebDefenseRuleRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Criteria, criteria_);
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(LogicalExp, logicalExp_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     ListSasContainerWebDefenseRuleRequest() = default ;
     ListSasContainerWebDefenseRuleRequest(const ListSasContainerWebDefenseRuleRequest &) = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->criteria_ == nullptr
-        && this->currentPage_ == nullptr && this->logicalExp_ == nullptr && this->pageSize_ == nullptr; };
+        && this->currentPage_ == nullptr && this->logicalExp_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // criteria Field Functions 
     bool hasCriteria() const { return this->criteria_ != nullptr;};
     void deleteCriteria() { this->criteria_ = nullptr;};
@@ -65,23 +67,31 @@ namespace Models
     inline ListSasContainerWebDefenseRuleRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListSasContainerWebDefenseRuleRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The conditions for searching assets. This parameter is in JSON format and contains the following fields:
-    // - **name**: The search item.
-    // - **value**: The value of the search item.
-    // - **logicalExp**: The logical relationship among multiple search item values. Valid values:
-    //     - **OR**: The search item values are evaluated by using the OR operator.
-    //     - **AND**: The search item values are evaluated by using the AND operator.
+    // Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:
+    // - **name**: The search field.
+    // - **value**: The value of the search field.
+    // - **logicalExp**: The logical relationship between multiple values of the search field. Valid values:
+    //     - **OR**: The values have an **OR** relationship.
+    //     - **AND**: The values have an **AND** relationship.
     shared_ptr<string> criteria_ {};
-    // The page number of the current page in a paged query. Minimum value: 1. Default value: 1.
+    // The page number of the current page during paging in a paged query. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // The logical relationship among multiple search conditions. Valid values:
+    // Sets the logical relationship between multiple search conditions. Valid values:
     // 
-    // - **OR**: The search conditions are evaluated by using the OR operator.
-    // - **AND**: The search conditions are evaluated by using the AND operator.
+    // - **OR**: The search conditions have an **OR** relationship.
+    // - **AND**: The search conditions have an **AND** relationship.
     shared_ptr<string> logicalExp_ {};
-    // The number of entries per page in a paged query. Default value: **20**, which indicates that 20 entries are displayed per page.
+    // Settings for paging in a paged query. The number of assets displayed on each page. Default value: **20**, which indicates that 20 assets are displayed on each page.
     shared_ptr<int32_t> pageSize_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

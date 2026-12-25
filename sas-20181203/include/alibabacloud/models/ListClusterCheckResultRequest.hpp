@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RiskLevels, riskLevels_);
       DARABONBA_PTR_TO_JSON(SortType, sortType_);
       DARABONBA_PTR_TO_JSON(Statuses, statuses_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RiskLevels, riskLevels_);
       DARABONBA_PTR_FROM_JSON(SortType, sortType_);
       DARABONBA_PTR_FROM_JSON(Statuses, statuses_);
@@ -45,8 +47,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->checkKey_ == nullptr
-        && this->clusterId_ == nullptr && this->currentPage_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->riskLevels_ == nullptr
-        && this->sortType_ == nullptr && this->statuses_ == nullptr; };
+        && this->clusterId_ == nullptr && this->currentPage_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->riskLevels_ == nullptr && this->sortType_ == nullptr && this->statuses_ == nullptr; };
     // checkKey Field Functions 
     bool hasCheckKey() const { return this->checkKey_ != nullptr;};
     void deleteCheckKey() { this->checkKey_ = nullptr;};
@@ -82,6 +84,13 @@ namespace Models
     inline ListClusterCheckResultRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListClusterCheckResultRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // riskLevels Field Functions 
     bool hasRiskLevels() const { return this->riskLevels_ != nullptr;};
     void deleteRiskLevels() { this->riskLevels_ = nullptr;};
@@ -114,7 +123,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
-    // Specifies the page number of the current page during paging in a paged query. Default value: **1**.
+    // Specifies the current page number for paging in a paged query. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese.
@@ -122,8 +131,10 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> lang_ {};
-    // The Settings for paging specify the number of records to return on each page in a paged query. Default value: **20**, which indicates that 20 records are displayed on each page.
+    // The Settings for paging. Specifies the record count to return on each page in a paged query. Default value: **20**, which indicates that 20 records are displayed on each page.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of risk levels.
     shared_ptr<vector<string>> riskLevels_ {};
     // The custom sort type. Valid values:

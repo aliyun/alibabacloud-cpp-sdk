@@ -13,9 +13,11 @@ namespace Models
   class DescribeServiceLinkedRoleStatusRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const DescribeServiceLinkedRoleStatusRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ServiceLinkedRole, serviceLinkedRole_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeServiceLinkedRoleStatusRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ServiceLinkedRole, serviceLinkedRole_);
     };
     DescribeServiceLinkedRoleStatusRequest() = default ;
@@ -29,7 +31,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->serviceLinkedRole_ == nullptr; };
+    virtual bool empty() const override { return this->resourceDirectoryAccountId_ == nullptr
+        && this->serviceLinkedRole_ == nullptr; };
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeServiceLinkedRoleStatusRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // serviceLinkedRole Field Functions 
     bool hasServiceLinkedRole() const { return this->serviceLinkedRole_ != nullptr;};
     void deleteServiceLinkedRole() { this->serviceLinkedRole_ = nullptr;};
@@ -38,10 +48,11 @@ namespace Models
 
 
   protected:
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The service-linked role. Default value: **AliyunServiceRoleForSas**. Valid values:
     // 
-    // *   **AliyunServiceRoleForSas**: the service-linked role of Security Center. Security Center assumes this role to access the resources of other cloud services within your account.
-    // *   **AliyunServiceRoleForSasCspm**: the service-linked role of Security Center-CSPM. Security Center-CSPM assumes this role to access the resources of other cloud services within your account.
+    // - **AliyunServiceRoleForSas**: the service-linked role for Security Center. Security Center uses this role to access your resources in other Alibaba Cloud services.
+    // - **AliyunServiceRoleForSasCspm**: the service-linked role for Cloud Security Posture Management (CSPM). CSPM uses this role to access your resources in other Alibaba Cloud services.
     shared_ptr<string> serviceLinkedRole_ {};
   };
 

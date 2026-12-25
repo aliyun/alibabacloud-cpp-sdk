@@ -90,13 +90,13 @@ namespace Models
 
 
     protected:
-      // The number of whitelist rules on the current page.
+      // The number of whitelist rules returned on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the current page during paging.
+      // The page number of the current page in a paging query.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of whitelist rules to return on each page during paging. Default value: **20**, which indicates that 20 whitelist rules are returned on each page.
+      // The number of whitelist rules to return on each page in a paging query. Default value: **20**.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of whitelist rules returned.
+      // The total number of returned whitelist rules.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -257,15 +257,15 @@ namespace Models
 
 
     protected:
-      // The ID of the user.
+      // The user ID.
       shared_ptr<int64_t> aliUid_ {};
       // The name of the alert event (subtype).
       shared_ptr<string> eventName_ {};
       // The name of the alert event (parent type).
       shared_ptr<string> eventNameOriginal_ {};
-      // The alerting event type (child class).
+      // The alert event type (subtype).
       shared_ptr<string> eventType_ {};
-      // The alerting event type (parent type).
+      // The alert event type (parent type).
       shared_ptr<string> eventTypeOriginal_ {};
       // The whitelist field.
       shared_ptr<string> field_ {};
@@ -285,8 +285,8 @@ namespace Models
       shared_ptr<string> intranetIp_ {};
       // The operator. Valid values:
       // 
-      // - **contains**: includes
-      // - **notContains**: does not include
+      // - **contains**: contains
+      // - **notContains**: does not contain
       // - **strEqual**: equals
       // - **strNotEqual**: does not equal
       // - **regex**: regular expression

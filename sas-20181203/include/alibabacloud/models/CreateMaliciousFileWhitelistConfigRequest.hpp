@@ -113,28 +113,30 @@ namespace Models
 
   protected:
     // The alert name. Valid values:
-    // - ALL: All alerts.
+    // - ALL: all alerts.
     shared_ptr<string> eventName_ {};
     // The field used to determine the whitelist for sensitive file alerts.
     shared_ptr<string> field_ {};
     // The expected field value to be whitelisted.
     shared_ptr<string> fieldValue_ {};
-    // The operator used for rule evaluation. Valid values:
-    // - strEqual: String equality.
+    // The rule evaluation operator. Valid values:
+    // - strEqual: string equality.
     shared_ptr<string> operator_ {};
     // The remark.
     shared_ptr<string> remark_ {};
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The business source. Valid values:
-    // - agentless: Agentless detection.
+    // - agentless: agentless detection.
     shared_ptr<string> source_ {};
-    // The target type to which the rule applies. Valid values:
-    // - ALL: All assets.
-    // - SELECTION_KEY: Assets selected by using the asset selection component.
+    // The target type for the rule to take effect. Valid values:
+    // - ALL: all assets.
+    // - SELECTION_KEY: assets selected by using the asset selection component.
     shared_ptr<string> targetType_ {};
     // The target scope. Valid values:
-    // - ALL: All assets.
-    // - Other values: The key of the asset scope selected by using the asset selection component.
+    // - ALL: all assets.
+    // - Other values: the key of the asset scope selected by using the asset selection component.
     shared_ptr<string> targetValue_ {};
   };
 

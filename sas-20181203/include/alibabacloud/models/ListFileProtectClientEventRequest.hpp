@@ -25,6 +25,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Operation, operation_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(ProcPath, procPath_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
       DARABONBA_PTR_TO_JSON(StartTime, startTime_);
       DARABONBA_PTR_TO_JSON(Status, status_);
@@ -42,6 +43,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Operation, operation_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(ProcPath, procPath_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
       DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
@@ -61,7 +63,7 @@ namespace Models
     virtual bool empty() const override { return this->alertLevels_ == nullptr
         && this->currentPage_ == nullptr && this->endTime_ == nullptr && this->filePath_ == nullptr && this->instanceId_ == nullptr && this->instanceName_ == nullptr
         && this->internetIp_ == nullptr && this->intranetIp_ == nullptr && this->operation_ == nullptr && this->pageSize_ == nullptr && this->procPath_ == nullptr
-        && this->ruleName_ == nullptr && this->startTime_ == nullptr && this->status_ == nullptr && this->uuid_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->ruleName_ == nullptr && this->startTime_ == nullptr && this->status_ == nullptr && this->uuid_ == nullptr; };
     // alertLevels Field Functions 
     bool hasAlertLevels() const { return this->alertLevels_ != nullptr;};
     void deleteAlertLevels() { this->alertLevels_ = nullptr;};
@@ -141,6 +143,13 @@ namespace Models
     inline ListFileProtectClientEventRequest& setProcPath(string procPath) { DARABONBA_PTR_SET_VALUE(procPath_, procPath) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListFileProtectClientEventRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleName Field Functions 
     bool hasRuleName() const { return this->ruleName_ != nullptr;};
     void deleteRuleName() { this->ruleName_ = nullptr;};
@@ -198,6 +207,7 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The path of the process.
     shared_ptr<string> procPath_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The name of the configured rule.
     shared_ptr<string> ruleName_ {};
     // The start time. The value is a UNIX timestamp in milliseconds.

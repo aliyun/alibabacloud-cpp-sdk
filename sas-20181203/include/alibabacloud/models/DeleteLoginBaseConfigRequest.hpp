@@ -78,6 +78,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> config_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >To retrieve this parameter, invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // Specifies the UUID of the server for which you want to delete the configuration.
     // > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.

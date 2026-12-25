@@ -14,9 +14,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const GetImageScanNumInPeriodRequest& obj) { 
       DARABONBA_PTR_TO_JSON(PastDay, pastDay_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, GetImageScanNumInPeriodRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(PastDay, pastDay_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     GetImageScanNumInPeriodRequest() = default ;
     GetImageScanNumInPeriodRequest(const GetImageScanNumInPeriodRequest &) = default ;
@@ -29,7 +31,8 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->pastDay_ == nullptr; };
+    virtual bool empty() const override { return this->pastDay_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // pastDay Field Functions 
     bool hasPastDay() const { return this->pastDay_ != nullptr;};
     void deletePastDay() { this->pastDay_ = nullptr;};
@@ -37,11 +40,19 @@ namespace Models
     inline GetImageScanNumInPeriodRequest& setPastDay(string pastDay) { DARABONBA_PTR_SET_VALUE(pastDay_, pastDay) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline GetImageScanNumInPeriodRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The number of days.
     // 
     // This parameter is required.
     shared_ptr<string> pastDay_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

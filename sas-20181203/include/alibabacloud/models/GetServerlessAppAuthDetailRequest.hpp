@@ -16,12 +16,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AppId, appId_);
       DARABONBA_PTR_TO_JSON(AppRegionId, appRegionId_);
       DARABONBA_PTR_TO_JSON(MachineType, machineType_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(VendorType, vendorType_);
     };
     friend void from_json(const Darabonba::Json& j, GetServerlessAppAuthDetailRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AppId, appId_);
       DARABONBA_PTR_FROM_JSON(AppRegionId, appRegionId_);
       DARABONBA_PTR_FROM_JSON(MachineType, machineType_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(VendorType, vendorType_);
     };
     GetServerlessAppAuthDetailRequest() = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->appId_ == nullptr
-        && this->appRegionId_ == nullptr && this->machineType_ == nullptr && this->vendorType_ == nullptr; };
+        && this->appRegionId_ == nullptr && this->machineType_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->vendorType_ == nullptr; };
     // appId Field Functions 
     bool hasAppId() const { return this->appId_ != nullptr;};
     void deleteAppId() { this->appId_ = nullptr;};
@@ -58,6 +60,13 @@ namespace Models
     inline GetServerlessAppAuthDetailRequest& setMachineType(string machineType) { DARABONBA_PTR_SET_VALUE(machineType_, machineType) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline GetServerlessAppAuthDetailRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // vendorType Field Functions 
     bool hasVendorType() const { return this->vendorType_ != nullptr;};
     void deleteVendorType() { this->vendorType_ = nullptr;};
@@ -76,6 +85,7 @@ namespace Models
     // - **RunD**
     // - **ECI**
     shared_ptr<string> machineType_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The cloud service to which the application belongs. Valid values:
     // - **ASK**
     // - **SAE**

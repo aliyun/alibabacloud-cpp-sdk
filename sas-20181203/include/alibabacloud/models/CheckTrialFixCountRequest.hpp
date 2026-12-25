@@ -80,7 +80,7 @@ namespace Models
 
 
   protected:
-    // The information about the vulnerability to be handled. This parameter is in JSON format and contains the following fields:
+    // The information about the vulnerability to be handled. This parameter is in JSON format and includes the following fields:
     // 
     // - **name**: The name of the vulnerability.
     // - **uuid**: The UUID of the server where the vulnerability exists.
@@ -91,6 +91,8 @@ namespace Models
     // 
     // > Pass this parameter by using Info or by using a combination of VulNames and Uuids.
     shared_ptr<string> info_ {};
+    // The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The type of the vulnerability to be fixed. Valid values:
     // 
@@ -102,7 +104,7 @@ namespace Models
     shared_ptr<string> type_ {};
     // The list of server UUIDs.
     shared_ptr<vector<string>> uuids_ {};
-    // The list of vulnerability names.
+    // The collection of vulnerability names.
     shared_ptr<vector<string>> vulNames_ {};
   };
 

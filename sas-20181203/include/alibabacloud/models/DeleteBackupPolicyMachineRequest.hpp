@@ -79,25 +79,27 @@ namespace Models
 
   protected:
     // The ID of the anti-ransomware backup policy.
-    // > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
+    // > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain the value of this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> policyId_ {};
     // The version of the policy. Valid values:
     // - **1.0.0**
     // - **2.0.0**
-    // > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
+    // > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain the value of this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> policyVersion_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The UUID of the server protected by the anti-ransomware backup policy.
     // 
-    // > Either UuidList or UUID must be specified.
+    // > `UuidList` and `UUID` cannot both be empty.
     shared_ptr<string> uuid_ {};
-    // The list of UUIDs of the servers protected by the anti-ransomware backup policy.
+    // The UUIDs of the servers protected by the anti-ransomware backup policy.
     // 
-    // > Either UuidList or UUID must be specified.
+    // > `UuidList` and `UUID` cannot both be empty.
     shared_ptr<vector<string>> uuidList_ {};
   };
 

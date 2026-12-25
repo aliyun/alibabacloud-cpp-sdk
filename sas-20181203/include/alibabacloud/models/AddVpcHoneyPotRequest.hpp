@@ -48,8 +48,10 @@ namespace Models
 
 
   protected:
+    // The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The ID of the VPC where the cloud honeypot is created.
+    // The ID of the VPC where you want to create the cloud honeypot.
     // > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID from the InstanceId response parameter.
     // 
     // This parameter is required.

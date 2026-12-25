@@ -92,9 +92,9 @@ namespace Models
     protected:
       // The number of image repair tasks on the current page.
       shared_ptr<int32_t> count_ {};
-      // The page number of the results returned. Default value: **1**, which indicates that the results start from page 1.
+      // The page number of the returned results. Default value: **1**.
       shared_ptr<int32_t> currentPage_ {};
-      // The number of entries per page in a paginated query. Default value: **20**, which indicates that up to 20 entries are returned per page.
+      // The number of repair nodes returned on each page in a paged query. Default value: **20**, which indicates that 20 repair nodes are displayed on each page during paging.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of image repair tasks.
       shared_ptr<int32_t> totalCount_ {};
@@ -241,9 +241,9 @@ namespace Models
     protected:
       // The ID of the image repair task.
       shared_ptr<string> buildTaskId_ {};
-      // The timestamp when the repair task started. Unit: milliseconds.
+      // The start timestamp of the repair task, in milliseconds.
       shared_ptr<string> finishTime_ {};
-      // The timestamp when the repair task ended. Unit: milliseconds.
+      // The end timestamp of the repair task, in milliseconds.
       shared_ptr<string> fixTime_ {};
       // The tag of the repaired image.
       shared_ptr<string> newTag_ {};
@@ -261,13 +261,13 @@ namespace Models
       shared_ptr<string> repoNamespace_ {};
       // The status of the image repair task. Valid values:
       // 
-      // - **1**: Repairing
-      // - **2**: Repaired
-      // - **3**: Repair failed
+      // - **1**: Repairing.
+      // - **2**: Succeeded.
+      // - **3**: Failed.
       shared_ptr<int32_t> status_ {};
       // The type of the image repair task. The value is fixed as IMAGE_REPAIR, which indicates image repair.
       shared_ptr<string> taskType_ {};
-      // The name of the vulnerability that was repaired.
+      // The name of the repaired vulnerability.
       shared_ptr<string> vulAlias_ {};
     };
 
@@ -303,7 +303,7 @@ namespace Models
     shared_ptr<vector<DescribeImageFixTaskResponseBody::BuildTasks>> buildTasks_ {};
     // The pagination information.
     shared_ptr<DescribeImageFixTaskResponseBody::PageInfo> pageInfo_ {};
-    // The request ID, which is a unique identifier that Alibaba Cloud generates for the request. You can use the ID to troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

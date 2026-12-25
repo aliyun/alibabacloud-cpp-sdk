@@ -16,6 +16,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EventId, eventId_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(Operation, operation_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ScanRange, scanRange_);
       DARABONBA_PTR_TO_JSON(Scenario, scenario_);
     };
@@ -23,6 +24,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EventId, eventId_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(Operation, operation_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ScanRange, scanRange_);
       DARABONBA_PTR_FROM_JSON(Scenario, scenario_);
     };
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->eventId_ == nullptr
-        && this->lang_ == nullptr && this->operation_ == nullptr && this->scanRange_ == nullptr && this->scenario_ == nullptr; };
+        && this->lang_ == nullptr && this->operation_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->scanRange_ == nullptr && this->scenario_ == nullptr; };
     // eventId Field Functions 
     bool hasEventId() const { return this->eventId_ != nullptr;};
     void deleteEventId() { this->eventId_ = nullptr;};
@@ -60,6 +62,13 @@ namespace Models
     inline HandleSimilarMaliciousFilesRequest& setOperation(string operation) { DARABONBA_PTR_SET_VALUE(operation_, operation) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline HandleSimilarMaliciousFilesRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // scanRange Field Functions 
     bool hasScanRange() const { return this->scanRange_ != nullptr;};
     void deleteScanRange() { this->scanRange_ = nullptr;};
@@ -79,27 +88,28 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> eventId_ {};
-    // The language of the request and response. Valid values:
+    // The language of the request and response messages. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
     // The handling action. Valid values:
-    // - addWhitelist: Adds the alert to the whitelist.
-    // - offWhitelist: Removes the alert from the whitelist.
-    // - offline_handled: Marks the alert as handled offline.
-    // - mark_mis_info: Submits the alert as a false positive.
+    // - addWhitelist: Adds to the whitelist.
+    // - offWhitelist: Removes from the whitelist.
+    // - offline_handled: Handled offline.
+    // - mark_mis_info: Submits as a false positive.
     // - ignore: Ignores the alert.
     // 
     // This parameter is required.
     shared_ptr<string> operation_ {};
-    // The file source. Valid values:
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The source of the file. Valid values:
     // - agentless: Host detection.
     // - ecs_snapshot: User snapshot detection.
     // - ecs_image: Custom image detection.
     shared_ptr<string> scanRange_ {};
     // The scenario for batch processing. Valid values:
-    // - same_file_md5: The same file MD5.
-    // - default: The same alerting type. This is the default value.
+    // - same_file_md5: Same file MD5.
+    // - default: Same alerting type. This is the default value.
     shared_ptr<string> scenario_ {};
   };
 

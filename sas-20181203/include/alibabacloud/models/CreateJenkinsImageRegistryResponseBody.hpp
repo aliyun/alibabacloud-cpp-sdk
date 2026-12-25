@@ -224,23 +224,21 @@ namespace Models
       shared_ptr<string> blackList_ {};
       // The domain name of the repository.
       shared_ptr<string> domainName_ {};
-      // The time when the repository was created. The time is in the yyyy-MM-dd HH:mm:ss format.
+      // The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.
       shared_ptr<string> gmtCreate_ {};
-      // The time when the repository was updated. The time is in the yyyy-MM-dd HH:mm:ss format.
+      // The update time. The time is in the yyyy-MM-dd HH:mm:ss format.
       shared_ptr<string> gmtModified_ {};
       // The unique ID.
       shared_ptr<int64_t> id_ {};
       // The network type. Valid values:
-      // 
       // - **1**: Internet.
       // - **2**: VPC.
       shared_ptr<int32_t> netType_ {};
       // The password.
       shared_ptr<string> password_ {};
-      // The retention period of the asset in days.
+      // The retention period of the asset, in days.
       shared_ptr<int32_t> persistenceDay_ {};
       // The protocol type. Valid values:
-      // 
       // - **1**: HTTP.
       // - **2**: HTTPS.
       shared_ptr<int32_t> protocolType_ {};
@@ -305,7 +303,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The time taken to create the repository, in seconds.
+    // The time consumed by the creation, in seconds.
     shared_ptr<int64_t> timeCost_ {};
   };
 

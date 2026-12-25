@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ForceFlush, forceFlush_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SearchInfo, searchInfo_);
       DARABONBA_PTR_TO_JSON(SearchItem, searchItem_);
     };
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ForceFlush, forceFlush_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SearchInfo, searchInfo_);
       DARABONBA_PTR_FROM_JSON(SearchItem, searchItem_);
     };
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->biz_ == nullptr
-        && this->currentPage_ == nullptr && this->forceFlush_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->searchInfo_ == nullptr
-        && this->searchItem_ == nullptr; };
+        && this->currentPage_ == nullptr && this->forceFlush_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->searchInfo_ == nullptr && this->searchItem_ == nullptr; };
     // biz Field Functions 
     bool hasBiz() const { return this->biz_ != nullptr;};
     void deleteBiz() { this->biz_ = nullptr;};
@@ -79,6 +81,13 @@ namespace Models
     inline DescribePropertyScaItemRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribePropertyScaItemRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // searchInfo Field Functions 
     bool hasSearchInfo() const { return this->searchInfo_ != nullptr;};
     void deleteSearchInfo() { this->searchInfo_ = nullptr;};
@@ -94,52 +103,47 @@ namespace Models
 
 
   protected:
-    // The type of the asset fingerprint that you want to query. Default value: **sca**. Valid values:
+    // The type of Asset Fingerprints to query. Default value: **sca**. Valid values:
     // 
-    // *   **sca**: middleware
-    // *   **sca_database**: database
-    // *   **sca_web**: web service
+    // - **sca**: middleware
+    // - **sca_database**: database
+    // - **sca_web**: web service
     // 
-    // > If you do not specify this parameter, the default value **sca** is used, which indicates that middleware fingerprints are queried.
+    // > If you do not specify the Settings for this parameter, the default value **sca** is used, which indicates that middleware Asset Fingerprints information is queried.
     shared_ptr<string> biz_ {};
     // The number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies whether to forcefully refresh the data that you want to query. Valid values:
-    // 
-    // *   **true**: yes
-    // *   **false**: no
+    // Specifies whether to forcibly refresh the data to be queried. Valid values:
+    // - **true**: Forcibly refreshes the data.
+    // - **false**: Does not forcibly refresh the data.
     shared_ptr<bool> forceFlush_ {};
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
+    // Specifies the language of the request and response. Default value: **zh**. Valid values:
     // 
-    // *   **zh**: Chinese
-    // *   **en**: English
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The number of entries to return on each page.
-    // 
-    // > We recommend that you do not leave this parameter empty.
+    // The maximum number of entries to return on each page during paging in a paged query.
+    // > Do not leave PageSize empty.
     shared_ptr<int32_t> pageSize_ {};
-    // The search keyword. You must specify this parameter based on the value of the **SearchItem** parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The content to query. The content you need to enter varies based on the value of **SearchItem**:
+    // - If **SearchItem** is set to **name**, enter the name of the asset fingerprint.
+    // - If **SearchItem** is set to **type**, select the type of the asset fingerprint to query. Valid values:   
+    //     - **system_service**: system service
+    //     - **software_library**: software library
+    //     - **docker_component**: container component
+    //     - **database**: database
+    //     - **web_container**: web container
+    //     - **jar**: JAR package
+    //     - **web_framework**: web framework  
     // 
-    // *   If the **SearchItem** parameter is set to **name**, you must enter the name of an asset fingerprint.
-    // 
-    // *   If the **SearchItem** parameter is set to **type**, you must enter the type of an asset fingerprint. Valid values:
-    // 
-    //     *   **system_service**: system service
-    //     *   **software_library**: software library
-    //     *   **docker_component**: container component
-    //     *   **database**: database
-    //     *   **web_container**: web container
-    //     *   **jar**: JAR package
-    //     *   **web_framework**: web framework
-    // 
-    // > You must specify both the **SearchItem** and **SearchInfo** parameters before you can query the asset fingerprints based on the specified name or type.
+    // > The **SearchItem** and **SearchInfo** parameters must be used together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specified name or type.
     shared_ptr<string> searchInfo_ {};
     // The type of the search condition. Valid values:
+    // - **name**: the name of the middleware, database, or web service.
+    // - **type**: the type of the middleware, database, or web service.
     // 
-    // *   **name**: the name of a database, middleware, or web service
-    // *   **type**: the type of a database, middleware, or web service
-    // 
-    // > You must specify both the **SearchItem** and **SearchInfo** parameters before you can query the asset fingerprints based on the specified name or type.
+    // > The **SearchItem** and **SearchInfo** parameters must be used together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specified name or type.
     shared_ptr<string> searchItem_ {};
   };
 

@@ -92,10 +92,10 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:
-    // - **portrait_option**: social tracing
-    // - **burp**: Burp countermeasure
-    // - **trojan_git**: Git countermeasure
+    // The custom parameters of the honeypot template, formatted as a JSON string. The string includes the following fields:
+    // - **portrait_option**: Social tracing
+    // - **burp**: Burp countermeasures
+    // - **trojan_git**: Git countermeasures
     // 
     // This parameter is required.
     shared_ptr<string> meta_ {};
@@ -108,6 +108,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> presetName_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(MachineName, machineName_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RootTask, rootTask_);
       DARABONBA_PTR_TO_JSON(RootTaskId, rootTaskId_);
       DARABONBA_PTR_TO_JSON(ScanType, scanType_);
@@ -37,6 +38,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(MachineName, machineName_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RootTask, rootTask_);
       DARABONBA_PTR_FROM_JSON(RootTaskId, rootTaskId_);
       DARABONBA_PTR_FROM_JSON(ScanType, scanType_);
@@ -58,8 +60,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
         && this->endTime_ == nullptr && this->internetIp_ == nullptr && this->intranetIp_ == nullptr && this->lang_ == nullptr && this->machineName_ == nullptr
-        && this->pageSize_ == nullptr && this->rootTask_ == nullptr && this->rootTaskId_ == nullptr && this->scanType_ == nullptr && this->startTime_ == nullptr
-        && this->status_ == nullptr && this->statusList_ == nullptr && this->taskId_ == nullptr; };
+        && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->rootTask_ == nullptr && this->rootTaskId_ == nullptr && this->scanType_ == nullptr
+        && this->startTime_ == nullptr && this->status_ == nullptr && this->statusList_ == nullptr && this->taskId_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -107,6 +109,13 @@ namespace Models
     void deletePageSize() { this->pageSize_ = nullptr;};
     inline int32_t getPageSize() const { DARABONBA_PTR_GET_DEFAULT(pageSize_, 0) };
     inline ListVirusScanTaskRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListVirusScanTaskRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // rootTask Field Functions 
@@ -161,45 +170,49 @@ namespace Models
 
 
   protected:
-    // The page number of the page to return. Default value: **1**.
+    // Specifies the number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The end time of the queried task. The value is a UNIX timestamp in milliseconds.
+    // The end time of the task to query. The value is a timestamp in milliseconds.
     shared_ptr<int64_t> endTime_ {};
     // The public IP address.
     shared_ptr<string> internetIp_ {};
-    // The private IP address.
+    // The internal IP address.
     shared_ptr<string> intranetIp_ {};
-    // The language of the request and response. Default value: **zh**. Valid values:
+    // Specifies the language of the request and response. Default value: **zh**.
+    // Valid values:
     // 
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
     // The name of the server.
     shared_ptr<string> machineName_ {};
-    // The paging Settings for the number of nodes per page in a paged query. Default value: **20**, which indicates 20 nodes per page.
+    // The Settings for paging in a paged query. Specifies the number of nodes to return on each page. Default value: **20**, which indicates that each page contains 20 nodes.
     shared_ptr<int32_t> pageSize_ {};
-    // Specifies whether the queried task is the main virus scan task.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // Specifies whether the task to query is the main virus scan task.
     shared_ptr<bool> rootTask_ {};
     // The ID of the root task.
-    // > You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain the value of this parameter.
+    // > You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain this parameter.
     shared_ptr<string> rootTaskId_ {};
-    // The scan type of the virus scan task to query. Valid values:
+    // Specifies the scan type of the virus scan task to query.
+    // Valid values:
     // 
-    // - **system**: automatic scan
+    // - **system**: automatic system scan
     // - **user**: custom scan
     shared_ptr<string> scanType_ {};
-    // The start time of the queried task. The value is a UNIX timestamp in milliseconds.
+    // The start time of the task to query. The value is a timestamp in milliseconds.
     shared_ptr<int64_t> startTime_ {};
-    // The execution status of the virus scan task. Valid values:
+    // The execution status of the virus scan task.
+    // Valid values:
     // - **1**: scanning
     // - **2**: completed
     // - **3**: failed
     // - **4**: timed out
     shared_ptr<int32_t> status_ {};
-    // The list of statuses used to filter the query results.
+    // The list of statuses used for filtering.
     shared_ptr<vector<int32_t>> statusList_ {};
-    // The ID of the virus scan task to query.
-    // > You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain the value of this parameter.
+    // Specifies the ID of the virus scan task to query.
+    // > You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain this parameter.
     shared_ptr<string> taskId_ {};
   };
 

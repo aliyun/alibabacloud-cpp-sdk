@@ -157,19 +157,19 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> defensePath_ {};
-      // The excluded files.
+      // The excluded file.
       shared_ptr<string> excludeFile_ {};
       // The excluded file path.
       shared_ptr<string> excludeFilePath_ {};
       // The excluded file type.
       shared_ptr<string> excludeFileType_ {};
-      // Defense mode. Valid values:
+      // The Defense mode. Valid values:
       // - **0**: Basic pattern (whitelist).
       // - **1**: Complex pattern (blacklist).
       // 
       // This parameter is required.
       shared_ptr<int32_t> guardType_ {};
-      // The included files.
+      // The included file.
       shared_ptr<string> includeFile_ {};
       // The included file type.
       shared_ptr<string> includeFileType_ {};
@@ -207,6 +207,8 @@ namespace Models
   protected:
     // The list of defense paths for the rule.
     shared_ptr<vector<AddSasContainerWebDefenseRuleRequest::PathConfDTOList>> pathConfDTOList_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The name of the rule.
     shared_ptr<string> ruleName_ {};

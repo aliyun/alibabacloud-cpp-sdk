@@ -13,10 +13,12 @@ namespace Models
   class GetAgentlessTaskCountRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const GetAgentlessTaskCountRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Target, target_);
       DARABONBA_PTR_TO_JSON(TargetType, targetType_);
     };
     friend void from_json(const Darabonba::Json& j, GetAgentlessTaskCountRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Target, target_);
       DARABONBA_PTR_FROM_JSON(TargetType, targetType_);
     };
@@ -31,8 +33,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->target_ == nullptr
-        && this->targetType_ == nullptr; };
+    virtual bool empty() const override { return this->resourceDirectoryAccountId_ == nullptr
+        && this->target_ == nullptr && this->targetType_ == nullptr; };
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline GetAgentlessTaskCountRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // target Field Functions 
     bool hasTarget() const { return this->target_ != nullptr;};
     void deleteTarget() { this->target_ = nullptr;};
@@ -48,12 +57,13 @@ namespace Models
 
 
   protected:
-    // The instance ID of the asset.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The target instance.
     shared_ptr<string> target_ {};
-    // Specifies the type of the object being inspected. Valid values:
+    // The detection target. Valid values:
     // 
-    // *   **3**: User Snapshot.
-    // *   **4**: User Image.
+    // - **3**: User snapshot detection.
+    // - **4**: Custom image detection.
     shared_ptr<int32_t> targetType_ {};
   };
 

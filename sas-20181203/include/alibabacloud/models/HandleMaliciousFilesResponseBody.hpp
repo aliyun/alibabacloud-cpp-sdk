@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to determine the cause of the failure.
+    // The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
     shared_ptr<string> code_ {};
     // The HTTP status code returned for the request.
     shared_ptr<int32_t> httpStatusCode_ {};

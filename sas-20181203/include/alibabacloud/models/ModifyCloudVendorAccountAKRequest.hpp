@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ExtendInfo, extendInfo_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(Regions, regions_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SecretId, secretId_);
       DARABONBA_PTR_TO_JSON(SecretKey, secretKey_);
       DARABONBA_PTR_TO_JSON(Status, status_);
@@ -37,6 +38,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ExtendInfo, extendInfo_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(Regions, regions_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SecretId, secretId_);
       DARABONBA_PTR_FROM_JSON(SecretKey, secretKey_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
@@ -58,8 +60,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->authIds_ == nullptr
         && this->authModules_ == nullptr && this->ctdrCloudUserId_ == nullptr && this->domain_ == nullptr && this->extendInfo_ == nullptr && this->lang_ == nullptr
-        && this->regions_ == nullptr && this->secretId_ == nullptr && this->secretKey_ == nullptr && this->status_ == nullptr && this->subscriptionIds_ == nullptr
-        && this->tenantId_ == nullptr && this->vendorAuthAlias_ == nullptr && this->vendorUserName_ == nullptr; };
+        && this->regions_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->secretId_ == nullptr && this->secretKey_ == nullptr && this->status_ == nullptr
+        && this->subscriptionIds_ == nullptr && this->tenantId_ == nullptr && this->vendorAuthAlias_ == nullptr && this->vendorUserName_ == nullptr; };
     // authIds Field Functions 
     bool hasAuthIds() const { return this->authIds_ != nullptr;};
     void deleteAuthIds() { this->authIds_ = nullptr;};
@@ -111,6 +113,13 @@ namespace Models
     inline vector<string> getRegions() { DARABONBA_PTR_GET(regions_, vector<string>) };
     inline ModifyCloudVendorAccountAKRequest& setRegions(const vector<string> & regions) { DARABONBA_PTR_SET_VALUE(regions_, regions) };
     inline ModifyCloudVendorAccountAKRequest& setRegions(vector<string> && regions) { DARABONBA_PTR_SET_RVALUE(regions_, regions) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyCloudVendorAccountAKRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // secretId Field Functions 
@@ -165,13 +174,13 @@ namespace Models
 
 
   protected:
-    // The unique ID of the AK.
-    // >You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain the value of this parameter.
+    // The unique ID of the AccessKey (AK).
+    // >You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> authIds_ {};
     // The list of codes for the modules associated with the AK. Valid values:
-    // - **HOST**: servers
+    // - **HOST**: hosts
     // - **CSPM**: cloud product configuration check
     // - **SIEM**: threat analysis and response
     // - **TRIAL**: log audit
@@ -184,24 +193,21 @@ namespace Models
     // - **china**: China
     // - **global**: global
     // - **europe**: HUAWEI CLOUD Europe site
-    // 
-    // > This parameter is valid and required only when **Vendor** is set to **HUAWEICLOUD**, **Azure**, **AWS**, **VOLCENGINE**, **KingsoftCloud**, **UCloud**, **BaiduCloud**, or **OracleCloud**. For **KingsoftCloud** and **BaiduCloud**, the value is fixed to **china**. For **OracleCloud**, the value is fixed to **global**.
+    // > This parameter is valid and required only when **Vendor** is set to **HUAWEICLOUD**, **Azure**, **AWS**, **VOLCENGINE**, **KingsoftCloud**, **UCloud**, **BaiduCloud**, or **OracleCloud**. For **KingsoftCloud** and **BaiduCloud**, this parameter is fixed to **china**. For **OracleCloud**, this parameter is fixed to **global**.
     shared_ptr<string> domain_ {};
     // The extended information.
-    // 
     // > This parameter is used to record the extended information of different vendors.
     // Google Cloud is connected through a service account. ExtendInfo stores the JSON-formatted service key file, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. If the vendor is **OracleCloud**, this parameter contains the **fingerprint** key, which indicates the fingerprint.
     shared_ptr<string> extendInfo_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
-    // 
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
     // The list of regions used for AK information verification. This parameter is valid only when **Vendor** is set to **AWS** or **OracleCloud**.
-    // >You can call the [ListCloudVendorRegions](~~ListCloudVendorRegions~~) operation to obtain the value of this parameter.
+    // >You can call the [ListCloudVendorRegions](~~ListCloudVendorRegions~~) operation to obtain this parameter.
     shared_ptr<vector<string>> regions_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The ID of the AK parameter. Valid values:
-    // 
     // - If AkType is set to primary:
     // - - **Tencent**: the AccessKey ID of the primary account
     // - - **HUAWEICLOUD**: the AccessKey ID of the primary account
@@ -217,13 +223,12 @@ namespace Models
     // - - **AWS**: the AccessKey ID of the sub-account
     // - - **VOLCENGINE**: the AccessKey ID of the sub-account
     // - - **google**: the private_key_id
-    // - - **OracleCloud**: the OCID of the sub-user
+    // - - **OracleCloud**: the OCID of the sub-account
     // - - **BaiduCloud**: the AccessKey ID of the sub-account
     // - - **KingsoftCloud**: the AccessKey ID of the sub-account
     // - - **UCloud**: the AccessKey ID of the sub-account
     // - - **StateCloud**: the AccessKey ID of the sub-account
-    // 
-    // >If AkType is set to **primary**, this value is the SecretID of the primary account in the third-party cloud. If AkType is set to **sub**, this value is the AccessKey ID of the sub-account in the third-party cloud. For **Azure**, this parameter is not differentiated and the value is the **appId** of the authentication information. Google Cloud is connected through a service account, and AkType defaults to sub. The value is obtained from the private_key_id property of the JSON-formatted service key file. If the vendor is **OracleCloud**, this value is the OCID of the sub-user.
+    // >If AkType is set to **primary**, this value is the SecretID of the primary account for the third-party cloud. If AkType is set to **sub**, this value is the AccessKey ID of the sub-account for the third-party cloud. For **Azure**, this value is not differentiated and is the **appId** of the authentication information. Google Cloud is connected through a service account, and AkType defaults to **sub**. This value is obtained from the private_key_id property in the JSON-formatted service key file. If the vendor is **OracleCloud**, this value is the OCID of the sub-account.
     shared_ptr<string> secretId_ {};
     // The secret of the AK parameter. Valid values:
     // - If AkType is set to primary:
@@ -240,28 +245,28 @@ namespace Models
     // - - **Azure**: the client secret
     // - - **AWS**: the SecretAccessKey of the sub-account
     // - - **google**: the private_key
-    // - - **OracleCloud**: the private_key of the sub-user
+    // - - **OracleCloud**: the private_key of the sub-account
     // - - **BaiduCloud**: the SecretAccessKey of the sub-account
     // - - **KingsoftCloud**: the SecretAccessKey of the sub-account
     // - - **UCloud**: the SecretAccessKey of the sub-account
     // - - **StateCloud**: the SecretAccessKey of the sub-account
-    // >If AkType is set to **primary**, this value is the Secret Access Key of the primary account in the third-party cloud. If AkType is set to **sub**, this value is the Secret Access Key of the sub-account in the third-party cloud. For **Azure**, this parameter is not differentiated and the value is the **password** of the authentication information. Google Cloud is connected through a service account, and AkType defaults to sub. The value is obtained from the private_key property of the JSON-formatted service key file. For **OracleCloud**, the value is obtained from the content of the corresponding private key file.
+    // >If AkType is set to **primary**, this value is the Secret Access Key of the primary account for the third-party cloud. If AkType is set to **sub**, this value is the Secret Access Key of the sub-account for the third-party cloud. For **Azure**, this value is not differentiated and is the **password** of the authentication information. Google Cloud is connected through a service account, and AkType defaults to **sub**. This value is obtained from the private_key property in the JSON-formatted service key file. For **OracleCloud**, this value is obtained from the content of the corresponding private key file.
     shared_ptr<string> secretKey_ {};
     // The usage status of the AK. Valid values:
     // - **0**: enabled
     // - **1**: disabled
     shared_ptr<int32_t> status_ {};
     // The list of subscription IDs.
-    // > **[Deprecated]** This parameter is no longer valid.
+    // > This parameter is no longer valid.
     shared_ptr<vector<string>> subscriptionIds_ {};
     // The tenant ID.
     // >This parameter is valid only when Vendor is set to **Azure** or **OracleCloud**.
     shared_ptr<string> tenantId_ {};
     // The name of the AK account.
-    // >This parameter is used to identify the account to which the third-party server assets belong.
+    // >This parameter is used to identify the account to which the third-party host assets belong.
     shared_ptr<string> vendorAuthAlias_ {};
     // The account name corresponding to the SecretId.
-    // > This parameter is required when the **Vendor** to which the **SecretId** belongs is **UCloud**.
+    // > This parameter is required when the **Vendor** of the **SecretId** is **UCloud**.
     shared_ptr<string> vendorUserName_ {};
   };
 

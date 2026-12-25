@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RiskKey, riskKey_);
       DARABONBA_PTR_TO_JSON(RiskLevel, riskLevel_);
       DARABONBA_PTR_TO_JSON(Status, status_);
@@ -28,6 +29,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RiskKey, riskKey_);
       DARABONBA_PTR_FROM_JSON(RiskLevel, riskLevel_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
@@ -44,8 +46,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->criteria_ == nullptr
-        && this->criteriaType_ == nullptr && this->currentPage_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->riskKey_ == nullptr
-        && this->riskLevel_ == nullptr && this->status_ == nullptr; };
+        && this->criteriaType_ == nullptr && this->currentPage_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->riskKey_ == nullptr && this->riskLevel_ == nullptr && this->status_ == nullptr; };
     // criteria Field Functions 
     bool hasCriteria() const { return this->criteria_ != nullptr;};
     void deleteCriteria() { this->criteria_ = nullptr;};
@@ -81,6 +83,13 @@ namespace Models
     inline DescribeImageListByBuildRiskRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeImageListByBuildRiskRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // riskKey Field Functions 
     bool hasRiskKey() const { return this->riskKey_ != nullptr;};
     void deleteRiskKey() { this->riskKey_ = nullptr;};
@@ -103,32 +112,35 @@ namespace Models
 
 
   protected:
-    // The value of the condition parameter.
+    // The attribute value of the condition parameter.
     shared_ptr<string> criteria_ {};
-    // The name of the condition parameter. Valid values:
-    // - **RepoNamespace**: namespace.
-    // - **RepoName**: repository name.
+    // The attribute name of the condition parameter. Valid values:
+    // - **RepoNamespace**: namespace
+    // - **RepoName**: repository name
     shared_ptr<string> criteriaType_ {};
-    // The page number of the current page in paging query. Default value: **1**.
+    // The page number Settings for the current page during a paged query with paging. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The language of the content within the request and response. Valid values:
+    // The language of the request and response. Valid values:
     // - **zh**: Chinese
-    // - **en**: English.
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries per page in paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned.
-    // > Do not leave PageSize empty.
+    // The maximum number of entries to return on each page during a paged query with paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+    // > Specify a value for this parameter.
     shared_ptr<int32_t> pageSize_ {};
-    // The key of the build risk rule. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the RiskKey.
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The key of the build risk rule. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the risk key.
     shared_ptr<string> riskKey_ {};
     // The risk level. Valid values:
-    // - **high**
-    // - **medium**
-    // - **low**.
+    // - **high**: high risk
+    // - **medium**: medium risk
+    // - **low**: low risk
     shared_ptr<string> riskLevel_ {};
     // The status of the alert event to query. Valid values:
-    // - **0**: Unhandled.
-    // - **1**: Ignored.
-    // - **2**: False positive.
+    // - **0**: unhandled
+    // - **1**: ignored
+    // - **2**: false positive
     shared_ptr<int32_t> status_ {};
   };
 

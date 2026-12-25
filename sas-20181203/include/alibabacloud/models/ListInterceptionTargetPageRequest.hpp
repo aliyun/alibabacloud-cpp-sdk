@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ImageList, imageList_);
       DARABONBA_PTR_TO_JSON(Namespace, namespace_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(TagList, tagList_);
       DARABONBA_PTR_TO_JSON(TargetName, targetName_);
       DARABONBA_PTR_TO_JSON(TargetType, targetType_);
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ImageList, imageList_);
       DARABONBA_PTR_FROM_JSON(Namespace, namespace_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(TagList, tagList_);
       DARABONBA_PTR_FROM_JSON(TargetName, targetName_);
       DARABONBA_PTR_FROM_JSON(TargetType, targetType_);
@@ -45,8 +47,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->appName_ == nullptr
-        && this->currentPage_ == nullptr && this->imageList_ == nullptr && this->namespace_ == nullptr && this->pageSize_ == nullptr && this->tagList_ == nullptr
-        && this->targetName_ == nullptr && this->targetType_ == nullptr; };
+        && this->currentPage_ == nullptr && this->imageList_ == nullptr && this->namespace_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->tagList_ == nullptr && this->targetName_ == nullptr && this->targetType_ == nullptr; };
     // appName Field Functions 
     bool hasAppName() const { return this->appName_ != nullptr;};
     void deleteAppName() { this->appName_ = nullptr;};
@@ -84,6 +86,13 @@ namespace Models
     inline ListInterceptionTargetPageRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListInterceptionTargetPageRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // tagList Field Functions 
     bool hasTagList() const { return this->tagList_ != nullptr;};
     void deleteTagList() { this->tagList_ = nullptr;};
@@ -110,16 +119,17 @@ namespace Models
   protected:
     // The application name of the network object.
     shared_ptr<string> appName_ {};
-    // The number of the page to return. Default value: **1**.
+    // Specifies the page number from which to display the query results. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The list of images included in the network object.
+    // The list of images contained in the network object.
     shared_ptr<vector<string>> imageList_ {};
-    // The namespace to which the network object belongs.
+    // The namespace of the network object.
     shared_ptr<string> namespace_ {};
-    // The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+    // Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
     // > Do not leave this parameter empty.
     shared_ptr<int32_t> pageSize_ {};
-    // The list of tags included in the network object.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The list of tags contained in the network object.
     shared_ptr<vector<string>> tagList_ {};
     // The name of the network object.
     shared_ptr<string> targetName_ {};

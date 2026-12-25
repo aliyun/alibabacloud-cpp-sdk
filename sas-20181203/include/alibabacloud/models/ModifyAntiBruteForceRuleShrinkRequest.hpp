@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Id, id_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(ProtocolType, protocolTypeShrink_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(Span, span_);
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Id, id_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(ProtocolType, protocolTypeShrink_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ResourceOwnerId, resourceOwnerId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(Span, span_);
@@ -50,7 +52,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->defaultRule_ == nullptr
         && this->failCount_ == nullptr && this->forbiddenTime_ == nullptr && this->id_ == nullptr && this->name_ == nullptr && this->protocolTypeShrink_ == nullptr
-        && this->resourceOwnerId_ == nullptr && this->sourceIp_ == nullptr && this->span_ == nullptr && this->uuidList_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->resourceOwnerId_ == nullptr && this->sourceIp_ == nullptr && this->span_ == nullptr && this->uuidList_ == nullptr; };
     // defaultRule Field Functions 
     bool hasDefaultRule() const { return this->defaultRule_ != nullptr;};
     void deleteDefaultRule() { this->defaultRule_ = nullptr;};
@@ -93,6 +95,13 @@ namespace Models
     inline ModifyAntiBruteForceRuleShrinkRequest& setProtocolTypeShrink(string protocolTypeShrink) { DARABONBA_PTR_SET_VALUE(protocolTypeShrink_, protocolTypeShrink) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyAntiBruteForceRuleShrinkRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // resourceOwnerId Field Functions 
     bool hasResourceOwnerId() const { return this->resourceOwnerId_ != nullptr;};
     void deleteResourceOwnerId() { this->resourceOwnerId_ = nullptr;};
@@ -124,24 +133,24 @@ namespace Models
 
 
   protected:
-    // Specifies whether the defense rule against brute-force attacks is set as the default policy in Settings. Valid values:
+    // Specifies whether the added defense rule against brute-force attacks is set as the default policy Settings. Valid values:
     // 
-    // - **true**: The rule is set as the default policy.
+    // - **true**: Sets the rule as the default policy.
     // 
-    // - **false**: The rule is not set as the default policy.
+    // - **false**: Does not set the rule as the default policy.
     shared_ptr<bool> defaultRule_ {};
-    // The threshold for the number of logon failures. Valid values:
+    // The threshold for the number of account logon failures. Valid values:
     // 
-    // - **2**: 2 times
-    // - **3**: 3 times
-    // - **4**: 4 times
-    // - **5**: 5 times
-    // - **10**: 10 times
-    // - **50**: 50 times
-    // - **80**: 80 times
-    // - **100**: 100 times.
+    // - **2**: 2
+    // - **3**: 3
+    // - **4**: 4
+    // - **5**: 5
+    // - **10**: 10
+    // - **50**: 50
+    // - **80**: 80
+    // - **100**: 100
     shared_ptr<int32_t> failCount_ {};
-    // The duration for which logon is prohibited, in minutes. Valid values:
+    // The duration for which account logon is prohibited, in minutes. Valid values:
     // 
     // - **5**: 5 minutes
     // - **15**: 15 minutes
@@ -152,7 +161,7 @@ namespace Models
     // - **720**: 12 hours
     // - **1440**: 24 hours
     // - **10080**: 7 days
-    // - **52560000**: permanent (100 years).
+    // - **52560000**: Permanent (100 years)
     shared_ptr<int32_t> forbiddenTime_ {};
     // The ID of the defense rule against brute-force attacks.
     // 
@@ -160,18 +169,19 @@ namespace Models
     shared_ptr<int64_t> id_ {};
     // The name of the defense rule against brute-force attacks.
     shared_ptr<string> name_ {};
-    // The protocol types that the defense rule against brute-force attacks supports for interception.
+    // The protocol types supported for interception by the defense rule against brute-force attacks.
     shared_ptr<string> protocolTypeShrink_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};
-    // The IP address of the access source.
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
-    // The threshold for the period of time during which logon failures are counted, in minutes. Valid values:
+    // The time threshold for account logon failures, in minutes. Valid values:
     // 
     // - **1**: 1 minute
     // - **2**: 2 minutes
     // - **5**: 5 minutes
     // - **10**: 10 minutes
-    // - **15**: 15 minutes.
+    // - **15**: 15 minutes
     shared_ptr<int32_t> span_ {};
     // The list of servers to which the defense rule against brute-force attacks applies.
     shared_ptr<vector<string>> uuidList_ {};

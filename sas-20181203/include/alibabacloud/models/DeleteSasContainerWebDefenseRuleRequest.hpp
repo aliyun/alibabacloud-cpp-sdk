@@ -48,6 +48,8 @@ namespace Models
 
 
   protected:
+    // The ID of the member account in the resource folder (Alibaba Cloud account).
+    // >Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The rule ID.
     // > You can call the ListContainerWebDefenseRule operation to obtain this parameter.

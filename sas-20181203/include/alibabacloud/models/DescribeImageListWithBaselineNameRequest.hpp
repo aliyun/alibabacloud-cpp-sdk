@@ -30,6 +30,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RepoInstanceId, repoInstanceId_);
       DARABONBA_PTR_TO_JSON(RepoName, repoName_);
       DARABONBA_PTR_TO_JSON(RepoNamespace, repoNamespace_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ScanRange, scanRange_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeImageListWithBaselineNameRequest& obj) { 
@@ -49,6 +50,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RepoInstanceId, repoInstanceId_);
       DARABONBA_PTR_FROM_JSON(RepoName, repoName_);
       DARABONBA_PTR_FROM_JSON(RepoNamespace, repoNamespace_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ScanRange, scanRange_);
     };
     DescribeImageListWithBaselineNameRequest() = default ;
@@ -66,7 +68,7 @@ namespace Models
         && this->clusterId_ == nullptr && this->clusterName_ == nullptr && this->containerId_ == nullptr && this->criteria_ == nullptr && this->criteriaType_ == nullptr
         && this->currentPage_ == nullptr && this->image_ == nullptr && this->imageDigest_ == nullptr && this->lang_ == nullptr && this->namespace_ == nullptr
         && this->pageSize_ == nullptr && this->pod_ == nullptr && this->repoInstanceId_ == nullptr && this->repoName_ == nullptr && this->repoNamespace_ == nullptr
-        && this->scanRange_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->scanRange_ == nullptr; };
     // baselineNameKey Field Functions 
     bool hasBaselineNameKey() const { return this->baselineNameKey_ != nullptr;};
     void deleteBaselineNameKey() { this->baselineNameKey_ = nullptr;};
@@ -179,6 +181,13 @@ namespace Models
     inline DescribeImageListWithBaselineNameRequest& setRepoNamespace(string repoNamespace) { DARABONBA_PTR_SET_VALUE(repoNamespace_, repoNamespace) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeImageListWithBaselineNameRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // scanRange Field Functions 
     bool hasScanRange() const { return this->scanRange_ != nullptr;};
     void deleteScanRange() { this->scanRange_ = nullptr;};
@@ -205,7 +214,7 @@ namespace Models
     // The query type for the baseline. Valid values:
     // 
     // - **BaselineNameAlias**: baseline name
-    // - **BaselineClassAlias**: baseline classification
+    // - **BaselineClassAlias**: baseline category
     shared_ptr<string> criteriaType_ {};
     // The page number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
@@ -220,7 +229,7 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The namespace.
     shared_ptr<string> namespace_ {};
-    // The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: **10**, which indicates that 10 image baseline check result details are displayed on each page during paging.
+    // The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: **10**, which indicates that 10 image baseline check result details are displayed on each page for paging.
     shared_ptr<int32_t> pageSize_ {};
     // The pod.
     shared_ptr<string> pod_ {};
@@ -230,7 +239,8 @@ namespace Models
     shared_ptr<string> repoName_ {};
     // The namespace of the image repository.
     shared_ptr<string> repoNamespace_ {};
-    // The collection of scan ranges.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The scan scopes.
     shared_ptr<vector<string>> scanRange_ {};
   };
 

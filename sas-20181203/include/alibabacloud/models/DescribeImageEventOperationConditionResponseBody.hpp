@@ -139,7 +139,7 @@ namespace Models
           shared_ptr<string> conditionKey_ {};
           // The condition name.
           shared_ptr<string> conditionName_ {};
-          // The match type.
+          // The match types.
           shared_ptr<vector<string>> supportedMisType_ {};
         };
 
@@ -211,7 +211,7 @@ namespace Models
       shared_ptr<string> eventType_ {};
       // The list of operations.
       shared_ptr<vector<Data::Operations>> operations_ {};
-      // The rule scope.
+      // The rule scopes.
       shared_ptr<vector<string>> scenarios_ {};
     };
 
@@ -259,13 +259,13 @@ namespace Models
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<DescribeImageEventOperationConditionResponseBody::Data> data_ {};
-    // The returned message.
+    // The message returned by the request.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful. Valid values:
-    // - **true**: The call is successful.
-    // - **false**: The call fails.
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

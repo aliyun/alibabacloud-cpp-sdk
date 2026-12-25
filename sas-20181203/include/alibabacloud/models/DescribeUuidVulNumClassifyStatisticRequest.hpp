@@ -14,10 +14,12 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const DescribeUuidVulNumClassifyStatisticRequest& obj) { 
       DARABONBA_PTR_TO_JSON(ImageVul, imageVul_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Uuids, uuids_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeUuidVulNumClassifyStatisticRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ImageVul, imageVul_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Uuids, uuids_);
     };
     DescribeUuidVulNumClassifyStatisticRequest() = default ;
@@ -32,12 +34,19 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->imageVul_ == nullptr
-        && this->uuids_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->uuids_ == nullptr; };
     // imageVul Field Functions 
     bool hasImageVul() const { return this->imageVul_ != nullptr;};
     void deleteImageVul() { this->imageVul_ = nullptr;};
     inline bool getImageVul() const { DARABONBA_PTR_GET_DEFAULT(imageVul_, false) };
     inline DescribeUuidVulNumClassifyStatisticRequest& setImageVul(bool imageVul) { DARABONBA_PTR_SET_VALUE(imageVul_, imageVul) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeUuidVulNumClassifyStatisticRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // uuids Field Functions 
@@ -48,9 +57,13 @@ namespace Models
 
 
   protected:
-    // Specifies whether to query the statistics on image vulnerabilities. Valid values: true: The Uuids parameter specifies image IDs. false: The Uuids parameter specifies server UUIDs. Default value: false.
+    // Specifies whether to query the statistics of image vulnerabilities. Valid values:
+    // - true: The Uuids parameter specifies image IDs.
+    // - false: The Uuids parameter specifies server UUIDs.
+    // Default value: false.
     shared_ptr<bool> imageVul_ {};
-    // The unique identifier of the asset. If ImageVul is set to false, specify the UUID of the server. If ImageVul is set to true, specify the image ID. Separate multiple values with commas (,).
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The unique identifier of the asset. If ImageVul is false, specify the server UUID. If ImageVul is true, specify the image ID. Separate multiple values with commas (,).
     // 
     // This parameter is required.
     shared_ptr<string> uuids_ {};

@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EventId, eventId_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Scenario, scenario_);
     };
     friend void from_json(const Darabonba::Json& j, ListAgentlessRelateMaliciousRequest& obj) { 
@@ -24,6 +25,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EventId, eventId_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Scenario, scenario_);
     };
     ListAgentlessRelateMaliciousRequest() = default ;
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->eventId_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->scenario_ == nullptr; };
+        && this->eventId_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->scenario_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -67,6 +69,13 @@ namespace Models
     inline ListAgentlessRelateMaliciousRequest& setPageSize(string pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListAgentlessRelateMaliciousRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // scenario Field Functions 
     bool hasScenario() const { return this->scenario_ != nullptr;};
     void deleteScenario() { this->scenario_ = nullptr;};
@@ -80,18 +89,21 @@ namespace Models
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
     // The event ID.
+    // > Note: This parameter is actually required. If it is not provided, the API returns HTTP 400, Code -101, and Message: aliUid or eventId is null.
+    // > You can call the [ListAgentlessMaliciousFiles](~~ListAgentlessMaliciousFiles~~) operation to obtain this parameter from the List[].Id field in the response.
     shared_ptr<int64_t> eventId_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries per page in a paging query.
+    // The maximum number of entries to return per page in a paging query.
     // 
     // This parameter is required.
     shared_ptr<string> pageSize_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The scenario for batch processing. Valid values:
-    // - same_file_md5: same file MD5.
-    // - default (default value): same alerting type.
+    // - same_file_md5: Same file MD5.
+    // - default: Same alerting type. This is the default value.
     shared_ptr<string> scenario_ {};
   };
 

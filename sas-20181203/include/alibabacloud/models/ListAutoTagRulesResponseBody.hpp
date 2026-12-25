@@ -90,11 +90,11 @@ namespace Models
 
 
     protected:
-      // The number of entries returned on the current page during paging.
+      // The number of entries returned on the current page during paging in a paged query.
       shared_ptr<int32_t> count_ {};
-      // The current page number during paging.
+      // The page number of the current page during paging in a paged query.
       shared_ptr<int32_t> currentPage_ {};
-      // The maximum number of entries returned per page during paging.
+      // The maximum number of entries returned per page during paging in a paged query.
       shared_ptr<int32_t> pageSize_ {};
       // The total number of entries returned.
       shared_ptr<int32_t> totalCount_ {};
@@ -218,7 +218,7 @@ namespace Models
       shared_ptr<string> ruleName_ {};
       // The tag content.
       shared_ptr<string> tagContext_ {};
-      // The type of the tag. Valid values:
+      // The tag type. Valid values:
       // - **group**: Group.
       // - **tag**: Tag.
       shared_ptr<string> tagType_ {};
@@ -256,7 +256,7 @@ namespace Models
     shared_ptr<vector<ListAutoTagRulesResponseBody::AutoTagRuleList>> autoTagRuleList_ {};
     // The pagination information.
     shared_ptr<ListAutoTagRulesResponseBody::PageInfo> pageInfo_ {};
-    // The ID of the request, which is used to locate and troubleshoot issues.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

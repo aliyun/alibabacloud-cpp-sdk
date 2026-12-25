@@ -205,7 +205,7 @@ namespace Models
       shared_ptr<bool> databaseRisk_ {};
       // The number of high-risk check items.
       shared_ptr<int32_t> highWarningCount_ {};
-      // The time when the last baseline check was performed. The time is in the YYYY-MM-DD HH:mm:ss format.
+      // The time when the last baseline check was performed. The format is YYYY-MM-DD HH:mm:ss.
       shared_ptr<string> lastFoundTime_ {};
       // The risk level of the baseline check risk item. Valid values:
       // 

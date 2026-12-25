@@ -186,20 +186,22 @@ namespace Models
 
 
   protected:
-    // The list of port bindings.
+    // The list of bound ports.
     shared_ptr<vector<CreateHoneypotProbeBindRequest::BindPortList>> bindPortList_ {};
-    // The ID of the honeypot.
-    // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value of this parameter.
+    // The honeypot ID.
+    // > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
     // This parameter is required. If you do not specify this parameter, the API returns InternalError(400).
     shared_ptr<string> honeypotId_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
-    // The ID of the probe.
-    // > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain the value of this parameter.
+    // The probe ID.
+    // > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
     // This parameter is required. If you do not specify this parameter, the API returns InvalidParam(400).
     shared_ptr<string> probeId_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of listening IP addresses.
     shared_ptr<vector<string>> serviceIpList_ {};

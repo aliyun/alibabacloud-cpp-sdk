@@ -308,6 +308,8 @@ namespace Models
     shared_ptr<string> probeVersion_ {};
     // The proxy IP address.
     shared_ptr<string> proxyIp_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The UUID of the instance.
     // > This parameter is required when **ProbeType** is set to **host_probe**.

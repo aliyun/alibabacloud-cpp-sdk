@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(MachineName, machineName_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RootTask, rootTask_);
       DARABONBA_PTR_TO_JSON(RootTaskId, rootTaskId_);
       DARABONBA_PTR_TO_JSON(StartTime, startTime_);
@@ -38,6 +39,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(MachineName, machineName_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RootTask, rootTask_);
       DARABONBA_PTR_FROM_JSON(RootTaskId, rootTaskId_);
       DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
@@ -61,8 +63,9 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
         && this->endTime_ == nullptr && this->internetIp_ == nullptr && this->intranetIp_ == nullptr && this->lang_ == nullptr && this->machineName_ == nullptr
-        && this->pageSize_ == nullptr && this->rootTask_ == nullptr && this->rootTaskId_ == nullptr && this->startTime_ == nullptr && this->status_ == nullptr
-        && this->targetName_ == nullptr && this->targetType_ == nullptr && this->taskId_ == nullptr && this->taskIdListShrink_ == nullptr && this->uuid_ == nullptr; };
+        && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->rootTask_ == nullptr && this->rootTaskId_ == nullptr && this->startTime_ == nullptr
+        && this->status_ == nullptr && this->targetName_ == nullptr && this->targetType_ == nullptr && this->taskId_ == nullptr && this->taskIdListShrink_ == nullptr
+        && this->uuid_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -110,6 +113,13 @@ namespace Models
     void deletePageSize() { this->pageSize_ = nullptr;};
     inline int32_t getPageSize() const { DARABONBA_PTR_GET_DEFAULT(pageSize_, 0) };
     inline ListAgentlessTaskShrinkRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListAgentlessTaskShrinkRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // rootTask Field Functions 
@@ -176,9 +186,9 @@ namespace Models
 
 
   protected:
-    // The page number of the current page in a paging query.
+    // The page number of the current page returned for a paging query.
     shared_ptr<int32_t> currentPage_ {};
-    // The timestamp of the end time.
+    // The end timestamp.
     shared_ptr<int64_t> endTime_ {};
     // The public IP address of the asset to query.
     shared_ptr<string> internetIp_ {};
@@ -191,34 +201,35 @@ namespace Models
     shared_ptr<string> lang_ {};
     // The name of the instance.
     shared_ptr<string> machineName_ {};
-    // The maximum number of entries to return per page in a paging query.
+    // The maximum number of entries per page returned for a paging query.
     shared_ptr<int32_t> pageSize_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // Specifies whether to query the root task list. Valid values:
     // 
-    // - **true**: Queries root tasks.
-    // - **false**: Queries subtasks.
+    // - **true**: root task
+    // - **false**: subtask
     shared_ptr<bool> rootTask_ {};
     // The ID of the root task.
     shared_ptr<string> rootTaskId_ {};
-    // The timestamp of the start time.
+    // The start timestamp.
     shared_ptr<int64_t> startTime_ {};
-    // The status of the detection task. Valid values:
+    // The scan status. Valid values:
     // 
-    // - **1**: running
+    // - **1**: scanning
     // - **2**: completed
     // - **3**: failed
     // - **4**: timed out
     shared_ptr<int32_t> status_ {};
     // The name of the scan target.
     shared_ptr<string> targetName_ {};
-    // The object type of the scan. Valid values:
+    // The object type of the scan target. Valid values:
     // 
     // - **1**: snapshot 
     // - **2**: image
     shared_ptr<int32_t> targetType_ {};
-    // The ID of the root task. Specify this parameter when you query the list of subtasks under a root task.
+    // The ID of the root task. Specify this parameter to query the subtasks of a root task.
     shared_ptr<string> taskId_ {};
-    // The list of task IDs to return. You can specify up to 100 IDs. You must specify RootTask and cannot specify this parameter together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is specified, the intersection is returned.
+    // The list of task IDs to return. You can specify up to 100 IDs. You must specify RootTask, and you cannot specify this parameter together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is specified, the intersection is returned.
     shared_ptr<string> taskIdListShrink_ {};
     // The UUID of the server to query.
     shared_ptr<string> uuid_ {};

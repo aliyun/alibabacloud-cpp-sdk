@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RegionIdStr, regionIdStr_);
       DARABONBA_PTR_TO_JSON(RegionNo, regionNo_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(Vendor, vendor_);
     };
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RegionIdStr, regionIdStr_);
       DARABONBA_PTR_FROM_JSON(RegionNo, regionNo_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(Vendor, vendor_);
     };
@@ -45,7 +47,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
         && this->os_ == nullptr && this->pageSize_ == nullptr && this->regionIdStr_ == nullptr && this->regionNo_ == nullptr && this->remark_ == nullptr
-        && this->sourceIp_ == nullptr && this->vendor_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->sourceIp_ == nullptr && this->vendor_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -88,6 +90,13 @@ namespace Models
     inline ListUninstallAegisMachinesRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListUninstallAegisMachinesRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // sourceIp Field Functions 
     bool hasSourceIp() const { return this->sourceIp_ != nullptr;};
     void deleteSourceIp() { this->sourceIp_ = nullptr;};
@@ -103,32 +112,33 @@ namespace Models
 
 
   protected:
-    // The page number of the first page to display in the query results. Default value: **1**, which indicates that the query results are displayed from page 1.
+    // The number of the page to return. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
     // The operating system.
-    // > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to obtain supported operating systems from the **Values** of the item whose **Name** is **osType**.
+    // > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and set **Name** to **osType** to query the supported operating systems from the **Values** field.
     shared_ptr<string> os_ {};
-    // The number of entries per page in a paged query. Default value: **5**, which indicates that 5 entries are displayed per page.
+    // The Settings for paging in a paged query specify the number of backup files to return on each page. Default value: **5**, which indicates that 5 backup files are displayed on each page.
     shared_ptr<int32_t> pageSize_ {};
     // The region where the server resides.
     // 
-    // > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to obtain supported regions from the **Values** of the item whose **Name** is **regionId**.
+    // > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and set **Name** to **regionId** to query the supported regions from the **Values** field.
     shared_ptr<string> regionIdStr_ {};
     // The region where the server resides.
     // 
-    // > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to obtain supported regions from the **Values** of the item whose **Name** is **regionId**.
+    // > You can call the [DescribeCriteria](~~DescribeCriteria~~) operation and set **Name** to **regionId** to query the supported regions from the **Values** field.
     shared_ptr<string> regionNo_ {};
     // The asset information to query. You can set this parameter to the asset name or public IP address.
     shared_ptr<string> remark_ {};
-    // The IP address of the access source.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The source IP address.
     shared_ptr<string> sourceIp_ {};
     // The server vendor. Valid values:
     // 
     // - **0**: Alibaba Cloud asset
-    // - **1**: non-cloud asset
+    // - **1**: non-Alibaba Cloud asset
     // - **2**: IDC asset
-    // - **3**, **4**, **5**, **7**: third-party cloud asset
-    // - **8**: lightweight asset.
+    // - **3**, **4**, **5**, and **7**: asset from another cloud provider
+    // - **8**: lightweight asset
     shared_ptr<int32_t> vendor_ {};
   };
 

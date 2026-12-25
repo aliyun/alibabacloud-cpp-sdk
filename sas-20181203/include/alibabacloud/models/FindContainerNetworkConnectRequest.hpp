@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DstNode, dstNode_);
       DARABONBA_PTR_TO_JSON(EndTime, endTime_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SrcNode, srcNode_);
       DARABONBA_PTR_TO_JSON(StartTime, startTime_);
     };
@@ -28,6 +29,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DstNode, dstNode_);
       DARABONBA_PTR_FROM_JSON(EndTime, endTime_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SrcNode, srcNode_);
       DARABONBA_PTR_FROM_JSON(StartTime, startTime_);
     };
@@ -227,8 +229,8 @@ namespace Models
     };
 
     virtual bool empty() const override { return this->criteriaType_ == nullptr
-        && this->currentPage_ == nullptr && this->dstNode_ == nullptr && this->endTime_ == nullptr && this->pageSize_ == nullptr && this->srcNode_ == nullptr
-        && this->startTime_ == nullptr; };
+        && this->currentPage_ == nullptr && this->dstNode_ == nullptr && this->endTime_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->srcNode_ == nullptr && this->startTime_ == nullptr; };
     // criteriaType Field Functions 
     bool hasCriteriaType() const { return this->criteriaType_ != nullptr;};
     void deleteCriteriaType() { this->criteriaType_ = nullptr;};
@@ -264,6 +266,13 @@ namespace Models
     void deletePageSize() { this->pageSize_ = nullptr;};
     inline int64_t getPageSize() const { DARABONBA_PTR_GET_DEFAULT(pageSize_, 0L) };
     inline FindContainerNetworkConnectRequest& setPageSize(int64_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
+
+
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline FindContainerNetworkConnectRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
 
 
     // srcNode Field Functions 
@@ -305,6 +314,7 @@ namespace Models
     // The maximum number of entries to return on each page during paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
     // > Do not leave this parameter empty.
     shared_ptr<int64_t> pageSize_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source node information, which is used to filter source nodes.
     // 
     // > Both **SrcNode** and **DstNode** must be provided. If either parameter is not provided, the API returns HTTP 400 with the error code -101.

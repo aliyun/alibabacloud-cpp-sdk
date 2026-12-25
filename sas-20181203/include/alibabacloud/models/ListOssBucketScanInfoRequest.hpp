@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(HasRisk, hasRisk_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Source, source_);
       DARABONBA_PTR_TO_JSON(Status, status_);
     };
@@ -31,6 +32,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(HasRisk, hasRisk_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
     };
@@ -47,7 +49,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->bucketName_ == nullptr
         && this->currentPage_ == nullptr && this->fuzzBucketName_ == nullptr && this->fuzzFileSystemName_ == nullptr && this->hasRisk_ == nullptr && this->lang_ == nullptr
-        && this->pageSize_ == nullptr && this->source_ == nullptr && this->status_ == nullptr; };
+        && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->source_ == nullptr && this->status_ == nullptr; };
     // bucketName Field Functions 
     bool hasBucketName() const { return this->bucketName_ != nullptr;};
     void deleteBucketName() { this->bucketName_ = nullptr;};
@@ -97,6 +99,13 @@ namespace Models
     inline ListOssBucketScanInfoRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListOssBucketScanInfoRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // source Field Functions 
     bool hasSource() const { return this->source_ != nullptr;};
     void deleteSource() { this->source_ = nullptr;};
@@ -114,27 +123,28 @@ namespace Models
   protected:
     // The bucket name.
     shared_ptr<string> bucketName_ {};
-    // The page number of the current page in a paged query.
+    // The page number of the current page in a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // The bucket name for fuzzy match.
+    // The bucket name for fuzzy matching.
     shared_ptr<string> fuzzBucketName_ {};
-    // The NAS file system name for fuzzy match.
+    // The NAS file system name for fuzzy matching.
     shared_ptr<string> fuzzFileSystemName_ {};
     // Specifies whether risky files are detected. Valid values:
     // 
     // - **0**: No risks detected.
-    // - **1**: Risky files exist.
+    // - **1**: Risky files detected.
     shared_ptr<int32_t> hasRisk_ {};
-    // The language type of the request and response. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page in a paged query.
+    // The maximum number of entries to return per page in a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The business source. Valid values:
     // - **OSS**: OSS
     // - **NAS**: NAS

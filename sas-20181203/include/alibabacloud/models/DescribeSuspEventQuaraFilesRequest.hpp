@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(GroupingId, groupingId_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(QuaraTag, quaraTag_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(Status, status_);
     };
@@ -29,6 +30,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(GroupingId, groupingId_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(QuaraTag, quaraTag_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
     };
@@ -45,7 +47,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
         && this->from_ == nullptr && this->groupId_ == nullptr && this->groupingId_ == nullptr && this->pageSize_ == nullptr && this->quaraTag_ == nullptr
-        && this->sourceIp_ == nullptr && this->status_ == nullptr; };
+        && this->resourceDirectoryAccountId_ == nullptr && this->sourceIp_ == nullptr && this->status_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -88,6 +90,13 @@ namespace Models
     inline DescribeSuspEventQuaraFilesRequest& setQuaraTag(string quaraTag) { DARABONBA_PTR_SET_VALUE(quaraTag_, quaraTag) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeSuspEventQuaraFilesRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // sourceIp Field Functions 
     bool hasSourceIp() const { return this->sourceIp_ != nullptr;};
     void deleteSourceIp() { this->sourceIp_ = nullptr;};
@@ -111,13 +120,14 @@ namespace Models
     shared_ptr<string> groupId_ {};
     // The ID of the server group to which the quarantined file belongs.
     shared_ptr<int64_t> groupingId_ {};
-    // The maximum number of entries to return on each page during paging in a paged query.
+    // The maximum number of entries to return on each page during paging.
     shared_ptr<string> pageSize_ {};
     // The unique identifier of the quarantined file.
     shared_ptr<string> quaraTag_ {};
-    // The source IP address.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The IP address of the access source.
     shared_ptr<string> sourceIp_ {};
-    // The status of the quarantined files that you want to query. Valid values:  
+    // The status of the quarantined files to query. Valid values:  
     // - **quaraFailed**: Quarantine failed.
     // - **quaraDone**: Quarantine succeeded.
     // - **quaraing**: Quarantining.

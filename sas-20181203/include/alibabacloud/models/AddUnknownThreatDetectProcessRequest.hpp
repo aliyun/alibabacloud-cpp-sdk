@@ -152,10 +152,12 @@ namespace Models
     shared_ptr<vector<int64_t>> eventIdList_ {};
     // The handling remark.
     shared_ptr<string> handleRemark_ {};
-    // The list of processes.
+    // The process list.
     shared_ptr<vector<AddUnknownThreatDetectProcessRequest::ProcessList>> processList_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The list of asset UUIDs to which the processes are to be added.
+    // The list of UUIDs of the assets to which the process is to be added.
     shared_ptr<vector<string>> uuidList_ {};
   };
 

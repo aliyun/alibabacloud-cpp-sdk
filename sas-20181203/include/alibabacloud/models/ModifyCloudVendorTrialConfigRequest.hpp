@@ -16,12 +16,14 @@ namespace Models
       DARABONBA_PTR_TO_JSON(AuthId, authId_);
       DARABONBA_PTR_TO_JSON(AuthInfo, authInfo_);
       DARABONBA_PTR_TO_JSON(DeleteTrail, deleteTrail_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Vendor, vendor_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyCloudVendorTrialConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AuthId, authId_);
       DARABONBA_PTR_FROM_JSON(AuthInfo, authInfo_);
       DARABONBA_PTR_FROM_JSON(DeleteTrail, deleteTrail_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Vendor, vendor_);
     };
     ModifyCloudVendorTrialConfigRequest() = default ;
@@ -36,7 +38,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->authId_ == nullptr
-        && this->authInfo_ == nullptr && this->deleteTrail_ == nullptr && this->vendor_ == nullptr; };
+        && this->authInfo_ == nullptr && this->deleteTrail_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->vendor_ == nullptr; };
     // authId Field Functions 
     bool hasAuthId() const { return this->authId_ != nullptr;};
     void deleteAuthId() { this->authId_ = nullptr;};
@@ -58,6 +60,13 @@ namespace Models
     inline ModifyCloudVendorTrialConfigRequest& setDeleteTrail(bool deleteTrail) { DARABONBA_PTR_SET_VALUE(deleteTrail_, deleteTrail) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyCloudVendorTrialConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // vendor Field Functions 
     bool hasVendor() const { return this->vendor_ != nullptr;};
     void deleteVendor() { this->vendor_ = nullptr;};
@@ -66,20 +75,23 @@ namespace Models
 
 
   protected:
-    // The ID of the audit log configuration to be modified.
-    // > The ID can be queried via [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~).
+    // The ID of the ActionTrail configuration to be modified.
+    // > You can query the ID by calling [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~).
     // 
     // This parameter is required.
     shared_ptr<int64_t> authId_ {};
-    // Enter the multi-cloud configuration information:
-    // - AWS: parameters sqsQueueName, sqsRegion
-    // - Tencent: parameters kafkaUserName, kafkaBootstrapServers, kafkaTopic
+    // The multi-cloud configuration information. Specify the following parameters based on the vendor:
+    // - AWS: sqsQueueName and sqsRegion
+    // - Tencent: kafkaUserName, kafkaBootstrapServers, and kafkaTopic
     shared_ptr<string> authInfo_ {};
-    // Whether to delete this audit log configuration:
-    // - true: Delete
-    // - false: Do not delete
+    // Specifies whether to delete the ActionTrail configuration. Valid values:
+    // - true: Deletes the configuration.
+    // - false: Does not delete the configuration.
     shared_ptr<bool> deleteTrail_ {};
-    // Cloud asset vendor. Values:
+    // The ID of the member account in the resource directory (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The cloud asset vendor. Valid values:
     // 
     // - **Tencent**: Tencent Cloud
     // - **AWS**: AWS

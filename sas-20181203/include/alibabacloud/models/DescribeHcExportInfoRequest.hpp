@@ -49,9 +49,11 @@ namespace Models
 
   protected:
     // The ID of the export task.
-    // > To obtain the task ID (**Id**), call the [ExportWarning](https://help.aliyun.com/document_detail/425092.html) operation.
-    // This parameter is required. If you do not specify this parameter, the API returns HTTP 400 and the error code -101.
+    // > The **ExportWarning** operation is deprecated. Call the [ExportRecord](~~ExportRecord~~) operation, set **ExportType** to **exportHcWarning** (system baseline risk list) to initiate the export, and use the returned **Id** as the value for this parameter.
+    // This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
     shared_ptr<int64_t> exportId_ {};
+    // The ID of the member accounts of the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

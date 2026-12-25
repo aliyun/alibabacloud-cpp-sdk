@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(EventIdList, eventIdList_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleConditionList, ruleConditionList_);
       DARABONBA_PTR_TO_JSON(Status, status_);
     };
@@ -28,6 +29,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(EventIdList, eventIdList_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleConditionList, ruleConditionList_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
     };
@@ -89,28 +91,28 @@ namespace Models
 
 
     protected:
-      // The whitelisting field. Valid values:
+      // The whitelist field. Valid values:
       // 
-      // - **ossKey**: file path.
-      // - **bucketName**: bucket name.
-      // - **md5**: file MD5.
-      // - **sha256**: file SHA-256.
+      // - **ossKey**: File path.
+      // - **bucketName**: Bucket name.
+      // - **md5**: File MD5.
+      // - **sha256**: File SHA-256.
       shared_ptr<string> key_ {};
       // The operator. Valid values:
       // 
-      // - **contains**: contains.
-      // - **not_contains**: does not contain.
-      // - **str_equal**: equals.
-      // - **str_not_equal**: does not equal.
-      // - **regex**: regular expression.
+      // - **contains**: Contains.
+      // - **not_contains**: Does not contain.
+      // - **str_equal**: Equals.
+      // - **str_not_equal**: Does not equal.
+      // - **regex**: Regular expression.
       shared_ptr<string> operate_ {};
       // The value to match.
       shared_ptr<string> value_ {};
     };
 
     virtual bool empty() const override { return this->batchType_ == nullptr
-        && this->eventId_ == nullptr && this->eventIdList_ == nullptr && this->lang_ == nullptr && this->remark_ == nullptr && this->ruleConditionList_ == nullptr
-        && this->status_ == nullptr; };
+        && this->eventId_ == nullptr && this->eventIdList_ == nullptr && this->lang_ == nullptr && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->ruleConditionList_ == nullptr && this->status_ == nullptr; };
     // batchType Field Functions 
     bool hasBatchType() const { return this->batchType_ != nullptr;};
     void deleteBatchType() { this->batchType_ = nullptr;};
@@ -148,6 +150,13 @@ namespace Models
     inline HandleObjectScanEventRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline HandleObjectScanEventRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleConditionList Field Functions 
     bool hasRuleConditionList() const { return this->ruleConditionList_ != nullptr;};
     void deleteRuleConditionList() { this->ruleConditionList_ = nullptr;};
@@ -165,27 +174,29 @@ namespace Models
 
 
   protected:
-    // The type for batch handling of similar alerts. Valid values:
+    // The batch processing type for similar alerts. Valid values:
     // 
-    // - **sha256**: by file content.
-    // - **eventName**: by alert name.
+    // - **sha256**: By file content.
+    // - **eventName**: By alert name.
     shared_ptr<string> batchType_ {};
-    // The event ID. You must specify at least one of EventId and EventIdList to identify the target scan events to handle.
+    // The event ID. You must specify at least one of the EventId and EventIdList parameters to identify the target scan event to process.
     shared_ptr<string> eventId_ {};
-    // The list of event IDs. You must specify at least one of EventId and EventIdList to identify the target scan events to handle.
+    // The list of event IDs. You must specify at least one of the EventId and EventIdList parameters to identify the target scan event to process.
     shared_ptr<vector<int64_t>> eventIdList_ {};
-    // The language of the content within the request and response. Default value: **zh**. Valid values:
+    // The language of the request and response. Default value: **zh**. Valid values:
+    // 
     // - **zh**: Chinese.
     // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The remarks.
+    // The remark.
     shared_ptr<string> remark_ {};
-    // The list of whitelisting rules. This parameter takes effect only when the alert is whitelisted.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The list of whitelist rules. This parameter is valid only when the alert is whitelisted.
     shared_ptr<vector<HandleObjectScanEventRequest::RuleConditionList>> ruleConditionList_ {};
     // The target status. Valid values:
     // 
-    // - **0**: Unhandled.
-    // - **1**: Manually handled.
+    // - **0**: Unprocessed.
+    // - **1**: Manually processed.
     // - **2**: Whitelisted.
     // - **3**: Ignored.
     // - **4**: Access denied.

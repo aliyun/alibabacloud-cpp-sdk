@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(RepoName, repoName_);
       DARABONBA_PTR_TO_JSON(RepoNamespace, repoNamespace_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Selected, selected_);
       DARABONBA_PTR_TO_JSON(TargetType, targetType_);
       DARABONBA_PTR_TO_JSON(Type, type_);
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(RepoName, repoName_);
       DARABONBA_PTR_FROM_JSON(RepoNamespace, repoNamespace_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Selected, selected_);
       DARABONBA_PTR_FROM_JSON(TargetType, targetType_);
       DARABONBA_PTR_FROM_JSON(Type, type_);
@@ -49,7 +51,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
         && this->fieldName_ == nullptr && this->fieldValue_ == nullptr && this->operateType_ == nullptr && this->pageSize_ == nullptr && this->repoName_ == nullptr
-        && this->repoNamespace_ == nullptr && this->selected_ == nullptr && this->targetType_ == nullptr && this->type_ == nullptr; };
+        && this->repoNamespace_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->selected_ == nullptr && this->targetType_ == nullptr && this->type_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -99,6 +101,13 @@ namespace Models
     inline DescribeImageRepoListRequest& setRepoNamespace(string repoNamespace) { DARABONBA_PTR_SET_VALUE(repoNamespace_, repoNamespace) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeImageRepoListRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // selected Field Functions 
     bool hasSelected() const { return this->selected_ != nullptr;};
     void deleteSelected() { this->selected_ = nullptr;};
@@ -121,7 +130,7 @@ namespace Models
 
 
   protected:
-    // Specifies the number of the page to return. Default value: **1**, which indicates the first page.
+    // Specifies the page number of the returned results. Default value: **1**, which indicates the first page.
     shared_ptr<int32_t> currentPage_ {};
     // The search field. Valid values:
     // 
@@ -138,16 +147,17 @@ namespace Models
     // - **count**: statistics.
     // - **other**: other.
     shared_ptr<string> operateType_ {};
-    // Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
-    // > Do not leave this parameter empty.
+    // Specifies the maximum number of entries to return on each page during paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+    // > Do not leave PageSize empty.
     shared_ptr<int32_t> pageSize_ {};
     // The name of the image repository.
     shared_ptr<string> repoName_ {};
     // The namespace of the container image repository.
     shared_ptr<string> repoNamespace_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // Specifies whether the item is selected. Valid values:
-    // - **0**: no.
-    // - **1**: yes.
+    // - **0**: not selected.
+    // - **1**: selected.
     shared_ptr<int32_t> selected_ {};
     // The operation dimension for the defense switch configuration. Valid values:
     // - **image_repo**: image repository ID.

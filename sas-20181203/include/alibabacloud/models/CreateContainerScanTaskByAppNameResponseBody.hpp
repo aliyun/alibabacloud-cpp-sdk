@@ -150,17 +150,17 @@ namespace Models
       shared_ptr<int32_t> progress_ {};
       // The execution result of the scan task. Valid values:
       // 
-      // - **SUCCESS**: The scan task is executed successfully.
+      // - **SUCCESS**: The scan task is successful.
       // - **TASK_NOT_SUPPORT_REGION**: The image is in a region that does not support scanning.
       // 
-      // > For the regions supported by image security scanning, refer to the table of regions supported by image security scanning after the response parameter table in this topic.
+      // > For more information about the regions supported by image security scanning, see the "Regions supported by image security scanning" table after the response parameters table in this topic.
       shared_ptr<string> result_ {};
       // The status of the scan task. Valid values:
       // 
-      // - **INIT**: Initializing
-      // - **PRE_ANALYZER**: Pre-analyzing
-      // - **SUCCESS**: Succeeded
-      // - **FAIL**: Failed
+      // - **INIT**: Initializing.
+      // - **PRE_ANALYZER**: Pre-analyzing.
+      // - **SUCCESS**: Successful.
+      // - **FAIL**: Failed.
       shared_ptr<string> status_ {};
       // The ID of the scan task.
       shared_ptr<string> taskId_ {};
@@ -198,7 +198,7 @@ namespace Models
     shared_ptr<CreateContainerScanTaskByAppNameResponseBody::Data> data_ {};
     // The HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The unique request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

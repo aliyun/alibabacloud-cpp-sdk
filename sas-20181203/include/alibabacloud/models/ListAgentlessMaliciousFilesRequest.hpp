@@ -24,6 +24,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(MaliciousType, maliciousType_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ScanRange, scanRange_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
     };
@@ -38,6 +39,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(MaliciousType, maliciousType_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ScanRange, scanRange_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
     };
@@ -54,8 +56,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
         && this->dealed_ == nullptr && this->eventId_ == nullptr && this->fuzzyMaliciousName_ == nullptr && this->lang_ == nullptr && this->levels_ == nullptr
-        && this->maliciousMd5_ == nullptr && this->maliciousType_ == nullptr && this->pageSize_ == nullptr && this->remark_ == nullptr && this->scanRange_ == nullptr
-        && this->uuid_ == nullptr; };
+        && this->maliciousMd5_ == nullptr && this->maliciousType_ == nullptr && this->pageSize_ == nullptr && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->scanRange_ == nullptr && this->uuid_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -126,6 +128,13 @@ namespace Models
     inline ListAgentlessMaliciousFilesRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListAgentlessMaliciousFilesRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // scanRange Field Functions 
     bool hasScanRange() const { return this->scanRange_ != nullptr;};
     void deleteScanRange() { this->scanRange_ = nullptr;};
@@ -189,6 +198,7 @@ namespace Models
     shared_ptr<string> pageSize_ {};
     // The asset information for the vulnerability query. You can specify the asset name, public IP address, or private IP address. Fuzzy search is supported.
     shared_ptr<string> remark_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The source of the file.
     shared_ptr<vector<string>> scanRange_ {};
     // The UUID of the asset.

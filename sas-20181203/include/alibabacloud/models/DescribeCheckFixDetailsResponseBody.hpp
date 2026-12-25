@@ -291,6 +291,7 @@ namespace Models
         // The list of rule parameters.
         shared_ptr<vector<Rules::ParamList>> paramList_ {};
         // The description of the rule.
+        // [_single.resp.200.props.CheckFixDetails.items.Rules.items.RuleDesc.example](/etc/system-auth)Force users not to reuse the number of recently used passwords between 5 and 24
         shared_ptr<string> ruleDesc_ {};
         // The rule ID.
         shared_ptr<string> ruleId_ {};

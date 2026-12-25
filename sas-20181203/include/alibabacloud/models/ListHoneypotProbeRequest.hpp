@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(ProbeStatus, probeStatus_);
       DARABONBA_PTR_TO_JSON(ProbeType, probeType_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, ListHoneypotProbeRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(ProbeStatus, probeStatus_);
       DARABONBA_PTR_FROM_JSON(ProbeType, probeType_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     ListHoneypotProbeRequest() = default ;
     ListHoneypotProbeRequest(const ListHoneypotProbeRequest &) = default ;
@@ -40,7 +42,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
-        && this->displayName_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->probeStatus_ == nullptr && this->probeType_ == nullptr; };
+        && this->displayName_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->probeStatus_ == nullptr && this->probeType_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -83,6 +86,13 @@ namespace Models
     inline ListHoneypotProbeRequest& setProbeType(string probeType) { DARABONBA_PTR_SET_VALUE(probeType_, probeType) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListHoneypotProbeRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The page number of the returned page. Pages start from page **1**. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
@@ -112,6 +122,7 @@ namespace Models
     // - **host_probe**: host probe
     // - **vpc_black_hole_probe**: VPC blackhole probe
     shared_ptr<string> probeType_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

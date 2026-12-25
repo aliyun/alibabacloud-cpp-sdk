@@ -13,10 +13,12 @@ namespace Models
   class ListUnfinishedOnceTaskRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ListUnfinishedOnceTaskRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Target, target_);
       DARABONBA_PTR_TO_JSON(TaskType, taskType_);
     };
     friend void from_json(const Darabonba::Json& j, ListUnfinishedOnceTaskRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Target, target_);
       DARABONBA_PTR_FROM_JSON(TaskType, taskType_);
     };
@@ -31,8 +33,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->target_ == nullptr
-        && this->taskType_ == nullptr; };
+    virtual bool empty() const override { return this->resourceDirectoryAccountId_ == nullptr
+        && this->target_ == nullptr && this->taskType_ == nullptr; };
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListUnfinishedOnceTaskRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // target Field Functions 
     bool hasTarget() const { return this->target_ != nullptr;};
     void deleteTarget() { this->target_ = nullptr;};
@@ -48,16 +57,15 @@ namespace Models
 
 
   protected:
-    // The value of the target object.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The value of the target object. This parameter is required for all task types. If this parameter is not provided, the service returns HTTP 400 with the error code -101 (ILLEGAL_PARAM). The semantic meaning of the value depends on the task type:
     // 
-    // - If TaskType is set to IMAGE_SCAN, you must provide the image digest.
-    // - If TaskType is set to ASSETS_COLLECTION, you must provide the machine UUID.
-    // 
-    // If this parameter is not provided in the preceding scenarios, the service returns an HTTP 400 error with the error code -101.
+    // - If TaskType is IMAGE_SCAN, provide the image digest.
+    // - If TaskType is ASSETS_COLLECTION, provide the machine UUID.
     shared_ptr<string> target_ {};
     // The task type. Valid values:
-    // - **ASSETS_COLLECTION**: Asset collection task.
-    // - **IMAGE_SCAN**: Image scan task.
+    // - **ASSETS_COLLECTION**: asset collection task
+    // - **IMAGE_SCAN**: image scan task
     // 
     // This parameter is required.
     shared_ptr<string> taskType_ {};

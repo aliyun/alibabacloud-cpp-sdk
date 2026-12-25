@@ -57,7 +57,7 @@ namespace Models
 
 
   protected:
-    // The unique ID of the honeypot template.
+    // The unique ID of the honeypot preset.
     // >You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain this parameter.
     // 
     // This parameter is required.
@@ -66,6 +66,8 @@ namespace Models
     // - **zh**: Chinese
     // - **en**: English
     shared_ptr<string> lang_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

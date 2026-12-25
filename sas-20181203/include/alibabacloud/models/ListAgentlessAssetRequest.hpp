@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(InstanceName, instanceName_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(Platform, platform_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ScanRegionId, scanRegionId_);
       DARABONBA_PTR_TO_JSON(TargetType, targetType_);
     };
@@ -32,6 +33,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(InstanceName, instanceName_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(Platform, platform_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ScanRegionId, scanRegionId_);
       DARABONBA_PTR_FROM_JSON(TargetType, targetType_);
     };
@@ -48,7 +50,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->currentPage_ == nullptr
         && this->diskType_ == nullptr && this->instanceId_ == nullptr && this->instanceIds_ == nullptr && this->instanceName_ == nullptr && this->pageSize_ == nullptr
-        && this->platform_ == nullptr && this->scanRegionId_ == nullptr && this->targetType_ == nullptr; };
+        && this->platform_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->scanRegionId_ == nullptr && this->targetType_ == nullptr; };
     // currentPage Field Functions 
     bool hasCurrentPage() const { return this->currentPage_ != nullptr;};
     void deleteCurrentPage() { this->currentPage_ = nullptr;};
@@ -100,6 +102,13 @@ namespace Models
     inline ListAgentlessAssetRequest& setPlatform(string platform) { DARABONBA_PTR_SET_VALUE(platform_, platform) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListAgentlessAssetRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // scanRegionId Field Functions 
     bool hasScanRegionId() const { return this->scanRegionId_ != nullptr;};
     void deleteScanRegionId() { this->scanRegionId_ = nullptr;};
@@ -115,7 +124,7 @@ namespace Models
 
 
   protected:
-    // The page number of the current page during paging in a paged query.
+    // The page number of the current page during paging for a paged query.
     shared_ptr<int32_t> currentPage_ {};
     // The cloud disk type. Valid values:
     // 
@@ -129,17 +138,20 @@ namespace Models
     shared_ptr<vector<string>> instanceIds_ {};
     // The name of the asset instance.
     shared_ptr<string> instanceName_ {};
-    // The maximum number of entries to return on each page during paging in a paged query.
+    // The maximum number of entries to return per page during paging for a paged query.
     shared_ptr<int32_t> pageSize_ {};
     // The operating system type.
     shared_ptr<string> platform_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The region ID.
     shared_ptr<string> scanRegionId_ {};
-    // The object type of the detection. Valid values:
+    // The object type. Valid values:
     // 
     // - **3**: user snapshot
     // 
     // - **4**: custom image
+    // 
+    // This parameter is required. If this parameter is not specified, the service returns InvalidTargetTypeParam (HTTP 400).
     shared_ptr<int32_t> targetType_ {};
   };
 

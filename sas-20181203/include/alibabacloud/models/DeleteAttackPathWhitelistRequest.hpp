@@ -53,6 +53,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> attackPathWhitelistId_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

@@ -16,11 +16,13 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ControlNodeId, controlNodeId_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(ProbeType, probeType_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, ListHoneypotProbeUuidRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ControlNodeId, controlNodeId_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(ProbeType, probeType_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     ListHoneypotProbeUuidRequest() = default ;
     ListHoneypotProbeUuidRequest(const ListHoneypotProbeUuidRequest &) = default ;
@@ -34,7 +36,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->controlNodeId_ == nullptr
-        && this->lang_ == nullptr && this->probeType_ == nullptr; };
+        && this->lang_ == nullptr && this->probeType_ == nullptr && this->resourceDirectoryAccountId_ == nullptr; };
     // controlNodeId Field Functions 
     bool hasControlNodeId() const { return this->controlNodeId_ != nullptr;};
     void deleteControlNodeId() { this->controlNodeId_ = nullptr;};
@@ -56,21 +58,31 @@ namespace Models
     inline ListHoneypotProbeUuidRequest& setProbeType(string probeType) { DARABONBA_PTR_SET_VALUE(probeType_, probeType) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListHoneypotProbeUuidRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The ID of the management node.
-    // > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to retrieve this value.
+    // > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
     shared_ptr<string> controlNodeId_ {};
     // The language of the request and response. Default value: **zh**. Valid values:
     // 
-    // - **zh**: Chinese.
-    // - **en**: English.
+    // - **zh**: Chinese
+    // - **en**: English
     shared_ptr<string> lang_ {};
     // The probe type. Valid values:
     // 
-    // - **host_probe**: host probe.
+    // - **host_probe**: host probe
     // 
-    // - **vpc_black_hole_probe**: VPC blackhole probe.
+    // - **vpc_black_hole_probe**: VPC blackhole probe
+    // 
+    // This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400).
     shared_ptr<string> probeType_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

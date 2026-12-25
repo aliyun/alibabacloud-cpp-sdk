@@ -49,8 +49,8 @@ namespace Models
 
   protected:
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
-    // The IDs of the rules. Separate multiple IDs with commas (,).
-    // > Call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to obtain this parameter.
+    // The rule IDs. Separate multiple IDs with commas (,).
+    // > You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to obtain the value of this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> ruleIdList_ {};

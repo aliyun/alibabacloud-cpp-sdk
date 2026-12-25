@@ -15,9 +15,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ModifyAssetCleanConfigRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AssetCleanConfigs, assetCleanConfigs_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, ModifyAssetCleanConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AssetCleanConfigs, assetCleanConfigs_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     ModifyAssetCleanConfigRequest() = default ;
     ModifyAssetCleanConfigRequest(const ModifyAssetCleanConfigRequest &) = default ;
@@ -77,20 +79,21 @@ namespace Models
 
 
     protected:
-      // The number of offline days after which non-Alibaba Cloud hosts are automatically cleaned up. Valid values: integers from 1 to 30.
+      // The number of offline days after which servers outside Alibaba Cloud are automatically cleaned up. Valid values: integers from 1 to 30.
       shared_ptr<int32_t> cleanDays_ {};
-      // Specifies whether to enable automatic cleanup of offline non-Alibaba Cloud hosts. Valid values:
+      // Specifies whether to enable automatic cleanup of offline servers outside Alibaba Cloud. Valid values:
       // 
-      // - **0**: Disabled.
-      // - **1**: Enabled.
+      // - **0**: no
+      // - **1**: yes
       shared_ptr<int32_t> status_ {};
-      // The type of host to clean up. Valid values:
+      // The type of server to clean up. Valid values:
       // 
-      // - **1**: non-Alibaba Cloud host.
+      // · **1**: servers outside Alibaba Cloud
       shared_ptr<int32_t> type_ {};
     };
 
-    virtual bool empty() const override { return this->assetCleanConfigs_ == nullptr; };
+    virtual bool empty() const override { return this->assetCleanConfigs_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // assetCleanConfigs Field Functions 
     bool hasAssetCleanConfigs() const { return this->assetCleanConfigs_ != nullptr;};
     void deleteAssetCleanConfigs() { this->assetCleanConfigs_ = nullptr;};
@@ -100,9 +103,19 @@ namespace Models
     inline ModifyAssetCleanConfigRequest& setAssetCleanConfigs(vector<ModifyAssetCleanConfigRequest::AssetCleanConfigs> && assetCleanConfigs) { DARABONBA_PTR_SET_RVALUE(assetCleanConfigs_, assetCleanConfigs) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ModifyAssetCleanConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
     // The list of asset cleanup configurations.
     shared_ptr<vector<ModifyAssetCleanConfigRequest::AssetCleanConfigs>> assetCleanConfigs_ {};
+    // The ID of the resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

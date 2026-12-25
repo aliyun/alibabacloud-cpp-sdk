@@ -14,9 +14,11 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ListDockerhubImageRequest& obj) { 
       DARABONBA_PTR_TO_JSON(Query, query_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, ListDockerhubImageRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(Query, query_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     ListDockerhubImageRequest() = default ;
     ListDockerhubImageRequest(const ListDockerhubImageRequest &) = default ;
@@ -29,7 +31,8 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->query_ == nullptr; };
+    virtual bool empty() const override { return this->query_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // query Field Functions 
     bool hasQuery() const { return this->query_ != nullptr;};
     void deleteQuery() { this->query_ = nullptr;};
@@ -37,11 +40,21 @@ namespace Models
     inline ListDockerhubImageRequest& setQuery(string query) { DARABONBA_PTR_SET_VALUE(query_, query) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListDockerhubImageRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The image query condition. The format is `[namespace/]repoName[:version]`. The query conditions in `[]` are optional.
+    // The image query condition. Supports queries in the `[namespace/]repoName[:version]` format. The query conditions in `[]` are optional.
     // 
     // This parameter is required.
     shared_ptr<string> query_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

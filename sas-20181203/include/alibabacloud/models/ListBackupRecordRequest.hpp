@@ -19,6 +19,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(MachineRemark, machineRemark_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(StatusList, statusList_);
     };
     friend void from_json(const Darabonba::Json& j, ListBackupRecordRequest& obj) { 
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(MachineRemark, machineRemark_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(StatusList, statusList_);
     };
     ListBackupRecordRequest() = default ;
@@ -41,7 +43,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->backupEndTime_ == nullptr
-        && this->backupStartTime_ == nullptr && this->currentPage_ == nullptr && this->machineRemark_ == nullptr && this->pageSize_ == nullptr && this->statusList_ == nullptr; };
+        && this->backupStartTime_ == nullptr && this->currentPage_ == nullptr && this->machineRemark_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr
+        && this->statusList_ == nullptr; };
     // backupEndTime Field Functions 
     bool hasBackupEndTime() const { return this->backupEndTime_ != nullptr;};
     void deleteBackupEndTime() { this->backupEndTime_ = nullptr;};
@@ -77,6 +80,13 @@ namespace Models
     inline ListBackupRecordRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListBackupRecordRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // statusList Field Functions 
     bool hasStatusList() const { return this->statusList_ != nullptr;};
     void deleteStatusList() { this->statusList_ = nullptr;};
@@ -87,21 +97,24 @@ namespace Models
 
 
   protected:
-    // The end time of the backup. The value is a UNIX timestamp in milliseconds.
+    // The end time of the backup. The time is a timestamp in milliseconds.
     shared_ptr<int64_t> backupEndTime_ {};
-    // The start time of the backup. The value is a UNIX timestamp in milliseconds.
+    // The start time of the backup. The time is a timestamp in milliseconds.
     shared_ptr<int64_t> backupStartTime_ {};
-    // The page number of the page to return. Default value: **1**.
+    // The page number of the returned page. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
     // The identification information of the server protected by the anti-ransomware policy that you want to query. You can enter the IP address or instance ID of the server.
     shared_ptr<string> machineRemark_ {};
-    // The maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 20. If the PageSize parameter is empty, 20 entries are returned by default.
+    // The maximum number of entries to return on each page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
     // > Do not leave the PageSize parameter empty.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The list of backup task statuses. Valid values:
-    // - **BACKUP_COMPLETE**: The backup is successful.
-    // - **BACKUP_FAILED**: The backup fails.
-    // - **PARTIAL_COMPLETE**: The backup is partially successful.
+    // - **BACKUP_COMPLETE**: Backup succeeded.
+    // - **BACKUP_FAILED**: Backup failed.
+    // - **PARTIAL_COMPLETE**: Backup partially succeeded.
     shared_ptr<vector<string>> statusList_ {};
   };
 

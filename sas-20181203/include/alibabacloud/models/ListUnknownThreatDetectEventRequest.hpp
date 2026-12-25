@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ParentProcessPath, parentProcessPath_);
       DARABONBA_PTR_TO_JSON(ProcessPath, processPath_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(Status, status_);
       DARABONBA_PTR_TO_JSON(Uuid, uuid_);
     };
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ParentProcessPath, parentProcessPath_);
       DARABONBA_PTR_FROM_JSON(ProcessPath, processPath_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
       DARABONBA_PTR_FROM_JSON(Uuid, uuid_);
     };
@@ -49,7 +51,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->analyzeResult_ == nullptr
         && this->currentPage_ == nullptr && this->hashKey_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->parentProcessPath_ == nullptr
-        && this->processPath_ == nullptr && this->remark_ == nullptr && this->status_ == nullptr && this->uuid_ == nullptr; };
+        && this->processPath_ == nullptr && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->status_ == nullptr && this->uuid_ == nullptr; };
     // analyzeResult Field Functions 
     bool hasAnalyzeResult() const { return this->analyzeResult_ != nullptr;};
     void deleteAnalyzeResult() { this->analyzeResult_ = nullptr;};
@@ -106,6 +108,13 @@ namespace Models
     inline ListUnknownThreatDetectEventRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListUnknownThreatDetectEventRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // status Field Functions 
     bool hasStatus() const { return this->status_ != nullptr;};
     void deleteStatus() { this->status_ = nullptr;};
@@ -141,6 +150,7 @@ namespace Models
     shared_ptr<string> processPath_ {};
     // The keyword used to filter results by instance name or IP address.
     shared_ptr<string> remark_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The status of the event. Valid values:
     // 
     // - **1**: Unhandled.

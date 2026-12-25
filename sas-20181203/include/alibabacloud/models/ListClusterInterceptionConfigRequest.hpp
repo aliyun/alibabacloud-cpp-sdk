@@ -20,6 +20,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(ExcludeClusterTypes, excludeClusterTypes_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     friend void from_json(const Darabonba::Json& j, ListClusterInterceptionConfigRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(ClusterCNNFStatus, clusterCNNFStatus_);
@@ -28,6 +29,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(ExcludeClusterTypes, excludeClusterTypes_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
     };
     ListClusterInterceptionConfigRequest() = default ;
     ListClusterInterceptionConfigRequest(const ListClusterInterceptionConfigRequest &) = default ;
@@ -41,7 +43,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clusterCNNFStatus_ == nullptr
-        && this->clusterId_ == nullptr && this->clusterName_ == nullptr && this->currentPage_ == nullptr && this->excludeClusterTypes_ == nullptr && this->pageSize_ == nullptr; };
+        && this->clusterId_ == nullptr && this->clusterName_ == nullptr && this->currentPage_ == nullptr && this->excludeClusterTypes_ == nullptr && this->pageSize_ == nullptr
+        && this->resourceDirectoryAccountId_ == nullptr; };
     // clusterCNNFStatus Field Functions 
     bool hasClusterCNNFStatus() const { return this->clusterCNNFStatus_ != nullptr;};
     void deleteClusterCNNFStatus() { this->clusterCNNFStatus_ = nullptr;};
@@ -86,24 +89,32 @@ namespace Models
     inline ListClusterInterceptionConfigRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListClusterInterceptionConfigRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
   protected:
-    // The container firewall status of the cluster. Valid values:
+    // The status of the container firewall for the cluster. Valid values:
     // - **-1**: unknown
     // - **0**: abnormal
     // - **1**: normal
-    // - **2**: normal pending confirmation
+    // - **2**: normal and pending confirmation
     shared_ptr<int32_t> clusterCNNFStatus_ {};
     // The ID of the container cluster.
-    // >You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to obtain this parameter.
+    // > You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to query the value of this parameter.
     shared_ptr<string> clusterId_ {};
-    // The cluster name.
+    // The name of the cluster.
     shared_ptr<string> clusterName_ {};
-    // The page number of the page to return. Default value: 1, which indicates the first page.
+    // The number of the page to return. Default value: 1.
     shared_ptr<int32_t> currentPage_ {};
-    // The list of excluded cluster types.
+    // The cluster types to exclude.
     shared_ptr<vector<string>> excludeClusterTypes_ {};
-    // The maximum number of entries per page in a paging query. Default value: 20.
+    // The maximum number of entries to return per page during paging in a paged query. Default value: 20.
     shared_ptr<int32_t> pageSize_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 
   } // namespace Models

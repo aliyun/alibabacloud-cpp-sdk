@@ -17,6 +17,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(MachineRemark, machineRemark_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(State, state_);
     };
     friend void from_json(const Darabonba::Json& j, ListUniBackupRecordRequest& obj) { 
@@ -24,6 +25,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(MachineRemark, machineRemark_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(State, state_);
     };
     ListUniBackupRecordRequest() = default ;
@@ -38,7 +40,7 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->backupRegionId_ == nullptr
-        && this->currentPage_ == nullptr && this->machineRemark_ == nullptr && this->pageSize_ == nullptr && this->state_ == nullptr; };
+        && this->currentPage_ == nullptr && this->machineRemark_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->state_ == nullptr; };
     // backupRegionId Field Functions 
     bool hasBackupRegionId() const { return this->backupRegionId_ != nullptr;};
     void deleteBackupRegionId() { this->backupRegionId_ = nullptr;};
@@ -67,6 +69,13 @@ namespace Models
     inline ListUniBackupRecordRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListUniBackupRecordRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // state Field Functions 
     bool hasState() const { return this->state_ != nullptr;};
     void deleteState() { this->state_ = nullptr;};
@@ -79,12 +88,13 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> backupRegionId_ {};
-    // The Settings of the paging page number for the paged query. Default value: **1**.
+    // The Settings for the page number of the current page during paging in a paged query. Default value: **1**.
     shared_ptr<int32_t> currentPage_ {};
-    // The identification information of the server protected by the anti-ransomware policy that you want to query. You can enter the IP address or instance ID of the server.
+    // The identification information of the server protected by the anti-ransomware policy to query. You can enter the IP address or instance ID of the server.
     shared_ptr<string> machineRemark_ {};
-    // The maximum number of entries to return on each page for the paged query. This paging parameter defines the page size.
+    // The maximum number of entries to return per page during paging in a paged query.
     shared_ptr<int32_t> pageSize_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The backup status. Valid values:
     // - **completed**: Successful.
     // - **error**: Failed.

@@ -21,6 +21,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(MultiAccountActionType, multiAccountActionType_);
       DARABONBA_PTR_TO_JSON(Name, name_);
       DARABONBA_PTR_TO_JSON(Remark, remark_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_TO_JSON(SupportOperateCodeList, supportOperateCodeList_);
       DARABONBA_PTR_TO_JSON(Uuids, uuids_);
@@ -33,6 +34,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(MultiAccountActionType, multiAccountActionType_);
       DARABONBA_PTR_FROM_JSON(Name, name_);
       DARABONBA_PTR_FROM_JSON(Remark, remark_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(SourceIp, sourceIp_);
       DARABONBA_PTR_FROM_JSON(SupportOperateCodeList, supportOperateCodeList_);
       DARABONBA_PTR_FROM_JSON(Uuids, uuids_);
@@ -50,7 +52,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->containerFieldName_ == nullptr
         && this->containerFieldValue_ == nullptr && this->from_ == nullptr && this->lang_ == nullptr && this->multiAccountActionType_ == nullptr && this->name_ == nullptr
-        && this->remark_ == nullptr && this->sourceIp_ == nullptr && this->supportOperateCodeList_ == nullptr && this->uuids_ == nullptr; };
+        && this->remark_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->sourceIp_ == nullptr && this->supportOperateCodeList_ == nullptr && this->uuids_ == nullptr; };
     // containerFieldName Field Functions 
     bool hasContainerFieldName() const { return this->containerFieldName_ != nullptr;};
     void deleteContainerFieldName() { this->containerFieldName_ = nullptr;};
@@ -100,6 +102,13 @@ namespace Models
     inline DescribeNsasSuspEventTypeRequest& setRemark(string remark) { DARABONBA_PTR_SET_VALUE(remark_, remark) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeNsasSuspEventTypeRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // sourceIp Field Functions 
     bool hasSourceIp() const { return this->sourceIp_ != nullptr;};
     void deleteSourceIp() { this->sourceIp_ = nullptr;};
@@ -145,6 +154,7 @@ namespace Models
     shared_ptr<string> name_ {};
     // The name of the server.
     shared_ptr<string> remark_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The IP address of the access source.
     shared_ptr<string> sourceIp_ {};
     // The list of operation types supported by the alert.

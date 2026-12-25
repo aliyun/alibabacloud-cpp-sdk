@@ -128,7 +128,7 @@ namespace Models
     // Specifies the ID of the container cluster to query.
     // > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
     // 
-    // This parameter must be from an ACK cluster. You can query existing clusters by calling the DescribeClustersV1 operation of Container Service, or create a cluster by calling the CreateCluster operation, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of the managed cluster.
+    // The value of this parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (CS) to query existing clusters, or call the CreateCluster operation to create a cluster. Then, call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.
     // 
     // This parameter is required.
     shared_ptr<string> clusterId_ {};
@@ -144,9 +144,9 @@ namespace Models
     // The value of this parameter is a JSON array character string.
     Darabonba::Json dstTargetList_ {};
     // The interception mode. Valid values:
-    // - **1**: Block mode.
-    // - **2**: Alert mode.
-    // - **3**: Allow mode.
+    // - **1**: block mode
+    // - **2**: alert mode
+    // - **3**: allow mode
     // 
     // This parameter is required.
     shared_ptr<int64_t> interceptType_ {};
@@ -154,19 +154,21 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> orderIndex_ {};
+    // The ID of the Resource folder member accounts (Alibaba Cloud account).
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The name of the rule.
     // 
     // This parameter is required.
     shared_ptr<string> ruleName_ {};
-    // Specifies whether to enable the rule. Valid values:
-    // - **0**: Disabled.
-    // - **1**: Enabled.
+    // Specifies whether the rule is enabled. Valid values:
+    // - **0**: disabled
+    // - **1**: enabled
     // 
     // This parameter is required.
     shared_ptr<int32_t> ruleSwitch_ {};
-    // The type of the rule. Valid values:
-    // - customize: custom rule.
+    // The rule type. Valid values:
+    // - customize: custom rule
     shared_ptr<string> ruleType_ {};
     // The source object. The included metric descriptions are as follows:
     // 

@@ -25,6 +25,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(OssKey, ossKey_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
       DARABONBA_PTR_TO_JSON(ParentEventId, parentEventId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RiskLevel, riskLevel_);
       DARABONBA_PTR_TO_JSON(Source, source_);
       DARABONBA_PTR_TO_JSON(Status, status_);
@@ -44,6 +45,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(OssKey, ossKey_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
       DARABONBA_PTR_FROM_JSON(ParentEventId, parentEventId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RiskLevel, riskLevel_);
       DARABONBA_PTR_FROM_JSON(Source, source_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
@@ -64,8 +66,8 @@ namespace Models
     virtual bool empty() const override { return this->aiDetect_ == nullptr
         && this->batchType_ == nullptr && this->bucketName_ == nullptr && this->currentPage_ == nullptr && this->deepAnalyzeStatus_ == nullptr && this->eventId_ == nullptr
         && this->eventName_ == nullptr && this->lang_ == nullptr && this->md5_ == nullptr && this->ossKey_ == nullptr && this->pageSize_ == nullptr
-        && this->parentEventId_ == nullptr && this->riskLevel_ == nullptr && this->source_ == nullptr && this->status_ == nullptr && this->timeEnd_ == nullptr
-        && this->timeStart_ == nullptr; };
+        && this->parentEventId_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->riskLevel_ == nullptr && this->source_ == nullptr && this->status_ == nullptr
+        && this->timeEnd_ == nullptr && this->timeStart_ == nullptr; };
     // aiDetect Field Functions 
     bool hasAiDetect() const { return this->aiDetect_ != nullptr;};
     void deleteAiDetect() { this->aiDetect_ = nullptr;};
@@ -150,6 +152,13 @@ namespace Models
     inline ListObjectScanEventRequest& setParentEventId(int64_t parentEventId) { DARABONBA_PTR_SET_VALUE(parentEventId_, parentEventId) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListObjectScanEventRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // riskLevel Field Functions 
     bool hasRiskLevel() const { return this->riskLevel_ != nullptr;};
     void deleteRiskLevel() { this->riskLevel_ = nullptr;};
@@ -227,6 +236,7 @@ namespace Models
     // 1. Call this operation first and check the **HasSubEvent** response parameter. If the value is **true**, the corresponding **EventId** is the event ID of the alert for the compressed package itself.
     // 2. Call this operation again and pass the **EventId** value to **ParentEventId** to view the alert events for the subfiles in the compressed package.
     shared_ptr<int64_t> parentEventId_ {};
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The risk level. Valid values:
     // 
     // - **high**: high risk

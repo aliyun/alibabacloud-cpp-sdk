@@ -118,20 +118,21 @@ namespace Models
 
 
     protected:
-      // The instance ID of the policy in the cluster.
+      // The policy instance ID in the cluster.
       // 
-      // >Notice: This parameter is not required when creating a policy.</notice>
+      // >Notice: This parameter is not required when you create a policy.</notice>
       shared_ptr<string> ackPolicyInstanceId_ {};
       // Specifies whether all namespaces are included. Valid values:
       // 
-      // - **1**: Yes.
-      // - **0**: No.
+      // - **1**: yes
+      // - **0**: no
       shared_ptr<int32_t> allNamespace_ {};
-      // The ID of the cluster included in the policy. You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
+      // The ID of the cluster included in the policy.
+      // > You can call the [DescribeGroupedContainerInstances](https://help.aliyun.com/document_detail/421736.html) operation to obtain this parameter.
       shared_ptr<string> clusterId_ {};
       // The list of namespaces.
       // 
-      // >Notice: This parameter takes effect only when AllNamespace is set to 0.</notice>
+      // >Notice: This parameter is valid only when AllNamespace is set to 0.</notice>
       shared_ptr<vector<string>> namespaceList_ {};
     };
 
@@ -275,31 +276,35 @@ namespace Models
     shared_ptr<vector<string>> imageName_ {};
     // The list of container labels.
     shared_ptr<vector<string>> label_ {};
-    // Specifies whether the policy applies to malicious images from the Internet. Valid values:
+    // Specifies whether the policy supports malicious images from the Internet. Valid values:
     // 
     // - **true**: Supported.
     // - **false**: Not supported.
     shared_ptr<bool> maliciousImage_ {};
-    // The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.
+    // The list of sources included in the check. If left empty, all sources are included. Limits the ACR image sources to which the rule applies. If omitted, no filtering by source is performed.
     shared_ptr<string> registryScopeShrink_ {};
+    // The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+    // > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The action to perform when the policy is matched. Valid values:
     // 
-    // - **1**: Alert.
-    // - **2**: Block.
-    // - **3**: Allow.
+    // - **1**: alert
+    // - **2**: block
+    // - **3**: allow
     shared_ptr<int32_t> ruleAction_ {};
     // The list of policy scopes.
     shared_ptr<vector<CreateOpaStrategyNewShrinkRequest::Scopes>> scopes_ {};
-    // The policy ID. You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+    // The policy ID.
+    // > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
     // 
-    // <notice>This parameter is ignored when creating a policy.</notice>
+    // >Notice: This parameter is invalid when you create a policy.</notice>
     shared_ptr<int64_t> strategyId_ {};
     // The policy name.
     shared_ptr<string> strategyName_ {};
-    // The policy template ID. You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+    // The policy template ID.
+    // > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
     shared_ptr<int64_t> strategyTemplateId_ {};
-    // Specifies whether the policy applies to unscanned images. Valid values:
+    // Specifies whether the policy supports unscanned images. Valid values:
     // 
     // - **true**: Supported.
     // - **false**: Not supported.

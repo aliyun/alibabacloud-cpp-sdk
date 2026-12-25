@@ -58,6 +58,7 @@ namespace Models
 
   protected:
     // The ID of the container cluster.
+    // > Note: This parameter is actually required. If it is not provided, the API returns error code -101 (HTTP 400) with the error message "illegal parameter, param is clusterId".
     shared_ptr<string> clusterId_ {};
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
     // The type of vulnerability that you want to query. Valid values:

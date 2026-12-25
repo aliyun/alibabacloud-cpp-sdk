@@ -18,6 +18,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(RuleName, ruleName_);
       DARABONBA_PTR_TO_JSON(RuleTypes, ruleTypes_);
       DARABONBA_PTR_TO_JSON(SystemType, systemType_);
@@ -27,6 +28,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CurrentPage, currentPage_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(RuleName, ruleName_);
       DARABONBA_PTR_FROM_JSON(RuleTypes, ruleTypes_);
       DARABONBA_PTR_FROM_JSON(SystemType, systemType_);
@@ -43,8 +45,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->aggregationIds_ == nullptr
-        && this->currentPage_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->ruleName_ == nullptr && this->ruleTypes_ == nullptr
-        && this->systemType_ == nullptr; };
+        && this->currentPage_ == nullptr && this->lang_ == nullptr && this->pageSize_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->ruleName_ == nullptr
+        && this->ruleTypes_ == nullptr && this->systemType_ == nullptr; };
     // aggregationIds Field Functions 
     bool hasAggregationIds() const { return this->aggregationIds_ != nullptr;};
     void deleteAggregationIds() { this->aggregationIds_ = nullptr;};
@@ -75,6 +77,13 @@ namespace Models
     inline ListSystemAggregationRulesRequest& setPageSize(int32_t pageSize) { DARABONBA_PTR_SET_VALUE(pageSize_, pageSize) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline ListSystemAggregationRulesRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // ruleName Field Functions 
     bool hasRuleName() const { return this->ruleName_ != nullptr;};
     void deleteRuleName() { this->ruleName_ = nullptr;};
@@ -101,19 +110,20 @@ namespace Models
   protected:
     // The ID of the rule aggregation.
     shared_ptr<vector<int32_t>> aggregationIds_ {};
-    // The page number of the current page for a paged query. This parameter is used for paging.
+    // The page number of the current page for a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> currentPage_ {};
-    // Specifies the language type for requests and responses. Default value: **zh**. Valid values:
-    // - **zh**: Chinese
-    // - **en**: English
+    // Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
+    // - **zh**: Chinese.
+    // - **en**: English.
     shared_ptr<string> lang_ {};
-    // The maximum number of entries to return on each page for a paged query. This parameter is used for paging.
+    // The maximum number of entries returned per page for a paging query.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The name of the rule.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The rule name.
     shared_ptr<string> ruleName_ {};
     // The list of rule types.
     shared_ptr<vector<int32_t>> ruleTypes_ {};

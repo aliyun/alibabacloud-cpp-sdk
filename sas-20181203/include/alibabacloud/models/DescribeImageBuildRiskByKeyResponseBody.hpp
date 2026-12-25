@@ -106,12 +106,12 @@ namespace Models
 
 
       protected:
-        // The page number of the current page in a paged query. Default value: **1**.
+        // The page number of the current page in a paging query. Default value: **1**.
         shared_ptr<int32_t> currentPage_ {};
-        // The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
-        // > Do not leave PageSize empty.
+        // The maximum number of entries to return per page in a paging query. Default value: 20. If you do not specify this parameter, 20 entries are returned by default.
+        // > Specify a value for this parameter.
         shared_ptr<int32_t> pageSize_ {};
-        // The total number of entries returned.
+        // The total number of returned entries.
         shared_ptr<int32_t> totalCount_ {};
       };
 
@@ -228,7 +228,7 @@ namespace Models
       protected:
         // The remediation suggestion.
         shared_ptr<string> advice_ {};
-        // The description of the build risk remediation suggestion.
+        // The description of the remediation suggestion for the build risk.
         shared_ptr<string> description_ {};
         // The build command of the image layer.
         shared_ptr<string> layerCmd_ {};
@@ -236,18 +236,18 @@ namespace Models
         shared_ptr<string> layerDigest_ {};
         // The risk prompt.
         shared_ptr<string> promt_ {};
-        // The category key of the build risk rule.
+        // The key of the build risk rule category.
         shared_ptr<string> riskClass_ {};
-        // The category name of the build risk rule.
+        // The name of the build risk rule category.
         shared_ptr<string> riskClassName_ {};
         // The key of the build risk rule.
         shared_ptr<string> riskKey_ {};
         // The name of the build risk rule.
         shared_ptr<string> riskKeyName_ {};
         // The risk level. Valid values:
-        // - **high**: high.
-        // - **medium**: medium.
-        // - **low**: low.
+        // - **high**: High.
+        // - **medium**: Medium.
+        // - **low**: Low.
         shared_ptr<string> riskLevel_ {};
       };
 
@@ -274,7 +274,7 @@ namespace Models
     protected:
       // The list of build risks.
       shared_ptr<vector<Data::List>> list_ {};
-      // The paging query parameters.
+      // The parameters for the paging query.
       shared_ptr<Data::PageInfo> pageInfo_ {};
     };
 
@@ -318,17 +318,17 @@ namespace Models
 
 
   protected:
-    // The status code of the API call.
+    // The status code.
     shared_ptr<string> code_ {};
     // The returned data.
     shared_ptr<DescribeImageBuildRiskByKeyResponseBody::Data> data_ {};
-    // The detailed information about the error code.
+    // The error message.
     shared_ptr<string> message_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
-    // - **true**: The call was successful.
-    // - **false**: The call failed.
+    // Indicates whether the API call is successful. Valid values:
+    // - **true**: The API call is successful.
+    // - **false**: The API call fails.
     shared_ptr<bool> success_ {};
   };
 

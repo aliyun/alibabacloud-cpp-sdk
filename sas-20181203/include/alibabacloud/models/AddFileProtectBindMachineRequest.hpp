@@ -79,6 +79,8 @@ namespace Models
     shared_ptr<vector<string>> blockUuids_ {};
     // The list of servers for which the file protection feature is disabled.
     shared_ptr<vector<string>> noneUuids_ {};
+    // The ID of member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+    // >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
     shared_ptr<int64_t> resourceDirectoryAccountId_ {};
   };
 

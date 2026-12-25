@@ -22,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RepoId, repoId_);
       DARABONBA_PTR_TO_JSON(RepoInstanceId, repoInstanceId_);
       DARABONBA_PTR_TO_JSON(RepoRegionId, repoRegionId_);
+      DARABONBA_PTR_TO_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_TO_JSON(ScanRange, scanRange_);
       DARABONBA_PTR_TO_JSON(Uuids, uuids_);
     };
@@ -34,6 +35,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RepoId, repoId_);
       DARABONBA_PTR_FROM_JSON(RepoInstanceId, repoInstanceId_);
       DARABONBA_PTR_FROM_JSON(RepoRegionId, repoRegionId_);
+      DARABONBA_PTR_FROM_JSON(ResourceDirectoryAccountId, resourceDirectoryAccountId_);
       DARABONBA_PTR_FROM_JSON(ScanRange, scanRange_);
       DARABONBA_PTR_FROM_JSON(Uuids, uuids_);
     };
@@ -50,7 +52,7 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->clusterId_ == nullptr
         && this->dealed_ == nullptr && this->imageDigest_ == nullptr && this->imageTag_ == nullptr && this->imageUuid_ == nullptr && this->repoId_ == nullptr
-        && this->repoInstanceId_ == nullptr && this->repoRegionId_ == nullptr && this->scanRange_ == nullptr && this->uuids_ == nullptr; };
+        && this->repoInstanceId_ == nullptr && this->repoRegionId_ == nullptr && this->resourceDirectoryAccountId_ == nullptr && this->scanRange_ == nullptr && this->uuids_ == nullptr; };
     // clusterId Field Functions 
     bool hasClusterId() const { return this->clusterId_ != nullptr;};
     void deleteClusterId() { this->clusterId_ = nullptr;};
@@ -107,6 +109,13 @@ namespace Models
     inline DescribeImageSecurityScanCountRequest& setRepoRegionId(string repoRegionId) { DARABONBA_PTR_SET_VALUE(repoRegionId_, repoRegionId) };
 
 
+    // resourceDirectoryAccountId Field Functions 
+    bool hasResourceDirectoryAccountId() const { return this->resourceDirectoryAccountId_ != nullptr;};
+    void deleteResourceDirectoryAccountId() { this->resourceDirectoryAccountId_ = nullptr;};
+    inline int64_t getResourceDirectoryAccountId() const { DARABONBA_PTR_GET_DEFAULT(resourceDirectoryAccountId_, 0L) };
+    inline DescribeImageSecurityScanCountRequest& setResourceDirectoryAccountId(int64_t resourceDirectoryAccountId) { DARABONBA_PTR_SET_VALUE(resourceDirectoryAccountId_, resourceDirectoryAccountId) };
+
+
     // scanRange Field Functions 
     bool hasScanRange() const { return this->scanRange_ != nullptr;};
     void deleteScanRange() { this->scanRange_ = nullptr;};
@@ -130,10 +139,10 @@ namespace Models
     shared_ptr<string> clusterId_ {};
     // Specifies whether the event is handled. Valid values:
     // - **Y**: Handled. 
-    // - **N**: Not handled. 
+    // - **N**: Unhandled. 
     // - **A**: All.
     shared_ptr<string> dealed_ {};
-    // The SHA256 value of the image digest.
+    // The SHA-256 value of the image digest.
     shared_ptr<string> imageDigest_ {};
     // The image tag.
     shared_ptr<string> imageTag_ {};
@@ -141,13 +150,16 @@ namespace Models
     shared_ptr<string> imageUuid_ {};
     // The ID of the container image repository.
     shared_ptr<string> repoId_ {};
-    // The instance ID of the container image.
+    // The container image instance ID.
     // 
     // > Invoke the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
     shared_ptr<string> repoInstanceId_ {};
     // The region ID of the container image repository.
     shared_ptr<string> repoRegionId_ {};
-    // The scan scope.
+    // The ID of the member accounts in the resource folder (Alibaba Cloud account).
+    // > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+    shared_ptr<int64_t> resourceDirectoryAccountId_ {};
+    // The scan range.
     shared_ptr<vector<string>> scanRange_ {};
     // The instance ID for image security scanning.
     shared_ptr<vector<string>> uuids_ {};
