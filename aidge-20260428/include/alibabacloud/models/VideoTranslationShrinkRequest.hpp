@@ -13,8 +13,11 @@ namespace Models
   class VideoTranslationShrinkRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const VideoTranslationShrinkRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(BizCode, bizCode_);
       DARABONBA_PTR_TO_JSON(Capabilities, capabilitiesShrink_);
+      DARABONBA_PTR_TO_JSON(EnableLipSync, enableLipSync_);
       DARABONBA_PTR_TO_JSON(EnableQualityCheck, enableQualityCheck_);
+      DARABONBA_PTR_TO_JSON(EnhanceSpeechClarity, enhanceSpeechClarity_);
       DARABONBA_PTR_TO_JSON(EraseOnly, eraseOnly_);
       DARABONBA_PTR_TO_JSON(RemoveLogo, removeLogo_);
       DARABONBA_PTR_TO_JSON(SourceLanguage, sourceLanguage_);
@@ -23,8 +26,11 @@ namespace Models
       DARABONBA_PTR_TO_JSON(VideoUrl, videoUrl_);
     };
     friend void from_json(const Darabonba::Json& j, VideoTranslationShrinkRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(BizCode, bizCode_);
       DARABONBA_PTR_FROM_JSON(Capabilities, capabilitiesShrink_);
+      DARABONBA_PTR_FROM_JSON(EnableLipSync, enableLipSync_);
       DARABONBA_PTR_FROM_JSON(EnableQualityCheck, enableQualityCheck_);
+      DARABONBA_PTR_FROM_JSON(EnhanceSpeechClarity, enhanceSpeechClarity_);
       DARABONBA_PTR_FROM_JSON(EraseOnly, eraseOnly_);
       DARABONBA_PTR_FROM_JSON(RemoveLogo, removeLogo_);
       DARABONBA_PTR_FROM_JSON(SourceLanguage, sourceLanguage_);
@@ -43,9 +49,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->capabilitiesShrink_ == nullptr
-        && this->enableQualityCheck_ == nullptr && this->eraseOnly_ == nullptr && this->removeLogo_ == nullptr && this->sourceLanguage_ == nullptr && this->subtitleMode_ == nullptr
-        && this->targetLanguage_ == nullptr && this->videoUrl_ == nullptr; };
+    virtual bool empty() const override { return this->bizCode_ == nullptr
+        && this->capabilitiesShrink_ == nullptr && this->enableLipSync_ == nullptr && this->enableQualityCheck_ == nullptr && this->enhanceSpeechClarity_ == nullptr && this->eraseOnly_ == nullptr
+        && this->removeLogo_ == nullptr && this->sourceLanguage_ == nullptr && this->subtitleMode_ == nullptr && this->targetLanguage_ == nullptr && this->videoUrl_ == nullptr; };
+    // bizCode Field Functions 
+    bool hasBizCode() const { return this->bizCode_ != nullptr;};
+    void deleteBizCode() { this->bizCode_ = nullptr;};
+    inline string getBizCode() const { DARABONBA_PTR_GET_DEFAULT(bizCode_, "") };
+    inline VideoTranslationShrinkRequest& setBizCode(string bizCode) { DARABONBA_PTR_SET_VALUE(bizCode_, bizCode) };
+
+
     // capabilitiesShrink Field Functions 
     bool hasCapabilitiesShrink() const { return this->capabilitiesShrink_ != nullptr;};
     void deleteCapabilitiesShrink() { this->capabilitiesShrink_ = nullptr;};
@@ -53,11 +66,25 @@ namespace Models
     inline VideoTranslationShrinkRequest& setCapabilitiesShrink(string capabilitiesShrink) { DARABONBA_PTR_SET_VALUE(capabilitiesShrink_, capabilitiesShrink) };
 
 
+    // enableLipSync Field Functions 
+    bool hasEnableLipSync() const { return this->enableLipSync_ != nullptr;};
+    void deleteEnableLipSync() { this->enableLipSync_ = nullptr;};
+    inline bool getEnableLipSync() const { DARABONBA_PTR_GET_DEFAULT(enableLipSync_, false) };
+    inline VideoTranslationShrinkRequest& setEnableLipSync(bool enableLipSync) { DARABONBA_PTR_SET_VALUE(enableLipSync_, enableLipSync) };
+
+
     // enableQualityCheck Field Functions 
     bool hasEnableQualityCheck() const { return this->enableQualityCheck_ != nullptr;};
     void deleteEnableQualityCheck() { this->enableQualityCheck_ = nullptr;};
     inline bool getEnableQualityCheck() const { DARABONBA_PTR_GET_DEFAULT(enableQualityCheck_, false) };
     inline VideoTranslationShrinkRequest& setEnableQualityCheck(bool enableQualityCheck) { DARABONBA_PTR_SET_VALUE(enableQualityCheck_, enableQualityCheck) };
+
+
+    // enhanceSpeechClarity Field Functions 
+    bool hasEnhanceSpeechClarity() const { return this->enhanceSpeechClarity_ != nullptr;};
+    void deleteEnhanceSpeechClarity() { this->enhanceSpeechClarity_ = nullptr;};
+    inline bool getEnhanceSpeechClarity() const { DARABONBA_PTR_GET_DEFAULT(enhanceSpeechClarity_, false) };
+    inline VideoTranslationShrinkRequest& setEnhanceSpeechClarity(bool enhanceSpeechClarity) { DARABONBA_PTR_SET_VALUE(enhanceSpeechClarity_, enhanceSpeechClarity) };
 
 
     // eraseOnly Field Functions 
@@ -103,32 +130,38 @@ namespace Models
 
 
   protected:
-    // The list of translation features. Valid values: `speech` and `visual`. You can select both. At least one feature must be specified. Duplicate values are not accepted.
+    // The font business code.
+    shared_ptr<string> bizCode_ {};
+    // The list of translation capabilities. Valid values: speech and visual. You can select both. At least one capability must be specified. Duplicate values are not accepted.
     // 
     // This parameter is required.
     shared_ptr<string> capabilitiesShrink_ {};
-    // Specifies whether to enable the quality check for on-screen text processing. This parameter takes effect only when `visual` is included and explicitly set to `true`. If only `speech` is selected, this parameter is ignored, no quality check is performed, no quality check fields are returned, and no error is reported due to this parameter. Enabling the quality check may increase the processing time. Do not enable it unless necessary. Default value: `false`.
+    // Specifies whether to enable lip sync. Default value: false.
+    shared_ptr<bool> enableLipSync_ {};
+    // Specifies whether to enable the quality check for on-screen text processing. This parameter takes effect only when the Capabilities parameter includes visual and is explicitly set to true. If only speech is selected, this parameter is ignored. The system does not perform quality checks, return quality check fields, or report errors due to this parameter. Enabling the quality check may increase the waiting time. Do not enable it unless necessary. Default value: false.
     shared_ptr<bool> enableQualityCheck_ {};
-    // Specifies whether to only erase on-screen text without translation. This parameter is valid only when `visual` is included. Valid values:
-    // - `true`: Erases the on-screen text without translation.
-    // - `false`: Translates the on-screen text.
-    // Default value: `false`.
+    // Specifies whether to enable speech clarity enhancement. Default value: false. This parameter takes effect only when Capabilities includes speech.
+    shared_ptr<bool> enhanceSpeechClarity_ {};
+    // Specifies whether to only erase on-screen text without translation. This parameter is valid only when the Capabilities parameter includes visual. Valid values:
+    // - true: Erases only the on-screen text without translation.
+    // - false: Translates the on-screen text.
+    // Default value: false.
     shared_ptr<bool> eraseOnly_ {};
-    // Specifies whether to erase brand logos. This parameter is valid only when `visual` is included. Valid values:
-    // - `true`: Erases brand logos.
-    // - `false`: Retains brand logos.
-    // Default value: `false`. This parameter is independent of `EraseOnly`.
+    // Specifies whether to erase brand logos. This parameter is valid only when the Capabilities parameter includes visual. Valid values:
+    // - true: Erases brand logos.
+    // - false: Retains brand logos.
+    // Default value: false. This parameter is independent of the EraseOnly parameter.
     shared_ptr<bool> removeLogo_ {};
-    // The original language of the video (source language). For supported languages, see Language support.
+    // The language of the original video (source language). For supported languages, see Language support.
     shared_ptr<string> sourceLanguage_ {};
-    // The subtitle processing mode. This parameter is valid only when `speech` is included. Valid values:
-    // - `erase`: Erases only the original subtitles.
-    // - `replace`: Replaces the original subtitles with translated subtitles. This erases the original subtitles and adds subtitles synchronized with the translated speech.
-    // - If this parameter is not specified, the original subtitles are not processed. This means the original subtitles are not erased and no new subtitles are added.
+    // Specifies the subtitle processing mode. This parameter is valid only when the Capabilities parameter includes speech. Valid values:
+    // - erase: Erases only the original subtitles.
+    // - replace: Replaces the original subtitles with translated subtitles. The original subtitles are erased and subtitles synchronized with the translated speech are added.
+    // - If this parameter is not specified, the original subtitles are not processed. The original subtitles are not erased and no new subtitles are added.
     shared_ptr<string> subtitleMode_ {};
-    // The target language. This parameter is required when `speech` is included. If only `visual` is included and `EraseOnly` is set to true, this parameter is optional and will be ignored if provided. In other cases, this parameter is required.
+    // Required when the Capabilities parameter includes speech. If only visual is included and EraseOnly is set to true, this parameter is optional and is ignored if provided. Required in all other cases.
     shared_ptr<string> targetLanguage_ {};
-    // The URL of the video. Supported formats: MP4 and MOV. Maximum size: 200 MB.
+    // The URL of the video (MP4/MOV, ≤ 200 MB).
     // 
     // This parameter is required.
     shared_ptr<string> videoUrl_ {};

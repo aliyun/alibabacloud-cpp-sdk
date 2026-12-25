@@ -175,7 +175,7 @@ namespace Models
 
 
       protected:
-        // The detection boxes for product instances.
+        // The detection boxes of product instances.
         shared_ptr<vector<Products::Boxes>> boxes_ {};
         // The product name.
         shared_ptr<string> label_ {};
@@ -252,13 +252,13 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> code_ {};
-    // The product hot zone recognition results.
+    // The product hot zone recognition result.
     shared_ptr<ProductHotspotDetectionResponseBody::Data> data_ {};
     // The error message.
     shared_ptr<string> message_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful.
+    // Indicates whether the call is successful.
     shared_ptr<bool> success_ {};
   };
 

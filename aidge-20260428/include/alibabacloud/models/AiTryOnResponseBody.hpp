@@ -102,7 +102,7 @@ namespace Models
       protected:
         // The number of processed images.
         shared_ptr<int64_t> processedImageCount_ {};
-        // The image resolution.
+        // The resolution of the processed image.
         shared_ptr<string> resolution_ {};
       };
 
@@ -139,11 +139,11 @@ namespace Models
 
 
     protected:
-      // The actual height of the generated image.
+      // The actual height of the generated image in pixels.
       shared_ptr<string> imageHeight_ {};
-      // The recognition result of a single image.
+      // The URL of the generated result image.
       shared_ptr<string> imageUrl_ {};
-      // The actual width of the generated image.
+      // The actual width of the generated image in pixels.
       shared_ptr<string> imageWidth_ {};
       // The usage field.
       shared_ptr<Data::UsageMap> usageMap_ {};
@@ -189,11 +189,11 @@ namespace Models
 
 
   protected:
-    // The error code. This parameter is not returned when the call is successful.
+    // The error code. This parameter is not returned if the call is successful.
     shared_ptr<string> code_ {};
     // The returned result struct.
     shared_ptr<AiTryOnResponseBody::Data> data_ {};
-    // The error message. This parameter is not returned when the call is successful.
+    // The status message. If the call is successful, success is returned. If the call fails, the error message is returned.
     shared_ptr<string> message_ {};
     // The request ID, which is used to identify a unique request.
     shared_ptr<string> requestId_ {};

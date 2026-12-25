@@ -65,7 +65,7 @@ namespace Models
 
 
     protected:
-      // The ID of the asynchronous task, which is used to query the task result by calling QueryAsyncTaskResult.
+      // The asynchronous task ID used for querying with QueryAsyncTaskResult.
       shared_ptr<string> taskId_ {};
     };
 
@@ -109,15 +109,15 @@ namespace Models
 
 
   protected:
-    // The result code. A value of `success` indicates success. If the call fails, the corresponding error code is returned.
+    // The result code. success indicates success. If the request fails, the corresponding error code is returned.
     shared_ptr<string> code_ {};
-    // The submission result of the asynchronous task.
+    // The asynchronous task submission result.
     shared_ptr<EcomVideoRecreationResponseBody::Data> data_ {};
-    // The return message. If the call fails, an error description is returned.
+    // The return message. If the request fails, an error description is returned.
     shared_ptr<string> message_ {};
-    // The request ID, which is used to identify a unique call.
+    // The request ID, used to identify a unique call.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the submission was successful.
+    // Specifies whether the submission is successful.
     shared_ptr<bool> success_ {};
   };
 

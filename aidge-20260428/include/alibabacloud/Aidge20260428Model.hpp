@@ -82,6 +82,9 @@
 #include <alibabacloud/models/ImageRemoveAsyncShrinkRequest.hpp>
 #include <alibabacloud/models/ImageRemoveAsyncResponseBody.hpp>
 #include <alibabacloud/models/ImageRemoveAsyncResponse.hpp>
+#include <alibabacloud/models/ImageTranslationGenerativeAsyncRequest.hpp>
+#include <alibabacloud/models/ImageTranslationGenerativeAsyncResponseBody.hpp>
+#include <alibabacloud/models/ImageTranslationGenerativeAsyncResponse.hpp>
 #include <alibabacloud/models/ImageTranslationPlusRequest.hpp>
 #include <alibabacloud/models/ImageTranslationPlusResponseBody.hpp>
 #include <alibabacloud/models/ImageTranslationPlusResponse.hpp>
@@ -106,6 +109,10 @@
 #include <alibabacloud/models/LanguageDetectRequest.hpp>
 #include <alibabacloud/models/LanguageDetectResponseBody.hpp>
 #include <alibabacloud/models/LanguageDetectResponse.hpp>
+#include <alibabacloud/models/ListingImagesGenerationRequest.hpp>
+#include <alibabacloud/models/ListingImagesGenerationShrinkRequest.hpp>
+#include <alibabacloud/models/ListingImagesGenerationResponseBody.hpp>
+#include <alibabacloud/models/ListingImagesGenerationResponse.hpp>
 #include <alibabacloud/models/MaterialInspectionRequest.hpp>
 #include <alibabacloud/models/MaterialInspectionResponseBody.hpp>
 #include <alibabacloud/models/MaterialInspectionResponse.hpp>
@@ -194,6 +201,9 @@
 #include <alibabacloud/models/VacancyDetectionRequest.hpp>
 #include <alibabacloud/models/VacancyDetectionResponseBody.hpp>
 #include <alibabacloud/models/VacancyDetectionResponse.hpp>
+#include <alibabacloud/models/VacancyDetectionSyncRequest.hpp>
+#include <alibabacloud/models/VacancyDetectionSyncResponseBody.hpp>
+#include <alibabacloud/models/VacancyDetectionSyncResponse.hpp>
 #include <alibabacloud/models/VideoGenerationRequest.hpp>
 #include <alibabacloud/models/VideoGenerationShrinkRequest.hpp>
 #include <alibabacloud/models/VideoGenerationResponseBody.hpp>

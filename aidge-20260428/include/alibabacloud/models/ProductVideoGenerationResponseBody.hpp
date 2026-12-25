@@ -84,11 +84,8 @@ namespace Models
 
 
     protected:
-      // The planning path written upon acceptance. Valid values: DIRECT (with script) and AUTO_PLAN (automatic planning).
       shared_ptr<string> route_ {};
-      // The current status.
       shared_ptr<string> status_ {};
-      // The task ID of this service.
       shared_ptr<string> taskId_ {};
     };
 
@@ -132,15 +129,10 @@ namespace Models
 
 
   protected:
-    // The error code.
     shared_ptr<string> code_ {};
-    // The task acceptance result.
     shared_ptr<ProductVideoGenerationResponseBody::Data> data_ {};
-    // The returned message or failure description.
     shared_ptr<string> message_ {};
-    // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call is successful.
     shared_ptr<bool> success_ {};
   };
 

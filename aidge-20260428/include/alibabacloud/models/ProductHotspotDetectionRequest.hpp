@@ -66,7 +66,7 @@ namespace Models
     shared_ptr<vector<string>> referenceImageUrls_ {};
     // The unique business ID for the single-scene call.
     shared_ptr<string> reqId_ {};
-    // The HTTPS OSS or CDN URL of the target image to be annotated with bounding boxes.
+    // The HTTPS OSS or CDN URL of the target image for bounding box detection.
     // 
     // This parameter is required.
     shared_ptr<string> targetImageUrl_ {};

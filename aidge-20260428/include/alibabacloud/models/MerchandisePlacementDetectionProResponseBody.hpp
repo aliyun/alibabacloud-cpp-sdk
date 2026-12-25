@@ -65,14 +65,16 @@ namespace Models
       class DataItem : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const DataItem& obj) { 
-          DARABONBA_PTR_TO_JSON(Bbox2d, bbox2d_);
-          DARABONBA_PTR_TO_JSON(DetectedSkuName, detectedSkuName_);
+          DARABONBA_PTR_TO_JSON(Bbox, bbox_);
           DARABONBA_PTR_TO_JSON(Idx, idx_);
+          DARABONBA_PTR_TO_JSON(Top1, top1_);
+          DARABONBA_PTR_TO_JSON(Topk, topk_);
         };
         friend void from_json(const Darabonba::Json& j, DataItem& obj) { 
-          DARABONBA_PTR_FROM_JSON(Bbox2d, bbox2d_);
-          DARABONBA_PTR_FROM_JSON(DetectedSkuName, detectedSkuName_);
+          DARABONBA_PTR_FROM_JSON(Bbox, bbox_);
           DARABONBA_PTR_FROM_JSON(Idx, idx_);
+          DARABONBA_PTR_FROM_JSON(Top1, top1_);
+          DARABONBA_PTR_FROM_JSON(Topk, topk_);
         };
         DataItem() = default ;
         DataItem(const DataItem &) = default ;
@@ -85,22 +87,129 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->bbox2d_ == nullptr
-        && this->detectedSkuName_ == nullptr && this->idx_ == nullptr; };
-        // bbox2d Field Functions 
-        bool hasBbox2d() const { return this->bbox2d_ != nullptr;};
-        void deleteBbox2d() { this->bbox2d_ = nullptr;};
-        inline const vector<int32_t> & getBbox2d() const { DARABONBA_PTR_GET_CONST(bbox2d_, vector<int32_t>) };
-        inline vector<int32_t> getBbox2d() { DARABONBA_PTR_GET(bbox2d_, vector<int32_t>) };
-        inline DataItem& setBbox2d(const vector<int32_t> & bbox2d) { DARABONBA_PTR_SET_VALUE(bbox2d_, bbox2d) };
-        inline DataItem& setBbox2d(vector<int32_t> && bbox2d) { DARABONBA_PTR_SET_RVALUE(bbox2d_, bbox2d) };
+        class Topk : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Topk& obj) { 
+            DARABONBA_PTR_TO_JSON(Rank, rank_);
+            DARABONBA_PTR_TO_JSON(Score, score_);
+            DARABONBA_PTR_TO_JSON(SkuId, skuId_);
+            DARABONBA_PTR_TO_JSON(SkuName, skuName_);
+          };
+          friend void from_json(const Darabonba::Json& j, Topk& obj) { 
+            DARABONBA_PTR_FROM_JSON(Rank, rank_);
+            DARABONBA_PTR_FROM_JSON(Score, score_);
+            DARABONBA_PTR_FROM_JSON(SkuId, skuId_);
+            DARABONBA_PTR_FROM_JSON(SkuName, skuName_);
+          };
+          Topk() = default ;
+          Topk(const Topk &) = default ;
+          Topk(Topk &&) = default ;
+          Topk(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Topk() = default ;
+          Topk& operator=(const Topk &) = default ;
+          Topk& operator=(Topk &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->rank_ == nullptr
+        && this->score_ == nullptr && this->skuId_ == nullptr && this->skuName_ == nullptr; };
+          // rank Field Functions 
+          bool hasRank() const { return this->rank_ != nullptr;};
+          void deleteRank() { this->rank_ = nullptr;};
+          inline int32_t getRank() const { DARABONBA_PTR_GET_DEFAULT(rank_, 0) };
+          inline Topk& setRank(int32_t rank) { DARABONBA_PTR_SET_VALUE(rank_, rank) };
 
 
-        // detectedSkuName Field Functions 
-        bool hasDetectedSkuName() const { return this->detectedSkuName_ != nullptr;};
-        void deleteDetectedSkuName() { this->detectedSkuName_ = nullptr;};
-        inline string getDetectedSkuName() const { DARABONBA_PTR_GET_DEFAULT(detectedSkuName_, "") };
-        inline DataItem& setDetectedSkuName(string detectedSkuName) { DARABONBA_PTR_SET_VALUE(detectedSkuName_, detectedSkuName) };
+          // score Field Functions 
+          bool hasScore() const { return this->score_ != nullptr;};
+          void deleteScore() { this->score_ = nullptr;};
+          inline double getScore() const { DARABONBA_PTR_GET_DEFAULT(score_, 0.0) };
+          inline Topk& setScore(double score) { DARABONBA_PTR_SET_VALUE(score_, score) };
+
+
+          // skuId Field Functions 
+          bool hasSkuId() const { return this->skuId_ != nullptr;};
+          void deleteSkuId() { this->skuId_ = nullptr;};
+          inline string getSkuId() const { DARABONBA_PTR_GET_DEFAULT(skuId_, "") };
+          inline Topk& setSkuId(string skuId) { DARABONBA_PTR_SET_VALUE(skuId_, skuId) };
+
+
+          // skuName Field Functions 
+          bool hasSkuName() const { return this->skuName_ != nullptr;};
+          void deleteSkuName() { this->skuName_ = nullptr;};
+          inline string getSkuName() const { DARABONBA_PTR_GET_DEFAULT(skuName_, "") };
+          inline Topk& setSkuName(string skuName) { DARABONBA_PTR_SET_VALUE(skuName_, skuName) };
+
+
+        protected:
+          shared_ptr<int32_t> rank_ {};
+          shared_ptr<double> score_ {};
+          shared_ptr<string> skuId_ {};
+          shared_ptr<string> skuName_ {};
+        };
+
+        class Top1 : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Top1& obj) { 
+            DARABONBA_PTR_TO_JSON(Score, score_);
+            DARABONBA_PTR_TO_JSON(SkuId, skuId_);
+            DARABONBA_PTR_TO_JSON(SkuName, skuName_);
+          };
+          friend void from_json(const Darabonba::Json& j, Top1& obj) { 
+            DARABONBA_PTR_FROM_JSON(Score, score_);
+            DARABONBA_PTR_FROM_JSON(SkuId, skuId_);
+            DARABONBA_PTR_FROM_JSON(SkuName, skuName_);
+          };
+          Top1() = default ;
+          Top1(const Top1 &) = default ;
+          Top1(Top1 &&) = default ;
+          Top1(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Top1() = default ;
+          Top1& operator=(const Top1 &) = default ;
+          Top1& operator=(Top1 &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->score_ == nullptr
+        && this->skuId_ == nullptr && this->skuName_ == nullptr; };
+          // score Field Functions 
+          bool hasScore() const { return this->score_ != nullptr;};
+          void deleteScore() { this->score_ = nullptr;};
+          inline double getScore() const { DARABONBA_PTR_GET_DEFAULT(score_, 0.0) };
+          inline Top1& setScore(double score) { DARABONBA_PTR_SET_VALUE(score_, score) };
+
+
+          // skuId Field Functions 
+          bool hasSkuId() const { return this->skuId_ != nullptr;};
+          void deleteSkuId() { this->skuId_ = nullptr;};
+          inline string getSkuId() const { DARABONBA_PTR_GET_DEFAULT(skuId_, "") };
+          inline Top1& setSkuId(string skuId) { DARABONBA_PTR_SET_VALUE(skuId_, skuId) };
+
+
+          // skuName Field Functions 
+          bool hasSkuName() const { return this->skuName_ != nullptr;};
+          void deleteSkuName() { this->skuName_ = nullptr;};
+          inline string getSkuName() const { DARABONBA_PTR_GET_DEFAULT(skuName_, "") };
+          inline Top1& setSkuName(string skuName) { DARABONBA_PTR_SET_VALUE(skuName_, skuName) };
+
+
+        protected:
+          shared_ptr<double> score_ {};
+          shared_ptr<string> skuId_ {};
+          shared_ptr<string> skuName_ {};
+        };
+
+        virtual bool empty() const override { return this->bbox_ == nullptr
+        && this->idx_ == nullptr && this->top1_ == nullptr && this->topk_ == nullptr; };
+        // bbox Field Functions 
+        bool hasBbox() const { return this->bbox_ != nullptr;};
+        void deleteBbox() { this->bbox_ = nullptr;};
+        inline const vector<double> & getBbox() const { DARABONBA_PTR_GET_CONST(bbox_, vector<double>) };
+        inline vector<double> getBbox() { DARABONBA_PTR_GET(bbox_, vector<double>) };
+        inline DataItem& setBbox(const vector<double> & bbox) { DARABONBA_PTR_SET_VALUE(bbox_, bbox) };
+        inline DataItem& setBbox(vector<double> && bbox) { DARABONBA_PTR_SET_RVALUE(bbox_, bbox) };
 
 
         // idx Field Functions 
@@ -110,13 +219,30 @@ namespace Models
         inline DataItem& setIdx(int32_t idx) { DARABONBA_PTR_SET_VALUE(idx_, idx) };
 
 
+        // top1 Field Functions 
+        bool hasTop1() const { return this->top1_ != nullptr;};
+        void deleteTop1() { this->top1_ = nullptr;};
+        inline const DataItem::Top1 & getTop1() const { DARABONBA_PTR_GET_CONST(top1_, DataItem::Top1) };
+        inline DataItem::Top1 getTop1() { DARABONBA_PTR_GET(top1_, DataItem::Top1) };
+        inline DataItem& setTop1(const DataItem::Top1 & top1) { DARABONBA_PTR_SET_VALUE(top1_, top1) };
+        inline DataItem& setTop1(DataItem::Top1 && top1) { DARABONBA_PTR_SET_RVALUE(top1_, top1) };
+
+
+        // topk Field Functions 
+        bool hasTopk() const { return this->topk_ != nullptr;};
+        void deleteTopk() { this->topk_ = nullptr;};
+        inline const vector<DataItem::Topk> & getTopk() const { DARABONBA_PTR_GET_CONST(topk_, vector<DataItem::Topk>) };
+        inline vector<DataItem::Topk> getTopk() { DARABONBA_PTR_GET(topk_, vector<DataItem::Topk>) };
+        inline DataItem& setTopk(const vector<DataItem::Topk> & topk) { DARABONBA_PTR_SET_VALUE(topk_, topk) };
+        inline DataItem& setTopk(vector<DataItem::Topk> && topk) { DARABONBA_PTR_SET_RVALUE(topk_, topk) };
+
+
       protected:
-        // The normalized bounding box coordinates in the [x1,y1,x2,y2] format. Valid values: 0 to 1000.
-        shared_ptr<vector<int32_t>> bbox2d_ {};
-        // The recognized product name. If the name cannot be determined, the value is unknown.
-        shared_ptr<string> detectedSkuName_ {};
+        shared_ptr<vector<double>> bbox_ {};
         // The index of the bounding box, starting from 1.
         shared_ptr<int32_t> idx_ {};
+        shared_ptr<DataItem::Top1> top1_ {};
+        shared_ptr<vector<DataItem::Topk>> topk_ {};
       };
 
       virtual bool empty() const override { return this->boxCount_ == nullptr

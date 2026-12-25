@@ -38,11 +38,13 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Duration, duration_);
         DARABONBA_PTR_TO_JSON(Quality, quality_);
         DARABONBA_PTR_TO_JSON(Ratio, ratio_);
+        DARABONBA_PTR_TO_JSON(Subtitles, subtitles_);
       };
       friend void from_json(const Darabonba::Json& j, Output& obj) { 
         DARABONBA_PTR_FROM_JSON(Duration, duration_);
         DARABONBA_PTR_FROM_JSON(Quality, quality_);
         DARABONBA_PTR_FROM_JSON(Ratio, ratio_);
+        DARABONBA_PTR_FROM_JSON(Subtitles, subtitles_);
       };
       Output() = default ;
       Output(const Output &) = default ;
@@ -55,8 +57,40 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+      class Subtitles : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Subtitles& obj) { 
+          DARABONBA_PTR_TO_JSON(Enabled, enabled_);
+        };
+        friend void from_json(const Darabonba::Json& j, Subtitles& obj) { 
+          DARABONBA_PTR_FROM_JSON(Enabled, enabled_);
+        };
+        Subtitles() = default ;
+        Subtitles(const Subtitles &) = default ;
+        Subtitles(Subtitles &&) = default ;
+        Subtitles(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Subtitles() = default ;
+        Subtitles& operator=(const Subtitles &) = default ;
+        Subtitles& operator=(Subtitles &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        virtual bool empty() const override { return this->enabled_ == nullptr; };
+        // enabled Field Functions 
+        bool hasEnabled() const { return this->enabled_ != nullptr;};
+        void deleteEnabled() { this->enabled_ = nullptr;};
+        inline bool getEnabled() const { DARABONBA_PTR_GET_DEFAULT(enabled_, false) };
+        inline Subtitles& setEnabled(bool enabled) { DARABONBA_PTR_SET_VALUE(enabled_, enabled) };
+
+
+      protected:
+        // Specifies whether to enable subtitles.
+        shared_ptr<bool> enabled_ {};
+      };
+
       virtual bool empty() const override { return this->duration_ == nullptr
-        && this->quality_ == nullptr && this->ratio_ == nullptr; };
+        && this->quality_ == nullptr && this->ratio_ == nullptr && this->subtitles_ == nullptr; };
       // duration Field Functions 
       bool hasDuration() const { return this->duration_ != nullptr;};
       void deleteDuration() { this->duration_ = nullptr;};
@@ -78,13 +112,24 @@ namespace Models
       inline Output& setRatio(string ratio) { DARABONBA_PTR_SET_VALUE(ratio_, ratio) };
 
 
+      // subtitles Field Functions 
+      bool hasSubtitles() const { return this->subtitles_ != nullptr;};
+      void deleteSubtitles() { this->subtitles_ = nullptr;};
+      inline const Output::Subtitles & getSubtitles() const { DARABONBA_PTR_GET_CONST(subtitles_, Output::Subtitles) };
+      inline Output::Subtitles getSubtitles() { DARABONBA_PTR_GET(subtitles_, Output::Subtitles) };
+      inline Output& setSubtitles(const Output::Subtitles & subtitles) { DARABONBA_PTR_SET_VALUE(subtitles_, subtitles) };
+      inline Output& setSubtitles(Output::Subtitles && subtitles) { DARABONBA_PTR_SET_RVALUE(subtitles_, subtitles) };
+
+
     protected:
-      // The target duration in seconds. In `reference` mode, the input value is ignored and forced to -1, following the original video duration. In `rebuild` mode, you can pass an integer from 5 to 60, or -1 for automatic duration.
+      // The target duration in seconds. In reference mode, the input value is ignored and forced to -1, following the original video duration. In rebuild mode, you can pass an integer from 5 to 60 seconds, or pass -1 for automatic duration.
       shared_ptr<int32_t> duration_ {};
-      // The output resolution. Default value: `720p`.
+      // The output resolution. Default value: 720p.
       shared_ptr<string> quality_ {};
-      // The output aspect ratio. Default value: `auto` (automatically matches the original video).
+      // The output aspect ratio. Default value: auto (automatically matches the original video).
       shared_ptr<string> ratio_ {};
+      // The subtitle settings.
+      shared_ptr<Output::Subtitles> subtitles_ {};
     };
 
     class Input : public Darabonba::Model {
@@ -165,11 +210,14 @@ namespace Models
 
 
       protected:
-        // The product category. Example: Women\"s clothing/Sun-protective clothing.
+        // The product category.  
+        // Example: Women\"s clothing/Sun protection clothing
         shared_ptr<string> category_ {};
-        // The actual product information, such as SKU, brand, color, material, size, specifications, logo, and usage instructions. This is used to constrain voiceover facts. Example: Pale yellow, cooling fabric, sun protection down to the back of the hand, UPF50+.
+        // The actual product information (such as SKU, brand, color, material, size, specifications, logo, and usage instructions), used to constrain voiceover facts.  
+        // Example: Pale yellow, cooling fabric, sun protection down to the back of the hand, UPF50+
         shared_ptr<string> detail_ {};
-        // Required for product replacement. The name of the target product to be replaced. Maximum length: 200 characters. Example: Pale yellow cooling sun-protective clothing.
+        // Required for product replacement. The name of the target product to be replaced. Maximum length: 200 characters.  
+        // Example: Pale yellow cooling sun protection clothing
         shared_ptr<string> title_ {};
       };
 
@@ -232,19 +280,20 @@ namespace Models
 
 
     protected:
-      // The description or supplementary constraints for the target character during character replacement. The length is 1 to 500 characters. This parameter is required if PersonReferenceImageUrls is not provided. Example: The target character is an adult male, retaining the original clothing and actions.
+      // The description or supplementary constraints for the target person during person replacement. Length: 1 to 500 characters. Required when PersonReferenceImageUrls is not provided.   
+      // Example: The target person is an adult male, retaining the original clothing and actions.
       shared_ptr<string> changeDescription_ {};
-      // The replacement mode. Valid values: `product_replacement` (default) and `person_replacement`.
+      // The replacement mode. Valid values: product_replacement (default) and person_replacement.
       shared_ptr<string> mode_ {};
-      // The URLs of the reference images for the target character during character replacement. You can provide 1 to 5 images, which must be of the same character. Arrange them in the order of facial close-up, front, 45-degree angle, side, and back. Example: `["https://example.com/person.jpg"]`.
+      // The URLs of the reference images for the target person during person replacement. You can provide 1 to 5 images, which must be of the same person. We recommend arranging them in the order of facial close-up, front, 45-degree angle, side, and back.
       shared_ptr<vector<string>> personReferenceImageUrls_ {};
-      // Required for product replacement. The URLs of the target product images. You can upload 1 to 8 images for the same SKU. Provide images with clear main subjects, no occlusions, and clean backgrounds. Example: `["https://example.com/product.png"]`.
+      // Required for product replacement. The URL of the target product image. You can upload 1 to 8 images for the same SKU. If more than 8 images are passed, only the first 8 images are used. We recommend that the subject is clear, unoccluded, and has a clean background.
       shared_ptr<vector<string>> productImageUrls_ {};
-      // The target product information. Providing this parameter is recommended to improve voiceover accuracy.
+      // The target product information. We recommend that you fill in this field to improve voiceover accuracy.
       shared_ptr<Input::ProductInfo> productInfo_ {};
-      // The generation method. Default value: `reference`. Valid values: `reference` (directly references the original video) and `rebuild` (breaks down the original video before regenerating).
+      // The generation mode. Default value: reference. Valid values: reference (directly references the original video) and rebuild (deconstructs the original video before regenerating). The reference mode only supports input videos up to 60 seconds.
       shared_ptr<string> recreateMode_ {};
-      // The HTTP(S) URL of the reference video. The duration ranges from 2 to 360 seconds. The URL must remain accessible during task execution. A validity period of at least 24 hours is recommended.
+      // The HTTP(S) URL of the reference video. The duration ranges from 2 to 360 seconds. The URL must remain accessible during task execution. We recommend a validity period of no less than 24 hours.
       // 
       // This parameter is required.
       shared_ptr<string> sourceVideoUrl_ {};
@@ -271,11 +320,11 @@ namespace Models
 
 
   protected:
-    // The input parameters for video variation generation.
+    // The input parameters for video recreation.
     // 
     // This parameter is required.
     shared_ptr<EcomVideoRecreationRequest::Input> input_ {};
-    // The output specifications for the final video.
+    // The output specifications and subtitle configuration for the final video.
     shared_ptr<EcomVideoRecreationRequest::Output> output_ {};
   };
 

@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The input parameters for video variation generation.
+    // The input parameters for video recreation.
     // 
     // This parameter is required.
     shared_ptr<string> inputShrink_ {};
-    // The output specifications for the final video.
+    // The output specifications and subtitle configuration for the final video.
     shared_ptr<string> outputShrink_ {};
   };
 

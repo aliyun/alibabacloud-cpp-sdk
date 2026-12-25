@@ -109,13 +109,13 @@ namespace Models
 
 
   protected:
-    // The error code. This parameter is not returned for successful calls.
+    // The error code. This parameter is not returned for normal calls.
     shared_ptr<string> code_ {};
     // The submission result of the Intelligent Erasure Pro asynchronous task.
     shared_ptr<ImageRemovalProAsyncResponseBody::Data> data_ {};
-    // The error message. This parameter is not returned for successful calls. Example: "The parameters contain sensitive information. Try other inputs."
+    // The error message. This parameter is not returned for normal calls. Example: "The parameters contain sensitive information. Try another input."
     shared_ptr<string> message_ {};
-    // The request ID, which is used to identify a unique request call.
+    // The request ID. It is used to identify a unique request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call is successful. A value of true indicates success, and a value of false indicates failure.
     shared_ptr<bool> success_ {};

@@ -2,7 +2,6 @@
 #ifndef ALIBABACLOUD_MODELS_IMAGEREMOVALPRORESPONSEBODY_HPP_
 #define ALIBABACLOUD_MODELS_IMAGEREMOVALPRORESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
-#include <map>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -43,12 +42,12 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(ImageUrl, imageUrl_);
         DARABONBA_PTR_TO_JSON(TaskId, taskId_);
-        DARABONBA_PTR_TO_JSON(UsageMap, usageMap_);
+        DARABONBA_ANY_TO_JSON(UsageMap, usageMap_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(ImageUrl, imageUrl_);
         DARABONBA_PTR_FROM_JSON(TaskId, taskId_);
-        DARABONBA_PTR_FROM_JSON(UsageMap, usageMap_);
+        DARABONBA_ANY_FROM_JSON(UsageMap, usageMap_);
       };
       Data() = default ;
       Data(const Data &) = default ;
@@ -80,19 +79,19 @@ namespace Models
       // usageMap Field Functions 
       bool hasUsageMap() const { return this->usageMap_ != nullptr;};
       void deleteUsageMap() { this->usageMap_ = nullptr;};
-      inline const map<string, int64_t> & getUsageMap() const { DARABONBA_PTR_GET_CONST(usageMap_, map<string, int64_t>) };
-      inline map<string, int64_t> getUsageMap() { DARABONBA_PTR_GET(usageMap_, map<string, int64_t>) };
-      inline Data& setUsageMap(const map<string, int64_t> & usageMap) { DARABONBA_PTR_SET_VALUE(usageMap_, usageMap) };
-      inline Data& setUsageMap(map<string, int64_t> && usageMap) { DARABONBA_PTR_SET_RVALUE(usageMap_, usageMap) };
+      inline       const Darabonba::Json & getUsageMap() const { DARABONBA_GET(usageMap_) };
+      Darabonba::Json & getUsageMap() { DARABONBA_GET(usageMap_) };
+      inline Data& setUsageMap(const Darabonba::Json & usageMap) { DARABONBA_SET_VALUE(usageMap_, usageMap) };
+      inline Data& setUsageMap(Darabonba::Json && usageMap) { DARABONBA_SET_RVALUE(usageMap_, usageMap) };
 
 
     protected:
-      // The URL of the processed image. This parameter is returned in synchronous mode.
+      // The URL of the processed result image.
       shared_ptr<string> imageUrl_ {};
-      // The ID of the asynchronous task. This parameter is returned in asynchronous mode and is used to query the task result.
+      // The asynchronous task ID, which is returned in asynchronous mode and used to query the task result.
       shared_ptr<string> taskId_ {};
-      // The usage details. This parameter is returned in synchronous mode.
-      shared_ptr<map<string, int64_t>> usageMap_ {};
+      // The usage details, which are returned in synchronous mode.
+      Darabonba::Json usageMap_ {};
     };
 
     virtual bool empty() const override { return this->code_ == nullptr
@@ -135,13 +134,13 @@ namespace Models
 
 
   protected:
-    // The error code. This parameter is not returned when the call is successful.
+    // The status code, such as "success".
     shared_ptr<string> code_ {};
-    // The result of Intelligent removal Pro.
+    // The Smart Erasure Pro result.
     shared_ptr<ImageRemovalProResponseBody::Data> data_ {};
     // The error message. This parameter is not returned when the call is successful.
     shared_ptr<string> message_ {};
-    // Id of the request
+    // The request ID, which is used to identify a unique API call.
     shared_ptr<string> requestId_ {};
     // Indicates whether the call is successful. Valid values:
     // - true: The call is successful.

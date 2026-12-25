@@ -13,6 +13,7 @@ namespace Models
   class ImageTranslationPlusRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ImageTranslationPlusRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(DomainHint, domainHint_);
       DARABONBA_PTR_TO_JSON(Glossary, glossary_);
       DARABONBA_PTR_TO_JSON(ImageUrl, imageUrl_);
       DARABONBA_PTR_TO_JSON(IncludingProductArea, includingProductArea_);
@@ -22,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(UseImageEditor, useImageEditor_);
     };
     friend void from_json(const Darabonba::Json& j, ImageTranslationPlusRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(DomainHint, domainHint_);
       DARABONBA_PTR_FROM_JSON(Glossary, glossary_);
       DARABONBA_PTR_FROM_JSON(ImageUrl, imageUrl_);
       DARABONBA_PTR_FROM_JSON(IncludingProductArea, includingProductArea_);
@@ -41,9 +43,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->glossary_ == nullptr
-        && this->imageUrl_ == nullptr && this->includingProductArea_ == nullptr && this->sourceLanguage_ == nullptr && this->targetLanguage_ == nullptr && this->translatingBrandInTheProduct_ == nullptr
-        && this->useImageEditor_ == nullptr; };
+    virtual bool empty() const override { return this->domainHint_ == nullptr
+        && this->glossary_ == nullptr && this->imageUrl_ == nullptr && this->includingProductArea_ == nullptr && this->sourceLanguage_ == nullptr && this->targetLanguage_ == nullptr
+        && this->translatingBrandInTheProduct_ == nullptr && this->useImageEditor_ == nullptr; };
+    // domainHint Field Functions 
+    bool hasDomainHint() const { return this->domainHint_ != nullptr;};
+    void deleteDomainHint() { this->domainHint_ = nullptr;};
+    inline string getDomainHint() const { DARABONBA_PTR_GET_DEFAULT(domainHint_, "") };
+    inline ImageTranslationPlusRequest& setDomainHint(string domainHint) { DARABONBA_PTR_SET_VALUE(domainHint_, domainHint) };
+
+
     // glossary Field Functions 
     bool hasGlossary() const { return this->glossary_ != nullptr;};
     void deleteGlossary() { this->glossary_ = nullptr;};
@@ -94,25 +103,32 @@ namespace Models
 
 
   protected:
-    // The ID of the intervention glossary. This parameter is optional.
+    // The custom translation style prompt, which includes the translation domain, tone, expression style, and terminology preferences. The prompt must not exceed 200 words.
+    shared_ptr<string> domainHint_ {};
+    // The ID of the intervention glossary. You must create the glossary in the console and provide its ID. If this parameter is left empty, the translation results are not modified.
     shared_ptr<string> glossary_ {};
-    // The URL of the original image. This parameter is required.
+    // * Image URL: The image must be accessible over the Internet.   
+    // * Format: PNG, JPEG, JPG, BMP, or WebP.   
+    // * Pixels: The aspect ratio must be less than or equal to 10, and the length of a single side must be between 15 pixels and 8,000 pixels.   
+    // * File size: The original file size must be less than or equal to 10 MB.
     // 
     // This parameter is required.
     shared_ptr<string> imageUrl_ {};
-    // Specifies whether to translate the text on the product subject. This parameter is optional. Default value: false.
+    // Specifies whether to translate the text on the image subject. Default value: false. If you set this parameter to false, the subject information such as the product name is not translated.
     shared_ptr<bool> includingProductArea_ {};
-    // The source language. This parameter is required.
+    // The source language code. Automatic detection is supported when this parameter is set to auto. For supported language pairs, see the following sections.
     // 
     // This parameter is required.
     shared_ptr<string> sourceLanguage_ {};
-    // The target language. This parameter is required.
+    // The target language code. For supported language pairs, see the following section.
     // 
     // This parameter is required.
     shared_ptr<string> targetLanguage_ {};
-    // Specifies whether to translate the text on the brand. This parameter is optional. Default value: false.
+    // Specifies whether to translate brand names in the image. Default value: false, which indicates that brand names are not translated.
     shared_ptr<bool> translatingBrandInTheProduct_ {};
-    // Specifies whether to use the image translation editor protocol. This parameter is optional.
+    // Specifies whether to return layout information such as the position, font, and color of the text.   
+    // If you set this parameter to true, layer information is returned, and you can connect to an image editor for secondary editing. Default value: false.   
+    // If you set this parameter to true, the response additionally returns the editor protocol Data.GenFiles, which includes the original image SrcImage, editor details EditInfo, and translation results ResultList. For complete field descriptions, see the image translation editor protocol.
     shared_ptr<bool> useImageEditor_ {};
   };
 
