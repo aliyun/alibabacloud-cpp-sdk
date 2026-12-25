@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_DESCRIBELOADBALANCERUDPLISTENERATTRIBUTERESPONSEBODY_HPP_
 #define ALIBABACLOUD_MODELS_DESCRIBELOADBALANCERUDPLISTENERATTRIBUTERESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -13,6 +14,10 @@ namespace Models
   class DescribeLoadBalancerUDPListenerAttributeResponseBody : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const DescribeLoadBalancerUDPListenerAttributeResponseBody& obj) { 
+      DARABONBA_PTR_TO_JSON(AclIds, aclIds_);
+      DARABONBA_PTR_TO_JSON(AclOpStatus, aclOpStatus_);
+      DARABONBA_PTR_TO_JSON(AclStatus, aclStatus_);
+      DARABONBA_PTR_TO_JSON(AclType, aclType_);
       DARABONBA_PTR_TO_JSON(BackendServerPort, backendServerPort_);
       DARABONBA_PTR_TO_JSON(Bandwidth, bandwidth_);
       DARABONBA_PTR_TO_JSON(Description, description_);
@@ -32,6 +37,10 @@ namespace Models
       DARABONBA_PTR_TO_JSON(UnhealthyThreshold, unhealthyThreshold_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeLoadBalancerUDPListenerAttributeResponseBody& obj) { 
+      DARABONBA_PTR_FROM_JSON(AclIds, aclIds_);
+      DARABONBA_PTR_FROM_JSON(AclOpStatus, aclOpStatus_);
+      DARABONBA_PTR_FROM_JSON(AclStatus, aclStatus_);
+      DARABONBA_PTR_FROM_JSON(AclType, aclType_);
       DARABONBA_PTR_FROM_JSON(BackendServerPort, backendServerPort_);
       DARABONBA_PTR_FROM_JSON(Bandwidth, bandwidth_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
@@ -61,11 +70,41 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->backendServerPort_ == nullptr
-        && this->bandwidth_ == nullptr && this->description_ == nullptr && this->eipTransmit_ == nullptr && this->establishedTimeout_ == nullptr && this->healthCheck_ == nullptr
-        && this->healthCheckConnectPort_ == nullptr && this->healthCheckConnectTimeout_ == nullptr && this->healthCheckExp_ == nullptr && this->healthCheckInterval_ == nullptr && this->healthCheckReq_ == nullptr
-        && this->healthyThreshold_ == nullptr && this->listenerPort_ == nullptr && this->requestId_ == nullptr && this->scheduler_ == nullptr && this->status_ == nullptr
-        && this->unhealthyThreshold_ == nullptr; };
+    virtual bool empty() const override { return this->aclIds_ == nullptr
+        && this->aclOpStatus_ == nullptr && this->aclStatus_ == nullptr && this->aclType_ == nullptr && this->backendServerPort_ == nullptr && this->bandwidth_ == nullptr
+        && this->description_ == nullptr && this->eipTransmit_ == nullptr && this->establishedTimeout_ == nullptr && this->healthCheck_ == nullptr && this->healthCheckConnectPort_ == nullptr
+        && this->healthCheckConnectTimeout_ == nullptr && this->healthCheckExp_ == nullptr && this->healthCheckInterval_ == nullptr && this->healthCheckReq_ == nullptr && this->healthyThreshold_ == nullptr
+        && this->listenerPort_ == nullptr && this->requestId_ == nullptr && this->scheduler_ == nullptr && this->status_ == nullptr && this->unhealthyThreshold_ == nullptr; };
+    // aclIds Field Functions 
+    bool hasAclIds() const { return this->aclIds_ != nullptr;};
+    void deleteAclIds() { this->aclIds_ = nullptr;};
+    inline const vector<string> & getAclIds() const { DARABONBA_PTR_GET_CONST(aclIds_, vector<string>) };
+    inline vector<string> getAclIds() { DARABONBA_PTR_GET(aclIds_, vector<string>) };
+    inline DescribeLoadBalancerUDPListenerAttributeResponseBody& setAclIds(const vector<string> & aclIds) { DARABONBA_PTR_SET_VALUE(aclIds_, aclIds) };
+    inline DescribeLoadBalancerUDPListenerAttributeResponseBody& setAclIds(vector<string> && aclIds) { DARABONBA_PTR_SET_RVALUE(aclIds_, aclIds) };
+
+
+    // aclOpStatus Field Functions 
+    bool hasAclOpStatus() const { return this->aclOpStatus_ != nullptr;};
+    void deleteAclOpStatus() { this->aclOpStatus_ = nullptr;};
+    inline string getAclOpStatus() const { DARABONBA_PTR_GET_DEFAULT(aclOpStatus_, "") };
+    inline DescribeLoadBalancerUDPListenerAttributeResponseBody& setAclOpStatus(string aclOpStatus) { DARABONBA_PTR_SET_VALUE(aclOpStatus_, aclOpStatus) };
+
+
+    // aclStatus Field Functions 
+    bool hasAclStatus() const { return this->aclStatus_ != nullptr;};
+    void deleteAclStatus() { this->aclStatus_ = nullptr;};
+    inline string getAclStatus() const { DARABONBA_PTR_GET_DEFAULT(aclStatus_, "") };
+    inline DescribeLoadBalancerUDPListenerAttributeResponseBody& setAclStatus(string aclStatus) { DARABONBA_PTR_SET_VALUE(aclStatus_, aclStatus) };
+
+
+    // aclType Field Functions 
+    bool hasAclType() const { return this->aclType_ != nullptr;};
+    void deleteAclType() { this->aclType_ = nullptr;};
+    inline string getAclType() const { DARABONBA_PTR_GET_DEFAULT(aclType_, "") };
+    inline DescribeLoadBalancerUDPListenerAttributeResponseBody& setAclType(string aclType) { DARABONBA_PTR_SET_VALUE(aclType_, aclType) };
+
+
     // backendServerPort Field Functions 
     bool hasBackendServerPort() const { return this->backendServerPort_ != nullptr;};
     void deleteBackendServerPort() { this->backendServerPort_ = nullptr;};
@@ -186,87 +225,74 @@ namespace Models
 
 
   protected:
-    // The port used by the backend servers. Valid values: **1** to **65535**.
+    // The list of access control policy group IDs associated with the listener. Each element is a policy group ID that starts with `lbacl-`.
+    shared_ptr<vector<string>> aclIds_ {};
+    // The synchronization status of the ACL entries associated with the listener. `success`: synchronized. `pending`: pending synchronization. `failed`: synchronization failed. This field does not indicate the result of starting or stopping the listener, or enabling or disabling access control.
+    shared_ptr<string> aclOpStatus_ {};
+    // Specifies whether access control is enabled for the listener. `on`: enabled. `off`: disabled.
+    shared_ptr<string> aclStatus_ {};
+    // The access control type. `white`: whitelist, which allows only access from sources that match the ACL entries. `black`: blacklist, which denies access from sources that match the ACL entries. This parameter is empty if access control is not configured.
+    shared_ptr<string> aclType_ {};
+    // The port used by the backend server of the load balancing instance. Valid values: **1** to **65535**.
     shared_ptr<int32_t> backendServerPort_ {};
-    // The peak bandwidth of the load balancer. A value of -1 indicates that no rate limit is applied.
+    // The peak bandwidth of the load balancing instance. Default value: -1, which indicates that no bandwidth limit is applied.
     shared_ptr<int32_t> bandwidth_ {};
-    // The listener name.
+    // The name of the listener.
     shared_ptr<string> description_ {};
-    // Specifies whether to enable EIP passthrough. Valid values:
+    // Specifies whether to enable EIP pass-through. Valid values:
     // 
-    // - **on**: Enabled.
-    // 
-    // - **off** (default): Disabled.
+    // - **on**: enabled.
+    // - **off** (default): disabled.
     shared_ptr<string> eipTransmit_ {};
     // The connection timeout period. Valid values: **10** to **900**. Unit: seconds.
     shared_ptr<int32_t> establishedTimeout_ {};
-    // Specifies whether to enable health checks. Valid values:
+    // Specifies whether to enable the health check. Valid values:
     // 
-    // - **on**: Enabled.
-    // 
-    // - **off**: Disabled.
+    // - **on**: enabled.
+    // - **off**: disabled.
     shared_ptr<string> healthCheck_ {};
-    // The port used for health checks. Valid values: **1** to **65535**. If you do not specify this parameter, the value of `BackendServerPort` is used.
+    // The port used for health checks. Valid values: **1** to **65535**. If this parameter is not specified in Settings, the backend service port (BackendServerPort) is used.
     shared_ptr<int32_t> healthCheckConnectPort_ {};
-    // The timeout period for a health check response. If a backend ENS instance does not respond within the specified timeout period, the health check fails.
-    // 
+    // The timeout period for a health check response. If a backend server does not respond within the specified timeout period, the health check fails.
     // - Default value: 5.
-    // 
     // - Valid values: **1** to **300**.
-    // 
     // - Unit: seconds.
-    // 
-    // > * This parameter takes effect only when `HealthCheck` is set to `on`.
-    // >
-    // > * If the value of `HealthCheckConnectTimeout` is less than the value of `HealthCheckInterval`, the value of `HealthCheckInterval` is used as the timeout period.
+    // > - This parameter takes effect only when HealthCheck is set to on.
+    // > - If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout is ignored and the timeout period is the value of HealthCheckInterval.
     shared_ptr<int32_t> healthCheckConnectTimeout_ {};
-    // The response string for UDP health checks. The string can contain only letters and digits and can be up to 64 characters in length.
+    // The response string for UDP listener health checks. The string can contain only letters and digits, and can be up to 64 characters in length.
     shared_ptr<string> healthCheckExp_ {};
-    // The interval between health checks. Valid values: **1** to **50**. Unit: seconds.
-    // 
-    // > This parameter takes effect only when `HealthCheck` is set to `on`.
+    // The interval between two consecutive health checks. Valid values: **1** to **50**. Unit: seconds.
+    // > This parameter takes effect only when HealthCheck is set to on.
     shared_ptr<int32_t> healthCheckInterval_ {};
-    // The request string for UDP health checks. The string can contain only letters and digits and can be up to 64 characters in length.
+    // The request string for UDP listener health checks. The string can contain only letters and digits, and can be up to 64 characters in length.
     shared_ptr<string> healthCheckReq_ {};
-    // The number of consecutive successful health checks that must occur before a backend server can be declared healthy. Valid values: **2** to **10**.
-    // 
-    // > This parameter takes effect only when `HealthCheck` is set to `on`.
+    // The number of consecutive successful health checks that must occur before the health check status of a backend server changes from fail to success. Valid values: **2** to **10**.
+    // > This parameter takes effect only when HealthCheck is set to on.
     shared_ptr<int32_t> healthyThreshold_ {};
     // The listener port.
     shared_ptr<int32_t> listenerPort_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // The scheduling algorithm. Valid values:
-    // 
-    // - **wrr** (Weighted Round Robin): Backend servers with higher weights receive a larger proportion of requests.
-    // 
-    // - **wlc** (Weighted Least Connections): Requests are distributed based on both the weight and the current connection count of each backend server. If backend servers have the same weight, the server with the fewest connections receives more new requests.
-    // 
-    // - **rr** (Round Robin): Requests are distributed to backend servers sequentially.
-    // 
-    // - **sch** (Source IP Hash): Routes requests from the same source IP address to the same backend server by using a consistent hash of the source IP address.
-    // 
-    // - **tch** (4-tuple Hash): Routes packets from the same flow to the same backend server by using a consistent hash of the 4-tuple (source IP address, destination IP address, source port, and destination port).
-    // 
-    // - **qch** (QUIC Connection ID Hash): Uses a consistent hashing algorithm on the QUIC Connection ID to ensure that requests with the same connection ID are always routed to the same backend server.
-    // 
-    // - **iqch** (iQUIC CID Hash): Uses a consistent hashing algorithm on bytes 2, 3, and 4 of the iQUIC CID. Requests where these three bytes are the same are routed to the same backend server.
+    // - **wrr**: Backend servers with higher weights receive more requests.
+    // - **wlc**: Requests are distributed based on the weights and actual loads (connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.
+    // - **rr**: Requests are evenly and sequentially distributed to backend servers.
+    // - **sch**: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.
+    // - **tch**: Consistent hashing based on a 4-tuple (source IP address, destination IP address, source port, and destination port). Requests from the same stream are distributed to the same backend server.
+    // - **qch**: Consistent hashing based on QUIC connection IDs. Requests with the same QUIC connection ID are distributed to the same backend server.
+    // - **iqch**: Consistent hashing based on specific three bytes of the iQUIC connection ID. Requests with the same second to fourth bytes are distributed to the same backend server.
     shared_ptr<string> scheduler_ {};
     // The status of the listener. Valid values:
     // 
     // - **Running**: The listener is running.
-    // 
     // - **Stopped**: The listener is stopped.
-    // 
     // - **Starting**: The listener is starting.
-    // 
     // - **Configuring**: The listener is being configured.
-    // 
     // - **Stopping**: The listener is being stopped.
     shared_ptr<string> status_ {};
-    // The number of consecutive failed health checks that must occur before a backend server can be declared unhealthy. Valid values: **2** to **10**.
-    // 
-    // > This parameter takes effect only when `HealthCheck` is set to `on`.
+    // The number of consecutive failed health checks that must occur before the health check status of a backend server changes from success to fail. Valid values: **2** to **10**.
+    // > This parameter takes effect only when HealthCheck is set to on.
     shared_ptr<int32_t> unhealthyThreshold_ {};
   };
 

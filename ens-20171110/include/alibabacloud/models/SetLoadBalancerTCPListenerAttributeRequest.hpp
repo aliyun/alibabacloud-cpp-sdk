@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_SETLOADBALANCERTCPLISTENERATTRIBUTEREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_SETLOADBALANCERTCPLISTENERATTRIBUTEREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -13,6 +14,9 @@ namespace Models
   class SetLoadBalancerTCPListenerAttributeRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const SetLoadBalancerTCPListenerAttributeRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(AclIds, aclIds_);
+      DARABONBA_PTR_TO_JSON(AclStatus, aclStatus_);
+      DARABONBA_PTR_TO_JSON(AclType, aclType_);
       DARABONBA_PTR_TO_JSON(BackendServerPort, backendServerPort_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(EipTransmit, eipTransmit_);
@@ -32,6 +36,9 @@ namespace Models
       DARABONBA_PTR_TO_JSON(UnhealthyThreshold, unhealthyThreshold_);
     };
     friend void from_json(const Darabonba::Json& j, SetLoadBalancerTCPListenerAttributeRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(AclIds, aclIds_);
+      DARABONBA_PTR_FROM_JSON(AclStatus, aclStatus_);
+      DARABONBA_PTR_FROM_JSON(AclType, aclType_);
       DARABONBA_PTR_FROM_JSON(BackendServerPort, backendServerPort_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(EipTransmit, eipTransmit_);
@@ -61,11 +68,34 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->backendServerPort_ == nullptr
-        && this->description_ == nullptr && this->eipTransmit_ == nullptr && this->establishedTimeout_ == nullptr && this->healthCheckConnectPort_ == nullptr && this->healthCheckConnectTimeout_ == nullptr
-        && this->healthCheckDomain_ == nullptr && this->healthCheckHttpCode_ == nullptr && this->healthCheckInterval_ == nullptr && this->healthCheckType_ == nullptr && this->healthCheckURI_ == nullptr
-        && this->healthyThreshold_ == nullptr && this->listenerPort_ == nullptr && this->loadBalancerId_ == nullptr && this->persistenceTimeout_ == nullptr && this->scheduler_ == nullptr
-        && this->unhealthyThreshold_ == nullptr; };
+    virtual bool empty() const override { return this->aclIds_ == nullptr
+        && this->aclStatus_ == nullptr && this->aclType_ == nullptr && this->backendServerPort_ == nullptr && this->description_ == nullptr && this->eipTransmit_ == nullptr
+        && this->establishedTimeout_ == nullptr && this->healthCheckConnectPort_ == nullptr && this->healthCheckConnectTimeout_ == nullptr && this->healthCheckDomain_ == nullptr && this->healthCheckHttpCode_ == nullptr
+        && this->healthCheckInterval_ == nullptr && this->healthCheckType_ == nullptr && this->healthCheckURI_ == nullptr && this->healthyThreshold_ == nullptr && this->listenerPort_ == nullptr
+        && this->loadBalancerId_ == nullptr && this->persistenceTimeout_ == nullptr && this->scheduler_ == nullptr && this->unhealthyThreshold_ == nullptr; };
+    // aclIds Field Functions 
+    bool hasAclIds() const { return this->aclIds_ != nullptr;};
+    void deleteAclIds() { this->aclIds_ = nullptr;};
+    inline const vector<string> & getAclIds() const { DARABONBA_PTR_GET_CONST(aclIds_, vector<string>) };
+    inline vector<string> getAclIds() { DARABONBA_PTR_GET(aclIds_, vector<string>) };
+    inline SetLoadBalancerTCPListenerAttributeRequest& setAclIds(const vector<string> & aclIds) { DARABONBA_PTR_SET_VALUE(aclIds_, aclIds) };
+    inline SetLoadBalancerTCPListenerAttributeRequest& setAclIds(vector<string> && aclIds) { DARABONBA_PTR_SET_RVALUE(aclIds_, aclIds) };
+
+
+    // aclStatus Field Functions 
+    bool hasAclStatus() const { return this->aclStatus_ != nullptr;};
+    void deleteAclStatus() { this->aclStatus_ = nullptr;};
+    inline string getAclStatus() const { DARABONBA_PTR_GET_DEFAULT(aclStatus_, "") };
+    inline SetLoadBalancerTCPListenerAttributeRequest& setAclStatus(string aclStatus) { DARABONBA_PTR_SET_VALUE(aclStatus_, aclStatus) };
+
+
+    // aclType Field Functions 
+    bool hasAclType() const { return this->aclType_ != nullptr;};
+    void deleteAclType() { this->aclType_ = nullptr;};
+    inline string getAclType() const { DARABONBA_PTR_GET_DEFAULT(aclType_, "") };
+    inline SetLoadBalancerTCPListenerAttributeRequest& setAclType(string aclType) { DARABONBA_PTR_SET_VALUE(aclType_, aclType) };
+
+
     // backendServerPort Field Functions 
     bool hasBackendServerPort() const { return this->backendServerPort_ != nullptr;};
     void deleteBackendServerPort() { this->backendServerPort_ = nullptr;};
@@ -186,6 +216,18 @@ namespace Models
 
 
   protected:
+    // The complete list of access control policy group IDs to associate. Specify this parameter only when `AclStatus` is set to `on`. You must specify 1 to 3 different policy group IDs. This list replaces the original associations entirely instead of appending to them.
+    shared_ptr<vector<string>> aclIds_ {};
+    // The access control switch. Valid values:
+    // - `on`: enables or updates access control. You must also specify `AclType` and `AclIds`.
+    // - `off`: disables access control and dissociates all policy groups. Do not specify `AclType` or `AclIds`.
+    // If none of the three parameters are specified, the original access control configuration remains unchanged.
+    shared_ptr<string> aclStatus_ {};
+    // The access control type. Valid values:
+    // - `white`: whitelist. Only access from sources that match the policy group entries is allowed.
+    // - `black`: blacklist. Access from sources that match the policy group entries is denied.
+    // Specify this parameter only when `AclStatus` is set to `on`. This parameter is required when `AclStatus` is set to `on`.
+    shared_ptr<string> aclType_ {};
     // The port used by the backend server of the load balancing instance. Valid values: 1 to 65535.
     shared_ptr<int32_t> backendServerPort_ {};
     // The description of the listener. The description must be **1** to **80** characters in length.

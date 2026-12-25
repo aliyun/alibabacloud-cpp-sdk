@@ -60,6 +60,10 @@ namespace Models
       class Listener : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const Listener& obj) { 
+          DARABONBA_PTR_TO_JSON(AclIds, aclIds_);
+          DARABONBA_PTR_TO_JSON(AclOpStatus, aclOpStatus_);
+          DARABONBA_PTR_TO_JSON(AclStatus, aclStatus_);
+          DARABONBA_PTR_TO_JSON(AclType, aclType_);
           DARABONBA_PTR_TO_JSON(BackendServerPort, backendServerPort_);
           DARABONBA_PTR_TO_JSON(CreateTime, createTime_);
           DARABONBA_PTR_TO_JSON(Description, description_);
@@ -71,6 +75,10 @@ namespace Models
           DARABONBA_PTR_TO_JSON(Status, status_);
         };
         friend void from_json(const Darabonba::Json& j, Listener& obj) { 
+          DARABONBA_PTR_FROM_JSON(AclIds, aclIds_);
+          DARABONBA_PTR_FROM_JSON(AclOpStatus, aclOpStatus_);
+          DARABONBA_PTR_FROM_JSON(AclStatus, aclStatus_);
+          DARABONBA_PTR_FROM_JSON(AclType, aclType_);
           DARABONBA_PTR_FROM_JSON(BackendServerPort, backendServerPort_);
           DARABONBA_PTR_FROM_JSON(CreateTime, createTime_);
           DARABONBA_PTR_FROM_JSON(Description, description_);
@@ -92,9 +100,73 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->backendServerPort_ == nullptr
-        && this->createTime_ == nullptr && this->description_ == nullptr && this->forwardPort_ == nullptr && this->listenerForward_ == nullptr && this->listenerPort_ == nullptr
-        && this->loadBalancerId_ == nullptr && this->protocol_ == nullptr && this->status_ == nullptr; };
+        class AclIds : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const AclIds& obj) { 
+            DARABONBA_PTR_TO_JSON(AclId, aclId_);
+          };
+          friend void from_json(const Darabonba::Json& j, AclIds& obj) { 
+            DARABONBA_PTR_FROM_JSON(AclId, aclId_);
+          };
+          AclIds() = default ;
+          AclIds(const AclIds &) = default ;
+          AclIds(AclIds &&) = default ;
+          AclIds(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~AclIds() = default ;
+          AclIds& operator=(const AclIds &) = default ;
+          AclIds& operator=(AclIds &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->aclId_ == nullptr; };
+          // aclId Field Functions 
+          bool hasAclId() const { return this->aclId_ != nullptr;};
+          void deleteAclId() { this->aclId_ = nullptr;};
+          inline const vector<string> & getAclId() const { DARABONBA_PTR_GET_CONST(aclId_, vector<string>) };
+          inline vector<string> getAclId() { DARABONBA_PTR_GET(aclId_, vector<string>) };
+          inline AclIds& setAclId(const vector<string> & aclId) { DARABONBA_PTR_SET_VALUE(aclId_, aclId) };
+          inline AclIds& setAclId(vector<string> && aclId) { DARABONBA_PTR_SET_RVALUE(aclId_, aclId) };
+
+
+        protected:
+          shared_ptr<vector<string>> aclId_ {};
+        };
+
+        virtual bool empty() const override { return this->aclIds_ == nullptr
+        && this->aclOpStatus_ == nullptr && this->aclStatus_ == nullptr && this->aclType_ == nullptr && this->backendServerPort_ == nullptr && this->createTime_ == nullptr
+        && this->description_ == nullptr && this->forwardPort_ == nullptr && this->listenerForward_ == nullptr && this->listenerPort_ == nullptr && this->loadBalancerId_ == nullptr
+        && this->protocol_ == nullptr && this->status_ == nullptr; };
+        // aclIds Field Functions 
+        bool hasAclIds() const { return this->aclIds_ != nullptr;};
+        void deleteAclIds() { this->aclIds_ = nullptr;};
+        inline const Listener::AclIds & getAclIds() const { DARABONBA_PTR_GET_CONST(aclIds_, Listener::AclIds) };
+        inline Listener::AclIds getAclIds() { DARABONBA_PTR_GET(aclIds_, Listener::AclIds) };
+        inline Listener& setAclIds(const Listener::AclIds & aclIds) { DARABONBA_PTR_SET_VALUE(aclIds_, aclIds) };
+        inline Listener& setAclIds(Listener::AclIds && aclIds) { DARABONBA_PTR_SET_RVALUE(aclIds_, aclIds) };
+
+
+        // aclOpStatus Field Functions 
+        bool hasAclOpStatus() const { return this->aclOpStatus_ != nullptr;};
+        void deleteAclOpStatus() { this->aclOpStatus_ = nullptr;};
+        inline string getAclOpStatus() const { DARABONBA_PTR_GET_DEFAULT(aclOpStatus_, "") };
+        inline Listener& setAclOpStatus(string aclOpStatus) { DARABONBA_PTR_SET_VALUE(aclOpStatus_, aclOpStatus) };
+
+
+        // aclStatus Field Functions 
+        bool hasAclStatus() const { return this->aclStatus_ != nullptr;};
+        void deleteAclStatus() { this->aclStatus_ = nullptr;};
+        inline string getAclStatus() const { DARABONBA_PTR_GET_DEFAULT(aclStatus_, "") };
+        inline Listener& setAclStatus(string aclStatus) { DARABONBA_PTR_SET_VALUE(aclStatus_, aclStatus) };
+
+
+        // aclType Field Functions 
+        bool hasAclType() const { return this->aclType_ != nullptr;};
+        void deleteAclType() { this->aclType_ = nullptr;};
+        inline string getAclType() const { DARABONBA_PTR_GET_DEFAULT(aclType_, "") };
+        inline Listener& setAclType(string aclType) { DARABONBA_PTR_SET_VALUE(aclType_, aclType) };
+
+
         // backendServerPort Field Functions 
         bool hasBackendServerPort() const { return this->backendServerPort_ != nullptr;};
         void deleteBackendServerPort() { this->backendServerPort_ = nullptr;};
@@ -159,6 +231,10 @@ namespace Models
 
 
       protected:
+        shared_ptr<Listener::AclIds> aclIds_ {};
+        shared_ptr<string> aclOpStatus_ {};
+        shared_ptr<string> aclStatus_ {};
+        shared_ptr<string> aclType_ {};
         shared_ptr<int32_t> backendServerPort_ {};
         shared_ptr<string> createTime_ {};
         shared_ptr<string> description_ {};

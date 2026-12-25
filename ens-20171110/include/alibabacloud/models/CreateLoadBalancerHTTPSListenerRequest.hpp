@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_CREATELOADBALANCERHTTPSLISTENERREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_CREATELOADBALANCERHTTPSLISTENERREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -13,6 +14,9 @@ namespace Models
   class CreateLoadBalancerHTTPSListenerRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const CreateLoadBalancerHTTPSListenerRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(AclIds, aclIds_);
+      DARABONBA_PTR_TO_JSON(AclStatus, aclStatus_);
+      DARABONBA_PTR_TO_JSON(AclType, aclType_);
       DARABONBA_PTR_TO_JSON(BackendServerPort, backendServerPort_);
       DARABONBA_PTR_TO_JSON(Cookie, cookie_);
       DARABONBA_PTR_TO_JSON(CookieTimeout, cookieTimeout_);
@@ -38,6 +42,9 @@ namespace Models
       DARABONBA_PTR_TO_JSON(UnhealthyThreshold, unhealthyThreshold_);
     };
     friend void from_json(const Darabonba::Json& j, CreateLoadBalancerHTTPSListenerRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(AclIds, aclIds_);
+      DARABONBA_PTR_FROM_JSON(AclStatus, aclStatus_);
+      DARABONBA_PTR_FROM_JSON(AclType, aclType_);
       DARABONBA_PTR_FROM_JSON(BackendServerPort, backendServerPort_);
       DARABONBA_PTR_FROM_JSON(Cookie, cookie_);
       DARABONBA_PTR_FROM_JSON(CookieTimeout, cookieTimeout_);
@@ -73,12 +80,35 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->backendServerPort_ == nullptr
-        && this->cookie_ == nullptr && this->cookieTimeout_ == nullptr && this->description_ == nullptr && this->forwardPort_ == nullptr && this->healthCheck_ == nullptr
-        && this->healthCheckConnectPort_ == nullptr && this->healthCheckDomain_ == nullptr && this->healthCheckHttpCode_ == nullptr && this->healthCheckInterval_ == nullptr && this->healthCheckMethod_ == nullptr
-        && this->healthCheckTimeout_ == nullptr && this->healthCheckURI_ == nullptr && this->healthyThreshold_ == nullptr && this->idleTimeout_ == nullptr && this->listenerForward_ == nullptr
-        && this->listenerPort_ == nullptr && this->loadBalancerId_ == nullptr && this->requestTimeout_ == nullptr && this->scheduler_ == nullptr && this->serverCertificateId_ == nullptr
-        && this->stickySessionType_ == nullptr && this->unhealthyThreshold_ == nullptr; };
+    virtual bool empty() const override { return this->aclIds_ == nullptr
+        && this->aclStatus_ == nullptr && this->aclType_ == nullptr && this->backendServerPort_ == nullptr && this->cookie_ == nullptr && this->cookieTimeout_ == nullptr
+        && this->description_ == nullptr && this->forwardPort_ == nullptr && this->healthCheck_ == nullptr && this->healthCheckConnectPort_ == nullptr && this->healthCheckDomain_ == nullptr
+        && this->healthCheckHttpCode_ == nullptr && this->healthCheckInterval_ == nullptr && this->healthCheckMethod_ == nullptr && this->healthCheckTimeout_ == nullptr && this->healthCheckURI_ == nullptr
+        && this->healthyThreshold_ == nullptr && this->idleTimeout_ == nullptr && this->listenerForward_ == nullptr && this->listenerPort_ == nullptr && this->loadBalancerId_ == nullptr
+        && this->requestTimeout_ == nullptr && this->scheduler_ == nullptr && this->serverCertificateId_ == nullptr && this->stickySessionType_ == nullptr && this->unhealthyThreshold_ == nullptr; };
+    // aclIds Field Functions 
+    bool hasAclIds() const { return this->aclIds_ != nullptr;};
+    void deleteAclIds() { this->aclIds_ = nullptr;};
+    inline const vector<string> & getAclIds() const { DARABONBA_PTR_GET_CONST(aclIds_, vector<string>) };
+    inline vector<string> getAclIds() { DARABONBA_PTR_GET(aclIds_, vector<string>) };
+    inline CreateLoadBalancerHTTPSListenerRequest& setAclIds(const vector<string> & aclIds) { DARABONBA_PTR_SET_VALUE(aclIds_, aclIds) };
+    inline CreateLoadBalancerHTTPSListenerRequest& setAclIds(vector<string> && aclIds) { DARABONBA_PTR_SET_RVALUE(aclIds_, aclIds) };
+
+
+    // aclStatus Field Functions 
+    bool hasAclStatus() const { return this->aclStatus_ != nullptr;};
+    void deleteAclStatus() { this->aclStatus_ = nullptr;};
+    inline string getAclStatus() const { DARABONBA_PTR_GET_DEFAULT(aclStatus_, "") };
+    inline CreateLoadBalancerHTTPSListenerRequest& setAclStatus(string aclStatus) { DARABONBA_PTR_SET_VALUE(aclStatus_, aclStatus) };
+
+
+    // aclType Field Functions 
+    bool hasAclType() const { return this->aclType_ != nullptr;};
+    void deleteAclType() { this->aclType_ = nullptr;};
+    inline string getAclType() const { DARABONBA_PTR_GET_DEFAULT(aclType_, "") };
+    inline CreateLoadBalancerHTTPSListenerRequest& setAclType(string aclType) { DARABONBA_PTR_SET_VALUE(aclType_, aclType) };
+
+
     // backendServerPort Field Functions 
     bool hasBackendServerPort() const { return this->backendServerPort_ != nullptr;};
     void deleteBackendServerPort() { this->backendServerPort_ = nullptr;};
@@ -241,137 +271,112 @@ namespace Models
 
 
   protected:
-    // The backend port that is used by the ELB instance. Valid values: **1** to **65535**.
+    // The IDs of the access control policy groups to be associated. This parameter is required when AclStatus is set to on. You must specify 1 to 3 different policy group IDs.
+    shared_ptr<vector<string>> aclIds_ {};
+    // Specifies whether to enable access control. Valid values: on: enables access control. You must also specify AclType and AclIds. off: disables access control. This is the default value.
+    shared_ptr<string> aclStatus_ {};
+    // The type of access control. Valid values: white: whitelist. Only requests from sources that match the entries in the policy group are allowed. black: blacklist. Requests from sources that match the entries in the policy group are denied. This parameter is required when AclStatus is set to on.
+    shared_ptr<string> aclType_ {};
+    // The backend port used by the load balancing instance. Valid values: **1** to **65535**.
     shared_ptr<int32_t> backendServerPort_ {};
-    // The cookie that is configured on the server. The cookie must be **1** to **200** characters in length and contain only ASCII characters and digits.
-    // 
-    // > This parameter is required if you set StickySession to on and StickySessionType to server.
+    // The cookie configured on the server. The cookie must be **1** to **200** characters in length and can contain only ASCII letters and digits.
+    // > This parameter is required when StickySession is set to on and StickySessionType is set to server.
     shared_ptr<string> cookie_ {};
-    // The timeout period of a cookie. Valid values: **1** to **86400**. Unit: seconds.
-    // 
-    // > This parameter is required if you set StickySession to on and StickySessionType to insert.
+    // The timeout period of the cookie. Valid values: **1** to **86400**. Unit: seconds.
+    // > This parameter is required when StickySession is set to on and StickySessionType is set to insert.
     shared_ptr<int32_t> cookieTimeout_ {};
     // The description of the listener. The description must be **1** to **80** characters in length.
-    // 
-    // > The value cannot start with `http://` or `https://`.
+    // > The description cannot start with `http://` or `https://`.
     shared_ptr<string> description_ {};
-    // The listener port that is used to redirect HTTP requests to HTTPS.
+    // The redirection port used to forward HTTP requests to HTTPS.
     shared_ptr<int32_t> forwardPort_ {};
-    // Indicates whether the health check feature is enabled. Valid values:
-    // 
-    // - **on**
-    // 
-    // - **off**
+    // Specifies whether to enable the health check. Valid values:
+    // - **on**: enables the health check.
+    // - **off**: disables the health check.
     // 
     // This parameter is required.
     shared_ptr<string> healthCheck_ {};
-    // The port that is used for health checks. Valid values: **1** to **65535**. If you leave this parameter empty, the port specified by BackendServerPort is used for health checks.
-    // 
-    // > This parameter takes effect only if you set HealthCheck to on.
+    // The port used for the health check. Valid values: **1** to **65535**. If you do not set this parameter, the backend service port (BackendServerPort) is used.
+    // > This parameter takes effect only when HealthCheck is set to on.
     shared_ptr<int32_t> healthCheckConnectPort_ {};
-    // The domain name that you want to use for health checks.
-    // 
-    // > This parameter takes effect only if you set HealthCheck to on.
+    // The domain name used for the health check.
+    // > This parameter takes effect only when HealthCheck is set to on.
     shared_ptr<string> healthCheckDomain_ {};
-    // The HTTP status code for a successful health check. Valid values:
+    // The HTTP status codes that indicate a successful health check. Valid values:
     // 
-    // - **http_2xx** (default)
+    // - **http_2xx** (default).
+    // - **http_3xx**.
+    // - **http_4xx**.
+    // - **http_5xx**.
     // 
-    // - **http_3xx**
-    // 
-    // - **http_4xx**
-    // 
-    // - **http_5xx**
-    // 
-    // > This parameter takes effect only if you set HealthCheck to on.
+    // > This parameter takes effect only when HealthCheck is set to on.
     shared_ptr<string> healthCheckHttpCode_ {};
-    // The interval at which health checks are performed. Valid values: **1** to **50**. Default value: **2**. Unit: seconds.
-    // 
-    // > This parameter takes effect only if you set HealthCheck to on.
+    // The interval between two consecutive health checks. Valid values: **1** to **50**. Default value: **2**. Unit: seconds.
+    // > This parameter takes effect only when HealthCheck is set to on.
     shared_ptr<int32_t> healthCheckInterval_ {};
-    // The HTTP request method for health checks. Valid values:
+    // The health check method used for HTTP health checks. Valid values:
     // 
-    // - **head** (default): requests the head of the page.
+    // - **head**: requests only the header of the page. This is the default value.
+    // - **get**: requests the specified page information and returns the entity body.
     // 
-    // - **get**: requests the specified part of the page and returns the entity body.
-    // 
-    // > This parameter takes effect only if the HealthCheck parameter is set to on.
+    // > This parameter takes effect only when HealthCheck is set to on.
     shared_ptr<string> healthCheckMethod_ {};
-    // The timeout period of a health check response. If a backend server does not respond within the specified timeout period, the server fails to pass the health check.
-    // 
-    // - Default value: 5.
-    // 
+    // The timeout period for receiving a response from a health check. If a backend ENS instance does not respond within the specified timeout period, the health check fails.
+    // - Default value: 5 seconds.
     // - Valid values: **1** to **300**.
-    // 
     // - Unit: seconds.
-    // 
-    // >
-    // 
-    // - This parameter takes effect only if the HealthCheck parameter is set to on.
-    // 
-    // - If the value of HealthCheckTimeout is smaller than the value of HealthCheckInterval, the timeout period specified by HealthCheckTimeout becomes invalid, and the value of HealthCheckInterval is used as the timeout period.
+    // > - This parameter takes effect only when HealthCheck is set to on.
+    // > - If the value of HealthCheckTimeout is less than the value of HealthCheckInterval, HealthCheckTimeout is invalid and the timeout period is the value of HealthCheckInterval.
     shared_ptr<int32_t> healthCheckTimeout_ {};
-    // The URI used for health checks. The URI must be **1** to **80** characters in length.
-    // 
-    // > A URL must start with a forward slash (`/`) but cannot contain only forward slashes (`/`).
+    // The URI used for the health check. The URI must be **1** to **80** characters in length.
+    // > The URI cannot be only `/`, but must start with `/`.
     shared_ptr<string> healthCheckURI_ {};
-    // The number of consecutive successful health checks that must occur before an unhealthy and inaccessible backend server is declared healthy and accessible. Valid values: **2** to **10**. Default value: **3**.
-    // 
-    // > This parameter takes effect only if you set HealthCheck to on.
+    // The number of consecutive successful health checks required to change the health check status of a backend server from fail (unreachable) to success (reachable). Valid values: **2** to **10**. Default value: **3**.
+    // > This parameter takes effect only when HealthCheck is set to on.
     shared_ptr<int32_t> healthyThreshold_ {};
-    // The timeout period for idle connections. Default value: 15. Valid values: **1** to **60**. Unit: seconds.
-    // 
-    // > If no request is received within the specified timeout period, ELB closes the connection. When another request is received, ELB establishes a new connection.
+    // The idle connection timeout period. Default value: 15 seconds. Valid values: **1** to **60**. Unit: seconds.
+    // > If there is no access request within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request arrives.
     shared_ptr<int32_t> idleTimeout_ {};
-    // Specifies whether to enable redirection from HTTP to HTTPS. Valid values:
+    // Specifies whether to enable HTTP-to-HTTPS forwarding. Valid values:
     // 
-    // - **on**
-    // 
-    // - **off** (default)
+    // - **on**: enables HTTP-to-HTTPS forwarding.
+    // - **off**: disables HTTP-to-HTTPS forwarding. This is the default value.
     shared_ptr<string> listenerForward_ {};
-    // The listening port that is used by Edge Load Balancer (ELB) to receive requests and forward the requests to backend servers. Valid values: **1** to **65535**.
-    // 
-    // > We recommend that you use port 443 for HTTPS.
+    // The listening port that receives requests and forwards them to backend servers. Valid values: **1** to **65535**.
+    // > Port 443 is recommended for HTTPS.
     // 
     // This parameter is required.
     shared_ptr<int32_t> listenerPort_ {};
-    // The ID of the Edge Load Balancer (ELB) instance.
+    // The ID of the load balancing instance.
     // 
     // This parameter is required.
     shared_ptr<string> loadBalancerId_ {};
-    // The timeout period of requests. Default value: 60. Valid values: **1** to **180**. Unit: seconds.
-    // 
-    // > If no response is received from the backend server within the specified timeout period, ELB returns an HTTP 504 error code to the client.
+    // The request timeout period. Default value: 60 seconds. Valid values: **1** to **180**. Unit: seconds.
+    // > If there is no response from the backend server within the timeout period, load balancing stops waiting and returns an HTTP 504 error code to the client.
     shared_ptr<int32_t> requestTimeout_ {};
     // The scheduling algorithm. Valid values:
-    // 
-    // - **wrr** (default): Backend servers with higher weights receive more requests than backend servers with lower weights.
-    // 
-    // - **wlc**: Requests are distributed based on the weight and load of each backend server. The load refers to the number of connections on a backend server. If two backend servers have the same weight, the backend server that has fewer connections receives more requests.
-    // 
-    // - **rr**: Requests are distributed to backend servers in sequence.
-    // 
-    // - **sch**: consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.
-    // 
-    // - **qch**: consistent hashing based on QUIC connection IDs (CIDs). Requests that contain the same QUIC CID are distributed to the same backend server.
-    // 
-    // - **iqch**: consistent hashing based on three specific bytes of iQUIC CIDs. Requests with the same second, third, and fourth bytes are distributed to the same backend server.
+    // - **wrr** (default): Backend servers with higher weights receive more requests.
+    // - **wlc**: Requests are distributed based on the weights and actual loads (connections) of backend servers. If weights are the same, backend servers with fewer connections receive more requests.
+    // - **rr**: Requests are evenly and sequentially distributed to backend servers.
+    // - **sch**: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.
+    // - **qch**: Consistent hashing based on QUIC Connection IDs. Requests with the same QUIC Connection ID are distributed to the same backend server.
+    // - **iqch**: Consistent hashing based on specific three bytes of the iQUIC CID. Requests with the same second to fourth bytes are distributed to the same backend server.
     shared_ptr<string> scheduler_ {};
     // The ID of the server certificate.
     // 
+    // The certificate must be uploaded to a service that supports certificate management to obtain the ID. You can upload the server certificate by calling UploadServerCertificate in the load balancing (SLB) console, or upload the certificate in Certificate Management Service (CAS) to obtain the CertId. ENS does not provide certificate management operations.
+    // 
     // This parameter is required.
     shared_ptr<string> serverCertificateId_ {};
-    // The method that is used to handle cookies. Valid values:
+    // The method used to handle cookies. Valid values:
     // 
-    // - **insert**: inserts a cookie. ELB inserts a session cookie (SERVERID) into the first HTTP or HTTPS response that is sent to a client. Subsequent requests to ELB carry this cookie, and ELB determines the destination servers of the requests based on the cookies.
+    // - **insert**: inserts a cookie. When a client accesses load balancing for the first time, load balancing inserts a cookie (SERVERID) into the HTTP or HTTPS response. When the client accesses load balancing again with this cookie, load balancing forwards the request to the previously recorded backend server.
+    // - **server**: rewrites a cookie. When load balancing detects a user-defined cookie, it rewrites the original cookie. When the client accesses load balancing again with the new cookie, load balancing forwards the request to the previously recorded backend server.
     // 
-    // - **server**: rewrites the original cookie. SLB rewrites the custom cookies in requests from a client. Subsequent requests from the client that carry the new cookie are forwarded to the same backend server as the first request.
-    // 
-    // > This parameter is required when the StickySession parameter is set to on.
+    // > This parameter is required when StickySession is set to on.
     shared_ptr<string> stickySessionType_ {};
-    // The number of consecutive failed health checks that must occur before a healthy and accessible backend server is declared unhealthy and inaccessible. Valid values: **2** to **10**. Default value: **3**.
-    // 
-    // > This parameter takes effect only if you set HealthCheck to on.
+    // The number of consecutive failed health checks required to change the health check status of a backend server from success (reachable) to fail (unreachable). Valid values: **2** to **10**. Default value: **3**.
+    // > This parameter takes effect only when HealthCheck is set to on.
     shared_ptr<int32_t> unhealthyThreshold_ {};
   };
 

@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_SETLOADBALANCERHTTPLISTENERATTRIBUTEREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_SETLOADBALANCERHTTPLISTENERATTRIBUTEREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -13,6 +14,9 @@ namespace Models
   class SetLoadBalancerHTTPListenerAttributeRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const SetLoadBalancerHTTPListenerAttributeRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(AclIds, aclIds_);
+      DARABONBA_PTR_TO_JSON(AclStatus, aclStatus_);
+      DARABONBA_PTR_TO_JSON(AclType, aclType_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(HealthCheck, healthCheck_);
       DARABONBA_PTR_TO_JSON(HealthCheckConnectPort, healthCheckConnectPort_);
@@ -32,6 +36,9 @@ namespace Models
       DARABONBA_PTR_TO_JSON(XForwardedFor, XForwardedFor_);
     };
     friend void from_json(const Darabonba::Json& j, SetLoadBalancerHTTPListenerAttributeRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(AclIds, aclIds_);
+      DARABONBA_PTR_FROM_JSON(AclStatus, aclStatus_);
+      DARABONBA_PTR_FROM_JSON(AclType, aclType_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(HealthCheck, healthCheck_);
       DARABONBA_PTR_FROM_JSON(HealthCheckConnectPort, healthCheckConnectPort_);
@@ -61,11 +68,34 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->description_ == nullptr
-        && this->healthCheck_ == nullptr && this->healthCheckConnectPort_ == nullptr && this->healthCheckDomain_ == nullptr && this->healthCheckHttpCode_ == nullptr && this->healthCheckInterval_ == nullptr
-        && this->healthCheckMethod_ == nullptr && this->healthCheckTimeout_ == nullptr && this->healthCheckURI_ == nullptr && this->healthyThreshold_ == nullptr && this->idleTimeout_ == nullptr
-        && this->listenerPort_ == nullptr && this->loadBalancerId_ == nullptr && this->requestTimeout_ == nullptr && this->scheduler_ == nullptr && this->unhealthyThreshold_ == nullptr
-        && this->XForwardedFor_ == nullptr; };
+    virtual bool empty() const override { return this->aclIds_ == nullptr
+        && this->aclStatus_ == nullptr && this->aclType_ == nullptr && this->description_ == nullptr && this->healthCheck_ == nullptr && this->healthCheckConnectPort_ == nullptr
+        && this->healthCheckDomain_ == nullptr && this->healthCheckHttpCode_ == nullptr && this->healthCheckInterval_ == nullptr && this->healthCheckMethod_ == nullptr && this->healthCheckTimeout_ == nullptr
+        && this->healthCheckURI_ == nullptr && this->healthyThreshold_ == nullptr && this->idleTimeout_ == nullptr && this->listenerPort_ == nullptr && this->loadBalancerId_ == nullptr
+        && this->requestTimeout_ == nullptr && this->scheduler_ == nullptr && this->unhealthyThreshold_ == nullptr && this->XForwardedFor_ == nullptr; };
+    // aclIds Field Functions 
+    bool hasAclIds() const { return this->aclIds_ != nullptr;};
+    void deleteAclIds() { this->aclIds_ = nullptr;};
+    inline const vector<string> & getAclIds() const { DARABONBA_PTR_GET_CONST(aclIds_, vector<string>) };
+    inline vector<string> getAclIds() { DARABONBA_PTR_GET(aclIds_, vector<string>) };
+    inline SetLoadBalancerHTTPListenerAttributeRequest& setAclIds(const vector<string> & aclIds) { DARABONBA_PTR_SET_VALUE(aclIds_, aclIds) };
+    inline SetLoadBalancerHTTPListenerAttributeRequest& setAclIds(vector<string> && aclIds) { DARABONBA_PTR_SET_RVALUE(aclIds_, aclIds) };
+
+
+    // aclStatus Field Functions 
+    bool hasAclStatus() const { return this->aclStatus_ != nullptr;};
+    void deleteAclStatus() { this->aclStatus_ = nullptr;};
+    inline string getAclStatus() const { DARABONBA_PTR_GET_DEFAULT(aclStatus_, "") };
+    inline SetLoadBalancerHTTPListenerAttributeRequest& setAclStatus(string aclStatus) { DARABONBA_PTR_SET_VALUE(aclStatus_, aclStatus) };
+
+
+    // aclType Field Functions 
+    bool hasAclType() const { return this->aclType_ != nullptr;};
+    void deleteAclType() { this->aclType_ = nullptr;};
+    inline string getAclType() const { DARABONBA_PTR_GET_DEFAULT(aclType_, "") };
+    inline SetLoadBalancerHTTPListenerAttributeRequest& setAclType(string aclType) { DARABONBA_PTR_SET_VALUE(aclType_, aclType) };
+
+
     // description Field Functions 
     bool hasDescription() const { return this->description_ != nullptr;};
     void deleteDescription() { this->description_ = nullptr;};
@@ -186,6 +216,12 @@ namespace Models
 
 
   protected:
+    // The complete list of access control policy group IDs to associate. Specify this parameter only when `AclStatus` is set to `on`. You must specify 1 to 3 different policy group IDs. This list replaces the original associations instead of appending to them.
+    shared_ptr<vector<string>> aclIds_ {};
+    // The access control status. `on`: enables or updates access control. You must specify both `AclType` and `AclIds`. `off`: disables access control and dissociates all policy groups. Do not specify `AclType` or `AclIds`. If none of the three parameters are specified, the original access control configuration remains unchanged.
+    shared_ptr<string> aclStatus_ {};
+    // The access control type. `white`: whitelist, which allows only access from sources that match the policy group entries. `black`: blacklist, which denies access from sources that match the policy group entries. Specify this parameter only when `AclStatus` is set to `on`. This parameter is required when `AclStatus` is set to `on`.
+    shared_ptr<string> aclType_ {};
     // The listener name. The name must be **1** to **80** characters in length.
     // 
     // > The name cannot start with `http://` or `https://`.

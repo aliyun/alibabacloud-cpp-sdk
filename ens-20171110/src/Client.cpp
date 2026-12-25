@@ -2654,16 +2654,34 @@ CreateLoadBalancerResponse Client::createLoadBalancer(const CreateLoadBalancerRe
 /**
  * @summary Creates an HTTP listener.
  *
- * @description - up to 100 times per second per account.
- * - up to 10 times per second per user.
+ * @description - API call rate: 100 calls per second.
+ * - API call rate per user: 10 calls per second.
  *
- * @param request CreateLoadBalancerHTTPListenerRequest
+ * @param tmpReq CreateLoadBalancerHTTPListenerRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return CreateLoadBalancerHTTPListenerResponse
  */
-CreateLoadBalancerHTTPListenerResponse Client::createLoadBalancerHTTPListenerWithOptions(const CreateLoadBalancerHTTPListenerRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+CreateLoadBalancerHTTPListenerResponse Client::createLoadBalancerHTTPListenerWithOptions(const CreateLoadBalancerHTTPListenerRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateLoadBalancerHTTPListenerShrinkRequest request = CreateLoadBalancerHTTPListenerShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAclIds()) {
+    request.setAclIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAclIds(), "AclIds", "json"));
+  }
+
   json query = {};
+  if (!!request.hasAclIdsShrink()) {
+    query["AclIds"] = request.getAclIdsShrink();
+  }
+
+  if (!!request.hasAclStatus()) {
+    query["AclStatus"] = request.getAclStatus();
+  }
+
+  if (!!request.hasAclType()) {
+    query["AclType"] = request.getAclType();
+  }
+
   if (!!request.hasBackendServerPort()) {
     query["BackendServerPort"] = request.getBackendServerPort();
   }
@@ -2764,8 +2782,8 @@ CreateLoadBalancerHTTPListenerResponse Client::createLoadBalancerHTTPListenerWit
 /**
  * @summary Creates an HTTP listener.
  *
- * @description - up to 100 times per second per account.
- * - up to 10 times per second per user.
+ * @description - API call rate: 100 calls per second.
+ * - API call rate per user: 10 calls per second.
  *
  * @param request CreateLoadBalancerHTTPListenerRequest
  * @return CreateLoadBalancerHTTPListenerResponse
@@ -2778,16 +2796,34 @@ CreateLoadBalancerHTTPListenerResponse Client::createLoadBalancerHTTPListener(co
 /**
  * @summary Creates an HTTPS listener.
  *
- * @description - up to 100 times per second per account.
- * - up to 10 times per second per user.
+ * @description - API call frequency: 100 calls per second.
+ * - Call frequency per user: 10 calls per second.
  *
- * @param request CreateLoadBalancerHTTPSListenerRequest
+ * @param tmpReq CreateLoadBalancerHTTPSListenerRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return CreateLoadBalancerHTTPSListenerResponse
  */
-CreateLoadBalancerHTTPSListenerResponse Client::createLoadBalancerHTTPSListenerWithOptions(const CreateLoadBalancerHTTPSListenerRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+CreateLoadBalancerHTTPSListenerResponse Client::createLoadBalancerHTTPSListenerWithOptions(const CreateLoadBalancerHTTPSListenerRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateLoadBalancerHTTPSListenerShrinkRequest request = CreateLoadBalancerHTTPSListenerShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAclIds()) {
+    request.setAclIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAclIds(), "AclIds", "json"));
+  }
+
   json query = {};
+  if (!!request.hasAclIdsShrink()) {
+    query["AclIds"] = request.getAclIdsShrink();
+  }
+
+  if (!!request.hasAclStatus()) {
+    query["AclStatus"] = request.getAclStatus();
+  }
+
+  if (!!request.hasAclType()) {
+    query["AclType"] = request.getAclType();
+  }
+
   if (!!request.hasBackendServerPort()) {
     query["BackendServerPort"] = request.getBackendServerPort();
   }
@@ -2900,8 +2936,8 @@ CreateLoadBalancerHTTPSListenerResponse Client::createLoadBalancerHTTPSListenerW
 /**
  * @summary Creates an HTTPS listener.
  *
- * @description - up to 100 times per second per account.
- * - up to 10 times per second per user.
+ * @description - API call frequency: 100 calls per second.
+ * - Call frequency per user: 10 calls per second.
  *
  * @param request CreateLoadBalancerHTTPSListenerRequest
  * @return CreateLoadBalancerHTTPSListenerResponse
@@ -2912,18 +2948,36 @@ CreateLoadBalancerHTTPSListenerResponse Client::createLoadBalancerHTTPSListener(
 }
 
 /**
- * @summary To create a TCP listener, call `CreateLoadBalancerTCPListener`.
+ * @summary Creates a TCP listener.
  *
- * @description - API call rate: 100 requests per second.
- * - Per-user call rate: 10 requests per second.
+ * @description - API call rate: 100 calls per second.
+ * - Call rate per user: 10 calls per second.
  *
- * @param request CreateLoadBalancerTCPListenerRequest
+ * @param tmpReq CreateLoadBalancerTCPListenerRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return CreateLoadBalancerTCPListenerResponse
  */
-CreateLoadBalancerTCPListenerResponse Client::createLoadBalancerTCPListenerWithOptions(const CreateLoadBalancerTCPListenerRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+CreateLoadBalancerTCPListenerResponse Client::createLoadBalancerTCPListenerWithOptions(const CreateLoadBalancerTCPListenerRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateLoadBalancerTCPListenerShrinkRequest request = CreateLoadBalancerTCPListenerShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAclIds()) {
+    request.setAclIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAclIds(), "AclIds", "json"));
+  }
+
   json query = {};
+  if (!!request.hasAclIdsShrink()) {
+    query["AclIds"] = request.getAclIdsShrink();
+  }
+
+  if (!!request.hasAclStatus()) {
+    query["AclStatus"] = request.getAclStatus();
+  }
+
+  if (!!request.hasAclType()) {
+    query["AclType"] = request.getAclType();
+  }
+
   if (!!request.hasBackendServerPort()) {
     query["BackendServerPort"] = request.getBackendServerPort();
   }
@@ -3010,10 +3064,10 @@ CreateLoadBalancerTCPListenerResponse Client::createLoadBalancerTCPListenerWithO
 }
 
 /**
- * @summary To create a TCP listener, call `CreateLoadBalancerTCPListener`.
+ * @summary Creates a TCP listener.
  *
- * @description - API call rate: 100 requests per second.
- * - Per-user call rate: 10 requests per second.
+ * @description - API call rate: 100 calls per second.
+ * - Call rate per user: 10 calls per second.
  *
  * @param request CreateLoadBalancerTCPListenerRequest
  * @return CreateLoadBalancerTCPListenerResponse
@@ -3029,13 +3083,31 @@ CreateLoadBalancerTCPListenerResponse Client::createLoadBalancerTCPListener(cons
  * @description - API call rate: 100 calls per second.
  * - Per-user call rate: 10 calls per second.
  *
- * @param request CreateLoadBalancerUDPListenerRequest
+ * @param tmpReq CreateLoadBalancerUDPListenerRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return CreateLoadBalancerUDPListenerResponse
  */
-CreateLoadBalancerUDPListenerResponse Client::createLoadBalancerUDPListenerWithOptions(const CreateLoadBalancerUDPListenerRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+CreateLoadBalancerUDPListenerResponse Client::createLoadBalancerUDPListenerWithOptions(const CreateLoadBalancerUDPListenerRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  CreateLoadBalancerUDPListenerShrinkRequest request = CreateLoadBalancerUDPListenerShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAclIds()) {
+    request.setAclIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAclIds(), "AclIds", "json"));
+  }
+
   json query = {};
+  if (!!request.hasAclIdsShrink()) {
+    query["AclIds"] = request.getAclIdsShrink();
+  }
+
+  if (!!request.hasAclStatus()) {
+    query["AclStatus"] = request.getAclStatus();
+  }
+
+  if (!!request.hasAclType()) {
+    query["AclType"] = request.getAclType();
+  }
+
   if (!!request.hasBackendServerPort()) {
     query["BackendServerPort"] = request.getBackendServerPort();
   }
@@ -9670,10 +9742,10 @@ DescribeLoadBalancerTCPListenerAttributeResponse Client::describeLoadBalancerTCP
 }
 
 /**
- * @summary Call `DescribeLoadBalancerUDPListenerAttribute` to get a UDP listener\\"s configuration.
+ * @summary Queries the configuration of a UDP listener.
  *
- * @description - API rate limit: 100 requests per second (RPS).
- * - Per-user rate limit: 10 RPS.
+ * @description - API call rate limit: 100 calls per second.
+ * - Rate limit per user: 10 calls per second.
  *
  * @param request DescribeLoadBalancerUDPListenerAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9708,10 +9780,10 @@ DescribeLoadBalancerUDPListenerAttributeResponse Client::describeLoadBalancerUDP
 }
 
 /**
- * @summary Call `DescribeLoadBalancerUDPListenerAttribute` to get a UDP listener\\"s configuration.
+ * @summary Queries the configuration of a UDP listener.
  *
- * @description - API rate limit: 100 requests per second (RPS).
- * - Per-user rate limit: 10 RPS.
+ * @description - API call rate limit: 100 calls per second.
+ * - Rate limit per user: 10 calls per second.
  *
  * @param request DescribeLoadBalancerUDPListenerAttributeRequest
  * @return DescribeLoadBalancerUDPListenerAttributeResponse
@@ -17315,13 +17387,31 @@ SetBackendServersResponse Client::setBackendServers(const SetBackendServersReque
  * @description - API call frequency: 100 calls per second.
  * - Per-user call frequency: 10 calls per second.
  *
- * @param request SetLoadBalancerHTTPListenerAttributeRequest
+ * @param tmpReq SetLoadBalancerHTTPListenerAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return SetLoadBalancerHTTPListenerAttributeResponse
  */
-SetLoadBalancerHTTPListenerAttributeResponse Client::setLoadBalancerHTTPListenerAttributeWithOptions(const SetLoadBalancerHTTPListenerAttributeRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+SetLoadBalancerHTTPListenerAttributeResponse Client::setLoadBalancerHTTPListenerAttributeWithOptions(const SetLoadBalancerHTTPListenerAttributeRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  SetLoadBalancerHTTPListenerAttributeShrinkRequest request = SetLoadBalancerHTTPListenerAttributeShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAclIds()) {
+    request.setAclIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAclIds(), "AclIds", "json"));
+  }
+
   json query = {};
+  if (!!request.hasAclIdsShrink()) {
+    query["AclIds"] = request.getAclIdsShrink();
+  }
+
+  if (!!request.hasAclStatus()) {
+    query["AclStatus"] = request.getAclStatus();
+  }
+
+  if (!!request.hasAclType()) {
+    query["AclType"] = request.getAclType();
+  }
+
   if (!!request.hasDescription()) {
     query["Description"] = request.getDescription();
   }
@@ -17427,13 +17517,31 @@ SetLoadBalancerHTTPListenerAttributeResponse Client::setLoadBalancerHTTPListener
  * @description - API rate limit: 100 calls per second.
  * - Rate limit per user: 10 calls per second.
  *
- * @param request SetLoadBalancerHTTPSListenerAttributeRequest
+ * @param tmpReq SetLoadBalancerHTTPSListenerAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return SetLoadBalancerHTTPSListenerAttributeResponse
  */
-SetLoadBalancerHTTPSListenerAttributeResponse Client::setLoadBalancerHTTPSListenerAttributeWithOptions(const SetLoadBalancerHTTPSListenerAttributeRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+SetLoadBalancerHTTPSListenerAttributeResponse Client::setLoadBalancerHTTPSListenerAttributeWithOptions(const SetLoadBalancerHTTPSListenerAttributeRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  SetLoadBalancerHTTPSListenerAttributeShrinkRequest request = SetLoadBalancerHTTPSListenerAttributeShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAclIds()) {
+    request.setAclIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAclIds(), "AclIds", "json"));
+  }
+
   json query = {};
+  if (!!request.hasAclIdsShrink()) {
+    query["AclIds"] = request.getAclIdsShrink();
+  }
+
+  if (!!request.hasAclStatus()) {
+    query["AclStatus"] = request.getAclStatus();
+  }
+
+  if (!!request.hasAclType()) {
+    query["AclType"] = request.getAclType();
+  }
+
   if (!!request.hasDescription()) {
     query["Description"] = request.getDescription();
   }
@@ -17591,13 +17699,31 @@ SetLoadBalancerStatusResponse Client::setLoadBalancerStatus(const SetLoadBalance
  * @description - API rate limit: 100 calls per second.
  * - Rate limit per user: 10 calls per second.
  *
- * @param request SetLoadBalancerTCPListenerAttributeRequest
+ * @param tmpReq SetLoadBalancerTCPListenerAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return SetLoadBalancerTCPListenerAttributeResponse
  */
-SetLoadBalancerTCPListenerAttributeResponse Client::setLoadBalancerTCPListenerAttributeWithOptions(const SetLoadBalancerTCPListenerAttributeRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+SetLoadBalancerTCPListenerAttributeResponse Client::setLoadBalancerTCPListenerAttributeWithOptions(const SetLoadBalancerTCPListenerAttributeRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  SetLoadBalancerTCPListenerAttributeShrinkRequest request = SetLoadBalancerTCPListenerAttributeShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAclIds()) {
+    request.setAclIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAclIds(), "AclIds", "json"));
+  }
+
   json query = {};
+  if (!!request.hasAclIdsShrink()) {
+    query["AclIds"] = request.getAclIdsShrink();
+  }
+
+  if (!!request.hasAclStatus()) {
+    query["AclStatus"] = request.getAclStatus();
+  }
+
+  if (!!request.hasAclType()) {
+    query["AclType"] = request.getAclType();
+  }
+
   if (!!request.hasBackendServerPort()) {
     query["BackendServerPort"] = request.getBackendServerPort();
   }
@@ -17703,13 +17829,31 @@ SetLoadBalancerTCPListenerAttributeResponse Client::setLoadBalancerTCPListenerAt
  * @description - API call rate: 100 calls per second.
  * - Call rate per user: 10 calls per second.
  *
- * @param request SetLoadBalancerUDPListenerAttributeRequest
+ * @param tmpReq SetLoadBalancerUDPListenerAttributeRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return SetLoadBalancerUDPListenerAttributeResponse
  */
-SetLoadBalancerUDPListenerAttributeResponse Client::setLoadBalancerUDPListenerAttributeWithOptions(const SetLoadBalancerUDPListenerAttributeRequest &request, const Darabonba::RuntimeOptions &runtime) {
-  request.validate();
+SetLoadBalancerUDPListenerAttributeResponse Client::setLoadBalancerUDPListenerAttributeWithOptions(const SetLoadBalancerUDPListenerAttributeRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  SetLoadBalancerUDPListenerAttributeShrinkRequest request = SetLoadBalancerUDPListenerAttributeShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasAclIds()) {
+    request.setAclIdsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getAclIds(), "AclIds", "json"));
+  }
+
   json query = {};
+  if (!!request.hasAclIdsShrink()) {
+    query["AclIds"] = request.getAclIdsShrink();
+  }
+
+  if (!!request.hasAclStatus()) {
+    query["AclStatus"] = request.getAclStatus();
+  }
+
+  if (!!request.hasAclType()) {
+    query["AclType"] = request.getAclType();
+  }
+
   if (!!request.hasBackendServerPort()) {
     query["BackendServerPort"] = request.getBackendServerPort();
   }

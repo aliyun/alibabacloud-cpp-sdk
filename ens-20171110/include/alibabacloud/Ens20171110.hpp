@@ -848,20 +848,20 @@ namespace Ens20171110
       /**
        * @summary Creates an HTTP listener.
        *
-       * @description - up to 100 times per second per account.
-       * - up to 10 times per second per user.
+       * @description - API call rate: 100 calls per second.
+       * - API call rate per user: 10 calls per second.
        *
-       * @param request CreateLoadBalancerHTTPListenerRequest
+       * @param tmpReq CreateLoadBalancerHTTPListenerRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return CreateLoadBalancerHTTPListenerResponse
        */
-      Models::CreateLoadBalancerHTTPListenerResponse createLoadBalancerHTTPListenerWithOptions(const Models::CreateLoadBalancerHTTPListenerRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::CreateLoadBalancerHTTPListenerResponse createLoadBalancerHTTPListenerWithOptions(const Models::CreateLoadBalancerHTTPListenerRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
        * @summary Creates an HTTP listener.
        *
-       * @description - up to 100 times per second per account.
-       * - up to 10 times per second per user.
+       * @description - API call rate: 100 calls per second.
+       * - API call rate per user: 10 calls per second.
        *
        * @param request CreateLoadBalancerHTTPListenerRequest
        * @return CreateLoadBalancerHTTPListenerResponse
@@ -871,20 +871,20 @@ namespace Ens20171110
       /**
        * @summary Creates an HTTPS listener.
        *
-       * @description - up to 100 times per second per account.
-       * - up to 10 times per second per user.
+       * @description - API call frequency: 100 calls per second.
+       * - Call frequency per user: 10 calls per second.
        *
-       * @param request CreateLoadBalancerHTTPSListenerRequest
+       * @param tmpReq CreateLoadBalancerHTTPSListenerRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return CreateLoadBalancerHTTPSListenerResponse
        */
-      Models::CreateLoadBalancerHTTPSListenerResponse createLoadBalancerHTTPSListenerWithOptions(const Models::CreateLoadBalancerHTTPSListenerRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::CreateLoadBalancerHTTPSListenerResponse createLoadBalancerHTTPSListenerWithOptions(const Models::CreateLoadBalancerHTTPSListenerRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
        * @summary Creates an HTTPS listener.
        *
-       * @description - up to 100 times per second per account.
-       * - up to 10 times per second per user.
+       * @description - API call frequency: 100 calls per second.
+       * - Call frequency per user: 10 calls per second.
        *
        * @param request CreateLoadBalancerHTTPSListenerRequest
        * @return CreateLoadBalancerHTTPSListenerResponse
@@ -892,22 +892,22 @@ namespace Ens20171110
       Models::CreateLoadBalancerHTTPSListenerResponse createLoadBalancerHTTPSListener(const Models::CreateLoadBalancerHTTPSListenerRequest &request);
 
       /**
-       * @summary To create a TCP listener, call `CreateLoadBalancerTCPListener`.
+       * @summary Creates a TCP listener.
        *
-       * @description - API call rate: 100 requests per second.
-       * - Per-user call rate: 10 requests per second.
+       * @description - API call rate: 100 calls per second.
+       * - Call rate per user: 10 calls per second.
        *
-       * @param request CreateLoadBalancerTCPListenerRequest
+       * @param tmpReq CreateLoadBalancerTCPListenerRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return CreateLoadBalancerTCPListenerResponse
        */
-      Models::CreateLoadBalancerTCPListenerResponse createLoadBalancerTCPListenerWithOptions(const Models::CreateLoadBalancerTCPListenerRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::CreateLoadBalancerTCPListenerResponse createLoadBalancerTCPListenerWithOptions(const Models::CreateLoadBalancerTCPListenerRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary To create a TCP listener, call `CreateLoadBalancerTCPListener`.
+       * @summary Creates a TCP listener.
        *
-       * @description - API call rate: 100 requests per second.
-       * - Per-user call rate: 10 requests per second.
+       * @description - API call rate: 100 calls per second.
+       * - Call rate per user: 10 calls per second.
        *
        * @param request CreateLoadBalancerTCPListenerRequest
        * @return CreateLoadBalancerTCPListenerResponse
@@ -920,11 +920,11 @@ namespace Ens20171110
        * @description - API call rate: 100 calls per second.
        * - Per-user call rate: 10 calls per second.
        *
-       * @param request CreateLoadBalancerUDPListenerRequest
+       * @param tmpReq CreateLoadBalancerUDPListenerRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return CreateLoadBalancerUDPListenerResponse
        */
-      Models::CreateLoadBalancerUDPListenerResponse createLoadBalancerUDPListenerWithOptions(const Models::CreateLoadBalancerUDPListenerRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::CreateLoadBalancerUDPListenerResponse createLoadBalancerUDPListenerWithOptions(const Models::CreateLoadBalancerUDPListenerRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
        * @summary To create a UDP listener, call `CreateLoadBalancerUDPListener`.
@@ -3257,10 +3257,10 @@ namespace Ens20171110
       Models::DescribeLoadBalancerTCPListenerAttributeResponse describeLoadBalancerTCPListenerAttribute(const Models::DescribeLoadBalancerTCPListenerAttributeRequest &request);
 
       /**
-       * @summary Call `DescribeLoadBalancerUDPListenerAttribute` to get a UDP listener\\"s configuration.
+       * @summary Queries the configuration of a UDP listener.
        *
-       * @description - API rate limit: 100 requests per second (RPS).
-       * - Per-user rate limit: 10 RPS.
+       * @description - API call rate limit: 100 calls per second.
+       * - Rate limit per user: 10 calls per second.
        *
        * @param request DescribeLoadBalancerUDPListenerAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3269,10 +3269,10 @@ namespace Ens20171110
       Models::DescribeLoadBalancerUDPListenerAttributeResponse describeLoadBalancerUDPListenerAttributeWithOptions(const Models::DescribeLoadBalancerUDPListenerAttributeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Call `DescribeLoadBalancerUDPListenerAttribute` to get a UDP listener\\"s configuration.
+       * @summary Queries the configuration of a UDP listener.
        *
-       * @description - API rate limit: 100 requests per second (RPS).
-       * - Per-user rate limit: 10 RPS.
+       * @description - API call rate limit: 100 calls per second.
+       * - Rate limit per user: 10 calls per second.
        *
        * @param request DescribeLoadBalancerUDPListenerAttributeRequest
        * @return DescribeLoadBalancerUDPListenerAttributeResponse
@@ -5846,11 +5846,11 @@ namespace Ens20171110
        * @description - API call frequency: 100 calls per second.
        * - Per-user call frequency: 10 calls per second.
        *
-       * @param request SetLoadBalancerHTTPListenerAttributeRequest
+       * @param tmpReq SetLoadBalancerHTTPListenerAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return SetLoadBalancerHTTPListenerAttributeResponse
        */
-      Models::SetLoadBalancerHTTPListenerAttributeResponse setLoadBalancerHTTPListenerAttributeWithOptions(const Models::SetLoadBalancerHTTPListenerAttributeRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::SetLoadBalancerHTTPListenerAttributeResponse setLoadBalancerHTTPListenerAttributeWithOptions(const Models::SetLoadBalancerHTTPListenerAttributeRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
        * @summary Modifies the configuration of an HTTP listener.
@@ -5869,11 +5869,11 @@ namespace Ens20171110
        * @description - API rate limit: 100 calls per second.
        * - Rate limit per user: 10 calls per second.
        *
-       * @param request SetLoadBalancerHTTPSListenerAttributeRequest
+       * @param tmpReq SetLoadBalancerHTTPSListenerAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return SetLoadBalancerHTTPSListenerAttributeResponse
        */
-      Models::SetLoadBalancerHTTPSListenerAttributeResponse setLoadBalancerHTTPSListenerAttributeWithOptions(const Models::SetLoadBalancerHTTPSListenerAttributeRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::SetLoadBalancerHTTPSListenerAttributeResponse setLoadBalancerHTTPSListenerAttributeWithOptions(const Models::SetLoadBalancerHTTPSListenerAttributeRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
        * @summary Modifies the configurations of an HTTPS listener.
@@ -5915,11 +5915,11 @@ namespace Ens20171110
        * @description - API rate limit: 100 calls per second.
        * - Rate limit per user: 10 calls per second.
        *
-       * @param request SetLoadBalancerTCPListenerAttributeRequest
+       * @param tmpReq SetLoadBalancerTCPListenerAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return SetLoadBalancerTCPListenerAttributeResponse
        */
-      Models::SetLoadBalancerTCPListenerAttributeResponse setLoadBalancerTCPListenerAttributeWithOptions(const Models::SetLoadBalancerTCPListenerAttributeRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::SetLoadBalancerTCPListenerAttributeResponse setLoadBalancerTCPListenerAttributeWithOptions(const Models::SetLoadBalancerTCPListenerAttributeRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
        * @summary Modifies the configurations of a TCP listener.
@@ -5938,11 +5938,11 @@ namespace Ens20171110
        * @description - API call rate: 100 calls per second.
        * - Call rate per user: 10 calls per second.
        *
-       * @param request SetLoadBalancerUDPListenerAttributeRequest
+       * @param tmpReq SetLoadBalancerUDPListenerAttributeRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return SetLoadBalancerUDPListenerAttributeResponse
        */
-      Models::SetLoadBalancerUDPListenerAttributeResponse setLoadBalancerUDPListenerAttributeWithOptions(const Models::SetLoadBalancerUDPListenerAttributeRequest &request, const Darabonba::RuntimeOptions &runtime);
+      Models::SetLoadBalancerUDPListenerAttributeResponse setLoadBalancerUDPListenerAttributeWithOptions(const Models::SetLoadBalancerUDPListenerAttributeRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
        * @summary Modifies the configuration of a UDP listener.
