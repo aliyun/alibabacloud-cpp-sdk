@@ -45,7 +45,6 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
-        DARABONBA_PTR_TO_JSON(CallSummary, callSummary_);
         DARABONBA_PTR_TO_JSON(FeedbackInfo, feedbackInfo_);
         DARABONBA_PTR_TO_JSON(GmtCreate, gmtCreate_);
         DARABONBA_PTR_TO_JSON(NoIntentionReason, noIntentionReason_);
@@ -56,7 +55,6 @@ namespace Models
         DARABONBA_PTR_TO_JSON(StatusBefore, statusBefore_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
-        DARABONBA_PTR_FROM_JSON(CallSummary, callSummary_);
         DARABONBA_PTR_FROM_JSON(FeedbackInfo, feedbackInfo_);
         DARABONBA_PTR_FROM_JSON(GmtCreate, gmtCreate_);
         DARABONBA_PTR_FROM_JSON(NoIntentionReason, noIntentionReason_);
@@ -77,16 +75,9 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->callSummary_ == nullptr
-        && this->feedbackInfo_ == nullptr && this->gmtCreate_ == nullptr && this->noIntentionReason_ == nullptr && this->operatorEmpId_ == nullptr && this->operatorName_ == nullptr
-        && this->recordType_ == nullptr && this->statusAfter_ == nullptr && this->statusBefore_ == nullptr; };
-      // callSummary Field Functions 
-      bool hasCallSummary() const { return this->callSummary_ != nullptr;};
-      void deleteCallSummary() { this->callSummary_ = nullptr;};
-      inline string getCallSummary() const { DARABONBA_PTR_GET_DEFAULT(callSummary_, "") };
-      inline Data& setCallSummary(string callSummary) { DARABONBA_PTR_SET_VALUE(callSummary_, callSummary) };
-
-
+      virtual bool empty() const override { return this->feedbackInfo_ == nullptr
+        && this->gmtCreate_ == nullptr && this->noIntentionReason_ == nullptr && this->operatorEmpId_ == nullptr && this->operatorName_ == nullptr && this->recordType_ == nullptr
+        && this->statusAfter_ == nullptr && this->statusBefore_ == nullptr; };
       // feedbackInfo Field Functions 
       bool hasFeedbackInfo() const { return this->feedbackInfo_ != nullptr;};
       void deleteFeedbackInfo() { this->feedbackInfo_ = nullptr;};
@@ -144,25 +135,23 @@ namespace Models
 
 
     protected:
-      // The outbound call summary.
-      shared_ptr<string> callSummary_ {};
       // The feedback information.
       shared_ptr<string> feedbackInfo_ {};
       // The creation time.
       shared_ptr<string> gmtCreate_ {};
-      // The reason for no interest.
+      // The reason for no intention.
       shared_ptr<string> noIntentionReason_ {};
       // The operator.
-      // - If the operation is performed by the Alibaba Cloud account, the value is the UID of the Alibaba Cloud account.
+      // - If the operation is performed by the primary account, the value is the UID of the primary account.
       // - If the operation is performed by an employee account, the value is the UID of the employee account.
       shared_ptr<string> operatorEmpId_ {};
       // The name of the operator.
-      // - If the operation is performed by the Alibaba Cloud account, the value is the logon name of the Alibaba Cloud account.
+      // - If the operation is performed by the primary account, the value is the logon name of the primary account.
       // - If the operation is performed by an employee account, the value is the logon name of the employee account.
       shared_ptr<string> operatorName_ {};
       // The record type. Valid values:
-      // - create: Creation.
-      // - update: Update.
+      // - create: creation
+      // - update: update
       shared_ptr<string> recordType_ {};
       // The status after the change.
       shared_ptr<int32_t> statusAfter_ {};
@@ -225,7 +214,7 @@ namespace Models
 
 
   protected:
-    // The detailed access denial information returned when the RAM user lacks permissions.
+    // The details of the access denial when RAM permissions are insufficient.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code.
     shared_ptr<string> code_ {};

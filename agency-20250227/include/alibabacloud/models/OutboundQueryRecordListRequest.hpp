@@ -179,23 +179,25 @@ namespace Models
     shared_ptr<string> language_ {};
     // The lead name for fuzzy search.
     shared_ptr<string> leadName_ {};
-    // The page number. Pages start from 1.
+    // The page number, starting from 1.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNum_ {};
-    // The number of entries per page. Minimum value: 1. Maximum value: 100. Default value: 50.
+    // The number of entries per page. Valid values: 1 to 100. Default value: 50.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
     // The last four digits of the phone number.
     shared_ptr<string> phoneLast4_ {};
-    // The field used for sorting. Valid value: callStartTime.
+    // The field by which to sort. Valid value: callStartTime.
     shared_ptr<string> sortField_ {};
-    // The sort order. Valid values: asc, desc.
+    // The sort order. Valid values:
+    // - asc: Ascending order.
+    // - desc: Descending order.
     shared_ptr<string> sortOrder_ {};
-    // The UID of the partner whose records you want to view. This parameter takes effect only when called by a primary account and must be consistent with the partner to which the caller belongs. Otherwise, the query is performed based on the caller identity.
+    // The UID of the partner to view. This parameter takes effect only when called by a primary account and must match the partner to which the caller belongs. Otherwise, the query is performed based on the caller\"s own identity.
     shared_ptr<int64_t> viewPartnerUid_ {};
-    // The UID of the RAM user whose records you want to view. This parameter takes effect only when called by a RAM user and must be consistent with the caller. Otherwise, the query is performed based on the caller identity.
+    // The UID of the RAM user to view. This parameter takes effect only when called by a RAM user and must match the caller\"s own UID. Otherwise, the query is performed based on the caller\"s own identity.
     shared_ptr<int64_t> viewRamUid_ {};
   };
 

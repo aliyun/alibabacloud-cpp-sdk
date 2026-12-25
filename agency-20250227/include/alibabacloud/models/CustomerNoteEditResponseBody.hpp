@@ -84,15 +84,15 @@ namespace Models
 
 
   protected:
-    // The details about the access denial. This parameter is returned by the POP API operation when the RAM user does not have the required permissions.
+    // The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.
     shared_ptr<string> accessDeniedDetail_ {};
     // The status code.
     shared_ptr<string> code_ {};
-    // The HTTP status code returned by the POP API operation.
+    // The HTTP status code returned by the POP API.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The message returned by the API operation.
+    // The message returned by the API.
     shared_ptr<string> message_ {};
-    // The message. This parameter is the same as Message.
+    // The message.
     shared_ptr<string> msg_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};

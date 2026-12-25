@@ -66,17 +66,17 @@ namespace Models
 
 
   protected:
-    // The page number, starting from 1.
+    // The page number. Pages start from 1.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageNo_ {};
-    // The number of entries per page. Maximum value: 100.
+    // The number of entries to return on each page. Maximum value: 100.
     // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
-    // The company name of the secondary partner.
+    // The company name of the sub-partner.
     shared_ptr<string> subPartnerCompanyName_ {};
-    // The PID of the secondary partner.
+    // The PID of the sub-partner.
     shared_ptr<string> subPartnerPid_ {};
   };
 

@@ -110,15 +110,15 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> ossBucketName_ {};
-    // The endpoint of the OSS bucket used for file sharing.
+    // The endpoint of the Object Storage Service (OSS) bucket for file sharing.
     // 
     // This parameter is required.
     shared_ptr<string> ossEndpoint_ {};
-    // The region where the current OSS bucket is located.
+    // The region of the current OSS bucket.
     // 
     // This parameter is required.
     shared_ptr<string> ossRegion_ {};
-    // The STS token used to upload files to OSS.
+    // The Security Token Service (STS) token used to upload files to OSS.
     // 
     // This parameter is required.
     shared_ptr<string> ossSecurityToken_ {};

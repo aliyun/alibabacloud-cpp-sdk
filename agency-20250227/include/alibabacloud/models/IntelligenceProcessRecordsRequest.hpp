@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The ID of the lead group.
+    // The intelligence group ID.
     shared_ptr<int64_t> groupId_ {};
   };
 

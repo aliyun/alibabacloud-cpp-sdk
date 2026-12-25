@@ -274,7 +274,10 @@ namespace Models
       protected:
         // The association time. The value is a millisecond timestamp.
         shared_ptr<int64_t> associationTime_ {};
-        // The account association type. Valid values: 1 (cloud association) and 2 (MaaS association). For customers with both associations, two rows with the same UID may be returned.
+        // The account association type. Valid values:
+        // - 1: Cloud association.
+        // - 2: MaaS association.
+        // For customers with both associations, two rows with the same UID may be returned.
         shared_ptr<int32_t> businessRelationType_ {};
         // The cash balance of the account. The value is a string with two decimal places.
         shared_ptr<string> cashBalance_ {};
@@ -285,7 +288,7 @@ namespace Models
         // The customer classification. This is mainly used to determine partner performance and commission calculations. Valid values:
         // - 1: Domestic channel.
         // - 2: Partner customer.
-        // - 3: Customer associated after public pool open report.
+        // - 3: Customer associated after public pool open reporting.
         // - 4: International customer.
         // - 5: Domestic direct sales.
         // - 6: Telesales.
@@ -298,25 +301,32 @@ namespace Models
         // - 1: Domestic agency.
         // - 2: Domestic payment on behalf.
         shared_ptr<int32_t> customerRebateType_ {};
-        // The accounts of the follow-up staff. Multiple accounts are separated by commas.
+        // The accounts of the staff members who follow up with the customer. Multiple accounts are separated by commas.
         shared_ptr<string> followUpAccountNames_ {};
-        // The global consumption tag, such as top customer, key customer, mid-tier customer, or other customer. This parameter is empty for non-cloud associations.
+        // The global consumption tag. Valid values: top customer, key customer, mid-tier customer, and other customer. This parameter is empty for non-cloud associations.
         shared_ptr<string> globalConsumptionTag_ {};
         // Specifies whether the customer is a new customer. Valid values:
         // - 0: Not a new customer.
         // - 1: New customer.
         shared_ptr<int32_t> isNewCustomer_ {};
-        // The MaaS consumption tag, such as MaaS key customer or MaaS other customer. This parameter has a value only for MaaS associations.
+        // The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter has a value only for MaaS associations.
         shared_ptr<string> maasConsumptionTag_ {};
-        // The pool type. Valid values: 1 (dynamic pool: occupies a job personnel pool quota. If the consumption reaches the target within 30 days after you associate the customer, the customer is transferred to the locked pool and the quota is released) and 2 (locked pool: has no quota limit. If the consumption fails to reach the target for 60 consecutive days, Automatic deactivation is triggered to dissociate the customer).
+        // The pool type. Valid values:
+        // - 1: Dynamic pool. Occupies a quota slot for the job. If the consumption target is met within 30 days after the partner and the customer associate, the customer is transferred to the locked pool and the quota slot is released.
+        // - 2: Locked pool. Has no quota limit. If the consumption target is not met for 60 consecutive days, the system will dissociate the customer through Automatic deactivation.
         shared_ptr<int32_t> maasLibraryType_ {};
-        // The payment notification status. Valid values: 0 (not pushed), 1 (pending), 2 (in effect), and 3 (voided). This parameter is empty for MaaS associations.
+        // The payment-on-behalf notification status. Valid values:
+        // - 0: Not pushed.
+        // - 1: Pending to take effect.
+        // - 2: In effect.
+        // - 3: Voided.
+        // This parameter is empty for MaaS associations.
         shared_ptr<int32_t> paymentNotificationStatus_ {};
         // The pending invoice amount. The value is a string with two decimal places.
         shared_ptr<string> pendingInvoiceAmount_ {};
         // The planned release time. The value is a millisecond timestamp.
         shared_ptr<int64_t> planReleaseDate_ {};
-        // The planned release reason. Valid values:
+        // The reason for the planned release. Valid values:
         // - 2: No consumption for 60 days.
         // - 3: No consumption in the last 12 months.
         // - 4: No consumption for 90 days.
@@ -328,14 +338,14 @@ namespace Models
         shared_ptr<int32_t> planReleaseReason_ {};
         // The consumption amount in the previous month. The value is a string with two decimal places. This parameter is empty for non-cloud associations.
         shared_ptr<string> previousMonthConsumptionAmount_ {};
-        // The real-name authentication name.
+        // The real name used for identity verification.
         shared_ptr<string> realName_ {};
         // The report type. Valid values:
         // - 1: Purely new.
         // - 2: Public pool without consumption.
         // - 3: Opportunity report.
         // - 4: Public pool with consumption.
-        // For MaaS associations, the valid values are:
+        // For MaaS associations, valid values are:
         // - 1: Purely new.
         // - 2: Existing account customer.
         shared_ptr<int32_t> reportType_ {};
@@ -448,7 +458,7 @@ namespace Models
 
 
   protected:
-    // The details of the RAM access denial.
+    // The details of the RAM permission denial.
     shared_ptr<string> accessDeniedDetail_ {};
     // The result code.
     shared_ptr<string> code_ {};

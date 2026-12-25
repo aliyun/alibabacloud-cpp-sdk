@@ -108,7 +108,7 @@ namespace Models
 
 
       protected:
-        // The push status of the file to OSS. Valid values: Initialized, Processing, Succeeded, Failed.
+        // The push status of the OSS file. Valid values: Initialized, Processing, Succeeded, and Failed.
         shared_ptr<string> bucketSyncStatus_ {};
         // The name of the policy.
         shared_ptr<string> commissionPolicyName_ {};

@@ -172,29 +172,29 @@ namespace Models
 
 
     protected:
-      // The detailed registered address.
+      // The detailed address where the sub-partner is registered.
       shared_ptr<string> address_ {};
-      // The agreement status code.
+      // The code of the agreement status.
       shared_ptr<string> agreementStatus_ {};
       // The description of the agreement status.
       shared_ptr<string> agreementStatusDesc_ {};
-      // The city of the registered address.
+      // The city where the sub-partner is registered.
       shared_ptr<string> city_ {};
-      // The name of the secondary distributor.
+      // The name of the sub-partner.
       shared_ptr<string> companyName_ {};
       // The name of the contact.
       shared_ptr<string> contact_ {};
-      // The district or county of the registered address.
+      // The district where the sub-partner is registered.
       shared_ptr<string> district_ {};
-      // The time when the secondary distributor first joined.
+      // The time when the sub-partner was initially onboarded.
       shared_ptr<string> joinTime_ {};
-      // The name of the primary account of the secondary distributor.
+      // The name of the main account of the sub-partner.
       shared_ptr<string> masterAccount_ {};
-      // The UID of the primary account of the secondary distributor.
+      // The UID of the main account of the sub-partner.
       shared_ptr<string> masterUid_ {};
-      // The PID of the secondary distributor.
+      // The PID of the sub-partner.
       shared_ptr<string> pid_ {};
-      // The province of the registered address.
+      // The province where the sub-partner is registered.
       shared_ptr<string> province_ {};
     };
 
@@ -253,21 +253,21 @@ namespace Models
 
 
   protected:
-    // The message returned.
+    // The returned message.
     shared_ptr<string> message_ {};
     // The current page number.
     shared_ptr<string> pageNo_ {};
-    // The number of secondary distributors returned per page. Maximum value: 100.
+    // The number of sub-partners returned on each page. Maximum value: 100.
     // 
     // This parameter is required.
     shared_ptr<string> pageSize_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // The list of secondary distributors.
+    // The list of sub-partners.
     shared_ptr<vector<GetSubPartnerListResponseBody::SubPartnerList>> subPartnerList_ {};
     // Indicates whether the call was successful.
     shared_ptr<bool> success_ {};
-    // The total number of entries that match the query conditions.
+    // The total number of entries that meet the query conditions.
     shared_ptr<int32_t> total_ {};
   };
 

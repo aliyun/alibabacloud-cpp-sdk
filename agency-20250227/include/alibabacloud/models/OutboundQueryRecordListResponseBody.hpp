@@ -139,8 +139,6 @@ namespace Models
       class DataItem : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const DataItem& obj) { 
-          DARABONBA_PTR_TO_JSON(AsrText, asrText_);
-          DARABONBA_PTR_TO_JSON(AsrTextShow, asrTextShow_);
           DARABONBA_PTR_TO_JSON(CallDuration, callDuration_);
           DARABONBA_PTR_TO_JSON(CallEndTime, callEndTime_);
           DARABONBA_PTR_TO_JSON(CallStartTime, callStartTime_);
@@ -154,15 +152,9 @@ namespace Models
           DARABONBA_PTR_TO_JSON(CustomerName, customerName_);
           DARABONBA_PTR_TO_JSON(CustomerUid, customerUid_);
           DARABONBA_PTR_TO_JSON(GmtCreate, gmtCreate_);
-          DARABONBA_PTR_TO_JSON(HasAsrText, hasAsrText_);
-          DARABONBA_PTR_TO_JSON(HasRecording, hasRecording_);
           DARABONBA_PTR_TO_JSON(LeadName, leadName_);
-          DARABONBA_PTR_TO_JSON(RecordingUrl, recordingUrl_);
-          DARABONBA_PTR_TO_JSON(Summary, summary_);
         };
         friend void from_json(const Darabonba::Json& j, DataItem& obj) { 
-          DARABONBA_PTR_FROM_JSON(AsrText, asrText_);
-          DARABONBA_PTR_FROM_JSON(AsrTextShow, asrTextShow_);
           DARABONBA_PTR_FROM_JSON(CallDuration, callDuration_);
           DARABONBA_PTR_FROM_JSON(CallEndTime, callEndTime_);
           DARABONBA_PTR_FROM_JSON(CallStartTime, callStartTime_);
@@ -176,11 +168,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(CustomerName, customerName_);
           DARABONBA_PTR_FROM_JSON(CustomerUid, customerUid_);
           DARABONBA_PTR_FROM_JSON(GmtCreate, gmtCreate_);
-          DARABONBA_PTR_FROM_JSON(HasAsrText, hasAsrText_);
-          DARABONBA_PTR_FROM_JSON(HasRecording, hasRecording_);
           DARABONBA_PTR_FROM_JSON(LeadName, leadName_);
-          DARABONBA_PTR_FROM_JSON(RecordingUrl, recordingUrl_);
-          DARABONBA_PTR_FROM_JSON(Summary, summary_);
         };
         DataItem() = default ;
         DataItem(const DataItem &) = default ;
@@ -193,25 +181,10 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->asrText_ == nullptr
-        && this->asrTextShow_ == nullptr && this->callDuration_ == nullptr && this->callEndTime_ == nullptr && this->callStartTime_ == nullptr && this->callStatus_ == nullptr
-        && this->callStatusName_ == nullptr && this->callerName_ == nullptr && this->contactName_ == nullptr && this->contactPhone_ == nullptr && this->ctiId_ == nullptr
-        && this->customerAccountName_ == nullptr && this->customerName_ == nullptr && this->customerUid_ == nullptr && this->gmtCreate_ == nullptr && this->hasAsrText_ == nullptr
-        && this->hasRecording_ == nullptr && this->leadName_ == nullptr && this->recordingUrl_ == nullptr && this->summary_ == nullptr; };
-        // asrText Field Functions 
-        bool hasAsrText() const { return this->asrText_ != nullptr;};
-        void deleteAsrText() { this->asrText_ = nullptr;};
-        inline string getAsrText() const { DARABONBA_PTR_GET_DEFAULT(asrText_, "") };
-        inline DataItem& setAsrText(string asrText) { DARABONBA_PTR_SET_VALUE(asrText_, asrText) };
-
-
-        // asrTextShow Field Functions 
-        bool hasAsrTextShow() const { return this->asrTextShow_ != nullptr;};
-        void deleteAsrTextShow() { this->asrTextShow_ = nullptr;};
-        inline string getAsrTextShow() const { DARABONBA_PTR_GET_DEFAULT(asrTextShow_, "") };
-        inline DataItem& setAsrTextShow(string asrTextShow) { DARABONBA_PTR_SET_VALUE(asrTextShow_, asrTextShow) };
-
-
+        virtual bool empty() const override { return this->callDuration_ == nullptr
+        && this->callEndTime_ == nullptr && this->callStartTime_ == nullptr && this->callStatus_ == nullptr && this->callStatusName_ == nullptr && this->callerName_ == nullptr
+        && this->contactName_ == nullptr && this->contactPhone_ == nullptr && this->ctiId_ == nullptr && this->customerAccountName_ == nullptr && this->customerName_ == nullptr
+        && this->customerUid_ == nullptr && this->gmtCreate_ == nullptr && this->leadName_ == nullptr; };
         // callDuration Field Functions 
         bool hasCallDuration() const { return this->callDuration_ != nullptr;};
         void deleteCallDuration() { this->callDuration_ = nullptr;};
@@ -303,20 +276,6 @@ namespace Models
         inline DataItem& setGmtCreate(string gmtCreate) { DARABONBA_PTR_SET_VALUE(gmtCreate_, gmtCreate) };
 
 
-        // hasAsrText Field Functions 
-        bool hasHasAsrText() const { return this->hasAsrText_ != nullptr;};
-        void deleteHasAsrText() { this->hasAsrText_ = nullptr;};
-        inline bool getHasAsrText() const { DARABONBA_PTR_GET_DEFAULT(hasAsrText_, false) };
-        inline DataItem& setHasAsrText(bool hasAsrText) { DARABONBA_PTR_SET_VALUE(hasAsrText_, hasAsrText) };
-
-
-        // hasRecording Field Functions 
-        bool hasHasRecording() const { return this->hasRecording_ != nullptr;};
-        void deleteHasRecording() { this->hasRecording_ = nullptr;};
-        inline bool getHasRecording() const { DARABONBA_PTR_GET_DEFAULT(hasRecording_, false) };
-        inline DataItem& setHasRecording(bool hasRecording) { DARABONBA_PTR_SET_VALUE(hasRecording_, hasRecording) };
-
-
         // leadName Field Functions 
         bool hasLeadName() const { return this->leadName_ != nullptr;};
         void deleteLeadName() { this->leadName_ = nullptr;};
@@ -324,25 +283,7 @@ namespace Models
         inline DataItem& setLeadName(string leadName) { DARABONBA_PTR_SET_VALUE(leadName_, leadName) };
 
 
-        // recordingUrl Field Functions 
-        bool hasRecordingUrl() const { return this->recordingUrl_ != nullptr;};
-        void deleteRecordingUrl() { this->recordingUrl_ = nullptr;};
-        inline string getRecordingUrl() const { DARABONBA_PTR_GET_DEFAULT(recordingUrl_, "") };
-        inline DataItem& setRecordingUrl(string recordingUrl) { DARABONBA_PTR_SET_VALUE(recordingUrl_, recordingUrl) };
-
-
-        // summary Field Functions 
-        bool hasSummary() const { return this->summary_ != nullptr;};
-        void deleteSummary() { this->summary_ = nullptr;};
-        inline string getSummary() const { DARABONBA_PTR_GET_DEFAULT(summary_, "") };
-        inline DataItem& setSummary(string summary) { DARABONBA_PTR_SET_VALUE(summary_, summary) };
-
-
       protected:
-        // The content of the ASR transcript.
-        shared_ptr<string> asrText_ {};
-        // The display content of the ASR transcript. It is a JSON array string concatenated sentence by sentence according to the speaker, such as ["Partner: xxx", "Customer: yyy"].
-        shared_ptr<string> asrTextShow_ {};
         // The duration of the call, in seconds.
         shared_ptr<int64_t> callDuration_ {};
         // The end time of the call. Format: yyyy-MM-dd HH:mm:ss.
@@ -362,30 +303,22 @@ namespace Models
         shared_ptr<string> callStatusName_ {};
         // The name of the caller.
         shared_ptr<string> callerName_ {};
-        // The name of the contact. The name is masked by retaining the first character and replacing the remaining characters with asterisks (*).
+        // The name of the contact. The name is desensitized by retaining the first character and replacing the remaining characters with asterisks (*).
         shared_ptr<string> contactName_ {};
-        // The contact phone number. The phone number is masked by retaining only the last four digits.
+        // The contact phone number. The number is desensitized by retaining only the last four digits.
         shared_ptr<string> contactPhone_ {};
         // The unique identifier of the CTI call.
         shared_ptr<string> ctiId_ {};
-        // The name of the customer account. The name is masked by retaining only the last four characters.
+        // The name of the customer account. The name is desensitized by retaining only the last four characters.
         shared_ptr<string> customerAccountName_ {};
         // The name of the customer.
         shared_ptr<string> customerName_ {};
-        // The UID of the customer. The UID is masked by retaining only the last four digits.
+        // The UID of the customer. The UID is desensitized by retaining only the last four digits.
         shared_ptr<string> customerUid_ {};
         // The time when the record was created. Format: yyyy-MM-dd HH:mm:ss.
         shared_ptr<string> gmtCreate_ {};
-        // Indicates whether an ASR transcript is available.
-        shared_ptr<bool> hasAsrText_ {};
-        // Indicates whether a recording is available.
-        shared_ptr<bool> hasRecording_ {};
         // The name of the lead.
         shared_ptr<string> leadName_ {};
-        // The signed URL for recording playback. The URL is valid for 2 hours.
-        shared_ptr<string> recordingUrl_ {};
-        // The summary of the call.
-        shared_ptr<string> summary_ {};
       };
 
       virtual bool empty() const override { return this->accessDeniedDetail_ == nullptr
@@ -473,13 +406,13 @@ namespace Models
 
 
     protected:
-      // The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
+      // The detailed information about access denial returned in the POP API response when the RAM user lacks permissions.
       shared_ptr<string> accessDeniedDetail_ {};
       // The return code. A value of 200 indicates success.
       shared_ptr<string> code_ {};
       // The list of outbound call records.
       shared_ptr<vector<Data::DataItem>> data_ {};
-      // The HTTP status code used in the response of the POP API.
+      // The HTTP status code used in the POP API response.
       shared_ptr<int32_t> httpStatusCode_ {};
       // The message. This is a compatibility field.
       shared_ptr<string> message_ {};
@@ -552,13 +485,13 @@ namespace Models
 
 
   protected:
-    // The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
+    // The detailed information about access denial returned in the POP API response when the RAM user lacks permissions.
     shared_ptr<string> accessDeniedDetail_ {};
     // The return code. A value of 200 indicates success.
     shared_ptr<string> code_ {};
-    // The paginated result of outbound call records.
+    // The paginated results of outbound call records.
     shared_ptr<OutboundQueryRecordListResponseBody::Data> data_ {};
-    // The HTTP status code used in the response of the POP API.
+    // The HTTP status code used in the POP API response.
     shared_ptr<int32_t> httpStatusCode_ {};
     // The message. This is a compatibility field.
     shared_ptr<string> message_ {};

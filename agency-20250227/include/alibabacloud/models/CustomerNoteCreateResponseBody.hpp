@@ -102,9 +102,9 @@ namespace Models
     shared_ptr<int64_t> data_ {};
     // The HTTP status code returned by the POP API.
     shared_ptr<int32_t> httpStatusCode_ {};
-    // The message returned for the request.
+    // The message returned in the response.
     shared_ptr<string> message_ {};
-    // The message. Same as Message.
+    // The message.
     shared_ptr<string> msg_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

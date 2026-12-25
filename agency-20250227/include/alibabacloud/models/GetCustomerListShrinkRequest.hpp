@@ -236,30 +236,30 @@ namespace Models
     // The customer classification. This is mainly used to determine partner performance and commission calculations. Valid values:
     // - 1: Domestic channel.
     // - 2: Partner customer.
-    // - 3: Customer associated after public pool open report.
+    // - 3: Customer associated after public pool open reporting.
     // - 4: International customer.
     // - 5: Domestic direct sales.
     // - 6: Telesales.
     // - 7: Other.
     // - 8: Public pool.
     shared_ptr<string> customerClassification_ {};
-    // The account ID of the customer.
+    // The account ID, which is the customer UID.
     shared_ptr<int64_t> customerPk_ {};
     // The transaction mode. Valid values:
     // - 1: Domestic agency.
     // - 2: Domestic payment on behalf.
     shared_ptr<int32_t> customerRebateType_ {};
-    // The global consumption tags. Multiple values are supported. Pass the Chinese tags. Valid values: 头部客户, 重点客户, 腰部客户, and 其他客户.
+    // The global consumption tags. Multiple values are supported. Pass the Chinese tags: 头部客户, 重点客户, 腰部客户, or 其他客户.
     shared_ptr<string> globalConsumptionTagShrink_ {};
     // Specifies whether the customer is a new customer. Valid values:
     // - 0: Not a new customer.
     // - 1: New customer.
     shared_ptr<int32_t> isNewCustomer_ {};
-    // The MaaS consumption tags. Multiple values are supported. Pass the Chinese tags. Valid values: MaaS重点 and MaaS其他.
+    // The MaaS consumption tags. Multiple values are supported. Pass the Chinese tags: MaaS重点 or MaaS其他.
     shared_ptr<string> maasConsumptionTagShrink_ {};
-    // The library to which you associate the MaaS customer. Valid values:
+    // The library to which the MaaS association belongs. Valid values:
     // - 1: Dynamic library. Occupies a capacity slot for job personnel. If the consumption reaches the standard within 30 days after you associate the customer, the customer is transferred to the locked library and the capacity slot is released.
-    // - 2: Locked library. Has no capacity limit. If the consumption fails to reach the standard for 60 consecutive days, the customer is automatically dissociated.
+    // - 2: Locked library. Has no capacity limit. If the consumption fails to reach the standard for 60 consecutive days, the association is automatically dissociated.
     shared_ptr<int32_t> maasLibraryType_ {};
     // The page number. Pages start from 1. Default value: 1.
     // 
@@ -281,7 +281,7 @@ namespace Models
     shared_ptr<int64_t> planReleaseDateEnd_ {};
     // The start time of the planned release. The value is a millisecond timestamp and cannot be later than the end time.
     shared_ptr<int64_t> planReleaseDateStart_ {};
-    // The planned release reason. Valid values:
+    // The reason for the planned release. Valid values:
     // - 2: No consumption for 60 days.
     // - 3: No consumption in the last 12 months.
     // - 4: No consumption for 90 days.
@@ -291,14 +291,14 @@ namespace Models
     // - 10: MaaS association consumption did not reach the standard within 30 days.
     // - 11: MaaS association consumption did not reach the standard within 60 days.
     shared_ptr<int32_t> planReleaseReason_ {};
-    // The real-name authentication name.
+    // The real name used for identity verification.
     shared_ptr<string> realName_ {};
     // The report type. Valid values:
     // - 1: Purely new.
     // - 2: Public pool without consumption.
     // - 3: Opportunity report.
     // - 4: Public pool with consumption.
-    // For MaaS associations, the valid values are:
+    // For MaaS associations, valid values are:
     // - 1: Purely new.
     // - 2: Existing account customer.
     shared_ptr<int32_t> reportType_ {};

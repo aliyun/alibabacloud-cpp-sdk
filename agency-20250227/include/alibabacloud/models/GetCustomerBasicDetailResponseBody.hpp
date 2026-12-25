@@ -189,33 +189,33 @@ namespace Models
 
 
     protected:
-      // The association date. The value is a millisecond timestamp. This parameter has a value only for strong associations.
+      // The association date. The value is a millisecond timestamp and is returned only for strong associations.
       shared_ptr<int64_t> associationTime_ {};
       // The account association type. Valid values: 1: Cloud association. 2: MaaS association.
       shared_ptr<int32_t> businessRelationType_ {};
       // The logon name.
       shared_ptr<string> customerAccount_ {};
-      // The customer classification. Valid values: 1: Domestic channel. 2: Partner customer. 3: Associated customer after public pool open reporting. 4: International customer. 5: Domestic direct sales. 6: Telesales. 7: Other. 8: Public pool.
+      // The customer classification. Valid values: 1: Domestic channel. 2: Partner customer. 3: Customer associated after public pool open reporting. 4: International customer. 5: Domestic direct sales. 6: Telesales. 7: Other. 8: Public pool.
       shared_ptr<string> customerClassification_ {};
       // The account ID (customer UID).
       shared_ptr<int64_t> customerPk_ {};
-      // The transaction mode. Valid values: 1: Domestic agency. 2: Domestic payment delegation. This parameter has a value only for strong associations.
+      // The transaction mode. Valid values: 1: Domestic agency. 2: Domestic payment delegation. This parameter is returned only for strong associations.
       shared_ptr<int32_t> customerRebateType_ {};
       // The email address. This parameter is returned only when the association is strong and the account has a value.
       shared_ptr<string> email_ {};
-      // The global consumption tag. Valid values: Top customer, Key customer, Mid-tier customer, and Other customer. This parameter has a value only for cloud associations.
+      // The global consumption tag. Valid values: Top customer, Key customer, Mid-tier customer, and Other customer. This parameter is returned only for cloud associations.
       shared_ptr<string> globalConsumptionTag_ {};
-      // The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter has a value only for MaaS associations.
+      // The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter is returned only for MaaS associations.
       shared_ptr<string> maasConsumptionTag_ {};
-      // The payment delegation notification status. Valid values: 0: Not pushed. 1: Pending to take effect. 2: In effect. 3: Voided. This parameter has a value only for cloud associations.
+      // The payment delegation notification status. Valid values: 0: Not pushed. 1: Pending effectiveness. 2: Effective. 3: Voided. This parameter is returned only for cloud associations.
       shared_ptr<int32_t> paymentNotificationStatus_ {};
       // The secure phone number. This parameter is returned only when the association is strong and the account has a value.
       shared_ptr<string> phone_ {};
       // The real-name verification name.
       shared_ptr<string> realName_ {};
-      // The remark.
+      // The remark. This field is not exposed externally.
       shared_ptr<string> remark_ {};
-      // The report type. For cloud associations, valid values: 1: Purely new. 2: Public pool without consumption. 3: Opportunity report. 4: Public pool with consumption. For MaaS associations, valid values: 1: Purely new. 2: Existing account customer.
+      // The report type. Valid values for cloud association: 1: Purely new. 2: Public pool without consumption. 3: Opportunity report. 4: Public pool with consumption. Valid values for MaaS association: 1: Purely new. 2: Existing account customer.
       shared_ptr<int32_t> reportType_ {};
     };
 
