@@ -98,22 +98,23 @@ namespace Models
 
 
   protected:
-    // The error code that is returned if the request failed.
+    // The error code that is returned if the call fails.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned if the request failed.
+    // The error message that is returned if the call fails.
     shared_ptr<string> errorMessage_ {};
-    // The information about functions.
+    // A list of functions.
     shared_ptr<vector<DLFunction>> functionList_ {};
-    // The number of records per page.
+    // The number of entries per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The token that determines the start point of the next query.
+    // The token to use to retrieve the next page of results. This parameter is not returned if no more results are available.
     shared_ptr<string> nextToken_ {};
-    // The request ID. You can use the ID to query logs and troubleshoot issues.
+    // The request ID. Use it to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
     // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // - **true**: The request was successful.
+    // 
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

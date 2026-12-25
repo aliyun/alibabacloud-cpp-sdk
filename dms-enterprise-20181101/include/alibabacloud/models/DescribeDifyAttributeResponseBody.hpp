@@ -91,11 +91,21 @@ namespace Models
       friend void to_json(Darabonba::Json& j, const Root& obj) { 
         DARABONBA_PTR_TO_JSON(AppType, appType_);
         DARABONBA_PTR_TO_JSON(AppUuid, appUuid_);
+        DARABONBA_PTR_TO_JSON(BackupVSwitchId, backupVSwitchId_);
         DARABONBA_PTR_TO_JSON(BillingInstanceId, billingInstanceId_);
         DARABONBA_PTR_TO_JSON(ChargeType, chargeType_);
+        DARABONBA_PTR_TO_JSON(DbManageType, dbManageType_);
+        DARABONBA_PTR_TO_JSON(DbResourceId, dbResourceId_);
+        DARABONBA_PTR_TO_JSON(DbResourceName, dbResourceName_);
+        DARABONBA_PTR_TO_JSON(DbResourceSpec, dbResourceSpec_);
         DARABONBA_PTR_TO_JSON(DifyInstanceId, difyInstanceId_);
         DARABONBA_PTR_TO_JSON(DifyInstanceName, difyInstanceName_);
+        DARABONBA_PTR_TO_JSON(Edition, edition_);
         DARABONBA_PTR_TO_JSON(ExpireTime, expireTime_);
+        DARABONBA_PTR_TO_JSON(KvStoreResourceId, kvStoreResourceId_);
+        DARABONBA_PTR_TO_JSON(KvStoreResourceName, kvStoreResourceName_);
+        DARABONBA_PTR_TO_JSON(KvStoreResourceSpec, kvStoreResourceSpec_);
+        DARABONBA_PTR_TO_JSON(MajorVersion, majorVersion_);
         DARABONBA_PTR_TO_JSON(RegionId, regionId_);
         DARABONBA_PTR_TO_JSON(Replicas, replicas_);
         DARABONBA_PTR_TO_JSON(ResourceQuota, resourceQuota_);
@@ -103,6 +113,9 @@ namespace Models
         DARABONBA_PTR_TO_JSON(Status, status_);
         DARABONBA_PTR_TO_JSON(StorageType, storageType_);
         DARABONBA_PTR_TO_JSON(VSwitchId, vSwitchId_);
+        DARABONBA_PTR_TO_JSON(VectordbResourceId, vectordbResourceId_);
+        DARABONBA_PTR_TO_JSON(VectordbResourceName, vectordbResourceName_);
+        DARABONBA_PTR_TO_JSON(VectordbResourceSpec, vectordbResourceSpec_);
         DARABONBA_PTR_TO_JSON(VpcId, vpcId_);
         DARABONBA_PTR_TO_JSON(WorkspaceId, workspaceId_);
         DARABONBA_PTR_TO_JSON(ZoneId, zoneId_);
@@ -110,11 +123,21 @@ namespace Models
       friend void from_json(const Darabonba::Json& j, Root& obj) { 
         DARABONBA_PTR_FROM_JSON(AppType, appType_);
         DARABONBA_PTR_FROM_JSON(AppUuid, appUuid_);
+        DARABONBA_PTR_FROM_JSON(BackupVSwitchId, backupVSwitchId_);
         DARABONBA_PTR_FROM_JSON(BillingInstanceId, billingInstanceId_);
         DARABONBA_PTR_FROM_JSON(ChargeType, chargeType_);
+        DARABONBA_PTR_FROM_JSON(DbManageType, dbManageType_);
+        DARABONBA_PTR_FROM_JSON(DbResourceId, dbResourceId_);
+        DARABONBA_PTR_FROM_JSON(DbResourceName, dbResourceName_);
+        DARABONBA_PTR_FROM_JSON(DbResourceSpec, dbResourceSpec_);
         DARABONBA_PTR_FROM_JSON(DifyInstanceId, difyInstanceId_);
         DARABONBA_PTR_FROM_JSON(DifyInstanceName, difyInstanceName_);
+        DARABONBA_PTR_FROM_JSON(Edition, edition_);
         DARABONBA_PTR_FROM_JSON(ExpireTime, expireTime_);
+        DARABONBA_PTR_FROM_JSON(KvStoreResourceId, kvStoreResourceId_);
+        DARABONBA_PTR_FROM_JSON(KvStoreResourceName, kvStoreResourceName_);
+        DARABONBA_PTR_FROM_JSON(KvStoreResourceSpec, kvStoreResourceSpec_);
+        DARABONBA_PTR_FROM_JSON(MajorVersion, majorVersion_);
         DARABONBA_PTR_FROM_JSON(RegionId, regionId_);
         DARABONBA_PTR_FROM_JSON(Replicas, replicas_);
         DARABONBA_PTR_FROM_JSON(ResourceQuota, resourceQuota_);
@@ -122,6 +145,9 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(Status, status_);
         DARABONBA_PTR_FROM_JSON(StorageType, storageType_);
         DARABONBA_PTR_FROM_JSON(VSwitchId, vSwitchId_);
+        DARABONBA_PTR_FROM_JSON(VectordbResourceId, vectordbResourceId_);
+        DARABONBA_PTR_FROM_JSON(VectordbResourceName, vectordbResourceName_);
+        DARABONBA_PTR_FROM_JSON(VectordbResourceSpec, vectordbResourceSpec_);
         DARABONBA_PTR_FROM_JSON(VpcId, vpcId_);
         DARABONBA_PTR_FROM_JSON(WorkspaceId, workspaceId_);
         DARABONBA_PTR_FROM_JSON(ZoneId, zoneId_);
@@ -138,10 +164,12 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->appType_ == nullptr
-        && this->appUuid_ == nullptr && this->billingInstanceId_ == nullptr && this->chargeType_ == nullptr && this->difyInstanceId_ == nullptr && this->difyInstanceName_ == nullptr
-        && this->expireTime_ == nullptr && this->regionId_ == nullptr && this->replicas_ == nullptr && this->resourceQuota_ == nullptr && this->securityGroupId_ == nullptr
-        && this->status_ == nullptr && this->storageType_ == nullptr && this->vSwitchId_ == nullptr && this->vpcId_ == nullptr && this->workspaceId_ == nullptr
-        && this->zoneId_ == nullptr; };
+        && this->appUuid_ == nullptr && this->backupVSwitchId_ == nullptr && this->billingInstanceId_ == nullptr && this->chargeType_ == nullptr && this->dbManageType_ == nullptr
+        && this->dbResourceId_ == nullptr && this->dbResourceName_ == nullptr && this->dbResourceSpec_ == nullptr && this->difyInstanceId_ == nullptr && this->difyInstanceName_ == nullptr
+        && this->edition_ == nullptr && this->expireTime_ == nullptr && this->kvStoreResourceId_ == nullptr && this->kvStoreResourceName_ == nullptr && this->kvStoreResourceSpec_ == nullptr
+        && this->majorVersion_ == nullptr && this->regionId_ == nullptr && this->replicas_ == nullptr && this->resourceQuota_ == nullptr && this->securityGroupId_ == nullptr
+        && this->status_ == nullptr && this->storageType_ == nullptr && this->vSwitchId_ == nullptr && this->vectordbResourceId_ == nullptr && this->vectordbResourceName_ == nullptr
+        && this->vectordbResourceSpec_ == nullptr && this->vpcId_ == nullptr && this->workspaceId_ == nullptr && this->zoneId_ == nullptr; };
       // appType Field Functions 
       bool hasAppType() const { return this->appType_ != nullptr;};
       void deleteAppType() { this->appType_ = nullptr;};
@@ -154,6 +182,13 @@ namespace Models
       void deleteAppUuid() { this->appUuid_ = nullptr;};
       inline string getAppUuid() const { DARABONBA_PTR_GET_DEFAULT(appUuid_, "") };
       inline Root& setAppUuid(string appUuid) { DARABONBA_PTR_SET_VALUE(appUuid_, appUuid) };
+
+
+      // backupVSwitchId Field Functions 
+      bool hasBackupVSwitchId() const { return this->backupVSwitchId_ != nullptr;};
+      void deleteBackupVSwitchId() { this->backupVSwitchId_ = nullptr;};
+      inline string getBackupVSwitchId() const { DARABONBA_PTR_GET_DEFAULT(backupVSwitchId_, "") };
+      inline Root& setBackupVSwitchId(string backupVSwitchId) { DARABONBA_PTR_SET_VALUE(backupVSwitchId_, backupVSwitchId) };
 
 
       // billingInstanceId Field Functions 
@@ -170,6 +205,34 @@ namespace Models
       inline Root& setChargeType(string chargeType) { DARABONBA_PTR_SET_VALUE(chargeType_, chargeType) };
 
 
+      // dbManageType Field Functions 
+      bool hasDbManageType() const { return this->dbManageType_ != nullptr;};
+      void deleteDbManageType() { this->dbManageType_ = nullptr;};
+      inline string getDbManageType() const { DARABONBA_PTR_GET_DEFAULT(dbManageType_, "") };
+      inline Root& setDbManageType(string dbManageType) { DARABONBA_PTR_SET_VALUE(dbManageType_, dbManageType) };
+
+
+      // dbResourceId Field Functions 
+      bool hasDbResourceId() const { return this->dbResourceId_ != nullptr;};
+      void deleteDbResourceId() { this->dbResourceId_ = nullptr;};
+      inline int32_t getDbResourceId() const { DARABONBA_PTR_GET_DEFAULT(dbResourceId_, 0) };
+      inline Root& setDbResourceId(int32_t dbResourceId) { DARABONBA_PTR_SET_VALUE(dbResourceId_, dbResourceId) };
+
+
+      // dbResourceName Field Functions 
+      bool hasDbResourceName() const { return this->dbResourceName_ != nullptr;};
+      void deleteDbResourceName() { this->dbResourceName_ = nullptr;};
+      inline string getDbResourceName() const { DARABONBA_PTR_GET_DEFAULT(dbResourceName_, "") };
+      inline Root& setDbResourceName(string dbResourceName) { DARABONBA_PTR_SET_VALUE(dbResourceName_, dbResourceName) };
+
+
+      // dbResourceSpec Field Functions 
+      bool hasDbResourceSpec() const { return this->dbResourceSpec_ != nullptr;};
+      void deleteDbResourceSpec() { this->dbResourceSpec_ = nullptr;};
+      inline string getDbResourceSpec() const { DARABONBA_PTR_GET_DEFAULT(dbResourceSpec_, "") };
+      inline Root& setDbResourceSpec(string dbResourceSpec) { DARABONBA_PTR_SET_VALUE(dbResourceSpec_, dbResourceSpec) };
+
+
       // difyInstanceId Field Functions 
       bool hasDifyInstanceId() const { return this->difyInstanceId_ != nullptr;};
       void deleteDifyInstanceId() { this->difyInstanceId_ = nullptr;};
@@ -184,11 +247,46 @@ namespace Models
       inline Root& setDifyInstanceName(string difyInstanceName) { DARABONBA_PTR_SET_VALUE(difyInstanceName_, difyInstanceName) };
 
 
+      // edition Field Functions 
+      bool hasEdition() const { return this->edition_ != nullptr;};
+      void deleteEdition() { this->edition_ = nullptr;};
+      inline string getEdition() const { DARABONBA_PTR_GET_DEFAULT(edition_, "") };
+      inline Root& setEdition(string edition) { DARABONBA_PTR_SET_VALUE(edition_, edition) };
+
+
       // expireTime Field Functions 
       bool hasExpireTime() const { return this->expireTime_ != nullptr;};
       void deleteExpireTime() { this->expireTime_ = nullptr;};
       inline int64_t getExpireTime() const { DARABONBA_PTR_GET_DEFAULT(expireTime_, 0L) };
       inline Root& setExpireTime(int64_t expireTime) { DARABONBA_PTR_SET_VALUE(expireTime_, expireTime) };
+
+
+      // kvStoreResourceId Field Functions 
+      bool hasKvStoreResourceId() const { return this->kvStoreResourceId_ != nullptr;};
+      void deleteKvStoreResourceId() { this->kvStoreResourceId_ = nullptr;};
+      inline int32_t getKvStoreResourceId() const { DARABONBA_PTR_GET_DEFAULT(kvStoreResourceId_, 0) };
+      inline Root& setKvStoreResourceId(int32_t kvStoreResourceId) { DARABONBA_PTR_SET_VALUE(kvStoreResourceId_, kvStoreResourceId) };
+
+
+      // kvStoreResourceName Field Functions 
+      bool hasKvStoreResourceName() const { return this->kvStoreResourceName_ != nullptr;};
+      void deleteKvStoreResourceName() { this->kvStoreResourceName_ = nullptr;};
+      inline string getKvStoreResourceName() const { DARABONBA_PTR_GET_DEFAULT(kvStoreResourceName_, "") };
+      inline Root& setKvStoreResourceName(string kvStoreResourceName) { DARABONBA_PTR_SET_VALUE(kvStoreResourceName_, kvStoreResourceName) };
+
+
+      // kvStoreResourceSpec Field Functions 
+      bool hasKvStoreResourceSpec() const { return this->kvStoreResourceSpec_ != nullptr;};
+      void deleteKvStoreResourceSpec() { this->kvStoreResourceSpec_ = nullptr;};
+      inline string getKvStoreResourceSpec() const { DARABONBA_PTR_GET_DEFAULT(kvStoreResourceSpec_, "") };
+      inline Root& setKvStoreResourceSpec(string kvStoreResourceSpec) { DARABONBA_PTR_SET_VALUE(kvStoreResourceSpec_, kvStoreResourceSpec) };
+
+
+      // majorVersion Field Functions 
+      bool hasMajorVersion() const { return this->majorVersion_ != nullptr;};
+      void deleteMajorVersion() { this->majorVersion_ = nullptr;};
+      inline string getMajorVersion() const { DARABONBA_PTR_GET_DEFAULT(majorVersion_, "") };
+      inline Root& setMajorVersion(string majorVersion) { DARABONBA_PTR_SET_VALUE(majorVersion_, majorVersion) };
 
 
       // regionId Field Functions 
@@ -240,6 +338,27 @@ namespace Models
       inline Root& setVSwitchId(string vSwitchId) { DARABONBA_PTR_SET_VALUE(vSwitchId_, vSwitchId) };
 
 
+      // vectordbResourceId Field Functions 
+      bool hasVectordbResourceId() const { return this->vectordbResourceId_ != nullptr;};
+      void deleteVectordbResourceId() { this->vectordbResourceId_ = nullptr;};
+      inline int32_t getVectordbResourceId() const { DARABONBA_PTR_GET_DEFAULT(vectordbResourceId_, 0) };
+      inline Root& setVectordbResourceId(int32_t vectordbResourceId) { DARABONBA_PTR_SET_VALUE(vectordbResourceId_, vectordbResourceId) };
+
+
+      // vectordbResourceName Field Functions 
+      bool hasVectordbResourceName() const { return this->vectordbResourceName_ != nullptr;};
+      void deleteVectordbResourceName() { this->vectordbResourceName_ = nullptr;};
+      inline string getVectordbResourceName() const { DARABONBA_PTR_GET_DEFAULT(vectordbResourceName_, "") };
+      inline Root& setVectordbResourceName(string vectordbResourceName) { DARABONBA_PTR_SET_VALUE(vectordbResourceName_, vectordbResourceName) };
+
+
+      // vectordbResourceSpec Field Functions 
+      bool hasVectordbResourceSpec() const { return this->vectordbResourceSpec_ != nullptr;};
+      void deleteVectordbResourceSpec() { this->vectordbResourceSpec_ = nullptr;};
+      inline string getVectordbResourceSpec() const { DARABONBA_PTR_GET_DEFAULT(vectordbResourceSpec_, "") };
+      inline Root& setVectordbResourceSpec(string vectordbResourceSpec) { DARABONBA_PTR_SET_VALUE(vectordbResourceSpec_, vectordbResourceSpec) };
+
+
       // vpcId Field Functions 
       bool hasVpcId() const { return this->vpcId_ != nullptr;};
       void deleteVpcId() { this->vpcId_ = nullptr;};
@@ -264,11 +383,21 @@ namespace Models
     protected:
       shared_ptr<string> appType_ {};
       shared_ptr<string> appUuid_ {};
+      shared_ptr<string> backupVSwitchId_ {};
       shared_ptr<string> billingInstanceId_ {};
       shared_ptr<string> chargeType_ {};
+      shared_ptr<string> dbManageType_ {};
+      shared_ptr<int32_t> dbResourceId_ {};
+      shared_ptr<string> dbResourceName_ {};
+      shared_ptr<string> dbResourceSpec_ {};
       shared_ptr<string> difyInstanceId_ {};
       shared_ptr<string> difyInstanceName_ {};
+      shared_ptr<string> edition_ {};
       shared_ptr<int64_t> expireTime_ {};
+      shared_ptr<int32_t> kvStoreResourceId_ {};
+      shared_ptr<string> kvStoreResourceName_ {};
+      shared_ptr<string> kvStoreResourceSpec_ {};
+      shared_ptr<string> majorVersion_ {};
       shared_ptr<string> regionId_ {};
       shared_ptr<string> replicas_ {};
       shared_ptr<string> resourceQuota_ {};
@@ -276,6 +405,9 @@ namespace Models
       shared_ptr<string> status_ {};
       shared_ptr<string> storageType_ {};
       shared_ptr<string> vSwitchId_ {};
+      shared_ptr<int32_t> vectordbResourceId_ {};
+      shared_ptr<string> vectordbResourceName_ {};
+      shared_ptr<string> vectordbResourceSpec_ {};
       shared_ptr<string> vpcId_ {};
       shared_ptr<string> workspaceId_ {};
       shared_ptr<string> zoneId_ {};

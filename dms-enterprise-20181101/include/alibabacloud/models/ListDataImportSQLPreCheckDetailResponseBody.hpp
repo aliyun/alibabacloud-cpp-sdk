@@ -96,22 +96,20 @@ namespace Models
 
 
     protected:
-      // Indicates whether the precheck of the SQL statement was skipped. Valid values:
-      // 
-      // *   **true**
-      // *   **false**
+      // Indicates whether any pre-check SQL statements were skipped. Valid values:
+      // - **true**: Yes.
+      // - **false**: No.
       shared_ptr<bool> skip_ {};
-      // The SQL ID, which indicates the sequence number of the SQL statement. The number starts with 1.
+      // The SQL ID, which indicates the sequence number of the SQL statement. The value starts from 1.
       shared_ptr<int64_t> sqlId_ {};
-      // The type of the SQL statement, such as DELETE, UPDATE, or ALTER_TABLE.
+      // The SQL type. Examples: DELETE, UPDATE, and ALTER_TABLE.
       shared_ptr<string> sqlType_ {};
-      // The state of the ticket. Valid values:
-      // 
-      // *   **INIT**: The ticket was being initialized.
-      // *   **RUNNING**: The ticket was in progress.
-      // *   **SUCCESS**: The ticket was complete.
-      // *   **TIMEOUT**: The ticket was skipped due to timeout.
-      // *   **FAIL**: The ticket failed.
+      // The ticket status. Valid values:
+      // - **INIT**: Initialized.
+      // - **RUNNING**: Running.
+      // - **SUCCESS**: Completed.
+      // - **TIMEOUT**: Timed out and skipped.
+      // - **FAIL**: Failed.
       shared_ptr<string> statusCode_ {};
     };
 
@@ -162,20 +160,19 @@ namespace Models
 
 
   protected:
-    // The error code returned if the request failed.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request failed.
+    // The error message returned if the call failed.
     shared_ptr<string> errorMessage_ {};
-    // The precheck information of SQL statements.
+    // The list of pre-check SQL details.
     shared_ptr<vector<ListDataImportSQLPreCheckDetailResponseBody::PreCheckSQLDetailList>> preCheckSQLDetailList_ {};
-    // The request ID. You can use the ID to locate logs and troubleshoot issues.
+    // The request ID. You can use the request ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**
-    // *   **false**
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
-    // The number of SQL statements.
+    // The total number of SQL statements.
     shared_ptr<int64_t> totalCount_ {};
   };
 

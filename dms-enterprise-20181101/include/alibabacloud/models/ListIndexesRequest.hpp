@@ -59,13 +59,12 @@ namespace Models
   protected:
     // Specifies whether the table is a logical table.
     shared_ptr<bool> logic_ {};
-    // The ID of the table.
+    // The table ID.
     // 
     // This parameter is required.
     shared_ptr<string> tableId_ {};
-    // The ID of the tenant.
-    // 
-    // > To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
+    // The tenant ID.
+    // > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
   };
 

@@ -97,13 +97,12 @@ namespace Models
 
 
       protected:
-        // The type of the comparison. Valid values:
-        // 
-        // *   **CREATE_TABLE**: compares the created tables.
-        // *   **ALTER_TABLE**: compares the modified tables.
-        // *   **EQUAL_TABLE**: compares the identical tables.
-        // *   **PASS_TABLE**: compares the tables that are skipped during schema synchronization.
-        // *   **NOT_COMPARE**: does not compare tables.
+        // The comparison type. Valid values:
+        // - **CREATE_TABLE**: Create a table.
+        // - **ALTER_TABLE**: Modify a table.
+        // - **EQUAL_TABLE**: Identical tables.
+        // - **PASS_TABLE**: Skipped tables.
+        // - **NOT_COMPARE**: Tables to be analyzed.
         shared_ptr<string> compareType_ {};
         // The number of tables.
         shared_ptr<int64_t> count_ {};
@@ -185,9 +184,9 @@ namespace Models
 
 
     protected:
-      // The details of the analysis results.
+      // The list of analysis result details.
       shared_ptr<vector<StructSyncJobAnalyzeResult::ResultList>> resultList_ {};
-      // The statistics on the analysis results.
+      // The list of summary results.
       shared_ptr<vector<StructSyncJobAnalyzeResult::SummaryList>> summaryList_ {};
     };
 
@@ -235,9 +234,9 @@ namespace Models
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The analysis result of the schema synchronization task.
+    // The analysis results of the schema synchronization task.
     shared_ptr<GetStructSyncJobAnalyzeResultResponseBody::StructSyncJobAnalyzeResult> structSyncJobAnalyzeResult_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

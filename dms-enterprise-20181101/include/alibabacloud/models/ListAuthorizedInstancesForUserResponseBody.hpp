@@ -123,17 +123,16 @@ namespace Models
 
 
       protected:
-        // The type of object on which the operation is performed.
+        // The object type of the operation.
         shared_ptr<string> dsType_ {};
-        // The time when the permission expires.
+        // The expiration time of the permission.
         shared_ptr<string> expireDate_ {};
-        // If the permission source is a permission policy, the value of this parameter includes the policy name and the operations that are allowed for the user.
+        // If the permission source is a access policy, this field includes the name of the access policy and the operations that the user is allowed to perform.
         shared_ptr<string> message_ {};
-        // The type of the permission. Valid values:
-        // 
-        // *   **QUERY**: the query permission
-        // *   **EXPORT**: the data export permission
-        // *   **CORRECT**: the data change permission
+        // The permission type. Valid values:
+        // - **QUERY**: Query.
+        // - **EXPORT**: Export.
+        // - **CORRECT**: Change.
         shared_ptr<string> permType_ {};
       };
 
@@ -206,23 +205,23 @@ namespace Models
 
 
     protected:
-      // The database engine that the instance runs.
+      // The database type.
       shared_ptr<string> dbType_ {};
-      // The type of the environment to which the database instance belongs.
+      // The environment type of the instance.
       shared_ptr<string> envType_ {};
-      // The endpoint that is used to connect to the instance.
+      // The endpoint of the instance.
       shared_ptr<string> host_ {};
       // The alias of the instance.
       shared_ptr<string> instanceAlias_ {};
-      // The ID of the instance.
+      // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The details of permissions. The format of the permission details varies with the permission source. For example, if the permission source is a normal permission, the following parameters are returned.
+      // The permission details. The format of the permission details varies based on the permission source. The following example shows the permission details when the permission source is a regular permission.
       shared_ptr<Instances::PermissionDetail> permissionDetail_ {};
-      // The port number that is used to connect to the instance.
+      // The connection port of the instance.
       shared_ptr<string> port_ {};
-      // The user IDs.
+      // The user ID.
       shared_ptr<string> userId_ {};
-      // The user name.
+      // The username.
       shared_ptr<string> userName_ {};
     };
 
@@ -245,9 +244,9 @@ namespace Models
 
 
   protected:
-    // The list of instances on which the user has permissions.
+    // The list of instances that the user has permissions to access.
     shared_ptr<vector<ListAuthorizedInstancesForUserResponseBody::Instances>> instances_ {};
-    // The request ID. You can use the ID to query logs and troubleshoot issues.
+    // The request ID. You can use the request ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
   };
 

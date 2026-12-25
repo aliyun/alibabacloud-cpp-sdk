@@ -222,26 +222,56 @@ namespace Models
 
 
   protected:
+    // The creation time of the business knowledge. The format is yyyy-MM-dd HH:mm:ss.
     shared_ptr<string> assetCreatedGmt_ {};
+    // The business knowledge content of the table.
     shared_ptr<string> assetDescription_ {};
+    // The last modification time of the business knowledge. The format is yyyy-MM-dd HH:mm:ss.
     shared_ptr<string> assetModifiedGmt_ {};
+    // The database ID in DMS.
     shared_ptr<int32_t> dbId_ {};
+    // The database name.
     shared_ptr<string> dbName_ {};
+    // The database type. For example, mysql indicates MySQL.
     shared_ptr<string> dbType_ {};
+    // The table comment in the CREATE TABLE statement.
     shared_ptr<string> description_ {};
+    // The environment type of the instance.
     shared_ptr<string> envType_ {};
+    // The knowledge popularity level. A value of 0 indicates that no popularity score is available. Values from 1 to 5 indicate popularity levels from low to high.
     shared_ptr<int32_t> hotLevel_ {};
+    // The instance ID in DMS.
     shared_ptr<int32_t> instanceId_ {};
+    // The instance name.
     shared_ptr<string> instanceName_ {};
+    // The knowledge level. This parameter is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.
     shared_ptr<int32_t> level_ {};
+    // The knowledge status. Valid values:
+    // - to_completed: To be supplemented.
+    // - to_verify: To be verified.
+    // - verified: Verified.
+    // - verify_failed: Verification failed.
+    // - is_delete: Deleted.
+    // - unlocked: Unlocked.
+    // - locked: Locked.
     shared_ptr<string> levelType_ {};
+    // Specifies whether the table is a logical table. Valid values:
+    // - true: The table is a logical table.
+    // - false: The table is a physical table.
     shared_ptr<bool> logic_ {};
+    // The number of rows in the table.
     shared_ptr<int64_t> numRows_ {};
+    // The schema name of the database.
     shared_ptr<string> schemaName_ {};
+    // The storage capacity of the table. Unit: MB.
     shared_ptr<int64_t> size_ {};
+    // The summary of the business knowledge for the table.
     shared_ptr<string> summary_ {};
+    // The table ID in DMS.
     shared_ptr<int64_t> tableId_ {};
+    // The table name.
     shared_ptr<string> tableName_ {};
+    // The business title of the table.
     shared_ptr<string> title_ {};
   };
 

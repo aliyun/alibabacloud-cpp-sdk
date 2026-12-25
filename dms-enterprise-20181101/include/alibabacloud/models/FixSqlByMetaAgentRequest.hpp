@@ -75,17 +75,17 @@ namespace Models
 
 
   protected:
-    // The ID of the database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the ID.
+    // The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the database ID.
     // 
     // This parameter is required.
     shared_ptr<string> dbId_ {};
     // The error message.
     shared_ptr<string> error_ {};
-    // The name of the selected model. You can use only Qwen series models.
+    // The name of the selected model. Only Qwen series models are supported.
     shared_ptr<string> model_ {};
     // The remarks.
     shared_ptr<string> query_ {};
-    // The SQL statement that reports the error.
+    // The SQL statement that contains errors.
     // 
     // This parameter is required.
     shared_ptr<string> sql_ {};

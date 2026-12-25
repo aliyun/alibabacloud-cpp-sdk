@@ -57,15 +57,15 @@ namespace Models
 
 
   protected:
-    // The ticket ID. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to query the ticket ID.
+    // The ID of the ticket. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to query the value of this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> orderId_ {};
-    // The SQL ID. You can call the ListDataImportSQLPreCheckDetail operation to query the SQL ID.
+    // The SQL ID. You can call the [ListDataImportSQLPreCheckDetail](https://help.aliyun.com/document_detail/2249345.html) operation to query the value of this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> sqlId_ {};
-    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the value of this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

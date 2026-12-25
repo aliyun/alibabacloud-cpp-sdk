@@ -84,24 +84,23 @@ namespace Models
 
 
   protected:
-    // The endpoint that is used to connect to the database.
+    // The database endpoint.
     // 
     // This parameter is required.
     shared_ptr<string> host_ {};
-    // The port that is used to connect to the database.
+    // The database connection port.
     // 
     // This parameter is required.
     shared_ptr<int32_t> port_ {};
+    // The Alibaba Cloud account UID of the user who calls the API operation.
     shared_ptr<string> realLoginUserUid_ {};
     // The name of the database.
     // 
     // This parameter is required.
     shared_ptr<string> schemaName_ {};
-    // The system identifier (SID) of the database.
-    // 
-    // >  The SID uniquely identifies an Oracle database. After a database is created, a SID is generated for the database.
+    // The SID of the database. The SID is a unique identifier for an Oracle database. When a database is created, the system automatically assigns an initial ID.
     shared_ptr<string> sid_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the ID of the tenant.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

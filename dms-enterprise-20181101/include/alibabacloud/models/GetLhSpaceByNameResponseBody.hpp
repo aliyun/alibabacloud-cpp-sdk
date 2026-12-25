@@ -157,39 +157,35 @@ namespace Models
 
 
     protected:
-      // The ID of the user who creates the workspace.
+      // The user ID of the project workspace creator.
       shared_ptr<string> creatorId_ {};
-      // The description of the workspace.
+      // The description of the project workspace.
       shared_ptr<string> description_ {};
-      // The ID of the development database.
+      // The database ID of the development database.
       shared_ptr<int32_t> devDbId_ {};
-      // The type of the database. Valid values:
-      // 
-      // *   **14**: AnalyticDB for MySQL
-      // *   **18**: AnalyticDB for PostgreSQL
+      // The database type. Currently, only the following types are supported:
+      // - **14**: AnalyticDB for MySQL
+      // - **18**: AnalyticDB for PostgreSQL
       shared_ptr<string> dwDbType_ {};
-      // The ID of the workspace.
+      // The ID of the project workspace.
       shared_ptr<int64_t> id_ {};
-      // Indicates whether the workspace is deleted. Valid values:
-      // 
-      // *   **true**: The workspace is deleted.
-      // *   **false**: The workspace is not deleted.
+      // Indicates whether the project workspace is deleted. Valid values:
+      // - **true**: The project workspace is deleted.
+      // - **false**: The project workspace is not deleted.
       shared_ptr<bool> isDeleted_ {};
-      // The mode in which the workspace runs. Valid values:
-      // 
-      // *   **0**: basic mode
-      // *   **1**: standard mode
+      // The mode of the project workspace. Valid values:
+      // - **0**: simple mode
+      // - **1**: standard mode
       shared_ptr<int32_t> mode_ {};
-      // The ID of the production database.
+      // The database ID of the production database.
       shared_ptr<int32_t> prodDbId_ {};
-      // The configuration of the workspace. Valid values:
-      // 
-      // *   **skipManualRunCheck**: No security rule check is required in the trial run phase.
-      // *   **skipPublishApprove**: No approval is required for publishing and O\\&M.
+      // The project workspace configuration. The following configuration items are supported:
+      // - **skipManualRunCheck**: Skips security rule checks for trial runs.
+      // - **skipPublishApprove**: Skips approval for publishing and O&M operations.
       shared_ptr<string> spaceConfig_ {};
-      // The name of the workspace.
+      // The name of the project workspace.
       shared_ptr<string> spaceName_ {};
-      // The ID of the tenant to which the workspace belongs.
+      // The tenant ID of the project workspace.
       shared_ptr<string> tenantId_ {};
     };
 
@@ -233,18 +229,17 @@ namespace Models
 
 
   protected:
-    // The error code returned if the request fails.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request fails.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The workspace for data warehouse development.
+    // The data warehouse development project workspace.
     shared_ptr<GetLhSpaceByNameResponseBody::LakehouseSpace> lakehouseSpace_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful. Valid values:
-    // 
-    // *   **true**: The request is successful.
-    // *   **false**: The request fails.
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

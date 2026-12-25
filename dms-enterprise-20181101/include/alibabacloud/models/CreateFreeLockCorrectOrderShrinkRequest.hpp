@@ -94,6 +94,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> paramShrink_ {};
+    // The UID of the Alibaba Cloud account of the user who actually invokes the API.<props="china">For more information, see [Specify an API caller](https://help.aliyun.com/document_detail/2835451.html).
     shared_ptr<string> realLoginUserUid_ {};
     // The stakeholders of the data change. All stakeholders can view the ticket details and assist in the approval process. Irrelevant users other than DMS administrators and database administrators (DBAs) are not allowed to view the ticket details.
     shared_ptr<string> relatedUserListShrink_ {};

@@ -75,19 +75,18 @@ namespace Models
 
 
   protected:
-    // The content of the policy.
+    // The content of the access policy.
     shared_ptr<string> abacPolicyContent_ {};
-    // The description of the policy.
+    // The description of the access policy.
     shared_ptr<string> abacPolicyDesc_ {};
-    // The ID of the policy.
+    // The ID of the access policy.
     // 
     // This parameter is required.
     shared_ptr<int64_t> abacPolicyId_ {};
-    // The name of the permission policy.
+    // The name of the access policy.
     shared_ptr<string> abacPolicyName_ {};
     // The ID of the tenant.
-    // 
-    // > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+    // > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
   };
 

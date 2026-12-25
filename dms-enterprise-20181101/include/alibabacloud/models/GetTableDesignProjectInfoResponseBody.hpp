@@ -156,31 +156,29 @@ namespace Models
 
 
       protected:
-        // The alias of the database instance.
+        // The alias of the instance.
         shared_ptr<string> alias_ {};
-        // The database ID.
+        // The ID of the database.
         shared_ptr<int32_t> dbId_ {};
-        // The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+        // The type of the database. For more information about the valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
         shared_ptr<string> dbType_ {};
-        // The type of the environment in which the database instance is deployed. Valid values:
-        // 
-        // *   **product**: production environment.
-        // *   **dev**: development environment.
-        // *   **pre**: pre-release environment.
-        // *   **test**: test environment.
-        // *   **sit**: system integration testing (SIT) environment.
-        // *   **uat**: user acceptance testing (UAT) environment.
-        // *   **pet**: stress testing environment.
-        // *   **stag**: staging environment.
+        // The environment type. Valid values:
+        // - **product**: Production environment.
+        // - **dev**: Development environment.
+        // - **pre**: Staging environment.
+        // - **test**: Testing environment.
+        // - **sit**: SIT environment.
+        // - **uat**: UAT environment.
+        // - **pet**: Stress testing environment.
+        // - **stag**: STAG environment.
         shared_ptr<string> envType_ {};
         // Indicates whether the database is a logical database. Valid values:
-        // 
-        // *   **true**
-        // *   **false**
+        // - **true**: Yes.
+        // - **false**: No.
         shared_ptr<bool> logic_ {};
-        // The database name.
+        // The name of the database.
         shared_ptr<string> schemaName_ {};
-        // The name that is used to search for the database.
+        // The search name of the database.
         shared_ptr<string> searchName_ {};
       };
 
@@ -253,9 +251,9 @@ namespace Models
 
 
     protected:
-      // The information about the change base database of the schema design ticket.
+      // The information about the baseline database for changes in the schema design.
       shared_ptr<ProjectInfo::BaseDatabase> baseDatabase_ {};
-      // The ID of the user who created the ticket.
+      // The user ID of the ticket creator.
       shared_ptr<int64_t> creatorId_ {};
       // The description of the schema design project.
       shared_ptr<string> description_ {};
@@ -267,11 +265,10 @@ namespace Models
       shared_ptr<int64_t> orderId_ {};
       // The project ID.
       shared_ptr<int64_t> projectId_ {};
-      // The state of the schema design project. Valid values:
-      // 
-      // *   **DESIGN**: The schema is being designed.
-      // *   **PUBLISHED**: The schema is published.
-      // *   **CLOSE**: The ticket is closed.
+      // The status of the schema design project. Valid values:
+      // - **DESIGN**: Designing.
+      // - **PUBLISHED**: Published.
+      // - **CLOSE**: Closed.
       shared_ptr<string> status_ {};
       // The name of the schema design project.
       shared_ptr<string> title_ {};
@@ -317,18 +314,17 @@ namespace Models
 
 
   protected:
-    // The error code returned if the request failed.
+    // The error code returned if an exception occurred during the request.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request failed.
+    // The error message returned if the call failed.
     shared_ptr<string> errorMessage_ {};
-    // The information about the schema design project.
+    // The schema design project information.
     shared_ptr<GetTableDesignProjectInfoResponseBody::ProjectInfo> projectInfo_ {};
-    // The request ID. You can use the request ID to query logs and troubleshoot issues.
+    // The request ID, which is used to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**
-    // *   **false**
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

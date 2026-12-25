@@ -51,7 +51,9 @@ namespace Models
 
 
   protected:
+    // Error Details.
     shared_ptr<string> errorDetail_ {};
+    // Partition values.
     shared_ptr<vector<string>> values_ {};
   };
 

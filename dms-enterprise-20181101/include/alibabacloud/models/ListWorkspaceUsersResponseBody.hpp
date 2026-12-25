@@ -89,7 +89,9 @@ namespace Models
     protected:
       // dms user id
       shared_ptr<int64_t> dmsUserId_ {};
+      // The logon name of the user.
       shared_ptr<string> loginName_ {};
+      // The nickname of the user.
       shared_ptr<string> nickName_ {};
     };
 
@@ -140,12 +142,17 @@ namespace Models
 
 
   protected:
+    // Indicates whether the call is successful.
     shared_ptr<vector<ListWorkspaceUsersResponseBody::Data>> data_ {};
+    // The maximum number of entries to return per request. You can use this parameter with NextToken to implement pagination.
     shared_ptr<int32_t> maxResults_ {};
+    // The next token. This parameter is currently not used.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
+    // The total number of records.
     shared_ptr<string> totalCount_ {};
   };
 

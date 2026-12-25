@@ -121,38 +121,36 @@ namespace Models
 
 
   protected:
-    // The end of the time range to query.
+    // The end time.
     shared_ptr<string> endTime_ {};
-    // The scope of the tickets that you want to query. Valid values:
-    // 
-    // *   **AS_ADMIN**: all tickets.
-    // *   **AS_COMMITTER**: the tickets that are submitted by the current user.
-    // *   **AS_HANDLER**: the tickets to be processed by the current user.
-    // *   **AS_OWNER**: the tickets that are processed by the current user.
-    // *   **AS_Related**: the tickets that are related to the current user.
+    // The search type. If you do not specify this parameter, the system queries the tickets that you initiated (AS_COMMITTER) by default. Valid values:
+    // - **AS_ADMIN**: The ticket dashboard. This value requires the administrator role.
+    // - **AS_COMMITTER**: the tickets that you initiated
+    // - **AS_HANDLER**: the tickets pending your processing
+    // - **AS_OWNER**: the tickets that you have processed
+    // - **AS_Related**: the tickets related to you
+    // > - Set this parameter to AS_ADMIN.
     shared_ptr<string> orderResultType_ {};
-    // The status of the tickets that you want to query. Valid values:
-    // 
-    // *   **ALL**: queries the tickets of all statuses.
-    // *   **FINISHED**: queries the tickets that are completed.
-    // *   **RUNNING**: queries the tickets that are being processed.
+    // The ticket status. Valid values:
+    // - **ALL**: all statuses
+    // - **FINISHED**: finished
+    // - **RUNNING**: running
     shared_ptr<string> orderStatus_ {};
-    // The number of the page to return.
+    // The starting page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The type of the tickets that you want to query. For more information, see [PluginType parameter](https://help.aliyun.com/document_detail/429109.html).
+    // The ticket type. For valid values, see [PluginType parameter description](https://help.aliyun.com/document_detail/429109.html).
     shared_ptr<string> pluginType_ {};
-    // The keyword that is used to query tickets.
+    // The search content.
     shared_ptr<string> searchContent_ {};
-    // The time condition based on which you want to query tickets. Valid values:
-    // 
-    // *   **CREATE_TIME**: the time when a ticket was created.
-    // *   **MODIFY_TIME**: the time when a ticket was last modified.
+    // The time search condition. Valid values:
+    // - **CREATE_TIME**: the creation time
+    // - **MODIFY_TIME**: the modification time
     shared_ptr<string> searchDateType_ {};
-    // The beginning of the time range to query.
+    // The start time.
     shared_ptr<string> startTime_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

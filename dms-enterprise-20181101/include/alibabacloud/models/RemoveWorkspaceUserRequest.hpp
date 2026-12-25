@@ -48,8 +48,12 @@ namespace Models
 
 
   protected:
+    // The IDs of the DMS users.
+    // 
     // This parameter is required.
     shared_ptr<string> dmsUserIds_ {};
+    // The ID of the workspace.
+    // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};
   };

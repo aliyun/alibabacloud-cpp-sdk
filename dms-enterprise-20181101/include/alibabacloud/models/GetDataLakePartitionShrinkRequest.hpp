@@ -94,31 +94,31 @@ namespace Models
 
 
   protected:
-    // The name of the data catalog.
+    // Data catalog name.
     // 
     // This parameter is required.
     shared_ptr<string> catalogName_ {};
-    // The region where the data lake resides.
+    // Region where the data lake resides.
     // 
     // This parameter is required.
     shared_ptr<string> dataRegion_ {};
-    // The database name.
+    // Database name.
     // 
     // This parameter is required.
     shared_ptr<string> dbName_ {};
-    // The values in a partition key column.
+    // List of partition values.
     // 
     // This parameter is required.
     shared_ptr<string> partitionValuesShrink_ {};
-    // The table name.
+    // Table name.
     // 
     // This parameter is required.
     shared_ptr<string> tableName_ {};
-    // The ID of the tenant.
+    // Tenant ID.
     // 
-    // > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+    // > Get the tenant ID from your profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
-    // The workspace ID.
+    // Workspace ID.
     shared_ptr<int64_t> workspaceId_ {};
   };
 

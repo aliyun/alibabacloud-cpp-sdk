@@ -84,11 +84,20 @@ namespace Models
 
 
   protected:
+    // The pagination offset. Default value: 0.
     shared_ptr<int32_t> offset_ {};
+    // The search keyword. Supports fuzzy match by task ID (numeric or with the task_ prefix) or creator name.
     shared_ptr<string> query_ {};
+    // The number of entries to return per page. Default value: 20. Maximum value: 100.
     shared_ptr<int32_t> size_ {};
+    // The field used for sorting.
     shared_ptr<string> sortBy_ {};
+    // The sort order. Valid values:
+    // - asc: ascending order
+    // - desc: descending order
+    // Default value: desc.
     shared_ptr<string> sortOrder_ {};
+    // The task status filter.
     shared_ptr<int32_t> status_ {};
   };
 

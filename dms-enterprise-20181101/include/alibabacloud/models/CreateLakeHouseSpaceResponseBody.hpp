@@ -85,8 +85,9 @@ namespace Models
     shared_ptr<int64_t> spaceId_ {};
     // Indicates whether the request is successful. Valid values:
     // 
-    // *   **true**: The request is successful.
-    // *   **false**: The request fails.
+    // - **true**: The request is successful.
+    // 
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

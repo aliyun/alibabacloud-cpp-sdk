@@ -94,18 +94,17 @@ namespace Models
 
     protected:
       // The status of the download task. Valid values:
-      // 
-      // *   **INIT**: The download task is being initialized.
-      // *   **LISTING**: The download task is in a transient intermediate state during the initialization.
-      // *   **DOWNLOADING**: The download task is being processed.
-      // *   **DOWNLOAD_SUCCESS**: The download task was successfully processed.
-      // *   **DOWNLOAD_FAIL**: The download task failed.
+      // - **INIT**: The task is initialized.
+      // - **LISTING**: The task is being initialized. This is a transient intermediate state.
+      // - **DOWNLOADING**: The download is in progress.
+      // - **DOWNLOAD_SUCCESS**: The download succeeded.
+      // - **DOWNLOAD_FAIL**: The download failed.
       shared_ptr<string> downloadStatus_ {};
-      // The URL that is used to download data tracking logs. This parameter is returned only when the value of DownloadStatus is DOWNLOAD_SUCCESS.
+      // The download URL. This parameter is returned only when the status of the download task is DOWNLOAD_SUCCESS.
       shared_ptr<string> downloadUrl_ {};
-      // The description of the state.
+      // The status description.
       shared_ptr<string> statusDesc_ {};
-      // The total number of entries returned.
+      // The total number of records.
       shared_ptr<int64_t> totalCount_ {};
     };
 
@@ -149,18 +148,17 @@ namespace Models
 
 
   protected:
-    // The error code returned if the request failed.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request failed.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The information about the download progress.
+    // The download progress information.
     shared_ptr<QueryDataTrackResultDownloadStatusResponseBody::StatusResult> statusResult_ {};
     // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

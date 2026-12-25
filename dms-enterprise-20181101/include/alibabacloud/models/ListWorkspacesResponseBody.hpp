@@ -357,18 +357,18 @@ namespace Models
     shared_ptr<ListWorkspacesResponseBody::Data> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned if the request failed.
+    // The error message returned when the call fails.
     shared_ptr<string> errorMessage_ {};
-    // The total number of workspaces that meet the condition, which is the same as the TotalCount parameter.
+    // The total number of workspaces that meet the conditions. This parameter is the same as TotalCount.
     shared_ptr<int32_t> maxResults_ {};
-    // NextToken does not take effect.
+    // The NextToken parameter is not used at this time.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the call was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // *   **true**: The request succeeded.
-    // *   **false**: The request failed.
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
     // The total number of workspaces that meet the conditions.
     shared_ptr<int64_t> totalCount_ {};

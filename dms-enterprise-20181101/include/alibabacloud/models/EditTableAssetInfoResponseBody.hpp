@@ -1,6 +1,6 @@
 // This file is auto-generated, don't edit it. Thanks.
-#ifndef ALIBABACLOUD_MODELS_CHATWITHDESENSITIZESSERESPONSEBODY_HPP_
-#define ALIBABACLOUD_MODELS_CHATWITHDESENSITIZESSERESPONSEBODY_HPP_
+#ifndef ALIBABACLOUD_MODELS_EDITTABLEASSETINFORESPONSEBODY_HPP_
+#define ALIBABACLOUD_MODELS_EDITTABLEASSETINFORESPONSEBODY_HPP_
 #include <darabonba/Core.hpp>
 using namespace std;
 using json = nlohmann::json;
@@ -10,29 +10,29 @@ namespace DmsEnterprise20181101
 {
 namespace Models
 {
-  class ChatWithDesensitizeSSEResponseBody : public Darabonba::Model {
+  class EditTableAssetInfoResponseBody : public Darabonba::Model {
   public:
-    friend void to_json(Darabonba::Json& j, const ChatWithDesensitizeSSEResponseBody& obj) { 
+    friend void to_json(Darabonba::Json& j, const EditTableAssetInfoResponseBody& obj) { 
       DARABONBA_PTR_TO_JSON(Data, data_);
       DARABONBA_PTR_TO_JSON(ErrorCode, errorCode_);
       DARABONBA_PTR_TO_JSON(ErrorMessage, errorMessage_);
       DARABONBA_PTR_TO_JSON(RequestId, requestId_);
       DARABONBA_PTR_TO_JSON(Success, success_);
     };
-    friend void from_json(const Darabonba::Json& j, ChatWithDesensitizeSSEResponseBody& obj) { 
+    friend void from_json(const Darabonba::Json& j, EditTableAssetInfoResponseBody& obj) { 
       DARABONBA_PTR_FROM_JSON(Data, data_);
       DARABONBA_PTR_FROM_JSON(ErrorCode, errorCode_);
       DARABONBA_PTR_FROM_JSON(ErrorMessage, errorMessage_);
       DARABONBA_PTR_FROM_JSON(RequestId, requestId_);
       DARABONBA_PTR_FROM_JSON(Success, success_);
     };
-    ChatWithDesensitizeSSEResponseBody() = default ;
-    ChatWithDesensitizeSSEResponseBody(const ChatWithDesensitizeSSEResponseBody &) = default ;
-    ChatWithDesensitizeSSEResponseBody(ChatWithDesensitizeSSEResponseBody &&) = default ;
-    ChatWithDesensitizeSSEResponseBody(const Darabonba::Json & obj) { from_json(obj, *this); };
-    virtual ~ChatWithDesensitizeSSEResponseBody() = default ;
-    ChatWithDesensitizeSSEResponseBody& operator=(const ChatWithDesensitizeSSEResponseBody &) = default ;
-    ChatWithDesensitizeSSEResponseBody& operator=(ChatWithDesensitizeSSEResponseBody &&) = default ;
+    EditTableAssetInfoResponseBody() = default ;
+    EditTableAssetInfoResponseBody(const EditTableAssetInfoResponseBody &) = default ;
+    EditTableAssetInfoResponseBody(EditTableAssetInfoResponseBody &&) = default ;
+    EditTableAssetInfoResponseBody(const Darabonba::Json & obj) { from_json(obj, *this); };
+    virtual ~EditTableAssetInfoResponseBody() = default ;
+    EditTableAssetInfoResponseBody& operator=(const EditTableAssetInfoResponseBody &) = default ;
+    EditTableAssetInfoResponseBody& operator=(EditTableAssetInfoResponseBody &&) = default ;
     virtual void validate() const override {
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
@@ -42,51 +42,50 @@ namespace Models
     // data Field Functions 
     bool hasData() const { return this->data_ != nullptr;};
     void deleteData() { this->data_ = nullptr;};
-    inline string getData() const { DARABONBA_PTR_GET_DEFAULT(data_, "") };
-    inline ChatWithDesensitizeSSEResponseBody& setData(string data) { DARABONBA_PTR_SET_VALUE(data_, data) };
+    inline bool getData() const { DARABONBA_PTR_GET_DEFAULT(data_, false) };
+    inline EditTableAssetInfoResponseBody& setData(bool data) { DARABONBA_PTR_SET_VALUE(data_, data) };
 
 
     // errorCode Field Functions 
     bool hasErrorCode() const { return this->errorCode_ != nullptr;};
     void deleteErrorCode() { this->errorCode_ = nullptr;};
     inline string getErrorCode() const { DARABONBA_PTR_GET_DEFAULT(errorCode_, "") };
-    inline ChatWithDesensitizeSSEResponseBody& setErrorCode(string errorCode) { DARABONBA_PTR_SET_VALUE(errorCode_, errorCode) };
+    inline EditTableAssetInfoResponseBody& setErrorCode(string errorCode) { DARABONBA_PTR_SET_VALUE(errorCode_, errorCode) };
 
 
     // errorMessage Field Functions 
     bool hasErrorMessage() const { return this->errorMessage_ != nullptr;};
     void deleteErrorMessage() { this->errorMessage_ = nullptr;};
     inline string getErrorMessage() const { DARABONBA_PTR_GET_DEFAULT(errorMessage_, "") };
-    inline ChatWithDesensitizeSSEResponseBody& setErrorMessage(string errorMessage) { DARABONBA_PTR_SET_VALUE(errorMessage_, errorMessage) };
+    inline EditTableAssetInfoResponseBody& setErrorMessage(string errorMessage) { DARABONBA_PTR_SET_VALUE(errorMessage_, errorMessage) };
 
 
     // requestId Field Functions 
     bool hasRequestId() const { return this->requestId_ != nullptr;};
     void deleteRequestId() { this->requestId_ = nullptr;};
     inline string getRequestId() const { DARABONBA_PTR_GET_DEFAULT(requestId_, "") };
-    inline ChatWithDesensitizeSSEResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
+    inline EditTableAssetInfoResponseBody& setRequestId(string requestId) { DARABONBA_PTR_SET_VALUE(requestId_, requestId) };
 
 
     // success Field Functions 
     bool hasSuccess() const { return this->success_ != nullptr;};
     void deleteSuccess() { this->success_ = nullptr;};
     inline bool getSuccess() const { DARABONBA_PTR_GET_DEFAULT(success_, false) };
-    inline ChatWithDesensitizeSSEResponseBody& setSuccess(bool success) { DARABONBA_PTR_SET_VALUE(success_, success) };
+    inline EditTableAssetInfoResponseBody& setSuccess(bool success) { DARABONBA_PTR_SET_VALUE(success_, success) };
 
 
   protected:
-    // The data returned.
-    shared_ptr<string> data_ {};
+    // The paginated results of table assets.
+    shared_ptr<bool> data_ {};
     // The error code.
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMessage_ {};
-    // Request ID.
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

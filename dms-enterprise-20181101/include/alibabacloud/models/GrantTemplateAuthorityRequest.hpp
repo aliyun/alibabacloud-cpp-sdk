@@ -75,9 +75,9 @@ namespace Models
 
 
   protected:
-    // The reason why you want to grant permissions on resources to the users by using the permission template.
+    // The reason for granting the permission template to the users.
     shared_ptr<string> comment_ {};
-    // The time when the permission expires. Specify the time in the yyyy-MM-DD HH:mm:ss format.
+    // The expiration time of the permissions. Specify the time in the yyyy-MM-DD HH:mm:ss format.
     // 
     // This parameter is required.
     shared_ptr<string> expireDate_ {};
@@ -85,9 +85,9 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> templateId_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
-    // The IDs of users to which you want to grant permissions on resources by using the permission template.
+    // The IDs of the users to whom you want to grant the template permissions.
     // 
     // This parameter is required.
     shared_ptr<string> userIds_ {};

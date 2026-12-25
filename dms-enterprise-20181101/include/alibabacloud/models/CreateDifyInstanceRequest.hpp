@@ -26,7 +26,9 @@ namespace Models
       DARABONBA_PTR_TO_JSON(DbInstanceCategory, dbInstanceCategory_);
       DARABONBA_PTR_TO_JSON(DbInstanceClass, dbInstanceClass_);
       DARABONBA_PTR_TO_JSON(DbInstancePassword, dbInstancePassword_);
+      DARABONBA_PTR_TO_JSON(DbManageType, dbManageType_);
       DARABONBA_PTR_TO_JSON(DbResourceId, dbResourceId_);
+      DARABONBA_PTR_TO_JSON(DbResourceQuota, dbResourceQuota_);
       DARABONBA_PTR_TO_JSON(DbStorageSize, dbStorageSize_);
       DARABONBA_PTR_TO_JSON(DbStorageType, dbStorageType_);
       DARABONBA_PTR_TO_JSON(DifyInstanceName, difyInstanceName_);
@@ -90,7 +92,9 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(DbInstanceCategory, dbInstanceCategory_);
       DARABONBA_PTR_FROM_JSON(DbInstanceClass, dbInstanceClass_);
       DARABONBA_PTR_FROM_JSON(DbInstancePassword, dbInstancePassword_);
+      DARABONBA_PTR_FROM_JSON(DbManageType, dbManageType_);
       DARABONBA_PTR_FROM_JSON(DbResourceId, dbResourceId_);
+      DARABONBA_PTR_FROM_JSON(DbResourceQuota, dbResourceQuota_);
       DARABONBA_PTR_FROM_JSON(DbStorageSize, dbStorageSize_);
       DARABONBA_PTR_FROM_JSON(DbStorageType, dbStorageType_);
       DARABONBA_PTR_FROM_JSON(DifyInstanceName, difyInstanceName_);
@@ -197,17 +201,17 @@ namespace Models
     virtual bool empty() const override { return this->adbpgInstanceMode_ == nullptr
         && this->autoRenew_ == nullptr && this->backupVSwitchId_ == nullptr && this->clientToken_ == nullptr && this->dataRegion_ == nullptr && this->databaseOption_ == nullptr
         && this->dbEngineType_ == nullptr && this->dbEngineVersion_ == nullptr && this->dbInstanceAccount_ == nullptr && this->dbInstanceCategory_ == nullptr && this->dbInstanceClass_ == nullptr
-        && this->dbInstancePassword_ == nullptr && this->dbResourceId_ == nullptr && this->dbStorageSize_ == nullptr && this->dbStorageType_ == nullptr && this->difyInstanceName_ == nullptr
-        && this->dryRun_ == nullptr && this->edition_ == nullptr && this->enableExtraEndpoint_ == nullptr && this->gpuNodeSpec_ == nullptr && this->kvStoreAccount_ == nullptr
-        && this->kvStoreEngineVersion_ == nullptr && this->kvStoreInstanceClass_ == nullptr && this->kvStoreNodeType_ == nullptr && this->kvStoreOption_ == nullptr && this->kvStorePassword_ == nullptr
-        && this->kvStoreResourceId_ == nullptr && this->kvStoreType_ == nullptr && this->majorVersion_ == nullptr && this->modelId_ == nullptr && this->modelOption_ == nullptr
-        && this->natGatewayOption_ == nullptr && this->onlyIntranet_ == nullptr && this->ossPath_ == nullptr && this->ossResourceId_ == nullptr && this->payPeriod_ == nullptr
-        && this->payPeriodType_ == nullptr && this->payType_ == nullptr && this->replicas_ == nullptr && this->resourceQuota_ == nullptr && this->securityGroupId_ == nullptr
-        && this->segDiskPerformanceLevel_ == nullptr && this->segNodeNum_ == nullptr && this->storageType_ == nullptr && this->tag_ == nullptr && this->vSwitchId_ == nullptr
-        && this->vectordbAccount_ == nullptr && this->vectordbCategory_ == nullptr && this->vectordbEngineVersion_ == nullptr && this->vectordbInstanceSpec_ == nullptr && this->vectordbOption_ == nullptr
-        && this->vectordbPassword_ == nullptr && this->vectordbResourceId_ == nullptr && this->vectordbStorageSize_ == nullptr && this->vectordbStorageType_ == nullptr && this->vectordbType_ == nullptr
-        && this->vpcId_ == nullptr && this->workspaceDescription_ == nullptr && this->workspaceId_ == nullptr && this->workspaceName_ == nullptr && this->workspaceOption_ == nullptr
-        && this->zoneId_ == nullptr; };
+        && this->dbInstancePassword_ == nullptr && this->dbManageType_ == nullptr && this->dbResourceId_ == nullptr && this->dbResourceQuota_ == nullptr && this->dbStorageSize_ == nullptr
+        && this->dbStorageType_ == nullptr && this->difyInstanceName_ == nullptr && this->dryRun_ == nullptr && this->edition_ == nullptr && this->enableExtraEndpoint_ == nullptr
+        && this->gpuNodeSpec_ == nullptr && this->kvStoreAccount_ == nullptr && this->kvStoreEngineVersion_ == nullptr && this->kvStoreInstanceClass_ == nullptr && this->kvStoreNodeType_ == nullptr
+        && this->kvStoreOption_ == nullptr && this->kvStorePassword_ == nullptr && this->kvStoreResourceId_ == nullptr && this->kvStoreType_ == nullptr && this->majorVersion_ == nullptr
+        && this->modelId_ == nullptr && this->modelOption_ == nullptr && this->natGatewayOption_ == nullptr && this->onlyIntranet_ == nullptr && this->ossPath_ == nullptr
+        && this->ossResourceId_ == nullptr && this->payPeriod_ == nullptr && this->payPeriodType_ == nullptr && this->payType_ == nullptr && this->replicas_ == nullptr
+        && this->resourceQuota_ == nullptr && this->securityGroupId_ == nullptr && this->segDiskPerformanceLevel_ == nullptr && this->segNodeNum_ == nullptr && this->storageType_ == nullptr
+        && this->tag_ == nullptr && this->vSwitchId_ == nullptr && this->vectordbAccount_ == nullptr && this->vectordbCategory_ == nullptr && this->vectordbEngineVersion_ == nullptr
+        && this->vectordbInstanceSpec_ == nullptr && this->vectordbOption_ == nullptr && this->vectordbPassword_ == nullptr && this->vectordbResourceId_ == nullptr && this->vectordbStorageSize_ == nullptr
+        && this->vectordbStorageType_ == nullptr && this->vectordbType_ == nullptr && this->vpcId_ == nullptr && this->workspaceDescription_ == nullptr && this->workspaceId_ == nullptr
+        && this->workspaceName_ == nullptr && this->workspaceOption_ == nullptr && this->zoneId_ == nullptr; };
     // adbpgInstanceMode Field Functions 
     bool hasAdbpgInstanceMode() const { return this->adbpgInstanceMode_ != nullptr;};
     void deleteAdbpgInstanceMode() { this->adbpgInstanceMode_ = nullptr;};
@@ -292,11 +296,25 @@ namespace Models
     inline CreateDifyInstanceRequest& setDbInstancePassword(string dbInstancePassword) { DARABONBA_PTR_SET_VALUE(dbInstancePassword_, dbInstancePassword) };
 
 
+    // dbManageType Field Functions 
+    bool hasDbManageType() const { return this->dbManageType_ != nullptr;};
+    void deleteDbManageType() { this->dbManageType_ = nullptr;};
+    inline string getDbManageType() const { DARABONBA_PTR_GET_DEFAULT(dbManageType_, "") };
+    inline CreateDifyInstanceRequest& setDbManageType(string dbManageType) { DARABONBA_PTR_SET_VALUE(dbManageType_, dbManageType) };
+
+
     // dbResourceId Field Functions 
     bool hasDbResourceId() const { return this->dbResourceId_ != nullptr;};
     void deleteDbResourceId() { this->dbResourceId_ = nullptr;};
     inline int32_t getDbResourceId() const { DARABONBA_PTR_GET_DEFAULT(dbResourceId_, 0) };
     inline CreateDifyInstanceRequest& setDbResourceId(int32_t dbResourceId) { DARABONBA_PTR_SET_VALUE(dbResourceId_, dbResourceId) };
+
+
+    // dbResourceQuota Field Functions 
+    bool hasDbResourceQuota() const { return this->dbResourceQuota_ != nullptr;};
+    void deleteDbResourceQuota() { this->dbResourceQuota_ = nullptr;};
+    inline string getDbResourceQuota() const { DARABONBA_PTR_GET_DEFAULT(dbResourceQuota_, "") };
+    inline CreateDifyInstanceRequest& setDbResourceQuota(string dbResourceQuota) { DARABONBA_PTR_SET_VALUE(dbResourceQuota_, dbResourceQuota) };
 
 
     // dbStorageSize Field Functions 
@@ -658,7 +676,9 @@ namespace Models
     shared_ptr<string> dbInstanceCategory_ {};
     shared_ptr<string> dbInstanceClass_ {};
     shared_ptr<string> dbInstancePassword_ {};
+    shared_ptr<string> dbManageType_ {};
     shared_ptr<int32_t> dbResourceId_ {};
+    shared_ptr<string> dbResourceQuota_ {};
     shared_ptr<string> dbStorageSize_ {};
     shared_ptr<string> dbStorageType_ {};
     shared_ptr<string> difyInstanceName_ {};

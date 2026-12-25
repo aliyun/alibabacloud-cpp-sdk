@@ -411,15 +411,15 @@ namespace Models
 
 
   protected:
-    // The error code returned if the request failed.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request failed.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of entries returned.
+    // The total number of entries that meet the conditions.
     shared_ptr<int64_t> totalCount_ {};
     shared_ptr<ListDatabaseUserPermssionsResponseBody::UserPermissions> userPermissions_ {};
   };

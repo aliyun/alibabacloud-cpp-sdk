@@ -121,45 +121,41 @@ namespace Models
 
 
   protected:
-    // The start of the time range for scheduling.
+    // The start time of timed scheduling. The task flow is not scheduled before this point in time.
     shared_ptr<string> cronBeginDate_ {};
-    // The end of the time range for scheduling.
+    // The end time of timed scheduling. The task flow is not scheduled after this point in time.
     shared_ptr<string> cronEndDate_ {};
     // The cron expression for timed scheduling.
     shared_ptr<string> cronStr_ {};
-    // The type of the scheduling cycle. Valid values:
-    // 
-    // *   **MINUTE**: scheduling by minute
-    // *   **HOUR**: scheduling by hour
-    // *   **DAY**: scheduling by day
-    // *   **WEEK**: scheduling by week
-    // *   **MONTH**: scheduling by month
+    // The scheduling cycle type. Valid values:
+    // - **HOUR**: hourly scheduling
+    // - **DAY**: daily scheduling
+    // - **WEEK**: weekly scheduling
+    // - **MONTH**: monthly scheduling
     shared_ptr<string> cronType_ {};
-    // The ID of the task flow.
+    // The task flow ID, which is the unique identifier of the task flow.
     // 
     // This parameter is required.
     shared_ptr<int64_t> dagId_ {};
-    // The event scheduling configuration. The value of this parameter is a JSON string.
+    // The event scheduling configuration in JSON string format.
     // 
     // This parameter is required.
     shared_ptr<string> scheduleParam_ {};
-    // Specifies whether to enable scheduling. Valid values:
+    // Specifies whether to enable scheduling.
     // 
-    // *   **Enable**
-    // *   **Disable**
+    // - **true**
+    // - **false**
     // 
     // This parameter is required.
     shared_ptr<bool> scheduleSwitch_ {};
-    // The ID of the tenant.
-    // 
-    // > : To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+    // The tenant ID.
+    // > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
-    // The time zone. The default time zone is UTC+8 (Asia/Shanghai).
+    // The time zone setting. Default value: Asia/Shanghai (UTC+8).
     shared_ptr<string> timeZoneId_ {};
-    // The mode in which the task flow is triggered. Valid values:
-    // 
-    // *   **Cron**: The task flow is triggered based on timed scheduling.
-    // *   **Event**: The task flow is triggered by events.
+    // The trigger type. Valid values:
+    // - **Cron**: timed scheduling
+    // - **Event**: event-triggered
     // 
     // This parameter is required.
     shared_ptr<string> triggerType_ {};

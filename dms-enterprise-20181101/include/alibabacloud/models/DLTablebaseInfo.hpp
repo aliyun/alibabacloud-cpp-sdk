@@ -207,35 +207,35 @@ namespace Models
     shared_ptr<int32_t> createTime_ {};
     // The ID of the user who created the table.
     shared_ptr<int64_t> creatorId_ {};
-    // The ID of the database in which the table is stored.
+    // The ID of the database to which the table belongs.
     shared_ptr<int64_t> dbId_ {};
-    // The name of the database in which the table is stored.
+    // The name of the database to which the table belongs.
     shared_ptr<string> dbName_ {};
-    // The comment of the table.
+    // The description of the table.
     shared_ptr<string> description_ {};
     // The time when the table was last accessed.
     shared_ptr<int32_t> lastAccessTime_ {};
     // The storage path of the table.
     shared_ptr<string> location_ {};
-    // The time when the table was modified.
+    // The ID of the user who modified the table.
     shared_ptr<int64_t> modifierId_ {};
     // The name of the table.
     shared_ptr<string> name_ {};
     // The owner of the table.
     shared_ptr<string> owner_ {};
-    // The type of the table owner. Valid values: USER, ROLE, and GROUP.
+    // The type of the owner. Valid values: USER, ROLE, and GROUP.
     shared_ptr<string> ownerType_ {};
-    // Additional parameters for the table.
+    // The additional parameters of the table.
     Darabonba::Json parameters_ {};
-    // The column attributes of the table.
+    // The list of column properties of the table.
     shared_ptr<vector<DLColumn>> partitionKeys_ {};
-    // The retention period of the table. Unit: days.
+    // The retention period of the table in days.
     shared_ptr<int32_t> retention_ {};
-    // The type of the table. Valid values: MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, and MATERIALIZED_VIEW.
+    // The type of the table, such as MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, or MATERIALIZED_VIEW.
     shared_ptr<string> tableType_ {};
-    // The expanded text of the view if the table type is view.
+    // The expanded text of the view if the table is a view.
     shared_ptr<string> viewExpandedText_ {};
-    // The original text of the view if the table type is view.
+    // The original text of the view if the table is a view.
     shared_ptr<string> viewOriginalText_ {};
   };
 

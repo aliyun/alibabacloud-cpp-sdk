@@ -152,6 +152,7 @@ namespace Models
 
 
         protected:
+          // Row value.
           shared_ptr<string> rowValue_ {};
         };
 
@@ -239,12 +240,25 @@ namespace Models
 
 
         protected:
+          // Field name.
           shared_ptr<string> columnName_ {};
+          // Database ID (DatabaseId). Databases are classified into physical databases and logical databases:  
+          // - Physical database ID: You can invoke the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) API to obtain this value.  
+          // - Logical database ID: You can invoke the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) API to obtain this value.
           shared_ptr<int64_t> dbId_ {};
+          // Indicates whether the database is a logical database. Valid values:  
+          // - **true**: Yes  
+          // - **false**: No
           shared_ptr<bool> logic_ {};
+          // Matching mode. Valid values and their descriptions are as follows:  
+          // - EQ: exact match  
+          // - LIKE: fuzzy matching
           shared_ptr<string> matchMode_ {};
+          // Row control group ID.
           shared_ptr<int64_t> rowGroupId_ {};
+          // Database name.
           shared_ptr<string> schemaName_ {};
+          // Table name.
           shared_ptr<string> tableName_ {};
         };
 
@@ -599,7 +613,9 @@ namespace Models
         shared_ptr<Resources::DatabaseInfo> databaseInfo_ {};
         // The information about the instance.
         shared_ptr<Resources::InstanceInfo> instanceInfo_ {};
+        // Row-level permission request, including detailed information about the affected rows.
         shared_ptr<Resources::RowInfo> rowInfo_ {};
+        // Row-level permission request; row value information.
         shared_ptr<Resources::RowValueInfo> rowValueInfo_ {};
         // The information about the table.
         shared_ptr<Resources::TableInfo> tableInfo_ {};

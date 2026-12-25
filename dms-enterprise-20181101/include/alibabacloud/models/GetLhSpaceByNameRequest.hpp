@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The name of the workspace.
+    // The name of the project workspace.
     // 
     // This parameter is required.
     shared_ptr<string> spaceName_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

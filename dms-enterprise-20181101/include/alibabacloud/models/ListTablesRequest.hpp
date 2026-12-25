@@ -94,23 +94,25 @@ namespace Models
 
 
   protected:
-    // The ID of the physical database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the ID of the physical database.
+    // The ID of the physical database. You can obtain this ID by calling [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html).
     // 
     // This parameter is required.
     shared_ptr<string> databaseId_ {};
     // The number of the page to return.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
+    // The ID of the user that calls the API.
     shared_ptr<string> realLoginUserUid_ {};
-    // Specifies whether to return the GUID of a table. Valid values:
+    // Specifies whether to return the globally unique identifier (GUID) of the table. Valid values:
     // 
-    // *   **true**: returns the GUID of a table.
-    // *   **false**: does not return the GUID of a table.
+    // - **true**: Returns the GUID of the table.
+    // 
+    // - **false**: Does not return the GUID of the table.
     shared_ptr<bool> returnGuid_ {};
-    // The name used to search for tables. Fuzzy search is supported.
+    // The keyword for a fuzzy search on table names.
     shared_ptr<string> searchName_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+    // The tenant ID. You can obtain this ID by calling [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html).
     shared_ptr<int64_t> tid_ {};
   };
 

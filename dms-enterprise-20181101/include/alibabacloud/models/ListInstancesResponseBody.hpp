@@ -88,6 +88,7 @@ namespace Models
           DARABONBA_PTR_TO_JSON(StandardGroup, standardGroup_);
           DARABONBA_PTR_TO_JSON(State, state_);
           DARABONBA_PTR_TO_JSON(UseDsql, useDsql_);
+          DARABONBA_PTR_TO_JSON(UseSsl, useSsl_);
           DARABONBA_PTR_TO_JSON(VpcId, vpcId_);
         };
         friend void from_json(const Darabonba::Json& j, Instance& obj) { 
@@ -117,6 +118,7 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(StandardGroup, standardGroup_);
           DARABONBA_PTR_FROM_JSON(State, state_);
           DARABONBA_PTR_FROM_JSON(UseDsql, useDsql_);
+          DARABONBA_PTR_FROM_JSON(UseSsl, useSsl_);
           DARABONBA_PTR_FROM_JSON(VpcId, vpcId_);
         };
         Instance() = default ;
@@ -244,7 +246,7 @@ namespace Models
         && this->instanceAlias_ == nullptr && this->instanceId_ == nullptr && this->instanceSource_ == nullptr && this->instanceType_ == nullptr && this->ownerIdList_ == nullptr
         && this->ownerNameList_ == nullptr && this->port_ == nullptr && this->queryTimeout_ == nullptr && this->safeRuleId_ == nullptr && this->sellSitd_ == nullptr
         && this->sellTrust_ == nullptr && this->sid_ == nullptr && this->standardGroup_ == nullptr && this->state_ == nullptr && this->useDsql_ == nullptr
-        && this->vpcId_ == nullptr; };
+        && this->useSsl_ == nullptr && this->vpcId_ == nullptr; };
         // dataLinkName Field Functions 
         bool hasDataLinkName() const { return this->dataLinkName_ != nullptr;};
         void deleteDataLinkName() { this->dataLinkName_ = nullptr;};
@@ -433,6 +435,13 @@ namespace Models
         inline Instance& setUseDsql(int32_t useDsql) { DARABONBA_PTR_SET_VALUE(useDsql_, useDsql) };
 
 
+        // useSsl Field Functions 
+        bool hasUseSsl() const { return this->useSsl_ != nullptr;};
+        void deleteUseSsl() { this->useSsl_ = nullptr;};
+        inline int32_t getUseSsl() const { DARABONBA_PTR_GET_DEFAULT(useSsl_, 0) };
+        inline Instance& setUseSsl(int32_t useSsl) { DARABONBA_PTR_SET_VALUE(useSsl_, useSsl) };
+
+
         // vpcId Field Functions 
         bool hasVpcId() const { return this->vpcId_ != nullptr;};
         void deleteVpcId() { this->vpcId_ = nullptr;};
@@ -467,6 +476,7 @@ namespace Models
         shared_ptr<Instance::StandardGroup> standardGroup_ {};
         shared_ptr<string> state_ {};
         shared_ptr<int32_t> useDsql_ {};
+        shared_ptr<int32_t> useSsl_ {};
         shared_ptr<string> vpcId_ {};
       };
 
@@ -531,19 +541,19 @@ namespace Models
 
 
   protected:
-    // The error code that is returned.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
     shared_ptr<ListInstancesResponseBody::InstanceList> instanceList_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // *   **true**
-    // *   **false**
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
-    // The total number of database instances that are returned.
+    // The total number of instances that meet the specified conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

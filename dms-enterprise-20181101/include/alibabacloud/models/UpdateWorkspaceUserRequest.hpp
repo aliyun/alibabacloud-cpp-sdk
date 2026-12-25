@@ -57,10 +57,17 @@ namespace Models
 
 
   protected:
+    // The DMS user ID.
+    // 
     // This parameter is required.
     shared_ptr<string> dmsUserId_ {};
+    // The IDs of multiple workspace roles, separated by commas. If this parameter is specified, it takes precedence.
+    // >Notice: roleId and roleIds cannot both be empty.</notice>
+    // 
     // This parameter is required.
     shared_ptr<string> roleIds_ {};
+    // The workspace ID.
+    // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};
   };

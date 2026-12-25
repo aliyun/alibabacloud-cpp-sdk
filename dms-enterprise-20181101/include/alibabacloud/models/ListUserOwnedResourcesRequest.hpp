@@ -114,41 +114,37 @@ namespace Models
   protected:
     // The database name.
     shared_ptr<string> databaseName_ {};
-    // The type of the database instance. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+    // The database type. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
     shared_ptr<string> dbType_ {};
-    // The type of the environment in which the database instance is deployed. Valid values:
-    // 
-    // *   **product**: production environment.
-    // *   **dev**: development environment.
-    // *   **pre**: pre-release environment.
-    // *   **test**: test environment.
-    // *   **sit**: system integration testing (SIT) environment.
-    // *   **uat**: user acceptance testing (UAT) environment.
-    // *   **pet**: stress testing environment.
-    // *   **stag**: staging environment.
+    // The environment type. Valid values:
+    // - **product**: production environment
+    // - **dev**: development environment
+    // - **pre**: staging environment
+    // - **test**: test environment
+    // - **sit**: SIT environment
+    // - **uat**: UAT environment
+    // - **pet**: stress testing environment
+    // - **stag**: STAG environment
     shared_ptr<string> envType_ {};
     // Specifies whether the database is a logical database. Valid values:
-    // 
-    // *   **true.**: The database is a logical database
-    // *   **false**: The database is a physical database.
+    // - **true**: logical database
+    // - **false**: physical database
     shared_ptr<bool> logic_ {};
-    // The type of the owner. Valid values:
-    // 
-    // *   INSTANCE: an owner of an instance.
-    // *   DATABASE: an owner of a physical database.
-    // *   TABLE: an owner of a physical table.
+    // The owner type. Valid values:
+    // - INSTANCE: instance owner
+    // - DATABASE: physical database owner
+    // - TABLE: physical table owner
     // 
     // This parameter is required.
     shared_ptr<string> ownerType_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
-    // The ID of the tenant.
-    // 
-    // > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+    // The tenant ID.
+    // > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
-    // The ID of the user.
+    // The user ID.
     // 
     // This parameter is required.
     shared_ptr<string> userId_ {};

@@ -123,28 +123,28 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> dataRegion_ {};
-    // The database name.
+    // The name of the database.
     // 
     // This parameter is required.
     shared_ptr<string> dbName_ {};
-    // Specifies whether to ignore the exception if the name of the created partition is the same as the name of an existing partition.
+    // Specifies whether to ignore the exception when the name of the new partition is the same as an existing partition name.
     shared_ptr<bool> ifNotExists_ {};
-    // Specifies whether to return information about the created partition. If the value is true, the Partition parameter is returned. Valid values:
+    // Specifies whether to return the information about the new partition. If this parameter is set to true, the Partition parameter is returned in the response. Valid values:
     // 
-    // *   true: returns information about the created partition.
-    // *   false: does not return information about the created partition.
+    // - true: returns the information about the new partition.
+    // 
+    // - false: does not return the information about the new partition.
     shared_ptr<bool> needResult_ {};
-    // The information about the created partition.
+    // The information about the new partition.
     // 
     // This parameter is required.
     shared_ptr<DLPartitionInput> partitionInput_ {};
-    // The name of the table
+    // The name of the table.
     // 
     // This parameter is required.
     shared_ptr<string> tableName_ {};
-    // The ID of the tenant.
-    // 
-    // > To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+    // The tenant ID.
+    // > To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
     // The workspace ID.
     shared_ptr<int64_t> workspaceId_ {};

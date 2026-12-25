@@ -111,21 +111,20 @@ namespace Models
 
 
     protected:
-      // The type of the database engine. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+      // The database engine type of the instance. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
       shared_ptr<string> dbType_ {};
       // The description of the security rule set.
       shared_ptr<string> description_ {};
-      // The security rule set ID.
+      // The ID of the security rule set.
       shared_ptr<int64_t> groupId_ {};
       // The control mode. Valid values:
-      // 
-      // *   **NONE_CONTROL**: Flexible Management
-      // *   **STABLE**: Stable Change
-      // *   **COMMON**: Security Collaboration
+      // - **NONE_CONTROL**: Free operation.
+      // - **STABLE**: Stable change.
+      // - **COMMON**: Security collaboration.
       shared_ptr<string> groupMode_ {};
       // The name of the security rule set.
       shared_ptr<string> groupName_ {};
-      // The ID of the user who creates the security rule set.
+      // The ID of the user who last modified the security rule set.
       shared_ptr<int64_t> lastMenderId_ {};
     };
 
@@ -169,18 +168,17 @@ namespace Models
 
 
   protected:
-    // The error code returned if the request fails.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request fails.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The information about the created security rule set.
+    // The newly created security rule set.
     shared_ptr<CreateStandardGroupResponseBody::StandardGroup> standardGroup_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

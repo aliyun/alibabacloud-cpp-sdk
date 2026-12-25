@@ -255,9 +255,9 @@ namespace Models
       shared_ptr<AuthorityTemplateView::AuthorityTemplateItemList> authorityTemplateItemList_ {};
       // The time when the permission template was created. The time is in the yyyy-MM-DD HH:mm:ss format.
       shared_ptr<string> createTime_ {};
-      // The ID of the user who created the permission template.
+      // The ID of the creator of the permission template.
       shared_ptr<int64_t> creatorId_ {};
-      // The description of the permission template.
+      // The description of the template.
       shared_ptr<string> description_ {};
       // The name of the permission template.
       shared_ptr<string> name_ {};
@@ -314,18 +314,18 @@ namespace Models
   protected:
     // The details of the permission template.
     shared_ptr<GetAuthorityTemplateResponseBody::AuthorityTemplateView> authorityTemplateView_ {};
-    // The error code returned if the request failed.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request failed.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
     // The ID of the tenant.
+    // > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
   };
 

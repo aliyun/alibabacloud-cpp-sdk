@@ -57,8 +57,11 @@ namespace Models
 
 
   protected:
+    // Data catalog description.
     shared_ptr<string> description_ {};
+    // Data catalog storage path.
     shared_ptr<string> location_ {};
+    // Data catalog name.
     shared_ptr<string> name_ {};
   };
 

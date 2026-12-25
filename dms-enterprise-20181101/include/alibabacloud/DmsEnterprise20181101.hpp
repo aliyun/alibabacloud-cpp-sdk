@@ -21,7 +21,7 @@ namespace DmsEnterprise20181101
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
-       * @summary Adds instances, databases, and tables to the specified permission template.
+       * @summary Adds instances, databases, and tables to a specified permission template.
        *
        * @param tmpReq AddAuthorityTemplateItemsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -30,7 +30,7 @@ namespace DmsEnterprise20181101
       Models::AddAuthorityTemplateItemsResponse addAuthorityTemplateItemsWithOptions(const Models::AddAuthorityTemplateItemsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds instances, databases, and tables to the specified permission template.
+       * @summary Adds instances, databases, and tables to a specified permission template.
        *
        * @param request AddAuthorityTemplateItemsRequest
        * @return AddAuthorityTemplateItemsResponse
@@ -38,7 +38,7 @@ namespace DmsEnterprise20181101
       Models::AddAuthorityTemplateItemsResponse addAuthorityTemplateItems(const Models::AddAuthorityTemplateItemsRequest &request);
 
       /**
-       * @summary Adds a masking rule.
+       * @summary Adds a data masking rule.
        *
        * @param request AddDesensitizationRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -47,7 +47,7 @@ namespace DmsEnterprise20181101
       Models::AddDesensitizationRuleResponse addDesensitizationRuleWithOptions(const Models::AddDesensitizationRuleRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds a masking rule.
+       * @summary Adds a data masking rule.
        *
        * @param request AddDesensitizationRuleRequest
        * @return AddDesensitizationRuleResponse
@@ -55,9 +55,9 @@ namespace DmsEnterprise20181101
       Models::AddDesensitizationRuleResponse addDesensitizationRule(const Models::AddDesensitizationRuleRequest &request);
 
       /**
-       * @summary Adds a database instance to Data Management (DMS) and enable security hosting for the instance.
+       * @summary Registers a database instance in Data Management Service (DMS) and enables security hosting for the instance.
        *
-       * @description You must be a database administrator (DBA) or a DMS administrator. For more information, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+       * @description Your system role must be DBA or administrator. To view your system role, see [View my system role](https://help.aliyun.com/document_detail/324212.html).
        *
        * @param request AddInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -66,9 +66,9 @@ namespace DmsEnterprise20181101
       Models::AddInstanceResponse addInstanceWithOptions(const Models::AddInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds a database instance to Data Management (DMS) and enable security hosting for the instance.
+       * @summary Registers a database instance in Data Management Service (DMS) and enables security hosting for the instance.
        *
-       * @description You must be a database administrator (DBA) or a DMS administrator. For more information, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+       * @description Your system role must be DBA or administrator. To view your system role, see [View my system role](https://help.aliyun.com/document_detail/324212.html).
        *
        * @param request AddInstanceRequest
        * @return AddInstanceResponse
@@ -76,13 +76,13 @@ namespace DmsEnterprise20181101
       Models::AddInstanceResponse addInstance(const Models::AddInstanceRequest &request);
 
       /**
-       * @summary Adds a workspace administrator, a workspace member, or a task flow developer in Data Management (DMS).
+       * @summary Invokes the AddLhMembers operation to add storage management administrators, workspace members, or node flow developers to a Data Management Service (DMS) data warehouse development project workspace.
        *
-       * @description You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-       * Usage notes:
-       * *   Before you call this operation to add a user as a task flow developer, make sure that you have added the user as a workspace member.
-       * *   You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
-       * *   For more information about workspace roles and permissions, see [Manage permissions on a workspace](https://help.aliyun.com/document_detail/410893.html).
+       * @description Before you begin: Your user role must be administrator, DBA, or storage management administrator.  
+       * Additional information:
+       * - Before adding a node flow developer, first add the user as a workspace member. 
+       * - This operation does not support transferring node flow owners. Invoke the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation to transfer the node flow owner of a project workspace.
+       * - For more information about role assignments in a data warehouse development project workspace, see [Project workspace permission system](https://help.aliyun.com/document_detail/410893.html).
        *
        * @param tmpReq AddLhMembersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -91,13 +91,13 @@ namespace DmsEnterprise20181101
       Models::AddLhMembersResponse addLhMembersWithOptions(const Models::AddLhMembersRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds a workspace administrator, a workspace member, or a task flow developer in Data Management (DMS).
+       * @summary Invokes the AddLhMembers operation to add storage management administrators, workspace members, or node flow developers to a Data Management Service (DMS) data warehouse development project workspace.
        *
-       * @description You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-       * Usage notes:
-       * *   Before you call this operation to add a user as a task flow developer, make sure that you have added the user as a workspace member.
-       * *   You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
-       * *   For more information about workspace roles and permissions, see [Manage permissions on a workspace](https://help.aliyun.com/document_detail/410893.html).
+       * @description Before you begin: Your user role must be administrator, DBA, or storage management administrator.  
+       * Additional information:
+       * - Before adding a node flow developer, first add the user as a workspace member. 
+       * - This operation does not support transferring node flow owners. Invoke the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation to transfer the node flow owner of a project workspace.
+       * - For more information about role assignments in a data warehouse development project workspace, see [Project workspace permission system](https://help.aliyun.com/document_detail/410893.html).
        *
        * @param request AddLhMembersRequest
        * @return AddLhMembersResponse
@@ -105,7 +105,7 @@ namespace DmsEnterprise20181101
       Models::AddLhMembersResponse addLhMembers(const Models::AddLhMembersRequest &request);
 
       /**
-       * @summary Adds a routing algorithm to a logical table.
+       * @summary Adds a routing algorithm configuration to a logical table.
        *
        * @param request AddLogicTableRouteConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -114,7 +114,7 @@ namespace DmsEnterprise20181101
       Models::AddLogicTableRouteConfigResponse addLogicTableRouteConfigWithOptions(const Models::AddLogicTableRouteConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adds a routing algorithm to a logical table.
+       * @summary Adds a routing algorithm configuration to a logical table.
        *
        * @param request AddLogicTableRouteConfigRequest
        * @return AddLogicTableRouteConfigResponse
@@ -122,7 +122,7 @@ namespace DmsEnterprise20181101
       Models::AddLogicTableRouteConfigResponse addLogicTableRouteConfig(const Models::AddLogicTableRouteConfigRequest &request);
 
       /**
-       * @summary Add a table to an asset category.
+       * @summary Adds a table to an asset category.
        *
        * @param request AddTableToCategoryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -131,7 +131,7 @@ namespace DmsEnterprise20181101
       Models::AddTableToCategoryResponse addTableToCategoryWithOptions(const Models::AddTableToCategoryRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Add a table to an asset category.
+       * @summary Adds a table to an asset category.
        *
        * @param request AddTableToCategoryRequest
        * @return AddTableToCategoryResponse
@@ -139,11 +139,12 @@ namespace DmsEnterprise20181101
       Models::AddTableToCategoryResponse addTableToCategory(const Models::AddTableToCategoryRequest &request);
 
       /**
-       * @summary Creates directed edges for the existing task nodes of a task flow.
+       * @summary Creates directed edges for existing nodes in a task flow.
        *
-       * @description When you add directed edges for a task node, take note of the following limits:
-       * 1. The endpoints of the specified edge exist in the Directed Acyclic Graph (DAG) of the task flow specified by DagId.
-       * 2. After a backward edge is added, the DAG does not contain loops.
+       * @description ### Before you begin
+       * The edges to be added must meet the following requirements. Otherwise, the edges cannot be added:
+       * 1. The specified edge endpoints exist in the task flow DAG specified by DagId. 
+       * 2. After the directed edges are added, the DAG does not contain cycles.
        *
        * @param tmpReq AddTaskFlowEdgesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -152,11 +153,12 @@ namespace DmsEnterprise20181101
       Models::AddTaskFlowEdgesResponse addTaskFlowEdgesWithOptions(const Models::AddTaskFlowEdgesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates directed edges for the existing task nodes of a task flow.
+       * @summary Creates directed edges for existing nodes in a task flow.
        *
-       * @description When you add directed edges for a task node, take note of the following limits:
-       * 1. The endpoints of the specified edge exist in the Directed Acyclic Graph (DAG) of the task flow specified by DagId.
-       * 2. After a backward edge is added, the DAG does not contain loops.
+       * @description ### Before you begin
+       * The edges to be added must meet the following requirements. Otherwise, the edges cannot be added:
+       * 1. The specified edge endpoints exist in the task flow DAG specified by DagId. 
+       * 2. After the directed edges are added, the DAG does not contain cycles.
        *
        * @param request AddTaskFlowEdgesRequest
        * @return AddTaskFlowEdgesResponse
@@ -164,7 +166,11 @@ namespace DmsEnterprise20181101
       Models::AddTaskFlowEdgesResponse addTaskFlowEdges(const Models::AddTaskFlowEdgesRequest &request);
 
       /**
-       * @summary 工作空间添加用户
+       * @summary Adds a user to a workspace.
+       *
+       * @description ## Before you begin
+       * * A virtual private cloud (VPC) is created.
+       * * You have logged on to the Data Management (DMS) console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and granted DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
        *
        * @param request AddWorkspaceUserRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -173,7 +179,11 @@ namespace DmsEnterprise20181101
       Models::AddWorkspaceUserResponse addWorkspaceUserWithOptions(const Models::AddWorkspaceUserRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 工作空间添加用户
+       * @summary Adds a user to a workspace.
+       *
+       * @description ## Before you begin
+       * * A virtual private cloud (VPC) is created.
+       * * You have logged on to the Data Management (DMS) console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and granted DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
        *
        * @param request AddWorkspaceUserRequest
        * @return AddWorkspaceUserResponse
@@ -181,11 +191,11 @@ namespace DmsEnterprise20181101
       Models::AddWorkspaceUserResponse addWorkspaceUser(const Models::AddWorkspaceUserRequest &request);
 
       /**
-       * @summary Analyzes the lineage (dependencies and influence) between tables and between fields in SQL statements.
+       * @summary Analyzes the lineage relationships, including dependencies and impacts, between tables and fields in SQL statements.
        *
-       * @description The following conditions must be met before you call this API operation.
-       * *   The database instance is of one of the following types: ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, and openGauss.
-       * *   A database instance is managed in Security Collaboration mode. For more information about control modes, see [Control modes](https://help.aliyun.com/document_detail/151629.html).
+       * @description You must meet the following requirements before you can call this API operation:
+       * - The database is ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, or OpenGauss.
+       * - The control mode of the instance is Security Collaboration. For more information about control modes, see [Control modes](https://help.aliyun.com/document_detail/151629.html).
        *
        * @param request AnalyzeSQLLineageRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -194,11 +204,11 @@ namespace DmsEnterprise20181101
       Models::AnalyzeSQLLineageResponse analyzeSQLLineageWithOptions(const Models::AnalyzeSQLLineageRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Analyzes the lineage (dependencies and influence) between tables and between fields in SQL statements.
+       * @summary Analyzes the lineage relationships, including dependencies and impacts, between tables and fields in SQL statements.
        *
-       * @description The following conditions must be met before you call this API operation.
-       * *   The database instance is of one of the following types: ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, and openGauss.
-       * *   A database instance is managed in Security Collaboration mode. For more information about control modes, see [Control modes](https://help.aliyun.com/document_detail/151629.html).
+       * @description You must meet the following requirements before you can call this API operation:
+       * - The database is ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, or OpenGauss.
+       * - The control mode of the instance is Security Collaboration. For more information about control modes, see [Control modes](https://help.aliyun.com/document_detail/151629.html).
        *
        * @param request AnalyzeSQLLineageRequest
        * @return AnalyzeSQLLineageResponse
@@ -206,9 +216,9 @@ namespace DmsEnterprise20181101
       Models::AnalyzeSQLLineageResponse analyzeSQLLineage(const Models::AnalyzeSQLLineageRequest &request);
 
       /**
-       * @summary Answers the syntax questions of the corresponding engine according to the specified database ID.
+       * @summary Answers syntax questions for the corresponding database engine based on a specified database ID.
        *
-       * @description You can call this operation to answer the syntax questions of the corresponding engine according to the specified database ID.
+       * @description Answers syntax questions for the corresponding database engine based on a specified database ID.
        *
        * @param request AnswerSqlSyntaxByMetaAgentRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -217,9 +227,9 @@ namespace DmsEnterprise20181101
       Models::AnswerSqlSyntaxByMetaAgentResponse answerSqlSyntaxByMetaAgentWithOptions(const Models::AnswerSqlSyntaxByMetaAgentRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Answers the syntax questions of the corresponding engine according to the specified database ID.
+       * @summary Answers syntax questions for the corresponding database engine based on a specified database ID.
        *
-       * @description You can call this operation to answer the syntax questions of the corresponding engine according to the specified database ID.
+       * @description Answers syntax questions for the corresponding database engine based on a specified database ID.
        *
        * @param request AnswerSqlSyntaxByMetaAgentRequest
        * @return AnswerSqlSyntaxByMetaAgentResponse
@@ -227,7 +237,7 @@ namespace DmsEnterprise20181101
       Models::AnswerSqlSyntaxByMetaAgentResponse answerSqlSyntaxByMetaAgent(const Models::AnswerSqlSyntaxByMetaAgentRequest &request);
 
       /**
-       * @summary Reviews a ticket.
+       * @summary Approves a ticket.
        *
        * @param request ApproveOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -236,7 +246,7 @@ namespace DmsEnterprise20181101
       Models::ApproveOrderResponse approveOrderWithOptions(const Models::ApproveOrderRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Reviews a ticket.
+       * @summary Approves a ticket.
        *
        * @param request ApproveOrderRequest
        * @return ApproveOrderResponse
@@ -244,9 +254,83 @@ namespace DmsEnterprise20181101
       Models::ApproveOrderResponse approveOrder(const Models::ApproveOrderRequest &request);
 
       /**
-       * @summary Backfills data for a task flow.
+       * @summary Streams MetaAgent asset Q&A results over Server-Sent Events (SSE).
        *
-       * @description During a data backfill, task flows are run in sequence based on their dates. You can specify whether task flows are run in chronological or reverse chronological order. After the data backfill is complete, you can specify a date or date range, and a node range to run task flows.
+       * @description Streams asset Q&A results over Server-Sent Events (SSE). If DbId is specified, the Q&A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&A is performed by using the tenant_answer_agent.
+       *
+       * @param request AssetAnswerSSERequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return AssetAnswerSSEResponse
+       */
+      FutureGenerator<Models::AssetAnswerSSEResponse> assetAnswerSSEWithSSE(const Models::AssetAnswerSSERequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Streams MetaAgent asset Q&A results over Server-Sent Events (SSE).
+       *
+       * @description Streams asset Q&A results over Server-Sent Events (SSE). If DbId is specified, the Q&A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&A is performed by using the tenant_answer_agent.
+       *
+       * @param request AssetAnswerSSERequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return AssetAnswerSSEResponse
+       */
+      Models::AssetAnswerSSEResponse assetAnswerSSEWithOptions(const Models::AssetAnswerSSERequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Streams MetaAgent asset Q&A results over Server-Sent Events (SSE).
+       *
+       * @description Streams asset Q&A results over Server-Sent Events (SSE). If DbId is specified, the Q&A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&A is performed by using the tenant_answer_agent.
+       *
+       * @param request AssetAnswerSSERequest
+       * @return AssetAnswerSSEResponse
+       */
+      Models::AssetAnswerSSEResponse assetAnswerSSE(const Models::AssetAnswerSSERequest &request);
+
+      /**
+       * @summary Submits an asynchronous task to export all inventory table assets.
+       *
+       * @description Submits an asynchronous export task with the same filter conditions as SearchInventoryAsset or ExportInventoryAsset. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a presigned downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single request.
+       *
+       * @param request AsyncExportInventoryAssetRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return AsyncExportInventoryAssetResponse
+       */
+      Models::AsyncExportInventoryAssetResponse asyncExportInventoryAssetWithOptions(const Models::AsyncExportInventoryAssetRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Submits an asynchronous task to export all inventory table assets.
+       *
+       * @description Submits an asynchronous export task with the same filter conditions as SearchInventoryAsset or ExportInventoryAsset. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a presigned downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single request.
+       *
+       * @param request AsyncExportInventoryAssetRequest
+       * @return AsyncExportInventoryAssetResponse
+       */
+      Models::AsyncExportInventoryAssetResponse asyncExportInventoryAsset(const Models::AsyncExportInventoryAssetRequest &request);
+
+      /**
+       * @summary Asynchronously commits the full export task for inventory knowledge.
+       *
+       * @description Submits an asynchronous export task with the same filter conditions as SearchInventoryKnowledge or ExportInventoryKnowledge. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, you can poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a pre-signed downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single task.
+       *
+       * @param request AsyncExportInventoryKnowledgeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return AsyncExportInventoryKnowledgeResponse
+       */
+      Models::AsyncExportInventoryKnowledgeResponse asyncExportInventoryKnowledgeWithOptions(const Models::AsyncExportInventoryKnowledgeRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Asynchronously commits the full export task for inventory knowledge.
+       *
+       * @description Submits an asynchronous export task with the same filter conditions as SearchInventoryKnowledge or ExportInventoryKnowledge. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, you can poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a pre-signed downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single task.
+       *
+       * @param request AsyncExportInventoryKnowledgeRequest
+       * @return AsyncExportInventoryKnowledgeResponse
+       */
+      Models::AsyncExportInventoryKnowledgeResponse asyncExportInventoryKnowledge(const Models::AsyncExportInventoryKnowledgeRequest &request);
+
+      /**
+       * @summary Calls the BackFill operation to backfill data for a task flow.
+       *
+       * @description During data backfill, the task flow performs sequential execution by date. You can specify ascending or descending order by date to execute. After the data backfill is complete, you can specify a date or date range and a node range to run the task flow.
        *
        * @param tmpReq BackFillRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -255,9 +339,9 @@ namespace DmsEnterprise20181101
       Models::BackFillResponse backFillWithOptions(const Models::BackFillRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Backfills data for a task flow.
+       * @summary Calls the BackFill operation to backfill data for a task flow.
        *
-       * @description During a data backfill, task flows are run in sequence based on their dates. You can specify whether task flows are run in chronological or reverse chronological order. After the data backfill is complete, you can specify a date or date range, and a node range to run task flows.
+       * @description During data backfill, the task flow performs sequential execution by date. You can specify ascending or descending order by date to execute. After the data backfill is complete, you can specify a date or date range and a node range to run the task flow.
        *
        * @param request BackFillRequest
        * @return BackFillResponse
@@ -265,7 +349,7 @@ namespace DmsEnterprise20181101
       Models::BackFillResponse backFill(const Models::BackFillRequest &request);
 
       /**
-       * @summary Creates multiple partitions for a table in a data lakehouse at a time.
+       * @summary Creates multiple partitions for a data lakehouse table.
        *
        * @param tmpReq BatchCreateDataLakePartitionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -274,7 +358,7 @@ namespace DmsEnterprise20181101
       Models::BatchCreateDataLakePartitionsResponse batchCreateDataLakePartitionsWithOptions(const Models::BatchCreateDataLakePartitionsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates multiple partitions for a table in a data lakehouse at a time.
+       * @summary Creates multiple partitions for a data lakehouse table.
        *
        * @param request BatchCreateDataLakePartitionsRequest
        * @return BatchCreateDataLakePartitionsResponse
@@ -282,7 +366,7 @@ namespace DmsEnterprise20181101
       Models::BatchCreateDataLakePartitionsResponse batchCreateDataLakePartitions(const Models::BatchCreateDataLakePartitionsRequest &request);
 
       /**
-       * @summary Deletes multiple partitions of a table in a data lakehouse at a time.
+       * @summary Deletes partitions of a lakehouse table in batches.
        *
        * @param request BatchDeleteDataLakePartitionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -291,7 +375,7 @@ namespace DmsEnterprise20181101
       Models::BatchDeleteDataLakePartitionsResponse batchDeleteDataLakePartitionsWithOptions(const Models::BatchDeleteDataLakePartitionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes multiple partitions of a table in a data lakehouse at a time.
+       * @summary Deletes partitions of a lakehouse table in batches.
        *
        * @param request BatchDeleteDataLakePartitionsRequest
        * @return BatchDeleteDataLakePartitionsResponse
@@ -299,7 +383,7 @@ namespace DmsEnterprise20181101
       Models::BatchDeleteDataLakePartitionsResponse batchDeleteDataLakePartitions(const Models::BatchDeleteDataLakePartitionsRequest &request);
 
       /**
-       * @summary Updates multiple partitions of a table in a data lakehouse at a time.
+       * @summary Updates the partition information of a lakehouse table in batches.
        *
        * @param tmpReq BatchUpdateDataLakePartitionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -308,7 +392,7 @@ namespace DmsEnterprise20181101
       Models::BatchUpdateDataLakePartitionsResponse batchUpdateDataLakePartitionsWithOptions(const Models::BatchUpdateDataLakePartitionsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates multiple partitions of a table in a data lakehouse at a time.
+       * @summary Updates the partition information of a lakehouse table in batches.
        *
        * @param request BatchUpdateDataLakePartitionsRequest
        * @return BatchUpdateDataLakePartitionsResponse
@@ -316,7 +400,7 @@ namespace DmsEnterprise20181101
       Models::BatchUpdateDataLakePartitionsResponse batchUpdateDataLakePartitions(const Models::BatchUpdateDataLakePartitionsRequest &request);
 
       /**
-       * @summary Purchases a pay-as-you-go Data Management (DMS) resource.
+       * @summary Purchases a pay-as-you-go Data Management (DMS) product.
        *
        * @param request BuyPayAsYouGoOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -325,7 +409,7 @@ namespace DmsEnterprise20181101
       Models::BuyPayAsYouGoOrderResponse buyPayAsYouGoOrderWithOptions(const Models::BuyPayAsYouGoOrderRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Purchases a pay-as-you-go Data Management (DMS) resource.
+       * @summary Purchases a pay-as-you-go Data Management (DMS) product.
        *
        * @param request BuyPayAsYouGoOrderRequest
        * @return BuyPayAsYouGoOrderResponse
@@ -333,7 +417,9 @@ namespace DmsEnterprise20181101
       Models::BuyPayAsYouGoOrderResponse buyPayAsYouGoOrder(const Models::BuyPayAsYouGoOrderRequest &request);
 
       /**
-       * @summary Adjusts the sensitivity level of fields.
+       * @summary Modifies the sensitivity level of a column.
+       *
+       * @description **[Deprecated]** ChangeColumnSecLevel is deprecated. Call the [ChangeColumnSecurityLevel](https://help.aliyun.com/document_detail/2536099.html) operation to modify the sensitivity level of a column.
        *
        * @param request ChangeColumnSecLevelRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -342,7 +428,9 @@ namespace DmsEnterprise20181101
       Models::ChangeColumnSecLevelResponse changeColumnSecLevelWithOptions(const Models::ChangeColumnSecLevelRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Adjusts the sensitivity level of fields.
+       * @summary Modifies the sensitivity level of a column.
+       *
+       * @description **[Deprecated]** ChangeColumnSecLevel is deprecated. Call the [ChangeColumnSecurityLevel](https://help.aliyun.com/document_detail/2536099.html) operation to modify the sensitivity level of a column.
        *
        * @param request ChangeColumnSecLevelRequest
        * @return ChangeColumnSecLevelResponse
@@ -367,11 +455,11 @@ namespace DmsEnterprise20181101
       Models::ChangeColumnSecurityLevelResponse changeColumnSecurityLevel(const Models::ChangeColumnSecurityLevelRequest &request);
 
       /**
-       * @summary Transfers the ownership of a task flow in a workspace of Data Management (DMS).
+       * @summary Transfers the owner of a task flow in a DMS data warehouse development workspace.
        *
-       * @description Usage notes:
-       * *   If you call this operation to transfer the ownership of a published task flow, the ownership transfer does not take effect.
-       * *   You can call the [ReDeployLhDagVersion](https://help.aliyun.com/document_detail/424712.html) operation to redeploy a published version of a task flow.
+       * @description Additional information:
+       * - After the task flow owner is transferred, the owner of the published task flow remains unchanged.
+       * - You can call the [ReDeployLhDagVersion](https://help.aliyun.com/document_detail/424712.html) operation to redeploy a historical version of the task flow.
        *
        * @param request ChangeLhDagOwnerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -380,11 +468,11 @@ namespace DmsEnterprise20181101
       Models::ChangeLhDagOwnerResponse changeLhDagOwnerWithOptions(const Models::ChangeLhDagOwnerRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Transfers the ownership of a task flow in a workspace of Data Management (DMS).
+       * @summary Transfers the owner of a task flow in a DMS data warehouse development workspace.
        *
-       * @description Usage notes:
-       * *   If you call this operation to transfer the ownership of a published task flow, the ownership transfer does not take effect.
-       * *   You can call the [ReDeployLhDagVersion](https://help.aliyun.com/document_detail/424712.html) operation to redeploy a published version of a task flow.
+       * @description Additional information:
+       * - After the task flow owner is transferred, the owner of the published task flow remains unchanged.
+       * - You can call the [ReDeployLhDagVersion](https://help.aliyun.com/document_detail/424712.html) operation to redeploy a historical version of the task flow.
        *
        * @param request ChangeLhDagOwnerRequest
        * @return ChangeLhDagOwnerResponse
@@ -392,62 +480,7 @@ namespace DmsEnterprise20181101
       Models::ChangeLhDagOwnerResponse changeLhDagOwner(const Models::ChangeLhDagOwnerRequest &request);
 
       /**
-       * @summary Chat API with DMS Data Masking capabilities.
-       *
-       * @description Chat API with DMS Data Masking capabilities.
-       *
-       * @param tmpReq ChatWithDesensitizeRequest
-       * @param runtime runtime options for this request RuntimeOptions
-       * @return ChatWithDesensitizeResponse
-       */
-      Models::ChatWithDesensitizeResponse chatWithDesensitizeWithOptions(const Models::ChatWithDesensitizeRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
-
-      /**
-       * @summary Chat API with DMS Data Masking capabilities.
-       *
-       * @description Chat API with DMS Data Masking capabilities.
-       *
-       * @param request ChatWithDesensitizeRequest
-       * @return ChatWithDesensitizeResponse
-       */
-      Models::ChatWithDesensitizeResponse chatWithDesensitize(const Models::ChatWithDesensitizeRequest &request);
-
-      /**
-       * @summary Chat SSE API with DMS Data Masking capability.
-       *
-       * @description Chat SSE API with DMS Data Masking capability.
-       *
-       * @param tmpReq ChatWithDesensitizeSSERequest
-       * @param runtime runtime options for this request RuntimeOptions
-       * @return ChatWithDesensitizeSSEResponse
-       */
-      FutureGenerator<Models::ChatWithDesensitizeSSEResponse> chatWithDesensitizeSSEWithSSE(const Models::ChatWithDesensitizeSSERequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
-
-      /**
-       * @summary Chat SSE API with DMS Data Masking capability.
-       *
-       * @description Chat SSE API with DMS Data Masking capability.
-       *
-       * @param tmpReq ChatWithDesensitizeSSERequest
-       * @param runtime runtime options for this request RuntimeOptions
-       * @return ChatWithDesensitizeSSEResponse
-       */
-      Models::ChatWithDesensitizeSSEResponse chatWithDesensitizeSSEWithOptions(const Models::ChatWithDesensitizeSSERequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
-
-      /**
-       * @summary Chat SSE API with DMS Data Masking capability.
-       *
-       * @description Chat SSE API with DMS Data Masking capability.
-       *
-       * @param request ChatWithDesensitizeSSERequest
-       * @return ChatWithDesensitizeSSEResponse
-       */
-      Models::ChatWithDesensitizeSSEResponse chatWithDesensitizeSSE(const Models::ChatWithDesensitizeSSERequest &request);
-
-      /**
-       * @summary Batch verify table permissions.
-       *
-       * @description Verify the permissions on multiple tables at a time.
+       * @summary Checks the permissions of data tables in batches.
        *
        * @param tmpReq CheckBatchTableAccessPermissionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -456,9 +489,7 @@ namespace DmsEnterprise20181101
       Models::CheckBatchTableAccessPermissionResponse checkBatchTableAccessPermissionWithOptions(const Models::CheckBatchTableAccessPermissionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Batch verify table permissions.
-       *
-       * @description Verify the permissions on multiple tables at a time.
+       * @summary Checks the permissions of data tables in batches.
        *
        * @param request CheckBatchTableAccessPermissionRequest
        * @return CheckBatchTableAccessPermissionResponse
@@ -466,9 +497,9 @@ namespace DmsEnterprise20181101
       Models::CheckBatchTableAccessPermissionResponse checkBatchTableAccessPermission(const Models::CheckBatchTableAccessPermissionRequest &request);
 
       /**
-       * @summary 查询资产盘点任务的执行状态与进度信息
+       * @summary Queries the execution status and progress information of an asset inventory task.
        *
-       * @description 查询资产盘点任务的执行状态与进度信息，包含子任务列表、进度百分比、知识统计等
+       * @description Queries the execution status and progress information of an asset inventory task, including the subtask list, progress percentage, and knowledge statistics.
        *
        * @param request CheckInventoryJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -477,14 +508,52 @@ namespace DmsEnterprise20181101
       Models::CheckInventoryJobResponse checkInventoryJobWithOptions(const Models::CheckInventoryJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询资产盘点任务的执行状态与进度信息
+       * @summary Queries the execution status and progress information of an asset inventory task.
        *
-       * @description 查询资产盘点任务的执行状态与进度信息，包含子任务列表、进度百分比、知识统计等
+       * @description Queries the execution status and progress information of an asset inventory task, including the subtask list, progress percentage, and knowledge statistics.
        *
        * @param request CheckInventoryJobRequest
        * @return CheckInventoryJobResponse
        */
       Models::CheckInventoryJobResponse checkInventoryJob(const Models::CheckInventoryJobRequest &request);
+
+      /**
+       * @summary Clears all tables mounted under a specified level-1 business category.
+       *
+       * @description Clears all tables mounted under a specified business category while keeping the category structure unchanged. The category level is not limited (L1 to L4 are all supported). The operation recursively covers all descendant categories with the specified category as the root. It only unmounts the tables from the categories and does not delete any categories. If DryRun is set to true, the operation only returns the statistics of affected items without actually clearing them.
+       *
+       * @param request ClearCategoryMountedTablesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ClearCategoryMountedTablesResponse
+       */
+      Models::ClearCategoryMountedTablesResponse clearCategoryMountedTablesWithOptions(const Models::ClearCategoryMountedTablesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Clears all tables mounted under a specified level-1 business category.
+       *
+       * @description Clears all tables mounted under a specified business category while keeping the category structure unchanged. The category level is not limited (L1 to L4 are all supported). The operation recursively covers all descendant categories with the specified category as the root. It only unmounts the tables from the categories and does not delete any categories. If DryRun is set to true, the operation only returns the statistics of affected items without actually clearing them.
+       *
+       * @param request ClearCategoryMountedTablesRequest
+       * @return ClearCategoryMountedTablesResponse
+       */
+      Models::ClearCategoryMountedTablesResponse clearCategoryMountedTables(const Models::ClearCategoryMountedTablesRequest &request);
+
+      /**
+       * @summary Clones a security rule set.
+       *
+       * @param request CloneStandardGroupRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CloneStandardGroupResponse
+       */
+      Models::CloneStandardGroupResponse cloneStandardGroupWithOptions(const Models::CloneStandardGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Clones a security rule set.
+       *
+       * @param request CloneStandardGroupRequest
+       * @return CloneStandardGroupResponse
+       */
+      Models::CloneStandardGroupResponse cloneStandardGroup(const Models::CloneStandardGroupRequest &request);
 
       /**
        * @summary Closes a ticket.
@@ -504,9 +573,9 @@ namespace DmsEnterprise20181101
       Models::CloseOrderResponse closeOrder(const Models::CloseOrderRequest &request);
 
       /**
-       * @summary 确认盘点任务中的单条知识，将其标记为已认证
+       * @summary Confirms a single knowledge entry in an inventory task and marks it as certified.
        *
-       * @description 确认盘点任务中的单条知识，将其标记为已认证状态（解锁级别）
+       * @description Confirms a single knowledge entry in an inventory task and marks it as certified (unlocked level).
        *
        * @param request ConfirmInventoryKnowledgeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -515,9 +584,9 @@ namespace DmsEnterprise20181101
       Models::ConfirmInventoryKnowledgeResponse confirmInventoryKnowledgeWithOptions(const Models::ConfirmInventoryKnowledgeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 确认盘点任务中的单条知识，将其标记为已认证
+       * @summary Confirms a single knowledge entry in an inventory task and marks it as certified.
        *
-       * @description 确认盘点任务中的单条知识，将其标记为已认证状态（解锁级别）
+       * @description Confirms a single knowledge entry in an inventory task and marks it as certified (unlocked level).
        *
        * @param request ConfirmInventoryKnowledgeRequest
        * @return ConfirmInventoryKnowledgeResponse
@@ -626,10 +695,10 @@ namespace DmsEnterprise20181101
       Models::CreateDataCorrectOrderResponse createDataCorrectOrder(const Models::CreateDataCorrectOrderRequest &request);
 
       /**
-       * @summary Creates a ticket for clearing historical data.
+       * @summary Create a Historical Data Cleanup ticket.
        *
-       * @description For more information about the historical data cleaning, see [Clear historical data](https://help.aliyun.com/document_detail/162507.html).
-       * This operation can be used only for MySQL databases.
+       * @description This API currently supports only MySQL instances under Security Collaboration control mode.
+       * For more information about this feature, see [Historical Data Cleanup](https://help.aliyun.com/document_detail/162507.html).
        *
        * @param tmpReq CreateDataCronClearOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -638,10 +707,10 @@ namespace DmsEnterprise20181101
       Models::CreateDataCronClearOrderResponse createDataCronClearOrderWithOptions(const Models::CreateDataCronClearOrderRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a ticket for clearing historical data.
+       * @summary Create a Historical Data Cleanup ticket.
        *
-       * @description For more information about the historical data cleaning, see [Clear historical data](https://help.aliyun.com/document_detail/162507.html).
-       * This operation can be used only for MySQL databases.
+       * @description This API currently supports only MySQL instances under Security Collaboration control mode.
+       * For more information about this feature, see [Historical Data Cleanup](https://help.aliyun.com/document_detail/162507.html).
        *
        * @param request CreateDataCronClearOrderRequest
        * @return CreateDataCronClearOrderResponse
@@ -650,6 +719,8 @@ namespace DmsEnterprise20181101
 
       /**
        * @summary Creates a ticket to export an SQL result set.
+       *
+       * @description Only database instances in the Security Collaboration management mode can call this API.
        *
        * @param tmpReq CreateDataExportOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -660,15 +731,18 @@ namespace DmsEnterprise20181101
       /**
        * @summary Creates a ticket to export an SQL result set.
        *
+       * @description Only database instances in the Security Collaboration management mode can call this API.
+       *
        * @param request CreateDataExportOrderRequest
        * @return CreateDataExportOrderResponse
        */
       Models::CreateDataExportOrderResponse createDataExportOrder(const Models::CreateDataExportOrderRequest &request);
 
       /**
-       * @summary Creates a ticket for importing data to Data Management (DMS).
+       * @summary Creates a data import ticket.
        *
-       * @description For more information about the Large Data Import feature, see [Import data](https://help.aliyun.com/document_detail/161439.html).
+       * @description Only database instances whose control mode is set to Security Collaboration can call this API operation.
+       * For more information about this feature, see [Data import](https://help.aliyun.com/document_detail/161439.html).
        *
        * @param tmpReq CreateDataImportOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -677,9 +751,10 @@ namespace DmsEnterprise20181101
       Models::CreateDataImportOrderResponse createDataImportOrderWithOptions(const Models::CreateDataImportOrderRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a ticket for importing data to Data Management (DMS).
+       * @summary Creates a data import ticket.
        *
-       * @description For more information about the Large Data Import feature, see [Import data](https://help.aliyun.com/document_detail/161439.html).
+       * @description Only database instances whose control mode is set to Security Collaboration can call this API operation.
+       * For more information about this feature, see [Data import](https://help.aliyun.com/document_detail/161439.html).
        *
        * @param request CreateDataImportOrderRequest
        * @return CreateDataImportOrderResponse
@@ -687,7 +762,7 @@ namespace DmsEnterprise20181101
       Models::CreateDataImportOrderResponse createDataImportOrder(const Models::CreateDataImportOrderRequest &request);
 
       /**
-       * @summary Creates a database in a data lakehouse.
+       * @summary Creates a data lakehouse database.
        *
        * @param tmpReq CreateDataLakeDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -696,7 +771,7 @@ namespace DmsEnterprise20181101
       Models::CreateDataLakeDatabaseResponse createDataLakeDatabaseWithOptions(const Models::CreateDataLakeDatabaseRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a database in a data lakehouse.
+       * @summary Creates a data lakehouse database.
        *
        * @param request CreateDataLakeDatabaseRequest
        * @return CreateDataLakeDatabaseResponse
@@ -704,7 +779,7 @@ namespace DmsEnterprise20181101
       Models::CreateDataLakeDatabaseResponse createDataLakeDatabase(const Models::CreateDataLakeDatabaseRequest &request);
 
       /**
-       * @summary Creates a custom function in a data lakehouse.
+       * @summary Creates a custom function for the data lakehouse.
        *
        * @param tmpReq CreateDataLakeFunctionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -713,7 +788,7 @@ namespace DmsEnterprise20181101
       Models::CreateDataLakeFunctionResponse createDataLakeFunctionWithOptions(const Models::CreateDataLakeFunctionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a custom function in a data lakehouse.
+       * @summary Creates a custom function for the data lakehouse.
        *
        * @param request CreateDataLakeFunctionRequest
        * @return CreateDataLakeFunctionResponse
@@ -721,7 +796,7 @@ namespace DmsEnterprise20181101
       Models::CreateDataLakeFunctionResponse createDataLakeFunction(const Models::CreateDataLakeFunctionRequest &request);
 
       /**
-       * @summary Creates a partition for a table in a data lakehouse.
+       * @summary Creates a partition for a data lakehouse table.
        *
        * @param tmpReq CreateDataLakePartitionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -730,7 +805,7 @@ namespace DmsEnterprise20181101
       Models::CreateDataLakePartitionResponse createDataLakePartitionWithOptions(const Models::CreateDataLakePartitionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a partition for a table in a data lakehouse.
+       * @summary Creates a partition for a data lakehouse table.
        *
        * @param request CreateDataLakePartitionRequest
        * @return CreateDataLakePartitionResponse
@@ -738,7 +813,7 @@ namespace DmsEnterprise20181101
       Models::CreateDataLakePartitionResponse createDataLakePartition(const Models::CreateDataLakePartitionRequest &request);
 
       /**
-       * @summary Creates a table in a data lakehouse.
+       * @summary Creates a lakehouse table.
        *
        * @param tmpReq CreateDataLakeTableRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -747,7 +822,7 @@ namespace DmsEnterprise20181101
       Models::CreateDataLakeTableResponse createDataLakeTableWithOptions(const Models::CreateDataLakeTableRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a table in a data lakehouse.
+       * @summary Creates a lakehouse table.
        *
        * @param request CreateDataLakeTableRequest
        * @return CreateDataLakeTableResponse
@@ -778,6 +853,8 @@ namespace DmsEnterprise20181101
       /**
        * @summary Creates a database export ticket.
        *
+       * @description Only database instances in the Security Collaboration management mode can call this API.
+       *
        * @param tmpReq CreateDatabaseExportOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return CreateDatabaseExportOrderResponse
@@ -786,6 +863,8 @@ namespace DmsEnterprise20181101
 
       /**
        * @summary Creates a database export ticket.
+       *
+       * @description Only database instances in the Security Collaboration management mode can call this API.
        *
        * @param request CreateDatabaseExportOrderRequest
        * @return CreateDatabaseExportOrderResponse
@@ -828,10 +907,31 @@ namespace DmsEnterprise20181101
       Models::CreateDifyInstanceResponse createDifyInstance(const Models::CreateDifyInstanceRequest &request);
 
       /**
-       * @summary Creates a lock-free change ticket.
+       * @summary Creates a forecast agent instance.
        *
-       * @description For more information about the lock-free change feature, see [Overview](https://help.aliyun.com/document_detail/207847.html).
-       * This operation can be used only for instances that are managed in Stable Change or Security Collaboration mode. For more information, see [Change data without the need to lock tables](https://help.aliyun.com/document_detail/96145.html) and [Change schemas without locking tables](https://help.aliyun.com/document_detail/98373.html).
+       * @description Creates an asset inventory task. You can select instances, databases, or tables as the dimension for knowledge inventory. The task ID is returned.
+       *
+       * @param request CreateForecastAgentRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateForecastAgentResponse
+       */
+      Models::CreateForecastAgentResponse createForecastAgentWithOptions(const Models::CreateForecastAgentRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a forecast agent instance.
+       *
+       * @description Creates an asset inventory task. You can select instances, databases, or tables as the dimension for knowledge inventory. The task ID is returned.
+       *
+       * @param request CreateForecastAgentRequest
+       * @return CreateForecastAgentResponse
+       */
+      Models::CreateForecastAgentResponse createForecastAgent(const Models::CreateForecastAgentRequest &request);
+
+      /**
+       * @summary Create a lockless change ticket.
+       *
+       * @description - This API supports only instances whose control mode is Security Collaboration. For more information, see [Lockless Data Change](https://help.aliyun.com/document_detail/96145.html) and [Lockless Schema Evolution](https://help.aliyun.com/document_detail/98373.html).
+       * - After successfully invoking CreateFreeLockCorrectOrder, you must also invoke the [SubmitOrderApproval](https://help.aliyun.com/document_detail/465869.html) API to submit the ticket for approval, the [ApproveOrder](https://help.aliyun.com/document_detail/465870.html) API to approve the ticket, and the [ExecuteDataCorrect](https://help.aliyun.com/document_detail/466296.html) API to execute the data change.
        *
        * @param tmpReq CreateFreeLockCorrectOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -840,10 +940,10 @@ namespace DmsEnterprise20181101
       Models::CreateFreeLockCorrectOrderResponse createFreeLockCorrectOrderWithOptions(const Models::CreateFreeLockCorrectOrderRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a lock-free change ticket.
+       * @summary Create a lockless change ticket.
        *
-       * @description For more information about the lock-free change feature, see [Overview](https://help.aliyun.com/document_detail/207847.html).
-       * This operation can be used only for instances that are managed in Stable Change or Security Collaboration mode. For more information, see [Change data without the need to lock tables](https://help.aliyun.com/document_detail/96145.html) and [Change schemas without locking tables](https://help.aliyun.com/document_detail/98373.html).
+       * @description - This API supports only instances whose control mode is Security Collaboration. For more information, see [Lockless Data Change](https://help.aliyun.com/document_detail/96145.html) and [Lockless Schema Evolution](https://help.aliyun.com/document_detail/98373.html).
+       * - After successfully invoking CreateFreeLockCorrectOrder, you must also invoke the [SubmitOrderApproval](https://help.aliyun.com/document_detail/465869.html) API to submit the ticket for approval, the [ApproveOrder](https://help.aliyun.com/document_detail/465870.html) API to approve the ticket, and the [ExecuteDataCorrect](https://help.aliyun.com/document_detail/466296.html) API to execute the data change.
        *
        * @param request CreateFreeLockCorrectOrderRequest
        * @return CreateFreeLockCorrectOrderResponse
@@ -851,9 +951,9 @@ namespace DmsEnterprise20181101
       Models::CreateFreeLockCorrectOrderResponse createFreeLockCorrectOrder(const Models::CreateFreeLockCorrectOrderRequest &request);
 
       /**
-       * @summary 创建资产盘点任务，对指定实例/数据库/表进行知识盘点
+       * @summary Creates an asset inventory task to perform a knowledge inventory on specified instances, databases, or tables.
        *
-       * @description 创建资产盘点任务，支持选择实例、数据库、表维度进行知识盘点，返回任务ID
+       * @description Creates an asset inventory task. You can perform a knowledge inventory at the instance, database, or table level. The task ID is returned.
        *
        * @param request CreateInventoryJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -862,9 +962,9 @@ namespace DmsEnterprise20181101
       Models::CreateInventoryJobResponse createInventoryJobWithOptions(const Models::CreateInventoryJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 创建资产盘点任务，对指定实例/数据库/表进行知识盘点
+       * @summary Creates an asset inventory task to perform a knowledge inventory on specified instances, databases, or tables.
        *
-       * @description 创建资产盘点任务，支持选择实例、数据库、表维度进行知识盘点，返回任务ID
+       * @description Creates an asset inventory task. You can perform a knowledge inventory at the instance, database, or table level. The task ID is returned.
        *
        * @param request CreateInventoryJobRequest
        * @return CreateInventoryJobResponse
@@ -874,8 +974,8 @@ namespace DmsEnterprise20181101
       /**
        * @summary Creates a workspace for data warehouse development in Data Management (DMS).
        *
-       * @description *   The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.
-       * *   You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).
+       * @description - The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.
+       * - You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).
        *
        * @param request CreateLakeHouseSpaceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -886,8 +986,8 @@ namespace DmsEnterprise20181101
       /**
        * @summary Creates a workspace for data warehouse development in Data Management (DMS).
        *
-       * @description *   The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.
-       * *   You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).
+       * @description - The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.
+       * - You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).
        *
        * @param request CreateLakeHouseSpaceRequest
        * @return CreateLakeHouseSpaceResponse
@@ -895,7 +995,7 @@ namespace DmsEnterprise20181101
       Models::CreateLakeHouseSpaceResponse createLakeHouseSpace(const Models::CreateLakeHouseSpaceRequest &request);
 
       /**
-       * @summary Creates a logical database in Data Management (DMS).
+       * @summary Create a DMS logical database.
        *
        * @param tmpReq CreateLogicDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -904,7 +1004,7 @@ namespace DmsEnterprise20181101
       Models::CreateLogicDatabaseResponse createLogicDatabaseWithOptions(const Models::CreateLogicDatabaseRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a logical database in Data Management (DMS).
+       * @summary Create a DMS logical database.
        *
        * @param request CreateLogicDatabaseRequest
        * @return CreateLogicDatabaseResponse
@@ -912,7 +1012,7 @@ namespace DmsEnterprise20181101
       Models::CreateLogicDatabaseResponse createLogicDatabase(const Models::CreateLogicDatabaseRequest &request);
 
       /**
-       * @summary Create Asset Category
+       * @summary Creates an asset category.
        *
        * @param tmpReq CreateMetaCategoryRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -921,7 +1021,7 @@ namespace DmsEnterprise20181101
       Models::CreateMetaCategoryResponse createMetaCategoryWithOptions(const Models::CreateMetaCategoryRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Create Asset Category
+       * @summary Creates an asset category.
        *
        * @param request CreateMetaCategoryRequest
        * @return CreateMetaCategoryResponse
@@ -931,11 +1031,11 @@ namespace DmsEnterprise20181101
       /**
        * @summary Creates a ticket.
        *
-       * @description To facilitate ticket creation, you can call the following dedicated operations to create some types of tickets:
-       * *   [CreateDataCorrectOrder](https://help.aliyun.com/document_detail/208388.html): creates a regular data change ticket.
-       * *   [CreateDataCronClearOrder](https://help.aliyun.com/document_detail/208385.html): creates a ticket to clear historical data.
-       * *   [CreateDataImportOrder](https://help.aliyun.com/document_detail/208387.html): creates a data import ticket.
-       * *   [CreateFreeLockCorrectOrder](https://help.aliyun.com/document_detail/208386.html): creates a lock-free change ticket.
+       * @description To simplify the process of creating tickets, call the dedicated API operations to create the following types of tickets:
+       * - Common data change ticket: Call the [CreateDataCorrectOrder](https://help.aliyun.com/document_detail/208388.html) operation.
+       * - Historical data cleanup ticket: Call the [CreateDataCronClearOrder](https://help.aliyun.com/document_detail/208385.html) operation.
+       * - Data import ticket: Call the [CreateDataImportOrder](https://help.aliyun.com/document_detail/208387.html) operation.
+       * - Lock-free change ticket: Call the [CreateFreeLockCorrectOrder](https://help.aliyun.com/document_detail/208386.html) operation.
        *
        * @param tmpReq CreateOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -946,11 +1046,11 @@ namespace DmsEnterprise20181101
       /**
        * @summary Creates a ticket.
        *
-       * @description To facilitate ticket creation, you can call the following dedicated operations to create some types of tickets:
-       * *   [CreateDataCorrectOrder](https://help.aliyun.com/document_detail/208388.html): creates a regular data change ticket.
-       * *   [CreateDataCronClearOrder](https://help.aliyun.com/document_detail/208385.html): creates a ticket to clear historical data.
-       * *   [CreateDataImportOrder](https://help.aliyun.com/document_detail/208387.html): creates a data import ticket.
-       * *   [CreateFreeLockCorrectOrder](https://help.aliyun.com/document_detail/208386.html): creates a lock-free change ticket.
+       * @description To simplify the process of creating tickets, call the dedicated API operations to create the following types of tickets:
+       * - Common data change ticket: Call the [CreateDataCorrectOrder](https://help.aliyun.com/document_detail/208388.html) operation.
+       * - Historical data cleanup ticket: Call the [CreateDataCronClearOrder](https://help.aliyun.com/document_detail/208385.html) operation.
+       * - Data import ticket: Call the [CreateDataImportOrder](https://help.aliyun.com/document_detail/208387.html) operation.
+       * - Lock-free change ticket: Call the [CreateFreeLockCorrectOrder](https://help.aliyun.com/document_detail/208386.html) operation.
        *
        * @param request CreateOrderRequest
        * @return CreateOrderResponse
@@ -979,11 +1079,11 @@ namespace DmsEnterprise20181101
       Models::CreateProcCorrectOrderResponse createProcCorrectOrder(const Models::CreateProcCorrectOrderRequest &request);
 
       /**
-       * @summary Enables the secure access proxy feature for a database instance.
+       * @summary Invokes the CreateProxy operation to enable the data security access feature for an instance.
        *
-       * @description - The database instance runs the MySQL or MariaDB database engine. For example, the database instance can be an ApsaraDB RDS for MySQL instance, a PolarDB for MySQL cluster, a Distributed Relational Database Service (DRDS) cluster, or an AnalyticDB for MySQL cluster. The database instance can also be a self-managed MySQL or MariaDB database, or a MySQL or MariaDB database in a third-party cloud.
-       * - The database instance resides in the China (Hangzhou) or China (Beijing) region.
-       * - You are a Data Management (DMS) administrator, a database administrator (DBA), or the owner of the database instance.
+       * @description - The database type of the instance is MySQL or MariaDB. Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, AnalyticDB for MySQL, self-managed MySQL and MariaDB databases, and MySQL and MariaDB databases on third-party clouds.
+       * - The database instance is deployed in the China (Hangzhou) or China (Beijing) region.
+       * - Your user role is Administrator, DBA, or the owner of the target instance.
        *
        * @param request CreateProxyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -992,11 +1092,11 @@ namespace DmsEnterprise20181101
       Models::CreateProxyResponse createProxyWithOptions(const Models::CreateProxyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Enables the secure access proxy feature for a database instance.
+       * @summary Invokes the CreateProxy operation to enable the data security access feature for an instance.
        *
-       * @description - The database instance runs the MySQL or MariaDB database engine. For example, the database instance can be an ApsaraDB RDS for MySQL instance, a PolarDB for MySQL cluster, a Distributed Relational Database Service (DRDS) cluster, or an AnalyticDB for MySQL cluster. The database instance can also be a self-managed MySQL or MariaDB database, or a MySQL or MariaDB database in a third-party cloud.
-       * - The database instance resides in the China (Hangzhou) or China (Beijing) region.
-       * - You are a Data Management (DMS) administrator, a database administrator (DBA), or the owner of the database instance.
+       * @description - The database type of the instance is MySQL or MariaDB. Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, AnalyticDB for MySQL, self-managed MySQL and MariaDB databases, and MySQL and MariaDB databases on third-party clouds.
+       * - The database instance is deployed in the China (Hangzhou) or China (Beijing) region.
+       * - Your user role is Administrator, DBA, or the owner of the target instance.
        *
        * @param request CreateProxyRequest
        * @return CreateProxyResponse
@@ -1029,6 +1129,8 @@ namespace DmsEnterprise20181101
       /**
        * @summary Executes a schema design ticket.
        *
+       * @description Only database instances in the Security Collaboration management mode can call this API.
+       *
        * @param request CreatePublishGroupTaskRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return CreatePublishGroupTaskResponse
@@ -1037,6 +1139,8 @@ namespace DmsEnterprise20181101
 
       /**
        * @summary Executes a schema design ticket.
+       *
+       * @description Only database instances in the Security Collaboration management mode can call this API.
        *
        * @param request CreatePublishGroupTaskRequest
        * @return CreatePublishGroupTaskResponse
@@ -1103,6 +1207,8 @@ namespace DmsEnterprise20181101
       /**
        * @summary Creates a schema synchronization ticket.
        *
+       * @description Only database instances in the Security Collaboration management mode can call this API.
+       *
        * @param tmpReq CreateStructSyncOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return CreateStructSyncOrderResponse
@@ -1111,6 +1217,8 @@ namespace DmsEnterprise20181101
 
       /**
        * @summary Creates a schema synchronization ticket.
+       *
+       * @description Only database instances in the Security Collaboration management mode can call this API.
        *
        * @param request CreateStructSyncOrderRequest
        * @return CreateStructSyncOrderResponse
@@ -1152,7 +1260,7 @@ namespace DmsEnterprise20181101
       Models::CreateTaskFlowResponse createTaskFlow(const Models::CreateTaskFlowRequest &request);
 
       /**
-       * @summary Creates a task to upload an attachment file.
+       * @summary Creates a file upload task.
        *
        * @param request CreateUploadFileJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1161,7 +1269,7 @@ namespace DmsEnterprise20181101
       Models::CreateUploadFileJobResponse createUploadFileJobWithOptions(const Models::CreateUploadFileJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a task to upload an attachment file.
+       * @summary Creates a file upload task.
        *
        * @param request CreateUploadFileJobRequest
        * @return CreateUploadFileJobResponse
@@ -1169,7 +1277,7 @@ namespace DmsEnterprise20181101
       Models::CreateUploadFileJobResponse createUploadFileJob(const Models::CreateUploadFileJobRequest &request);
 
       /**
-       * @summary Creates a task to upload an Object Storage Service (OSS) file and obtain the key of the task.
+       * @summary Creates an Object Storage Service (OSS) file upload task.
        *
        * @param tmpReq CreateUploadOSSFileJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1178,7 +1286,7 @@ namespace DmsEnterprise20181101
       Models::CreateUploadOSSFileJobResponse createUploadOSSFileJobWithOptions(const Models::CreateUploadOSSFileJobRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Creates a task to upload an Object Storage Service (OSS) file and obtain the key of the task.
+       * @summary Creates an Object Storage Service (OSS) file upload task.
        *
        * @param request CreateUploadOSSFileJobRequest
        * @return CreateUploadOSSFileJobResponse
@@ -1186,11 +1294,45 @@ namespace DmsEnterprise20181101
       Models::CreateUploadOSSFileJobResponse createUploadOSSFileJob(const Models::CreateUploadOSSFileJobRequest &request);
 
       /**
+       * @summary Creates an approval node.
+       *
+       * @param request CreateWorkFlowNodeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateWorkFlowNodeResponse
+       */
+      Models::CreateWorkFlowNodeResponse createWorkFlowNodeWithOptions(const Models::CreateWorkFlowNodeRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates an approval node.
+       *
+       * @param request CreateWorkFlowNodeRequest
+       * @return CreateWorkFlowNodeResponse
+       */
+      Models::CreateWorkFlowNodeResponse createWorkFlowNode(const Models::CreateWorkFlowNodeRequest &request);
+
+      /**
+       * @summary Creates an approval template.
+       *
+       * @param request CreateWorkFlowTemplateRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateWorkFlowTemplateResponse
+       */
+      Models::CreateWorkFlowTemplateResponse createWorkFlowTemplateWithOptions(const Models::CreateWorkFlowTemplateRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates an approval template.
+       *
+       * @param request CreateWorkFlowTemplateRequest
+       * @return CreateWorkFlowTemplateResponse
+       */
+      Models::CreateWorkFlowTemplateResponse createWorkFlowTemplate(const Models::CreateWorkFlowTemplateRequest &request);
+
+      /**
        * @summary Creates a workspace.
        *
-       * @description ## [](#)Prerequisites
-       * *   A virtual private cloud (VPC) is created.
-       * *   Log on to the DMS console by using an Alibaba Cloud account or a RAM user that has high permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
+       * @description ## Before you begin
+       * * A VPC is created.
+       * * Logon to the DMS console by using an Alibaba Cloud account or a Resource Access Management (RAM) user with the required permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
        *
        * @param request CreateWorkspaceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1201,9 +1343,9 @@ namespace DmsEnterprise20181101
       /**
        * @summary Creates a workspace.
        *
-       * @description ## [](#)Prerequisites
-       * *   A virtual private cloud (VPC) is created.
-       * *   Log on to the DMS console by using an Alibaba Cloud account or a RAM user that has high permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
+       * @description ## Before you begin
+       * * A VPC is created.
+       * * Logon to the DMS console by using an Alibaba Cloud account or a Resource Access Management (RAM) user with the required permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
        *
        * @param request CreateWorkspaceRequest
        * @return CreateWorkspaceResponse
@@ -1262,7 +1404,7 @@ namespace DmsEnterprise20181101
       Models::DeleteAuthorityTemplateResponse deleteAuthorityTemplate(const Models::DeleteAuthorityTemplateRequest &request);
 
       /**
-       * @summary Deletes a database from a data lakehouse.
+       * @summary Deletes a lakehouse database.
        *
        * @param request DeleteDataLakeDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1271,7 +1413,7 @@ namespace DmsEnterprise20181101
       Models::DeleteDataLakeDatabaseResponse deleteDataLakeDatabaseWithOptions(const Models::DeleteDataLakeDatabaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a database from a data lakehouse.
+       * @summary Deletes a lakehouse database.
        *
        * @param request DeleteDataLakeDatabaseRequest
        * @return DeleteDataLakeDatabaseResponse
@@ -1279,7 +1421,7 @@ namespace DmsEnterprise20181101
       Models::DeleteDataLakeDatabaseResponse deleteDataLakeDatabase(const Models::DeleteDataLakeDatabaseRequest &request);
 
       /**
-       * @summary Deletes a user-defined function in a data lakehouse.
+       * @summary Deletes a custom function in the data lakehouse.
        *
        * @param request DeleteDataLakeFunctionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1288,7 +1430,7 @@ namespace DmsEnterprise20181101
       Models::DeleteDataLakeFunctionResponse deleteDataLakeFunctionWithOptions(const Models::DeleteDataLakeFunctionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a user-defined function in a data lakehouse.
+       * @summary Deletes a custom function in the data lakehouse.
        *
        * @param request DeleteDataLakeFunctionRequest
        * @return DeleteDataLakeFunctionResponse
@@ -1296,7 +1438,7 @@ namespace DmsEnterprise20181101
       Models::DeleteDataLakeFunctionResponse deleteDataLakeFunction(const Models::DeleteDataLakeFunctionRequest &request);
 
       /**
-       * @summary Deletes a partition from a table in a data lakehouse.
+       * @summary Deletes a partition of a data lakehouse table.
        *
        * @param tmpReq DeleteDataLakePartitionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1305,7 +1447,7 @@ namespace DmsEnterprise20181101
       Models::DeleteDataLakePartitionResponse deleteDataLakePartitionWithOptions(const Models::DeleteDataLakePartitionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a partition from a table in a data lakehouse.
+       * @summary Deletes a partition of a data lakehouse table.
        *
        * @param request DeleteDataLakePartitionRequest
        * @return DeleteDataLakePartitionResponse
@@ -1313,7 +1455,7 @@ namespace DmsEnterprise20181101
       Models::DeleteDataLakePartitionResponse deleteDataLakePartition(const Models::DeleteDataLakePartitionRequest &request);
 
       /**
-       * @summary Deletes a table from a data lakehouse.
+       * @summary Deletes a lakehouse table.
        *
        * @param request DeleteDataLakeTableRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1322,7 +1464,7 @@ namespace DmsEnterprise20181101
       Models::DeleteDataLakeTableResponse deleteDataLakeTableWithOptions(const Models::DeleteDataLakeTableRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a table from a data lakehouse.
+       * @summary Deletes a lakehouse table.
        *
        * @param request DeleteDataLakeTableRequest
        * @return DeleteDataLakeTableResponse
@@ -1351,7 +1493,7 @@ namespace DmsEnterprise20181101
       Models::DeleteInstanceResponse deleteInstance(const Models::DeleteInstanceRequest &request);
 
       /**
-       * @summary Deletes a workspace.
+       * @summary Calls the DeleteLakeHouseSpace operation to delete a project space in data warehouse development.
        *
        * @param request DeleteLakeHouseSpaceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1360,7 +1502,7 @@ namespace DmsEnterprise20181101
       Models::DeleteLakeHouseSpaceResponse deleteLakeHouseSpaceWithOptions(const Models::DeleteLakeHouseSpaceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a workspace.
+       * @summary Calls the DeleteLakeHouseSpace operation to delete a project space in data warehouse development.
        *
        * @param request DeleteLakeHouseSpaceRequest
        * @return DeleteLakeHouseSpaceResponse
@@ -1368,10 +1510,10 @@ namespace DmsEnterprise20181101
       Models::DeleteLakeHouseSpaceResponse deleteLakeHouseSpace(const Models::DeleteLakeHouseSpaceRequest &request);
 
       /**
-       * @summary Removes a workspace member or a task flow developer in Data Management (DMS).
+       * @summary Deletes members or task flow developers from a DMS data warehouse development project workspace.
        *
-       * @description You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-       * You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
+       * @description Before you begin: Your user role must be administrator, DBA, or project administrator.  
+       * Note: This operation does not support transferring task flow owners. To transfer a project workspace task flow owner, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
        *
        * @param tmpReq DeleteLhMembersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1380,10 +1522,10 @@ namespace DmsEnterprise20181101
       Models::DeleteLhMembersResponse deleteLhMembersWithOptions(const Models::DeleteLhMembersRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Removes a workspace member or a task flow developer in Data Management (DMS).
+       * @summary Deletes members or task flow developers from a DMS data warehouse development project workspace.
        *
-       * @description You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-       * You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
+       * @description Before you begin: Your user role must be administrator, DBA, or project administrator.  
+       * Note: This operation does not support transferring task flow owners. To transfer a project workspace task flow owner, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
        *
        * @param request DeleteLhMembersRequest
        * @return DeleteLhMembersResponse
@@ -1577,10 +1719,11 @@ namespace DmsEnterprise20181101
       Models::DeleteTaskFlowEdgesByConditionResponse deleteTaskFlowEdgesByCondition(const Models::DeleteTaskFlowEdgesByConditionRequest &request);
 
       /**
-       * @summary Deletes an Alibaba Cloud account that is no longer used.
+       * @summary Deletes a user (Alibaba Cloud account) registered in Data Management (DMS).
        *
-       * @description The effect of deleting a user by calling this operation is the same as that of deleting a user by choosing System Management > User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to delete a user that is no longer used from DMS Enterprise. After the user is deleted, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.
-       * >  This operation only removes the association of the Alibaba Cloud account or RAM user with DMS Enterprise of the enterprise, rather than actually deleting the Alibaba Cloud account or RAM user. After the user is deleted, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is added to DMS Enterprise again.
+       * @description - Only administrators can call this API operation to delete a user (Alibaba Cloud account) from DMS. For more information about deleting users, see [Manage DMS users](https://help.aliyun.com/document_detail/60376.html).
+       * - After a user is deleted, the data source permissions and data owner configurations of the user are revoked, and the user cannot log on to DMS unless the Alibaba Cloud account ID is added to DMS again.
+       * > The delete operation only dissociates the Alibaba Cloud account from the user in DMS. It does not delete the Alibaba Cloud account.
        *
        * @param request DeleteUserRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1589,10 +1732,11 @@ namespace DmsEnterprise20181101
       Models::DeleteUserResponse deleteUserWithOptions(const Models::DeleteUserRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes an Alibaba Cloud account that is no longer used.
+       * @summary Deletes a user (Alibaba Cloud account) registered in Data Management (DMS).
        *
-       * @description The effect of deleting a user by calling this operation is the same as that of deleting a user by choosing System Management > User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to delete a user that is no longer used from DMS Enterprise. After the user is deleted, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.
-       * >  This operation only removes the association of the Alibaba Cloud account or RAM user with DMS Enterprise of the enterprise, rather than actually deleting the Alibaba Cloud account or RAM user. After the user is deleted, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is added to DMS Enterprise again.
+       * @description - Only administrators can call this API operation to delete a user (Alibaba Cloud account) from DMS. For more information about deleting users, see [Manage DMS users](https://help.aliyun.com/document_detail/60376.html).
+       * - After a user is deleted, the data source permissions and data owner configurations of the user are revoked, and the user cannot log on to DMS unless the Alibaba Cloud account ID is added to DMS again.
+       * > The delete operation only dissociates the Alibaba Cloud account from the user in DMS. It does not delete the Alibaba Cloud account.
        *
        * @param request DeleteUserRequest
        * @return DeleteUserResponse
@@ -1617,7 +1761,7 @@ namespace DmsEnterprise20181101
       Models::DeleteWorkspaceResponse deleteWorkspace(const Models::DeleteWorkspaceRequest &request);
 
       /**
-       * @summary Queries the information about the Dify instance and related resources, including the Dify instance status, associated VPC, and computing resource specifications.
+       * @summary 用于创建DIFY实例及相关资源，支持自定义配置。
        *
        * @description ## 请求说明
        * - `workspaceOption` 参数指示是否新建工作空间，默认使用已有工作空间。
@@ -1635,7 +1779,7 @@ namespace DmsEnterprise20181101
       Models::DescribeDifyAttributeResponse describeDifyAttributeWithOptions(const Models::DescribeDifyAttributeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about the Dify instance and related resources, including the Dify instance status, associated VPC, and computing resource specifications.
+       * @summary 用于创建DIFY实例及相关资源，支持自定义配置。
        *
        * @description ## 请求说明
        * - `workspaceOption` 参数指示是否新建工作空间，默认使用已有工作空间。
@@ -1757,6 +1901,48 @@ namespace DmsEnterprise20181101
       Models::DescribeDifyRegionsResponse describeDifyRegions(const Models::DescribeDifyRegionsRequest &request);
 
       /**
+       * @summary Retrieves the details of a forecast agent instance.
+       *
+       * @description Only database instances whose control mode is Security Collaboration can call this API.
+       *
+       * @param request DescribeForecastAgentRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeForecastAgentResponse
+       */
+      Models::DescribeForecastAgentResponse describeForecastAgentWithOptions(const Models::DescribeForecastAgentRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the details of a forecast agent instance.
+       *
+       * @description Only database instances whose control mode is Security Collaboration can call this API.
+       *
+       * @param request DescribeForecastAgentRequest
+       * @return DescribeForecastAgentResponse
+       */
+      Models::DescribeForecastAgentResponse describeForecastAgent(const Models::DescribeForecastAgentRequest &request);
+
+      /**
+       * @summary Retrieves OSS direct upload credentials for asset inventory files.
+       *
+       * @description Generates an OSS PostObject V4 direct upload signature for asset inventory document uploads. The client uses the returned uploadHost, uploadDir, policy, ossCredential, ossDate, ossSignature, and ossSecurityToken to upload files directly. After a successful upload, pass the OSS key as the InputFiles parameter of CreateInventoryJob.
+       *
+       * @param request DescribeInventoryFileUploadSignatureRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeInventoryFileUploadSignatureResponse
+       */
+      Models::DescribeInventoryFileUploadSignatureResponse describeInventoryFileUploadSignatureWithOptions(const Models::DescribeInventoryFileUploadSignatureRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves OSS direct upload credentials for asset inventory files.
+       *
+       * @description Generates an OSS PostObject V4 direct upload signature for asset inventory document uploads. The client uses the returned uploadHost, uploadDir, policy, ossCredential, ossDate, ossSignature, and ossSecurityToken to upload files directly. After a successful upload, pass the OSS key as the InputFiles parameter of CreateInventoryJob.
+       *
+       * @param request DescribeInventoryFileUploadSignatureRequest
+       * @return DescribeInventoryFileUploadSignatureResponse
+       */
+      Models::DescribeInventoryFileUploadSignatureResponse describeInventoryFileUploadSignature(const Models::DescribeInventoryFileUploadSignatureRequest &request);
+
+      /**
        * @summary Disables a user that is temporarily not used in Data Management (DMS).
        *
        * @description The effect of disabling a user by calling this operation is the same as that of disabling a user by choosing System Management > User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to disable a user that is temporarily not used in DMS Enterprise. After the user is disabled, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.
@@ -1782,6 +1968,8 @@ namespace DmsEnterprise20181101
       /**
        * @summary Downloads the parsing result of a data tracking task.
        *
+       * @description Only database instances in the Security Collaboration management mode can call this API.
+       *
        * @param tmpReq DownloadDataTrackResultRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return DownloadDataTrackResultResponse
@@ -1791,13 +1979,15 @@ namespace DmsEnterprise20181101
       /**
        * @summary Downloads the parsing result of a data tracking task.
        *
+       * @description Only database instances in the Security Collaboration management mode can call this API.
+       *
        * @param request DownloadDataTrackResultRequest
        * @return DownloadDataTrackResultResponse
        */
       Models::DownloadDataTrackResultResponse downloadDataTrackResult(const Models::DownloadDataTrackResultRequest &request);
 
       /**
-       * @summary Edits the information about a logical database.
+       * @summary Updates the information of a logical database.
        *
        * @param tmpReq EditLogicDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1806,7 +1996,7 @@ namespace DmsEnterprise20181101
       Models::EditLogicDatabaseResponse editLogicDatabaseWithOptions(const Models::EditLogicDatabaseRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Edits the information about a logical database.
+       * @summary Updates the information of a logical database.
        *
        * @param request EditLogicDatabaseRequest
        * @return EditLogicDatabaseResponse
@@ -1814,7 +2004,7 @@ namespace DmsEnterprise20181101
       Models::EditLogicDatabaseResponse editLogicDatabase(const Models::EditLogicDatabaseRequest &request);
 
       /**
-       * @summary Edits the metadata business knowledge for specified GUIDs.
+       * @summary Edits the business knowledge of the metadata specified by the GUID.
        *
        * @description Edits the business knowledge of the metadata represented by the specified GUID.
        *
@@ -1825,7 +2015,7 @@ namespace DmsEnterprise20181101
       Models::EditMetaKnowledgeAssetResponse editMetaKnowledgeAssetWithOptions(const Models::EditMetaKnowledgeAssetRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Edits the metadata business knowledge for specified GUIDs.
+       * @summary Edits the business knowledge of the metadata specified by the GUID.
        *
        * @description Edits the business knowledge of the metadata represented by the specified GUID.
        *
@@ -1833,6 +2023,27 @@ namespace DmsEnterprise20181101
        * @return EditMetaKnowledgeAssetResponse
        */
       Models::EditMetaKnowledgeAssetResponse editMetaKnowledgeAsset(const Models::EditMetaKnowledgeAssetRequest &request);
+
+      /**
+       * @summary Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.
+       *
+       * @description Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.
+       *
+       * @param request EditTableAssetInfoRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return EditTableAssetInfoResponse
+       */
+      Models::EditTableAssetInfoResponse editTableAssetInfoWithOptions(const Models::EditTableAssetInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.
+       *
+       * @description Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.
+       *
+       * @param request EditTableAssetInfoRequest
+       * @return EditTableAssetInfoResponse
+       */
+      Models::EditTableAssetInfoResponse editTableAssetInfo(const Models::EditTableAssetInfoRequest &request);
 
       /**
        * @summary Enables a user that is disabled.
@@ -1858,7 +2069,9 @@ namespace DmsEnterprise20181101
       Models::EnableUserResponse enableUser(const Models::EnableUserRequest &request);
 
       /**
-       * @summary Submits a ticket for data change.
+       * @summary Execute a data change ticket.
+       *
+       * @description Only database instances in Security Collaboration control mode support this API.
        *
        * @param tmpReq ExecuteDataCorrectRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1867,7 +2080,9 @@ namespace DmsEnterprise20181101
       Models::ExecuteDataCorrectResponse executeDataCorrectWithOptions(const Models::ExecuteDataCorrectRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits a ticket for data change.
+       * @summary Execute a data change ticket.
+       *
+       * @description Only database instances in Security Collaboration control mode support this API.
        *
        * @param request ExecuteDataCorrectRequest
        * @return ExecuteDataCorrectResponse
@@ -1876,6 +2091,8 @@ namespace DmsEnterprise20181101
 
       /**
        * @summary Executes a data export ticket.
+       *
+       * @description Only database instances whose control mode is set to Security Collaboration can call this API.
        *
        * @param tmpReq ExecuteDataExportRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1886,15 +2103,18 @@ namespace DmsEnterprise20181101
       /**
        * @summary Executes a data export ticket.
        *
+       * @description Only database instances whose control mode is set to Security Collaboration can call this API.
+       *
        * @param request ExecuteDataExportRequest
        * @return ExecuteDataExportResponse
        */
       Models::ExecuteDataExportResponse executeDataExport(const Models::ExecuteDataExportRequest &request);
 
       /**
-       * @summary Executes SQL statements.
+       * @summary Executes an SQL script.
        *
-       * @description You can call this operation only for instances that are managed in Security Collaboration mode.
+       * @description - Currently, only instances with security hosting enabled can call this API operation. For more information about how to enable security hosting, see [Security hosting](https://help.aliyun.com/document_detail/2637012.html).
+       * - This API operation does not support NoSQL databases.
        *
        * @param request ExecuteScriptRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1903,9 +2123,10 @@ namespace DmsEnterprise20181101
       Models::ExecuteScriptResponse executeScriptWithOptions(const Models::ExecuteScriptRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Executes SQL statements.
+       * @summary Executes an SQL script.
        *
-       * @description You can call this operation only for instances that are managed in Security Collaboration mode.
+       * @description - Currently, only instances with security hosting enabled can call this API operation. For more information about how to enable security hosting, see [Security hosting](https://help.aliyun.com/document_detail/2637012.html).
+       * - This API operation does not support NoSQL databases.
        *
        * @param request ExecuteScriptRequest
        * @return ExecuteScriptResponse
@@ -1936,9 +2157,51 @@ namespace DmsEnterprise20181101
       Models::ExecuteStructSyncResponse executeStructSync(const Models::ExecuteStructSyncRequest &request);
 
       /**
-       * @summary Uses the specified SQL statement, error message, and database ID to analyze and fix the SQL error.
+       * @summary Exports the full list of table assets in an inventory task to an XLSX file.
        *
-       * @description You can call this operation to analyze and fix SQL errors based on the specified SQL statement, error message, and database ID.
+       * @description Exports all inventoried table assets based on the same filter conditions as SearchInventoryAsset. The server generates an XLSX file, uploads it to Object Storage Service (OSS), and returns a pre-signed download URL valid for one hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.
+       *
+       * @param request ExportInventoryAssetRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ExportInventoryAssetResponse
+       */
+      Models::ExportInventoryAssetResponse exportInventoryAssetWithOptions(const Models::ExportInventoryAssetRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Exports the full list of table assets in an inventory task to an XLSX file.
+       *
+       * @description Exports all inventoried table assets based on the same filter conditions as SearchInventoryAsset. The server generates an XLSX file, uploads it to Object Storage Service (OSS), and returns a pre-signed download URL valid for one hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.
+       *
+       * @param request ExportInventoryAssetRequest
+       * @return ExportInventoryAssetResponse
+       */
+      Models::ExportInventoryAssetResponse exportInventoryAsset(const Models::ExportInventoryAssetRequest &request);
+
+      /**
+       * @summary Exports the full list of knowledge generated by an inventory task to an XLSX file.
+       *
+       * @description Exports all inventory knowledge based on the same filter conditions as SearchInventoryKnowledge. The server generates an XLSX file, uploads it to OSS, and returns a pre-signed download URL valid for 1 hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.
+       *
+       * @param request ExportInventoryKnowledgeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ExportInventoryKnowledgeResponse
+       */
+      Models::ExportInventoryKnowledgeResponse exportInventoryKnowledgeWithOptions(const Models::ExportInventoryKnowledgeRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Exports the full list of knowledge generated by an inventory task to an XLSX file.
+       *
+       * @description Exports all inventory knowledge based on the same filter conditions as SearchInventoryKnowledge. The server generates an XLSX file, uploads it to OSS, and returns a pre-signed download URL valid for 1 hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.
+       *
+       * @param request ExportInventoryKnowledgeRequest
+       * @return ExportInventoryKnowledgeResponse
+       */
+      Models::ExportInventoryKnowledgeResponse exportInventoryKnowledge(const Models::ExportInventoryKnowledgeRequest &request);
+
+      /**
+       * @summary Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.
+       *
+       * @description Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.
        *
        * @param request FixSqlByMetaAgentRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1947,9 +2210,9 @@ namespace DmsEnterprise20181101
       Models::FixSqlByMetaAgentResponse fixSqlByMetaAgentWithOptions(const Models::FixSqlByMetaAgentRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Uses the specified SQL statement, error message, and database ID to analyze and fix the SQL error.
+       * @summary Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.
        *
-       * @description You can call this operation to analyze and fix SQL errors based on the specified SQL statement, error message, and database ID.
+       * @description Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.
        *
        * @param request FixSqlByMetaAgentRequest
        * @return FixSqlByMetaAgentResponse
@@ -1957,7 +2220,7 @@ namespace DmsEnterprise20181101
       Models::FixSqlByMetaAgentResponse fixSqlByMetaAgent(const Models::FixSqlByMetaAgentRequest &request);
 
       /**
-       * @summary Database knowledge base data supplementation interface
+       * @summary 数据库知识库补数据接口
        *
        * @param request GenMetaKnowledgeAssetRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1966,7 +2229,7 @@ namespace DmsEnterprise20181101
       Models::GenMetaKnowledgeAssetResponse genMetaKnowledgeAssetWithOptions(const Models::GenMetaKnowledgeAssetRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Database knowledge base data supplementation interface
+       * @summary 数据库知识库补数据接口
        *
        * @param request GenMetaKnowledgeAssetRequest
        * @return GenMetaKnowledgeAssetResponse
@@ -1974,15 +2237,9 @@ namespace DmsEnterprise20181101
       Models::GenMetaKnowledgeAssetResponse genMetaKnowledgeAsset(const Models::GenMetaKnowledgeAssetRequest &request);
 
       /**
-       * @summary Automatically retrieves relevant database and business information and generates the executable SQL statement based on the natural language description provided.
+       * @summary This API converts a natural language description into an executable SQL statement by retrieving relevant database and business information.
        *
-       * @description ## 请求说明
-       * - 该API用于将用户的自然语言问题转换为可执行的SQL查询语句。
-       * - 用户需要提供数据库ID (`dbId`) 和实例ID (`instanceId`)，以及想要查询的问题描述 (`question`)。
-       * - 可选参数包括业务知识 (`knowledge`)、数据库方言 (`dialect`)、历史消息 (`history`)、算法级别 (`level`) 和指定模型名称 (`model`)。
-       * - `dialect` 默认值为 "SQL"，表示生成标准SQL语句；`level` 默认值为 "base"，代表基础级别的处理。
-       * - 如果请求中包含多个表且这些表不属于同一个数据库，则返回的 `dbId` 将为0，表明这是一个跨库查询。
-       * - 返回结果中除了生成的SQL语句外，还包括了求解时用到的表、引用的知识点、展示用的SQL等信息，方便进一步理解和使用。
+       * @description In addition to the generated SQL statement, the result provides other useful information, such as the tables used, related concepts, and similar SQL.
        *
        * @param request GenerateSqlFromNLRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -1991,15 +2248,9 @@ namespace DmsEnterprise20181101
       Models::GenerateSqlFromNLResponse generateSqlFromNLWithOptions(const Models::GenerateSqlFromNLRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Automatically retrieves relevant database and business information and generates the executable SQL statement based on the natural language description provided.
+       * @summary This API converts a natural language description into an executable SQL statement by retrieving relevant database and business information.
        *
-       * @description ## 请求说明
-       * - 该API用于将用户的自然语言问题转换为可执行的SQL查询语句。
-       * - 用户需要提供数据库ID (`dbId`) 和实例ID (`instanceId`)，以及想要查询的问题描述 (`question`)。
-       * - 可选参数包括业务知识 (`knowledge`)、数据库方言 (`dialect`)、历史消息 (`history`)、算法级别 (`level`) 和指定模型名称 (`model`)。
-       * - `dialect` 默认值为 "SQL"，表示生成标准SQL语句；`level` 默认值为 "base"，代表基础级别的处理。
-       * - 如果请求中包含多个表且这些表不属于同一个数据库，则返回的 `dbId` 将为0，表明这是一个跨库查询。
-       * - 返回结果中除了生成的SQL语句外，还包括了求解时用到的表、引用的知识点、展示用的SQL等信息，方便进一步理解和使用。
+       * @description In addition to the generated SQL statement, the result provides other useful information, such as the tables used, related concepts, and similar SQL.
        *
        * @param request GenerateSqlFromNLRequest
        * @return GenerateSqlFromNLResponse
@@ -2007,7 +2258,11 @@ namespace DmsEnterprise20181101
       Models::GenerateSqlFromNLResponse generateSqlFromNL(const Models::GenerateSqlFromNLRequest &request);
 
       /**
-       * @summary 获取大模型工单审批建议
+       * @summary Retrieves ticket approval suggestions generated by a large language model.
+       *
+       * @description You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+       * The OrderId parameter is required.
+       * > You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.
        *
        * @param request GetAIOrderApprovalCommentSSERequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2016,7 +2271,11 @@ namespace DmsEnterprise20181101
       FutureGenerator<Models::GetAIOrderApprovalCommentSSEResponse> getAIOrderApprovalCommentSSEWithSSE(const Models::GetAIOrderApprovalCommentSSERequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 获取大模型工单审批建议
+       * @summary Retrieves ticket approval suggestions generated by a large language model.
+       *
+       * @description You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+       * The OrderId parameter is required.
+       * > You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.
        *
        * @param request GetAIOrderApprovalCommentSSERequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2025,7 +2284,11 @@ namespace DmsEnterprise20181101
       Models::GetAIOrderApprovalCommentSSEResponse getAIOrderApprovalCommentSSEWithOptions(const Models::GetAIOrderApprovalCommentSSERequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 获取大模型工单审批建议
+       * @summary Retrieves ticket approval suggestions generated by a large language model.
+       *
+       * @description You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+       * The OrderId parameter is required.
+       * > You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.
        *
        * @param request GetAIOrderApprovalCommentSSERequest
        * @return GetAIOrderApprovalCommentSSEResponse
@@ -2067,9 +2330,9 @@ namespace DmsEnterprise20181101
       Models::GetApprovalDetailResponse getApprovalDetail(const Models::GetApprovalDetailRequest &request);
 
       /**
-       * @summary Queries the information about a permission template.
+       * @summary Retrieves the details of a permission template.
        *
-       * @description You must be a Data Management (DMS) administrator or a database administrator (DBA). For more information about how to view system roles, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+       * @description Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
        *
        * @param request GetAuthorityTemplateRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2078,9 +2341,9 @@ namespace DmsEnterprise20181101
       Models::GetAuthorityTemplateResponse getAuthorityTemplateWithOptions(const Models::GetAuthorityTemplateRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about a permission template.
+       * @summary Retrieves the details of a permission template.
        *
-       * @description You must be a Data Management (DMS) administrator or a database administrator (DBA). For more information about how to view system roles, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+       * @description Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
        *
        * @param request GetAuthorityTemplateRequest
        * @return GetAuthorityTemplateResponse
@@ -2194,7 +2457,7 @@ namespace DmsEnterprise20181101
       Models::GetDataArchiveOrderDetailResponse getDataArchiveOrderDetail(const Models::GetDataArchiveOrderDetailRequest &request);
 
       /**
-       * @summary Obtains the download URL of the backup file for the specified ticket.
+       * @summary Retrieves the download URL for the backup file of a data change ticket.
        *
        * @param tmpReq GetDataCorrectBackupFilesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2203,7 +2466,7 @@ namespace DmsEnterprise20181101
       Models::GetDataCorrectBackupFilesResponse getDataCorrectBackupFilesWithOptions(const Models::GetDataCorrectBackupFilesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the download URL of the backup file for the specified ticket.
+       * @summary Retrieves the download URL for the backup file of a data change ticket.
        *
        * @param request GetDataCorrectBackupFilesRequest
        * @return GetDataCorrectBackupFilesResponse
@@ -2266,7 +2529,7 @@ namespace DmsEnterprise20181101
       Models::GetDataCorrectSQLFileResponse getDataCorrectSQLFile(const Models::GetDataCorrectSQLFileRequest &request);
 
       /**
-       * @summary Queries the information about a data change, lock-free data change, or data import task.
+       * @summary Retrieves the details of a ticket task for regular data changes, lock-free changes, or data imports.
        *
        * @param request GetDataCorrectTaskDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2275,7 +2538,7 @@ namespace DmsEnterprise20181101
       Models::GetDataCorrectTaskDetailResponse getDataCorrectTaskDetailWithOptions(const Models::GetDataCorrectTaskDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about a data change, lock-free data change, or data import task.
+       * @summary Retrieves the details of a ticket task for regular data changes, lock-free changes, or data imports.
        *
        * @param request GetDataCorrectTaskDetailRequest
        * @return GetDataCorrectTaskDetailResponse
@@ -2368,9 +2631,9 @@ namespace DmsEnterprise20181101
       Models::GetDataExportPreCheckDetailResponse getDataExportPreCheckDetail(const Models::GetDataExportPreCheckDetailRequest &request);
 
       /**
-       * @summary Queries the SQL statements used for data import in a ticket.
+       * @summary Retrieves the SQL statements for data import.
        *
-       * @description You can call this operation only if the data is imported in security mode in your data import ticket.
+       * @description This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in the express pattern.
        *
        * @param request GetDataImportSQLRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2379,9 +2642,9 @@ namespace DmsEnterprise20181101
       Models::GetDataImportSQLResponse getDataImportSQLWithOptions(const Models::GetDataImportSQLRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the SQL statements used for data import in a ticket.
+       * @summary Retrieves the SQL statements for data import.
        *
-       * @description You can call this operation only if the data is imported in security mode in your data import ticket.
+       * @description This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in the express pattern.
        *
        * @param request GetDataImportSQLRequest
        * @return GetDataImportSQLResponse
@@ -2389,7 +2652,7 @@ namespace DmsEnterprise20181101
       Models::GetDataImportSQLResponse getDataImportSQL(const Models::GetDataImportSQLRequest &request);
 
       /**
-       * @summary Queries the data catalog of the data lake.
+       * @summary Retrieves the data catalog of a data lake.
        *
        * @param request GetDataLakeCatalogRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2398,7 +2661,7 @@ namespace DmsEnterprise20181101
       Models::GetDataLakeCatalogResponse getDataLakeCatalogWithOptions(const Models::GetDataLakeCatalogRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the data catalog of the data lake.
+       * @summary Retrieves the data catalog of a data lake.
        *
        * @param request GetDataLakeCatalogRequest
        * @return GetDataLakeCatalogResponse
@@ -2406,7 +2669,7 @@ namespace DmsEnterprise20181101
       Models::GetDataLakeCatalogResponse getDataLakeCatalog(const Models::GetDataLakeCatalogRequest &request);
 
       /**
-       * @summary Queries the information about the database in the data lake.
+       * @summary Retrieves database information from a data lake.
        *
        * @param request GetDataLakeDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2415,7 +2678,7 @@ namespace DmsEnterprise20181101
       Models::GetDataLakeDatabaseResponse getDataLakeDatabaseWithOptions(const Models::GetDataLakeDatabaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about the database in the data lake.
+       * @summary Retrieves database information from a data lake.
        *
        * @param request GetDataLakeDatabaseRequest
        * @return GetDataLakeDatabaseResponse
@@ -2423,7 +2686,7 @@ namespace DmsEnterprise20181101
       Models::GetDataLakeDatabaseResponse getDataLakeDatabase(const Models::GetDataLakeDatabaseRequest &request);
 
       /**
-       * @summary Obtains the details about a user-defined function in a data lakehouse.
+       * @summary Call this API to retrieve the details of a data lake user-defined function.
        *
        * @param request GetDataLakeFunctionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2432,7 +2695,7 @@ namespace DmsEnterprise20181101
       Models::GetDataLakeFunctionResponse getDataLakeFunctionWithOptions(const Models::GetDataLakeFunctionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the details about a user-defined function in a data lakehouse.
+       * @summary Call this API to retrieve the details of a data lake user-defined function.
        *
        * @param request GetDataLakeFunctionRequest
        * @return GetDataLakeFunctionResponse
@@ -2440,7 +2703,7 @@ namespace DmsEnterprise20181101
       Models::GetDataLakeFunctionResponse getDataLakeFunction(const Models::GetDataLakeFunctionRequest &request);
 
       /**
-       * @summary Queries the information about a partition of a table in a data lakehouse.
+       * @summary Call this API to retrieve details of a lake house table partition.
        *
        * @param tmpReq GetDataLakePartitionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2449,7 +2712,7 @@ namespace DmsEnterprise20181101
       Models::GetDataLakePartitionResponse getDataLakePartitionWithOptions(const Models::GetDataLakePartitionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about a partition of a table in a data lakehouse.
+       * @summary Call this API to retrieve details of a lake house table partition.
        *
        * @param request GetDataLakePartitionRequest
        * @return GetDataLakePartitionResponse
@@ -2457,7 +2720,7 @@ namespace DmsEnterprise20181101
       Models::GetDataLakePartitionResponse getDataLakePartition(const Models::GetDataLakePartitionRequest &request);
 
       /**
-       * @summary Invokes this API to obtain table info in the data lake.
+       * @summary Retrieves table information from a data lake.
        *
        * @param request GetDataLakeTableRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2466,7 +2729,7 @@ namespace DmsEnterprise20181101
       Models::GetDataLakeTableResponse getDataLakeTableWithOptions(const Models::GetDataLakeTableRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Invokes this API to obtain table info in the data lake.
+       * @summary Retrieves table information from a data lake.
        *
        * @param request GetDataLakeTableRequest
        * @return GetDataLakeTableResponse
@@ -2474,7 +2737,7 @@ namespace DmsEnterprise20181101
       Models::GetDataLakeTableResponse getDataLakeTable(const Models::GetDataLakeTableRequest &request);
 
       /**
-       * @summary Queries the progress of a data tracking task.
+       * @summary Retrieves the progress of a data tracking task.
        *
        * @param request GetDataTrackJobDegreeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2483,7 +2746,7 @@ namespace DmsEnterprise20181101
       Models::GetDataTrackJobDegreeResponse getDataTrackJobDegreeWithOptions(const Models::GetDataTrackJobDegreeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the progress of a data tracking task.
+       * @summary Retrieves the progress of a data tracking task.
        *
        * @param request GetDataTrackJobDegreeRequest
        * @return GetDataTrackJobDegreeResponse
@@ -2491,7 +2754,7 @@ namespace DmsEnterprise20181101
       Models::GetDataTrackJobDegreeResponse getDataTrackJobDegree(const Models::GetDataTrackJobDegreeRequest &request);
 
       /**
-       * @summary Queries the metadata of tables involved in a data tracking task.
+       * @summary Retrieves the metadata of a data tracking table.
        *
        * @param request GetDataTrackJobTableMetaRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2500,7 +2763,7 @@ namespace DmsEnterprise20181101
       Models::GetDataTrackJobTableMetaResponse getDataTrackJobTableMetaWithOptions(const Models::GetDataTrackJobTableMetaRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the metadata of tables involved in a data tracking task.
+       * @summary Retrieves the metadata of a data tracking table.
        *
        * @param request GetDataTrackJobTableMetaRequest
        * @return GetDataTrackJobTableMetaResponse
@@ -2525,7 +2788,7 @@ namespace DmsEnterprise20181101
       Models::GetDataTrackOrderDetailResponse getDataTrackOrderDetail(const Models::GetDataTrackOrderDetailRequest &request);
 
       /**
-       * @summary Queries details of a specific database.
+       * @summary Retrieves the details of a specific database.
        *
        * @param request GetDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2534,7 +2797,7 @@ namespace DmsEnterprise20181101
       Models::GetDatabaseResponse getDatabaseWithOptions(const Models::GetDatabaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries details of a specific database.
+       * @summary Retrieves the details of a specific database.
        *
        * @param request GetDatabaseRequest
        * @return GetDatabaseResponse
@@ -2576,7 +2839,28 @@ namespace DmsEnterprise20181101
       Models::GetDbExportDownloadURLResponse getDbExportDownloadURL(const Models::GetDbExportDownloadURLRequest &request);
 
       /**
-       * @summary Queries the details of a database instance.
+       * @summary Retrieves the list of forecast agents.
+       *
+       * @description Note: Deleting an instance removes it from the DMS instance list only. This operation does not delete or deactivate your instance.
+       *
+       * @param request GetForecastAgentInstanceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetForecastAgentInstanceResponse
+       */
+      Models::GetForecastAgentInstanceResponse getForecastAgentInstanceWithOptions(const Models::GetForecastAgentInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the list of forecast agents.
+       *
+       * @description Note: Deleting an instance removes it from the DMS instance list only. This operation does not delete or deactivate your instance.
+       *
+       * @param request GetForecastAgentInstanceRequest
+       * @return GetForecastAgentInstanceResponse
+       */
+      Models::GetForecastAgentInstanceResponse getForecastAgentInstance(const Models::GetForecastAgentInstanceRequest &request);
+
+      /**
+       * @summary Retrieves the details of an instance.
        *
        * @param request GetInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2585,7 +2869,7 @@ namespace DmsEnterprise20181101
       Models::GetInstanceResponse getInstanceWithOptions(const Models::GetInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a database instance.
+       * @summary Retrieves the details of an instance.
        *
        * @param request GetInstanceRequest
        * @return GetInstanceResponse
@@ -2614,9 +2898,30 @@ namespace DmsEnterprise20181101
       Models::GetIntervalLimitOfSLAResponse getIntervalLimitOfSLA(const Models::GetIntervalLimitOfSLARequest &request);
 
       /**
-       * @summary Queries the information about a workspace based on the workspace name in Data Management (DMS).
+       * @summary Queries the status of an asynchronous export task for inventory results.
        *
-       * @description You are a DMS administrator or a database administrator (DBA).
+       * @description Polls the task status based on the exportTaskId returned by AsyncExportInventoryKnowledge or AsyncExportInventoryAsset. Returns an OSS pre-signed downloadUrl when the status is SUCCESS (signed upon each query), returns an errorMessage when the status is FAILED, and returns no downloadUrl when the status is RUNNING.
+       *
+       * @param request GetInventoryExportTaskStatusRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetInventoryExportTaskStatusResponse
+       */
+      Models::GetInventoryExportTaskStatusResponse getInventoryExportTaskStatusWithOptions(const Models::GetInventoryExportTaskStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the status of an asynchronous export task for inventory results.
+       *
+       * @description Polls the task status based on the exportTaskId returned by AsyncExportInventoryKnowledge or AsyncExportInventoryAsset. Returns an OSS pre-signed downloadUrl when the status is SUCCESS (signed upon each query), returns an errorMessage when the status is FAILED, and returns no downloadUrl when the status is RUNNING.
+       *
+       * @param request GetInventoryExportTaskStatusRequest
+       * @return GetInventoryExportTaskStatusResponse
+       */
+      Models::GetInventoryExportTaskStatusResponse getInventoryExportTaskStatus(const Models::GetInventoryExportTaskStatusRequest &request);
+
+      /**
+       * @summary Queries the information about a DMS data warehouse development project workspace by workspace name.
+       *
+       * @description The user role must be administrator or DBA.
        *
        * @param request GetLhSpaceByNameRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2625,9 +2930,9 @@ namespace DmsEnterprise20181101
       Models::GetLhSpaceByNameResponse getLhSpaceByNameWithOptions(const Models::GetLhSpaceByNameRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about a workspace based on the workspace name in Data Management (DMS).
+       * @summary Queries the information about a DMS data warehouse development project workspace by workspace name.
        *
-       * @description You are a DMS administrator or a database administrator (DBA).
+       * @description The user role must be administrator or DBA.
        *
        * @param request GetLhSpaceByNameRequest
        * @return GetLhSpaceByNameResponse
@@ -2652,6 +2957,27 @@ namespace DmsEnterprise20181101
       Models::GetLogicDatabaseResponse getLogicDatabase(const Models::GetLogicDatabaseRequest &request);
 
       /**
+       * @summary Queries whether the current Alibaba Cloud account has purchased a MetaAgent trial package.
+       *
+       * @description Queries whether the current authenticated Alibaba Cloud account has generated trial package purchase records (version=trial), including expired and discontinued records. This does not indicate that the current entitlements are valid. This operation does not accept the UID parameter and does not read internal trial records.
+       *
+       * @param request GetMetaAgentTrialPurchaseStatusRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetMetaAgentTrialPurchaseStatusResponse
+       */
+      Models::GetMetaAgentTrialPurchaseStatusResponse getMetaAgentTrialPurchaseStatusWithOptions(const Models::GetMetaAgentTrialPurchaseStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries whether the current Alibaba Cloud account has purchased a MetaAgent trial package.
+       *
+       * @description Queries whether the current authenticated Alibaba Cloud account has generated trial package purchase records (version=trial), including expired and discontinued records. This does not indicate that the current entitlements are valid. This operation does not accept the UID parameter and does not read internal trial records.
+       *
+       * @param request GetMetaAgentTrialPurchaseStatusRequest
+       * @return GetMetaAgentTrialPurchaseStatusResponse
+       */
+      Models::GetMetaAgentTrialPurchaseStatusResponse getMetaAgentTrialPurchaseStatus(const Models::GetMetaAgentTrialPurchaseStatusRequest &request);
+
+      /**
        * @summary Queries the details of columns in a table.
        *
        * @description You can call this operation only for database instances whose control mode is Security Collaboration.
@@ -2673,9 +2999,9 @@ namespace DmsEnterprise20181101
       Models::GetMetaTableColumnResponse getMetaTableColumn(const Models::GetMetaTableColumnRequest &request);
 
       /**
-       * @summary Queries the details of columns and indexes in a table.
+       * @summary Call the GetMetaTableDetailInfo operation to get details about a table, such as its fields and indexes.
        *
-       * @description You can call this operation only for database instances whose control mode is Security Collaboration.
+       * @description Only database instances in the Security Collaboration control mode can call this API.
        *
        * @param request GetMetaTableDetailInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2684,9 +3010,9 @@ namespace DmsEnterprise20181101
       Models::GetMetaTableDetailInfoResponse getMetaTableDetailInfoWithOptions(const Models::GetMetaTableDetailInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of columns and indexes in a table.
+       * @summary Call the GetMetaTableDetailInfo operation to get details about a table, such as its fields and indexes.
        *
-       * @description You can call this operation only for database instances whose control mode is Security Collaboration.
+       * @description Only database instances in the Security Collaboration control mode can call this API.
        *
        * @param request GetMetaTableDetailInfoRequest
        * @return GetMetaTableDetailInfoResponse
@@ -2734,6 +3060,8 @@ namespace DmsEnterprise20181101
       /**
        * @summary Queries the download URL of the attachment of a ticket.
        *
+       * @description You can call this operation to obtain the download URL of an attachment only if the attachment was uploaded when the order was created. > You can call the [GetOrderBaseInfo](https://help.aliyun.com/document_detail/465868.html) operation and check whether the AttachmentKey parameter is returned to determine whether an attachment was uploaded when the order was created.
+       *
        * @param request GetOrderAttachmentFileRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return GetOrderAttachmentFileResponse
@@ -2742,6 +3070,8 @@ namespace DmsEnterprise20181101
 
       /**
        * @summary Queries the download URL of the attachment of a ticket.
+       *
+       * @description You can call this operation to obtain the download URL of an attachment only if the attachment was uploaded when the order was created. > You can call the [GetOrderBaseInfo](https://help.aliyun.com/document_detail/465868.html) operation and check whether the AttachmentKey parameter is returned to determine whether an attachment was uploaded when the order was created.
        *
        * @param request GetOrderAttachmentFileRequest
        * @return GetOrderAttachmentFileResponse
@@ -2800,9 +3130,9 @@ namespace DmsEnterprise20181101
       Models::GetPagedInstanceResponse getPagedInstance(const Models::GetPagedInstanceRequest &request);
 
       /**
-       * @summary Queries the details of a ticket that applies for permissions.
+       * @summary Invoke GetPermApplyOrderDetail to obtain the ticket details of a permission request.
        *
-       * @description You can call this operation to query the information about tickets that apply for permissions on databases, tables, and sensitive columns.
+       * @description This API is applicable for obtaining permissions for: **database-permission**, **table-permission**, and **sensitive column-permission**.
        *
        * @param request GetPermApplyOrderDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2811,9 +3141,9 @@ namespace DmsEnterprise20181101
       Models::GetPermApplyOrderDetailResponse getPermApplyOrderDetailWithOptions(const Models::GetPermApplyOrderDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a ticket that applies for permissions.
+       * @summary Invoke GetPermApplyOrderDetail to obtain the ticket details of a permission request.
        *
-       * @description You can call this operation to query the information about tickets that apply for permissions on databases, tables, and sensitive columns.
+       * @description This API is applicable for obtaining permissions for: **database-permission**, **table-permission**, and **sensitive column-permission**.
        *
        * @param request GetPermApplyOrderDetailRequest
        * @return GetPermApplyOrderDetailResponse
@@ -2965,7 +3295,7 @@ namespace DmsEnterprise20181101
       Models::GetStructSyncExecSqlDetailResponse getStructSyncExecSqlDetail(const Models::GetStructSyncExecSqlDetailRequest &request);
 
       /**
-       * @summary Queries the analysis result of a schema synchronization task.
+       * @summary Retrieves the analysis results of a schema synchronization task.
        *
        * @param request GetStructSyncJobAnalyzeResultRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -2974,7 +3304,7 @@ namespace DmsEnterprise20181101
       Models::GetStructSyncJobAnalyzeResultResponse getStructSyncJobAnalyzeResultWithOptions(const Models::GetStructSyncJobAnalyzeResultRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the analysis result of a schema synchronization task.
+       * @summary Retrieves the analysis results of a schema synchronization task.
        *
        * @param request GetStructSyncJobAnalyzeResultRequest
        * @return GetStructSyncJobAnalyzeResultResponse
@@ -3016,9 +3346,9 @@ namespace DmsEnterprise20181101
       Models::GetStructSyncOrderDetailResponse getStructSyncOrderDetail(const Models::GetStructSyncOrderDetailRequest &request);
 
       /**
-       * @summary 查询表的字段知识列表，包含字段元信息、业务描述、安全信息等
+       * @summary Queries the field knowledge list of a table, including field metadata, business descriptions, and security information.
        *
-       * @description 查询表的字段知识列表，返回每个字段的元信息（类型、可空、自增等）、业务描述、术语、数据标准、安全等级与索引信息
+       * @description Queries the field knowledge list of a table and returns the metadata (such as type, nullability, and auto-increment), business description, terms, data standards, security level, and index information for each field.
        *
        * @param request GetTableColumnListRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3027,9 +3357,9 @@ namespace DmsEnterprise20181101
       Models::GetTableColumnListResponse getTableColumnListWithOptions(const Models::GetTableColumnListRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询表的字段知识列表，包含字段元信息、业务描述、安全信息等
+       * @summary Queries the field knowledge list of a table, including field metadata, business descriptions, and security information.
        *
-       * @description 查询表的字段知识列表，返回每个字段的元信息（类型、可空、自增等）、业务描述、术语、数据标准、安全等级与索引信息
+       * @description Queries the field knowledge list of a table and returns the metadata (such as type, nullability, and auto-increment), business description, terms, data standards, security level, and index information for each field.
        *
        * @param request GetTableColumnListRequest
        * @return GetTableColumnListResponse
@@ -3071,7 +3401,7 @@ namespace DmsEnterprise20181101
       Models::GetTableDesignProjectFlowResponse getTableDesignProjectFlow(const Models::GetTableDesignProjectFlowRequest &request);
 
       /**
-       * @summary Queries the information about the project and change base database of a schema design ticket, such as the state of the ticket, the ID of the user who created the ticket, and the name and ID of the change base database.
+       * @summary Retrieves the project information of a specified schema design ticket and the information about the baseline database for changes in the ticket, including the status of the schema design ticket, the ID of the ticket creator, and the name and ID of the baseline database.
        *
        * @param request GetTableDesignProjectInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3080,7 +3410,7 @@ namespace DmsEnterprise20181101
       Models::GetTableDesignProjectInfoResponse getTableDesignProjectInfoWithOptions(const Models::GetTableDesignProjectInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about the project and change base database of a schema design ticket, such as the state of the ticket, the ID of the user who created the ticket, and the name and ID of the change base database.
+       * @summary Retrieves the project information of a specified schema design ticket and the information about the baseline database for changes in the ticket, including the status of the schema design ticket, the ID of the ticket creator, and the name and ID of the baseline database.
        *
        * @param request GetTableDesignProjectInfoRequest
        * @return GetTableDesignProjectInfoResponse
@@ -3088,9 +3418,9 @@ namespace DmsEnterprise20181101
       Models::GetTableDesignProjectInfoResponse getTableDesignProjectInfo(const Models::GetTableDesignProjectInfoRequest &request);
 
       /**
-       * @summary 查询表的业务知识/使用说明（业务描述、摘要、关联资产）
+       * @summary Queries the business knowledge and usage instructions of a table, including the business description, summary, and associated assets.
        *
-       * @description 查询表的业务知识/使用说明，返回 AI 增强业务描述、表业务摘要、关联资产列表，用于辅助语义找表与表用法说明
+       * @description Queries the business knowledge and usage instructions of a table. Returns AI-enhanced business descriptions, table business summaries, and a list of associated assets to assist with semantic table search and table usage instructions.
        *
        * @param request GetTableInstructionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3099,9 +3429,9 @@ namespace DmsEnterprise20181101
       Models::GetTableInstructionsResponse getTableInstructionsWithOptions(const Models::GetTableInstructionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询表的业务知识/使用说明（业务描述、摘要、关联资产）
+       * @summary Queries the business knowledge and usage instructions of a table, including the business description, summary, and associated assets.
        *
-       * @description 查询表的业务知识/使用说明，返回 AI 增强业务描述、表业务摘要、关联资产列表，用于辅助语义找表与表用法说明
+       * @description Queries the business knowledge and usage instructions of a table. Returns AI-enhanced business descriptions, table business summaries, and a list of associated assets to assist with semantic table search and table usage instructions.
        *
        * @param request GetTableInstructionsRequest
        * @return GetTableInstructionsResponse
@@ -3109,9 +3439,9 @@ namespace DmsEnterprise20181101
       Models::GetTableInstructionsResponse getTableInstructions(const Models::GetTableInstructionsRequest &request);
 
       /**
-       * @summary 查询表的资产知识详情，包含表元信息、业务描述、字段列表等
+       * @summary Queries the asset knowledge details of a table, including table metadata, business descriptions, and field lists.
        *
-       * @description 查询表的资产知识详情，返回表的基本元信息、AI 增强的业务描述、汇总信息以及字段知识列表
+       * @description Queries the asset knowledge details of a table and returns the basic metadata, AI-enhanced business descriptions, summary information, and field knowledge list of the table.
        *
        * @param request GetTableKnowledgeDetailsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3120,9 +3450,9 @@ namespace DmsEnterprise20181101
       Models::GetTableKnowledgeDetailsResponse getTableKnowledgeDetailsWithOptions(const Models::GetTableKnowledgeDetailsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询表的资产知识详情，包含表元信息、业务描述、字段列表等
+       * @summary Queries the asset knowledge details of a table, including table metadata, business descriptions, and field lists.
        *
-       * @description 查询表的资产知识详情，返回表的基本元信息、AI 增强的业务描述、汇总信息以及字段知识列表
+       * @description Queries the asset knowledge details of a table and returns the basic metadata, AI-enhanced business descriptions, summary information, and field knowledge list of the table.
        *
        * @param request GetTableKnowledgeDetailsRequest
        * @return GetTableKnowledgeDetailsResponse
@@ -3130,9 +3460,9 @@ namespace DmsEnterprise20181101
       Models::GetTableKnowledgeDetailsResponse getTableKnowledgeDetails(const Models::GetTableKnowledgeDetailsRequest &request);
 
       /**
-       * @summary Gets metadata knowledge for a specified GUID.
+       * @summary Retrieves metadata knowledge for a specified GUID.
        *
-       * @description This API can be called only for database instances that are enabled for security hosting.
+       * @description You can call this API only for database instances that have security hosting enabled.
        *
        * @param request GetTableKnowledgeInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3141,9 +3471,9 @@ namespace DmsEnterprise20181101
       Models::GetTableKnowledgeInfoResponse getTableKnowledgeInfoWithOptions(const Models::GetTableKnowledgeInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Gets metadata knowledge for a specified GUID.
+       * @summary Retrieves metadata knowledge for a specified GUID.
        *
-       * @description This API can be called only for database instances that are enabled for security hosting.
+       * @description You can call this API only for database instances that have security hosting enabled.
        *
        * @param request GetTableKnowledgeInfoRequest
        * @return GetTableKnowledgeInfoResponse
@@ -3236,7 +3566,7 @@ namespace DmsEnterprise20181101
       Models::GetTaskInstanceRelationResponse getTaskInstanceRelation(const Models::GetTaskInstanceRelationRequest &request);
 
       /**
-       * @summary Queries the information about a user.
+       * @summary Retrieves the information of a specific user.
        *
        * @param request GetUserRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3245,7 +3575,7 @@ namespace DmsEnterprise20181101
       Models::GetUserResponse getUserWithOptions(const Models::GetUserRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about a user.
+       * @summary Retrieves the information of a specific user.
        *
        * @param request GetUserRequest
        * @return GetUserResponse
@@ -3270,7 +3600,7 @@ namespace DmsEnterprise20181101
       Models::GetUserActiveTenantResponse getUserActiveTenant(const Models::GetUserActiveTenantRequest &request);
 
       /**
-       * @summary Obtains the information of a file upload task.
+       * @summary Retrieves the task information for an uploaded attachment.
        *
        * @param request GetUserUploadFileJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3279,7 +3609,7 @@ namespace DmsEnterprise20181101
       Models::GetUserUploadFileJobResponse getUserUploadFileJobWithOptions(const Models::GetUserUploadFileJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains the information of a file upload task.
+       * @summary Retrieves the task information for an uploaded attachment.
        *
        * @param request GetUserUploadFileJobRequest
        * @return GetUserUploadFileJobResponse
@@ -3287,7 +3617,7 @@ namespace DmsEnterprise20181101
       Models::GetUserUploadFileJobResponse getUserUploadFileJob(const Models::GetUserUploadFileJobRequest &request);
 
       /**
-       * @summary Queries the details of a workspace.
+       * @summary Retrieves the details of a workspace.
        *
        * @param request GetWorkspaceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3296,7 +3626,7 @@ namespace DmsEnterprise20181101
       Models::GetWorkspaceResponse getWorkspaceWithOptions(const Models::GetWorkspaceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of a workspace.
+       * @summary Retrieves the details of a workspace.
        *
        * @param request GetWorkspaceRequest
        * @return GetWorkspaceResponse
@@ -3304,9 +3634,9 @@ namespace DmsEnterprise20181101
       Models::GetWorkspaceResponse getWorkspace(const Models::GetWorkspaceRequest &request);
 
       /**
-       * @summary Grants permissions on resources to users by using a permission template.
+       * @summary Grants the resource permissions in a permission template to users.
        *
-       * @description You must be a database administrator (DBA) or a Data Management (DMS) administrator. For more information about how to view system roles, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+       * @description Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
        *
        * @param request GrantTemplateAuthorityRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3315,9 +3645,9 @@ namespace DmsEnterprise20181101
       Models::GrantTemplateAuthorityResponse grantTemplateAuthorityWithOptions(const Models::GrantTemplateAuthorityRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Grants permissions on resources to users by using a permission template.
+       * @summary Grants the resource permissions in a permission template to users.
        *
-       * @description You must be a database administrator (DBA) or a Data Management (DMS) administrator. For more information about how to view system roles, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+       * @description Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
        *
        * @param request GrantTemplateAuthorityRequest
        * @return GrantTemplateAuthorityResponse
@@ -3393,6 +3723,27 @@ namespace DmsEnterprise20181101
       Models::ListAbacPoliciesResponse listAbacPolicies(const Models::ListAbacPoliciesRequest &request);
 
       /**
+       * @summary Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.
+       *
+       * @description Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.
+       *
+       * @param request ListAssetCategoriesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListAssetCategoriesResponse
+       */
+      Models::ListAssetCategoriesResponse listAssetCategoriesWithOptions(const Models::ListAssetCategoriesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.
+       *
+       * @description Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.
+       *
+       * @param request ListAssetCategoriesRequest
+       * @return ListAssetCategoriesResponse
+       */
+      Models::ListAssetCategoriesResponse listAssetCategories(const Models::ListAssetCategoriesRequest &request);
+
+      /**
        * @summary Queries the information about permission templates, including the template creator, template name, and total number of templates.
        *
        * @param request ListAuthorityTemplateRequest
@@ -3427,7 +3778,7 @@ namespace DmsEnterprise20181101
       Models::ListAuthorizedDatabasesForUserResponse listAuthorizedDatabasesForUser(const Models::ListAuthorizedDatabasesForUserRequest &request);
 
       /**
-       * @summary Queries the instances on which the specified user has permissions.
+       * @summary Queries the list of instances accessible to a specified user.
        *
        * @param request ListAuthorizedInstancesForUserRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3436,7 +3787,7 @@ namespace DmsEnterprise20181101
       Models::ListAuthorizedInstancesForUserResponse listAuthorizedInstancesForUserWithOptions(const Models::ListAuthorizedInstancesForUserRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the instances on which the specified user has permissions.
+       * @summary Queries the list of instances accessible to a specified user.
        *
        * @param request ListAuthorizedInstancesForUserRequest
        * @return ListAuthorizedInstancesForUserResponse
@@ -3444,7 +3795,7 @@ namespace DmsEnterprise20181101
       Models::ListAuthorizedInstancesForUserResponse listAuthorizedInstancesForUser(const Models::ListAuthorizedInstancesForUserRequest &request);
 
       /**
-       * @summary Queries a list of users that have permissions on the specified database.
+       * @summary Queries the list of users who have permissions on a specified database.
        *
        * @param request ListAuthorizedUsersForDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3453,7 +3804,7 @@ namespace DmsEnterprise20181101
       Models::ListAuthorizedUsersForDatabaseResponse listAuthorizedUsersForDatabaseWithOptions(const Models::ListAuthorizedUsersForDatabaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of users that have permissions on the specified database.
+       * @summary Queries the list of users who have permissions on a specified database.
        *
        * @param request ListAuthorizedUsersForDatabaseRequest
        * @return ListAuthorizedUsersForDatabaseResponse
@@ -3461,7 +3812,7 @@ namespace DmsEnterprise20181101
       Models::ListAuthorizedUsersForDatabaseResponse listAuthorizedUsersForDatabase(const Models::ListAuthorizedUsersForDatabaseRequest &request);
 
       /**
-       * @summary Queries a list of users that have permissions on the specified instance.
+       * @summary Retrieves the list of users who have permissions on a specified instance.
        *
        * @param request ListAuthorizedUsersForInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3470,12 +3821,33 @@ namespace DmsEnterprise20181101
       Models::ListAuthorizedUsersForInstanceResponse listAuthorizedUsersForInstanceWithOptions(const Models::ListAuthorizedUsersForInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of users that have permissions on the specified instance.
+       * @summary Retrieves the list of users who have permissions on a specified instance.
        *
        * @param request ListAuthorizedUsersForInstanceRequest
        * @return ListAuthorizedUsersForInstanceResponse
        */
       Models::ListAuthorizedUsersForInstanceResponse listAuthorizedUsersForInstance(const Models::ListAuthorizedUsersForInstanceRequest &request);
+
+      /**
+       * @summary Lists the mounted table assets and the current directory mount path under a specified category.
+       *
+       * @description Lists the mounted table assets and the current directory mount path under a specified category.
+       *
+       * @param request ListCategoryMountedTablesRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListCategoryMountedTablesResponse
+       */
+      Models::ListCategoryMountedTablesResponse listCategoryMountedTablesWithOptions(const Models::ListCategoryMountedTablesRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Lists the mounted table assets and the current directory mount path under a specified category.
+       *
+       * @description Lists the mounted table assets and the current directory mount path under a specified category.
+       *
+       * @param request ListCategoryMountedTablesRequest
+       * @return ListCategoryMountedTablesResponse
+       */
+      Models::ListCategoryMountedTablesResponse listCategoryMountedTables(const Models::ListCategoryMountedTablesRequest &request);
 
       /**
        * @summary Queries the classification templates.
@@ -3550,7 +3922,7 @@ namespace DmsEnterprise20181101
       Models::ListDBTaskSQLJobResponse listDBTaskSQLJob(const Models::ListDBTaskSQLJobRequest &request);
 
       /**
-       * @summary Queries the details of an SQL task.
+       * @summary Retrieves a list of SQL task details.
        *
        * @param request ListDBTaskSQLJobDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3559,7 +3931,7 @@ namespace DmsEnterprise20181101
       Models::ListDBTaskSQLJobDetailResponse listDBTaskSQLJobDetailWithOptions(const Models::ListDBTaskSQLJobDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of an SQL task.
+       * @summary Retrieves a list of SQL task details.
        *
        * @param request ListDBTaskSQLJobDetailRequest
        * @return ListDBTaskSQLJobDetailResponse
@@ -3584,9 +3956,9 @@ namespace DmsEnterprise20181101
       Models::ListDDLPublishRecordsResponse listDDLPublishRecords(const Models::ListDDLPublishRecordsRequest &request);
 
       /**
-       * @summary Queries the databases that are involved in the precheck of a data change ticket.
+       * @summary Queries the list of databases in the precheck phase of a data change ticket.
        *
-       * @description For more information about the Normal Data Modify feature, see [Change regular data](https://help.aliyun.com/document_detail/58419.html).
+       * @description For more information about this feature, see [Regular data change](https://help.aliyun.com/document_detail/58419.html).
        *
        * @param request ListDataCorrectPreCheckDBRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3595,9 +3967,9 @@ namespace DmsEnterprise20181101
       Models::ListDataCorrectPreCheckDBResponse listDataCorrectPreCheckDBWithOptions(const Models::ListDataCorrectPreCheckDBRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the databases that are involved in the precheck of a data change ticket.
+       * @summary Queries the list of databases in the precheck phase of a data change ticket.
        *
-       * @description For more information about the Normal Data Modify feature, see [Change regular data](https://help.aliyun.com/document_detail/58419.html).
+       * @description For more information about this feature, see [Regular data change](https://help.aliyun.com/document_detail/58419.html).
        *
        * @param request ListDataCorrectPreCheckDBRequest
        * @return ListDataCorrectPreCheckDBResponse
@@ -3605,9 +3977,9 @@ namespace DmsEnterprise20181101
       Models::ListDataCorrectPreCheckDBResponse listDataCorrectPreCheckDB(const Models::ListDataCorrectPreCheckDBRequest &request);
 
       /**
-       * @summary Queries the information about SQL statements that are involved in the precheck of a data change ticket.
+       * @summary Retrieves the list of SQL statements in the precheck phase of a data change ticket.
        *
-       * @description For more information about the Normal Data Modify feature, see [Change regular data](https://help.aliyun.com/document_detail/58419.html).
+       * @description For more information about this feature, see [Regular data change](https://help.aliyun.com/document_detail/58419.html).
        *
        * @param request ListDataCorrectPreCheckSQLRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3616,9 +3988,9 @@ namespace DmsEnterprise20181101
       Models::ListDataCorrectPreCheckSQLResponse listDataCorrectPreCheckSQLWithOptions(const Models::ListDataCorrectPreCheckSQLRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about SQL statements that are involved in the precheck of a data change ticket.
+       * @summary Retrieves the list of SQL statements in the precheck phase of a data change ticket.
        *
-       * @description For more information about the Normal Data Modify feature, see [Change regular data](https://help.aliyun.com/document_detail/58419.html).
+       * @description For more information about this feature, see [Regular data change](https://help.aliyun.com/document_detail/58419.html).
        *
        * @param request ListDataCorrectPreCheckSQLRequest
        * @return ListDataCorrectPreCheckSQLResponse
@@ -3626,9 +3998,9 @@ namespace DmsEnterprise20181101
       Models::ListDataCorrectPreCheckSQLResponse listDataCorrectPreCheckSQL(const Models::ListDataCorrectPreCheckSQLRequest &request);
 
       /**
-       * @summary Queries the precheck information of SQL statements used for data import in a ticket.
+       * @summary Retrieves the details of pre-check SQL statements for data import.
        *
-       * @description You can call this operation only if the data is imported in security mode in your data import ticket.
+       * @description This API operation is supported only for data import tickets in safe mode. Data import in express pattern is not supported.
        *
        * @param request ListDataImportSQLPreCheckDetailRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3637,9 +4009,9 @@ namespace DmsEnterprise20181101
       Models::ListDataImportSQLPreCheckDetailResponse listDataImportSQLPreCheckDetailWithOptions(const Models::ListDataImportSQLPreCheckDetailRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the precheck information of SQL statements used for data import in a ticket.
+       * @summary Retrieves the details of pre-check SQL statements for data import.
        *
-       * @description You can call this operation only if the data is imported in security mode in your data import ticket.
+       * @description This API operation is supported only for data import tickets in safe mode. Data import in express pattern is not supported.
        *
        * @param request ListDataImportSQLPreCheckDetailRequest
        * @return ListDataImportSQLPreCheckDetailResponse
@@ -3647,9 +4019,9 @@ namespace DmsEnterprise20181101
       Models::ListDataImportSQLPreCheckDetailResponse listDataImportSQLPreCheckDetail(const Models::ListDataImportSQLPreCheckDetailRequest &request);
 
       /**
-       * @summary Queries the types of SQL statements used for data import in a ticket.
+       * @summary Retrieves the SQL types for data import.
        *
-       * @description You can call this operation only if the data is imported in security mode in your data import ticket.
+       * @description This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in express pattern.
        *
        * @param request ListDataImportSQLTypeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3658,9 +4030,9 @@ namespace DmsEnterprise20181101
       Models::ListDataImportSQLTypeResponse listDataImportSQLTypeWithOptions(const Models::ListDataImportSQLTypeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the types of SQL statements used for data import in a ticket.
+       * @summary Retrieves the SQL types for data import.
        *
-       * @description You can call this operation only if the data is imported in security mode in your data import ticket.
+       * @description This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in express pattern.
        *
        * @param request ListDataImportSQLTypeRequest
        * @return ListDataImportSQLTypeResponse
@@ -3685,7 +4057,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakeCatalogResponse listDataLakeCatalog(const Models::ListDataLakeCatalogRequest &request);
 
       /**
-       * @summary Queries the list of databases in the data lake.
+       * @summary Retrieves the list of databases in a data lake.
        *
        * @param request ListDataLakeDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3694,7 +4066,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakeDatabaseResponse listDataLakeDatabaseWithOptions(const Models::ListDataLakeDatabaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the list of databases in the data lake.
+       * @summary Retrieves the list of databases in a data lake.
        *
        * @param request ListDataLakeDatabaseRequest
        * @return ListDataLakeDatabaseResponse
@@ -3702,7 +4074,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakeDatabaseResponse listDataLakeDatabase(const Models::ListDataLakeDatabaseRequest &request);
 
       /**
-       * @summary Queries a list of functions in a data lake.
+       * @summary Queries data lake functions.
        *
        * @param request ListDataLakeFunctionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3711,7 +4083,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakeFunctionResponse listDataLakeFunctionWithOptions(const Models::ListDataLakeFunctionRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of functions in a data lake.
+       * @summary Queries data lake functions.
        *
        * @param request ListDataLakeFunctionRequest
        * @return ListDataLakeFunctionResponse
@@ -3736,7 +4108,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakeFunctionNameResponse listDataLakeFunctionName(const Models::ListDataLakeFunctionNameRequest &request);
 
       /**
-       * @summary Queries a list of partitions of a table in a data lake.
+       * @summary Retrieves the list of partitions for a data lake table.
        *
        * @param tmpReq ListDataLakePartitionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3745,7 +4117,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakePartitionResponse listDataLakePartitionWithOptions(const Models::ListDataLakePartitionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of partitions of a table in a data lake.
+       * @summary Retrieves the list of partitions for a data lake table.
        *
        * @param request ListDataLakePartitionRequest
        * @return ListDataLakePartitionResponse
@@ -3753,7 +4125,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakePartitionResponse listDataLakePartition(const Models::ListDataLakePartitionRequest &request);
 
       /**
-       * @summary Queries a list of partitions of a table in a data lake based on filter conditions.
+       * @summary Retrieves a list of partitions for a data lake table based on filter conditions.
        *
        * @param request ListDataLakePartitionByFilterRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3762,7 +4134,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakePartitionByFilterResponse listDataLakePartitionByFilterWithOptions(const Models::ListDataLakePartitionByFilterRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of partitions of a table in a data lake based on filter conditions.
+       * @summary Retrieves a list of partitions for a data lake table based on filter conditions.
        *
        * @param request ListDataLakePartitionByFilterRequest
        * @return ListDataLakePartitionByFilterResponse
@@ -3770,7 +4142,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakePartitionByFilterResponse listDataLakePartitionByFilter(const Models::ListDataLakePartitionByFilterRequest &request);
 
       /**
-       * @summary Queries a list of partition names of a table in a data lake.
+       * @summary Retrieves a list of partition names for a data lake table.
        *
        * @param request ListDataLakePartitionNameRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3779,7 +4151,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakePartitionNameResponse listDataLakePartitionNameWithOptions(const Models::ListDataLakePartitionNameRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of partition names of a table in a data lake.
+       * @summary Retrieves a list of partition names for a data lake table.
        *
        * @param request ListDataLakePartitionNameRequest
        * @return ListDataLakePartitionNameResponse
@@ -3787,7 +4159,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakePartitionNameResponse listDataLakePartitionName(const Models::ListDataLakePartitionNameRequest &request);
 
       /**
-       * @summary Queries a list of tables in a data lake.
+       * @summary Retrieves a list of data lake tables.
        *
        * @param request ListDataLakeTableRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3796,7 +4168,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakeTableResponse listDataLakeTableWithOptions(const Models::ListDataLakeTableRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of tables in a data lake.
+       * @summary Retrieves a list of data lake tables.
        *
        * @param request ListDataLakeTableRequest
        * @return ListDataLakeTableResponse
@@ -3821,7 +4193,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakeTableNameResponse listDataLakeTableName(const Models::ListDataLakeTableNameRequest &request);
 
       /**
-       * @summary Queries basic information about tables in the data lake.
+       * @summary Retrieves the basic information of tables in a data lake.
        *
        * @param request ListDataLakeTablebaseInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3830,7 +4202,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakeTablebaseInfoResponse listDataLakeTablebaseInfoWithOptions(const Models::ListDataLakeTablebaseInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries basic information about tables in the data lake.
+       * @summary Retrieves the basic information of tables in a data lake.
        *
        * @param request ListDataLakeTablebaseInfoRequest
        * @return ListDataLakeTablebaseInfoResponse
@@ -3838,7 +4210,7 @@ namespace DmsEnterprise20181101
       Models::ListDataLakeTablebaseInfoResponse listDataLakeTablebaseInfo(const Models::ListDataLakeTablebaseInfoRequest &request);
 
       /**
-       * @summary Queries the permissions of users on a database.
+       * @summary Queries the details of user permissions for a specified database.
        *
        * @param request ListDatabaseUserPermssionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3847,7 +4219,7 @@ namespace DmsEnterprise20181101
       Models::ListDatabaseUserPermssionsResponse listDatabaseUserPermssionsWithOptions(const Models::ListDatabaseUserPermssionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the permissions of users on a database.
+       * @summary Queries the details of user permissions for a specified database.
        *
        * @param request ListDatabaseUserPermssionsRequest
        * @return ListDatabaseUserPermssionsResponse
@@ -3855,7 +4227,7 @@ namespace DmsEnterprise20181101
       Models::ListDatabaseUserPermssionsResponse listDatabaseUserPermssions(const Models::ListDatabaseUserPermssionsRequest &request);
 
       /**
-       * @summary Queries the databases in a database instance.
+       * @summary Queries the details of the databases in an instance.
        *
        * @param request ListDatabasesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3864,7 +4236,7 @@ namespace DmsEnterprise20181101
       Models::ListDatabasesResponse listDatabasesWithOptions(const Models::ListDatabasesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the databases in a database instance.
+       * @summary Queries the details of the databases in an instance.
        *
        * @param request ListDatabasesRequest
        * @return ListDatabasesResponse
@@ -3958,7 +4330,9 @@ namespace DmsEnterprise20181101
       Models::ListEffectiveOrdersResponse listEffectiveOrders(const Models::ListEffectiveOrdersRequest &request);
 
       /**
-       * @summary Queries the indexes of a table.
+       * @summary Retrieves the index information of a table.
+       *
+       * @description Only database instances in the Secure Collaboration control mode can call this API.
        *
        * @param request ListIndexesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3967,7 +4341,9 @@ namespace DmsEnterprise20181101
       Models::ListIndexesResponse listIndexesWithOptions(const Models::ListIndexesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the indexes of a table.
+       * @summary Retrieves the index information of a table.
+       *
+       * @description Only database instances in the Secure Collaboration control mode can call this API.
        *
        * @param request ListIndexesRequest
        * @return ListIndexesResponse
@@ -3992,7 +4368,7 @@ namespace DmsEnterprise20181101
       Models::ListInstanceLoginAuditLogResponse listInstanceLoginAuditLog(const Models::ListInstanceLoginAuditLogRequest &request);
 
       /**
-       * @summary Queries the permissions of a user on an instance.
+       * @summary Queries the user permissions for an instance.
        *
        * @param request ListInstanceUserPermissionsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4001,7 +4377,7 @@ namespace DmsEnterprise20181101
       Models::ListInstanceUserPermissionsResponse listInstanceUserPermissionsWithOptions(const Models::ListInstanceUserPermissionsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the permissions of a user on an instance.
+       * @summary Queries the user permissions for an instance.
        *
        * @param request ListInstanceUserPermissionsRequest
        * @return ListInstanceUserPermissionsResponse
@@ -4009,7 +4385,7 @@ namespace DmsEnterprise20181101
       Models::ListInstanceUserPermissionsResponse listInstanceUserPermissions(const Models::ListInstanceUserPermissionsRequest &request);
 
       /**
-       * @summary Queries the information about database instances.
+       * @summary Retrieves a list of instances.
        *
        * @param request ListInstancesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4018,7 +4394,7 @@ namespace DmsEnterprise20181101
       Models::ListInstancesResponse listInstancesWithOptions(const Models::ListInstancesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about database instances.
+       * @summary Retrieves a list of instances.
        *
        * @param request ListInstancesRequest
        * @return ListInstancesResponse
@@ -4026,9 +4402,9 @@ namespace DmsEnterprise20181101
       Models::ListInstancesResponse listInstances(const Models::ListInstancesRequest &request);
 
       /**
-       * @summary 分页查询资产盘点任务历史列表
+       * @summary Performs a paging query on the historical list of asset inventory tasks.
        *
-       * @description 对应控制台 /knowledge/job/inventory/list，分页查询当前租户下的资产盘点任务历史，支持按任务 ID、创建人关键词及状态筛选
+       * @description Corresponds to the /knowledge/job/inventory/list page in the console. Performs a paging query on the history of asset inventory tasks for the current tenant and supports filtering by task ID, creator keyword, and status.
        *
        * @param request ListInventoryJobsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4037,9 +4413,9 @@ namespace DmsEnterprise20181101
       Models::ListInventoryJobsResponse listInventoryJobsWithOptions(const Models::ListInventoryJobsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 分页查询资产盘点任务历史列表
+       * @summary Performs a paging query on the historical list of asset inventory tasks.
        *
-       * @description 对应控制台 /knowledge/job/inventory/list，分页查询当前租户下的资产盘点任务历史，支持按任务 ID、创建人关键词及状态筛选
+       * @description Corresponds to the /knowledge/job/inventory/list page in the console. Performs a paging query on the history of asset inventory tasks for the current tenant and supports filtering by task ID, creator keyword, and status.
        *
        * @param request ListInventoryJobsRequest
        * @return ListInventoryJobsResponse
@@ -4047,10 +4423,10 @@ namespace DmsEnterprise20181101
       Models::ListInventoryJobsResponse listInventoryJobs(const Models::ListInventoryJobsRequest &request);
 
       /**
-       * @summary Queries the information about task flows in the business scenarios of a workspace in Data Management (DMS).
+       * @summary Queries the task flow list corresponding to business scenarios in a DMS data warehouse development project workspace.
        *
-       * @description *   Before you call this operation, make sure that you have the access permissions on the workspace. If you do not have the access permissions on the workspace, you can contact a DMS administrator, database administrator (DBA), or workspace administrator to add you as a member of the workspace. The [AddLhMembers](https://help.aliyun.com/document_detail/424759.html) operation can be called to add a workspace member.
-       * *   If you are a DMS administrator or a workspace administrator, you can query the business scenarios and task flows related to a user in a workspace based on the user ID.
+       * @description - Before you begin: You must have access permissions on the target project workspace. If you do not have access permissions on the project workspace, a DMS administrator, DBA, or storage management administrator can invoke [AddLhMembers](https://help.aliyun.com/document_detail/424759.html) to add you as a member of the target project workspace.
+       * - Additional information: If your user role is DMS administrator or storage management administrator, you can specify a user ID to query the common scenarios and node flow list associated with that user in a project workspace.
        *
        * @param request ListLhTaskFlowAndScenarioRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4059,10 +4435,10 @@ namespace DmsEnterprise20181101
       Models::ListLhTaskFlowAndScenarioResponse listLhTaskFlowAndScenarioWithOptions(const Models::ListLhTaskFlowAndScenarioRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information about task flows in the business scenarios of a workspace in Data Management (DMS).
+       * @summary Queries the task flow list corresponding to business scenarios in a DMS data warehouse development project workspace.
        *
-       * @description *   Before you call this operation, make sure that you have the access permissions on the workspace. If you do not have the access permissions on the workspace, you can contact a DMS administrator, database administrator (DBA), or workspace administrator to add you as a member of the workspace. The [AddLhMembers](https://help.aliyun.com/document_detail/424759.html) operation can be called to add a workspace member.
-       * *   If you are a DMS administrator or a workspace administrator, you can query the business scenarios and task flows related to a user in a workspace based on the user ID.
+       * @description - Before you begin: You must have access permissions on the target project workspace. If you do not have access permissions on the project workspace, a DMS administrator, DBA, or storage management administrator can invoke [AddLhMembers](https://help.aliyun.com/document_detail/424759.html) to add you as a member of the target project workspace.
+       * - Additional information: If your user role is DMS administrator or storage management administrator, you can specify a user ID to query the common scenarios and node flow list associated with that user in a project workspace.
        *
        * @param request ListLhTaskFlowAndScenarioRequest
        * @return ListLhTaskFlowAndScenarioResponse
@@ -4138,7 +4514,7 @@ namespace DmsEnterprise20181101
       Models::ListMetaCategoryResponse listMetaCategory(const Models::ListMetaCategoryRequest &request);
 
       /**
-       * @summary Queries tickets.
+       * @summary Queries a list of tickets.
        *
        * @param request ListOrdersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4147,7 +4523,7 @@ namespace DmsEnterprise20181101
       Models::ListOrdersResponse listOrdersWithOptions(const Models::ListOrdersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries tickets.
+       * @summary Queries a list of tickets.
        *
        * @param request ListOrdersRequest
        * @return ListOrdersResponse
@@ -4223,7 +4599,9 @@ namespace DmsEnterprise20181101
       Models::ListSLARulesResponse listSLARules(const Models::ListSLARulesRequest &request);
 
       /**
-       * @summary Queries the audit logs of SQL statements that are executed in Data Management (DMS).
+       * @summary Queries the list of audit logs for SQL operations performed in Data Management (DMS).
+       *
+       * @description To query the execution history of the SQL window, call the [GetSqlConsoleOperationLog](https://www.alibabacloud.com/help/en/dms/developer-reference/api-dms-2025-04-14-getsqlconsoleoperationlog) operation.
        *
        * @param request ListSQLExecAuditLogRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4232,7 +4610,9 @@ namespace DmsEnterprise20181101
       Models::ListSQLExecAuditLogResponse listSQLExecAuditLogWithOptions(const Models::ListSQLExecAuditLogRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the audit logs of SQL statements that are executed in Data Management (DMS).
+       * @summary Queries the list of audit logs for SQL operations performed in Data Management (DMS).
+       *
+       * @description To query the execution history of the SQL window, call the [GetSqlConsoleOperationLog](https://www.alibabacloud.com/help/en/dms/developer-reference/api-dms-2025-04-14-getsqlconsoleoperationlog) operation.
        *
        * @param request ListSQLExecAuditLogRequest
        * @return ListSQLExecAuditLogResponse
@@ -4240,7 +4620,7 @@ namespace DmsEnterprise20181101
       Models::ListSQLExecAuditLogResponse listSQLExecAuditLog(const Models::ListSQLExecAuditLogRequest &request);
 
       /**
-       * @summary Queries the details of the SQL statements that are involved in an SQL review ticket.
+       * @summary Retrieves the SQL details of an SQL review ticket.
        *
        * @description For more information about the SQL review feature, see [SQL review](https://help.aliyun.com/document_detail/60374.html).
        *
@@ -4251,7 +4631,7 @@ namespace DmsEnterprise20181101
       Models::ListSQLReviewOriginSQLResponse listSQLReviewOriginSQLWithOptions(const Models::ListSQLReviewOriginSQLRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of the SQL statements that are involved in an SQL review ticket.
+       * @summary Retrieves the SQL details of an SQL review ticket.
        *
        * @description For more information about the SQL review feature, see [SQL review](https://help.aliyun.com/document_detail/60374.html).
        *
@@ -4297,6 +4677,8 @@ namespace DmsEnterprise20181101
       /**
        * @summary Queries sensitive fields in a table of a database.
        *
+       * @description This API is deprecated and no longer maintained. We recommend that you call the [ListSensitiveColumnInfo](https://help.aliyun.com/document_detail/2539519.html) operation to obtain information about the desensitization algorithms of sensitive columns.
+       *
        * @param request ListSensitiveColumnsRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ListSensitiveColumnsResponse
@@ -4305,6 +4687,8 @@ namespace DmsEnterprise20181101
 
       /**
        * @summary Queries sensitive fields in a table of a database.
+       *
+       * @description This API is deprecated and no longer maintained. We recommend that you call the [ListSensitiveColumnInfo](https://help.aliyun.com/document_detail/2539519.html) operation to obtain information about the desensitization algorithms of sensitive columns.
        *
        * @param request ListSensitiveColumnsRequest
        * @return ListSensitiveColumnsResponse
@@ -4380,7 +4764,7 @@ namespace DmsEnterprise20181101
       Models::ListStandardGroupsResponse listStandardGroups(const Models::ListStandardGroupsRequest &request);
 
       /**
-       * @summary Queries the details about fields in a table.
+       * @summary Retrieves table column information.
        *
        * @param request ListTableColumnsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4389,7 +4773,7 @@ namespace DmsEnterprise20181101
       Models::ListTableColumnsResponse listTableColumnsWithOptions(const Models::ListTableColumnsRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details about fields in a table.
+       * @summary Retrieves table column information.
        *
        * @param request ListTableColumnsRequest
        * @return ListTableColumnsResponse
@@ -4397,9 +4781,9 @@ namespace DmsEnterprise20181101
       Models::ListTableColumnsResponse listTableColumns(const Models::ListTableColumnsRequest &request);
 
       /**
-       * @summary Queries the tables in a database.
+       * @summary Lists the details of all tables in a database.
        *
-       * @description You can call this operation only for database instances whose control mode is Security Collaboration.
+       * @description This API can only be used for database instances where the control mode is set to secure collaboration.
        *
        * @param request ListTablesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4408,9 +4792,9 @@ namespace DmsEnterprise20181101
       Models::ListTablesResponse listTablesWithOptions(const Models::ListTablesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the tables in a database.
+       * @summary Lists the details of all tables in a database.
        *
-       * @description You can call this operation only for database instances whose control mode is Security Collaboration.
+       * @description This API can only be used for database instances where the control mode is set to secure collaboration.
        *
        * @param request ListTablesRequest
        * @return ListTablesResponse
@@ -4435,7 +4819,7 @@ namespace DmsEnterprise20181101
       Models::ListTablesInCategoryResponse listTablesInCategory(const Models::ListTablesInCategoryRequest &request);
 
       /**
-       * @summary 查询绑定特定标签的资产列表
+       * @summary Retrieves the database and table information added to the data center of a DataAgent workspace.
        *
        * @param request ListTagMetaAssetRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4444,7 +4828,7 @@ namespace DmsEnterprise20181101
       Models::ListTagMetaAssetResponse listTagMetaAssetWithOptions(const Models::ListTagMetaAssetRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询绑定特定标签的资产列表
+       * @summary Retrieves the database and table information added to the data center of a DataAgent workspace.
        *
        * @param request ListTagMetaAssetRequest
        * @return ListTagMetaAssetResponse
@@ -4541,7 +4925,7 @@ namespace DmsEnterprise20181101
       Models::ListTaskFlowInstanceResponse listTaskFlowInstance(const Models::ListTaskFlowInstanceRequest &request);
 
       /**
-       * @summary Queries the time variables for a task flow.
+       * @summary Lists the time variables for a task flow.
        *
        * @param request ListTaskFlowTimeVariablesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4550,7 +4934,7 @@ namespace DmsEnterprise20181101
       Models::ListTaskFlowTimeVariablesResponse listTaskFlowTimeVariablesWithOptions(const Models::ListTaskFlowTimeVariablesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the time variables for a task flow.
+       * @summary Lists the time variables for a task flow.
        *
        * @param request ListTaskFlowTimeVariablesRequest
        * @return ListTaskFlowTimeVariablesResponse
@@ -4592,7 +4976,7 @@ namespace DmsEnterprise20181101
       Models::ListTasksInTaskFlowResponse listTasksInTaskFlow(const Models::ListTasksInTaskFlowRequest &request);
 
       /**
-       * @summary Obtains
+       * @summary Queries the list of resources owned by a user.
        *
        * @param request ListUserOwnedResourcesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4601,7 +4985,7 @@ namespace DmsEnterprise20181101
       Models::ListUserOwnedResourcesResponse listUserOwnedResourcesWithOptions(const Models::ListUserOwnedResourcesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Obtains
+       * @summary Queries the list of resources owned by a user.
        *
        * @param request ListUserOwnedResourcesRequest
        * @return ListUserOwnedResourcesResponse
@@ -4662,6 +5046,8 @@ namespace DmsEnterprise20181101
       /**
        * @summary Queries approval nodes.
        *
+       * @description Only users with the system role of administrator or DBA can call this API.
+       *
        * @param request ListWorkFlowNodesRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return ListWorkFlowNodesResponse
@@ -4670,6 +5056,8 @@ namespace DmsEnterprise20181101
 
       /**
        * @summary Queries approval nodes.
+       *
+       * @description Only users with the system role of administrator or DBA can call this API.
        *
        * @param request ListWorkFlowNodesRequest
        * @return ListWorkFlowNodesResponse
@@ -4694,7 +5082,11 @@ namespace DmsEnterprise20181101
       Models::ListWorkFlowTemplatesResponse listWorkFlowTemplates(const Models::ListWorkFlowTemplatesRequest &request);
 
       /**
-       * @summary 列出工作空间内的用户
+       * @summary Lists the users in a workspace.
+       *
+       * @description ## Before you begin
+       * * A VPC is created.
+       * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
        *
        * @param request ListWorkspaceUsersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4703,7 +5095,11 @@ namespace DmsEnterprise20181101
       Models::ListWorkspaceUsersResponse listWorkspaceUsersWithOptions(const Models::ListWorkspaceUsersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 列出工作空间内的用户
+       * @summary Lists the users in a workspace.
+       *
+       * @description ## Before you begin
+       * * A VPC is created.
+       * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
        *
        * @param request ListWorkspaceUsersRequest
        * @return ListWorkspaceUsersResponse
@@ -4711,7 +5107,7 @@ namespace DmsEnterprise20181101
       Models::ListWorkspaceUsersResponse listWorkspaceUsers(const Models::ListWorkspaceUsersRequest &request);
 
       /**
-       * @summary Queries a list of workspaces of the tenant.
+       * @summary Retrieves a list of workspaces under a tenant.
        *
        * @param request ListWorkspacesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4720,7 +5116,7 @@ namespace DmsEnterprise20181101
       Models::ListWorkspacesResponse listWorkspacesWithOptions(const Models::ListWorkspacesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of workspaces of the tenant.
+       * @summary Retrieves a list of workspaces under a tenant.
        *
        * @param request ListWorkspacesRequest
        * @return ListWorkspacesResponse
@@ -4728,7 +5124,7 @@ namespace DmsEnterprise20181101
       Models::ListWorkspacesResponse listWorkspaces(const Models::ListWorkspacesRequest &request);
 
       /**
-       * @summary Sets the status of a task flow to "Successful".
+       * @summary Sets the status of a specified task flow to successful by calling the MakeTaskFlowInstanceSuccess operation.
        *
        * @param request MakeTaskFlowInstanceSuccessRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4737,7 +5133,7 @@ namespace DmsEnterprise20181101
       Models::MakeTaskFlowInstanceSuccessResponse makeTaskFlowInstanceSuccessWithOptions(const Models::MakeTaskFlowInstanceSuccessRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Sets the status of a task flow to "Successful".
+       * @summary Sets the status of a specified task flow to successful by calling the MakeTaskFlowInstanceSuccess operation.
        *
        * @param request MakeTaskFlowInstanceSuccessRequest
        * @return MakeTaskFlowInstanceSuccessResponse
@@ -4745,7 +5141,9 @@ namespace DmsEnterprise20181101
       Models::MakeTaskFlowInstanceSuccessResponse makeTaskFlowInstanceSuccess(const Models::MakeTaskFlowInstanceSuccessRequest &request);
 
       /**
-       * @summary Modifies the SQL script that is submitted by using a data change ticket.
+       * @summary Modify the SQL script submitted in a data change ticket.
+       *
+       * @description This API can be invoked only for database instances whose control mode is Security Collaboration.
        *
        * @param request ModifyDataCorrectExecSQLRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4754,7 +5152,9 @@ namespace DmsEnterprise20181101
       Models::ModifyDataCorrectExecSQLResponse modifyDataCorrectExecSQLWithOptions(const Models::ModifyDataCorrectExecSQLRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the SQL script that is submitted by using a data change ticket.
+       * @summary Modify the SQL script submitted in a data change ticket.
+       *
+       * @description This API can be invoked only for database instances whose control mode is Security Collaboration.
        *
        * @param request ModifyDataCorrectExecSQLRequest
        * @return ModifyDataCorrectExecSQLResponse
@@ -4779,7 +5179,7 @@ namespace DmsEnterprise20181101
       Models::ModifyDesensitizationStrategyResponse modifyDesensitizationStrategy(const Models::ModifyDesensitizationStrategyRequest &request);
 
       /**
-       * @summary Modifies the basic and advanced information about a database instance in Data Management (DMS). The basic information includes the hosting mode of the instance, the instance account username and password, and features that are enabled for the instance. The advanced information includes the environment type, the instance name in DMS, and the timeout period for querying and exporting data.
+       * @summary Modifies the basic information of an instance, such as the management mode, database credentials, and feature packages, as well as advanced information such as the environment type, instance name in DMS, and timeout periods for querying and exporting data.
        *
        * @param request ModifyInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4788,7 +5188,7 @@ namespace DmsEnterprise20181101
       Models::ModifyInstanceResponse modifyInstanceWithOptions(const Models::ModifyInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the basic and advanced information about a database instance in Data Management (DMS). The basic information includes the hosting mode of the instance, the instance account username and password, and features that are enabled for the instance. The advanced information includes the environment type, the instance name in DMS, and the timeout period for querying and exporting data.
+       * @summary Modifies the basic information of an instance, such as the management mode, database credentials, and feature packages, as well as advanced information such as the environment type, instance name in DMS, and timeout periods for querying and exporting data.
        *
        * @param request ModifyInstanceRequest
        * @return ModifyInstanceResponse
@@ -4796,7 +5196,28 @@ namespace DmsEnterprise20181101
       Models::ModifyInstanceResponse modifyInstance(const Models::ModifyInstanceRequest &request);
 
       /**
-       * @summary Migrates a task flow to a specified business scenario.
+       * @summary Mounts a table to a specified business category to correct incorrect category mounting. If Replace is set to true, the table is unmounted from other existing categories first.
+       *
+       * @description Manually mounts a table to a specified business category to correct incorrect category mounting. This operation uses single-mount semantics, which means mounting the table to a new category automatically unmounts it from the old category. The table can only be mounted to a leaf category. If neither CategoryId nor CategoryPath is specified, the operation functions solely as an unmount operation.
+       *
+       * @param request MountTableToCategoryRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return MountTableToCategoryResponse
+       */
+      Models::MountTableToCategoryResponse mountTableToCategoryWithOptions(const Models::MountTableToCategoryRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Mounts a table to a specified business category to correct incorrect category mounting. If Replace is set to true, the table is unmounted from other existing categories first.
+       *
+       * @description Manually mounts a table to a specified business category to correct incorrect category mounting. This operation uses single-mount semantics, which means mounting the table to a new category automatically unmounts it from the old category. The table can only be mounted to a leaf category. If neither CategoryId nor CategoryPath is specified, the operation functions solely as an unmount operation.
+       *
+       * @param request MountTableToCategoryRequest
+       * @return MountTableToCategoryResponse
+       */
+      Models::MountTableToCategoryResponse mountTableToCategory(const Models::MountTableToCategoryRequest &request);
+
+      /**
+       * @summary Moves a task flow to a specified business scenario.
        *
        * @param request MoveTaskFlowToScenarioRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4805,7 +5226,7 @@ namespace DmsEnterprise20181101
       Models::MoveTaskFlowToScenarioResponse moveTaskFlowToScenarioWithOptions(const Models::MoveTaskFlowToScenarioRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Migrates a task flow to a specified business scenario.
+       * @summary Moves a task flow to a specified business scenario.
        *
        * @param request MoveTaskFlowToScenarioRequest
        * @return MoveTaskFlowToScenarioResponse
@@ -4872,7 +5293,7 @@ namespace DmsEnterprise20181101
       Models::PauseDataCorrectSQLJobResponse pauseDataCorrectSQLJob(const Models::PauseDataCorrectSQLJobRequest &request);
 
       /**
-       * @summary Terminates a SQL result set export task.
+       * @summary Stops an SQL result set export task.
        *
        * @param request PauseDataExportJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4881,7 +5302,7 @@ namespace DmsEnterprise20181101
       Models::PauseDataExportJobResponse pauseDataExportJobWithOptions(const Models::PauseDataExportJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Terminates a SQL result set export task.
+       * @summary Stops an SQL result set export task.
        *
        * @param request PauseDataExportJobRequest
        * @return PauseDataExportJobResponse
@@ -4906,7 +5327,7 @@ namespace DmsEnterprise20181101
       Models::PreviewWorkflowResponse previewWorkflow(const Models::PreviewWorkflowRequest &request);
 
       /**
-       * @summary Publishes and deploys a task flow.
+       * @summary Publishes and deploys a specified task flow.
        *
        * @param request PublishAndDeployTaskFlowRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4915,7 +5336,7 @@ namespace DmsEnterprise20181101
       Models::PublishAndDeployTaskFlowResponse publishAndDeployTaskFlowWithOptions(const Models::PublishAndDeployTaskFlowRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Publishes and deploys a task flow.
+       * @summary Publishes and deploys a specified task flow.
        *
        * @param request PublishAndDeployTaskFlowRequest
        * @return PublishAndDeployTaskFlowResponse
@@ -4923,7 +5344,7 @@ namespace DmsEnterprise20181101
       Models::PublishAndDeployTaskFlowResponse publishAndDeployTaskFlow(const Models::PublishAndDeployTaskFlowRequest &request);
 
       /**
-       * @summary Queries the download and parsing progress of data tracking logs.
+       * @summary Queries the download progress of data tracking log parsing results.
        *
        * @param request QueryDataTrackResultDownloadStatusRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4932,7 +5353,7 @@ namespace DmsEnterprise20181101
       Models::QueryDataTrackResultDownloadStatusResponse queryDataTrackResultDownloadStatusWithOptions(const Models::QueryDataTrackResultDownloadStatusRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the download and parsing progress of data tracking logs.
+       * @summary Queries the download progress of data tracking log parsing results.
        *
        * @param request QueryDataTrackResultDownloadStatusRequest
        * @return QueryDataTrackResultDownloadStatusResponse
@@ -4957,7 +5378,7 @@ namespace DmsEnterprise20181101
       Models::ReDeployLhDagVersionResponse reDeployLhDagVersion(const Models::ReDeployLhDagVersionRequest &request);
 
       /**
-       * @summary Reruns a task flow instance.
+       * @summary Re-runs a task flow instance by calling the ReRunTaskFlowInstance operation.
        *
        * @param request ReRunTaskFlowInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4966,7 +5387,7 @@ namespace DmsEnterprise20181101
       Models::ReRunTaskFlowInstanceResponse reRunTaskFlowInstanceWithOptions(const Models::ReRunTaskFlowInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Reruns a task flow instance.
+       * @summary Re-runs a task flow instance by calling the ReRunTaskFlowInstance operation.
        *
        * @param request ReRunTaskFlowInstanceRequest
        * @return ReRunTaskFlowInstanceResponse
@@ -5009,7 +5430,7 @@ namespace DmsEnterprise20181101
       Models::RedeployDifyInstanceResponse redeployDifyInstance(const Models::RedeployDifyInstanceRequest &request);
 
       /**
-       * @summary Unsubscribes from a pay-as-you-go Data Management (DMS) resource.
+       * @summary Unsubscribes from a purchased DMS pay-as-you-go service.
        *
        * @param request RefundPayAsYouGoOrderRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5018,7 +5439,7 @@ namespace DmsEnterprise20181101
       Models::RefundPayAsYouGoOrderResponse refundPayAsYouGoOrderWithOptions(const Models::RefundPayAsYouGoOrderRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Unsubscribes from a pay-as-you-go Data Management (DMS) resource.
+       * @summary Unsubscribes from a purchased DMS pay-as-you-go service.
        *
        * @param request RefundPayAsYouGoOrderRequest
        * @return RefundPayAsYouGoOrderResponse
@@ -5026,9 +5447,10 @@ namespace DmsEnterprise20181101
       Models::RefundPayAsYouGoOrderResponse refundPayAsYouGoOrder(const Models::RefundPayAsYouGoOrderRequest &request);
 
       /**
-       * @summary Registers a database instance in Data Management (DMS).
+       * @summary Registers a new database instance in DMS.
        *
-       * @description Prerequisites: You are a DMS administrator or a database administrator (DBA). You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to query your user role from the RoleIdList parameter that is returned.
+       * @description Before you begin:
+       * Your user role must be Administrator or DBA. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to obtain the RoleIdList of the user role.
        *
        * @param request RegisterInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5037,9 +5459,10 @@ namespace DmsEnterprise20181101
       Models::RegisterInstanceResponse registerInstanceWithOptions(const Models::RegisterInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Registers a database instance in Data Management (DMS).
+       * @summary Registers a new database instance in DMS.
        *
-       * @description Prerequisites: You are a DMS administrator or a database administrator (DBA). You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to query your user role from the RoleIdList parameter that is returned.
+       * @description Before you begin:
+       * Your user role must be Administrator or DBA. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to obtain the RoleIdList of the user role.
        *
        * @param request RegisterInstanceRequest
        * @return RegisterInstanceResponse
@@ -5102,7 +5525,11 @@ namespace DmsEnterprise20181101
       Models::RemoveTableFromCategoryResponse removeTableFromCategory(const Models::RemoveTableFromCategoryRequest &request);
 
       /**
-       * @summary 工作空间添加用户
+       * @summary Removes a user from a workspace.
+       *
+       * @description ## Prerequisites
+       * - A VPC has been created.
+       * - Log on to the DMS console using an Alibaba Cloud account (root account) or a RAM user with the required permissions, and grant DMS permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
        *
        * @param request RemoveWorkspaceUserRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5111,7 +5538,11 @@ namespace DmsEnterprise20181101
       Models::RemoveWorkspaceUserResponse removeWorkspaceUserWithOptions(const Models::RemoveWorkspaceUserRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 工作空间添加用户
+       * @summary Removes a user from a workspace.
+       *
+       * @description ## Prerequisites
+       * - A VPC has been created.
+       * - Log on to the DMS console using an Alibaba Cloud account (root account) or a RAM user with the required permissions, and grant DMS permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
        *
        * @param request RemoveWorkspaceUserRequest
        * @return RemoveWorkspaceUserResponse
@@ -5119,7 +5550,9 @@ namespace DmsEnterprise20181101
       Models::RemoveWorkspaceUserResponse removeWorkspaceUser(const Models::RemoveWorkspaceUserRequest &request);
 
       /**
-       * @summary Reruns a failed SQL task for data change.
+       * @summary Retry a data change SQL job that has already failed to execute.
+       *
+       * @description This API can be invoked only for database instances whose control mode is Security Collaboration.
        *
        * @param request RestartDataCorrectSQLJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5128,7 +5561,9 @@ namespace DmsEnterprise20181101
       Models::RestartDataCorrectSQLJobResponse restartDataCorrectSQLJobWithOptions(const Models::RestartDataCorrectSQLJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Reruns a failed SQL task for data change.
+       * @summary Retry a data change SQL job that has already failed to execute.
+       *
+       * @description This API can be invoked only for database instances whose control mode is Security Collaboration.
        *
        * @param request RestartDataCorrectSQLJobRequest
        * @return RestartDataCorrectSQLJobResponse
@@ -5136,7 +5571,7 @@ namespace DmsEnterprise20181101
       Models::RestartDataCorrectSQLJobResponse restartDataCorrectSQLJob(const Models::RestartDataCorrectSQLJobRequest &request);
 
       /**
-       * @summary Restarts a SQL result set export task.
+       * @summary Restarts an SQL result set export task.
        *
        * @param request RestartDataExportJobRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5145,7 +5580,7 @@ namespace DmsEnterprise20181101
       Models::RestartDataExportJobResponse restartDataExportJobWithOptions(const Models::RestartDataExportJobRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Restarts a SQL result set export task.
+       * @summary Restarts an SQL result set export task.
        *
        * @param request RestartDataExportJobRequest
        * @return RestartDataExportJobResponse
@@ -5153,9 +5588,9 @@ namespace DmsEnterprise20181101
       Models::RestartDataExportJobResponse restartDataExportJob(const Models::RestartDataExportJobRequest &request);
 
       /**
-       * @summary Resumes a suspended task flow instance.
+       * @summary Resumes a paused task flow instance.
        *
-       * @description You can call this operation only for task flows that are suspended.
+       * @description This operation is applicable only to task flow instances that are paused.
        *
        * @param request ResumeTaskFlowInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5164,9 +5599,9 @@ namespace DmsEnterprise20181101
       Models::ResumeTaskFlowInstanceResponse resumeTaskFlowInstanceWithOptions(const Models::ResumeTaskFlowInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Resumes a suspended task flow instance.
+       * @summary Resumes a paused task flow instance.
        *
-       * @description You can call this operation only for task flows that are suspended.
+       * @description This operation is applicable only to task flow instances that are paused.
        *
        * @param request ResumeTaskFlowInstanceRequest
        * @return ResumeTaskFlowInstanceResponse
@@ -5174,7 +5609,9 @@ namespace DmsEnterprise20181101
       Models::ResumeTaskFlowInstanceResponse resumeTaskFlowInstance(const Models::ResumeTaskFlowInstanceRequest &request);
 
       /**
-       * @summary Reruns the precheck for a data change ticket.
+       * @summary Re-execute the precheck step of a data change ticket.
+       *
+       * @description This API can be invoked only for database instances whose control mode is Security Collaboration.
        *
        * @param request RetryDataCorrectPreCheckRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5183,7 +5620,9 @@ namespace DmsEnterprise20181101
       Models::RetryDataCorrectPreCheckResponse retryDataCorrectPreCheckWithOptions(const Models::RetryDataCorrectPreCheckRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Reruns the precheck for a data change ticket.
+       * @summary Re-execute the precheck step of a data change ticket.
+       *
+       * @description This API can be invoked only for database instances whose control mode is Security Collaboration.
        *
        * @param request RetryDataCorrectPreCheckRequest
        * @return RetryDataCorrectPreCheckResponse
@@ -5246,7 +5685,7 @@ namespace DmsEnterprise20181101
       Models::SearchDataTrackResultResponse searchDataTrackResult(const Models::SearchDataTrackResultRequest &request);
 
       /**
-       * @summary Queries the details of the databases.
+       * @summary Queries the details of search databases.
        *
        * @param request SearchDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5255,7 +5694,7 @@ namespace DmsEnterprise20181101
       Models::SearchDatabaseResponse searchDatabaseWithOptions(const Models::SearchDatabaseRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the details of the databases.
+       * @summary Queries the details of search databases.
        *
        * @param request SearchDatabaseRequest
        * @return SearchDatabaseResponse
@@ -5263,9 +5702,9 @@ namespace DmsEnterprise20181101
       Models::SearchDatabaseResponse searchDatabase(const Models::SearchDatabaseRequest &request);
 
       /**
-       * @summary 分页查询盘点任务下的表资产列表
+       * @summary Queries the list of table assets under an inventory task by using paging.
        *
-       * @description 对应控制台 /knowledge/job/inventory/asset，分页查询指定盘点任务产出的表级资产信息，支持关键词筛选与排序
+       * @description Corresponds to the /knowledge/job/inventory/asset page in the console. Performs a paging query on the table-level asset information generated by a specified inventory task, and supports keyword filtering and sorting.
        *
        * @param request SearchInventoryAssetRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5274,9 +5713,9 @@ namespace DmsEnterprise20181101
       Models::SearchInventoryAssetResponse searchInventoryAssetWithOptions(const Models::SearchInventoryAssetRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 分页查询盘点任务下的表资产列表
+       * @summary Queries the list of table assets under an inventory task by using paging.
        *
-       * @description 对应控制台 /knowledge/job/inventory/asset，分页查询指定盘点任务产出的表级资产信息，支持关键词筛选与排序
+       * @description Corresponds to the /knowledge/job/inventory/asset page in the console. Performs a paging query on the table-level asset information generated by a specified inventory task, and supports keyword filtering and sorting.
        *
        * @param request SearchInventoryAssetRequest
        * @return SearchInventoryAssetResponse
@@ -5284,9 +5723,9 @@ namespace DmsEnterprise20181101
       Models::SearchInventoryAssetResponse searchInventoryAsset(const Models::SearchInventoryAssetRequest &request);
 
       /**
-       * @summary 分页查询盘点任务产出的知识列表，支持按关键词、知识类型等条件筛选
+       * @summary Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords and knowledge types.
        *
-       * @description 分页查询盘点任务产出的知识列表，支持按关键词、知识类型、排序方式等条件筛选
+       * @description Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords, knowledge types, and sorting methods.
        *
        * @param request SearchInventoryKnowledgeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5295,9 +5734,9 @@ namespace DmsEnterprise20181101
       Models::SearchInventoryKnowledgeResponse searchInventoryKnowledgeWithOptions(const Models::SearchInventoryKnowledgeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 分页查询盘点任务产出的知识列表，支持按关键词、知识类型等条件筛选
+       * @summary Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords and knowledge types.
        *
-       * @description 分页查询盘点任务产出的知识列表，支持按关键词、知识类型、排序方式等条件筛选
+       * @description Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords, knowledge types, and sorting methods.
        *
        * @param request SearchInventoryKnowledgeRequest
        * @return SearchInventoryKnowledgeResponse
@@ -5326,9 +5765,9 @@ namespace DmsEnterprise20181101
       Models::SearchTableResponse searchTable(const Models::SearchTableRequest &request);
 
       /**
-       * @summary 分页查询某张表相关的资产知识列表（含表/字段/SQL/片段等）
+       * @summary Performs a paging query on the asset knowledge list related to a specific table, including tables, fields, SQL statements, and snippets.
        *
-       * @description 分页查询某张表相关的资产知识列表，支持按知识类型、关键词等条件筛选，返回 KnowledgeBaseVO 分页结果
+       * @description Performs a paging query on the asset knowledge list related to a specific table. Supports filtering by conditions such as knowledge type and keywords, and returns KnowledgeBaseVO paging results.
        *
        * @param request SearchTableAssetKnowledgeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5337,9 +5776,9 @@ namespace DmsEnterprise20181101
       Models::SearchTableAssetKnowledgeResponse searchTableAssetKnowledgeWithOptions(const Models::SearchTableAssetKnowledgeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 分页查询某张表相关的资产知识列表（含表/字段/SQL/片段等）
+       * @summary Performs a paging query on the asset knowledge list related to a specific table, including tables, fields, SQL statements, and snippets.
        *
-       * @description 分页查询某张表相关的资产知识列表，支持按知识类型、关键词等条件筛选，返回 KnowledgeBaseVO 分页结果
+       * @description Performs a paging query on the asset knowledge list related to a specific table. Supports filtering by conditions such as knowledge type and keywords, and returns KnowledgeBaseVO paging results.
        *
        * @param request SearchTableAssetKnowledgeRequest
        * @return SearchTableAssetKnowledgeResponse
@@ -5347,9 +5786,9 @@ namespace DmsEnterprise20181101
       Models::SearchTableAssetKnowledgeResponse searchTableAssetKnowledge(const Models::SearchTableAssetKnowledgeRequest &request);
 
       /**
-       * @summary 根据用户提供的问题，智能搜索获取表知识
+       * @summary Retrieves table knowledge through intelligent search based on user-provided questions.
        *
-       * @description 根据用户提供的问题，智能搜索获取表知识
+       * @description Retrieves table knowledge through intelligent search based on user-provided questions.
        *
        * @param request SearchTableKnowledgeRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5358,9 +5797,9 @@ namespace DmsEnterprise20181101
       Models::SearchTableKnowledgeResponse searchTableKnowledgeWithOptions(const Models::SearchTableKnowledgeRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 根据用户提供的问题，智能搜索获取表知识
+       * @summary Retrieves table knowledge through intelligent search based on user-provided questions.
        *
-       * @description 根据用户提供的问题，智能搜索获取表知识
+       * @description Retrieves table knowledge through intelligent search based on user-provided questions.
        *
        * @param request SearchTableKnowledgeRequest
        * @return SearchTableKnowledgeResponse
@@ -5368,7 +5807,32 @@ namespace DmsEnterprise20181101
       Models::SearchTableKnowledgeResponse searchTableKnowledge(const Models::SearchTableKnowledgeRequest &request);
 
       /**
-       * @summary 搜索工作空间内的角色
+       * @summary Searches for tables globally at the tenant level by using natural language and returns a list of table knowledge.
+       *
+       * @description Searches for related tables across databases within a tenant by using natural language without the need to specify a database ID, and returns a list of structured TableKnowledgeVO objects.
+       *
+       * @param request SearchTenantTableKnowledgeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SearchTenantTableKnowledgeResponse
+       */
+      Models::SearchTenantTableKnowledgeResponse searchTenantTableKnowledgeWithOptions(const Models::SearchTenantTableKnowledgeRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Searches for tables globally at the tenant level by using natural language and returns a list of table knowledge.
+       *
+       * @description Searches for related tables across databases within a tenant by using natural language without the need to specify a database ID, and returns a list of structured TableKnowledgeVO objects.
+       *
+       * @param request SearchTenantTableKnowledgeRequest
+       * @return SearchTenantTableKnowledgeResponse
+       */
+      Models::SearchTenantTableKnowledgeResponse searchTenantTableKnowledge(const Models::SearchTenantTableKnowledgeRequest &request);
+
+      /**
+       * @summary Queries roles in a workspace.
+       *
+       * @description ## Before you begin
+       * * A VPC is created.
+       * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
        *
        * @param request SearchWorkspaceRolesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5377,7 +5841,11 @@ namespace DmsEnterprise20181101
       Models::SearchWorkspaceRolesResponse searchWorkspaceRolesWithOptions(const Models::SearchWorkspaceRolesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 搜索工作空间内的角色
+       * @summary Queries roles in a workspace.
+       *
+       * @description ## Before you begin
+       * * A VPC is created.
+       * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
        *
        * @param request SearchWorkspaceRolesRequest
        * @return SearchWorkspaceRolesResponse
@@ -5385,7 +5853,28 @@ namespace DmsEnterprise20181101
       Models::SearchWorkspaceRolesResponse searchWorkspaceRoles(const Models::SearchWorkspaceRolesRequest &request);
 
       /**
-       * @summary Configures the owner of an instance, a database, or a table.
+       * @summary Sets the authentication information for an instance.
+       *
+       * @description Note: Deleting an instance removes it from the DMS instance list. This operation does not delete or take the instance offline.
+       *
+       * @param request SetForecastAgentInstanceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SetForecastAgentInstanceResponse
+       */
+      Models::SetForecastAgentInstanceResponse setForecastAgentInstanceWithOptions(const Models::SetForecastAgentInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Sets the authentication information for an instance.
+       *
+       * @description Note: Deleting an instance removes it from the DMS instance list. This operation does not delete or take the instance offline.
+       *
+       * @param request SetForecastAgentInstanceRequest
+       * @return SetForecastAgentInstanceResponse
+       */
+      Models::SetForecastAgentInstanceResponse setForecastAgentInstance(const Models::SetForecastAgentInstanceRequest &request);
+
+      /**
+       * @summary Sets the owner of an instance, database, or table.
        *
        * @param request SetOwnersRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5394,7 +5883,7 @@ namespace DmsEnterprise20181101
       Models::SetOwnersResponse setOwnersWithOptions(const Models::SetOwnersRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Configures the owner of an instance, a database, or a table.
+       * @summary Sets the owner of an instance, database, or table.
        *
        * @param request SetOwnersRequest
        * @return SetOwnersResponse
@@ -5402,7 +5891,7 @@ namespace DmsEnterprise20181101
       Models::SetOwnersResponse setOwners(const Models::SetOwnersRequest &request);
 
       /**
-       * @summary Configures whether the operation buttons, such as Agree, Revoke, and Sign, are displayed in the ticket approval section of the DMS console.
+       * @summary Configures whether to display buttons such as Approve, Cancel, and Add Approver in the DMS ticket approval area.
        *
        * @param request SetWorkflowExtraInfoRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5411,7 +5900,7 @@ namespace DmsEnterprise20181101
       Models::SetWorkflowExtraInfoResponse setWorkflowExtraInfoWithOptions(const Models::SetWorkflowExtraInfoRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Configures whether the operation buttons, such as Agree, Revoke, and Sign, are displayed in the ticket approval section of the DMS console.
+       * @summary Configures whether to display buttons such as Approve, Cancel, and Add Approver in the DMS ticket approval area.
        *
        * @param request SetWorkflowExtraInfoRequest
        * @return SetWorkflowExtraInfoResponse
@@ -5419,7 +5908,9 @@ namespace DmsEnterprise20181101
       Models::SetWorkflowExtraInfoResponse setWorkflowExtraInfo(const Models::SetWorkflowExtraInfoRequest &request);
 
       /**
-       * @summary This operation is suitable for special scenarios and is not recommended. To register an instance with DMS, we recommend that you call the AddInstance operation first.
+       * @summary Registers an instance in simplified mode. This API operation applies to specific scenarios and is not recommended. To register an instance in DMS, call the AddInstance operation.
+       *
+       * @description Your system role must be DBA or administrator. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
        *
        * @param request SimplyAddInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5428,7 +5919,9 @@ namespace DmsEnterprise20181101
       Models::SimplyAddInstanceResponse simplyAddInstanceWithOptions(const Models::SimplyAddInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary This operation is suitable for special scenarios and is not recommended. To register an instance with DMS, we recommend that you call the AddInstance operation first.
+       * @summary Registers an instance in simplified mode. This API operation applies to specific scenarios and is not recommended. To register an instance in DMS, call the AddInstance operation.
+       *
+       * @description Your system role must be DBA or administrator. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
        *
        * @param request SimplyAddInstanceRequest
        * @return SimplyAddInstanceResponse
@@ -5436,7 +5929,7 @@ namespace DmsEnterprise20181101
       Models::SimplyAddInstanceResponse simplyAddInstance(const Models::SimplyAddInstanceRequest &request);
 
       /**
-       * @summary Skips the verification on the number of rows in the precheck for data change.
+       * @summary Skip the row count validation in the data change precheck.
        *
        * @param request SkipDataCorrectRowCheckRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5445,7 +5938,7 @@ namespace DmsEnterprise20181101
       Models::SkipDataCorrectRowCheckResponse skipDataCorrectRowCheckWithOptions(const Models::SkipDataCorrectRowCheckRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Skips the verification on the number of rows in the precheck for data change.
+       * @summary Skip the row count validation in the data change precheck.
        *
        * @param request SkipDataCorrectRowCheckRequest
        * @return SkipDataCorrectRowCheckResponse
@@ -5453,7 +5946,7 @@ namespace DmsEnterprise20181101
       Models::SkipDataCorrectRowCheckResponse skipDataCorrectRowCheck(const Models::SkipDataCorrectRowCheckRequest &request);
 
       /**
-       * @summary Stops a task flow instance.
+       * @summary Stops a running task flow instance.
        *
        * @param request StopTaskFlowInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5462,7 +5955,7 @@ namespace DmsEnterprise20181101
       Models::StopTaskFlowInstanceResponse stopTaskFlowInstanceWithOptions(const Models::StopTaskFlowInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Stops a task flow instance.
+       * @summary Stops a running task flow instance.
        *
        * @param request StopTaskFlowInstanceRequest
        * @return StopTaskFlowInstanceResponse
@@ -5487,7 +5980,7 @@ namespace DmsEnterprise20181101
       Models::SubmitOrderApprovalResponse submitOrderApproval(const Models::SubmitOrderApprovalRequest &request);
 
       /**
-       * @summary Submits a schema synchronization ticket for approval.
+       * @summary Submits a schema synchronization ticket to the approval workflow.
        *
        * @param request SubmitStructSyncOrderApprovalRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5496,7 +5989,7 @@ namespace DmsEnterprise20181101
       Models::SubmitStructSyncOrderApprovalResponse submitStructSyncOrderApprovalWithOptions(const Models::SubmitStructSyncOrderApprovalRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Submits a schema synchronization ticket for approval.
+       * @summary Submits a schema synchronization ticket to the approval workflow.
        *
        * @param request SubmitStructSyncOrderApprovalRequest
        * @return SubmitStructSyncOrderApprovalResponse
@@ -5521,7 +6014,7 @@ namespace DmsEnterprise20181101
       Models::SuspendDataExportJobResponse suspendDataExportJob(const Models::SuspendDataExportJobRequest &request);
 
       /**
-       * @summary Suspends a task flow instance.
+       * @summary Suspends a running task flow instance by calling the SuspendTaskFlowInstance operation.
        *
        * @param request SuspendTaskFlowInstanceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5530,7 +6023,7 @@ namespace DmsEnterprise20181101
       Models::SuspendTaskFlowInstanceResponse suspendTaskFlowInstanceWithOptions(const Models::SuspendTaskFlowInstanceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Suspends a task flow instance.
+       * @summary Suspends a running task flow instance by calling the SuspendTaskFlowInstance operation.
        *
        * @param request SuspendTaskFlowInstanceRequest
        * @return SuspendTaskFlowInstanceResponse
@@ -5540,6 +6033,8 @@ namespace DmsEnterprise20181101
       /**
        * @summary Synchronizes the metadata of a database.
        *
+       * @description Only database instances in the Security Collaboration management mode can call this API.
+       *
        * @param request SyncDatabaseMetaRequest
        * @param runtime runtime options for this request RuntimeOptions
        * @return SyncDatabaseMetaResponse
@@ -5548,6 +6043,8 @@ namespace DmsEnterprise20181101
 
       /**
        * @summary Synchronizes the metadata of a database.
+       *
+       * @description Only database instances in the Security Collaboration management mode can call this API.
        *
        * @param request SyncDatabaseMetaRequest
        * @return SyncDatabaseMetaResponse
@@ -5576,12 +6073,54 @@ namespace DmsEnterprise20181101
       Models::SyncInstanceMetaResponse syncInstanceMeta(const Models::SyncInstanceMetaRequest &request);
 
       /**
-       * @summary Tests the task flow of task orchestration.
+       * @summary Binds a tag to a table asset. In DataAgent workspace scenarios, adds a table to the data center by using a workspace tag and propagates the tag upward to the parent database.
        *
-       * @description ### [](#)Usage notes
-       * An edge can be created only when the following conditions are met:
-       * 1.  The start and end nodes of the edge exist in the directed acyclic graph (DAG) of the task flow specified by DagId.
-       * 2.  After the edge is created, the DAG does not contain loops.
+       * @description Calls this operation to bind a tag to a specified table asset. A DataAgent workspace uses a predefined TagName to identify the workspace and adds tables from DMS-managed data sources to the data center of the workspace.
+       * The type of the asset to be added is table (META_TABLE). In DataAgent scenarios, set both CreateTagIfNotExists and TagSpread to true. This enables automatic creation of the label if it does not exist, and uploads the table label to the parent database.
+       * After the table is added, you can call [ListTagMetaAsset](https://api.aliyun.com/document/dms-enterprise/2018-11-01/ListTagMetaAsset) to query the database and table information under the same tag. To query the database list, set MetaType to META_DATABASE. To query the table list under a specific database, set MetaType to META_TABLE and set MetaParentId to the corresponding DMS database ID (dbId). To remove a table from the data center, call UnTagMetaAsset to unbind the tag from the table.
+       *
+       * @param tmpReq TagMetaAssetRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TagMetaAssetResponse
+       */
+      Models::TagMetaAssetResponse tagMetaAssetWithOptions(const Models::TagMetaAssetRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Binds a tag to a table asset. In DataAgent workspace scenarios, adds a table to the data center by using a workspace tag and propagates the tag upward to the parent database.
+       *
+       * @description Calls this operation to bind a tag to a specified table asset. A DataAgent workspace uses a predefined TagName to identify the workspace and adds tables from DMS-managed data sources to the data center of the workspace.
+       * The type of the asset to be added is table (META_TABLE). In DataAgent scenarios, set both CreateTagIfNotExists and TagSpread to true. This enables automatic creation of the label if it does not exist, and uploads the table label to the parent database.
+       * After the table is added, you can call [ListTagMetaAsset](https://api.aliyun.com/document/dms-enterprise/2018-11-01/ListTagMetaAsset) to query the database and table information under the same tag. To query the database list, set MetaType to META_DATABASE. To query the table list under a specific database, set MetaType to META_TABLE and set MetaParentId to the corresponding DMS database ID (dbId). To remove a table from the data center, call UnTagMetaAsset to unbind the tag from the table.
+       *
+       * @param request TagMetaAssetRequest
+       * @return TagMetaAssetResponse
+       */
+      Models::TagMetaAssetResponse tagMetaAsset(const Models::TagMetaAssetRequest &request);
+
+      /**
+       * @summary Tests the connection to an instance.
+       *
+       * @param request TestInstanceConnectionRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return TestInstanceConnectionResponse
+       */
+      Models::TestInstanceConnectionResponse testInstanceConnectionWithOptions(const Models::TestInstanceConnectionRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Tests the connection to an instance.
+       *
+       * @param request TestInstanceConnectionRequest
+       * @return TestInstanceConnectionResponse
+       */
+      Models::TestInstanceConnectionResponse testInstanceConnection(const Models::TestInstanceConnectionRequest &request);
+
+      /**
+       * @summary Performs a dry run of a task flow in a task orchestration.
+       *
+       * @description ### Before you begin
+       * The newly added edges must meet the following requirements. Otherwise, the edges cannot be added:
+       * 1. The specified edge endpoints exist in the task flow DAG specified by DagId. 
+       * 2. After the directed edges are added, no cycles exist in the DAG.
        *
        * @param request TryRunTaskFlowRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5590,12 +6129,12 @@ namespace DmsEnterprise20181101
       Models::TryRunTaskFlowResponse tryRunTaskFlowWithOptions(const Models::TryRunTaskFlowRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Tests the task flow of task orchestration.
+       * @summary Performs a dry run of a task flow in a task orchestration.
        *
-       * @description ### [](#)Usage notes
-       * An edge can be created only when the following conditions are met:
-       * 1.  The start and end nodes of the edge exist in the directed acyclic graph (DAG) of the task flow specified by DagId.
-       * 2.  After the edge is created, the DAG does not contain loops.
+       * @description ### Before you begin
+       * The newly added edges must meet the following requirements. Otherwise, the edges cannot be added:
+       * 1. The specified edge endpoints exist in the task flow DAG specified by DagId. 
+       * 2. After the directed edges are added, no cycles exist in the DAG.
        *
        * @param request TryRunTaskFlowRequest
        * @return TryRunTaskFlowResponse
@@ -5603,7 +6142,7 @@ namespace DmsEnterprise20181101
       Models::TryRunTaskFlowResponse tryRunTaskFlow(const Models::TryRunTaskFlowRequest &request);
 
       /**
-       * @summary Updates the name, description, or content of a policy.
+       * @summary Updates the name, description, and content of a specified access policy.
        *
        * @param request UpdateAbacPolicyRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5612,7 +6151,7 @@ namespace DmsEnterprise20181101
       Models::UpdateAbacPolicyResponse updateAbacPolicyWithOptions(const Models::UpdateAbacPolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the name, description, or content of a policy.
+       * @summary Updates the name, description, and content of a specified access policy.
        *
        * @param request UpdateAbacPolicyRequest
        * @return UpdateAbacPolicyResponse
@@ -5641,7 +6180,7 @@ namespace DmsEnterprise20181101
       Models::UpdateAuthorityTemplateResponse updateAuthorityTemplate(const Models::UpdateAuthorityTemplateRequest &request);
 
       /**
-       * @summary Updates the information about a database in a data lakehouse.
+       * @summary Updates the information of a lakehouse database.
        *
        * @param tmpReq UpdateDataLakeDatabaseRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5650,7 +6189,7 @@ namespace DmsEnterprise20181101
       Models::UpdateDataLakeDatabaseResponse updateDataLakeDatabaseWithOptions(const Models::UpdateDataLakeDatabaseRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the information about a database in a data lakehouse.
+       * @summary Updates the information of a lakehouse database.
        *
        * @param request UpdateDataLakeDatabaseRequest
        * @return UpdateDataLakeDatabaseResponse
@@ -5658,7 +6197,7 @@ namespace DmsEnterprise20181101
       Models::UpdateDataLakeDatabaseResponse updateDataLakeDatabase(const Models::UpdateDataLakeDatabaseRequest &request);
 
       /**
-       * @summary Updates a user-defined function in a data lakehouse.
+       * @summary Updates a custom function in the data lakehouse.
        *
        * @param tmpReq UpdateDataLakeFunctionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5667,7 +6206,7 @@ namespace DmsEnterprise20181101
       Models::UpdateDataLakeFunctionResponse updateDataLakeFunctionWithOptions(const Models::UpdateDataLakeFunctionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates a user-defined function in a data lakehouse.
+       * @summary Updates a custom function in the data lakehouse.
        *
        * @param request UpdateDataLakeFunctionRequest
        * @return UpdateDataLakeFunctionResponse
@@ -5675,7 +6214,7 @@ namespace DmsEnterprise20181101
       Models::UpdateDataLakeFunctionResponse updateDataLakeFunction(const Models::UpdateDataLakeFunctionRequest &request);
 
       /**
-       * @summary Updates the partition information of a table in a data lakehouse.
+       * @summary Updates the partition information of a lakehouse table.
        *
        * @param tmpReq UpdateDataLakePartitionRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5684,7 +6223,7 @@ namespace DmsEnterprise20181101
       Models::UpdateDataLakePartitionResponse updateDataLakePartitionWithOptions(const Models::UpdateDataLakePartitionRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the partition information of a table in a data lakehouse.
+       * @summary Updates the partition information of a lakehouse table.
        *
        * @param request UpdateDataLakePartitionRequest
        * @return UpdateDataLakePartitionResponse
@@ -5692,7 +6231,7 @@ namespace DmsEnterprise20181101
       Models::UpdateDataLakePartitionResponse updateDataLakePartition(const Models::UpdateDataLakePartitionRequest &request);
 
       /**
-       * @summary Updates the information about a table in a data lakehouse.
+       * @summary Updates the information of a lakehouse table.
        *
        * @param tmpReq UpdateDataLakeTableRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5701,7 +6240,7 @@ namespace DmsEnterprise20181101
       Models::UpdateDataLakeTableResponse updateDataLakeTableWithOptions(const Models::UpdateDataLakeTableRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the information about a table in a data lakehouse.
+       * @summary Updates the information of a lakehouse table.
        *
        * @param request UpdateDataLakeTableRequest
        * @return UpdateDataLakeTableResponse
@@ -5747,9 +6286,38 @@ namespace DmsEnterprise20181101
       Models::UpdateMetaCategoryResponse updateMetaCategory(const Models::UpdateMetaCategoryRequest &request);
 
       /**
-       * @summary Updates the timeout reminder for the service level agreement (SLA) rules of a task flow.
+       * @summary Invokes UpdateOnlineDDLParams to modify the full copy policy, single copy size, and cutover-related runtime parameters for a single lock-free structure change task.
        *
-       * @description SLA rules take effect after task flows are deployed and published.
+       * @description Before calling this operation, ensure that the current DMS user has the administrator or DBA role and is granted the dms:UpdateOnlineDDLParams permission. Use the POST method.
+       * Call ListDBTaskSQLJobDetail to obtain the JobDetailId of the target SQL statement before calling this operation to adjust parameters. You can call GetOnlineDDLProgress to view the task progress and current parameters.
+       * Only lock-free structure change tasks that are initializing, executing, or restarting are supported. Parameters cannot be adjusted after the task enters the cutover phase, is paused, or is completed. Native DDL tasks of PolarDB-X are not supported.
+       * A successful call indicates that the parameter modification request has been processed, but it does not mean that the new values are immediately applied to the batch being executed. The parameters take effect in subsequent relevant phases. Avoid frequent concurrent modifications to the same task.
+       * Except for Tid and JobDetailId, you must specify at least one runtime parameter. Unspecified parameters retain their original values. You cannot clear parameters by passing empty values. When modifying the cutover window, you must specify both the start time and end time. You can pass 00:00:00 and 23:59:59 to restore the all-day window.
+       *
+       * @param request UpdateOnlineDDLParamsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateOnlineDDLParamsResponse
+       */
+      Models::UpdateOnlineDDLParamsResponse updateOnlineDDLParamsWithOptions(const Models::UpdateOnlineDDLParamsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Invokes UpdateOnlineDDLParams to modify the full copy policy, single copy size, and cutover-related runtime parameters for a single lock-free structure change task.
+       *
+       * @description Before calling this operation, ensure that the current DMS user has the administrator or DBA role and is granted the dms:UpdateOnlineDDLParams permission. Use the POST method.
+       * Call ListDBTaskSQLJobDetail to obtain the JobDetailId of the target SQL statement before calling this operation to adjust parameters. You can call GetOnlineDDLProgress to view the task progress and current parameters.
+       * Only lock-free structure change tasks that are initializing, executing, or restarting are supported. Parameters cannot be adjusted after the task enters the cutover phase, is paused, or is completed. Native DDL tasks of PolarDB-X are not supported.
+       * A successful call indicates that the parameter modification request has been processed, but it does not mean that the new values are immediately applied to the batch being executed. The parameters take effect in subsequent relevant phases. Avoid frequent concurrent modifications to the same task.
+       * Except for Tid and JobDetailId, you must specify at least one runtime parameter. Unspecified parameters retain their original values. You cannot clear parameters by passing empty values. When modifying the cutover window, you must specify both the start time and end time. You can pass 00:00:00 and 23:59:59 to restore the all-day window.
+       *
+       * @param request UpdateOnlineDDLParamsRequest
+       * @return UpdateOnlineDDLParamsResponse
+       */
+      Models::UpdateOnlineDDLParamsResponse updateOnlineDDLParams(const Models::UpdateOnlineDDLParamsRequest &request);
+
+      /**
+       * @summary Updates the SLA timeout alert for a task flow.
+       *
+       * @description SLA rules take effect when the task flow is deployed and published.
        *
        * @param tmpReq UpdateSLARulesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5758,9 +6326,9 @@ namespace DmsEnterprise20181101
       Models::UpdateSLARulesResponse updateSLARulesWithOptions(const Models::UpdateSLARulesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the timeout reminder for the service level agreement (SLA) rules of a task flow.
+       * @summary Updates the SLA timeout alert for a task flow.
        *
-       * @description SLA rules take effect after task flows are deployed and published.
+       * @description SLA rules take effect when the task flow is deployed and published.
        *
        * @param request UpdateSLARulesRequest
        * @return UpdateSLARulesResponse
@@ -5768,7 +6336,7 @@ namespace DmsEnterprise20181101
       Models::UpdateSLARulesResponse updateSLARules(const Models::UpdateSLARulesRequest &request);
 
       /**
-       * @summary Updates the name and description of the business scenario for a specified task flow.
+       * @summary Calls the UpdateScenario operation to update the name and description of a task flow business scenario.
        *
        * @param request UpdateScenarioRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5777,7 +6345,7 @@ namespace DmsEnterprise20181101
       Models::UpdateScenarioResponse updateScenarioWithOptions(const Models::UpdateScenarioRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the name and description of the business scenario for a specified task flow.
+       * @summary Calls the UpdateScenario operation to update the name and description of a task flow business scenario.
        *
        * @param request UpdateScenarioRequest
        * @return UpdateScenarioResponse
@@ -5785,7 +6353,7 @@ namespace DmsEnterprise20181101
       Models::UpdateScenarioResponse updateScenario(const Models::UpdateScenarioRequest &request);
 
       /**
-       * @summary Modifies the name and description of a specific security rule set.
+       * @summary Modifies the name and description of a specified security rule set.
        *
        * @param request UpdateStandardGroupRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5794,7 +6362,7 @@ namespace DmsEnterprise20181101
       Models::UpdateStandardGroupResponse updateStandardGroupWithOptions(const Models::UpdateStandardGroupRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Modifies the name and description of a specific security rule set.
+       * @summary Modifies the name and description of a specified security rule set.
        *
        * @param request UpdateStandardGroupRequest
        * @return UpdateStandardGroupResponse
@@ -5802,9 +6370,9 @@ namespace DmsEnterprise20181101
       Models::UpdateStandardGroupResponse updateStandardGroup(const Models::UpdateStandardGroupRequest &request);
 
       /**
-       * @summary Updates the advanced configuration of a task node.
+       * @summary Updates the advanced configuration of a node by calling the UpdateTaskConfig operation.
        *
-       * @description You can call this operation to configure a failed task or rerun a task.
+       * @description You can also call this operation to configure failed nodes and rerun nodes.
        *
        * @param request UpdateTaskConfigRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5813,9 +6381,9 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskConfigResponse updateTaskConfigWithOptions(const Models::UpdateTaskConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the advanced configuration of a task node.
+       * @summary Updates the advanced configuration of a node by calling the UpdateTaskConfig operation.
        *
-       * @description You can call this operation to configure a failed task or rerun a task.
+       * @description You can also call this operation to configure failed nodes and rerun nodes.
        *
        * @param request UpdateTaskConfigRequest
        * @return UpdateTaskConfigResponse
@@ -5823,9 +6391,9 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskConfigResponse updateTaskConfig(const Models::UpdateTaskConfigRequest &request);
 
       /**
-       * @summary Updates tasks in a task flow.
+       * @summary Updates a node in a task flow by calling the UpdateTaskContent operation.
        *
-       * @description You can call this operation to modify node configurations.
+       * @description This operation can be used to update node content.
        *
        * @param request UpdateTaskContentRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5834,9 +6402,9 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskContentResponse updateTaskContentWithOptions(const Models::UpdateTaskContentRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates tasks in a task flow.
+       * @summary Updates a node in a task flow by calling the UpdateTaskContent operation.
        *
-       * @description You can call this operation to modify node configurations.
+       * @description This operation can be used to update node content.
        *
        * @param request UpdateTaskContentRequest
        * @return UpdateTaskContentResponse
@@ -5844,9 +6412,9 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskContentResponse updateTaskContent(const Models::UpdateTaskContentRequest &request);
 
       /**
-       * @summary Updates the node content in large SQL files.
+       * @summary Updates the node content by accepting large SQL files.
        *
-       * @description You can call this operation to modify node configurations.
+       * @description This API operation modifies the configuration content of a node.
        *
        * @param request UpdateTaskContentV2Request
        * @param runtime runtime options for this request RuntimeOptions
@@ -5855,9 +6423,9 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskContentV2Response updateTaskContentV2WithOptions(const Models::UpdateTaskContentV2Request &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the node content in large SQL files.
+       * @summary Updates the node content by accepting large SQL files.
        *
-       * @description You can call this operation to modify node configurations.
+       * @description This API operation modifies the configuration content of a node.
        *
        * @param request UpdateTaskContentV2Request
        * @return UpdateTaskContentV2Response
@@ -5865,7 +6433,7 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskContentV2Response updateTaskContentV2(const Models::UpdateTaskContentV2Request &request);
 
       /**
-       * @summary Updates the constants for a specified task flow.
+       * @summary Calls the UpdateTaskFlowConstants operation to update the constant list of a task flow.
        *
        * @param tmpReq UpdateTaskFlowConstantsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5874,7 +6442,7 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowConstantsResponse updateTaskFlowConstantsWithOptions(const Models::UpdateTaskFlowConstantsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the constants for a specified task flow.
+       * @summary Calls the UpdateTaskFlowConstants operation to update the constant list of a task flow.
        *
        * @param request UpdateTaskFlowConstantsRequest
        * @return UpdateTaskFlowConstantsResponse
@@ -5882,7 +6450,7 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowConstantsResponse updateTaskFlowConstants(const Models::UpdateTaskFlowConstantsRequest &request);
 
       /**
-       * @summary Updates the IDs of the users that are involved in a task flow.
+       * @summary Updates the list of collaborators for a task flow by calling the UpdateTaskFlowCooperators operation.
        *
        * @param tmpReq UpdateTaskFlowCooperatorsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5891,7 +6459,7 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowCooperatorsResponse updateTaskFlowCooperatorsWithOptions(const Models::UpdateTaskFlowCooperatorsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the IDs of the users that are involved in a task flow.
+       * @summary Updates the list of collaborators for a task flow by calling the UpdateTaskFlowCooperators operation.
        *
        * @param request UpdateTaskFlowCooperatorsRequest
        * @return UpdateTaskFlowCooperatorsResponse
@@ -5899,13 +6467,13 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowCooperatorsResponse updateTaskFlowCooperators(const Models::UpdateTaskFlowCooperatorsRequest &request);
 
       /**
-       * @summary Updates the start node and end node of multiple edges at a time for a task flow.
+       * @summary Batch updates the start node and end node of specified edges in a specified task flow.
        *
-       * @description ###
-       * The edges can be updated only when the following conditions are met:
-       * 1.  The specified edge exists in the directed acyclic graph (DAG) of the task flow specified by DagId.
-       * 2.  The specified edge nodes exist in the DAG of the task flow specified by DagId.
-       * 3.  After the update, rings do not exist in the DAG.
+       * @description ### Before you begin
+       * The edges to be updated must meet the following requirements. Otherwise, the update fails:
+       * 1. The specified edge exists in the task flow DAG specified by DagId. 
+       * 2. The specified edge endpoints exist in the task flow DAG specified by DagId. 
+       * 3. No cycle exists in the DAG after the update.
        *
        * @param tmpReq UpdateTaskFlowEdgesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5914,13 +6482,13 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowEdgesResponse updateTaskFlowEdgesWithOptions(const Models::UpdateTaskFlowEdgesRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the start node and end node of multiple edges at a time for a task flow.
+       * @summary Batch updates the start node and end node of specified edges in a specified task flow.
        *
-       * @description ###
-       * The edges can be updated only when the following conditions are met:
-       * 1.  The specified edge exists in the directed acyclic graph (DAG) of the task flow specified by DagId.
-       * 2.  The specified edge nodes exist in the DAG of the task flow specified by DagId.
-       * 3.  After the update, rings do not exist in the DAG.
+       * @description ### Before you begin
+       * The edges to be updated must meet the following requirements. Otherwise, the update fails:
+       * 1. The specified edge exists in the task flow DAG specified by DagId. 
+       * 2. The specified edge endpoints exist in the task flow DAG specified by DagId. 
+       * 3. No cycle exists in the DAG after the update.
        *
        * @param request UpdateTaskFlowEdgesRequest
        * @return UpdateTaskFlowEdgesResponse
@@ -5928,7 +6496,7 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowEdgesResponse updateTaskFlowEdges(const Models::UpdateTaskFlowEdgesRequest &request);
 
       /**
-       * @summary Updates the name and description of a task flow.
+       * @summary Calls the UpdateTaskFlowNameAndDesc operation to update the name and description of a task flow.
        *
        * @param request UpdateTaskFlowNameAndDescRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5937,7 +6505,7 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowNameAndDescResponse updateTaskFlowNameAndDescWithOptions(const Models::UpdateTaskFlowNameAndDescRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the name and description of a task flow.
+       * @summary Calls the UpdateTaskFlowNameAndDesc operation to update the name and description of a task flow.
        *
        * @param request UpdateTaskFlowNameAndDescRequest
        * @return UpdateTaskFlowNameAndDescResponse
@@ -5945,7 +6513,7 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowNameAndDescResponse updateTaskFlowNameAndDesc(const Models::UpdateTaskFlowNameAndDescRequest &request);
 
       /**
-       * @summary Updates the notification settings for a task flow.
+       * @summary Calls the UpdateTaskFlowNotification operation to update the notification settings of a task flow.
        *
        * @param request UpdateTaskFlowNotificationRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5954,7 +6522,7 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowNotificationResponse updateTaskFlowNotificationWithOptions(const Models::UpdateTaskFlowNotificationRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the notification settings for a task flow.
+       * @summary Calls the UpdateTaskFlowNotification operation to update the notification settings of a task flow.
        *
        * @param request UpdateTaskFlowNotificationRequest
        * @return UpdateTaskFlowNotificationResponse
@@ -5962,9 +6530,9 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowNotificationResponse updateTaskFlowNotification(const Models::UpdateTaskFlowNotificationRequest &request);
 
       /**
-       * @summary Changes the owner of a task flow.
+       * @summary Updates the owner of a task flow by calling the UpdateTaskFlowOwner operation.
        *
-       * @description Note: The new owner of the task flow must belong to the same tenant as the previous owner.
+       * @description Transfer restriction: The new task flow owner must be under the same tenant.
        *
        * @param request UpdateTaskFlowOwnerRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5973,9 +6541,9 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowOwnerResponse updateTaskFlowOwnerWithOptions(const Models::UpdateTaskFlowOwnerRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Changes the owner of a task flow.
+       * @summary Updates the owner of a task flow by calling the UpdateTaskFlowOwner operation.
        *
-       * @description Note: The new owner of the task flow must belong to the same tenant as the previous owner.
+       * @description Transfer restriction: The new task flow owner must be under the same tenant.
        *
        * @param request UpdateTaskFlowOwnerRequest
        * @return UpdateTaskFlowOwnerResponse
@@ -5983,9 +6551,9 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowOwnerResponse updateTaskFlowOwner(const Models::UpdateTaskFlowOwnerRequest &request);
 
       /**
-       * @summary Fully updates the edges of a task flow.
+       * @summary Performs a full update of task flow edges by calling the UpdateTaskFlowRelations operation.
        *
-       * @description You can call this operation to perform a full update. For incremental updates, see AddTaskFlowEdges, UpdateTaskFlowEdges, and DeleteTaskFlowEdgesByMultiCondition.
+       * @description This is a full update operation. To make incremental changes, refer to [AddTaskFlowEdges](https://help.aliyun.com/document_detail/466023.html), [UpdateTaskFlowEdges](https://help.aliyun.com/document_detail/466026.html), and [DeleteTaskFlowEdgesByCondition](https://help.aliyun.com/document_detail/466021.html).
        *
        * @param tmpReq UpdateTaskFlowRelationsRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -5994,9 +6562,9 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowRelationsResponse updateTaskFlowRelationsWithOptions(const Models::UpdateTaskFlowRelationsRequest &tmpReq, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Fully updates the edges of a task flow.
+       * @summary Performs a full update of task flow edges by calling the UpdateTaskFlowRelations operation.
        *
-       * @description You can call this operation to perform a full update. For incremental updates, see AddTaskFlowEdges, UpdateTaskFlowEdges, and DeleteTaskFlowEdgesByMultiCondition.
+       * @description This is a full update operation. To make incremental changes, refer to [AddTaskFlowEdges](https://help.aliyun.com/document_detail/466023.html), [UpdateTaskFlowEdges](https://help.aliyun.com/document_detail/466026.html), and [DeleteTaskFlowEdgesByCondition](https://help.aliyun.com/document_detail/466021.html).
        *
        * @param request UpdateTaskFlowRelationsRequest
        * @return UpdateTaskFlowRelationsResponse
@@ -6004,10 +6572,10 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowRelationsResponse updateTaskFlowRelations(const Models::UpdateTaskFlowRelationsRequest &request);
 
       /**
-       * @summary Updates the scheduling properties for a task flow.
+       * @summary Updates the scheduling configuration of a task flow by calling the UpdateTaskFlowSchedule operation.
        *
-       * @description You can call this operation to update the scheduling properties for a task flow in the editing state. You can configure a **timed scheduling** task flow or an **event scheduling** task flow. When you configure a **timed scheduling** task flow, you can choose from one-time scheduling or periodic scheduling. When you configure an **event scheduling** task flow, you can subscribe to task flows or task flow nodes.****\\
-       * After you update the scheduling properties, you need to publish and deploy the task flow again. The new task flow instance will run based on the updated scheduling properties.
+       * @description This operation updates the scheduling settings of a task flow in edit mode. You can configure **timed scheduling**, **periodic scheduling**, and **event scheduling**. **Timed scheduling** supports one-time or periodic scheduling. **Event scheduling** supports subscriptions to task flows and task flow nodes.  
+       * After the configuration is updated, republish and deploy the task flow. New task flow instances are then scheduled based on the updated scheduling settings.
        *
        * @param request UpdateTaskFlowScheduleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6016,10 +6584,10 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowScheduleResponse updateTaskFlowScheduleWithOptions(const Models::UpdateTaskFlowScheduleRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the scheduling properties for a task flow.
+       * @summary Updates the scheduling configuration of a task flow by calling the UpdateTaskFlowSchedule operation.
        *
-       * @description You can call this operation to update the scheduling properties for a task flow in the editing state. You can configure a **timed scheduling** task flow or an **event scheduling** task flow. When you configure a **timed scheduling** task flow, you can choose from one-time scheduling or periodic scheduling. When you configure an **event scheduling** task flow, you can subscribe to task flows or task flow nodes.****\\
-       * After you update the scheduling properties, you need to publish and deploy the task flow again. The new task flow instance will run based on the updated scheduling properties.
+       * @description This operation updates the scheduling settings of a task flow in edit mode. You can configure **timed scheduling**, **periodic scheduling**, and **event scheduling**. **Timed scheduling** supports one-time or periodic scheduling. **Event scheduling** supports subscriptions to task flows and task flow nodes.  
+       * After the configuration is updated, republish and deploy the task flow. New task flow instances are then scheduled based on the updated scheduling settings.
        *
        * @param request UpdateTaskFlowScheduleRequest
        * @return UpdateTaskFlowScheduleResponse
@@ -6027,7 +6595,7 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowScheduleResponse updateTaskFlowSchedule(const Models::UpdateTaskFlowScheduleRequest &request);
 
       /**
-       * @summary Updates the time variables for a task flow.
+       * @summary Calls the UpdateTaskFlowTimeVariables operation to update the time variables of a task flow.
        *
        * @param request UpdateTaskFlowTimeVariablesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6036,7 +6604,7 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowTimeVariablesResponse updateTaskFlowTimeVariablesWithOptions(const Models::UpdateTaskFlowTimeVariablesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the time variables for a task flow.
+       * @summary Calls the UpdateTaskFlowTimeVariables operation to update the time variables of a task flow.
        *
        * @param request UpdateTaskFlowTimeVariablesRequest
        * @return UpdateTaskFlowTimeVariablesResponse
@@ -6044,7 +6612,7 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskFlowTimeVariablesResponse updateTaskFlowTimeVariables(const Models::UpdateTaskFlowTimeVariablesRequest &request);
 
       /**
-       * @summary Updates the name of a specified task.
+       * @summary Updates the name of a node by calling the UpdateTaskName operation.
        *
        * @param request UpdateTaskNameRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6053,7 +6621,7 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskNameResponse updateTaskNameWithOptions(const Models::UpdateTaskNameRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the name of a specified task.
+       * @summary Updates the name of a node by calling the UpdateTaskName operation.
        *
        * @param request UpdateTaskNameRequest
        * @return UpdateTaskNameResponse
@@ -6061,9 +6629,9 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskNameResponse updateTaskName(const Models::UpdateTaskNameRequest &request);
 
       /**
-       * @summary Updates the output variables for a task node.
+       * @summary Calls the UpdateTaskOutput operation to update the output variables of a node.
        *
-       * @description Only nodes of single-instance SQL assignment, script code, and ECS remote command have output variables.
+       * @description Only single-instance SQL assignment, script code, and ECS remote command nodes have output variables.
        *
        * @param request UpdateTaskOutputRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6072,9 +6640,9 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskOutputResponse updateTaskOutputWithOptions(const Models::UpdateTaskOutputRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the output variables for a task node.
+       * @summary Calls the UpdateTaskOutput operation to update the output variables of a node.
        *
-       * @description Only nodes of single-instance SQL assignment, script code, and ECS remote command have output variables.
+       * @description Only single-instance SQL assignment, script code, and ECS remote command nodes have output variables.
        *
        * @param request UpdateTaskOutputRequest
        * @return UpdateTaskOutputResponse
@@ -6082,7 +6650,7 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskOutputResponse updateTaskOutput(const Models::UpdateTaskOutputRequest &request);
 
       /**
-       * @summary Updates time variables for a task.
+       * @summary Updates the time variables of a node.
        *
        * @param request UpdateTaskTimeVariablesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6091,7 +6659,7 @@ namespace DmsEnterprise20181101
       Models::UpdateTaskTimeVariablesResponse updateTaskTimeVariablesWithOptions(const Models::UpdateTaskTimeVariablesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates time variables for a task.
+       * @summary Updates the time variables of a node.
        *
        * @param request UpdateTaskTimeVariablesRequest
        * @return UpdateTaskTimeVariablesResponse
@@ -6116,7 +6684,41 @@ namespace DmsEnterprise20181101
       Models::UpdateUserResponse updateUser(const Models::UpdateUserRequest &request);
 
       /**
-       * @summary Updates the information about a workspace.
+       * @summary Updates the list of approval nodes.
+       *
+       * @param request UpdateWorkFlowNodeRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateWorkFlowNodeResponse
+       */
+      Models::UpdateWorkFlowNodeResponse updateWorkFlowNodeWithOptions(const Models::UpdateWorkFlowNodeRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the list of approval nodes.
+       *
+       * @param request UpdateWorkFlowNodeRequest
+       * @return UpdateWorkFlowNodeResponse
+       */
+      Models::UpdateWorkFlowNodeResponse updateWorkFlowNode(const Models::UpdateWorkFlowNodeRequest &request);
+
+      /**
+       * @summary Updates an approval template.
+       *
+       * @param request UpdateWorkFlowTemplateRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateWorkFlowTemplateResponse
+       */
+      Models::UpdateWorkFlowTemplateResponse updateWorkFlowTemplateWithOptions(const Models::UpdateWorkFlowTemplateRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates an approval template.
+       *
+       * @param request UpdateWorkFlowTemplateRequest
+       * @return UpdateWorkFlowTemplateResponse
+       */
+      Models::UpdateWorkFlowTemplateResponse updateWorkFlowTemplate(const Models::UpdateWorkFlowTemplateRequest &request);
+
+      /**
+       * @summary Updates the information of a workspace.
        *
        * @param request UpdateWorkspaceRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6125,7 +6727,7 @@ namespace DmsEnterprise20181101
       Models::UpdateWorkspaceResponse updateWorkspaceWithOptions(const Models::UpdateWorkspaceRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Updates the information about a workspace.
+       * @summary Updates the information of a workspace.
        *
        * @param request UpdateWorkspaceRequest
        * @return UpdateWorkspaceResponse
@@ -6133,7 +6735,11 @@ namespace DmsEnterprise20181101
       Models::UpdateWorkspaceResponse updateWorkspace(const Models::UpdateWorkspaceRequest &request);
 
       /**
-       * @summary 修改工作空间的用户权限等信息
+       * @summary Updates user permissions and other information for a workspace.
+       *
+       * @description ## Before you begin
+       * * A VPC is created.
+       * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
        *
        * @param request UpdateWorkspaceUserRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -6142,7 +6748,11 @@ namespace DmsEnterprise20181101
       Models::UpdateWorkspaceUserResponse updateWorkspaceUserWithOptions(const Models::UpdateWorkspaceUserRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 修改工作空间的用户权限等信息
+       * @summary Updates user permissions and other information for a workspace.
+       *
+       * @description ## Before you begin
+       * * A VPC is created.
+       * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
        *
        * @param request UpdateWorkspaceUserRequest
        * @return UpdateWorkspaceUserResponse

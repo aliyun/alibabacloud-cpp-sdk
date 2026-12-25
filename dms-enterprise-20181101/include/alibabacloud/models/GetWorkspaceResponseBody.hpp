@@ -130,19 +130,18 @@ namespace Models
     protected:
       // The description of the workspace.
       shared_ptr<string> description_ {};
-      // The owner ID.
+      // The ID of the owner.
       shared_ptr<string> ownerId_ {};
-      // The ID of the region to which the workspace belongs.
+      // The ID of the region where the workspace resides.
       shared_ptr<string> regionId_ {};
       // The ID of the service account.
       shared_ptr<string> serviceAccountId_ {};
       // The ID of the tenant.
-      // 
-      // > To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+      // > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
       shared_ptr<int64_t> tid_ {};
-      // The VPC ID.
+      // The ID of the virtual private cloud (VPC).
       shared_ptr<string> vpcId_ {};
-      // The workspace ID.
+      // The ID of the workspace.
       shared_ptr<int64_t> workspaceId_ {};
       // The name of the workspace.
       shared_ptr<string> workspaceName_ {};
@@ -181,16 +180,15 @@ namespace Models
 
 
   protected:
-    // The data returned.
+    // The returned data.
     shared_ptr<GetWorkspaceResponseBody::Data> data_ {};
-    // The error message that is returned if the request failed.
+    // The error message returned if the request fails.
     shared_ptr<string> message_ {};
-    // The request ID. You can use the request ID to locate logs and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

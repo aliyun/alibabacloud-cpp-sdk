@@ -128,19 +128,18 @@ namespace Models
       shared_ptr<string> checkSQL_ {};
       // The ID of the database.
       shared_ptr<int64_t> dbId_ {};
-      // The key that is used to query the details of optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/265977.html) operation to query the details of optimization suggestions based on the key.
+      // The query key for the details of SQL review and optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/265977.html) operation based on this key to query the details of the SQL review and optimization suggestions.
       shared_ptr<string> SQLReviewQueryKey_ {};
-      // The review status of the SQL statement. Valid values:
-      // 
-      // *   **WAITING**: The SQL statement is pending for review.
-      // *   **RUNNING**: The SQL statement is being reviewed.
-      // *   **IGNORE**: The SQL statement review is skipped.
-      // *   **PASS**: The SQL statement passed the review.
-      // *   **BLOCK**: The SQL statement failed the review.
+      // The SQL review status. Valid values:
+      // - **WAITING**: Waiting for review.
+      // - **RUNNING**: Reviewing.
+      // - **IGNORE**: Review ignored.
+      // - **PASS**: Review passed.
+      // - **BLOCK**: Review failed.
       shared_ptr<string> sqlReviewStatus_ {};
       // The type of the SQL statement, such as DELETE, UPDATE, or ALTER_TABLE.
       shared_ptr<string> sqlType_ {};
-      // The name of the table whose data is changed.
+      // The names of the tables involved in the data change.
       shared_ptr<string> tableNames_ {};
     };
 
@@ -184,18 +183,17 @@ namespace Models
 
 
   protected:
-    // The error code returned.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The precheck information about SQL statements.
+    // The list of SQL statements in the precheck phase.
     shared_ptr<vector<ListDataCorrectPreCheckSQLResponseBody::PreCheckSQLList>> preCheckSQLList_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
-    // 
-    // *   **true**: The request is successful.
-    // *   **false**: The request fails.
+    // Indicates whether the request was successful. Valid values:
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

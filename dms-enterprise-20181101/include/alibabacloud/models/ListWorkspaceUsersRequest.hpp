@@ -66,9 +66,14 @@ namespace Models
 
 
   protected:
+    // The maximum number of entries to return per request. You can use this parameter with NextToken to implement pagination.
     shared_ptr<int32_t> maxResults_ {};
+    // The next token. This parameter is currently not used.
     shared_ptr<string> nextToken_ {};
+    // The page number.
     shared_ptr<string> pageNum_ {};
+    // The workspace ID.
+    // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};
   };

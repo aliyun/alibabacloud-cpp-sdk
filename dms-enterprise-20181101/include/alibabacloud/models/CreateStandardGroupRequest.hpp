@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The type of the database engine. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+    // The database engine type of the instance. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
     // 
     // This parameter is required.
     shared_ptr<string> dbType_ {};
@@ -78,7 +78,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> groupName_ {};
-    // The ID of the tenant.
+    // The tenant ID.
     shared_ptr<int64_t> tid_ {};
   };
 

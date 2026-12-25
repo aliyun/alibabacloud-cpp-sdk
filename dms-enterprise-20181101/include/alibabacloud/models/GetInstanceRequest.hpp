@@ -75,18 +75,19 @@ namespace Models
 
 
   protected:
-    // The endpoint of the database instance. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) operation to obtain the endpoint.
+    // The endpoint of the instance. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) operation to obtain the value of this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> host_ {};
-    // The port number that is used to connect to the database instance. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) operation to obtain the port number.
+    // The connection port of the instance. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) operation to obtain the value of this parameter.
     // 
     // This parameter is required.
     shared_ptr<int32_t> port_ {};
+    // The UID of the Alibaba Cloud account of the user who actually calls the API operation.
     shared_ptr<string> realLoginUserUid_ {};
-    // The system ID (SID) of the database instance. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) operation to obtain the SID.
+    // The SID of the instance. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) operation to obtain the value of this parameter.
     shared_ptr<string> sid_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

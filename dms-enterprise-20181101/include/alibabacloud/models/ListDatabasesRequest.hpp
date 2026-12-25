@@ -75,18 +75,18 @@ namespace Models
 
 
   protected:
-    // The ID of the instance. The valid value is returned if you call the ListInstances operation. The instance ID is not the ID of the RDS instance.
+    // The instance ID. You can call the ListInstances operation to obtain the instance ID. Note that this is not the ApsaraDB RDS instance ID.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The number of the page to return.
+    // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return per page.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
+    // The keyword used to search for the database name.
     shared_ptr<string> searchKey_ {};
-    // The ID of the tenant.
-    // 
-    // > : To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html).
+    // The tenant ID.
+    // > To obtain the tenant ID, move the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
   };
 

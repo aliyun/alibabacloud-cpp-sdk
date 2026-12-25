@@ -111,15 +111,17 @@ namespace Models
     shared_ptr<string> devDbId_ {};
     // The type of the database. Valid values:
     // 
-    // *   **14**: AnalyticDB for MySQL
-    // *   **18**: AnalyticDB for PostgreSQL
+    // - **14**: AnalyticDB for MySQL
+    // 
+    // - **18**: AnalyticDB for PostgreSQL
     // 
     // This parameter is required.
     shared_ptr<string> dwDbType_ {};
     // The mode in which the workspace runs. Valid values:
     // 
-    // *   **0**: basic mode. This mode is unavailable.
-    // *   **1**: standard mode.
+    // - **0**: basic mode. This mode is unavailable.
+    // 
+    // - **1**: standard mode.
     // 
     // This parameter is required.
     shared_ptr<string> mode_ {};
@@ -127,8 +129,9 @@ namespace Models
     shared_ptr<string> prodDbId_ {};
     // The configuration of the workspace. Valid values:
     // 
-    // *   **skipManualRunCheck**: No security rule check is required in the trial run phase.
-    // *   **skipPublishApprove**: No approval is required for publishing and O\\&M.
+    // - **skipManualRunCheck**: No security rule check is required in the trial run phase.
+    // 
+    // - **skipPublishApprove**: No approval is required for publishing and O\&M.
     // 
     // This parameter is required.
     shared_ptr<string> spaceConfig_ {};

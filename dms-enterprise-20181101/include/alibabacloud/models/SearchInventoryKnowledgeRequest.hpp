@@ -94,13 +94,24 @@ namespace Models
 
 
   protected:
+    // The ID of the inventory task.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> jobId_ {};
+    // The pagination offset. Default value: 0.
     shared_ptr<int32_t> offset_ {};
+    // The search keyword used for fuzzy matching of knowledge content.
     shared_ptr<string> query_ {};
+    // The knowledge display type used for filtering, such as TABLE, COLUMN, SQL, SEG, LINEAGE, and TERM.
     shared_ptr<string> showType_ {};
+    // The number of entries to return on each page. Default value: 20. Maximum value: 100.
     shared_ptr<int32_t> size_ {};
+    // The field used for sorting. Valid values: confidence and entityId. Default value: confidence.
     shared_ptr<string> sortBy_ {};
+    // The sort order. Valid values:
+    // - asc: ascending order
+    // - desc: descending order
+    // Default value: desc.
     shared_ptr<string> sortOrder_ {};
   };
 

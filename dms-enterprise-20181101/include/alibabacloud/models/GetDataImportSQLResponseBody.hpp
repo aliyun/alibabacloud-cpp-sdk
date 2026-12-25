@@ -109,18 +109,17 @@ namespace Models
 
 
   protected:
-    // The error code returned if the request failed.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request failed.
+    // The error message returned if the call fails.
     shared_ptr<string> errorMessage_ {};
-    // The request ID. You can use the ID to locate logs and troubleshoot issues.
+    // The request ID. You can use this ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The details of SQL statements.
+    // The SQL details.
     shared_ptr<GetDataImportSQLResponseBody::SQLDetail> SQLDetail_ {};
     // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**
-    // *   **false**
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

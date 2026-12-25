@@ -15,6 +15,7 @@ namespace Models
     friend void to_json(Darabonba::Json& j, const CreateOrderRequest& obj) { 
       DARABONBA_PTR_TO_JSON(AttachmentKey, attachmentKey_);
       DARABONBA_PTR_TO_JSON(Comment, comment_);
+      DARABONBA_PTR_TO_JSON(ParentId, parentId_);
       DARABONBA_ANY_TO_JSON(PluginParam, pluginParam_);
       DARABONBA_PTR_TO_JSON(PluginType, pluginType_);
       DARABONBA_PTR_TO_JSON(RealLoginUserUid, realLoginUserUid_);
@@ -24,6 +25,7 @@ namespace Models
     friend void from_json(const Darabonba::Json& j, CreateOrderRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AttachmentKey, attachmentKey_);
       DARABONBA_PTR_FROM_JSON(Comment, comment_);
+      DARABONBA_PTR_FROM_JSON(ParentId, parentId_);
       DARABONBA_ANY_FROM_JSON(PluginParam, pluginParam_);
       DARABONBA_PTR_FROM_JSON(PluginType, pluginType_);
       DARABONBA_PTR_FROM_JSON(RealLoginUserUid, realLoginUserUid_);
@@ -42,8 +44,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->attachmentKey_ == nullptr
-        && this->comment_ == nullptr && this->pluginParam_ == nullptr && this->pluginType_ == nullptr && this->realLoginUserUid_ == nullptr && this->relatedUserList_ == nullptr
-        && this->tid_ == nullptr; };
+        && this->comment_ == nullptr && this->parentId_ == nullptr && this->pluginParam_ == nullptr && this->pluginType_ == nullptr && this->realLoginUserUid_ == nullptr
+        && this->relatedUserList_ == nullptr && this->tid_ == nullptr; };
     // attachmentKey Field Functions 
     bool hasAttachmentKey() const { return this->attachmentKey_ != nullptr;};
     void deleteAttachmentKey() { this->attachmentKey_ = nullptr;};
@@ -56,6 +58,13 @@ namespace Models
     void deleteComment() { this->comment_ = nullptr;};
     inline string getComment() const { DARABONBA_PTR_GET_DEFAULT(comment_, "") };
     inline CreateOrderRequest& setComment(string comment) { DARABONBA_PTR_SET_VALUE(comment_, comment) };
+
+
+    // parentId Field Functions 
+    bool hasParentId() const { return this->parentId_ != nullptr;};
+    void deleteParentId() { this->parentId_ = nullptr;};
+    inline int64_t getParentId() const { DARABONBA_PTR_GET_DEFAULT(parentId_, 0L) };
+    inline CreateOrderRequest& setParentId(int64_t parentId) { DARABONBA_PTR_SET_VALUE(parentId_, parentId) };
 
 
     // pluginParam Field Functions 
@@ -96,24 +105,27 @@ namespace Models
 
 
   protected:
-    // The key of an attachment that is returned after the attachment is uploaded. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to query the key of the attachment.
+    // The key of the attachment returned after the attachment is uploaded. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the value of this parameter.
     shared_ptr<string> attachmentKey_ {};
-    // The description of the ticket to be created.
+    // The description of the ticket.
     // 
     // This parameter is required.
     shared_ptr<string> comment_ {};
-    // The ticket creation parameter. The value is a JSON string. The value of this parameter differs based on the type of the ticket. For more information, see the **PluginParam parameter** section in this topic.
+    // The ID of the associated parent ticket.
+    shared_ptr<int64_t> parentId_ {};
+    // The parameters for creating the ticket, in JSON format. The parameter settings vary by ticket type. For more information, see **Supplementary description of PluginParam** below the table.
     // 
     // This parameter is required.
     Darabonba::Json pluginParam_ {};
-    // The type of the ticket. For more information, see [PluginType parameter](https://help.aliyun.com/document_detail/429109.html).
+    // The ticket type. For valid values, see [PluginType parameter description](https://help.aliyun.com/document_detail/429109.html).
     // 
     // This parameter is required.
     shared_ptr<string> pluginType_ {};
+    // The UID of the Alibaba Cloud account of the user who actually calls the API operation.
     shared_ptr<string> realLoginUserUid_ {};
-    // The IDs of the stakeholders that are involved in the ticket. Separate multiple IDs with commas (,).
+    // The list of user IDs of the stakeholders for the ticket. Separate multiple user IDs with commas (,).
     shared_ptr<string> relatedUserList_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

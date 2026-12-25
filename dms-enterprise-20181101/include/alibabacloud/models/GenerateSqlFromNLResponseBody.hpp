@@ -95,6 +95,7 @@ namespace Models
 
 
       protected:
+        // The name of the table.
         shared_ptr<string> tableName_ {};
       };
 
@@ -154,9 +155,13 @@ namespace Models
 
 
       protected:
+        // The natural language question.
         shared_ptr<string> question_ {};
+        // The confidence score for the generated SQL statement, ranging from 0 to 1. A higher score indicates greater confidence.
         shared_ptr<string> score_ {};
+        // A similar SQL statement.
         shared_ptr<string> sql_ {};
+        // The thought process used to generate the SQL statement.
         shared_ptr<string> thought_ {};
       };
 
@@ -207,8 +212,11 @@ namespace Models
 
 
       protected:
+        // The content of the knowledge item.
         shared_ptr<string> content_ {};
+        // The status of the knowledge item. Valid values include `to_complete`, `to_review`, `to_verify`, and `verified`.
         shared_ptr<string> level_ {};
+        // The name of the knowledge item.
         shared_ptr<string> name_ {};
       };
 
@@ -263,11 +271,17 @@ namespace Models
 
 
     protected:
+      // A list of knowledge items referenced during SQL generation.
       shared_ptr<vector<Data::KnowledgeReferences>> knowledgeReferences_ {};
+      // The natural language question provided as input.
       shared_ptr<string> question_ {};
+      // A list of similar SQL statements.
       shared_ptr<vector<Data::SimilarSql>> similarSql_ {};
+      // The generated SQL statement.
       shared_ptr<string> sql_ {};
+      // A list of tables used to generate the SQL statement.
       shared_ptr<vector<Data::Tables>> tables_ {};
+      // The thought process used to generate the SQL statement.
       shared_ptr<string> thought_ {};
     };
 
@@ -311,10 +325,19 @@ namespace Models
 
 
   protected:
+    // The returned data.
     shared_ptr<GenerateSqlFromNLResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMessage_ {};
+    // The request ID. You can use this ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request was successful.
+    // 
+    // - **true**: The request was successful.
+    // 
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

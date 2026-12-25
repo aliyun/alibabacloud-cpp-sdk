@@ -70,6 +70,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> orderId_ {};
+    // The UID of the Alibaba Cloud account of the user who actually invokes the API.<props="china">For more information, see [Specify an API caller](https://help.aliyun.com/document_detail/2835451.html).
     shared_ptr<string> realLoginUserUid_ {};
     // The reason for skipping the verification on the number of rows in the precheck for data change.
     // 

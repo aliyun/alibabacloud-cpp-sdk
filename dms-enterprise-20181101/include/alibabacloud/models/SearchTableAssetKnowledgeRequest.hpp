@@ -84,12 +84,20 @@ namespace Models
 
 
   protected:
+    // The ID of the database. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the ID.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> dbId_ {};
+    // The pagination offset. Default value: 0.
     shared_ptr<int32_t> offset_ {};
+    // The search keyword used for fuzzy matching of knowledge content.
     shared_ptr<string> searchKey_ {};
+    // The filter for the knowledge display type. Valid values include TABLE, COLUMN, SQL, and SEG. If you leave this parameter empty, all types are queried.
     shared_ptr<string> showType_ {};
+    // The number of entries to return on each page. Default value: 20.
     shared_ptr<int32_t> size_ {};
+    // The name of the table.
+    // 
     // This parameter is required.
     shared_ptr<string> tableName_ {};
   };

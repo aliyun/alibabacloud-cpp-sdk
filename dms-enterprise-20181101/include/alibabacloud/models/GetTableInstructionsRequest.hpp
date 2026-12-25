@@ -48,8 +48,12 @@ namespace Models
 
 
   protected:
+    // The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain the database ID.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> dbId_ {};
+    // The table name.
+    // 
     // This parameter is required.
     shared_ptr<string> tableName_ {};
   };

@@ -96,9 +96,9 @@ namespace Models
 
 
       protected:
-        // The page number.
+        // The number of the page to return.
         shared_ptr<int32_t> pageNumber_ {};
-        // The number of entries per page.
+        // The number of entries to return on each page.
         shared_ptr<int32_t> pageSize_ {};
       };
 
@@ -135,27 +135,25 @@ namespace Models
 
 
     protected:
-      // The review status of the SQL statement. Valid values:
-      // 
-      // *   **new**: The SQL statement was waiting to be reviewed.
-      // *   **unknown**: The SQL statement cannot be parsed.
-      // *   **check_not_pass**: The SQL statement failed to pass the review.
-      // *   **check_pass**: The SQL statement passed the review.
-      // *   **force_pass**: The SQL statement passed the manual review.
-      // *   **force_not_pass**: The SQL statement failed to pass the manual review.
+      // The check result. Valid values:
+      // - **new**: waiting for analysis
+      // - **unknown**: parsing exception
+      // - **check_not_pass**: check failed
+      // - **check_pass**: check passed
+      // - **force_pass**: manually approved
+      // - **force_not_pass**: manually rejected
       shared_ptr<string> checkStatusResult_ {};
-      // The ID of the file that contains the SQL statements to be reviewed.
+      // The ID of the reviewed file.
       shared_ptr<int64_t> fileId_ {};
-      // The pagination information.
+      // The pagination parameters.
       shared_ptr<OrderActionDetail::Page> page_ {};
-      // The optimization suggestion for the SQL statement. Valid values:
-      // 
-      // *   **MUST_IMPROVE**: The SQL statement must be optimized.
-      // *   **POTENTIAL_ISSUE**: The SQL statement contains potential issues.
-      // *   **SUGGEST_IMPROVE**: We recommend that you optimize the SQL statement.
-      // *   **USE_DMS_TOOLKIT**: We recommend that you change schemas without locking tables.
-      // *   **USE_DMS_DML_UNLOCK**: We recommend that you change data without locking tables.
-      // *   **TABLE_INDEX_SUGGEST**: We recommend that you optimize indexes for the SQL statement.
+      // The SQL review optimization suggestions. Valid values:
+      // - **MUST_IMPROVE**: must be improved
+      // - **POTENTIAL_ISSUE**: potential issue
+      // - **SUGGEST_IMPROVE**: suggested improvement
+      // - **USE_DMS_TOOLKIT**: use lock-free structure change
+      // - **USE_DMS_DML_UNLOCK**: use lock-free data change
+      // - **TABLE_INDEX_SUGGEST**: index recommendation
       shared_ptr<string> SQLReviewResult_ {};
     };
 
@@ -185,13 +183,13 @@ namespace Models
 
 
   protected:
-    // The parameters that are used to filter SQL statements involved in the ticket.
+    // The ticket parameters (filter conditions).
     shared_ptr<ListSQLReviewOriginSQLRequest::OrderActionDetail> orderActionDetail_ {};
-    // The ID of the SQL review ticket. You can call the [CreateSQLReviewOrder](https://help.aliyun.com/document_detail/257777.html) operation to query the ticket ID.
+    // The ID of the SQL review ticket. You can call the [CreateSQLReviewOrder](https://help.aliyun.com/document_detail/257777.html) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> orderId_ {};
-    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

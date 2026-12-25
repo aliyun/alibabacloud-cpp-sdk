@@ -66,17 +66,17 @@ namespace Models
 
 
   protected:
-    // The ID of the database instance. You can call the [ListInstances](https://www.alibabacloud.com/help/en/data-management-service/latest/listinstances) or [GetInstance](https://www.alibabacloud.com/help/en/data-management-service/latest/getinstance) operation to query the database instance ID.
+    // The instance ID. You can call the [ListInstances](https://help.aliyun.com/document_detail/141936.html) or [GetInstance](https://help.aliyun.com/document_detail/141567.html) operation to obtain the value of this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> instanceId_ {};
-    // The password of the database account.
+    // The database password.
     // 
     // This parameter is required.
     shared_ptr<string> password_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://www.alibabacloud.com/help/en/data-management-service/latest/getuseractivetenant) operation to query the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
-    // The username of the database account.
+    // The database account.
     // 
     // This parameter is required.
     shared_ptr<string> username_ {};

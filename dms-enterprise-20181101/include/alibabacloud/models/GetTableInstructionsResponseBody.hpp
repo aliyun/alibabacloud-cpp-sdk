@@ -78,12 +78,19 @@ namespace Models
 
 
   protected:
+    // The returned data.
+    // 
     // This parameter is required.
     shared_ptr<TableInstructionsVO> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMessage_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
+    // Specifies whether the request is successful. Valid values:
+    // - **true**: The request is successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

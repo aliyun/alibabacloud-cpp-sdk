@@ -149,11 +149,11 @@ namespace Models
       protected:
         // The type of the control mode. Valid values:
         // 
-        // *   **COMMON**: Security Collaboration
-        // *   **NONE_CONTROL**: Flexible Management
-        // *   **STABLE**: Stable Change
+        // - **COMMON**: Security collaboration mode.
+        // - **NONE_CONTROL**: Free operation mode.
+        // - **STABLE**: Stable change mode.
         shared_ptr<string> groupMode_ {};
-        // The name of the security rule set corresponding to the control mode.
+        // The name of the security rule corresponding to the control mode.
         shared_ptr<string> groupName_ {};
       };
 
@@ -426,75 +426,80 @@ namespace Models
 
 
     protected:
-      // The name of the database link for the database instance.
+      // The data link name of the instance.
       shared_ptr<string> dataLinkName_ {};
-      // The password that is used to log on to the database.
+      // The password of the database user.
       shared_ptr<string> databasePassword_ {};
-      // The account that is used to log on to the database instance.
+      // The username used to log on to the instance.
       shared_ptr<string> databaseUser_ {};
-      // The ID of the database administrator (DBA) for the database instance.
+      // The ID of the DBA for the instance.
       shared_ptr<string> dbaId_ {};
-      // The nickname of the DBA for the database instance.
+      // The nickname of the DBA for the instance.
       shared_ptr<string> dbaNickName_ {};
-      // Indicates whether the lock-free schema change feature is enabled for the database instance.
+      // The online DDL configuration of the instance.
       shared_ptr<int32_t> ddlOnline_ {};
-      // The ID of the Elastic Compute Service (ECS) instance on which the database instance is deployed.
+      // The ECS instance ID.
       shared_ptr<string> ecsInstanceId_ {};
-      // The ID of the region in which the database instance resides.
+      // The region to which the instance belongs.
       shared_ptr<string> ecsRegion_ {};
-      // The type of the environment to which the database instance belongs. Valid values:
+      // The environment type of the instance. Valid values:
       // 
-      // *   **product**: production environment
-      // *   **dev**: development environment
-      // *   **pre**: staging environment
-      // *   **test**: test environment
-      // *   **sit**: system integration testing (SIT) environment
-      // *   **uat**: user acceptance testing (UAT) environment
-      // *   **pet**: stress testing environment
-      // *   **stag**: STAG environment
+      // - **product**: Production environment.
+      // - **dev**: Development environment.
+      // - **pre**: Staging environment.
+      // - **test**: Testing environment.
+      // - **sit**: SIT environment.
+      // - **uat**: UAT environment.
+      // - **pet**: Stress testing environment.
+      // - **stag**: STAG environment.
       shared_ptr<string> envType_ {};
-      // The timeout period for exporting data from the database instance.
+      // The export timeout period of the instance.
       shared_ptr<int32_t> exportTimeout_ {};
-      // The host address that is used to connect to the database instance.
+      // The endpoint of the instance.
       shared_ptr<string> host_ {};
-      // The alias of the database instance.
+      // The alias of the instance.
       shared_ptr<string> instanceAlias_ {};
-      // The ID of the database instance.
+      // The instance ID.
       shared_ptr<string> instanceId_ {};
-      // The source of the database instance.
+      // The source of the instance.
       shared_ptr<string> instanceSource_ {};
-      // The type of the database instance.
+      // The database type of the instance.
       shared_ptr<string> instanceType_ {};
       shared_ptr<Instance::OwnerIdList> ownerIdList_ {};
       shared_ptr<Instance::OwnerNameList> ownerNameList_ {};
-      // The port number that is used to connect to the database instance.
+      // The connection port of the instance.
       shared_ptr<int32_t> port_ {};
-      // The timeout period for querying data in the database instance.
+      // The query timeout period of the instance.
       shared_ptr<int32_t> queryTimeout_ {};
-      // The ID of the security rule set for the database instance.
+      // The ID of the security rule for the instance.
       shared_ptr<string> safeRuleId_ {};
-      // Whether sensitive data protection is enabled.  Valid values:
+      // Specifies whether sensitive data protection is enabled. Valid values:
       // 
-      // - **true**: Enable.
+      // - **true**: Enabled.
       // 
-      // - **false**: Close.
+      // - **false**: Disabled.
       shared_ptr<string> sellSitd_ {};
+      // Specifies whether security hosting is enabled. Valid values:
+      // 
+      // - **true**: Enabled.
+      // 
+      // - **false**: Disabled.
       shared_ptr<string> sellTrust_ {};
-      // The SID of the database instance.
+      // The SID of the instance.
       shared_ptr<string> sid_ {};
-      // The control mode of the database instance.
+      // The control mode information for the instance.
       shared_ptr<Instance::StandardGroup> standardGroup_ {};
-      // The status of the database instance. Valid values:
+      // The instance status. Valid values:
       // 
-      // *   **NORMAL**: normal
-      // *   **DISABLE**: disabled
+      // - **NORMAL**: Normal.
+      // - **DISABLE**: Disabled.
       shared_ptr<string> state_ {};
-      // Indicates whether the cross-database query feature is enabled for the database instance. Valid values:
+      // Specifies whether cross-database query is enabled for the instance. Valid values:
       // 
-      // *   **0**: disabled
-      // *   **1**: enabled
+      // - **0**: Disabled.
+      // - **1**: Enabled.
       shared_ptr<int32_t> useDsql_ {};
-      // The ID of the virtual private cloud (VPC) to which the database instance belongs.
+      // The ID of the VPC to which the instance belongs.
       shared_ptr<string> vpcId_ {};
     };
 
@@ -538,17 +543,17 @@ namespace Models
 
 
   protected:
-    // The error code that is returned.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The details of the database instance.
+    // The instance details.
     shared_ptr<GetInstanceResponseBody::Instance> instance_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // - **true**: The request was successful.
+    // - **true**: The request is successful.
     // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };

@@ -84,8 +84,11 @@ namespace Models
 
 
     protected:
+      // The connection endpoint of the instance.
       shared_ptr<string> host_ {};
+      // The instance ID in DMS.
       shared_ptr<string> instanceId_ {};
+      // The connection port of the instance.
       shared_ptr<string> port_ {};
     };
 
@@ -129,10 +132,22 @@ namespace Models
 
 
   protected:
+    // The error code. Take note of the following items:
+    // 
+    // - If the request is successful, the **ErrorCode** parameter is not returned.
+    // - If the request fails, the **ErrorCode** parameter is returned. For more information, see **Error codes** below the sample response.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMessage_ {};
+    // The instance details.
     shared_ptr<SimplyAddInstanceResponseBody::Instance> instance_ {};
+    // The request ID. It is the unique identifier of the request and is used to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request was successful. Valid values:
+    // 
+    // - **true**: The request was successful.
+    // 
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

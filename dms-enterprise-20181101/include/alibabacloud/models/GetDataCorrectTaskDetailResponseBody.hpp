@@ -93,22 +93,21 @@ namespace Models
 
 
     protected:
-      // The number of rows affected by the SQL statement.
+      // The number of affected rows.
       shared_ptr<int64_t> actualAffectRows_ {};
       // The time when the task was created.
       shared_ptr<string> createTime_ {};
       // The ID of the SQL task group.
       shared_ptr<int64_t> DBTaskGroupId_ {};
-      // The state of the SQL task. Valid values:
-      // 
-      // *   **INIT**: The SQL task was initialized.
-      // *   **PENDING**: The SQL task waited to be run.
-      // *   **BE_SCHEDULED**: The SQL task waited to be scheduled.
-      // *   **FAIL**: The SQL task failed.
-      // *   **SUCCESS**: The SQL task was successful.
-      // *   **PAUSE**: The SQL task was paused.
-      // *   **DELETE**: The SQL task was deleted.
-      // *   **RUNNING**: The SQL task was being run.
+      // The status of the SQL task. Valid values:
+      // - **INIT**: The task is initialized.
+      // - **PENDING**: The task is waiting to be fetched.
+      // - **BE_SCHEDULED**: The task is waiting to be scheduled.
+      // - **FAIL**: The task failed.
+      // - **SUCCESS**: The task succeeded.
+      // - **PAUSE**: The task is paused.
+      // - **DELETE**: The task is deleted.
+      // - **RUNNING**: The task is running.
       shared_ptr<string> jobStatus_ {};
     };
 
@@ -152,13 +151,13 @@ namespace Models
 
 
   protected:
-    // The details of the data change task.
+    // The execution details of the change task.
     shared_ptr<GetDataCorrectTaskDetailResponseBody::DataCorrectTaskDetail> dataCorrectTaskDetail_ {};
-    // The error code returned if the request failed.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request failed.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};

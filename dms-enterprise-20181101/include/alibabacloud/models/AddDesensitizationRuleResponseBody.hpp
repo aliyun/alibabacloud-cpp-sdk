@@ -75,18 +75,19 @@ namespace Models
 
 
   protected:
-    // The error code that is returned.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The ID generated for the data masking rule.
+    // The ID of the generated data masking rule.
     shared_ptr<int32_t> ruleId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Specifies whether the request is successful. Valid values:
     // 
-    // *   **true**
-    // *   **false**
+    // - **true**: The request is successful.
+    // 
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

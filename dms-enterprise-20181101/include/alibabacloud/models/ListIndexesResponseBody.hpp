@@ -188,7 +188,7 @@ namespace Models
     // The error message.
     shared_ptr<string> errorMessage_ {};
     shared_ptr<ListIndexesResponseBody::IndexList> indexList_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

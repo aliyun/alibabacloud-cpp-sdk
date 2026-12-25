@@ -88,20 +88,20 @@ namespace Models
 
 
   protected:
-    // The error code returned if the request fails.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request failed.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
     // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
-    // The list of tables in the data lake.
+    // The list of data lake tables.
     shared_ptr<vector<DLTablebaseInfo>> tablebaseInfoList_ {};
-    // The number of tables that meet the conditions.
+    // The total number of tables that meet the conditions.
     shared_ptr<string> totalCount_ {};
   };
 

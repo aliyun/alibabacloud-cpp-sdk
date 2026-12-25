@@ -86,17 +86,17 @@ namespace Models
 
 
   protected:
-    // The name of the catalog.
+    // The data catalog name.
     shared_ptr<string> catalogName_ {};
     // The database ID.
     shared_ptr<int64_t> dbId_ {};
-    // The description of the database.
+    // The database description.
     shared_ptr<string> description_ {};
-    // The storage path of the database.
+    // The database storage path.
     shared_ptr<string> location_ {};
-    // The name of the database.
+    // The database name.
     shared_ptr<string> name_ {};
-    // The parameters related to the database.
+    // The database-related parameters.
     Darabonba::Json parameters_ {};
   };
 

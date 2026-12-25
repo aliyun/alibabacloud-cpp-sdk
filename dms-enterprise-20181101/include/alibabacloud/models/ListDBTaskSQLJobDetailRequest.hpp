@@ -66,7 +66,7 @@ namespace Models
 
 
   protected:
-    // The ID of the SQL task. You can call the [ListDBTaskSQLJob](https://help.aliyun.com/document_detail/207049.html) operation to query the SQL task ID.
+    // The ID of the SQL task. You can call the [ListDBTaskSQLJob](https://help.aliyun.com/document_detail/207049.html) operation to obtain the value of this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> jobId_ {};
@@ -74,7 +74,7 @@ namespace Models
     shared_ptr<int64_t> pageNumber_ {};
     // The number of entries to return on each page.
     shared_ptr<int64_t> pageSize_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

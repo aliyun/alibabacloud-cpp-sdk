@@ -94,16 +94,32 @@ namespace Models
 
 
   protected:
+    // The parent MetaId of the asset.
+    // - To retrieve the database list on the left side of the DataAgent data center, you do not need to specify this parameter.
+    // - To retrieve the table list of a specific database, set this parameter to the corresponding dbId.
     shared_ptr<string> metaParentId_ {};
+    // The metadata type.
+    // - To retrieve the database list, set this parameter to META_DATABASE.
+    // - To retrieve the table list of a specific database, set this parameter to META_TABLE.
+    // 
     // This parameter is required.
     shared_ptr<string> metaType_ {};
+    // The page number.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> pageNumber_ {};
+    // The number of entries per page.
+    // 
     // This parameter is required.
     shared_ptr<int32_t> pageSize_ {};
+    // The search keyword. Fuzzy search is supported.
     shared_ptr<string> searchKey_ {};
+    // The tag name. To retrieve the database and table information in a DataAgent workspace, pass the value in the following format: `sys::DMS-DA::${DataAgentRegionId}::space:${DataAgentWorkspaceId}`.
+    // 
     // This parameter is required.
     shared_ptr<string> tagName_ {};
+    // The tenant ID.
+    // > You can obtain the tenant ID by hovering over the profile picture in the upper-right corner of the system. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
   };
 

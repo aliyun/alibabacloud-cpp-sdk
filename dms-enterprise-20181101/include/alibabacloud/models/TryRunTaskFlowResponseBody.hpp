@@ -75,21 +75,20 @@ namespace Models
 
 
   protected:
-    // The error code that is returned if the request failed. Value values:
+    // The error code. Valid values:
     // 
-    // *   If the request was successful, the **ErrorCode** parameter is not returned.
-    // *   If the request failed, **ErrorCode** is returned. For more information, see the **Error codes** section in this topic.
+    // - If the request is successful, the **ErrorCode** parameter is not returned.
+    // - If the request fails, the **ErrorCode** parameter is returned. For more information, see the **Error codes** section of this topic.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned if the request failed.
+    // The error message returned if the request fails.
     shared_ptr<string> errorMessage_ {};
-    // The instance ID of the order.
+    // The instance ID of the sale order.
     shared_ptr<string> instanceId_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // *   true: The request was successful.
-    // *   false: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 

@@ -98,16 +98,17 @@ namespace Models
 
 
   protected:
-    // Table usage instructions, which are not editable in OpenAPI.
+    // The usage instructions for the table.
     shared_ptr<string> assetDescription_ {};
-    // Last modified time.
+    // The last modification time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.
     shared_ptr<string> assetModifiedGmt_ {};
-    // The columns of the table.
+    // The column list information.
     shared_ptr<vector<ColumnKnowledgeInfo>> columnList_ {};
-    // Table description in the CREAT TABLE statement.
+    // The table description in the table creation statement.
     shared_ptr<string> description_ {};
+    // The knowledge level. It is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.
     shared_ptr<int32_t> level_ {};
-    // Table business description, which can be edited via EditMetaKnowledgeAsset.
+    // The business description of the table, which can be edited by calling EditMetaKnowledgeAsset.
     shared_ptr<string> summary_ {};
     // The table name.
     shared_ptr<string> tableName_ {};

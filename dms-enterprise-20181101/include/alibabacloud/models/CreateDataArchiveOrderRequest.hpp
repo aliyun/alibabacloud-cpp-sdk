@@ -178,7 +178,7 @@ namespace Models
         // 
         // This parameter is required.
         shared_ptr<string> tableName_ {};
-        // The filter condition that is specified by the WHERE clause of the archiving configuration. If a time variable is used in the filter condition, the filter condition is specified in the following format: field name <=\\"${variable name}\\". The variable name in the filter condition must be the same as the time variable name that is specified in the Variables parameter.
+        // The filter condition that is specified by the WHERE clause of the archiving configuration. If a time variable is used in the filter condition, the filter condition is specified in the following format: field name <=\"${variable name}\". The variable name in the filter condition must be the same as the time variable name that is specified in the Variables parameter.
         shared_ptr<string> tableWhere_ {};
       };
 

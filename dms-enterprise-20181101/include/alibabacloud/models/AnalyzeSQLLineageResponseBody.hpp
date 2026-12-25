@@ -149,20 +149,18 @@ namespace Models
 
 
       protected:
-        // The fields in the metatable.
+        // The list of fields.
         shared_ptr<vector<ObjectMetadata::Fields>> fields_ {};
-        // The object name.
+        // The name of the object.
         shared_ptr<string> name_ {};
-        // The source of metadata. Valid values:
-        // 
-        // *   **DDL**: The metadata comes from parsed SQL statements or definition of databases and tables collected by DMS.
-        // *   **LINEAGE**: The metadata comes from lineage analysis results.
+        // The source from which the metadata is obtained. Valid values:
+        // - **DDL**: The metadata definitions of databases and tables parsed from SQL statements or collected by DMS.
+        // - **LINEAGE**: The results parsed from lineage analysis.
         shared_ptr<string> source_ {};
         // The object type. Valid values:
-        // 
-        // *   **TABLE**
-        // *   **VIEW**
-        // *   **TMP_TABLE**
+        // - **TABLE**: Table.
+        // - **VIEW**: View.
+        // - **TMP_TABLE**: Temporary table.
         shared_ptr<string> type_ {};
       };
 
@@ -231,12 +229,11 @@ namespace Models
 
 
         protected:
-          // The calculating method. Valid values:
-          // 
-          // *   **DIRECT**: No function or expression is used.
-          // *   **EXPR**: A function or expression is used.
+          // The calculation method. Valid values:
+          // - **DIRECT**: No function or expression is used for processing.
+          // - **EXPR**: A function or expression is used for processing.
           shared_ptr<string> calWay_ {};
-          // The SQL code snippet for field processing.
+          // The SQL snippet for field processing.
           shared_ptr<string> code_ {};
         };
 
@@ -280,22 +277,21 @@ namespace Models
 
 
       protected:
-        // The target.
+        // The destination.
         shared_ptr<string> dst_ {};
-        // The type of the lineage. Valid values:
-        // 
-        // *   **FIELD_DEPEND_FIELD**: Fields depend on fields.
-        // *   **TABLE_DEPEND_TABLE**: Tables depend on tables.
-        // *   **FIELD_INFLU_TABLE**: Fields influence tables.
-        // *   **FIELD_INFLU_FIELD**: Fields influence fields.
-        // *   **FIELD_INFLU_TABLE**: Tables influence fields.
-        // *   **FIELD_JOIN_FIELD**: Fields are associated with fields.
+        // The type of the lineage relationship. Valid values:
+        // - **FIELD_DEPEND_FIELD**: Field-to-field dependency.
+        // - **TABLE_DEPEND_TABLE**: Table-to-table dependency.
+        // - **FIELD_INFLU_TABLE**: Field-to-table impact.
+        // - **FIELD_INFLU_FIELD**: Field-to-field impact.
+        // - **TABLE_INFLU_FIELD**: Table-to-field impact.
+        // - **FIELD_JOIN_FIELD**: Field-to-field join.
         shared_ptr<string> lineageType_ {};
-        // The operation type of the SQL statement in which the data lineage is generated. For example, if the operation type is SELECT, the data lineage is generated from a SELECT statement.
+        // The operation type, which indicates the location where the lineage is generated. For example, if the operation type is SELECT, it indicates that the lineage relationship originates from a SELECT statement.
         // 
-        // >  This field is an extended field which has no practical use.
+        // > This field is an extended field and is not currently used.
         shared_ptr<string> operType_ {};
-        // The handling details. This parameter is returned only when LineageType is FIELD_DEPEND_FIELD.
+        // The processing details. This parameter is available only for field-to-field dependencies (FIELD_DEPEND_FIELD).
         shared_ptr<Lineages::ProcessDetail> processDetail_ {};
         // The source.
         shared_ptr<string> src_ {};
@@ -322,9 +318,9 @@ namespace Models
 
 
     protected:
-      // The details about the lineage.
+      // The list of lineage relationship details.
       shared_ptr<vector<LineageResult::Lineages>> lineages_ {};
-      // The table and field metadata information.
+      // The metadata information of tables and fields.
       shared_ptr<vector<LineageResult::ObjectMetadata>> objectMetadata_ {};
     };
 
@@ -368,18 +364,18 @@ namespace Models
 
 
   protected:
-    // The error code returned.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request failed.
+    // The error message returned if the request fails.
     shared_ptr<string> errorMessage_ {};
-    // Returned data set of SQL lineage.
+    // The result set of the SQL lineage relationships.
     shared_ptr<AnalyzeSQLLineageResponseBody::LineageResult> lineageResult_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
     // 
-    // *   **true**
-    // *   **false**
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

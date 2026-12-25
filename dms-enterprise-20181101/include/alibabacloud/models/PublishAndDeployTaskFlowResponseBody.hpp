@@ -75,18 +75,17 @@ namespace Models
 
 
   protected:
-    // The ID of the deployment record.
+    // The deployment record ID.
     shared_ptr<int64_t> deployId_ {};
-    // The error code returned if the request failed.
+    // The error code.
     shared_ptr<string> errorCode_ {};
     // The error message returned if the request failed.
     shared_ptr<string> errorMessage_ {};
-    // The ID of the request. You can use the ID to query logs and troubleshoot issues.
+    // The request ID. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

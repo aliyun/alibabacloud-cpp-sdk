@@ -110,11 +110,11 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> catalogName_ {};
-    // The region where the data lake resides.
+    // The region to which the data lake belongs.
     // 
     // This parameter is required.
     shared_ptr<string> dataRegion_ {};
-    // The name of the database that you want to query.
+    // The name of the database.
     // 
     // This parameter is required.
     shared_ptr<string> dbName_ {};
@@ -124,13 +124,12 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> location_ {};
-    // The key-value pairs of the database attributes.
+    // The key-value pairs of the database properties.
     shared_ptr<map<string, string>> parameters_ {};
     // The ID of the tenant.
-    // 
-    // > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+    // > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
-    // The workspace ID.
+    // The ID of the workspace.
     shared_ptr<int64_t> workspaceId_ {};
   };
 

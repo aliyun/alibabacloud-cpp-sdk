@@ -113,18 +113,19 @@ namespace Models
     shared_ptr<string> dataRegion_ {};
     // The name of the database.
     shared_ptr<string> dbName_ {};
-    // The regular expression that is used to filter the returned function names.
+    // A regular expression used to filter function names.
     shared_ptr<string> functionNamePattern_ {};
-    // The number of records per page. Valid values: 1 to 100.
+    // The number of entries to return on each page. The maximum value is 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. Valid values:
+    // The token that is used to retrieve the next page of results. If the response to a previous request is truncated, you can use this token to retrieve the next page of results.
     // 
-    // *   If **NextToken** is empty, there is no next page.
-    // *   If a value of **NextToken** is returned, it indicates the token that is used for the next query.
+    // - If **NextToken** is empty, there is no next query.
+    // 
+    // - If a value is returned for **NextToken**, that value is the token for the next query.
     shared_ptr<string> nextToken_ {};
-    // The ID of the tenant.
+    // The tenant ID.
     // 
-    // > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+    // > To view the tenant ID, hover over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
     // The workspace ID.
     shared_ptr<int64_t> workspaceId_ {};

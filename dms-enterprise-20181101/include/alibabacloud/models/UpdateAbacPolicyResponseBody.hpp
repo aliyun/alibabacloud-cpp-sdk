@@ -75,18 +75,17 @@ namespace Models
 
 
   protected:
-    // The error code that is returned if the request failed.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned if the request failed.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The request ID. You can use the ID to query logs and troubleshoot issues.
+    // The request ID. You can use this ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
-    // Indicates whether the policy is updated.
+    // Indicates whether the access policy information is successfully updated.
     shared_ptr<int64_t> updatePolicyResult_ {};
   };
 

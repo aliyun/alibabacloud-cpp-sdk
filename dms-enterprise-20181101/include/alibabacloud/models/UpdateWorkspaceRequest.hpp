@@ -66,11 +66,11 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request.
+    // The client token that is used to ensure the idempotence of the request and prevent duplicate submissions.
     shared_ptr<string> clientToken_ {};
     // The new description of the workspace.
     shared_ptr<string> description_ {};
-    // The workspace ID.
+    // The ID of the workspace.
     // 
     // This parameter is required.
     shared_ptr<int64_t> workspaceId_ {};

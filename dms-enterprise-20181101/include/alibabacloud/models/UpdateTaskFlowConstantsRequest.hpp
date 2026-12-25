@@ -72,9 +72,9 @@ namespace Models
 
 
     protected:
-      // The key name of a constant for the task flow.
+      // The key name of the task flow constant.
       shared_ptr<string> key_ {};
-      // The key value of a constant for the task flow.
+      // The key value of the task flow constant.
       shared_ptr<string> value_ {};
     };
 
@@ -104,13 +104,13 @@ namespace Models
 
 
   protected:
-    // The constants for the task flow.
+    // The constant list of the task flow.
     shared_ptr<vector<UpdateTaskFlowConstantsRequest::DagConstants>> dagConstants_ {};
-    // The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+    // The task flow ID. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> dagId_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

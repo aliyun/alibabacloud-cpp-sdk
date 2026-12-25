@@ -94,12 +94,19 @@ namespace Models
 
 
   protected:
+    // The creation time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.
     shared_ptr<string> assetCreatedGmt_ {};
+    // The usage instructions for the table, derived from the instructions content in the table knowledge parsing result.
     shared_ptr<string> assetDescription_ {};
+    // The last modification time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.
     shared_ptr<string> assetModifiedGmt_ {};
+    // The database ID in DMS.
     shared_ptr<int32_t> dbId_ {};
+    // The database type, such as mysql for MySQL.
     shared_ptr<string> dbType_ {};
+    // The summary of the business knowledge for the table.
     shared_ptr<string> summary_ {};
+    // The table name.
     shared_ptr<string> tableName_ {};
   };
 

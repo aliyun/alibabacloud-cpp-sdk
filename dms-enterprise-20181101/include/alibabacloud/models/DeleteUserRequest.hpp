@@ -48,11 +48,10 @@ namespace Models
 
 
   protected:
-    // The ID of the tenant. 
-    // 
-    // >  To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the DMS console. For more information, see the "View information about the current tenant" section of the [Manage DMS tenants](https://www.alibabacloud.com/help/en/data-management-service/latest/manage-dms-tenants) topic.
+    // The tenant ID.
+    // > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the DMS console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
-    // The unique ID (UID) of Alibaba Cloud account to delete.
+    // The UID of the Alibaba Cloud account.
     // 
     // This parameter is required.
     shared_ptr<string> uid_ {};

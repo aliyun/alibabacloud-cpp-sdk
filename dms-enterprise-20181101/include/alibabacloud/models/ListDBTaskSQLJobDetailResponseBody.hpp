@@ -197,49 +197,47 @@ namespace Models
 
 
     protected:
-      // The number of rows affected by the SQL task.
+      // The number of rows affected by the SQL execution.
       shared_ptr<int64_t> affectRows_ {};
-      // The SQL statement that was executed in the SQL task.
+      // The SQL statement that is currently being executed.
       shared_ptr<string> currentSql_ {};
       // The ID of the physical database.
       shared_ptr<int64_t> dbId_ {};
-      // The point in time when the SQL task ended.
+      // The end time of the SQL execution.
       shared_ptr<string> endTime_ {};
-      // The number of times that the SQL statement was executed.
+      // The number of executions.
       shared_ptr<int64_t> executeCount_ {};
-      // The ID of the details of the SQL task.
+      // The ID of the SQL task detail.
       shared_ptr<int64_t> jobDetailId_ {};
       // The ID of the SQL task.
       shared_ptr<int64_t> jobId_ {};
-      // The details of the operational log.
+      // The log details.
       shared_ptr<string> log_ {};
       // Indicates whether the database is a logical database. Valid values:
-      // 
-      // *   **true**: The database is a logical database.
-      // *   **false**: The database is a physical database.
+      // - **true**: The database is a logical database.
+      // - **false**: The database is a physical database.
       shared_ptr<bool> logic_ {};
-      // Indicates whether the SQL statement was skipped. Valid values:
-      // 
-      // *   **true**: The SQL statement was skipped.
-      // *   **false**: The SQL statement was not skipped.
+      // Indicates whether the execution of the SQL script was skipped. Valid values:
+      // - **true**: The execution was skipped.
+      // - **false**: The execution was not skipped.
       shared_ptr<bool> skip_ {};
+      // The ID of the SQL task detail.
       shared_ptr<int64_t> sqlId_ {};
       // The type of the SQL statement, such as DELETE, UPDATE, or ALTER_TABLE.
       shared_ptr<string> sqlType_ {};
-      // The point in time when the SQL task started.
+      // The start time of the SQL execution.
       shared_ptr<string> startTime_ {};
-      // The status of the SQL task. Valid values:
-      // 
-      // *   **INIT**: The SQL task was initialized.
-      // *   **PENDING**: The SQL task waited to be run.
-      // *   **BE_SCHEDULED**: The SQL task waited to be scheduled.
-      // *   **FAIL**: The SQL task failed.
-      // *   **SUCCESS**: The SQL task was successful.
-      // *   **PAUSE**: The SQL task was paused.
-      // *   **DELETE**: The SQL task was deleted.
-      // *   **RUNNING**: The SQL task was being run.
+      // The status of the SQL task detail. Valid values:
+      // - **INIT**: Initialized.
+      // - **PENDING**: Pending capture.
+      // - **BE_SCHEDULED**: Pending scheduling.
+      // - **FAIL**: Execution failed.
+      // - **SUCCESS**: Execution succeeded.
+      // - **PAUSE**: Paused.
+      // - **DELETE**: Deleted.
+      // - **RUNNING**: Executing.
       shared_ptr<string> status_ {};
-      // The duration of the SQL task. Unit: milliseconds.
+      // The execution duration of the SQL statement, in milliseconds.
       shared_ptr<int64_t> timeDelay_ {};
     };
 
@@ -290,18 +288,17 @@ namespace Models
 
 
   protected:
-    // The details of SQL tasks.
+    // The list of SQL task details.
     shared_ptr<vector<ListDBTaskSQLJobDetailResponseBody::DBTaskSQLJobDetailList>> DBTaskSQLJobDetailList_ {};
-    // The error code that is returned.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request is successful. Valid values:
-    // 
-    // *   **true**: The request is successful.
-    // *   **false**: The request fails.
+    // Indicates whether the request was successful. Valid values:
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
     // The total number of SQL tasks.
     shared_ptr<int64_t> totalCount_ {};

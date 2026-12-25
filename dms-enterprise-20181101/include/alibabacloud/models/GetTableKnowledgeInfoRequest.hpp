@@ -57,15 +57,15 @@ namespace Models
 
 
   protected:
-    // The ID of the physical database. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the ID.
+    // The physical database ID. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain this value.
     // 
     // This parameter is required.
     shared_ptr<int32_t> dbId_ {};
-    // The name of the table.
+    // The table name.
     // 
     // This parameter is required.
     shared_ptr<string> tableName_ {};
-    // The schema name of the table, which is required only for SQL Server instances.
+    // The table schema name. For SQL Server, this parameter specifies the schema name.
     shared_ptr<string> tableSchemaName_ {};
   };
 

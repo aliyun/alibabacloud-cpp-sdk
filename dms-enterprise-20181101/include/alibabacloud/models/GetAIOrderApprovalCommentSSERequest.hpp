@@ -48,7 +48,9 @@ namespace Models
 
 
   protected:
+    // The ticket ID.
     shared_ptr<int64_t> orderId_ {};
+    // The session ID.
     shared_ptr<string> sessionId_ {};
   };
 

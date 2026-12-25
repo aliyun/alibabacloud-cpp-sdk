@@ -85,9 +85,9 @@ namespace Models
 
 
     protected:
-      // The ID of the database.
+      // The database ID.
       shared_ptr<int64_t> dbId_ {};
-      // The name of the database.
+      // The database name.
       shared_ptr<string> searchName_ {};
       // The number of SQL statements.
       shared_ptr<int64_t> sqlNum_ {};
@@ -133,13 +133,13 @@ namespace Models
 
 
   protected:
-    // The error code returned.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The information about the databases that are involved in the precheck.
+    // The list of database information in the precheck phase.
     shared_ptr<vector<ListDataCorrectPreCheckDBResponseBody::PreCheckDBList>> preCheckDBList_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};

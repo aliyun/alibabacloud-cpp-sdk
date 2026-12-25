@@ -57,14 +57,13 @@ namespace Models
 
 
   protected:
-    // The request ID. You can use the request ID to locate logs and troubleshoot issues.
+    // The ID of the request. You can use the request ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
-    // The workspace ID.
+    // The ID of the workspace.
     shared_ptr<int64_t> workspaceId_ {};
   };
 

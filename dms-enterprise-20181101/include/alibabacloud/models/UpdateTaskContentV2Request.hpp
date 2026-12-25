@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The node configurations after modification.
+    // The updated configuration content of the node.
     // 
-    // >  We recommend that you change the SQL type from SELECT to INSERT/CREATE.
+    // > If the SQL type in the configuration content is SELECT, convert it to INSERT or CREATE.
     shared_ptr<string> nodeContent_ {};
-    // The ID of the task node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query the node ID.
+    // The ID of the node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) API operation to obtain the value of this parameter.
     shared_ptr<string> nodeId_ {};
   };
 

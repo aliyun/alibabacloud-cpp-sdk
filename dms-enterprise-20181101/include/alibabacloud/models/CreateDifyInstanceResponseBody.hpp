@@ -45,6 +45,8 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(AppUuid, appUuid_);
+        DARABONBA_PTR_TO_JSON(DbManageType, dbManageType_);
+        DARABONBA_PTR_TO_JSON(DbResourceQuota, dbResourceQuota_);
         DARABONBA_PTR_TO_JSON(DifyInstanceId, difyInstanceId_);
         DARABONBA_PTR_TO_JSON(DifyInstanceName, difyInstanceName_);
         DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
@@ -60,6 +62,8 @@ namespace Models
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(AppUuid, appUuid_);
+        DARABONBA_PTR_FROM_JSON(DbManageType, dbManageType_);
+        DARABONBA_PTR_FROM_JSON(DbResourceQuota, dbResourceQuota_);
         DARABONBA_PTR_FROM_JSON(DifyInstanceId, difyInstanceId_);
         DARABONBA_PTR_FROM_JSON(DifyInstanceName, difyInstanceName_);
         DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
@@ -85,14 +89,28 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->appUuid_ == nullptr
-        && this->difyInstanceId_ == nullptr && this->difyInstanceName_ == nullptr && this->instanceId_ == nullptr && this->instanceName_ == nullptr && this->replicas_ == nullptr
-        && this->resourceQuota_ == nullptr && this->securityGroupId_ == nullptr && this->status_ == nullptr && this->vSwitchId_ == nullptr && this->vpcId_ == nullptr
-        && this->workspaceId_ == nullptr && this->zoneId_ == nullptr; };
+        && this->dbManageType_ == nullptr && this->dbResourceQuota_ == nullptr && this->difyInstanceId_ == nullptr && this->difyInstanceName_ == nullptr && this->instanceId_ == nullptr
+        && this->instanceName_ == nullptr && this->replicas_ == nullptr && this->resourceQuota_ == nullptr && this->securityGroupId_ == nullptr && this->status_ == nullptr
+        && this->vSwitchId_ == nullptr && this->vpcId_ == nullptr && this->workspaceId_ == nullptr && this->zoneId_ == nullptr; };
       // appUuid Field Functions 
       bool hasAppUuid() const { return this->appUuid_ != nullptr;};
       void deleteAppUuid() { this->appUuid_ = nullptr;};
       inline string getAppUuid() const { DARABONBA_PTR_GET_DEFAULT(appUuid_, "") };
       inline Data& setAppUuid(string appUuid) { DARABONBA_PTR_SET_VALUE(appUuid_, appUuid) };
+
+
+      // dbManageType Field Functions 
+      bool hasDbManageType() const { return this->dbManageType_ != nullptr;};
+      void deleteDbManageType() { this->dbManageType_ = nullptr;};
+      inline string getDbManageType() const { DARABONBA_PTR_GET_DEFAULT(dbManageType_, "") };
+      inline Data& setDbManageType(string dbManageType) { DARABONBA_PTR_SET_VALUE(dbManageType_, dbManageType) };
+
+
+      // dbResourceQuota Field Functions 
+      bool hasDbResourceQuota() const { return this->dbResourceQuota_ != nullptr;};
+      void deleteDbResourceQuota() { this->dbResourceQuota_ = nullptr;};
+      inline string getDbResourceQuota() const { DARABONBA_PTR_GET_DEFAULT(dbResourceQuota_, "") };
+      inline Data& setDbResourceQuota(string dbResourceQuota) { DARABONBA_PTR_SET_VALUE(dbResourceQuota_, dbResourceQuota) };
 
 
       // difyInstanceId Field Functions 
@@ -181,6 +199,8 @@ namespace Models
 
     protected:
       shared_ptr<string> appUuid_ {};
+      shared_ptr<string> dbManageType_ {};
+      shared_ptr<string> dbResourceQuota_ {};
       shared_ptr<string> difyInstanceId_ {};
       shared_ptr<string> difyInstanceName_ {};
       shared_ptr<string> instanceId_ {};

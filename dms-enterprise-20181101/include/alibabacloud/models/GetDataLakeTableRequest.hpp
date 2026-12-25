@@ -88,19 +88,19 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> catalogName_ {};
-    // The region where the data lake resides.
+    // The region of the data lake.
     // 
     // This parameter is required.
     shared_ptr<string> dataRegion_ {};
-    // The name of the database to which the table belongs.
+    // The name of the database where the table resides.
     // 
     // This parameter is required.
     shared_ptr<string> dbName_ {};
-    // The table name.
+    // The name of the table.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
     // The workspace ID.
     shared_ptr<int64_t> workspaceId_ {};

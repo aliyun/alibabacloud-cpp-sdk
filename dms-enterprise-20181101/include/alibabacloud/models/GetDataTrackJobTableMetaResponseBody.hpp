@@ -135,9 +135,8 @@ namespace Models
         // The data type of the column. Examples: BIGINT, INT, and VARCHAR.
         shared_ptr<string> columnType_ {};
         // Indicates whether the column is a virtual column. Valid values:
-        // 
-        // *   **true**
-        // *   **false**
+        // - **true**
+        // - **false**
         shared_ptr<bool> fictive_ {};
       };
 
@@ -167,7 +166,7 @@ namespace Models
 
 
     protected:
-      // The information about columns.
+      // The list of columns.
       shared_ptr<vector<TableMetaList::Columns>> columns_ {};
       // The name of the database.
       shared_ptr<string> schemaName_ {};
@@ -215,18 +214,17 @@ namespace Models
 
 
   protected:
-    // The error code returned if the request failed.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request failed.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
-    // The metadata of tables.
+    // The list of table metadata.
     shared_ptr<vector<GetDataTrackJobTableMetaResponseBody::TableMetaList>> tableMetaList_ {};
   };
 

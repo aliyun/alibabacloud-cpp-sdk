@@ -78,18 +78,17 @@ namespace Models
 
 
   protected:
-    // The error code returned if the request failed.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request failed.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The request ID. You can use the request ID to query logs and troubleshoot issues.
+    // The request ID. It is the unique identifier of the request and is used to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
-    // The information about the table.
+    // The details of the table.
     shared_ptr<TableKnowledgeInfo> table_ {};
   };
 

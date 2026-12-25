@@ -91,12 +91,16 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<int64_t> categoryId_ {};
+    // The description.
     shared_ptr<string> description_ {};
-    // The updated name of the category.
+    // The updated category name.
     shared_ptr<string> name_ {};
+    // The user IDs of the owners. Separate multiple user IDs with commas (,). You can call the [GetUser](https://help.aliyun.com/document_detail/147098.html) or [ListUsers](https://help.aliyun.com/document_detail/141938.html) operation to obtain the value of UserId.
+    // >The parameter name for the user ID is UserId.
     shared_ptr<vector<int64_t>> ownerIds_ {};
+    // The remark.
     shared_ptr<string> remark_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

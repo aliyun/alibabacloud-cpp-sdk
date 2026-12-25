@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
-    // The UID of the Alibaba Cloud account. You can view your UID by moving the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console.
+    // The user UID. You can view your UID by clicking the profile picture in the upper-right corner of the DMS console.
     shared_ptr<string> uid_ {};
-    // The ID of the user. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) operation to query the ID of the user.
+    // The user ID. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) operation to obtain the value of this parameter.
     shared_ptr<string> userId_ {};
   };
 

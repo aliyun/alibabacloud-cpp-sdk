@@ -57,17 +57,15 @@ namespace Models
 
 
   protected:
-    // The instance ID in the sales order.
+    // The instance ID of the sales order.
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
-    // The order ID of the order for the pay-as-you-go resource. You can call the ListEffectiveOrders operation to query the order ID.
+    // The ID of the order for the purchased pay-as-you-go service. You can call the ListEffectiveOrders operation to obtain the value of this parameter. Only pay-as-you-go order IDs are supported.
     // 
     // This parameter is required.
     shared_ptr<string> orderId_ {};
-    // The ID of the tenant.
-    // 
-    // > To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+    // The tenant ID. You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
   };
 

@@ -130,16 +130,33 @@ namespace Models
 
 
   protected:
+    // The creation time of the task. The format is yyyy-MM-dd HH:mm:ss.
     shared_ptr<string> createTime_ {};
+    // The creator of the task.
     shared_ptr<string> creator_ {};
+    // The description of the task provided when the task is created.
     shared_ptr<string> description_ {};
+    // The end time of the task. The format is yyyy-MM-dd HH:mm:ss.
     shared_ptr<string> endTime_ {};
+    // The ID of the knowledge inventory task.
     shared_ptr<int32_t> jobId_ {};
+    // The number of knowledge items inventoried in the task, which is the sum of the counts of all knowledge types.
     shared_ptr<int32_t> knowledgeCnt_ {};
+    // The execution progress of the task, in percentage. It is calculated as the average progress of all subtasks. If there are no subtasks, the value is 0.
     shared_ptr<int32_t> progress_ {};
+    // The task number for display. If the task ID is less than 1000, it is padded to four digits. For example, if the task ID is 1, TASK_0001 is displayed.
     shared_ptr<string> showJobId_ {};
+    // The status of the knowledge inventory task. Valid values:
+    // - INIT: The task is created.
+    // - RUNNING: The task is running.
+    // - INTERCEPT: The task is interrupted.
+    // - FAILED: The task failed.
+    // - OVER: The task is terminated.
+    // - SUCCESS: The task succeeded.
     shared_ptr<string> status_ {};
+    // The supplementary information provided when the task is created.
     shared_ptr<string> supplement_ {};
+    // The number of tables involved in the task.
     shared_ptr<int32_t> tableCnt_ {};
   };
 

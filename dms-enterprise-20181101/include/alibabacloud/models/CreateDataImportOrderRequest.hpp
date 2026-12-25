@@ -123,19 +123,17 @@ namespace Models
 
 
       protected:
-        // The ID of the database. The database can be a physical database or a logical database.
-        // 
-        // *   To obtain the ID of a physical database, call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation.
-        // *   To obtain the ID of a logical database, call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation.
+        // The ID of the database. Databases are classified into physical databases and logical databases:
+        // - Physical database ID: You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the value of this parameter.
+        // - Logical database ID: You can call the [ListLogicDatabases](https://help.aliyun.com/document_detail/141874.html) or [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the value of this parameter.
         // 
         // This parameter is required.
         shared_ptr<int64_t> dbId_ {};
         // Specifies whether the database is a logical database. Valid values:
+        // - **true**: The database is a logical database.
+        // - **false**: The database is a physical database.
         // 
-        // *   **true**: The database is a logical database.
-        // *   **false**: The database is a physical database.
-        // 
-        // >  If you set this parameter to **true**, the database that you specify must be a logical database.
+        // > If you set this parameter to **true**, the destination database must be a logical database.
         // 
         // This parameter is required.
         shared_ptr<bool> logic_ {};
@@ -246,72 +244,70 @@ namespace Models
 
 
     protected:
-      // The key of the attachment that contains the SQL statements used to import data. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to the attachment key from the value of the AttachmentKey parameter.
+      // The attachment key of the imported data. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the value of this parameter.
       // 
       // This parameter is required.
       shared_ptr<string> attachmentName_ {};
       // The reason for the data import.
       shared_ptr<string> classify_ {};
-      // The type of the CSV file. Valid values:
+      // Specifies whether the first row of the CSV file contains column names. Valid values:
+      // - **true**: The first row of the CSV file contains column names.
+      // - **false**: The first row of the CSV file contains data.
       // 
-      // *   **true**: The first row in the CSV file contains field names.
-      // *   **false**: The first row in the CSV file contains data.
-      // 
-      // >  This parameter is required if you set the **FileType** parameter to **CSV**.
+      // > If **FileType** is set to **CSV**, this parameter is required.
       shared_ptr<bool> csvFirstRowIsColumnDef_ {};
-      // The database to which you want to import data. You can specify only one database.
+      // The list of databases to which data is to be imported. Currently, you can import data to only one database at a time.
       // 
       // This parameter is required.
       shared_ptr<vector<Param::DbItemList>> dbItemList_ {};
+      // The execution method of the ticket. Valid values:
+      // - **COMMITOR**: The submitter executes the ticket after the ticket is approved.
+      // - **AUTO**: The ticket is automatically executed after it is approved.
+      // - **LAST_AUDITOR**: The last approver executes the ticket after the ticket is approved.
       shared_ptr<string> execMode_ {};
-      // The encoding algorithm to be used by the destination database. Valid values:
-      // 
-      // *   **AUTO**: automatic identification
-      // *   **UTF-8**: UTF-8 encoding
-      // *   **GBK**: GBK encoding
-      // *   **ISO-8859-1**: ISO-8859-1 encoding
+      // The encoding format of the file. Valid values:
+      // - **AUTO**: Automatic recognition.
+      // - **UTF-8**: UTF-8 encoding.
+      // - **GBK**: GBK encoding.
+      // - **ISO-8859-1**: ISO-8859-1 encoding.
       shared_ptr<string> fileEncoding_ {};
-      // The format of the file for the data import. Valid values:
-      // 
-      // *   **SQL**: an SQL file
-      // *   **CSV**: a CSV file
+      // The type of the file. Valid values:
+      // - **SQL**: SQL file.
+      // - **CSV**: CSV file.
+      // - **EXCEL**: Excel file.
+      // - **JSON**: JSON file. Only specific databases, such as MongoDB, support JSON files.
       // 
       // This parameter is required.
       shared_ptr<string> fileType_ {};
-      // Specifies whether to skip an error that occurs. Valid values:
-      // 
-      // *   **true**: skips the error and continues to execute SQL statements.
-      // *   **false**: stops executing SQL statements.
+      // Specifies whether to ignore errors. Valid values:
+      // - **true**: Ignores errors. If an error occurs, the failed SQL script is skipped and the execution continues.
+      // - **false**: Does not ignore errors. If an error occurs, the subsequent SQL scripts are interrupted and no longer executed.
       shared_ptr<bool> ignoreError_ {};
       // The import mode. Valid values:
-      // 
-      // *   **FAST_MODE**: In the Execute step, the uploaded file is read and SQL statements are executed to import data to the specified destination database. Compared with the security mode, this mode can be used to import data in a less secure but more efficient manner.
-      // *   **SAFE_MODE**: In the Precheck step, the uploaded file is parsed, and SQL statements or CSV file data is cached. In the Execute step, the cached SQL statements are read and executed to import data, or the cached CSV file data is read and imported to the specified destination database. This mode can be used to import data in a more secure but less efficient manner.
+      // - **FAST_MODE**: Fast mode. The file is read during the execution phase, and the SQL statements are directly executed in the specified destination database. This mode has lower security than the safe mode but higher execution efficiency.
+      // - **SAFE_MODE**: Safe mode. The file is parsed during the precheck phase, and the SQL or CSV data is cached in the database. During the execution phase, the data is read from the cache and executed in the specified destination database. This mode has higher security but lower execution efficiency than the fast mode.
       shared_ptr<string> importMode_ {};
-      // The mode in which the data in the CSV format is to be written to the destination table. Valid values:
+      // The insert type. Valid values:
       // 
-      // *   **INSERT**: The database checks the primary key when data is written. If a duplicate primary key value exists, an error message is returned.
-      // *   **INSERT_IGNORE**: If the imported data contains data records that are the same as those in the destination table, the new data records are ignored.
-      // *   **REPLACE_INTO**: If the imported data contains a row that has the same value for the primary key or unique index as one row in the destination table, the database deletes the existing row and inserts the new row into the destination table.
+      // - **INSERT**: The database checks the primary key when data is inserted. If a duplicate primary key exists, an error is reported.
+      // - **INSERT_IGNORE**: If an identical record already exists in the table, the new data is ignored.
+      // - **REPLACE_INTO**: If a row of data already exists in the table based on the primary key or unique index, the existing row is deleted before the new data is inserted.
       // 
-      // >  This parameter is required if you set the **FileType** parameter to **CSV**.
+      // > If **FileType** is set to **CSV**, this parameter is required.
       shared_ptr<string> insertType_ {};
-      // The key of the attachment that contains the SQL statements used to roll back the data import. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the attachment key from the value of the AttachmentKey parameter.
+      // The attachment key of the rollback SQL statement. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the value of this parameter.
       // 
-      // >  This parameter is required if you set the **RollbackSqlType** parameter to **ATTACHMENT**.
+      // > If **RollbackSqlType** is set to **ATTACHMENT**, this parameter is required.
       shared_ptr<string> rollbackAttachmentName_ {};
-      // The SQL statements used to roll back the data import.
-      // 
-      // >  This parameter is required if you set the **RollbackSqlType** parameter to **TEXT**.
+      // The rollback SQL statement.
+      // > If **RollbackSqlType** is set to **TEXT**, this parameter is required.
       shared_ptr<string> rollbackSQL_ {};
-      // The format of the SQL statements used to roll back the data import. Valid values:
-      // 
-      // *   **TEXT**: text
-      // *   **ATTACHMENT**: attachment
+      // The submission method of the rollback SQL statement. Valid values:
+      // - **TEXT**: Text.
+      // - **ATTACHMENT**: Attachment.
       shared_ptr<string> rollbackSqlType_ {};
-      // The destination table to which you want to import the data in the CSV format.
-      // 
-      // >  This parameter is required if you set the **FileType** parameter to **CSV**.
+      // The name of the destination table to which data in the CSV file is imported.
+      // > If **FileType** is set to **CSV**, this parameter is required.
       shared_ptr<string> tableName_ {};
     };
 
@@ -364,20 +360,21 @@ namespace Models
 
 
   protected:
-    // The key of the attachment that provides more instructions for the ticket. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the attachment key from the value of the AttachmentKey parameter.
+    // The attachment key of the ticket, which is used to supplement the ticket information. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the value of this parameter.
     shared_ptr<string> attachmentKey_ {};
-    // The purpose or objective of the data import. This parameter is used to help reduce unnecessary communication.
+    // The business background of the data import, which helps reduce communication costs.
     // 
     // This parameter is required.
     shared_ptr<string> comment_ {};
-    // The parameters of the ticket.
+    // The ticket parameters.
     // 
     // This parameter is required.
     shared_ptr<CreateDataImportOrderRequest::Param> param_ {};
+    // The UID of the Alibaba Cloud account that actually calls the API operation.
     shared_ptr<string> realLoginUserUid_ {};
-    // The stakeholders of the data import. All stakeholders can view the ticket details and assist in the approval process. Irrelevant users other than DMS administrators and database administrators (DBAs) are not allowed to view the ticket details.
+    // The list of relevant users.
     shared_ptr<vector<int64_t>> relatedUserList_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

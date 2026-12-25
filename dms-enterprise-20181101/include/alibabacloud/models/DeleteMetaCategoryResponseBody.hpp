@@ -66,16 +66,15 @@ namespace Models
 
 
   protected:
-    // The error code returned if the request failed.
+    // The error code returned when an exception occurs.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned if the request failed.
+    // The error message returned when the call fails.
     shared_ptr<string> errorMessage_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

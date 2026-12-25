@@ -79,7 +79,9 @@ namespace Models
 
 
     protected:
+      // The list of knowledge items.
       shared_ptr<vector<KnowledgeBaseVO>> items_ {};
+      // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -123,11 +125,17 @@ namespace Models
 
 
   protected:
+    // The paginated knowledge results.
     shared_ptr<SearchInventoryKnowledgeResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMessage_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

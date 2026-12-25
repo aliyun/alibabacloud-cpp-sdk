@@ -77,16 +77,15 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request failed.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
     // The ID of the request.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the permissions on resources were granted to the users by using the permission template.
+    // Indicates whether the permissions were granted successfully.
     shared_ptr<bool> result_ {};
     // Indicates whether the request was successful. Valid values:
-    // 
-    // *   true: The request was successful.
-    // *   false: The request failed.
+    // - true: The request was successful.
+    // - false: The request failed.
     shared_ptr<bool> success_ {};
   };
 

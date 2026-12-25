@@ -98,22 +98,21 @@ namespace Models
 
 
   protected:
-    // The error code that is returned if the request failed.
+    // The error code returned when a request exception occurs.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned if the request failed.
+    // The error message returned when the call fails.
     shared_ptr<string> errorMessage_ {};
-    // The number of records per page.
+    // The number of entries per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The information about the token.
+    // The token information.
     shared_ptr<string> nextToken_ {};
-    // The request ID. You can use the request ID to locate logs and troubleshoot issues.
+    // The request ID, which is used to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // Indicates whether the call was successful. Valid values:
+    // - **true**: The call was successful.
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
-    // The details of the tables.
+    // The list of table details.
     shared_ptr<vector<DLTable>> tableList_ {};
   };
 

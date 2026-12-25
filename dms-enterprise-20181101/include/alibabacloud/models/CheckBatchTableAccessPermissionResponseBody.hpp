@@ -83,12 +83,13 @@ namespace Models
 
 
     protected:
-      // The error message that is returned if the request failed.
+      // The error message returned when the call fails.
       shared_ptr<string> errorMessage_ {};
-      // *   **true**: Permission granted
-      // *   **false**: Permissions denied
+      // Indicates whether the user has the permission. Valid values:
+      // - **true**: The user has the permission.
+      // - **false**: The user does not have the permission.
       shared_ptr<string> success_ {};
-      // The name of the table.
+      // The table name.
       shared_ptr<string> tableName_ {};
     };
 
@@ -127,14 +128,13 @@ namespace Models
   protected:
     // The dataset.
     shared_ptr<vector<CheckBatchTableAccessPermissionResponseBody::Data>> data_ {};
-    // Error code.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // ID of the request.
+    // Id of the request
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

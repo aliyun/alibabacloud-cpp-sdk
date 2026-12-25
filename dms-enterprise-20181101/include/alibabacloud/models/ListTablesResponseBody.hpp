@@ -344,19 +344,21 @@ namespace Models
 
 
   protected:
-    // The error code returned.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates if the request was successful. Valid values:
     // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // - **true**: The request succeeded.
+    // 
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
+    // The details about the tables.
     shared_ptr<ListTablesResponseBody::TableList> tableList_ {};
-    // The total number of tables that meet the query conditions.
+    // The total number of matching tables.
     shared_ptr<int64_t> totalCount_ {};
   };
 

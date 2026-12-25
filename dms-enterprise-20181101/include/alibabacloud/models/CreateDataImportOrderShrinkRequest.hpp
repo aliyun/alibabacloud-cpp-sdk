@@ -84,20 +84,21 @@ namespace Models
 
 
   protected:
-    // The key of the attachment that provides more instructions for the ticket. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the attachment key from the value of the AttachmentKey parameter.
+    // The attachment key of the ticket, which is used to supplement the ticket information. You can call the [GetUserUploadFileJob](https://help.aliyun.com/document_detail/206069.html) operation to obtain the value of this parameter.
     shared_ptr<string> attachmentKey_ {};
-    // The purpose or objective of the data import. This parameter is used to help reduce unnecessary communication.
+    // The business background of the data import, which helps reduce communication costs.
     // 
     // This parameter is required.
     shared_ptr<string> comment_ {};
-    // The parameters of the ticket.
+    // The ticket parameters.
     // 
     // This parameter is required.
     shared_ptr<string> paramShrink_ {};
+    // The UID of the Alibaba Cloud account that actually calls the API operation.
     shared_ptr<string> realLoginUserUid_ {};
-    // The stakeholders of the data import. All stakeholders can view the ticket details and assist in the approval process. Irrelevant users other than DMS administrators and database administrators (DBAs) are not allowed to view the ticket details.
+    // The list of relevant users.
     shared_ptr<string> relatedUserListShrink_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

@@ -275,15 +275,15 @@ namespace Models
 
   protected:
     shared_ptr<ListUserOwnedResourcesResponseBody::Data> data_ {};
-    // The error code returned if the request failed.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned if the request failed.
+    // The error message returned when the call fails.
     shared_ptr<string> errorMessage_ {};
     // The request ID. You can use the request ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Specifies whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The total number of entries returned. By default, this parameter is not returned.
+    // The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.
     shared_ptr<int64_t> totalCount_ {};
   };
 

@@ -68,26 +68,27 @@ namespace Models
 
 
   protected:
-    // The parameters that are required to perform the data change.
+    // Parameters for executing the data change:
     // 
     // ```
-    // 
     // json
     // "actionDetail" : {
-    //     "startTime" :"2021-07-01 00:00:00", // Specify the start time to change data. If you want to immediately change data, you do not need to set this parameter. 
-    //     "endTime" : "2021-07-01 01:00:00", // Specify the end time to change data. If you want to immediately change data, you do not need to set this parameter. 
-    //     "transaction" : false, // Specify whether to change data as a transaction. 
-    //     "backupData" : true // Specify whether to back up data. 
+    //     "grayType": "FIRST", // Grayscale type. Valid values: "NONE", "FIRST", and "EACH". NONE means no grayscale. FIRST means pause after the first SQL statement runs successfully. EACH means pause after each SQL statement runs successfully.
+    //     "startTime" :"2021-07-01 00:00:00", // Start time for scheduled execution. Omit this parameter if you run immediately.
+    //     "endTime" : "2021-07-01 01:00:00", // End time for scheduled execution. Omit this parameter if you run immediately.
+    //     "transaction" : false,  // Run in transaction mode.
+    //     "backupData" : true, // Back up data.
+    //     "readOnlyCheckEnable": true // Enable primary/secondary check. Set to true to enable or false to disable.
     //   }
     // ```
     Darabonba::Json actionDetail_ {};
-    // The ID of the ticket. You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to query the ID of the ticket.
+    // Ticket ID. Call [ListOrders](https://help.aliyun.com/document_detail/144643.html) to get this value.
     // 
     // This parameter is required.
     shared_ptr<int64_t> orderId_ {};
-    // The ID of the Alibaba Cloud account that is used to call the API operation.
+    // Alibaba Cloud account UID of the user who calls the API.
     shared_ptr<string> realLoginUserUid_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+    // Tenant ID. Call [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) to get this value.
     shared_ptr<string> tid_ {};
   };
 

@@ -66,9 +66,9 @@ namespace Models
   protected:
     // The list of skewed column names.
     shared_ptr<vector<string>> skewedColNames_ {};
-    // The mappings between skewed values and columns.
+    // The mapping between skewed column values and their locations.
     Darabonba::Json skewedColValueLocationMaps_ {};
-    // The lists of skewed column values. Each list provides a set of associated values.
+    // The list of skewed column values, where each list provides a set of associated values.
     shared_ptr<vector<vector<string>>> skewedColValues_ {};
   };
 

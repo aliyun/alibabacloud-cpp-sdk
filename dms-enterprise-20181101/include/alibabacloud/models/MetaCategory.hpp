@@ -117,19 +117,24 @@ namespace Models
 
 
   protected:
-    // The category ID.
+    // The ID of the category.
     shared_ptr<int64_t> categoryId_ {};
     // The creation time.
     shared_ptr<string> createTime_ {};
-    // The level of the category. This parameter is set to 1 for a root category.
+    // The category level. The root category is 1.
     shared_ptr<int32_t> depth_ {};
+    // The description.
     shared_ptr<string> description_ {};
-    // The name of the category.
+    // The category name.
     shared_ptr<string> name_ {};
+    // The user IDs of the owners. Multiple user IDs are separated by commas. You can obtain the UserId value by calling the [GetUser](https://help.aliyun.com/document_detail/147098.html) or [ListUsers](https://help.aliyun.com/document_detail/141938.html) operation.
+    // >The parameter name for the user ID is UserId.
     shared_ptr<vector<int64_t>> ownerIds_ {};
+    // The nickname of the owner.
     shared_ptr<vector<string>> ownerNickNames_ {};
-    // The ID of the parent category. This parameter is left empty for a root category.
+    // The parent category ID. This value is empty for the root category.
     shared_ptr<int64_t> parentCategoryId_ {};
+    // The remarks.
     shared_ptr<string> remark_ {};
   };
 

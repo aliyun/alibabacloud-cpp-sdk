@@ -2,11 +2,13 @@
 #include <alibabacloud/DmsEnterprise20181101.hpp>
 #include <alibabacloud/Utils.hpp>
 #include <alibabacloud/Openapi.hpp>
+#include <alibabacloud/gateway/POP.hpp>
 #include <map>
 #include <darabonba/Runtime.hpp>
 using namespace std;
 using namespace Darabonba;
 using json = nlohmann::json;
+using namespace AlibabaCloud::Gateway;
 using namespace AlibabaCloud::OpenApi;
 using namespace AlibabaCloud::OpenApi::Models;
 using OpenApiClient = AlibabaCloud::OpenApi::Client;
@@ -18,7 +20,30 @@ namespace DmsEnterprise20181101
 {
 
 AlibabaCloud::DmsEnterprise20181101::Client::Client(Config &config): OpenApiClient(config){
+  this->_productId = "dms-enterprise";
+  shared_ptr<POP> gatewayClient = make_shared<POP>();
+  this->_spi = gatewayClient;
   this->_endpointRule = "central";
+  this->_endpointMap = json({
+    {"cn-beijing" , "dms-enterprise.cn-beijing.aliyuncs.com"},
+    {"cn-qingdao" , "dms-enterprise.cn-qingdao.aliyuncs.com"},
+    {"cn-shanghai" , "dms-enterprise.cn-shanghai.aliyuncs.com"},
+    {"cn-hongkong" , "dms-enterprise.cn-hongkong.aliyuncs.com"},
+    {"cn-zhangjiakou" , "dms-enterprise.cn-zhangjiakou.aliyuncs.com"},
+    {"cn-shenzhen" , "dms-enterprise.cn-shenzhen.aliyuncs.com"},
+    {"ap-northeast-2" , "dms-enterprise.ap-northeast-2.aliyuncs.com"},
+    {"ap-northeast-1" , "dms-enterprise.ap-northeast-1.aliyuncs.com"},
+    {"cn-chengdu" , "dms-enterprise.cn-chengdu.aliyuncs.com"},
+    {"ap-southeast-1" , "dms-enterprise.ap-southeast-1.aliyuncs.com"},
+    {"ap-southeast-3" , "dms-enterprise.ap-southeast-3.aliyuncs.com"},
+    {"cn-huhehaote" , "dms-enterprise.cn-huhehaote.aliyuncs.com"},
+    {"ap-southeast-5" , "dms-enterprise.ap-southeast-5.aliyuncs.com"},
+    {"cn-hangzhou" , "dms-enterprise.cn-hangzhou.aliyuncs.com"},
+    {"us-east-1" , "dms-enterprise.us-east-1.aliyuncs.com"},
+    {"us-west-1" , "dms-enterprise.us-west-1.aliyuncs.com"},
+    {"eu-central-1" , "dms-enterprise.eu-central-1.aliyuncs.com"},
+    {"na-south-1" , "dms-enterprise.na-south-1.aliyuncs.com"}
+  }).get<map<string, string>>();
   checkConfig(config);
   this->_endpoint = getEndpoint("dms-enterprise", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
 }
@@ -37,7 +62,7 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
- * @summary Adds instances, databases, and tables to the specified permission template.
+ * @summary Adds instances, databases, and tables to a specified permission template.
  *
  * @param tmpReq AddAuthorityTemplateItemsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -82,7 +107,7 @@ AddAuthorityTemplateItemsResponse Client::addAuthorityTemplateItemsWithOptions(c
 }
 
 /**
- * @summary Adds instances, databases, and tables to the specified permission template.
+ * @summary Adds instances, databases, and tables to a specified permission template.
  *
  * @param request AddAuthorityTemplateItemsRequest
  * @return AddAuthorityTemplateItemsResponse
@@ -93,7 +118,7 @@ AddAuthorityTemplateItemsResponse Client::addAuthorityTemplateItems(const AddAut
 }
 
 /**
- * @summary Adds a masking rule.
+ * @summary Adds a data masking rule.
  *
  * @param request AddDesensitizationRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -150,7 +175,7 @@ AddDesensitizationRuleResponse Client::addDesensitizationRuleWithOptions(const A
 }
 
 /**
- * @summary Adds a masking rule.
+ * @summary Adds a data masking rule.
  *
  * @param request AddDesensitizationRuleRequest
  * @return AddDesensitizationRuleResponse
@@ -161,9 +186,9 @@ AddDesensitizationRuleResponse Client::addDesensitizationRule(const AddDesensiti
 }
 
 /**
- * @summary Adds a database instance to Data Management (DMS) and enable security hosting for the instance.
+ * @summary Registers a database instance in Data Management Service (DMS) and enables security hosting for the instance.
  *
- * @description You must be a database administrator (DBA) or a DMS administrator. For more information, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+ * @description Your system role must be DBA or administrator. To view your system role, see [View my system role](https://help.aliyun.com/document_detail/324212.html).
  *
  * @param request AddInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -240,6 +265,10 @@ AddInstanceResponse Client::addInstanceWithOptions(const AddInstanceRequest &req
     query["InstanceType"] = request.getInstanceType();
   }
 
+  if (!!request.hasLoginType()) {
+    query["LoginType"] = request.getLoginType();
+  }
+
   if (!!request.hasNetworkType()) {
     query["NetworkType"] = request.getNetworkType();
   }
@@ -310,9 +339,9 @@ AddInstanceResponse Client::addInstanceWithOptions(const AddInstanceRequest &req
 }
 
 /**
- * @summary Adds a database instance to Data Management (DMS) and enable security hosting for the instance.
+ * @summary Registers a database instance in Data Management Service (DMS) and enables security hosting for the instance.
  *
- * @description You must be a database administrator (DBA) or a DMS administrator. For more information, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+ * @description Your system role must be DBA or administrator. To view your system role, see [View my system role](https://help.aliyun.com/document_detail/324212.html).
  *
  * @param request AddInstanceRequest
  * @return AddInstanceResponse
@@ -323,13 +352,13 @@ AddInstanceResponse Client::addInstance(const AddInstanceRequest &request) {
 }
 
 /**
- * @summary Adds a workspace administrator, a workspace member, or a task flow developer in Data Management (DMS).
+ * @summary Invokes the AddLhMembers operation to add storage management administrators, workspace members, or node flow developers to a Data Management Service (DMS) data warehouse development project workspace.
  *
- * @description You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
- * Usage notes:
- * *   Before you call this operation to add a user as a task flow developer, make sure that you have added the user as a workspace member.
- * *   You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
- * *   For more information about workspace roles and permissions, see [Manage permissions on a workspace](https://help.aliyun.com/document_detail/410893.html).
+ * @description Before you begin: Your user role must be administrator, DBA, or storage management administrator.  
+ * Additional information:
+ * - Before adding a node flow developer, first add the user as a workspace member. 
+ * - This operation does not support transferring node flow owners. Invoke the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation to transfer the node flow owner of a project workspace.
+ * - For more information about role assignments in a data warehouse development project workspace, see [Project workspace permission system](https://help.aliyun.com/document_detail/410893.html).
  *
  * @param tmpReq AddLhMembersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -378,13 +407,13 @@ AddLhMembersResponse Client::addLhMembersWithOptions(const AddLhMembersRequest &
 }
 
 /**
- * @summary Adds a workspace administrator, a workspace member, or a task flow developer in Data Management (DMS).
+ * @summary Invokes the AddLhMembers operation to add storage management administrators, workspace members, or node flow developers to a Data Management Service (DMS) data warehouse development project workspace.
  *
- * @description You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
- * Usage notes:
- * *   Before you call this operation to add a user as a task flow developer, make sure that you have added the user as a workspace member.
- * *   You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
- * *   For more information about workspace roles and permissions, see [Manage permissions on a workspace](https://help.aliyun.com/document_detail/410893.html).
+ * @description Before you begin: Your user role must be administrator, DBA, or storage management administrator.  
+ * Additional information:
+ * - Before adding a node flow developer, first add the user as a workspace member. 
+ * - This operation does not support transferring node flow owners. Invoke the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation to transfer the node flow owner of a project workspace.
+ * - For more information about role assignments in a data warehouse development project workspace, see [Project workspace permission system](https://help.aliyun.com/document_detail/410893.html).
  *
  * @param request AddLhMembersRequest
  * @return AddLhMembersResponse
@@ -395,7 +424,7 @@ AddLhMembersResponse Client::addLhMembers(const AddLhMembersRequest &request) {
 }
 
 /**
- * @summary Adds a routing algorithm to a logical table.
+ * @summary Adds a routing algorithm configuration to a logical table.
  *
  * @param request AddLogicTableRouteConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -438,7 +467,7 @@ AddLogicTableRouteConfigResponse Client::addLogicTableRouteConfigWithOptions(con
 }
 
 /**
- * @summary Adds a routing algorithm to a logical table.
+ * @summary Adds a routing algorithm configuration to a logical table.
  *
  * @param request AddLogicTableRouteConfigRequest
  * @return AddLogicTableRouteConfigResponse
@@ -449,7 +478,7 @@ AddLogicTableRouteConfigResponse Client::addLogicTableRouteConfig(const AddLogic
 }
 
 /**
- * @summary Add a table to an asset category.
+ * @summary Adds a table to an asset category.
  *
  * @param request AddTableToCategoryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -496,7 +525,7 @@ AddTableToCategoryResponse Client::addTableToCategoryWithOptions(const AddTableT
 }
 
 /**
- * @summary Add a table to an asset category.
+ * @summary Adds a table to an asset category.
  *
  * @param request AddTableToCategoryRequest
  * @return AddTableToCategoryResponse
@@ -507,11 +536,12 @@ AddTableToCategoryResponse Client::addTableToCategory(const AddTableToCategoryRe
 }
 
 /**
- * @summary Creates directed edges for the existing task nodes of a task flow.
+ * @summary Creates directed edges for existing nodes in a task flow.
  *
- * @description When you add directed edges for a task node, take note of the following limits:
- * 1. The endpoints of the specified edge exist in the Directed Acyclic Graph (DAG) of the task flow specified by DagId.
- * 2. After a backward edge is added, the DAG does not contain loops.
+ * @description ### Before you begin
+ * The edges to be added must meet the following requirements. Otherwise, the edges cannot be added:
+ * 1. The specified edge endpoints exist in the task flow DAG specified by DagId. 
+ * 2. After the directed edges are added, the DAG does not contain cycles.
  *
  * @param tmpReq AddTaskFlowEdgesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -556,11 +586,12 @@ AddTaskFlowEdgesResponse Client::addTaskFlowEdgesWithOptions(const AddTaskFlowEd
 }
 
 /**
- * @summary Creates directed edges for the existing task nodes of a task flow.
+ * @summary Creates directed edges for existing nodes in a task flow.
  *
- * @description When you add directed edges for a task node, take note of the following limits:
- * 1. The endpoints of the specified edge exist in the Directed Acyclic Graph (DAG) of the task flow specified by DagId.
- * 2. After a backward edge is added, the DAG does not contain loops.
+ * @description ### Before you begin
+ * The edges to be added must meet the following requirements. Otherwise, the edges cannot be added:
+ * 1. The specified edge endpoints exist in the task flow DAG specified by DagId. 
+ * 2. After the directed edges are added, the DAG does not contain cycles.
  *
  * @param request AddTaskFlowEdgesRequest
  * @return AddTaskFlowEdgesResponse
@@ -571,7 +602,11 @@ AddTaskFlowEdgesResponse Client::addTaskFlowEdges(const AddTaskFlowEdgesRequest 
 }
 
 /**
- * @summary 工作空间添加用户
+ * @summary Adds a user to a workspace.
+ *
+ * @description ## Before you begin
+ * * A virtual private cloud (VPC) is created.
+ * * You have logged on to the Data Management (DMS) console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and granted DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
  *
  * @param request AddWorkspaceUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -614,7 +649,11 @@ AddWorkspaceUserResponse Client::addWorkspaceUserWithOptions(const AddWorkspaceU
 }
 
 /**
- * @summary 工作空间添加用户
+ * @summary Adds a user to a workspace.
+ *
+ * @description ## Before you begin
+ * * A virtual private cloud (VPC) is created.
+ * * You have logged on to the Data Management (DMS) console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and granted DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
  *
  * @param request AddWorkspaceUserRequest
  * @return AddWorkspaceUserResponse
@@ -625,11 +664,11 @@ AddWorkspaceUserResponse Client::addWorkspaceUser(const AddWorkspaceUserRequest 
 }
 
 /**
- * @summary Analyzes the lineage (dependencies and influence) between tables and between fields in SQL statements.
+ * @summary Analyzes the lineage relationships, including dependencies and impacts, between tables and fields in SQL statements.
  *
- * @description The following conditions must be met before you call this API operation.
- * *   The database instance is of one of the following types: ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, and openGauss.
- * *   A database instance is managed in Security Collaboration mode. For more information about control modes, see [Control modes](https://help.aliyun.com/document_detail/151629.html).
+ * @description You must meet the following requirements before you can call this API operation:
+ * - The database is ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, or OpenGauss.
+ * - The control mode of the instance is Security Collaboration. For more information about control modes, see [Control modes](https://help.aliyun.com/document_detail/151629.html).
  *
  * @param request AnalyzeSQLLineageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -668,11 +707,11 @@ AnalyzeSQLLineageResponse Client::analyzeSQLLineageWithOptions(const AnalyzeSQLL
 }
 
 /**
- * @summary Analyzes the lineage (dependencies and influence) between tables and between fields in SQL statements.
+ * @summary Analyzes the lineage relationships, including dependencies and impacts, between tables and fields in SQL statements.
  *
- * @description The following conditions must be met before you call this API operation.
- * *   The database instance is of one of the following types: ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, and openGauss.
- * *   A database instance is managed in Security Collaboration mode. For more information about control modes, see [Control modes](https://help.aliyun.com/document_detail/151629.html).
+ * @description You must meet the following requirements before you can call this API operation:
+ * - The database is ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, or OpenGauss.
+ * - The control mode of the instance is Security Collaboration. For more information about control modes, see [Control modes](https://help.aliyun.com/document_detail/151629.html).
  *
  * @param request AnalyzeSQLLineageRequest
  * @return AnalyzeSQLLineageResponse
@@ -683,9 +722,9 @@ AnalyzeSQLLineageResponse Client::analyzeSQLLineage(const AnalyzeSQLLineageReque
 }
 
 /**
- * @summary Answers the syntax questions of the corresponding engine according to the specified database ID.
+ * @summary Answers syntax questions for the corresponding database engine based on a specified database ID.
  *
- * @description You can call this operation to answer the syntax questions of the corresponding engine according to the specified database ID.
+ * @description Answers syntax questions for the corresponding database engine based on a specified database ID.
  *
  * @param request AnswerSqlSyntaxByMetaAgentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -724,9 +763,9 @@ AnswerSqlSyntaxByMetaAgentResponse Client::answerSqlSyntaxByMetaAgentWithOptions
 }
 
 /**
- * @summary Answers the syntax questions of the corresponding engine according to the specified database ID.
+ * @summary Answers syntax questions for the corresponding database engine based on a specified database ID.
  *
- * @description You can call this operation to answer the syntax questions of the corresponding engine according to the specified database ID.
+ * @description Answers syntax questions for the corresponding database engine based on a specified database ID.
  *
  * @param request AnswerSqlSyntaxByMetaAgentRequest
  * @return AnswerSqlSyntaxByMetaAgentResponse
@@ -737,7 +776,7 @@ AnswerSqlSyntaxByMetaAgentResponse Client::answerSqlSyntaxByMetaAgent(const Answ
 }
 
 /**
- * @summary Reviews a ticket.
+ * @summary Approves a ticket.
  *
  * @param request ApproveOrderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -804,7 +843,7 @@ ApproveOrderResponse Client::approveOrderWithOptions(const ApproveOrderRequest &
 }
 
 /**
- * @summary Reviews a ticket.
+ * @summary Approves a ticket.
  *
  * @param request ApproveOrderRequest
  * @return ApproveOrderResponse
@@ -815,9 +854,254 @@ ApproveOrderResponse Client::approveOrder(const ApproveOrderRequest &request) {
 }
 
 /**
- * @summary Backfills data for a task flow.
+ * @summary Streams MetaAgent asset Q&A results over Server-Sent Events (SSE).
  *
- * @description During a data backfill, task flows are run in sequence based on their dates. You can specify whether task flows are run in chronological or reverse chronological order. After the data backfill is complete, you can specify a date or date range, and a node range to run task flows.
+ * @description Streams asset Q&A results over Server-Sent Events (SSE). If DbId is specified, the Q&A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&A is performed by using the tenant_answer_agent.
+ *
+ * @param request AssetAnswerSSERequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AssetAnswerSSEResponse
+ */
+FutureGenerator<AssetAnswerSSEResponse> Client::assetAnswerSSEWithSSE(const AssetAnswerSSERequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDbId()) {
+    query["DbId"] = request.getDbId();
+  }
+
+  if (!!request.hasModel()) {
+    query["Model"] = request.getModel();
+  }
+
+  if (!!request.hasQuery()) {
+    query["Query"] = request.getQuery();
+  }
+
+  if (!!request.hasQueryId()) {
+    query["QueryId"] = request.getQueryId();
+  }
+
+  if (!!request.hasSessionId()) {
+    query["SessionId"] = request.getSessionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "AssetAnswerSSE"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  FutureGenerator<SSEResponse> sseResp = callSSEApi(params, req, runtime);
+  for (SSEResponse resp : sseResp) {
+    if (!!resp.hasEvent() && !!resp.getEvent().hasData()) {
+      json data = json(json::parse(resp.getEvent().getData()));
+json       __retrun = json(json({
+        {"statusCode" , resp.getStatusCode()},
+        {"headers" , resp.getHeaders()},
+        {"id" , resp.getEvent().getId()},
+        {"event" , resp.getEvent().getEvent()},
+        {"body" , data}
+      })).get<AssetAnswerSSEResponse>();
+return Darabonba::FutureGenerator<json>(__retrun);
+    }
+
+  }
+}
+
+/**
+ * @summary Streams MetaAgent asset Q&A results over Server-Sent Events (SSE).
+ *
+ * @description Streams asset Q&A results over Server-Sent Events (SSE). If DbId is specified, the Q&A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&A is performed by using the tenant_answer_agent.
+ *
+ * @param request AssetAnswerSSERequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AssetAnswerSSEResponse
+ */
+AssetAnswerSSEResponse Client::assetAnswerSSEWithOptions(const AssetAnswerSSERequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDbId()) {
+    query["DbId"] = request.getDbId();
+  }
+
+  if (!!request.hasModel()) {
+    query["Model"] = request.getModel();
+  }
+
+  if (!!request.hasQuery()) {
+    query["Query"] = request.getQuery();
+  }
+
+  if (!!request.hasQueryId()) {
+    query["QueryId"] = request.getQueryId();
+  }
+
+  if (!!request.hasSessionId()) {
+    query["SessionId"] = request.getSessionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "AssetAnswerSSE"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AssetAnswerSSEResponse>();
+}
+
+/**
+ * @summary Streams MetaAgent asset Q&A results over Server-Sent Events (SSE).
+ *
+ * @description Streams asset Q&A results over Server-Sent Events (SSE). If DbId is specified, the Q&A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&A is performed by using the tenant_answer_agent.
+ *
+ * @param request AssetAnswerSSERequest
+ * @return AssetAnswerSSEResponse
+ */
+AssetAnswerSSEResponse Client::assetAnswerSSE(const AssetAnswerSSERequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return assetAnswerSSEWithOptions(request, runtime);
+}
+
+/**
+ * @summary Submits an asynchronous task to export all inventory table assets.
+ *
+ * @description Submits an asynchronous export task with the same filter conditions as SearchInventoryAsset or ExportInventoryAsset. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a presigned downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single request.
+ *
+ * @param request AsyncExportInventoryAssetRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AsyncExportInventoryAssetResponse
+ */
+AsyncExportInventoryAssetResponse Client::asyncExportInventoryAssetWithOptions(const AsyncExportInventoryAssetRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasJobId()) {
+    query["JobId"] = request.getJobId();
+  }
+
+  if (!!request.hasQuery()) {
+    query["Query"] = request.getQuery();
+  }
+
+  if (!!request.hasSortBy()) {
+    query["SortBy"] = request.getSortBy();
+  }
+
+  if (!!request.hasSortOrder()) {
+    query["SortOrder"] = request.getSortOrder();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "AsyncExportInventoryAsset"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AsyncExportInventoryAssetResponse>();
+}
+
+/**
+ * @summary Submits an asynchronous task to export all inventory table assets.
+ *
+ * @description Submits an asynchronous export task with the same filter conditions as SearchInventoryAsset or ExportInventoryAsset. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a presigned downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single request.
+ *
+ * @param request AsyncExportInventoryAssetRequest
+ * @return AsyncExportInventoryAssetResponse
+ */
+AsyncExportInventoryAssetResponse Client::asyncExportInventoryAsset(const AsyncExportInventoryAssetRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return asyncExportInventoryAssetWithOptions(request, runtime);
+}
+
+/**
+ * @summary Asynchronously commits the full export task for inventory knowledge.
+ *
+ * @description Submits an asynchronous export task with the same filter conditions as SearchInventoryKnowledge or ExportInventoryKnowledge. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, you can poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a pre-signed downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single task.
+ *
+ * @param request AsyncExportInventoryKnowledgeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AsyncExportInventoryKnowledgeResponse
+ */
+AsyncExportInventoryKnowledgeResponse Client::asyncExportInventoryKnowledgeWithOptions(const AsyncExportInventoryKnowledgeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasJobId()) {
+    query["JobId"] = request.getJobId();
+  }
+
+  if (!!request.hasQuery()) {
+    query["Query"] = request.getQuery();
+  }
+
+  if (!!request.hasShowType()) {
+    query["ShowType"] = request.getShowType();
+  }
+
+  if (!!request.hasSortBy()) {
+    query["SortBy"] = request.getSortBy();
+  }
+
+  if (!!request.hasSortOrder()) {
+    query["SortOrder"] = request.getSortOrder();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "AsyncExportInventoryKnowledge"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AsyncExportInventoryKnowledgeResponse>();
+}
+
+/**
+ * @summary Asynchronously commits the full export task for inventory knowledge.
+ *
+ * @description Submits an asynchronous export task with the same filter conditions as SearchInventoryKnowledge or ExportInventoryKnowledge. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, you can poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a pre-signed downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single task.
+ *
+ * @param request AsyncExportInventoryKnowledgeRequest
+ * @return AsyncExportInventoryKnowledgeResponse
+ */
+AsyncExportInventoryKnowledgeResponse Client::asyncExportInventoryKnowledge(const AsyncExportInventoryKnowledgeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return asyncExportInventoryKnowledgeWithOptions(request, runtime);
+}
+
+/**
+ * @summary Calls the BackFill operation to backfill data for a task flow.
+ *
+ * @description During data backfill, the task flow performs sequential execution by date. You can specify ascending or descending order by date to execute. After the data backfill is complete, you can specify a date or date range and a node range to run the task flow.
  *
  * @param tmpReq BackFillRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -898,9 +1182,9 @@ BackFillResponse Client::backFillWithOptions(const BackFillRequest &tmpReq, cons
 }
 
 /**
- * @summary Backfills data for a task flow.
+ * @summary Calls the BackFill operation to backfill data for a task flow.
  *
- * @description During a data backfill, task flows are run in sequence based on their dates. You can specify whether task flows are run in chronological or reverse chronological order. After the data backfill is complete, you can specify a date or date range, and a node range to run task flows.
+ * @description During data backfill, the task flow performs sequential execution by date. You can specify ascending or descending order by date to execute. After the data backfill is complete, you can specify a date or date range and a node range to run the task flow.
  *
  * @param request BackFillRequest
  * @return BackFillResponse
@@ -911,7 +1195,7 @@ BackFillResponse Client::backFill(const BackFillRequest &request) {
 }
 
 /**
- * @summary Creates multiple partitions for a table in a data lakehouse at a time.
+ * @summary Creates multiple partitions for a data lakehouse table.
  *
  * @param tmpReq BatchCreateDataLakePartitionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -982,7 +1266,7 @@ BatchCreateDataLakePartitionsResponse Client::batchCreateDataLakePartitionsWithO
 }
 
 /**
- * @summary Creates multiple partitions for a table in a data lakehouse at a time.
+ * @summary Creates multiple partitions for a data lakehouse table.
  *
  * @param request BatchCreateDataLakePartitionsRequest
  * @return BatchCreateDataLakePartitionsResponse
@@ -993,7 +1277,7 @@ BatchCreateDataLakePartitionsResponse Client::batchCreateDataLakePartitions(cons
 }
 
 /**
- * @summary Deletes multiple partitions of a table in a data lakehouse at a time.
+ * @summary Deletes partitions of a lakehouse table in batches.
  *
  * @param request BatchDeleteDataLakePartitionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1052,7 +1336,7 @@ BatchDeleteDataLakePartitionsResponse Client::batchDeleteDataLakePartitionsWithO
 }
 
 /**
- * @summary Deletes multiple partitions of a table in a data lakehouse at a time.
+ * @summary Deletes partitions of a lakehouse table in batches.
  *
  * @param request BatchDeleteDataLakePartitionsRequest
  * @return BatchDeleteDataLakePartitionsResponse
@@ -1063,7 +1347,7 @@ BatchDeleteDataLakePartitionsResponse Client::batchDeleteDataLakePartitions(cons
 }
 
 /**
- * @summary Updates multiple partitions of a table in a data lakehouse at a time.
+ * @summary Updates the partition information of a lakehouse table in batches.
  *
  * @param tmpReq BatchUpdateDataLakePartitionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1126,7 +1410,7 @@ BatchUpdateDataLakePartitionsResponse Client::batchUpdateDataLakePartitionsWithO
 }
 
 /**
- * @summary Updates multiple partitions of a table in a data lakehouse at a time.
+ * @summary Updates the partition information of a lakehouse table in batches.
  *
  * @param request BatchUpdateDataLakePartitionsRequest
  * @return BatchUpdateDataLakePartitionsResponse
@@ -1137,7 +1421,7 @@ BatchUpdateDataLakePartitionsResponse Client::batchUpdateDataLakePartitions(cons
 }
 
 /**
- * @summary Purchases a pay-as-you-go Data Management (DMS) resource.
+ * @summary Purchases a pay-as-you-go Data Management (DMS) product.
  *
  * @param request BuyPayAsYouGoOrderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1180,7 +1464,7 @@ BuyPayAsYouGoOrderResponse Client::buyPayAsYouGoOrderWithOptions(const BuyPayAsY
 }
 
 /**
- * @summary Purchases a pay-as-you-go Data Management (DMS) resource.
+ * @summary Purchases a pay-as-you-go Data Management (DMS) product.
  *
  * @param request BuyPayAsYouGoOrderRequest
  * @return BuyPayAsYouGoOrderResponse
@@ -1191,7 +1475,9 @@ BuyPayAsYouGoOrderResponse Client::buyPayAsYouGoOrder(const BuyPayAsYouGoOrderRe
 }
 
 /**
- * @summary Adjusts the sensitivity level of fields.
+ * @summary Modifies the sensitivity level of a column.
+ *
+ * @description **[Deprecated]** ChangeColumnSecLevel is deprecated. Call the [ChangeColumnSecurityLevel](https://help.aliyun.com/document_detail/2536099.html) operation to modify the sensitivity level of a column.
  *
  * @param request ChangeColumnSecLevelRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1246,7 +1532,9 @@ ChangeColumnSecLevelResponse Client::changeColumnSecLevelWithOptions(const Chang
 }
 
 /**
- * @summary Adjusts the sensitivity level of fields.
+ * @summary Modifies the sensitivity level of a column.
+ *
+ * @description **[Deprecated]** ChangeColumnSecLevel is deprecated. Call the [ChangeColumnSecurityLevel](https://help.aliyun.com/document_detail/2536099.html) operation to modify the sensitivity level of a column.
  *
  * @param request ChangeColumnSecLevelRequest
  * @return ChangeColumnSecLevelResponse
@@ -1323,11 +1611,11 @@ ChangeColumnSecurityLevelResponse Client::changeColumnSecurityLevel(const Change
 }
 
 /**
- * @summary Transfers the ownership of a task flow in a workspace of Data Management (DMS).
+ * @summary Transfers the owner of a task flow in a DMS data warehouse development workspace.
  *
- * @description Usage notes:
- * *   If you call this operation to transfer the ownership of a published task flow, the ownership transfer does not take effect.
- * *   You can call the [ReDeployLhDagVersion](https://help.aliyun.com/document_detail/424712.html) operation to redeploy a published version of a task flow.
+ * @description Additional information:
+ * - After the task flow owner is transferred, the owner of the published task flow remains unchanged.
+ * - You can call the [ReDeployLhDagVersion](https://help.aliyun.com/document_detail/424712.html) operation to redeploy a historical version of the task flow.
  *
  * @param request ChangeLhDagOwnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1366,11 +1654,11 @@ ChangeLhDagOwnerResponse Client::changeLhDagOwnerWithOptions(const ChangeLhDagOw
 }
 
 /**
- * @summary Transfers the ownership of a task flow in a workspace of Data Management (DMS).
+ * @summary Transfers the owner of a task flow in a DMS data warehouse development workspace.
  *
- * @description Usage notes:
- * *   If you call this operation to transfer the ownership of a published task flow, the ownership transfer does not take effect.
- * *   You can call the [ReDeployLhDagVersion](https://help.aliyun.com/document_detail/424712.html) operation to redeploy a published version of a task flow.
+ * @description Additional information:
+ * - After the task flow owner is transferred, the owner of the published task flow remains unchanged.
+ * - You can call the [ReDeployLhDagVersion](https://help.aliyun.com/document_detail/424712.html) operation to redeploy a historical version of the task flow.
  *
  * @param request ChangeLhDagOwnerRequest
  * @return ChangeLhDagOwnerResponse
@@ -1381,540 +1669,7 @@ ChangeLhDagOwnerResponse Client::changeLhDagOwner(const ChangeLhDagOwnerRequest 
 }
 
 /**
- * @summary Chat API with DMS Data Masking capabilities.
- *
- * @description Chat API with DMS Data Masking capabilities.
- *
- * @param tmpReq ChatWithDesensitizeRequest
- * @param runtime runtime options for this request RuntimeOptions
- * @return ChatWithDesensitizeResponse
- */
-ChatWithDesensitizeResponse Client::chatWithDesensitizeWithOptions(const ChatWithDesensitizeRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
-  tmpReq.validate();
-  ChatWithDesensitizeShrinkRequest request = ChatWithDesensitizeShrinkRequest();
-  Utils::Utils::convert(tmpReq, request);
-  if (!!tmpReq.hasMessages()) {
-    request.setMessagesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getMessages(), "Messages", "json"));
-  }
-
-  if (!!tmpReq.hasModalitiesList()) {
-    request.setModalitiesListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getModalitiesList(), "ModalitiesList", "json"));
-  }
-
-  if (!!tmpReq.hasSearchOptions()) {
-    request.setSearchOptionsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSearchOptions(), "SearchOptions", "json"));
-  }
-
-  if (!!tmpReq.hasStop()) {
-    request.setStopShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getStop(), "Stop", "json"));
-  }
-
-  json query = {};
-  if (!!request.hasAudioJson()) {
-    query["AudioJson"] = request.getAudioJson();
-  }
-
-  if (!!request.hasDesensitizationRule()) {
-    query["DesensitizationRule"] = request.getDesensitizationRule();
-  }
-
-  if (!!request.hasEnableCodeInterpreter()) {
-    query["EnableCodeInterpreter"] = request.getEnableCodeInterpreter();
-  }
-
-  if (!!request.hasEnableSearch()) {
-    query["EnableSearch"] = request.getEnableSearch();
-  }
-
-  if (!!request.hasEnableThinking()) {
-    query["EnableThinking"] = request.getEnableThinking();
-  }
-
-  if (!!request.hasInstanceId()) {
-    query["InstanceId"] = request.getInstanceId();
-  }
-
-  if (!!request.hasLogprobs()) {
-    query["Logprobs"] = request.getLogprobs();
-  }
-
-  if (!!request.hasMaxTokens()) {
-    query["MaxTokens"] = request.getMaxTokens();
-  }
-
-  if (!!request.hasModalitiesListShrink()) {
-    query["ModalitiesList"] = request.getModalitiesListShrink();
-  }
-
-  if (!!request.hasModel()) {
-    query["Model"] = request.getModel();
-  }
-
-  if (!!request.hasNeedDesensitization()) {
-    query["NeedDesensitization"] = request.getNeedDesensitization();
-  }
-
-  if (!!request.hasPresencePenalty()) {
-    query["PresencePenalty"] = request.getPresencePenalty();
-  }
-
-  if (!!request.hasResponseFormat()) {
-    query["ResponseFormat"] = request.getResponseFormat();
-  }
-
-  if (!!request.hasSearchOptionsShrink()) {
-    query["SearchOptions"] = request.getSearchOptionsShrink();
-  }
-
-  if (!!request.hasSeed()) {
-    query["Seed"] = request.getSeed();
-  }
-
-  if (!!request.hasStopShrink()) {
-    query["Stop"] = request.getStopShrink();
-  }
-
-  if (!!request.hasTemperature()) {
-    query["Temperature"] = request.getTemperature();
-  }
-
-  if (!!request.hasThinkingBudget()) {
-    query["ThinkingBudget"] = request.getThinkingBudget();
-  }
-
-  if (!!request.hasTopK()) {
-    query["TopK"] = request.getTopK();
-  }
-
-  if (!!request.hasTopLogprobs()) {
-    query["TopLogprobs"] = request.getTopLogprobs();
-  }
-
-  if (!!request.hasTopP()) {
-    query["TopP"] = request.getTopP();
-  }
-
-  if (!!request.hasVlHighResolutionImages()) {
-    query["VlHighResolutionImages"] = request.getVlHighResolutionImages();
-  }
-
-  if (!!request.hasXDashScopeDataInspection()) {
-    query["XDashScopeDataInspection"] = request.getXDashScopeDataInspection();
-  }
-
-  json body = {};
-  if (!!request.hasMessagesShrink()) {
-    body["Messages"] = request.getMessagesShrink();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)},
-    {"body" , Utils::Utils::parseToMap(body)}
-  }));
-  Params params = Params(json({
-    {"action" , "ChatWithDesensitize"},
-    {"version" , "2018-11-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , "/"},
-    {"method" , "POST"},
-    {"authType" , "AK"},
-    {"style" , "RPC"},
-    {"reqBodyType" , "formData"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<ChatWithDesensitizeResponse>();
-}
-
-/**
- * @summary Chat API with DMS Data Masking capabilities.
- *
- * @description Chat API with DMS Data Masking capabilities.
- *
- * @param request ChatWithDesensitizeRequest
- * @return ChatWithDesensitizeResponse
- */
-ChatWithDesensitizeResponse Client::chatWithDesensitize(const ChatWithDesensitizeRequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  return chatWithDesensitizeWithOptions(request, runtime);
-}
-
-/**
- * @summary Chat SSE API with DMS Data Masking capability.
- *
- * @description Chat SSE API with DMS Data Masking capability.
- *
- * @param tmpReq ChatWithDesensitizeSSERequest
- * @param runtime runtime options for this request RuntimeOptions
- * @return ChatWithDesensitizeSSEResponse
- */
-FutureGenerator<ChatWithDesensitizeSSEResponse> Client::chatWithDesensitizeSSEWithSSE(const ChatWithDesensitizeSSERequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
-  tmpReq.validate();
-  ChatWithDesensitizeSSEShrinkRequest request = ChatWithDesensitizeSSEShrinkRequest();
-  Utils::Utils::convert(tmpReq, request);
-  if (!!tmpReq.hasMessages()) {
-    request.setMessagesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getMessages(), "Messages", "json"));
-  }
-
-  if (!!tmpReq.hasModalitiesList()) {
-    request.setModalitiesListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getModalitiesList(), "ModalitiesList", "json"));
-  }
-
-  if (!!tmpReq.hasSearchOptions()) {
-    request.setSearchOptionsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSearchOptions(), "SearchOptions", "json"));
-  }
-
-  if (!!tmpReq.hasStop()) {
-    request.setStopShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getStop(), "Stop", "json"));
-  }
-
-  json query = {};
-  if (!!request.hasAudioJson()) {
-    query["AudioJson"] = request.getAudioJson();
-  }
-
-  if (!!request.hasDesensitizationRule()) {
-    query["DesensitizationRule"] = request.getDesensitizationRule();
-  }
-
-  if (!!request.hasDimensions()) {
-    query["Dimensions"] = request.getDimensions();
-  }
-
-  if (!!request.hasEnableCodeInterpreter()) {
-    query["EnableCodeInterpreter"] = request.getEnableCodeInterpreter();
-  }
-
-  if (!!request.hasEnableSearch()) {
-    query["EnableSearch"] = request.getEnableSearch();
-  }
-
-  if (!!request.hasEnableThinking()) {
-    query["EnableThinking"] = request.getEnableThinking();
-  }
-
-  if (!!request.hasIncludeUsage()) {
-    query["IncludeUsage"] = request.getIncludeUsage();
-  }
-
-  if (!!request.hasInput()) {
-    query["Input"] = request.getInput();
-  }
-
-  if (!!request.hasInstanceId()) {
-    query["InstanceId"] = request.getInstanceId();
-  }
-
-  if (!!request.hasLogprobs()) {
-    query["Logprobs"] = request.getLogprobs();
-  }
-
-  if (!!request.hasMaxTokens()) {
-    query["MaxTokens"] = request.getMaxTokens();
-  }
-
-  if (!!request.hasModalitiesListShrink()) {
-    query["ModalitiesList"] = request.getModalitiesListShrink();
-  }
-
-  if (!!request.hasModel()) {
-    query["Model"] = request.getModel();
-  }
-
-  if (!!request.hasNeedDesensitization()) {
-    query["NeedDesensitization"] = request.getNeedDesensitization();
-  }
-
-  if (!!request.hasParameters()) {
-    query["Parameters"] = request.getParameters();
-  }
-
-  if (!!request.hasPresencePenalty()) {
-    query["PresencePenalty"] = request.getPresencePenalty();
-  }
-
-  if (!!request.hasResponseFormat()) {
-    query["ResponseFormat"] = request.getResponseFormat();
-  }
-
-  if (!!request.hasSearchOptionsShrink()) {
-    query["SearchOptions"] = request.getSearchOptionsShrink();
-  }
-
-  if (!!request.hasSeed()) {
-    query["Seed"] = request.getSeed();
-  }
-
-  if (!!request.hasStopShrink()) {
-    query["Stop"] = request.getStopShrink();
-  }
-
-  if (!!request.hasStream()) {
-    query["Stream"] = request.getStream();
-  }
-
-  if (!!request.hasTemperature()) {
-    query["Temperature"] = request.getTemperature();
-  }
-
-  if (!!request.hasThinkingBudget()) {
-    query["ThinkingBudget"] = request.getThinkingBudget();
-  }
-
-  if (!!request.hasToolChoice()) {
-    query["ToolChoice"] = request.getToolChoice();
-  }
-
-  if (!!request.hasTools()) {
-    query["Tools"] = request.getTools();
-  }
-
-  if (!!request.hasTopK()) {
-    query["TopK"] = request.getTopK();
-  }
-
-  if (!!request.hasTopLogprobs()) {
-    query["TopLogprobs"] = request.getTopLogprobs();
-  }
-
-  if (!!request.hasTopP()) {
-    query["TopP"] = request.getTopP();
-  }
-
-  if (!!request.hasVlHighResolutionImages()) {
-    query["VlHighResolutionImages"] = request.getVlHighResolutionImages();
-  }
-
-  if (!!request.hasXDashScopeDataInspection()) {
-    query["XDashScopeDataInspection"] = request.getXDashScopeDataInspection();
-  }
-
-  json body = {};
-  if (!!request.hasMessagesShrink()) {
-    body["Messages"] = request.getMessagesShrink();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)},
-    {"body" , Utils::Utils::parseToMap(body)}
-  }));
-  Params params = Params(json({
-    {"action" , "ChatWithDesensitizeSSE"},
-    {"version" , "2018-11-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , "/"},
-    {"method" , "POST"},
-    {"authType" , "AK"},
-    {"style" , "RPC"},
-    {"reqBodyType" , "formData"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  FutureGenerator<SSEResponse> sseResp = callSSEApi(params, req, runtime);
-  for (SSEResponse resp : sseResp) {
-    if (!!resp.hasEvent() && !!resp.getEvent().hasData()) {
-      json data = json(json::parse(resp.getEvent().getData()));
-json       __retrun = json(json({
-        {"statusCode" , resp.getStatusCode()},
-        {"headers" , resp.getHeaders()},
-        {"id" , resp.getEvent().getId()},
-        {"event" , resp.getEvent().getEvent()},
-        {"body" , data}
-      })).get<ChatWithDesensitizeSSEResponse>();
-return Darabonba::FutureGenerator<json>(__retrun);
-    }
-
-  }
-}
-
-/**
- * @summary Chat SSE API with DMS Data Masking capability.
- *
- * @description Chat SSE API with DMS Data Masking capability.
- *
- * @param tmpReq ChatWithDesensitizeSSERequest
- * @param runtime runtime options for this request RuntimeOptions
- * @return ChatWithDesensitizeSSEResponse
- */
-ChatWithDesensitizeSSEResponse Client::chatWithDesensitizeSSEWithOptions(const ChatWithDesensitizeSSERequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
-  tmpReq.validate();
-  ChatWithDesensitizeSSEShrinkRequest request = ChatWithDesensitizeSSEShrinkRequest();
-  Utils::Utils::convert(tmpReq, request);
-  if (!!tmpReq.hasMessages()) {
-    request.setMessagesShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getMessages(), "Messages", "json"));
-  }
-
-  if (!!tmpReq.hasModalitiesList()) {
-    request.setModalitiesListShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getModalitiesList(), "ModalitiesList", "json"));
-  }
-
-  if (!!tmpReq.hasSearchOptions()) {
-    request.setSearchOptionsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getSearchOptions(), "SearchOptions", "json"));
-  }
-
-  if (!!tmpReq.hasStop()) {
-    request.setStopShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getStop(), "Stop", "json"));
-  }
-
-  json query = {};
-  if (!!request.hasAudioJson()) {
-    query["AudioJson"] = request.getAudioJson();
-  }
-
-  if (!!request.hasDesensitizationRule()) {
-    query["DesensitizationRule"] = request.getDesensitizationRule();
-  }
-
-  if (!!request.hasDimensions()) {
-    query["Dimensions"] = request.getDimensions();
-  }
-
-  if (!!request.hasEnableCodeInterpreter()) {
-    query["EnableCodeInterpreter"] = request.getEnableCodeInterpreter();
-  }
-
-  if (!!request.hasEnableSearch()) {
-    query["EnableSearch"] = request.getEnableSearch();
-  }
-
-  if (!!request.hasEnableThinking()) {
-    query["EnableThinking"] = request.getEnableThinking();
-  }
-
-  if (!!request.hasIncludeUsage()) {
-    query["IncludeUsage"] = request.getIncludeUsage();
-  }
-
-  if (!!request.hasInput()) {
-    query["Input"] = request.getInput();
-  }
-
-  if (!!request.hasInstanceId()) {
-    query["InstanceId"] = request.getInstanceId();
-  }
-
-  if (!!request.hasLogprobs()) {
-    query["Logprobs"] = request.getLogprobs();
-  }
-
-  if (!!request.hasMaxTokens()) {
-    query["MaxTokens"] = request.getMaxTokens();
-  }
-
-  if (!!request.hasModalitiesListShrink()) {
-    query["ModalitiesList"] = request.getModalitiesListShrink();
-  }
-
-  if (!!request.hasModel()) {
-    query["Model"] = request.getModel();
-  }
-
-  if (!!request.hasNeedDesensitization()) {
-    query["NeedDesensitization"] = request.getNeedDesensitization();
-  }
-
-  if (!!request.hasParameters()) {
-    query["Parameters"] = request.getParameters();
-  }
-
-  if (!!request.hasPresencePenalty()) {
-    query["PresencePenalty"] = request.getPresencePenalty();
-  }
-
-  if (!!request.hasResponseFormat()) {
-    query["ResponseFormat"] = request.getResponseFormat();
-  }
-
-  if (!!request.hasSearchOptionsShrink()) {
-    query["SearchOptions"] = request.getSearchOptionsShrink();
-  }
-
-  if (!!request.hasSeed()) {
-    query["Seed"] = request.getSeed();
-  }
-
-  if (!!request.hasStopShrink()) {
-    query["Stop"] = request.getStopShrink();
-  }
-
-  if (!!request.hasStream()) {
-    query["Stream"] = request.getStream();
-  }
-
-  if (!!request.hasTemperature()) {
-    query["Temperature"] = request.getTemperature();
-  }
-
-  if (!!request.hasThinkingBudget()) {
-    query["ThinkingBudget"] = request.getThinkingBudget();
-  }
-
-  if (!!request.hasToolChoice()) {
-    query["ToolChoice"] = request.getToolChoice();
-  }
-
-  if (!!request.hasTools()) {
-    query["Tools"] = request.getTools();
-  }
-
-  if (!!request.hasTopK()) {
-    query["TopK"] = request.getTopK();
-  }
-
-  if (!!request.hasTopLogprobs()) {
-    query["TopLogprobs"] = request.getTopLogprobs();
-  }
-
-  if (!!request.hasTopP()) {
-    query["TopP"] = request.getTopP();
-  }
-
-  if (!!request.hasVlHighResolutionImages()) {
-    query["VlHighResolutionImages"] = request.getVlHighResolutionImages();
-  }
-
-  if (!!request.hasXDashScopeDataInspection()) {
-    query["XDashScopeDataInspection"] = request.getXDashScopeDataInspection();
-  }
-
-  json body = {};
-  if (!!request.hasMessagesShrink()) {
-    body["Messages"] = request.getMessagesShrink();
-  }
-
-  OpenApiRequest req = OpenApiRequest(json({
-    {"query" , Utils::Utils::query(query)},
-    {"body" , Utils::Utils::parseToMap(body)}
-  }));
-  Params params = Params(json({
-    {"action" , "ChatWithDesensitizeSSE"},
-    {"version" , "2018-11-01"},
-    {"protocol" , "HTTPS"},
-    {"pathname" , "/"},
-    {"method" , "POST"},
-    {"authType" , "AK"},
-    {"style" , "RPC"},
-    {"reqBodyType" , "formData"},
-    {"bodyType" , "json"}
-  }).get<map<string, string>>());
-  return json(callApi(params, req, runtime)).get<ChatWithDesensitizeSSEResponse>();
-}
-
-/**
- * @summary Chat SSE API with DMS Data Masking capability.
- *
- * @description Chat SSE API with DMS Data Masking capability.
- *
- * @param request ChatWithDesensitizeSSERequest
- * @return ChatWithDesensitizeSSEResponse
- */
-ChatWithDesensitizeSSEResponse Client::chatWithDesensitizeSSE(const ChatWithDesensitizeSSERequest &request) {
-  Darabonba::RuntimeOptions runtime = RuntimeOptions();
-  return chatWithDesensitizeSSEWithOptions(request, runtime);
-}
-
-/**
- * @summary Batch verify table permissions.
- *
- * @description Verify the permissions on multiple tables at a time.
+ * @summary Checks the permissions of data tables in batches.
  *
  * @param tmpReq CheckBatchTableAccessPermissionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1967,9 +1722,7 @@ CheckBatchTableAccessPermissionResponse Client::checkBatchTableAccessPermissionW
 }
 
 /**
- * @summary Batch verify table permissions.
- *
- * @description Verify the permissions on multiple tables at a time.
+ * @summary Checks the permissions of data tables in batches.
  *
  * @param request CheckBatchTableAccessPermissionRequest
  * @return CheckBatchTableAccessPermissionResponse
@@ -1980,9 +1733,9 @@ CheckBatchTableAccessPermissionResponse Client::checkBatchTableAccessPermission(
 }
 
 /**
- * @summary 查询资产盘点任务的执行状态与进度信息
+ * @summary Queries the execution status and progress information of an asset inventory task.
  *
- * @description 查询资产盘点任务的执行状态与进度信息，包含子任务列表、进度百分比、知识统计等
+ * @description Queries the execution status and progress information of an asset inventory task, including the subtask list, progress percentage, and knowledge statistics.
  *
  * @param request CheckInventoryJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2013,9 +1766,9 @@ CheckInventoryJobResponse Client::checkInventoryJobWithOptions(const CheckInvent
 }
 
 /**
- * @summary 查询资产盘点任务的执行状态与进度信息
+ * @summary Queries the execution status and progress information of an asset inventory task.
  *
- * @description 查询资产盘点任务的执行状态与进度信息，包含子任务列表、进度百分比、知识统计等
+ * @description Queries the execution status and progress information of an asset inventory task, including the subtask list, progress percentage, and knowledge statistics.
  *
  * @param request CheckInventoryJobRequest
  * @return CheckInventoryJobResponse
@@ -2023,6 +1776,106 @@ CheckInventoryJobResponse Client::checkInventoryJobWithOptions(const CheckInvent
 CheckInventoryJobResponse Client::checkInventoryJob(const CheckInventoryJobRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return checkInventoryJobWithOptions(request, runtime);
+}
+
+/**
+ * @summary Clears all tables mounted under a specified level-1 business category.
+ *
+ * @description Clears all tables mounted under a specified business category while keeping the category structure unchanged. The category level is not limited (L1 to L4 are all supported). The operation recursively covers all descendant categories with the specified category as the root. It only unmounts the tables from the categories and does not delete any categories. If DryRun is set to true, the operation only returns the statistics of affected items without actually clearing them.
+ *
+ * @param request ClearCategoryMountedTablesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ClearCategoryMountedTablesResponse
+ */
+ClearCategoryMountedTablesResponse Client::clearCategoryMountedTablesWithOptions(const ClearCategoryMountedTablesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCategoryId()) {
+    query["CategoryId"] = request.getCategoryId();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ClearCategoryMountedTables"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ClearCategoryMountedTablesResponse>();
+}
+
+/**
+ * @summary Clears all tables mounted under a specified level-1 business category.
+ *
+ * @description Clears all tables mounted under a specified business category while keeping the category structure unchanged. The category level is not limited (L1 to L4 are all supported). The operation recursively covers all descendant categories with the specified category as the root. It only unmounts the tables from the categories and does not delete any categories. If DryRun is set to true, the operation only returns the statistics of affected items without actually clearing them.
+ *
+ * @param request ClearCategoryMountedTablesRequest
+ * @return ClearCategoryMountedTablesResponse
+ */
+ClearCategoryMountedTablesResponse Client::clearCategoryMountedTables(const ClearCategoryMountedTablesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return clearCategoryMountedTablesWithOptions(request, runtime);
+}
+
+/**
+ * @summary Clones a security rule set.
+ *
+ * @param request CloneStandardGroupRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CloneStandardGroupResponse
+ */
+CloneStandardGroupResponse Client::cloneStandardGroupWithOptions(const CloneStandardGroupRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasGroupName()) {
+    query["GroupName"] = request.getGroupName();
+  }
+
+  if (!!request.hasSourceGroupId()) {
+    query["SourceGroupId"] = request.getSourceGroupId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CloneStandardGroup"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CloneStandardGroupResponse>();
+}
+
+/**
+ * @summary Clones a security rule set.
+ *
+ * @param request CloneStandardGroupRequest
+ * @return CloneStandardGroupResponse
+ */
+CloneStandardGroupResponse Client::cloneStandardGroup(const CloneStandardGroupRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return cloneStandardGroupWithOptions(request, runtime);
 }
 
 /**
@@ -2076,9 +1929,9 @@ CloseOrderResponse Client::closeOrder(const CloseOrderRequest &request) {
 }
 
 /**
- * @summary 确认盘点任务中的单条知识，将其标记为已认证
+ * @summary Confirms a single knowledge entry in an inventory task and marks it as certified.
  *
- * @description 确认盘点任务中的单条知识，将其标记为已认证状态（解锁级别）
+ * @description Confirms a single knowledge entry in an inventory task and marks it as certified (unlocked level).
  *
  * @param request ConfirmInventoryKnowledgeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2117,9 +1970,9 @@ ConfirmInventoryKnowledgeResponse Client::confirmInventoryKnowledgeWithOptions(c
 }
 
 /**
- * @summary 确认盘点任务中的单条知识，将其标记为已认证
+ * @summary Confirms a single knowledge entry in an inventory task and marks it as certified.
  *
- * @description 确认盘点任务中的单条知识，将其标记为已认证状态（解锁级别）
+ * @description Confirms a single knowledge entry in an inventory task and marks it as certified (unlocked level).
  *
  * @param request ConfirmInventoryKnowledgeRequest
  * @return ConfirmInventoryKnowledgeResponse
@@ -2452,10 +2305,10 @@ CreateDataCorrectOrderResponse Client::createDataCorrectOrder(const CreateDataCo
 }
 
 /**
- * @summary Creates a ticket for clearing historical data.
+ * @summary Create a Historical Data Cleanup ticket.
  *
- * @description For more information about the historical data cleaning, see [Clear historical data](https://help.aliyun.com/document_detail/162507.html).
- * This operation can be used only for MySQL databases.
+ * @description This API currently supports only MySQL instances under Security Collaboration control mode.
+ * For more information about this feature, see [Historical Data Cleanup](https://help.aliyun.com/document_detail/162507.html).
  *
  * @param tmpReq CreateDataCronClearOrderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2512,10 +2365,10 @@ CreateDataCronClearOrderResponse Client::createDataCronClearOrderWithOptions(con
 }
 
 /**
- * @summary Creates a ticket for clearing historical data.
+ * @summary Create a Historical Data Cleanup ticket.
  *
- * @description For more information about the historical data cleaning, see [Clear historical data](https://help.aliyun.com/document_detail/162507.html).
- * This operation can be used only for MySQL databases.
+ * @description This API currently supports only MySQL instances under Security Collaboration control mode.
+ * For more information about this feature, see [Historical Data Cleanup](https://help.aliyun.com/document_detail/162507.html).
  *
  * @param request CreateDataCronClearOrderRequest
  * @return CreateDataCronClearOrderResponse
@@ -2527,6 +2380,8 @@ CreateDataCronClearOrderResponse Client::createDataCronClearOrder(const CreateDa
 
 /**
  * @summary Creates a ticket to export an SQL result set.
+ *
+ * @description Only database instances in the Security Collaboration management mode can call this API.
  *
  * @param tmpReq CreateDataExportOrderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2593,6 +2448,8 @@ CreateDataExportOrderResponse Client::createDataExportOrderWithOptions(const Cre
 /**
  * @summary Creates a ticket to export an SQL result set.
  *
+ * @description Only database instances in the Security Collaboration management mode can call this API.
+ *
  * @param request CreateDataExportOrderRequest
  * @return CreateDataExportOrderResponse
  */
@@ -2602,9 +2459,10 @@ CreateDataExportOrderResponse Client::createDataExportOrder(const CreateDataExpo
 }
 
 /**
- * @summary Creates a ticket for importing data to Data Management (DMS).
+ * @summary Creates a data import ticket.
  *
- * @description For more information about the Large Data Import feature, see [Import data](https://help.aliyun.com/document_detail/161439.html).
+ * @description Only database instances whose control mode is set to Security Collaboration can call this API operation.
+ * For more information about this feature, see [Data import](https://help.aliyun.com/document_detail/161439.html).
  *
  * @param tmpReq CreateDataImportOrderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2665,9 +2523,10 @@ CreateDataImportOrderResponse Client::createDataImportOrderWithOptions(const Cre
 }
 
 /**
- * @summary Creates a ticket for importing data to Data Management (DMS).
+ * @summary Creates a data import ticket.
  *
- * @description For more information about the Large Data Import feature, see [Import data](https://help.aliyun.com/document_detail/161439.html).
+ * @description Only database instances whose control mode is set to Security Collaboration can call this API operation.
+ * For more information about this feature, see [Data import](https://help.aliyun.com/document_detail/161439.html).
  *
  * @param request CreateDataImportOrderRequest
  * @return CreateDataImportOrderResponse
@@ -2678,7 +2537,7 @@ CreateDataImportOrderResponse Client::createDataImportOrder(const CreateDataImpo
 }
 
 /**
- * @summary Creates a database in a data lakehouse.
+ * @summary Creates a data lakehouse database.
  *
  * @param tmpReq CreateDataLakeDatabaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2743,7 +2602,7 @@ CreateDataLakeDatabaseResponse Client::createDataLakeDatabaseWithOptions(const C
 }
 
 /**
- * @summary Creates a database in a data lakehouse.
+ * @summary Creates a data lakehouse database.
  *
  * @param request CreateDataLakeDatabaseRequest
  * @return CreateDataLakeDatabaseResponse
@@ -2754,7 +2613,7 @@ CreateDataLakeDatabaseResponse Client::createDataLakeDatabase(const CreateDataLa
 }
 
 /**
- * @summary Creates a custom function in a data lakehouse.
+ * @summary Creates a custom function for the data lakehouse.
  *
  * @param tmpReq CreateDataLakeFunctionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2813,7 +2672,7 @@ CreateDataLakeFunctionResponse Client::createDataLakeFunctionWithOptions(const C
 }
 
 /**
- * @summary Creates a custom function in a data lakehouse.
+ * @summary Creates a custom function for the data lakehouse.
  *
  * @param request CreateDataLakeFunctionRequest
  * @return CreateDataLakeFunctionResponse
@@ -2824,7 +2683,7 @@ CreateDataLakeFunctionResponse Client::createDataLakeFunction(const CreateDataLa
 }
 
 /**
- * @summary Creates a partition for a table in a data lakehouse.
+ * @summary Creates a partition for a data lakehouse table.
  *
  * @param tmpReq CreateDataLakePartitionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2895,7 +2754,7 @@ CreateDataLakePartitionResponse Client::createDataLakePartitionWithOptions(const
 }
 
 /**
- * @summary Creates a partition for a table in a data lakehouse.
+ * @summary Creates a partition for a data lakehouse table.
  *
  * @param request CreateDataLakePartitionRequest
  * @return CreateDataLakePartitionResponse
@@ -2906,7 +2765,7 @@ CreateDataLakePartitionResponse Client::createDataLakePartition(const CreateData
 }
 
 /**
- * @summary Creates a table in a data lakehouse.
+ * @summary Creates a lakehouse table.
  *
  * @param tmpReq CreateDataLakeTableRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -2965,7 +2824,7 @@ CreateDataLakeTableResponse Client::createDataLakeTableWithOptions(const CreateD
 }
 
 /**
- * @summary Creates a table in a data lakehouse.
+ * @summary Creates a lakehouse table.
  *
  * @param request CreateDataLakeTableRequest
  * @return CreateDataLakeTableResponse
@@ -3046,6 +2905,8 @@ CreateDataTrackOrderResponse Client::createDataTrackOrder(const CreateDataTrackO
 /**
  * @summary Creates a database export ticket.
  *
+ * @description Only database instances in the Security Collaboration management mode can call this API.
+ *
  * @param tmpReq CreateDatabaseExportOrderRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return CreateDatabaseExportOrderResponse
@@ -3106,6 +2967,8 @@ CreateDatabaseExportOrderResponse Client::createDatabaseExportOrderWithOptions(c
 
 /**
  * @summary Creates a database export ticket.
+ *
+ * @description Only database instances in the Security Collaboration management mode can call this API.
  *
  * @param request CreateDatabaseExportOrderRequest
  * @return CreateDatabaseExportOrderResponse
@@ -3182,8 +3045,16 @@ CreateDifyInstanceResponse Client::createDifyInstanceWithOptions(const CreateDif
     query["DbInstancePassword"] = request.getDbInstancePassword();
   }
 
+  if (!!request.hasDbManageType()) {
+    query["DbManageType"] = request.getDbManageType();
+  }
+
   if (!!request.hasDbResourceId()) {
     query["DbResourceId"] = request.getDbResourceId();
+  }
+
+  if (!!request.hasDbResourceQuota()) {
+    query["DbResourceQuota"] = request.getDbResourceQuota();
   }
 
   if (!!request.hasDbStorageSize()) {
@@ -3420,10 +3291,60 @@ CreateDifyInstanceResponse Client::createDifyInstance(const CreateDifyInstanceRe
 }
 
 /**
- * @summary Creates a lock-free change ticket.
+ * @summary Creates a forecast agent instance.
  *
- * @description For more information about the lock-free change feature, see [Overview](https://help.aliyun.com/document_detail/207847.html).
- * This operation can be used only for instances that are managed in Stable Change or Security Collaboration mode. For more information, see [Change data without the need to lock tables](https://help.aliyun.com/document_detail/96145.html) and [Change schemas without locking tables](https://help.aliyun.com/document_detail/98373.html).
+ * @description Creates an asset inventory task. You can select instances, databases, or tables as the dimension for knowledge inventory. The task ID is returned.
+ *
+ * @param request CreateForecastAgentRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateForecastAgentResponse
+ */
+CreateForecastAgentResponse Client::createForecastAgentWithOptions(const CreateForecastAgentRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDataRegion()) {
+    query["DataRegion"] = request.getDataRegion();
+  }
+
+  if (!!request.hasDryRun()) {
+    query["DryRun"] = request.getDryRun();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateForecastAgent"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateForecastAgentResponse>();
+}
+
+/**
+ * @summary Creates a forecast agent instance.
+ *
+ * @description Creates an asset inventory task. You can select instances, databases, or tables as the dimension for knowledge inventory. The task ID is returned.
+ *
+ * @param request CreateForecastAgentRequest
+ * @return CreateForecastAgentResponse
+ */
+CreateForecastAgentResponse Client::createForecastAgent(const CreateForecastAgentRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createForecastAgentWithOptions(request, runtime);
+}
+
+/**
+ * @summary Create a lockless change ticket.
+ *
+ * @description - This API supports only instances whose control mode is Security Collaboration. For more information, see [Lockless Data Change](https://help.aliyun.com/document_detail/96145.html) and [Lockless Schema Evolution](https://help.aliyun.com/document_detail/98373.html).
+ * - After successfully invoking CreateFreeLockCorrectOrder, you must also invoke the [SubmitOrderApproval](https://help.aliyun.com/document_detail/465869.html) API to submit the ticket for approval, the [ApproveOrder](https://help.aliyun.com/document_detail/465870.html) API to approve the ticket, and the [ExecuteDataCorrect](https://help.aliyun.com/document_detail/466296.html) API to execute the data change.
  *
  * @param tmpReq CreateFreeLockCorrectOrderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3484,10 +3405,10 @@ CreateFreeLockCorrectOrderResponse Client::createFreeLockCorrectOrderWithOptions
 }
 
 /**
- * @summary Creates a lock-free change ticket.
+ * @summary Create a lockless change ticket.
  *
- * @description For more information about the lock-free change feature, see [Overview](https://help.aliyun.com/document_detail/207847.html).
- * This operation can be used only for instances that are managed in Stable Change or Security Collaboration mode. For more information, see [Change data without the need to lock tables](https://help.aliyun.com/document_detail/96145.html) and [Change schemas without locking tables](https://help.aliyun.com/document_detail/98373.html).
+ * @description - This API supports only instances whose control mode is Security Collaboration. For more information, see [Lockless Data Change](https://help.aliyun.com/document_detail/96145.html) and [Lockless Schema Evolution](https://help.aliyun.com/document_detail/98373.html).
+ * - After successfully invoking CreateFreeLockCorrectOrder, you must also invoke the [SubmitOrderApproval](https://help.aliyun.com/document_detail/465869.html) API to submit the ticket for approval, the [ApproveOrder](https://help.aliyun.com/document_detail/465870.html) API to approve the ticket, and the [ExecuteDataCorrect](https://help.aliyun.com/document_detail/466296.html) API to execute the data change.
  *
  * @param request CreateFreeLockCorrectOrderRequest
  * @return CreateFreeLockCorrectOrderResponse
@@ -3498,9 +3419,9 @@ CreateFreeLockCorrectOrderResponse Client::createFreeLockCorrectOrder(const Crea
 }
 
 /**
- * @summary 创建资产盘点任务，对指定实例/数据库/表进行知识盘点
+ * @summary Creates an asset inventory task to perform a knowledge inventory on specified instances, databases, or tables.
  *
- * @description 创建资产盘点任务，支持选择实例、数据库、表维度进行知识盘点，返回任务ID
+ * @description Creates an asset inventory task. You can perform a knowledge inventory at the instance, database, or table level. The task ID is returned.
  *
  * @param request CreateInventoryJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3531,9 +3452,9 @@ CreateInventoryJobResponse Client::createInventoryJobWithOptions(const CreateInv
 }
 
 /**
- * @summary 创建资产盘点任务，对指定实例/数据库/表进行知识盘点
+ * @summary Creates an asset inventory task to perform a knowledge inventory on specified instances, databases, or tables.
  *
- * @description 创建资产盘点任务，支持选择实例、数据库、表维度进行知识盘点，返回任务ID
+ * @description Creates an asset inventory task. You can perform a knowledge inventory at the instance, database, or table level. The task ID is returned.
  *
  * @param request CreateInventoryJobRequest
  * @return CreateInventoryJobResponse
@@ -3546,8 +3467,8 @@ CreateInventoryJobResponse Client::createInventoryJob(const CreateInventoryJobRe
 /**
  * @summary Creates a workspace for data warehouse development in Data Management (DMS).
  *
- * @description *   The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.
- * *   You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).
+ * @description - The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.
+ * - You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).
  *
  * @param request CreateLakeHouseSpaceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3608,8 +3529,8 @@ CreateLakeHouseSpaceResponse Client::createLakeHouseSpaceWithOptions(const Creat
 /**
  * @summary Creates a workspace for data warehouse development in Data Management (DMS).
  *
- * @description *   The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.
- * *   You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).
+ * @description - The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.
+ * - You can call the [GetLhSpaceByName](https://help.aliyun.com/document_detail/424379.html) operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).
  *
  * @param request CreateLakeHouseSpaceRequest
  * @return CreateLakeHouseSpaceResponse
@@ -3620,7 +3541,7 @@ CreateLakeHouseSpaceResponse Client::createLakeHouseSpace(const CreateLakeHouseS
 }
 
 /**
- * @summary Creates a logical database in Data Management (DMS).
+ * @summary Create a DMS logical database.
  *
  * @param tmpReq CreateLogicDatabaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3665,7 +3586,7 @@ CreateLogicDatabaseResponse Client::createLogicDatabaseWithOptions(const CreateL
 }
 
 /**
- * @summary Creates a logical database in Data Management (DMS).
+ * @summary Create a DMS logical database.
  *
  * @param request CreateLogicDatabaseRequest
  * @return CreateLogicDatabaseResponse
@@ -3676,7 +3597,7 @@ CreateLogicDatabaseResponse Client::createLogicDatabase(const CreateLogicDatabas
 }
 
 /**
- * @summary Create Asset Category
+ * @summary Creates an asset category.
  *
  * @param tmpReq CreateMetaCategoryRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3733,7 +3654,7 @@ CreateMetaCategoryResponse Client::createMetaCategoryWithOptions(const CreateMet
 }
 
 /**
- * @summary Create Asset Category
+ * @summary Creates an asset category.
  *
  * @param request CreateMetaCategoryRequest
  * @return CreateMetaCategoryResponse
@@ -3746,11 +3667,11 @@ CreateMetaCategoryResponse Client::createMetaCategory(const CreateMetaCategoryRe
 /**
  * @summary Creates a ticket.
  *
- * @description To facilitate ticket creation, you can call the following dedicated operations to create some types of tickets:
- * *   [CreateDataCorrectOrder](https://help.aliyun.com/document_detail/208388.html): creates a regular data change ticket.
- * *   [CreateDataCronClearOrder](https://help.aliyun.com/document_detail/208385.html): creates a ticket to clear historical data.
- * *   [CreateDataImportOrder](https://help.aliyun.com/document_detail/208387.html): creates a data import ticket.
- * *   [CreateFreeLockCorrectOrder](https://help.aliyun.com/document_detail/208386.html): creates a lock-free change ticket.
+ * @description To simplify the process of creating tickets, call the dedicated API operations to create the following types of tickets:
+ * - Common data change ticket: Call the [CreateDataCorrectOrder](https://help.aliyun.com/document_detail/208388.html) operation.
+ * - Historical data cleanup ticket: Call the [CreateDataCronClearOrder](https://help.aliyun.com/document_detail/208385.html) operation.
+ * - Data import ticket: Call the [CreateDataImportOrder](https://help.aliyun.com/document_detail/208387.html) operation.
+ * - Lock-free change ticket: Call the [CreateFreeLockCorrectOrder](https://help.aliyun.com/document_detail/208386.html) operation.
  *
  * @param tmpReq CreateOrderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3771,6 +3692,10 @@ CreateOrderResponse Client::createOrderWithOptions(const CreateOrderRequest &tmp
 
   if (!!request.hasComment()) {
     query["Comment"] = request.getComment();
+  }
+
+  if (!!request.hasParentId()) {
+    query["ParentId"] = request.getParentId();
   }
 
   if (!!request.hasPluginType()) {
@@ -3815,11 +3740,11 @@ CreateOrderResponse Client::createOrderWithOptions(const CreateOrderRequest &tmp
 /**
  * @summary Creates a ticket.
  *
- * @description To facilitate ticket creation, you can call the following dedicated operations to create some types of tickets:
- * *   [CreateDataCorrectOrder](https://help.aliyun.com/document_detail/208388.html): creates a regular data change ticket.
- * *   [CreateDataCronClearOrder](https://help.aliyun.com/document_detail/208385.html): creates a ticket to clear historical data.
- * *   [CreateDataImportOrder](https://help.aliyun.com/document_detail/208387.html): creates a data import ticket.
- * *   [CreateFreeLockCorrectOrder](https://help.aliyun.com/document_detail/208386.html): creates a lock-free change ticket.
+ * @description To simplify the process of creating tickets, call the dedicated API operations to create the following types of tickets:
+ * - Common data change ticket: Call the [CreateDataCorrectOrder](https://help.aliyun.com/document_detail/208388.html) operation.
+ * - Historical data cleanup ticket: Call the [CreateDataCronClearOrder](https://help.aliyun.com/document_detail/208385.html) operation.
+ * - Data import ticket: Call the [CreateDataImportOrder](https://help.aliyun.com/document_detail/208387.html) operation.
+ * - Lock-free change ticket: Call the [CreateFreeLockCorrectOrder](https://help.aliyun.com/document_detail/208386.html) operation.
  *
  * @param request CreateOrderRequest
  * @return CreateOrderResponse
@@ -3902,11 +3827,11 @@ CreateProcCorrectOrderResponse Client::createProcCorrectOrder(const CreateProcCo
 }
 
 /**
- * @summary Enables the secure access proxy feature for a database instance.
+ * @summary Invokes the CreateProxy operation to enable the data security access feature for an instance.
  *
- * @description - The database instance runs the MySQL or MariaDB database engine. For example, the database instance can be an ApsaraDB RDS for MySQL instance, a PolarDB for MySQL cluster, a Distributed Relational Database Service (DRDS) cluster, or an AnalyticDB for MySQL cluster. The database instance can also be a self-managed MySQL or MariaDB database, or a MySQL or MariaDB database in a third-party cloud.
- * - The database instance resides in the China (Hangzhou) or China (Beijing) region.
- * - You are a Data Management (DMS) administrator, a database administrator (DBA), or the owner of the database instance.
+ * @description - The database type of the instance is MySQL or MariaDB. Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, AnalyticDB for MySQL, self-managed MySQL and MariaDB databases, and MySQL and MariaDB databases on third-party clouds.
+ * - The database instance is deployed in the China (Hangzhou) or China (Beijing) region.
+ * - Your user role is Administrator, DBA, or the owner of the target instance.
  *
  * @param request CreateProxyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3949,11 +3874,11 @@ CreateProxyResponse Client::createProxyWithOptions(const CreateProxyRequest &req
 }
 
 /**
- * @summary Enables the secure access proxy feature for a database instance.
+ * @summary Invokes the CreateProxy operation to enable the data security access feature for an instance.
  *
- * @description - The database instance runs the MySQL or MariaDB database engine. For example, the database instance can be an ApsaraDB RDS for MySQL instance, a PolarDB for MySQL cluster, a Distributed Relational Database Service (DRDS) cluster, or an AnalyticDB for MySQL cluster. The database instance can also be a self-managed MySQL or MariaDB database, or a MySQL or MariaDB database in a third-party cloud.
- * - The database instance resides in the China (Hangzhou) or China (Beijing) region.
- * - You are a Data Management (DMS) administrator, a database administrator (DBA), or the owner of the database instance.
+ * @description - The database type of the instance is MySQL or MariaDB. Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, AnalyticDB for MySQL, self-managed MySQL and MariaDB databases, and MySQL and MariaDB databases on third-party clouds.
+ * - The database instance is deployed in the China (Hangzhou) or China (Beijing) region.
+ * - Your user role is Administrator, DBA, or the owner of the target instance.
  *
  * @param request CreateProxyRequest
  * @return CreateProxyResponse
@@ -4030,6 +3955,8 @@ CreateProxyAccessResponse Client::createProxyAccess(const CreateProxyAccessReque
 /**
  * @summary Executes a schema design ticket.
  *
+ * @description Only database instances in the Security Collaboration management mode can call this API.
+ *
  * @param request CreatePublishGroupTaskRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return CreatePublishGroupTaskResponse
@@ -4080,6 +4007,8 @@ CreatePublishGroupTaskResponse Client::createPublishGroupTaskWithOptions(const C
 
 /**
  * @summary Executes a schema design ticket.
+ *
+ * @description Only database instances in the Security Collaboration management mode can call this API.
  *
  * @param request CreatePublishGroupTaskRequest
  * @return CreatePublishGroupTaskResponse
@@ -4266,6 +4195,8 @@ CreateStandardGroupResponse Client::createStandardGroup(const CreateStandardGrou
 /**
  * @summary Creates a schema synchronization ticket.
  *
+ * @description Only database instances in the Security Collaboration management mode can call this API.
+ *
  * @param tmpReq CreateStructSyncOrderRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return CreateStructSyncOrderResponse
@@ -4322,6 +4253,8 @@ CreateStructSyncOrderResponse Client::createStructSyncOrderWithOptions(const Cre
 
 /**
  * @summary Creates a schema synchronization ticket.
+ *
+ * @description Only database instances in the Security Collaboration management mode can call this API.
  *
  * @param request CreateStructSyncOrderRequest
  * @return CreateStructSyncOrderResponse
@@ -4456,7 +4389,7 @@ CreateTaskFlowResponse Client::createTaskFlow(const CreateTaskFlowRequest &reque
 }
 
 /**
- * @summary Creates a task to upload an attachment file.
+ * @summary Creates a file upload task.
  *
  * @param request CreateUploadFileJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4499,7 +4432,7 @@ CreateUploadFileJobResponse Client::createUploadFileJobWithOptions(const CreateU
 }
 
 /**
- * @summary Creates a task to upload an attachment file.
+ * @summary Creates a file upload task.
  *
  * @param request CreateUploadFileJobRequest
  * @return CreateUploadFileJobResponse
@@ -4510,7 +4443,7 @@ CreateUploadFileJobResponse Client::createUploadFileJob(const CreateUploadFileJo
 }
 
 /**
- * @summary Creates a task to upload an Object Storage Service (OSS) file and obtain the key of the task.
+ * @summary Creates an Object Storage Service (OSS) file upload task.
  *
  * @param tmpReq CreateUploadOSSFileJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4559,7 +4492,7 @@ CreateUploadOSSFileJobResponse Client::createUploadOSSFileJobWithOptions(const C
 }
 
 /**
- * @summary Creates a task to upload an Object Storage Service (OSS) file and obtain the key of the task.
+ * @summary Creates an Object Storage Service (OSS) file upload task.
  *
  * @param request CreateUploadOSSFileJobRequest
  * @return CreateUploadOSSFileJobResponse
@@ -4570,11 +4503,111 @@ CreateUploadOSSFileJobResponse Client::createUploadOSSFileJob(const CreateUpload
 }
 
 /**
+ * @summary Creates an approval node.
+ *
+ * @param request CreateWorkFlowNodeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateWorkFlowNodeResponse
+ */
+CreateWorkFlowNodeResponse Client::createWorkFlowNodeWithOptions(const CreateWorkFlowNodeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasComment()) {
+    query["Comment"] = request.getComment();
+  }
+
+  if (!!request.hasNodeName()) {
+    query["NodeName"] = request.getNodeName();
+  }
+
+  if (!!request.hasUserIdList()) {
+    query["UserIdList"] = request.getUserIdList();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateWorkFlowNode"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateWorkFlowNodeResponse>();
+}
+
+/**
+ * @summary Creates an approval node.
+ *
+ * @param request CreateWorkFlowNodeRequest
+ * @return CreateWorkFlowNodeResponse
+ */
+CreateWorkFlowNodeResponse Client::createWorkFlowNode(const CreateWorkFlowNodeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createWorkFlowNodeWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates an approval template.
+ *
+ * @param request CreateWorkFlowTemplateRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateWorkFlowTemplateResponse
+ */
+CreateWorkFlowTemplateResponse Client::createWorkFlowTemplateWithOptions(const CreateWorkFlowTemplateRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasComment()) {
+    query["Comment"] = request.getComment();
+  }
+
+  if (!!request.hasNodeIdList()) {
+    query["NodeIdList"] = request.getNodeIdList();
+  }
+
+  if (!!request.hasTemplateName()) {
+    query["TemplateName"] = request.getTemplateName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateWorkFlowTemplate"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateWorkFlowTemplateResponse>();
+}
+
+/**
+ * @summary Creates an approval template.
+ *
+ * @param request CreateWorkFlowTemplateRequest
+ * @return CreateWorkFlowTemplateResponse
+ */
+CreateWorkFlowTemplateResponse Client::createWorkFlowTemplate(const CreateWorkFlowTemplateRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createWorkFlowTemplateWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates a workspace.
  *
- * @description ## [](#)Prerequisites
- * *   A virtual private cloud (VPC) is created.
- * *   Log on to the DMS console by using an Alibaba Cloud account or a RAM user that has high permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
+ * @description ## Before you begin
+ * * A VPC is created.
+ * * Logon to the DMS console by using an Alibaba Cloud account or a Resource Access Management (RAM) user with the required permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
  *
  * @param request CreateWorkspaceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4625,9 +4658,9 @@ CreateWorkspaceResponse Client::createWorkspaceWithOptions(const CreateWorkspace
 /**
  * @summary Creates a workspace.
  *
- * @description ## [](#)Prerequisites
- * *   A virtual private cloud (VPC) is created.
- * *   Log on to the DMS console by using an Alibaba Cloud account or a RAM user that has high permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
+ * @description ## Before you begin
+ * * A VPC is created.
+ * * Logon to the DMS console by using an Alibaba Cloud account or a Resource Access Management (RAM) user with the required permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
  *
  * @param request CreateWorkspaceRequest
  * @return CreateWorkspaceResponse
@@ -4780,7 +4813,7 @@ DeleteAuthorityTemplateResponse Client::deleteAuthorityTemplate(const DeleteAuth
 }
 
 /**
- * @summary Deletes a database from a data lakehouse.
+ * @summary Deletes a lakehouse database.
  *
  * @param request DeleteDataLakeDatabaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4827,7 +4860,7 @@ DeleteDataLakeDatabaseResponse Client::deleteDataLakeDatabaseWithOptions(const D
 }
 
 /**
- * @summary Deletes a database from a data lakehouse.
+ * @summary Deletes a lakehouse database.
  *
  * @param request DeleteDataLakeDatabaseRequest
  * @return DeleteDataLakeDatabaseResponse
@@ -4838,7 +4871,7 @@ DeleteDataLakeDatabaseResponse Client::deleteDataLakeDatabase(const DeleteDataLa
 }
 
 /**
- * @summary Deletes a user-defined function in a data lakehouse.
+ * @summary Deletes a custom function in the data lakehouse.
  *
  * @param request DeleteDataLakeFunctionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4889,7 +4922,7 @@ DeleteDataLakeFunctionResponse Client::deleteDataLakeFunctionWithOptions(const D
 }
 
 /**
- * @summary Deletes a user-defined function in a data lakehouse.
+ * @summary Deletes a custom function in the data lakehouse.
  *
  * @param request DeleteDataLakeFunctionRequest
  * @return DeleteDataLakeFunctionResponse
@@ -4900,7 +4933,7 @@ DeleteDataLakeFunctionResponse Client::deleteDataLakeFunction(const DeleteDataLa
 }
 
 /**
- * @summary Deletes a partition from a table in a data lakehouse.
+ * @summary Deletes a partition of a data lakehouse table.
  *
  * @param tmpReq DeleteDataLakePartitionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -4965,7 +4998,7 @@ DeleteDataLakePartitionResponse Client::deleteDataLakePartitionWithOptions(const
 }
 
 /**
- * @summary Deletes a partition from a table in a data lakehouse.
+ * @summary Deletes a partition of a data lakehouse table.
  *
  * @param request DeleteDataLakePartitionRequest
  * @return DeleteDataLakePartitionResponse
@@ -4976,7 +5009,7 @@ DeleteDataLakePartitionResponse Client::deleteDataLakePartition(const DeleteData
 }
 
 /**
- * @summary Deletes a table from a data lakehouse.
+ * @summary Deletes a lakehouse table.
  *
  * @param request DeleteDataLakeTableRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5027,7 +5060,7 @@ DeleteDataLakeTableResponse Client::deleteDataLakeTableWithOptions(const DeleteD
 }
 
 /**
- * @summary Deletes a table from a data lakehouse.
+ * @summary Deletes a lakehouse table.
  *
  * @param request DeleteDataLakeTableRequest
  * @return DeleteDataLakeTableResponse
@@ -5096,7 +5129,7 @@ DeleteInstanceResponse Client::deleteInstance(const DeleteInstanceRequest &reque
 }
 
 /**
- * @summary Deletes a workspace.
+ * @summary Calls the DeleteLakeHouseSpace operation to delete a project space in data warehouse development.
  *
  * @param request DeleteLakeHouseSpaceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5131,7 +5164,7 @@ DeleteLakeHouseSpaceResponse Client::deleteLakeHouseSpaceWithOptions(const Delet
 }
 
 /**
- * @summary Deletes a workspace.
+ * @summary Calls the DeleteLakeHouseSpace operation to delete a project space in data warehouse development.
  *
  * @param request DeleteLakeHouseSpaceRequest
  * @return DeleteLakeHouseSpaceResponse
@@ -5142,10 +5175,10 @@ DeleteLakeHouseSpaceResponse Client::deleteLakeHouseSpace(const DeleteLakeHouseS
 }
 
 /**
- * @summary Removes a workspace member or a task flow developer in Data Management (DMS).
+ * @summary Deletes members or task flow developers from a DMS data warehouse development project workspace.
  *
- * @description You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
- * You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
+ * @description Before you begin: Your user role must be administrator, DBA, or project administrator.  
+ * Note: This operation does not support transferring task flow owners. To transfer a project workspace task flow owner, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
  *
  * @param tmpReq DeleteLhMembersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5194,10 +5227,10 @@ DeleteLhMembersResponse Client::deleteLhMembersWithOptions(const DeleteLhMembers
 }
 
 /**
- * @summary Removes a workspace member or a task flow developer in Data Management (DMS).
+ * @summary Deletes members or task flow developers from a DMS data warehouse development project workspace.
  *
- * @description You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
- * You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
+ * @description Before you begin: Your user role must be administrator, DBA, or project administrator.  
+ * Note: This operation does not support transferring task flow owners. To transfer a project workspace task flow owner, call the [ChangLhDagOwner](https://help.aliyun.com/document_detail/424761.html) operation.
  *
  * @param request DeleteLhMembersRequest
  * @return DeleteLhMembersResponse
@@ -5700,10 +5733,11 @@ DeleteTaskFlowEdgesByConditionResponse Client::deleteTaskFlowEdgesByCondition(co
 }
 
 /**
- * @summary Deletes an Alibaba Cloud account that is no longer used.
+ * @summary Deletes a user (Alibaba Cloud account) registered in Data Management (DMS).
  *
- * @description The effect of deleting a user by calling this operation is the same as that of deleting a user by choosing System Management > User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to delete a user that is no longer used from DMS Enterprise. After the user is deleted, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.
- * >  This operation only removes the association of the Alibaba Cloud account or RAM user with DMS Enterprise of the enterprise, rather than actually deleting the Alibaba Cloud account or RAM user. After the user is deleted, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is added to DMS Enterprise again.
+ * @description - Only administrators can call this API operation to delete a user (Alibaba Cloud account) from DMS. For more information about deleting users, see [Manage DMS users](https://help.aliyun.com/document_detail/60376.html).
+ * - After a user is deleted, the data source permissions and data owner configurations of the user are revoked, and the user cannot log on to DMS unless the Alibaba Cloud account ID is added to DMS again.
+ * > The delete operation only dissociates the Alibaba Cloud account from the user in DMS. It does not delete the Alibaba Cloud account.
  *
  * @param request DeleteUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -5738,10 +5772,11 @@ DeleteUserResponse Client::deleteUserWithOptions(const DeleteUserRequest &reques
 }
 
 /**
- * @summary Deletes an Alibaba Cloud account that is no longer used.
+ * @summary Deletes a user (Alibaba Cloud account) registered in Data Management (DMS).
  *
- * @description The effect of deleting a user by calling this operation is the same as that of deleting a user by choosing System Management > User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to delete a user that is no longer used from DMS Enterprise. After the user is deleted, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.
- * >  This operation only removes the association of the Alibaba Cloud account or RAM user with DMS Enterprise of the enterprise, rather than actually deleting the Alibaba Cloud account or RAM user. After the user is deleted, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is added to DMS Enterprise again.
+ * @description - Only administrators can call this API operation to delete a user (Alibaba Cloud account) from DMS. For more information about deleting users, see [Manage DMS users](https://help.aliyun.com/document_detail/60376.html).
+ * - After a user is deleted, the data source permissions and data owner configurations of the user are revoked, and the user cannot log on to DMS unless the Alibaba Cloud account ID is added to DMS again.
+ * > The delete operation only dissociates the Alibaba Cloud account from the user in DMS. It does not delete the Alibaba Cloud account.
  *
  * @param request DeleteUserRequest
  * @return DeleteUserResponse
@@ -5794,7 +5829,7 @@ DeleteWorkspaceResponse Client::deleteWorkspace(const DeleteWorkspaceRequest &re
 }
 
 /**
- * @summary Queries the information about the Dify instance and related resources, including the Dify instance status, associated VPC, and computing resource specifications.
+ * @summary 用于创建DIFY实例及相关资源，支持自定义配置。
  *
  * @description ## 请求说明
  * - `workspaceOption` 参数指示是否新建工作空间，默认使用已有工作空间。
@@ -5846,7 +5881,7 @@ DescribeDifyAttributeResponse Client::describeDifyAttributeWithOptions(const Des
 }
 
 /**
- * @summary Queries the information about the Dify instance and related resources, including the Dify instance status, associated VPC, and computing resource specifications.
+ * @summary 用于创建DIFY实例及相关资源，支持自定义配置。
  *
  * @description ## 请求说明
  * - `workspaceOption` 参数指示是否新建工作空间，默认使用已有工作空间。
@@ -6062,6 +6097,102 @@ DescribeDifyRegionsResponse Client::describeDifyRegions(const DescribeDifyRegion
 }
 
 /**
+ * @summary Retrieves the details of a forecast agent instance.
+ *
+ * @description Only database instances whose control mode is Security Collaboration can call this API.
+ *
+ * @param request DescribeForecastAgentRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeForecastAgentResponse
+ */
+DescribeForecastAgentResponse Client::describeForecastAgentWithOptions(const DescribeForecastAgentRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDataRegion()) {
+    query["DataRegion"] = request.getDataRegion();
+  }
+
+  if (!!request.hasInstanceUuid()) {
+    query["InstanceUuid"] = request.getInstanceUuid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeForecastAgent"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeForecastAgentResponse>();
+}
+
+/**
+ * @summary Retrieves the details of a forecast agent instance.
+ *
+ * @description Only database instances whose control mode is Security Collaboration can call this API.
+ *
+ * @param request DescribeForecastAgentRequest
+ * @return DescribeForecastAgentResponse
+ */
+DescribeForecastAgentResponse Client::describeForecastAgent(const DescribeForecastAgentRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeForecastAgentWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves OSS direct upload credentials for asset inventory files.
+ *
+ * @description Generates an OSS PostObject V4 direct upload signature for asset inventory document uploads. The client uses the returned uploadHost, uploadDir, policy, ossCredential, ossDate, ossSignature, and ossSecurityToken to upload files directly. After a successful upload, pass the OSS key as the InputFiles parameter of CreateInventoryJob.
+ *
+ * @param request DescribeInventoryFileUploadSignatureRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeInventoryFileUploadSignatureResponse
+ */
+DescribeInventoryFileUploadSignatureResponse Client::describeInventoryFileUploadSignatureWithOptions(const DescribeInventoryFileUploadSignatureRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasJobToken()) {
+    query["JobToken"] = request.getJobToken();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeInventoryFileUploadSignature"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeInventoryFileUploadSignatureResponse>();
+}
+
+/**
+ * @summary Retrieves OSS direct upload credentials for asset inventory files.
+ *
+ * @description Generates an OSS PostObject V4 direct upload signature for asset inventory document uploads. The client uses the returned uploadHost, uploadDir, policy, ossCredential, ossDate, ossSignature, and ossSecurityToken to upload files directly. After a successful upload, pass the OSS key as the InputFiles parameter of CreateInventoryJob.
+ *
+ * @param request DescribeInventoryFileUploadSignatureRequest
+ * @return DescribeInventoryFileUploadSignatureResponse
+ */
+DescribeInventoryFileUploadSignatureResponse Client::describeInventoryFileUploadSignature(const DescribeInventoryFileUploadSignatureRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeInventoryFileUploadSignatureWithOptions(request, runtime);
+}
+
+/**
  * @summary Disables a user that is temporarily not used in Data Management (DMS).
  *
  * @description The effect of disabling a user by calling this operation is the same as that of disabling a user by choosing System Management > User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to disable a user that is temporarily not used in DMS Enterprise. After the user is disabled, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.
@@ -6115,6 +6246,8 @@ DisableUserResponse Client::disableUser(const DisableUserRequest &request) {
 
 /**
  * @summary Downloads the parsing result of a data tracking task.
+ *
+ * @description Only database instances in the Security Collaboration management mode can call this API.
  *
  * @param tmpReq DownloadDataTrackResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6197,6 +6330,8 @@ DownloadDataTrackResultResponse Client::downloadDataTrackResultWithOptions(const
 /**
  * @summary Downloads the parsing result of a data tracking task.
  *
+ * @description Only database instances in the Security Collaboration management mode can call this API.
+ *
  * @param request DownloadDataTrackResultRequest
  * @return DownloadDataTrackResultResponse
  */
@@ -6206,7 +6341,7 @@ DownloadDataTrackResultResponse Client::downloadDataTrackResult(const DownloadDa
 }
 
 /**
- * @summary Edits the information about a logical database.
+ * @summary Updates the information of a logical database.
  *
  * @param tmpReq EditLogicDatabaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6255,7 +6390,7 @@ EditLogicDatabaseResponse Client::editLogicDatabaseWithOptions(const EditLogicDa
 }
 
 /**
- * @summary Edits the information about a logical database.
+ * @summary Updates the information of a logical database.
  *
  * @param request EditLogicDatabaseRequest
  * @return EditLogicDatabaseResponse
@@ -6266,7 +6401,7 @@ EditLogicDatabaseResponse Client::editLogicDatabase(const EditLogicDatabaseReque
 }
 
 /**
- * @summary Edits the metadata business knowledge for specified GUIDs.
+ * @summary Edits the business knowledge of the metadata specified by the GUID.
  *
  * @description Edits the business knowledge of the metadata represented by the specified GUID.
  *
@@ -6315,7 +6450,7 @@ EditMetaKnowledgeAssetResponse Client::editMetaKnowledgeAssetWithOptions(const E
 }
 
 /**
- * @summary Edits the metadata business knowledge for specified GUIDs.
+ * @summary Edits the business knowledge of the metadata specified by the GUID.
  *
  * @description Edits the business knowledge of the metadata represented by the specified GUID.
  *
@@ -6325,6 +6460,72 @@ EditMetaKnowledgeAssetResponse Client::editMetaKnowledgeAssetWithOptions(const E
 EditMetaKnowledgeAssetResponse Client::editMetaKnowledgeAsset(const EditMetaKnowledgeAssetRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return editMetaKnowledgeAssetWithOptions(request, runtime);
+}
+
+/**
+ * @summary Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.
+ *
+ * @description Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.
+ *
+ * @param request EditTableAssetInfoRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return EditTableAssetInfoResponse
+ */
+EditTableAssetInfoResponse Client::editTableAssetInfoWithOptions(const EditTableAssetInfoRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAssetDescription()) {
+    query["AssetDescription"] = request.getAssetDescription();
+  }
+
+  if (!!request.hasDbId()) {
+    query["DbId"] = request.getDbId();
+  }
+
+  if (!!request.hasSummary()) {
+    query["Summary"] = request.getSummary();
+  }
+
+  if (!!request.hasTableName()) {
+    query["TableName"] = request.getTableName();
+  }
+
+  if (!!request.hasTid()) {
+    query["Tid"] = request.getTid();
+  }
+
+  if (!!request.hasTitle()) {
+    query["Title"] = request.getTitle();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "EditTableAssetInfo"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<EditTableAssetInfoResponse>();
+}
+
+/**
+ * @summary Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.
+ *
+ * @description Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.
+ *
+ * @param request EditTableAssetInfoRequest
+ * @return EditTableAssetInfoResponse
+ */
+EditTableAssetInfoResponse Client::editTableAssetInfo(const EditTableAssetInfoRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return editTableAssetInfoWithOptions(request, runtime);
 }
 
 /**
@@ -6380,7 +6581,9 @@ EnableUserResponse Client::enableUser(const EnableUserRequest &request) {
 }
 
 /**
- * @summary Submits a ticket for data change.
+ * @summary Execute a data change ticket.
+ *
+ * @description Only database instances in Security Collaboration control mode support this API.
  *
  * @param tmpReq ExecuteDataCorrectRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6429,7 +6632,9 @@ ExecuteDataCorrectResponse Client::executeDataCorrectWithOptions(const ExecuteDa
 }
 
 /**
- * @summary Submits a ticket for data change.
+ * @summary Execute a data change ticket.
+ *
+ * @description Only database instances in Security Collaboration control mode support this API.
  *
  * @param request ExecuteDataCorrectRequest
  * @return ExecuteDataCorrectResponse
@@ -6441,6 +6646,8 @@ ExecuteDataCorrectResponse Client::executeDataCorrect(const ExecuteDataCorrectRe
 
 /**
  * @summary Executes a data export ticket.
+ *
+ * @description Only database instances whose control mode is set to Security Collaboration can call this API.
  *
  * @param tmpReq ExecuteDataExportRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6491,6 +6698,8 @@ ExecuteDataExportResponse Client::executeDataExportWithOptions(const ExecuteData
 /**
  * @summary Executes a data export ticket.
  *
+ * @description Only database instances whose control mode is set to Security Collaboration can call this API.
+ *
  * @param request ExecuteDataExportRequest
  * @return ExecuteDataExportResponse
  */
@@ -6500,9 +6709,10 @@ ExecuteDataExportResponse Client::executeDataExport(const ExecuteDataExportReque
 }
 
 /**
- * @summary Executes SQL statements.
+ * @summary Executes an SQL script.
  *
- * @description You can call this operation only for instances that are managed in Security Collaboration mode.
+ * @description - Currently, only instances with security hosting enabled can call this API operation. For more information about how to enable security hosting, see [Security hosting](https://help.aliyun.com/document_detail/2637012.html).
+ * - This API operation does not support NoSQL databases.
  *
  * @param request ExecuteScriptRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6549,9 +6759,10 @@ ExecuteScriptResponse Client::executeScriptWithOptions(const ExecuteScriptReques
 }
 
 /**
- * @summary Executes SQL statements.
+ * @summary Executes an SQL script.
  *
- * @description You can call this operation only for instances that are managed in Security Collaboration mode.
+ * @description - Currently, only instances with security hosting enabled can call this API operation. For more information about how to enable security hosting, see [Security hosting](https://help.aliyun.com/document_detail/2637012.html).
+ * - This API operation does not support NoSQL databases.
  *
  * @param request ExecuteScriptRequest
  * @return ExecuteScriptResponse
@@ -6614,9 +6825,129 @@ ExecuteStructSyncResponse Client::executeStructSync(const ExecuteStructSyncReque
 }
 
 /**
- * @summary Uses the specified SQL statement, error message, and database ID to analyze and fix the SQL error.
+ * @summary Exports the full list of table assets in an inventory task to an XLSX file.
  *
- * @description You can call this operation to analyze and fix SQL errors based on the specified SQL statement, error message, and database ID.
+ * @description Exports all inventoried table assets based on the same filter conditions as SearchInventoryAsset. The server generates an XLSX file, uploads it to Object Storage Service (OSS), and returns a pre-signed download URL valid for one hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.
+ *
+ * @param request ExportInventoryAssetRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ExportInventoryAssetResponse
+ */
+ExportInventoryAssetResponse Client::exportInventoryAssetWithOptions(const ExportInventoryAssetRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasJobId()) {
+    query["JobId"] = request.getJobId();
+  }
+
+  if (!!request.hasQuery()) {
+    query["Query"] = request.getQuery();
+  }
+
+  if (!!request.hasSortBy()) {
+    query["SortBy"] = request.getSortBy();
+  }
+
+  if (!!request.hasSortOrder()) {
+    query["SortOrder"] = request.getSortOrder();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ExportInventoryAsset"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ExportInventoryAssetResponse>();
+}
+
+/**
+ * @summary Exports the full list of table assets in an inventory task to an XLSX file.
+ *
+ * @description Exports all inventoried table assets based on the same filter conditions as SearchInventoryAsset. The server generates an XLSX file, uploads it to Object Storage Service (OSS), and returns a pre-signed download URL valid for one hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.
+ *
+ * @param request ExportInventoryAssetRequest
+ * @return ExportInventoryAssetResponse
+ */
+ExportInventoryAssetResponse Client::exportInventoryAsset(const ExportInventoryAssetRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return exportInventoryAssetWithOptions(request, runtime);
+}
+
+/**
+ * @summary Exports the full list of knowledge generated by an inventory task to an XLSX file.
+ *
+ * @description Exports all inventory knowledge based on the same filter conditions as SearchInventoryKnowledge. The server generates an XLSX file, uploads it to OSS, and returns a pre-signed download URL valid for 1 hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.
+ *
+ * @param request ExportInventoryKnowledgeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ExportInventoryKnowledgeResponse
+ */
+ExportInventoryKnowledgeResponse Client::exportInventoryKnowledgeWithOptions(const ExportInventoryKnowledgeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasJobId()) {
+    query["JobId"] = request.getJobId();
+  }
+
+  if (!!request.hasQuery()) {
+    query["Query"] = request.getQuery();
+  }
+
+  if (!!request.hasShowType()) {
+    query["ShowType"] = request.getShowType();
+  }
+
+  if (!!request.hasSortBy()) {
+    query["SortBy"] = request.getSortBy();
+  }
+
+  if (!!request.hasSortOrder()) {
+    query["SortOrder"] = request.getSortOrder();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ExportInventoryKnowledge"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ExportInventoryKnowledgeResponse>();
+}
+
+/**
+ * @summary Exports the full list of knowledge generated by an inventory task to an XLSX file.
+ *
+ * @description Exports all inventory knowledge based on the same filter conditions as SearchInventoryKnowledge. The server generates an XLSX file, uploads it to OSS, and returns a pre-signed download URL valid for 1 hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.
+ *
+ * @param request ExportInventoryKnowledgeRequest
+ * @return ExportInventoryKnowledgeResponse
+ */
+ExportInventoryKnowledgeResponse Client::exportInventoryKnowledge(const ExportInventoryKnowledgeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return exportInventoryKnowledgeWithOptions(request, runtime);
+}
+
+/**
+ * @summary Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.
+ *
+ * @description Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.
  *
  * @param request FixSqlByMetaAgentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6663,9 +6994,9 @@ FixSqlByMetaAgentResponse Client::fixSqlByMetaAgentWithOptions(const FixSqlByMet
 }
 
 /**
- * @summary Uses the specified SQL statement, error message, and database ID to analyze and fix the SQL error.
+ * @summary Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.
  *
- * @description You can call this operation to analyze and fix SQL errors based on the specified SQL statement, error message, and database ID.
+ * @description Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.
  *
  * @param request FixSqlByMetaAgentRequest
  * @return FixSqlByMetaAgentResponse
@@ -6676,7 +7007,7 @@ FixSqlByMetaAgentResponse Client::fixSqlByMetaAgent(const FixSqlByMetaAgentReque
 }
 
 /**
- * @summary Database knowledge base data supplementation interface
+ * @summary 数据库知识库补数据接口
  *
  * @param request GenMetaKnowledgeAssetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6707,7 +7038,7 @@ GenMetaKnowledgeAssetResponse Client::genMetaKnowledgeAssetWithOptions(const Gen
 }
 
 /**
- * @summary Database knowledge base data supplementation interface
+ * @summary 数据库知识库补数据接口
  *
  * @param request GenMetaKnowledgeAssetRequest
  * @return GenMetaKnowledgeAssetResponse
@@ -6718,15 +7049,9 @@ GenMetaKnowledgeAssetResponse Client::genMetaKnowledgeAsset(const GenMetaKnowled
 }
 
 /**
- * @summary Automatically retrieves relevant database and business information and generates the executable SQL statement based on the natural language description provided.
+ * @summary This API converts a natural language description into an executable SQL statement by retrieving relevant database and business information.
  *
- * @description ## 请求说明
- * - 该API用于将用户的自然语言问题转换为可执行的SQL查询语句。
- * - 用户需要提供数据库ID (`dbId`) 和实例ID (`instanceId`)，以及想要查询的问题描述 (`question`)。
- * - 可选参数包括业务知识 (`knowledge`)、数据库方言 (`dialect`)、历史消息 (`history`)、算法级别 (`level`) 和指定模型名称 (`model`)。
- * - `dialect` 默认值为 "SQL"，表示生成标准SQL语句；`level` 默认值为 "base"，代表基础级别的处理。
- * - 如果请求中包含多个表且这些表不属于同一个数据库，则返回的 `dbId` 将为0，表明这是一个跨库查询。
- * - 返回结果中除了生成的SQL语句外，还包括了求解时用到的表、引用的知识点、展示用的SQL等信息，方便进一步理解和使用。
+ * @description In addition to the generated SQL statement, the result provides other useful information, such as the tables used, related concepts, and similar SQL.
  *
  * @param request GenerateSqlFromNLRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6785,15 +7110,9 @@ GenerateSqlFromNLResponse Client::generateSqlFromNLWithOptions(const GenerateSql
 }
 
 /**
- * @summary Automatically retrieves relevant database and business information and generates the executable SQL statement based on the natural language description provided.
+ * @summary This API converts a natural language description into an executable SQL statement by retrieving relevant database and business information.
  *
- * @description ## 请求说明
- * - 该API用于将用户的自然语言问题转换为可执行的SQL查询语句。
- * - 用户需要提供数据库ID (`dbId`) 和实例ID (`instanceId`)，以及想要查询的问题描述 (`question`)。
- * - 可选参数包括业务知识 (`knowledge`)、数据库方言 (`dialect`)、历史消息 (`history`)、算法级别 (`level`) 和指定模型名称 (`model`)。
- * - `dialect` 默认值为 "SQL"，表示生成标准SQL语句；`level` 默认值为 "base"，代表基础级别的处理。
- * - 如果请求中包含多个表且这些表不属于同一个数据库，则返回的 `dbId` 将为0，表明这是一个跨库查询。
- * - 返回结果中除了生成的SQL语句外，还包括了求解时用到的表、引用的知识点、展示用的SQL等信息，方便进一步理解和使用。
+ * @description In addition to the generated SQL statement, the result provides other useful information, such as the tables used, related concepts, and similar SQL.
  *
  * @param request GenerateSqlFromNLRequest
  * @return GenerateSqlFromNLResponse
@@ -6804,7 +7123,11 @@ GenerateSqlFromNLResponse Client::generateSqlFromNL(const GenerateSqlFromNLReque
 }
 
 /**
- * @summary 获取大模型工单审批建议
+ * @summary Retrieves ticket approval suggestions generated by a large language model.
+ *
+ * @description You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+ * The OrderId parameter is required.
+ * > You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.
  *
  * @param request GetAIOrderApprovalCommentSSERequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6853,7 +7176,11 @@ return Darabonba::FutureGenerator<json>(__retrun);
 }
 
 /**
- * @summary 获取大模型工单审批建议
+ * @summary Retrieves ticket approval suggestions generated by a large language model.
+ *
+ * @description You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+ * The OrderId parameter is required.
+ * > You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.
  *
  * @param request GetAIOrderApprovalCommentSSERequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6888,7 +7215,11 @@ GetAIOrderApprovalCommentSSEResponse Client::getAIOrderApprovalCommentSSEWithOpt
 }
 
 /**
- * @summary 获取大模型工单审批建议
+ * @summary Retrieves ticket approval suggestions generated by a large language model.
+ *
+ * @description You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+ * The OrderId parameter is required.
+ * > You can call the [ListOrders](https://help.aliyun.com/document_detail/144643.html) operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.
  *
  * @param request GetAIOrderApprovalCommentSSERequest
  * @return GetAIOrderApprovalCommentSSEResponse
@@ -6995,9 +7326,9 @@ GetApprovalDetailResponse Client::getApprovalDetail(const GetApprovalDetailReque
 }
 
 /**
- * @summary Queries the information about a permission template.
+ * @summary Retrieves the details of a permission template.
  *
- * @description You must be a Data Management (DMS) administrator or a database administrator (DBA). For more information about how to view system roles, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+ * @description Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
  *
  * @param request GetAuthorityTemplateRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7032,9 +7363,9 @@ GetAuthorityTemplateResponse Client::getAuthorityTemplateWithOptions(const GetAu
 }
 
 /**
- * @summary Queries the information about a permission template.
+ * @summary Retrieves the details of a permission template.
  *
- * @description You must be a Data Management (DMS) administrator or a database administrator (DBA). For more information about how to view system roles, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+ * @description Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
  *
  * @param request GetAuthorityTemplateRequest
  * @return GetAuthorityTemplateResponse
@@ -7333,7 +7664,7 @@ GetDataArchiveOrderDetailResponse Client::getDataArchiveOrderDetail(const GetDat
 }
 
 /**
- * @summary Obtains the download URL of the backup file for the specified ticket.
+ * @summary Retrieves the download URL for the backup file of a data change ticket.
  *
  * @param tmpReq GetDataCorrectBackupFilesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7378,7 +7709,7 @@ GetDataCorrectBackupFilesResponse Client::getDataCorrectBackupFilesWithOptions(c
 }
 
 /**
- * @summary Obtains the download URL of the backup file for the specified ticket.
+ * @summary Retrieves the download URL for the backup file of a data change ticket.
  *
  * @param request GetDataCorrectBackupFilesRequest
  * @return GetDataCorrectBackupFilesResponse
@@ -7531,7 +7862,7 @@ GetDataCorrectSQLFileResponse Client::getDataCorrectSQLFile(const GetDataCorrect
 }
 
 /**
- * @summary Queries the information about a data change, lock-free data change, or data import task.
+ * @summary Retrieves the details of a ticket task for regular data changes, lock-free changes, or data imports.
  *
  * @param request GetDataCorrectTaskDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7566,7 +7897,7 @@ GetDataCorrectTaskDetailResponse Client::getDataCorrectTaskDetailWithOptions(con
 }
 
 /**
- * @summary Queries the information about a data change, lock-free data change, or data import task.
+ * @summary Retrieves the details of a ticket task for regular data changes, lock-free changes, or data imports.
  *
  * @param request GetDataCorrectTaskDetailRequest
  * @return GetDataCorrectTaskDetailResponse
@@ -7821,9 +8152,9 @@ GetDataExportPreCheckDetailResponse Client::getDataExportPreCheckDetail(const Ge
 }
 
 /**
- * @summary Queries the SQL statements used for data import in a ticket.
+ * @summary Retrieves the SQL statements for data import.
  *
- * @description You can call this operation only if the data is imported in security mode in your data import ticket.
+ * @description This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in the express pattern.
  *
  * @param request GetDataImportSQLRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7862,9 +8193,9 @@ GetDataImportSQLResponse Client::getDataImportSQLWithOptions(const GetDataImport
 }
 
 /**
- * @summary Queries the SQL statements used for data import in a ticket.
+ * @summary Retrieves the SQL statements for data import.
  *
- * @description You can call this operation only if the data is imported in security mode in your data import ticket.
+ * @description This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in the express pattern.
  *
  * @param request GetDataImportSQLRequest
  * @return GetDataImportSQLResponse
@@ -7875,7 +8206,7 @@ GetDataImportSQLResponse Client::getDataImportSQL(const GetDataImportSQLRequest 
 }
 
 /**
- * @summary Queries the data catalog of the data lake.
+ * @summary Retrieves the data catalog of a data lake.
  *
  * @param request GetDataLakeCatalogRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7918,7 +8249,7 @@ GetDataLakeCatalogResponse Client::getDataLakeCatalogWithOptions(const GetDataLa
 }
 
 /**
- * @summary Queries the data catalog of the data lake.
+ * @summary Retrieves the data catalog of a data lake.
  *
  * @param request GetDataLakeCatalogRequest
  * @return GetDataLakeCatalogResponse
@@ -7929,7 +8260,7 @@ GetDataLakeCatalogResponse Client::getDataLakeCatalog(const GetDataLakeCatalogRe
 }
 
 /**
- * @summary Queries the information about the database in the data lake.
+ * @summary Retrieves database information from a data lake.
  *
  * @param request GetDataLakeDatabaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -7976,7 +8307,7 @@ GetDataLakeDatabaseResponse Client::getDataLakeDatabaseWithOptions(const GetData
 }
 
 /**
- * @summary Queries the information about the database in the data lake.
+ * @summary Retrieves database information from a data lake.
  *
  * @param request GetDataLakeDatabaseRequest
  * @return GetDataLakeDatabaseResponse
@@ -7987,7 +8318,7 @@ GetDataLakeDatabaseResponse Client::getDataLakeDatabase(const GetDataLakeDatabas
 }
 
 /**
- * @summary Obtains the details about a user-defined function in a data lakehouse.
+ * @summary Call this API to retrieve the details of a data lake user-defined function.
  *
  * @param request GetDataLakeFunctionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8038,7 +8369,7 @@ GetDataLakeFunctionResponse Client::getDataLakeFunctionWithOptions(const GetData
 }
 
 /**
- * @summary Obtains the details about a user-defined function in a data lakehouse.
+ * @summary Call this API to retrieve the details of a data lake user-defined function.
  *
  * @param request GetDataLakeFunctionRequest
  * @return GetDataLakeFunctionResponse
@@ -8049,7 +8380,7 @@ GetDataLakeFunctionResponse Client::getDataLakeFunction(const GetDataLakeFunctio
 }
 
 /**
- * @summary Queries the information about a partition of a table in a data lakehouse.
+ * @summary Call this API to retrieve details of a lake house table partition.
  *
  * @param tmpReq GetDataLakePartitionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8110,7 +8441,7 @@ GetDataLakePartitionResponse Client::getDataLakePartitionWithOptions(const GetDa
 }
 
 /**
- * @summary Queries the information about a partition of a table in a data lakehouse.
+ * @summary Call this API to retrieve details of a lake house table partition.
  *
  * @param request GetDataLakePartitionRequest
  * @return GetDataLakePartitionResponse
@@ -8121,7 +8452,7 @@ GetDataLakePartitionResponse Client::getDataLakePartition(const GetDataLakeParti
 }
 
 /**
- * @summary Invokes this API to obtain table info in the data lake.
+ * @summary Retrieves table information from a data lake.
  *
  * @param request GetDataLakeTableRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8172,7 +8503,7 @@ GetDataLakeTableResponse Client::getDataLakeTableWithOptions(const GetDataLakeTa
 }
 
 /**
- * @summary Invokes this API to obtain table info in the data lake.
+ * @summary Retrieves table information from a data lake.
  *
  * @param request GetDataLakeTableRequest
  * @return GetDataLakeTableResponse
@@ -8183,7 +8514,7 @@ GetDataLakeTableResponse Client::getDataLakeTable(const GetDataLakeTableRequest 
 }
 
 /**
- * @summary Queries the progress of a data tracking task.
+ * @summary Retrieves the progress of a data tracking task.
  *
  * @param request GetDataTrackJobDegreeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8218,7 +8549,7 @@ GetDataTrackJobDegreeResponse Client::getDataTrackJobDegreeWithOptions(const Get
 }
 
 /**
- * @summary Queries the progress of a data tracking task.
+ * @summary Retrieves the progress of a data tracking task.
  *
  * @param request GetDataTrackJobDegreeRequest
  * @return GetDataTrackJobDegreeResponse
@@ -8229,7 +8560,7 @@ GetDataTrackJobDegreeResponse Client::getDataTrackJobDegree(const GetDataTrackJo
 }
 
 /**
- * @summary Queries the metadata of tables involved in a data tracking task.
+ * @summary Retrieves the metadata of a data tracking table.
  *
  * @param request GetDataTrackJobTableMetaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8264,7 +8595,7 @@ GetDataTrackJobTableMetaResponse Client::getDataTrackJobTableMetaWithOptions(con
 }
 
 /**
- * @summary Queries the metadata of tables involved in a data tracking task.
+ * @summary Retrieves the metadata of a data tracking table.
  *
  * @param request GetDataTrackJobTableMetaRequest
  * @return GetDataTrackJobTableMetaResponse
@@ -8321,7 +8652,7 @@ GetDataTrackOrderDetailResponse Client::getDataTrackOrderDetail(const GetDataTra
 }
 
 /**
- * @summary Queries details of a specific database.
+ * @summary Retrieves the details of a specific database.
  *
  * @param request GetDatabaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8372,7 +8703,7 @@ GetDatabaseResponse Client::getDatabaseWithOptions(const GetDatabaseRequest &req
 }
 
 /**
- * @summary Queries details of a specific database.
+ * @summary Retrieves the details of a specific database.
  *
  * @param request GetDatabaseRequest
  * @return GetDatabaseResponse
@@ -8477,7 +8808,53 @@ GetDbExportDownloadURLResponse Client::getDbExportDownloadURL(const GetDbExportD
 }
 
 /**
- * @summary Queries the details of a database instance.
+ * @summary Retrieves the list of forecast agents.
+ *
+ * @description Note: Deleting an instance removes it from the DMS instance list only. This operation does not delete or deactivate your instance.
+ *
+ * @param request GetForecastAgentInstanceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetForecastAgentInstanceResponse
+ */
+GetForecastAgentInstanceResponse Client::getForecastAgentInstanceWithOptions(const GetForecastAgentInstanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDataRegion()) {
+    query["DataRegion"] = request.getDataRegion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetForecastAgentInstance"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetForecastAgentInstanceResponse>();
+}
+
+/**
+ * @summary Retrieves the list of forecast agents.
+ *
+ * @description Note: Deleting an instance removes it from the DMS instance list only. This operation does not delete or deactivate your instance.
+ *
+ * @param request GetForecastAgentInstanceRequest
+ * @return GetForecastAgentInstanceResponse
+ */
+GetForecastAgentInstanceResponse Client::getForecastAgentInstance(const GetForecastAgentInstanceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getForecastAgentInstanceWithOptions(request, runtime);
+}
+
+/**
+ * @summary Retrieves the details of an instance.
  *
  * @param request GetInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8524,7 +8901,7 @@ GetInstanceResponse Client::getInstanceWithOptions(const GetInstanceRequest &req
 }
 
 /**
- * @summary Queries the details of a database instance.
+ * @summary Retrieves the details of an instance.
  *
  * @param request GetInstanceRequest
  * @return GetInstanceResponse
@@ -8585,9 +8962,55 @@ GetIntervalLimitOfSLAResponse Client::getIntervalLimitOfSLA(const GetIntervalLim
 }
 
 /**
- * @summary Queries the information about a workspace based on the workspace name in Data Management (DMS).
+ * @summary Queries the status of an asynchronous export task for inventory results.
  *
- * @description You are a DMS administrator or a database administrator (DBA).
+ * @description Polls the task status based on the exportTaskId returned by AsyncExportInventoryKnowledge or AsyncExportInventoryAsset. Returns an OSS pre-signed downloadUrl when the status is SUCCESS (signed upon each query), returns an errorMessage when the status is FAILED, and returns no downloadUrl when the status is RUNNING.
+ *
+ * @param request GetInventoryExportTaskStatusRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetInventoryExportTaskStatusResponse
+ */
+GetInventoryExportTaskStatusResponse Client::getInventoryExportTaskStatusWithOptions(const GetInventoryExportTaskStatusRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasExportTaskId()) {
+    query["ExportTaskId"] = request.getExportTaskId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetInventoryExportTaskStatus"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetInventoryExportTaskStatusResponse>();
+}
+
+/**
+ * @summary Queries the status of an asynchronous export task for inventory results.
+ *
+ * @description Polls the task status based on the exportTaskId returned by AsyncExportInventoryKnowledge or AsyncExportInventoryAsset. Returns an OSS pre-signed downloadUrl when the status is SUCCESS (signed upon each query), returns an errorMessage when the status is FAILED, and returns no downloadUrl when the status is RUNNING.
+ *
+ * @param request GetInventoryExportTaskStatusRequest
+ * @return GetInventoryExportTaskStatusResponse
+ */
+GetInventoryExportTaskStatusResponse Client::getInventoryExportTaskStatus(const GetInventoryExportTaskStatusRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getInventoryExportTaskStatusWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the information about a DMS data warehouse development project workspace by workspace name.
+ *
+ * @description The user role must be administrator or DBA.
  *
  * @param request GetLhSpaceByNameRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8622,9 +9045,9 @@ GetLhSpaceByNameResponse Client::getLhSpaceByNameWithOptions(const GetLhSpaceByN
 }
 
 /**
- * @summary Queries the information about a workspace based on the workspace name in Data Management (DMS).
+ * @summary Queries the information about a DMS data warehouse development project workspace by workspace name.
  *
- * @description You are a DMS administrator or a database administrator (DBA).
+ * @description The user role must be administrator or DBA.
  *
  * @param request GetLhSpaceByNameRequest
  * @return GetLhSpaceByNameResponse
@@ -8681,6 +9104,45 @@ GetLogicDatabaseResponse Client::getLogicDatabase(const GetLogicDatabaseRequest 
 }
 
 /**
+ * @summary Queries whether the current Alibaba Cloud account has purchased a MetaAgent trial package.
+ *
+ * @description Queries whether the current authenticated Alibaba Cloud account has generated trial package purchase records (version=trial), including expired and discontinued records. This does not indicate that the current entitlements are valid. This operation does not accept the UID parameter and does not read internal trial records.
+ *
+ * @param request GetMetaAgentTrialPurchaseStatusRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetMetaAgentTrialPurchaseStatusResponse
+ */
+GetMetaAgentTrialPurchaseStatusResponse Client::getMetaAgentTrialPurchaseStatusWithOptions(const GetMetaAgentTrialPurchaseStatusRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest();
+  Params params = Params(json({
+    {"action" , "GetMetaAgentTrialPurchaseStatus"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetMetaAgentTrialPurchaseStatusResponse>();
+}
+
+/**
+ * @summary Queries whether the current Alibaba Cloud account has purchased a MetaAgent trial package.
+ *
+ * @description Queries whether the current authenticated Alibaba Cloud account has generated trial package purchase records (version=trial), including expired and discontinued records. This does not indicate that the current entitlements are valid. This operation does not accept the UID parameter and does not read internal trial records.
+ *
+ * @param request GetMetaAgentTrialPurchaseStatusRequest
+ * @return GetMetaAgentTrialPurchaseStatusResponse
+ */
+GetMetaAgentTrialPurchaseStatusResponse Client::getMetaAgentTrialPurchaseStatus(const GetMetaAgentTrialPurchaseStatusRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getMetaAgentTrialPurchaseStatusWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the details of columns in a table.
  *
  * @description You can call this operation only for database instances whose control mode is Security Collaboration.
@@ -8731,9 +9193,9 @@ GetMetaTableColumnResponse Client::getMetaTableColumn(const GetMetaTableColumnRe
 }
 
 /**
- * @summary Queries the details of columns and indexes in a table.
+ * @summary Call the GetMetaTableDetailInfo operation to get details about a table, such as its fields and indexes.
  *
- * @description You can call this operation only for database instances whose control mode is Security Collaboration.
+ * @description Only database instances in the Security Collaboration control mode can call this API.
  *
  * @param request GetMetaTableDetailInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8772,9 +9234,9 @@ GetMetaTableDetailInfoResponse Client::getMetaTableDetailInfoWithOptions(const G
 }
 
 /**
- * @summary Queries the details of columns and indexes in a table.
+ * @summary Call the GetMetaTableDetailInfo operation to get details about a table, such as its fields and indexes.
  *
- * @description You can call this operation only for database instances whose control mode is Security Collaboration.
+ * @description Only database instances in the Security Collaboration control mode can call this API.
  *
  * @param request GetMetaTableDetailInfoRequest
  * @return GetMetaTableDetailInfoResponse
@@ -8907,6 +9369,8 @@ GetOpLogResponse Client::getOpLog(const GetOpLogRequest &request) {
 /**
  * @summary Queries the download URL of the attachment of a ticket.
  *
+ * @description You can call this operation to obtain the download URL of an attachment only if the attachment was uploaded when the order was created. > You can call the [GetOrderBaseInfo](https://help.aliyun.com/document_detail/465868.html) operation and check whether the AttachmentKey parameter is returned to determine whether an attachment was uploaded when the order was created.
+ *
  * @param request GetOrderAttachmentFileRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return GetOrderAttachmentFileResponse
@@ -8941,6 +9405,8 @@ GetOrderAttachmentFileResponse Client::getOrderAttachmentFileWithOptions(const G
 
 /**
  * @summary Queries the download URL of the attachment of a ticket.
+ *
+ * @description You can call this operation to obtain the download URL of an attachment only if the attachment was uploaded when the order was created. > You can call the [GetOrderBaseInfo](https://help.aliyun.com/document_detail/465868.html) operation and check whether the AttachmentKey parameter is returned to determine whether an attachment was uploaded when the order was created.
  *
  * @param request GetOrderAttachmentFileRequest
  * @return GetOrderAttachmentFileResponse
@@ -9081,9 +9547,9 @@ GetPagedInstanceResponse Client::getPagedInstance(const GetPagedInstanceRequest 
 }
 
 /**
- * @summary Queries the details of a ticket that applies for permissions.
+ * @summary Invoke GetPermApplyOrderDetail to obtain the ticket details of a permission request.
  *
- * @description You can call this operation to query the information about tickets that apply for permissions on databases, tables, and sensitive columns.
+ * @description This API is applicable for obtaining permissions for: **database-permission**, **table-permission**, and **sensitive column-permission**.
  *
  * @param request GetPermApplyOrderDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9118,9 +9584,9 @@ GetPermApplyOrderDetailResponse Client::getPermApplyOrderDetailWithOptions(const
 }
 
 /**
- * @summary Queries the details of a ticket that applies for permissions.
+ * @summary Invoke GetPermApplyOrderDetail to obtain the ticket details of a permission request.
  *
- * @description You can call this operation to query the information about tickets that apply for permissions on databases, tables, and sensitive columns.
+ * @description This API is applicable for obtaining permissions for: **database-permission**, **table-permission**, and **sensitive column-permission**.
  *
  * @param request GetPermApplyOrderDetailRequest
  * @return GetPermApplyOrderDetailResponse
@@ -9515,7 +9981,7 @@ GetStructSyncExecSqlDetailResponse Client::getStructSyncExecSqlDetail(const GetS
 }
 
 /**
- * @summary Queries the analysis result of a schema synchronization task.
+ * @summary Retrieves the analysis results of a schema synchronization task.
  *
  * @param request GetStructSyncJobAnalyzeResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9562,7 +10028,7 @@ GetStructSyncJobAnalyzeResultResponse Client::getStructSyncJobAnalyzeResultWithO
 }
 
 /**
- * @summary Queries the analysis result of a schema synchronization task.
+ * @summary Retrieves the analysis results of a schema synchronization task.
  *
  * @param request GetStructSyncJobAnalyzeResultRequest
  * @return GetStructSyncJobAnalyzeResultResponse
@@ -9665,9 +10131,9 @@ GetStructSyncOrderDetailResponse Client::getStructSyncOrderDetail(const GetStruc
 }
 
 /**
- * @summary 查询表的字段知识列表，包含字段元信息、业务描述、安全信息等
+ * @summary Queries the field knowledge list of a table, including field metadata, business descriptions, and security information.
  *
- * @description 查询表的字段知识列表，返回每个字段的元信息（类型、可空、自增等）、业务描述、术语、数据标准、安全等级与索引信息
+ * @description Queries the field knowledge list of a table and returns the metadata (such as type, nullability, and auto-increment), business description, terms, data standards, security level, and index information for each field.
  *
  * @param request GetTableColumnListRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9702,9 +10168,9 @@ GetTableColumnListResponse Client::getTableColumnListWithOptions(const GetTableC
 }
 
 /**
- * @summary 查询表的字段知识列表，包含字段元信息、业务描述、安全信息等
+ * @summary Queries the field knowledge list of a table, including field metadata, business descriptions, and security information.
  *
- * @description 查询表的字段知识列表，返回每个字段的元信息（类型、可空、自增等）、业务描述、术语、数据标准、安全等级与索引信息
+ * @description Queries the field knowledge list of a table and returns the metadata (such as type, nullability, and auto-increment), business description, terms, data standards, security level, and index information for each field.
  *
  * @param request GetTableColumnListRequest
  * @return GetTableColumnListResponse
@@ -9807,7 +10273,7 @@ GetTableDesignProjectFlowResponse Client::getTableDesignProjectFlow(const GetTab
 }
 
 /**
- * @summary Queries the information about the project and change base database of a schema design ticket, such as the state of the ticket, the ID of the user who created the ticket, and the name and ID of the change base database.
+ * @summary Retrieves the project information of a specified schema design ticket and the information about the baseline database for changes in the ticket, including the status of the schema design ticket, the ID of the ticket creator, and the name and ID of the baseline database.
  *
  * @param request GetTableDesignProjectInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9842,7 +10308,7 @@ GetTableDesignProjectInfoResponse Client::getTableDesignProjectInfoWithOptions(c
 }
 
 /**
- * @summary Queries the information about the project and change base database of a schema design ticket, such as the state of the ticket, the ID of the user who created the ticket, and the name and ID of the change base database.
+ * @summary Retrieves the project information of a specified schema design ticket and the information about the baseline database for changes in the ticket, including the status of the schema design ticket, the ID of the ticket creator, and the name and ID of the baseline database.
  *
  * @param request GetTableDesignProjectInfoRequest
  * @return GetTableDesignProjectInfoResponse
@@ -9853,9 +10319,9 @@ GetTableDesignProjectInfoResponse Client::getTableDesignProjectInfo(const GetTab
 }
 
 /**
- * @summary 查询表的业务知识/使用说明（业务描述、摘要、关联资产）
+ * @summary Queries the business knowledge and usage instructions of a table, including the business description, summary, and associated assets.
  *
- * @description 查询表的业务知识/使用说明，返回 AI 增强业务描述、表业务摘要、关联资产列表，用于辅助语义找表与表用法说明
+ * @description Queries the business knowledge and usage instructions of a table. Returns AI-enhanced business descriptions, table business summaries, and a list of associated assets to assist with semantic table search and table usage instructions.
  *
  * @param request GetTableInstructionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9890,9 +10356,9 @@ GetTableInstructionsResponse Client::getTableInstructionsWithOptions(const GetTa
 }
 
 /**
- * @summary 查询表的业务知识/使用说明（业务描述、摘要、关联资产）
+ * @summary Queries the business knowledge and usage instructions of a table, including the business description, summary, and associated assets.
  *
- * @description 查询表的业务知识/使用说明，返回 AI 增强业务描述、表业务摘要、关联资产列表，用于辅助语义找表与表用法说明
+ * @description Queries the business knowledge and usage instructions of a table. Returns AI-enhanced business descriptions, table business summaries, and a list of associated assets to assist with semantic table search and table usage instructions.
  *
  * @param request GetTableInstructionsRequest
  * @return GetTableInstructionsResponse
@@ -9903,9 +10369,9 @@ GetTableInstructionsResponse Client::getTableInstructions(const GetTableInstruct
 }
 
 /**
- * @summary 查询表的资产知识详情，包含表元信息、业务描述、字段列表等
+ * @summary Queries the asset knowledge details of a table, including table metadata, business descriptions, and field lists.
  *
- * @description 查询表的资产知识详情，返回表的基本元信息、AI 增强的业务描述、汇总信息以及字段知识列表
+ * @description Queries the asset knowledge details of a table and returns the basic metadata, AI-enhanced business descriptions, summary information, and field knowledge list of the table.
  *
  * @param request GetTableKnowledgeDetailsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9940,9 +10406,9 @@ GetTableKnowledgeDetailsResponse Client::getTableKnowledgeDetailsWithOptions(con
 }
 
 /**
- * @summary 查询表的资产知识详情，包含表元信息、业务描述、字段列表等
+ * @summary Queries the asset knowledge details of a table, including table metadata, business descriptions, and field lists.
  *
- * @description 查询表的资产知识详情，返回表的基本元信息、AI 增强的业务描述、汇总信息以及字段知识列表
+ * @description Queries the asset knowledge details of a table and returns the basic metadata, AI-enhanced business descriptions, summary information, and field knowledge list of the table.
  *
  * @param request GetTableKnowledgeDetailsRequest
  * @return GetTableKnowledgeDetailsResponse
@@ -9953,9 +10419,9 @@ GetTableKnowledgeDetailsResponse Client::getTableKnowledgeDetails(const GetTable
 }
 
 /**
- * @summary Gets metadata knowledge for a specified GUID.
+ * @summary Retrieves metadata knowledge for a specified GUID.
  *
- * @description This API can be called only for database instances that are enabled for security hosting.
+ * @description You can call this API only for database instances that have security hosting enabled.
  *
  * @param request GetTableKnowledgeInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9994,9 +10460,9 @@ GetTableKnowledgeInfoResponse Client::getTableKnowledgeInfoWithOptions(const Get
 }
 
 /**
- * @summary Gets metadata knowledge for a specified GUID.
+ * @summary Retrieves metadata knowledge for a specified GUID.
  *
- * @description This API can be called only for database instances that are enabled for security hosting.
+ * @description You can call this API only for database instances that have security hosting enabled.
  *
  * @param request GetTableKnowledgeInfoRequest
  * @return GetTableKnowledgeInfoResponse
@@ -10241,7 +10707,7 @@ GetTaskInstanceRelationResponse Client::getTaskInstanceRelation(const GetTaskIns
 }
 
 /**
- * @summary Queries the information about a user.
+ * @summary Retrieves the information of a specific user.
  *
  * @param request GetUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10280,7 +10746,7 @@ GetUserResponse Client::getUserWithOptions(const GetUserRequest &request, const 
 }
 
 /**
- * @summary Queries the information about a user.
+ * @summary Retrieves the information of a specific user.
  *
  * @param request GetUserRequest
  * @return GetUserResponse
@@ -10333,7 +10799,7 @@ GetUserActiveTenantResponse Client::getUserActiveTenant(const GetUserActiveTenan
 }
 
 /**
- * @summary Obtains the information of a file upload task.
+ * @summary Retrieves the task information for an uploaded attachment.
  *
  * @param request GetUserUploadFileJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10368,7 +10834,7 @@ GetUserUploadFileJobResponse Client::getUserUploadFileJobWithOptions(const GetUs
 }
 
 /**
- * @summary Obtains the information of a file upload task.
+ * @summary Retrieves the task information for an uploaded attachment.
  *
  * @param request GetUserUploadFileJobRequest
  * @return GetUserUploadFileJobResponse
@@ -10379,7 +10845,7 @@ GetUserUploadFileJobResponse Client::getUserUploadFileJob(const GetUserUploadFil
 }
 
 /**
- * @summary Queries the details of a workspace.
+ * @summary Retrieves the details of a workspace.
  *
  * @param request GetWorkspaceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10410,7 +10876,7 @@ GetWorkspaceResponse Client::getWorkspaceWithOptions(const GetWorkspaceRequest &
 }
 
 /**
- * @summary Queries the details of a workspace.
+ * @summary Retrieves the details of a workspace.
  *
  * @param request GetWorkspaceRequest
  * @return GetWorkspaceResponse
@@ -10421,9 +10887,9 @@ GetWorkspaceResponse Client::getWorkspace(const GetWorkspaceRequest &request) {
 }
 
 /**
- * @summary Grants permissions on resources to users by using a permission template.
+ * @summary Grants the resource permissions in a permission template to users.
  *
- * @description You must be a database administrator (DBA) or a Data Management (DMS) administrator. For more information about how to view system roles, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+ * @description Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
  *
  * @param request GrantTemplateAuthorityRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10470,9 +10936,9 @@ GrantTemplateAuthorityResponse Client::grantTemplateAuthorityWithOptions(const G
 }
 
 /**
- * @summary Grants permissions on resources to users by using a permission template.
+ * @summary Grants the resource permissions in a permission template to users.
  *
- * @description You must be a database administrator (DBA) or a Data Management (DMS) administrator. For more information about how to view system roles, see [View system roles](https://help.aliyun.com/document_detail/324212.html).
+ * @description Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
  *
  * @param request GrantTemplateAuthorityRequest
  * @return GrantTemplateAuthorityResponse
@@ -10719,6 +11185,56 @@ ListAbacPoliciesResponse Client::listAbacPolicies(const ListAbacPoliciesRequest 
 }
 
 /**
+ * @summary Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.
+ *
+ * @description Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.
+ *
+ * @param request ListAssetCategoriesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListAssetCategoriesResponse
+ */
+ListAssetCategoriesResponse Client::listAssetCategoriesWithOptions(const ListAssetCategoriesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasParentCategoryId()) {
+    query["ParentCategoryId"] = request.getParentCategoryId();
+  }
+
+  if (!!request.hasTid()) {
+    query["Tid"] = request.getTid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListAssetCategories"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListAssetCategoriesResponse>();
+}
+
+/**
+ * @summary Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.
+ *
+ * @description Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.
+ *
+ * @param request ListAssetCategoriesRequest
+ * @return ListAssetCategoriesResponse
+ */
+ListAssetCategoriesResponse Client::listAssetCategories(const ListAssetCategoriesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listAssetCategoriesWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the information about permission templates, including the template creator, template name, and total number of templates.
  *
  * @param request ListAuthorityTemplateRequest
@@ -10843,7 +11359,7 @@ ListAuthorizedDatabasesForUserResponse Client::listAuthorizedDatabasesForUser(co
 }
 
 /**
- * @summary Queries the instances on which the specified user has permissions.
+ * @summary Queries the list of instances accessible to a specified user.
  *
  * @param request ListAuthorizedInstancesForUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10898,7 +11414,7 @@ ListAuthorizedInstancesForUserResponse Client::listAuthorizedInstancesForUserWit
 }
 
 /**
- * @summary Queries the instances on which the specified user has permissions.
+ * @summary Queries the list of instances accessible to a specified user.
  *
  * @param request ListAuthorizedInstancesForUserRequest
  * @return ListAuthorizedInstancesForUserResponse
@@ -10909,7 +11425,7 @@ ListAuthorizedInstancesForUserResponse Client::listAuthorizedInstancesForUser(co
 }
 
 /**
- * @summary Queries a list of users that have permissions on the specified database.
+ * @summary Queries the list of users who have permissions on a specified database.
  *
  * @param request ListAuthorizedUsersForDatabaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10960,7 +11476,7 @@ ListAuthorizedUsersForDatabaseResponse Client::listAuthorizedUsersForDatabaseWit
 }
 
 /**
- * @summary Queries a list of users that have permissions on the specified database.
+ * @summary Queries the list of users who have permissions on a specified database.
  *
  * @param request ListAuthorizedUsersForDatabaseRequest
  * @return ListAuthorizedUsersForDatabaseResponse
@@ -10971,7 +11487,7 @@ ListAuthorizedUsersForDatabaseResponse Client::listAuthorizedUsersForDatabase(co
 }
 
 /**
- * @summary Queries a list of users that have permissions on the specified instance.
+ * @summary Retrieves the list of users who have permissions on a specified instance.
  *
  * @param request ListAuthorizedUsersForInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11018,7 +11534,7 @@ ListAuthorizedUsersForInstanceResponse Client::listAuthorizedUsersForInstanceWit
 }
 
 /**
- * @summary Queries a list of users that have permissions on the specified instance.
+ * @summary Retrieves the list of users who have permissions on a specified instance.
  *
  * @param request ListAuthorizedUsersForInstanceRequest
  * @return ListAuthorizedUsersForInstanceResponse
@@ -11026,6 +11542,68 @@ ListAuthorizedUsersForInstanceResponse Client::listAuthorizedUsersForInstanceWit
 ListAuthorizedUsersForInstanceResponse Client::listAuthorizedUsersForInstance(const ListAuthorizedUsersForInstanceRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return listAuthorizedUsersForInstanceWithOptions(request, runtime);
+}
+
+/**
+ * @summary Lists the mounted table assets and the current directory mount path under a specified category.
+ *
+ * @description Lists the mounted table assets and the current directory mount path under a specified category.
+ *
+ * @param request ListCategoryMountedTablesRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListCategoryMountedTablesResponse
+ */
+ListCategoryMountedTablesResponse Client::listCategoryMountedTablesWithOptions(const ListCategoryMountedTablesRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCategoryId()) {
+    query["CategoryId"] = request.getCategoryId();
+  }
+
+  if (!!request.hasDbId()) {
+    query["DbId"] = request.getDbId();
+  }
+
+  if (!!request.hasOffset()) {
+    query["Offset"] = request.getOffset();
+  }
+
+  if (!!request.hasSize()) {
+    query["Size"] = request.getSize();
+  }
+
+  if (!!request.hasTid()) {
+    query["Tid"] = request.getTid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListCategoryMountedTables"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListCategoryMountedTablesResponse>();
+}
+
+/**
+ * @summary Lists the mounted table assets and the current directory mount path under a specified category.
+ *
+ * @description Lists the mounted table assets and the current directory mount path under a specified category.
+ *
+ * @param request ListCategoryMountedTablesRequest
+ * @return ListCategoryMountedTablesResponse
+ */
+ListCategoryMountedTablesResponse Client::listCategoryMountedTables(const ListCategoryMountedTablesRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listCategoryMountedTablesWithOptions(request, runtime);
 }
 
 /**
@@ -11233,7 +11811,7 @@ ListDBTaskSQLJobResponse Client::listDBTaskSQLJob(const ListDBTaskSQLJobRequest 
 }
 
 /**
- * @summary Queries the details of an SQL task.
+ * @summary Retrieves a list of SQL task details.
  *
  * @param request ListDBTaskSQLJobDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11276,7 +11854,7 @@ ListDBTaskSQLJobDetailResponse Client::listDBTaskSQLJobDetailWithOptions(const L
 }
 
 /**
- * @summary Queries the details of an SQL task.
+ * @summary Retrieves a list of SQL task details.
  *
  * @param request ListDBTaskSQLJobDetailRequest
  * @return ListDBTaskSQLJobDetailResponse
@@ -11333,9 +11911,9 @@ ListDDLPublishRecordsResponse Client::listDDLPublishRecords(const ListDDLPublish
 }
 
 /**
- * @summary Queries the databases that are involved in the precheck of a data change ticket.
+ * @summary Queries the list of databases in the precheck phase of a data change ticket.
  *
- * @description For more information about the Normal Data Modify feature, see [Change regular data](https://help.aliyun.com/document_detail/58419.html).
+ * @description For more information about this feature, see [Regular data change](https://help.aliyun.com/document_detail/58419.html).
  *
  * @param request ListDataCorrectPreCheckDBRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11378,9 +11956,9 @@ ListDataCorrectPreCheckDBResponse Client::listDataCorrectPreCheckDBWithOptions(c
 }
 
 /**
- * @summary Queries the databases that are involved in the precheck of a data change ticket.
+ * @summary Queries the list of databases in the precheck phase of a data change ticket.
  *
- * @description For more information about the Normal Data Modify feature, see [Change regular data](https://help.aliyun.com/document_detail/58419.html).
+ * @description For more information about this feature, see [Regular data change](https://help.aliyun.com/document_detail/58419.html).
  *
  * @param request ListDataCorrectPreCheckDBRequest
  * @return ListDataCorrectPreCheckDBResponse
@@ -11391,9 +11969,9 @@ ListDataCorrectPreCheckDBResponse Client::listDataCorrectPreCheckDB(const ListDa
 }
 
 /**
- * @summary Queries the information about SQL statements that are involved in the precheck of a data change ticket.
+ * @summary Retrieves the list of SQL statements in the precheck phase of a data change ticket.
  *
- * @description For more information about the Normal Data Modify feature, see [Change regular data](https://help.aliyun.com/document_detail/58419.html).
+ * @description For more information about this feature, see [Regular data change](https://help.aliyun.com/document_detail/58419.html).
  *
  * @param request ListDataCorrectPreCheckSQLRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11440,9 +12018,9 @@ ListDataCorrectPreCheckSQLResponse Client::listDataCorrectPreCheckSQLWithOptions
 }
 
 /**
- * @summary Queries the information about SQL statements that are involved in the precheck of a data change ticket.
+ * @summary Retrieves the list of SQL statements in the precheck phase of a data change ticket.
  *
- * @description For more information about the Normal Data Modify feature, see [Change regular data](https://help.aliyun.com/document_detail/58419.html).
+ * @description For more information about this feature, see [Regular data change](https://help.aliyun.com/document_detail/58419.html).
  *
  * @param request ListDataCorrectPreCheckSQLRequest
  * @return ListDataCorrectPreCheckSQLResponse
@@ -11453,9 +12031,9 @@ ListDataCorrectPreCheckSQLResponse Client::listDataCorrectPreCheckSQL(const List
 }
 
 /**
- * @summary Queries the precheck information of SQL statements used for data import in a ticket.
+ * @summary Retrieves the details of pre-check SQL statements for data import.
  *
- * @description You can call this operation only if the data is imported in security mode in your data import ticket.
+ * @description This API operation is supported only for data import tickets in safe mode. Data import in express pattern is not supported.
  *
  * @param request ListDataImportSQLPreCheckDetailRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11506,9 +12084,9 @@ ListDataImportSQLPreCheckDetailResponse Client::listDataImportSQLPreCheckDetailW
 }
 
 /**
- * @summary Queries the precheck information of SQL statements used for data import in a ticket.
+ * @summary Retrieves the details of pre-check SQL statements for data import.
  *
- * @description You can call this operation only if the data is imported in security mode in your data import ticket.
+ * @description This API operation is supported only for data import tickets in safe mode. Data import in express pattern is not supported.
  *
  * @param request ListDataImportSQLPreCheckDetailRequest
  * @return ListDataImportSQLPreCheckDetailResponse
@@ -11519,9 +12097,9 @@ ListDataImportSQLPreCheckDetailResponse Client::listDataImportSQLPreCheckDetail(
 }
 
 /**
- * @summary Queries the types of SQL statements used for data import in a ticket.
+ * @summary Retrieves the SQL types for data import.
  *
- * @description You can call this operation only if the data is imported in security mode in your data import ticket.
+ * @description This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in express pattern.
  *
  * @param request ListDataImportSQLTypeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11556,9 +12134,9 @@ ListDataImportSQLTypeResponse Client::listDataImportSQLTypeWithOptions(const Lis
 }
 
 /**
- * @summary Queries the types of SQL statements used for data import in a ticket.
+ * @summary Retrieves the SQL types for data import.
  *
- * @description You can call this operation only if the data is imported in security mode in your data import ticket.
+ * @description This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in express pattern.
  *
  * @param request ListDataImportSQLTypeRequest
  * @return ListDataImportSQLTypeResponse
@@ -11623,7 +12201,7 @@ ListDataLakeCatalogResponse Client::listDataLakeCatalog(const ListDataLakeCatalo
 }
 
 /**
- * @summary Queries the list of databases in the data lake.
+ * @summary Retrieves the list of databases in a data lake.
  *
  * @param request ListDataLakeDatabaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11678,7 +12256,7 @@ ListDataLakeDatabaseResponse Client::listDataLakeDatabaseWithOptions(const ListD
 }
 
 /**
- * @summary Queries the list of databases in the data lake.
+ * @summary Retrieves the list of databases in a data lake.
  *
  * @param request ListDataLakeDatabaseRequest
  * @return ListDataLakeDatabaseResponse
@@ -11689,7 +12267,7 @@ ListDataLakeDatabaseResponse Client::listDataLakeDatabase(const ListDataLakeData
 }
 
 /**
- * @summary Queries a list of functions in a data lake.
+ * @summary Queries data lake functions.
  *
  * @param request ListDataLakeFunctionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11748,7 +12326,7 @@ ListDataLakeFunctionResponse Client::listDataLakeFunctionWithOptions(const ListD
 }
 
 /**
- * @summary Queries a list of functions in a data lake.
+ * @summary Queries data lake functions.
  *
  * @param request ListDataLakeFunctionRequest
  * @return ListDataLakeFunctionResponse
@@ -11829,7 +12407,7 @@ ListDataLakeFunctionNameResponse Client::listDataLakeFunctionName(const ListData
 }
 
 /**
- * @summary Queries a list of partitions of a table in a data lake.
+ * @summary Retrieves the list of partitions for a data lake table.
  *
  * @param tmpReq ListDataLakePartitionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11900,7 +12478,7 @@ ListDataLakePartitionResponse Client::listDataLakePartitionWithOptions(const Lis
 }
 
 /**
- * @summary Queries a list of partitions of a table in a data lake.
+ * @summary Retrieves the list of partitions for a data lake table.
  *
  * @param request ListDataLakePartitionRequest
  * @return ListDataLakePartitionResponse
@@ -11911,7 +12489,7 @@ ListDataLakePartitionResponse Client::listDataLakePartition(const ListDataLakePa
 }
 
 /**
- * @summary Queries a list of partitions of a table in a data lake based on filter conditions.
+ * @summary Retrieves a list of partitions for a data lake table based on filter conditions.
  *
  * @param request ListDataLakePartitionByFilterRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -11976,7 +12554,7 @@ ListDataLakePartitionByFilterResponse Client::listDataLakePartitionByFilterWithO
 }
 
 /**
- * @summary Queries a list of partitions of a table in a data lake based on filter conditions.
+ * @summary Retrieves a list of partitions for a data lake table based on filter conditions.
  *
  * @param request ListDataLakePartitionByFilterRequest
  * @return ListDataLakePartitionByFilterResponse
@@ -11987,7 +12565,7 @@ ListDataLakePartitionByFilterResponse Client::listDataLakePartitionByFilter(cons
 }
 
 /**
- * @summary Queries a list of partition names of a table in a data lake.
+ * @summary Retrieves a list of partition names for a data lake table.
  *
  * @param request ListDataLakePartitionNameRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12046,7 +12624,7 @@ ListDataLakePartitionNameResponse Client::listDataLakePartitionNameWithOptions(c
 }
 
 /**
- * @summary Queries a list of partition names of a table in a data lake.
+ * @summary Retrieves a list of partition names for a data lake table.
  *
  * @param request ListDataLakePartitionNameRequest
  * @return ListDataLakePartitionNameResponse
@@ -12057,7 +12635,7 @@ ListDataLakePartitionNameResponse Client::listDataLakePartitionName(const ListDa
 }
 
 /**
- * @summary Queries a list of tables in a data lake.
+ * @summary Retrieves a list of data lake tables.
  *
  * @param request ListDataLakeTableRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12120,7 +12698,7 @@ ListDataLakeTableResponse Client::listDataLakeTableWithOptions(const ListDataLak
 }
 
 /**
- * @summary Queries a list of tables in a data lake.
+ * @summary Retrieves a list of data lake tables.
  *
  * @param request ListDataLakeTableRequest
  * @return ListDataLakeTableResponse
@@ -12205,7 +12783,7 @@ ListDataLakeTableNameResponse Client::listDataLakeTableName(const ListDataLakeTa
 }
 
 /**
- * @summary Queries basic information about tables in the data lake.
+ * @summary Retrieves the basic information of tables in a data lake.
  *
  * @param request ListDataLakeTablebaseInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12264,7 +12842,7 @@ ListDataLakeTablebaseInfoResponse Client::listDataLakeTablebaseInfoWithOptions(c
 }
 
 /**
- * @summary Queries basic information about tables in the data lake.
+ * @summary Retrieves the basic information of tables in a data lake.
  *
  * @param request ListDataLakeTablebaseInfoRequest
  * @return ListDataLakeTablebaseInfoResponse
@@ -12275,7 +12853,7 @@ ListDataLakeTablebaseInfoResponse Client::listDataLakeTablebaseInfo(const ListDa
 }
 
 /**
- * @summary Queries the permissions of users on a database.
+ * @summary Queries the details of user permissions for a specified database.
  *
  * @param request ListDatabaseUserPermssionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12330,7 +12908,7 @@ ListDatabaseUserPermssionsResponse Client::listDatabaseUserPermssionsWithOptions
 }
 
 /**
- * @summary Queries the permissions of users on a database.
+ * @summary Queries the details of user permissions for a specified database.
  *
  * @param request ListDatabaseUserPermssionsRequest
  * @return ListDatabaseUserPermssionsResponse
@@ -12341,7 +12919,7 @@ ListDatabaseUserPermssionsResponse Client::listDatabaseUserPermssions(const List
 }
 
 /**
- * @summary Queries the databases in a database instance.
+ * @summary Queries the details of the databases in an instance.
  *
  * @param request ListDatabasesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12388,7 +12966,7 @@ ListDatabasesResponse Client::listDatabasesWithOptions(const ListDatabasesReques
 }
 
 /**
- * @summary Queries the databases in a database instance.
+ * @summary Queries the details of the databases in an instance.
  *
  * @param request ListDatabasesRequest
  * @return ListDatabasesResponse
@@ -12625,7 +13203,9 @@ ListEffectiveOrdersResponse Client::listEffectiveOrders(const ListEffectiveOrder
 }
 
 /**
- * @summary Queries the indexes of a table.
+ * @summary Retrieves the index information of a table.
+ *
+ * @description Only database instances in the Secure Collaboration control mode can call this API.
  *
  * @param request ListIndexesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12664,7 +13244,9 @@ ListIndexesResponse Client::listIndexesWithOptions(const ListIndexesRequest &req
 }
 
 /**
- * @summary Queries the indexes of a table.
+ * @summary Retrieves the index information of a table.
+ *
+ * @description Only database instances in the Secure Collaboration control mode can call this API.
  *
  * @param request ListIndexesRequest
  * @return ListIndexesResponse
@@ -12741,7 +13323,7 @@ ListInstanceLoginAuditLogResponse Client::listInstanceLoginAuditLog(const ListIn
 }
 
 /**
- * @summary Queries the permissions of a user on an instance.
+ * @summary Queries the user permissions for an instance.
  *
  * @param request ListInstanceUserPermissionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12788,7 +13370,7 @@ ListInstanceUserPermissionsResponse Client::listInstanceUserPermissionsWithOptio
 }
 
 /**
- * @summary Queries the permissions of a user on an instance.
+ * @summary Queries the user permissions for an instance.
  *
  * @param request ListInstanceUserPermissionsRequest
  * @return ListInstanceUserPermissionsResponse
@@ -12799,7 +13381,7 @@ ListInstanceUserPermissionsResponse Client::listInstanceUserPermissions(const Li
 }
 
 /**
- * @summary Queries the information about database instances.
+ * @summary Retrieves a list of instances.
  *
  * @param request ListInstancesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12848,6 +13430,10 @@ ListInstancesResponse Client::listInstancesWithOptions(const ListInstancesReques
     query["SearchKey"] = request.getSearchKey();
   }
 
+  if (!!request.hasSellTrust()) {
+    query["SellTrust"] = request.getSellTrust();
+  }
+
   if (!!request.hasTid()) {
     query["Tid"] = request.getTid();
   }
@@ -12870,7 +13456,7 @@ ListInstancesResponse Client::listInstancesWithOptions(const ListInstancesReques
 }
 
 /**
- * @summary Queries the information about database instances.
+ * @summary Retrieves a list of instances.
  *
  * @param request ListInstancesRequest
  * @return ListInstancesResponse
@@ -12881,9 +13467,9 @@ ListInstancesResponse Client::listInstances(const ListInstancesRequest &request)
 }
 
 /**
- * @summary 分页查询资产盘点任务历史列表
+ * @summary Performs a paging query on the historical list of asset inventory tasks.
  *
- * @description 对应控制台 /knowledge/job/inventory/list，分页查询当前租户下的资产盘点任务历史，支持按任务 ID、创建人关键词及状态筛选
+ * @description Corresponds to the /knowledge/job/inventory/list page in the console. Performs a paging query on the history of asset inventory tasks for the current tenant and supports filtering by task ID, creator keyword, and status.
  *
  * @param request ListInventoryJobsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12934,9 +13520,9 @@ ListInventoryJobsResponse Client::listInventoryJobsWithOptions(const ListInvento
 }
 
 /**
- * @summary 分页查询资产盘点任务历史列表
+ * @summary Performs a paging query on the historical list of asset inventory tasks.
  *
- * @description 对应控制台 /knowledge/job/inventory/list，分页查询当前租户下的资产盘点任务历史，支持按任务 ID、创建人关键词及状态筛选
+ * @description Corresponds to the /knowledge/job/inventory/list page in the console. Performs a paging query on the history of asset inventory tasks for the current tenant and supports filtering by task ID, creator keyword, and status.
  *
  * @param request ListInventoryJobsRequest
  * @return ListInventoryJobsResponse
@@ -12947,10 +13533,10 @@ ListInventoryJobsResponse Client::listInventoryJobs(const ListInventoryJobsReque
 }
 
 /**
- * @summary Queries the information about task flows in the business scenarios of a workspace in Data Management (DMS).
+ * @summary Queries the task flow list corresponding to business scenarios in a DMS data warehouse development project workspace.
  *
- * @description *   Before you call this operation, make sure that you have the access permissions on the workspace. If you do not have the access permissions on the workspace, you can contact a DMS administrator, database administrator (DBA), or workspace administrator to add you as a member of the workspace. The [AddLhMembers](https://help.aliyun.com/document_detail/424759.html) operation can be called to add a workspace member.
- * *   If you are a DMS administrator or a workspace administrator, you can query the business scenarios and task flows related to a user in a workspace based on the user ID.
+ * @description - Before you begin: You must have access permissions on the target project workspace. If you do not have access permissions on the project workspace, a DMS administrator, DBA, or storage management administrator can invoke [AddLhMembers](https://help.aliyun.com/document_detail/424759.html) to add you as a member of the target project workspace.
+ * - Additional information: If your user role is DMS administrator or storage management administrator, you can specify a user ID to query the common scenarios and node flow list associated with that user in a project workspace.
  *
  * @param request ListLhTaskFlowAndScenarioRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12989,10 +13575,10 @@ ListLhTaskFlowAndScenarioResponse Client::listLhTaskFlowAndScenarioWithOptions(c
 }
 
 /**
- * @summary Queries the information about task flows in the business scenarios of a workspace in Data Management (DMS).
+ * @summary Queries the task flow list corresponding to business scenarios in a DMS data warehouse development project workspace.
  *
- * @description *   Before you call this operation, make sure that you have the access permissions on the workspace. If you do not have the access permissions on the workspace, you can contact a DMS administrator, database administrator (DBA), or workspace administrator to add you as a member of the workspace. The [AddLhMembers](https://help.aliyun.com/document_detail/424759.html) operation can be called to add a workspace member.
- * *   If you are a DMS administrator or a workspace administrator, you can query the business scenarios and task flows related to a user in a workspace based on the user ID.
+ * @description - Before you begin: You must have access permissions on the target project workspace. If you do not have access permissions on the project workspace, a DMS administrator, DBA, or storage management administrator can invoke [AddLhMembers](https://help.aliyun.com/document_detail/424759.html) to add you as a member of the target project workspace.
+ * - Additional information: If your user role is DMS administrator or storage management administrator, you can specify a user ID to query the common scenarios and node flow list associated with that user in a project workspace.
  *
  * @param request ListLhTaskFlowAndScenarioRequest
  * @return ListLhTaskFlowAndScenarioResponse
@@ -13215,7 +13801,7 @@ ListMetaCategoryResponse Client::listMetaCategory(const ListMetaCategoryRequest 
 }
 
 /**
- * @summary Queries tickets.
+ * @summary Queries a list of tickets.
  *
  * @param request ListOrdersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13282,7 +13868,7 @@ ListOrdersResponse Client::listOrdersWithOptions(const ListOrdersRequest &reques
 }
 
 /**
- * @summary Queries tickets.
+ * @summary Queries a list of tickets.
  *
  * @param request ListOrdersRequest
  * @return ListOrdersResponse
@@ -13501,7 +14087,9 @@ ListSLARulesResponse Client::listSLARules(const ListSLARulesRequest &request) {
 }
 
 /**
- * @summary Queries the audit logs of SQL statements that are executed in Data Management (DMS).
+ * @summary Queries the list of audit logs for SQL operations performed in Data Management (DMS).
+ *
+ * @description To query the execution history of the SQL window, call the [GetSqlConsoleOperationLog](https://www.alibabacloud.com/help/en/dms/developer-reference/api-dms-2025-04-14-getsqlconsoleoperationlog) operation.
  *
  * @param request ListSQLExecAuditLogRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -13564,7 +14152,9 @@ ListSQLExecAuditLogResponse Client::listSQLExecAuditLogWithOptions(const ListSQL
 }
 
 /**
- * @summary Queries the audit logs of SQL statements that are executed in Data Management (DMS).
+ * @summary Queries the list of audit logs for SQL operations performed in Data Management (DMS).
+ *
+ * @description To query the execution history of the SQL window, call the [GetSqlConsoleOperationLog](https://www.alibabacloud.com/help/en/dms/developer-reference/api-dms-2025-04-14-getsqlconsoleoperationlog) operation.
  *
  * @param request ListSQLExecAuditLogRequest
  * @return ListSQLExecAuditLogResponse
@@ -13575,7 +14165,7 @@ ListSQLExecAuditLogResponse Client::listSQLExecAuditLog(const ListSQLExecAuditLo
 }
 
 /**
- * @summary Queries the details of the SQL statements that are involved in an SQL review ticket.
+ * @summary Retrieves the SQL details of an SQL review ticket.
  *
  * @description For more information about the SQL review feature, see [SQL review](https://help.aliyun.com/document_detail/60374.html).
  *
@@ -13622,7 +14212,7 @@ ListSQLReviewOriginSQLResponse Client::listSQLReviewOriginSQLWithOptions(const L
 }
 
 /**
- * @summary Queries the details of the SQL statements that are involved in an SQL review ticket.
+ * @summary Retrieves the SQL details of an SQL review ticket.
  *
  * @description For more information about the SQL review feature, see [SQL review](https://help.aliyun.com/document_detail/60374.html).
  *
@@ -13745,6 +14335,8 @@ ListSensitiveColumnInfoResponse Client::listSensitiveColumnInfo(const ListSensit
 /**
  * @summary Queries sensitive fields in a table of a database.
  *
+ * @description This API is deprecated and no longer maintained. We recommend that you call the [ListSensitiveColumnInfo](https://help.aliyun.com/document_detail/2539519.html) operation to obtain information about the desensitization algorithms of sensitive columns.
+ *
  * @param request ListSensitiveColumnsRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return ListSensitiveColumnsResponse
@@ -13807,6 +14399,8 @@ ListSensitiveColumnsResponse Client::listSensitiveColumnsWithOptions(const ListS
 
 /**
  * @summary Queries sensitive fields in a table of a database.
+ *
+ * @description This API is deprecated and no longer maintained. We recommend that you call the [ListSensitiveColumnInfo](https://help.aliyun.com/document_detail/2539519.html) operation to obtain information about the desensitization algorithms of sensitive columns.
  *
  * @param request ListSensitiveColumnsRequest
  * @return ListSensitiveColumnsResponse
@@ -14037,7 +14631,7 @@ ListStandardGroupsResponse Client::listStandardGroups(const ListStandardGroupsRe
 }
 
 /**
- * @summary Queries the details about fields in a table.
+ * @summary Retrieves table column information.
  *
  * @param request ListTableColumnsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14080,7 +14674,7 @@ ListTableColumnsResponse Client::listTableColumnsWithOptions(const ListTableColu
 }
 
 /**
- * @summary Queries the details about fields in a table.
+ * @summary Retrieves table column information.
  *
  * @param request ListTableColumnsRequest
  * @return ListTableColumnsResponse
@@ -14091,9 +14685,9 @@ ListTableColumnsResponse Client::listTableColumns(const ListTableColumnsRequest 
 }
 
 /**
- * @summary Queries the tables in a database.
+ * @summary Lists the details of all tables in a database.
  *
- * @description You can call this operation only for database instances whose control mode is Security Collaboration.
+ * @description This API can only be used for database instances where the control mode is set to secure collaboration.
  *
  * @param request ListTablesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14148,9 +14742,9 @@ ListTablesResponse Client::listTablesWithOptions(const ListTablesRequest &reques
 }
 
 /**
- * @summary Queries the tables in a database.
+ * @summary Lists the details of all tables in a database.
  *
- * @description You can call this operation only for database instances whose control mode is Security Collaboration.
+ * @description This API can only be used for database instances where the control mode is set to secure collaboration.
  *
  * @param request ListTablesRequest
  * @return ListTablesResponse
@@ -14215,7 +14809,7 @@ ListTablesInCategoryResponse Client::listTablesInCategory(const ListTablesInCate
 }
 
 /**
- * @summary 查询绑定特定标签的资产列表
+ * @summary Retrieves the database and table information added to the data center of a DataAgent workspace.
  *
  * @param request ListTagMetaAssetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14270,7 +14864,7 @@ ListTagMetaAssetResponse Client::listTagMetaAssetWithOptions(const ListTagMetaAs
 }
 
 /**
- * @summary 查询绑定特定标签的资产列表
+ * @summary Retrieves the database and table information added to the data center of a DataAgent workspace.
  *
  * @param request ListTagMetaAssetRequest
  * @return ListTagMetaAssetResponse
@@ -14551,7 +15145,7 @@ ListTaskFlowInstanceResponse Client::listTaskFlowInstance(const ListTaskFlowInst
 }
 
 /**
- * @summary Queries the time variables for a task flow.
+ * @summary Lists the time variables for a task flow.
  *
  * @param request ListTaskFlowTimeVariablesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14586,7 +15180,7 @@ ListTaskFlowTimeVariablesResponse Client::listTaskFlowTimeVariablesWithOptions(c
 }
 
 /**
- * @summary Queries the time variables for a task flow.
+ * @summary Lists the time variables for a task flow.
  *
  * @param request ListTaskFlowTimeVariablesRequest
  * @return ListTaskFlowTimeVariablesResponse
@@ -14711,7 +15305,7 @@ ListTasksInTaskFlowResponse Client::listTasksInTaskFlow(const ListTasksInTaskFlo
 }
 
 /**
- * @summary Obtains
+ * @summary Queries the list of resources owned by a user.
  *
  * @param request ListUserOwnedResourcesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -14774,7 +15368,7 @@ ListUserOwnedResourcesResponse Client::listUserOwnedResourcesWithOptions(const L
 }
 
 /**
- * @summary Obtains
+ * @summary Queries the list of resources owned by a user.
  *
  * @param request ListUserOwnedResourcesRequest
  * @return ListUserOwnedResourcesResponse
@@ -14969,6 +15563,8 @@ ListUsersResponse Client::listUsers(const ListUsersRequest &request) {
 /**
  * @summary Queries approval nodes.
  *
+ * @description Only users with the system role of administrator or DBA can call this API.
+ *
  * @param request ListWorkFlowNodesRequest
  * @param runtime runtime options for this request RuntimeOptions
  * @return ListWorkFlowNodesResponse
@@ -15003,6 +15599,8 @@ ListWorkFlowNodesResponse Client::listWorkFlowNodesWithOptions(const ListWorkFlo
 
 /**
  * @summary Queries approval nodes.
+ *
+ * @description Only users with the system role of administrator or DBA can call this API.
  *
  * @param request ListWorkFlowNodesRequest
  * @return ListWorkFlowNodesResponse
@@ -15059,7 +15657,11 @@ ListWorkFlowTemplatesResponse Client::listWorkFlowTemplates(const ListWorkFlowTe
 }
 
 /**
- * @summary 列出工作空间内的用户
+ * @summary Lists the users in a workspace.
+ *
+ * @description ## Before you begin
+ * * A VPC is created.
+ * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
  *
  * @param request ListWorkspaceUsersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15102,7 +15704,11 @@ ListWorkspaceUsersResponse Client::listWorkspaceUsersWithOptions(const ListWorks
 }
 
 /**
- * @summary 列出工作空间内的用户
+ * @summary Lists the users in a workspace.
+ *
+ * @description ## Before you begin
+ * * A VPC is created.
+ * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
  *
  * @param request ListWorkspaceUsersRequest
  * @return ListWorkspaceUsersResponse
@@ -15113,7 +15719,7 @@ ListWorkspaceUsersResponse Client::listWorkspaceUsers(const ListWorkspaceUsersRe
 }
 
 /**
- * @summary Queries a list of workspaces of the tenant.
+ * @summary Retrieves a list of workspaces under a tenant.
  *
  * @param request ListWorkspacesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15176,7 +15782,7 @@ ListWorkspacesResponse Client::listWorkspacesWithOptions(const ListWorkspacesReq
 }
 
 /**
- * @summary Queries a list of workspaces of the tenant.
+ * @summary Retrieves a list of workspaces under a tenant.
  *
  * @param request ListWorkspacesRequest
  * @return ListWorkspacesResponse
@@ -15187,7 +15793,7 @@ ListWorkspacesResponse Client::listWorkspaces(const ListWorkspacesRequest &reque
 }
 
 /**
- * @summary Sets the status of a task flow to "Successful".
+ * @summary Sets the status of a specified task flow to successful by calling the MakeTaskFlowInstanceSuccess operation.
  *
  * @param request MakeTaskFlowInstanceSuccessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15226,7 +15832,7 @@ MakeTaskFlowInstanceSuccessResponse Client::makeTaskFlowInstanceSuccessWithOptio
 }
 
 /**
- * @summary Sets the status of a task flow to "Successful".
+ * @summary Sets the status of a specified task flow to successful by calling the MakeTaskFlowInstanceSuccess operation.
  *
  * @param request MakeTaskFlowInstanceSuccessRequest
  * @return MakeTaskFlowInstanceSuccessResponse
@@ -15237,7 +15843,9 @@ MakeTaskFlowInstanceSuccessResponse Client::makeTaskFlowInstanceSuccess(const Ma
 }
 
 /**
- * @summary Modifies the SQL script that is submitted by using a data change ticket.
+ * @summary Modify the SQL script submitted in a data change ticket.
+ *
+ * @description This API can be invoked only for database instances whose control mode is Security Collaboration.
  *
  * @param request ModifyDataCorrectExecSQLRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15280,7 +15888,9 @@ ModifyDataCorrectExecSQLResponse Client::modifyDataCorrectExecSQLWithOptions(con
 }
 
 /**
- * @summary Modifies the SQL script that is submitted by using a data change ticket.
+ * @summary Modify the SQL script submitted in a data change ticket.
+ *
+ * @description This API can be invoked only for database instances whose control mode is Security Collaboration.
  *
  * @param request ModifyDataCorrectExecSQLRequest
  * @return ModifyDataCorrectExecSQLResponse
@@ -15365,7 +15975,7 @@ ModifyDesensitizationStrategyResponse Client::modifyDesensitizationStrategy(cons
 }
 
 /**
- * @summary Modifies the basic and advanced information about a database instance in Data Management (DMS). The basic information includes the hosting mode of the instance, the instance account username and password, and features that are enabled for the instance. The advanced information includes the environment type, the instance name in DMS, and the timeout period for querying and exporting data.
+ * @summary Modifies the basic information of an instance, such as the management mode, database credentials, and feature packages, as well as advanced information such as the environment type, instance name in DMS, and timeout periods for querying and exporting data.
  *
  * @param request ModifyInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15512,7 +16122,7 @@ ModifyInstanceResponse Client::modifyInstanceWithOptions(const ModifyInstanceReq
 }
 
 /**
- * @summary Modifies the basic and advanced information about a database instance in Data Management (DMS). The basic information includes the hosting mode of the instance, the instance account username and password, and features that are enabled for the instance. The advanced information includes the environment type, the instance name in DMS, and the timeout period for querying and exporting data.
+ * @summary Modifies the basic information of an instance, such as the management mode, database credentials, and feature packages, as well as advanced information such as the environment type, instance name in DMS, and timeout periods for querying and exporting data.
  *
  * @param request ModifyInstanceRequest
  * @return ModifyInstanceResponse
@@ -15523,7 +16133,77 @@ ModifyInstanceResponse Client::modifyInstance(const ModifyInstanceRequest &reque
 }
 
 /**
- * @summary Migrates a task flow to a specified business scenario.
+ * @summary Mounts a table to a specified business category to correct incorrect category mounting. If Replace is set to true, the table is unmounted from other existing categories first.
+ *
+ * @description Manually mounts a table to a specified business category to correct incorrect category mounting. This operation uses single-mount semantics, which means mounting the table to a new category automatically unmounts it from the old category. The table can only be mounted to a leaf category. If neither CategoryId nor CategoryPath is specified, the operation functions solely as an unmount operation.
+ *
+ * @param request MountTableToCategoryRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return MountTableToCategoryResponse
+ */
+MountTableToCategoryResponse Client::mountTableToCategoryWithOptions(const MountTableToCategoryRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCategoryId()) {
+    query["CategoryId"] = request.getCategoryId();
+  }
+
+  if (!!request.hasCategoryPath()) {
+    query["CategoryPath"] = request.getCategoryPath();
+  }
+
+  if (!!request.hasCreateMissingCategory()) {
+    query["CreateMissingCategory"] = request.getCreateMissingCategory();
+  }
+
+  if (!!request.hasDbId()) {
+    query["DbId"] = request.getDbId();
+  }
+
+  if (!!request.hasParentCategoryId()) {
+    query["ParentCategoryId"] = request.getParentCategoryId();
+  }
+
+  if (!!request.hasTableName()) {
+    query["TableName"] = request.getTableName();
+  }
+
+  if (!!request.hasTid()) {
+    query["Tid"] = request.getTid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "MountTableToCategory"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<MountTableToCategoryResponse>();
+}
+
+/**
+ * @summary Mounts a table to a specified business category to correct incorrect category mounting. If Replace is set to true, the table is unmounted from other existing categories first.
+ *
+ * @description Manually mounts a table to a specified business category to correct incorrect category mounting. This operation uses single-mount semantics, which means mounting the table to a new category automatically unmounts it from the old category. The table can only be mounted to a leaf category. If neither CategoryId nor CategoryPath is specified, the operation functions solely as an unmount operation.
+ *
+ * @param request MountTableToCategoryRequest
+ * @return MountTableToCategoryResponse
+ */
+MountTableToCategoryResponse Client::mountTableToCategory(const MountTableToCategoryRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return mountTableToCategoryWithOptions(request, runtime);
+}
+
+/**
+ * @summary Moves a task flow to a specified business scenario.
  *
  * @param request MoveTaskFlowToScenarioRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15562,7 +16242,7 @@ MoveTaskFlowToScenarioResponse Client::moveTaskFlowToScenarioWithOptions(const M
 }
 
 /**
- * @summary Migrates a task flow to a specified business scenario.
+ * @summary Moves a task flow to a specified business scenario.
  *
  * @param request MoveTaskFlowToScenarioRequest
  * @return MoveTaskFlowToScenarioResponse
@@ -15735,7 +16415,7 @@ PauseDataCorrectSQLJobResponse Client::pauseDataCorrectSQLJob(const PauseDataCor
 }
 
 /**
- * @summary Terminates a SQL result set export task.
+ * @summary Stops an SQL result set export task.
  *
  * @param request PauseDataExportJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15774,7 +16454,7 @@ PauseDataExportJobResponse Client::pauseDataExportJobWithOptions(const PauseData
 }
 
 /**
- * @summary Terminates a SQL result set export task.
+ * @summary Stops an SQL result set export task.
  *
  * @param request PauseDataExportJobRequest
  * @return PauseDataExportJobResponse
@@ -15831,7 +16511,7 @@ PreviewWorkflowResponse Client::previewWorkflow(const PreviewWorkflowRequest &re
 }
 
 /**
- * @summary Publishes and deploys a task flow.
+ * @summary Publishes and deploys a specified task flow.
  *
  * @param request PublishAndDeployTaskFlowRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15870,7 +16550,7 @@ PublishAndDeployTaskFlowResponse Client::publishAndDeployTaskFlowWithOptions(con
 }
 
 /**
- * @summary Publishes and deploys a task flow.
+ * @summary Publishes and deploys a specified task flow.
  *
  * @param request PublishAndDeployTaskFlowRequest
  * @return PublishAndDeployTaskFlowResponse
@@ -15881,7 +16561,7 @@ PublishAndDeployTaskFlowResponse Client::publishAndDeployTaskFlow(const PublishA
 }
 
 /**
- * @summary Queries the download and parsing progress of data tracking logs.
+ * @summary Queries the download progress of data tracking log parsing results.
  *
  * @param request QueryDataTrackResultDownloadStatusRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15920,7 +16600,7 @@ QueryDataTrackResultDownloadStatusResponse Client::queryDataTrackResultDownloadS
 }
 
 /**
- * @summary Queries the download and parsing progress of data tracking logs.
+ * @summary Queries the download progress of data tracking log parsing results.
  *
  * @param request QueryDataTrackResultDownloadStatusRequest
  * @return QueryDataTrackResultDownloadStatusResponse
@@ -15981,7 +16661,7 @@ ReDeployLhDagVersionResponse Client::reDeployLhDagVersion(const ReDeployLhDagVer
 }
 
 /**
- * @summary Reruns a task flow instance.
+ * @summary Re-runs a task flow instance by calling the ReRunTaskFlowInstance operation.
  *
  * @param request ReRunTaskFlowInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16024,7 +16704,7 @@ ReRunTaskFlowInstanceResponse Client::reRunTaskFlowInstanceWithOptions(const ReR
 }
 
 /**
- * @summary Reruns a task flow instance.
+ * @summary Re-runs a task flow instance by calling the ReRunTaskFlowInstance operation.
  *
  * @param request ReRunTaskFlowInstanceRequest
  * @return ReRunTaskFlowInstanceResponse
@@ -16107,7 +16787,7 @@ RedeployDifyInstanceResponse Client::redeployDifyInstance(const RedeployDifyInst
 }
 
 /**
- * @summary Unsubscribes from a pay-as-you-go Data Management (DMS) resource.
+ * @summary Unsubscribes from a purchased DMS pay-as-you-go service.
  *
  * @param request RefundPayAsYouGoOrderRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16146,7 +16826,7 @@ RefundPayAsYouGoOrderResponse Client::refundPayAsYouGoOrderWithOptions(const Ref
 }
 
 /**
- * @summary Unsubscribes from a pay-as-you-go Data Management (DMS) resource.
+ * @summary Unsubscribes from a purchased DMS pay-as-you-go service.
  *
  * @param request RefundPayAsYouGoOrderRequest
  * @return RefundPayAsYouGoOrderResponse
@@ -16157,9 +16837,10 @@ RefundPayAsYouGoOrderResponse Client::refundPayAsYouGoOrder(const RefundPayAsYou
 }
 
 /**
- * @summary Registers a database instance in Data Management (DMS).
+ * @summary Registers a new database instance in DMS.
  *
- * @description Prerequisites: You are a DMS administrator or a database administrator (DBA). You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to query your user role from the RoleIdList parameter that is returned.
+ * @description Before you begin:
+ * Your user role must be Administrator or DBA. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to obtain the RoleIdList of the user role.
  *
  * @param request RegisterInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16294,9 +16975,10 @@ RegisterInstanceResponse Client::registerInstanceWithOptions(const RegisterInsta
 }
 
 /**
- * @summary Registers a database instance in Data Management (DMS).
+ * @summary Registers a new database instance in DMS.
  *
- * @description Prerequisites: You are a DMS administrator or a database administrator (DBA). You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to query your user role from the RoleIdList parameter that is returned.
+ * @description Before you begin:
+ * Your user role must be Administrator or DBA. You can call the [ListUsers](https://help.aliyun.com/document_detail/141938.html) or [GetUser](https://help.aliyun.com/document_detail/147098.html) operation to obtain the RoleIdList of the user role.
  *
  * @param request RegisterInstanceRequest
  * @return RegisterInstanceResponse
@@ -16477,7 +17159,11 @@ RemoveTableFromCategoryResponse Client::removeTableFromCategory(const RemoveTabl
 }
 
 /**
- * @summary 工作空间添加用户
+ * @summary Removes a user from a workspace.
+ *
+ * @description ## Prerequisites
+ * - A VPC has been created.
+ * - Log on to the DMS console using an Alibaba Cloud account (root account) or a RAM user with the required permissions, and grant DMS permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
  *
  * @param request RemoveWorkspaceUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16512,7 +17198,11 @@ RemoveWorkspaceUserResponse Client::removeWorkspaceUserWithOptions(const RemoveW
 }
 
 /**
- * @summary 工作空间添加用户
+ * @summary Removes a user from a workspace.
+ *
+ * @description ## Prerequisites
+ * - A VPC has been created.
+ * - Log on to the DMS console using an Alibaba Cloud account (root account) or a RAM user with the required permissions, and grant DMS permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
  *
  * @param request RemoveWorkspaceUserRequest
  * @return RemoveWorkspaceUserResponse
@@ -16523,7 +17213,9 @@ RemoveWorkspaceUserResponse Client::removeWorkspaceUser(const RemoveWorkspaceUse
 }
 
 /**
- * @summary Reruns a failed SQL task for data change.
+ * @summary Retry a data change SQL job that has already failed to execute.
+ *
+ * @description This API can be invoked only for database instances whose control mode is Security Collaboration.
  *
  * @param request RestartDataCorrectSQLJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16570,7 +17262,9 @@ RestartDataCorrectSQLJobResponse Client::restartDataCorrectSQLJobWithOptions(con
 }
 
 /**
- * @summary Reruns a failed SQL task for data change.
+ * @summary Retry a data change SQL job that has already failed to execute.
+ *
+ * @description This API can be invoked only for database instances whose control mode is Security Collaboration.
  *
  * @param request RestartDataCorrectSQLJobRequest
  * @return RestartDataCorrectSQLJobResponse
@@ -16581,7 +17275,7 @@ RestartDataCorrectSQLJobResponse Client::restartDataCorrectSQLJob(const RestartD
 }
 
 /**
- * @summary Restarts a SQL result set export task.
+ * @summary Restarts an SQL result set export task.
  *
  * @param request RestartDataExportJobRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16620,7 +17314,7 @@ RestartDataExportJobResponse Client::restartDataExportJobWithOptions(const Resta
 }
 
 /**
- * @summary Restarts a SQL result set export task.
+ * @summary Restarts an SQL result set export task.
  *
  * @param request RestartDataExportJobRequest
  * @return RestartDataExportJobResponse
@@ -16631,9 +17325,9 @@ RestartDataExportJobResponse Client::restartDataExportJob(const RestartDataExpor
 }
 
 /**
- * @summary Resumes a suspended task flow instance.
+ * @summary Resumes a paused task flow instance.
  *
- * @description You can call this operation only for task flows that are suspended.
+ * @description This operation is applicable only to task flow instances that are paused.
  *
  * @param request ResumeTaskFlowInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16676,9 +17370,9 @@ ResumeTaskFlowInstanceResponse Client::resumeTaskFlowInstanceWithOptions(const R
 }
 
 /**
- * @summary Resumes a suspended task flow instance.
+ * @summary Resumes a paused task flow instance.
  *
- * @description You can call this operation only for task flows that are suspended.
+ * @description This operation is applicable only to task flow instances that are paused.
  *
  * @param request ResumeTaskFlowInstanceRequest
  * @return ResumeTaskFlowInstanceResponse
@@ -16689,7 +17383,9 @@ ResumeTaskFlowInstanceResponse Client::resumeTaskFlowInstance(const ResumeTaskFl
 }
 
 /**
- * @summary Reruns the precheck for a data change ticket.
+ * @summary Re-execute the precheck step of a data change ticket.
+ *
+ * @description This API can be invoked only for database instances whose control mode is Security Collaboration.
  *
  * @param request RetryDataCorrectPreCheckRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -16728,7 +17424,9 @@ RetryDataCorrectPreCheckResponse Client::retryDataCorrectPreCheckWithOptions(con
 }
 
 /**
- * @summary Reruns the precheck for a data change ticket.
+ * @summary Re-execute the precheck step of a data change ticket.
+ *
+ * @description This API can be invoked only for database instances whose control mode is Security Collaboration.
  *
  * @param request RetryDataCorrectPreCheckRequest
  * @return RetryDataCorrectPreCheckResponse
@@ -16951,7 +17649,7 @@ SearchDataTrackResultResponse Client::searchDataTrackResult(const SearchDataTrac
 }
 
 /**
- * @summary Queries the details of the databases.
+ * @summary Queries the details of search databases.
  *
  * @param request SearchDatabaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17014,7 +17712,7 @@ SearchDatabaseResponse Client::searchDatabaseWithOptions(const SearchDatabaseReq
 }
 
 /**
- * @summary Queries the details of the databases.
+ * @summary Queries the details of search databases.
  *
  * @param request SearchDatabaseRequest
  * @return SearchDatabaseResponse
@@ -17025,9 +17723,9 @@ SearchDatabaseResponse Client::searchDatabase(const SearchDatabaseRequest &reque
 }
 
 /**
- * @summary 分页查询盘点任务下的表资产列表
+ * @summary Queries the list of table assets under an inventory task by using paging.
  *
- * @description 对应控制台 /knowledge/job/inventory/asset，分页查询指定盘点任务产出的表级资产信息，支持关键词筛选与排序
+ * @description Corresponds to the /knowledge/job/inventory/asset page in the console. Performs a paging query on the table-level asset information generated by a specified inventory task, and supports keyword filtering and sorting.
  *
  * @param request SearchInventoryAssetRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17078,9 +17776,9 @@ SearchInventoryAssetResponse Client::searchInventoryAssetWithOptions(const Searc
 }
 
 /**
- * @summary 分页查询盘点任务下的表资产列表
+ * @summary Queries the list of table assets under an inventory task by using paging.
  *
- * @description 对应控制台 /knowledge/job/inventory/asset，分页查询指定盘点任务产出的表级资产信息，支持关键词筛选与排序
+ * @description Corresponds to the /knowledge/job/inventory/asset page in the console. Performs a paging query on the table-level asset information generated by a specified inventory task, and supports keyword filtering and sorting.
  *
  * @param request SearchInventoryAssetRequest
  * @return SearchInventoryAssetResponse
@@ -17091,9 +17789,9 @@ SearchInventoryAssetResponse Client::searchInventoryAsset(const SearchInventoryA
 }
 
 /**
- * @summary 分页查询盘点任务产出的知识列表，支持按关键词、知识类型等条件筛选
+ * @summary Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords and knowledge types.
  *
- * @description 分页查询盘点任务产出的知识列表，支持按关键词、知识类型、排序方式等条件筛选
+ * @description Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords, knowledge types, and sorting methods.
  *
  * @param request SearchInventoryKnowledgeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17148,9 +17846,9 @@ SearchInventoryKnowledgeResponse Client::searchInventoryKnowledgeWithOptions(con
 }
 
 /**
- * @summary 分页查询盘点任务产出的知识列表，支持按关键词、知识类型等条件筛选
+ * @summary Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords and knowledge types.
  *
- * @description 分页查询盘点任务产出的知识列表，支持按关键词、知识类型、排序方式等条件筛选
+ * @description Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords, knowledge types, and sorting methods.
  *
  * @param request SearchInventoryKnowledgeRequest
  * @return SearchInventoryKnowledgeResponse
@@ -17239,9 +17937,9 @@ SearchTableResponse Client::searchTable(const SearchTableRequest &request) {
 }
 
 /**
- * @summary 分页查询某张表相关的资产知识列表（含表/字段/SQL/片段等）
+ * @summary Performs a paging query on the asset knowledge list related to a specific table, including tables, fields, SQL statements, and snippets.
  *
- * @description 分页查询某张表相关的资产知识列表，支持按知识类型、关键词等条件筛选，返回 KnowledgeBaseVO 分页结果
+ * @description Performs a paging query on the asset knowledge list related to a specific table. Supports filtering by conditions such as knowledge type and keywords, and returns KnowledgeBaseVO paging results.
  *
  * @param request SearchTableAssetKnowledgeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17292,9 +17990,9 @@ SearchTableAssetKnowledgeResponse Client::searchTableAssetKnowledgeWithOptions(c
 }
 
 /**
- * @summary 分页查询某张表相关的资产知识列表（含表/字段/SQL/片段等）
+ * @summary Performs a paging query on the asset knowledge list related to a specific table, including tables, fields, SQL statements, and snippets.
  *
- * @description 分页查询某张表相关的资产知识列表，支持按知识类型、关键词等条件筛选，返回 KnowledgeBaseVO 分页结果
+ * @description Performs a paging query on the asset knowledge list related to a specific table. Supports filtering by conditions such as knowledge type and keywords, and returns KnowledgeBaseVO paging results.
  *
  * @param request SearchTableAssetKnowledgeRequest
  * @return SearchTableAssetKnowledgeResponse
@@ -17305,9 +18003,9 @@ SearchTableAssetKnowledgeResponse Client::searchTableAssetKnowledge(const Search
 }
 
 /**
- * @summary 根据用户提供的问题，智能搜索获取表知识
+ * @summary Retrieves table knowledge through intelligent search based on user-provided questions.
  *
- * @description 根据用户提供的问题，智能搜索获取表知识
+ * @description Retrieves table knowledge through intelligent search based on user-provided questions.
  *
  * @param request SearchTableKnowledgeRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17346,9 +18044,9 @@ SearchTableKnowledgeResponse Client::searchTableKnowledgeWithOptions(const Searc
 }
 
 /**
- * @summary 根据用户提供的问题，智能搜索获取表知识
+ * @summary Retrieves table knowledge through intelligent search based on user-provided questions.
  *
- * @description 根据用户提供的问题，智能搜索获取表知识
+ * @description Retrieves table knowledge through intelligent search based on user-provided questions.
  *
  * @param request SearchTableKnowledgeRequest
  * @return SearchTableKnowledgeResponse
@@ -17359,7 +18057,73 @@ SearchTableKnowledgeResponse Client::searchTableKnowledge(const SearchTableKnowl
 }
 
 /**
- * @summary 搜索工作空间内的角色
+ * @summary Searches for tables globally at the tenant level by using natural language and returns a list of table knowledge.
+ *
+ * @description Searches for related tables across databases within a tenant by using natural language without the need to specify a database ID, and returns a list of structured TableKnowledgeVO objects.
+ *
+ * @param request SearchTenantTableKnowledgeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SearchTenantTableKnowledgeResponse
+ */
+SearchTenantTableKnowledgeResponse Client::searchTenantTableKnowledgeWithOptions(const SearchTenantTableKnowledgeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDbId()) {
+    query["DbId"] = request.getDbId();
+  }
+
+  if (!!request.hasLimit()) {
+    query["Limit"] = request.getLimit();
+  }
+
+  if (!!request.hasModel()) {
+    query["Model"] = request.getModel();
+  }
+
+  if (!!request.hasQuery()) {
+    query["Query"] = request.getQuery();
+  }
+
+  if (!!request.hasSessionId()) {
+    query["SessionId"] = request.getSessionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SearchTenantTableKnowledge"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SearchTenantTableKnowledgeResponse>();
+}
+
+/**
+ * @summary Searches for tables globally at the tenant level by using natural language and returns a list of table knowledge.
+ *
+ * @description Searches for related tables across databases within a tenant by using natural language without the need to specify a database ID, and returns a list of structured TableKnowledgeVO objects.
+ *
+ * @param request SearchTenantTableKnowledgeRequest
+ * @return SearchTenantTableKnowledgeResponse
+ */
+SearchTenantTableKnowledgeResponse Client::searchTenantTableKnowledge(const SearchTenantTableKnowledgeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return searchTenantTableKnowledgeWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries roles in a workspace.
+ *
+ * @description ## Before you begin
+ * * A VPC is created.
+ * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
  *
  * @param request SearchWorkspaceRolesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17408,7 +18172,11 @@ SearchWorkspaceRolesResponse Client::searchWorkspaceRolesWithOptions(const Searc
 }
 
 /**
- * @summary 搜索工作空间内的角色
+ * @summary Queries roles in a workspace.
+ *
+ * @description ## Before you begin
+ * * A VPC is created.
+ * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
  *
  * @param request SearchWorkspaceRolesRequest
  * @return SearchWorkspaceRolesResponse
@@ -17419,7 +18187,57 @@ SearchWorkspaceRolesResponse Client::searchWorkspaceRoles(const SearchWorkspaceR
 }
 
 /**
- * @summary Configures the owner of an instance, a database, or a table.
+ * @summary Sets the authentication information for an instance.
+ *
+ * @description Note: Deleting an instance removes it from the DMS instance list. This operation does not delete or take the instance offline.
+ *
+ * @param request SetForecastAgentInstanceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return SetForecastAgentInstanceResponse
+ */
+SetForecastAgentInstanceResponse Client::setForecastAgentInstanceWithOptions(const SetForecastAgentInstanceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDataRegion()) {
+    query["DataRegion"] = request.getDataRegion();
+  }
+
+  if (!!request.hasInstanceUuid()) {
+    query["InstanceUuid"] = request.getInstanceUuid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "SetForecastAgentInstance"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<SetForecastAgentInstanceResponse>();
+}
+
+/**
+ * @summary Sets the authentication information for an instance.
+ *
+ * @description Note: Deleting an instance removes it from the DMS instance list. This operation does not delete or take the instance offline.
+ *
+ * @param request SetForecastAgentInstanceRequest
+ * @return SetForecastAgentInstanceResponse
+ */
+SetForecastAgentInstanceResponse Client::setForecastAgentInstance(const SetForecastAgentInstanceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return setForecastAgentInstanceWithOptions(request, runtime);
+}
+
+/**
+ * @summary Sets the owner of an instance, database, or table.
  *
  * @param request SetOwnersRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17462,7 +18280,7 @@ SetOwnersResponse Client::setOwnersWithOptions(const SetOwnersRequest &request, 
 }
 
 /**
- * @summary Configures the owner of an instance, a database, or a table.
+ * @summary Sets the owner of an instance, database, or table.
  *
  * @param request SetOwnersRequest
  * @return SetOwnersResponse
@@ -17473,7 +18291,7 @@ SetOwnersResponse Client::setOwners(const SetOwnersRequest &request) {
 }
 
 /**
- * @summary Configures whether the operation buttons, such as Agree, Revoke, and Sign, are displayed in the ticket approval section of the DMS console.
+ * @summary Configures whether to display buttons such as Approve, Cancel, and Add Approver in the DMS ticket approval area.
  *
  * @param request SetWorkflowExtraInfoRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17536,7 +18354,7 @@ SetWorkflowExtraInfoResponse Client::setWorkflowExtraInfoWithOptions(const SetWo
 }
 
 /**
- * @summary Configures whether the operation buttons, such as Agree, Revoke, and Sign, are displayed in the ticket approval section of the DMS console.
+ * @summary Configures whether to display buttons such as Approve, Cancel, and Add Approver in the DMS ticket approval area.
  *
  * @param request SetWorkflowExtraInfoRequest
  * @return SetWorkflowExtraInfoResponse
@@ -17547,7 +18365,9 @@ SetWorkflowExtraInfoResponse Client::setWorkflowExtraInfo(const SetWorkflowExtra
 }
 
 /**
- * @summary This operation is suitable for special scenarios and is not recommended. To register an instance with DMS, we recommend that you call the AddInstance operation first.
+ * @summary Registers an instance in simplified mode. This API operation applies to specific scenarios and is not recommended. To register an instance in DMS, call the AddInstance operation.
+ *
+ * @description Your system role must be DBA or administrator. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
  *
  * @param request SimplyAddInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17602,7 +18422,9 @@ SimplyAddInstanceResponse Client::simplyAddInstanceWithOptions(const SimplyAddIn
 }
 
 /**
- * @summary This operation is suitable for special scenarios and is not recommended. To register an instance with DMS, we recommend that you call the AddInstance operation first.
+ * @summary Registers an instance in simplified mode. This API operation applies to specific scenarios and is not recommended. To register an instance in DMS, call the AddInstance operation.
+ *
+ * @description Your system role must be DBA or administrator. For more information about how to view your system role, see [View my system roles](https://help.aliyun.com/document_detail/324212.html).
  *
  * @param request SimplyAddInstanceRequest
  * @return SimplyAddInstanceResponse
@@ -17613,7 +18435,7 @@ SimplyAddInstanceResponse Client::simplyAddInstance(const SimplyAddInstanceReque
 }
 
 /**
- * @summary Skips the verification on the number of rows in the precheck for data change.
+ * @summary Skip the row count validation in the data change precheck.
  *
  * @param request SkipDataCorrectRowCheckRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17656,7 +18478,7 @@ SkipDataCorrectRowCheckResponse Client::skipDataCorrectRowCheckWithOptions(const
 }
 
 /**
- * @summary Skips the verification on the number of rows in the precheck for data change.
+ * @summary Skip the row count validation in the data change precheck.
  *
  * @param request SkipDataCorrectRowCheckRequest
  * @return SkipDataCorrectRowCheckResponse
@@ -17667,7 +18489,7 @@ SkipDataCorrectRowCheckResponse Client::skipDataCorrectRowCheck(const SkipDataCo
 }
 
 /**
- * @summary Stops a task flow instance.
+ * @summary Stops a running task flow instance.
  *
  * @param request StopTaskFlowInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17706,7 +18528,7 @@ StopTaskFlowInstanceResponse Client::stopTaskFlowInstanceWithOptions(const StopT
 }
 
 /**
- * @summary Stops a task flow instance.
+ * @summary Stops a running task flow instance.
  *
  * @param request StopTaskFlowInstanceRequest
  * @return StopTaskFlowInstanceResponse
@@ -17767,7 +18589,7 @@ SubmitOrderApprovalResponse Client::submitOrderApproval(const SubmitOrderApprova
 }
 
 /**
- * @summary Submits a schema synchronization ticket for approval.
+ * @summary Submits a schema synchronization ticket to the approval workflow.
  *
  * @param request SubmitStructSyncOrderApprovalRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17802,7 +18624,7 @@ SubmitStructSyncOrderApprovalResponse Client::submitStructSyncOrderApprovalWithO
 }
 
 /**
- * @summary Submits a schema synchronization ticket for approval.
+ * @summary Submits a schema synchronization ticket to the approval workflow.
  *
  * @param request SubmitStructSyncOrderApprovalRequest
  * @return SubmitStructSyncOrderApprovalResponse
@@ -17863,7 +18685,7 @@ SuspendDataExportJobResponse Client::suspendDataExportJob(const SuspendDataExpor
 }
 
 /**
- * @summary Suspends a task flow instance.
+ * @summary Suspends a running task flow instance by calling the SuspendTaskFlowInstance operation.
  *
  * @param request SuspendTaskFlowInstanceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17902,7 +18724,7 @@ SuspendTaskFlowInstanceResponse Client::suspendTaskFlowInstanceWithOptions(const
 }
 
 /**
- * @summary Suspends a task flow instance.
+ * @summary Suspends a running task flow instance by calling the SuspendTaskFlowInstance operation.
  *
  * @param request SuspendTaskFlowInstanceRequest
  * @return SuspendTaskFlowInstanceResponse
@@ -17914,6 +18736,8 @@ SuspendTaskFlowInstanceResponse Client::suspendTaskFlowInstance(const SuspendTas
 
 /**
  * @summary Synchronizes the metadata of a database.
+ *
+ * @description Only database instances in the Security Collaboration management mode can call this API.
  *
  * @param request SyncDatabaseMetaRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17953,6 +18777,8 @@ SyncDatabaseMetaResponse Client::syncDatabaseMetaWithOptions(const SyncDatabaseM
 
 /**
  * @summary Synchronizes the metadata of a database.
+ *
+ * @description Only database instances in the Security Collaboration management mode can call this API.
  *
  * @param request SyncDatabaseMetaRequest
  * @return SyncDatabaseMetaResponse
@@ -18017,12 +18843,162 @@ SyncInstanceMetaResponse Client::syncInstanceMeta(const SyncInstanceMetaRequest 
 }
 
 /**
- * @summary Tests the task flow of task orchestration.
+ * @summary Binds a tag to a table asset. In DataAgent workspace scenarios, adds a table to the data center by using a workspace tag and propagates the tag upward to the parent database.
  *
- * @description ### [](#)Usage notes
- * An edge can be created only when the following conditions are met:
- * 1.  The start and end nodes of the edge exist in the directed acyclic graph (DAG) of the task flow specified by DagId.
- * 2.  After the edge is created, the DAG does not contain loops.
+ * @description Calls this operation to bind a tag to a specified table asset. A DataAgent workspace uses a predefined TagName to identify the workspace and adds tables from DMS-managed data sources to the data center of the workspace.
+ * The type of the asset to be added is table (META_TABLE). In DataAgent scenarios, set both CreateTagIfNotExists and TagSpread to true. This enables automatic creation of the label if it does not exist, and uploads the table label to the parent database.
+ * After the table is added, you can call [ListTagMetaAsset](https://api.aliyun.com/document/dms-enterprise/2018-11-01/ListTagMetaAsset) to query the database and table information under the same tag. To query the database list, set MetaType to META_DATABASE. To query the table list under a specific database, set MetaType to META_TABLE and set MetaParentId to the corresponding DMS database ID (dbId). To remove a table from the data center, call UnTagMetaAsset to unbind the tag from the table.
+ *
+ * @param tmpReq TagMetaAssetRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TagMetaAssetResponse
+ */
+TagMetaAssetResponse Client::tagMetaAssetWithOptions(const TagMetaAssetRequest &tmpReq, const Darabonba::RuntimeOptions &runtime) {
+  tmpReq.validate();
+  TagMetaAssetShrinkRequest request = TagMetaAssetShrinkRequest();
+  Utils::Utils::convert(tmpReq, request);
+  if (!!tmpReq.hasMetaItems()) {
+    request.setMetaItemsShrink(Utils::Utils::arrayToStringWithSpecifiedStyle(tmpReq.getMetaItems(), "MetaItems", "json"));
+  }
+
+  json query = {};
+  if (!!request.hasCreateTagIfNotExists()) {
+    query["CreateTagIfNotExists"] = request.getCreateTagIfNotExists();
+  }
+
+  if (!!request.hasMetaItemsShrink()) {
+    query["MetaItems"] = request.getMetaItemsShrink();
+  }
+
+  if (!!request.hasMetaType()) {
+    query["MetaType"] = request.getMetaType();
+  }
+
+  if (!!request.hasTagName()) {
+    query["TagName"] = request.getTagName();
+  }
+
+  if (!!request.hasTagSpread()) {
+    query["TagSpread"] = request.getTagSpread();
+  }
+
+  if (!!request.hasTid()) {
+    query["Tid"] = request.getTid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "TagMetaAsset"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TagMetaAssetResponse>();
+}
+
+/**
+ * @summary Binds a tag to a table asset. In DataAgent workspace scenarios, adds a table to the data center by using a workspace tag and propagates the tag upward to the parent database.
+ *
+ * @description Calls this operation to bind a tag to a specified table asset. A DataAgent workspace uses a predefined TagName to identify the workspace and adds tables from DMS-managed data sources to the data center of the workspace.
+ * The type of the asset to be added is table (META_TABLE). In DataAgent scenarios, set both CreateTagIfNotExists and TagSpread to true. This enables automatic creation of the label if it does not exist, and uploads the table label to the parent database.
+ * After the table is added, you can call [ListTagMetaAsset](https://api.aliyun.com/document/dms-enterprise/2018-11-01/ListTagMetaAsset) to query the database and table information under the same tag. To query the database list, set MetaType to META_DATABASE. To query the table list under a specific database, set MetaType to META_TABLE and set MetaParentId to the corresponding DMS database ID (dbId). To remove a table from the data center, call UnTagMetaAsset to unbind the tag from the table.
+ *
+ * @param request TagMetaAssetRequest
+ * @return TagMetaAssetResponse
+ */
+TagMetaAssetResponse Client::tagMetaAsset(const TagMetaAssetRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return tagMetaAssetWithOptions(request, runtime);
+}
+
+/**
+ * @summary Tests the connection to an instance.
+ *
+ * @param request TestInstanceConnectionRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return TestInstanceConnectionResponse
+ */
+TestInstanceConnectionResponse Client::testInstanceConnectionWithOptions(const TestInstanceConnectionRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasAccount()) {
+    query["Account"] = request.getAccount();
+  }
+
+  if (!!request.hasDbType()) {
+    query["DbType"] = request.getDbType();
+  }
+
+  if (!!request.hasHost()) {
+    query["Host"] = request.getHost();
+  }
+
+  if (!!request.hasId()) {
+    query["Id"] = request.getId();
+  }
+
+  if (!!request.hasInstanceResourceId()) {
+    query["InstanceResourceId"] = request.getInstanceResourceId();
+  }
+
+  if (!!request.hasInstanceSource()) {
+    query["InstanceSource"] = request.getInstanceSource();
+  }
+
+  if (!!request.hasPassword()) {
+    query["Password"] = request.getPassword();
+  }
+
+  if (!!request.hasPort()) {
+    query["Port"] = request.getPort();
+  }
+
+  if (!!request.hasRegion()) {
+    query["Region"] = request.getRegion();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "TestInstanceConnection"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<TestInstanceConnectionResponse>();
+}
+
+/**
+ * @summary Tests the connection to an instance.
+ *
+ * @param request TestInstanceConnectionRequest
+ * @return TestInstanceConnectionResponse
+ */
+TestInstanceConnectionResponse Client::testInstanceConnection(const TestInstanceConnectionRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return testInstanceConnectionWithOptions(request, runtime);
+}
+
+/**
+ * @summary Performs a dry run of a task flow in a task orchestration.
+ *
+ * @description ### Before you begin
+ * The newly added edges must meet the following requirements. Otherwise, the edges cannot be added:
+ * 1. The specified edge endpoints exist in the task flow DAG specified by DagId. 
+ * 2. After the directed edges are added, no cycles exist in the DAG.
  *
  * @param request TryRunTaskFlowRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18053,12 +19029,12 @@ TryRunTaskFlowResponse Client::tryRunTaskFlowWithOptions(const TryRunTaskFlowReq
 }
 
 /**
- * @summary Tests the task flow of task orchestration.
+ * @summary Performs a dry run of a task flow in a task orchestration.
  *
- * @description ### [](#)Usage notes
- * An edge can be created only when the following conditions are met:
- * 1.  The start and end nodes of the edge exist in the directed acyclic graph (DAG) of the task flow specified by DagId.
- * 2.  After the edge is created, the DAG does not contain loops.
+ * @description ### Before you begin
+ * The newly added edges must meet the following requirements. Otherwise, the edges cannot be added:
+ * 1. The specified edge endpoints exist in the task flow DAG specified by DagId. 
+ * 2. After the directed edges are added, no cycles exist in the DAG.
  *
  * @param request TryRunTaskFlowRequest
  * @return TryRunTaskFlowResponse
@@ -18069,7 +19045,7 @@ TryRunTaskFlowResponse Client::tryRunTaskFlow(const TryRunTaskFlowRequest &reque
 }
 
 /**
- * @summary Updates the name, description, or content of a policy.
+ * @summary Updates the name, description, and content of a specified access policy.
  *
  * @param request UpdateAbacPolicyRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18116,7 +19092,7 @@ UpdateAbacPolicyResponse Client::updateAbacPolicyWithOptions(const UpdateAbacPol
 }
 
 /**
- * @summary Updates the name, description, or content of a policy.
+ * @summary Updates the name, description, and content of a specified access policy.
  *
  * @param request UpdateAbacPolicyRequest
  * @return UpdateAbacPolicyResponse
@@ -18185,7 +19161,7 @@ UpdateAuthorityTemplateResponse Client::updateAuthorityTemplate(const UpdateAuth
 }
 
 /**
- * @summary Updates the information about a database in a data lakehouse.
+ * @summary Updates the information of a lakehouse database.
  *
  * @param tmpReq UpdateDataLakeDatabaseRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18250,7 +19226,7 @@ UpdateDataLakeDatabaseResponse Client::updateDataLakeDatabaseWithOptions(const U
 }
 
 /**
- * @summary Updates the information about a database in a data lakehouse.
+ * @summary Updates the information of a lakehouse database.
  *
  * @param request UpdateDataLakeDatabaseRequest
  * @return UpdateDataLakeDatabaseResponse
@@ -18261,7 +19237,7 @@ UpdateDataLakeDatabaseResponse Client::updateDataLakeDatabase(const UpdateDataLa
 }
 
 /**
- * @summary Updates a user-defined function in a data lakehouse.
+ * @summary Updates a custom function in the data lakehouse.
  *
  * @param tmpReq UpdateDataLakeFunctionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18324,7 +19300,7 @@ UpdateDataLakeFunctionResponse Client::updateDataLakeFunctionWithOptions(const U
 }
 
 /**
- * @summary Updates a user-defined function in a data lakehouse.
+ * @summary Updates a custom function in the data lakehouse.
  *
  * @param request UpdateDataLakeFunctionRequest
  * @return UpdateDataLakeFunctionResponse
@@ -18335,7 +19311,7 @@ UpdateDataLakeFunctionResponse Client::updateDataLakeFunction(const UpdateDataLa
 }
 
 /**
- * @summary Updates the partition information of a table in a data lakehouse.
+ * @summary Updates the partition information of a lakehouse table.
  *
  * @param tmpReq UpdateDataLakePartitionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18398,7 +19374,7 @@ UpdateDataLakePartitionResponse Client::updateDataLakePartitionWithOptions(const
 }
 
 /**
- * @summary Updates the partition information of a table in a data lakehouse.
+ * @summary Updates the partition information of a lakehouse table.
  *
  * @param request UpdateDataLakePartitionRequest
  * @return UpdateDataLakePartitionResponse
@@ -18409,7 +19385,7 @@ UpdateDataLakePartitionResponse Client::updateDataLakePartition(const UpdateData
 }
 
 /**
- * @summary Updates the information about a table in a data lakehouse.
+ * @summary Updates the information of a lakehouse table.
  *
  * @param tmpReq UpdateDataLakeTableRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18472,7 +19448,7 @@ UpdateDataLakeTableResponse Client::updateDataLakeTableWithOptions(const UpdateD
 }
 
 /**
- * @summary Updates the information about a table in a data lakehouse.
+ * @summary Updates the information of a lakehouse table.
  *
  * @param request UpdateDataLakeTableRequest
  * @return UpdateDataLakeTableResponse
@@ -18693,9 +19669,95 @@ UpdateMetaCategoryResponse Client::updateMetaCategory(const UpdateMetaCategoryRe
 }
 
 /**
- * @summary Updates the timeout reminder for the service level agreement (SLA) rules of a task flow.
+ * @summary Invokes UpdateOnlineDDLParams to modify the full copy policy, single copy size, and cutover-related runtime parameters for a single lock-free structure change task.
  *
- * @description SLA rules take effect after task flows are deployed and published.
+ * @description Before calling this operation, ensure that the current DMS user has the administrator or DBA role and is granted the dms:UpdateOnlineDDLParams permission. Use the POST method.
+ * Call ListDBTaskSQLJobDetail to obtain the JobDetailId of the target SQL statement before calling this operation to adjust parameters. You can call GetOnlineDDLProgress to view the task progress and current parameters.
+ * Only lock-free structure change tasks that are initializing, executing, or restarting are supported. Parameters cannot be adjusted after the task enters the cutover phase, is paused, or is completed. Native DDL tasks of PolarDB-X are not supported.
+ * A successful call indicates that the parameter modification request has been processed, but it does not mean that the new values are immediately applied to the batch being executed. The parameters take effect in subsequent relevant phases. Avoid frequent concurrent modifications to the same task.
+ * Except for Tid and JobDetailId, you must specify at least one runtime parameter. Unspecified parameters retain their original values. You cannot clear parameters by passing empty values. When modifying the cutover window, you must specify both the start time and end time. You can pass 00:00:00 and 23:59:59 to restore the all-day window.
+ *
+ * @param request UpdateOnlineDDLParamsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateOnlineDDLParamsResponse
+ */
+UpdateOnlineDDLParamsResponse Client::updateOnlineDDLParamsWithOptions(const UpdateOnlineDDLParamsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCleanStrategy()) {
+    query["CleanStrategy"] = request.getCleanStrategy();
+  }
+
+  if (!!request.hasCopyChunkMode()) {
+    query["CopyChunkMode"] = request.getCopyChunkMode();
+  }
+
+  if (!!request.hasCopyChunkSize()) {
+    query["CopyChunkSize"] = request.getCopyChunkSize();
+  }
+
+  if (!!request.hasCutoverFailRetryTimes()) {
+    query["CutoverFailRetryTimes"] = request.getCutoverFailRetryTimes();
+  }
+
+  if (!!request.hasCutoverLockTimeSeconds()) {
+    query["CutoverLockTimeSeconds"] = request.getCutoverLockTimeSeconds();
+  }
+
+  if (!!request.hasCutoverWindowEndTime()) {
+    query["CutoverWindowEndTime"] = request.getCutoverWindowEndTime();
+  }
+
+  if (!!request.hasCutoverWindowStartTime()) {
+    query["CutoverWindowStartTime"] = request.getCutoverWindowStartTime();
+  }
+
+  if (!!request.hasJobDetailId()) {
+    query["JobDetailId"] = request.getJobDetailId();
+  }
+
+  if (!!request.hasTid()) {
+    query["Tid"] = request.getTid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateOnlineDDLParams"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateOnlineDDLParamsResponse>();
+}
+
+/**
+ * @summary Invokes UpdateOnlineDDLParams to modify the full copy policy, single copy size, and cutover-related runtime parameters for a single lock-free structure change task.
+ *
+ * @description Before calling this operation, ensure that the current DMS user has the administrator or DBA role and is granted the dms:UpdateOnlineDDLParams permission. Use the POST method.
+ * Call ListDBTaskSQLJobDetail to obtain the JobDetailId of the target SQL statement before calling this operation to adjust parameters. You can call GetOnlineDDLProgress to view the task progress and current parameters.
+ * Only lock-free structure change tasks that are initializing, executing, or restarting are supported. Parameters cannot be adjusted after the task enters the cutover phase, is paused, or is completed. Native DDL tasks of PolarDB-X are not supported.
+ * A successful call indicates that the parameter modification request has been processed, but it does not mean that the new values are immediately applied to the batch being executed. The parameters take effect in subsequent relevant phases. Avoid frequent concurrent modifications to the same task.
+ * Except for Tid and JobDetailId, you must specify at least one runtime parameter. Unspecified parameters retain their original values. You cannot clear parameters by passing empty values. When modifying the cutover window, you must specify both the start time and end time. You can pass 00:00:00 and 23:59:59 to restore the all-day window.
+ *
+ * @param request UpdateOnlineDDLParamsRequest
+ * @return UpdateOnlineDDLParamsResponse
+ */
+UpdateOnlineDDLParamsResponse Client::updateOnlineDDLParams(const UpdateOnlineDDLParamsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateOnlineDDLParamsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the SLA timeout alert for a task flow.
+ *
+ * @description SLA rules take effect when the task flow is deployed and published.
  *
  * @param tmpReq UpdateSLARulesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18740,9 +19802,9 @@ UpdateSLARulesResponse Client::updateSLARulesWithOptions(const UpdateSLARulesReq
 }
 
 /**
- * @summary Updates the timeout reminder for the service level agreement (SLA) rules of a task flow.
+ * @summary Updates the SLA timeout alert for a task flow.
  *
- * @description SLA rules take effect after task flows are deployed and published.
+ * @description SLA rules take effect when the task flow is deployed and published.
  *
  * @param request UpdateSLARulesRequest
  * @return UpdateSLARulesResponse
@@ -18753,7 +19815,7 @@ UpdateSLARulesResponse Client::updateSLARules(const UpdateSLARulesRequest &reque
 }
 
 /**
- * @summary Updates the name and description of the business scenario for a specified task flow.
+ * @summary Calls the UpdateScenario operation to update the name and description of a task flow business scenario.
  *
  * @param request UpdateScenarioRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18796,7 +19858,7 @@ UpdateScenarioResponse Client::updateScenarioWithOptions(const UpdateScenarioReq
 }
 
 /**
- * @summary Updates the name and description of the business scenario for a specified task flow.
+ * @summary Calls the UpdateScenario operation to update the name and description of a task flow business scenario.
  *
  * @param request UpdateScenarioRequest
  * @return UpdateScenarioResponse
@@ -18807,7 +19869,7 @@ UpdateScenarioResponse Client::updateScenario(const UpdateScenarioRequest &reque
 }
 
 /**
- * @summary Modifies the name and description of a specific security rule set.
+ * @summary Modifies the name and description of a specified security rule set.
  *
  * @param request UpdateStandardGroupRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18850,7 +19912,7 @@ UpdateStandardGroupResponse Client::updateStandardGroupWithOptions(const UpdateS
 }
 
 /**
- * @summary Modifies the name and description of a specific security rule set.
+ * @summary Modifies the name and description of a specified security rule set.
  *
  * @param request UpdateStandardGroupRequest
  * @return UpdateStandardGroupResponse
@@ -18861,9 +19923,9 @@ UpdateStandardGroupResponse Client::updateStandardGroup(const UpdateStandardGrou
 }
 
 /**
- * @summary Updates the advanced configuration of a task node.
+ * @summary Updates the advanced configuration of a node by calling the UpdateTaskConfig operation.
  *
- * @description You can call this operation to configure a failed task or rerun a task.
+ * @description You can also call this operation to configure failed nodes and rerun nodes.
  *
  * @param request UpdateTaskConfigRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18902,9 +19964,9 @@ UpdateTaskConfigResponse Client::updateTaskConfigWithOptions(const UpdateTaskCon
 }
 
 /**
- * @summary Updates the advanced configuration of a task node.
+ * @summary Updates the advanced configuration of a node by calling the UpdateTaskConfig operation.
  *
- * @description You can call this operation to configure a failed task or rerun a task.
+ * @description You can also call this operation to configure failed nodes and rerun nodes.
  *
  * @param request UpdateTaskConfigRequest
  * @return UpdateTaskConfigResponse
@@ -18915,9 +19977,9 @@ UpdateTaskConfigResponse Client::updateTaskConfig(const UpdateTaskConfigRequest 
 }
 
 /**
- * @summary Updates tasks in a task flow.
+ * @summary Updates a node in a task flow by calling the UpdateTaskContent operation.
  *
- * @description You can call this operation to modify node configurations.
+ * @description This operation can be used to update node content.
  *
  * @param request UpdateTaskContentRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18956,9 +20018,9 @@ UpdateTaskContentResponse Client::updateTaskContentWithOptions(const UpdateTaskC
 }
 
 /**
- * @summary Updates tasks in a task flow.
+ * @summary Updates a node in a task flow by calling the UpdateTaskContent operation.
  *
- * @description You can call this operation to modify node configurations.
+ * @description This operation can be used to update node content.
  *
  * @param request UpdateTaskContentRequest
  * @return UpdateTaskContentResponse
@@ -18969,9 +20031,9 @@ UpdateTaskContentResponse Client::updateTaskContent(const UpdateTaskContentReque
 }
 
 /**
- * @summary Updates the node content in large SQL files.
+ * @summary Updates the node content by accepting large SQL files.
  *
- * @description You can call this operation to modify node configurations.
+ * @description This API operation modifies the configuration content of a node.
  *
  * @param request UpdateTaskContentV2Request
  * @param runtime runtime options for this request RuntimeOptions
@@ -19008,9 +20070,9 @@ UpdateTaskContentV2Response Client::updateTaskContentV2WithOptions(const UpdateT
 }
 
 /**
- * @summary Updates the node content in large SQL files.
+ * @summary Updates the node content by accepting large SQL files.
  *
- * @description You can call this operation to modify node configurations.
+ * @description This API operation modifies the configuration content of a node.
  *
  * @param request UpdateTaskContentV2Request
  * @return UpdateTaskContentV2Response
@@ -19021,7 +20083,7 @@ UpdateTaskContentV2Response Client::updateTaskContentV2(const UpdateTaskContentV
 }
 
 /**
- * @summary Updates the constants for a specified task flow.
+ * @summary Calls the UpdateTaskFlowConstants operation to update the constant list of a task flow.
  *
  * @param tmpReq UpdateTaskFlowConstantsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19066,7 +20128,7 @@ UpdateTaskFlowConstantsResponse Client::updateTaskFlowConstantsWithOptions(const
 }
 
 /**
- * @summary Updates the constants for a specified task flow.
+ * @summary Calls the UpdateTaskFlowConstants operation to update the constant list of a task flow.
  *
  * @param request UpdateTaskFlowConstantsRequest
  * @return UpdateTaskFlowConstantsResponse
@@ -19077,7 +20139,7 @@ UpdateTaskFlowConstantsResponse Client::updateTaskFlowConstants(const UpdateTask
 }
 
 /**
- * @summary Updates the IDs of the users that are involved in a task flow.
+ * @summary Updates the list of collaborators for a task flow by calling the UpdateTaskFlowCooperators operation.
  *
  * @param tmpReq UpdateTaskFlowCooperatorsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19122,7 +20184,7 @@ UpdateTaskFlowCooperatorsResponse Client::updateTaskFlowCooperatorsWithOptions(c
 }
 
 /**
- * @summary Updates the IDs of the users that are involved in a task flow.
+ * @summary Updates the list of collaborators for a task flow by calling the UpdateTaskFlowCooperators operation.
  *
  * @param request UpdateTaskFlowCooperatorsRequest
  * @return UpdateTaskFlowCooperatorsResponse
@@ -19133,13 +20195,13 @@ UpdateTaskFlowCooperatorsResponse Client::updateTaskFlowCooperators(const Update
 }
 
 /**
- * @summary Updates the start node and end node of multiple edges at a time for a task flow.
+ * @summary Batch updates the start node and end node of specified edges in a specified task flow.
  *
- * @description ###
- * The edges can be updated only when the following conditions are met:
- * 1.  The specified edge exists in the directed acyclic graph (DAG) of the task flow specified by DagId.
- * 2.  The specified edge nodes exist in the DAG of the task flow specified by DagId.
- * 3.  After the update, rings do not exist in the DAG.
+ * @description ### Before you begin
+ * The edges to be updated must meet the following requirements. Otherwise, the update fails:
+ * 1. The specified edge exists in the task flow DAG specified by DagId. 
+ * 2. The specified edge endpoints exist in the task flow DAG specified by DagId. 
+ * 3. No cycle exists in the DAG after the update.
  *
  * @param tmpReq UpdateTaskFlowEdgesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19184,13 +20246,13 @@ UpdateTaskFlowEdgesResponse Client::updateTaskFlowEdgesWithOptions(const UpdateT
 }
 
 /**
- * @summary Updates the start node and end node of multiple edges at a time for a task flow.
+ * @summary Batch updates the start node and end node of specified edges in a specified task flow.
  *
- * @description ###
- * The edges can be updated only when the following conditions are met:
- * 1.  The specified edge exists in the directed acyclic graph (DAG) of the task flow specified by DagId.
- * 2.  The specified edge nodes exist in the DAG of the task flow specified by DagId.
- * 3.  After the update, rings do not exist in the DAG.
+ * @description ### Before you begin
+ * The edges to be updated must meet the following requirements. Otherwise, the update fails:
+ * 1. The specified edge exists in the task flow DAG specified by DagId. 
+ * 2. The specified edge endpoints exist in the task flow DAG specified by DagId. 
+ * 3. No cycle exists in the DAG after the update.
  *
  * @param request UpdateTaskFlowEdgesRequest
  * @return UpdateTaskFlowEdgesResponse
@@ -19201,7 +20263,7 @@ UpdateTaskFlowEdgesResponse Client::updateTaskFlowEdges(const UpdateTaskFlowEdge
 }
 
 /**
- * @summary Updates the name and description of a task flow.
+ * @summary Calls the UpdateTaskFlowNameAndDesc operation to update the name and description of a task flow.
  *
  * @param request UpdateTaskFlowNameAndDescRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19244,7 +20306,7 @@ UpdateTaskFlowNameAndDescResponse Client::updateTaskFlowNameAndDescWithOptions(c
 }
 
 /**
- * @summary Updates the name and description of a task flow.
+ * @summary Calls the UpdateTaskFlowNameAndDesc operation to update the name and description of a task flow.
  *
  * @param request UpdateTaskFlowNameAndDescRequest
  * @return UpdateTaskFlowNameAndDescResponse
@@ -19255,7 +20317,7 @@ UpdateTaskFlowNameAndDescResponse Client::updateTaskFlowNameAndDesc(const Update
 }
 
 /**
- * @summary Updates the notification settings for a task flow.
+ * @summary Calls the UpdateTaskFlowNotification operation to update the notification settings of a task flow.
  *
  * @param request UpdateTaskFlowNotificationRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19302,7 +20364,7 @@ UpdateTaskFlowNotificationResponse Client::updateTaskFlowNotificationWithOptions
 }
 
 /**
- * @summary Updates the notification settings for a task flow.
+ * @summary Calls the UpdateTaskFlowNotification operation to update the notification settings of a task flow.
  *
  * @param request UpdateTaskFlowNotificationRequest
  * @return UpdateTaskFlowNotificationResponse
@@ -19313,9 +20375,9 @@ UpdateTaskFlowNotificationResponse Client::updateTaskFlowNotification(const Upda
 }
 
 /**
- * @summary Changes the owner of a task flow.
+ * @summary Updates the owner of a task flow by calling the UpdateTaskFlowOwner operation.
  *
- * @description Note: The new owner of the task flow must belong to the same tenant as the previous owner.
+ * @description Transfer restriction: The new task flow owner must be under the same tenant.
  *
  * @param request UpdateTaskFlowOwnerRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19354,9 +20416,9 @@ UpdateTaskFlowOwnerResponse Client::updateTaskFlowOwnerWithOptions(const UpdateT
 }
 
 /**
- * @summary Changes the owner of a task flow.
+ * @summary Updates the owner of a task flow by calling the UpdateTaskFlowOwner operation.
  *
- * @description Note: The new owner of the task flow must belong to the same tenant as the previous owner.
+ * @description Transfer restriction: The new task flow owner must be under the same tenant.
  *
  * @param request UpdateTaskFlowOwnerRequest
  * @return UpdateTaskFlowOwnerResponse
@@ -19367,9 +20429,9 @@ UpdateTaskFlowOwnerResponse Client::updateTaskFlowOwner(const UpdateTaskFlowOwne
 }
 
 /**
- * @summary Fully updates the edges of a task flow.
+ * @summary Performs a full update of task flow edges by calling the UpdateTaskFlowRelations operation.
  *
- * @description You can call this operation to perform a full update. For incremental updates, see AddTaskFlowEdges, UpdateTaskFlowEdges, and DeleteTaskFlowEdgesByMultiCondition.
+ * @description This is a full update operation. To make incremental changes, refer to [AddTaskFlowEdges](https://help.aliyun.com/document_detail/466023.html), [UpdateTaskFlowEdges](https://help.aliyun.com/document_detail/466026.html), and [DeleteTaskFlowEdgesByCondition](https://help.aliyun.com/document_detail/466021.html).
  *
  * @param tmpReq UpdateTaskFlowRelationsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19414,9 +20476,9 @@ UpdateTaskFlowRelationsResponse Client::updateTaskFlowRelationsWithOptions(const
 }
 
 /**
- * @summary Fully updates the edges of a task flow.
+ * @summary Performs a full update of task flow edges by calling the UpdateTaskFlowRelations operation.
  *
- * @description You can call this operation to perform a full update. For incremental updates, see AddTaskFlowEdges, UpdateTaskFlowEdges, and DeleteTaskFlowEdgesByMultiCondition.
+ * @description This is a full update operation. To make incremental changes, refer to [AddTaskFlowEdges](https://help.aliyun.com/document_detail/466023.html), [UpdateTaskFlowEdges](https://help.aliyun.com/document_detail/466026.html), and [DeleteTaskFlowEdgesByCondition](https://help.aliyun.com/document_detail/466021.html).
  *
  * @param request UpdateTaskFlowRelationsRequest
  * @return UpdateTaskFlowRelationsResponse
@@ -19427,10 +20489,10 @@ UpdateTaskFlowRelationsResponse Client::updateTaskFlowRelations(const UpdateTask
 }
 
 /**
- * @summary Updates the scheduling properties for a task flow.
+ * @summary Updates the scheduling configuration of a task flow by calling the UpdateTaskFlowSchedule operation.
  *
- * @description You can call this operation to update the scheduling properties for a task flow in the editing state. You can configure a **timed scheduling** task flow or an **event scheduling** task flow. When you configure a **timed scheduling** task flow, you can choose from one-time scheduling or periodic scheduling. When you configure an **event scheduling** task flow, you can subscribe to task flows or task flow nodes.****\\
- * After you update the scheduling properties, you need to publish and deploy the task flow again. The new task flow instance will run based on the updated scheduling properties.
+ * @description This operation updates the scheduling settings of a task flow in edit mode. You can configure **timed scheduling**, **periodic scheduling**, and **event scheduling**. **Timed scheduling** supports one-time or periodic scheduling. **Event scheduling** supports subscriptions to task flows and task flow nodes.  
+ * After the configuration is updated, republish and deploy the task flow. New task flow instances are then scheduled based on the updated scheduling settings.
  *
  * @param request UpdateTaskFlowScheduleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19497,10 +20559,10 @@ UpdateTaskFlowScheduleResponse Client::updateTaskFlowScheduleWithOptions(const U
 }
 
 /**
- * @summary Updates the scheduling properties for a task flow.
+ * @summary Updates the scheduling configuration of a task flow by calling the UpdateTaskFlowSchedule operation.
  *
- * @description You can call this operation to update the scheduling properties for a task flow in the editing state. You can configure a **timed scheduling** task flow or an **event scheduling** task flow. When you configure a **timed scheduling** task flow, you can choose from one-time scheduling or periodic scheduling. When you configure an **event scheduling** task flow, you can subscribe to task flows or task flow nodes.****\\
- * After you update the scheduling properties, you need to publish and deploy the task flow again. The new task flow instance will run based on the updated scheduling properties.
+ * @description This operation updates the scheduling settings of a task flow in edit mode. You can configure **timed scheduling**, **periodic scheduling**, and **event scheduling**. **Timed scheduling** supports one-time or periodic scheduling. **Event scheduling** supports subscriptions to task flows and task flow nodes.  
+ * After the configuration is updated, republish and deploy the task flow. New task flow instances are then scheduled based on the updated scheduling settings.
  *
  * @param request UpdateTaskFlowScheduleRequest
  * @return UpdateTaskFlowScheduleResponse
@@ -19511,7 +20573,7 @@ UpdateTaskFlowScheduleResponse Client::updateTaskFlowSchedule(const UpdateTaskFl
 }
 
 /**
- * @summary Updates the time variables for a task flow.
+ * @summary Calls the UpdateTaskFlowTimeVariables operation to update the time variables of a task flow.
  *
  * @param request UpdateTaskFlowTimeVariablesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19550,7 +20612,7 @@ UpdateTaskFlowTimeVariablesResponse Client::updateTaskFlowTimeVariablesWithOptio
 }
 
 /**
- * @summary Updates the time variables for a task flow.
+ * @summary Calls the UpdateTaskFlowTimeVariables operation to update the time variables of a task flow.
  *
  * @param request UpdateTaskFlowTimeVariablesRequest
  * @return UpdateTaskFlowTimeVariablesResponse
@@ -19561,7 +20623,7 @@ UpdateTaskFlowTimeVariablesResponse Client::updateTaskFlowTimeVariables(const Up
 }
 
 /**
- * @summary Updates the name of a specified task.
+ * @summary Updates the name of a node by calling the UpdateTaskName operation.
  *
  * @param request UpdateTaskNameRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19600,7 +20662,7 @@ UpdateTaskNameResponse Client::updateTaskNameWithOptions(const UpdateTaskNameReq
 }
 
 /**
- * @summary Updates the name of a specified task.
+ * @summary Updates the name of a node by calling the UpdateTaskName operation.
  *
  * @param request UpdateTaskNameRequest
  * @return UpdateTaskNameResponse
@@ -19611,9 +20673,9 @@ UpdateTaskNameResponse Client::updateTaskName(const UpdateTaskNameRequest &reque
 }
 
 /**
- * @summary Updates the output variables for a task node.
+ * @summary Calls the UpdateTaskOutput operation to update the output variables of a node.
  *
- * @description Only nodes of single-instance SQL assignment, script code, and ECS remote command have output variables.
+ * @description Only single-instance SQL assignment, script code, and ECS remote command nodes have output variables.
  *
  * @param request UpdateTaskOutputRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19652,9 +20714,9 @@ UpdateTaskOutputResponse Client::updateTaskOutputWithOptions(const UpdateTaskOut
 }
 
 /**
- * @summary Updates the output variables for a task node.
+ * @summary Calls the UpdateTaskOutput operation to update the output variables of a node.
  *
- * @description Only nodes of single-instance SQL assignment, script code, and ECS remote command have output variables.
+ * @description Only single-instance SQL assignment, script code, and ECS remote command nodes have output variables.
  *
  * @param request UpdateTaskOutputRequest
  * @return UpdateTaskOutputResponse
@@ -19665,7 +20727,7 @@ UpdateTaskOutputResponse Client::updateTaskOutput(const UpdateTaskOutputRequest 
 }
 
 /**
- * @summary Updates time variables for a task.
+ * @summary Updates the time variables of a node.
  *
  * @param request UpdateTaskTimeVariablesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19704,7 +20766,7 @@ UpdateTaskTimeVariablesResponse Client::updateTaskTimeVariablesWithOptions(const
 }
 
 /**
- * @summary Updates time variables for a task.
+ * @summary Updates the time variables of a node.
  *
  * @param request UpdateTaskTimeVariablesRequest
  * @return UpdateTaskTimeVariablesResponse
@@ -19785,7 +20847,115 @@ UpdateUserResponse Client::updateUser(const UpdateUserRequest &request) {
 }
 
 /**
- * @summary Updates the information about a workspace.
+ * @summary Updates the list of approval nodes.
+ *
+ * @param request UpdateWorkFlowNodeRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateWorkFlowNodeResponse
+ */
+UpdateWorkFlowNodeResponse Client::updateWorkFlowNodeWithOptions(const UpdateWorkFlowNodeRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasComment()) {
+    query["Comment"] = request.getComment();
+  }
+
+  if (!!request.hasNodeId()) {
+    query["NodeId"] = request.getNodeId();
+  }
+
+  if (!!request.hasNodeName()) {
+    query["NodeName"] = request.getNodeName();
+  }
+
+  if (!!request.hasUserIdList()) {
+    query["UserIdList"] = request.getUserIdList();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateWorkFlowNode"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateWorkFlowNodeResponse>();
+}
+
+/**
+ * @summary Updates the list of approval nodes.
+ *
+ * @param request UpdateWorkFlowNodeRequest
+ * @return UpdateWorkFlowNodeResponse
+ */
+UpdateWorkFlowNodeResponse Client::updateWorkFlowNode(const UpdateWorkFlowNodeRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateWorkFlowNodeWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates an approval template.
+ *
+ * @param request UpdateWorkFlowTemplateRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdateWorkFlowTemplateResponse
+ */
+UpdateWorkFlowTemplateResponse Client::updateWorkFlowTemplateWithOptions(const UpdateWorkFlowTemplateRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasComment()) {
+    query["Comment"] = request.getComment();
+  }
+
+  if (!!request.hasNodeIdList()) {
+    query["NodeIdList"] = request.getNodeIdList();
+  }
+
+  if (!!request.hasTemplateId()) {
+    query["TemplateId"] = request.getTemplateId();
+  }
+
+  if (!!request.hasTemplateName()) {
+    query["TemplateName"] = request.getTemplateName();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdateWorkFlowTemplate"},
+    {"version" , "2018-11-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdateWorkFlowTemplateResponse>();
+}
+
+/**
+ * @summary Updates an approval template.
+ *
+ * @param request UpdateWorkFlowTemplateRequest
+ * @return UpdateWorkFlowTemplateResponse
+ */
+UpdateWorkFlowTemplateResponse Client::updateWorkFlowTemplate(const UpdateWorkFlowTemplateRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updateWorkFlowTemplateWithOptions(request, runtime);
+}
+
+/**
+ * @summary Updates the information of a workspace.
  *
  * @param request UpdateWorkspaceRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19830,7 +21000,7 @@ UpdateWorkspaceResponse Client::updateWorkspaceWithOptions(const UpdateWorkspace
 }
 
 /**
- * @summary Updates the information about a workspace.
+ * @summary Updates the information of a workspace.
  *
  * @param request UpdateWorkspaceRequest
  * @return UpdateWorkspaceResponse
@@ -19841,7 +21011,11 @@ UpdateWorkspaceResponse Client::updateWorkspace(const UpdateWorkspaceRequest &re
 }
 
 /**
- * @summary 修改工作空间的用户权限等信息
+ * @summary Updates user permissions and other information for a workspace.
+ *
+ * @description ## Before you begin
+ * * A VPC is created.
+ * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
  *
  * @param request UpdateWorkspaceUserRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -19880,7 +21054,11 @@ UpdateWorkspaceUserResponse Client::updateWorkspaceUserWithOptions(const UpdateW
 }
 
 /**
- * @summary 修改工作空间的用户权限等信息
+ * @summary Updates user permissions and other information for a workspace.
+ *
+ * @description ## Before you begin
+ * * A VPC is created.
+ * * Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).
  *
  * @param request UpdateWorkspaceUserRequest
  * @return UpdateWorkspaceUserResponse

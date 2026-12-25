@@ -123,9 +123,9 @@ namespace Models
 
 
       protected:
-        // The name of the OSS bucket.
+        // The unique identifier of the OSS bucket.
         shared_ptr<string> bucketName_ {};
-        // The endpoint of the OSS bucket.
+        // The endpoint of OSS.
         shared_ptr<string> endpoint_ {};
         // The name of the OSS object.
         shared_ptr<string> objectName_ {};
@@ -214,46 +214,41 @@ namespace Models
 
 
     protected:
-      // The key of the file that is returned after the file is uploaded. You can use this key when you upload the file as an attachment in a ticket.
+      // The attachment key returned after the attachment is successfully uploaded. You can use this key when creating a ticket.
       shared_ptr<string> attachmentKey_ {};
-      // The name of the file.
+      // The file name.
       shared_ptr<string> fileName_ {};
-      // The size of the file. Unit: byte.
+      // The file size. Unit: bytes.
       shared_ptr<int64_t> fileSize_ {};
-      // The purpose of the uploaded file. Valid values:
-      // 
-      // *   **datacorrect**: The file is uploaded to change data.
-      // *   **order_info_attachment**: The file is uploaded as an attachment in a ticket.
-      // *   **big-file**: The file is uploaded to import multiple data records at a time.
-      // *   **sqlreview**: The file is uploaded for SQL review.
+      // The purpose of the file upload. Valid values:
+      // - **datacorrect**: Data change ticket.
+      // - **order_info_attachment**: Ticket attachment.
+      // - **big-file**: Batch data import.
+      // - **sqlreview**: SQL review.
       shared_ptr<string> fileSource_ {};
-      // The key of the file upload task.
+      // The JobKey of the attachment upload task.
       shared_ptr<string> jobKey_ {};
-      // The status of the file upload task. Valid values:
-      // 
-      // *   **INIT**: The file upload task was initialized.
-      // *   **PENDING**: The file upload task waited to be run.
-      // *   **BE_SCHEDULED**: The file upload task waited to be scheduled.
-      // *   **FAIL**: The file upload task failed.
-      // *   **SUCCESS**: The file upload task was successful.
-      // *   **RUNNING**: The file upload task was being run.
+      // The status of the attachment upload task. Valid values:
+      // - **INIT**: Initialized.
+      // - **PENDING**: Waiting for task fetching.
+      // - **BE_SCHEDULED**: Waiting to be scheduled.
+      // - **FAIL**: Execution failed.
+      // - **SUCCESS**: Execution succeeded.
+      // - **RUNNING**: Running.
       shared_ptr<string> jobStatus_ {};
-      // The information about the status of the file upload task.
+      // The description of the task status.
       shared_ptr<string> jobStatusDesc_ {};
-      // The information about the Object Storage Service (OSS) bucket from which the file is uploaded.
-      // 
-      // > This parameter is returned if the value of **UploadType** is **OSS**.
+      // The OSS information of the uploaded attachment.
+      // > This parameter is displayed when the **UploadType** parameter is set to **OSS**.
       shared_ptr<UploadFileJobDetail::UploadOSSParam> uploadOSSParam_ {};
-      // The method used to upload the file. Valid values:
-      // 
-      // *   **URL**
-      // *   **OSS**
+      // The type of the attachment upload task. Valid values:
+      // - **URL**
+      // - **OSS**
       shared_ptr<string> uploadType_ {};
-      // The URL of the file.
-      // 
-      // > This parameter is returned if the value of **UploadType** is **URL**.
+      // The URL of the uploaded attachment.
+      // > This parameter is displayed when the **UploadType** parameter is set to **URL**.
       shared_ptr<string> uploadURL_ {};
-      // The size of the uploaded file. Unit: byte.
+      // The uploaded size. Unit: bytes.
       shared_ptr<int64_t> uploadedSize_ {};
     };
 
@@ -303,9 +298,9 @@ namespace Models
     shared_ptr<string> errorMessage_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
-    // The details of the file upload task.
+    // The details of the attachment upload task.
     shared_ptr<GetUserUploadFileJobResponseBody::UploadFileJobDetail> uploadFileJobDetail_ {};
   };
 

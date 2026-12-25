@@ -107,15 +107,15 @@ namespace Models
 
 
     protected:
-      // The fields that are queried after the SQL statement is executed.
+      // The list of fields in the result set returned when a query script is executed.
       shared_ptr<vector<string>> columnNames_ {};
-      // The error message that is returned if the SQL statement fails to be executed. For example, an error message is returned because the SQL statement is invalid.
+      // The error message returned when the execution fails.
       shared_ptr<string> message_ {};
-      // The total number of entries that are returned.
+      // The number of records returned in the result.
       shared_ptr<int64_t> rowCount_ {};
-      // The rows that are queried after the SQL statement is executed.
+      // The data rows in the result returned when a query script is executed.
       shared_ptr<vector<Darabonba::Json>> rows_ {};
-      // Indicates whether the SQL statement is executed.
+      // Indicates whether the individual script execution was successful.
       shared_ptr<bool> success_ {};
     };
 
@@ -161,13 +161,13 @@ namespace Models
   protected:
     // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message about the gateway.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // The results of the SQL statements that are executed, in the format of an array. Each entry in the array indicates the result of an SQL statement.
+    // The list of script execution results. Each item in the list corresponds to a script execution result.
     shared_ptr<vector<ExecuteScriptResponseBody::Results>> results_ {};
-    // Indicates whether the request is successful.
+    // Indicates whether the request was successful.
     shared_ptr<bool> success_ {};
   };
 

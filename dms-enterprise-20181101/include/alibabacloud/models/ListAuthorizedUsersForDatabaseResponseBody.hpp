@@ -79,9 +79,9 @@ namespace Models
 
 
     protected:
-      // The UID of the user\\"s Alibaba Cloud account.
+      // The UID of the Alibaba Cloud account to which the user belongs.
       shared_ptr<string> uid_ {};
-      // The user IDs.
+      // The ID of the user.
       shared_ptr<string> userId_ {};
       // The nickname of the user.
       shared_ptr<string> userNickName_ {};
@@ -106,9 +106,9 @@ namespace Models
 
 
   protected:
-    // The request ID. You can use the ID to locate logs and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The list of users that have permissions on the specified instance.
+    // The list of users who have permissions.
     shared_ptr<vector<ListAuthorizedUsersForDatabaseResponseBody::Users>> users_ {};
   };
 

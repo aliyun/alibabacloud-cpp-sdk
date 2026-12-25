@@ -195,23 +195,63 @@ namespace Models
 
 
   protected:
+    // The business knowledge content of the column.
     shared_ptr<string> assetDescription_ {};
+    // The last modification time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.
     shared_ptr<string> assetModifiedGmt_ {};
+    // Specifies whether the column is auto-incremented. Valid values:
+    // - true: The column is auto-incremented.
+    // - false: The column is not auto-incremented.
     shared_ptr<bool> autoIncrement_ {};
+    // The ID of the column in DMS.
     shared_ptr<int64_t> columnId_ {};
+    // The key type of the column. Valid values:
+    // - PRIMARY: Primary key.
+    // - UNIQUE: Unique key.
+    // - INDEX: Index column.
+    // - FOREIGN: Foreign key.
+    // If the column has multiple key attributes, the value is returned based on the preceding priority order.
     shared_ptr<string> columnKeyType_ {};
+    // The name of the column.
     shared_ptr<string> columnName_ {};
+    // The data type of the column, including the length or precision of the type.
     shared_ptr<string> columnType_ {};
+    // The column comment in the table creation statement.
     shared_ptr<string> description_ {};
+    // The knowledge popularity level. A value of 0 indicates no popularity score. Values from 1 to 5 indicate popularity levels from low to high.
     shared_ptr<int32_t> hotLevel_ {};
+    // The knowledge level. This level is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.
     shared_ptr<int32_t> level_ {};
+    // The knowledge status. Valid values:
+    // - to_completed: Pending completion.
+    // - to_verify: Pending verification.
+    // - verified: Verified.
+    // - verify_failed: Verification failed.
+    // - is_delete: Deleted.
+    // - unlocked: Unlocked.
+    // - locked: Locked.
     shared_ptr<string> levelType_ {};
+    // Specifies whether the column allows null values. Valid values:
+    // - true: Null values are allowed.
+    // - false: Null values are not allowed.
     shared_ptr<bool> nullable_ {};
+    // Specifies whether the current user has plaintext access permissions for the column. Valid values:
+    // - true: Plaintext access is allowed.
+    // - false: Plaintext access is not allowed.
     shared_ptr<bool> plain_ {};
+    // The ordinal position of the column in the table definition.
     shared_ptr<int32_t> position_ {};
+    // The security level of the column. Valid values:
+    // - UNKNOWN: Unknown.
+    // - INNER: Internal.
+    // - SENSITIVE: Sensitive.
+    // - CONFIDENTIAL: Confidential.
     shared_ptr<string> securityLevel_ {};
+    // The ID of the table in DMS.
     shared_ptr<int64_t> tableId_ {};
+    // The Chinese business name of the column.
     shared_ptr<string> title_ {};
+    // The sensitivity level identifier of the column configured by the tenant.
     shared_ptr<string> userSensitivityLevel_ {};
   };
 

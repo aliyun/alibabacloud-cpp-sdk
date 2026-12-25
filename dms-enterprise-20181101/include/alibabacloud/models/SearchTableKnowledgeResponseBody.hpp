@@ -75,7 +75,9 @@ namespace Models
 
 
     protected:
+      // The answer content.
       shared_ptr<string> content_ {};
+      // The session ID.
       shared_ptr<string> sessionId_ {};
     };
 
@@ -119,11 +121,17 @@ namespace Models
 
 
   protected:
+    // The returned data information.
     shared_ptr<SearchTableKnowledgeResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMessage_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

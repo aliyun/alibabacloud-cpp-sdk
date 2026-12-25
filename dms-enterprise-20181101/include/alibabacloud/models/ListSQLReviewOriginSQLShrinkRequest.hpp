@@ -57,13 +57,13 @@ namespace Models
 
 
   protected:
-    // The parameters that are used to filter SQL statements involved in the ticket.
+    // The ticket parameters (filter conditions).
     shared_ptr<string> orderActionDetailShrink_ {};
-    // The ID of the SQL review ticket. You can call the [CreateSQLReviewOrder](https://help.aliyun.com/document_detail/257777.html) operation to query the ticket ID.
+    // The ID of the SQL review ticket. You can call the [CreateSQLReviewOrder](https://help.aliyun.com/document_detail/257777.html) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> orderId_ {};
-    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

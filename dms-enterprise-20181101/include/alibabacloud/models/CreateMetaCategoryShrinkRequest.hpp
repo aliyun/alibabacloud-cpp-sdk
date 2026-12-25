@@ -84,16 +84,20 @@ namespace Models
 
 
   protected:
+    // The description.
     shared_ptr<string> description_ {};
-    // The name of the category.
+    // The category name.
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
+    // The user IDs of the owners. Separate multiple user IDs with commas (,). You can call the [GetUser](https://help.aliyun.com/document_detail/147098.html) or [ListUsers](https://help.aliyun.com/document_detail/141938.html) operation to obtain the value of UserId.
+    // > The parameter name for the user ID is UserId.
     shared_ptr<string> ownerIdsShrink_ {};
-    // The ID of the parent category. The new category is created under this parent category. If this value is left empty, the new category is of the first level.
+    // The ID of the parent category. A new category is created under this parent category. If this parameter is left empty, a first-level category is created.
     shared_ptr<int64_t> parentCategoryId_ {};
+    // The remarks.
     shared_ptr<string> remark_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

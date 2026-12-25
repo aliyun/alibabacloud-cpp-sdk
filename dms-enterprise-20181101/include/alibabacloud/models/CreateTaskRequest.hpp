@@ -123,7 +123,7 @@ namespace Models
     shared_ptr<string> nodeType_ {};
     // The tenant ID.
     // 
-    // >  To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the "View information about the current tenant" section of the [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html) topic.
+    // > To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the "View information about the current tenant" section of the [Manage DMS tenants](https://help.aliyun.com/document_detail/181330.html) topic.
     shared_ptr<int64_t> tid_ {};
     // The time variables configured for the node.
     shared_ptr<string> timeVariables_ {};

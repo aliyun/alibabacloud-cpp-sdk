@@ -111,17 +111,16 @@ namespace Models
 
 
     protected:
-      // The type of the database for which the security rules are used.
+      // The database type of the security rule service.
       shared_ptr<string> dbType_ {};
       // The description of the security rule set.
       shared_ptr<string> description_ {};
-      // The security rule set ID.
+      // The ID of the security rule set.
       shared_ptr<int64_t> groupId_ {};
       // The control mode. Valid values:
-      // 
-      // *   **NONE_CONTROL**: Flexible Management
-      // *   **STABLE**: Stable Change
-      // *   **COMMON**: Security Collaboration
+      // - **NONE_CONTROL**: flexible management.
+      // - **STABLE**: stable change.
+      // - **COMMON**: security collaboration.
       shared_ptr<string> groupMode_ {};
       // The name of the security rule set.
       shared_ptr<string> groupName_ {};
@@ -169,18 +168,17 @@ namespace Models
 
 
   protected:
-    // The error code returned if the request failed.
+    // The error code returned if an exception occurred during the request.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request failed.
+    // The error message returned if the call failed.
     shared_ptr<string> errorMessage_ {};
-    // The request ID. You can use the request ID to locate logs and troubleshoot issues.
+    // The ID of the request. You can use the ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // The information about the security rule set.
+    // The security rule set.
     shared_ptr<UpdateStandardGroupResponseBody::StandardGroup> standardGroup_ {};
     // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**
-    // *   **false**
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

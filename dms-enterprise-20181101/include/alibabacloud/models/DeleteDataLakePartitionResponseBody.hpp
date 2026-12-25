@@ -66,16 +66,17 @@ namespace Models
 
 
   protected:
-    // The error code that is returned if the request failed.
+    // The error code returned when an exception occurs.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned if the request failed.
+    // The error message returned when the call fails.
     shared_ptr<string> errorMessage_ {};
-    // The request ID. You can use the ID to query logs and troubleshoot issues.
+    // The request ID. You can use this ID to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the deletion was successful. Valid values:
     // 
-    // *   **true**: The partition is deleted.
-    // *   **false**: The partition failed to be deleted.
+    // - **true**: Deletion succeeded.
+    // 
+    // - **false**: Deletion failed.
     shared_ptr<bool> success_ {};
   };
 

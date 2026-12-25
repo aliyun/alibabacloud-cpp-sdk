@@ -117,17 +117,17 @@ namespace Models
     shared_ptr<int64_t> ownerId_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries per page.
+    // The number of entries to return on each page.
     shared_ptr<int32_t> pageSize_ {};
-    // The region in which the bucket is located.
+    // The region.
     shared_ptr<string> region_ {};
     // The search keyword. Fuzzy match is supported.
     shared_ptr<string> searchKey_ {};
     // The service account ID.
     shared_ptr<int64_t> serviceAccountId_ {};
-    // The virtual private cloud (VPC) ID.
+    // The ID of the virtual private cloud (VPC).
     // 
-    // > This parameter cannot be used as a filter.
+    // > This parameter cannot be used for filtering at this time.
     shared_ptr<string> vpcId_ {};
     // The workspace ID.
     shared_ptr<int64_t> workspaceId_ {};

@@ -79,7 +79,9 @@ namespace Models
 
 
     protected:
+      // The list of table assets.
       shared_ptr<vector<TableKnowledgeVO>> items_ {};
+      // The total number of entries.
       shared_ptr<int32_t> totalCount_ {};
     };
 
@@ -123,11 +125,17 @@ namespace Models
 
 
   protected:
+    // The paginated results of table assets.
     shared_ptr<SearchInventoryAssetResponseBody::Data> data_ {};
+    // The error code.
     shared_ptr<string> errorCode_ {};
+    // The error message.
     shared_ptr<string> errorMessage_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
+    // - **false**: The request fails.
     shared_ptr<bool> success_ {};
   };
 

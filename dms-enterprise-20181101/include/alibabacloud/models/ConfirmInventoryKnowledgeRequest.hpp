@@ -57,10 +57,16 @@ namespace Models
 
 
   protected:
+    // The ID of the knowledge entity.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> entityId_ {};
+    // The ID of the inventory task.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> jobId_ {};
+    // The knowledge type. Valid values: TABLE, COLUMN, DB, DMS_SQL, DMS_SEG, INCLUDE_SQL, ASSET_DOMAIN_TREE, META_LINEAGE, META_TERM, and DATA_STANDARD.
+    // 
     // This parameter is required.
     shared_ptr<string> knowledgeType_ {};
   };

@@ -57,9 +57,15 @@ namespace Models
 
 
   protected:
+    // Indicates whether the users were successfully removed from the workspace.
     shared_ptr<bool> data_ {};
-    // Id of the request
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request succeeded:
+    // 
+    // - **true**: The request succeeded.
+    // 
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

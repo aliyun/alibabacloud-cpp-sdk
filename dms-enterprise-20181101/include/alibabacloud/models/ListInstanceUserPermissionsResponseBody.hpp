@@ -303,14 +303,13 @@ namespace Models
     shared_ptr<string> errorCode_ {};
     // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
     // Indicates whether the request is successful. Valid values:
-    // 
     // - true: The request is successful.
     // - false: The request fails.
     shared_ptr<bool> success_ {};
-    // The total number of returned entries.
+    // The total number of entries.
     shared_ptr<int64_t> totalCount_ {};
     shared_ptr<ListInstanceUserPermissionsResponseBody::UserPermissions> userPermissions_ {};
   };

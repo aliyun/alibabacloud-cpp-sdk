@@ -135,34 +135,36 @@ namespace Models
 
 
   protected:
-    // The running sequence of task flows for data backfill. Valid values:
-    // 
-    // *   **0**: reverse chronological order.
-    // *   **1**: chronological order. This is the default value.
+    // The execution order of the data backfill task flow. Valid values:
+    // - **0**: descending order. Runs from the latest date to the earliest date.
+    // - **1**: default value. Ascending order. Runs from the earliest date to the latest date.
     shared_ptr<bool> asc_ {};
-    // The date for the data to be backfilled. This parameter is required if you specify a date for data backfill.
+    // The business time for data backfill. This parameter is required when you backfill data for a specified date.
     shared_ptr<string> backFillDate_ {};
-    // The start date of the date range for the data to be backfilled. This parameter is required if you specify a date range for data backfill.
+    // The start business time for data backfill. This parameter is required when you backfill data for a specified date range.
     shared_ptr<string> backFillDateBegin_ {};
-    // The end date of the date range for the data to be backfilled. This parameter is required if you specify a date range for data backfill.
+    // The end business time for data backfill. This parameter is required when you backfill data for a specified date range.
     shared_ptr<string> backFillDateEnd_ {};
-    // The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+    // The ID of the task flow. You can obtain this parameter by calling the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> dagId_ {};
-    // Filter condition, which specifies the list of node IDs in the task flow that do not need to supplement data.
+    // The filter condition. Specifies the list of node IDs in the task flow that do not require data backfill.
     shared_ptr<vector<int64_t>> filterNodeIds_ {};
     // The ID of the historical task flow.
-    shared_ptr<int64_t> historyDagId_ {};
-    // The interval at which data backfill is performed. Unit: hours. Minimum value: 1. Default value: 24.
-    shared_ptr<int32_t> interval_ {};
-    // Specifies whether to run descendant nodes. Default value: true.
-    shared_ptr<bool> isTriggerSubTree_ {};
-    // The number of nodes for which you want to backfill data.
-    shared_ptr<vector<int64_t>> startNodeIds_ {};
-    // The ID of the tenant.
     // 
-    // >  To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+    // > If you do not specify this parameter, the system automatically retrieves the ID of the most recently published task flow version. If no task flow has been published, the system cannot retrieve the task flow version ID, and the call fails.
+    shared_ptr<int64_t> historyDagId_ {};
+    // The data timestamp interval for data backfill. Unit: hours. Minimum value: 1. Default value: 24.
+    shared_ptr<int32_t> interval_ {};
+    // Specifies whether to run downstream nodes. Default value: true.
+    shared_ptr<bool> isTriggerSubTree_ {};
+    // The list of start node IDs for data backfill.
+    // 
+    // > If this parameter is not specified, the entire task flow is run.
+    shared_ptr<vector<int64_t>> startNodeIds_ {};
+    // The tenant ID.
+    // > You can find the tenant ID by hovering over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
   };
 

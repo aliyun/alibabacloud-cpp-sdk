@@ -23,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RealLoginUserUid, realLoginUserUid_);
       DARABONBA_PTR_TO_JSON(Region, region_);
       DARABONBA_PTR_TO_JSON(SearchKey, searchKey_);
+      DARABONBA_PTR_TO_JSON(SellTrust, sellTrust_);
       DARABONBA_PTR_TO_JSON(Tid, tid_);
     };
     friend void from_json(const Darabonba::Json& j, ListInstancesRequest& obj) { 
@@ -36,6 +37,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RealLoginUserUid, realLoginUserUid_);
       DARABONBA_PTR_FROM_JSON(Region, region_);
       DARABONBA_PTR_FROM_JSON(SearchKey, searchKey_);
+      DARABONBA_PTR_FROM_JSON(SellTrust, sellTrust_);
       DARABONBA_PTR_FROM_JSON(Tid, tid_);
     };
     ListInstancesRequest() = default ;
@@ -51,7 +53,8 @@ namespace Models
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->dbType_ == nullptr
         && this->envType_ == nullptr && this->instanceSource_ == nullptr && this->instanceState_ == nullptr && this->netType_ == nullptr && this->pageNumber_ == nullptr
-        && this->pageSize_ == nullptr && this->realLoginUserUid_ == nullptr && this->region_ == nullptr && this->searchKey_ == nullptr && this->tid_ == nullptr; };
+        && this->pageSize_ == nullptr && this->realLoginUserUid_ == nullptr && this->region_ == nullptr && this->searchKey_ == nullptr && this->sellTrust_ == nullptr
+        && this->tid_ == nullptr; };
     // dbType Field Functions 
     bool hasDbType() const { return this->dbType_ != nullptr;};
     void deleteDbType() { this->dbType_ = nullptr;};
@@ -122,6 +125,13 @@ namespace Models
     inline ListInstancesRequest& setSearchKey(string searchKey) { DARABONBA_PTR_SET_VALUE(searchKey_, searchKey) };
 
 
+    // sellTrust Field Functions 
+    bool hasSellTrust() const { return this->sellTrust_ != nullptr;};
+    void deleteSellTrust() { this->sellTrust_ = nullptr;};
+    inline bool getSellTrust() const { DARABONBA_PTR_GET_DEFAULT(sellTrust_, false) };
+    inline ListInstancesRequest& setSellTrust(bool sellTrust) { DARABONBA_PTR_SET_VALUE(sellTrust_, sellTrust) };
+
+
     // tid Field Functions 
     bool hasTid() const { return this->tid_ != nullptr;};
     void deleteTid() { this->tid_ = nullptr;};
@@ -130,45 +140,50 @@ namespace Models
 
 
   protected:
-    // The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+    // The database type. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
     shared_ptr<string> dbType_ {};
-    // The type of the environment to which the database instance belongs. Valid values:
-    // 
-    // *   **product:** production environment
-    // *   **dev**: development environment
-    // *   **pre**: pre-release environment
-    // *   **test**: test environment
-    // *   **sit**: system integration testing (SIT) environment
-    // *   **uat**: user acceptance testing (UAT) environment
-    // *   **pet**: stress testing environment
-    // *   **stag:** staging environment
+    // The environment type. Valid values:
+    // - **product**: production environment
+    // - **dev**: development environment
+    // - **pre**: pre-release environment
+    // - **test**: test environment
+    // - **sit**: SIT environment
+    // - **uat**: UAT environment
+    // - **pet**: stress testing environment
+    // - **stag**: STAG environment
     shared_ptr<string> envType_ {};
-    // The source of the database instance. Valid values:
+    // The instance source. Valid values:
     // 
-    // *   **PUBLIC_OWN**: a self-managed database instance that is deployed on the Internet
-    // *   **RDS**: an ApsaraDB RDS instance
-    // *   **ECS_OWN**: a self-managed database that is deployed on an Elastic Compute Service (ECS) instance
-    // *   **VPC_IDC**: a self-managed database instance that is deployed in a data center connected over a virtual private cloud (VPC)
+    // - **PUBLIC_OWN**: self-managed instance on the Internet
+    // - **RDS**: ApsaraDB RDS instance
+    // - **ECS_OWN**: self-managed instance on an ECS instance
+    // - **VPC_IDC**: self-managed instance in a VPC-connected IDC
     shared_ptr<string> instanceSource_ {};
-    // The status of the database instance. Valid values:
-    // 
-    // *   **NORMAL**
-    // *   **DISABLE**
+    // The instance status. Valid values:
+    // - **NORMAL**: normal
+    // - **DISABLE**: disabled
     shared_ptr<string> instanceState_ {};
-    // The network type of the database instance. Valid values:
-    // 
-    // *   **CLASSIC:** classic network
-    // *   **VPC:** VPC
+    // The network type of the instance. Valid values:
+    // - **CLASSIC**: classic network
+    // - **VPC**: VPC
     shared_ptr<string> netType_ {};
-    // The number of the page to return.
+    // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page. The number cannot exceed 100.
+    // The number of entries per page. The value cannot exceed 100.
     shared_ptr<int32_t> pageSize_ {};
+    // The Alibaba Cloud account UID of the user who calls the API.
     shared_ptr<string> realLoginUserUid_ {};
+    // The region ID of the instance.
     shared_ptr<string> region_ {};
-    // The keyword that is used to search for database instances.
+    // The search keyword.
     shared_ptr<string> searchKey_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the tenant ID.
+    // Specifies whether to filter instances by security hosting status. Valid values:
+    // 
+    // - **true**: Only instances with security hosting enabled are returned.
+    // - **false**: Only instances with security hosting disabled are returned.
+    // - Not specified: Instances are not filtered by security hosting status.
+    shared_ptr<bool> sellTrust_ {};
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

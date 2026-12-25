@@ -38,6 +38,8 @@ namespace Models
 
 
   protected:
+    // The ID of the inventory task.
+    // 
     // This parameter is required.
     shared_ptr<int64_t> jobId_ {};
   };

@@ -96,9 +96,15 @@ namespace Models
 
 
     protected:
+      // The role ID.
+      // 
+      // > Required when the IdentityType parameter is set to ROLE.
       shared_ptr<int64_t> roleId_ {};
+      // The role name.
       shared_ptr<string> roleName_ {};
+      // The source of the role.
       shared_ptr<string> roleSource_ {};
+      // The name of the source.
       shared_ptr<string> roleSourceName_ {};
     };
 
@@ -149,12 +155,17 @@ namespace Models
 
 
   protected:
+    // Indicates whether the workspace was deleted successfully.
     shared_ptr<vector<SearchWorkspaceRolesResponseBody::Data>> data_ {};
+    // The total number of workspaces that meet the specified conditions. This parameter is the same as TotalCount.
     shared_ptr<int32_t> maxResults_ {};
+    // The next token.
     shared_ptr<string> nextToken_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
+    // The total number of entries returned for the request. This parameter is optional and is not returned by default.
     shared_ptr<string> totalCount_ {};
   };
 

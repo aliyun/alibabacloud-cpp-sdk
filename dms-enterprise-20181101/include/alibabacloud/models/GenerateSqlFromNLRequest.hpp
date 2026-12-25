@@ -103,15 +103,27 @@ namespace Models
 
 
   protected:
+    // The database ID. You can call the [ListDatabases](https://help.aliyun.com/document_detail/141873.html) operation to obtain this ID.
+    // 
+    // The API operation uses the schema from this database to generate the SQL statement.
+    // 
     // This parameter is required.
     shared_ptr<string> dbId_ {};
+    // The SQL dialect. If unspecified, the system defaults to `MySQL` and generates a standard SQL statement.
     shared_ptr<string> dialect_ {};
+    // Supplementary business information to help the model better understand the question.
     shared_ptr<string> knowledge_ {};
+    // The processing level. The default value is `base`.
     shared_ptr<string> level_ {};
+    // The Qwen series model to use.
     shared_ptr<string> model_ {};
+    // The natural language question to convert into an SQL statement.
+    // 
     // This parameter is required.
     shared_ptr<string> question_ {};
+    // The Alibaba Cloud account ID of the user who calls the operation.
     shared_ptr<string> realLoginUserUid_ {};
+    // A comma-separated list of table names. If specified, the model uses only these tables to generate the SQL statement.
     shared_ptr<string> tableNames_ {};
   };
 

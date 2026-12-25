@@ -100,10 +100,9 @@ namespace Models
       shared_ptr<int32_t> intervalMinutes_ {};
       // The ID of the task node.
       shared_ptr<int64_t> nodeId_ {};
-      // The rule type. Valid values:
-      // 
-      // *   **0**: SLA rules for task flows
-      // *   **1**: SLA rules for nodes
+      // The rule type. Valid values:  
+      // - **0**: task flow SLA rule.  
+      // - **1**: task node SLA rule.
       // 
       // This parameter is required.
       shared_ptr<int32_t> type_ {};
@@ -135,15 +134,14 @@ namespace Models
 
 
   protected:
-    // The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+    // The ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to obtain this parameter.
     // 
     // This parameter is required.
     shared_ptr<int64_t> dagId_ {};
     // The list of SLA rules.
     shared_ptr<vector<UpdateSLARulesRequest::SlaRuleList>> slaRuleList_ {};
-    // The ID of the tenant.
-    // 
-    // > :To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+    // The tenant ID.
+    // > You can view the tenant ID by hovering over the profile icon in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
   };
 

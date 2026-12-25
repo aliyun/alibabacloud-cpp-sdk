@@ -80,7 +80,25 @@ namespace Models
 
 
     protected:
+      // The metadata entity attributes.
+      // When **MetaType** is set to **META_DATABASE**, the following information is included:
+      // - schemaName: the database name. For PostgreSQL databases, this is the schema name.
+      // - catalogName: the catalog name. For PostgreSQL databases, this is the database name.
+      // - dbId: the DMS database ID.
+      // - instanceResourceId: the instance resource ID. If the database is an ApsaraDB RDS instance, this value is the RDS instance ID.
+      // - dbType: the DMS database type.
+      // 
+      // When **MetaType** is set to **META_TABLE**, the following information is included:
+      // - schemaName: the database name. For PostgreSQL databases, this is the schema name.
+      // - catalogName: the catalog name. For PostgreSQL databases, this is the database name.
+      // - dbId: the DMS database ID.
+      // - dbType: the DMS database type.
+      // - tableName: the table name.
+      // - tableSchemaName: the table schema name. This parameter is valid only for SQL Server databases.
       Darabonba::Json metaEntityAttrs_ {};
+      // The metadata type. Valid values:
+      // - META_DATABASE: database information.
+      // - META_TABLE: table information.
       shared_ptr<string> metaType_ {};
     };
 
@@ -131,11 +149,19 @@ namespace Models
 
 
   protected:
+    // The returned data.
     shared_ptr<vector<ListTagMetaAssetResponseBody::Data>> data_ {};
+    // The error code. This parameter is returned when an error occurs.
     shared_ptr<string> errorCode_ {};
+    // The error message returned when the request fails.
     shared_ptr<string> errorMessage_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request was successful. Valid values:
+    // - **true**: The request was successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
+    // The total number of records that meet the specified conditions.
     shared_ptr<int64_t> totalCount_ {};
   };
 

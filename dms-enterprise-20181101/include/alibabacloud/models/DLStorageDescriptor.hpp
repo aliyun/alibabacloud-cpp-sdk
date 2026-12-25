@@ -159,29 +159,29 @@ namespace Models
 
 
   protected:
-    // The list of bucket column names, which determines the distribution of stored data based on hashes.
+    // The list of bucket column names that determines the hash distribution of the data.
     shared_ptr<vector<string>> bucketCols_ {};
-    // The description of the data columns.
+    // The descriptions of the data columns in the table.
     shared_ptr<vector<DLColumn>> columns_ {};
-    // The name of the input format class that is used to read data.
+    // The name of the input format class used to read data.
     shared_ptr<string> inputFormat_ {};
-    // Specifies whether the stored data is compressed.
+    // The compression flag that indicates whether the data is stored in a compressed format.
     shared_ptr<bool> isCompressed_ {};
-    // The location where the data is stored.
+    // The specific location of the data storage.
     shared_ptr<string> location_ {};
     // The number of buckets.
     shared_ptr<int32_t> numBuckets_ {};
-    // The description of the original column.
+    // The description of the original columns.
     shared_ptr<vector<DLColumn>> originalColumns_ {};
-    // The name of the output format class that is used to write data.
+    // The name of the output format class used to write data.
     shared_ptr<string> outputFormat_ {};
-    // Other parameter mappings of data storage.
+    // The additional parameter mappings for the data storage.
     Darabonba::Json parameters_ {};
-    // The information about how to perform data serialization and deserialization.
+    // The serialization information instance that describes how data is serialized and deserialized.
     shared_ptr<DLSerdeInfo> serdeInfo_ {};
-    // The information about the skewed column.
+    // The skewed column information.
     shared_ptr<DLSkewedInfo> skewedInfo_ {};
-    // The description of the column based on which you want to sort query results.
+    // The descriptions of the sort columns.
     shared_ptr<vector<DLOrder>> sortCols_ {};
   };
 

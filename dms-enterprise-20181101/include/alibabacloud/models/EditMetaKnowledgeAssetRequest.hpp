@@ -75,21 +75,21 @@ namespace Models
 
 
   protected:
-    // Business knowledge content edited by users.
+    // The business knowledge content edited by the user.
     // 
     // This parameter is required.
     shared_ptr<string> assetDescription_ {};
-    // The name of the field. This parameter is used when the edited content is a field.
+    // The column name. This parameter is used when the content to be edited is a column.
     shared_ptr<string> columnName_ {};
-    // The ID of the physical database. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain the ID.
+    // The physical database ID. You can call the [SearchDatabase](https://help.aliyun.com/document_detail/141876.html) operation to obtain this value.
     // 
     // This parameter is required.
     shared_ptr<int32_t> dbId_ {};
-    // The name of the table.
+    // The table name.
     // 
     // This parameter is required.
     shared_ptr<string> tableName_ {};
-    // The schema name of the table, which is required only for SQL Server instances.
+    // The table schema name. This parameter is passed as the schema name only for SQL Server.
     shared_ptr<string> tableSchemaName_ {};
   };
 

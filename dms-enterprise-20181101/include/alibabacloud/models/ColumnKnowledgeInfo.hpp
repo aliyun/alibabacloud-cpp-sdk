@@ -94,18 +94,19 @@ namespace Models
 
 
   protected:
-    // User-edited business knowledge content, which can be modified via the EditMetaKnowledgeAsset API.
+    // The business knowledge content of the field, which can be edited by calling EditMetaKnowledgeAsset.
     shared_ptr<string> assetDescription_ {};
-    // The last modified time of the field.
+    // The time when the business knowledge was last modified, in the yyyy-MM-dd HH:mm:ss format.
     shared_ptr<string> assetModifiedGmt_ {};
     // The name of the field.
     shared_ptr<string> columnName_ {};
-    // The data type of the field.
+    // The data type of the field, including its length or precision.
     shared_ptr<string> columnType_ {};
-    // Field description in the CREATE TABLE statement.
+    // The field description in the table creation statement.
     shared_ptr<string> description_ {};
+    // The knowledge level, which is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.
     shared_ptr<int32_t> level_ {};
-    // The field order in the CREATE TABLE statement.
+    // The ordinal position of the field in the table definition.
     shared_ptr<int32_t> position_ {};
   };
 

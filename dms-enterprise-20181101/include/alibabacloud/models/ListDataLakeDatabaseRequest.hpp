@@ -94,26 +94,24 @@ namespace Models
 
 
   protected:
-    // The name of the data catalog. You can view the name of the data catalog in the [DLF console](https://dlf.console.aliyun.com/cn-hangzhou/metadata/catalog?spm=a2c4g.11186623.0.0.5a225658pT4Dkr).
+    // The name of the data catalog to query. You can view the data catalog name in the [Data Lake Formation console](https://dlf.console.aliyun.com/cn-hangzhou/metadata/catalog?spm=a2c4g.11186623.0.0.5a225658pT4Dkr).
     // 
     // This parameter is required.
     shared_ptr<string> catalogName_ {};
-    // The region where the data lake resides.
+    // The region of the data lake.
     // 
     // This parameter is required.
     shared_ptr<string> dataRegion_ {};
-    // The number of entries per page. Valid values: 1 to 100.
+    // The number of entries per page. Maximum value: 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // *   If **NextToken** is empty, no next page exists.
-    // *   If a value of **NextToken** is returned, the value indicates the token that is used for the next query.
+    // The token for the next query. Valid values:
+    // - If **NextToken** is empty, no next query is available.
+    // - If **NextToken** returns a value, the value is the token for the next query.
     shared_ptr<string> nextToken_ {};
-    // The keyword that is used to search for databases.
+    // The keyword used to search for database names.
     shared_ptr<string> searchKey_ {};
-    // The ID of the tenant.
-    // 
-    // > To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+    // The tenant ID.
+    // > Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
     // The workspace ID.
     shared_ptr<int64_t> workspaceId_ {};

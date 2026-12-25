@@ -78,18 +78,19 @@ namespace Models
 
 
   protected:
-    // The error code that is returned if the request failed.
+    // The error code, returned when the request fails.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned if the request failed.
+    // The error message returned when the call fails.
     shared_ptr<string> errorMessage_ {};
-    // The queried partition.
+    // Lakehouse table partition information.
     shared_ptr<DLPartition> partition_ {};
-    // The request ID. You can use the request ID to locate logs and troubleshoot issues.
+    // The request ID, used to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
+    // Indicates whether the call succeeded:
     // 
-    // *   **true**: The request was successful.
-    // *   **false**: The request failed.
+    // - **true**: The call succeeded.
+    // 
+    // - **false**: The call failed.
     shared_ptr<bool> success_ {};
   };
 

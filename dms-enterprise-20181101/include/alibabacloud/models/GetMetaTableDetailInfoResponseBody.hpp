@@ -126,18 +126,19 @@ namespace Models
 
 
       protected:
-        // The index column.
+        // A list of index columns.
         shared_ptr<vector<string>> indexColumns_ {};
-        // The ID of the index.
+        // The index ID.
         shared_ptr<string> indexId_ {};
-        // The name of the index.
+        // The index name.
         shared_ptr<string> indexName_ {};
-        // The type of the index. Examples: Primary, Unique, and Normal.
+        // The type of index, such as `Primary`, `Unique`, or `Normal`.
         shared_ptr<string> indexType_ {};
-        // Indicates whether the index is unique. Valid values:
+        // Specifies whether the index is unique. Valid values:
         // 
-        // *   true: The index is unique.
-        // *   false: The index is not unique.
+        // - `true`: The index is unique.
+        // 
+        // - `false`: The index is not unique.
         shared_ptr<bool> unique_ {};
       };
 
@@ -252,31 +253,33 @@ namespace Models
 
 
       protected:
-        // Indicates whether the column is an auto-increment column. Valid values:
+        // Specifies whether the column auto-increments. Valid values:
         // 
-        // *   true: The column is an auto-increment column.
-        // *   false: The column is not an auto-increment column.
+        // - `true`: The column auto-increments.
+        // 
+        // - `false`: The column does not auto-increment.
         shared_ptr<bool> autoIncrement_ {};
-        // The ID of the column.
+        // The column ID.
         shared_ptr<string> columnId_ {};
-        // The name of the column.
+        // The column name.
         shared_ptr<string> columnName_ {};
-        // The data type of the column. Examples: Bigint, Int, and Varchar.
+        // The data type of the column, such as `Bigint`, `Int`, or `Varchar`.
         shared_ptr<string> columnType_ {};
-        // The length of the field.
+        // The length of the data in the column.
         shared_ptr<int64_t> dataLength_ {};
-        // The precision of the field.
+        // The precision of the column, which is the total number of digits in a numeric value.
         shared_ptr<int32_t> dataPrecision_ {};
-        // The scale of the column.
+        // The scale of the column, which is the number of digits to the right of the decimal point.
         shared_ptr<int32_t> dataScale_ {};
-        // The description of the column.
+        // The column description.
         shared_ptr<string> description_ {};
-        // Indicates whether the column is nullable. Valid values:
+        // Specifies whether the column can contain null values. Valid values:
         // 
-        // *   true: The column is nullable.
-        // *   false: The column is not nullable.
+        // - `true`: The column can contain null values.
+        // 
+        // - `false`: The column cannot contain null values.
         shared_ptr<bool> nullable_ {};
-        // The position of the field in the table.
+        // The position of the column in the table.
         shared_ptr<string> position_ {};
       };
 
@@ -301,9 +304,9 @@ namespace Models
 
 
     protected:
-      // The columns in the table.
+      // The column list.
       shared_ptr<vector<DetailInfo::ColumnList>> columnList_ {};
-      // The list of indexes.
+      // The index list.
       shared_ptr<vector<DetailInfo::IndexList>> indexList_ {};
     };
 
@@ -347,15 +350,15 @@ namespace Models
 
 
   protected:
-    // The details of the table.
+    // The table details.
     shared_ptr<GetMetaTableDetailInfoResponseBody::DetailInfo> detailInfo_ {};
-    // The error code returned.
+    // The error code that is returned when an error occurs.
     shared_ptr<string> errorCode_ {};
-    // The error message returned.
+    // The error message that is returned when an error occurs.
     shared_ptr<string> errorMessage_ {};
-    // The ID of the request.
+    // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful.
+    // Specifies whether the request was successful.
     shared_ptr<bool> success_ {};
   };
 

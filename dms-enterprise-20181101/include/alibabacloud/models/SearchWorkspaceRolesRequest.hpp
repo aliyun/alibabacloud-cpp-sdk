@@ -75,10 +75,16 @@ namespace Models
 
 
   protected:
+    // The idempotency token.
     shared_ptr<string> clientToken_ {};
+    // The total number of workspaces that meet the specified conditions. This parameter is the same as TotalCount.
     shared_ptr<int32_t> maxResults_ {};
+    // The next token.
     shared_ptr<string> nextToken_ {};
+    // The search keyword. Fuzzy match is supported.
     shared_ptr<string> searchKey_ {};
+    // The workspace ID.
+    // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};
   };

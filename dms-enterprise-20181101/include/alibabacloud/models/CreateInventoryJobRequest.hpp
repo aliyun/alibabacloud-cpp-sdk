@@ -38,6 +38,13 @@ namespace Models
 
 
   protected:
+    // The JSON string of the inventory parameters.
+    // 
+    // | Parameter | Type | Required | Description |
+    // |--------|------|------|------|
+    // | `instanceIds` | `List<Integer>` | No | The list of instance IDs selected for the inventory. |
+    // | `dbIds` | `List<Integer>` | No | The list of database IDs selected for the inventory. |
+    // | `tableIds` | `Map<Integer, List<String>>` | No | The list of tables selected for the inventory. The key is the database ID, and the value is the list of table names in the database. |
     shared_ptr<string> param_ {};
   };
 

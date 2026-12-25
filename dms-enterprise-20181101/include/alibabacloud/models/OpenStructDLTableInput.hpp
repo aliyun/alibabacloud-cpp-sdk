@@ -196,27 +196,27 @@ namespace Models
     shared_ptr<int32_t> lastAccessTime_ {};
     // The storage path of the table.
     shared_ptr<string> location_ {};
-    // The ID of the user who last modified the table.
+    // The user who last modified the table.
     shared_ptr<int64_t> modifierId_ {};
-    // The table name.
+    // The name of the table.
     shared_ptr<string> name_ {};
     // The owner of the table.
     shared_ptr<string> owner_ {};
     // The type of the owner. Valid values: USER, ROLE, and GROUP.
     shared_ptr<string> ownerType_ {};
-    // The key-value pairs.
+    // The key-value pair parameters.
     shared_ptr<map<string, string>> parameters_ {};
-    // The column attributes of the table.
+    // The list of column properties of the table.
     shared_ptr<vector<DLColumn>> partitionKeys_ {};
     // The retention period of the table.
     shared_ptr<int32_t> retention_ {};
-    // The description of data storage, including the storage characteristics and format of the table.
+    // The storage descriptor, which contains the storage characteristics and format details of the table.
     shared_ptr<DLStorageDescriptor> storageDescriptor_ {};
-    // The type of the metadata table. Valid values: MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, and MATERIALIZED_VIEW.
+    // The type of the metadata table, such as MANAGED_TABLE, EXTERNAL_TABLE, VIRTUAL_VIEW, INDEX_TABLE, or MATERIALIZED_VIEW.
     shared_ptr<string> tableType_ {};
-    // The expanded text of the view if the table type is view.
+    // The expanded text of the view if the table is a view.
     shared_ptr<string> viewExpandedText_ {};
-    // The original text of the view if the table type is view.
+    // The original text of the view if the table is a view.
     shared_ptr<string> viewOriginalText_ {};
   };
 

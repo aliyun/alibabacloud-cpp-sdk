@@ -75,25 +75,24 @@ namespace Models
 
 
   protected:
-    // The unique ID of the task flow. You can call the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation to query the task flow ID.
+    // The task flow ID, which is the unique identifier of the task flow. You can obtain this parameter by calling the [ListTaskFlow](https://help.aliyun.com/document_detail/424565.html) or [ListLhTaskFlowAndScenario](https://help.aliyun.com/document_detail/426672.html) operation.
     // 
     // This parameter is required.
     shared_ptr<int64_t> dagId_ {};
-    // Specifies whether to enable notifications for failed task flows. Notifications are disabled by default. You can enable notifications based on your business requirements.
+    // Specifies whether to enable notifications when the task flow fails. This feature is disabled by default. Manually enable it.
     // 
     // This parameter is required.
     shared_ptr<bool> dagNotificationFail_ {};
-    // Specifies whether to enable SLA global notifications for task flows. Notifications are disabled by default. You can enable notifications based on your business requirements.
+    // Specifies whether to enable the global SLA notification switch for the task flow. This feature is disabled by default. Manually enable it.
     // 
     // This parameter is required.
     shared_ptr<bool> dagNotificationSla_ {};
-    // Specifies whether to enable notifications for successful task flows. Notifications are disabled by default. You can enable notifications based on your business requirements.
+    // Specifies whether to enable notifications when the task flow succeeds. This feature is disabled by default. Manually enable it.
     // 
     // This parameter is required.
     shared_ptr<bool> dagNotificationSuccess_ {};
-    // The ID of the tenant.
-    // 
-    // >  To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html).
+    // The tenant ID.
+    // > You can view the tenant ID by hovering over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
   };
 

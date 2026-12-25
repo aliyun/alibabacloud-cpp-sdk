@@ -75,13 +75,13 @@ namespace Models
 
 
   protected:
-    // The client token that is used to ensure the idempotence of the request.
+    // Ensures the idempotence of the request and prevents duplicate requests.
     shared_ptr<string> clientToken_ {};
     // The description of the workspace.
     // 
     // This parameter is required.
     shared_ptr<string> description_ {};
-    // The VPC ID.
+    // The ID of the VPC.
     // 
     // This parameter is required.
     shared_ptr<string> vpcId_ {};
@@ -89,6 +89,8 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> workspaceName_ {};
+    // region, cn-hangzhou
+    // 
     // This parameter is required.
     shared_ptr<string> workspaceRegion_ {};
   };

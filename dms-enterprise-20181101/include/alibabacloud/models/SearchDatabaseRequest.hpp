@@ -112,31 +112,30 @@ namespace Models
 
 
   protected:
-    // The type of the database. For more information about the valid values of this parameter, see [DbType parameter](https://help.aliyun.com/document_detail/198106.html).
+    // The type of the database. For valid values, see [DbType parameter description](https://help.aliyun.com/document_detail/198106.html).
     shared_ptr<string> dbType_ {};
-    // The environment type of the database. For more information, see [Change the environment type of an instance](https://help.aliyun.com/document_detail/163309.html).
+    // The environment type of the database. For more information, see [Instance environments](https://help.aliyun.com/document_detail/163309.html).
     shared_ptr<string> envType_ {};
-    // The number of the page to return.
+    // The page number.
     shared_ptr<int32_t> pageNumber_ {};
-    // The number of entries to return on each page.
+    // The number of entries per page.
     shared_ptr<int32_t> pageSize_ {};
+    // The Alibaba Cloud account UID of the user who actually calls the API operation.
     shared_ptr<string> realLoginUserUid_ {};
-    // The keyword that is used to search for databases.
+    // The keyword used to search for database names.
     shared_ptr<string> searchKey_ {};
-    // The query range based on permissions. Valid values:
-    // 
-    // *   **HAS_PERMSSION**: searches for databases on which the current user has permissions.
-    // *   **OWNER**: searches for databases owned by the current user.
-    // *   **MY_FOCUS**: searches for databases that the current user follows.
-    // *   **UNKNOWN**: searches for all databases.
+    // The permission scope. Valid values:
+    // - **HAS_PERMSSION**: Databases on which you have permissions.
+    // - **OWNER**: Databases that you own.
+    // - **MY_FOCUS**: Databases that you follow.
+    // - **UNKNOWN**: No limit.
     shared_ptr<string> searchRange_ {};
-    // The category of the database. Valid values:
-    // 
-    // *   **DB**: single database or logical database.
-    // *   **SINGLE_DB**: single database.
-    // *   **LOGIC_DB**: logical database.
+    // The search target. Valid values:
+    // - **DB**: No limit. Physical and logical databases are not distinguished.
+    // - **SINGLE_DB**: Physical databases.
+    // - **LOGIC_DB**: Logical databases.
     shared_ptr<string> searchTarget_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to query the tenant ID.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

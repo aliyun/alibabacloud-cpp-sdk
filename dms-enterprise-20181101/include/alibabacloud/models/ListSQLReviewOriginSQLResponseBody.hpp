@@ -160,41 +160,39 @@ namespace Models
 
 
     protected:
-      // The review status of the SQL statement. Valid values:
-      // 
-      // *   **new**: The SQL statement was waiting to be reviewed.
-      // *   **unknown**: The SQL statement cannot be parsed.
-      // *   **check_not_pass**: The SQL statement failed to pass the review.
-      // *   **check_pass**: The SQL statement passed the review.
-      // *   **force_pass**: The SQL statement passed the manual review.
-      // *   **force_not_pass**: The SQL statement failed to pass the manual review.
+      // The check result. Valid values:
+      // - **new**: waiting for analysis
+      // - **unknown**: parsing exception
+      // - **check_not_pass**: check failed
+      // - **check_pass**: check passed
+      // - **force_pass**: manually approved
+      // - **force_not_pass**: manually rejected
       shared_ptr<string> checkStatus_ {};
-      // The time when the SQL statement was reviewed.
+      // The time when the SQL statement was checked.
       shared_ptr<string> checkedTime_ {};
-      // The file ID.
+      // The ID of the file.
       shared_ptr<int64_t> fileId_ {};
       // The name of the file.
       shared_ptr<string> fileName_ {};
-      // The statistics on the optimization suggestions for SQL statements. The value is a JSON string. Valid values:
-      // 
-      // *   **MUST_IMPROVE**: The SQL statements must be optimized.
-      // *   **POTENTIAL_ISSUE**: The SQL statements contain potential issues.
-      // *   **SUGGEST_IMPROVE**: We recommend that you optimize the SQL statements.
-      // *   **USEDMSTOOLKIT**: We recommend that you change schemas without locking tables.
-      // *   **USEDMSDML_UNLOCK**: We recommend that you change data without locking tables.
-      // *   **TABLEINDEXSUGGEST**: We recommend that you optimize indexes for the SQL statements.
+      // The statistics on SQL review optimization suggestions (JSON character string). Valid values:
+      // - **MUST_IMPROVE**: must be improved
+      // - **POTENTIAL_ISSUE**: potential issue
+      // - **SUGGEST_IMPROVE**: suggested improvement
+      // - **USEDMSTOOLKIT**: use lock-free structure change
+      // - **USEDMSDML_UNLOCK**: use lock-free data change
+      // - **TABLEINDEXSUGGEST**: index recommendation
       shared_ptr<string> reviewSummary_ {};
-      // The SQL statement in the file.
+      // The SQL content in the file.
       shared_ptr<string> SQLContent_ {};
       // The ID of the SQL statement.
       shared_ptr<int64_t> SQLId_ {};
       // The name of the SQL statement.
       shared_ptr<string> SQLName_ {};
-      // The key that is used to query the information about optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/465919.html) operation to query the details based on this key.
+      // The key used to query the information about SQL review optimization suggestions. You can call the [GetSQLReviewOptimizeDetail](https://help.aliyun.com/document_detail/465919.html) operation based on this key to obtain the details.
       shared_ptr<string> SQLReviewQueryKey_ {};
-      // The MD5 hash value that is obtained after the SQL statement is calculated by using a hash algorithm.
+      // The value obtained by applying the MD5 hash algorithm to the SQL content.
       shared_ptr<string> sqlHash_ {};
-      // The description of the review status.
+      // The description of the check result.
       shared_ptr<string> statusDesc_ {};
     };
 
@@ -245,20 +243,20 @@ namespace Models
 
 
   protected:
-    // The error code that is returned.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message that is returned if the request failed.
+    // The error message returned if the API call fails.
     shared_ptr<string> errorMessage_ {};
-    // The information about the parsed SQL statements.
+    // The list of parsed SQL statements.
     shared_ptr<vector<ListSQLReviewOriginSQLResponseBody::OriginSQLList>> originSQLList_ {};
-    // The request ID.
+    // The request ID, which is used to locate logs and troubleshoot issues.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values: Valid values:
+    // Indicates whether the request is successful. Valid values:
     // 
-    // *   true
-    // *   false
+    // - true: The request is successful.
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
-    // The number of SQL statements in the file.
+    // The number of SQL statements contained in the file.
     shared_ptr<int32_t> totalCount_ {};
   };
 

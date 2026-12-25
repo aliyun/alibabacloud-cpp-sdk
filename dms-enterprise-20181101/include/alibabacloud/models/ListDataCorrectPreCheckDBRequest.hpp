@@ -66,19 +66,17 @@ namespace Models
 
 
   protected:
-    // The ID of the ticket for the data change.
+    // The ID of the data change ticket.
     // 
     // This parameter is required.
     shared_ptr<int64_t> orderId_ {};
-    // The number of the page to return.
-    // 
-    // Valid values: an integer that is greater than 0.
-    // 
+    // The current page number.
+    // Valid values: integers greater than 0
     // Default value: 1.
     shared_ptr<int64_t> pageNumber_ {};
     // The number of entries to return on each page.
     shared_ptr<int64_t> pageSize_ {};
-    // The ID of the tenant. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to query the ID of the tenant.
+    // The tenant ID. You can call the [GetUserActiveTenant](https://help.aliyun.com/document_detail/198073.html) or [ListUserTenants](https://help.aliyun.com/document_detail/198074.html) operation to obtain the value of this parameter.
     shared_ptr<int64_t> tid_ {};
   };
 

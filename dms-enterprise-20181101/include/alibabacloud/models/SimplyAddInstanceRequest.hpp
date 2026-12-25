@@ -94,14 +94,23 @@ namespace Models
 
 
   protected:
+    // The database password.
+    // 
     // This parameter is required.
     shared_ptr<string> databasePassword_ {};
+    // The database username.
+    // 
     // This parameter is required.
     shared_ptr<string> databaseUser_ {};
+    // The database endpoint.
     shared_ptr<string> host_ {};
+    // The ID of the Alibaba Cloud instance resource.
     shared_ptr<string> instanceId_ {};
+    // The region where the instance is located.
     shared_ptr<string> instanceRegion_ {};
+    // The connection port of the instance.
     shared_ptr<int32_t> port_ {};
+    // The UID of the Alibaba Cloud account of the user who actually calls the API operation.
     shared_ptr<string> realLoginUserUid_ {};
   };
 

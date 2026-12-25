@@ -57,9 +57,13 @@ namespace Models
 
 
   protected:
+    // The returned data.
     shared_ptr<bool> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful. Valid values:
+    // - **true**: The request is successful.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

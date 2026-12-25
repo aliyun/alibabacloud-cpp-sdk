@@ -57,9 +57,11 @@ namespace Models
 
 
   protected:
+    // The dataset.
     shared_ptr<bool> data_ {};
     // Id of the request
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful.
     shared_ptr<bool> success_ {};
   };
 

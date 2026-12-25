@@ -102,25 +102,24 @@ namespace Models
 
 
     protected:
-      // The progress of binary log download. Valid values: 0 to 1. A value of 1 indicates that binary log download is complete.
+      // The progress of downloading log files. The progress value ranges from 0 to 1. A value of 1 indicates that the log files have been downloaded.
       shared_ptr<double> downloadCompletionDegree_ {};
-      // The progress of binary log parsing. Valid values: 0 to 1. A value of 1 indicates that binary log parsing is complete.
+      // The progress of parsing log files. The progress value ranges from 0 to 1. A value of 1 indicates that the log files have been parsed.
       shared_ptr<double> filterCompletionDegree_ {};
       // The status of the data tracking task. Valid values:
-      // 
-      // *   **INIT**: The task is being initialized.
-      // *   **LISTING**: The binary logs are being obtained.
-      // *   **LIST_SUCCESS**: The binary logs are successfully obtained.
-      // *   **DOWNLOADING**: The binary logs are being downloaded.
-      // *   **DOWNLOAD_FAIL**: The binary logs failed to be downloaded.
-      // *   **DOWNLOAD_SUCCESS**: The binary logs are successfully downloaded.
-      // *   **FILTERING**: The binary logs are being parsed.
-      // *   **FILTER_FAIL**: The binary logs failed to be parsed.
-      // *   **FILTER_SUCCESS**: The binary logs are successfully parsed.
+      // - **INIT**: The task is being initialized.
+      // - **LISTING**: The task is retrieving the binary log list.
+      // - **LIST_SUCCESS**: The binary log list has been retrieved.
+      // - **DOWNLOADING**: The task is downloading binary logs.
+      // - **DOWNLOAD_FAIL**: The binary log download failed.
+      // - **DOWNLOAD_SUCCESS**: The binary log download is complete.
+      // - **FILTERING**: The task is parsing binary logs.
+      // - **FILTER_FAIL**: The binary log parsing failed.
+      // - **FILTER_SUCCESS**: The binary log parsing is complete.
       shared_ptr<string> jobStatus_ {};
-      // The progress of binary log obtaining. Valid values: 0 to 1. A value of 1 indicates that binary log obtaining is complete.
+      // The progress of log retrieval. The progress value ranges from 0 to 1. A value of 1 indicates that log processing is complete.
       shared_ptr<double> listCompletionDegree_ {};
-      // The description of the task status.
+      // The status description.
       shared_ptr<string> statusDesc_ {};
     };
 
@@ -164,18 +163,17 @@ namespace Models
 
 
   protected:
-    // The error code returned if the request failed.
+    // The error code.
     shared_ptr<string> errorCode_ {};
-    // The error message returned if the request failed.
+    // The error message.
     shared_ptr<string> errorMessage_ {};
-    // The progress details of the data tracking task.
+    // The task progress details.
     shared_ptr<GetDataTrackJobDegreeResponseBody::JobDegree> jobDegree_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // Indicates whether the request was successful. Valid values:
-    // 
-    // *   **true**
-    // *   **false**
+    // Indicates whether the request succeeded. Valid values:
+    // - **true**: The request succeeded.
+    // - **false**: The request failed.
     shared_ptr<bool> success_ {};
   };
 

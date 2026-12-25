@@ -57,15 +57,14 @@ namespace Models
 
 
   protected:
-    // The node configurations after modification.
+    // The updated node content.
     shared_ptr<string> nodeContent_ {};
-    // The ID of the task node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query the node ID.
+    // The ID of the task node. You can call the [GetTaskInstanceRelation](https://help.aliyun.com/document_detail/424711.html) operation to query this parameter.
     // 
     // This parameter is required.
     shared_ptr<string> nodeId_ {};
-    // The ID of the tenant.
-    // 
-    // > To view the ID of the tenant, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see the ["View information about the current tenant"](https://help.aliyun.com/document_detail/181330.html) section of the Manage DMS tenants topic.
+    // The tenant ID.
+    // > You can move the pointer over the profile picture in the upper-right corner and view the tenant ID. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
   };
 

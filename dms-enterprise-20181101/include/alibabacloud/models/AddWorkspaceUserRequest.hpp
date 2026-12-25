@@ -66,12 +66,20 @@ namespace Models
 
 
   protected:
+    // The DMS user IDs.
+    // 
     // This parameter is required.
     shared_ptr<string> dmsUserIds_ {};
+    // The role ID. You can obtain this information from the SearchWorkspaceRoles operation.
+    // 
     // This parameter is required.
     shared_ptr<string> roleId_ {};
+    // The role source. You can obtain this information from the SearchWorkspaceRoles operation.
+    // 
     // This parameter is required.
     shared_ptr<string> roleSource_ {};
+    // The name of the workspace.
+    // 
     // This parameter is required.
     shared_ptr<string> workspaceId_ {};
   };

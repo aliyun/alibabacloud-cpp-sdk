@@ -116,34 +116,36 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> catalogName_ {};
-    // The region where the data lake resides.
+    // The region of the data lake.
     // 
     // This parameter is required.
     shared_ptr<string> dataRegion_ {};
-    // The database name.
+    // The name of the database.
     // 
     // This parameter is required.
     shared_ptr<string> dbName_ {};
-    // The number of records per page. Valid values: 1 to 100.
+    // The number of entries per page. Maximum value: 100.
     shared_ptr<int32_t> maxResults_ {};
-    // The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-    // 
-    // *   If **NextToken** is empty, there is no next page.
-    // *   If a value of **NextToken** is returned, it indicates the token that is used for the next query.
+    // The token used to retrieve the next page of results. Valid values:
+    // - If **NextToken** is empty, no more results are available.
+    // - If **NextToken** is returned, the value is the token used to start the next query.
     shared_ptr<string> nextToken_ {};
-    // The regular expression that is used to match the names of metadata tables.
+    // The name of the metadata table. Regular expression matching is supported.
     shared_ptr<string> tableNamePattern_ {};
     // The type of the data table. Valid values:
     // 
-    // *   MANAGED_TABLE
-    // *   EXTERNAL_TABLE
-    // *   VIRTUAL_VIEW
-    // *   INDEX_TABLE
-    // *   MATERIALIZED_VIEW
-    shared_ptr<string> tableType_ {};
-    // The ID of the tenant.
+    // - MANAGED_TABLE: internal table.
     // 
-    // > To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see [View information about the current tenant](https://help.aliyun.com/document_detail/181330.html) section of the "Manage DMS tenants" topic.
+    // - EXTERNAL_TABLE: external table.
+    // 
+    // - VIRTUAL_VIEW: virtual view.
+    // 
+    // - INDEX_TABLE: index table.
+    // 
+    // - MATERIALIZED_VIEW: materialized view.
+    shared_ptr<string> tableType_ {};
+    // The tenant ID.
+    // > You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see [View tenant information](https://help.aliyun.com/document_detail/181330.html).
     shared_ptr<int64_t> tid_ {};
     // The workspace ID.
     shared_ptr<int64_t> workspaceId_ {};
