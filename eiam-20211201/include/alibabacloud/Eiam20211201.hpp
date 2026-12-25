@@ -4133,7 +4133,7 @@ namespace Eiam20211201
       Models::ListCloudAccountsResponse listCloudAccounts(const Models::ListCloudAccountsRequest &request);
 
       /**
-       * @summary Queries the information of one or more permission templates by using paging.
+       * @summary Queries the information of one or more permission templates by using a paged query. This operation supports paging.
        *
        * @param request ListCloudPermissionTemplatesRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -4142,7 +4142,7 @@ namespace Eiam20211201
       Models::ListCloudPermissionTemplatesResponse listCloudPermissionTemplatesWithOptions(const Models::ListCloudPermissionTemplatesRequest &request, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries the information of one or more permission templates by using paging.
+       * @summary Queries the information of one or more permission templates by using a paged query. This operation supports paging.
        *
        * @param request ListCloudPermissionTemplatesRequest
        * @return ListCloudPermissionTemplatesResponse

@@ -1892,6 +1892,14 @@ CreateCloudPermissionTemplateResponse Client::createCloudPermissionTemplateWithO
     query["InstanceId"] = request.getInstanceId();
   }
 
+  if (!!request.hasRoleMaxSessionDurationSeconds()) {
+    query["RoleMaxSessionDurationSeconds"] = request.getRoleMaxSessionDurationSeconds();
+  }
+
+  if (!!request.hasStsTokenDefaultDurationSeconds()) {
+    query["StsTokenDefaultDurationSeconds"] = request.getStsTokenDefaultDurationSeconds();
+  }
+
   OpenApiRequest req = OpenApiRequest(json({
     {"query" , Utils::Utils::query(query)}
   }).get<map<string, map<string, string>>>());
@@ -12296,7 +12304,7 @@ ListCloudAccountsResponse Client::listCloudAccounts(const ListCloudAccountsReque
 }
 
 /**
- * @summary Queries the information of one or more permission templates by using paging.
+ * @summary Queries the information of one or more permission templates by using a paged query. This operation supports paging.
  *
  * @param request ListCloudPermissionTemplatesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12363,7 +12371,7 @@ ListCloudPermissionTemplatesResponse Client::listCloudPermissionTemplatesWithOpt
 }
 
 /**
- * @summary Queries the information of one or more permission templates by using paging.
+ * @summary Queries the information of one or more permission templates by using a paged query. This operation supports paging.
  *
  * @param request ListCloudPermissionTemplatesRequest
  * @return ListCloudPermissionTemplatesResponse
@@ -18693,6 +18701,14 @@ UpdateCloudPermissionTemplateResponse Client::updateCloudPermissionTemplateWithO
 
   if (!!request.hasInstanceId()) {
     query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasRoleMaxSessionDurationSeconds()) {
+    query["RoleMaxSessionDurationSeconds"] = request.getRoleMaxSessionDurationSeconds();
+  }
+
+  if (!!request.hasStsTokenDefaultDurationSeconds()) {
+    query["StsTokenDefaultDurationSeconds"] = request.getStsTokenDefaultDurationSeconds();
   }
 
   OpenApiRequest req = OpenApiRequest(json({

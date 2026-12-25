@@ -59,7 +59,9 @@ namespace Models
         DARABONBA_PTR_TO_JSON(PermissionEntityExternalId, permissionEntityExternalId_);
         DARABONBA_PTR_TO_JSON(PermissionEntityId, permissionEntityId_);
         DARABONBA_PTR_TO_JSON(PermissionEntityType, permissionEntityType_);
+        DARABONBA_PTR_TO_JSON(RoleMaxSessionDurationSeconds, roleMaxSessionDurationSeconds_);
         DARABONBA_PTR_TO_JSON(Status, status_);
+        DARABONBA_PTR_TO_JSON(StsTokenDefaultDurationSeconds, stsTokenDefaultDurationSeconds_);
         DARABONBA_PTR_TO_JSON(UpdateTime, updateTime_);
       };
       friend void from_json(const Darabonba::Json& j, CloudPermissionTemplates& obj) { 
@@ -81,7 +83,9 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(PermissionEntityExternalId, permissionEntityExternalId_);
         DARABONBA_PTR_FROM_JSON(PermissionEntityId, permissionEntityId_);
         DARABONBA_PTR_FROM_JSON(PermissionEntityType, permissionEntityType_);
+        DARABONBA_PTR_FROM_JSON(RoleMaxSessionDurationSeconds, roleMaxSessionDurationSeconds_);
         DARABONBA_PTR_FROM_JSON(Status, status_);
+        DARABONBA_PTR_FROM_JSON(StsTokenDefaultDurationSeconds, stsTokenDefaultDurationSeconds_);
         DARABONBA_PTR_FROM_JSON(UpdateTime, updateTime_);
       };
       CloudPermissionTemplates() = default ;
@@ -142,9 +146,9 @@ namespace Models
 
 
       protected:
-        // The error code returned when the initialization fails.
+        // The error code returned when initialization fails.
         shared_ptr<string> errorCode_ {};
-        // The error message returned when the initialization fails.
+        // The error message returned when initialization fails.
         shared_ptr<string> errorMessage_ {};
         // The initialization result. Valid values: success and failed.
         shared_ptr<string> result_ {};
@@ -281,7 +285,8 @@ namespace Models
         && this->applicableScope_ == nullptr && this->approvalExemptStatus_ == nullptr && this->cloudAccountId_ == nullptr && this->cloudPermissionTemplateCreator_ == nullptr && this->cloudPermissionTemplateId_ == nullptr
         && this->cloudPermissionTemplateInitResult_ == nullptr && this->cloudPermissionTemplateName_ == nullptr && this->cloudPermissionTemplateOwnerId_ == nullptr && this->cloudPermissionTemplateOwnerType_ == nullptr && this->cloudPermissionTemplateSharingMode_ == nullptr
         && this->cloudPermissionTemplateUsageType_ == nullptr && this->createTime_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr && this->permissionEntityExternalId_ == nullptr
-        && this->permissionEntityId_ == nullptr && this->permissionEntityType_ == nullptr && this->status_ == nullptr && this->updateTime_ == nullptr; };
+        && this->permissionEntityId_ == nullptr && this->permissionEntityType_ == nullptr && this->roleMaxSessionDurationSeconds_ == nullptr && this->status_ == nullptr && this->stsTokenDefaultDurationSeconds_ == nullptr
+        && this->updateTime_ == nullptr; };
       // allowRequest Field Functions 
       bool hasAllowRequest() const { return this->allowRequest_ != nullptr;};
       void deleteAllowRequest() { this->allowRequest_ = nullptr;};
@@ -414,11 +419,25 @@ namespace Models
       inline CloudPermissionTemplates& setPermissionEntityType(string permissionEntityType) { DARABONBA_PTR_SET_VALUE(permissionEntityType_, permissionEntityType) };
 
 
+      // roleMaxSessionDurationSeconds Field Functions 
+      bool hasRoleMaxSessionDurationSeconds() const { return this->roleMaxSessionDurationSeconds_ != nullptr;};
+      void deleteRoleMaxSessionDurationSeconds() { this->roleMaxSessionDurationSeconds_ = nullptr;};
+      inline int32_t getRoleMaxSessionDurationSeconds() const { DARABONBA_PTR_GET_DEFAULT(roleMaxSessionDurationSeconds_, 0) };
+      inline CloudPermissionTemplates& setRoleMaxSessionDurationSeconds(int32_t roleMaxSessionDurationSeconds) { DARABONBA_PTR_SET_VALUE(roleMaxSessionDurationSeconds_, roleMaxSessionDurationSeconds) };
+
+
       // status Field Functions 
       bool hasStatus() const { return this->status_ != nullptr;};
       void deleteStatus() { this->status_ = nullptr;};
       inline string getStatus() const { DARABONBA_PTR_GET_DEFAULT(status_, "") };
       inline CloudPermissionTemplates& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
+
+
+      // stsTokenDefaultDurationSeconds Field Functions 
+      bool hasStsTokenDefaultDurationSeconds() const { return this->stsTokenDefaultDurationSeconds_ != nullptr;};
+      void deleteStsTokenDefaultDurationSeconds() { this->stsTokenDefaultDurationSeconds_ = nullptr;};
+      inline int32_t getStsTokenDefaultDurationSeconds() const { DARABONBA_PTR_GET_DEFAULT(stsTokenDefaultDurationSeconds_, 0) };
+      inline CloudPermissionTemplates& setStsTokenDefaultDurationSeconds(int32_t stsTokenDefaultDurationSeconds) { DARABONBA_PTR_SET_VALUE(stsTokenDefaultDurationSeconds_, stsTokenDefaultDurationSeconds) };
 
 
       // updateTime Field Functions 
@@ -433,9 +452,9 @@ namespace Models
       shared_ptr<bool> allowRequest_ {};
       // The applicable scope of the permission template.
       shared_ptr<CloudPermissionTemplates::ApplicableScope> applicableScope_ {};
-      // The approval exemption status of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.
+      // The approval exemption configuration of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.
       shared_ptr<string> approvalExemptStatus_ {};
-      // The ID of the cloud account to which the template belongs.
+      // The ID of the associated cloud account.
       shared_ptr<string> cloudAccountId_ {};
       // The creator information of the permission template.
       shared_ptr<CloudPermissionTemplates::CloudPermissionTemplateCreator> cloudPermissionTemplateCreator_ {};
@@ -463,11 +482,15 @@ namespace Models
       shared_ptr<string> permissionEntityExternalId_ {};
       // The ID of the associated CloudAccountRole.
       shared_ptr<string> permissionEntityId_ {};
-      // The type of the permission entity. Valid value: cloud_account_role.
+      // The type of the permission entity. Fixed value: cloud_account_role.
       shared_ptr<string> permissionEntityType_ {};
+      // The maximum session duration of the role, in seconds. For human users, it is the SSO session duration and the cloud role limit. For machine users, it is the STS role limit. This parameter may not be returned if it is not configured.
+      shared_ptr<int32_t> roleMaxSessionDurationSeconds_ {};
       // The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.
       shared_ptr<string> status_ {};
-      // The last update time in UNIX timestamp format, in milliseconds.
+      // The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.
+      shared_ptr<int32_t> stsTokenDefaultDurationSeconds_ {};
+      // The last update time. The value is a UNIX timestamp in milliseconds.
       shared_ptr<int64_t> updateTime_ {};
     };
 
@@ -511,11 +534,11 @@ namespace Models
 
 
   protected:
-    // The list of permission templates.
+    // The list of cloud permission templates.
     shared_ptr<vector<ListCloudPermissionTemplatesResponseBody::CloudPermissionTemplates>> cloudPermissionTemplates_ {};
-    // The maximum number of entries per page for a paged query.
+    // The maximum number of entries per page in a paged query.
     shared_ptr<int64_t> maxResults_ {};
-    // The pagination token returned by the current request for the next paged query.
+    // The pagination token returned by the current call for the next paged query.
     shared_ptr<string> nextToken_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

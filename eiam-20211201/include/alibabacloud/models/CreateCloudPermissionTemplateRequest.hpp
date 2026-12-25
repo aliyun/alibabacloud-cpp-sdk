@@ -24,6 +24,8 @@ namespace Models
       DARABONBA_PTR_TO_JSON(CloudPermissionTemplateUsageType, cloudPermissionTemplateUsageType_);
       DARABONBA_PTR_TO_JSON(Description, description_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
+      DARABONBA_PTR_TO_JSON(RoleMaxSessionDurationSeconds, roleMaxSessionDurationSeconds_);
+      DARABONBA_PTR_TO_JSON(StsTokenDefaultDurationSeconds, stsTokenDefaultDurationSeconds_);
     };
     friend void from_json(const Darabonba::Json& j, CreateCloudPermissionTemplateRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(AllowRequest, allowRequest_);
@@ -36,6 +38,8 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(CloudPermissionTemplateUsageType, cloudPermissionTemplateUsageType_);
       DARABONBA_PTR_FROM_JSON(Description, description_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
+      DARABONBA_PTR_FROM_JSON(RoleMaxSessionDurationSeconds, roleMaxSessionDurationSeconds_);
+      DARABONBA_PTR_FROM_JSON(StsTokenDefaultDurationSeconds, stsTokenDefaultDurationSeconds_);
     };
     CreateCloudPermissionTemplateRequest() = default ;
     CreateCloudPermissionTemplateRequest(const CreateCloudPermissionTemplateRequest &) = default ;
@@ -154,7 +158,8 @@ namespace Models
 
     virtual bool empty() const override { return this->allowRequest_ == nullptr
         && this->applicableScope_ == nullptr && this->approvalExemptStatus_ == nullptr && this->clientToken_ == nullptr && this->cloudAccountId_ == nullptr && this->cloudAccountResources_ == nullptr
-        && this->cloudPermissionTemplateName_ == nullptr && this->cloudPermissionTemplateUsageType_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr; };
+        && this->cloudPermissionTemplateName_ == nullptr && this->cloudPermissionTemplateUsageType_ == nullptr && this->description_ == nullptr && this->instanceId_ == nullptr && this->roleMaxSessionDurationSeconds_ == nullptr
+        && this->stsTokenDefaultDurationSeconds_ == nullptr; };
     // allowRequest Field Functions 
     bool hasAllowRequest() const { return this->allowRequest_ != nullptr;};
     void deleteAllowRequest() { this->allowRequest_ = nullptr;};
@@ -229,14 +234,28 @@ namespace Models
     inline CreateCloudPermissionTemplateRequest& setInstanceId(string instanceId) { DARABONBA_PTR_SET_VALUE(instanceId_, instanceId) };
 
 
+    // roleMaxSessionDurationSeconds Field Functions 
+    bool hasRoleMaxSessionDurationSeconds() const { return this->roleMaxSessionDurationSeconds_ != nullptr;};
+    void deleteRoleMaxSessionDurationSeconds() { this->roleMaxSessionDurationSeconds_ = nullptr;};
+    inline int32_t getRoleMaxSessionDurationSeconds() const { DARABONBA_PTR_GET_DEFAULT(roleMaxSessionDurationSeconds_, 0) };
+    inline CreateCloudPermissionTemplateRequest& setRoleMaxSessionDurationSeconds(int32_t roleMaxSessionDurationSeconds) { DARABONBA_PTR_SET_VALUE(roleMaxSessionDurationSeconds_, roleMaxSessionDurationSeconds) };
+
+
+    // stsTokenDefaultDurationSeconds Field Functions 
+    bool hasStsTokenDefaultDurationSeconds() const { return this->stsTokenDefaultDurationSeconds_ != nullptr;};
+    void deleteStsTokenDefaultDurationSeconds() { this->stsTokenDefaultDurationSeconds_ = nullptr;};
+    inline int32_t getStsTokenDefaultDurationSeconds() const { DARABONBA_PTR_GET_DEFAULT(stsTokenDefaultDurationSeconds_, 0) };
+    inline CreateCloudPermissionTemplateRequest& setStsTokenDefaultDurationSeconds(int32_t stsTokenDefaultDurationSeconds) { DARABONBA_PTR_SET_VALUE(stsTokenDefaultDurationSeconds_, stsTokenDefaultDurationSeconds) };
+
+
   protected:
-    // Specifies whether users can apply for the template. Default value: true.
+    // Specifies whether users are allowed to apply for the permission template. Default value: true.
     shared_ptr<bool> allowRequest_ {};
     // The applicable scope of the permission template, including the scope type and the specified users, groups, or organizational units.
     shared_ptr<CreateCloudPermissionTemplateRequest::ApplicableScope> applicableScope_ {};
-    // The approval exemption configuration of the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
+    // The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
     shared_ptr<string> approvalExemptStatus_ {};
-    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length.
+    // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
     shared_ptr<string> clientToken_ {};
     // The cloud account ID.
     // 
@@ -256,6 +275,10 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> instanceId_ {};
+    // The maximum session duration of the role, in seconds. For human users, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine users, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value for human users: 7200. Default value for machine users: 43200.
+    shared_ptr<int32_t> roleMaxSessionDurationSeconds_ {};
+    // The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.
+    shared_ptr<int32_t> stsTokenDefaultDurationSeconds_ {};
   };
 
   } // namespace Models
