@@ -126,25 +126,25 @@ namespace Models
 
 
   protected:
-    // The type of status change.
+    // The status change type.
     shared_ptr<string> changeType_ {};
-    // The content of the timeline event.
+    // The timeline content.
     Darabonba::Json content_ {};
-    // The unique identifier of the incident.
+    // The unique identifier of the associated incident.
     shared_ptr<string> incidentUuid_ {};
-    // Information about the operator.
+    // The operator information.
     shared_ptr<ContactForIncidentView> operator_ {};
-    // The UNIX timestamp when the timeline event occurred.
+    // The timestamp when the timeline event occurred.
     shared_ptr<int64_t> time_ {};
     // The unique identifier of the timeline record.
     shared_ptr<string> timelineUuid_ {};
-    // The title of the timeline event.
+    // The timeline title.
     shared_ptr<string> title_ {};
-    // The type of the timeline event.
+    // The timeline event type.
     shared_ptr<string> type_ {};
     // The user ID.
     shared_ptr<string> userId_ {};
-    // The workspace.
+    // The associated workspace.
     shared_ptr<string> workspace_ {};
   };
 

@@ -210,24 +210,43 @@ namespace Models
 
 
   protected:
+    // The UUID of the alert rule.
     shared_ptr<string> alertRuleId_ {};
+    // The business source, which indicates the monitoring type.
     shared_ptr<string> bizSource_ {};
+    // The data source type of the alert rule used for filtering. Examples: CMS_BASIC_DS (CloudMonitor basic monitoring data source) and PROMETHEUS_DS (Prometheus data source).
     shared_ptr<string> datasourceType_ {};
+    // The keyword contained in the display name of the alert rule.
     shared_ptr<string> displayNameKeyWord_ {};
+    // Specifies whether the alert rule is enabled.
     shared_ptr<bool> enabled_ {};
+    // The labels used to filter alert rules.
     shared_ptr<AlertRuleLabelFilter> labelFilter_ {};
+    // The maximum number of entries to return.
     shared_ptr<int32_t> maxResults_ {};
+    // The pagination token.
     shared_ptr<string> nextToken_ {};
+    // The notification recipients used to filter alert rules.
     shared_ptr<AlertRuleNotificationFilter> notificationFilter_ {};
+    // The ID of the associated notification policy used to filter alert rules. This matches the ID of the first notification policy in the send.notifyStrategies configuration of the alert rule.
     shared_ptr<string> notifyStrategyId_ {};
+    // Specifies whether to filter by the global scope of monitored resources. A value of true indicates that the alert rule applies to all resources of the specified type in the account and region. A value of false indicates that the alert rule does not apply to all resources. If observeResourceInstanceId is specified, the API queries rules with a non-global scope, and this parameter is overridden to false even if true is passed.
     shared_ptr<bool> observeResourceGlobalScope_ {};
+    // The monitored resource instance or observation group ID used to filter alert rules. Only non-global rules are returned, and the resource ID list of the rule must contain this ID. For observation groups synchronized from CloudMonitor 1.0, the original group ID is also matched.
     shared_ptr<string> observeResourceInstanceId_ {};
+    // The monitored resource or entity type associated with the alert rule used for filtering. Examples: acs.ecs.instance (ECS instance) and apm.service (APM service).
     shared_ptr<string> observeResourceType_ {};
+    // The page number. Pages start from page 1.
     shared_ptr<int32_t> pageNumber_ {};
+    // The number of entries per page. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
+    // The tenant partition key used to filter alert rules. The partition key is the QwenCloud UID, which is different from the workspace identifier.
     shared_ptr<string> partitionKey_ {};
+    // The alert severity levels configured for the rule used for filtering. Separate multiple levels with commas (,). The values are case-insensitive, and rules matching any specified level are returned. Valid values: CRITICAL, ERROR, WARNING, and INFO. If this parameter is not specified or is left empty, rules are not filtered by severity level. Unrecognized levels return a parameter error.
     shared_ptr<string> severityLevels_ {};
+    // The status used to filter alert rules.
     shared_ptr<string> status_ {};
+    // The workspace used to filter alert rules.
     shared_ptr<string> workspace_ {};
   };
 

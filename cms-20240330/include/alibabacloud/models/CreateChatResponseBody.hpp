@@ -199,7 +199,7 @@ namespace Models
       shared_ptr<string> parentCallId_ {};
       // The role of the message.
       shared_ptr<string> role_ {};
-      // The event sequence number. The value increments to ensure the order of events.
+      // The event sequence number. It increments to ensure the order of events.
       shared_ptr<int32_t> seq_ {};
       // The UNIX timestamp in seconds.
       shared_ptr<string> timestamp_ {};

@@ -541,6 +541,28 @@ namespace Cms20240330
       Models::CreateDeliveryTaskResponse createDeliveryTask(const Models::CreateDeliveryTaskRequest &request);
 
       /**
+       * @summary Creates a digital employee.
+       *
+       * @description Creates a digital employee.
+       *
+       * @param request CreateDigitalEmployeeRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateDigitalEmployeeResponse
+       */
+      Models::CreateDigitalEmployeeResponse createDigitalEmployeeWithOptions(const Models::CreateDigitalEmployeeRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a digital employee.
+       *
+       * @description Creates a digital employee.
+       *
+       * @param request CreateDigitalEmployeeRequest
+       * @return CreateDigitalEmployeeResponse
+       */
+      Models::CreateDigitalEmployeeResponse createDigitalEmployee(const Models::CreateDigitalEmployeeRequest &request);
+
+      /**
        * @summary Creates a skill.
        *
        * @description Creates a skill.
@@ -579,6 +601,24 @@ namespace Cms20240330
        * @return CreateEntityStoreResponse
        */
       Models::CreateEntityStoreResponse createEntityStore(const string &workspaceName, const Models::CreateEntityStoreRequest &request);
+
+      /**
+       * @summary 创建升级策略
+       *
+       * @param request CreateEscalationPolicyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateEscalationPolicyResponse
+       */
+      Models::CreateEscalationPolicyResponse createEscalationPolicyWithOptions(const Models::CreateEscalationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 创建升级策略
+       *
+       * @param request CreateEscalationPolicyRequest
+       * @return CreateEscalationPolicyResponse
+       */
+      Models::CreateEscalationPolicyResponse createEscalationPolicy(const Models::CreateEscalationPolicyRequest &request);
 
       /**
        * @summary Creates an access center policy.
@@ -915,6 +955,24 @@ namespace Cms20240330
       Models::CreateServiceTaskResponse createServiceTask(const string &workspace, const string &serviceId, const Models::CreateServiceTaskRequest &request);
 
       /**
+       * @summary Creates a site monitoring task. You can configure the monitored object, task type, and polling interval.
+       *
+       * @param request CreateSiteMonitorRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateSiteMonitorResponse
+       */
+      Models::CreateSiteMonitorResponse createSiteMonitorWithOptions(const Models::CreateSiteMonitorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a site monitoring task. You can configure the monitored object, task type, and polling interval.
+       *
+       * @param request CreateSiteMonitorRequest
+       * @return CreateSiteMonitorResponse
+       */
+      Models::CreateSiteMonitorResponse createSiteMonitor(const Models::CreateSiteMonitorRequest &request);
+
+      /**
        * @summary Creates a subscription.
        *
        * @param request CreateSubscriptionRequest
@@ -931,6 +989,24 @@ namespace Cms20240330
        * @return CreateSubscriptionResponse
        */
       Models::CreateSubscriptionResponse createSubscription(const Models::CreateSubscriptionRequest &request);
+
+      /**
+       * @summary Creates a subscription and notification policy in a specified workspace and returns the created policy.
+       *
+       * @param request CreateSubscriptionAndNotifyStrategyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateSubscriptionAndNotifyStrategyResponse
+       */
+      Models::CreateSubscriptionAndNotifyStrategyResponse createSubscriptionAndNotifyStrategyWithOptions(const Models::CreateSubscriptionAndNotifyStrategyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a subscription and notification policy in a specified workspace and returns the created policy.
+       *
+       * @param request CreateSubscriptionAndNotifyStrategyRequest
+       * @return CreateSubscriptionAndNotifyStrategyResponse
+       */
+      Models::CreateSubscriptionAndNotifyStrategyResponse createSubscriptionAndNotifyStrategy(const Models::CreateSubscriptionAndNotifyStrategyRequest &request);
 
       /**
        * @summary Creates a session.
@@ -1845,6 +1921,24 @@ namespace Cms20240330
       Models::DeleteServiceTaskResponse deleteServiceTask(const string &workspace, const string &serviceId, const string &taskId, const Models::DeleteServiceTaskRequest &request);
 
       /**
+       * @summary Deletes a specified site monitoring task by task ID.
+       *
+       * @param request DeleteSiteMonitorRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteSiteMonitorResponse
+       */
+      Models::DeleteSiteMonitorResponse deleteSiteMonitorWithOptions(const string &taskId, const Models::DeleteSiteMonitorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a specified site monitoring task by task ID.
+       *
+       * @param request DeleteSiteMonitorRequest
+       * @return DeleteSiteMonitorResponse
+       */
+      Models::DeleteSiteMonitorResponse deleteSiteMonitor(const string &taskId, const Models::DeleteSiteMonitorRequest &request);
+
+      /**
        * @summary Deletes a subscription.
        *
        * @param request DeleteSubscriptionRequest
@@ -2237,6 +2331,24 @@ namespace Cms20240330
       Models::DisableNotifyStrategyResponse disableNotifyStrategy(const string &notifyStrategyId, const Models::DisableNotifyStrategyRequest &request);
 
       /**
+       * @summary 停止站点监控任务
+       *
+       * @param request DisableSiteMonitorRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DisableSiteMonitorResponse
+       */
+      Models::DisableSiteMonitorResponse disableSiteMonitorWithOptions(const string &taskId, const Models::DisableSiteMonitorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 停止站点监控任务
+       *
+       * @param request DisableSiteMonitorRequest
+       * @return DisableSiteMonitorResponse
+       */
+      Models::DisableSiteMonitorResponse disableSiteMonitor(const string &taskId, const Models::DisableSiteMonitorRequest &request);
+
+      /**
        * @summary Disables a subscription.
        *
        * @param request DisableSubscriptionRequest
@@ -2409,6 +2521,24 @@ namespace Cms20240330
        * @return EnableNotifyStrategyResponse
        */
       Models::EnableNotifyStrategyResponse enableNotifyStrategy(const string &notifyStrategyId, const Models::EnableNotifyStrategyRequest &request);
+
+      /**
+       * @summary Starts the site monitoring task specified by taskId.
+       *
+       * @param request EnableSiteMonitorRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return EnableSiteMonitorResponse
+       */
+      Models::EnableSiteMonitorResponse enableSiteMonitorWithOptions(const string &taskId, const Models::EnableSiteMonitorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Starts the site monitoring task specified by taskId.
+       *
+       * @param request EnableSiteMonitorRequest
+       * @return EnableSiteMonitorResponse
+       */
+      Models::EnableSiteMonitorResponse enableSiteMonitor(const string &taskId, const Models::EnableSiteMonitorRequest &request);
 
       /**
        * @summary Starts a subscription.
@@ -2927,6 +3057,28 @@ namespace Cms20240330
        * @return GetDeliveryTaskResponse
        */
       Models::GetDeliveryTaskResponse getDeliveryTask(const string &taskId, const Models::GetDeliveryTaskRequest &request);
+
+      /**
+       * @summary Retrieves a digital employee.
+       *
+       * @description Retrieves a digital employee.
+       *
+       * @param request GetDigitalEmployeeRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetDigitalEmployeeResponse
+       */
+      Models::GetDigitalEmployeeResponse getDigitalEmployeeWithOptions(const string &name, const Models::GetDigitalEmployeeRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves a digital employee.
+       *
+       * @description Retrieves a digital employee.
+       *
+       * @param request GetDigitalEmployeeRequest
+       * @return GetDigitalEmployeeResponse
+       */
+      Models::GetDigitalEmployeeResponse getDigitalEmployee(const string &name, const Models::GetDigitalEmployeeRequest &request);
 
       /**
        * @summary Retrieves the details of a skill.
@@ -4001,7 +4153,7 @@ namespace Cms20240330
       Models::ListAlertRuleTemplatesResponse listAlertRuleTemplates(const Models::ListAlertRuleTemplatesRequest &request);
 
       /**
-       * @summary 查询云监控2.0告警规则
+       * @summary Queries alert rules in CloudMonitor 2.0.
        *
        * @param tmpReq ListAlertRulesRequest
        * @param headers map
@@ -4011,7 +4163,7 @@ namespace Cms20240330
       Models::ListAlertRulesResponse listAlertRulesWithOptions(const Models::ListAlertRulesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary 查询云监控2.0告警规则
+       * @summary Queries alert rules in CloudMonitor 2.0.
        *
        * @param request ListAlertRulesRequest
        * @return ListAlertRulesResponse
@@ -4355,6 +4507,28 @@ namespace Cms20240330
        * @return ListEventMetaCacheAllKeysResponse
        */
       Models::ListEventMetaCacheAllKeysResponse listEventMetaCacheAllKeys(const Models::ListEventMetaCacheAllKeysRequest &request);
+
+      /**
+       * @summary Queries the key names in the event metadata cache by field type, with support for workspace filtering, keyword fuzzy matching, and pagination.
+       *
+       * @description Queries the key list of user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.
+       *
+       * @param request ListEventMetaCacheKeysRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListEventMetaCacheKeysResponse
+       */
+      Models::ListEventMetaCacheKeysResponse listEventMetaCacheKeysWithOptions(const Models::ListEventMetaCacheKeysRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the key names in the event metadata cache by field type, with support for workspace filtering, keyword fuzzy matching, and pagination.
+       *
+       * @description Queries the key list of user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.
+       *
+       * @param request ListEventMetaCacheKeysRequest
+       * @return ListEventMetaCacheKeysResponse
+       */
+      Models::ListEventMetaCacheKeysResponse listEventMetaCacheKeys(const Models::ListEventMetaCacheKeysRequest &request);
 
       /**
        * @summary Queries the values in the event metadata cache by field type and key name, with support for pagination and fuzzy search.
@@ -5587,6 +5761,24 @@ namespace Cms20240330
       Models::SyncAlertRulesByGroupResponse syncAlertRulesByGroup(const Models::SyncAlertRulesByGroupRequest &request);
 
       /**
+       * @summary Synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0.
+       *
+       * @param request SyncNotifyTargetFromV1Request
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return SyncNotifyTargetFromV1Response
+       */
+      Models::SyncNotifyTargetFromV1Response syncNotifyTargetFromV1WithOptions(const Models::SyncNotifyTargetFromV1Request &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0.
+       *
+       * @param request SyncNotifyTargetFromV1Request
+       * @return SyncNotifyTargetFromV1Response
+       */
+      Models::SyncNotifyTargetFromV1Response syncNotifyTargetFromV1(const Models::SyncNotifyTargetFromV1Request &request);
+
+      /**
        * @summary Manually synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0 and returns the merged recipients and detected conflicts.
        *
        * @param request SyncNotifyTargetFromV1ManuallyRequest
@@ -5983,6 +6175,28 @@ namespace Cms20240330
       Models::UpdateDeliveryTaskResponse updateDeliveryTask(const string &taskId, const Models::UpdateDeliveryTaskRequest &request);
 
       /**
+       * @summary Updates a digital employee.
+       *
+       * @description Updates a digital employee.
+       *
+       * @param request UpdateDigitalEmployeeRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateDigitalEmployeeResponse
+       */
+      Models::UpdateDigitalEmployeeResponse updateDigitalEmployeeWithOptions(const string &name, const Models::UpdateDigitalEmployeeRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates a digital employee.
+       *
+       * @description Updates a digital employee.
+       *
+       * @param request UpdateDigitalEmployeeRequest
+       * @return UpdateDigitalEmployeeResponse
+       */
+      Models::UpdateDigitalEmployeeResponse updateDigitalEmployee(const string &name, const Models::UpdateDigitalEmployeeRequest &request);
+
+      /**
        * @summary Updates a skill.
        *
        * @description Updates a skill.
@@ -6003,6 +6217,24 @@ namespace Cms20240330
        * @return UpdateDigitalEmployeeSkillResponse
        */
       Models::UpdateDigitalEmployeeSkillResponse updateDigitalEmployeeSkill(const string &name, const string &skillName, const Models::UpdateDigitalEmployeeSkillRequest &request);
+
+      /**
+       * @summary 更新升级策略
+       *
+       * @param request UpdateEscalationPolicyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateEscalationPolicyResponse
+       */
+      Models::UpdateEscalationPolicyResponse updateEscalationPolicyWithOptions(const string &uuid, const Models::UpdateEscalationPolicyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 更新升级策略
+       *
+       * @param request UpdateEscalationPolicyRequest
+       * @return UpdateEscalationPolicyResponse
+       */
+      Models::UpdateEscalationPolicyResponse updateEscalationPolicy(const string &uuid, const Models::UpdateEscalationPolicyRequest &request);
 
       /**
        * @summary Updates the specified policy.
@@ -6305,6 +6537,24 @@ namespace Cms20240330
       Models::UpdateServiceRecordResponse updateServiceRecord(const string &workspace, const string &serviceId, const Models::UpdateServiceRecordRequest &request);
 
       /**
+       * @summary Updates the configuration of an existing site monitoring task based on the task ID.
+       *
+       * @param request UpdateSiteMonitorRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateSiteMonitorResponse
+       */
+      Models::UpdateSiteMonitorResponse updateSiteMonitorWithOptions(const string &taskId, const Models::UpdateSiteMonitorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the configuration of an existing site monitoring task based on the task ID.
+       *
+       * @param request UpdateSiteMonitorRequest
+       * @return UpdateSiteMonitorResponse
+       */
+      Models::UpdateSiteMonitorResponse updateSiteMonitor(const string &taskId, const Models::UpdateSiteMonitorRequest &request);
+
+      /**
        * @summary Updates a subscription.
        *
        * @param request UpdateSubscriptionRequest
@@ -6321,6 +6571,24 @@ namespace Cms20240330
        * @return UpdateSubscriptionResponse
        */
       Models::UpdateSubscriptionResponse updateSubscription(const string &subscriptionId, const Models::UpdateSubscriptionRequest &request);
+
+      /**
+       * @summary Updates the subscription and notification policy in a specified workspace and returns the updated policy.
+       *
+       * @param request UpdateSubscriptionAndNotifyStrategyRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdateSubscriptionAndNotifyStrategyResponse
+       */
+      Models::UpdateSubscriptionAndNotifyStrategyResponse updateSubscriptionAndNotifyStrategyWithOptions(const Models::UpdateSubscriptionAndNotifyStrategyRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Updates the subscription and notification policy in a specified workspace and returns the updated policy.
+       *
+       * @param request UpdateSubscriptionAndNotifyStrategyRequest
+       * @return UpdateSubscriptionAndNotifyStrategyResponse
+       */
+      Models::UpdateSubscriptionAndNotifyStrategyResponse updateSubscriptionAndNotifyStrategy(const Models::UpdateSubscriptionAndNotifyStrategyRequest &request);
 
       /**
        * @summary Updates a session.
@@ -6437,6 +6705,24 @@ namespace Cms20240330
        * @return UpsertUmodelDataResponse
        */
       Models::UpsertUmodelDataResponse upsertUmodelData(const string &workspace, const Models::UpsertUmodelDataRequest &request);
+
+      /**
+       * @summary 验证手机号码验证码
+       *
+       * @param request VerifyItsmOperatorRequest
+       * @param headers map
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return VerifyItsmOperatorResponse
+       */
+      Models::VerifyItsmOperatorResponse verifyItsmOperatorWithOptions(const Models::VerifyItsmOperatorRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 验证手机号码验证码
+       *
+       * @param request VerifyItsmOperatorRequest
+       * @return VerifyItsmOperatorResponse
+       */
+      Models::VerifyItsmOperatorResponse verifyItsmOperator(const Models::VerifyItsmOperatorRequest &request);
 
       /**
        * @summary Queries the on-call calendar of a specified on-call schedule within a given date range, and returns the contacts and start and end times of each on-call period grouped by shift name.

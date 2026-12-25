@@ -60,11 +60,11 @@ namespace Models
 
 
   protected:
-    // 选中的命令前缀，数组必须且只能包含一个前缀；与 fullCommand 二选一。
+    // The selected command prefix. The array must contain exactly one prefix. You must specify either this parameter or fullCommand.
     shared_ptr<vector<string>> commandPrefix_ {};
-    // 精确匹配的完整命令，必须为非空命令；与 commandPrefix 二选一。
+    // The full command for exact matching. The command must not be empty. You must specify either this parameter or commandPrefix.
     shared_ptr<string> fullCommand_ {};
-    // 有效规则必须提供版本，当前为 v1.0.0。
+    // The version required for a valid rule. The current version is v1.0.0.
     shared_ptr<string> version_ {};
   };
 
