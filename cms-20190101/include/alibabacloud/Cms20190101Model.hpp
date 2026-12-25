@@ -81,6 +81,9 @@
 #include <alibabacloud/models/CreateSiteMonitorRequest.hpp>
 #include <alibabacloud/models/CreateSiteMonitorResponseBody.hpp>
 #include <alibabacloud/models/CreateSiteMonitorResponse.hpp>
+#include <alibabacloud/models/CreateUserCloudAccessRequest.hpp>
+#include <alibabacloud/models/CreateUserCloudAccessResponseBody.hpp>
+#include <alibabacloud/models/CreateUserCloudAccessResponse.hpp>
 #include <alibabacloud/models/CursorRequest.hpp>
 #include <alibabacloud/models/CursorShrinkRequest.hpp>
 #include <alibabacloud/models/CursorResponseBody.hpp>
@@ -157,9 +160,15 @@
 #include <alibabacloud/models/DeleteMonitoringAgentProcessRequest.hpp>
 #include <alibabacloud/models/DeleteMonitoringAgentProcessResponseBody.hpp>
 #include <alibabacloud/models/DeleteMonitoringAgentProcessResponse.hpp>
+#include <alibabacloud/models/DeleteResourceReportTaskRequest.hpp>
+#include <alibabacloud/models/DeleteResourceReportTaskResponseBody.hpp>
+#include <alibabacloud/models/DeleteResourceReportTaskResponse.hpp>
 #include <alibabacloud/models/DeleteSiteMonitorsRequest.hpp>
 #include <alibabacloud/models/DeleteSiteMonitorsResponseBody.hpp>
 #include <alibabacloud/models/DeleteSiteMonitorsResponse.hpp>
+#include <alibabacloud/models/DeleteUserCloudAccessRequest.hpp>
+#include <alibabacloud/models/DeleteUserCloudAccessResponseBody.hpp>
+#include <alibabacloud/models/DeleteUserCloudAccessResponse.hpp>
 #include <alibabacloud/models/DescribeActiveMetricRuleListRequest.hpp>
 #include <alibabacloud/models/DescribeActiveMetricRuleListResponseBody.hpp>
 #include <alibabacloud/models/DescribeActiveMetricRuleListResponse.hpp>
@@ -331,6 +340,9 @@
 #include <alibabacloud/models/DescribeSiteMonitorDataRequest.hpp>
 #include <alibabacloud/models/DescribeSiteMonitorDataResponseBody.hpp>
 #include <alibabacloud/models/DescribeSiteMonitorDataResponse.hpp>
+#include <alibabacloud/models/DescribeSiteMonitorExecutionPackageRequest.hpp>
+#include <alibabacloud/models/DescribeSiteMonitorExecutionPackageResponseBody.hpp>
+#include <alibabacloud/models/DescribeSiteMonitorExecutionPackageResponse.hpp>
 #include <alibabacloud/models/DescribeSiteMonitorISPCityListRequest.hpp>
 #include <alibabacloud/models/DescribeSiteMonitorISPCityListResponseBody.hpp>
 #include <alibabacloud/models/DescribeSiteMonitorISPCityListResponse.hpp>
@@ -403,6 +415,9 @@
 #include <alibabacloud/models/EnableSiteMonitorsRequest.hpp>
 #include <alibabacloud/models/EnableSiteMonitorsResponseBody.hpp>
 #include <alibabacloud/models/EnableSiteMonitorsResponse.hpp>
+#include <alibabacloud/models/GetSyntheticFileUploadURLRequest.hpp>
+#include <alibabacloud/models/GetSyntheticFileUploadURLResponseBody.hpp>
+#include <alibabacloud/models/GetSyntheticFileUploadURLResponse.hpp>
 #include <alibabacloud/models/InstallMonitoringAgentRequest.hpp>
 #include <alibabacloud/models/InstallMonitoringAgentResponseBody.hpp>
 #include <alibabacloud/models/InstallMonitoringAgentResponse.hpp>
@@ -439,6 +454,9 @@
 #include <alibabacloud/models/ModifySiteMonitorRequest.hpp>
 #include <alibabacloud/models/ModifySiteMonitorResponseBody.hpp>
 #include <alibabacloud/models/ModifySiteMonitorResponse.hpp>
+#include <alibabacloud/models/OpenCmsServiceRequest.hpp>
+#include <alibabacloud/models/OpenCmsServiceResponseBody.hpp>
+#include <alibabacloud/models/OpenCmsServiceResponse.hpp>
 #include <alibabacloud/models/PutContactRequest.hpp>
 #include <alibabacloud/models/PutContactResponseBody.hpp>
 #include <alibabacloud/models/PutContactResponse.hpp>
@@ -497,6 +515,9 @@
 #include <alibabacloud/models/RemoveTagsRequest.hpp>
 #include <alibabacloud/models/RemoveTagsResponseBody.hpp>
 #include <alibabacloud/models/RemoveTagsResponse.hpp>
+#include <alibabacloud/models/ReportSyntheticFileUploadedRequest.hpp>
+#include <alibabacloud/models/ReportSyntheticFileUploadedResponseBody.hpp>
+#include <alibabacloud/models/ReportSyntheticFileUploadedResponse.hpp>
 #include <alibabacloud/models/SendDryRunSystemEventRequest.hpp>
 #include <alibabacloud/models/SendDryRunSystemEventResponseBody.hpp>
 #include <alibabacloud/models/SendDryRunSystemEventResponse.hpp>

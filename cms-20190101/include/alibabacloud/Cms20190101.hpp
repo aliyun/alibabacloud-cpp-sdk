@@ -499,6 +499,23 @@ namespace Cms20190101
       Models::CreateSiteMonitorResponse createSiteMonitor(const Models::CreateSiteMonitorRequest &request);
 
       /**
+       * @summary 用户在云监控注册其他云的AK信息
+       *
+       * @param request CreateUserCloudAccessRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateUserCloudAccessResponse
+       */
+      Models::CreateUserCloudAccessResponse createUserCloudAccessWithOptions(const Models::CreateUserCloudAccessRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 用户在云监控注册其他云的AK信息
+       *
+       * @param request CreateUserCloudAccessRequest
+       * @return CreateUserCloudAccessResponse
+       */
+      Models::CreateUserCloudAccessResponse createUserCloudAccess(const Models::CreateUserCloudAccessRequest &request);
+
+      /**
        * @summary Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.
        *
        * @description ### Before you begin
@@ -655,7 +672,7 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI DeleteExporterRule is deprecated
        *
-       * @summary Invokes the DeleteExporterRule API operation to delete export rules.
+       * @summary Invokes the DeleteExporterRule operation to delete data export rules.
        *
        * @param request DeleteExporterRuleRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -666,7 +683,7 @@ namespace Cms20190101
       /**
        * @deprecated OpenAPI DeleteExporterRule is deprecated
        *
-       * @summary Invokes the DeleteExporterRule API operation to delete export rules.
+       * @summary Invokes the DeleteExporterRule operation to delete data export rules.
        *
        * @param request DeleteExporterRuleRequest
        * @return DeleteExporterRuleResponse
@@ -964,6 +981,23 @@ namespace Cms20190101
       Models::DeleteMonitoringAgentProcessResponse deleteMonitoringAgentProcess(const Models::DeleteMonitoringAgentProcessRequest &request);
 
       /**
+       * @summary Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+       *
+       * @param request DeleteResourceReportTaskRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteResourceReportTaskResponse
+       */
+      Models::DeleteResourceReportTaskResponse deleteResourceReportTaskWithOptions(const Models::DeleteResourceReportTaskRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+       *
+       * @param request DeleteResourceReportTaskRequest
+       * @return DeleteResourceReportTaskResponse
+       */
+      Models::DeleteResourceReportTaskResponse deleteResourceReportTask(const Models::DeleteResourceReportTaskRequest &request);
+
+      /**
        * @summary Deletes site monitoring tasks.
        *
        * @description This operation manages existing site monitoring tasks. Call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks within the target account and obtain the `TaskId`. If no tasks exist, use CreateSiteMonitor to create one. Before creating a task, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to verify the quota and usage of `ResourceQuota.SiteMonitorTask` and the `SuitInfo` plan information. If the available quota is insufficient, adjust the plan or quota first.
@@ -983,6 +1017,23 @@ namespace Cms20190101
        * @return DeleteSiteMonitorsResponse
        */
       Models::DeleteSiteMonitorsResponse deleteSiteMonitors(const Models::DeleteSiteMonitorsRequest &request);
+
+      /**
+       * @summary Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.
+       *
+       * @param request DeleteUserCloudAccessRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteUserCloudAccessResponse
+       */
+      Models::DeleteUserCloudAccessResponse deleteUserCloudAccessWithOptions(const Models::DeleteUserCloudAccessRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.
+       *
+       * @param request DeleteUserCloudAccessRequest
+       * @return DeleteUserCloudAccessResponse
+       */
+      Models::DeleteUserCloudAccessResponse deleteUserCloudAccess(const Models::DeleteUserCloudAccessRequest &request);
 
       /**
        * @summary Queries initiative alert rules.
@@ -2182,6 +2233,23 @@ namespace Cms20190101
       Models::DescribeSiteMonitorDataResponse describeSiteMonitorData(const Models::DescribeSiteMonitorDataRequest &request);
 
       /**
+       * @summary Retrieves the packet capture data generated during the execution of a site monitoring task.
+       *
+       * @param request DescribeSiteMonitorExecutionPackageRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeSiteMonitorExecutionPackageResponse
+       */
+      Models::DescribeSiteMonitorExecutionPackageResponse describeSiteMonitorExecutionPackageWithOptions(const Models::DescribeSiteMonitorExecutionPackageRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Retrieves the packet capture data generated during the execution of a site monitoring task.
+       *
+       * @param request DescribeSiteMonitorExecutionPackageRequest
+       * @return DescribeSiteMonitorExecutionPackageResponse
+       */
+      Models::DescribeSiteMonitorExecutionPackageResponse describeSiteMonitorExecutionPackage(const Models::DescribeSiteMonitorExecutionPackageRequest &request);
+
+      /**
        * @summary Queries the details of all carrier detection points by calling the DescribeSiteMonitorISPCityList operation.
        *
        * @description This topic provides an example of how to query the details about the detection points of the carrier “Unicom” in the city of “Guiyang”.
@@ -2628,6 +2696,23 @@ namespace Cms20190101
       Models::EnableSiteMonitorsResponse enableSiteMonitors(const Models::EnableSiteMonitorsRequest &request);
 
       /**
+       * @summary 获取拨测使用的文件的上传URL
+       *
+       * @param request GetSyntheticFileUploadURLRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetSyntheticFileUploadURLResponse
+       */
+      Models::GetSyntheticFileUploadURLResponse getSyntheticFileUploadURLWithOptions(const Models::GetSyntheticFileUploadURLRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 获取拨测使用的文件的上传URL
+       *
+       * @param request GetSyntheticFileUploadURLRequest
+       * @return GetSyntheticFileUploadURLResponse
+       */
+      Models::GetSyntheticFileUploadURLResponse getSyntheticFileUploadURL(const Models::GetSyntheticFileUploadURLRequest &request);
+
+      /**
        * @summary Installs the CloudMonitor agent on a specified Alibaba Cloud host.
        *
        * @description ## Before you begin
@@ -2876,6 +2961,27 @@ namespace Cms20190101
       Models::ModifySiteMonitorResponse modifySiteMonitor(const Models::ModifySiteMonitorRequest &request);
 
       /**
+       * @deprecated OpenAPI OpenCmsService is deprecated
+       *
+       * @summary Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.
+       *
+       * @param request OpenCmsServiceRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return OpenCmsServiceResponse
+       */
+      Models::OpenCmsServiceResponse openCmsServiceWithOptions(const Models::OpenCmsServiceRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @deprecated OpenAPI OpenCmsService is deprecated
+       *
+       * @summary Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.
+       *
+       * @param request OpenCmsServiceRequest
+       * @return OpenCmsServiceResponse
+       */
+      Models::OpenCmsServiceResponse openCmsService(const Models::OpenCmsServiceRequest &request);
+
+      /**
        * @summary Creates or modifies an alert contact.
        *
        * @param request PutContactRequest
@@ -3034,7 +3140,7 @@ namespace Cms20190101
        *
        * @summary Creates or modifies a monitoring data export configuration.
        *
-       * @description > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
+       * @description > Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.
        *
        * @param request PutExporterOutputRequest
        * @param runtime runtime options for this request RuntimeOptions
@@ -3047,7 +3153,7 @@ namespace Cms20190101
        *
        * @summary Creates or modifies a monitoring data export configuration.
        *
-       * @description > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
+       * @description > Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.
        *
        * @param request PutExporterOutputRequest
        * @return PutExporterOutputResponse
@@ -3269,6 +3375,23 @@ namespace Cms20190101
        * @return RemoveTagsResponse
        */
       Models::RemoveTagsResponse removeTags(const Models::RemoveTagsRequest &request);
+
+      /**
+       * @summary Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+       *
+       * @param request ReportSyntheticFileUploadedRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ReportSyntheticFileUploadedResponse
+       */
+      Models::ReportSyntheticFileUploadedResponse reportSyntheticFileUploadedWithOptions(const Models::ReportSyntheticFileUploadedRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+       *
+       * @param request ReportSyntheticFileUploadedRequest
+       * @return ReportSyntheticFileUploadedResponse
+       */
+      Models::ReportSyntheticFileUploadedResponse reportSyntheticFileUploaded(const Models::ReportSyntheticFileUploadedRequest &request);
 
       /**
        * @summary Simulates system events for cloud resources.

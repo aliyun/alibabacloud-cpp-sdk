@@ -1530,6 +1530,72 @@ CreateSiteMonitorResponse Client::createSiteMonitor(const CreateSiteMonitorReque
 }
 
 /**
+ * @summary 用户在云监控注册其他云的AK信息
+ *
+ * @param request CreateUserCloudAccessRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateUserCloudAccessResponse
+ */
+CreateUserCloudAccessResponse Client::createUserCloudAccessWithOptions(const CreateUserCloudAccessRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCloudAccessDesc()) {
+    query["CloudAccessDesc"] = request.getCloudAccessDesc();
+  }
+
+  if (!!request.hasCloudAccessKey()) {
+    query["CloudAccessKey"] = request.getCloudAccessKey();
+  }
+
+  if (!!request.hasCloudAccessSecret()) {
+    query["CloudAccessSecret"] = request.getCloudAccessSecret();
+  }
+
+  if (!!request.hasCloudType()) {
+    query["CloudType"] = request.getCloudType();
+  }
+
+  if (!!request.hasCloudUserId()) {
+    query["CloudUserId"] = request.getCloudUserId();
+  }
+
+  if (!!request.hasKmsKeyRegion()) {
+    query["KmsKeyRegion"] = request.getKmsKeyRegion();
+  }
+
+  if (!!request.hasKmsMainKeyId()) {
+    query["KmsMainKeyId"] = request.getKmsMainKeyId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateUserCloudAccess"},
+    {"version" , "2019-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateUserCloudAccessResponse>();
+}
+
+/**
+ * @summary 用户在云监控注册其他云的AK信息
+ *
+ * @param request CreateUserCloudAccessRequest
+ * @return CreateUserCloudAccessResponse
+ */
+CreateUserCloudAccessResponse Client::createUserCloudAccess(const CreateUserCloudAccessRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createUserCloudAccessWithOptions(request, runtime);
+}
+
+/**
  * @summary Defines the scope of monitoring data to export and returns a cursor value for the initial call to the BatchExport operation.
  *
  * @description ### Before you begin
@@ -1932,7 +1998,7 @@ DeleteExporterOutputResponse Client::deleteExporterOutput(const DeleteExporterOu
 /**
  * @deprecated OpenAPI DeleteExporterRule is deprecated
  *
- * @summary Invokes the DeleteExporterRule API operation to delete export rules.
+ * @summary Invokes the DeleteExporterRule operation to delete data export rules.
  *
  * @param request DeleteExporterRuleRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1965,7 +2031,7 @@ DeleteExporterRuleResponse Client::deleteExporterRuleWithOptions(const DeleteExp
 /**
  * @deprecated OpenAPI DeleteExporterRule is deprecated
  *
- * @summary Invokes the DeleteExporterRule API operation to delete export rules.
+ * @summary Invokes the DeleteExporterRule operation to delete data export rules.
  *
  * @param request DeleteExporterRuleRequest
  * @return DeleteExporterRuleResponse
@@ -2734,6 +2800,48 @@ DeleteMonitoringAgentProcessResponse Client::deleteMonitoringAgentProcess(const 
 }
 
 /**
+ * @summary Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+ *
+ * @param request DeleteResourceReportTaskRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteResourceReportTaskResponse
+ */
+DeleteResourceReportTaskResponse Client::deleteResourceReportTaskWithOptions(const DeleteResourceReportTaskRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasReportTaskUuid()) {
+    query["ReportTaskUuid"] = request.getReportTaskUuid();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteResourceReportTask"},
+    {"version" , "2019-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteResourceReportTaskResponse>();
+}
+
+/**
+ * @summary Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+ *
+ * @param request DeleteResourceReportTaskRequest
+ * @return DeleteResourceReportTaskResponse
+ */
+DeleteResourceReportTaskResponse Client::deleteResourceReportTask(const DeleteResourceReportTaskRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteResourceReportTaskWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes site monitoring tasks.
  *
  * @description This operation manages existing site monitoring tasks. Call [DescribeSiteMonitorList](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describesitemonitorlist) to query the tasks within the target account and obtain the `TaskId`. If no tasks exist, use CreateSiteMonitor to create one. Before creating a task, call [DescribeMonitorResourceQuotaAttribute](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitorresourcequotaattribute) to verify the quota and usage of `ResourceQuota.SiteMonitorTask` and the `SuitInfo` plan information. If the available quota is insufficient, adjust the plan or quota first.
@@ -2781,6 +2889,48 @@ DeleteSiteMonitorsResponse Client::deleteSiteMonitorsWithOptions(const DeleteSit
 DeleteSiteMonitorsResponse Client::deleteSiteMonitors(const DeleteSiteMonitorsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteSiteMonitorsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.
+ *
+ * @param request DeleteUserCloudAccessRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteUserCloudAccessResponse
+ */
+DeleteUserCloudAccessResponse Client::deleteUserCloudAccessWithOptions(const DeleteUserCloudAccessRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasCloudAccessId()) {
+    query["CloudAccessId"] = request.getCloudAccessId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteUserCloudAccess"},
+    {"version" , "2019-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteUserCloudAccessResponse>();
+}
+
+/**
+ * @summary Deletes a registered third-party cloud access configuration in CloudMonitor. The deletion fails if the configuration is still referenced by data access tasks of other cloud providers.
+ *
+ * @param request DeleteUserCloudAccessRequest
+ * @return DeleteUserCloudAccessResponse
+ */
+DeleteUserCloudAccessResponse Client::deleteUserCloudAccess(const DeleteUserCloudAccessRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteUserCloudAccessWithOptions(request, runtime);
 }
 
 /**
@@ -6323,6 +6473,64 @@ DescribeSiteMonitorDataResponse Client::describeSiteMonitorData(const DescribeSi
 }
 
 /**
+ * @summary Retrieves the packet capture data generated during the execution of a site monitoring task.
+ *
+ * @param request DescribeSiteMonitorExecutionPackageRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeSiteMonitorExecutionPackageResponse
+ */
+DescribeSiteMonitorExecutionPackageResponse Client::describeSiteMonitorExecutionPackageWithOptions(const DescribeSiteMonitorExecutionPackageRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEndTime()) {
+    query["EndTime"] = request.getEndTime();
+  }
+
+  if (!!request.hasProbeIp()) {
+    query["ProbeIp"] = request.getProbeIp();
+  }
+
+  if (!!request.hasStartTime()) {
+    query["StartTime"] = request.getStartTime();
+  }
+
+  if (!!request.hasTaskId()) {
+    query["TaskId"] = request.getTaskId();
+  }
+
+  if (!!request.hasTransactionId()) {
+    query["TransactionId"] = request.getTransactionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeSiteMonitorExecutionPackage"},
+    {"version" , "2019-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeSiteMonitorExecutionPackageResponse>();
+}
+
+/**
+ * @summary Retrieves the packet capture data generated during the execution of a site monitoring task.
+ *
+ * @param request DescribeSiteMonitorExecutionPackageRequest
+ * @return DescribeSiteMonitorExecutionPackageResponse
+ */
+DescribeSiteMonitorExecutionPackageResponse Client::describeSiteMonitorExecutionPackage(const DescribeSiteMonitorExecutionPackageRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeSiteMonitorExecutionPackageWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the details of all carrier detection points by calling the DescribeSiteMonitorISPCityList operation.
  *
  * @description This topic provides an example of how to query the details about the detection points of the carrier “Unicom” in the city of “Guiyang”.
@@ -7627,6 +7835,52 @@ EnableSiteMonitorsResponse Client::enableSiteMonitors(const EnableSiteMonitorsRe
 }
 
 /**
+ * @summary 获取拨测使用的文件的上传URL
+ *
+ * @param request GetSyntheticFileUploadURLRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetSyntheticFileUploadURLResponse
+ */
+GetSyntheticFileUploadURLResponse Client::getSyntheticFileUploadURLWithOptions(const GetSyntheticFileUploadURLRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasFileName()) {
+    query["FileName"] = request.getFileName();
+  }
+
+  if (!!request.hasFileType()) {
+    query["FileType"] = request.getFileType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetSyntheticFileUploadURL"},
+    {"version" , "2019-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetSyntheticFileUploadURLResponse>();
+}
+
+/**
+ * @summary 获取拨测使用的文件的上传URL
+ *
+ * @param request GetSyntheticFileUploadURLRequest
+ * @return GetSyntheticFileUploadURLResponse
+ */
+GetSyntheticFileUploadURLResponse Client::getSyntheticFileUploadURL(const GetSyntheticFileUploadURLRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getSyntheticFileUploadURLWithOptions(request, runtime);
+}
+
+/**
  * @summary Installs the CloudMonitor agent on a specified Alibaba Cloud host.
  *
  * @description ## Before you begin
@@ -8379,6 +8633,45 @@ ModifySiteMonitorResponse Client::modifySiteMonitor(const ModifySiteMonitorReque
 }
 
 /**
+ * @deprecated OpenAPI OpenCmsService is deprecated
+ *
+ * @summary Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.
+ *
+ * @param request OpenCmsServiceRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return OpenCmsServiceResponse
+ */
+OpenCmsServiceResponse Client::openCmsServiceWithOptions(const OpenCmsServiceRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  OpenApiRequest req = OpenApiRequest();
+  Params params = Params(json({
+    {"action" , "OpenCmsService"},
+    {"version" , "2019-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<OpenCmsServiceResponse>();
+}
+
+/**
+ * @deprecated OpenAPI OpenCmsService is deprecated
+ *
+ * @summary Activates the pay-as-you-go CloudMonitor service and returns the order ID upon successful activation.
+ *
+ * @param request OpenCmsServiceRequest
+ * @return OpenCmsServiceResponse
+ */
+OpenCmsServiceResponse Client::openCmsService(const OpenCmsServiceRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return openCmsServiceWithOptions(request, runtime);
+}
+
+/**
  * @summary Creates or modifies an alert contact.
  *
  * @param request PutContactRequest
@@ -8917,7 +9210,7 @@ PutEventRuleTargetsResponse Client::putEventRuleTargets(const PutEventRuleTarget
  *
  * @summary Creates or modifies a monitoring data export configuration.
  *
- * @description > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
+ * @description > Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.
  *
  * @param request PutExporterOutputRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -8964,7 +9257,7 @@ PutExporterOutputResponse Client::putExporterOutputWithOptions(const PutExporter
  *
  * @summary Creates or modifies a monitoring data export configuration.
  *
- * @description > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
+ * @description > Currently, only Simple Log Service (SLS) is supported. More services will be supported for export in the future.
  *
  * @param request PutExporterOutputRequest
  * @return PutExporterOutputResponse
@@ -9732,6 +10025,52 @@ RemoveTagsResponse Client::removeTagsWithOptions(const RemoveTagsRequest &reques
 RemoveTagsResponse Client::removeTags(const RemoveTagsRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return removeTagsWithOptions(request, runtime);
+}
+
+/**
+ * @summary Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+ *
+ * @param request ReportSyntheticFileUploadedRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ReportSyntheticFileUploadedResponse
+ */
+ReportSyntheticFileUploadedResponse Client::reportSyntheticFileUploadedWithOptions(const ReportSyntheticFileUploadedRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasFileName()) {
+    query["FileName"] = request.getFileName();
+  }
+
+  if (!!request.hasFileType()) {
+    query["FileType"] = request.getFileType();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ReportSyntheticFileUploaded"},
+    {"version" , "2019-01-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ReportSyntheticFileUploadedResponse>();
+}
+
+/**
+ * @summary Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+ *
+ * @param request ReportSyntheticFileUploadedRequest
+ * @return ReportSyntheticFileUploadedResponse
+ */
+ReportSyntheticFileUploadedResponse Client::reportSyntheticFileUploaded(const ReportSyntheticFileUploadedRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return reportSyntheticFileUploadedWithOptions(request, runtime);
 }
 
 /**
