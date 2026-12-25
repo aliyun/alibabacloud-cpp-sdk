@@ -57,12 +57,11 @@ namespace Models
 
 
   protected:
-    // The response code.
-    // 
-    // *   The value OK indicates that the request was successful.
-    // *   Other values indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+    // The status code of the request.
+    // * A value of OK indicates that the request is successful.
+    // * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
     shared_ptr<string> code_ {};
-    // The returned message.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

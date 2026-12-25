@@ -374,7 +374,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> orderChannels_ {};
-    // The order number in the caller\\"s system.
+    // The order number in the caller\"s system.
     shared_ptr<string> outerOrderCode_ {};
     // The estimated weight, in grams.
     // 

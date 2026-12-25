@@ -134,14 +134,14 @@ namespace Models
 
 
   protected:
-    // The response code.
+    // The status code.
     // 
-    // *   The value OK indicates that the request was successful.
-    // *   Other status codes indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+    // - A value of OK indicates that the request succeeded.
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
     shared_ptr<string> code_ {};
-    // The returned data.
+    // The response data.
     shared_ptr<CancelPickUpWaybillResponseBody::Data> data_ {};
-    // The returned message.
+    // The status code description.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

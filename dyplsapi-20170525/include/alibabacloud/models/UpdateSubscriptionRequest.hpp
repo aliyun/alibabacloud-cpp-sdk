@@ -17,7 +17,9 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ASRStatus, ASRStatus_);
       DARABONBA_PTR_TO_JSON(CallDisplayType, callDisplayType_);
       DARABONBA_PTR_TO_JSON(CallRestrict, callRestrict_);
+      DARABONBA_PTR_TO_JSON(CallTimeout, callTimeout_);
       DARABONBA_PTR_TO_JSON(Expiration, expiration_);
+      DARABONBA_PTR_TO_JSON(Extend, extend_);
       DARABONBA_PTR_TO_JSON(GroupId, groupId_);
       DARABONBA_PTR_TO_JSON(IsRecordingEnabled, isRecordingEnabled_);
       DARABONBA_PTR_TO_JSON(OperateType, operateType_);
@@ -38,7 +40,9 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ASRStatus, ASRStatus_);
       DARABONBA_PTR_FROM_JSON(CallDisplayType, callDisplayType_);
       DARABONBA_PTR_FROM_JSON(CallRestrict, callRestrict_);
+      DARABONBA_PTR_FROM_JSON(CallTimeout, callTimeout_);
       DARABONBA_PTR_FROM_JSON(Expiration, expiration_);
+      DARABONBA_PTR_FROM_JSON(Extend, extend_);
       DARABONBA_PTR_FROM_JSON(GroupId, groupId_);
       DARABONBA_PTR_FROM_JSON(IsRecordingEnabled, isRecordingEnabled_);
       DARABONBA_PTR_FROM_JSON(OperateType, operateType_);
@@ -66,10 +70,10 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->ASRModelId_ == nullptr
-        && this->ASRStatus_ == nullptr && this->callDisplayType_ == nullptr && this->callRestrict_ == nullptr && this->expiration_ == nullptr && this->groupId_ == nullptr
-        && this->isRecordingEnabled_ == nullptr && this->operateType_ == nullptr && this->outId_ == nullptr && this->ownerId_ == nullptr && this->phoneNoA_ == nullptr
-        && this->phoneNoB_ == nullptr && this->phoneNoX_ == nullptr && this->poolKey_ == nullptr && this->productType_ == nullptr && this->resourceOwnerAccount_ == nullptr
-        && this->resourceOwnerId_ == nullptr && this->ringConfig_ == nullptr && this->subsId_ == nullptr; };
+        && this->ASRStatus_ == nullptr && this->callDisplayType_ == nullptr && this->callRestrict_ == nullptr && this->callTimeout_ == nullptr && this->expiration_ == nullptr
+        && this->extend_ == nullptr && this->groupId_ == nullptr && this->isRecordingEnabled_ == nullptr && this->operateType_ == nullptr && this->outId_ == nullptr
+        && this->ownerId_ == nullptr && this->phoneNoA_ == nullptr && this->phoneNoB_ == nullptr && this->phoneNoX_ == nullptr && this->poolKey_ == nullptr
+        && this->productType_ == nullptr && this->resourceOwnerAccount_ == nullptr && this->resourceOwnerId_ == nullptr && this->ringConfig_ == nullptr && this->subsId_ == nullptr; };
     // ASRModelId Field Functions 
     bool hasASRModelId() const { return this->ASRModelId_ != nullptr;};
     void deleteASRModelId() { this->ASRModelId_ = nullptr;};
@@ -98,11 +102,25 @@ namespace Models
     inline UpdateSubscriptionRequest& setCallRestrict(string callRestrict) { DARABONBA_PTR_SET_VALUE(callRestrict_, callRestrict) };
 
 
+    // callTimeout Field Functions 
+    bool hasCallTimeout() const { return this->callTimeout_ != nullptr;};
+    void deleteCallTimeout() { this->callTimeout_ = nullptr;};
+    inline int32_t getCallTimeout() const { DARABONBA_PTR_GET_DEFAULT(callTimeout_, 0) };
+    inline UpdateSubscriptionRequest& setCallTimeout(int32_t callTimeout) { DARABONBA_PTR_SET_VALUE(callTimeout_, callTimeout) };
+
+
     // expiration Field Functions 
     bool hasExpiration() const { return this->expiration_ != nullptr;};
     void deleteExpiration() { this->expiration_ = nullptr;};
     inline string getExpiration() const { DARABONBA_PTR_GET_DEFAULT(expiration_, "") };
     inline UpdateSubscriptionRequest& setExpiration(string expiration) { DARABONBA_PTR_SET_VALUE(expiration_, expiration) };
+
+
+    // extend Field Functions 
+    bool hasExtend() const { return this->extend_ != nullptr;};
+    void deleteExtend() { this->extend_ = nullptr;};
+    inline string getExtend() const { DARABONBA_PTR_GET_DEFAULT(extend_, "") };
+    inline UpdateSubscriptionRequest& setExtend(string extend) { DARABONBA_PTR_SET_VALUE(extend_, extend) };
 
 
     // groupId Field Functions 
@@ -223,6 +241,7 @@ namespace Models
     // 
     // >  This parameter is required when **OperateType** is set to **updateCallRestrict**.
     shared_ptr<string> callRestrict_ {};
+    shared_ptr<int32_t> callTimeout_ {};
     // Re-sets the expiration time of the phone number binding.
     // 
     // > 
@@ -231,6 +250,7 @@ namespace Models
     // 
     // *   The expiration time must be more than 1 minute later than the time when you call this API operation.
     shared_ptr<string> expiration_ {};
+    shared_ptr<string> extend_ {};
     // The ID of number group G in the phone number binding.
     // 
     // >  This parameter is required when **OperateType** is set to **updateAxgGroup**.

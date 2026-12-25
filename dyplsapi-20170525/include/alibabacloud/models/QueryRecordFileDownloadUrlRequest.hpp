@@ -94,29 +94,38 @@ namespace Models
 
 
   protected:
-    // The ID of the call record. Log on to the [Phone Number Protection console](https://dypls.console.aliyun.com/dypls.htm#/account) and view **Call Record ID** on the **Call Record Query** page.
+    // The call record ID, which is used to identify a call record.
+    // 
+    // You can obtain the call record ID by using one of the following methods:
+    // - Query call records on the [Call Record Query](https://dyplsnext.console.aliyun.com/call) page in the console to obtain the **call record ID**.
+    // - View the **call_id** field in the **Recording Status Report** receipt message.
     // 
     // This parameter is required.
     shared_ptr<string> callId_ {};
-    // The call initiation time in the call record. Log on to the [Phone Number Protection console](https://dypls.console.aliyun.com/dypls.htm#/account). View **Call Initiated At** on the **Call Record Query** page, or view the call_time field in the Call Detail Record (CDR) receipt.
+    // The call start time in the call record.
+    // 
+    // You can obtain the call start time by using one of the following methods:
+    // 
+    // - Query call records on the [Call Record Query](https://dyplsnext.console.aliyun.com/call) page in the console to obtain the **call start** time in the **Call Time** column.
+    // - View the **call_time** field in the **Recording Status Report** receipt message.
+    // 
+    // > **CallTime** does not support parameters in the timestamp format.
     shared_ptr<string> callTime_ {};
     shared_ptr<int64_t> ownerId_ {};
-    // The key of the phone number pool. Log on to the [Phone Number Protection console](https://dypls.console.aliyun.com/dypls.htm#/account) and view the key of the phone number pool on the **Number Pool Management** page.
+    // The number pool key.
     // 
-    // >  This parameter is required when **ProductType** is left empty.
+    // You can obtain the **number pool key** on the [Number Pool Management](https://dyplsnext.console.aliyun.com/number-pool) page in the Phone Number Privacy Protection console.
+    // 
+    // > Required when **ProductType** is empty.
     shared_ptr<string> poolKey_ {};
     // The product type. Valid values:
+    // - **AXB_170**
+    // - **AXN_170**
+    // - **AXN_95**
+    // - **AXN_EXTENSION_REUSE**
     // 
-    // *   **AXB_170**.
-    // *   **AXN_170**.
-    // *   **AXN_95**.
-    // *   **AXN_EXTENSION_REUSE**
-    // 
-    // > 
-    // 
-    // *   This parameter is applicable to the original key accounts of Alibaba Cloud. This parameter can be ignored for Alibaba Cloud users.
-    // 
-    // *   This parameter is required when **PoolKey** is left empty.
+    // > - This parameter applies to former Alidayu customers and can be ignored by Alibaba Cloud users.
+    // > - Required when **PoolKey** is empty.
     shared_ptr<string> productType_ {};
     shared_ptr<string> resourceOwnerAccount_ {};
     shared_ptr<int64_t> resourceOwnerId_ {};

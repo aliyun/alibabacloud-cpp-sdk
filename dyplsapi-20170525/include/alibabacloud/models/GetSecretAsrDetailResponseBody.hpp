@@ -153,19 +153,19 @@ namespace Models
 
 
       protected:
-        // The start time offset of the sentence. Unit: milliseconds.
+        // The start time offset of the sentence, in milliseconds.
         shared_ptr<int64_t> beginTime_ {};
         // The ID of the audio track to which the sentence belongs.
         shared_ptr<int32_t> channelId_ {};
-        // The emotion value. Value range: 1 to 10. The higher the value, the stronger the emotion.
+        // The emotion energy value. Valid values: **1 to 10**. A larger value indicates a stronger emotion.
         shared_ptr<string> emotionValue_ {};
-        // The end time offset of the sentence. Unit: milliseconds.
+        // The end time offset of the sentence, in milliseconds.
         shared_ptr<int64_t> endTime_ {};
-        // The silence duration between the current sentence and the previous sentence. Unit: seconds.
+        // The silence duration between the current sentence and the previous sentence, in seconds.
         shared_ptr<int64_t> silenceDuration_ {};
-        // The average speech rate of the sentence. Unit: number of words per minute.
+        // The average speech rate of the sentence, in words per minute.
         shared_ptr<int32_t> speechRate_ {};
-        // The recognition result of the sentence.
+        // The recognized text of the sentence.
         shared_ptr<string> text_ {};
       };
 
@@ -231,19 +231,19 @@ namespace Models
 
 
     protected:
-      // The total duration of the audio file that was recognized. Unit: milliseconds.
+      // The total duration of the recognized audio file, in milliseconds.
       shared_ptr<int64_t> bizDuration_ {};
-      // The ID of the business process.
+      // The ID of the business flow.
       shared_ptr<string> businessId_ {};
       // The business keyword.
       shared_ptr<string> businessKey_ {};
-      // The status code. The status code 21050000 indicates that the request was successful.
+      // The status code. A value of 21050000 indicates that the request is successful.
       shared_ptr<string> code_ {};
       // The description.
       shared_ptr<string> msg_ {};
       // The request ID.
       shared_ptr<string> requestId_ {};
-      // The ASR result.
+      // The ASR recognition results.
       shared_ptr<vector<Data::Sentences>> sentences_ {};
       // The type.
       shared_ptr<string> type_ {};
@@ -282,11 +282,11 @@ namespace Models
 
 
   protected:
-    // The response code.
+    // The error code.
     shared_ptr<string> code_ {};
     // The ASR details.
     shared_ptr<GetSecretAsrDetailResponseBody::Data> data_ {};
-    // The returned message.
+    // The description of the error code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};

@@ -84,11 +84,23 @@ namespace Models
 
 
   protected:
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
+    // The status code of the request.
+    // * A value of OK indicates that the request is successful.
+    // * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
     shared_ptr<string> code_ {};
+    // The ID of the migration record.
     shared_ptr<int64_t> data_ {};
+    // The returned message.
     shared_ptr<string> message_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful. Valid values:
+    // 
+    // - true: Successful.
+    // 
+    // - false: Failed.
     shared_ptr<bool> success_ {};
   };
 

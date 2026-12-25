@@ -75,11 +75,11 @@ namespace Models
 
 
   protected:
-    // The cancellation reason.
+    // The reason for cancellation.
     // 
     // This parameter is required.
     shared_ptr<string> cancelDesc_ {};
-    // The ID of the external order.
+    // The external order ID.
     // 
     // This parameter is required.
     shared_ptr<string> outerOrderCode_ {};

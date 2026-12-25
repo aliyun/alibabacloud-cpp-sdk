@@ -73,13 +73,13 @@ namespace Models
 
 
     protected:
-      // The download URL of the recorded call.
+      // The download URL of the call recording.
       // 
-      // >  The download URL of the recorded call is valid for 30 days.
+      // > The URL is valid for 30 days.
       shared_ptr<string> phonePublicUrl_ {};
-      // The download URL of the recorded ringing tone.
+      // The download URL of the ringback tone recording.
       // 
-      // >  The download URL of the recorded ringing tone is valid for 30 days.
+      // > The URL is valid for 30 days.
       shared_ptr<string> ringPublicUrl_ {};
     };
 
@@ -116,16 +116,16 @@ namespace Models
 
 
   protected:
-    // The response code.
+    // The status code of the request.
     // 
-    // *   The value OK indicates that the request was successful.
-    // *   Other status codes indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+    // - A value of OK indicates that the request is successful.
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
     shared_ptr<string> code_ {};
-    // The download URLs of the recording files.
+    // The download URL of the recording file.
     shared_ptr<GetTotalPublicUrlResponseBody::Data> data_ {};
-    // The returned message.
+    // The description of the status code.
     shared_ptr<string> message_ {};
-    // The request ID.
+    // The ID of the request.
     shared_ptr<string> requestId_ {};
   };
 

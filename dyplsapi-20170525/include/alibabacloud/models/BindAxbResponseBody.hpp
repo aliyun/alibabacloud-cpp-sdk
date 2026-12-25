@@ -82,13 +82,13 @@ namespace Models
 
 
     protected:
-      // The extension of the phone number.
-      // 
-      // >  The BindAxb operation does not involve an extension. Ignore this parameter.
+      // This parameter is not applicable to the BindAxb operation. Ignore this response parameter.
       shared_ptr<string> extension_ {};
-      // The private number, that is, phone number X.
+      // The purchased private number, which is Number X.
       shared_ptr<string> secretNo_ {};
-      // The binding ID.
+      // The number binding ID.
+      // 
+      // > You can use the returned **number binding ID** to call the [QuerySubscriptionDetail](https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-querysubscriptiondetail) operation to query the details of the number binding.
       shared_ptr<string> subsId_ {};
     };
 
@@ -125,16 +125,16 @@ namespace Models
 
 
   protected:
-    // The response code.
+    // The request status code.
     // 
-    // *   The value OK indicates that the request was successful.
-    // *   Other status codes indicate that the request failed. For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+    // - A value of OK indicates that the request is successful.
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
     shared_ptr<string> code_ {};
-    // The returned message.
+    // The description of the status code.
     shared_ptr<string> message_ {};
     // The request ID.
     shared_ptr<string> requestId_ {};
-    // The information returned after the phone numbers were bound.
+    // The struct returned after the number is successfully bound.
     shared_ptr<BindAxbResponseBody::SecretBindDTO> secretBindDTO_ {};
   };
 

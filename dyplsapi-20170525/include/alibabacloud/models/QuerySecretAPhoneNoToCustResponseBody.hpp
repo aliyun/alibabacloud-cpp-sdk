@@ -135,7 +135,7 @@ namespace Models
       shared_ptr<string> noType_ {};
       // A number.
       shared_ptr<string> phoneNoA_ {};
-      // Remarks (user\\"s own business notes).
+      // Remarks (user\"s own business notes).
       shared_ptr<string> remark_ {};
       // The reason for review failure.
       shared_ptr<string> reportResult_ {};

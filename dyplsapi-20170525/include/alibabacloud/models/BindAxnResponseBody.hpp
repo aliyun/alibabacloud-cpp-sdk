@@ -86,7 +86,7 @@ namespace Models
       // 
       // > The BindAxn operation does not involve extension numbers. Ignore this parameter.
       shared_ptr<string> extension_ {};
-      // The privacy number, which is Number X.
+      // The private number, which is Number X.
       shared_ptr<string> secretNo_ {};
       // The ID of the binding relationship.
       shared_ptr<string> subsId_ {};
@@ -125,9 +125,9 @@ namespace Models
 
 
   protected:
-    // The status code of the request.
-    // * A value of OK indicates that the request is successful.
-    // * For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
+    // The request status code. Valid values:
+    // * OK: The request is successful.
+    // * Other error codes: For more information, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
     shared_ptr<string> code_ {};
     // The description of the status code.
     shared_ptr<string> message_ {};

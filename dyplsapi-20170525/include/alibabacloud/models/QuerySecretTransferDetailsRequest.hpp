@@ -57,9 +57,11 @@ namespace Models
 
 
   protected:
+    // The current page number.
     shared_ptr<int64_t> pageNo_ {};
+    // The number of entries per page.
     shared_ptr<int64_t> pageSize_ {};
-    // 迁移记录的id
+    // The ID of the migration record.
     // 
     // This parameter is required.
     shared_ptr<int64_t> recordId_ {};

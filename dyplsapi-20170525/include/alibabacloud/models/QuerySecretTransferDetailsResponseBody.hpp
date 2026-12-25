@@ -158,13 +158,23 @@ namespace Models
 
 
       protected:
+        // The city.
         shared_ptr<string> city_ {};
+        // The reason for the failure.
         shared_ptr<string> failReason_ {};
+        // The creation time of the number migration record.
         shared_ptr<string> gmtCreate_ {};
+        // The last modification time of the number migration record.
         shared_ptr<string> gmtModified_ {};
+        // id
         shared_ptr<int64_t> id_ {};
+        // The ID of the migration record.
         shared_ptr<int64_t> recordId_ {};
+        // The privacy number.
         shared_ptr<string> secretNo_ {};
+        // The status of the number migration. Valid values:
+        // - **0**: The migration failed.
+        // - **1**: The migration succeeded.
         shared_ptr<int64_t> status_ {};
       };
 
@@ -201,9 +211,13 @@ namespace Models
 
 
     protected:
+      // The key-value pairs of each data item.
       shared_ptr<vector<Data::List>> list_ {};
+      // The current page number.
       shared_ptr<int64_t> pageNo_ {};
+      // The number of entries per page.
       shared_ptr<int64_t> pageSize_ {};
+      // The total number of entries.
       shared_ptr<int64_t> total_ {};
     };
 
@@ -254,11 +268,24 @@ namespace Models
 
 
   protected:
+    // The details of the access denial.
     shared_ptr<string> accessDeniedDetail_ {};
+    // The status code of the request.
+    // 
+    // - A value of OK indicates that the request is successful.
+    // - For other error codes, see [Error codes](https://help.aliyun.com/document_detail/109196.html).
     shared_ptr<string> code_ {};
+    // The struct returned after a successful query.
     shared_ptr<QuerySecretTransferDetailsResponseBody::Data> data_ {};
+    // The message returned in the response.
     shared_ptr<string> message_ {};
+    // The request ID.
     shared_ptr<string> requestId_ {};
+    // Indicates whether the request is successful. Valid values:
+    // 
+    // - true: The request is successful. 
+    // 
+    // - false: The request fails.
     shared_ptr<bool> success_ {};
   };
 
