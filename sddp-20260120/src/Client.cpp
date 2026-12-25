@@ -524,6 +524,120 @@ DeleteDataMaskingRuleResponse Client::deleteDataMaskingRule(const DeleteDataMask
 }
 
 /**
+ * @summary Asynchronously detects an OSS object by using a specified detection template, or queries the task status, rule hits, and sensitive data samples by using a result ID.
+ *
+ * @description ### Submit a detection task
+ * Call DetectOssObject in the region where the bucket is located. Pass BucketRegionId, BucketName, ObjectKey, and TemplateId, and omit ResultId. Save the returned ResultId for subsequent queries. Omitting ResultId each time submits a new task.
+ * The following example uses template 10 to detect a CSV file. Replace the template ID and object information in the example with actual values.
+ * ```text
+ * BucketRegionId=cn-zhangjiakou
+ * BucketName=example-bucket
+ * ObjectKey=examples/devices.csv
+ * TemplateId=10
+ * ```
+ * ### Query detection results
+ * Use the account that submitted the task to call DetectOssObject again in the same region. Keep BucketRegionId, BucketName, and ObjectKey unchanged, and pass the ResultId returned during submission. You can omit TemplateId at this time.
+ * The following is an example of query parameters. Replace ResultId with the value returned during submission.
+ * ```text
+ * BucketRegionId=cn-zhangjiakou
+ * BucketName=example-bucket
+ * ObjectKey=examples/devices.csv
+ * ResultId=832bce4f-2bb5-40cb-9777-b4502ac955af
+ * ```
+ * - PROCESSING indicates that detection is in progress. Use the same ResultId to query again later.
+ * - SUCCESS indicates that detection is complete. Read Result.IsSensitive to determine whether sensitive data is matched.
+ * - FAILED indicates that detection failed. Troubleshoot the issue based on ErrorMessage.
+ * The task status cache is retained for 24 hours. Query it promptly. If scan_not_found is returned, verify the account, region, bucket, object name, and ResultId. You must resubmit the task after the task record expires.
+ * ### Interpret matched results
+ * For example, if one rule in a file is matched 100 times and the API returns 10 samples, RuleCount is 1, Count for the rule is 100, and SensitiveCount is 10.
+ * Data in SensitiveData may contain the original sensitive text. Restrict access permissions and avoid writing samples directly to logs.
+ *
+ * @param request DetectOssObjectRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DetectOssObjectResponse
+ */
+DetectOssObjectResponse Client::detectOssObjectWithOptions(const DetectOssObjectRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasBucketName()) {
+    query["BucketName"] = request.getBucketName();
+  }
+
+  if (!!request.hasBucketRegionId()) {
+    query["BucketRegionId"] = request.getBucketRegionId();
+  }
+
+  if (!!request.hasLang()) {
+    query["Lang"] = request.getLang();
+  }
+
+  if (!!request.hasObjectKey()) {
+    query["ObjectKey"] = request.getObjectKey();
+  }
+
+  if (!!request.hasResultId()) {
+    query["ResultId"] = request.getResultId();
+  }
+
+  if (!!request.hasTemplateId()) {
+    query["TemplateId"] = request.getTemplateId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DetectOssObject"},
+    {"version" , "2026-01-20"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DetectOssObjectResponse>();
+}
+
+/**
+ * @summary Asynchronously detects an OSS object by using a specified detection template, or queries the task status, rule hits, and sensitive data samples by using a result ID.
+ *
+ * @description ### Submit a detection task
+ * Call DetectOssObject in the region where the bucket is located. Pass BucketRegionId, BucketName, ObjectKey, and TemplateId, and omit ResultId. Save the returned ResultId for subsequent queries. Omitting ResultId each time submits a new task.
+ * The following example uses template 10 to detect a CSV file. Replace the template ID and object information in the example with actual values.
+ * ```text
+ * BucketRegionId=cn-zhangjiakou
+ * BucketName=example-bucket
+ * ObjectKey=examples/devices.csv
+ * TemplateId=10
+ * ```
+ * ### Query detection results
+ * Use the account that submitted the task to call DetectOssObject again in the same region. Keep BucketRegionId, BucketName, and ObjectKey unchanged, and pass the ResultId returned during submission. You can omit TemplateId at this time.
+ * The following is an example of query parameters. Replace ResultId with the value returned during submission.
+ * ```text
+ * BucketRegionId=cn-zhangjiakou
+ * BucketName=example-bucket
+ * ObjectKey=examples/devices.csv
+ * ResultId=832bce4f-2bb5-40cb-9777-b4502ac955af
+ * ```
+ * - PROCESSING indicates that detection is in progress. Use the same ResultId to query again later.
+ * - SUCCESS indicates that detection is complete. Read Result.IsSensitive to determine whether sensitive data is matched.
+ * - FAILED indicates that detection failed. Troubleshoot the issue based on ErrorMessage.
+ * The task status cache is retained for 24 hours. Query it promptly. If scan_not_found is returned, verify the account, region, bucket, object name, and ResultId. You must resubmit the task after the task record expires.
+ * ### Interpret matched results
+ * For example, if one rule in a file is matched 100 times and the API returns 10 samples, RuleCount is 1, Count for the rule is 100, and SensitiveCount is 10.
+ * Data in SensitiveData may contain the original sensitive text. Restrict access permissions and avoid writing samples directly to logs.
+ *
+ * @param request DetectOssObjectRequest
+ * @return DetectOssObjectResponse
+ */
+DetectOssObjectResponse Client::detectOssObject(const DetectOssObjectRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return detectOssObjectWithOptions(request, runtime);
+}
+
+/**
  * @summary Queries the statistics on account permissions for column encryption.
  *
  * @description Queries the permission statistics of database accounts in the current region by product scope. Plaintext accounts correspond to FullAccessCount. Restricted access and decryption-prohibited accounts are counted in RestrictedAccessCount and NoneAccessCount, respectively. The number of accounts without configured permissions can be obtained by subtracting the number of the preceding three types of accounts from TotalCount. This operation does not accept filter conditions such as instances, databases, tables, or columns.

@@ -23,6 +23,9 @@
 #include <alibabacloud/models/DeleteDataMaskingRuleShrinkRequest.hpp>
 #include <alibabacloud/models/DeleteDataMaskingRuleResponseBody.hpp>
 #include <alibabacloud/models/DeleteDataMaskingRuleResponse.hpp>
+#include <alibabacloud/models/DetectOssObjectRequest.hpp>
+#include <alibabacloud/models/DetectOssObjectResponseBody.hpp>
+#include <alibabacloud/models/DetectOssObjectResponse.hpp>
 #include <alibabacloud/models/GetDataMaskingAccountCountRequest.hpp>
 #include <alibabacloud/models/GetDataMaskingAccountCountResponseBody.hpp>
 #include <alibabacloud/models/GetDataMaskingAccountCountResponse.hpp>
