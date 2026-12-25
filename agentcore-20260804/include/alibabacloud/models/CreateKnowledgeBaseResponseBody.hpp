@@ -43,7 +43,9 @@ namespace Models
     class Data : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
+        DARABONBA_PTR_TO_JSON(assetTagsEnabled, assetTagsEnabled_);
         DARABONBA_PTR_TO_JSON(chunkConfiguration, chunkConfiguration_);
+        DARABONBA_PTR_TO_JSON(configurationMode, configurationMode_);
         DARABONBA_PTR_TO_JSON(createdAt, createdAt_);
         DARABONBA_PTR_TO_JSON(description, description_);
         DARABONBA_PTR_TO_JSON(embeddingDimension, embeddingDimension_);
@@ -52,6 +54,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(knowledgeBaseId, knowledgeBaseId_);
         DARABONBA_PTR_TO_JSON(lastError, lastError_);
         DARABONBA_PTR_TO_JSON(metadataSchema, metadataSchema_);
+        DARABONBA_PTR_TO_JSON(multimodal, multimodal_);
         DARABONBA_PTR_TO_JSON(name, name_);
         DARABONBA_PTR_TO_JSON(regionId, regionId_);
         DARABONBA_PTR_TO_JSON(searchConfiguration, searchConfiguration_);
@@ -61,7 +64,9 @@ namespace Models
         DARABONBA_PTR_TO_JSON(workspaceId, workspaceId_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
+        DARABONBA_PTR_FROM_JSON(assetTagsEnabled, assetTagsEnabled_);
         DARABONBA_PTR_FROM_JSON(chunkConfiguration, chunkConfiguration_);
+        DARABONBA_PTR_FROM_JSON(configurationMode, configurationMode_);
         DARABONBA_PTR_FROM_JSON(createdAt, createdAt_);
         DARABONBA_PTR_FROM_JSON(description, description_);
         DARABONBA_PTR_FROM_JSON(embeddingDimension, embeddingDimension_);
@@ -70,6 +75,7 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(knowledgeBaseId, knowledgeBaseId_);
         DARABONBA_PTR_FROM_JSON(lastError, lastError_);
         DARABONBA_PTR_FROM_JSON(metadataSchema, metadataSchema_);
+        DARABONBA_PTR_FROM_JSON(multimodal, multimodal_);
         DARABONBA_PTR_FROM_JSON(name, name_);
         DARABONBA_PTR_FROM_JSON(regionId, regionId_);
         DARABONBA_PTR_FROM_JSON(searchConfiguration, searchConfiguration_);
@@ -175,18 +181,404 @@ namespace Models
       protected:
         // KEYWORD indicates keyword retrieval, VECTOR indicates vector retrieval, and HYBRID indicates hybrid retrieval. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
         shared_ptr<string> mode_ {};
-        // The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.
+        // The rank fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.
         shared_ptr<string> rankAlgorithm_ {};
-        // Specifies whether to enable reranking by default. This parameter applies to all three search modes. The value specified in the request overrides this configuration. If neither is specified, the default value is false.
+        // Specifies whether reranking is enabled by default. This parameter applies to all three search modes. If explicitly specified in the request, the request parameter overrides this configuration. If neither is configured, the default value is false.
         shared_ptr<bool> rerankEnabled_ {};
-        // The reranking model. Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The value specified in the request takes precedence over this configuration. If neither is specified, qwen3-rerank is used.
+        // The reranking model. Supported models include qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request parameter takes precedence over this configuration. If neither is configured, qwen3-rerank is used.
         shared_ptr<string> rerankModel_ {};
         // The k parameter for RRF. The default value is 60. The value must be greater than 0.
         shared_ptr<int32_t> rrfK_ {};
-        // The default number of results to return. A maximum of 100 results can be returned. The value specified in the request takes precedence over the knowledge base configuration. If neither is specified, 10 is used. The actual number of returned results may be less than this value after permission and published version filtering.
+        // The maximum number of results to return. Up to 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is configured, the default value is 10. The actual number of returned results may be less than this value after filtering by permissions and published versions.
         shared_ptr<int32_t> topK_ {};
-        // The vector path weight for WEIGHTED. The default value is 0.7. The keyword path weight is 1 minus this value.
+        // The vector weight for the WEIGHTED algorithm. The default value is 0.7. The keyword weight is calculated by subtracting this value from 1.
         shared_ptr<double> vectorWeight_ {};
+      };
+
+      class Multimodal : public Darabonba::Model {
+      public:
+        friend void to_json(Darabonba::Json& j, const Multimodal& obj) { 
+          DARABONBA_PTR_TO_JSON(assetTypes, assetTypes_);
+          DARABONBA_PTR_TO_JSON(image, image_);
+          DARABONBA_PTR_TO_JSON(text, text_);
+          DARABONBA_PTR_TO_JSON(video, video_);
+        };
+        friend void from_json(const Darabonba::Json& j, Multimodal& obj) { 
+          DARABONBA_PTR_FROM_JSON(assetTypes, assetTypes_);
+          DARABONBA_PTR_FROM_JSON(image, image_);
+          DARABONBA_PTR_FROM_JSON(text, text_);
+          DARABONBA_PTR_FROM_JSON(video, video_);
+        };
+        Multimodal() = default ;
+        Multimodal(const Multimodal &) = default ;
+        Multimodal(Multimodal &&) = default ;
+        Multimodal(const Darabonba::Json & obj) { from_json(obj, *this); };
+        virtual ~Multimodal() = default ;
+        Multimodal& operator=(const Multimodal &) = default ;
+        Multimodal& operator=(Multimodal &&) = default ;
+        virtual void validate() const override {
+        };
+        virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+        virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+        class Video : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Video& obj) { 
+            DARABONBA_PTR_TO_JSON(chunkStrategy, chunkStrategy_);
+            DARABONBA_PTR_TO_JSON(embeddingDimension, embeddingDimension_);
+            DARABONBA_PTR_TO_JSON(embeddingModel, embeddingModel_);
+            DARABONBA_PTR_TO_JSON(segmentSeconds, segmentSeconds_);
+          };
+          friend void from_json(const Darabonba::Json& j, Video& obj) { 
+            DARABONBA_PTR_FROM_JSON(chunkStrategy, chunkStrategy_);
+            DARABONBA_PTR_FROM_JSON(embeddingDimension, embeddingDimension_);
+            DARABONBA_PTR_FROM_JSON(embeddingModel, embeddingModel_);
+            DARABONBA_PTR_FROM_JSON(segmentSeconds, segmentSeconds_);
+          };
+          Video() = default ;
+          Video(const Video &) = default ;
+          Video(Video &&) = default ;
+          Video(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Video() = default ;
+          Video& operator=(const Video &) = default ;
+          Video& operator=(Video &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->chunkStrategy_ == nullptr
+        && this->embeddingDimension_ == nullptr && this->embeddingModel_ == nullptr && this->segmentSeconds_ == nullptr; };
+          // chunkStrategy Field Functions 
+          bool hasChunkStrategy() const { return this->chunkStrategy_ != nullptr;};
+          void deleteChunkStrategy() { this->chunkStrategy_ = nullptr;};
+          inline string getChunkStrategy() const { DARABONBA_PTR_GET_DEFAULT(chunkStrategy_, "") };
+          inline Video& setChunkStrategy(string chunkStrategy) { DARABONBA_PTR_SET_VALUE(chunkStrategy_, chunkStrategy) };
+
+
+          // embeddingDimension Field Functions 
+          bool hasEmbeddingDimension() const { return this->embeddingDimension_ != nullptr;};
+          void deleteEmbeddingDimension() { this->embeddingDimension_ = nullptr;};
+          inline int32_t getEmbeddingDimension() const { DARABONBA_PTR_GET_DEFAULT(embeddingDimension_, 0) };
+          inline Video& setEmbeddingDimension(int32_t embeddingDimension) { DARABONBA_PTR_SET_VALUE(embeddingDimension_, embeddingDimension) };
+
+
+          // embeddingModel Field Functions 
+          bool hasEmbeddingModel() const { return this->embeddingModel_ != nullptr;};
+          void deleteEmbeddingModel() { this->embeddingModel_ = nullptr;};
+          inline string getEmbeddingModel() const { DARABONBA_PTR_GET_DEFAULT(embeddingModel_, "") };
+          inline Video& setEmbeddingModel(string embeddingModel) { DARABONBA_PTR_SET_VALUE(embeddingModel_, embeddingModel) };
+
+
+          // segmentSeconds Field Functions 
+          bool hasSegmentSeconds() const { return this->segmentSeconds_ != nullptr;};
+          void deleteSegmentSeconds() { this->segmentSeconds_ = nullptr;};
+          inline int32_t getSegmentSeconds() const { DARABONBA_PTR_GET_DEFAULT(segmentSeconds_, 0) };
+          inline Video& setSegmentSeconds(int32_t segmentSeconds) { DARABONBA_PTR_SET_VALUE(segmentSeconds_, segmentSeconds) };
+
+
+        protected:
+          // The video chunking strategy. The default value is AUTO, which chunks videos automatically based on content. If FIXED_DURATION is explicitly specified, videos are chunked by a fixed duration, and the last chunk retains the remaining duration.
+          shared_ptr<string> chunkStrategy_ {};
+          // The image embedding dimension. If omitted, the system selects the dimension, and the current default value is 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.
+          shared_ptr<int32_t> embeddingDimension_ {};
+          // The embedding model used for video chunk frames. If omitted, the model is selected based on the region of the knowledge base. Select a model available in the current region.
+          shared_ptr<string> embeddingModel_ {};
+          // The video chunk duration in seconds. Required only when chunkStrategy is set to FIXED_DURATION. Valid values: integers from 1 to 600. Do not pass this parameter when automatic chunking is used.
+          shared_ptr<int32_t> segmentSeconds_ {};
+        };
+
+        class Text : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Text& obj) { 
+            DARABONBA_PTR_TO_JSON(chunkConfiguration, chunkConfiguration_);
+            DARABONBA_PTR_TO_JSON(embeddingDimension, embeddingDimension_);
+            DARABONBA_PTR_TO_JSON(embeddingModel, embeddingModel_);
+          };
+          friend void from_json(const Darabonba::Json& j, Text& obj) { 
+            DARABONBA_PTR_FROM_JSON(chunkConfiguration, chunkConfiguration_);
+            DARABONBA_PTR_FROM_JSON(embeddingDimension, embeddingDimension_);
+            DARABONBA_PTR_FROM_JSON(embeddingModel, embeddingModel_);
+          };
+          Text() = default ;
+          Text(const Text &) = default ;
+          Text(Text &&) = default ;
+          Text(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Text() = default ;
+          Text& operator=(const Text &) = default ;
+          Text& operator=(Text &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          class ChunkConfiguration : public Darabonba::Model {
+          public:
+            friend void to_json(Darabonba::Json& j, const ChunkConfiguration& obj) { 
+              DARABONBA_PTR_TO_JSON(headingLevel, headingLevel_);
+              DARABONBA_PTR_TO_JSON(maxChunkSize, maxChunkSize_);
+              DARABONBA_PTR_TO_JSON(overlapSize, overlapSize_);
+              DARABONBA_PTR_TO_JSON(preprocessRules, preprocessRules_);
+              DARABONBA_PTR_TO_JSON(separator, separator_);
+              DARABONBA_PTR_TO_JSON(strategy, strategy_);
+            };
+            friend void from_json(const Darabonba::Json& j, ChunkConfiguration& obj) { 
+              DARABONBA_PTR_FROM_JSON(headingLevel, headingLevel_);
+              DARABONBA_PTR_FROM_JSON(maxChunkSize, maxChunkSize_);
+              DARABONBA_PTR_FROM_JSON(overlapSize, overlapSize_);
+              DARABONBA_PTR_FROM_JSON(preprocessRules, preprocessRules_);
+              DARABONBA_PTR_FROM_JSON(separator, separator_);
+              DARABONBA_PTR_FROM_JSON(strategy, strategy_);
+            };
+            ChunkConfiguration() = default ;
+            ChunkConfiguration(const ChunkConfiguration &) = default ;
+            ChunkConfiguration(ChunkConfiguration &&) = default ;
+            ChunkConfiguration(const Darabonba::Json & obj) { from_json(obj, *this); };
+            virtual ~ChunkConfiguration() = default ;
+            ChunkConfiguration& operator=(const ChunkConfiguration &) = default ;
+            ChunkConfiguration& operator=(ChunkConfiguration &&) = default ;
+            virtual void validate() const override {
+            };
+            virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+            virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+            class PreprocessRules : public Darabonba::Model {
+            public:
+              friend void to_json(Darabonba::Json& j, const PreprocessRules& obj) { 
+                DARABONBA_PTR_TO_JSON(removeUrlsAndEmails, removeUrlsAndEmails_);
+                DARABONBA_PTR_TO_JSON(replaceConsecutiveWhitespace, replaceConsecutiveWhitespace_);
+              };
+              friend void from_json(const Darabonba::Json& j, PreprocessRules& obj) { 
+                DARABONBA_PTR_FROM_JSON(removeUrlsAndEmails, removeUrlsAndEmails_);
+                DARABONBA_PTR_FROM_JSON(replaceConsecutiveWhitespace, replaceConsecutiveWhitespace_);
+              };
+              PreprocessRules() = default ;
+              PreprocessRules(const PreprocessRules &) = default ;
+              PreprocessRules(PreprocessRules &&) = default ;
+              PreprocessRules(const Darabonba::Json & obj) { from_json(obj, *this); };
+              virtual ~PreprocessRules() = default ;
+              PreprocessRules& operator=(const PreprocessRules &) = default ;
+              PreprocessRules& operator=(PreprocessRules &&) = default ;
+              virtual void validate() const override {
+              };
+              virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+              virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+              virtual bool empty() const override { return this->removeUrlsAndEmails_ == nullptr
+        && this->replaceConsecutiveWhitespace_ == nullptr; };
+              // removeUrlsAndEmails Field Functions 
+              bool hasRemoveUrlsAndEmails() const { return this->removeUrlsAndEmails_ != nullptr;};
+              void deleteRemoveUrlsAndEmails() { this->removeUrlsAndEmails_ = nullptr;};
+              inline bool getRemoveUrlsAndEmails() const { DARABONBA_PTR_GET_DEFAULT(removeUrlsAndEmails_, false) };
+              inline PreprocessRules& setRemoveUrlsAndEmails(bool removeUrlsAndEmails) { DARABONBA_PTR_SET_VALUE(removeUrlsAndEmails_, removeUrlsAndEmails) };
+
+
+              // replaceConsecutiveWhitespace Field Functions 
+              bool hasReplaceConsecutiveWhitespace() const { return this->replaceConsecutiveWhitespace_ != nullptr;};
+              void deleteReplaceConsecutiveWhitespace() { this->replaceConsecutiveWhitespace_ = nullptr;};
+              inline bool getReplaceConsecutiveWhitespace() const { DARABONBA_PTR_GET_DEFAULT(replaceConsecutiveWhitespace_, false) };
+              inline PreprocessRules& setReplaceConsecutiveWhitespace(bool replaceConsecutiveWhitespace) { DARABONBA_PTR_SET_VALUE(replaceConsecutiveWhitespace_, replaceConsecutiveWhitespace) };
+
+
+            protected:
+              // Specifies whether to remove URLs and email addresses during parsing.
+              shared_ptr<bool> removeUrlsAndEmails_ {};
+              // Specifies whether to replace consecutive spaces, line breaks, and tabs with a single space.
+              shared_ptr<bool> replaceConsecutiveWhitespace_ {};
+            };
+
+            virtual bool empty() const override { return this->headingLevel_ == nullptr
+        && this->maxChunkSize_ == nullptr && this->overlapSize_ == nullptr && this->preprocessRules_ == nullptr && this->separator_ == nullptr && this->strategy_ == nullptr; };
+            // headingLevel Field Functions 
+            bool hasHeadingLevel() const { return this->headingLevel_ != nullptr;};
+            void deleteHeadingLevel() { this->headingLevel_ = nullptr;};
+            inline int32_t getHeadingLevel() const { DARABONBA_PTR_GET_DEFAULT(headingLevel_, 0) };
+            inline ChunkConfiguration& setHeadingLevel(int32_t headingLevel) { DARABONBA_PTR_SET_VALUE(headingLevel_, headingLevel) };
+
+
+            // maxChunkSize Field Functions 
+            bool hasMaxChunkSize() const { return this->maxChunkSize_ != nullptr;};
+            void deleteMaxChunkSize() { this->maxChunkSize_ = nullptr;};
+            inline int32_t getMaxChunkSize() const { DARABONBA_PTR_GET_DEFAULT(maxChunkSize_, 0) };
+            inline ChunkConfiguration& setMaxChunkSize(int32_t maxChunkSize) { DARABONBA_PTR_SET_VALUE(maxChunkSize_, maxChunkSize) };
+
+
+            // overlapSize Field Functions 
+            bool hasOverlapSize() const { return this->overlapSize_ != nullptr;};
+            void deleteOverlapSize() { this->overlapSize_ = nullptr;};
+            inline int32_t getOverlapSize() const { DARABONBA_PTR_GET_DEFAULT(overlapSize_, 0) };
+            inline ChunkConfiguration& setOverlapSize(int32_t overlapSize) { DARABONBA_PTR_SET_VALUE(overlapSize_, overlapSize) };
+
+
+            // preprocessRules Field Functions 
+            bool hasPreprocessRules() const { return this->preprocessRules_ != nullptr;};
+            void deletePreprocessRules() { this->preprocessRules_ = nullptr;};
+            inline const ChunkConfiguration::PreprocessRules & getPreprocessRules() const { DARABONBA_PTR_GET_CONST(preprocessRules_, ChunkConfiguration::PreprocessRules) };
+            inline ChunkConfiguration::PreprocessRules getPreprocessRules() { DARABONBA_PTR_GET(preprocessRules_, ChunkConfiguration::PreprocessRules) };
+            inline ChunkConfiguration& setPreprocessRules(const ChunkConfiguration::PreprocessRules & preprocessRules) { DARABONBA_PTR_SET_VALUE(preprocessRules_, preprocessRules) };
+            inline ChunkConfiguration& setPreprocessRules(ChunkConfiguration::PreprocessRules && preprocessRules) { DARABONBA_PTR_SET_RVALUE(preprocessRules_, preprocessRules) };
+
+
+            // separator Field Functions 
+            bool hasSeparator() const { return this->separator_ != nullptr;};
+            void deleteSeparator() { this->separator_ = nullptr;};
+            inline string getSeparator() const { DARABONBA_PTR_GET_DEFAULT(separator_, "") };
+            inline ChunkConfiguration& setSeparator(string separator) { DARABONBA_PTR_SET_VALUE(separator_, separator) };
+
+
+            // strategy Field Functions 
+            bool hasStrategy() const { return this->strategy_ != nullptr;};
+            void deleteStrategy() { this->strategy_ = nullptr;};
+            inline string getStrategy() const { DARABONBA_PTR_GET_DEFAULT(strategy_, "") };
+            inline ChunkConfiguration& setStrategy(string strategy) { DARABONBA_PTR_SET_VALUE(strategy_, strategy) };
+
+
+          protected:
+            // The heading level for chunking. Takes effect only when the strategy is BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as chunk boundaries.
+            shared_ptr<int32_t> headingLevel_ {};
+            // The maximum number of characters per chunk. Valid values: 1 to 6000. Default value: 512.
+            shared_ptr<int32_t> maxChunkSize_ {};
+            // The overlap size. Takes effect only when the strategy is BY_LENGTH. The number of overlapping characters between adjacent chunks. Valid values: greater than or equal to 0 and less than maxChunkSize. Default value: 0.
+            shared_ptr<int32_t> overlapSize_ {};
+            // The text preprocessing rules applied before chunking.
+            shared_ptr<ChunkConfiguration::PreprocessRules> preprocessRules_ {};
+            // The separator. Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. Ignored for other strategies.
+            shared_ptr<string> separator_ {};
+            // The chunking strategy. If omitted, the default value is AUTO, which chunks text automatically based on content. BY_SEPARATOR chunks text based on separators.
+            shared_ptr<string> strategy_ {};
+          };
+
+          virtual bool empty() const override { return this->chunkConfiguration_ == nullptr
+        && this->embeddingDimension_ == nullptr && this->embeddingModel_ == nullptr; };
+          // chunkConfiguration Field Functions 
+          bool hasChunkConfiguration() const { return this->chunkConfiguration_ != nullptr;};
+          void deleteChunkConfiguration() { this->chunkConfiguration_ = nullptr;};
+          inline const Text::ChunkConfiguration & getChunkConfiguration() const { DARABONBA_PTR_GET_CONST(chunkConfiguration_, Text::ChunkConfiguration) };
+          inline Text::ChunkConfiguration getChunkConfiguration() { DARABONBA_PTR_GET(chunkConfiguration_, Text::ChunkConfiguration) };
+          inline Text& setChunkConfiguration(const Text::ChunkConfiguration & chunkConfiguration) { DARABONBA_PTR_SET_VALUE(chunkConfiguration_, chunkConfiguration) };
+          inline Text& setChunkConfiguration(Text::ChunkConfiguration && chunkConfiguration) { DARABONBA_PTR_SET_RVALUE(chunkConfiguration_, chunkConfiguration) };
+
+
+          // embeddingDimension Field Functions 
+          bool hasEmbeddingDimension() const { return this->embeddingDimension_ != nullptr;};
+          void deleteEmbeddingDimension() { this->embeddingDimension_ = nullptr;};
+          inline int32_t getEmbeddingDimension() const { DARABONBA_PTR_GET_DEFAULT(embeddingDimension_, 0) };
+          inline Text& setEmbeddingDimension(int32_t embeddingDimension) { DARABONBA_PTR_SET_VALUE(embeddingDimension_, embeddingDimension) };
+
+
+          // embeddingModel Field Functions 
+          bool hasEmbeddingModel() const { return this->embeddingModel_ != nullptr;};
+          void deleteEmbeddingModel() { this->embeddingModel_ = nullptr;};
+          inline string getEmbeddingModel() const { DARABONBA_PTR_GET_DEFAULT(embeddingModel_, "") };
+          inline Text& setEmbeddingModel(string embeddingModel) { DARABONBA_PTR_SET_VALUE(embeddingModel_, embeddingModel) };
+
+
+        protected:
+          // The text chunking configuration. Automatic chunking is used by default. Modifications apply to newly uploaded or reprocessed documents.
+          shared_ptr<Text::ChunkConfiguration> chunkConfiguration_ {};
+          // The text embedding dimension. The default value is 1024. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This parameter cannot be modified after creation.
+          shared_ptr<int32_t> embeddingDimension_ {};
+          // The text embedding model. Optional in custom mode. If omitted, the default value is text-embedding-v4. Omit this parameter in intelligent mode. This parameter cannot be modified after creation.
+          shared_ptr<string> embeddingModel_ {};
+        };
+
+        class Image : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Image& obj) { 
+            DARABONBA_PTR_TO_JSON(chunkStrategy, chunkStrategy_);
+            DARABONBA_PTR_TO_JSON(embeddingDimension, embeddingDimension_);
+            DARABONBA_PTR_TO_JSON(embeddingModel, embeddingModel_);
+          };
+          friend void from_json(const Darabonba::Json& j, Image& obj) { 
+            DARABONBA_PTR_FROM_JSON(chunkStrategy, chunkStrategy_);
+            DARABONBA_PTR_FROM_JSON(embeddingDimension, embeddingDimension_);
+            DARABONBA_PTR_FROM_JSON(embeddingModel, embeddingModel_);
+          };
+          Image() = default ;
+          Image(const Image &) = default ;
+          Image(Image &&) = default ;
+          Image(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Image() = default ;
+          Image& operator=(const Image &) = default ;
+          Image& operator=(Image &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->chunkStrategy_ == nullptr
+        && this->embeddingDimension_ == nullptr && this->embeddingModel_ == nullptr; };
+          // chunkStrategy Field Functions 
+          bool hasChunkStrategy() const { return this->chunkStrategy_ != nullptr;};
+          void deleteChunkStrategy() { this->chunkStrategy_ = nullptr;};
+          inline string getChunkStrategy() const { DARABONBA_PTR_GET_DEFAULT(chunkStrategy_, "") };
+          inline Image& setChunkStrategy(string chunkStrategy) { DARABONBA_PTR_SET_VALUE(chunkStrategy_, chunkStrategy) };
+
+
+          // embeddingDimension Field Functions 
+          bool hasEmbeddingDimension() const { return this->embeddingDimension_ != nullptr;};
+          void deleteEmbeddingDimension() { this->embeddingDimension_ = nullptr;};
+          inline int32_t getEmbeddingDimension() const { DARABONBA_PTR_GET_DEFAULT(embeddingDimension_, 0) };
+          inline Image& setEmbeddingDimension(int32_t embeddingDimension) { DARABONBA_PTR_SET_VALUE(embeddingDimension_, embeddingDimension) };
+
+
+          // embeddingModel Field Functions 
+          bool hasEmbeddingModel() const { return this->embeddingModel_ != nullptr;};
+          void deleteEmbeddingModel() { this->embeddingModel_ = nullptr;};
+          inline string getEmbeddingModel() const { DARABONBA_PTR_GET_DEFAULT(embeddingModel_, "") };
+          inline Image& setEmbeddingModel(string embeddingModel) { DARABONBA_PTR_SET_VALUE(embeddingModel_, embeddingModel) };
+
+
+        protected:
+          // The image chunking strategy. AUTO allows the system to chunk images automatically. SINGLE_IMAGE creates one chunk per image. The default value is AUTO in intelligent mode and SINGLE_IMAGE in custom mode.
+          shared_ptr<string> chunkStrategy_ {};
+          // The image embedding dimension. If omitted, the system selects the dimension, and the current default value is 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.
+          shared_ptr<int32_t> embeddingDimension_ {};
+          // The embedding model shared by embedded images in documents and standalone images. If omitted, the model is selected based on the region of the knowledge base. Select a model available in the current region.
+          shared_ptr<string> embeddingModel_ {};
+        };
+
+        virtual bool empty() const override { return this->assetTypes_ == nullptr
+        && this->image_ == nullptr && this->text_ == nullptr && this->video_ == nullptr; };
+        // assetTypes Field Functions 
+        bool hasAssetTypes() const { return this->assetTypes_ != nullptr;};
+        void deleteAssetTypes() { this->assetTypes_ = nullptr;};
+        inline const vector<string> & getAssetTypes() const { DARABONBA_PTR_GET_CONST(assetTypes_, vector<string>) };
+        inline vector<string> getAssetTypes() { DARABONBA_PTR_GET(assetTypes_, vector<string>) };
+        inline Multimodal& setAssetTypes(const vector<string> & assetTypes) { DARABONBA_PTR_SET_VALUE(assetTypes_, assetTypes) };
+        inline Multimodal& setAssetTypes(vector<string> && assetTypes) { DARABONBA_PTR_SET_RVALUE(assetTypes_, assetTypes) };
+
+
+        // image Field Functions 
+        bool hasImage() const { return this->image_ != nullptr;};
+        void deleteImage() { this->image_ = nullptr;};
+        inline const Multimodal::Image & getImage() const { DARABONBA_PTR_GET_CONST(image_, Multimodal::Image) };
+        inline Multimodal::Image getImage() { DARABONBA_PTR_GET(image_, Multimodal::Image) };
+        inline Multimodal& setImage(const Multimodal::Image & image) { DARABONBA_PTR_SET_VALUE(image_, image) };
+        inline Multimodal& setImage(Multimodal::Image && image) { DARABONBA_PTR_SET_RVALUE(image_, image) };
+
+
+        // text Field Functions 
+        bool hasText() const { return this->text_ != nullptr;};
+        void deleteText() { this->text_ = nullptr;};
+        inline const Multimodal::Text & getText() const { DARABONBA_PTR_GET_CONST(text_, Multimodal::Text) };
+        inline Multimodal::Text getText() { DARABONBA_PTR_GET(text_, Multimodal::Text) };
+        inline Multimodal& setText(const Multimodal::Text & text) { DARABONBA_PTR_SET_VALUE(text_, text) };
+        inline Multimodal& setText(Multimodal::Text && text) { DARABONBA_PTR_SET_RVALUE(text_, text) };
+
+
+        // video Field Functions 
+        bool hasVideo() const { return this->video_ != nullptr;};
+        void deleteVideo() { this->video_ = nullptr;};
+        inline const Multimodal::Video & getVideo() const { DARABONBA_PTR_GET_CONST(video_, Multimodal::Video) };
+        inline Multimodal::Video getVideo() { DARABONBA_PTR_GET(video_, Multimodal::Video) };
+        inline Multimodal& setVideo(const Multimodal::Video & video) { DARABONBA_PTR_SET_VALUE(video_, video) };
+        inline Multimodal& setVideo(Multimodal::Video && video) { DARABONBA_PTR_SET_RVALUE(video_, video) };
+
+
+      protected:
+        // The allowed file types for upload. If this parameter is omitted or an empty array is passed during creation, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types can be uploaded, and duplicates are not allowed. Pass ["DOCUMENT"] to allow only documents, or ["IMAGE"] to allow only standalone images. If document upload is allowed, omitting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actual allowed upload types.
+        shared_ptr<vector<string>> assetTypes_ {};
+        // Applies to images embedded in documents and standalone images. Omit image when you use the default configurations.
+        shared_ptr<Multimodal::Image> image_ {};
+        // The text embedding model, dimensions, and chunking configuration in custom mode. This parameter can be omitted during creation. This field is not returned in intelligent mode.
+        shared_ptr<Multimodal::Text> text_ {};
+        // Settings can be configured only when VIDEO is allowed to be uploaded. Omit video when you use the default configurations.
+        shared_ptr<Multimodal::Video> video_ {};
       };
 
       class MetadataSchema : public Darabonba::Model {
@@ -245,17 +637,17 @@ namespace Models
 
 
       protected:
-        // The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system control fields.
+        // The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system-controlled fields.
         // 
         // This parameter is required.
         shared_ptr<string> name_ {};
-        // The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend according to this type. Nested objects are not accepted.
+        // The type of the field. Valid values: STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. The string values uploaded and updated are parsed by the backend based on this type. Nested objects are not accepted.
         // 
         // This parameter is required.
         shared_ptr<string> type_ {};
         // The fixed value or system variable name. The following variables are retained: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this operation, and the variable names are retained for EB compatibility.
         shared_ptr<string> value_ {};
-        // The value mode. CONSTANT indicates a constant value. If the value is not empty, the system uses a fixed value. If you do not configure a value, the system assigns it during upload. SYSTEM_VARIABLE indicates a system-generated value that you cannot overwrite. You cannot modify the schema after creation.
+        // CONSTANT indicates a constant value. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by the user. You cannot modify the schema after creation.
         // 
         // This parameter is required.
         shared_ptr<string> valueMode_ {};
@@ -301,7 +693,7 @@ namespace Models
       protected:
         // The stable product error code. Internal task identifiers, stack traces, or storage addresses are not returned.
         shared_ptr<string> code_ {};
-        // The masked error summary that can be displayed to users.
+        // The desensitized error summary that can be displayed to users.
         shared_ptr<string> message_ {};
       };
 
@@ -389,19 +781,19 @@ namespace Models
 
 
       protected:
-        // The version of the verified coverage inventory.
+        // The version of the verified coverage list.
         shared_ptr<string> coverageVersion_ {};
-        // The key status returned by the current key usage probe. Valid values: AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, and DEPENDENCY_UNAVAILABLE. If real-time probing is not performed, the value is PENDING_VERIFICATION.
+        // The detailed status returned by the current key usage probe is AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, or DEPENDENCY_UNAVAILABLE. If no real-time probing is performed, the status is PENDING_VERIFICATION.
         shared_ptr<string> keyStatus_ {};
-        // The masked key ID returned for identification only.
+        // Only the masked key ID used for identification is returned.
         shared_ptr<string> maskedKeyId_ {};
-        // Valid values: NONE: Resource-level KMS encryption is disabled. PLATFORM_MANAGED: Platform-managed encryption is used. CUSTOMER_MANAGED: A customer-managed key is used.
+        // NONE indicates that resource-level KMS encryption is disabled, PLATFORM_MANAGED indicates platform-managed encryption, and CUSTOMER_MANAGED indicates customer-managed keys.
         shared_ptr<string> mode_ {};
         // Specifies whether protected processing is enabled for the resource. The key is still verified before processing.
         shared_ptr<bool> protectedProcessingEnabled_ {};
-        // Specifies whether the published versions of the knowledge base can be queried through existing search endpoints. This is independent of the verification status of the physical encryption for index replicas.
+        // Specifies whether the published version of the knowledge base can be queried through existing search endpoints. This is independent of the verification status of the physical encryption of index replicas.
         shared_ptr<bool> protectedSearchEnabled_ {};
-        // This field is omitted when the mode is NONE. Valid values: UNVERIFIED: Coverage is pending verification. ORIGINALS_ONLY: Only original files are covered. ORIGINALS_AND_PROCESSING: Original files and processed artifacts are covered. OTS_BASE_TABLES_AND_OSS_BUCKET: Default encryption configuration for Tablestore base tables and OSS buckets is applied.
+        // This field is omitted in NONE mode. UNVERIFIED indicates that the coverage is pending verification. ORIGINALS_ONLY indicates original files, ORIGINALS_AND_PROCESSING indicates original files and processed artifacts, and OTS_BASE_TABLES_AND_OSS_BUCKET indicates the default encryption configuration for OTS base tables and OSS buckets.
         shared_ptr<string> scope_ {};
       };
 
@@ -525,26 +917,34 @@ namespace Models
 
 
       protected:
-        // The heading level. This parameter is required when the strategy is BY_HEADING, and the valid values range from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent chunking. This parameter is ignored for other strategies and is verified by the backend according to the strategy.
+        // The heading level. Required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. Ignored for other strategies and validated by the backend based on the strategy.
         shared_ptr<int32_t> headingLevel_ {};
-        // The maximum chunk size. Valid values: 1 to 6000 characters. This uses the character length metric of EB, not the token count. If omitted, the server-side default value is used.
+        // The maximum chunk size. Valid values: 1 to 6000 characters. This follows the character length metric of EB, not the token count. If omitted, the server-side default value is used.
         shared_ptr<int32_t> maxChunkSize_ {};
-        // The overlap size. This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is verified by the backend according to the strategy.
+        // The overlap size. Takes effect only when the strategy is BY_LENGTH. Unit: characters. Default value: 0. Valid values: greater than or equal to 0 and less than the effective maxChunkSize, ensuring the chunk size does not exceed the maximum limit after overlapping. Ignored for other strategies and validated by the backend based on the strategy.
         shared_ptr<int32_t> overlapSize_ {};
-        // The text preprocessing rules before chunking.
+        // The text preprocessing rules applied before chunking.
         shared_ptr<ChunkConfiguration::PreprocessRules> preprocessRules_ {};
-        // The separator. This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole and does not use regular expressions. This parameter is ignored for other strategies.
+        // The separator. Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. Ignored for other strategies.
         shared_ptr<string> separator_ {};
-        // The chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.
+        // The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the current phase.
         // 
         // This parameter is required.
         shared_ptr<string> strategy_ {};
       };
 
-      virtual bool empty() const override { return this->chunkConfiguration_ == nullptr
-        && this->createdAt_ == nullptr && this->description_ == nullptr && this->embeddingDimension_ == nullptr && this->embeddingModel_ == nullptr && this->encryption_ == nullptr
-        && this->knowledgeBaseId_ == nullptr && this->lastError_ == nullptr && this->metadataSchema_ == nullptr && this->name_ == nullptr && this->regionId_ == nullptr
-        && this->searchConfiguration_ == nullptr && this->status_ == nullptr && this->tenantId_ == nullptr && this->updatedAt_ == nullptr && this->workspaceId_ == nullptr; };
+      virtual bool empty() const override { return this->assetTagsEnabled_ == nullptr
+        && this->chunkConfiguration_ == nullptr && this->configurationMode_ == nullptr && this->createdAt_ == nullptr && this->description_ == nullptr && this->embeddingDimension_ == nullptr
+        && this->embeddingModel_ == nullptr && this->encryption_ == nullptr && this->knowledgeBaseId_ == nullptr && this->lastError_ == nullptr && this->metadataSchema_ == nullptr
+        && this->multimodal_ == nullptr && this->name_ == nullptr && this->regionId_ == nullptr && this->searchConfiguration_ == nullptr && this->status_ == nullptr
+        && this->tenantId_ == nullptr && this->updatedAt_ == nullptr && this->workspaceId_ == nullptr; };
+      // assetTagsEnabled Field Functions 
+      bool hasAssetTagsEnabled() const { return this->assetTagsEnabled_ != nullptr;};
+      void deleteAssetTagsEnabled() { this->assetTagsEnabled_ = nullptr;};
+      inline bool getAssetTagsEnabled() const { DARABONBA_PTR_GET_DEFAULT(assetTagsEnabled_, false) };
+      inline Data& setAssetTagsEnabled(bool assetTagsEnabled) { DARABONBA_PTR_SET_VALUE(assetTagsEnabled_, assetTagsEnabled) };
+
+
       // chunkConfiguration Field Functions 
       bool hasChunkConfiguration() const { return this->chunkConfiguration_ != nullptr;};
       void deleteChunkConfiguration() { this->chunkConfiguration_ = nullptr;};
@@ -552,6 +952,13 @@ namespace Models
       inline Data::ChunkConfiguration getChunkConfiguration() { DARABONBA_PTR_GET(chunkConfiguration_, Data::ChunkConfiguration) };
       inline Data& setChunkConfiguration(const Data::ChunkConfiguration & chunkConfiguration) { DARABONBA_PTR_SET_VALUE(chunkConfiguration_, chunkConfiguration) };
       inline Data& setChunkConfiguration(Data::ChunkConfiguration && chunkConfiguration) { DARABONBA_PTR_SET_RVALUE(chunkConfiguration_, chunkConfiguration) };
+
+
+      // configurationMode Field Functions 
+      bool hasConfigurationMode() const { return this->configurationMode_ != nullptr;};
+      void deleteConfigurationMode() { this->configurationMode_ = nullptr;};
+      inline string getConfigurationMode() const { DARABONBA_PTR_GET_DEFAULT(configurationMode_, "") };
+      inline Data& setConfigurationMode(string configurationMode) { DARABONBA_PTR_SET_VALUE(configurationMode_, configurationMode) };
 
 
       // createdAt Field Functions 
@@ -616,6 +1023,15 @@ namespace Models
       inline Data& setMetadataSchema(vector<Data::MetadataSchema> && metadataSchema) { DARABONBA_PTR_SET_RVALUE(metadataSchema_, metadataSchema) };
 
 
+      // multimodal Field Functions 
+      bool hasMultimodal() const { return this->multimodal_ != nullptr;};
+      void deleteMultimodal() { this->multimodal_ = nullptr;};
+      inline const Data::Multimodal & getMultimodal() const { DARABONBA_PTR_GET_CONST(multimodal_, Data::Multimodal) };
+      inline Data::Multimodal getMultimodal() { DARABONBA_PTR_GET(multimodal_, Data::Multimodal) };
+      inline Data& setMultimodal(const Data::Multimodal & multimodal) { DARABONBA_PTR_SET_VALUE(multimodal_, multimodal) };
+      inline Data& setMultimodal(Data::Multimodal && multimodal) { DARABONBA_PTR_SET_RVALUE(multimodal_, multimodal) };
+
+
       // name Field Functions 
       bool hasName() const { return this->name_ != nullptr;};
       void deleteName() { this->name_ = nullptr;};
@@ -668,33 +1084,39 @@ namespace Models
 
 
     protected:
-      // The valid configuration with parsed default values. This only affects subsequently newly uploaded or explicitly reprocessed assets.
+      // Specifies whether asset tags can be set and filtered by using the tags parameter of SearchKnowledgeBase.
+      shared_ptr<bool> assetTagsEnabled_ {};
+      // The default text chunking configuration. This is the effective configuration with parsed default values, which only affects subsequently newly uploaded or explicitly reprocessed assets.
       shared_ptr<Data::ChunkConfiguration> chunkConfiguration_ {};
+      // The configuration mode selected during creation. AUTO indicates intelligent configuration, and CUSTOM indicates custom configuration. The configuration mode cannot be changed after creation.
+      shared_ptr<string> configurationMode_ {};
       // The time in ISO 8601 UTC format.
       shared_ptr<string> createdAt_ {};
       // The description.
       shared_ptr<string> description_ {};
-      // The actual effective vector dimensions. Default value: 1024. It cannot be modified after creation.
+      // The vector dimensions that actually take effect. Default value: 1024. It cannot be modified after creation.
       shared_ptr<int32_t> embeddingDimension_ {};
-      // The actual effective model name. It cannot be modified after creation. Default value: text-embedding-v4.
+      // The name of the model that actually takes effect. It cannot be modified after creation. Default value: text-embedding-v4.
       shared_ptr<string> embeddingModel_ {};
-      // The masked configuration and status of the knowledge base with customer-managed keys.
+      // The encryption configuration of the knowledge base. To query the real-time key usage status, call GetKnowledgeBase.
       shared_ptr<Data::Encryption> encryption_ {};
-      // The stable knowledge base ID generated by the platform, which is persistently bound to the tenantId and workspaceId. Queries and modifications must verify all three identifiers simultaneously. Access based solely on the ID is not allowed.
+      // The stable knowledge base ID generated by the platform. It is persistently bound to the tenantId and workspaceId. Queries and modifications must verify all three identifiers simultaneously. Access based solely on the ID is not allowed.
       shared_ptr<string> knowledgeBaseId_ {};
-      // The masked error summary returned when a lifecycle operation fails.
+      // The desensitized error summary returned when a lifecycle operation fails.
       shared_ptr<Data::LastError> lastError_ {};
-      // The metadata schema determined during creation. It cannot be modified after creation and includes constant or system variable configurations.
+      // The metadata schema. It is determined upon creation and cannot be modified afterward. It contains configurations for constants or system variables.
       shared_ptr<vector<Data::MetadataSchema>> metadataSchema_ {};
+      // In intelligent mode, only the assetTypes of the file types that are actually allowed to be uploaded are returned. In custom mode, the text configuration is returned through multimodal.text, and the enabled image and video configurations are returned. When you create a multimodal knowledge base, if you pass any of embeddingModel, embeddingDimension, or chunkConfiguration at the top level, the response also returns these three items at the top level. Updates do not change the return location.
+      shared_ptr<Data::Multimodal> multimodal_ {};
       // The display name of the knowledge base.
       shared_ptr<string> name_ {};
-      // The region where the knowledge base is located. This is consistent with the region of the workspace to which it belongs and is maintained by the server.
+      // The region where the knowledge base is located. It is the same as the region of the associated workspace and is maintained by the server.
       shared_ptr<string> regionId_ {};
-      // The valid search configuration with parsed platform default values, which can be overridden by a single search request.
+      // The effective search configuration with parsed platform defaults. This configuration can be overridden by a single search request.
       shared_ptr<Data::SearchConfiguration> searchConfiguration_ {};
-      // You can call GetKnowledgeBase and ListKnowledgeBases to query the creation progress: Creating indicates that the creation is in progress, Active indicates that the creation is successful, and CreateFailed indicates that the creation failed. The deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion is accepted, GetKnowledgeBase returns that the resource does not exist, ListKnowledgeBases no longer displays the resource, and the backend continues to clean up the resource. For the cause of a creation failure, see lastError.
+      // You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the knowledge base is being created. Active indicates that the knowledge base is created. CreateFailed indicates that the creation failed. The response to a deletion request may return Deleting, DeleteFailed, or Deleted. After a deletion request is accepted, GetKnowledgeBase returns that the resource does not exist, ListKnowledgeBases no longer displays the resource, and the system continues to clean up the resource in the background. For the cause of a creation failure, see lastError.
       shared_ptr<string> status_ {};
-      // The read-only tenant ownership. Magic parses the identity from the trusted gateway call and binds it during creation. It matches the tenant of the associated workspace and cannot be specified or modified by the client.
+      // The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It is consistent with the tenant of the workspace to which the knowledge base belongs. Client-specified or modified values are not accepted.
       shared_ptr<string> tenantId_ {};
       // The time in ISO 8601 UTC format.
       shared_ptr<string> updatedAt_ {};
@@ -751,7 +1173,7 @@ namespace Models
   protected:
     // The stable result code.
     shared_ptr<string> code_ {};
-    // The details of the knowledge base in the creation process, including tenant ownership, status, and lastError. Call GetKnowledgeBase or ListKnowledgeBases to query the creation result.
+    // The details of the knowledge base that has entered the creation process, including the tenant ownership, status, and lastError. You can call the GetKnowledgeBase or ListKnowledgeBases operation to query the creation result.
     shared_ptr<CreateKnowledgeBaseResponseBody::Data> data_ {};
     // The actual HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};

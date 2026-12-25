@@ -379,6 +379,7 @@ namespace Models
       shared_ptr<string> bizTags_ {};
       // The description.
       shared_ptr<string> description_ {};
+      // The display name of the skill. This value is null if not configured.
       shared_ptr<string> displayName_ {};
       // The total number of downloads.
       shared_ptr<int64_t> downloadCount_ {};

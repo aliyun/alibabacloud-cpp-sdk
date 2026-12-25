@@ -342,6 +342,9 @@
 #include <alibabacloud/models/GetChunkRequest.hpp>
 #include <alibabacloud/models/GetChunkResponseBody.hpp>
 #include <alibabacloud/models/GetChunkResponse.hpp>
+#include <alibabacloud/models/GetChunkMediaUrlRequest.hpp>
+#include <alibabacloud/models/GetChunkMediaUrlResponseBody.hpp>
+#include <alibabacloud/models/GetChunkMediaUrlResponse.hpp>
 #include <alibabacloud/models/GetCredentialRequest.hpp>
 #include <alibabacloud/models/GetCredentialResponseBody.hpp>
 #include <alibabacloud/models/GetCredentialResponse.hpp>

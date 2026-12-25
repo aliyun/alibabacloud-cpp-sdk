@@ -70,8 +70,15 @@ namespace Models
           DARABONBA_PTR_TO_JSON(assetName, assetName_);
           DARABONBA_PTR_TO_JSON(chunkSeq, chunkSeq_);
           DARABONBA_PTR_TO_JSON(chunkToken, chunkToken_);
+          DARABONBA_PTR_TO_JSON(chunkType, chunkType_);
           DARABONBA_PTR_TO_JSON(content, content_);
+          DARABONBA_PTR_TO_JSON(contentSource, contentSource_);
+          DARABONBA_PTR_TO_JSON(contentType, contentType_);
+          DARABONBA_PTR_TO_JSON(expiresAt, expiresAt_);
           DARABONBA_PTR_TO_JSON(fileName, fileName_);
+          DARABONBA_PTR_TO_JSON(location, location_);
+          DARABONBA_PTR_TO_JSON(mediaToken, mediaToken_);
+          DARABONBA_PTR_TO_JSON(mediaUrl, mediaUrl_);
           DARABONBA_PTR_TO_JSON(score, score_);
           DARABONBA_PTR_TO_JSON(scores, scores_);
           DARABONBA_PTR_TO_JSON(sourceLocation, sourceLocation_);
@@ -82,8 +89,15 @@ namespace Models
           DARABONBA_PTR_FROM_JSON(assetName, assetName_);
           DARABONBA_PTR_FROM_JSON(chunkSeq, chunkSeq_);
           DARABONBA_PTR_FROM_JSON(chunkToken, chunkToken_);
+          DARABONBA_PTR_FROM_JSON(chunkType, chunkType_);
           DARABONBA_PTR_FROM_JSON(content, content_);
+          DARABONBA_PTR_FROM_JSON(contentSource, contentSource_);
+          DARABONBA_PTR_FROM_JSON(contentType, contentType_);
+          DARABONBA_PTR_FROM_JSON(expiresAt, expiresAt_);
           DARABONBA_PTR_FROM_JSON(fileName, fileName_);
+          DARABONBA_PTR_FROM_JSON(location, location_);
+          DARABONBA_PTR_FROM_JSON(mediaToken, mediaToken_);
+          DARABONBA_PTR_FROM_JSON(mediaUrl, mediaUrl_);
           DARABONBA_PTR_FROM_JSON(score, score_);
           DARABONBA_PTR_FROM_JSON(scores, scores_);
           DARABONBA_PTR_FROM_JSON(sourceLocation, sourceLocation_);
@@ -107,12 +121,14 @@ namespace Models
             DARABONBA_PTR_TO_JSON(keyword, keyword_);
             DARABONBA_PTR_TO_JSON(rerank, rerank_);
             DARABONBA_PTR_TO_JSON(vector, vector_);
+            DARABONBA_PTR_TO_JSON(visual, visual_);
           };
           friend void from_json(const Darabonba::Json& j, Scores& obj) { 
             DARABONBA_PTR_FROM_JSON(fusion, fusion_);
             DARABONBA_PTR_FROM_JSON(keyword, keyword_);
             DARABONBA_PTR_FROM_JSON(rerank, rerank_);
             DARABONBA_PTR_FROM_JSON(vector, vector_);
+            DARABONBA_PTR_FROM_JSON(visual, visual_);
           };
           Scores() = default ;
           Scores(const Scores &) = default ;
@@ -126,7 +142,7 @@ namespace Models
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
           virtual bool empty() const override { return this->fusion_ == nullptr
-        && this->keyword_ == nullptr && this->rerank_ == nullptr && this->vector_ == nullptr; };
+        && this->keyword_ == nullptr && this->rerank_ == nullptr && this->vector_ == nullptr && this->visual_ == nullptr; };
           // fusion Field Functions 
           bool hasFusion() const { return this->fusion_ != nullptr;};
           void deleteFusion() { this->fusion_ = nullptr;};
@@ -155,6 +171,13 @@ namespace Models
           inline Scores& setVector(double _vector) { DARABONBA_PTR_SET_VALUE(vector_, _vector) };
 
 
+          // visual Field Functions 
+          bool hasVisual() const { return this->visual_ != nullptr;};
+          void deleteVisual() { this->visual_ = nullptr;};
+          inline double getVisual() const { DARABONBA_PTR_GET_DEFAULT(visual_, 0.0) };
+          inline Scores& setVisual(double visual) { DARABONBA_PTR_SET_VALUE(visual_, visual) };
+
+
         protected:
           // The normalized score for the fusion stage. It is not returned if this stage is not involved.
           shared_ptr<double> fusion_ {};
@@ -164,11 +187,152 @@ namespace Models
           shared_ptr<double> rerank_ {};
           // The normalized score for the vector channel. It is not returned if this stage is not involved.
           shared_ptr<double> vector_ {};
+          // 图文模型的视觉向量通道归一化分数，仅视觉向量命中时返回。
+          shared_ptr<double> visual_ {};
+        };
+
+        class Location : public Darabonba::Model {
+        public:
+          friend void to_json(Darabonba::Json& j, const Location& obj) { 
+            DARABONBA_PTR_TO_JSON(boxPx, boxPx_);
+            DARABONBA_PTR_TO_JSON(endMs, endMs_);
+            DARABONBA_PTR_TO_JSON(figure, figure_);
+            DARABONBA_PTR_TO_JSON(kind, kind_);
+            DARABONBA_PTR_TO_JSON(matchedFrameMs, matchedFrameMs_);
+            DARABONBA_PTR_TO_JSON(page, page_);
+            DARABONBA_PTR_TO_JSON(pageSizePx, pageSizePx_);
+            DARABONBA_PTR_TO_JSON(paragraph, paragraph_);
+            DARABONBA_PTR_TO_JSON(slide, slide_);
+            DARABONBA_PTR_TO_JSON(startMs, startMs_);
+          };
+          friend void from_json(const Darabonba::Json& j, Location& obj) { 
+            DARABONBA_PTR_FROM_JSON(boxPx, boxPx_);
+            DARABONBA_PTR_FROM_JSON(endMs, endMs_);
+            DARABONBA_PTR_FROM_JSON(figure, figure_);
+            DARABONBA_PTR_FROM_JSON(kind, kind_);
+            DARABONBA_PTR_FROM_JSON(matchedFrameMs, matchedFrameMs_);
+            DARABONBA_PTR_FROM_JSON(page, page_);
+            DARABONBA_PTR_FROM_JSON(pageSizePx, pageSizePx_);
+            DARABONBA_PTR_FROM_JSON(paragraph, paragraph_);
+            DARABONBA_PTR_FROM_JSON(slide, slide_);
+            DARABONBA_PTR_FROM_JSON(startMs, startMs_);
+          };
+          Location() = default ;
+          Location(const Location &) = default ;
+          Location(Location &&) = default ;
+          Location(const Darabonba::Json & obj) { from_json(obj, *this); };
+          virtual ~Location() = default ;
+          Location& operator=(const Location &) = default ;
+          Location& operator=(Location &&) = default ;
+          virtual void validate() const override {
+          };
+          virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
+          virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
+          virtual bool empty() const override { return this->boxPx_ == nullptr
+        && this->endMs_ == nullptr && this->figure_ == nullptr && this->kind_ == nullptr && this->matchedFrameMs_ == nullptr && this->page_ == nullptr
+        && this->pageSizePx_ == nullptr && this->paragraph_ == nullptr && this->slide_ == nullptr && this->startMs_ == nullptr; };
+          // boxPx Field Functions 
+          bool hasBoxPx() const { return this->boxPx_ != nullptr;};
+          void deleteBoxPx() { this->boxPx_ = nullptr;};
+          inline const vector<int32_t> & getBoxPx() const { DARABONBA_PTR_GET_CONST(boxPx_, vector<int32_t>) };
+          inline vector<int32_t> getBoxPx() { DARABONBA_PTR_GET(boxPx_, vector<int32_t>) };
+          inline Location& setBoxPx(const vector<int32_t> & boxPx) { DARABONBA_PTR_SET_VALUE(boxPx_, boxPx) };
+          inline Location& setBoxPx(vector<int32_t> && boxPx) { DARABONBA_PTR_SET_RVALUE(boxPx_, boxPx) };
+
+
+          // endMs Field Functions 
+          bool hasEndMs() const { return this->endMs_ != nullptr;};
+          void deleteEndMs() { this->endMs_ = nullptr;};
+          inline int64_t getEndMs() const { DARABONBA_PTR_GET_DEFAULT(endMs_, 0L) };
+          inline Location& setEndMs(int64_t endMs) { DARABONBA_PTR_SET_VALUE(endMs_, endMs) };
+
+
+          // figure Field Functions 
+          bool hasFigure() const { return this->figure_ != nullptr;};
+          void deleteFigure() { this->figure_ = nullptr;};
+          inline int32_t getFigure() const { DARABONBA_PTR_GET_DEFAULT(figure_, 0) };
+          inline Location& setFigure(int32_t figure) { DARABONBA_PTR_SET_VALUE(figure_, figure) };
+
+
+          // kind Field Functions 
+          bool hasKind() const { return this->kind_ != nullptr;};
+          void deleteKind() { this->kind_ = nullptr;};
+          inline string getKind() const { DARABONBA_PTR_GET_DEFAULT(kind_, "") };
+          inline Location& setKind(string kind) { DARABONBA_PTR_SET_VALUE(kind_, kind) };
+
+
+          // matchedFrameMs Field Functions 
+          bool hasMatchedFrameMs() const { return this->matchedFrameMs_ != nullptr;};
+          void deleteMatchedFrameMs() { this->matchedFrameMs_ = nullptr;};
+          inline int64_t getMatchedFrameMs() const { DARABONBA_PTR_GET_DEFAULT(matchedFrameMs_, 0L) };
+          inline Location& setMatchedFrameMs(int64_t matchedFrameMs) { DARABONBA_PTR_SET_VALUE(matchedFrameMs_, matchedFrameMs) };
+
+
+          // page Field Functions 
+          bool hasPage() const { return this->page_ != nullptr;};
+          void deletePage() { this->page_ = nullptr;};
+          inline int32_t getPage() const { DARABONBA_PTR_GET_DEFAULT(page_, 0) };
+          inline Location& setPage(int32_t page) { DARABONBA_PTR_SET_VALUE(page_, page) };
+
+
+          // pageSizePx Field Functions 
+          bool hasPageSizePx() const { return this->pageSizePx_ != nullptr;};
+          void deletePageSizePx() { this->pageSizePx_ = nullptr;};
+          inline const vector<int32_t> & getPageSizePx() const { DARABONBA_PTR_GET_CONST(pageSizePx_, vector<int32_t>) };
+          inline vector<int32_t> getPageSizePx() { DARABONBA_PTR_GET(pageSizePx_, vector<int32_t>) };
+          inline Location& setPageSizePx(const vector<int32_t> & pageSizePx) { DARABONBA_PTR_SET_VALUE(pageSizePx_, pageSizePx) };
+          inline Location& setPageSizePx(vector<int32_t> && pageSizePx) { DARABONBA_PTR_SET_RVALUE(pageSizePx_, pageSizePx) };
+
+
+          // paragraph Field Functions 
+          bool hasParagraph() const { return this->paragraph_ != nullptr;};
+          void deleteParagraph() { this->paragraph_ = nullptr;};
+          inline int32_t getParagraph() const { DARABONBA_PTR_GET_DEFAULT(paragraph_, 0) };
+          inline Location& setParagraph(int32_t paragraph) { DARABONBA_PTR_SET_VALUE(paragraph_, paragraph) };
+
+
+          // slide Field Functions 
+          bool hasSlide() const { return this->slide_ != nullptr;};
+          void deleteSlide() { this->slide_ = nullptr;};
+          inline int32_t getSlide() const { DARABONBA_PTR_GET_DEFAULT(slide_, 0) };
+          inline Location& setSlide(int32_t slide) { DARABONBA_PTR_SET_VALUE(slide_, slide) };
+
+
+          // startMs Field Functions 
+          bool hasStartMs() const { return this->startMs_ != nullptr;};
+          void deleteStartMs() { this->startMs_ = nullptr;};
+          inline int64_t getStartMs() const { DARABONBA_PTR_GET_DEFAULT(startMs_, 0L) };
+          inline Location& setStartMs(int64_t startMs) { DARABONBA_PTR_SET_VALUE(startMs_, startMs) };
+
+
+        protected:
+          // 相对于页面左上角，依次为左、上、右、下边界，无法定位时省略。
+          shared_ptr<vector<int32_t>> boxPx_ {};
+          // 相对原始媒体起点的毫秒数。
+          shared_ptr<int64_t> endMs_ {};
+          // 图片在对应位置的序号，从 1 开始。
+          shared_ptr<int32_t> figure_ {};
+          // page 表示页，slide 表示幻灯片，paragraph 表示段落，image 表示整图，time 表示时间区间。
+          shared_ptr<string> kind_ {};
+          // 视觉检索命中视频画面的毫秒位置。
+          shared_ptr<int64_t> matchedFrameMs_ {};
+          // 从 1 开始，仅在 kind 为 page 时返回。
+          shared_ptr<int32_t> page_ {};
+          // 依次为宽和高，无法定位页面时省略。
+          shared_ptr<vector<int32_t>> pageSizePx_ {};
+          // 从 1 开始，仅在 kind 为 paragraph 时返回。
+          shared_ptr<int32_t> paragraph_ {};
+          // 从 1 开始，仅在 kind 为 slide 时返回。
+          shared_ptr<int32_t> slide_ {};
+          // 相对原始媒体起点的毫秒数。
+          shared_ptr<int64_t> startMs_ {};
         };
 
         virtual bool empty() const override { return this->assetId_ == nullptr
-        && this->assetName_ == nullptr && this->chunkSeq_ == nullptr && this->chunkToken_ == nullptr && this->content_ == nullptr && this->fileName_ == nullptr
-        && this->score_ == nullptr && this->scores_ == nullptr && this->sourceLocation_ == nullptr && this->titlePath_ == nullptr; };
+        && this->assetName_ == nullptr && this->chunkSeq_ == nullptr && this->chunkToken_ == nullptr && this->chunkType_ == nullptr && this->content_ == nullptr
+        && this->contentSource_ == nullptr && this->contentType_ == nullptr && this->expiresAt_ == nullptr && this->fileName_ == nullptr && this->location_ == nullptr
+        && this->mediaToken_ == nullptr && this->mediaUrl_ == nullptr && this->score_ == nullptr && this->scores_ == nullptr && this->sourceLocation_ == nullptr
+        && this->titlePath_ == nullptr; };
         // assetId Field Functions 
         bool hasAssetId() const { return this->assetId_ != nullptr;};
         void deleteAssetId() { this->assetId_ = nullptr;};
@@ -197,6 +361,13 @@ namespace Models
         inline Chunks& setChunkToken(string chunkToken) { DARABONBA_PTR_SET_VALUE(chunkToken_, chunkToken) };
 
 
+        // chunkType Field Functions 
+        bool hasChunkType() const { return this->chunkType_ != nullptr;};
+        void deleteChunkType() { this->chunkType_ = nullptr;};
+        inline string getChunkType() const { DARABONBA_PTR_GET_DEFAULT(chunkType_, "") };
+        inline Chunks& setChunkType(string chunkType) { DARABONBA_PTR_SET_VALUE(chunkType_, chunkType) };
+
+
         // content Field Functions 
         bool hasContent() const { return this->content_ != nullptr;};
         void deleteContent() { this->content_ = nullptr;};
@@ -204,11 +375,55 @@ namespace Models
         inline Chunks& setContent(string content) { DARABONBA_PTR_SET_VALUE(content_, content) };
 
 
+        // contentSource Field Functions 
+        bool hasContentSource() const { return this->contentSource_ != nullptr;};
+        void deleteContentSource() { this->contentSource_ = nullptr;};
+        inline string getContentSource() const { DARABONBA_PTR_GET_DEFAULT(contentSource_, "") };
+        inline Chunks& setContentSource(string contentSource) { DARABONBA_PTR_SET_VALUE(contentSource_, contentSource) };
+
+
+        // contentType Field Functions 
+        bool hasContentType() const { return this->contentType_ != nullptr;};
+        void deleteContentType() { this->contentType_ = nullptr;};
+        inline string getContentType() const { DARABONBA_PTR_GET_DEFAULT(contentType_, "") };
+        inline Chunks& setContentType(string contentType) { DARABONBA_PTR_SET_VALUE(contentType_, contentType) };
+
+
+        // expiresAt Field Functions 
+        bool hasExpiresAt() const { return this->expiresAt_ != nullptr;};
+        void deleteExpiresAt() { this->expiresAt_ = nullptr;};
+        inline string getExpiresAt() const { DARABONBA_PTR_GET_DEFAULT(expiresAt_, "") };
+        inline Chunks& setExpiresAt(string expiresAt) { DARABONBA_PTR_SET_VALUE(expiresAt_, expiresAt) };
+
+
         // fileName Field Functions 
         bool hasFileName() const { return this->fileName_ != nullptr;};
         void deleteFileName() { this->fileName_ = nullptr;};
         inline string getFileName() const { DARABONBA_PTR_GET_DEFAULT(fileName_, "") };
         inline Chunks& setFileName(string fileName) { DARABONBA_PTR_SET_VALUE(fileName_, fileName) };
+
+
+        // location Field Functions 
+        bool hasLocation() const { return this->location_ != nullptr;};
+        void deleteLocation() { this->location_ = nullptr;};
+        inline const Chunks::Location & getLocation() const { DARABONBA_PTR_GET_CONST(location_, Chunks::Location) };
+        inline Chunks::Location getLocation() { DARABONBA_PTR_GET(location_, Chunks::Location) };
+        inline Chunks& setLocation(const Chunks::Location & location) { DARABONBA_PTR_SET_VALUE(location_, location) };
+        inline Chunks& setLocation(Chunks::Location && location) { DARABONBA_PTR_SET_RVALUE(location_, location) };
+
+
+        // mediaToken Field Functions 
+        bool hasMediaToken() const { return this->mediaToken_ != nullptr;};
+        void deleteMediaToken() { this->mediaToken_ = nullptr;};
+        inline string getMediaToken() const { DARABONBA_PTR_GET_DEFAULT(mediaToken_, "") };
+        inline Chunks& setMediaToken(string mediaToken) { DARABONBA_PTR_SET_VALUE(mediaToken_, mediaToken) };
+
+
+        // mediaUrl Field Functions 
+        bool hasMediaUrl() const { return this->mediaUrl_ != nullptr;};
+        void deleteMediaUrl() { this->mediaUrl_ = nullptr;};
+        inline string getMediaUrl() const { DARABONBA_PTR_GET_DEFAULT(mediaUrl_, "") };
+        inline Chunks& setMediaUrl(string mediaUrl) { DARABONBA_PTR_SET_VALUE(mediaUrl_, mediaUrl) };
 
 
         // score Field Functions 
@@ -250,10 +465,24 @@ namespace Models
         shared_ptr<int32_t> chunkSeq_ {};
         // An opaque token to be passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is returned if it has expired. It does not track concurrently published new results after pure start-stop operations, and must not be parsed or generated manually.
         shared_ptr<string> chunkToken_ {};
+        // TEXT 表示正文，IMAGE 表示独立图片或文档中的图片，AUDIO 和 VIDEO 表示音视频片段。省略时按 TEXT 处理。
+        shared_ptr<string> chunkType_ {};
         // The chunk content that has passed permission, enablement status, and published version validations.
         shared_ptr<string> content_ {};
+        // OCR 为识别文字，CAPTION 为图注，OCR_AND_CAPTION 为两者合并，ASR 为转写，SUBTITLE 为字幕，MIXED 为多来源，NONE 为无文字。
+        shared_ptr<string> contentSource_ {};
+        // 签名地址对应媒体文件的 MIME 类型。
+        shared_ptr<string> contentType_ {};
+        // 媒体签名地址过期的 UTC 时间。
+        shared_ptr<string> expiresAt_ {};
         // The file name that matches the published original file. It is not affected by changes to the asset display name.
         shared_ptr<string> fileName_ {};
+        // 文档页码、段落、整图或音视频起止时间。
+        shared_ptr<Chunks::Location> location_ {};
+        // 有效期 15 分钟。拥有目标知识库 agentcore:GetChunkMediaUrl 权限的用户可将此令牌原样传给 GetChunkMediaUrl，获取该切片的媒体签名地址。过期后请重新查询。
+        shared_ptr<string> mediaToken_ {};
+        // URL 模式直返的媒体签名地址，有效期 15 分钟，以 expiresAt 为准。请勿持久保存或写入日志。
+        shared_ptr<string> mediaUrl_ {};
         // The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.
         shared_ptr<double> score_ {};
         // Retains the detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages not involved are not returned.

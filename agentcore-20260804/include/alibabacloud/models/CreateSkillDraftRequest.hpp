@@ -107,6 +107,7 @@ namespace Models
       shared_ptr<string> basedOnVersion_ {};
       // The commit message.
       shared_ptr<string> commitMsg_ {};
+      // The display name of the skill. This parameter is optional. The name can be up to 128 Unicode characters in length and cannot contain line breaks or control characters.
       shared_ptr<string> displayName_ {};
       // The JSON string of the skill card, which contains the complete skill information.
       shared_ptr<string> skillCard_ {};

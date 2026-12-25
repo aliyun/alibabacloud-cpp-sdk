@@ -1884,12 +1884,16 @@ namespace Models
       class AgenticFsMounts : public Darabonba::Model {
       public:
         friend void to_json(Darabonba::Json& j, const AgenticFsMounts& obj) { 
+          DARABONBA_PTR_TO_JSON(accessPointId, accessPointId_);
+          DARABONBA_PTR_TO_JSON(fileSystemId, fileSystemId_);
           DARABONBA_PTR_TO_JSON(mountPath, mountPath_);
           DARABONBA_PTR_TO_JSON(path, path_);
           DARABONBA_PTR_TO_JSON(readOnly, readOnly_);
           DARABONBA_PTR_TO_JSON(server, server_);
         };
         friend void from_json(const Darabonba::Json& j, AgenticFsMounts& obj) { 
+          DARABONBA_PTR_FROM_JSON(accessPointId, accessPointId_);
+          DARABONBA_PTR_FROM_JSON(fileSystemId, fileSystemId_);
           DARABONBA_PTR_FROM_JSON(mountPath, mountPath_);
           DARABONBA_PTR_FROM_JSON(path, path_);
           DARABONBA_PTR_FROM_JSON(readOnly, readOnly_);
@@ -1906,8 +1910,22 @@ namespace Models
         };
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-        virtual bool empty() const override { return this->mountPath_ == nullptr
-        && this->path_ == nullptr && this->readOnly_ == nullptr && this->server_ == nullptr; };
+        virtual bool empty() const override { return this->accessPointId_ == nullptr
+        && this->fileSystemId_ == nullptr && this->mountPath_ == nullptr && this->path_ == nullptr && this->readOnly_ == nullptr && this->server_ == nullptr; };
+        // accessPointId Field Functions 
+        bool hasAccessPointId() const { return this->accessPointId_ != nullptr;};
+        void deleteAccessPointId() { this->accessPointId_ = nullptr;};
+        inline string getAccessPointId() const { DARABONBA_PTR_GET_DEFAULT(accessPointId_, "") };
+        inline AgenticFsMounts& setAccessPointId(string accessPointId) { DARABONBA_PTR_SET_VALUE(accessPointId_, accessPointId) };
+
+
+        // fileSystemId Field Functions 
+        bool hasFileSystemId() const { return this->fileSystemId_ != nullptr;};
+        void deleteFileSystemId() { this->fileSystemId_ = nullptr;};
+        inline string getFileSystemId() const { DARABONBA_PTR_GET_DEFAULT(fileSystemId_, "") };
+        inline AgenticFsMounts& setFileSystemId(string fileSystemId) { DARABONBA_PTR_SET_VALUE(fileSystemId_, fileSystemId) };
+
+
         // mountPath Field Functions 
         bool hasMountPath() const { return this->mountPath_ != nullptr;};
         void deleteMountPath() { this->mountPath_ = nullptr;};
@@ -1937,6 +1955,8 @@ namespace Models
 
 
       protected:
+        shared_ptr<string> accessPointId_ {};
+        shared_ptr<string> fileSystemId_ {};
         // The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
         shared_ptr<string> mountPath_ {};
         // The existing non-empty relative directory under the access point. This parameter is required for each mount item and validated by the backend. Root directories, absolute paths, and parent directory segments are not allowed.

@@ -68,9 +68,9 @@ namespace Models
   protected:
     // The maximum number of records to return per page.
     shared_ptr<int32_t> maxResults_ {};
-    // The cursor used to query the next page.
+    // The cursor for querying the next page.
     shared_ptr<string> nextToken_ {};
-    // If specified, only workspaces that belong to the resource group are returned.
+    // If specified, only workspaces that belong to this resource group are returned.
     shared_ptr<string> resourceGroupId_ {};
     // The number of workspaces to skip.
     shared_ptr<int32_t> skip_ {};

@@ -108,7 +108,7 @@ namespace Models
       shared_ptr<string> assetId_ {};
       // The MIME type of the published original file.
       shared_ptr<string> contentType_ {};
-      // The short-term presigned GET URL authorized only for downloading the published original object. A unified OSS public endpoint is used. Long-term credentials are not returned, and the URL is not recorded in common logs.
+      // The short-term presigned GET URL authorized only for downloading the published original object. A unified OSS public endpoint is used. Long-term credentials are not returned, and the URL is not recorded in standard logs.
       shared_ptr<string> downloadUrl_ {};
       // The expiration time in ISO 8601 UTC format.
       shared_ptr<string> expiresAt_ {};
@@ -165,7 +165,7 @@ namespace Models
   protected:
     // The stable result code.
     shared_ptr<string> code_ {};
-    // The time-limited presigned GET URL and file information for the published original file. A status conflict is returned if no published result is available.
+    // The time-limited presigned GET URL and file information for the published original file. Returns a status conflict if no published result is available.
     shared_ptr<GetAssetDownloadUrlResponseBody::Data> data_ {};
     // The actual HTTP status code.
     shared_ptr<int32_t> httpStatusCode_ {};

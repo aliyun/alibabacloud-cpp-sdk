@@ -44,12 +44,15 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Data& obj) { 
         DARABONBA_PTR_TO_JSON(assetId, assetId_);
+        DARABONBA_PTR_TO_JSON(audioChunkCount, audioChunkCount_);
         DARABONBA_PTR_TO_JSON(chunkConfiguration, chunkConfiguration_);
         DARABONBA_PTR_TO_JSON(chunkCount, chunkCount_);
         DARABONBA_PTR_TO_JSON(contentType, contentType_);
         DARABONBA_PTR_TO_JSON(createdAt, createdAt_);
+        DARABONBA_PTR_TO_JSON(durationMs, durationMs_);
         DARABONBA_PTR_TO_JSON(enabled, enabled_);
         DARABONBA_PTR_TO_JSON(fileName, fileName_);
+        DARABONBA_PTR_TO_JSON(imageChunkCount, imageChunkCount_);
         DARABONBA_PTR_TO_JSON(knowledgeBaseId, knowledgeBaseId_);
         DARABONBA_PTR_TO_JSON(lastError, lastError_);
         DARABONBA_PTR_TO_JSON(metadata, metadata_);
@@ -60,17 +63,22 @@ namespace Models
         DARABONBA_PTR_TO_JSON(sourceType, sourceType_);
         DARABONBA_PTR_TO_JSON(sourceUri, sourceUri_);
         DARABONBA_PTR_TO_JSON(status, status_);
+        DARABONBA_PTR_TO_JSON(tags, tags_);
         DARABONBA_PTR_TO_JSON(updatedAt, updatedAt_);
+        DARABONBA_PTR_TO_JSON(videoChunkCount, videoChunkCount_);
         DARABONBA_PTR_TO_JSON(workspaceId, workspaceId_);
       };
       friend void from_json(const Darabonba::Json& j, Data& obj) { 
         DARABONBA_PTR_FROM_JSON(assetId, assetId_);
+        DARABONBA_PTR_FROM_JSON(audioChunkCount, audioChunkCount_);
         DARABONBA_PTR_FROM_JSON(chunkConfiguration, chunkConfiguration_);
         DARABONBA_PTR_FROM_JSON(chunkCount, chunkCount_);
         DARABONBA_PTR_FROM_JSON(contentType, contentType_);
         DARABONBA_PTR_FROM_JSON(createdAt, createdAt_);
+        DARABONBA_PTR_FROM_JSON(durationMs, durationMs_);
         DARABONBA_PTR_FROM_JSON(enabled, enabled_);
         DARABONBA_PTR_FROM_JSON(fileName, fileName_);
+        DARABONBA_PTR_FROM_JSON(imageChunkCount, imageChunkCount_);
         DARABONBA_PTR_FROM_JSON(knowledgeBaseId, knowledgeBaseId_);
         DARABONBA_PTR_FROM_JSON(lastError, lastError_);
         DARABONBA_PTR_FROM_JSON(metadata, metadata_);
@@ -81,7 +89,9 @@ namespace Models
         DARABONBA_PTR_FROM_JSON(sourceType, sourceType_);
         DARABONBA_PTR_FROM_JSON(sourceUri, sourceUri_);
         DARABONBA_PTR_FROM_JSON(status, status_);
+        DARABONBA_PTR_FROM_JSON(tags, tags_);
         DARABONBA_PTR_FROM_JSON(updatedAt, updatedAt_);
+        DARABONBA_PTR_FROM_JSON(videoChunkCount, videoChunkCount_);
         DARABONBA_PTR_FROM_JSON(workspaceId, workspaceId_);
       };
       Data() = default ;
@@ -322,15 +332,23 @@ namespace Models
       };
 
       virtual bool empty() const override { return this->assetId_ == nullptr
-        && this->chunkConfiguration_ == nullptr && this->chunkCount_ == nullptr && this->contentType_ == nullptr && this->createdAt_ == nullptr && this->enabled_ == nullptr
-        && this->fileName_ == nullptr && this->knowledgeBaseId_ == nullptr && this->lastError_ == nullptr && this->metadata_ == nullptr && this->name_ == nullptr
-        && this->publishedResultAvailable_ == nullptr && this->sizeBytes_ == nullptr && this->sourceModifiedTime_ == nullptr && this->sourceType_ == nullptr && this->sourceUri_ == nullptr
-        && this->status_ == nullptr && this->updatedAt_ == nullptr && this->workspaceId_ == nullptr; };
+        && this->audioChunkCount_ == nullptr && this->chunkConfiguration_ == nullptr && this->chunkCount_ == nullptr && this->contentType_ == nullptr && this->createdAt_ == nullptr
+        && this->durationMs_ == nullptr && this->enabled_ == nullptr && this->fileName_ == nullptr && this->imageChunkCount_ == nullptr && this->knowledgeBaseId_ == nullptr
+        && this->lastError_ == nullptr && this->metadata_ == nullptr && this->name_ == nullptr && this->publishedResultAvailable_ == nullptr && this->sizeBytes_ == nullptr
+        && this->sourceModifiedTime_ == nullptr && this->sourceType_ == nullptr && this->sourceUri_ == nullptr && this->status_ == nullptr && this->tags_ == nullptr
+        && this->updatedAt_ == nullptr && this->videoChunkCount_ == nullptr && this->workspaceId_ == nullptr; };
       // assetId Field Functions 
       bool hasAssetId() const { return this->assetId_ != nullptr;};
       void deleteAssetId() { this->assetId_ = nullptr;};
       inline string getAssetId() const { DARABONBA_PTR_GET_DEFAULT(assetId_, "") };
       inline Data& setAssetId(string assetId) { DARABONBA_PTR_SET_VALUE(assetId_, assetId) };
+
+
+      // audioChunkCount Field Functions 
+      bool hasAudioChunkCount() const { return this->audioChunkCount_ != nullptr;};
+      void deleteAudioChunkCount() { this->audioChunkCount_ = nullptr;};
+      inline int32_t getAudioChunkCount() const { DARABONBA_PTR_GET_DEFAULT(audioChunkCount_, 0) };
+      inline Data& setAudioChunkCount(int32_t audioChunkCount) { DARABONBA_PTR_SET_VALUE(audioChunkCount_, audioChunkCount) };
 
 
       // chunkConfiguration Field Functions 
@@ -363,6 +381,13 @@ namespace Models
       inline Data& setCreatedAt(string createdAt) { DARABONBA_PTR_SET_VALUE(createdAt_, createdAt) };
 
 
+      // durationMs Field Functions 
+      bool hasDurationMs() const { return this->durationMs_ != nullptr;};
+      void deleteDurationMs() { this->durationMs_ = nullptr;};
+      inline int64_t getDurationMs() const { DARABONBA_PTR_GET_DEFAULT(durationMs_, 0L) };
+      inline Data& setDurationMs(int64_t durationMs) { DARABONBA_PTR_SET_VALUE(durationMs_, durationMs) };
+
+
       // enabled Field Functions 
       bool hasEnabled() const { return this->enabled_ != nullptr;};
       void deleteEnabled() { this->enabled_ = nullptr;};
@@ -375,6 +400,13 @@ namespace Models
       void deleteFileName() { this->fileName_ = nullptr;};
       inline string getFileName() const { DARABONBA_PTR_GET_DEFAULT(fileName_, "") };
       inline Data& setFileName(string fileName) { DARABONBA_PTR_SET_VALUE(fileName_, fileName) };
+
+
+      // imageChunkCount Field Functions 
+      bool hasImageChunkCount() const { return this->imageChunkCount_ != nullptr;};
+      void deleteImageChunkCount() { this->imageChunkCount_ = nullptr;};
+      inline int32_t getImageChunkCount() const { DARABONBA_PTR_GET_DEFAULT(imageChunkCount_, 0) };
+      inline Data& setImageChunkCount(int32_t imageChunkCount) { DARABONBA_PTR_SET_VALUE(imageChunkCount_, imageChunkCount) };
 
 
       // knowledgeBaseId Field Functions 
@@ -451,11 +483,27 @@ namespace Models
       inline Data& setStatus(string status) { DARABONBA_PTR_SET_VALUE(status_, status) };
 
 
+      // tags Field Functions 
+      bool hasTags() const { return this->tags_ != nullptr;};
+      void deleteTags() { this->tags_ = nullptr;};
+      inline const vector<string> & getTags() const { DARABONBA_PTR_GET_CONST(tags_, vector<string>) };
+      inline vector<string> getTags() { DARABONBA_PTR_GET(tags_, vector<string>) };
+      inline Data& setTags(const vector<string> & tags) { DARABONBA_PTR_SET_VALUE(tags_, tags) };
+      inline Data& setTags(vector<string> && tags) { DARABONBA_PTR_SET_RVALUE(tags_, tags) };
+
+
       // updatedAt Field Functions 
       bool hasUpdatedAt() const { return this->updatedAt_ != nullptr;};
       void deleteUpdatedAt() { this->updatedAt_ = nullptr;};
       inline string getUpdatedAt() const { DARABONBA_PTR_GET_DEFAULT(updatedAt_, "") };
       inline Data& setUpdatedAt(string updatedAt) { DARABONBA_PTR_SET_VALUE(updatedAt_, updatedAt) };
+
+
+      // videoChunkCount Field Functions 
+      bool hasVideoChunkCount() const { return this->videoChunkCount_ != nullptr;};
+      void deleteVideoChunkCount() { this->videoChunkCount_ = nullptr;};
+      inline int32_t getVideoChunkCount() const { DARABONBA_PTR_GET_DEFAULT(videoChunkCount_, 0) };
+      inline Data& setVideoChunkCount(int32_t videoChunkCount) { DARABONBA_PTR_SET_VALUE(videoChunkCount_, videoChunkCount) };
 
 
       // workspaceId Field Functions 
@@ -468,6 +516,8 @@ namespace Models
     protected:
       // The stable ID of the asset. You can specify this ID when creating an asset. If assetId is not specified but clientToken is provided, the platform stably derives the ID based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. Setting overwrite=true allows you to register a new upload session for the same asset, and the previously published version continues to be used until the new result is published.
       shared_ptr<string> assetId_ {};
+      // 当前已发布的音频片段数量。
+      shared_ptr<int32_t> audioChunkCount_ {};
       // The effective chunking configuration used for processing this asset. Explicitly uploaded configurations take precedence over the knowledge base default values. Subsequent modifications to the knowledge base configuration do not change this snapshot.
       shared_ptr<Data::ChunkConfiguration> chunkConfiguration_ {};
       // The total number of chunks in the currently published result. This value is 0 before the first publication. During re-chunking or editing, it still counts the published result.
@@ -476,10 +526,14 @@ namespace Models
       shared_ptr<string> contentType_ {};
       // The creation time in ISO 8601 UTC format.
       shared_ptr<string> createdAt_ {};
+      // 音频或视频总时长，单位为毫秒。
+      shared_ptr<int64_t> durationMs_ {};
       // Specifies whether the asset is enabled. If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.
       shared_ptr<bool> enabled_ {};
       // The file name of the currently uploaded original file. Modifying the display name does not change this value.
       shared_ptr<string> fileName_ {};
+      // 当前已发布结果中独立图片和文档内嵌图片的切片数。无已发布图片时为 0。
+      shared_ptr<int32_t> imageChunkCount_ {};
       // The knowledge base to which the asset belongs.
       shared_ptr<string> knowledgeBaseId_ {};
       // The masked error for the current upload or processing. This does not contain internal credentials, paths, or run identifiers.
@@ -500,8 +554,12 @@ namespace Models
       shared_ptr<string> sourceUri_ {};
       // The current upload or processing status of the document. Upload, rebuild, and chunk body editing are all polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing in progress, COMPLETED indicates that publication is finished, and FAILED indicates final failure with lastError returned. This does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after failure, the published result remains readable if the enabled and deletion statuses allow it.
       shared_ptr<string> status_ {};
+      // 当前已发布的资产标签，未打标签时为空数组。
+      shared_ptr<vector<string>> tags_ {};
       // The creation time in ISO 8601 UTC format.
       shared_ptr<string> updatedAt_ {};
+      // 已发布的视频片段数量，代表帧不单独计数。
+      shared_ptr<int32_t> videoChunkCount_ {};
       // The workspace to which the asset belongs.
       shared_ptr<string> workspaceId_ {};
     };
