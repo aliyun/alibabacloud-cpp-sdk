@@ -5205,8 +5205,16 @@ ProductVideoGenerationResponse Client::productVideoGenerationWithOptions(const P
     query["aspect_ratio"] = request.getAspectRatio();
   }
 
+  if (!!request.hasAudioMode()) {
+    query["audio_mode"] = request.getAudioMode();
+  }
+
   if (!!request.hasDuration()) {
     query["duration"] = request.getDuration();
+  }
+
+  if (!!request.hasModel()) {
+    query["model"] = request.getModel();
   }
 
   if (!!request.hasProductImagesShrink()) {

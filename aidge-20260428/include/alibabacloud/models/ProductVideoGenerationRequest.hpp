@@ -15,7 +15,9 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ProductVideoGenerationRequest& obj) { 
       DARABONBA_PTR_TO_JSON(aspect_ratio, aspectRatio_);
+      DARABONBA_PTR_TO_JSON(audio_mode, audioMode_);
       DARABONBA_PTR_TO_JSON(duration, duration_);
+      DARABONBA_PTR_TO_JSON(model, model_);
       DARABONBA_PTR_TO_JSON(product_images, productImages_);
       DARABONBA_PTR_TO_JSON(product_title, productTitle_);
       DARABONBA_PTR_TO_JSON(resolution, resolution_);
@@ -23,7 +25,9 @@ namespace Models
     };
     friend void from_json(const Darabonba::Json& j, ProductVideoGenerationRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(aspect_ratio, aspectRatio_);
+      DARABONBA_PTR_FROM_JSON(audio_mode, audioMode_);
       DARABONBA_PTR_FROM_JSON(duration, duration_);
+      DARABONBA_PTR_FROM_JSON(model, model_);
       DARABONBA_PTR_FROM_JSON(product_images, productImages_);
       DARABONBA_PTR_FROM_JSON(product_title, productTitle_);
       DARABONBA_PTR_FROM_JSON(resolution, resolution_);
@@ -41,7 +45,8 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->aspectRatio_ == nullptr
-        && this->duration_ == nullptr && this->productImages_ == nullptr && this->productTitle_ == nullptr && this->resolution_ == nullptr && this->script_ == nullptr; };
+        && this->audioMode_ == nullptr && this->duration_ == nullptr && this->model_ == nullptr && this->productImages_ == nullptr && this->productTitle_ == nullptr
+        && this->resolution_ == nullptr && this->script_ == nullptr; };
     // aspectRatio Field Functions 
     bool hasAspectRatio() const { return this->aspectRatio_ != nullptr;};
     void deleteAspectRatio() { this->aspectRatio_ = nullptr;};
@@ -49,11 +54,25 @@ namespace Models
     inline ProductVideoGenerationRequest& setAspectRatio(string aspectRatio) { DARABONBA_PTR_SET_VALUE(aspectRatio_, aspectRatio) };
 
 
+    // audioMode Field Functions 
+    bool hasAudioMode() const { return this->audioMode_ != nullptr;};
+    void deleteAudioMode() { this->audioMode_ = nullptr;};
+    inline string getAudioMode() const { DARABONBA_PTR_GET_DEFAULT(audioMode_, "") };
+    inline ProductVideoGenerationRequest& setAudioMode(string audioMode) { DARABONBA_PTR_SET_VALUE(audioMode_, audioMode) };
+
+
     // duration Field Functions 
     bool hasDuration() const { return this->duration_ != nullptr;};
     void deleteDuration() { this->duration_ = nullptr;};
     inline int64_t getDuration() const { DARABONBA_PTR_GET_DEFAULT(duration_, 0L) };
     inline ProductVideoGenerationRequest& setDuration(int64_t duration) { DARABONBA_PTR_SET_VALUE(duration_, duration) };
+
+
+    // model Field Functions 
+    bool hasModel() const { return this->model_ != nullptr;};
+    void deleteModel() { this->model_ = nullptr;};
+    inline string getModel() const { DARABONBA_PTR_GET_DEFAULT(model_, "") };
+    inline ProductVideoGenerationRequest& setModel(string model) { DARABONBA_PTR_SET_VALUE(model_, model) };
 
 
     // productImages Field Functions 
@@ -88,7 +107,9 @@ namespace Models
 
   protected:
     shared_ptr<string> aspectRatio_ {};
+    shared_ptr<string> audioMode_ {};
     shared_ptr<int64_t> duration_ {};
+    shared_ptr<string> model_ {};
     // This parameter is required.
     shared_ptr<vector<string>> productImages_ {};
     // This parameter is required.
