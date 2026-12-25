@@ -48,9 +48,9 @@ namespace Models
 
 
   protected:
-    // Specifies whether to enable the Ray Dashboard entry point. The default value is true for the Ray backend and false for the Monarch backend. Monarch does not accept true.
+    // 是否开启 Ray Dashboard 入口。Ray 后端缺省 true，Monarch 后端缺省 false；Monarch 不接受 true
     shared_ptr<bool> rayDashboardEnabled_ {};
-    // Specifies whether training observability data collection is enabled. Default value: true.
+    // 是否启用训练观测数据采集，默认 true。
     shared_ptr<bool> xfuseEnabled_ {};
   };
 

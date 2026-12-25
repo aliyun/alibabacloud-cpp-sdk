@@ -103,21 +103,13 @@ namespace Models
 
 
   protected:
-    // The dataset ID of the current workspace.
     shared_ptr<string> dataSourceId_ {};
-    // The storage type.
     shared_ptr<string> dataSourceType_ {};
-    // The dataset version.
     shared_ptr<string> dataSourceVersion_ {};
-    // The container mount identifier.
     shared_ptr<string> id_ {};
-    // The read-only container path assigned by the platform.
     shared_ptr<string> mountPath_ {};
-    // The RAM role ARN used for OSS mounting.
     shared_ptr<string> roleArn_ {};
-    // The subdirectory relative to the dataset root directory.
     shared_ptr<string> sourceSubPath_ {};
-    // The direct mount URI of the read-only import directory.
     shared_ptr<string> uri_ {};
   };
 

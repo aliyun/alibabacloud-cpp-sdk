@@ -94,19 +94,12 @@ namespace Models
 
 
   protected:
-    // The denied RAM action.
     shared_ptr<string> authAction_ {};
-    // The display name of the authentication principal.
     shared_ptr<string> authPrincipalDisplayName_ {};
-    // The Alibaba Cloud account ID of the authentication principal.
     shared_ptr<string> authPrincipalOwnerId_ {};
-    // The authentication principal type.
     shared_ptr<string> authPrincipalType_ {};
-    // The encoded diagnostic message.
     shared_ptr<string> encodedDiagnosticMessage_ {};
-    // The permission denial type.
     shared_ptr<string> noPermissionType_ {};
-    // The hit policy type.
     shared_ptr<string> policyType_ {};
   };
 

@@ -17,6 +17,8 @@ namespace Models
   class PaiDashboard : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const PaiDashboard& obj) { 
+      DARABONBA_PTR_TO_JSON(CreationTime, creationTime_);
+      DARABONBA_PTR_TO_JSON(CreatorId, creatorId_);
       DARABONBA_PTR_TO_JSON(DashboardId, dashboardId_);
       DARABONBA_PTR_TO_JSON(DisplayName, displayName_);
       DARABONBA_PTR_TO_JSON(EnablePublicIngest, enablePublicIngest_);
@@ -26,6 +28,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ImportMountSummary, importMountSummary_);
       DARABONBA_PTR_TO_JSON(ImportMounts, importMounts_);
       DARABONBA_PTR_TO_JSON(ImportStatus, importStatus_);
+      DARABONBA_PTR_TO_JSON(ModifiedTime, modifiedTime_);
       DARABONBA_PTR_TO_JSON(NasDataSourceId, nasDataSourceId_);
       DARABONBA_PTR_TO_JSON(NasPath, nasPath_);
       DARABONBA_PTR_TO_JSON(NasUri, nasUri_);
@@ -56,6 +59,8 @@ namespace Models
       DARABONBA_PTR_TO_JSON(WorkspaceId, workspaceId_);
     };
     friend void from_json(const Darabonba::Json& j, PaiDashboard& obj) { 
+      DARABONBA_PTR_FROM_JSON(CreationTime, creationTime_);
+      DARABONBA_PTR_FROM_JSON(CreatorId, creatorId_);
       DARABONBA_PTR_FROM_JSON(DashboardId, dashboardId_);
       DARABONBA_PTR_FROM_JSON(DisplayName, displayName_);
       DARABONBA_PTR_FROM_JSON(EnablePublicIngest, enablePublicIngest_);
@@ -65,6 +70,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ImportMountSummary, importMountSummary_);
       DARABONBA_PTR_FROM_JSON(ImportMounts, importMounts_);
       DARABONBA_PTR_FROM_JSON(ImportStatus, importStatus_);
+      DARABONBA_PTR_FROM_JSON(ModifiedTime, modifiedTime_);
       DARABONBA_PTR_FROM_JSON(NasDataSourceId, nasDataSourceId_);
       DARABONBA_PTR_FROM_JSON(NasPath, nasPath_);
       DARABONBA_PTR_FROM_JSON(NasUri, nasUri_);
@@ -105,15 +111,29 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->dashboardId_ == nullptr
-        && this->displayName_ == nullptr && this->enablePublicIngest_ == nullptr && this->failureReason_ == nullptr && this->importAllowlist_ == nullptr && this->importFailureReason_ == nullptr
-        && this->importMountSummary_ == nullptr && this->importMounts_ == nullptr && this->importStatus_ == nullptr && this->nasDataSourceId_ == nullptr && this->nasPath_ == nullptr
-        && this->nasUri_ == nullptr && this->podResources_ == nullptr && this->priority_ == nullptr && this->privateIp_ == nullptr && this->publicEipId_ == nullptr
-        && this->publicGatewayId_ == nullptr && this->publicGatewayType_ == nullptr && this->publicIngestEndpoint_ == nullptr && this->publicIngestPort_ == nullptr && this->publicIngestReason_ == nullptr
-        && this->publicIngestStatus_ == nullptr && this->publicIngestUrl_ == nullptr && this->publicPort_ == nullptr && this->quotaId_ == nullptr && this->revision_ == nullptr
-        && this->sdkPort_ == nullptr && this->sdkServiceName_ == nullptr && this->securityGroupId_ == nullptr && this->status_ == nullptr && this->vSwitchId_ == nullptr
-        && this->vpcDomainIngestUrl_ == nullptr && this->vpcId_ == nullptr && this->vpcIngestUrl_ == nullptr && this->webPort_ == nullptr && this->webUrl_ == nullptr
-        && this->workspaceId_ == nullptr; };
+    virtual bool empty() const override { return this->creationTime_ == nullptr
+        && this->creatorId_ == nullptr && this->dashboardId_ == nullptr && this->displayName_ == nullptr && this->enablePublicIngest_ == nullptr && this->failureReason_ == nullptr
+        && this->importAllowlist_ == nullptr && this->importFailureReason_ == nullptr && this->importMountSummary_ == nullptr && this->importMounts_ == nullptr && this->importStatus_ == nullptr
+        && this->modifiedTime_ == nullptr && this->nasDataSourceId_ == nullptr && this->nasPath_ == nullptr && this->nasUri_ == nullptr && this->podResources_ == nullptr
+        && this->priority_ == nullptr && this->privateIp_ == nullptr && this->publicEipId_ == nullptr && this->publicGatewayId_ == nullptr && this->publicGatewayType_ == nullptr
+        && this->publicIngestEndpoint_ == nullptr && this->publicIngestPort_ == nullptr && this->publicIngestReason_ == nullptr && this->publicIngestStatus_ == nullptr && this->publicIngestUrl_ == nullptr
+        && this->publicPort_ == nullptr && this->quotaId_ == nullptr && this->revision_ == nullptr && this->sdkPort_ == nullptr && this->sdkServiceName_ == nullptr
+        && this->securityGroupId_ == nullptr && this->status_ == nullptr && this->vSwitchId_ == nullptr && this->vpcDomainIngestUrl_ == nullptr && this->vpcId_ == nullptr
+        && this->vpcIngestUrl_ == nullptr && this->webPort_ == nullptr && this->webUrl_ == nullptr && this->workspaceId_ == nullptr; };
+    // creationTime Field Functions 
+    bool hasCreationTime() const { return this->creationTime_ != nullptr;};
+    void deleteCreationTime() { this->creationTime_ = nullptr;};
+    inline string getCreationTime() const { DARABONBA_PTR_GET_DEFAULT(creationTime_, "") };
+    inline PaiDashboard& setCreationTime(string creationTime) { DARABONBA_PTR_SET_VALUE(creationTime_, creationTime) };
+
+
+    // creatorId Field Functions 
+    bool hasCreatorId() const { return this->creatorId_ != nullptr;};
+    void deleteCreatorId() { this->creatorId_ = nullptr;};
+    inline string getCreatorId() const { DARABONBA_PTR_GET_DEFAULT(creatorId_, "") };
+    inline PaiDashboard& setCreatorId(string creatorId) { DARABONBA_PTR_SET_VALUE(creatorId_, creatorId) };
+
+
     // dashboardId Field Functions 
     bool hasDashboardId() const { return this->dashboardId_ != nullptr;};
     void deleteDashboardId() { this->dashboardId_ = nullptr;};
@@ -181,6 +201,13 @@ namespace Models
     void deleteImportStatus() { this->importStatus_ = nullptr;};
     inline string getImportStatus() const { DARABONBA_PTR_GET_DEFAULT(importStatus_, "") };
     inline PaiDashboard& setImportStatus(string importStatus) { DARABONBA_PTR_SET_VALUE(importStatus_, importStatus) };
+
+
+    // modifiedTime Field Functions 
+    bool hasModifiedTime() const { return this->modifiedTime_ != nullptr;};
+    void deleteModifiedTime() { this->modifiedTime_ = nullptr;};
+    inline string getModifiedTime() const { DARABONBA_PTR_GET_DEFAULT(modifiedTime_, "") };
+    inline PaiDashboard& setModifiedTime(string modifiedTime) { DARABONBA_PTR_SET_VALUE(modifiedTime_, modifiedTime) };
 
 
     // nasDataSourceId Field Functions 
@@ -382,79 +409,84 @@ namespace Models
 
 
   protected:
-    // The ID of the managed Dashboard instance.
+    // 实例创建时间，采用 RFC 3339 格式
+    shared_ptr<string> creationTime_ {};
+    // 实例创建人的用户 ID
+    shared_ptr<string> creatorId_ {};
+    // 托管 Dashboard 实例 ID
     shared_ptr<string> dashboardId_ {};
-    // The user-specified name of the instance.
+    // 用户指定的实例名称
     shared_ptr<string> displayName_ {};
-    // Specifies whether to request enabling public network write access. This does not mean that the public network endpoint is ready.
+    // 是否申请开启公网写入；不等同于公网入口已就绪
     shared_ptr<bool> enablePublicIngest_ {};
-    // The reason for the instance operation or resource preparation failure. This is returned only when a failure occurs.
+    // 实例操作或资源准备失败的原因，有失败时返回
     shared_ptr<string> failureReason_ {};
-    // The server-side import path whitelist. Whitelist details are returned only by GetPaiDashboard. An empty array disables path import.
+    // 仅 GetPaiDashboard 返回白名单明细。空数组关闭路径导入。
     shared_ptr<vector<string>> importAllowlist_ {};
-    // The reason why the import configuration is incomplete or rolled back.
     shared_ptr<string> importFailureReason_ {};
-    // The import mount summary, including the count, storage type, and publish status.
+    // 包含数量、存储类型和发布状态。
     shared_ptr<PaiDashboardImportMountSummary> importMountSummary_ {};
-    // The read-only mounts and container paths. Mount details are returned only by GetPaiDashboard.
+    // 仅 GetPaiDashboard 返回挂载明细。
     shared_ptr<vector<PaiDashboardImportMount>> importMounts_ {};
-    // The import configuration status. A value of Published indicates that the configuration has been published to the workload.
+    // Published 表示配置已向工作负载发布。
     shared_ptr<string> importStatus_ {};
-    // The ID of the NAS data source used for persistence in the workspace.
+    // 列表中的实例记录更新时间，采用 RFC 3339 格式
+    shared_ptr<string> modifiedTime_ {};
+    // 工作空间内用于持久化的 NAS 数据源 ID
     shared_ptr<string> nasDataSourceId_ {};
-    // The absolute subdirectory in NAS dedicated to the instance.
+    // NAS 内专供该实例使用的绝对子目录
     shared_ptr<string> nasPath_ {};
-    // The direct mount URI for the home directory. This is returned by GetPaiDashboard when URI direct mounting is used.
+    // 主目录使用 URI 直挂时，由 GetPaiDashboard 返回。
     shared_ptr<string> nasUri_ {};
-    // The resource configuration for a single pod.
+    // 单个 Pod 的资源配置
     shared_ptr<PaiDashboardPodResources> podResources_ {};
-    // The quota queue priority of the Dashboard. Valid values: 1 to 9. Default value: 9.
+    // Dashboard 的 Quota 队列优先级，取值 1–9。未设置的实例使用 9。
     shared_ptr<int32_t> priority_ {};
-    // The private IP address of the current instance in the user VPC. This may change when the pod is rebuilt.
+    // 当前实例用户 VPC 网卡 IP，可随 Pod 重建变化
     shared_ptr<string> privateIp_ {};
-    // The ID of the elastic IP address (EIP) in NAT mode.
+    // NAT 模式下的弹性公网 IP ID
     shared_ptr<string> publicEipId_ {};
-    // The ID of the configured NAT gateway or public NLB.
+    // 配置的 NAT 网关或公网 NLB ID
     shared_ptr<string> publicGatewayId_ {};
-    // The public network access method, which can be NAT or NLB. Default value: NLB.
+    // 公网接入方式 NAT 或 NLB，未配置时默认为 NLB
     shared_ptr<string> publicGatewayType_ {};
-    // The verified public network forwarding endpoint, which can be the public IP address of the NAT gateway or the NLB domain name. This is used for troubleshooting.
+    // 已验证的公网转发地址：NAT 公网 IP 或 NLB 域名，供排查使用
     shared_ptr<string> publicIngestEndpoint_ {};
-    // The effective public network access port, including the automatically allocated port.
+    // 已生效的实际公网访问端口，包含自动分配结果
     shared_ptr<int32_t> publicIngestPort_ {};
-    // The supplementary description of the public network write status, which can be used to troubleshoot the cause of the not-ready state.
+    // 公网写入状态的补充说明，可用于定位未就绪原因
     shared_ptr<string> publicIngestReason_ {};
-    // The public network write status. Valid values: Disabled, Pending, Invalid, and Ready.
+    // 公网写入状态：Disabled、Pending、Invalid 或 Ready
     shared_ptr<string> publicIngestStatus_ {};
-    // The full HTTPS URL for public network access. This is returned only when the public network listener, certificate, source restrictions, and routing are all ready.
+    // 仅当公网监听、证书、来源限制和路由均就绪时返回完整 HTTPS 地址
     shared_ptr<string> publicIngestUrl_ {};
-    // The requested public port in the configuration. A value of 0 indicates automatic allocation.
+    // 配置中要求的公网端口，0 表示自动分配
     shared_ptr<int32_t> publicPort_ {};
-    // The ID of the quota used by the instance.
+    // 实例使用的 quota ID
     shared_ptr<string> quotaId_ {};
-    // The configuration version of the instance. Obtain the latest value from the details before writing.
+    // 实例配置版本，写入前从详情获取最新值
     shared_ptr<int64_t> revision_ {};
-    // The listening port of the Dashboard SDK container. Default value: 8197.
+    // Dashboard SDK 容器监听端口，默认 8197
     shared_ptr<int32_t> sdkPort_ {};
-    // The SDK service name. Default value: Dashboard SDK.
+    // SDK 服务名称，默认 Dashboard SDK
     shared_ptr<string> sdkServiceName_ {};
-    // The ID of the security group used by the instance.
+    // 实例使用的安全组 ID
     shared_ptr<string> securityGroupId_ {};
-    // The current lifecycle status of the instance.
+    // 实例当前的生命周期状态
     shared_ptr<string> status_ {};
-    // The ID of the vSwitch used by the instance.
+    // 实例使用的交换机 ID
     shared_ptr<string> vSwitchId_ {};
-    // The private DNS write URL for the Dashboard SDK. This is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.
+    // 实例运行且私网 DNS 就绪时返回，供用户 VPC 内的 SDK 写入数据。
     shared_ptr<string> vpcDomainIngestUrl_ {};
-    // The ID of the virtual private cloud (VPC) to which the instance belongs.
+    // 实例所属专有网络 ID
     shared_ptr<string> vpcId_ {};
-    // The full HTTPS URL for VPC SDK write access.
+    // VPC SDK 写入的完整 HTTPS 地址
     shared_ptr<string> vpcIngestUrl_ {};
-    // The backend port of the PAI web proxy, which is not exposed to training clients.
+    // PAI 网页代理的后端端口，不对训练客户端暴露
     shared_ptr<int32_t> webPort_ {};
-    // The web URL that requires PAI logon and workspace authorization.
+    // 需要 PAI 登录和工作空间授权的网页地址
     shared_ptr<string> webUrl_ {};
-    // The ID of the workspace to which the instance belongs.
+    // 实例所属工作空间 ID
     shared_ptr<string> workspaceId_ {};
   };
 

@@ -146,29 +146,17 @@ namespace Models
 
 
   protected:
-    // The AP task ID.
     shared_ptr<string> agentJobId_ {};
-    // The current task attempt number.
     shared_ptr<int64_t> attempt_ {};
-    // The creation time in UTC RFC3339 format.
     shared_ptr<string> createdAt_ {};
-    // The execution duration of the current attempt in milliseconds. This value is returned only when the task is in a terminal state and both the completion time and duration are valid. Otherwise, the value is null.
     shared_ptr<int64_t> durationMs_ {};
-    // The completion time in UTC RFC3339 format. Null if the task is not in a terminal state or the completion time is invalid.
     shared_ptr<string> finishedAt_ {};
-    // The AP task instance ID.
     shared_ptr<string> instanceId_ {};
-    // The ID of the DLC job to which the task belongs.
     shared_ptr<string> jobId_ {};
-    // The sandbox ID of the current attempt. Null if no matching information is available.
     shared_ptr<string> sandboxId_ {};
-    // The sandbox resource summary of the current attempt. Null if no matching information is available.
     shared_ptr<AgentSandboxInfo> sandboxInfo_ {};
-    // The AP task status.
     shared_ptr<string> status_ {};
-    // The AP task labels, returned in their original content and order. If missing, null, or an empty array, an empty array [] is returned.
     shared_ptr<vector<string>> tags_ {};
-    // The AP template name.
     shared_ptr<string> template_ {};
   };
 

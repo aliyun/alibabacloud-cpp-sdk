@@ -61,11 +61,11 @@ namespace Models
 
 
   protected:
-    // The resource pool row ID.
+    // 资源池行 ID
     shared_ptr<int64_t> resourceId_ {};
-    // The resource pool type. Valid values: train and eval.
+    // 资源池类型，取值：train / eval
     shared_ptr<string> resourceType_ {};
-    // The list of resource specifications. It uses the CustomJob resource shape (isomorphic to the open_struct_RecipeSpec input parameter) and returns the stored values.
+    // 资源规格列表，采用 CustomJob 资源形状（与入参 open_struct_RecipeSpec 同构），回显存储值
     shared_ptr<vector<RecipeSpec>> specs_ {};
   };
 

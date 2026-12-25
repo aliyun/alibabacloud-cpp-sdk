@@ -193,39 +193,39 @@ namespace Models
 
 
   protected:
-    // The algorithm.
+    // 算法
     shared_ptr<string> algorithm_ {};
-    // The display name.
+    // 显示名
     shared_ptr<string> displayName_ {};
-    // The creation time in UTC RFC 3339 format.
+    // 创建时间（UTC RFC 3339）
     shared_ptr<string> gmtCreateTime_ {};
-    // The completion time in UTC RFC 3339 format. Consistent with DLC GetJob, the job end time is used first. If missing, the stop time is used. If both are missing, this field is not returned. The same value rule is used for sorting.
+    // 结束时间（UTC RFC 3339）。与 DLC GetJob 一致：优先使用作业结束时间，缺失时使用停止时间；两者均缺失时不返回。排序使用同一取值规则。
     shared_ptr<string> gmtFinishTime_ {};
-    // The execution start time in UTC RFC 3339 format.
+    // 开始运行时间（UTC RFC 3339）
     shared_ptr<string> gmtRunningTime_ {};
-    // The RLJob ID. This field is required and always returned.
+    // RLJob ID（必填，恒返回）
     shared_ptr<string> jobId_ {};
-    // The job type. Valid value: Train.
+    // 作业类型：Train
     shared_ptr<string> jobType_ {};
-    // The model names and container paths associated with the job.
+    // 作业关联的模型名称与容器内路径。
     shared_ptr<vector<RLJobModelConfig>> models_ {};
-    // The reason code. This is an independent field and must not be parsed from the ReasonMessage text.
+    // 原因码；独立字段，不得从 ReasonMessage 文本解析
     shared_ptr<string> reasonCode_ {};
-    // The reason description.
+    // 原因描述
     shared_ptr<string> reasonMessage_ {};
-    // The job-level resource group or quota ID persisted in the current job record. This is consistent with DLC GetJob and GetRLJob, and is not the original request value. It is returned from the job record even if the execution snapshot is unreadable.
+    // 当前作业记录中持久化的作业级资源组/配额 ID，与 DLC GetJob 和 GetRLJob 一致，不是原始请求值。即使执行快照不可读，也从作业记录返回。
     shared_ptr<string> resourceId_ {};
-    // The job configuration summary. Uses a supported subset of DLC JobSettings fields. The list returns only the current job tags in Settings.Tags. For the complete configuration, call GetRLJob.
+    // 采用已支持的 DLC JobSettings 字段子集。列表仅返回 Settings.Tags 中的当前作业标签；完整配置请使用 GetRLJob。
     shared_ptr<RLJobSettings> settings_ {};
-    // The job status. Uses the same vocabulary as DLC ValidJobStatus: Creating, Queuing, Running, Stopping, Succeeded, Failed, or Stopped.
+    // 作业状态；与 DLC ValidJobStatus 同词表：Creating / Queuing / Running / Stopping / Succeeded / Failed / Stopped
     shared_ptr<string> status_ {};
-    // The substatus. Valid values include Evaluating, WritingResults, EarlyStopped, Validating, Deleting, and Archived.
+    // 子状态，例如 Evaluating / WritingResults / EarlyStopped / Validating / Deleting / Archived
     shared_ptr<string> subStatus_ {};
-    // The training and sampling execution mode that takes effect for the job. Valid values: ColocateSync and DisaggregateAsync.
+    // 作业生效的训练与采样执行模式，ColocateSync 或 DisaggregateAsync。
     shared_ptr<string> trainerMode_ {};
-    // The ID of the user who submitted the job. This is consistent with the UserId in DLC.
+    // 提交作业的用户 ID，与 DLC 的 UserId 含义一致。
     shared_ptr<string> userId_ {};
-    // The workspace ID.
+    // 工作空间 ID
     shared_ptr<string> workspaceId_ {};
   };
 

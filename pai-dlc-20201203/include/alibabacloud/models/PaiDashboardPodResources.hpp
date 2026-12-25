@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The number of vCPUs for a Dashboard pod.
+    // Dashboard Pod 的 vCPU 数量
     shared_ptr<int32_t> cpu_ {};
-    // The number of GPUs for a Dashboard pod. A value of 0 indicates that no GPU is requested.
+    // Dashboard Pod 的 GPU 卡数，0 表示不申请 GPU
     shared_ptr<int32_t> gpu_ {};
-    // The memory in GiB for a Dashboard pod.
+    // Dashboard Pod 的内存（GiB）
     shared_ptr<int32_t> memoryGiB_ {};
   };
 

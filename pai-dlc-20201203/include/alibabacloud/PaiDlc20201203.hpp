@@ -89,8 +89,8 @@ namespace PaiDlc20201203
        *
        * @description ## Request description
        * - This API operation sends a specific signal to one or more pods of a specified job.
-       * - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is handled by background workers.
-       * - You can query the status of the signal by calling the `GetSignal` or `ListSignals` API operation.
+       * - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
+       * - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
        *
        * @param request CreateSignalRequest
        * @param headers map
@@ -104,8 +104,8 @@ namespace PaiDlc20201203
        *
        * @description ## Request description
        * - This API operation sends a specific signal to one or more pods of a specified job.
-       * - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is handled by background workers.
-       * - You can query the status of the signal by calling the `GetSignal` or `ListSignals` API operation.
+       * - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
+       * - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
        *
        * @param request CreateSignalRequest
        * @return CreateSignalResponse
@@ -147,7 +147,7 @@ namespace PaiDlc20201203
       Models::DeleteJobResponse deleteJob(const string &JobId);
 
       /**
-       * @summary Deletes unused task templates. A template cannot be deleted if it is already used by a task.
+       * @summary Deletes an unused task template. You cannot delete a template that is already used by a task.
        *
        * @param request DeleteJobTemplateRequest
        * @param headers map
@@ -157,7 +157,7 @@ namespace PaiDlc20201203
       Models::DeleteJobTemplateResponse deleteJobTemplateWithOptions(const string &TemplateId, const Models::DeleteJobTemplateRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes unused task templates. A template cannot be deleted if it is already used by a task.
+       * @summary Deletes an unused task template. You cannot delete a template that is already used by a task.
        *
        * @param request DeleteJobTemplateRequest
        * @return DeleteJobTemplateResponse
@@ -167,8 +167,8 @@ namespace PaiDlc20201203
       /**
        * @summary Deletes a Ray History Server.
        *
-       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-       * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+       * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
+       * >Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request DeleteRayHistoryServerRequest
        * @param headers map
@@ -180,8 +180,8 @@ namespace PaiDlc20201203
       /**
        * @summary Deletes a Ray History Server.
        *
-       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-       * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+       * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
+       * >Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request DeleteRayHistoryServerRequest
        * @return DeleteRayHistoryServerResponse
@@ -189,7 +189,7 @@ namespace PaiDlc20201203
       Models::DeleteRayHistoryServerResponse deleteRayHistoryServer(const string &RayHistoryServerId, const Models::DeleteRayHistoryServerRequest &request);
 
       /**
-       * @summary Deletes a stopped TensorBoard.
+       * @summary Deletes a stopped Tensorboard.
        *
        * @param request DeleteTensorboardRequest
        * @param headers map
@@ -199,7 +199,7 @@ namespace PaiDlc20201203
       Models::DeleteTensorboardResponse deleteTensorboardWithOptions(const string &TensorboardId, const Models::DeleteTensorboardRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Deletes a stopped TensorBoard.
+       * @summary Deletes a stopped Tensorboard.
        *
        * @param request DeleteTensorboardRequest
        * @return DeleteTensorboardResponse
@@ -662,7 +662,7 @@ namespace PaiDlc20201203
        * @summary Queries the details of a specific signal under a specified job.
        *
        * @description ## Request description
-       * This API allows you to retrieve the details of a signal corresponding to a specified `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the `Status`, `Reason`, and `Message` fields.
+       * You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.
        *
        * @param request GetSignalRequest
        * @param headers map
@@ -675,7 +675,7 @@ namespace PaiDlc20201203
        * @summary Queries the details of a specific signal under a specified job.
        *
        * @description ## Request description
-       * This API allows you to retrieve the details of a signal corresponding to a specified `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the `Status`, `Reason`, and `Message` fields.
+       * You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.
        *
        * @param request GetSignalRequest
        * @return GetSignalResponse
@@ -1011,10 +1011,10 @@ namespace PaiDlc20201203
       Models::StopJobResponse stopJob(const string &JobId);
 
       /**
-       * @summary Stops the Ray History Server.
+       * @summary Stops a Ray History Server.
        *
-       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-       * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+       * @description Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+       * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request StopRayHistoryServerRequest
        * @param headers map
@@ -1024,10 +1024,10 @@ namespace PaiDlc20201203
       Models::StopRayHistoryServerResponse stopRayHistoryServerWithOptions(const string &RayHistoryServerId, const Models::StopRayHistoryServerRequest &request, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Stops the Ray History Server.
+       * @summary Stops a Ray History Server.
        *
-       * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-       * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+       * @description Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+       * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
        *
        * @param request StopRayHistoryServerRequest
        * @return StopRayHistoryServerResponse
@@ -1075,7 +1075,7 @@ namespace PaiDlc20201203
       Models::TagResourcesResponse tagResources(const Models::TagResourcesRequest &request);
 
       /**
-       * @summary Removes tags from the specified resources.
+       * @summary Disassociates tags from the specified resources.
        *
        * @param tmpReq UntagResourcesRequest
        * @param headers map
@@ -1085,7 +1085,7 @@ namespace PaiDlc20201203
       Models::UntagResourcesResponse untagResourcesWithOptions(const Models::UntagResourcesRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Removes tags from the specified resources.
+       * @summary Disassociates tags from the specified resources.
        *
        * @param request UntagResourcesRequest
        * @return UntagResourcesResponse

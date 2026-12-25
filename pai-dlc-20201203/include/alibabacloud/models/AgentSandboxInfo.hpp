@@ -66,13 +66,9 @@ namespace Models
 
 
   protected:
-    // The number of CPU cores. This value is null if not collected.
     shared_ptr<int64_t> CPUCount_ {};
-    // The collection time in UTC RFC3339 format.
     shared_ptr<string> collectedAt_ {};
-    // The total disk capacity in bytes. This value is null if not collected.
     shared_ptr<int64_t> diskTotal_ {};
-    // The memory size in MB. This value is null if not collected.
     shared_ptr<int64_t> memoryMB_ {};
   };
 

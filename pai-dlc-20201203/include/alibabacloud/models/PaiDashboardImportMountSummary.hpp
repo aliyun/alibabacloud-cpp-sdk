@@ -60,11 +60,8 @@ namespace Models
 
 
   protected:
-    // The read-only mount count.
     shared_ptr<int32_t> count_ {};
-    // The publish status of the import configuration.
     shared_ptr<string> status_ {};
-    // The mounted storage types.
     shared_ptr<vector<string>> types_ {};
   };
 

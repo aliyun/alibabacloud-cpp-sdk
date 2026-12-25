@@ -130,29 +130,29 @@ namespace Models
 
 
   protected:
-    // The AI computing CPFS access point ID.
+    // 智算 CPFS 接入点 ID
     shared_ptr<string> accessPointId_ {};
-    // The datasource ID. You must specify one of DataSourceId, Uri, or ModelId.
+    // 数据源 ID，与 Uri、ModelId 三选一
     shared_ptr<string> dataSourceId_ {};
-    // The datasource version.
+    // 数据源版本
     shared_ptr<string> dataSourceVersion_ {};
-    // Specifies whether to enable data caching.
+    // 是否启用数据缓存
     shared_ptr<bool> enableCache_ {};
-    // The ModelGallery model ID to mount. The latest version of the model that you have access to is used. You must specify one of DataSourceId, Uri, or ModelId. Model mounting supports read-only access only.
+    // 要挂载的 ModelGallery 模型 ID，使用有权访问的模型最新版本。与 DataSourceId、Uri 三选一；模型挂载仅支持只读访问。
     shared_ptr<string> modelId_ {};
-    // The mount access mode.
+    // 挂载访问模式
     shared_ptr<string> mountAccess_ {};
-    // The absolute mount path in the worker container. This parameter is required for RLJob datasources.
+    // 工作容器内的绝对挂载路径，RLJob 数据源必填
     // 
     // This parameter is required.
     shared_ptr<string> mountPath_ {};
-    // The extended datasource configuration.
+    // 数据源扩展配置
     shared_ptr<string> options_ {};
-    // The ARN of the RAM role used to access the datasource.
+    // 访问该数据源使用的 RAM 角色 ARN
     shared_ptr<string> roleArn_ {};
-    // The JSON string of the role chain used to access the datasource.
+    // 访问数据源使用的角色链 JSON 字符串
     shared_ptr<string> roleChain_ {};
-    // The datasource URI. You must specify one of DataSourceId, Uri, or ModelId.
+    // 数据源 URI，与 DataSourceId、ModelId 三选一
     shared_ptr<string> uri_ {};
   };
 

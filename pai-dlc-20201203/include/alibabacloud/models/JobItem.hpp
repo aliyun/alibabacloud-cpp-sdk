@@ -63,6 +63,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ResourceType, resourceType_);
       DARABONBA_PTR_TO_JSON(RestartTimes, restartTimes_);
       DARABONBA_PTR_TO_JSON(RetryCount, retryCount_);
+      DARABONBA_PTR_TO_JSON(RunningDuration, runningDuration_);
       DARABONBA_PTR_TO_JSON(SchedulingStrategy, schedulingStrategy_);
       DARABONBA_PTR_TO_JSON(Settings, settings_);
       DARABONBA_PTR_TO_JSON(Status, status_);
@@ -128,6 +129,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(ResourceType, resourceType_);
       DARABONBA_PTR_FROM_JSON(RestartTimes, restartTimes_);
       DARABONBA_PTR_FROM_JSON(RetryCount, retryCount_);
+      DARABONBA_PTR_FROM_JSON(RunningDuration, runningDuration_);
       DARABONBA_PTR_FROM_JSON(SchedulingStrategy, schedulingStrategy_);
       DARABONBA_PTR_FROM_JSON(Settings, settings_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
@@ -362,11 +364,11 @@ namespace Models
         && this->nodeNames_ == nullptr && this->pods_ == nullptr && this->priority_ == nullptr && this->reasonCode_ == nullptr && this->reasonMessage_ == nullptr
         && this->requestCPU_ == nullptr && this->requestGPU_ == nullptr && this->requestMemory_ == nullptr && this->resourceId_ == nullptr && this->resourceLevel_ == nullptr
         && this->resourceName_ == nullptr && this->resourceQuotaName_ == nullptr && this->resourceType_ == nullptr && this->restartTimes_ == nullptr && this->retryCount_ == nullptr
-        && this->schedulingStrategy_ == nullptr && this->settings_ == nullptr && this->status_ == nullptr && this->statusHistory_ == nullptr && this->subStatus_ == nullptr
-        && this->successPolicy_ == nullptr && this->systemEnvs_ == nullptr && this->templateId_ == nullptr && this->templateName_ == nullptr && this->tenantId_ == nullptr
-        && this->thirdpartyLibDir_ == nullptr && this->thirdpartyLibs_ == nullptr && this->useOversoldResource_ == nullptr && this->userCommand_ == nullptr && this->userId_ == nullptr
-        && this->userScript_ == nullptr && this->userVpc_ == nullptr && this->username_ == nullptr && this->workingDir_ == nullptr && this->workspaceId_ == nullptr
-        && this->workspaceName_ == nullptr && this->supportedProfilingTypes_ == nullptr; };
+        && this->runningDuration_ == nullptr && this->schedulingStrategy_ == nullptr && this->settings_ == nullptr && this->status_ == nullptr && this->statusHistory_ == nullptr
+        && this->subStatus_ == nullptr && this->successPolicy_ == nullptr && this->systemEnvs_ == nullptr && this->templateId_ == nullptr && this->templateName_ == nullptr
+        && this->tenantId_ == nullptr && this->thirdpartyLibDir_ == nullptr && this->thirdpartyLibs_ == nullptr && this->useOversoldResource_ == nullptr && this->userCommand_ == nullptr
+        && this->userId_ == nullptr && this->userScript_ == nullptr && this->userVpc_ == nullptr && this->username_ == nullptr && this->workingDir_ == nullptr
+        && this->workspaceId_ == nullptr && this->workspaceName_ == nullptr && this->supportedProfilingTypes_ == nullptr; };
     // accessibility Field Functions 
     bool hasAccessibility() const { return this->accessibility_ != nullptr;};
     void deleteAccessibility() { this->accessibility_ = nullptr;};
@@ -672,6 +674,13 @@ namespace Models
     inline JobItem& setRetryCount(int32_t retryCount) { DARABONBA_PTR_SET_VALUE(retryCount_, retryCount) };
 
 
+    // runningDuration Field Functions 
+    bool hasRunningDuration() const { return this->runningDuration_ != nullptr;};
+    void deleteRunningDuration() { this->runningDuration_ = nullptr;};
+    inline double getRunningDuration() const { DARABONBA_PTR_GET_DEFAULT(runningDuration_, 0.0) };
+    inline JobItem& setRunningDuration(double runningDuration) { DARABONBA_PTR_SET_VALUE(runningDuration_, runningDuration) };
+
+
     // schedulingStrategy Field Functions 
     bool hasSchedulingStrategy() const { return this->schedulingStrategy_ != nullptr;};
     void deleteSchedulingStrategy() { this->schedulingStrategy_ = nullptr;};
@@ -930,6 +939,8 @@ namespace Models
     shared_ptr<string> restartTimes_ {};
     // The number of retries configured for the job.
     shared_ptr<int32_t> retryCount_ {};
+    // 按作业状态历史累计运行（Running）和扩缩容（Scaling）时长，单位为秒，可包含小数。排队和环境准备时间不计入。0 表示累计时长为零，-1 表示无法计算或已关闭计算。
+    shared_ptr<double> runningDuration_ {};
     // The scheduling strategy for the job.
     shared_ptr<string> schedulingStrategy_ {};
     // The additional job parameters.

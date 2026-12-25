@@ -48,11 +48,11 @@ namespace Models
 
 
   protected:
-    // The name of the environment variable, which must be non-empty and unique within the list.
+    // 环境变量名，非空且在列表内唯一
     // 
     // This parameter is required.
     shared_ptr<string> name_ {};
-    // The value of the environment variable.
+    // 环境变量值
     shared_ptr<string> value_ {};
   };
 

@@ -388,8 +388,8 @@ CreateRayHistoryServerResponse Client::createRayHistoryServer(const CreateRayHis
  *
  * @description ## Request description
  * - This API operation sends a specific signal to one or more pods of a specified job.
- * - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is handled by background workers.
- * - You can query the status of the signal by calling the `GetSignal` or `ListSignals` API operation.
+ * - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
+ * - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
  *
  * @param request CreateSignalRequest
  * @param headers map
@@ -430,8 +430,8 @@ CreateSignalResponse Client::createSignalWithOptions(const string &JobId, const 
  *
  * @description ## Request description
  * - This API operation sends a specific signal to one or more pods of a specified job.
- * - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is handled by background workers.
- * - You can query the status of the signal by calling the `GetSignal` or `ListSignals` API operation.
+ * - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
+ * - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
  *
  * @param request CreateSignalRequest
  * @return CreateSignalResponse
@@ -600,7 +600,7 @@ DeleteJobResponse Client::deleteJob(const string &JobId) {
 }
 
 /**
- * @summary Deletes unused task templates. A template cannot be deleted if it is already used by a task.
+ * @summary Deletes an unused task template. You cannot delete a template that is already used by a task.
  *
  * @param request DeleteJobTemplateRequest
  * @param headers map
@@ -627,7 +627,7 @@ DeleteJobTemplateResponse Client::deleteJobTemplateWithOptions(const string &Tem
 }
 
 /**
- * @summary Deletes unused task templates. A template cannot be deleted if it is already used by a task.
+ * @summary Deletes an unused task template. You cannot delete a template that is already used by a task.
  *
  * @param request DeleteJobTemplateRequest
  * @return DeleteJobTemplateResponse
@@ -641,8 +641,8 @@ DeleteJobTemplateResponse Client::deleteJobTemplate(const string &TemplateId, co
 /**
  * @summary Deletes a Ray History Server.
  *
- * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
- * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+ * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
+ * >Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
  *
  * @param request DeleteRayHistoryServerRequest
  * @param headers map
@@ -671,8 +671,8 @@ DeleteRayHistoryServerResponse Client::deleteRayHistoryServerWithOptions(const s
 /**
  * @summary Deletes a Ray History Server.
  *
- * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
- * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+ * @description Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
+ * >Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
  *
  * @param request DeleteRayHistoryServerRequest
  * @return DeleteRayHistoryServerResponse
@@ -684,7 +684,7 @@ DeleteRayHistoryServerResponse Client::deleteRayHistoryServer(const string &RayH
 }
 
 /**
- * @summary Deletes a stopped TensorBoard.
+ * @summary Deletes a stopped Tensorboard.
  *
  * @param request DeleteTensorboardRequest
  * @param headers map
@@ -717,7 +717,7 @@ DeleteTensorboardResponse Client::deleteTensorboardWithOptions(const string &Ten
 }
 
 /**
- * @summary Deletes a stopped TensorBoard.
+ * @summary Deletes a stopped Tensorboard.
  *
  * @param request DeleteTensorboardRequest
  * @return DeleteTensorboardResponse
@@ -2084,7 +2084,7 @@ GetRayHistoryServerResponse Client::getRayHistoryServer(const string &RayHistory
  * @summary Queries the details of a specific signal under a specified job.
  *
  * @description ## Request description
- * This API allows you to retrieve the details of a signal corresponding to a specified `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the `Status`, `Reason`, and `Message` fields.
+ * You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.
  *
  * @param request GetSignalRequest
  * @param headers map
@@ -2120,7 +2120,7 @@ GetSignalResponse Client::getSignalWithOptions(const string &JobId, const string
  * @summary Queries the details of a specific signal under a specified job.
  *
  * @description ## Request description
- * This API allows you to retrieve the details of a signal corresponding to a specified `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the `Status`, `Reason`, and `Message` fields.
+ * You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.
  *
  * @param request GetSignalRequest
  * @return GetSignalResponse
@@ -3328,10 +3328,10 @@ StopJobResponse Client::stopJob(const string &JobId) {
 }
 
 /**
- * @summary Stops the Ray History Server.
+ * @summary Stops a Ray History Server.
  *
- * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
- * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+ * @description Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+ * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
  *
  * @param request StopRayHistoryServerRequest
  * @param headers map
@@ -3358,10 +3358,10 @@ StopRayHistoryServerResponse Client::stopRayHistoryServerWithOptions(const strin
 }
 
 /**
- * @summary Stops the Ray History Server.
+ * @summary Stops a Ray History Server.
  *
- * @description Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
- * >Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+ * @description Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+ * >Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
  *
  * @param request StopRayHistoryServerRequest
  * @return StopRayHistoryServerResponse
@@ -3479,7 +3479,7 @@ TagResourcesResponse Client::tagResources(const TagResourcesRequest &request) {
 }
 
 /**
- * @summary Removes tags from the specified resources.
+ * @summary Disassociates tags from the specified resources.
  *
  * @param tmpReq UntagResourcesRequest
  * @param headers map
@@ -3534,7 +3534,7 @@ UntagResourcesResponse Client::untagResourcesWithOptions(const UntagResourcesReq
 }
 
 /**
- * @summary Removes tags from the specified resources.
+ * @summary Disassociates tags from the specified resources.
  *
  * @param request UntagResourcesRequest
  * @return UntagResourcesResponse
