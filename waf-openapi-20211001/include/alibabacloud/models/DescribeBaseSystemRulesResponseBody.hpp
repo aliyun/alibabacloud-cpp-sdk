@@ -37,6 +37,7 @@ namespace Models
     class Rules : public Darabonba::Model {
     public:
       friend void to_json(Darabonba::Json& j, const Rules& obj) { 
+        DARABONBA_PTR_TO_JSON(Category, category_);
         DARABONBA_PTR_TO_JSON(CveId, cveId_);
         DARABONBA_PTR_TO_JSON(Description, description_);
         DARABONBA_PTR_TO_JSON(DetectType, detectType_);
@@ -48,6 +49,7 @@ namespace Models
         DARABONBA_PTR_TO_JSON(UpdateTime, updateTime_);
       };
       friend void from_json(const Darabonba::Json& j, Rules& obj) { 
+        DARABONBA_PTR_FROM_JSON(Category, category_);
         DARABONBA_PTR_FROM_JSON(CveId, cveId_);
         DARABONBA_PTR_FROM_JSON(Description, description_);
         DARABONBA_PTR_FROM_JSON(DetectType, detectType_);
@@ -69,9 +71,16 @@ namespace Models
       };
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-      virtual bool empty() const override { return this->cveId_ == nullptr
-        && this->description_ == nullptr && this->detectType_ == nullptr && this->riskLevel_ == nullptr && this->ruleAction_ == nullptr && this->ruleId_ == nullptr
-        && this->ruleName_ == nullptr && this->ruleStatus_ == nullptr && this->updateTime_ == nullptr; };
+      virtual bool empty() const override { return this->category_ == nullptr
+        && this->cveId_ == nullptr && this->description_ == nullptr && this->detectType_ == nullptr && this->riskLevel_ == nullptr && this->ruleAction_ == nullptr
+        && this->ruleId_ == nullptr && this->ruleName_ == nullptr && this->ruleStatus_ == nullptr && this->updateTime_ == nullptr; };
+      // category Field Functions 
+      bool hasCategory() const { return this->category_ != nullptr;};
+      void deleteCategory() { this->category_ = nullptr;};
+      inline string getCategory() const { DARABONBA_PTR_GET_DEFAULT(category_, "") };
+      inline Rules& setCategory(string category) { DARABONBA_PTR_SET_VALUE(category_, category) };
+
+
       // cveId Field Functions 
       bool hasCveId() const { return this->cveId_ != nullptr;};
       void deleteCveId() { this->cveId_ = nullptr;};
@@ -136,6 +145,10 @@ namespace Models
 
 
     protected:
+      // The system rule category. Valid values:
+      // - **request** (default): Inbound rules.
+      // - **full_transaction**: Bidirectional rules.
+      shared_ptr<string> category_ {};
       // The CVE ID of the vulnerability associated with the system rule.
       shared_ptr<string> cveId_ {};
       // The description of the rule.

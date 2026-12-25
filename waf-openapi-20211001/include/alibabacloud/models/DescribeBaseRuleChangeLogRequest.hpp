@@ -13,6 +13,7 @@ namespace Models
   class DescribeBaseRuleChangeLogRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const DescribeBaseRuleChangeLogRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(Category, category_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
@@ -21,6 +22,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(ResourceManagerResourceGroupId, resourceManagerResourceGroupId_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeBaseRuleChangeLogRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(Category, category_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
@@ -39,8 +41,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->instanceId_ == nullptr
-        && this->lang_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->regionId_ == nullptr && this->resourceManagerResourceGroupId_ == nullptr; };
+    virtual bool empty() const override { return this->category_ == nullptr
+        && this->instanceId_ == nullptr && this->lang_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->regionId_ == nullptr
+        && this->resourceManagerResourceGroupId_ == nullptr; };
+    // category Field Functions 
+    bool hasCategory() const { return this->category_ != nullptr;};
+    void deleteCategory() { this->category_ = nullptr;};
+    inline string getCategory() const { DARABONBA_PTR_GET_DEFAULT(category_, "") };
+    inline DescribeBaseRuleChangeLogRequest& setCategory(string category) { DARABONBA_PTR_SET_VALUE(category_, category) };
+
+
     // instanceId Field Functions 
     bool hasInstanceId() const { return this->instanceId_ != nullptr;};
     void deleteInstanceId() { this->instanceId_ = nullptr;};
@@ -84,6 +94,10 @@ namespace Models
 
 
   protected:
+    // The system rule category. Valid values:
+    // - **request** (default): inbound rules
+    // - **full_transaction**: bidirectional rules
+    shared_ptr<string> category_ {};
     // The ID of the WAF instance.
     // 
     // > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.

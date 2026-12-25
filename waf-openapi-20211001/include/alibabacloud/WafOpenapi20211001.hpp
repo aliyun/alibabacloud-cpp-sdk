@@ -2512,6 +2512,27 @@ namespace WafOpenapi20211001
       Models::DescribeIpAbroadCountryInfosResponse describeIpAbroadCountryInfos(const Models::DescribeIpAbroadCountryInfosRequest &request);
 
       /**
+       * @summary Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+       *
+       * @description Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+       *
+       * @param request DescribeLogAutoScalePolicyRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DescribeLogAutoScalePolicyResponse
+       */
+      Models::DescribeLogAutoScalePolicyResponse describeLogAutoScalePolicyWithOptions(const Models::DescribeLogAutoScalePolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+       *
+       * @description Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+       *
+       * @param request DescribeLogAutoScalePolicyRequest
+       * @return DescribeLogAutoScalePolicyResponse
+       */
+      Models::DescribeLogAutoScalePolicyResponse describeLogAutoScalePolicy(const Models::DescribeLogAutoScalePolicyRequest &request);
+
+      /**
        * @summary Queries a single hybrid cloud log delivery configuration.
        *
        * @param request DescribeLogDeliveryConfigRequest
@@ -4311,6 +4332,27 @@ namespace WafOpenapi20211001
        * @return ModifyHybridCloudServerResponse
        */
       Models::ModifyHybridCloudServerResponse modifyHybridCloudServer(const Models::ModifyHybridCloudServerRequest &request);
+
+      /**
+       * @summary Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+       *
+       * @description Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+       *
+       * @param request ModifyLogAutoScalePolicyRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ModifyLogAutoScalePolicyResponse
+       */
+      Models::ModifyLogAutoScalePolicyResponse modifyLogAutoScalePolicyWithOptions(const Models::ModifyLogAutoScalePolicyRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+       *
+       * @description Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+       *
+       * @param request ModifyLogAutoScalePolicyRequest
+       * @return ModifyLogAutoScalePolicyResponse
+       */
+      Models::ModifyLogAutoScalePolicyResponse modifyLogAutoScalePolicy(const Models::ModifyLogAutoScalePolicyRequest &request);
 
       /**
        * @summary Modifies the log delivery configuration for hybrid cloud.

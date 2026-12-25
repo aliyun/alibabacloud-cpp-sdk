@@ -5102,6 +5102,10 @@ DescribeApisecUserOperationsResponse Client::describeApisecUserOperations(const 
 DescribeBaseRuleChangeLogResponse Client::describeBaseRuleChangeLogWithOptions(const DescribeBaseRuleChangeLogRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasCategory()) {
+    query["Category"] = request.getCategory();
+  }
+
   if (!!request.hasInstanceId()) {
     query["InstanceId"] = request.getInstanceId();
   }
@@ -5164,6 +5168,10 @@ DescribeBaseRuleChangeLogResponse Client::describeBaseRuleChangeLog(const Descri
 DescribeBaseSystemRulesResponse Client::describeBaseSystemRulesWithOptions(const DescribeBaseSystemRulesRequest &request, const Darabonba::RuntimeOptions &runtime) {
   request.validate();
   json query = {};
+  if (!!request.hasCategory()) {
+    query["Category"] = request.getCategory();
+  }
+
   if (!!request.hasDetectType()) {
     query["DetectType"] = request.getDetectType();
   }
@@ -9096,6 +9104,60 @@ DescribeIpAbroadCountryInfosResponse Client::describeIpAbroadCountryInfosWithOpt
 DescribeIpAbroadCountryInfosResponse Client::describeIpAbroadCountryInfos(const DescribeIpAbroadCountryInfosRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return describeIpAbroadCountryInfosWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+ *
+ * @description Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+ *
+ * @param request DescribeLogAutoScalePolicyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DescribeLogAutoScalePolicyResponse
+ */
+DescribeLogAutoScalePolicyResponse Client::describeLogAutoScalePolicyWithOptions(const DescribeLogAutoScalePolicyRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasResourceManagerResourceGroupId()) {
+    query["ResourceManagerResourceGroupId"] = request.getResourceManagerResourceGroupId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DescribeLogAutoScalePolicy"},
+    {"version" , "2021-10-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DescribeLogAutoScalePolicyResponse>();
+}
+
+/**
+ * @summary Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+ *
+ * @description Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+ *
+ * @param request DescribeLogAutoScalePolicyRequest
+ * @return DescribeLogAutoScalePolicyResponse
+ */
+DescribeLogAutoScalePolicyResponse Client::describeLogAutoScalePolicy(const DescribeLogAutoScalePolicyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return describeLogAutoScalePolicyWithOptions(request, runtime);
 }
 
 /**
@@ -15546,6 +15608,76 @@ ModifyHybridCloudServerResponse Client::modifyHybridCloudServerWithOptions(const
 ModifyHybridCloudServerResponse Client::modifyHybridCloudServer(const ModifyHybridCloudServerRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return modifyHybridCloudServerWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+ *
+ * @description Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+ *
+ * @param request ModifyLogAutoScalePolicyRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ModifyLogAutoScalePolicyResponse
+ */
+ModifyLogAutoScalePolicyResponse Client::modifyLogAutoScalePolicyWithOptions(const ModifyLogAutoScalePolicyRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasExpandEnabled()) {
+    query["ExpandEnabled"] = request.getExpandEnabled();
+  }
+
+  if (!!request.hasExpandMaxCapacityTB()) {
+    query["ExpandMaxCapacityTB"] = request.getExpandMaxCapacityTB();
+  }
+
+  if (!!request.hasExpandStepTB()) {
+    query["ExpandStepTB"] = request.getExpandStepTB();
+  }
+
+  if (!!request.hasExpandThresholdPercent()) {
+    query["ExpandThresholdPercent"] = request.getExpandThresholdPercent();
+  }
+
+  if (!!request.hasInstanceId()) {
+    query["InstanceId"] = request.getInstanceId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasResourceManagerResourceGroupId()) {
+    query["ResourceManagerResourceGroupId"] = request.getResourceManagerResourceGroupId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ModifyLogAutoScalePolicy"},
+    {"version" , "2021-10-01"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ModifyLogAutoScalePolicyResponse>();
+}
+
+/**
+ * @summary Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+ *
+ * @description Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+ *
+ * @param request ModifyLogAutoScalePolicyRequest
+ * @return ModifyLogAutoScalePolicyResponse
+ */
+ModifyLogAutoScalePolicyResponse Client::modifyLogAutoScalePolicy(const ModifyLogAutoScalePolicyRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return modifyLogAutoScalePolicyWithOptions(request, runtime);
 }
 
 /**

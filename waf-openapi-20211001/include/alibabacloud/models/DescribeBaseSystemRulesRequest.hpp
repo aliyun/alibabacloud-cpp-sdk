@@ -14,6 +14,7 @@ namespace Models
   class DescribeBaseSystemRulesRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const DescribeBaseSystemRulesRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(Category, category_);
       DARABONBA_PTR_TO_JSON(DetectType, detectType_);
       DARABONBA_PTR_TO_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_TO_JSON(Lang, lang_);
@@ -30,6 +31,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(TemplateId, templateId_);
     };
     friend void from_json(const Darabonba::Json& j, DescribeBaseSystemRulesRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(Category, category_);
       DARABONBA_PTR_FROM_JSON(DetectType, detectType_);
       DARABONBA_PTR_FROM_JSON(InstanceId, instanceId_);
       DARABONBA_PTR_FROM_JSON(Lang, lang_);
@@ -56,10 +58,17 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->detectType_ == nullptr
-        && this->instanceId_ == nullptr && this->lang_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr && this->regionId_ == nullptr
-        && this->resourceManagerResourceGroupId_ == nullptr && this->riskLevel_ == nullptr && this->ruleAction_ == nullptr && this->ruleId_ == nullptr && this->ruleIds_ == nullptr
-        && this->ruleName_ == nullptr && this->ruleStatus_ == nullptr && this->templateId_ == nullptr; };
+    virtual bool empty() const override { return this->category_ == nullptr
+        && this->detectType_ == nullptr && this->instanceId_ == nullptr && this->lang_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr
+        && this->regionId_ == nullptr && this->resourceManagerResourceGroupId_ == nullptr && this->riskLevel_ == nullptr && this->ruleAction_ == nullptr && this->ruleId_ == nullptr
+        && this->ruleIds_ == nullptr && this->ruleName_ == nullptr && this->ruleStatus_ == nullptr && this->templateId_ == nullptr; };
+    // category Field Functions 
+    bool hasCategory() const { return this->category_ != nullptr;};
+    void deleteCategory() { this->category_ = nullptr;};
+    inline string getCategory() const { DARABONBA_PTR_GET_DEFAULT(category_, "") };
+    inline DescribeBaseSystemRulesRequest& setCategory(string category) { DARABONBA_PTR_SET_VALUE(category_, category) };
+
+
     // detectType Field Functions 
     bool hasDetectType() const { return this->detectType_ != nullptr;};
     void deleteDetectType() { this->detectType_ = nullptr;};
@@ -161,6 +170,10 @@ namespace Models
 
 
   protected:
+    // The system rule category. Valid values:
+    // - **request** (default): Inbound rules.
+    // - **full_transaction**: Bidirectional rules.
+    shared_ptr<string> category_ {};
     // The detection module. Valid values:
     // - **sqli**: SQL injection.
     // - **xss**: cross-site scripting (XSS).

@@ -420,6 +420,9 @@
 #include <alibabacloud/models/DescribeIpAbroadCountryInfosRequest.hpp>
 #include <alibabacloud/models/DescribeIpAbroadCountryInfosResponseBody.hpp>
 #include <alibabacloud/models/DescribeIpAbroadCountryInfosResponse.hpp>
+#include <alibabacloud/models/DescribeLogAutoScalePolicyRequest.hpp>
+#include <alibabacloud/models/DescribeLogAutoScalePolicyResponseBody.hpp>
+#include <alibabacloud/models/DescribeLogAutoScalePolicyResponse.hpp>
 #include <alibabacloud/models/DescribeLogDeliveryConfigRequest.hpp>
 #include <alibabacloud/models/DescribeLogDeliveryConfigResponseBody.hpp>
 #include <alibabacloud/models/DescribeLogDeliveryConfigResponse.hpp>
@@ -725,6 +728,9 @@
 #include <alibabacloud/models/ModifyHybridCloudServerRequest.hpp>
 #include <alibabacloud/models/ModifyHybridCloudServerResponseBody.hpp>
 #include <alibabacloud/models/ModifyHybridCloudServerResponse.hpp>
+#include <alibabacloud/models/ModifyLogAutoScalePolicyRequest.hpp>
+#include <alibabacloud/models/ModifyLogAutoScalePolicyResponseBody.hpp>
+#include <alibabacloud/models/ModifyLogAutoScalePolicyResponse.hpp>
 #include <alibabacloud/models/ModifyLogDeliveryConfigRequest.hpp>
 #include <alibabacloud/models/ModifyLogDeliveryConfigResponseBody.hpp>
 #include <alibabacloud/models/ModifyLogDeliveryConfigResponse.hpp>
