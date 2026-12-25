@@ -75,7 +75,7 @@ namespace Models
 
 
   protected:
-    // The attached resource ID.
+    // The ID of the attached resource.
     // 
     // This parameter is required.
     shared_ptr<string> attachResourceId_ {};

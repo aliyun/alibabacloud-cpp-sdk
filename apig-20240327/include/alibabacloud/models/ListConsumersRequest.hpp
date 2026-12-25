@@ -13,6 +13,7 @@ namespace Models
   class ListConsumersRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ListConsumersRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(descriptionLike, descriptionLike_);
       DARABONBA_PTR_TO_JSON(expireStatus, expireStatus_);
       DARABONBA_PTR_TO_JSON(gatewayType, gatewayType_);
       DARABONBA_PTR_TO_JSON(includeExpirationSummary, includeExpirationSummary_);
@@ -22,6 +23,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(status, status_);
     };
     friend void from_json(const Darabonba::Json& j, ListConsumersRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(descriptionLike, descriptionLike_);
       DARABONBA_PTR_FROM_JSON(expireStatus, expireStatus_);
       DARABONBA_PTR_FROM_JSON(gatewayType, gatewayType_);
       DARABONBA_PTR_FROM_JSON(includeExpirationSummary, includeExpirationSummary_);
@@ -41,9 +43,16 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->expireStatus_ == nullptr
-        && this->gatewayType_ == nullptr && this->includeExpirationSummary_ == nullptr && this->nameLike_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr
-        && this->status_ == nullptr; };
+    virtual bool empty() const override { return this->descriptionLike_ == nullptr
+        && this->expireStatus_ == nullptr && this->gatewayType_ == nullptr && this->includeExpirationSummary_ == nullptr && this->nameLike_ == nullptr && this->pageNumber_ == nullptr
+        && this->pageSize_ == nullptr && this->status_ == nullptr; };
+    // descriptionLike Field Functions 
+    bool hasDescriptionLike() const { return this->descriptionLike_ != nullptr;};
+    void deleteDescriptionLike() { this->descriptionLike_ = nullptr;};
+    inline string getDescriptionLike() const { DARABONBA_PTR_GET_DEFAULT(descriptionLike_, "") };
+    inline ListConsumersRequest& setDescriptionLike(string descriptionLike) { DARABONBA_PTR_SET_VALUE(descriptionLike_, descriptionLike) };
+
+
     // expireStatus Field Functions 
     bool hasExpireStatus() const { return this->expireStatus_ != nullptr;};
     void deleteExpireStatus() { this->expireStatus_ = nullptr;};
@@ -94,13 +103,15 @@ namespace Models
 
 
   protected:
-    // The expiration status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If this parameter is not specified, all statuses are included, and the result is intersected with the name and display status filters.
+    // Searches for continuous text in the consumer description. Leading and trailing spaces and letter cases are ignored. If this parameter is not specified or is empty, the description is not filtered. This condition is intersected with the name, display status, and expiration status filters.
+    shared_ptr<string> descriptionLike_ {};
+    // The expiration status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If you do not specify this parameter, all consumers are queried. This condition is intersected with the name, description, and display status filters.
     shared_ptr<string> expireStatus_ {};
-    // The gateway type filter. Currently, **AI** and **API** gateway types are supported.
+    // The gateway type filter. Valid values: **AI** and **API**.
     shared_ptr<string> gatewayType_ {};
-    // Specifies whether to return the total count of expiration reminders. Default value: false. The statistical scope is limited only by the current account and gatewayType.
+    // Specifies whether to return the total count of expiration reminders. Default value: false. The statistics scope is limited only by the current account and the gatewayType parameter.
     shared_ptr<bool> includeExpirationSummary_ {};
-    // The keyword used to perform a fuzzy search by API name.
+    // Performs a fuzzy search by name.
     shared_ptr<string> nameLike_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
@@ -108,9 +119,9 @@ namespace Models
     shared_ptr<int32_t> pageSize_ {};
     // The display status filter. Valid values:
     // - Enabled: Enabled and not expired.
-    // - Disabled: Disabled, regardless of whether it has expired.
+    // - Disabled: Disabled regardless of expiration.
     // - Expired: Enabled and expired.
-    // If this parameter is not specified, all statuses are included, and the result is intersected with other filter conditions.
+    // If you do not specify this parameter, all consumers are queried. This condition is intersected with other filter conditions.
     shared_ptr<string> status_ {};
   };
 

@@ -231,7 +231,7 @@ namespace Models
         protected:
           // MCP Server ID
           shared_ptr<string> mcpServerId_ {};
-          // The MCP server name.
+          // The name of the MCP server.
           shared_ptr<string> mcpServerName_ {};
           // The list of MCP tools.
           shared_ptr<vector<string>> tools_ {};
@@ -416,15 +416,14 @@ namespace Models
         shared_ptr<vector<Items::AssembledSources>> assembledSources_ {};
         // The backend service of the route.
         shared_ptr<Backend> backend_ {};
-        // The creation source type.
-        // 
-        // ApiGatewayHttpToMCP: HTTP-to-MCP hosted by the gateway
-        // ApiGatewayMcpHosting: Direct MCP proxy hosted by the gateway
-        // ApiGatewayAssembly: MCP assembly by the gateway
-        // NacosHttpToMCP: HTTP-to-MCP synchronized from Nacos and hosted by the gateway
-        // NacosMcpHosting: Direct MCP proxy synchronized from Nacos and hosted by the gateway
+        // The creation source type. Valid values:
+        // - ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.
+        // - ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.
+        // - ApiGatewayAssembly: Gateway MCP assembly.
+        // - NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.
+        // - NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.
         shared_ptr<string> createFromType_ {};
-        // The deployment status of the API in the current environment.
+        // The publish status of the API in the current environment.
         shared_ptr<string> deployStatus_ {};
         // The description.
         shared_ptr<string> description_ {};
@@ -446,15 +445,15 @@ namespace Models
         shared_ptr<string> mcpServerConfig_ {};
         // MCP Server ID
         shared_ptr<string> mcpServerId_ {};
-        // The MCP server access path provided by the gateway.
+        // The access path of the MCP server provided by the gateway.
         shared_ptr<string> mcpServerPath_ {};
-        // Specifies whether MCP observability is enabled. Default value: false.
+        // Specifies whether to enable MCP observability. Default value: false.
         shared_ptr<bool> mcpStatisticsEnable_ {};
-        // The Nacos-synchronized and hosted MCP information.
+        // The Nacos-synchronized hosted MCP information.
         shared_ptr<Items::NacosMcpSyncInfo> nacosMcpSyncInfo_ {};
-        // The MCP server name.
+        // The name of the MCP server.
         shared_ptr<string> name_ {};
-        // The protocol.
+        // The service protocol.
         shared_ptr<string> protocol_ {};
         // The route ID associated with the MCP server.
         shared_ptr<string> routeId_ {};
@@ -495,7 +494,7 @@ namespace Models
 
 
     protected:
-      // The list of MCP servers.
+      // The MCP server list information.
       shared_ptr<vector<Data::Items>> items_ {};
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};

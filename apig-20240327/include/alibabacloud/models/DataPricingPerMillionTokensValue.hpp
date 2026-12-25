@@ -57,11 +57,11 @@ namespace Models
 
 
   protected:
-    // The input pricing for cache misses.
+    // The input (cache miss).
     shared_ptr<double> input_ {};
-    // The output pricing.
+    // The output.
     shared_ptr<double> output_ {};
-    // The input pricing for cache hits.
+    // The input (cache hit).
     shared_ptr<double> cachedInput_ {};
   };
 

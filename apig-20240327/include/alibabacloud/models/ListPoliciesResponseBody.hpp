@@ -97,11 +97,11 @@ namespace Models
     protected:
       // The list of policies on the current page.
       shared_ptr<vector<PolicyInfo>> items_ {};
-      // The current page number. Pages start from 1.
+      // The current page number, starting from 1.
       shared_ptr<int32_t> pageNumber_ {};
       // The number of policies returned on each page.
       shared_ptr<int32_t> pageSize_ {};
-      // The total number of policies that meet the specified conditions.
+      // The total number of policies that meet the filter conditions.
       shared_ptr<int32_t> totalSize_ {};
     };
 
@@ -138,13 +138,13 @@ namespace Models
 
 
   protected:
-    // The response code. A value of Ok indicates that the request is successful.
+    // The response code. Ok is returned if the request is successful.
     shared_ptr<string> code_ {};
-    // The response data that includes pagination information and the list of policies.
+    // The response data, which includes pagination information and the policy list.
     shared_ptr<ListPoliciesResponseBody::Data> data_ {};
-    // The response message that describes the result of the request.
+    // The response message, which describes the request processing result.
     shared_ptr<string> message_ {};
-    // The request ID used to trace the API call chain.
+    // The request ID, which is used to trace the API call chain.
     shared_ptr<string> requestId_ {};
   };
 

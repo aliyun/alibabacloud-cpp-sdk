@@ -13,9 +13,11 @@ namespace Models
   class ListModelCardsRequest : public Darabonba::Model {
   public:
     friend void to_json(Darabonba::Json& j, const ListModelCardsRequest& obj) { 
+      DARABONBA_PTR_TO_JSON(gatewayId, gatewayId_);
       DARABONBA_PTR_TO_JSON(provider, provider_);
     };
     friend void from_json(const Darabonba::Json& j, ListModelCardsRequest& obj) { 
+      DARABONBA_PTR_FROM_JSON(gatewayId, gatewayId_);
       DARABONBA_PTR_FROM_JSON(provider, provider_);
     };
     ListModelCardsRequest() = default ;
@@ -29,7 +31,15 @@ namespace Models
     };
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-    virtual bool empty() const override { return this->provider_ == nullptr; };
+    virtual bool empty() const override { return this->gatewayId_ == nullptr
+        && this->provider_ == nullptr; };
+    // gatewayId Field Functions 
+    bool hasGatewayId() const { return this->gatewayId_ != nullptr;};
+    void deleteGatewayId() { this->gatewayId_ = nullptr;};
+    inline string getGatewayId() const { DARABONBA_PTR_GET_DEFAULT(gatewayId_, "") };
+    inline ListModelCardsRequest& setGatewayId(string gatewayId) { DARABONBA_PTR_SET_VALUE(gatewayId_, gatewayId) };
+
+
     // provider Field Functions 
     bool hasProvider() const { return this->provider_ != nullptr;};
     void deleteProvider() { this->provider_ = nullptr;};
@@ -38,7 +48,9 @@ namespace Models
 
 
   protected:
-    // The model provider identifier, used to filter model cards by model provider.
+    // The ID of the target gateway.
+    shared_ptr<string> gatewayId_ {};
+    // The model provider identifier used to filter model cards by provider.
     shared_ptr<string> provider_ {};
   };
 

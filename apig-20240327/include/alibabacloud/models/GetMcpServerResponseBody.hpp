@@ -269,7 +269,7 @@ namespace Models
           protected:
             // The service port.
             shared_ptr<int32_t> port_ {};
-            // The service protocol.
+            // The protocol.
             shared_ptr<string> protocol_ {};
             // The ID of the service.
             shared_ptr<string> serviceId_ {};
@@ -647,12 +647,12 @@ namespace Models
       shared_ptr<vector<Data::AssembledSources>> assembledSources_ {};
       // The backend service of the route.
       shared_ptr<Backend> backend_ {};
-      // The creation source type. Valid values:
-      // - ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.
-      // - ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.
-      // - ApiGatewayAssembly: Gateway MCP assembly.
-      // - NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.
-      // - NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.
+      // The creation source type.
+      // ApiGatewayHttpToMCP Gateway-hosted HTTP-to-MCP
+      // ApiGatewayMcpHosting Gateway-hosted direct MCP proxy
+      // ApiGatewayAssembly Gateway MCP assembly
+      // NacosHttpToMCP Gateway-hosted Nacos-synchronized HTTP-to-MCP
+      // NacosMcpHosting Gateway-hosted Nacos-synchronized direct MCP proxy.
       shared_ptr<string> createFromType_ {};
       // The publish status of the API in the current environment.
       shared_ptr<string> deployStatus_ {};
@@ -666,17 +666,17 @@ namespace Models
       shared_ptr<string> environmentId_ {};
       // The exposed URI path. This parameter is required when protocol is set to SSE or StreamableHTTP and type is set to RealMCP.
       shared_ptr<string> exposedUriPath_ {};
-      // The instance ID of the gateway.
+      // The gateway instance ID.
       shared_ptr<string> gatewayId_ {};
       // The canary release route configurations.
       shared_ptr<vector<Data::GrayMcpServerConfigs>> grayMcpServerConfigs_ {};
       // The MCP service instructions.
       shared_ptr<string> instructions_ {};
-      // The match rules for the route.
+      // The match rules of the route.
       shared_ptr<HttpRouteMatch> match_ {};
       // The HTTP-to-MCP configuration.
       shared_ptr<string> mcpServerConfig_ {};
-      // The attachment ID of the MCP server plug-in configuration.
+      // The mount ID of the MCP server plugin configuration.
       shared_ptr<string> mcpServerConfigPluginAttachmentId_ {};
       // MCP Server ID
       shared_ptr<string> mcpServerId_ {};
@@ -684,11 +684,11 @@ namespace Models
       shared_ptr<string> mcpServerPath_ {};
       // Specifies whether MCP observability is enabled. Default value: false.
       shared_ptr<bool> mcpStatisticsEnable_ {};
-      // The information about the Nacos-synchronized managed MCP.
+      // The Nacos-synchronized managed MCP information.
       shared_ptr<Data::NacosMcpSyncInfo> nacosMcpSyncInfo_ {};
       // The name of the MCP server.
       shared_ptr<string> name_ {};
-      // The service protocol.
+      // The protocol.
       shared_ptr<string> protocol_ {};
       // The ID of the route.
       shared_ptr<string> routeId_ {};

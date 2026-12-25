@@ -175,7 +175,7 @@ namespace Models
 
 
       protected:
-        // The type of the resource to which the plugin is attached. Valid values: GatewayRoute, Gateway, GatewayDomain, HttpApi, and Operation.
+        // The mount resource type of the plugin. Valid values: GatewayRoute, Gateway, GatewayDomain, HttpApi, and Operation.
         shared_ptr<string> attachResourceType_ {};
         // Indicates whether the plugin is enabled.
         shared_ptr<bool> enable_ {};
@@ -183,7 +183,7 @@ namespace Models
         shared_ptr<EnvironmentInfo> environmentInfo_ {};
         // The parent resource information.
         shared_ptr<ParentResourceInfo> parentResourceInfo_ {};
-        // The plugin attachment ID.
+        // The plugin mount ID.
         shared_ptr<string> pluginAttachmentId_ {};
         // The plugin type information.
         shared_ptr<PluginClassInfo> pluginClassInfo_ {};
@@ -191,7 +191,7 @@ namespace Models
         shared_ptr<string> pluginConfig_ {};
         // The plugin ID.
         shared_ptr<string> pluginId_ {};
-        // The attached resource information.
+        // The mount resource information.
         shared_ptr<vector<ResourceInfo>> resourceInfos_ {};
       };
 

@@ -230,19 +230,19 @@ namespace Models
     protected:
       // The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.
       shared_ptr<vector<Data::AvailablePaths>> availablePaths_ {};
-      // The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.
+      // The feature configuration of the model card. This is a key-value pair map structure. The set of keys is not declared in the API definition.
       Darabonba::Json features_ {};
       // The metadata container of the model card. The API definition in this document declares only the description member.
       shared_ptr<Data::Meta> meta_ {};
       // The model name.
       shared_ptr<string> modelName_ {};
-      // The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.
+      // The pricing information of the model card. This is a key-value pair map structure. The set of keys and billing criteria are not declared in the API definition.
       Darabonba::Json pricing_ {};
-      // The default credits pricing per million tokens, grouped by CNY and USD. The pricing for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is specified. Unquoted items are omitted, and 0 indicates free of charge.
+      // The default credits unit price per million tokens, grouped by CNY and USD. The unit price for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is present. Unquoted items are omitted, and 0 indicates free of charge.
       shared_ptr<map<string, DataPricingPerMillionTokensValue>> pricingPerMillionTokens_ {};
       // The model provider identifier corresponding to the model card.
       shared_ptr<string> provider_ {};
-      // The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
+      // The list of snapshots for the model card. Array items are map structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
       shared_ptr<vector<Darabonba::Json>> snapshots_ {};
       // The source identifier of the model card. The set of valid values is not declared in the API definition.
       shared_ptr<string> source_ {};

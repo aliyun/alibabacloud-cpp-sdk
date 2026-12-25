@@ -167,13 +167,13 @@ namespace Models
 
 
   protected:
-    // The backend service name. You can filter routing based on this name.
+    // The backend service name. You can use this name to filter routing.
     shared_ptr<string> backendServiceName_ {};
-    // The ID of the consumer authorization rule used to filter the API list. The API list in the response contains only authorized APIs.
+    // Filters the API list by a specific consumer authorization rule ID. The API list in the response contains only authorized APIs.
     shared_ptr<string> consumerAuthorizationRuleId_ {};
     // The deployment status of the route.
     shared_ptr<string> deployStatuses_ {};
-    // The domain name ID used to filter route information.
+    // Filters route information by domain name ID.
     shared_ptr<string> domainId_ {};
     // The environment ID.
     shared_ptr<string> environmentId_ {};
@@ -183,19 +183,19 @@ namespace Models
     shared_ptr<string> gatewayId_ {};
     // The route name.
     shared_ptr<string> name_ {};
-    // The keyword used to perform a fuzzy match on the route name.
+    // The route name for fuzzy match.
     shared_ptr<string> nameLike_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of entries per page. Valid values: 1 to 100. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The keyword used to perform a fuzzy match on the route path.
+    // The route path for fuzzy match.
     shared_ptr<string> pathLike_ {};
     // Specifies whether to include consumer authorization information in the response.
     shared_ptr<bool> withAuthPolicyInfo_ {};
-    // Specifies whether to include the authorization rules for a specified consumer ID in the information of each route in the response.
+    // Specifies whether to include the list of authorization rules for the specified consumer ID in each route information in the response.
     shared_ptr<string> withConsumerInfoById_ {};
-    // Specifies whether to include the attachment information for a specified plugin ID in the information of each route in the response.
+    // Specifies whether to include the mount information of the specified plugin ID in each route information in the response.
     shared_ptr<string> withPluginAttachmentByPluginId_ {};
   };
 

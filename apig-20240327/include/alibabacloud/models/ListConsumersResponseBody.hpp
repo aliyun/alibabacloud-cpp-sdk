@@ -184,9 +184,9 @@ namespace Models
         shared_ptr<string> description_ {};
         // Specifies whether the consumer is enabled.
         shared_ptr<bool> enable_ {};
-        // The expiration time of the consumer, in UTC UNIX seconds. A null value indicates that the consumer is permanently valid.
+        // The expiration time of the consumer. The value is a UNIX timestamp in seconds in UTC. A null value indicates that the consumer is permanently valid.
         shared_ptr<int64_t> expireAt_ {};
-        // The expiration status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining validity period of exactly seven days is classified as AboutToExpire, and an expired status is classified as Expired.
+        // The expiration status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining validity period of exactly seven days is considered AboutToExpire, and an expired period is considered Expired.
         shared_ptr<string> expireStatus_ {};
         // The saved extended information of the consumer.
         shared_ptr<string> extInfo_ {};
@@ -234,7 +234,7 @@ namespace Models
 
 
       protected:
-        // The number of unexpired consumers with a remaining validity period of seven days or less, including those that are manually disabled.
+        // The number of unexpired consumers with a remaining validity period of no more than seven days, including those that are manually disabled.
         shared_ptr<int64_t> aboutToExpire_ {};
         // The number of expired consumers, including those that are manually disabled.
         shared_ptr<int64_t> expired_ {};
@@ -282,9 +282,9 @@ namespace Models
 
 
     protected:
-      // The count of expiration reminders for all consumers under the same account and gateway type. This count is not affected by name, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.
+      // The count of expiration reminders for all consumers under the same account and gateway type. This count is not affected by the name, description, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.
       shared_ptr<Data::ExpirationSummary> expirationSummary_ {};
-      // The list of consumer information.
+      // The list of consumers.
       shared_ptr<vector<Data::Items>> items_ {};
       // The page number.
       shared_ptr<int32_t> pageNumber_ {};

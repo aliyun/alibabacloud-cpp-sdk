@@ -244,7 +244,7 @@ namespace Models
 
 
     protected:
-      // The most recent configuration version successfully delivered to the control plane.
+      // The configuration version that was most recently delivered to the control plane successfully.
       shared_ptr<int64_t> appliedRevision_ {};
       // The mapping from consumer group IDs to model throttling rule IDs.
       shared_ptr<map<string, string>> consumerGroupRuleIds_ {};
@@ -258,11 +258,11 @@ namespace Models
       shared_ptr<string> gatewayId_ {};
       // The maximum number of concurrent requests shared by all consumers for this model within the instance.
       shared_ptr<int64_t> globalConcurrency_ {};
-      // The rule ID for the global model quota, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when the global quota is configured.
+      // The rule ID for the global quota of the model, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when the global quota is configured.
       shared_ptr<string> globalRuleId_ {};
-      // The physical model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
+      // The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
       shared_ptr<string> modelId_ {};
-      // The saved version shared by the model TPM, RPM, and concurrency configurations. Pass this value as expectedRevision in subsequent modifications.
+      // The saved version shared by the TPM, RPM, and concurrency configurations of the model. Pass this value as expectedRevision for subsequent modifications.
       shared_ptr<int64_t> revision_ {};
     };
 
@@ -303,7 +303,7 @@ namespace Models
     shared_ptr<string> code_ {};
     // The saved quotas, versions, and rule IDs for the current model.
     shared_ptr<GetModelConcurrencyLimitResponseBody::Data> data_ {};
-    // The cause of the error. This field may be omitted if the request is successful.
+    // The cause of the error. This field can be omitted if the request is successful.
     shared_ptr<string> message_ {};
     // The unique identifier of the request, which can be used for troubleshooting.
     shared_ptr<string> requestId_ {};

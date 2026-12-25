@@ -508,7 +508,7 @@ namespace Models
         shared_ptr<vector<DryRunInfo::SuccessOperations>> successOperations_ {};
         // The list of successfully imported routes.
         shared_ptr<vector<DryRunInfo::SuccessRoutes>> successRoutes_ {};
-        // The warning messages. If the warning messages are not empty, some operations or data structures may fail to be imported.
+        // The warning messages. If the warning messages are not empty, some operations or data structures may fail to import.
         shared_ptr<vector<string>> warningMessages_ {};
       };
 

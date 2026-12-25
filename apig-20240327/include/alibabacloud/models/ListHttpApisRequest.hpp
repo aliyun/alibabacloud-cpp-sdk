@@ -188,41 +188,39 @@ namespace Models
   protected:
     // The ID of the cloud-native API gateway.
     shared_ptr<string> gatewayId_ {};
-    // The type of the gateway associated with the HTTP API. Valid values:
-    // - API: cloud-native API gateway.
-    // - AI: AI gateway.
+    // The type of the gateway associated with the HTTP API. Valid values: API (cloud-native API gateway) and AI (AI gateway).
     shared_ptr<string> gatewayType_ {};
-    // The search keyword. Fuzzy match by API name and exact match by API ID are supported.
+    // The search keyword. Supports fuzzy match by API name or exact match by API ID.
     shared_ptr<string> keyword_ {};
-    // The name for exact search.
+    // The name used for exact match.
     shared_ptr<string> name_ {};
     // The page number. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
-    // The page size. Valid values: 1 to 500. Default value: 10.
+    // The number of entries per page. Valid values: 1 to 500. Default value: 10.
     shared_ptr<int32_t> pageSize_ {};
-    // The resource group ID.
+    // The ID of the resource group.
     shared_ptr<string> resourceGroupId_ {};
-    // The type of the HTTP API. You can specify multiple types separated by commas (,). Valid values:
+    // The types of the HTTP APIs. You can specify multiple types separated by commas (,). Valid values:
     // - Http
     // - Rest
     // - Websocket
     // - HttpIngress
     shared_ptr<string> types_ {};
-    // Specifies whether to return the APIs published to the specified environment.
+    // Specifies whether to return the API information published to the specified environment.
     shared_ptr<bool> withAPIsPublishedToEnvironment_ {};
-    // The environment ID. If specified, the response includes the consumer authentication policy information for the specified environment ID in each API detail.
+    // Specifies whether to include consumer authentication policy information in the specified environment ID for each API in the response.
     shared_ptr<string> withAuthPolicyInEnvironmentId_ {};
     // Specifies whether the permission authentication policy is enabled.
     shared_ptr<bool> withAuthPolicyList_ {};
-    // The consumer ID. If specified, the response includes the list of authorization rules for the specified consumer ID in each API detail.
+    // Specifies whether to include the list of authorization rules for the specified consumer ID for each API in the response.
     shared_ptr<string> withConsumerInfoById_ {};
-    // The environment context.
+    // Specifies whether to include the environment context.
     shared_ptr<bool> withEnvironmentInfo_ {};
     // The environment ID.
     shared_ptr<string> withEnvironmentInfoById_ {};
-    // Specifies whether to include ingress information.
+    // Specifies whether to include Ingress information.
     shared_ptr<bool> withIngressInfo_ {};
-    // The plugin ID. Used to retrieve the plugin release information based on this plugin ID.
+    // The ID of the plug-in used to retrieve the plug-in publication information.
     shared_ptr<string> withPluginAttachmentByPluginId_ {};
     // Specifies whether to include policy information.
     shared_ptr<bool> withPolicyConfigs_ {};

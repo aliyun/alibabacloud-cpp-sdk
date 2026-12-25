@@ -313,7 +313,7 @@ namespace Models
 
 
       protected:
-        // The API information details.
+        // The API details.
         shared_ptr<HttpApiApiInfo> apiInfo_ {};
         // The ID of the consumer authorization rule.
         shared_ptr<string> consumerAuthorizationRuleId_ {};
@@ -323,15 +323,15 @@ namespace Models
         shared_ptr<ConsumerGroupInfo> consumerGroupInfo_ {};
         // The consumer ID.
         shared_ptr<string> consumerId_ {};
-        // The consumer information details.
+        // The consumer details.
         shared_ptr<ConsumerInfo> consumerInfo_ {};
         // The creation timestamp. Unit: milliseconds.
         shared_ptr<int64_t> createTimestamp_ {};
-        // The publish status of the API in the current environment.
+        // The publication status of the API in the current environment.
         shared_ptr<string> deployStatus_ {};
         // The environment context.
         shared_ptr<EnvironmentInfo> environmentInfo_ {};
-        // The expiration mode. Valid values: LongTerm, ShortTerm.
+        // The expiration mode. Valid values: LongTerm and ShortTerm.
         shared_ptr<string> expireMode_ {};
         // The expiration status.
         shared_ptr<string> expireStatus_ {};
@@ -339,11 +339,11 @@ namespace Models
         shared_ptr<int64_t> expireTimestamp_ {};
         // The gateway information.
         shared_ptr<GatewayInfo> gatewayInfo_ {};
-        // The type of the authorized principal. Valid values: Consumer, ConsumerGroup.
+        // The principal type. Valid values: Consumer and ConsumerGroup.
         shared_ptr<string> principalType_ {};
         // The resource ID.
         shared_ptr<string> resourceId_ {};
-        // The resource information details.
+        // The resource details.
         shared_ptr<Items::ResourceInfo> resourceInfo_ {};
         // The resource type.
         shared_ptr<string> resourceType_ {};

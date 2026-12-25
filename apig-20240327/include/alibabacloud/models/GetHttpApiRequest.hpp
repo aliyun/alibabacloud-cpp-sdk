@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // Specifies whether to expand independent policy configurations. If this parameter is omitted or set to true, a fully compatible view is returned. If this parameter is set to false, policy-managed Model API token throttling returns policy references and optional read-only plug-in status, and the rule body can be retrieved by calling GetPolicy.
+    // Specifies whether to expand independent policy configurations. If this parameter is omitted or set to true, a fully compatible view is returned. If this parameter is set to false, the policy-managed Model API token throttling returns policy references and optional read-only plug-in status. The rule body can be retrieved by calling GetPolicy.
     shared_ptr<bool> expandPolicyConfigs_ {};
   };
 
