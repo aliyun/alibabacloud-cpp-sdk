@@ -176,7 +176,7 @@ namespace Models
 
 
   protected:
-    // The list of callable sub-agent references. Non-empty references must be visible, and cannot reference themselves or form call loops. Omit this parameter if no modification is needed. Do not use an empty array to express general retention or clearing semantics.
+    // The list of callable sub-agent references. Non-empty references must refer to agents that are visible to the caller. The agent cannot reference itself or form a call cycle. Omit this parameter if no modification is needed. Do not use an empty array as a general way to retain or clear references.
     shared_ptr<string> callableAgentsShrink_ {};
     // The description of the agent.
     shared_ptr<string> description_ {};

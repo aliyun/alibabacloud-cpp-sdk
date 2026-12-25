@@ -108,21 +108,9 @@ namespace Models
 
 
     protected:
-      // The database type of the table for a table-type dataset. Valid values:
-      // - maxcompute
-      // - emr
-      // - cdh
-      // - hologres
-      // - analyticdb_for_postgresql
-      // - analyticdb_for_mysql
-      // - starrocks
       shared_ptr<string> databaseType_ {};
-      // The partition settings of the partitioned table.
       shared_ptr<string> partitionSpec_ {};
-      // The unique ID of the table in Data Map.
       shared_ptr<string> tableGuid_ {};
-      // The monitored object type. Valid values:
-      // - Table
       shared_ptr<string> type_ {};
     };
 
@@ -182,28 +170,9 @@ namespace Models
 
 
     protected:
-      // The sampling metric name. Valid values:
-      // - Count: the number of table rows.
-      // - Min: the minimum value of the field.
-      // - Max: the maximum value of the field.
-      // - Avg: the average value of the field.
-      // - DistinctCount: the number of unique values in the field.
-      // - DistinctPercent: the ratio of unique values to the total number of rows.
-      // - DuplicatedCount: the number of duplicate values in the field.
-      // - DuplicatedPercent: the ratio of duplicate values to the total number of rows.
-      // - TableSize: the table size.
-      // - NullValueCount: the number of rows where the field is null.
-      // - NullValuePercent: the percentage of rows where the field is null.
-      // - GroupCount: the number of rows for each value after aggregation by field value.
-      // - CountNotIn: the number of rows that do not match the enumerated values.
-      // - CountDistinctNotIn: the number of unique values that do not match the enumerated values.
-      // - UserDefinedSql: sample collection through a custom SQL statement.
       shared_ptr<string> metric_ {};
-      // The parameters required for sample collection.
       shared_ptr<string> metricParameters_ {};
-      // The filter condition for secondary filtering of irrelevant data during sampling. The value can be up to 16,777,215 characters in length.
       shared_ptr<string> samplingFilter_ {};
-      // The runtime parameter setting statements to be executed before the sampling statement. The value can be up to 1000 characters in length. Currently, only MaxCompute is supported.
       shared_ptr<string> settingConfig_ {};
     };
 
@@ -245,11 +214,7 @@ namespace Models
 
 
     protected:
-      // The SQL statement specified by the user to filter problematic data. This parameter is required for custom SQL rules.
       shared_ptr<string> errorDataFilter_ {};
-      // The handler type. Valid values:
-      // 
-      // - SaveErrorData
       shared_ptr<string> type_ {};
     };
 
@@ -346,17 +311,8 @@ namespace Models
 
 
         protected:
-          // The threshold expression.
           shared_ptr<string> expression_ {};
-          // The comparison operator. Valid values:
-          // - />
-          // - />=
-          // - <
-          // - <=
-          // - !=
-          // - =
           shared_ptr<string> operator_ {};
-          // The threshold value.
           shared_ptr<string> value_ {};
         };
 
@@ -407,17 +363,8 @@ namespace Models
 
 
         protected:
-          // The threshold expression.
           shared_ptr<string> expression_ {};
-          // The comparison operator. Valid values:
-          // - />
-          // - />=
-          // - <
-          // - <=
-          // - !=
-          // - =
           shared_ptr<string> operator_ {};
-          // The threshold value.
           shared_ptr<string> value_ {};
         };
 
@@ -468,17 +415,8 @@ namespace Models
 
 
         protected:
-          // The verification expression.
           shared_ptr<string> expression_ {};
-          // The comparison operator. Valid values:
-          // - />
-          // - />=
-          // - <
-          // - <=
-          // - !=
-          // - =
           shared_ptr<string> operator_ {};
-          // The threshold value.
           shared_ptr<string> value_ {};
         };
 
@@ -512,11 +450,8 @@ namespace Models
 
 
       protected:
-        // The critical warning threshold settings.
         shared_ptr<Thresholds::Critical> critical_ {};
-        // The expected threshold settings.
         shared_ptr<Thresholds::Expected> expected_ {};
-        // The warning threshold settings.
         shared_ptr<Thresholds::Warned> warned_ {};
       };
 
@@ -546,17 +481,8 @@ namespace Models
 
 
     protected:
-      // Some threshold types require querying reference samples and then aggregating the values of these samples to derive the comparison threshold. This parameter uses an expression to specify how to query the reference samples.
       shared_ptr<string> referencedSamplesFilter_ {};
-      // The threshold settings.
       shared_ptr<CheckingConfig::Thresholds> thresholds_ {};
-      // The threshold calculation method. Valid values:
-      // - Fixed
-      // - Fluctation
-      // - FluctationDiscreate
-      // - Auto
-      // - Average
-      // - Variance
       shared_ptr<string> type_ {};
     };
 
@@ -657,31 +583,17 @@ namespace Models
 
 
   protected:
-    // The sample verification settings.
     shared_ptr<DataQualityRule::CheckingConfig> checkingConfig_ {};
-    // The rule description. The description can be up to 500 characters in length.
     shared_ptr<string> description_ {};
-    // Indicates whether the rule is enabled.
     shared_ptr<bool> enabled_ {};
-    // The quality rule check issue handlers.
     shared_ptr<vector<DataQualityRule::ErrorHandlers>> errorHandlers_ {};
-    // The rule ID.
     shared_ptr<int64_t> id_ {};
-    // The rule name. The name can contain digits, English letters, Chinese characters, and half-width or full-width punctuation marks. The name can be up to 255 characters in length.
     shared_ptr<string> name_ {};
-    // The DataWorks workspace ID.
     shared_ptr<int64_t> projectId_ {};
-    // The settings required for sample collection.
     shared_ptr<DataQualityRule::SamplingConfig> samplingConfig_ {};
-    // The severity level of the rule for business, which corresponds to strong and weak rules on the page. Valid values:
-    // - Normal
-    // - High
     shared_ptr<string> severity_ {};
-    // The object monitored by the rule.
     shared_ptr<DataQualityRule::Target> target_ {};
-    // The rule template referenced when creating the rule.
     shared_ptr<string> templateCode_ {};
-    // The DataWorks tenant ID.
     shared_ptr<int64_t> tenantId_ {};
   };
 

@@ -52,7 +52,7 @@ namespace Models
     // 
     // This parameter is required.
     shared_ptr<string> extensionCode_ {};
-    // The ID of the target workspace. The value is a positive integer. You can view the ID in the workspace list of the DataWorks console.
+    // The ID of the target workspace. The value must be a positive integer. You can view the ID in the workspace list of the DataWorks console.
     // 
     // This parameter is required.
     shared_ptr<int64_t> projectId_ {};

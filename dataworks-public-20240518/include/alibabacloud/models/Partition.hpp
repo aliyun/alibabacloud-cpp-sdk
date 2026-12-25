@@ -84,17 +84,17 @@ namespace Models
 
 
   protected:
-    // The creation time (millisecond timestamp).
+    // The creation time. This value is a UNIX timestamp. Unit: milliseconds.
     shared_ptr<int64_t> createTime_ {};
-    // The storage size of the partition, in bytes.
+    // The storage size of the partition. Unit: bytes.
     shared_ptr<int64_t> dataSize_ {};
-    // The modification time (millisecond timestamp).
+    // The modification time. This value is a UNIX timestamp. Unit: milliseconds.
     shared_ptr<int64_t> modifyTime_ {};
-    // The name.
+    // The partition name.
     shared_ptr<string> name_ {};
     // The number of records in the partition.
     shared_ptr<int64_t> recordCount_ {};
-    // The ID of the parent data table. Refer to the `Table` object.
+    // The ID of the table to which the partition belongs. You can configure this parameter by referring to the `Table` topic.
     shared_ptr<string> tableId_ {};
   };
 

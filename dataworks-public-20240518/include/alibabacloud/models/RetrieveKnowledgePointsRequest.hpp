@@ -85,7 +85,7 @@ namespace Models
 
 
     protected:
-      // The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+      // The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
       // 
       // This parameter is required.
       shared_ptr<string> id_ {};
@@ -93,7 +93,7 @@ namespace Models
       // 
       // This parameter is required.
       shared_ptr<string> knowledgeBaseId_ {};
-      // The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
+      // The category used to retrieve the knowledge point. Use GRAPH for the current focus objects and graph nodes.
       // 
       // This parameter is required.
       shared_ptr<string> type_ {};
@@ -145,13 +145,13 @@ namespace Models
   protected:
     // The graph objects to focus the search on. You can specify up to 2 unique objects. The objects must be within the current authorized search scope and do not expand permissions.
     shared_ptr<vector<RetrieveKnowledgePointsRequest::FocusObjects>> focusObjects_ {};
-    // The list of knowledge base IDs to restrict the search. You can specify 1 to 50 unique IDs. If this parameter is omitted, knowledge bases are discovered within the authorization scope of the current caller. If knowledge bases are explicitly specified, each is authenticated individually. If the caller lacks permissions for any specified knowledge base, the entire request fails.
+    // The list of knowledge base IDs to restrict the search. You can specify 1 to 50 unique IDs. If this parameter is omitted, knowledge bases are discovered within the authorization scope of the current caller. If knowledge bases are explicitly specified, access permissions are checked for each one. If the caller lacks permissions for any specified knowledge base, the entire request fails.
     shared_ptr<vector<string>> knowledgeBaseIds_ {};
     // The knowledge point types to restrict the search. You can specify 1 to 3 unique types: GRAPH (knowledge graph), WIKI (wiki page), and KNOWLEDGE_CONTENT (knowledge content). If this parameter is omitted, no type filtering is applied. If FocusObjects is specified, the type list must include GRAPH. If no relevant hits are found for a specified type, no results of that type are returned.
     shared_ptr<vector<string>> knowledgePointTypes_ {};
     // The maximum number of hits across all knowledge bases combined. Default value: 10. Valid values: 1 to 50. This is not a quota per knowledge base, nor is it a page size.
     shared_ptr<int32_t> maxResults_ {};
-    // The natural language question. The value cannot be empty after leading and trailing whitespaces are removed, and can contain up to 256 Unicode code points.
+    // The natural language question. The value cannot be empty after leading and trailing whitespace is removed and can contain up to 256 Unicode code points.
     // 
     // This parameter is required.
     shared_ptr<string> query_ {};

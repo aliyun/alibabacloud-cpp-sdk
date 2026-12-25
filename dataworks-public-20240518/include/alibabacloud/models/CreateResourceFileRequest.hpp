@@ -140,7 +140,7 @@ namespace Models
 
 
   protected:
-    // The code content of the file. The code format varies based on the file type. You can find a task of the corresponding type in Operation Center, right-click the task, and select View Code to view the specific code format.
+    // The code contained in the file. The code format varies depending on the file type (fileType). You can find a task of the corresponding type in Operation Center, right-click the task, and select View Code to view the specific code format.
     shared_ptr<string> content_ {};
     // The description of the file.
     shared_ptr<string> fileDescription_ {};

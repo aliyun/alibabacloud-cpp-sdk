@@ -85,9 +85,9 @@ namespace Models
   protected:
     // The creation time.
     shared_ptr<int64_t> createTime_ {};
-    // The target entity.
+    // The destination entity.
     shared_ptr<LineageEntity> dstEntity_ {};
-    // ID
+    // The ID.
     shared_ptr<string> id_ {};
     // The source entity.
     shared_ptr<LineageEntity> srcEntity_ {};

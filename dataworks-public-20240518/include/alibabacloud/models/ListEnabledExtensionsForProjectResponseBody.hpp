@@ -137,7 +137,7 @@ namespace Models
       shared_ptr<string> modifyUser_ {};
       // The user ID of the extension owner.
       shared_ptr<string> owner_ {};
-      // The parameter settings of the extension. This field may not be returned when querying the list of effective extensions. To view the settings, call GetExtension.
+      // The parameter settings of the extension. This field may be absent when querying extensions that apply to an event. To view the settings, call the GetExtension operation.
       shared_ptr<string> parameterSetting_ {};
       // The ID of the tenant to which the extension belongs.
       shared_ptr<int64_t> tenantId_ {};

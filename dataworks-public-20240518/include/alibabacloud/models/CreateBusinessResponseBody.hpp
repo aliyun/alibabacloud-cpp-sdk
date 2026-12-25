@@ -86,9 +86,9 @@ namespace Models
   protected:
     // The ID of the workflow.
     shared_ptr<int64_t> businessId_ {};
-    // The error code. Valid values:
-    // - If the request is successful, the ErrorCode parameter is not returned.
-    // - If the request fails, the ErrorCode parameter is returned.
+    // The error code.
+    // - If the request succeeds, the ErrorCode field is omitted.
+    // - If the request fails, the ErrorCode field is returned.
     // 
     // For more information, see the error code list in this topic.
     shared_ptr<string> errorCode_ {};
@@ -98,7 +98,7 @@ namespace Models
     shared_ptr<int32_t> httpStatusCode_ {};
     // The unique ID of the request. You can use the ID to troubleshoot issues when an error occurs.
     shared_ptr<string> requestId_ {};
-    // Specifies whether the call was successful. Valid values:
+    // Indicates whether the call was successful. Valid values:
     // 
     // - true: The call was successful.
     // - false: The call failed.

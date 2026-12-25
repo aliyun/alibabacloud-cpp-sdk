@@ -38,7 +38,7 @@ namespace Models
 
 
   protected:
-    // The request ID of the operation. The operation does not return the extension list. You can call ListEnabledExtensionsForProject to query the result.
+    // The request ID of the operation. This operation does not return the extension list. You can call ListEnabledExtensionsForProject to verify the result.
     shared_ptr<string> requestId_ {};
   };
 

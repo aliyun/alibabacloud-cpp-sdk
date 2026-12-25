@@ -192,7 +192,7 @@ namespace Models
         shared_ptr<string> name_ {};
         // The current status of the deployment package. Valid values: 0 (Ready), 1 (Successful), and 2 (Failed).
         shared_ptr<int32_t> status_ {};
-        // The target environment for publishing the file information. Valid values: 1 (Development environment) and 2 (Production environment).
+        // The target environment for file deployment. Valid values: 1 (Development environment) and 2 (Production environment).
         shared_ptr<int32_t> toEnvironment_ {};
       };
 

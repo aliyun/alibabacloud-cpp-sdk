@@ -113,7 +113,7 @@ namespace Models
     Darabonba::Json error_ {};
     // The ID provided by the requester, which is echoed back as is.
     shared_ptr<string> id_ {};
-    // The JSON-RPC version. The value is always `2.0`.
+    // The JSON-RPC version. Set the value to 2.0.
     shared_ptr<string> jsonrpc_ {};
     // The SSE method. The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit https://agentclientprotocol.com/protocol/prompt-turn.
     shared_ptr<string> method_ {};

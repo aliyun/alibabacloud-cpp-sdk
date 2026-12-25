@@ -262,17 +262,17 @@ namespace Models
       shared_ptr<string> optionSetting_ {};
       // The parameter settings of the extension, which can be used to limit the scope of application. For more information, see [Configure extension parameters](https://www.alibabacloud.com/help/en/dataworks/user-guide/configure-extension-parameters).
       shared_ptr<string> parameterSetting_ {};
-      // The ID of the test workspace specified when the extension is registered. To query the actual effective status, use the ID of the target workspace that you want to check.
+      // The ID of the test workspace specified during extension registration. To check whether the extension applies in a workspace, use the ID of the target workspace.
       shared_ptr<int64_t> projectTesting_ {};
       // The status of the extension. Valid values:
-      // - 0: Testing.
-      // - 1: Online.
-      // - 2: Disabled.
-      // - 3: Invalid.
-      // - 4: Pending approval.
-      // - 5: Approved.
-      // - 6: Rejected.
-      // To check the effective status of the extension in a workspace, call ListEnabledExtensionsForProject.
+      // - 0: testing.
+      // - 1: online.
+      // - 2: disabled.
+      // - 3: invalid.
+      // - 4: pending approval.
+      // - 5: approved.
+      // - 6: rejected.
+      // To check whether the extension is enabled in a workspace, call the ListEnabledExtensionsForProject operation.
       shared_ptr<int32_t> status_ {};
     };
 

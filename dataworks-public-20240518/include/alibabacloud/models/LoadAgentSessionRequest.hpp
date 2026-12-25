@@ -58,10 +58,12 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const Meta& obj) { 
           DARABONBA_PTR_TO_JSON(BeginLogOffset, beginLogOffset_);
+          DARABONBA_PTR_TO_JSON(IncludePendingInteractions, includePendingInteractions_);
           DARABONBA_PTR_TO_JSON(IsReload, isReload_);
         };
         friend void from_json(const Darabonba::Json& j, Meta& obj) { 
           DARABONBA_PTR_FROM_JSON(BeginLogOffset, beginLogOffset_);
+          DARABONBA_PTR_FROM_JSON(IncludePendingInteractions, includePendingInteractions_);
           DARABONBA_PTR_FROM_JSON(IsReload, isReload_);
         };
         Meta() = default ;
@@ -76,12 +78,19 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->beginLogOffset_ == nullptr
-        && this->isReload_ == nullptr; };
+        && this->includePendingInteractions_ == nullptr && this->isReload_ == nullptr; };
         // beginLogOffset Field Functions 
         bool hasBeginLogOffset() const { return this->beginLogOffset_ != nullptr;};
         void deleteBeginLogOffset() { this->beginLogOffset_ = nullptr;};
         inline int64_t getBeginLogOffset() const { DARABONBA_PTR_GET_DEFAULT(beginLogOffset_, 0L) };
         inline Meta& setBeginLogOffset(int64_t beginLogOffset) { DARABONBA_PTR_SET_VALUE(beginLogOffset_, beginLogOffset) };
+
+
+        // includePendingInteractions Field Functions 
+        bool hasIncludePendingInteractions() const { return this->includePendingInteractions_ != nullptr;};
+        void deleteIncludePendingInteractions() { this->includePendingInteractions_ = nullptr;};
+        inline bool getIncludePendingInteractions() const { DARABONBA_PTR_GET_DEFAULT(includePendingInteractions_, false) };
+        inline Meta& setIncludePendingInteractions(bool includePendingInteractions) { DARABONBA_PTR_SET_VALUE(includePendingInteractions_, includePendingInteractions) };
 
 
         // isReload Field Functions 
@@ -92,9 +101,11 @@ namespace Models
 
 
       protected:
-        // The offset from which to retrieve subsequent SSE output when resuming an interrupted stream.
+        // In a resumable transfer scenario, pulls subsequent SSE output from the specified position.
         shared_ptr<int64_t> beginLogOffset_ {};
-        // Specifies whether to resume an interrupted SSE stream. For example, if an unstable network connection interrupts the stream, use this flag to retrieve the remaining data from the saved offset.
+        // Specifies whether to query the pending interaction status. If you set this parameter to true, the system attempts to return hasActivePrompt and pendingInteractions in the Result._meta of the final history frame to verify unanswered questions or pending approval requests when resuming a session. If this parameter is omitted or set to false, the original loading behavior applies. The history can still be returned when the status query is unavailable. The absence of status fields indicates that the status is unknown. An empty list in an archived snapshot does not indicate that there are no pending interaction requests.
+        shared_ptr<bool> includePendingInteractions_ {};
+        // Specifies whether the scenario is a resumable transfer. In scenarios where the SSE stream is unstable, such as network instability causing the SSE stream to be interrupted, you can use this flag to indicate that SSE return data should be repulled from the breakpoint position.
         shared_ptr<bool> isReload_ {};
       };
 
@@ -151,7 +162,7 @@ namespace Models
   protected:
     // The ID provided by the requester, which is echoed back as is.
     shared_ptr<string> id_ {};
-    // The JSON-RPC version. The value is always `2.0`.
+    // The JSON-RPC version. Set the value to 2.0.
     shared_ptr<string> jsonrpc_ {};
     // The business parameters.
     shared_ptr<LoadAgentSessionRequest::Params> params_ {};

@@ -289,12 +289,12 @@ namespace Models
       protected:
         // The path of the folder where the file is located.
         shared_ptr<string> absoluteFolderPath_ {};
-        // Specifies whether the automatic parsing feature is enabled for the file. Valid values:
+        // Indicates whether the automatic parsing feature is enabled for the file. Valid values:
         // 
-        // - true: The file automatically parses code.
-        // - false: The file does not automatically parse code.
+        // - true: The system automatically parses the code in the file.
+        // - false: The system does not automatically parse the code in the file.
         // 
-        // This parameter corresponds to the Code Parsing setting when you select Same Cycle for Schedule Dependencies in the Schedule section of the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
+        // This parameter corresponds to the Code Parsing setting when you select Same Cycle for Scheduling Dependencies in the Scheduling Configuration section of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
         shared_ptr<bool> autoParsing_ {};
         // **[Deprecated]** The ID of the workflow to which the file belongs. Use the BusinessId field instead.
         shared_ptr<int64_t> bizId_ {};
@@ -307,7 +307,7 @@ namespace Models
         shared_ptr<int32_t> commitStatus_ {};
         // The name of the data source used to run the task corresponding to the file.
         shared_ptr<string> connectionName_ {};
-        // **[Deprecated]** This parameter is deprecated. You can call the [GetFile](https://help.aliyun.com/document_detail/173954.html) operation to query the file content.
+        // **[Deprecated]** You can call the [GetFile](https://help.aliyun.com/document_detail/173954.html) operation to query the file content.
         shared_ptr<string> content_ {};
         // The timestamp in milliseconds when the file was created.
         shared_ptr<int64_t> createTime_ {};
@@ -340,11 +340,10 @@ namespace Models
         // The ID of the corresponding combination node file if the current file is an internal file of a combination node file.
         shared_ptr<int64_t> parentId_ {};
         // The functional module to which the file belongs. Valid values:
-        // 
-        // - NORMAL: Data Studio.
+        // - NORMAL: Data development.
         // - MANUAL: Manual task.
         // - MANUAL_BIZ: Manual workflow.
-        // - SKIP: Dry run in Data Studio.
+        // - SKIP: Dry-run scheduling in data development.
         // - ADHOCQUERY: Ad hoc query.
         // - COMPONENT: Component management.
         shared_ptr<string> useType_ {};

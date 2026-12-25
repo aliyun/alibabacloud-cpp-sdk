@@ -132,9 +132,9 @@ namespace Models
 
 
       protected:
-        // The list of visible project IDs.
+        // The list of IDs of projects to which the agent is visible.
         shared_ptr<vector<string>> projectIds_ {};
-        // The list of visible user IDs.
+        // The list of IDs of users to whom the agent is visible.
         shared_ptr<vector<string>> userIds_ {};
       };
 
@@ -376,7 +376,7 @@ namespace Models
         shared_ptr<int32_t> maxTokens_ {};
         // The model name.
         shared_ptr<string> modelName_ {};
-        // Specifies whether to use streaming output.
+        // Indicates whether streaming output is enabled.
         shared_ptr<bool> stream_ {};
         // The sampling temperature.
         shared_ptr<double> temperature_ {};

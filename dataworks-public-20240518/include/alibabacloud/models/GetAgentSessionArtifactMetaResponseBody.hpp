@@ -58,13 +58,23 @@ namespace Models
       public:
         friend void to_json(Darabonba::Json& j, const Result& obj) { 
           DARABONBA_PTR_TO_JSON(ArtifactContent, artifactContent_);
+          DARABONBA_PTR_TO_JSON(ArtifactId, artifactId_);
           DARABONBA_PTR_TO_JSON(ArtifactName, artifactName_);
           DARABONBA_PTR_TO_JSON(ArtifactPath, artifactPath_);
+          DARABONBA_PTR_TO_JSON(ArtifactType, artifactType_);
+          DARABONBA_PTR_TO_JSON(DownloadUrl, downloadUrl_);
+          DARABONBA_PTR_TO_JSON(DownloadUrlExpireTime, downloadUrlExpireTime_);
+          DARABONBA_PTR_TO_JSON(FileSize, fileSize_);
         };
         friend void from_json(const Darabonba::Json& j, Result& obj) { 
           DARABONBA_PTR_FROM_JSON(ArtifactContent, artifactContent_);
+          DARABONBA_PTR_FROM_JSON(ArtifactId, artifactId_);
           DARABONBA_PTR_FROM_JSON(ArtifactName, artifactName_);
           DARABONBA_PTR_FROM_JSON(ArtifactPath, artifactPath_);
+          DARABONBA_PTR_FROM_JSON(ArtifactType, artifactType_);
+          DARABONBA_PTR_FROM_JSON(DownloadUrl, downloadUrl_);
+          DARABONBA_PTR_FROM_JSON(DownloadUrlExpireTime, downloadUrlExpireTime_);
+          DARABONBA_PTR_FROM_JSON(FileSize, fileSize_);
         };
         Result() = default ;
         Result(const Result &) = default ;
@@ -78,12 +88,20 @@ namespace Models
         virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
         virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
         virtual bool empty() const override { return this->artifactContent_ == nullptr
-        && this->artifactName_ == nullptr && this->artifactPath_ == nullptr; };
+        && this->artifactId_ == nullptr && this->artifactName_ == nullptr && this->artifactPath_ == nullptr && this->artifactType_ == nullptr && this->downloadUrl_ == nullptr
+        && this->downloadUrlExpireTime_ == nullptr && this->fileSize_ == nullptr; };
         // artifactContent Field Functions 
         bool hasArtifactContent() const { return this->artifactContent_ != nullptr;};
         void deleteArtifactContent() { this->artifactContent_ = nullptr;};
         inline string getArtifactContent() const { DARABONBA_PTR_GET_DEFAULT(artifactContent_, "") };
         inline Result& setArtifactContent(string artifactContent) { DARABONBA_PTR_SET_VALUE(artifactContent_, artifactContent) };
+
+
+        // artifactId Field Functions 
+        bool hasArtifactId() const { return this->artifactId_ != nullptr;};
+        void deleteArtifactId() { this->artifactId_ = nullptr;};
+        inline string getArtifactId() const { DARABONBA_PTR_GET_DEFAULT(artifactId_, "") };
+        inline Result& setArtifactId(string artifactId) { DARABONBA_PTR_SET_VALUE(artifactId_, artifactId) };
 
 
         // artifactName Field Functions 
@@ -100,13 +118,51 @@ namespace Models
         inline Result& setArtifactPath(string artifactPath) { DARABONBA_PTR_SET_VALUE(artifactPath_, artifactPath) };
 
 
+        // artifactType Field Functions 
+        bool hasArtifactType() const { return this->artifactType_ != nullptr;};
+        void deleteArtifactType() { this->artifactType_ = nullptr;};
+        inline string getArtifactType() const { DARABONBA_PTR_GET_DEFAULT(artifactType_, "") };
+        inline Result& setArtifactType(string artifactType) { DARABONBA_PTR_SET_VALUE(artifactType_, artifactType) };
+
+
+        // downloadUrl Field Functions 
+        bool hasDownloadUrl() const { return this->downloadUrl_ != nullptr;};
+        void deleteDownloadUrl() { this->downloadUrl_ = nullptr;};
+        inline string getDownloadUrl() const { DARABONBA_PTR_GET_DEFAULT(downloadUrl_, "") };
+        inline Result& setDownloadUrl(string downloadUrl) { DARABONBA_PTR_SET_VALUE(downloadUrl_, downloadUrl) };
+
+
+        // downloadUrlExpireTime Field Functions 
+        bool hasDownloadUrlExpireTime() const { return this->downloadUrlExpireTime_ != nullptr;};
+        void deleteDownloadUrlExpireTime() { this->downloadUrlExpireTime_ = nullptr;};
+        inline string getDownloadUrlExpireTime() const { DARABONBA_PTR_GET_DEFAULT(downloadUrlExpireTime_, "") };
+        inline Result& setDownloadUrlExpireTime(string downloadUrlExpireTime) { DARABONBA_PTR_SET_VALUE(downloadUrlExpireTime_, downloadUrlExpireTime) };
+
+
+        // fileSize Field Functions 
+        bool hasFileSize() const { return this->fileSize_ != nullptr;};
+        void deleteFileSize() { this->fileSize_ = nullptr;};
+        inline int64_t getFileSize() const { DARABONBA_PTR_GET_DEFAULT(fileSize_, 0L) };
+        inline Result& setFileSize(int64_t fileSize) { DARABONBA_PTR_SET_VALUE(fileSize_, fileSize) };
+
+
       protected:
         // The artifact content.
         shared_ptr<string> artifactContent_ {};
+        // The artifact ID, which is consistent with the artifact ID returned by ListAgentSessionArtifacts.
+        shared_ptr<string> artifactId_ {};
         // The artifact name.
         shared_ptr<string> artifactName_ {};
         // The artifact path.
         shared_ptr<string> artifactPath_ {};
+        // The artifact type, which is usually the file name extension.
+        shared_ptr<string> artifactType_ {};
+        // The temporary HTTPS download URL issued only when IncludeDownloadUrl is set to true. The URL is valid for 10 minutes. Request a new URL after it expires. Use the URL as is. Do not log or forward it.
+        shared_ptr<string> downloadUrl_ {};
+        // The expiration time of the download URL in ISO 8601 format in UTC. This parameter is provided only when a download URL is returned.
+        shared_ptr<string> downloadUrlExpireTime_ {};
+        // The size of the original file, in bytes.
+        shared_ptr<int64_t> fileSize_ {};
       };
 
       virtual bool empty() const override { return this->id_ == nullptr

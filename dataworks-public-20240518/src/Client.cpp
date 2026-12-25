@@ -1442,7 +1442,7 @@ CreateAlertRuleResponse Client::createAlertRule(const CreateAlertRuleRequest &re
 /**
  * @summary Creates a workflow in DataStudio.
  *
- * @description Specify the workspace by using ProjectId or ProjectIdentifier, and set the flow name by using BusinessName. You can also specify the flow description, owner, and business flow type during creation.
+ * @description Specify the workspace by using ProjectId or ProjectIdentifier, and set the workflow name by using BusinessName. You can also specify the workflow description, owner, and workflow type during creation.
  *
  * @param request CreateBusinessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -1495,7 +1495,7 @@ CreateBusinessResponse Client::createBusinessWithOptions(const CreateBusinessReq
 /**
  * @summary Creates a workflow in DataStudio.
  *
- * @description Specify the workspace by using ProjectId or ProjectIdentifier, and set the flow name by using BusinessName. You can also specify the flow description, owner, and business flow type during creation.
+ * @description Specify the workspace by using ProjectId or ProjectIdentifier, and set the workflow name by using BusinessName. You can also specify the workflow description, owner, and workflow type during creation.
  *
  * @param request CreateBusinessRequest
  * @return CreateBusinessResponse
@@ -3490,7 +3490,7 @@ CreateDatasetVersionResponse Client::createDatasetVersion(const CreateDatasetVer
 /**
  * @summary Creates a file in DataStudio. This operation does not support creating data integration node tasks.
  *
- * @description Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. For automatic creation of missing folders, configure the Settings for CreateFolderIfNotExists.
+ * @description Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. To automatically create missing folders, set CreateFolderIfNotExists to true.
  *
  * @param request CreateFileRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -3659,7 +3659,7 @@ CreateFileResponse Client::createFileWithOptions(const CreateFileRequest &reques
 /**
  * @summary Creates a file in DataStudio. This operation does not support creating data integration node tasks.
  *
- * @description Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. For automatic creation of missing folders, configure the Settings for CreateFolderIfNotExists.
+ * @description Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. To automatically create missing folders, set CreateFolderIfNotExists to true.
  *
  * @param request CreateFileRequest
  * @return CreateFileResponse
@@ -5618,7 +5618,7 @@ CreateResourceResponse Client::createResourceAdvance(const CreateResourceAdvance
 }
 
 /**
- * @summary Creates a data development resource file from a user-specified file, such as a JAR, Python, archive, or file.
+ * @summary Creates a resource file in DataStudio from a file that you specify, such as a JAR file, Python file, archive, or other file.
  *
  * @description Creates a resource file by specifying the destination directory, resource file name, file type, and original resource name. You can provide the resource file to upload through ResourceFile and use RegisterToCalcEngine to specify whether to register it with the compute engine. The Data field in the response returns the resource file ID.
  *
@@ -5695,7 +5695,7 @@ CreateResourceFileResponse Client::createResourceFileWithOptions(const CreateRes
 }
 
 /**
- * @summary Creates a data development resource file from a user-specified file, such as a JAR, Python, archive, or file.
+ * @summary Creates a resource file in DataStudio from a file that you specify, such as a JAR file, Python file, archive, or other file.
  *
  * @description Creates a resource file by specifying the destination directory, resource file name, file type, and original resource name. You can provide the resource file to upload through ResourceFile and use RegisterToCalcEngine to specify whether to register it with the compute engine. The Data field in the response returns the resource file ID.
  *
@@ -6748,9 +6748,9 @@ DeleteAlertRuleResponse Client::deleteAlertRule(const DeleteAlertRuleRequest &re
 }
 
 /**
- * @summary Deletes a business flow.
+ * @summary Deletes a workflow.
  *
- * @description Uses BusinessId to locate the business process to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target process.
+ * @description Use BusinessId to identify the workflow to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target workflow.
  *
  * @param request DeleteBusinessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -6789,9 +6789,9 @@ DeleteBusinessResponse Client::deleteBusinessWithOptions(const DeleteBusinessReq
 }
 
 /**
- * @summary Deletes a business flow.
+ * @summary Deletes a workflow.
  *
- * @description Uses BusinessId to locate the business process to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target process.
+ * @description Use BusinessId to identify the workflow to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target workflow.
  *
  * @param request DeleteBusinessRequest
  * @return DeleteBusinessResponse
@@ -7792,7 +7792,7 @@ DeleteFileResponse Client::deleteFile(const DeleteFileRequest &request) {
 }
 
 /**
- * @summary Deletes a folder in Data Studio.
+ * @summary Deletes a folder in DataStudio.
  *
  * @description Deletes a folder specified by FolderId. If only the folder path is available, call the GetFolder operation to query the folder ID first.
  *
@@ -7833,7 +7833,7 @@ DeleteFolderResponse Client::deleteFolderWithOptions(const DeleteFolderRequest &
 }
 
 /**
- * @summary Deletes a folder in Data Studio.
+ * @summary Deletes a folder in DataStudio.
  *
  * @description Deletes a folder specified by FolderId. If only the folder path is available, call the GetFolder operation to query the folder ID first.
  *
@@ -9578,17 +9578,17 @@ DisableProcessDefinitionResponse Client::disableProcessDefinition(const DisableP
 }
 
 /**
- * @summary Dissociates a specified workspace from a workspace-level extension.
+ * @summary Unbinds a workspace-level extension from the specified workspace.
  *
- * @description Before using a custom extension, confirm that the target region supports this feature and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the `dataworks:DisableProjectExtension` operation permission is also required.
- * **Confirm the impact scope before disabling.** Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.
- * 1. Call ListEnabledExtensionsForProject to query the target workspace and events, and record the `ExtensionCode` of the extension to be disabled.
- * 2. Pass in `ProjectId` and `ExtensionCode`. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.
- * 3. After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned `Extensions` no longer contains the target `ExtensionCode`. If multiple events are bound, check them separately.
+ * @description Before you use custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions). The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the `dataworks:DisableProjectExtension` permission is also required.
+ * **Confirm the scope of impact before disabling an extension.** Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully disabling it in the specified workspace also clears its global enablement flag. Independent enablement settings for other workspaces are retained. Confirm with the tenant administrator first.
+ * 1. Call ListEnabledExtensionsForProject to query the target workspace and event, and record the `ExtensionCode` of the extension to disable.
+ * 2. Specify `ProjectId` and `ExtensionCode`. This operation removes the workspace binding. You do not need to specify each event individually. The extension can remain online after it is disabled in the workspace.
+ * 3. After you disable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same workspace, event, and file type as before, and check whether the returned `Extensions` list no longer contains the target `ExtensionCode`. If the extension is bound to multiple events, check each event separately.
  * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
- * **Common issues and solutions**
- * - If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.
- * - If the request times out, query the result by using the same workspace and event first to avoid repeated operations.
+ * **FAQ and troubleshooting**
+ * - If a permission error occurs, check the RAM authorization for the disable operation, workspace access permissions, and extension management permissions. If the extension is strictly controlled, contact the tenant administrator.
+ * - If the request times out, first query the result using the same workspace and event to avoid repeating the operation.
  *
  * @param request DisableProjectExtensionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -9623,17 +9623,17 @@ DisableProjectExtensionResponse Client::disableProjectExtensionWithOptions(const
 }
 
 /**
- * @summary Dissociates a specified workspace from a workspace-level extension.
+ * @summary Unbinds a workspace-level extension from the specified workspace.
  *
- * @description Before using a custom extension, confirm that the target region supports this feature and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated. The caller must have access to the target workspace and the extension operation permissions for the workspace or tenant, such as a workspace administrator or tenant administrator. When using a RAM identity, the `dataworks:DisableProjectExtension` operation permission is also required.
- * **Confirm the impact scope before disabling.** Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully dissociating it from the specified workspace also clears its global enablement flag. Independent enablement relationships in other workspaces are retained. Confirm with the tenant administrator first.
- * 1. Call ListEnabledExtensionsForProject to query the target workspace and events, and record the `ExtensionCode` of the extension to be disabled.
- * 2. Pass in `ProjectId` and `ExtensionCode`. This operation dissociates the workspace binding. You do not need to specify events one by one. The extension can remain online after being disabled.
- * 3. After disabling the extension, there may be a short delay in query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a while. Use the same workspace, event, and file type as before disabling, and check whether the returned `Extensions` no longer contains the target `ExtensionCode`. If multiple events are bound, check them separately.
+ * @description Before you use custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions). The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the `dataworks:DisableProjectExtension` permission is also required.
+ * **Confirm the scope of impact before disabling an extension.** Disabling a strictly controlled extension requires tenant-level operation permissions. If the extension is globally enabled, successfully disabling it in the specified workspace also clears its global enablement flag. Independent enablement settings for other workspaces are retained. Confirm with the tenant administrator first.
+ * 1. Call ListEnabledExtensionsForProject to query the target workspace and event, and record the `ExtensionCode` of the extension to disable.
+ * 2. Specify `ProjectId` and `ExtensionCode`. This operation removes the workspace binding. You do not need to specify each event individually. The extension can remain online after it is disabled in the workspace.
+ * 3. After you disable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same workspace, event, and file type as before, and check whether the returned `Extensions` list no longer contains the target `ExtensionCode`. If the extension is bound to multiple events, check each event separately.
  * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
- * **Common issues and solutions**
- * - If a permission denied error occurs, check the RAM authorization, workspace access permissions, and extension management permissions for the disable operation. If the extension is strictly controlled, contact the tenant administrator.
- * - If the request times out, query the result by using the same workspace and event first to avoid repeated operations.
+ * **FAQ and troubleshooting**
+ * - If a permission error occurs, check the RAM authorization for the disable operation, workspace access permissions, and extension management permissions. If the extension is strictly controlled, contact the tenant administrator.
+ * - If the request times out, first query the result using the same workspace and event to avoid repeating the operation.
  *
  * @param request DisableProjectExtensionRequest
  * @return DisableProjectExtensionResponse
@@ -9968,15 +9968,15 @@ EnableProcessDefinitionResponse Client::enableProcessDefinition(const EnableProc
 /**
  * @summary Enables a workspace-level extension for a specified workspace.
  *
- * @description Before you use a custom extension program, confirm that the target region supports this feature and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the `dataworks:EnableProjectExtension` permission.
- * 1. Call ListExtensions to obtain the `ExtensionCode` of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.
- * 2. Specify `ProjectId` and `ExtensionCode`. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.
- * 3. After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as `commit-file`. If file type restrictions are configured, also specify `FileType`. Even if the request is successful, check whether the returned `Extensions` for the event contains the target `ExtensionCode`.
- * An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
- * You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+ * @description Before you use custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions). The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the `dataworks:EnableProjectExtension` permission is also required.
+ * 1. Call ListExtensions to obtain the `ExtensionCode` of the custom extension, and then call GetExtension to check its online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may succeed without creating a workspace binding.
+ * 2. Specify `ProjectId` and `ExtensionCode`. If the extension configuration explicitly prohibits its use in the workspace, the enable operation fails.
+ * 3. After you enable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Specify the same workspace ID and target event code, such as `commit-file`. If file type restrictions are configured, also specify `FileType`. Even if the request succeeds, check whether the returned `Extensions` list for the event contains the target `ExtensionCode`.
+ * Enabling an extension establishes a binding between the workspace and the extension. The binding applies to events that are bound to the extension and meet the applicable conditions. Enabling an extension does not publish an extension that is still in testing. For strictly controlled extensions, have the tenant administrator check the control policy first to prevent repeated enable operations from changing the control status.
+ * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
  * **FAQ and troubleshooting**
- * - If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.
- * - If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.
+ * - If the target code cannot be found after you enable the extension, check its online status, the event code, the file type, and workspace restrictions.
+ * - If the request times out, check the current status of the extension and whether it applies to the target event before you decide whether to retry.
  *
  * @param request EnableProjectExtensionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10013,15 +10013,15 @@ EnableProjectExtensionResponse Client::enableProjectExtensionWithOptions(const E
 /**
  * @summary Enables a workspace-level extension for a specified workspace.
  *
- * @description Before you use a custom extension program, confirm that the target region supports this feature and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated. The caller must have access to the target workspace and have permissions to manage extensions for the workspace or tenant, such as a workspace administrator with storage management permissions or a tenant administrator. If you use a RAM identity, you must also be granted the `dataworks:EnableProjectExtension` permission.
- * 1. Call ListExtensions to obtain the `ExtensionCode` of the custom extension, and then call GetExtension to check the online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may return a success response, but no workspace binding is created.
- * 2. Specify `ProjectId` and `ExtensionCode`. If the extension configuration explicitly prohibits the use of the extension in the workspace, the enabling operation fails.
- * 3. After you enable the extension, a short delay may occur before the query results are updated. To confirm the operation result, we recommend that you wait for a period of time and then call ListEnabledExtensionsForProject again. Specify the same workspace ID and target event code, such as `commit-file`. If file type restrictions are configured, also specify `FileType`. Even if the request is successful, check whether the returned `Extensions` for the event contains the target `ExtensionCode`.
- * An enabling operation establishes a binding between the workspace and the extension program, which applies to conditional events that are bound to the extension program. The enabling operation does not bring an extension program in testing online. For extension programs under strict control, the tenant administrator must check the control policy first to prevent repeated enabling operations from changing the control status.
- * You can specify only one workspace in each request. For batch operations, call this operation separately for each workspace on the client and record the result and RequestId of each call.
+ * @description Before you use custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions). The caller must have access to the target workspace and permissions to manage extensions at the workspace or tenant level, such as those granted to workspace administrators or tenant administrators. If you use a RAM identity, the `dataworks:EnableProjectExtension` permission is also required.
+ * 1. Call ListExtensions to obtain the `ExtensionCode` of the custom extension, and then call GetExtension to check its online status and bound events. Use a workspace-level extension that applies to the target workspace. Calling this operation for a tenant-level extension may succeed without creating a workspace binding.
+ * 2. Specify `ProjectId` and `ExtensionCode`. If the extension configuration explicitly prohibits its use in the workspace, the enable operation fails.
+ * 3. After you enable the extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Specify the same workspace ID and target event code, such as `commit-file`. If file type restrictions are configured, also specify `FileType`. Even if the request succeeds, check whether the returned `Extensions` list for the event contains the target `ExtensionCode`.
+ * Enabling an extension establishes a binding between the workspace and the extension. The binding applies to events that are bound to the extension and meet the applicable conditions. Enabling an extension does not publish an extension that is still in testing. For strictly controlled extensions, have the tenant administrator check the control policy first to prevent repeated enable operations from changing the control status.
+ * You can specify only one workspace per request. For batch operations, call the operation separately for each workspace on the client side, and record the result and RequestId of each call.
  * **FAQ and troubleshooting**
- * - If the target code cannot be found after the extension is enabled, check the online status, event code, file type, and workspace restrictions.
- * - If the request times out, check the current status of the extension and the effective status of the target event before you decide whether to retry.
+ * - If the target code cannot be found after you enable the extension, check its online status, the event code, the file type, and workspace restrictions.
+ * - If the request times out, check the current status of the extension and whether it applies to the target event before you decide whether to retry.
  *
  * @param request EnableProjectExtensionRequest
  * @return EnableProjectExtensionResponse
@@ -10034,8 +10034,8 @@ EnableProjectExtensionResponse Client::enableProjectExtension(const EnableProjec
 /**
  * @summary Imports a table to a workflow. This operation is equivalent to right-clicking a workflow on the DataStudio page and selecting Import Table.
  *
- * @description ## Prerequisites and common errors when you invoke the API
- * - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+ * @description ## Prerequisites and common errors
+ * - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request EstablishRelationTableToBusinessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10084,8 +10084,8 @@ EstablishRelationTableToBusinessResponse Client::establishRelationTableToBusines
 /**
  * @summary Imports a table to a workflow. This operation is equivalent to right-clicking a workflow on the DataStudio page and selecting Import Table.
  *
- * @description ## Prerequisites and common errors when you invoke the API
- * - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+ * @description ## Prerequisites and common errors
+ * - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request EstablishRelationTableToBusinessRequest
  * @return EstablishRelationTableToBusinessResponse
@@ -10938,7 +10938,7 @@ GetBatchChangeTableOwnerStatusResponse Client::getBatchChangeTableOwnerStatus(co
 /**
  * @summary Queries the details of a workflow.
  *
- * @description Locates the target business flow by using BusinessId. The returned Data includes the flow name, description, owner, and business flow type, which can be used to confirm the target to be updated or deleted.
+ * @description Use BusinessId to identify the target workflow. The returned Data contains the workflow name, description, owner, and type, which you can use to confirm which workflow to update or delete.
  *
  * @param request GetBusinessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -10979,7 +10979,7 @@ GetBusinessResponse Client::getBusinessWithOptions(const GetBusinessRequest &req
 /**
  * @summary Queries the details of a workflow.
  *
- * @description Locates the target business flow by using BusinessId. The returned Data includes the flow name, description, owner, and business flow type, which can be used to confirm the target to be updated or deleted.
+ * @description Use BusinessId to identify the target workflow. The returned Data contains the workflow name, description, owner, and type, which you can use to confirm which workflow to update or delete.
  *
  * @param request GetBusinessRequest
  * @return GetBusinessResponse
@@ -12385,8 +12385,8 @@ GetDatasetVersionResponse Client::getDatasetVersion(const GetDatasetVersionReque
 /**
  * @summary Retrieves the details of a deployment package.
  *
- * @description ## Invocation prerequisites and common errors
- * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+ * @description ## Prerequisites and common errors
+ * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request GetDeploymentPackageRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12427,8 +12427,8 @@ GetDeploymentPackageResponse Client::getDeploymentPackageWithOptions(const GetDe
 /**
  * @summary Retrieves the details of a deployment package.
  *
- * @description ## Invocation prerequisites and common errors
- * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+ * @description ## Prerequisites and common errors
+ * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request GetDeploymentPackageRequest
  * @return GetDeploymentPackageResponse
@@ -12441,12 +12441,12 @@ GetDeploymentPackageResponse Client::getDeploymentPackage(const GetDeploymentPac
 /**
  * @summary Queries the status, test workspace, bound events, and configurations of an extension based on the extension code.
  *
- * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated.
- * You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
- * Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+ * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
+ * You can call the ListExtensions operation to obtain the codes of custom extensions in the current tenant. If no valid `Extension` object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether `Extension.ExtensionCode` matches the request.
+ * `Status=1` indicates that the extension is online. You must still enable it in the target workspace. `ProjectTesting` refers only to the test workspace specified during registration. To verify whether the extension applies when a file is submitted in a specific workspace, check whether `commit-file` is bound in `BindEventList`, and then call ListEnabledExtensionsForProject with the workspace and event.
  * **FAQ and troubleshooting**
- * - If MissingExtensionCode is returned, check whether ExtensionCode is passed.
- * - If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.
+ * - If `MissingExtensionCode` is returned, check whether ExtensionCode was specified.
+ * - If the operation succeeds but no Extension object is returned, verify the tenant and the code. To check an event, use EventCode from BindEventList instead of CategoryCode.
  *
  * @param request GetExtensionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12479,12 +12479,12 @@ GetExtensionResponse Client::getExtensionWithOptions(const GetExtensionRequest &
 /**
  * @summary Queries the status, test workspace, bound events, and configurations of an extension based on the extension code.
  *
- * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before using a custom extension, ensure that the feature is supported in the target region and that [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions) is activated.
- * You can call ListExtensions to obtain the codes of custom extensions for the current tenant. If no valid Extension object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether Extension.ExtensionCode matches the request.
- * Status=1 indicates that the extension is online. After the extension goes online, you must still enable it in the target workspace. ProjectTesting refers only to the test workspace specified during registration. To confirm whether the extension takes effect when a file is submitted in a specific workspace, verify that commit-file is bound in BindEventList, and then call ListEnabledExtensionsForProject to query the workspace and event.
+ * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
+ * You can call the ListExtensions operation to obtain the codes of custom extensions in the current tenant. If no valid `Extension` object is returned, verify the code and the associated tenant. Even if the HTTP status code is 200, check whether `Extension.ExtensionCode` matches the request.
+ * `Status=1` indicates that the extension is online. You must still enable it in the target workspace. `ProjectTesting` refers only to the test workspace specified during registration. To verify whether the extension applies when a file is submitted in a specific workspace, check whether `commit-file` is bound in `BindEventList`, and then call ListEnabledExtensionsForProject with the workspace and event.
  * **FAQ and troubleshooting**
- * - If MissingExtensionCode is returned, check whether ExtensionCode is passed.
- * - If the response is successful but no Extension object is returned, verify the tenant and the code. When querying events, use the EventCode in BindEventList to avoid misusing CategoryCode.
+ * - If `MissingExtensionCode` is returned, check whether ExtensionCode was specified.
+ * - If the operation succeeds but no Extension object is returned, verify the tenant and the code. To check an event, use EventCode from BindEventList instead of CategoryCode.
  *
  * @param request GetExtensionRequest
  * @return GetExtensionResponse
@@ -12555,7 +12555,7 @@ GetFileResponse Client::getFile(const GetFileRequest &request) {
 /**
  * @summary Retrieves the version details of a file.
  *
- * @description Locates a submitted file version by using FileId and FileVersion. The response includes the file content of the version, the submitter, the submission time, and whether it is the current production version.
+ * @description Use FileId and FileVersion to identify a committed file version. The response includes the file content for that version, the committer, the commit time, and whether it is the current production version.
  *
  * @param request GetFileVersionRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -12600,7 +12600,7 @@ GetFileVersionResponse Client::getFileVersionWithOptions(const GetFileVersionReq
 /**
  * @summary Retrieves the version details of a file.
  *
- * @description Locates a submitted file version by using FileId and FileVersion. The response includes the file content of the version, the submitter, the submission time, and whether it is the current production version.
+ * @description Use FileId and FileVersion to identify a committed file version. The response includes the file content for that version, the committer, the commit time, and whether it is the current production version.
  *
  * @param request GetFileVersionRequest
  * @return GetFileVersionResponse
@@ -15774,7 +15774,7 @@ ListAlertRulesResponse Client::listAlertRules(const ListAlertRulesRequest &reque
  * @summary Queries a list of workflows.
  *
  * @description ## Prerequisites and common errors
- * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+ * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request ListBusinessRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -15824,7 +15824,7 @@ ListBusinessResponse Client::listBusinessWithOptions(const ListBusinessRequest &
  * @summary Queries a list of workflows.
  *
  * @description ## Prerequisites and common errors
- * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+ * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request ListBusinessRequest
  * @return ListBusinessResponse
@@ -17383,9 +17383,9 @@ ListDataAssetTagsResponse Client::listDataAssetTags(const ListDataAssetTagsReque
 }
 
 /**
- * @summary Performs a paging query on DataWorks data assets associated with tags.
+ * @summary Returns a paginated list of DataWorks data assets associated with tags.
  *
- * @description You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
+ * @description You must purchase DataWorks Enterprise Edition or higher to use this feature.
  *
  * @param tmpReq ListDataAssetsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -17422,9 +17422,9 @@ ListDataAssetsResponse Client::listDataAssetsWithOptions(const ListDataAssetsReq
 }
 
 /**
- * @summary Performs a paging query on DataWorks data assets associated with tags.
+ * @summary Returns a paginated list of DataWorks data assets associated with tags.
  *
- * @description You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
+ * @description You must purchase DataWorks Enterprise Edition or higher to use this feature.
  *
  * @param request ListDataAssetsRequest
  * @return ListDataAssetsResponse
@@ -18406,7 +18406,7 @@ ListDeploymentPackageFilesResponse Client::listDeploymentPackageFiles(const List
  * @summary Queries a list of deployment packages.
  *
  * @description ## Prerequisites and common errors
- * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+ * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request ListDeploymentPackagesRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18476,7 +18476,7 @@ ListDeploymentPackagesResponse Client::listDeploymentPackagesWithOptions(const L
  * @summary Queries a list of deployment packages.
  *
  * @description ## Prerequisites and common errors
- * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+ * - This operation requires the tenant to have activated DataWorks Enterprise Edition or Flagship Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
  *
  * @param request ListDeploymentPackagesRequest
  * @return ListDeploymentPackagesResponse
@@ -18571,16 +18571,16 @@ ListDownstreamTasksResponse Client::listDownstreamTasks(const ListDownstreamTask
 }
 
 /**
- * @summary Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.
+ * @summary Lists the extensions that apply to a specified workspace and extension point event. You can further filter the results by file type.
  *
- * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
- * The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.
- * - The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.
- * - This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.
- * - After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+ * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
+ * The caller must have access to the target workspace. To query extensions that apply when a file is submitted, set `EventCode` to `commit-file`. To query extensions that apply when code is run, use `run-file`. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.
+ * - The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and their applicability. For a tenant-level event, you must still provide `ProjectId`. The system performs the query within the tenant.
+ * - This operation filters up to 1,000 candidate records and does not support pagination. An empty array indicates only that no applicable extensions match the current query conditions. It provides no information about whether extensions apply to other events or file types.
+ * - After you enable or disable an extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same query conditions and verify the target extension by its `ExtensionCode`.
  * **FAQ and troubleshooting**
- * - If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.
- * - If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.
+ * - If `MissingEventCode` or `MissingProjectId` is returned, provide the corresponding required parameters.
+ * - If `InvalidProjectId` is returned, check whether the workspace ID is a positive integer. If `1100010003` is returned, verify the event code and its applicable scope first.
  *
  * @param request ListEnabledExtensionsForProjectRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18619,16 +18619,16 @@ ListEnabledExtensionsForProjectResponse Client::listEnabledExtensionsForProjectW
 }
 
 /**
- * @summary Queries the sequence of effective extension programs based on the workspace and extension point event query. You can further filter the extension programs by file type.
+ * @summary Lists the extensions that apply to a specified workspace and extension point event. You can further filter the results by file type.
  *
- * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before using custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
- * The caller must have access to the target workspace. To query extensions that take effect when a file is submitted, set EventCode to commit-file. To query extensions that take effect when code is run, use run-file. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.
- * - The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and the applicable scope. When a tenant-level event is passed, you must still provide ProjectId, and the system queries based on the tenant scope.
- * - This operation filters a maximum of 1,000 candidate records and does not support pagination. An empty array only indicates that no effective extensions match the current query conditions. It cannot be used to determine whether extensions are effective for other events or file types.
- * - After you enable or disable an extension, there may be a short delay in the query results. To confirm the operation result, call ListEnabledExtensionsForProject again after a period of time. Use the same query conditions and verify the target extension by ExtensionCode.
+ * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
+ * The caller must have access to the target workspace. To query extensions that apply when a file is submitted, set `EventCode` to `commit-file`. To query extensions that apply when code is run, use `run-file`. The query results for the same workspace may vary depending on the event. To verify the bindings of a specific workspace, use a workspace-level event.
+ * - The results may include system extensions and custom extensions, depending on the DataWorks edition, the online status of the extensions, the event scope, and their applicability. For a tenant-level event, you must still provide `ProjectId`. The system performs the query within the tenant.
+ * - This operation filters up to 1,000 candidate records and does not support pagination. An empty array indicates only that no applicable extensions match the current query conditions. It provides no information about whether extensions apply to other events or file types.
+ * - After you enable or disable an extension, there may be a short delay before the change appears in the query results. To confirm the result, call ListEnabledExtensionsForProject again after a short interval. Use the same query conditions and verify the target extension by its `ExtensionCode`.
  * **FAQ and troubleshooting**
- * - If MissingEventCode or MissingProjectId is returned, provide the corresponding required parameters.
- * - If InvalidProjectId is returned, check whether the workspace ID is a positive integer. If 1100010003 is returned, verify the event code and its applicable scope first.
+ * - If `MissingEventCode` or `MissingProjectId` is returned, provide the corresponding required parameters.
+ * - If `InvalidProjectId` is returned, check whether the workspace ID is a positive integer. If `1100010003` is returned, verify the event code and its applicable scope first.
  *
  * @param request ListEnabledExtensionsForProjectRequest
  * @return ListEnabledExtensionsForProjectResponse
@@ -18681,16 +18681,16 @@ ListEntitiesInMetaCollectionResponse Client::listEntitiesInMetaCollection(const 
 }
 
 /**
- * @summary Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.
+ * @summary Lists custom extensions in the current tenant by page and retrieves their codes, statuses, and associated extension point events.
  *
  * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
- * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.
- * - Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.
- * - Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.
- * - To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+ * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record its `ExtensionCode` and the `EventCode` values in `BindEventList`.
+ * - Call the GetExtension operation with `ExtensionCode` to view the detailed configuration of the extension. `Status=1` indicates that the extension is online. You must still verify whether it is enabled in the workspace separately.
+ * - Call the ListEnabledExtensionsForProject operation with the workspace ID and `EventCode` to check whether the extension applies to the specified event. The query scope also includes eligible system extensions.
+ * - To retrieve all pages, keep `PageSize` fixed and query each page starting from page 1. Stop when `PageNumber × PageSize` is greater than or equal to `PagingInfo.TotalCount`.
  * **FAQ and troubleshooting**
- * - If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.
- * - If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.
+ * - If `InvalidPageNumber` is returned, set PageNumber to a positive integer greater than or equal to 1.
+ * - If `InvalidPageSize` is returned, set PageSize to a value from 1 to 100.
  *
  * @param request ListExtensionsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -18725,16 +18725,16 @@ ListExtensionsResponse Client::listExtensionsWithOptions(const ListExtensionsReq
 }
 
 /**
- * @summary Performs a paging query on the custom extensions of the current tenant to retrieve extension codes, statuses, and bound extension point events.
+ * @summary Lists custom extensions in the current tenant by page and retrieves their codes, statuses, and associated extension point events.
  *
  * @description The minimum edition required for this query operation is DataWorks Basic Edition. Before you use custom extensions, make sure that the target region supports this feature and that you have activated [DataWorks Enterprise Edition](https://www.alibabacloud.com/help/en/dataworks/user-guide/differences-among-dataworks-editions).
- * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record ExtensionCode and EventCode in BindEventList.
- * - Call GetExtension and pass ExtensionCode to view the detailed configurations of the extension. Status=1 indicates that the extension is online. You must still separately verify whether it is enabled in the workspace.
- * - Call ListEnabledExtensionsForProject and pass the workspace ID and EventCode to check whether the extension takes effect for the specified event. The query scope of this operation also includes eligible system extensions.
- * - To traverse the list, keep PageSize fixed and query page by page starting from page 1. Stop the query when PageNumber × PageSize is greater than or equal to PagingInfo.TotalCount.
+ * Before enabling an extension, retrieve the paginated list, find the target extension by name in the returned results, and record its `ExtensionCode` and the `EventCode` values in `BindEventList`.
+ * - Call the GetExtension operation with `ExtensionCode` to view the detailed configuration of the extension. `Status=1` indicates that the extension is online. You must still verify whether it is enabled in the workspace separately.
+ * - Call the ListEnabledExtensionsForProject operation with the workspace ID and `EventCode` to check whether the extension applies to the specified event. The query scope also includes eligible system extensions.
+ * - To retrieve all pages, keep `PageSize` fixed and query each page starting from page 1. Stop when `PageNumber × PageSize` is greater than or equal to `PagingInfo.TotalCount`.
  * **FAQ and troubleshooting**
- * - If InvalidPageNumber is returned, set PageNumber to a positive integer starting from 1.
- * - If InvalidPageSize is returned, adjust PageSize to a value from 1 to 100.
+ * - If `InvalidPageNumber` is returned, set PageNumber to a positive integer greater than or equal to 1.
+ * - If `InvalidPageSize` is returned, set PageSize to a value from 1 to 100.
  *
  * @param request ListExtensionsRequest
  * @return ListExtensionsResponse
@@ -23030,7 +23030,7 @@ ListWorkflowsResponse Client::listWorkflows(const ListWorkflowsRequest &request)
  * @description ## Request description
  * - This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).
  * - If the target session does not exist, an error frame with the error code 400 is returned.
- * - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.
+ * - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool invoke status updates.
  * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.
  * - The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit https://agentclientprotocol.com.
  * ## Request signature
@@ -23098,7 +23098,7 @@ return Darabonba::FutureGenerator<json>(__retrun);
  * @description ## Request description
  * - This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).
  * - If the target session does not exist, an error frame with the error code 400 is returned.
- * - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.
+ * - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool invoke status updates.
  * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.
  * - The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit https://agentclientprotocol.com.
  * ## Request signature
@@ -23152,7 +23152,7 @@ LoadAgentSessionResponse Client::loadAgentSessionWithOptions(const LoadAgentSess
  * @description ## Request description
  * - This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).
  * - If the target session does not exist, an error frame with the error code 400 is returned.
- * - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.
+ * - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool invoke status updates.
  * - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.
  * - The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit https://agentclientprotocol.com.
  * ## Request signature
@@ -24370,9 +24370,9 @@ ResumeTaskInstancesResponse Client::resumeTaskInstances(const ResumeTaskInstance
 }
 
 /**
- * @summary Retrieves knowledge points in one or more authorized knowledge bases and returns summaries, relationship paths, and ambiguity candidates.
+ * @summary Retrieves knowledge points from one or more authorized knowledge bases and returns summaries, relationship paths, and candidates for ambiguous matches.
  *
- * @description Retrieves knowledge points from one or more knowledge bases within the authorization scope of the current caller, and returns knowledge point summaries, relationship paths, and ambiguity candidates.
+ * @description Retrieves knowledge points from one or more knowledge bases within the current caller\\"s authorized scope and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
  *
  * @param tmpReq RetrieveKnowledgePointsRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -24433,9 +24433,9 @@ RetrieveKnowledgePointsResponse Client::retrieveKnowledgePointsWithOptions(const
 }
 
 /**
- * @summary Retrieves knowledge points in one or more authorized knowledge bases and returns summaries, relationship paths, and ambiguity candidates.
+ * @summary Retrieves knowledge points from one or more authorized knowledge bases and returns summaries, relationship paths, and candidates for ambiguous matches.
  *
- * @description Retrieves knowledge points from one or more knowledge bases within the authorization scope of the current caller, and returns knowledge point summaries, relationship paths, and ambiguity candidates.
+ * @description Retrieves knowledge points from one or more knowledge bases within the current caller\\"s authorized scope and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
  *
  * @param request RetrieveKnowledgePointsRequest
  * @return RetrieveKnowledgePointsResponse
@@ -28176,7 +28176,7 @@ UpdateGitRepositoryResponse Client::updateGitRepository(const UpdateGitRepositor
 /**
  * @summary Updates the check result of an extension point message.
  *
- * @description Identifies the callback by using the MessageId of the event and the ExtensionCode of the extension, and passes in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.
+ * @description Use MessageId of the event and ExtensionCode of the extension to identify the callback, and pass in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.
  *
  * @param request UpdateIDEEventResultRequest
  * @param runtime runtime options for this request RuntimeOptions
@@ -28221,7 +28221,7 @@ UpdateIDEEventResultResponse Client::updateIDEEventResultWithOptions(const Updat
 /**
  * @summary Updates the check result of an extension point message.
  *
- * @description Identifies the callback by using the MessageId of the event and the ExtensionCode of the extension, and passes in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.
+ * @description Use MessageId of the event and ExtensionCode of the extension to identify the callback, and pass in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.
  *
  * @param request UpdateIDEEventResultRequest
  * @return UpdateIDEEventResultResponse

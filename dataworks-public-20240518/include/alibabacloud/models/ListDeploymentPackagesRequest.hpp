@@ -129,7 +129,7 @@ namespace Models
     shared_ptr<int64_t> endExecuteTime_ {};
     // The Alibaba Cloud account ID of the executor of the deployment package.
     shared_ptr<string> executor_ {};
-    // The keyword in the name of the deployment package. DataWorks supports fuzzy match. You can enter a keyword to query deployment packages whose names contain the keyword.
+    // The keyword in the name of the deployment package. DataWorks supports fuzzy matching. You can enter a keyword to query deployment packages whose names contain the keyword.
     shared_ptr<string> keyword_ {};
     // The page number.
     shared_ptr<int32_t> pageNumber_ {};

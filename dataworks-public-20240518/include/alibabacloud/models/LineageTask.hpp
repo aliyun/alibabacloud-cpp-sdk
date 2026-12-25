@@ -60,11 +60,11 @@ namespace Models
 
 
   protected:
-    // The task properties.
+    // The properties of the task.
     shared_ptr<map<string, string>> attributes_ {};
     // The task ID.
     shared_ptr<string> id_ {};
-    // The task type.
+    // The type of the task.
     shared_ptr<string> type_ {};
   };
 

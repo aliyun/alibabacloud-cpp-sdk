@@ -101,9 +101,9 @@ namespace Models
 
 
     protected:
-      // The list of visible project IDs. Takes effect when Visibility is `PROJECT`.
+      // The list of IDs of projects to which the agent is visible. This parameter takes effect when Visibility is `PROJECT`.
       shared_ptr<vector<string>> projectIds_ {};
-      // The list of visible user IDs. Takes effect when Visibility is `USER`.
+      // The list of IDs of users to whom the agent is visible. This parameter takes effect when Visibility is `USER`.
       shared_ptr<vector<string>> userIds_ {};
     };
 
@@ -178,9 +178,9 @@ namespace Models
       shared_ptr<string> builtinName_ {};
       // The tool type. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For the former, BuiltinName must also be specified. For the latter, McpServerName must also be specified. The target server validates the reference based on the tool type.
       shared_ptr<string> kind_ {};
-      // The list of selected MCP tool names. If omitted or an empty array, no filtering by tool name is applied. Each item must be a tool name that actually exists in the target service.
+      // The list of selected MCP tool names. If this parameter is omitted or an empty array is passed, no filtering by tool name is performed. Each item must be the name of a tool that actually exists in the target service.
       shared_ptr<vector<string>> mcpItems_ {};
-      // The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to invoke and that has an active published version.
+      // The MCP service name. This parameter is required when Kind is MCP_TOOLSET. The service must be one that the current caller has permission to reference and that has an available published version.
       shared_ptr<string> mcpServerName_ {};
       // A reserved field for the legacy model. Specifying Name alone does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.
       shared_ptr<string> name_ {};
@@ -312,7 +312,7 @@ namespace Models
     protected:
       // The default execution mode. Valid values: plan, default, auto-edit, auto, and yolo.
       shared_ptr<string> mode_ {};
-      // Saves the identifier of the default model used by the agent. The actual model selection is subject to the available models in the directory at execution time.
+      // The identifier of the model used by default by the agent. The actual model selection is based on the available models in the catalog at execution time.
       shared_ptr<string> model_ {};
       // The default reasoning effort. Valid values: none, default, low, medium, high, xhigh, and max.
       shared_ptr<string> reasoningEffort_ {};
@@ -550,7 +550,7 @@ namespace Models
     shared_ptr<string> description_ {};
     // The display name of the agent.
     shared_ptr<string> displayName_ {};
-    // The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+    // The optional workspace environment variables. They take effect for new managed sessions after the agent is published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
     shared_ptr<map<string, string>> envVars_ {};
     // The list of expert suite references.
     shared_ptr<vector<CreateAgentRequest::ExpertSuites>> expertSuites_ {};

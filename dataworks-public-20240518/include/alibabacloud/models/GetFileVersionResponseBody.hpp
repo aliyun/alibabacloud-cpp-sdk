@@ -188,9 +188,9 @@ namespace Models
       shared_ptr<string> commitUser_ {};
       // The file code that generated this file version.
       shared_ptr<string> fileContent_ {};
-      // The name of the file that generated this file version.
+      // The name of the file for this version.
       shared_ptr<string> fileName_ {};
-      // The basic information of the file that generated this file version.
+      // The basic information about the file for this version.
       shared_ptr<string> filePropertyContent_ {};
       // The version of the file.
       shared_ptr<int32_t> fileVersion_ {};
@@ -208,7 +208,7 @@ namespace Models
       // - PACKAGED: ready for deployment
       // - DEPLOYING: deploying
       // - DEPLOYED: deployed
-      // - CANCELLED: canceled
+      // - CANCELLED: deployment canceled
       shared_ptr<string> status_ {};
       // The functional module to which the file belongs. Valid values:
       // - 0: NORMAL (DataStudio)

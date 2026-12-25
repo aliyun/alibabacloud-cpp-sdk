@@ -119,7 +119,7 @@ namespace Models
       protected:
         // The list of visible project IDs.
         shared_ptr<vector<string>> projectIds_ {};
-        // The list of visible user IDs. This field applies when `Visibility` is set to `USER`.
+        // The list of visible user IDs. This field is returned when Visibility is set to USER.
         shared_ptr<vector<string>> userIds_ {};
       };
 
@@ -239,7 +239,7 @@ namespace Models
       shared_ptr<string> modifierId_ {};
       // The skill name.
       shared_ptr<string> name_ {};
-      // The integer version number of the currently published skill. This field is empty if the skill has not been published. If `PublishImmediately` is `true` and publishing succeeds, this field contains the version saved by this request.
+      // The integer version pointed to by the current publish pointer. This value is empty if the skill has not been published. If PublishImmediately is set to true and the publication succeeds, this value points to the version saved in this request.
       shared_ptr<int32_t> publishedVersion_ {};
       // The stable resource identifier of the skill.
       shared_ptr<string> skillId_ {};

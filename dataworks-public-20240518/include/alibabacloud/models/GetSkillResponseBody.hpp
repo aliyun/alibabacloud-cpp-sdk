@@ -250,7 +250,7 @@ namespace Models
       shared_ptr<string> modifierId_ {};
       // **The skill name.**
       shared_ptr<string> name_ {};
-      // The version number of the currently published skill. This field is empty if the skill has not been published. When you query a historical version, this field contains the version number only if that version is currently published. An empty field can also occur for a version that was published in the past.
+      // The current publish pointer. This field is empty if the skill is not published. When querying a historical version, the version number is returned only if the version is still the current publish pointer. This does not mean that the historical version was never published.
       shared_ptr<int32_t> publishedVersion_ {};
       // The stable resource identifier of the skill.
       shared_ptr<string> skillId_ {};

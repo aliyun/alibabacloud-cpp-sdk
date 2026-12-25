@@ -81,14 +81,18 @@ namespace Models
         class Artifacts : public Darabonba::Model {
         public:
           friend void to_json(Darabonba::Json& j, const Artifacts& obj) { 
+            DARABONBA_PTR_TO_JSON(ArtifactId, artifactId_);
             DARABONBA_PTR_TO_JSON(ArtifactName, artifactName_);
             DARABONBA_PTR_TO_JSON(ArtifactPath, artifactPath_);
             DARABONBA_PTR_TO_JSON(ArtifactType, artifactType_);
+            DARABONBA_PTR_TO_JSON(FileSize, fileSize_);
           };
           friend void from_json(const Darabonba::Json& j, Artifacts& obj) { 
+            DARABONBA_PTR_FROM_JSON(ArtifactId, artifactId_);
             DARABONBA_PTR_FROM_JSON(ArtifactName, artifactName_);
             DARABONBA_PTR_FROM_JSON(ArtifactPath, artifactPath_);
             DARABONBA_PTR_FROM_JSON(ArtifactType, artifactType_);
+            DARABONBA_PTR_FROM_JSON(FileSize, fileSize_);
           };
           Artifacts() = default ;
           Artifacts(const Artifacts &) = default ;
@@ -101,8 +105,15 @@ namespace Models
           };
           virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
           virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
-          virtual bool empty() const override { return this->artifactName_ == nullptr
-        && this->artifactPath_ == nullptr && this->artifactType_ == nullptr; };
+          virtual bool empty() const override { return this->artifactId_ == nullptr
+        && this->artifactName_ == nullptr && this->artifactPath_ == nullptr && this->artifactType_ == nullptr && this->fileSize_ == nullptr; };
+          // artifactId Field Functions 
+          bool hasArtifactId() const { return this->artifactId_ != nullptr;};
+          void deleteArtifactId() { this->artifactId_ = nullptr;};
+          inline string getArtifactId() const { DARABONBA_PTR_GET_DEFAULT(artifactId_, "") };
+          inline Artifacts& setArtifactId(string artifactId) { DARABONBA_PTR_SET_VALUE(artifactId_, artifactId) };
+
+
           // artifactName Field Functions 
           bool hasArtifactName() const { return this->artifactName_ != nullptr;};
           void deleteArtifactName() { this->artifactName_ = nullptr;};
@@ -124,13 +135,24 @@ namespace Models
           inline Artifacts& setArtifactType(string artifactType) { DARABONBA_PTR_SET_VALUE(artifactType_, artifactType) };
 
 
+          // fileSize Field Functions 
+          bool hasFileSize() const { return this->fileSize_ != nullptr;};
+          void deleteFileSize() { this->fileSize_ = nullptr;};
+          inline int64_t getFileSize() const { DARABONBA_PTR_GET_DEFAULT(fileSize_, 0L) };
+          inline Artifacts& setFileSize(int64_t fileSize) { DARABONBA_PTR_SET_VALUE(fileSize_, fileSize) };
+
+
         protected:
+          // The stable artifact identifier, which remains unchanged for the same session and path. To download an artifact, pass SessionId and ArtifactPath to GetAgentSessionArtifactMeta and set IncludeDownloadUrl to true.
+          shared_ptr<string> artifactId_ {};
           // The name of the model artifact.
           shared_ptr<string> artifactName_ {};
           // The path of the model artifact.
           shared_ptr<string> artifactPath_ {};
           // The type of the model artifact, typically a file extension.
           shared_ptr<string> artifactType_ {};
+          // The size of the original file in bytes.
+          shared_ptr<int64_t> fileSize_ {};
         };
 
         virtual bool empty() const override { return this->artifacts_ == nullptr

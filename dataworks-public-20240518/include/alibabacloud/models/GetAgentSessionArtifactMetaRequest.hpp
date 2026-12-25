@@ -37,10 +37,14 @@ namespace Models
     public:
       friend void to_json(Darabonba::Json& j, const Params& obj) { 
         DARABONBA_PTR_TO_JSON(ArtifactPath, artifactPath_);
+        DARABONBA_PTR_TO_JSON(IncludeContent, includeContent_);
+        DARABONBA_PTR_TO_JSON(IncludeDownloadUrl, includeDownloadUrl_);
         DARABONBA_PTR_TO_JSON(SessionId, sessionId_);
       };
       friend void from_json(const Darabonba::Json& j, Params& obj) { 
         DARABONBA_PTR_FROM_JSON(ArtifactPath, artifactPath_);
+        DARABONBA_PTR_FROM_JSON(IncludeContent, includeContent_);
+        DARABONBA_PTR_FROM_JSON(IncludeDownloadUrl, includeDownloadUrl_);
         DARABONBA_PTR_FROM_JSON(SessionId, sessionId_);
       };
       Params() = default ;
@@ -55,12 +59,26 @@ namespace Models
       virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
       virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
       virtual bool empty() const override { return this->artifactPath_ == nullptr
-        && this->sessionId_ == nullptr; };
+        && this->includeContent_ == nullptr && this->includeDownloadUrl_ == nullptr && this->sessionId_ == nullptr; };
       // artifactPath Field Functions 
       bool hasArtifactPath() const { return this->artifactPath_ != nullptr;};
       void deleteArtifactPath() { this->artifactPath_ = nullptr;};
       inline string getArtifactPath() const { DARABONBA_PTR_GET_DEFAULT(artifactPath_, "") };
       inline Params& setArtifactPath(string artifactPath) { DARABONBA_PTR_SET_VALUE(artifactPath_, artifactPath) };
+
+
+      // includeContent Field Functions 
+      bool hasIncludeContent() const { return this->includeContent_ != nullptr;};
+      void deleteIncludeContent() { this->includeContent_ = nullptr;};
+      inline bool getIncludeContent() const { DARABONBA_PTR_GET_DEFAULT(includeContent_, false) };
+      inline Params& setIncludeContent(bool includeContent) { DARABONBA_PTR_SET_VALUE(includeContent_, includeContent) };
+
+
+      // includeDownloadUrl Field Functions 
+      bool hasIncludeDownloadUrl() const { return this->includeDownloadUrl_ != nullptr;};
+      void deleteIncludeDownloadUrl() { this->includeDownloadUrl_ = nullptr;};
+      inline bool getIncludeDownloadUrl() const { DARABONBA_PTR_GET_DEFAULT(includeDownloadUrl_, false) };
+      inline Params& setIncludeDownloadUrl(bool includeDownloadUrl) { DARABONBA_PTR_SET_VALUE(includeDownloadUrl_, includeDownloadUrl) };
 
 
       // sessionId Field Functions 
@@ -73,6 +91,10 @@ namespace Models
     protected:
       // The artifact path. This parameter is required.
       shared_ptr<string> artifactPath_ {};
+      // Specifies whether to include the content. Default value: true. If both optional parameters are omitted, the original content reading method is retained. Set this parameter to false and omit IncludeDownloadUrl when only metadata is required.
+      shared_ptr<bool> includeContent_ {};
+      // Specifies whether to issue a temporary download URL for the current file. Default value: false. Set this parameter to true and set IncludeContent to false when downloading binary files.
+      shared_ptr<bool> includeDownloadUrl_ {};
       // The session ID. This parameter is required.
       shared_ptr<string> sessionId_ {};
     };

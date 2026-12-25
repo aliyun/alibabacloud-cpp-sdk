@@ -227,11 +227,11 @@ namespace Models
       shared_ptr<string> creatorId_ {};
       // The description of the skill.
       shared_ptr<string> description_ {};
-      // The creation time as a timestamp in milliseconds.
+      // The creation time in milliseconds.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> gmtCreateTime_ {};
-      // The last modification time as a timestamp in milliseconds.
+      // The last modification time in milliseconds.
       // 
       // Use the UTC time format: yyyy-MM-ddTHH:mmZ
       shared_ptr<string> gmtModifiedTime_ {};
@@ -239,7 +239,7 @@ namespace Models
       shared_ptr<string> modifierId_ {};
       // The name of the skill.
       shared_ptr<string> name_ {};
-      // The integer version number of the currently published skill. This field is empty if the skill has not been published. If `PublishImmediately` is `true` and publishing succeeds, this field contains the version saved by this request.
+      // The integer version pointed to by the current publish pointer. This parameter is empty if the skill has not been published. If PublishImmediately is set to true and the operation succeeds, this parameter points to the version saved in this request.
       shared_ptr<int32_t> publishedVersion_ {};
       // The stable resource identifier of the skill.
       shared_ptr<string> skillId_ {};

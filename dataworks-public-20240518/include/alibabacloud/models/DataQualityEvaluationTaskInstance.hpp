@@ -115,10 +115,7 @@ namespace Models
 
 
       protected:
-        // The IDs of the scheduled nodes whose successful instance execution triggers the check. This parameter takes effect only when Type is set to ByScheduledTaskInstance.
         shared_ptr<vector<int64_t>> taskIds_ {};
-        // The type of event that triggers the execution of the quality check task. Valid values:
-        // - ByScheduledTaskInstance: A scheduled instance completes successfully.
         shared_ptr<string> type_ {};
       };
 
@@ -178,21 +175,9 @@ namespace Models
 
 
       protected:
-        // The database type to which the table belongs, applicable when the dataset is of the table type. Valid values:
-        // - maxcompute
-        // - emr
-        // - cdh
-        // - hologres
-        // - analyticdb_for_postgresql
-        // - analyticdb_for_mysql
-        // - starrocks
         shared_ptr<string> databaseType_ {};
-        // The partition settings of the partitioned table.
         shared_ptr<string> partitionSpec_ {};
-        // The unique ID of the table in DataWorks Data Map.
         shared_ptr<string> tableGuid_ {};
-        // The monitored object type.
-        // - Table
         shared_ptr<string> type_ {};
       };
 
@@ -287,11 +272,8 @@ namespace Models
 
 
           protected:
-            // The extension information in JSON format. For example, DingTalk chatbots support mentioning all users.
             shared_ptr<string> extension_ {};
-            // The notification recipient type.
             shared_ptr<string> receiverType_ {};
-            // The notification recipient values.
             shared_ptr<vector<string>> receiverValues_ {};
           };
 
@@ -325,7 +307,6 @@ namespace Models
 
 
           protected:
-            // The notification channel.
             shared_ptr<vector<string>> channels_ {};
           };
 
@@ -350,9 +331,7 @@ namespace Models
 
 
         protected:
-          // The notification channel.
           shared_ptr<vector<NotificationsItem::NotificationChannels>> notificationChannels_ {};
-          // The notification recipient configuration.
           shared_ptr<vector<NotificationsItem::NotificationReceivers>> notificationReceivers_ {};
         };
 
@@ -375,9 +354,7 @@ namespace Models
 
 
       protected:
-        // The alert trigger condition.
         shared_ptr<string> condition_ {};
-        // The specific message notification settings.
         shared_ptr<vector<Notifications::NotificationsItem>> notifications_ {};
       };
 
@@ -419,10 +396,7 @@ namespace Models
 
 
       protected:
-        // The trigger condition of the hook.
         shared_ptr<string> condition_ {};
-        // The type of the subsequent action. Valid values:
-        // - BlockTaskInstance: Blocks the execution of the DataWorks task instance.
         shared_ptr<string> type_ {};
       };
 
@@ -508,25 +482,15 @@ namespace Models
 
 
     protected:
-      // The ID of the data source used to execute the data quality check task.
       shared_ptr<int64_t> dataSourceId_ {};
-      // The callback settings for the lifecycle of the data quality check task instance. Currently, only one hook that blocks the scheduled task is supported.
       shared_ptr<vector<Task::Hooks>> hooks_ {};
-      // The ID of the data quality check task.
       shared_ptr<int64_t> id_ {};
-      // The name of the data quality check task. The name can contain digits, letters, Chinese characters, and half-width or full-width punctuation marks, and can be up to 255 characters in length.
       shared_ptr<string> name_ {};
-      // The alert subscription configuration of the data quality check task.
       shared_ptr<vector<Task::Notifications>> notifications_ {};
-      // The ID of the DataWorks workspace.
       shared_ptr<int64_t> projectId_ {};
-      // The settings used when the data source is accessed. Currently, you can only specify the YARN queue for EMR and set the SQL engine to SPARK_SQL, KYUUBI, PRESTO_SQL, or HIVE_SQL when collecting EMR tables.
       shared_ptr<string> runtimeConf_ {};
-      // The monitored object of the data quality check task.
       shared_ptr<Task::Target> target_ {};
-      // The ID of the DataWorks tenant.
       shared_ptr<int64_t> tenantId_ {};
-      // The trigger configuration of the data quality check task.
       shared_ptr<Task::Trigger> trigger_ {};
     };
 
@@ -570,15 +534,10 @@ namespace Models
 
 
   protected:
-    // The creation time of the task instance.
     shared_ptr<int64_t> createTime_ {};
-    // The end time of the task instance.
     shared_ptr<int64_t> finishTime_ {};
-    // The task instance ID.
     shared_ptr<int64_t> id_ {};
-    // The current running status.
     shared_ptr<string> status_ {};
-    // The snapshot of the data quality check task at the start of the check.
     shared_ptr<DataQualityEvaluationTaskInstance::Task> task_ {};
   };
 

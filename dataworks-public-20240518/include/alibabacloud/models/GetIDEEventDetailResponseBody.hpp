@@ -150,7 +150,7 @@ namespace Models
           shared_ptr<string> columnType_ {};
           // The comment of the field.
           shared_ptr<string> comment_ {};
-          // Specifies whether the field is a partition field. Valid values:
+          // Indicates whether the field is a partition field. Valid values:
           // - true: The field is a partition field.
           // - false: The field is not a partition field.
           shared_ptr<bool> isPartitionColumn_ {};
@@ -736,9 +736,9 @@ namespace Models
           // 
           // This parameter corresponds to the "Scheduling configuration > Time attributes > Scheduling cycle" setting for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
           shared_ptr<string> cycleType_ {};
-          // The IDs of the nodes on which the current file depends. This parameter is used for the Settings of the specific node IDs on which the current file depends when the DependentType parameter settings are set to USER_DEFINE. Separate multiple node IDs with commas (,).
+          // The IDs of the nodes on which the current file depends when DependentType is set to USER_DEFINE. Separate multiple node IDs with commas (,).
           // 
-          // This parameter corresponds to the Settings in "Scheduling Settings > Scheduling dependencies > Cross-epoch dependencies (formerly Previous epoch)" for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console) when "Other nodes" is selected for the dependent item.
+          // This parameter corresponds to the settings for "Other nodes" under "Scheduling configuration > Scheduling dependencies > Cross-cycle dependencies (formerly Previous cycle)" for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console).
           shared_ptr<string> dependentNodeIdList_ {};
           // The method used to depend on the previous cycle. Valid values:
           // - SELF: The dependent item is the current node.

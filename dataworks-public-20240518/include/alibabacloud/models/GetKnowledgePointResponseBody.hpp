@@ -175,7 +175,7 @@ namespace Models
 
 
       protected:
-        // The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+        // The Markdown content currently available for disclosure. The knowledge content may be a document fragment or a readable representation of structured knowledge. It is not guaranteed to contain the full text of the original file.
         shared_ptr<string> content_ {};
         // The download information of the uploaded original document explicitly associated with the current content. This field is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
         shared_ptr<vector<Wiki::Sources>> sources_ {};
@@ -221,9 +221,9 @@ namespace Models
 
 
       protected:
-        // The truncation or degradation prompt code. For example, CONTENT_TRUNCATED indicates that the content is truncated, and SOURCE_UNAVAILABLE indicates that the original file download is temporarily unavailable.
+        // The truncation or degradation warning code. For example, CONTENT_TRUNCATED indicates that the content is truncated, and SOURCE_UNAVAILABLE indicates that the original file download is temporarily unavailable.
         shared_ptr<string> code_ {};
-        // The sanitized and readable description of the current prompt. Use Code for programmatic judgment instead of relying on the text.
+        // The sanitized human-readable explanation of the current warning. Use Code for programmatic judgment instead of relying on the text.
         shared_ptr<string> message_ {};
       };
 
@@ -331,7 +331,7 @@ namespace Models
 
 
       protected:
-        // The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+        // The Markdown content currently available for disclosure. The knowledge content may be a document fragment or a readable representation of structured knowledge. It is not guaranteed to contain the full text of the original file.
         shared_ptr<string> content_ {};
         // The download information of the uploaded original document explicitly associated with the current content. This field is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
         shared_ptr<vector<KnowledgeContent::Sources>> sources_ {};
@@ -490,7 +490,7 @@ namespace Models
 
 
         protected:
-          // The list of reliable aliases for the node. This field is omitted when no aliases are available.
+          // The list of reliable aliases for the node. This field may be omitted if no aliases are available.
           shared_ptr<vector<string>> aliases_ {};
           // The reliable business definition of the graph node. This field is omitted when no public definition is available.
           shared_ptr<string> definition_ {};
@@ -500,7 +500,7 @@ namespace Models
           shared_ptr<string> entityId_ {};
           // The calculation expression of the metric node, such as COUNT(DISTINCT refund_id). Omitted when no expression is available.
           shared_ptr<string> expression_ {};
-          // The language or dialect used for the metric calculation expression, such as SQL. Omitted when no dialect is specified.
+          // The language or dialect used for the metric calculation expression, such as sql. Omitted when no dialect is specified.
           shared_ptr<string> expressionDialect_ {};
           // The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
           shared_ptr<string> knowledgeBaseId_ {};
@@ -510,7 +510,7 @@ namespace Models
           shared_ptr<string> nodeId_ {};
           // The semantic context of the metric node in the graph. The object can include the following string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation specification, such as deduplication rules and filter conditions). Only fields with values are returned. This object is omitted if no semantic information is available.
           Darabonba::Json semanticContext_ {};
-          // The business category of the graph node. For example, TABLE indicates a data table. This is not the read category of the knowledge point.
+          // The business category of the graph node. For example, TABLE indicates a data table. This is not the category used to retrieve the knowledge point.
           shared_ptr<string> type_ {};
         };
 
@@ -604,9 +604,9 @@ namespace Models
 
 
             protected:
-              // The name of the association field for the node corresponding to FromNodeId.
+              // The name of the join field for the node corresponding to FromNodeId.
               shared_ptr<string> fromField_ {};
-              // The name of the association field for the node corresponding to ToNodeId.
+              // The name of the join field for the node corresponding to ToNodeId.
               shared_ptr<string> toField_ {};
             };
 
@@ -631,7 +631,7 @@ namespace Models
           protected:
             // The association cardinality from the start node to the end node. Returns ONE_TO_ONE, ONE_TO_MANY, MANY_TO_ONE, or MANY_TO_MANY when reliable.
             shared_ptr<string> cardinality_ {};
-            // The equivalent association field pairing of the nodes at both ends. Composite keys are returned in full.
+            // The pairs of equijoin fields for the nodes at both ends of the relationship. Composite keys are returned in full.
             shared_ptr<vector<Join::JoinKeys>> joinKeys_ {};
           };
 
@@ -696,7 +696,7 @@ namespace Models
           shared_ptr<string> edgeId_ {};
           // The NodeId of the start node of the relationship. The start node should exist in Graph.Nodes on the same page.
           shared_ptr<string> fromNodeId_ {};
-          // The typed field association information of the verified relationship. This field is omitted when no reliable and complete field pairing is available.
+          // The typed join field information for a verified relationship. This field is omitted if no reliable and complete field pairing is available.
           shared_ptr<Edges::Join> join_ {};
           // The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
           shared_ptr<string> knowledgeBaseId_ {};
@@ -830,17 +830,17 @@ namespace Models
     protected:
       // The one-hop local graph with the requested Id as the entry point. This field is returned only when Type is set to GRAPH. It includes the entry point, the relationships on the current page, and their visible endpoints.
       shared_ptr<Data::Graph> graph_ {};
-      // The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+      // The ID used to locate the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
       shared_ptr<string> id_ {};
       // The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
       shared_ptr<string> knowledgeBaseId_ {};
       // The title, Markdown body, and optional sources of the knowledge content. This field is returned only when Type is set to KNOWLEDGE_CONTENT.
       shared_ptr<Data::KnowledgeContent> knowledgeContent_ {};
-      // The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.
+      // The pagination cursor. Omit this parameter when requesting the first page. For subsequent pages, use the exact NextToken value returned in the previous response. An empty NextToken in the response indicates that there are no more pages. If the current page is empty but NextToken is non-empty, continue requesting pages. This parameter is used only when Type is set to GRAPH. Keep the same knowledge base, entry point, and MaxResults values.
       shared_ptr<string> nextToken_ {};
-      // The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.
+      // The category used to retrieve the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.
       shared_ptr<string> type_ {};
-      // The truncation, scope limitation, or degradation prompts for the current call. Use Code for programmatic judgment. Message is for reading purposes only.
+      // The truncation, scope limitation, or degradation warnings for the current call. Use Code for programmatic judgment, and use Message only for human-readable explanations.
       shared_ptr<vector<Data::Warnings>> warnings_ {};
       // The title, Markdown body, and optional sources of the topic page. This field is returned only when Type is set to WIKI.
       shared_ptr<Data::Wiki> wiki_ {};
@@ -886,11 +886,11 @@ namespace Models
 
 
   protected:
-    // The business error code. This field is omitted when the request is successful. For failures, the common error response protocol applies.
+    // The business error code. This field may be omitted if the request is successful. If the request fails, the common error response protocol is followed.
     shared_ptr<string> code_ {};
-    // The typed details of a single knowledge point. Only the item corresponding to the Type value is returned among Graph, Wiki, and KnowledgeContent.
+    // The type-specific details of a single knowledge point. Only the field corresponding to Type is returned among Graph, Wiki, and KnowledgeContent.
     shared_ptr<GetKnowledgePointResponseBody::Data> data_ {};
-    // The readable description of the business error. This field is omitted when the request is successful. Provide the RequestId when troubleshooting failures.
+    // The human-readable explanation of the business error. This field may be omitted if the request is successful. When troubleshooting a failure, provide RequestId as well.
     shared_ptr<string> message_ {};
     // The unique identifier of the request, which can be used to troubleshoot issues.
     shared_ptr<string> requestId_ {};
