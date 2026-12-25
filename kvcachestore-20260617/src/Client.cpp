@@ -41,6 +41,56 @@ string Client::getEndpoint(const string &productId, const string &regionId, cons
 }
 
 /**
+ * @summary Adds user accounts to the endpoint whitelist of a pool.
+ *
+ * @param request AddPoolEndpointServiceWhitelistUidsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return AddPoolEndpointServiceWhitelistUidsResponse
+ */
+AddPoolEndpointServiceWhitelistUidsResponse Client::addPoolEndpointServiceWhitelistUidsWithOptions(const AddPoolEndpointServiceWhitelistUidsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasEndpointServiceWhitelistUids()) {
+    query["EndpointServiceWhitelistUids"] = request.getEndpointServiceWhitelistUids();
+  }
+
+  if (!!request.hasPoolId()) {
+    query["PoolId"] = request.getPoolId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "AddPoolEndpointServiceWhitelistUids"},
+    {"version" , "2026-06-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<AddPoolEndpointServiceWhitelistUidsResponse>();
+}
+
+/**
+ * @summary Adds user accounts to the endpoint whitelist of a pool.
+ *
+ * @param request AddPoolEndpointServiceWhitelistUidsRequest
+ * @return AddPoolEndpointServiceWhitelistUidsResponse
+ */
+AddPoolEndpointServiceWhitelistUidsResponse Client::addPoolEndpointServiceWhitelistUids(const AddPoolEndpointServiceWhitelistUidsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return addPoolEndpointServiceWhitelistUidsWithOptions(request, runtime);
+}
+
+/**
  * @summary Mounts multiple KVCache instances to the virtualization side in batches.
  *
  * @description * This operation is asynchronous. A return value of Attaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query the mount records. When the record status changes to Attached, the mounting is complete.
@@ -102,6 +152,72 @@ AttachKVCacheStoreResponse Client::attachKVCacheStoreWithOptions(const AttachKVC
 AttachKVCacheStoreResponse Client::attachKVCacheStore(const AttachKVCacheStoreRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return attachKVCacheStoreWithOptions(request, runtime);
+}
+
+/**
+ * @summary Creates a G3 pool access point.
+ *
+ * @param request CreateEndpointRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreateEndpointResponse
+ */
+CreateEndpointResponse Client::createEndpointWithOptions(const CreateEndpointRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasArns()) {
+    query["Arns"] = request.getArns();
+  }
+
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasPoolId()) {
+    query["PoolId"] = request.getPoolId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasSecurityGroupIds()) {
+    query["SecurityGroupIds"] = request.getSecurityGroupIds();
+  }
+
+  if (!!request.hasVSwitchId()) {
+    query["VSwitchId"] = request.getVSwitchId();
+  }
+
+  if (!!request.hasVpcId()) {
+    query["VpcId"] = request.getVpcId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreateEndpoint"},
+    {"version" , "2026-06-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreateEndpointResponse>();
+}
+
+/**
+ * @summary Creates a G3 pool access point.
+ *
+ * @param request CreateEndpointRequest
+ * @return CreateEndpointResponse
+ */
+CreateEndpointResponse Client::createEndpoint(const CreateEndpointRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createEndpointWithOptions(request, runtime);
 }
 
 /**
@@ -191,6 +307,126 @@ CreateKVCacheStoreResponse Client::createKVCacheStore(const CreateKVCacheStoreRe
 }
 
 /**
+ * @summary Creates a G3 distributed cache pool.
+ *
+ * @param request CreatePoolRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return CreatePoolResponse
+ */
+CreatePoolResponse Client::createPoolWithOptions(const CreatePoolRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasEndpointServiceWhitelistUids()) {
+    query["EndpointServiceWhitelistUids"] = request.getEndpointServiceWhitelistUids();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasResourceGroupId()) {
+    query["ResourceGroupId"] = request.getResourceGroupId();
+  }
+
+  if (!!request.hasTag()) {
+    query["Tag"] = request.getTag();
+  }
+
+  if (!!request.hasZoneId()) {
+    query["ZoneId"] = request.getZoneId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "CreatePool"},
+    {"version" , "2026-06-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<CreatePoolResponse>();
+}
+
+/**
+ * @summary Creates a G3 distributed cache pool.
+ *
+ * @param request CreatePoolRequest
+ * @return CreatePoolResponse
+ */
+CreatePoolResponse Client::createPool(const CreatePoolRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return createPoolWithOptions(request, runtime);
+}
+
+/**
+ * @summary Deletes a G3 pool endpoint.
+ *
+ * @param request DeleteEndpointRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeleteEndpointResponse
+ */
+DeleteEndpointResponse Client::deleteEndpointWithOptions(const DeleteEndpointRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasPoolId()) {
+    query["PoolId"] = request.getPoolId();
+  }
+
+  if (!!request.hasPrivatelinkEndpointId()) {
+    query["PrivatelinkEndpointId"] = request.getPrivatelinkEndpointId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeleteEndpoint"},
+    {"version" , "2026-06-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeleteEndpointResponse>();
+}
+
+/**
+ * @summary Deletes a G3 pool endpoint.
+ *
+ * @param request DeleteEndpointRequest
+ * @return DeleteEndpointResponse
+ */
+DeleteEndpointResponse Client::deleteEndpoint(const DeleteEndpointRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deleteEndpointWithOptions(request, runtime);
+}
+
+/**
  * @summary Deletes a KVCacheInstance instance.
  *
  * @description * The delete operation is irreversible. Data in the KVCacheStore will be cleared and cannot be recovered. Proceed with caution.
@@ -244,6 +480,52 @@ DeleteKVCacheStoreResponse Client::deleteKVCacheStoreWithOptions(const DeleteKVC
 DeleteKVCacheStoreResponse Client::deleteKVCacheStore(const DeleteKVCacheStoreRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return deleteKVCacheStoreWithOptions(request, runtime);
+}
+
+/**
+ * @summary Delete G3 Pool.
+ *
+ * @param request DeletePoolRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return DeletePoolResponse
+ */
+DeletePoolResponse Client::deletePoolWithOptions(const DeletePoolRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasPoolId()) {
+    query["PoolId"] = request.getPoolId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "DeletePool"},
+    {"version" , "2026-06-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<DeletePoolResponse>();
+}
+
+/**
+ * @summary Delete G3 Pool.
+ *
+ * @param request DeletePoolRequest
+ * @return DeletePoolResponse
+ */
+DeletePoolResponse Client::deletePool(const DeletePoolRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return deletePoolWithOptions(request, runtime);
 }
 
 /**
@@ -436,6 +718,98 @@ GetKVCacheStoreResponse Client::getKVCacheStoreWithOptions(const GetKVCacheStore
 GetKVCacheStoreResponse Client::getKVCacheStore(const GetKVCacheStoreRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return getKVCacheStoreWithOptions(request, runtime);
+}
+
+/**
+ * @summary 查询用户的可观测配置
+ *
+ * @param request GetObservabilityConfigRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetObservabilityConfigResponse
+ */
+GetObservabilityConfigResponse Client::getObservabilityConfigWithOptions(const GetObservabilityConfigRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasClientToken()) {
+    query["ClientToken"] = request.getClientToken();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetObservabilityConfig"},
+    {"version" , "2026-06-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetObservabilityConfigResponse>();
+}
+
+/**
+ * @summary 查询用户的可观测配置
+ *
+ * @param request GetObservabilityConfigRequest
+ * @return GetObservabilityConfigResponse
+ */
+GetObservabilityConfigResponse Client::getObservabilityConfig(const GetObservabilityConfigRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getObservabilityConfigWithOptions(request, runtime);
+}
+
+/**
+ * @summary Queries the details of a G3 pool.
+ *
+ * @param request GetPoolRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return GetPoolResponse
+ */
+GetPoolResponse Client::getPoolWithOptions(const GetPoolRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasPoolId()) {
+    query["PoolId"] = request.getPoolId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "GetPool"},
+    {"version" , "2026-06-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<GetPoolResponse>();
+}
+
+/**
+ * @summary Queries the details of a G3 pool.
+ *
+ * @param request GetPoolRequest
+ * @return GetPoolResponse
+ */
+GetPoolResponse Client::getPool(const GetPoolRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return getPoolWithOptions(request, runtime);
 }
 
 /**
@@ -705,6 +1079,72 @@ ListKVCacheStoresResponse Client::listKVCacheStores(const ListKVCacheStoresReque
 }
 
 /**
+ * @summary Queries the list of G3 pools.
+ *
+ * @param request ListPoolsRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return ListPoolsResponse
+ */
+ListPoolsResponse Client::listPoolsWithOptions(const ListPoolsRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasMaxResults()) {
+    query["MaxResults"] = request.getMaxResults();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasNextToken()) {
+    query["NextToken"] = request.getNextToken();
+  }
+
+  if (!!request.hasPageNumber()) {
+    query["PageNumber"] = request.getPageNumber();
+  }
+
+  if (!!request.hasPageSize()) {
+    query["PageSize"] = request.getPageSize();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  if (!!request.hasStatus()) {
+    query["Status"] = request.getStatus();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "ListPools"},
+    {"version" , "2026-06-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<ListPoolsResponse>();
+}
+
+/**
+ * @summary Queries the list of G3 pools.
+ *
+ * @param request ListPoolsRequest
+ * @return ListPoolsResponse
+ */
+ListPoolsResponse Client::listPools(const ListPoolsRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return listPoolsWithOptions(request, runtime);
+}
+
+/**
  * @summary Modifies the attributes of a KVCacheStore.
  *
  * @description * You can modify the Name, Description, and Capacity. The cluster ID (HpnZone) cannot be modified after creation.
@@ -774,6 +1214,60 @@ UpdateKVCacheStoreResponse Client::updateKVCacheStoreWithOptions(const UpdateKVC
 UpdateKVCacheStoreResponse Client::updateKVCacheStore(const UpdateKVCacheStoreRequest &request) {
   Darabonba::RuntimeOptions runtime = RuntimeOptions();
   return updateKVCacheStoreWithOptions(request, runtime);
+}
+
+/**
+ * @summary Modifies the attributes of a G3 pool.
+ *
+ * @param request UpdatePoolRequest
+ * @param runtime runtime options for this request RuntimeOptions
+ * @return UpdatePoolResponse
+ */
+UpdatePoolResponse Client::updatePoolWithOptions(const UpdatePoolRequest &request, const Darabonba::RuntimeOptions &runtime) {
+  request.validate();
+  json query = {};
+  if (!!request.hasDescription()) {
+    query["Description"] = request.getDescription();
+  }
+
+  if (!!request.hasName()) {
+    query["Name"] = request.getName();
+  }
+
+  if (!!request.hasPoolId()) {
+    query["PoolId"] = request.getPoolId();
+  }
+
+  if (!!request.hasRegionId()) {
+    query["RegionId"] = request.getRegionId();
+  }
+
+  OpenApiRequest req = OpenApiRequest(json({
+    {"query" , Utils::Utils::query(query)}
+  }).get<map<string, map<string, string>>>());
+  Params params = Params(json({
+    {"action" , "UpdatePool"},
+    {"version" , "2026-06-17"},
+    {"protocol" , "HTTPS"},
+    {"pathname" , "/"},
+    {"method" , "POST"},
+    {"authType" , "AK"},
+    {"style" , "RPC"},
+    {"reqBodyType" , "formData"},
+    {"bodyType" , "json"}
+  }).get<map<string, string>>());
+  return json(callApi(params, req, runtime)).get<UpdatePoolResponse>();
+}
+
+/**
+ * @summary Modifies the attributes of a G3 pool.
+ *
+ * @param request UpdatePoolRequest
+ * @return UpdatePoolResponse
+ */
+UpdatePoolResponse Client::updatePool(const UpdatePoolRequest &request) {
+  Darabonba::RuntimeOptions runtime = RuntimeOptions();
+  return updatePoolWithOptions(request, runtime);
 }
 } // namespace AlibabaCloud
 } // namespace Kvcachestore20260617

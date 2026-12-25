@@ -21,6 +21,23 @@ namespace Kvcachestore20260617
       string getEndpoint(const string &productId, const string &regionId, const string &endpointRule, const string &network, const string &suffix, const map<string, string> &endpointMap, const string &endpoint);
 
       /**
+       * @summary Adds user accounts to the endpoint whitelist of a pool.
+       *
+       * @param request AddPoolEndpointServiceWhitelistUidsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return AddPoolEndpointServiceWhitelistUidsResponse
+       */
+      Models::AddPoolEndpointServiceWhitelistUidsResponse addPoolEndpointServiceWhitelistUidsWithOptions(const Models::AddPoolEndpointServiceWhitelistUidsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Adds user accounts to the endpoint whitelist of a pool.
+       *
+       * @param request AddPoolEndpointServiceWhitelistUidsRequest
+       * @return AddPoolEndpointServiceWhitelistUidsResponse
+       */
+      Models::AddPoolEndpointServiceWhitelistUidsResponse addPoolEndpointServiceWhitelistUids(const Models::AddPoolEndpointServiceWhitelistUidsRequest &request);
+
+      /**
        * @summary Mounts multiple KVCache instances to the virtualization side in batches.
        *
        * @description * This operation is asynchronous. A return value of Attaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query the mount records. When the record status changes to Attached, the mounting is complete.
@@ -42,6 +59,23 @@ namespace Kvcachestore20260617
        * @return AttachKVCacheStoreResponse
        */
       Models::AttachKVCacheStoreResponse attachKVCacheStore(const Models::AttachKVCacheStoreRequest &request);
+
+      /**
+       * @summary Creates a G3 pool access point.
+       *
+       * @param request CreateEndpointRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreateEndpointResponse
+       */
+      Models::CreateEndpointResponse createEndpointWithOptions(const Models::CreateEndpointRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a G3 pool access point.
+       *
+       * @param request CreateEndpointRequest
+       * @return CreateEndpointResponse
+       */
+      Models::CreateEndpointResponse createEndpoint(const Models::CreateEndpointRequest &request);
 
       /**
        * @summary Creates a KVCacheInstance.
@@ -69,6 +103,40 @@ namespace Kvcachestore20260617
       Models::CreateKVCacheStoreResponse createKVCacheStore(const Models::CreateKVCacheStoreRequest &request);
 
       /**
+       * @summary Creates a G3 distributed cache pool.
+       *
+       * @param request CreatePoolRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return CreatePoolResponse
+       */
+      Models::CreatePoolResponse createPoolWithOptions(const Models::CreatePoolRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Creates a G3 distributed cache pool.
+       *
+       * @param request CreatePoolRequest
+       * @return CreatePoolResponse
+       */
+      Models::CreatePoolResponse createPool(const Models::CreatePoolRequest &request);
+
+      /**
+       * @summary Deletes a G3 pool endpoint.
+       *
+       * @param request DeleteEndpointRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeleteEndpointResponse
+       */
+      Models::DeleteEndpointResponse deleteEndpointWithOptions(const Models::DeleteEndpointRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Deletes a G3 pool endpoint.
+       *
+       * @param request DeleteEndpointRequest
+       * @return DeleteEndpointResponse
+       */
+      Models::DeleteEndpointResponse deleteEndpoint(const Models::DeleteEndpointRequest &request);
+
+      /**
        * @summary Deletes a KVCacheInstance instance.
        *
        * @description * The delete operation is irreversible. Data in the KVCacheStore will be cleared and cannot be recovered. Proceed with caution.
@@ -94,6 +162,23 @@ namespace Kvcachestore20260617
        * @return DeleteKVCacheStoreResponse
        */
       Models::DeleteKVCacheStoreResponse deleteKVCacheStore(const Models::DeleteKVCacheStoreRequest &request);
+
+      /**
+       * @summary Delete G3 Pool.
+       *
+       * @param request DeletePoolRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return DeletePoolResponse
+       */
+      Models::DeletePoolResponse deletePoolWithOptions(const Models::DeletePoolRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Delete G3 Pool.
+       *
+       * @param request DeletePoolRequest
+       * @return DeletePoolResponse
+       */
+      Models::DeletePoolResponse deletePool(const Models::DeletePoolRequest &request);
 
       /**
        * @summary Queries the regions where KVCacheStore is enabled.
@@ -166,6 +251,40 @@ namespace Kvcachestore20260617
        * @return GetKVCacheStoreResponse
        */
       Models::GetKVCacheStoreResponse getKVCacheStore(const Models::GetKVCacheStoreRequest &request);
+
+      /**
+       * @summary 查询用户的可观测配置
+       *
+       * @param request GetObservabilityConfigRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetObservabilityConfigResponse
+       */
+      Models::GetObservabilityConfigResponse getObservabilityConfigWithOptions(const Models::GetObservabilityConfigRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary 查询用户的可观测配置
+       *
+       * @param request GetObservabilityConfigRequest
+       * @return GetObservabilityConfigResponse
+       */
+      Models::GetObservabilityConfigResponse getObservabilityConfig(const Models::GetObservabilityConfigRequest &request);
+
+      /**
+       * @summary Queries the details of a G3 pool.
+       *
+       * @param request GetPoolRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return GetPoolResponse
+       */
+      Models::GetPoolResponse getPoolWithOptions(const Models::GetPoolRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the details of a G3 pool.
+       *
+       * @param request GetPoolRequest
+       * @return GetPoolResponse
+       */
+      Models::GetPoolResponse getPool(const Models::GetPoolRequest &request);
 
       /**
        * @summary Queries the mount information of KVCache instances in batches.
@@ -254,6 +373,23 @@ namespace Kvcachestore20260617
       Models::ListKVCacheStoresResponse listKVCacheStores(const Models::ListKVCacheStoresRequest &request);
 
       /**
+       * @summary Queries the list of G3 pools.
+       *
+       * @param request ListPoolsRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return ListPoolsResponse
+       */
+      Models::ListPoolsResponse listPoolsWithOptions(const Models::ListPoolsRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Queries the list of G3 pools.
+       *
+       * @param request ListPoolsRequest
+       * @return ListPoolsResponse
+       */
+      Models::ListPoolsResponse listPools(const Models::ListPoolsRequest &request);
+
+      /**
        * @summary Modifies the attributes of a KVCacheStore.
        *
        * @description * You can modify the Name, Description, and Capacity. The cluster ID (HpnZone) cannot be modified after creation.
@@ -275,6 +411,23 @@ namespace Kvcachestore20260617
        * @return UpdateKVCacheStoreResponse
        */
       Models::UpdateKVCacheStoreResponse updateKVCacheStore(const Models::UpdateKVCacheStoreRequest &request);
+
+      /**
+       * @summary Modifies the attributes of a G3 pool.
+       *
+       * @param request UpdatePoolRequest
+       * @param runtime runtime options for this request RuntimeOptions
+       * @return UpdatePoolResponse
+       */
+      Models::UpdatePoolResponse updatePoolWithOptions(const Models::UpdatePoolRequest &request, const Darabonba::RuntimeOptions &runtime);
+
+      /**
+       * @summary Modifies the attributes of a G3 pool.
+       *
+       * @param request UpdatePoolRequest
+       * @return UpdatePoolResponse
+       */
+      Models::UpdatePoolResponse updatePool(const Models::UpdatePoolRequest &request);
   };
 } // namespace AlibabaCloud
 } // namespace Kvcachestore20260617
