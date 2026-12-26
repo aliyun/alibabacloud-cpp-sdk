@@ -809,7 +809,7 @@ namespace PaiDlc20201203
       Models::ListJobTemplatesResponse listJobTemplates(const Models::ListJobTemplatesRequest &request);
 
       /**
-       * @summary Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+       * @summary Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
        *
        * @param tmpReq ListJobsRequest
        * @param headers map
@@ -819,7 +819,7 @@ namespace PaiDlc20201203
       Models::ListJobsResponse listJobsWithOptions(const Models::ListJobsRequest &tmpReq, const map<string, string> &headers, const Darabonba::RuntimeOptions &runtime);
 
       /**
-       * @summary Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+       * @summary Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
        *
        * @param request ListJobsRequest
        * @return ListJobsResponse

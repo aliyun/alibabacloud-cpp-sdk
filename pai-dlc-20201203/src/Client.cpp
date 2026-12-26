@@ -2531,7 +2531,7 @@ ListJobTemplatesResponse Client::listJobTemplates(const ListJobTemplatesRequest 
 }
 
 /**
- * @summary Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+ * @summary Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
  *
  * @param tmpReq ListJobsRequest
  * @param headers map
@@ -2714,7 +2714,7 @@ ListJobsResponse Client::listJobsWithOptions(const ListJobsRequest &tmpReq, cons
 }
 
 /**
- * @summary Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+ * @summary Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
  *
  * @param request ListJobsRequest
  * @return ListJobsResponse

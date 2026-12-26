@@ -63,7 +63,7 @@ namespace Models
   protected:
     // The list of jobs.
     shared_ptr<vector<JobItem>> jobs_ {};
-    // The request ID, used for diagnostics and troubleshooting.
+    // The request ID used for troubleshooting and support.
     shared_ptr<string> requestId_ {};
     // The total number of jobs that meet the filter conditions.
     shared_ptr<int64_t> totalCount_ {};

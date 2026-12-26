@@ -371,39 +371,39 @@ namespace Models
 
   protected:
     // The visibility of the job. Valid values:
-    // - PUBLIC: The job is visible to all users in the workspace.
-    // - PRIVATE: The job is visible only to you and administrators in the workspace. This is the default value.
+    // - PUBLIC: visible to all users in the workspace.
+    // - PRIVATE: visible only to you and administrators in the workspace. This is the default value.
     shared_ptr<string> accessibility_ {};
     // The ID of the user associated with the job.
     shared_ptr<string> businessUserId_ {};
     // The caller.
     shared_ptr<string> caller_ {};
-    // The keyword used for the full text search of the node description.
+    // The keyword used for full text search in the node description.
     shared_ptr<string> description_ {};
-    // The job name. Fuzzy match is supported. The match is case-insensitive and does not support wildcards. For example, if you enter test, the system can match test-job1, job-test, job-test2, or job-Test, but cannot match job-t1. Default value: empty, which indicates all job names.
+    // The name of the job. Supports fuzzy match. The match is case-insensitive and does not support wildcards. For example, if you enter test, it matches test-job1, job-test, job-test2, or job-Test, but does not match job-t1. Default value: empty, which indicates any job name.
     shared_ptr<string> displayName_ {};
     // The search mode for DisplayName. Default value: wildcard match.
     shared_ptr<string> displayNameSearchMode_ {};
     // Specifies whether to filter jobs that run on specified nodes.
     shared_ptr<string> enableAssignNode_ {};
-    // The end time of the query interval. The system filters jobs based on their creation time. Default value: the current time.
+    // The end time of the query interval. The creation time of the job is used for filtering. Default value: the current time.
     shared_ptr<string> endTime_ {};
-    // Specifies whether to query jobs across workspaces. This parameter must be used together with the ShowOwn=true parameter to query the jobs recently submitted by the current user.
+    // Specifies whether to retrieve the job list across workspaces. This parameter must be used together with the `ShowOwn=true` parameter to query the jobs recently submitted by the current user.
     shared_ptr<bool> fromAllWorkspaces_ {};
-    // Uses the full-text index to retrieve the images field. Chinese and English tokenization are supported.
+    // Retrieves by using a full-text index in the image (images) field. Supports Chinese and English tokenization.
     shared_ptr<string> imageSearch_ {};
-    // The job ID. Fuzzy match is not supported. The match is case-insensitive and does not support wildcards. Default value: empty, which indicates all job IDs.
+    // The job ID. Fuzzy match is not supported. The match is case-insensitive and does not support wildcards. Default value: empty, which indicates any job ID.
     shared_ptr<string> jobId_ {};
     // The list of job IDs. Separate multiple IDs with commas (,). If both JobIds and JobId are specified, JobId takes precedence.
     shared_ptr<string> jobIds_ {};
-    // The job type. Default value: empty, which indicates all types. Valid values:
+    // The type of the job. Default value: empty, which indicates all types. Valid values:
     // - TFJob
     // - PyTorchJob
     // - XGBoostJob
     // - OneFlowJob
     // - ElasticBatchJob
     shared_ptr<string> jobType_ {};
-    // The field name for numeric range filtering. This parameter must be used together with NumericRangeMin and NumericRangeMax.
+    // The name of the field used for numeric range filtering. This parameter must be used together with NumericRangeMin and NumericRangeMax.
     shared_ptr<string> numericRangeField_ {};
     // The maximum value (inclusive) for numeric range filtering. This parameter must be used together with NumericRangeField.
     shared_ptr<int64_t> numericRangeMax_ {};
@@ -413,41 +413,41 @@ namespace Models
     // - desc: descending order. This is the default value.
     // - asc: ascending order.
     shared_ptr<string> order_ {};
-    // The off-peak resource information. Valid values:
+    // The information about off-peak resources. Valid values:
     // - ForbiddenQuotaOverSold
     // - ForceQuotaOverSold
     // - AcceptQuotaOverSold-true: true indicates that the job actually used off-peak resources.
     // - AcceptQuotaOverSold-false: false indicates that the job actually used guaranteed resources.
     shared_ptr<string> oversoldInfo_ {};
-    // The page number for the paged query. Paging starts from 1. Default value: 1.
+    // The page number to return in a paged query. Pages start from 1. Default value: 1.
     shared_ptr<int32_t> pageNumber_ {};
     // The number of jobs to return on each page.
     shared_ptr<int32_t> pageSize_ {};
     // The resource type. Valid values:
-    // - PrePaid: resource quota
-    // - Spot: preemptible resources
-    // - PostPaid: public resources
+    // - PrePaid: resource quota.
+    // - Spot: preemptible resources.
+    // - PostPaid: public resources.
     shared_ptr<string> paymentType_ {};
     // The pipeline ID used to filter jobs.
     shared_ptr<string> pipelineId_ {};
-    // Uses the full-text index to retrieve the reason field of the failed node. Chinese and English tokenization are supported.
+    // Retrieves by using a full-text index in the node failed reason (reason) field. Supports Chinese and English tokenization.
     shared_ptr<string> reasonSearch_ {};
     // The resource group ID. For more information about how to query the ID of a dedicated resource group, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
     shared_ptr<string> resourceId_ {};
     // The list of resource IDs used to filter jobs.
     shared_ptr<string> resourceIds_ {};
-    // The name of the resource quota used to filter the query results. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.
+    // The name of the resource quota used to filter the job list. Supports fuzzy match. Wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.
     shared_ptr<string> resourceQuotaName_ {};
     // Specifies whether to query only the jobs submitted by the current user.
     shared_ptr<bool> showOwn_ {};
-    // The field by which to sort the results. Valid values:
+    // The field used for sorting. Valid values:
     // - DisplayName
     // - JobType
     // - Status
     // - GmtCreateTime
     // - GmtFinishTime
     shared_ptr<string> sortBy_ {};
-    // The start time of the query interval. The system filters jobs based on their creation time. Default value: the current time minus 7 days. If neither StartTime nor EndTime is specified, the system queries jobs created in the last 7 days by default.
+    // The start time of the query interval. The creation time of the job is used for filtering. Default value: the current time minus 7 days. If neither StartTime nor EndTime is configured, the jobs created in the last 7 days are queried by default.
     shared_ptr<string> startTime_ {};
     // The running status of the job. Valid values:
     // - Creating
@@ -466,15 +466,15 @@ namespace Models
     shared_ptr<string> status_ {};
     // The tags used for filtering.
     shared_ptr<string> tagsShrink_ {};
-    // The template ID used to filter jobs created from a specific template.
+    // The template ID used to filter jobs created by the specified template.
     shared_ptr<string> templateId_ {};
-    // The time field used for StartTime and EndTime filtering. Default value: creation time.
+    // The time field used for StartTime and EndTime filtering. Default value: the creation time.
     shared_ptr<string> timeRangeField_ {};
-    // Uses the full-text index to retrieve the user_command field. Chinese and English tokenization are supported.
+    // Retrieves by using a full-text index in the user command (user_command) field. Supports Chinese and English tokenization.
     shared_ptr<string> userCommandSearch_ {};
-    // The ID of the user who submitted the job, used to filter the query results.
+    // The user ID of the job submitter used to filter the job list.
     shared_ptr<string> userIdForFilter_ {};
-    // The username of the user who submitted the job, used to filter the query results. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the username is not filtered.
+    // The username of the job submitter used to filter the job list. Supports fuzzy match. Wildcards are not supported. Default value: empty, which indicates that the username is not filtered.
     shared_ptr<string> username_ {};
     // The workspace ID. <props="china">For more information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
     shared_ptr<string> workspaceId_ {};

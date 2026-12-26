@@ -57,13 +57,12 @@ namespace Models
 
 
   protected:
-    // The maximum discount. Specify only one of SpotDiscountLimit and SpotPriceLimit.
+    // The maximum price discount limit for spot instances. Specify either SpotDiscountLimit or SpotPriceLimit.
     shared_ptr<float> spotDiscountLimit_ {};
-    // The maximum price. Unit: CNY/minute. Specify only one of SpotDiscountLimit and SpotPriceLimit.
+    // The maximum price limit for spot instances. Unit: <props="china">CNY<props="intl">USD/minute. Specify either SpotDiscountLimit or SpotPriceLimit.
     shared_ptr<float> spotPriceLimit_ {};
-    // The spot policy. Valid values:
-    // 
-    // *   SpotWithPriceLimit
+    // The spot instance strategy. Valid values:
+    // - SpotWithPriceLimit
     shared_ptr<string> spotStrategy_ {};
   };
 

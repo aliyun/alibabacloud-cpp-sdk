@@ -62,6 +62,7 @@ namespace Models
       DARABONBA_PTR_TO_JSON(RestartRecord, restartRecord_);
       DARABONBA_PTR_TO_JSON(RestartTimes, restartTimes_);
       DARABONBA_PTR_TO_JSON(RoleSystemEnvs, roleSystemEnvs_);
+      DARABONBA_PTR_TO_JSON(RunningDuration, runningDuration_);
       DARABONBA_PTR_TO_JSON(SchedulingStrategy, schedulingStrategy_);
       DARABONBA_PTR_TO_JSON(Settings, settings_);
       DARABONBA_PTR_TO_JSON(Status, status_);
@@ -119,6 +120,7 @@ namespace Models
       DARABONBA_PTR_FROM_JSON(RestartRecord, restartRecord_);
       DARABONBA_PTR_FROM_JSON(RestartTimes, restartTimes_);
       DARABONBA_PTR_FROM_JSON(RoleSystemEnvs, roleSystemEnvs_);
+      DARABONBA_PTR_FROM_JSON(RunningDuration, runningDuration_);
       DARABONBA_PTR_FROM_JSON(SchedulingStrategy, schedulingStrategy_);
       DARABONBA_PTR_FROM_JSON(Settings, settings_);
       DARABONBA_PTR_FROM_JSON(Status, status_);
@@ -214,10 +216,10 @@ namespace Models
 
 
     protected:
-      // Default route. This parameter is valid only for general compute resources. Valid values:
+      // The default route. This parameter is valid only for general compute resources. Valid values:
       // 
-      // eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.
-      // eth1: uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
+      // eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
+      // eth1: Uses the user elastic network interface (ENI) to access external networks through the private gateway.
       shared_ptr<string> defaultRoute_ {};
       // The extended CIDR block. Example: 192.168.0.1/24.
       shared_ptr<vector<string>> extendedCidrs_ {};
@@ -386,7 +388,7 @@ namespace Models
         shared_ptr<string> errorSource_ {};
         // The node.
         shared_ptr<string> node_ {};
-        // The pod.
+        // The instance.
         shared_ptr<string> pod_ {};
         // Indicates whether a restart is triggered.
         shared_ptr<bool> triggerRestart_ {};
@@ -487,7 +489,7 @@ namespace Models
 
 
     protected:
-      // The list of fault messages.
+      // The fault message list.
       shared_ptr<vector<RestartRecord::DetailErrorInfoList>> detailErrorInfoList_ {};
       // The number of job restarts.
       shared_ptr<int64_t> jobRestartCount_ {};
@@ -497,13 +499,13 @@ namespace Models
       shared_ptr<string> occurTime_ {};
       // The reason.
       shared_ptr<string> reason_ {};
-      // The restart duration in seconds.
+      // The restart duration.
       shared_ptr<int64_t> restartDurationInSec_ {};
       // The reason for the restart failure.
       shared_ptr<string> restartFailReason_ {};
       // The restart level, such as pod-level restart or job-level restart.
       shared_ptr<string> restartLevelType_ {};
-      // The list of pod names that are individually rebuilt in the same recovery batch.
+      // The list of instance names that are individually rebuilt by pod in the same recovery batch.
       shared_ptr<vector<string>> restartPods_ {};
       // The list of role names that are rebuilt as a whole group by role in the current recovery batch.
       shared_ptr<vector<string>> restartRoles_ {};
@@ -595,7 +597,7 @@ namespace Models
         protected:
           // The name of the module parameter. The name must be unique within the same module.
           shared_ptr<string> key_ {};
-          // The value of the module parameter, which corresponds to the Key parameter. The value constraints for the collection configuration are validated by DLC Service.
+          // The value corresponding to the Key parameter. The value constraints for the collection configuration are verified by DLC Service.
           shared_ptr<string> value_ {};
         };
 
@@ -618,7 +620,7 @@ namespace Models
 
 
       protected:
-        // The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
+        // Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
         shared_ptr<string> name_ {};
         // The gpu-kernel module supports parameter configurations.
         shared_ptr<vector<Modules::Params>> params_ {};
@@ -643,9 +645,9 @@ namespace Models
 
 
     protected:
-      // If omitted, cpu-stack and gpu-kernel are used. When specifying a module, you must provide the Name parameter. When specifying a parameter item, you must provide both the Key and Value parameters.
+      // If this parameter is not specified, cpu-stack and gpu-kernel are used. When you specify a module, you must provide the Name parameter. When you specify a parameter item, you must provide both the Key and Value parameters.
       shared_ptr<vector<ProfileSpec::Modules>> modules_ {};
-      // The capture window for continuous profiling, in seconds. Valid values: 5 to 300. Default value: 30.
+      // The capture window for continuous profiling, in seconds. Valid values: 5 to 300. If this parameter is not specified, the default value 30 is used.
       shared_ptr<int32_t> windowSeconds_ {};
     };
 
@@ -850,11 +852,11 @@ namespace Models
         shared_ptr<double> duration_ {};
         // The time when the pod was created (UTC).
         shared_ptr<string> gmtCreateTime_ {};
-        // The time when the pod finished running (UTC).
+        // The time when the pod completed (UTC).
         shared_ptr<string> gmtFinishTime_ {};
         // The time when the pod was started (UTC).
         shared_ptr<string> gmtStartTime_ {};
-        // The Pod IP.
+        // The Pod IP address.
         shared_ptr<string> ip_ {};
         // The name of the node.
         shared_ptr<string> nodeName_ {};
@@ -868,7 +870,7 @@ namespace Models
         shared_ptr<string> resourceType_ {};
         // The pod status.
         shared_ptr<string> status_ {};
-        // The substatus of the pod, such as the preemption status. Valid values:
+        // The sub-status of the pod, such as the preemption status. Valid values:
         // - Normal
         // - Evicted
         shared_ptr<string> subStatus_ {};
@@ -996,17 +998,17 @@ namespace Models
       shared_ptr<double> duration_ {};
       // The time when the pod was created (UTC).
       shared_ptr<string> gmtCreateTime_ {};
-      // The time when the pod finished running (UTC).
+      // The time when the node completed (UTC).
       shared_ptr<string> gmtFinishTime_ {};
-      // The time when the pod was started (UTC).
+      // The time when the node was started (UTC).
       shared_ptr<string> gmtStartTime_ {};
       // The historical pods.
       shared_ptr<vector<Pods::HistoryPods>> historyPods_ {};
-      // The IP address of the pod.
+      // The network IP address of the node.
       shared_ptr<string> ip_ {};
       // The name of the node.
       shared_ptr<string> nodeName_ {};
-      // The pod ID. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain detailed logs and events of the pod.
+      // The node ID. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain detailed logs and events of the node.
       shared_ptr<string> podId_ {};
       // The IP addresses of the pod.
       shared_ptr<vector<PodNetworkInterface>> podIps_ {};
@@ -1014,7 +1016,7 @@ namespace Models
       shared_ptr<string> podUid_ {};
       // The resource usage type of the pod.
       shared_ptr<string> resourceType_ {};
-      // The pod status. Valid values:
+      // The node status. Valid values:
       // 
       // - Pending
       // - Running
@@ -1022,11 +1024,11 @@ namespace Models
       // - Failed
       // - Unknown
       shared_ptr<string> status_ {};
-      // The substatus of the pod, such as the preemption status. Valid values:
+      // The sub-status of the pod, such as the preemption status. Valid values:
       // - Normal
       // - Evicted
       shared_ptr<string> subStatus_ {};
-      // The pod type, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
+      // The node type, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
       shared_ptr<string> type_ {};
       // The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
       shared_ptr<string> supportedProfilingTypes_ {};
@@ -1079,11 +1081,11 @@ namespace Models
 
 
     protected:
-      // The ID of the data source.
+      // The data source ID.
       shared_ptr<string> dataSourceId_ {};
-      // The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).
+      // The local mount path. This parameter is optional. Default value: empty (indicating that the mount path in the data source is used).
       shared_ptr<string> mountPath_ {};
-      // The path of the data source.
+      // The data source URI.
       shared_ptr<string> uri_ {};
     };
 
@@ -1200,9 +1202,9 @@ namespace Models
     protected:
       // The code branch.
       shared_ptr<string> branch_ {};
-      // The ID of the code source.
+      // The code source ID.
       shared_ptr<string> codeSourceId_ {};
-      // The commit ID of the code.
+      // The code commit ID.
       shared_ptr<string> commit_ {};
       // The local mount path.
       shared_ptr<string> mountPath_ {};
@@ -1216,10 +1218,10 @@ namespace Models
         && this->jobReplicaStatuses_ == nullptr && this->jobSpecs_ == nullptr && this->jobType_ == nullptr && this->pods_ == nullptr && this->priority_ == nullptr
         && this->profileSpec_ == nullptr && this->reasonCode_ == nullptr && this->reasonMessage_ == nullptr && this->requestCPU_ == nullptr && this->requestGPU_ == nullptr
         && this->requestId_ == nullptr && this->requestMemory_ == nullptr && this->resourceId_ == nullptr && this->resourceLevel_ == nullptr && this->resourceType_ == nullptr
-        && this->restartRecord_ == nullptr && this->restartTimes_ == nullptr && this->roleSystemEnvs_ == nullptr && this->schedulingStrategy_ == nullptr && this->settings_ == nullptr
-        && this->status_ == nullptr && this->statusHistory_ == nullptr && this->subStatus_ == nullptr && this->successPolicy_ == nullptr && this->tenantId_ == nullptr
-        && this->thirdpartyLibDir_ == nullptr && this->thirdpartyLibs_ == nullptr && this->updateJobContext_ == nullptr && this->userCommand_ == nullptr && this->userId_ == nullptr
-        && this->userVpc_ == nullptr && this->workspaceId_ == nullptr && this->workspaceName_ == nullptr && this->supportedProfilingTypes_ == nullptr; };
+        && this->restartRecord_ == nullptr && this->restartTimes_ == nullptr && this->roleSystemEnvs_ == nullptr && this->runningDuration_ == nullptr && this->schedulingStrategy_ == nullptr
+        && this->settings_ == nullptr && this->status_ == nullptr && this->statusHistory_ == nullptr && this->subStatus_ == nullptr && this->successPolicy_ == nullptr
+        && this->tenantId_ == nullptr && this->thirdpartyLibDir_ == nullptr && this->thirdpartyLibs_ == nullptr && this->updateJobContext_ == nullptr && this->userCommand_ == nullptr
+        && this->userId_ == nullptr && this->userVpc_ == nullptr && this->workspaceId_ == nullptr && this->workspaceName_ == nullptr && this->supportedProfilingTypes_ == nullptr; };
     // accessibility Field Functions 
     bool hasAccessibility() const { return this->accessibility_ != nullptr;};
     void deleteAccessibility() { this->accessibility_ = nullptr;};
@@ -1517,6 +1519,13 @@ namespace Models
     inline GetJobResponseBody& setRoleSystemEnvs(map<string, Darabonba::Json> && roleSystemEnvs) { DARABONBA_PTR_SET_RVALUE(roleSystemEnvs_, roleSystemEnvs) };
 
 
+    // runningDuration Field Functions 
+    bool hasRunningDuration() const { return this->runningDuration_ != nullptr;};
+    void deleteRunningDuration() { this->runningDuration_ = nullptr;};
+    inline double getRunningDuration() const { DARABONBA_PTR_GET_DEFAULT(runningDuration_, 0.0) };
+    inline GetJobResponseBody& setRunningDuration(double runningDuration) { DARABONBA_PTR_SET_VALUE(runningDuration_, runningDuration) };
+
+
     // schedulingStrategy Field Functions 
     bool hasSchedulingStrategy() const { return this->schedulingStrategy_ != nullptr;};
     void deleteSchedulingStrategy() { this->schedulingStrategy_ = nullptr;};
@@ -1640,9 +1649,9 @@ namespace Models
 
 
   protected:
-    // The visibility of the job. Valid values:
-    // - PUBLIC: Visible to all users in the workspace.
-    // - PRIVATE: Visible only to you and administrators in the workspace. This is the default value.
+    // The visibility of the task. Valid values:
+    // - PUBLIC: The task is visible to all users in the workspace.
+    // - PRIVATE: The task is visible only to you and administrators in the workspace. This is the default value.
     shared_ptr<string> accessibility_ {};
     // The cluster ID.
     shared_ptr<string> clusterId_ {};
@@ -1658,21 +1667,21 @@ namespace Models
     shared_ptr<string> description_ {};
     // The job name.
     shared_ptr<string> displayName_ {};
-    // The runtime of the job, in seconds.
+    // The job duration, in seconds.
     shared_ptr<int64_t> duration_ {};
-    // The elastic job parameters.
+    // The elastic task parameters.
     shared_ptr<JobElasticSpec> elasticSpec_ {};
-    // Indicates whether the debugger job is enabled.
+    // Indicates whether the debugger task is enabled.
     shared_ptr<bool> enabledDebugger_ {};
     // The environment variable configurations.
     shared_ptr<map<string, string>> envs_ {};
-    // Specifies whether the GPU profiling collector was successfully injected into at least one training pod in the job. Returns true if the collector was successfully injected. Returns false if there is no record of successful injection. This field is not returned if the injection history cannot be queried. This field does not reflect the current collection status.
+    // Indicates whether the GPU profiling collector was successfully injected into at least one training pod in the job. A value of true indicates that a successful injection record exists. A value of false indicates that no successful injection record exists. This field is not returned if the injection history cannot be queried. This field does not reflect the current collection status.
     shared_ptr<bool> GPUProfilingInjected_ {};
     // The time when the job was created (UTC).
     shared_ptr<string> gmtCreateTime_ {};
     // The time when the job failed (UTC).
     shared_ptr<string> gmtFailedTime_ {};
-    // The end time of the job in UTC.
+    // The end time of the task in UTC.
     shared_ptr<string> gmtFinishTime_ {};
     // The time when the job started running (UTC).
     shared_ptr<string> gmtRunningTime_ {};
@@ -1684,27 +1693,27 @@ namespace Models
     shared_ptr<string> gmtSuccessedTime_ {};
     // The job ID.
     shared_ptr<string> jobId_ {};
-    // The statuses of the job replicas.
+    // The job replica statuses.
     shared_ptr<vector<JobReplicaStatus>> jobReplicaStatuses_ {};
     // The node configurations in the job. For more information, see **JobSpecs** in the CreateJob API.
     shared_ptr<vector<JobSpec>> jobSpecs_ {};
     // The job type. This is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
     shared_ptr<string> jobType_ {};
-    // All pods running in the job.
+    // All nodes in the running job.
     shared_ptr<vector<GetJobResponseBody::Pods>> pods_ {};
-    // The priority of the job. Valid values: 1 to 9.
+    // The priority of the task. Valid values: 1 to 9.
     shared_ptr<int32_t> priority_ {};
     // The GPU profiling collection configuration submitted when the job was created.
     shared_ptr<GetJobResponseBody::ProfileSpec> profileSpec_ {};
-    // The reason code, which classifies the sub-status under the current status.
+    // The status detail code, which classifies the sub-status under the current status.
     shared_ptr<string> reasonCode_ {};
-    // The detailed description of the reason message.
+    // The detailed description of the status.
     shared_ptr<string> reasonMessage_ {};
     // The amount of CPU resources required by the job.
     shared_ptr<int32_t> requestCPU_ {};
     // The amount of GPU resources required by the job.
     shared_ptr<double> requestGPU_ {};
-    // The request ID, which is used for troubleshooting and diagnostics.
+    // The request ID, which is used for diagnostics and troubleshooting.
     shared_ptr<string> requestId_ {};
     // The amount of memory resources required by the job.
     shared_ptr<double> requestMemory_ {};
@@ -1720,6 +1729,8 @@ namespace Models
     shared_ptr<string> restartTimes_ {};
     // The system environment variables grouped by job role.
     shared_ptr<map<string, Darabonba::Json>> roleSystemEnvs_ {};
+    // The cumulative running and scaling duration of the job based on its status history, in seconds. Decimals are supported. Queuing and environment preparation time are not included. A value of 0 indicates that the cumulative duration is zero. A value of -1 indicates that the duration cannot be calculated or the calculation is disabled.
+    shared_ptr<double> runningDuration_ {};
     // The scheduling strategy configuration.
     shared_ptr<string> schedulingStrategy_ {};
     // The additional parameter settings for the job.
